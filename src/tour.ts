@@ -24,6 +24,19 @@ const studies:Record<string,[number,number,number,number,number,number]>={
   'Torre y pileta':[1.85,1.65,14.8,-.66,4.64,0],
   'Vista alta':[61,7.5,9,8,15,-72],
 }
+// End elevations and an oblique threshold study, outside the standard tour.
+if(typeof location!=='undefined' && new URLSearchParams(location.search).has('arcadeDepth')){
+  Object.assign(studies,{
+    'San Agustín norte':[-48,1.65,-69,-67,6,-56],
+    'San Agustín sur':[-48,1.65,54,-66,5.7,43],
+    'Flores norte':[57,1.65,-68,76,6,-56],
+    'Flores sur':[59,1.65,56,75,5.6,48],
+    'Municipal oeste':[-54,1.65,47,-44,5.6,65],
+    'Municipal este':[64,1.65,49,58,5.6,66],
+    'Cubiertas':[-24,38,-67,-66,6,-36],
+    'Umbral':[-58.3,1.65,-9.1,-62,1.9,-5.9],
+  })
+}
 const cathedralViews:typeof studies={
   Nave:[-29,2.08,-12,25,10,-12],
   Altar:[23,2.08,-11,41,7.13,-12],

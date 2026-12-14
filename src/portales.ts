@@ -1,3 +1,4 @@
+import { arcadeBuilding, buildingDepth, frontage } from './arcadeBuilding'
 import { materialColor, texture, uv } from 'three/tsl'
 import { arcadeFinish, arcadeGrain } from './arcadeFinish'
 import { arcadePools } from './fixtureLight'
@@ -66,11 +67,11 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   function box(x:number,y:number,z:number,w:number,h:number,d:number,col=tint,m:Finish=stone) {
     put(new BoxGeometry(w,h,d),x,y,z,col,m)
   }
-  function repeat(at:number[]) {
+  function repeat(at:number[],masonry=worn) {
     for(const [mat,pieces] of parts) {
       if(!at.length)continue
       mat.vertexColors=true
-      const mesh=new InstancedMesh(mergeGeometries(pieces),mat===stone?worn:mat,at.length)
+      const mesh=new InstancedMesh(mergeGeometries(pieces),mat===stone?masonry:mat,at.length)
       at.forEach((x,i)=>{
         mesh.setMatrixAt(i,new Matrix4().makeTranslation(x,0,0))
         if(mat===stone)mesh.setColorAt(i,new Color().setScalar(.955+.045*Math.sin(x*4.83)))
@@ -89,14 +90,20 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       box(.15*a,y,z+.15*b,.033,.5,.033,iron,plain)
     put(new CylinderGeometry(.25,.045,.18,6),0,y-.31,z,iron,plain)
   }
+  // Separate exterior stone from the occlusion under the covered walk.
+  arcadeBuilding(name,length,floor,box,(x,y,z,w,h,d,c)=>box(x,y,z,w,h,d,c,plain))
+  // Only interior stations get party walls. The two end stations have
+  // fenestrated side elevations and must stay open behind their shutters.
+  const span=buildingDepth[name]-.65
+  for(const x of columns.slice(1,-1))
+    box(x,floor,frontage-.29-span/2,.19,2*floor,span,tint)
+  repeat([0],weathered(stone))
+
   // A continuous floor and a strip of curb along each run.
   for(const h of [0,floor]){
     box(0,h-.125,-2.65,length+.84,.41,6.35)
     for(const [dy,d,w] of [[-.47,.39,.16],[-.22,.61,.27],[0,.83,.15]] as const)
       box(0,h+floor+dy,.45,length+.8,w,d,plaster)
-    // Set the back wall behind the shutter frames to give each opening real depth.
-    box(0,h+3.4,-5.93,length,6.8,.36,plaster)
-    box(0,h+.43,-5.67,length,.86,.17,0xa09689)
     box(0,h+floor-.68,.61,length,.09,.19,0xbcb4a5)
     box(0,h+floor-.59,.66,length,.07,.28,plaster)
   }
@@ -221,17 +228,35 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     for(const y of [0,floor]){
       const width=Math.min(variant===1?1.78:2.48,pitch*.39)
       const pane=Math.min(1.12,pitch*.17)
-      const depth=variant===1?.35:variant===2?.27:.18
-      const face=-5.2-depth
+      // Build around three actual openings in each bay. The door sits
+      // beyond the masonry line, with a covered threshold and deep jambs.
+      const depth=[1.15,1.54,1.32][variant]!
+      const face=frontage-depth
+      const windowX=pitch*.327
+      const inner=windowX-pane/2,outer=windowX+pane/2
+      const head=3.78
+      box(0,y+(head+floor)/2,frontage-.21,pitch,floor-head,.42,plaster)
+      for(const sign of sides){
+        for(const [left,right] of [[width/2,inner],[outer,pitch/2]] as const){
+          box(sign*(left+right)/2,y+head/2,frontage-.21,right-left,head,.42,plaster)
+        }
+        box(sign*windowX,y+.455,frontage-.21,pane,.91,.42,plaster)
+        box(sign*windowX,y+3.595,frontage-.21,pane,.37,.42,plaster)
+        box(sign*(width/4+pitch/4+.025),y+.43,frontage+.044,(pitch-width)/2-.05,.86,.1,0x988c80)
+        box(sign*(width/2+.09),y+1.94,frontage-depth/2,.18,3.74,depth,plaster)
+        box(sign*(width/2-.045),y+1.94,face+.13,.09,3.74,.16,frame,plain)
+      }
+      box(0,y+3.85,frontage-depth/2,width,.17,depth,plaster)
+      box(0,y+.13,frontage-depth/2,width,.09,depth,0xbab0a4)
       // Reveal walls and a sill return to the shop face. Stay behind the bench line.
       for(const sign of sides){
-        box(sign*(width/2+.13),y+2,-5.32,.23,3.88,.84,plaster)
+        box(sign*(width/2+.13),y+2,-5.33,.26,3.88,.86,plaster)
         box(sign*(width/2+.27),y+2,-4.96,.11,3.83,.16,tint)
         for(const h of [.39,3.68])box(sign*(width/2+.14),y+h,-4.93,.41,.14,.26,plaster)
       }
       box(0,y+3.99,-5.27,width+.72,.22,.98,plaster)
       box(0,y+4.16,-5.19,width+.91,.12,1.14,tint)
-      box(0,y+.13,-5.31,width+.14,.09,.86,0x8f8173)
+      box(0,y+.13,-5.31,width+.14,.09,.88,0xbab0a4)
       if(variant===0){
         for(let i=-3;i<=3;i++)box(i*width/8,y+4.3,-4.95,.14,.22,.43,plaster)
       }else if(variant===1){
@@ -256,7 +281,10 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
           }
         }
         const sx=s*pitch*.327
-        box(sx,y+2.16,-5.56,pane,2.5,.25,glass,plain)
+        box(sx,y+2.16,frontage-.52,pane+.03,2.56,.22,glass,plain)
+        box(sx,y+.902,frontage-.08,pane,.092,.92,tint)
+        box(sx,y+2.2,frontage-.37,.055,2.44,.09,frame,plain)
+        box(sx,y+2.64,frontage-.37,pane,.066,.09,frame,plain)
         for(let k=-3;k<=3;k++)box(sx+k*pane*.13,y+2.16,-5.28,.031,2.5,.035,iron,plain)
         for(const h of [1.56,2.76])for(const t of [-1,0,1])
           put(new RingGeometry(pane*.127-.014,pane*.127+.014,14),sx+t*pane*.26,y+h,-5.266,iron,plain)
