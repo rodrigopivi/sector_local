@@ -94,7 +94,8 @@ function fixture() {
 test('browser measurement counts repeated, in-flight, late and on-demand requests', { timeout: 120000 }, async () => {
   const server = fixture()
   await new Promise(r => server.listen(0, '127.0.0.1', r))
-  const browser = await chromium.launch({ channel: 'chrome' })
+  // The fixture needs no GPU; keep it off the GPU the other browser tests share.
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] })
   try {
     const url = 'http://127.0.0.1:' + server.address().port + '/'
     const result = await measure(browser, url, { name: 'fixture', viewport: { width: 800, height: 450 } })
