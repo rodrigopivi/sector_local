@@ -1,0 +1,176 @@
+{
+  "chrome": "159.0.8154.58",
+  "runs": 10,
+  "samples": 4,
+  "summary": {
+    "desktop plaza-Apertura": {
+      "captures": 48,
+      "hashes": {
+        "34df5443fc36": 43,
+        "1d5f96a6f5f6": 5
+      }
+    },
+    "desktop plaza-Catedral": {
+      "captures": 40,
+      "hashes": {
+        "ecc4856affe3": 40
+      }
+    },
+    "desktop plaza-San Agustín": {
+      "captures": 40,
+      "hashes": {
+        "58957d82c78d": 40
+      }
+    },
+    "desktop plaza-Flores": {
+      "captures": 40,
+      "hashes": {
+        "bce821428597": 40
+      }
+    },
+    "desktop plaza-Municipalidad": {
+      "captures": 40,
+      "hashes": {
+        "6a1629b38c5e": 40
+      }
+    },
+    "desktop plaza-Pileta": {
+      "captures": 40,
+      "hashes": {
+        "98ab63f5db4f": 40
+      }
+    },
+    "desktop plaza-Galería": {
+      "captures": 40,
+      "hashes": {
+        "e83c62cc5e78": 40
+      }
+    },
+    "desktop plaza-Esquina": {
+      "captures": 40,
+      "hashes": {
+        "56c69914217d": 40
+      }
+    },
+    "desktop plaza-Fachada": {
+      "captures": 40,
+      "hashes": {
+        "65c70f631eff": 40
+      }
+    },
+    "desktop plaza-Campanario": {
+      "captures": 40,
+      "hashes": {
+        "1ca381a5d8aa": 40
+      }
+    },
+    "desktop plaza-Pórtico": {
+      "captures": 40,
+      "hashes": {
+        "fc9f1ef1af4d": 40
+      }
+    },
+    "desktop plaza-Vista alta": {
+      "captures": 40,
+      "hashes": {
+        "bb4ea1cd8ba9": 40
+      }
+    },
+    "desktop study-Galería": {
+      "captures": 40,
+      "hashes": {
+        "ad5298eb8700": 40
+      }
+    },
+    "desktop study-Fachada": {
+      "captures": 40,
+      "hashes": {
+        "d7b39ee51fa6": 40
+      }
+    },
+    "compact plaza-Apertura": {
+      "captures": 40,
+      "hashes": {
+        "5366f278ad88": 40
+      }
+    },
+    "compact plaza-Catedral": {
+      "captures": 40,
+      "hashes": {
+        "3e7a28a80a70": 40
+      }
+    },
+    "compact plaza-San Agustín": {
+      "captures": 40,
+      "hashes": {
+        "f4a28c45dc54": 40
+      }
+    },
+    "compact plaza-Flores": {
+      "captures": 40,
+      "hashes": {
+        "71b6f8927b83": 40
+      }
+    },
+    "compact plaza-Municipalidad": {
+      "captures": 40,
+      "hashes": {
+        "647ef4c1fcb6": 40
+      }
+    },
+    "compact plaza-Pileta": {
+      "captures": 40,
+      "hashes": {
+        "b4cefecc46f7": 40
+      }
+    },
+    "compact plaza-Galería": {
+      "captures": 40,
+      "hashes": {
+        "c8d079b0e5c0": 40
+      }
+    },
+    "compact plaza-Esquina": {
+      "captures": 40,
+      "hashes": {
+        "1148c868c002": 40
+      }
+    },
+    "compact plaza-Fachada": {
+      "captures": 40,
+      "hashes": {
+        "f4c487b40bbc": 40
+      }
+    },
+    "compact plaza-Campanario": {
+      "captures": 40,
+      "hashes": {
+        "41836477622b": 40
+      }
+    },
+    "compact plaza-Pórtico": {
+      "captures": 40,
+      "hashes": {
+        "2312b1bd22f2": 40
+      }
+    },
+    "compact plaza-Vista alta": {
+      "captures": 40,
+      "hashes": {
+        "c964a597ef50": 40
+      }
+    },
+    "compact study-Galería": {
+      "captures": 40,
+      "hashes": {
+        "54318c33c727": 40
+      }
+    },
+    "compact study-Fachada": {
+      "captures": 40,
+      "hashes": {
+        "b1aad12bd1cd": 40
+      }
+    }
+  }
+}

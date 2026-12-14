@@ -1,0 +1,236 @@
+{
+ "note": "Five further full matrices (node tools/capture.mjs) on the same build after matrix-a and matrix-b",
+ "runs": [
+  {
+   "run": "extra1",
+   "exit": 0,
+   "transients": [
+    {
+     "preset": "desktop",
+     "page": 1,
+     "key": "plaza-Apertura",
+     "previous": null,
+     "sequence": [
+      "34df5443fc36",
+      "1d5f96a6f5f6",
+      "34df5443fc36",
+      "34df5443fc36",
+      "34df5443fc36"
+     ],
+     "index": 1,
+     "pixels": 93,
+     "channels": 164,
+     "max": 48,
+     "box": [
+      10,
+      356,
+      1227,
+      713
+     ]
+    },
+    {
+     "preset": "desktop",
+     "page": 2,
+     "key": "plaza-Apertura",
+     "previous": null,
+     "sequence": [
+      "34df5443fc36",
+      "1d5f96a6f5f6",
+      "34df5443fc36",
+      "34df5443fc36",
+      "34df5443fc36"
+     ],
+     "index": 1,
+     "pixels": 93,
+     "channels": 164,
+     "max": 48,
+     "box": [
+      10,
+      356,
+      1227,
+      713
+     ]
+    }
+   ]
+  },
+  {
+   "run": "extra2",
+   "exit": 0,
+   "transients": [
+    {
+     "preset": "desktop",
+     "page": 2,
+     "key": "plaza-Apertura",
+     "previous": null,
+     "sequence": [
+      "34df5443fc36",
+      "1d5f96a6f5f6",
+      "34df5443fc36",
+      "34df5443fc36",
+      "34df5443fc36"
+     ],
+     "index": 1,
+     "pixels": 93,
+     "channels": 164,
+     "max": 48,
+     "box": [
+      10,
+      356,
+      1227,
+      713
+     ]
+    }
+   ]
+  },
+  {
+   "run": "extra3",
+   "exit": 0,
+   "transients": []
+  },
+  {
+   "run": "extra4",
+   "exit": 0,
+   "transients": [
+    {
+     "preset": "desktop",
+     "page": 1,
+     "key": "plaza-Apertura",
+     "previous": null,
+     "sequence": [
+      "34df5443fc36",
+      "1d5f96a6f5f6",
+      "34df5443fc36",
+      "34df5443fc36",
+      "34df5443fc36"
+     ],
+     "index": 1,
+     "pixels": 93,
+     "channels": 164,
+     "max": 48,
+     "box": [
+      10,
+      356,
+      1227,
+      713
+     ]
+    }
+   ]
+  },
+  {
+   "run": "extra5",
+   "exit": 0,
+   "transients": [
+    {
+     "preset": "desktop",
+     "page": 1,
+     "key": "plaza-Catedral",
+     "previous": "plaza-Apertura",
+     "sequence": [
+      "246ff2e84a8a",
+      "ecc4856affe3",
+      "ecc4856affe3",
+      "ecc4856affe3"
+     ],
+     "index": 0,
+     "pixels": 142,
+     "channels": 323,
+     "max": 33,
+     "box": [
+      318,
+      293,
+      1212,
+      670
+     ]
+    }
+   ]
+  }
+ ],
+ "replay": {
+  "note": "QA_RUNS=10 QA_SAMPLES=4, Apertura to Vista alta plus study Galería and Fachada",
+  "transients": [
+   {
+    "preset": "desktop",
+    "page": 4,
+    "key": "plaza-Apertura",
+    "sequence": [
+     "34df5443fc36",
+     "34df5443fc36",
+     "1d5f96a6f5f6",
+     "34df5443fc36",
+     "34df5443fc36",
+     "34df5443fc36"
+    ],
+    "index": 2,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48
+   },
+   {
+    "preset": "desktop",
+    "page": 6,
+    "key": "plaza-Apertura",
+    "sequence": [
+     "34df5443fc36",
+     "34df5443fc36",
+     "1d5f96a6f5f6",
+     "34df5443fc36",
+     "34df5443fc36",
+     "34df5443fc36"
+    ],
+    "index": 2,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48
+   },
+   {
+    "preset": "desktop",
+    "page": 8,
+    "key": "plaza-Apertura",
+    "sequence": [
+     "34df5443fc36",
+     "1d5f96a6f5f6",
+     "34df5443fc36",
+     "34df5443fc36",
+     "34df5443fc36"
+    ],
+    "index": 1,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48
+   },
+   {
+    "preset": "desktop",
+    "page": 9,
+    "key": "plaza-Apertura",
+    "sequence": [
+     "34df5443fc36",
+     "34df5443fc36",
+     "1d5f96a6f5f6",
+     "34df5443fc36",
+     "34df5443fc36",
+     "34df5443fc36"
+    ],
+    "index": 2,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48
+   },
+   {
+    "preset": "desktop",
+    "page": 10,
+    "key": "plaza-Apertura",
+    "sequence": [
+     "34df5443fc36",
+     "1d5f96a6f5f6",
+     "34df5443fc36",
+     "34df5443fc36",
+     "34df5443fc36"
+    ],
+    "index": 1,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48
+   }
+  ]
+ }
+}
