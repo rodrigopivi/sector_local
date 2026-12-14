@@ -2,10 +2,13 @@
 from pathlib import Path
 import re
 import sys
+sys.dont_write_bytecode = True
+from dispatch import contains, paths
 
 root = Path(__file__).resolve().parent
 states = ('todo', 'in-progress', 'done')
 cards, owners, errors = {}, {}, []
+reservations = {}
 for state in states:
     folder = root / state
     if not folder.is_dir():
@@ -20,7 +23,10 @@ for state in states:
             errors.append(f'Duplicate {key}')
             continue
         body = path.read_text(encoding='utf-8')
-        fields = dict(re.findall(r'^([A-Za-z ]+): (.+)$', body, re.M))
+        header = re.findall(r'^([A-Za-z ]+): (.+)$', body.split('\n## ', 1)[0], re.M)
+        fields = dict(header)
+        if len(header) != len(fields):
+            errors.append(f'{key} duplicate header field')
         if not body.startswith('# ' + key + ' — ') or not all(
             fields.get(k) for k in ('Owner','Blocked by','Depends on','Priority','Milestone')
         ):
@@ -35,7 +41,19 @@ for state in states:
         owner = fields['Owner']
         if state != 'todo' and (owner == 'unassigned' or fields['Blocked by'] != 'none'):
             errors.append(f'{key} requires owner and cleared blocker')
+        if state == 'todo' and owner != 'unassigned':
+            errors.append(f'{key} todo must be unassigned')
         if state == 'in-progress':
+            if not re.fullmatch('[a-z][a-z0-9-]*', owner):
+                errors.append(f'{key} use a lowercase owner slug')
+            try:
+                for item in paths(fields.get('Writes', '')):
+                    for reserved, other in reservations.items():
+                        if other != key and (contains(item, reserved) or contains(reserved, item)):
+                            errors.append(f'{key} {item} overlaps {other} {reserved}')
+                    reservations[item] = key
+            except ValueError as error:
+                errors.append(f'{key} {error}')
             if owner in owners:
                 errors.append(f'{owner} already owns {owners[owner]}')
             owners[owner] = key
@@ -66,6 +84,17 @@ for key,c in cards.items():
     if waiting and c['state'] != 'todo':
         errors.append(f'{key} waits for {waiting}')
     if not waiting and c['state'] == 'todo' and c['Blocked by'] == 'none':
+        planned = c.get('Writes', 'unplanned')
+        if planned != 'unplanned':
+            try:
+                conflicts = {other for item in paths(planned) for reserved,other in reservations.items()
+                             if contains(item,reserved) or contains(reserved,item)}
+            except ValueError as error:
+                errors.append(f'{key} {error}')
+                continue
+            if conflicts:
+                print(f'{key} waits for reserved paths held by {sorted(conflicts)}')
+                continue
         ready.append((c['Milestone'],key))
 if errors:
     sys.exit('\n'.join(errors))
@@ -73,4 +102,6 @@ for state in states:
     print(state, sum(c['state']==state for c in cards.values()))
 print('Ready:', ', '.join(k for _,k in sorted(ready)) or 'none')
 print('Active:', owners)
+if reservations:
+    print('Reserved:', reservations)
 print('External blockers:', {k:c['Blocked by'] for k,c in cards.items() if c['Blocked by'] != 'none'})

@@ -1,6 +1,6 @@
 # El Fuego del Apu
 
-[Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md)
+[Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md) · [Agent instructions](AGENTS.md) · [Parallel work](tasks/PARALLEL.md) · [Ideas](tasks/IDEAS.md)
 
 The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 29 fixed views include Nave, Altar and Órgano. The camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
 
@@ -23,7 +23,7 @@ Open the local URL printed by Vite. Use Ctrl+C to stop it.
 - `npm run build` checks types and generates the production files in `dist/`.
 - `npm run preview` serves the existing build locally.
 - `npm test` builds and tests the nested production URL in headless Google Chrome. Install Chrome locally first. The test exercises desktop, portrait, landscape and missing WebGL 2. Set `CAPTURE_DIR=tasks/evidence/CORE_02` before the command for desktop backend comparisons. Use `PLAZA_DIR=/tmp/plaza npm test` for the guided views.
-- `python3 tasks/check.py` validates the development board.
+- `python3 tasks/check.py` validates task dependencies, active owners and write reservations. Run `python3 tests/test_dispatch.py` for isolated workflow tests.
 
 Copy the contents of `dist/` to a static HTTP host at the root or a subdirectory such as `/games/aqp/`. Keep the assets folder beside index.html and use a trailing slash on the directory URL. Runtime assets are local.
 

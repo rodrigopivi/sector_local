@@ -1,7 +1,7 @@
 # QA_03 — Approve plaza
 
 Milestone: A2P
-Depends on: QA_01, ART_03
+Depends on: QA_01, ART_03, QA_11
 Priority: required
 Owner: unassigned
 Blocked by: none

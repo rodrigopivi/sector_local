@@ -1,7 +1,7 @@
 # ART_03 — Optimize scenery
 
 Milestone: A2P
-Depends on: QA_09, FX_04
+Depends on: QA_09, FX_04, QA_10
 Priority: required
 Owner: unassigned
 Blocked by: none

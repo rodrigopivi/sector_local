@@ -4,11 +4,12 @@ Milestone: A1
 Depends on: none
 Priority: required
 Owner: unassigned
+Writes: unplanned
 Blocked by: none
 
 ## Outcome
 
-Describe the observable result and scope.
+Describe the observable result and scope. List shared interfaces, exclusions and the consumer of the result. Replace unplanned with literal paths before assignment.
 
 ## Acceptance
 
@@ -18,3 +19,5 @@ Describe the observable result and scope.
 ## Evidence and handoff
 
 Pending
+
+Record the date, changed paths, tests and results, evidence links, remaining limits and next consumer.

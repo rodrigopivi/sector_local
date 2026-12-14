@@ -6,21 +6,29 @@ The brief defines the game. This board tracks delivery. Resolve conflicts in the
 
 ## Start a session
 
-1. Run `python3 tasks/check.py` from the project root. Resume active work first. Otherwise take a ready card from the earliest milestone. Start with **REF_01** for the scene plan. CORE_01 and ART_01 can proceed independently.
-2. Read the acceptance checks and relevant brief section. Look up a stable ID across folders with `find tasks -name 'REF_01_*.md'`. Every dependency must be in done. A card with an external blocker waits in todo.
-3. Move the file and replace “unassigned” with your name or session ID. Limit active work to one card per owner. For example, from the project root run
+Read [AGENTS.md](../AGENTS.md) and the [parallel work guide](PARALLEL.md). Run `git status --short --branch`, `git worktree list` and `python3 tasks/check.py` from the repository root. The board on local main is authoritative. The directory of a card gives its status.
 
-   ```sh
-   mv tasks/todo/REF_01_SURVEY_PLAZA.md tasks/in-progress/
-   ```
+1. The coordinator checks active owners, dependencies, blockers and planned paths. Resume only your own assignment. Select ready work in the earliest open milestone. Look up a stable ID across folders with `find tasks -name 'QA_09_*.md'`.
+2. The coordinator reserves a ready card on main using `python3 tasks/dispatch.py claim ID owner-slug`. Include `--writes` for older cards without planned paths. Commit the claim before dispatch. Limit each owner to one active card. A solo agent can perform both roles in sequence.
+3. Each worker implements in a separate checkout, runs its checks and `python3 tasks/dispatch.py scope ID`, then returns a tested commit and evidence. The coordinator handles card updates. For interrupted or blocked work, follow the [release procedure](PARALLEL.md#4-integrate-or-release).
+4. Verify the integrated result before moving the card to done. Keep the owner. Check each verified box and replace Pending with the date, commands, results, evidence links, limits and next step. Use repository paths in text and relative links from the card. Store evidence in `tasks/evidence/<ID>/`. Commit the move and rerun the checker.
 
-4. Record decisions, changed paths and the next step in the card as work progresses. If blocked, document what will unblock it, return it to todo and clear the owner. Record incoming field evidence on the waiting card before clearing its blocker.
-5. Check each box only after verification. Replace “Pending” with dated evidence, commands and results, artifact links and any remaining limitations. Use paths relative to the project root in text or links relative to the card. Put large evidence in `tasks/evidence/<ID>/` when needed.
-6. Review the change against the brief, run relevant checks, move to done and rerun the board check. Keep the owner for history. Include the card move alongside the work in version control when available. At session end leave reproducible handoff notes.
+## Card fields
+
+| Field | Convention |
+| --- | --- |
+| Milestone | A1, A2, A2P, A3, B1, B2 or R1 from the roadmap |
+| Depends on | Comma-separated direct IDs or `none`. All dependencies must be in done before claiming. |
+| Priority | `required` or `optional` |
+| Owner | `unassigned` in todo. Use a unique lowercase slug such as `iris-1` during work and keep it in done. |
+| Writes | Comma-separated repository-relative files or directory roots. Older or unplanned todo cards need a scope at claim time. Only active cards reserve paths. |
+| Blocked by | `none` or a specific unmet external condition. Blocked cards stay in todo. |
+
+The checker rejects duplicate owners, invalid active scopes and overlapping reservations including parent directories. A path reserved by an active card hides conflicting planned work from Ready. Two ready candidates can still overlap each other, so claim serially and rerun the board check.
 
 ## Add or revise work
 
-Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the next unused two-digit number within the module across all three folders. The first two segments are the immutable ID. Numbers identify work within a module. Dependencies determine order. Never recycle an ID. Copy [the template](TEMPLATE.md) into todo, replace every placeholder and list direct dependency IDs separated by commas. Keep one independently verifiable outcome per card.
+Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the next unused two-digit number within the module across all three folders. The first two segments are the immutable ID. Numbers identify work within a module. Dependencies determine order. Never recycle an ID. Only the coordinator allocates IDs. Triage suggestions in [IDEAS.md](IDEAS.md). Copy [the template](TEMPLATE.md) into todo, replace every placeholder and list direct dependency IDs separated by commas. Keep one independently verifiable outcome per card.
 
 | Module | Responsibility |
 | --- | --- |

@@ -4,11 +4,12 @@ Milestone: A2P
 Depends on: QA_08
 Priority: required
 Owner: unassigned
+Writes: tools/capture.mjs, tests/capture.test.mjs, tasks/evidence/QA_09
 Blocked by: none
 
 ## Outcome
 
-Investigate the intermittent ART_02 differences before replacing the photographic baseline. Keep the old images and exact comparison guard.
+Investigate the intermittent ART_02 differences before replacing the photographic baseline. Keep the old images and exact comparison guard. If the cause requires a renderer change, request an expanded reservation before editing src. Hand the repeatable route and failure diagnostics to ART_03.
 
 ## Acceptance
 
