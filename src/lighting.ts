@@ -20,8 +20,8 @@ const moods=[
     ground:0x958da3,fog:0x555473,far:290,env:.018,ridge:0x62618e,nave:0xf4dfc4,lamp:3.8},
   {label:'Erupción',top:0x361626,horizon:0xff7023,cloud:.88,sun:0xff905a,key:1.57,sky:0xb6a4cd,fill:.74,
     ground:0xda7852,fog:0xc75b39,far:228,env:.021,ridge:0x963c34,nave:0xf7ceb0,lamp:3.3},
-  {label:'Noche',top:0x03091c,horizon:0x182641,cloud:.22,sun:0x9fbffc,key:.19,sky:0x859dcd,fill:.42,
-    ground:0x766d70,fog:0x19233c,far:336,env:.006,ridge:0x1b2945,nave:0xffe9c8,lamp:4.6},
+  {label:'Noche',top:0x0b1834,horizon:0x304465,cloud:.25,sun:0xb4cfff,key:.34,sky:0xa1b7de,fill:.71,
+    ground:0x968c89,fog:0x2a3851,far:336,env:.017,ridge:0x344667,nave:0xffe9c8,lamp:4.6},
 ]
 
 // Tileable fractal noise, independent of the fountain's random sequence.
@@ -119,8 +119,8 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     b.textContent=label
     b.setAttribute('aria-pressed',String(i===0))
     b.onclick=()=>{
-      weather.hidden=i!==4
-      if(i!==4)void toggleRain(false)
+      weather.hidden=i===0
+      if(i===0)void toggleRain(false)
       dayFrom=night===1&&i!==4?i:dayPhase
       nightFrom=night
       from=current
@@ -143,12 +143,16 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   weather.textContent='Lluvia'
   weather.setAttribute('aria-pressed','false')
   weather.hidden=true
+  // A return to dawn cancels an in-flight first load, even if another
+  // lighting preset is selected before the dynamic import resolves.
+  let rainWanted=false
   async function toggleRain(active:boolean){
+    rainWanted=active
     if(!active&&weather.getAttribute('aria-pressed')==='false')return
     weather.disabled=true
     try{
       await setRain(active)
-      if(active&&target!==4){
+      if(active&&!rainWanted){
         await setRain(false)
         return
       }
