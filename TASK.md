@@ -58,7 +58,8 @@ before fixing the stone location or lock combination.
   1. Golden sunrise (clean, warm, white stone glowing)
   2. Darkening afternoon (clouds rolling in, colder light)
   3. Eruption (orange sky, ash particles falling, fires, lava glow, cracks in the ground)
-- Optional nighttime rain: as dusk gives way to night around the third seal,
+- Allow optional rain in Tarde, Ocaso, Erupción and Noche. Keep Amanecer dry.
+  As dusk gives way to night around the third seal,
   let a light shower darken exposed paving. Break up reflections of lamps and
   the Cathedral with stone joints and small puddle ripples. Keep sheltered
   arcades mostly dry and rain out of the Cathedral. Let rain soften audibly

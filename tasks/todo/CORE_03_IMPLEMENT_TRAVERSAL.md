@@ -8,7 +8,7 @@ Blocked by: none
 
 ## Outcome
 
-Implement capsule collision, gravity, walking, sprint and jump. Fit colliders to stairs, doors, columns, benches and perimeter.
+Implement capsule collision, gravity, walking, sprint and jump. Fit colliders to stairs, doors, columns, benches and perimeter. Use the ENV_18 barrier segments in src/barriers.ts for the corner colliders and verify them with the player capsule.
 
 ## Acceptance
 
