@@ -10,7 +10,8 @@ const depth=process.argv.includes('--depth')
 const weather=process.argv.includes('--weather')
 const baseline=process.argv.includes('--baseline')
 const fountain=process.argv.includes('--fountain')
-const out=fountain ? process.env.FOUNTAIN_DIR || 'qa-output/ENV_19' : weather ? process.env.WEATHER_DIR || 'qa-output/ENV_18' : depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
+const garden=process.argv.includes('--garden')
+const out=garden ? process.env.GARDEN_DIR || 'qa-output/ENV_20' : fountain ? process.env.FOUNTAIN_DIR || 'qa-output/ENV_19' : weather ? process.env.WEATHER_DIR || 'qa-output/ENV_18' : depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
 await mkdir(out,{recursive:true})
 const files={}
 for(const file of (await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile())){
@@ -55,7 +56,10 @@ try{
     await mkdir(folder,{recursive:true})
     await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
-    for(const [mood,pose,step] of fountain ? [
+    for(const [mood,pose,step] of garden ? [
+      ['Amanecer','Jardines'],['Tarde','Paseo'],['Tarde','Alameda'],
+      ...[false,true].flatMap(wet=>[0,40,70,100].map(t=>['Noche','Catedral',t+(wet?'-rain':'')])),
+    ] : fountain ? [
       ...['Amanecer','Noche'].flatMap(m=>['Bronce','Tuturutu','Caída','Cascadas','Pileta'].map(v=>[m,v])),
     ] : weather ? [
       ...['Noroeste','Noreste','Suroeste','Sureste'].map(v=>['Amanecer',v]),
@@ -85,27 +89,28 @@ try{
         await page.mouse.move(640,284,{steps:6})
         await page.mouse.up()
       }else await page.selectOption('select',{label:pose},{force:true})
-      if(weather){
+      if(weather || garden && mood==='Noche'){
         const button=page.locator('.weather')
         assert.equal(await button.evaluate(b=>b.hidden),mood==='Amanecer')
         const on=await button.getAttribute('aria-pressed')==='true'
         if(!baseline && mood==='Tarde' && step)assert.ok(on,'rain persists from Noche')
-        if(on!==Boolean(step)){
+        const wet=garden ? step.endsWith('-rain') : Boolean(step)
+        if(on!==wet){
           await button.evaluate(b=>b.click())
-          await page.waitForFunction(wet=>document.querySelector('.weather').getAttribute('aria-pressed')===String(wet),Boolean(step))
+          await page.waitForFunction(wet=>document.querySelector('.weather').getAttribute('aria-pressed')===String(wet),wet)
         }
       }
       if(!weather&&step)await page.locator('input[type=range]').evaluate((e,v)=>{
         e.value=String(v)
         e.dispatchEvent(new Event('input'))
-      },step)
+      },garden?parseInt(step):step)
       // Drive the same animation instants on both builds, while measuring
       // elapsed costs on the native performance clock.
-      if(fountain)await page.evaluate(n=>{
+      if(fountain || garden)await page.evaluate(n=>{
         window.studyTime=n*1000000
       },results.length+1)
       await page.evaluate(()=>{window.samples.length=0})
-      if(fountain){
+      if(fountain || garden){
         await page.evaluate(async()=>{
           for(let i=0;i<16;i++){
             window.studyTime+=50

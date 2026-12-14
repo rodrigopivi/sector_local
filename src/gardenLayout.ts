@@ -54,3 +54,26 @@ for(const s of [-1,1])for(const t of [-1,1])for(let j=0;j<4;j++){
 export function palmBend(y:number,height:number,lean:number){
   return lean*Math.pow(Math.min(1,Math.max(0,y/height)),1.65)
 }
+
+// A stable footprint for each palm. Apply to the entire instance so the
+// stems, leaf bases and trunk always meet, including on the leaning palms.
+export function palmSpread(x:number,z:number){
+  const phase=x*1.37+z*2.71
+  return [1+.18*Math.sin(phase),1+.15*Math.sin(phase+.94)] as const
+}
+
+// Four sides of the chained lawn. Coordinates run clockwise in plan.
+// Roll the edge down to paving level, keeping every tip inside the posts.
+export function grassEdge(side:number,i:number,count:number){
+  const along=19.2*i/count-9.6
+  const n=i+count*side
+  const patch=.5+.3*Math.sin(n*.112)+.2*Math.sin(n*.273)
+  const inset=.015+.06*patch+.012*Math.cos(n*3.14)
+  const tip=.014+.047*patch+.011*Math.sin(n*13)
+  const point=(depth:number,y:number)=>{
+    const d=9.6-depth
+    const u=along*d/9.6
+    return side===0?[u,y,-d]:side===1?[d,y,u]:side===2?[-u,y,d]:[-d,y,-u]
+  }
+  return {base:point(inset,.055),root:point(.106,.093),tip:point(.05+.038*Math.sin(n*4),.093+tip)}
+}
