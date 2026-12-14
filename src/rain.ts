@@ -1,12 +1,13 @@
 import {
   BufferGeometry, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
-  MeshStandardNodeMaterial, type Scene,
+  MeshStandardNodeMaterial, type Scene, type Matrix4, type PerspectiveCamera,
 } from 'three/webgpu'
 import {
   attribute, cameraPosition, float, materialColor, materialRoughness, mix,
   mx_noise_float, normalWorld, positionGeometry, positionWorld, reflector, screenUV, texture,
   uniform, uv, vec2, vec3,
 } from 'three/tsl'
+import { pavingVisibility } from './rainVisibility'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { lamps } from './gardenLayout'
 import { fixtures, pathPools } from './fixtureLight'
@@ -62,7 +63,8 @@ function shower(clock:ReturnType<typeof elapsed>){
 
 function elapsed(){return uniform(0)}
 
-export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mesh,detailed:boolean){
+export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mesh,detailed:boolean,
+  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4}){
   const clock=elapsed()
   const surfaces:Mesh[]=[]
   scene.traverse(obj=>{if(obj instanceof Mesh&&obj.material===slabs)surfaces.push(obj)})
@@ -131,6 +133,18 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     const edge=view.dot(normalWorld).abs().oneMinus().pow(3)
     const weight=edge.mul(.67).add(.1).mul(film)
     wet.emissiveNode=pathPools().add(glint).add(mirror.rgb.mul(weight))
+  }
+  if(detailed && view){
+    const visible=pavingVisibility(view.cathedralFrame)
+    const previous=scene.onBeforeRender
+    // Select the material before Three builds its render list. Leave shadow
+    // and mirror cameras alone, including nested renders of the same scene.
+    scene.onBeforeRender=function(...args){
+      previous.apply(this,args)
+      if(!drops.visible || args[2]!==view.camera)return
+      const material=visible(view.camera)?wet:slabs
+      for(const surface of surfaces)surface.material=material
+    }
   }
   function enable(active:boolean){
     drops.visible=active

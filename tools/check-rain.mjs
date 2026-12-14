@@ -16,6 +16,9 @@ try{
       if(m.type()==='error'||/Invalid RenderPipeline|Invalid ShaderModule|Invalid CommandBuffer/.test(m.text()))errors.push(m.text())
     })
     await page.addInitScript(force=>{
+      // Match the frozen QA_09 route across independent browser contexts.
+      let seed=419
+      Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
       if(force)Object.defineProperty(navigator,'gpu',{value:undefined})
       if(!force){
         let device,querySet,count=0
@@ -103,7 +106,7 @@ try{
     }
     const bytes=()=>page.evaluate(()=>performance.getEntriesByType('resource').reduce((sum,r)=>sum+r.transferSize,0))
     const before=await bytes()
-    const results=[]
+    const results=[],doorways=[]
     for(const label of ['Pileta','Pórtico','Bóvedas','Nave','Órgano','Catedral']){
       await view(label)
       await present()
@@ -128,6 +131,7 @@ try{
       for(const distance of [-3,-1,0,1,2,3,5]){
         await page.evaluate(detail=>document.querySelector('canvas').dispatchEvent(new CustomEvent('cross',{detail})),{name,offset,distance})
         await present()
+        if(name==='Cathedral'&&distance===-3)doorways.push({offset,distance,on:await sample()})
         if([-3,1,3].includes(distance))await page.screenshot({path:path+'-at-'+distance+'.png'})
       }
     }
@@ -142,7 +146,16 @@ try{
     assert.ok(!frames[0].equals(frames[1])&&!frames[1].equals(frames[2]))
     await page.locator('.lighting button').first().evaluate(b=>b.click())
     await page.waitForSelector('.weather[hidden][aria-pressed=false]',{state:'attached'})
-    await writeFile(folder+'/report.json',JSON.stringify({backend,chrome:browser.version(),transfer,results,errors},null,2))
+    await writeFile(folder+'/report.json',JSON.stringify({backend,chrome:browser.version(),seed:419,transfer,results,doorways,errors},null,2))
+    if(!fallback && process.argv.includes('--check-culling')){
+      const dryPasses=results[0].off[0].passes
+      for(const {label,on,off} of results){
+        const extra=['Nave','Órgano'].includes(label)?0:1
+        assert.ok(off.every(v=>v.passes===dryPasses),label+' dry')
+        assert.ok(on.every(v=>v.passes===dryPasses+extra),label+' wet')
+      }
+      assert.ok(doorways.every(d=>d.on.every(v=>v.passes===dryPasses+1)),'reflection through doors')
+    }
     assert.ok(results.every(r=>r.reset))
     assert.ok(results.filter(r=>['Nave','Órgano'].includes(r.label)).every(r=>r.same))
     assert.ok(results.filter(r=>['Pileta','Pórtico','Catedral'].includes(r.label)).every(r=>!r.same))

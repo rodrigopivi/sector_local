@@ -120,7 +120,7 @@ export async function plazaScene(detailed:boolean) {
   async function setRain(active:boolean){
     if(active&&!rain){
       const {createRain}=await import('./rain')
-      rain=createRain(scene,slabs,street,detailed)
+      rain=createRain(scene,slabs,street,detailed,{camera,cathedralFrame})
       rain.animate(seconds)
     }
     rain?.enable(active)
