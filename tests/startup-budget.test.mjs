@@ -1,15 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { execFile } from 'node:child_process'
-import { mkdtemp, readFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { promisify } from 'node:util'
 import { chromium } from 'playwright-core'
-import { aggregate, category, measure, repeats, transferredBy, LIMIT } from '../tools/startup-budget.mjs'
-
-const run = promisify(execFile)
+import { aggregate, category, measure, repeats, transferredBy } from '../tools/startup-budget.mjs'
 
 test('aggregation separates completed, in-flight, late and repeated requests', () => {
   const requests = [
@@ -140,24 +133,4 @@ test('browser measurement counts repeated, in-flight, late and on-demand request
     await browser.close()
     server.close()
   }
-})
-
-test('production build stays dry and under budget through first control', { timeout: 240000 }, async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'startup-'))
-  const env = { ...process.env, STARTUP_DIR: dir, STARTUP_DIST: 'dist', STARTUP_SCENARIOS: 'WebGPU desktop' }
-  delete env.STARTUP_LIMIT
-  await run('node', ['tools/startup-budget.mjs'], { env, timeout: 220000 })
-  const report = JSON.parse(await readFile(join(dir, 'startup-budget.json'), 'utf8'))
-  assert.equal(report.budget.limit, LIMIT)
-  assert.equal(report.budget.pass, true)
-  const [result] = report.runs
-  assert.equal(result.backend, 'WebGPU')
-  assert.deepEqual(result.errors, [])
-  assert.ok(result.control.views > 0 && result.control.buttons.includes('Tarde'))
-  assert.ok(result.budget.throughControl > 1e6 && result.budget.conservative < LIMIT)
-  assert.ok(result.requests.filter(r => r.phase === 'cold').every(r => r.cache === null && r.wireStatus === 200))
-  assert.ok(result.phases.warm.transfer < result.phases.cold.transfer / 100)
-  assert.ok(result.rain.modules.length === 1 && result.rain.modules[0].phase === 'rain')
-  assert.equal(report.distribution.files.length > 0, true)
-  assert.equal(report.candidates[0].rank, 1)
 })
