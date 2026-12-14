@@ -120,5 +120,20 @@ export async function plazaScene(detailed:boolean) {
       scene.add(mesh)
     }
   }
-  return {scene,camera,cathedralFrame,updateDetail,animate:pileta.animate,reflections:pileta.reflections}
+  let rain:ReturnType<typeof import('./rain').createRain>|undefined
+  let seconds=0
+  async function setRain(active:boolean){
+    if(active&&!rain){
+      const {createRain}=await import('./rain')
+      rain=createRain(scene,slabs,street,detailed)
+      rain.animate(seconds)
+    }
+    rain?.enable(active)
+  }
+  function animate(time:number){
+    seconds=time
+    pileta.animate(time)
+    rain?.animate(time)
+  }
+  return {scene,camera,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain}
 }

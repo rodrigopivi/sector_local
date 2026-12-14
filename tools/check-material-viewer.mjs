@@ -113,4 +113,20 @@ try{
     }
     console.log(width,'64 lighting and 22 doorway comparisons verified')
   }
+  await page.goto(new URL('../tasks/evidence/FX_04/index.html',import.meta.url).href)
+  for(const width of [390,1280]){
+    await page.setViewportSize({width,height:800})
+    for(const backend of ['WebGPU','WebGL2']){
+      await page.getByLabel('Renderer').selectOption(backend)
+      for(let index=0;index<13;index++){
+        await page.getByLabel('View').selectOption({index})
+        for(const step of index<6?['45']:['0','1','2']){
+          await page.getByRole('slider').fill(step)
+          await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+        }
+      }
+    }
+    console.log(width,'12 rain comparisons and 42 crossing and motion frames verified')
+  }
 }finally{await browser.close()}

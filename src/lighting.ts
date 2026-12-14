@@ -51,7 +51,7 @@ function cloudMap(){
 }
 
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
-                           reflections:(strength:number,dusk:number)=>void){
+                           reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean)=>Promise<void>){
   const sun=new DirectionalLight(),fill=new HemisphereLight()
   sun.position.set(86,55,56)
   leafSun.value.copy(sun.position).normalize()
@@ -119,6 +119,8 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     b.textContent=label
     b.setAttribute('aria-pressed',String(i===0))
     b.onclick=()=>{
+      weather.hidden=i!==4
+      if(i!==4)void toggleRain(false)
       dayFrom=night===1&&i!==4?i:dayPhase
       nightFrom=night
       from=current
@@ -136,6 +138,33 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     controls.append(b)
     return b
   })
+  const weather=document.createElement('button')
+  weather.className='weather'
+  weather.textContent='Lluvia'
+  weather.setAttribute('aria-pressed','false')
+  weather.hidden=true
+  async function toggleRain(active:boolean){
+    if(!active&&weather.getAttribute('aria-pressed')==='false')return
+    weather.disabled=true
+    try{
+      await setRain(active)
+      if(active&&target!==4){
+        await setRain(false)
+        return
+      }
+      weather.setAttribute('aria-pressed',String(active))
+      render()
+    }catch(error){
+      await setRain(false)
+      weather.setAttribute('aria-pressed','false')
+      weather.title='No se pudo cargar la lluvia'
+      console.warn(error)
+    }finally{
+      weather.disabled=false
+    }
+  }
+  weather.onclick=()=>void toggleRain(weather.getAttribute('aria-pressed')!=='true')
+  document.body.append(weather)
   const other=new Color()
   function apply(){
     const phase=dayPhase

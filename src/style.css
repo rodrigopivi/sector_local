@@ -31,3 +31,9 @@ nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
 .plaza:has(.lighting) main {color:#fff5df;text-shadow:0 1px 4px #101c2a,0 0 14px #14232d99}
 
 @media(max-width:390px){.lighting button{padding:8px 5px;font-size:11px}}
+.weather{position:fixed;bottom:102px;left:calc(50% + 219px);border:1px solid #96c3df85;border-radius:22px;padding:11px 17px;background:#14232def;color:#e5f5ff;font:13px system-ui;cursor:pointer}
+.weather::before{content:'◌';margin-right:7px}
+.weather[aria-pressed=true]{background:#acd9f7;color:#172c38}
+.weather[aria-pressed=true]::before{content:'●'}
+.weather:disabled{opacity:.65}
+@media(max-width:870px){.weather{left:auto;right:12px;bottom:158px}}

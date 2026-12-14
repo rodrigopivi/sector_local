@@ -1,0 +1,50 @@
+{
+  "backend": "WebGL 2",
+  "chrome": "159.0.8154.58",
+  "transfer": 2138,
+  "results": [
+    {
+      "label": "Pileta",
+      "same": false,
+      "reset": true,
+      "off": [],
+      "on": []
+    },
+    {
+      "label": "Pórtico",
+      "same": false,
+      "reset": true,
+      "off": [],
+      "on": []
+    },
+    {
+      "label": "Bóvedas",
+      "same": false,
+      "reset": true,
+      "off": [],
+      "on": []
+    },
+    {
+      "label": "Nave",
+      "same": true,
+      "reset": true,
+      "off": [],
+      "on": []
+    },
+    {
+      "label": "Órgano",
+      "same": true,
+      "reset": true,
+      "off": [],
+      "on": []
+    },
+    {
+      "label": "Catedral",
+      "same": false,
+      "reset": true,
+      "off": [],
+      "on": []
+    }
+  ],
+  "errors": []
+}

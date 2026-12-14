@@ -117,5 +117,17 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
     lastX=e.clientX;lastY=e.clientY
     draw()
   }
+  if(new URLSearchParams(location.search).has('rainAudit')){
+    canvas.addEventListener('cross',event=>{
+      const {name,offset,distance}=(event as CustomEvent).detail
+      const [[x,z],[u,v]]=plan.fronts[name as keyof typeof plan.fronts] as [[number,number],[number,number]]
+      const sign=x*v-z*u>0?1:-1,length=Math.hypot(u-x,v-z)
+      const nx=(z-v)*sign/length,nz=(u-x)*sign/length
+      const h=1.65+(name==='Cathedral'?.43*(1-MathUtils.smoothstep(distance,.08,2.35)):.12)
+      camera.position.set((x+u)/2+offset*nz+nx*distance,h,(z+v)/2-offset*nx+nz*distance)
+      camera.lookAt(camera.position.clone().add(new Vector3(nx,-.25,nz)))
+      draw()
+    })
+  }
   update()
 }

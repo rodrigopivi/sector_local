@@ -2,7 +2,7 @@
 
 [Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md)
 
-The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 28 fixed views include Nave, Altar and Órgano. The camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
+The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 29 fixed views include Nave, Altar and Órgano. The camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
 
 Append `?calibration` for the CORE_02 material test. Both scenes prefer WebGPU with WebGL 2 fallback. One unit is one metre. The layout uses [OpenStreetMap contributor data under ODbL](https://www.openstreetmap.org/copyright). See the [survey](tasks/evidence/REF_01/README.md).
 
@@ -43,7 +43,9 @@ Inspect the [Cathedral and arcades](tasks/evidence/ENV_10/index.html) against th
 
 ## Plaza lighting
 
-Select **Amanecer**, **Tarde**, **Ocaso**, **Erupción** or **Noche** above the view controls to [compare lighting](tasks/evidence/ART_06/index.html). The camera stays in place as the light changes. With reduced motion enabled, the new state appears immediately. Choose **Torre y pileta** for a closer view of the dry night lighting. WebGL 2 uses the cheaper environment reflection path. Append `?reflections=low` to select it on WebGPU. See the [lighting report](tasks/evidence/ART_06/README.md). The eruption sequence and weather are separate tasks.
+Select **Amanecer**, **Tarde**, **Ocaso**, **Erupción** or **Noche** above the view controls to [compare lighting](tasks/evidence/ART_06/index.html). The camera stays in place as the light changes. With reduced motion enabled, the new state appears immediately. Choose **Torre y pileta** for a closer view of the dry night lighting. WebGL 2 uses the cheaper environment reflection path. Append `?reflections=low` to select it on WebGPU. See the [lighting report](tasks/evidence/ART_06/README.md). The eruption sequence remains separate.
+
+Choose **Noche**, then **Lluvia** to toggle a light shower. Switch to **Catedral** to see the paving reflections. Rain loads on demand and clears when you change lighting. [Compare dry and rainy frames](tasks/evidence/FX_04/index.html) or review the [cost and shelter checks](tasks/evidence/FX_04/README.md). Story triggers and audio remain pending.
 
 ## Sunrise study
 

@@ -34,12 +34,15 @@ async function start() {
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     new URLSearchParams(location.search).get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {scene,camera,cathedralFrame,updateDetail,animate,reflections}=await plazaScene(detailed).catch(error=>{
+  const {scene,camera,cathedralFrame,updateDetail,animate,reflections,setRain}=await plazaScene(detailed).catch(error=>{
     console.error(error)
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
   })
-  const lighting=lightPlaza(renderer,scene,camera,reflections)
+  const lighting=lightPlaza(renderer,scene,camera,reflections,setRain)
+  if(new URLSearchParams(location.search).has('rainAudit')){
+    renderer.domElement.addEventListener('sample',()=>lighting.render())
+  }
   setupTour(camera,cathedralFrame,()=>{
     updateDetail(camera)
     lighting.render(true)
