@@ -41,6 +41,8 @@ Inspect the [Cathedral and arcades](tasks/evidence/ENV_10/index.html) against th
 
 [Compare the streets beyond the plaza](tasks/evidence/ENV_14/index.html) at dawn and night. Follow the San Agustín walk or inspect the skyline around Misti. [Review the measurements and provisional geometry](tasks/evidence/ENV_14/README.md).
 
+[Review the latest nave lighting](tasks/evidence/ENV_15/index.html) from the center aisle, both sides and an oblique sanctuary view. [See the lighting notes and costs](tasks/evidence/ENV_15/README.md).
+
 [Compare the Cathedral interior](tasks/evidence/ENV_13/index.html) with the nine reference photos. Choose Piso for floor reflections or Ingreso for the route to the organ. See the [interior report](tasks/evidence/ENV_13/README.md) for unsurveyed details.
 
 ## Plaza lighting
