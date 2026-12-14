@@ -68,6 +68,7 @@ The settled frames are byte-identical to the original harness's first captures f
 | Five further full matrices | all exit 0. Five transients were redrawn and recorded, including one on the first Catedral capture that would have failed the old harness ([extra.json](runs/extra.json)). |
 | Replay, `QA_RUNS=10 QA_SAMPLES=4`, Apertura to Vista alta | exit 0, 252 matching pairs, 1,128 captures, 5 transients (all desktop Apertura) ([summary](runs/replay/summary.json)) |
 | `node --test tests/capture.test.mjs` | 6 of 6 pass |
+| Local merge with main `5da94a1` (ENV_14 to ENV_18, not pushed): `npm test`, then the matrix twice, then `QA_INJECT=1` | 29 of 29 tests pass. Both matrices exit 0 with 144 matching pairs. One Apertura transient (90 pixels, max 48) was redrawn and recorded. The sentinel run exits 1 with `QA sentinel`. |
 
 ## Regression test
 
