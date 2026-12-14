@@ -1,3 +1,4 @@
+import { streets } from './streets'
 import { pathPools } from './fixtureLight'
 import { municipalFlag } from './municipalFlag'
 import { slabPaving, slabSpan, weathered } from './stone'
@@ -19,7 +20,7 @@ export const estimates = {
   bays: { Flores: 15, Municipal: 15, 'San Agustín': 15 },
   floor: 6.8, towerSpacing: 52, statueYaw: -.52,
 }
-const ivory = 0x93918b, stone = 0xcabca5
+const ivory = 0x93918b
 const cube = new BoxGeometry()
 export async function plazaScene(detailed:boolean) {
   const scene = new Scene()
@@ -61,14 +62,7 @@ export async function plazaScene(detailed:boolean) {
   street.position.y=-.01
   street.receiveShadow=true
   scene.add(street)
-  // Low surrounding blocks keep the cross streets open without an empty horizon.
-  for(const side of [-1,1]) {
-    for(let i=-6;i<=6;i++) {
-      const height=9+Math.abs(i*7)%6
-      place(cube,stone,i*18,height/2,side*116,18,height,14)
-      place(cube,stone,side*103,height/2,i*18,14,height,18)
-    }
-  }
+  scene.add(streets(sillar))
   scene.add(await gardens(slabs))
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))

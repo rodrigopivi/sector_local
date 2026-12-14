@@ -1,0 +1,710 @@
+{
+  "backend": "WebGL 2",
+  "chrome": "159.0.8154.58",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "files": {
+    "dist/index.html": {
+      "bytes": 773,
+      "sha256": "6383d7ee5a8bdac93ca60ed4841f0c1d0a0cc143e4f8076e416b3d6c5c415c5e"
+    },
+    "dist/terrain.txt": {
+      "bytes": 358,
+      "sha256": "ed2ef94019b8c5c85f07b96c9045843346eaad0f009b7131eede4f44e553a582"
+    },
+    "dist/assets/arm-Biz9Tqp6.png": {
+      "bytes": 807841,
+      "sha256": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+    },
+    "dist/assets/arm-HGwC1jIV.png": {
+      "bytes": 1629116,
+      "sha256": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+    },
+    "dist/assets/bark-C8ANRV_t.jpg": {
+      "bytes": 274974,
+      "sha256": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+    },
+    "dist/assets/diff-BBZpmQ5A.png": {
+      "bytes": 1315020,
+      "sha256": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+    },
+    "dist/assets/diff-CYIYowSD.png": {
+      "bytes": 866761,
+      "sha256": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+    },
+    "dist/assets/grass-DYMd8c8u.jpg": {
+      "bytes": 578110,
+      "sha256": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+    },
+    "dist/assets/index-BFyynnIJ.css": {
+      "bytes": 2901,
+      "sha256": "b498ccc0c999a4d29450fcc8892fe44be726e33301f8fb76dae3b8431a517cae"
+    },
+    "dist/assets/index-DD9sxbyu.js": {
+      "bytes": 903490,
+      "sha256": "99cedc413d173a82d6bafffdfd71e8feb2a29dfa92a598bc7920120fdde035d4"
+    },
+    "dist/assets/kiara_1_dawn_2k-UCgBu0ch.hdr": {
+      "bytes": 6149550,
+      "sha256": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+    },
+    "dist/assets/nor_gl-BxGD78Bv.png": {
+      "bytes": 1961915,
+      "sha256": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+    },
+    "dist/assets/nor_gl-DWZMrlqP.png": {
+      "bytes": 1362938,
+      "sha256": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+    },
+    "dist/assets/rain-kwpsqac4.js": {
+      "bytes": 3590,
+      "sha256": "ae3a297ec3dd0392dfa4c5e4d91f57e8450a887a768237e4a983ee0d8fcd485a"
+    },
+    "dist/assets/ridges-Tz9dkjxu.png": {
+      "bytes": 623690,
+      "sha256": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+    },
+    "dist/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg": {
+      "bytes": 3593615,
+      "sha256": "3e2cba8752467042c6701df13ac852f13827c7d9998705c48f463e09ddc3997d"
+    },
+    "dist/assets/square_cobblestone_diff_2k-BlKnqU28.jpg": {
+      "bytes": 4454725,
+      "sha256": "a6c5e0e7c4218ec10ddf9c7eb16709ab9e6ceafdf1ae5b917fd9129f80816ed4"
+    },
+    "dist/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg": {
+      "bytes": 3990570,
+      "sha256": "fe0754946e6df5aec23a4d3ec76edfee01b608c6c7777fca97160f2575764885"
+    },
+    "dist/assets/sunrise-B_sLbqgN.js": {
+      "bytes": 10588,
+      "sha256": "1eff3bb3a3797187b4628402fe2611061029e07e251f31b24de7241076e6e927"
+    }
+  },
+  "bytes": 26453684,
+  "transfer": [
+    {
+      "path": "/",
+      "bytes": 1073
+    },
+    {
+      "path": "/assets/index-DD9sxbyu.js",
+      "bytes": 264245
+    },
+    {
+      "path": "/assets/index-BFyynnIJ.css",
+      "bytes": 1414
+    },
+    {
+      "path": "/assets/diff-CYIYowSD.png",
+      "bytes": 867061
+    },
+    {
+      "path": "/assets/nor_gl-BxGD78Bv.png",
+      "bytes": 1962215
+    },
+    {
+      "path": "/assets/arm-Biz9Tqp6.png",
+      "bytes": 808141
+    },
+    {
+      "path": "/assets/ridges-Tz9dkjxu.png",
+      "bytes": 623990
+    },
+    {
+      "path": "/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+      "bytes": 3593915
+    },
+    {
+      "path": "/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+      "bytes": 3990870
+    },
+    {
+      "path": "/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+      "bytes": 4455025
+    },
+    {
+      "path": "/assets/bark-C8ANRV_t.jpg",
+      "bytes": 275274
+    },
+    {
+      "path": "/assets/grass-DYMd8c8u.jpg",
+      "bytes": 578410
+    },
+    {
+      "path": "/assets/diff-BBZpmQ5A.png",
+      "bytes": 1315320
+    },
+    {
+      "path": "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+      "bytes": 4724077
+    },
+    {
+      "path": "/assets/nor_gl-DWZMrlqP.png",
+      "bytes": 1363238
+    },
+    {
+      "path": "/assets/arm-HGwC1jIV.png",
+      "bytes": 1629416
+    }
+  ],
+  "results": [
+    {
+      "mood": "Amanecer",
+      "pose": "San Agustín",
+      "calls": 71,
+      "cpuMs": 5.199999809265137,
+      "intervalMs": 49.80000019073486,
+      "samples": [
+        {
+          "start": 4082.9000000953674,
+          "calls": 71,
+          "cpu": 1.6999998092651367
+        },
+        {
+          "start": 4132.900000095367,
+          "calls": 71,
+          "cpu": 1.6999998092651367
+        },
+        {
+          "start": 4183.5,
+          "calls": 71,
+          "cpu": 5.900000095367432
+        },
+        {
+          "start": 4233,
+          "calls": 71,
+          "cpu": 4.400000095367432
+        },
+        {
+          "start": 4283.099999904633,
+          "calls": 71,
+          "cpu": 5.200000047683716
+        },
+        {
+          "start": 4332.700000047684,
+          "calls": 71,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 4383,
+          "calls": 71,
+          "cpu": 4.700000047683716
+        },
+        {
+          "start": 4416.599999904633,
+          "calls": 71,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 4466.400000095367,
+          "calls": 71,
+          "cpu": 5.199999809265137
+        },
+        {
+          "start": 4499.700000047684,
+          "calls": 71,
+          "cpu": 6.8999998569488525
+        },
+        {
+          "start": 4549.799999952316,
+          "calls": 71,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 4599.299999952316,
+          "calls": 71,
+          "cpu": 6
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "San Agustín",
+      "step": 5,
+      "calls": 81,
+      "cpuMs": 5.099999904632568,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 4950,
+          "calls": 81,
+          "cpu": 1.5
+        },
+        {
+          "start": 4999.599999904633,
+          "calls": 81,
+          "cpu": 2.3000001907348633
+        },
+        {
+          "start": 5049.900000095367,
+          "calls": 81,
+          "cpu": 5.099999904632568
+        },
+        {
+          "start": 5100.099999904633,
+          "calls": 81,
+          "cpu": 5.400000095367432
+        },
+        {
+          "start": 5133.099999904633,
+          "calls": 81,
+          "cpu": 5.6000001430511475
+        },
+        {
+          "start": 5183.099999904633,
+          "calls": 81,
+          "cpu": 5.5
+        },
+        {
+          "start": 5216.200000047684,
+          "calls": 81,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 5266.200000047684,
+          "calls": 81,
+          "cpu": 4.299999952316284
+        },
+        {
+          "start": 5299.700000047684,
+          "calls": 81,
+          "cpu": 5.099999904632568
+        },
+        {
+          "start": 5332.900000095367,
+          "calls": 81,
+          "cpu": 4.799999952316284
+        },
+        {
+          "start": 5383.099999904633,
+          "calls": 81,
+          "cpu": 5.400000095367432
+        },
+        {
+          "start": 5433.599999904633,
+          "calls": 81,
+          "cpu": 5
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "San Agustín",
+      "step": 10,
+      "calls": 100,
+      "cpuMs": 5.300000190734863,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 5733,
+          "calls": 100,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 5766.299999952316,
+          "calls": 100,
+          "cpu": 2.1000001430511475
+        },
+        {
+          "start": 5815.799999952316,
+          "calls": 100,
+          "cpu": 1.6000001430511475
+        },
+        {
+          "start": 5866.400000095367,
+          "calls": 100,
+          "cpu": 4.699999809265137
+        },
+        {
+          "start": 5916.400000095367,
+          "calls": 100,
+          "cpu": 6.699999809265137
+        },
+        {
+          "start": 5966.599999904633,
+          "calls": 100,
+          "cpu": 5.300000190734863
+        },
+        {
+          "start": 6016.700000047684,
+          "calls": 100,
+          "cpu": 4.700000047683716
+        },
+        {
+          "start": 6049.900000095367,
+          "calls": 100,
+          "cpu": 6.299999952316284
+        },
+        {
+          "start": 6100.099999904633,
+          "calls": 100,
+          "cpu": 5.6000001430511475
+        },
+        {
+          "start": 6149.900000095367,
+          "calls": 100,
+          "cpu": 4.199999809265137
+        },
+        {
+          "start": 6199.5,
+          "calls": 100,
+          "cpu": 6.900000095367432
+        },
+        {
+          "start": 6249.799999952316,
+          "calls": 100,
+          "cpu": 6.900000095367432
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Calle Flores",
+      "calls": 74,
+      "cpuMs": 4.5,
+      "intervalMs": 49.89999985694885,
+      "samples": [
+        {
+          "start": 6566.200000047684,
+          "calls": 74,
+          "cpu": 1.5
+        },
+        {
+          "start": 6599.700000047684,
+          "calls": 74,
+          "cpu": 1.5
+        },
+        {
+          "start": 6649.700000047684,
+          "calls": 74,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 6699.700000047684,
+          "calls": 74,
+          "cpu": 2.0999999046325684
+        },
+        {
+          "start": 6749.599999904633,
+          "calls": 74,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 6799.400000095367,
+          "calls": 74,
+          "cpu": 1.3999998569488525
+        },
+        {
+          "start": 6849.700000047684,
+          "calls": 74,
+          "cpu": 4.5
+        },
+        {
+          "start": 6899.700000047684,
+          "calls": 74,
+          "cpu": 4.5
+        },
+        {
+          "start": 6949.799999952316,
+          "calls": 74,
+          "cpu": 6.299999952316284
+        },
+        {
+          "start": 6999.599999904633,
+          "calls": 74,
+          "cpu": 5.800000190734863
+        },
+        {
+          "start": 7033.200000047684,
+          "calls": 74,
+          "cpu": 5.299999952316284
+        },
+        {
+          "start": 7066.400000095367,
+          "calls": 74,
+          "cpu": 4.8999998569488525
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Misti",
+      "calls": 95,
+      "cpuMs": 5.1000001430511475,
+      "intervalMs": 33.90000009536743,
+      "samples": [
+        {
+          "start": 7399.599999904633,
+          "calls": 95,
+          "cpu": 2.1000001430511475
+        },
+        {
+          "start": 7432.5,
+          "calls": 95,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 7482.700000047684,
+          "calls": 95,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 7532.900000095367,
+          "calls": 95,
+          "cpu": 6.5
+        },
+        {
+          "start": 7565.900000095367,
+          "calls": 95,
+          "cpu": 4.3999998569488525
+        },
+        {
+          "start": 7616.400000095367,
+          "calls": 95,
+          "cpu": 4.599999904632568
+        },
+        {
+          "start": 7649.299999952316,
+          "calls": 95,
+          "cpu": 5.1000001430511475
+        },
+        {
+          "start": 7699.799999952316,
+          "calls": 95,
+          "cpu": 5.799999952316284
+        },
+        {
+          "start": 7733.099999904633,
+          "calls": 95,
+          "cpu": 6.400000095367432
+        },
+        {
+          "start": 7783.299999952316,
+          "calls": 95,
+          "cpu": 7.5
+        },
+        {
+          "start": 7815.799999952316,
+          "calls": 95,
+          "cpu": 5.1000001430511475
+        },
+        {
+          "start": 7849.700000047684,
+          "calls": 95,
+          "cpu": 5.3999998569488525
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Fachada",
+      "calls": 78,
+      "cpuMs": 4.299999952316284,
+      "intervalMs": 49.89999985694885,
+      "samples": [
+        {
+          "start": 8133.099999904633,
+          "calls": 78,
+          "cpu": 1.4000000953674316
+        },
+        {
+          "start": 8182.599999904633,
+          "calls": 78,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 8232.900000095367,
+          "calls": 78,
+          "cpu": 1.3999998569488525
+        },
+        {
+          "start": 8283.299999952316,
+          "calls": 78,
+          "cpu": 4.5
+        },
+        {
+          "start": 8316.299999952316,
+          "calls": 78,
+          "cpu": 4.799999952316284
+        },
+        {
+          "start": 8366.5,
+          "calls": 78,
+          "cpu": 4.299999952316284
+        },
+        {
+          "start": 8399.700000047684,
+          "calls": 78,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 8449.599999904633,
+          "calls": 78,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 8483,
+          "calls": 78,
+          "cpu": 3.5
+        },
+        {
+          "start": 8533.5,
+          "calls": 78,
+          "cpu": 7.400000095367432
+        },
+        {
+          "start": 8582.799999952316,
+          "calls": 78,
+          "cpu": 4.700000047683716
+        },
+        {
+          "start": 8632.900000095367,
+          "calls": 78,
+          "cpu": 5.099999904632568
+        }
+      ]
+    },
+    {
+      "mood": "Noche",
+      "pose": "San Agustín",
+      "calls": 71,
+      "cpuMs": 3.6999998092651367,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 8916.5,
+          "calls": 71,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 8966.599999904633,
+          "calls": 71,
+          "cpu": 1.6000001430511475
+        },
+        {
+          "start": 8999.599999904633,
+          "calls": 71,
+          "cpu": 1.6000001430511475
+        },
+        {
+          "start": 9049.700000047684,
+          "calls": 71,
+          "cpu": 2.799999952316284
+        },
+        {
+          "start": 9099.599999904633,
+          "calls": 71,
+          "cpu": 3.6000001430511475
+        },
+        {
+          "start": 9150,
+          "calls": 71,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 9182.400000095367,
+          "calls": 71,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 9233.099999904633,
+          "calls": 71,
+          "cpu": 4.400000095367432
+        },
+        {
+          "start": 9283,
+          "calls": 71,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 9332.299999952316,
+          "calls": 71,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 9383.299999952316,
+          "calls": 71,
+          "cpu": 3
+        },
+        {
+          "start": 9416.400000095367,
+          "calls": 71,
+          "cpu": 3.6999998092651367
+        }
+      ]
+    },
+    {
+      "mood": "Noche",
+      "pose": "Calle Flores",
+      "calls": 74,
+      "cpuMs": 1.2999999523162842,
+      "intervalMs": 49.40000009536743,
+      "samples": [
+        {
+          "start": 9749.599999904633,
+          "calls": 74,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 9799.900000095367,
+          "calls": 74,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 9849.099999904633,
+          "calls": 74,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 9882.200000047684,
+          "calls": 74,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 9933.099999904633,
+          "calls": 74,
+          "cpu": 1.2000000476837158
+        },
+        {
+          "start": 9966.200000047684,
+          "calls": 74,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 10015.799999952316,
+          "calls": 74,
+          "cpu": 1.2000000476837158
+        },
+        {
+          "start": 10065.900000095367,
+          "calls": 74,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 10099.799999952316,
+          "calls": 74,
+          "cpu": 1.4000000953674316
+        },
+        {
+          "start": 10149.599999904633,
+          "calls": 74,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 10183,
+          "calls": 74,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 10232.400000095367,
+          "calls": 74,
+          "cpu": 1.2999999523162842
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
