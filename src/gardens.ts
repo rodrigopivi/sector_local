@@ -11,7 +11,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import barkFile from '../assets/runtime/bark.jpg'
 import grassFile from '../assets/runtime/grass.jpg'
-import { palms,trees,benches,lamps,planters,posts,chains,links,roses,palmBend,type Spot } from './gardenLayout'
+import { palms,trees,benches,lamps,planters,posts,chains,links,roses,palmBend,palmSpread,grassEdge,type Spot } from './gardenLayout'
 
 const tau=Math.PI*2
 const iron=0x29403c, wood=0x985831, granite=0x877f70
@@ -67,7 +67,31 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
   }
   ground(plan.plaza[23811932],.055,slabSpan,pavement)
   for(const points of Object.values(plan.lawns))ground(points,.23,2,lawn)
-  ground([[-9.6,-9.6],[9.6,-9.6],[9.6,9.6],[-9.6,9.6]],.093,2,lawn)
+  // One continuous mesh from the turf to the pavement, including the
+  // uneven fringe. Keep planar UVs across the slope and the top.
+  const xyz:number[]=[],uv:number[]=[],indices:number[]=[]
+  const segments=480,center=segments*4*3
+  for(let side=0;side<4;side++){
+    for(let i=0;i<segments;i++){
+      const {base,root,tip}=grassEdge(side,i,segments)
+      const j=xyz.length/3,k=(j+3)%center
+      for(const point of [base,root,tip]){
+        xyz.push(...point)
+        uv.push(point[0]!/2,-point[2]!/2)
+      }
+      indices.push(j,j+1,k,k,j+1,k+1,j+1,k+1,j+2,center,k+1,j+1)
+    }
+  }
+  xyz.push(0,.093,0)
+  uv.push(0,0)
+  const turfGeometry=new BufferGeometry()
+  turfGeometry.setAttribute('position',new Float32BufferAttribute(xyz,3))
+  turfGeometry.setAttribute('uv',new Float32BufferAttribute(uv,2))
+  turfGeometry.setIndex(indices)
+  turfGeometry.computeVertexNormals()
+  const centerLawn=new Mesh(turfGeometry,lawn)
+  centerLawn.receiveShadow=true
+  root.add(centerLawn)
 
   // Merge each reusable prop by material. Keep instance buffers below WebGL 2 limits.
   type Surface=MeshStandardMaterial|typeof foliage
@@ -97,7 +121,8 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
           const phase=Math.sin(x*2.27+z*3.73)
           const plant=mat===trunk||mat===leaves||mat===foliage
           const crown=layer.startsWith('Palm')||layer==='Broadleaf'
-          pose.scale.set(size,crown?size*(1+.115*phase):size,size)
+          const [width,depth]=layer.startsWith('Palm')?palmSpread(x,z):[1,1]
+          pose.scale.set(size*width,crown?size*(1+.115*phase):size,size*depth)
           if(plant)mesh.setColorAt(i,new Color().setRGB(.94+.13*phase,.95+.08*phase,.91-.08*phase))
           pose.updateMatrix()
           mesh.setMatrixAt(i,pose.matrix)
@@ -210,8 +235,8 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     for(let i=0;i<count;i++){
       const angle=i*2.39996+.14*Math.sin(i*15+variant)
       const rank=i/count
-      const pitch=1.49-rank*(variant?2.81:2.58)+.16*Math.sin(i*5)
-      const length=(variant?2.41:2.8)+.34*Math.sin(i*17+variant)
+      const pitch=1.44-rank*(variant?2.94:2.61)+.24*Math.sin(i*5)+.12*Math.cos(angle*2)
+      const length=(variant?2.35:2.98)+.43*Math.sin(i*17+variant)
       const tint=[0x647537,0x7b863e,0x435e32,0x899952,0x566a2b][i%5]!
       const reach=Math.cos(pitch)*length,rise=Math.sin(pitch)*length
       const baseY=height-rank*1.25
@@ -225,12 +250,13 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
           const t=v.getY(k)+.5,edge=v.getX(k)
           const d=.44+t*(.64-.18*fan*fan+.051*Math.sin(i+j))
           const width=.008+.148*Math.sin(t*3.08)
-          const droop=t*t*(.69+.28*Math.cos(j*3+i)+rank*.3)
-          v.setXYZ(k,d*reach+.45*t*rank,baseY+rise*d-droop-.081*Math.abs(edge),t*fan*.94+edge*width)
+          const droop=t*t*(.63+.29*Math.cos(j*3+i)+rank*.54+.22*Math.sin(i*3))
+          const curl=t*t*(.18*Math.sin(7*i)+.06*Math.sin(i+j*11))
+          v.setXYZ(k,d*reach+.45*t*rank,baseY+rise*d-droop-.081*Math.abs(edge),t*fan*(variant?1.08:.88)+edge*width+curl)
         }
         blade.rotateY(angle)
         blade.computeVertexNormals()
-        part(blade,bend(baseY),0,0,rank>.86?(i%2?0x85643e:0xa68b54):tint,foliage)
+        part(blade,bend(baseY),0,0,rank>.8+.075*Math.cos(i*3)?(i%2?0x85643e:0xa68b54):tint,foliage)
       }
     }
     repeat(palms.filter((_,i)=>i%2===variant),.23,'Palm '+variant)

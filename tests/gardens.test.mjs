@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { palms, trees, benches, lamps, planters, posts, chains, links, roses, palmBend } from '../src/gardenLayout.ts'
+import { palms, trees, benches, lamps, planters, posts, chains, links, roses, palmBend, grassEdge, palmSpread } from '../src/gardenLayout.ts'
 const map=JSON.parse(readFileSync('tasks/evidence/REF_01/plan.json','utf8'))
 function inside(x,z,points){
   let result=false
@@ -62,5 +62,31 @@ test('hanging runs connect neighboring collars and stay over turf',()=>{
   for(const [x,z] of roses){
     assert.ok(Math.max(Math.abs(x),Math.abs(z))+.55<9.6)
     assert.ok(!inside(x,z,map.basinProxy[672501983]))
+  }
+})
+
+test('palm footprints vary by location within the existing trunk allowance',()=>{
+  const profiles=new Set()
+  for(const [x,z] of palms){
+    const spread=palmSpread(x,z)
+    assert.deepEqual(spread,palmSpread(x,z))
+    assert.ok(spread.every(scale=>scale>=.82 && scale<=1.18))
+    profiles.add(spread.join())
+  }
+  assert.equal(profiles.size,palms.length)
+})
+
+test('turf joins the paving inside the chains without covering the links',()=>{
+  for(let side=0;side<4;side++){
+    for(let i=0;i<480;i++){
+      const {base,root,tip}=grassEdge(side,i,480)
+      assert.equal(base[1],.055)
+      assert.equal(root[1],.093)
+      assert.ok(tip[1]>root[1] && tip[1]<.17)
+      for(const [x,,z] of [base,root,tip]){
+        const radius=Math.max(Math.abs(x),Math.abs(z))
+        assert.ok(radius<=9.6 && radius>=9.49)
+      }
+    }
   }
 })
