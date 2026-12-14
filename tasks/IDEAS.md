@@ -6,6 +6,8 @@ This is a proposal list. Only a ready, claimed card authorizes implementation. W
 
 ## Photorealism candidates
 
+The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. First inspect the street endings beside the Cathedral, then the aisle reflection and sanctuary shadows. Treat the missing oblique altar and low frontal bronze views as evidence gaps. QA_03 retains visual approval.
+
 | Proposal | Observation and intended effect | Smallest useful experiment | Decision point |
 | --- | --- | --- | --- |
 | Reduce repeated detail in the arcades | Inspect [Bóvedas](evidence/ART_06/after/desktop/light-Noche-Bóvedas.png) for repeated shutter tones and identical stone wear. | Vary one material parameter per bay with a stable seed. Compare a slow pan at dawn and night for visible seams and extra draws. | QA_11 identifies the strongest mismatch. Consider an ENV card before QA_03 if supported. |
