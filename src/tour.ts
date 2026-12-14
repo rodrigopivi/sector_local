@@ -46,6 +46,13 @@ if(typeof location!=='undefined' && new URLSearchParams(location.search).has('we
     Sureste:[56,1.65,44,68,1.15,57],
   })
 }
+// Telephoto study from the path, offset enough to see the bell in profile.
+if(typeof location!=='undefined' && new URLSearchParams(location.search).has('fountainAudit')){
+  Object.assign(studies,{
+    Bronce:[-1.65,1.65,9.65,0,7.61,0],
+    Caída:[4.4,1.65,7.6,0,3.1,0],
+  })
+}
 const cathedralViews:typeof studies={
   Nave:[-29,2.08,-12,25,10,-12],
   Altar:[23,2.08,-11,41,7.13,-12],
@@ -88,7 +95,7 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
   views.forEach(({label},i)=>select.add(new Option(label,String(i))))
   function update() {
     const view=views[select.selectedIndex]!
-    camera.fov=['Misti','Chachani','Pichu Pichu','Torre','Torre y pileta'].includes(view.label)?33:56
+    camera.fov=view.label==='Bronce'?10:view.label==='Caída'?43:['Misti','Chachani','Pichu Pichu','Torre','Torre y pileta'].includes(view.label)?33:56
     camera.updateProjectionMatrix()
     const pose=plan.cameras.find(p=>p.id===view.pose)!
     const [x,y,z]=pose.position as [number,number,number]

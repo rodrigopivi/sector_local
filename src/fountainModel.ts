@@ -66,3 +66,13 @@ export function splashPosition(s:Stream,t:number,seed:number,out:{x:number,y:num
   out.z=s.z*s.land+r*Math.sin(angle)
   out.y=s.receiver+4.905*t*(1-t)*splashDuration(s,seed)**2
 }
+
+// The lip carries a broad film. It contracts as it accelerates and fans
+// into spray near impact. Tangential offsets keep the centerline ballistic.
+export function veilPoint(s:Stream,t:number,side:number){
+  const width=s.width*(4.1/(1+5*t)+3.4*t*t)
+  const distance=s.radius+s.travel*t
+  const offset=side*width+.013*t*Math.sin(t*15+s.phase*37)
+  return [distance*s.x+offset*s.z,s.height-(s.height-s.receiver)*t*t,
+    distance*s.z-offset*s.x] as const
+}

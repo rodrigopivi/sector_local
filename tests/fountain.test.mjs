@@ -1,7 +1,7 @@
 import { Object3D, Vector3 } from 'three/webgpu'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {levels,cascade,alignHorn,streams,dropPosition,splashPosition,splashDuration} from '../src/fountainModel.ts'
+import {levels,cascade,alignHorn,veilPoint,streams,dropPosition,splashPosition,splashDuration} from '../src/fountainModel.ts'
 
 test('each stream clears its rim and lands in the next basin',()=>{
   for(let i=1;i<levels.length;i++){
@@ -52,4 +52,20 @@ test('all jets, ripples and splash arcs stay inside their receiving lips',()=>{
     }
   }
   assert.equal(count,116)
+})
+
+test('both edges of the water sheets follow each drop into the receiving bowl',()=>{
+  for(let i=1;i<levels.length;i++){
+    for(const s of streams(i)){
+      for(const side of [-1,1]){
+        for(let step=0;step<=16;step++){
+          const t=step/16
+          const [x,y,z]=veilPoint(s,t,side)
+          assert.ok(Math.hypot(x,z)<levels[i-1].radius-.05)
+          assert.ok(Math.abs(y-(s.height-4.905*(t*s.duration)**2))<1e-8)
+          assert.ok(Math.abs(x*s.x+z*s.z-s.radius-s.travel*t)<1e-8)
+        }
+      }
+    }
+  }
 })

@@ -165,6 +165,7 @@ export async function fountain(sillar:MeshStandardMaterial,yaw:number,detailed:b
     water.envMapIntensity=.43*strength
     wet.envMapIntensity=.32*strength
     bronze.emissive.setRGB(.01*dusk,.22*dusk,.88*dusk)
+    statue.uplight.value=dusk
     statue.statueMat.emissive.copy(bronze.emissive).multiplyScalar(1.6)
     water.emissive.setRGB(.001*dusk,.012*dusk,.045*dusk)
     spray.tint(strength)
