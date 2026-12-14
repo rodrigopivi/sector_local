@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cascades and Tuturutu · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+button,select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:38%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · ENV_19</small><a href="README.md">Review notes</a></header>
+<h1>The cascades and Tuturutu</h1>
+<nav>
+<select aria-label="View">
+<option value="Amanecer-Caída" data-photo="420">Falling water · Dawn</option>
+<option value="Amanecer-Bronce" data-photo="415">Bronze from below · Dawn</option>
+<option value="Amanecer-Tuturutu" data-photo="415">Horn and figure · Dawn</option>
+<option value="Amanecer-Cascadas" data-photo="411">Three tiers · Dawn</option>
+<option value="Amanecer-Pileta" data-photo="411">Plaza view · Dawn</option>
+<option value="Noche-Caída" data-photo="417">Falling water · Night</option>
+<option value="Noche-Bronce" data-photo="419">Bronze from below · Night</option>
+<option value="Noche-Tuturutu" data-photo="415">Horn and figure · Night</option>
+<option value="Noche-Cascadas" data-photo="411">Three tiers · Night</option>
+<option value="Noche-Pileta" data-photo="411">Plaza view · Night</option>
+</select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+<button>Play flow</button>
+</nav>
+<figure>
+<img id="after" alt="Revised fountain">
+<img id="before" alt="Earlier fountain">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="38">
+<footer><a id="ref"></a><a id="original">Full before</a><a id="revised">Full after</a></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+const play=document.querySelector('button')
+let timer,frame=0
+function draw(){
+ const path=backend.value+'/'+pose.value+(frame||'')+'.png'
+ el('before').src=el('original').href='before/'+path
+ el('after').src=el('revised').href='after/'+path
+}
+function pause(){
+ clearInterval(timer)
+ timer=null
+ play.textContent='Play flow'
+}
+function show(){
+ pause()
+ frame=0
+ play.hidden=!pose.value.endsWith('Caída')
+ const ref=pose.selectedOptions[0].dataset.photo
+ el('ref').href='../../../references/'+ref+'.jpg'
+ el('ref').textContent='Reference '+ref
+ document.querySelector('p').textContent=play.hidden
+   ? 'Move the divider to compare the same camera in both builds. The direction of the horn is provisional.'
+   : 'Compare the streams at each rim. Playback loops four samples taken 100 ms apart in slow motion.'
+ draw()
+}
+play.onclick=()=>{
+ if(timer)return pause()
+ play.textContent='Pause flow'
+ timer=setInterval(()=>{frame=(frame+1)%4;draw()},240)
+}
+pose.onchange=backend.onchange=show
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+show()
+</script>
+</html>

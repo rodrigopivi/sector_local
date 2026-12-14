@@ -1,7 +1,8 @@
 import {
-  CylinderGeometry, DoubleSide, Group, LatheGeometry, Mesh, MeshStandardMaterial, Object3D, PlaneGeometry,
+  CylinderGeometry, DoubleSide, Group, LatheGeometry, Mesh, type MeshStandardMaterial, MeshStandardNodeMaterial, Object3D, PlaneGeometry,
   SphereGeometry, TorusGeometry, Vector2, Vector3, type BufferGeometry,
 } from 'three/webgpu'
+import { materialEmissive, normalWorld, uniform, vec3 } from 'three/tsl'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { alignHorn } from './fountainModel'
 
@@ -37,29 +38,54 @@ export function tuturutu(material:MeshStandardMaterial) {
     limb(knee,[s*.074,.716,0],.068,.101)
     limb([s*.122,.328,.024],[s*.12,.356,.024],.084,.079)
   }
-  // Winding pleats deepen towards a weighted, scalloped hem.
-  const skirt=new PlaneGeometry(1,1,128,18)
+  // The tunic flares over both thighs. Folds separate from the belt in
+  // opposite directions and finish in a heavier, uneven rolled border.
+  const skirt=new PlaneGeometry(1,1,128,24)
   const cloth=skirt.getAttribute('position')
   for(let i=0;i<cloth.count;i++){
     const t=.5-cloth.getY(i),a=(cloth.getX(i)+.5)*Math.PI*2
-    const fold=16*a+3*t+.66*Math.sin(a*3)
-    const trim=t>.92||Math.abs(t-.83)<.02?.009:0
-    const r=.128+.109*t**1.37+trim+t*(.022*Math.cos(fold)-.005*Math.cos(2*fold))
-    cloth.setXYZ(i,r*Math.sin(a),.819-.254*t+t*(.014*Math.sin(a*4)+.007*Math.cos(fold)),r*.88*Math.cos(a))
+    const fan=a-.39*t*Math.sin(a)-.14*t
+    const fold=13*fan+1.07*Math.sin(3*fan)+.49*Math.sin(5*fan)
+    const gather=(.014+.01*t)*(.74+.26*Math.sin(4*a))*Math.sin(fold)
+    const roll=t>.94 ? .015 : Math.abs(t-.84)<.02 ? .006 : 0
+    const r=.141+.117*t**.86+gather+roll
+    const hem=.021*Math.sin(3*a+.8)+.009*Math.sin(fold)+.013*Math.cos(5*a)
+    cloth.setXYZ(i,r*Math.sin(a),.823-.277*t+t*hem,.021+r*.86*Math.cos(a))
   }
   skirt.computeVertexNormals()
   pieces.push(skirt)
-  oval([0,.949,0],.17,.212,.119)
-  oval([0,1.028,.01],.208,.128,.121)
+  // Cast breastplate with a narrow waist, raised central ridge and collar.
+  const cuirass=new LatheGeometry([[.13,.794],[.149,.85],[.171,.969],[.181,1.036],
+    [.161,1.092],[.096,1.137],[.078,1.15]].map(([r,y])=>new Vector2(r,y)),48)
+  const shell=cuirass.getAttribute('position')
+  for(let i=0;i<shell.count;i++){
+    const x=shell.getX(i),z=shell.getZ(i)
+    const ridge=z>0 ? .009*Math.exp(-Math.abs(x)*42):0
+    shell.setZ(i,z*.75+ridge)
+  }
+  cuirass.computeVertexNormals()
+  pieces.push(cuirass)
   for(const y of [.799,.83])ring(y,.137,.013)
   oval([0,.817,.137],.037,.032,.011)
+  for(const side of [-1,1]){
+    for(let k=0;k<6;k++){
+      const a=.33+.39*k
+      oval([side*.143*Math.sin(a),.816,.143*Math.cos(a)],.009,.01,.009)
+    }
+    for(let j=0;j<3;j++){
+      const x=side*(.15+j*.037)
+      oval([x,.573+.018*j,.187-.026*j],.022,.044,.02,-side*.48)
+    }
+  }
   ring(1.132,.093,.013)
   ring(1.148,.087,.009)
   for(const side of [-1,1]){
     limb([side*.127,1.107,.063],[side*.023,1.017,.132],.019,.012)
-    for(let k=0;k<7;k++){
-      const a=k*.78
-      oval([side*(.212+.054*Math.cos(a)),1.049+.066*Math.sin(a),.065],.037,.051,.035,-side*.48)
+    // Overlapping shoulder lappets follow the upper arm.
+    for(let k=-3;k<=3;k++){
+      const a=k*.59
+      oval([side*(.203+.082*Math.cos(a)),1.045+.024*Math.cos(a),.082*Math.sin(a)+.02],
+        .024,.076,.031,-side*(.3+.19*Math.cos(a)))
     }
   }
   pieces.push(new TorusGeometry(.035,.007,6,26).translate(0,1.012,.142))
@@ -111,7 +137,15 @@ export function tuturutu(material:MeshStandardMaterial) {
     [.089,.49],[.09,.506],[.081,.509],[.069,.486],[.047,.455],[.026,.402],[.015,.29],[0,.28]]
   pieces.push(new LatheGeometry(profile.map(([r,y])=>new Vector2(r,y)),32)
     .rotateX(Math.PI/2+.136).translate(0,1.205,.115))
-  const statueMat=material.clone()
+  const {map,normalMap,aoMap,roughnessMap,metalnessMap,metalness,envMap,emissiveMap}=material
+  const statueMat=new MeshStandardNodeMaterial({map,normalMap,aoMap,roughnessMap,metalnessMap,metalness,envMap,emissiveMap})
+  // Raking blue light from the basin picks out the folds without lighting the plaza.
+  const uplight=uniform(0)
+  const facing=normalWorld.dot(vec3(-.69,-.52,.5).normalize()).max(0)
+  statueMat.emissiveNode=materialEmissive.mul(facing.mul(1.15).add(.46))
+    .add(vec3(.028,.16,.39).mul(facing.pow(3)).mul(uplight))
+  statueMat.color.set(0x9faab1)
+  statueMat.roughness=.95
   statueMat.side=DoubleSide
   // Use a shared half-metre repeat across parts, avoiding independent stretched UVs.
   const carved=mergeGeometries(pieces)
@@ -127,5 +161,5 @@ export function tuturutu(material:MeshStandardMaterial) {
   function setYaw(yaw:number) {
     alignHorn(figure,marker,yaw)
   }
-  return {figure,marker,setYaw,statueMat}
+  return {figure,marker,setYaw,statueMat,uplight}
 }

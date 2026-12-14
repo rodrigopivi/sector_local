@@ -9,7 +9,8 @@ const arcade=process.argv.includes('--arcade')
 const depth=process.argv.includes('--depth')
 const weather=process.argv.includes('--weather')
 const baseline=process.argv.includes('--baseline')
-const out=weather ? process.env.WEATHER_DIR || 'qa-output/ENV_18' : depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
+const fountain=process.argv.includes('--fountain')
+const out=fountain ? process.env.FOUNTAIN_DIR || 'qa-output/ENV_19' : weather ? process.env.WEATHER_DIR || 'qa-output/ENV_18' : depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
 await mkdir(out,{recursive:true})
 const files={}
 for(const file of (await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile())){
@@ -41,11 +42,11 @@ try{
       const raf=window.requestAnimationFrame.bind(window)
       window.requestAnimationFrame=cb=>raf(time=>{
         const before=count,start=performance.now()
-        cb(time)
+        cb(window.studyTime ?? time)
         if(count>before)samples.push({start,calls:count-before,cpu:performance.now()-start})
       })
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(weather?'/?weatherAudit':depth?'/?arcadeDepth':arcade?'/?rainAudit':nave?'/?naveAudit':''))
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(fountain?'/?fountainAudit':weather?'/?weatherAudit':depth?'/?arcadeDepth':arcade?'/?rainAudit':nave?'/?naveAudit':''))
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     const transfer=await page.evaluate(()=>['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).map(e=>({path:new URL(e.name).pathname,bytes:e.transferSize})))
@@ -54,7 +55,9 @@ try{
     await mkdir(folder,{recursive:true})
     await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
-    for(const [mood,pose,step] of weather ? [
+    for(const [mood,pose,step] of fountain ? [
+      ...['Amanecer','Noche'].flatMap(m=>['Bronce','Tuturutu','Caída','Cascadas','Pileta'].map(v=>[m,v])),
+    ] : weather ? [
       ...['Noroeste','Noreste','Suroeste','Sureste'].map(v=>['Amanecer',v]),
       ['Noche','Catedral'],['Noche','San Agustín'],['Noche','Noroeste'],['Noche','Catedral','-rain'],
       ...baseline ? [] : ['Tarde','Ocaso','Erupción'].flatMap(m=>[[m,'Catedral','-rain'],[m,'Catedral']]),
@@ -96,7 +99,21 @@ try{
         e.value=String(v)
         e.dispatchEvent(new Event('input'))
       },step)
+      // Drive the same animation instants on both builds, while measuring
+      // elapsed costs on the native performance clock.
+      if(fountain)await page.evaluate(n=>{
+        window.studyTime=n*1000000
+      },results.length+1)
       await page.evaluate(()=>{window.samples.length=0})
+      if(fountain){
+        await page.evaluate(async()=>{
+          for(let i=0;i<16;i++){
+            window.studyTime+=50
+            await new Promise(requestAnimationFrame)
+          }
+          await new Promise(requestAnimationFrame)
+        })
+      }
       await page.waitForFunction(()=>window.samples.length>=15,null,{timeout:60000})
       const samples=await page.evaluate(()=>window.samples.slice(3,15))
       const intervals=samples.slice(1).map((v,i)=>v.start-samples[i].start)
@@ -104,6 +121,19 @@ try{
       const row={mood,pose,step,calls:median(samples.map(s=>s.calls)),cpuMs:median(samples.map(s=>s.cpu)),intervalMs:median(intervals),samples}
       results.push(row)
       await page.screenshot({path:folder+'/'+mood+'-'+pose+(step||'')+'.png'})
+      if(fountain && pose==='Caída'){
+        let last=await readFile(folder+'/'+mood+'-'+pose+'.png')
+        for(let i=1;i<=3;i++){
+          await page.evaluate(async()=>{
+            window.studyTime+=100
+            await new Promise(requestAnimationFrame)
+            await new Promise(requestAnimationFrame)
+          })
+          const shot=await page.screenshot({path:folder+'/'+mood+'-'+pose+i+'.png'})
+          assert.ok(!last.equals(shot),'flow must move')
+          last=shot
+        }
+      }
       if(pose==='Portal' && mood==='Amanecer'){
         await page.mouse.down()
         for(const x of [660,680,700]){
