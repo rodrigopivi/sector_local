@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stone and shadow in the arcades · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:38%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · ENV_16</small><a href="README.md">Review notes</a></header>
+<h1>Stone and shadow in the arcades</h1>
+<nav>
+<select aria-label="View">
+<option value="Amanecer-Portal">San Agustín bay · Dawn</option>
+<option value="Amanecer-San Agustín">San Agustín · Dawn</option>
+<option value="Amanecer-Galería municipal">Municipal gallery · Dawn</option>
+<option value="Amanecer-Calle Flores">Calle Flores · Dawn</option>
+<option value="Amanecer-Bandera">Municipal façade · Dawn</option>
+<option value="Tarde-Portal">San Agustín bay · Afternoon</option>
+<option value="Tarde-San Agustín">San Agustín · Afternoon</option>
+<option value="Tarde-Galería municipal">Municipal gallery · Afternoon</option>
+<option value="Tarde-Calle Flores">Calle Flores · Afternoon</option>
+<option value="Tarde-Bandera">Municipal façade · Afternoon</option>
+<option value="Amanecer-Bóvedas">Vaults · Dawn</option>
+<option value="Noche-Portal">San Agustín bay · Night</option>
+<option value="pan-660">Bay pan · 1</option>
+<option value="pan-680">Bay pan · 2</option>
+<option value="pan-700">Bay pan · 3</option>
+</select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+</nav>
+<figure>
+<img id="after" alt="Refined arcade finishes">
+<img id="before" alt="Original arcade finishes">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="38">
+<footer><a id="source">Reference photo</a><a id="original">Full before</a><a id="revised">Full after</a></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+function show(){
+ const i=pose.selectedIndex
+ const image=pose.value
+ const file=backend.value+'/'+image+'.png'
+ el('original').href=el('before').src='before/'+file
+ el('revised').href=el('after').src='after/'+file
+ el('source').href='../../../references/'+['30', '37', '20', '10', '21', '30', '37', '20', '10', '21', '24', '30', '30', '30', '30'][i]+'.jpg'
+ document.querySelector('p').textContent=[
+   'Follow the edge of the window reveals and the light on the paneled door.',
+   'Look for differences in staining along the lower courses and shadows beneath the capitals.',
+   'Compare the shadow beneath the bench feet and the detail in the grain of each board.',
+   'Check that the lantern brackets and pale edges separate from the darker recesses.',
+   'Compare the arc openings behind the iron railing.',
+   'Follow the edge of the window reveals and the light on the paneled door.',
+   'Look for differences in staining along the lower courses and shadows beneath the capitals.',
+   'Compare the shadow beneath the bench feet and the detail in the grain of each board.',
+   'Check that the lantern brackets and pale edges separate from the darker recesses.',
+   'Compare the arc openings behind the iron railing.',
+   'Compare the rib lighting and lantern silhouette. The reference shows a different arcade.',
+   'Check the faint light on the doors and brass rings. The photograph shows daylight.',
+   'Follow the pier as it moves across the frame. Check the wear on the base and the joints on the paving.',
+   'Follow the pier as it moves across the frame. Check the wear on the base and the joints on the paving.',
+   'Follow the pier as it moves across the frame. Check the wear on the base and the joints on the paving.'
+ ][i]
+}
+for(const menu of [pose,backend])menu.onchange=show
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+show()
+</script>
+</html>
