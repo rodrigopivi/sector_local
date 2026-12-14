@@ -33,6 +33,8 @@ The plaza targets 60 animation frames per second or 30 when the primary pointer 
 
 ## Photo review
 
+[Inspect rainy Cathedral doorways](tasks/evidence/FX_05/index.html) and [review the GPU results](tasks/evidence/FX_05/README.md). WebGPU skips the plaza mirror when the Cathedral walls hide the wet paving.
+
 Open the [A2P comparison gallery](tasks/evidence/QA_08/index.html) locally to inspect the reference photography alongside the ART_02 baseline. Choose a location or use the arrow keys. The gallery is separate from the game build. Run `node tools/check-gallery.mjs` to verify images, links and navigation in Chrome.
 
 [Compare the stone and paving pass](tasks/evidence/ART_05/index.html) using the divider, lighting and renderer controls. See the [material route](tasks/evidence/ART_05/README.md) for cost measurements and reproduction steps.
