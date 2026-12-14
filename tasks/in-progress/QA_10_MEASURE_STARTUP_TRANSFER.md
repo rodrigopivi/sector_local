@@ -3,7 +3,7 @@
 Milestone: A2P
 Depends on: FX_04
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: tools/startup-budget.mjs, tests/startup-budget.test.mjs, tasks/evidence/QA_10
 Blocked by: none
 
