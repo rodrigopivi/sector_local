@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arequipa · Photographic review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10191b;color:#f6f1e8;font:16px/1.55 system-ui;margin:auto;padding:clamp(14px,3vw,44px);max-width:1680px}
+header,nav,footer,nav div{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+a,small{color:#f4c992} small{letter-spacing:.11em;text-transform:uppercase}
+h1{font:normal clamp(30px,4.5vw,55px) Georgia;margin:14px 0 18px}
+nav,footer{border-block:1px solid #465253;padding:14px 0}
+button,select{background:#203032;border:1px solid #526363;border-radius:6px;color:inherit;font:inherit;padding:8px 12px;max-width:100%;cursor:pointer}
+main,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:18px 0}
+figure{margin:0}figure a{display:block;text-decoration:none}
+img{display:block;width:100%;height:clamp(220px,39vh,510px);object-fit:contain;background:#080f10;margin-top:9px}
+figcaption,footer{font-size:14px}p{margin:6px 0 0;color:#dce6e2}
+section div{border-left:2px solid #bf9a67;padding-left:14px}
+@media(max-width:740px){nav select,nav div{width:100%}img{height:29vh}}
+</style>
+<header><small>Arequipa · QA_11</small><a href="README.md">Priorities and evidence</a></header>
+<h1>Plaza de Armas</h1>
+<nav><select aria-label="Review"></select><div><button id="prev">← Previous</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div></nav>
+<main></main>
+<section><div><small>Inspect</small><p id="inspect"></p></div><div><small>Comparison limits</small><p id="limit"></p></div></section>
+<footer><span id="review"></span><a id="credit"></a><a href="../QA_08/index.html">Original pairs</a><a href="../FX_04/index.html">Rain and crossings</a></footer>
+<script src="index.js"></script>
+<script src="credits.js"></script>
+<script>
+const el=id=>document.getElementById(id),menu=document.querySelector('select')
+rows.forEach(({title},i)=>menu.add(new Option(title,i)))
+function show(i){
+ i=(i+rows.length)%rows.length
+ const r=rows[i]
+ menu.selectedIndex=i
+ el('count').textContent=(i+1)+' / '+rows.length
+ el('inspect').textContent=r.inspect
+ el('limit').textContent=r.limit
+ el('review').textContent='ART_03 · '+(r.optimized?'Capture attached':'Awaiting optimized capture')+'   /   QA_03 · '+(r.verdict||'Awaiting review')
+ el('credit').href=credits[r.id]||'../FX_04/README.md'
+ el('credit').textContent=credits[r.id]?'Photo source and license':'Rain study methods'
+ const images=r.images.slice()
+ if(r.optimized)images.push(['ART_03 · '+r.camera,r.optimized])
+ document.querySelector('main').replaceChildren(...images.map(([label,path])=>{
+   const figure=document.createElement('figure'),link=document.createElement('a')
+   const caption=document.createElement('figcaption'),image=new Image()
+   link.href=image.src=path
+   link.target='_blank'
+   link.rel='noopener'
+   image.alt=r.title+' · '+label
+   caption.textContent=label+' ↗'
+   link.append(caption,image)
+   figure.append(link)
+   return figure
+ }))
+ history.replaceState(null,'','#'+encodeURIComponent(r.id))
+}
+menu.onchange=()=>show(menu.selectedIndex)
+el('prev').onclick=()=>show(menu.selectedIndex-1)
+el('next').onclick=()=>show(menu.selectedIndex+1)
+document.onkeydown=e=>{
+ if(e.target===menu||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft')el('prev').click()
+ if(e.key==='ArrowRight')el('next').click()
+}
+show(Math.max(0,rows.findIndex(r=>r.id===decodeURIComponent(location.hash.slice(1)))))
+</script>
+</html>
