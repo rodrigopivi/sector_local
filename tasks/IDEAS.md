@@ -6,7 +6,7 @@ This is a proposal list. Only a ready, claimed card authorizes implementation. W
 
 ## Photorealism candidates
 
-The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. [ENV_14](evidence/ENV_14/README.md) covers the street endings beside the Cathedral. [ENV_15](evidence/ENV_15/README.md) covers the aisle reflection and sanctuary shadows. [ENV_16](evidence/ENV_16/README.md) covers arcade shading and wear. [ENV_19](evidence/ENV_19/README.md) covers the low frontal bronze study and moving cascades. ENV_20 takes the fifth correction, garden edges and palm crowns, with a dry and rainy path review. QA_03 retains visual approval.
+The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. [ENV_14](evidence/ENV_14/README.md) covers the street endings beside the Cathedral. [ENV_15](evidence/ENV_15/README.md) covers the aisle reflection and sanctuary shadows. [ENV_16](evidence/ENV_16/README.md) covers arcade shading and wear. [ENV_19](evidence/ENV_19/README.md) covers the low frontal bronze study and moving cascades. [ENV_20](evidence/ENV_20/README.md) covers the fifth correction, garden edges and palm crowns, with a dry and rainy path review. QA_03 retains visual approval.
 
 | Proposal | Observation and intended effect | Smallest useful experiment | Decision point |
 | --- | --- | --- | --- |
