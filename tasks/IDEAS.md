@@ -15,6 +15,10 @@ The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five propos
 | Refine the silhouette of the bronze | Compare [photo 415](../references/415.jpg) with [Tuturutu](evidence/ENV_12/after/WebGPU/Amanecer-Tuturutu.png) at the hem, sleeve and horn. | Compare a single revised silhouette at two distances with the existing geometry budget. Preserve configurable yaw. | Defer measured bearing changes to REF_02. |
 | Reduce the first download | [The brief](../TASK.md) sets a 30 MB target through first control. | Use QA_10 to rank late-load candidates. Compare the first view and transfer report on the same browser and build settings. | Already covered by QA_10 and ART_03. Avoid a duplicate assignment. |
 
+## Renderer investigation
+
+[QA_09](evidence/QA_09/README.md) found intermittent differences associated with WebGPU sun shadows. Save a minimal scene with the same bronze material and shadow path, compare controlled shadow settings and test another browser build or device before attributing the cause. Keep this separate from QA_10. Revisit if ART_03 detects persistent shimmer or higher transient counts.
+
 ## Proposing work
 
 Include the player-visible problem, a supporting image or measurement, the proposed change, smallest test, risks, likely write paths and affected milestone. Identify anything requiring on-site evidence. The coordinator can fold it into an existing outcome, defer it with a reason, or create a card from [TEMPLATE.md](TEMPLATE.md). For a new card, assign a unique ID, set dependencies and write paths, connect required work to the relevant gate, update the roadmap and validate the board. Link the decision here.
