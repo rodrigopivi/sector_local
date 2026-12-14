@@ -6,7 +6,7 @@ This is a proposal list. Only a ready, claimed card authorizes implementation. W
 
 ## Photorealism candidates
 
-The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. ENV_14 covers the street endings beside the Cathedral. Next inspect the aisle reflection and sanctuary shadows. Treat the missing oblique altar and low frontal bronze views as evidence gaps. QA_03 retains visual approval.
+The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. [ENV_14](evidence/ENV_14/README.md) covers the street endings beside the Cathedral. Next inspect the aisle reflection and sanctuary shadows. Treat the missing oblique altar and low frontal bronze views as evidence gaps. QA_03 retains visual approval.
 
 | Proposal | Observation and intended effect | Smallest useful experiment | Decision point |
 | --- | --- | --- | --- |

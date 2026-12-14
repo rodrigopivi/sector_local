@@ -39,6 +39,8 @@ Inspect the [Cathedral and arcades](tasks/evidence/ENV_10/index.html) against th
 
 [Compare Tuturutu and the fountain](tasks/evidence/ENV_12/index.html) at dawn and dusk. Choose Pileta or Tuturutu and play the water sequence. The [fountain report](tasks/evidence/ENV_12/README.md) covers landing tests and rendering costs.
 
+[Compare the streets beyond the plaza](tasks/evidence/ENV_14/index.html) at dawn and night. Follow the San Agustín walk or inspect the skyline around Misti. [Review the measurements and provisional geometry](tasks/evidence/ENV_14/README.md).
+
 [Compare the Cathedral interior](tasks/evidence/ENV_13/index.html) with the nine reference photos. Choose Piso for floor reflections or Ingreso for the route to the organ. See the [interior report](tasks/evidence/ENV_13/README.md) for unsurveyed details.
 
 ## Plaza lighting
