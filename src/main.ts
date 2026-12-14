@@ -1,3 +1,4 @@
+import { framePacer } from './framePacing'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
 import { lightPlaza } from './lighting'
 import './style.css'
@@ -48,11 +49,15 @@ async function start() {
     lighting.render(true)
   })
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
-  let last=-Infinity
+  const touch=matchMedia('(pointer: coarse)')
+  const makePacer=()=>framePacer(touch.matches?30:60)
+  let pacer=makePacer()
+  touch.addEventListener('change',()=>{pacer=makePacer()})
+  document.addEventListener('visibilitychange',()=>pacer.reset())
   function tick(ms:number) {
-    if(ms-last>=1000/30 && !document.hidden) {
-      lighting.advance((ms-last)/1000)
-      last=ms
+    const dt=document.hidden?undefined:pacer.step(ms)
+    if(dt!==undefined) {
+      lighting.advance(dt)
       animate(ms/1000)
       lighting.render()
     }
