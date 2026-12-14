@@ -27,6 +27,10 @@ Open the local URL printed by Vite. Use Ctrl+C to stop it.
 
 Copy the contents of `dist/` to a static HTTP host at the root or a subdirectory such as `/games/aqp/`. Keep the assets folder beside index.html and use a trailing slash on the directory URL. Runtime assets are local.
 
+## Animation timing
+
+The plaza targets 60 animation frames per second or 30 when the primary pointer is coarse. Run `npm run build` followed by `node tools/frame-route.mjs` for a local timing sample under `qa-output/CORE_06/replay`. [Compare the matched views](tasks/evidence/CORE_06/index.html) and [read the headless measurement limits](tasks/evidence/CORE_06/README.md).
+
 ## Photo review
 
 Open the [A2P comparison gallery](tasks/evidence/QA_08/index.html) locally to inspect the reference photography alongside the ART_02 baseline. Choose a location or use the arrow keys. The gallery is separate from the game build. Run `node tools/check-gallery.mjs` to verify images, links and navigation in Chrome.
