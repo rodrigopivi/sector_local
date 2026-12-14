@@ -10,7 +10,7 @@ const evidence = 'tasks/evidence/ART_02/desktop/'
 
 function capture(env) {
   return new Promise(resolve => execFile('node', ['tools/capture.mjs'], {
-    env: { ...process.env, LIGHT_REVIEW: '', QA_INJECT: '', ...env }, maxBuffer: 1 << 24,
+    env: { ...process.env, LIGHT_REVIEW: '', QA_INJECT: '', QA_RUNS: '2', QA_SAMPLES: '0', ...env }, maxBuffer: 1 << 24,
   }, (error, stdout, stderr) => resolve({ code: error ? error.code ?? 1 : 0, out: stdout + stderr })))
 }
 const scratch = name => mkdtemp(join(tmpdir(), 'aqp-qa09-' + name + '-'))
@@ -85,4 +85,13 @@ test('a transient frame is redrawn, recorded and kept out of the comparison', as
   const injected = frame.transients.find(t => t.index === 0)
   assert.ok(injected && injected.count === 1 && injected.channels > 0)
   assert.equal(frame.hash, (await runJson(dir, 'desktop', 2)).frames[0].hash)
+})
+
+test('invalid replay settings fail instead of skipping comparisons', async () => {
+  for (const [key, value] of [['QA_RUNS', 'oops'], ['QA_RUNS', '2.5'], ['QA_SAMPLES', '-1'],
+    ['QA_POSES', ','], ['QA_POSES', 'Apertura,Missing'], ['QA_INJECT', 'typo']]) {
+    const { code, out } = await capture({ [key]: value })
+    assert.notEqual(code, 0)
+    assert.match(out, new RegExp(key))
+  }
 })

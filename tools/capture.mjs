@@ -68,9 +68,9 @@ const directory = process.env.QA_DIR || 'qa-output'
 const seed = 419
 const epoch = Date.UTC(2026, 11, 14, 11, 0)
 const presets = { desktop: [1280, 720], compact: [800, 450] }
-const runs = Math.max(2, Number(process.env.QA_RUNS || 2))
+const runs = Number(process.env.QA_RUNS ?? 2)
 // QA_SAMPLES forces extra stationary renders per pose to measure transients.
-const samples = Number(process.env.QA_SAMPLES || 0)
+const samples = Number(process.env.QA_SAMPLES ?? 0)
 const maxRenders = Math.max(8, samples)
 const inject = process.env.QA_INJECT
 const only = process.env.QA_POSES?.split(',').map(pose => pose.trim()).filter(Boolean)
@@ -160,6 +160,15 @@ async function redraw(query) {
 }
 
 async function main() {
+  // Reject invalid replays before launching Chrome. An empty matrix must never pass.
+  assert.ok(Number.isSafeInteger(runs) && runs >= 2, 'QA_RUNS must be an integer of at least 2')
+  assert.ok(Number.isSafeInteger(samples) && samples >= 0, 'QA_SAMPLES must be a nonnegative integer')
+  if (only) {
+    const known = new Set(allRoutes.flatMap(([, poses]) => poses))
+    assert.ok(only.length, 'QA_POSES must include a pose')
+    for (const pose of only) assert.ok(known.has(pose), 'Unknown QA_POSES entry: ' + pose)
+  }
+  if (inject) assert.ok(['1', 'drift', 'flicker'].includes(inject), 'Unknown QA_INJECT setting')
   const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
   const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
   let browser

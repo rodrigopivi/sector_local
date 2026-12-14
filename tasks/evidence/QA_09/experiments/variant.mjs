@@ -6,7 +6,7 @@
 import { build } from 'vite'
 
 const [name, file, from, to] = process.argv.slice(2)
-if (!name) throw Error('usage: variant.mjs <name> [file from to]')
+if (!name || !/^[a-zA-Z0-9_-]+$/.test(name)) throw Error('usage: variant.mjs <name> [file from to]')
 await build({
   logLevel: 'error',
   build: { outDir: 'qa-output/QA_09/variants/' + name, emptyOutDir: true },
