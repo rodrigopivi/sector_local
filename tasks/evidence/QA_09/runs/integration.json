@@ -1,0 +1,188 @@
+{
+  "branch": "aef33aa",
+  "main": "f2683ca",
+  "integration": "4ef4b77",
+  "matrices": {
+    "a": [
+      {
+        "preset": "desktop",
+        "page": 1,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 147,
+        "transients": [
+          {
+            "key": "plaza-Catedral",
+            "sequence": [
+              "3b79fa6b3213",
+              "18c8207eba72",
+              "3b79fa6b3213",
+              "3b79fa6b3213",
+              "3b79fa6b3213"
+            ],
+            "hash": "18c8207eba7209aebd23face252f4f613bfa077fc1fa0e1bace23bd969313090",
+            "index": 1,
+            "count": 1,
+            "pixels": 143,
+            "channels": 322,
+            "max": 33,
+            "box": [
+              5,
+              274,
+              1212,
+              670
+            ]
+          }
+        ]
+      },
+      {
+        "preset": "desktop",
+        "page": 2,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 146,
+        "transients": [
+          {
+            "key": "light-Tarde-Apertura",
+            "sequence": [
+              "aeee38d43141",
+              "00d2995db65d",
+              "00d2995db65d",
+              "00d2995db65d"
+            ],
+            "hash": "aeee38d431416a8df34fac176013db2b46f97beb3423f4e3558c0bae1d707737",
+            "index": 0,
+            "count": 1,
+            "pixels": 3,
+            "channels": 7,
+            "max": 3,
+            "box": [
+              545,
+              420,
+              545,
+              427
+            ]
+          }
+        ]
+      },
+      {
+        "preset": "compact",
+        "page": 1,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 144,
+        "transients": []
+      },
+      {
+        "preset": "compact",
+        "page": 2,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 144,
+        "transients": []
+      }
+    ],
+    "b": [
+      {
+        "preset": "desktop",
+        "page": 1,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 144,
+        "transients": []
+      },
+      {
+        "preset": "desktop",
+        "page": 2,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 144,
+        "transients": []
+      },
+      {
+        "preset": "compact",
+        "page": 1,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 144,
+        "transients": []
+      },
+      {
+        "preset": "compact",
+        "page": 2,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 72,
+        "captures": 144,
+        "transients": []
+      }
+    ],
+    "lighting": [
+      {
+        "preset": "desktop",
+        "page": 1,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 32,
+        "captures": 66,
+        "transients": [
+          {
+            "key": "light-Ocaso-Pileta",
+            "sequence": [
+              "8ff8331d8bce",
+              "b7e963a934af",
+              "b7e963a934af",
+              "b7e963a934af"
+            ],
+            "hash": "8ff8331d8bce2b5b4090f852fee4906b34e9d40831e39f53334acc26ffc01c7c",
+            "index": 0,
+            "count": 1,
+            "pixels": 1,
+            "channels": 1,
+            "max": 1,
+            "box": [
+              989,
+              541,
+              989,
+              541
+            ]
+          }
+        ]
+      },
+      {
+        "preset": "desktop",
+        "page": 2,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGPU",
+        "poses": 32,
+        "captures": 64,
+        "transients": []
+      },
+      {
+        "preset": "compact",
+        "page": 1,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGL 2",
+        "poses": 32,
+        "captures": 64,
+        "transients": []
+      },
+      {
+        "preset": "compact",
+        "page": 2,
+        "chrome": "159.0.8154.59",
+        "backend": "WebGL 2",
+        "poses": 32,
+        "captures": 64,
+        "transients": []
+      }
+    ]
+  }
+}
