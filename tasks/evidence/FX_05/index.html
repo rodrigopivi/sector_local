@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rain at the Cathedral · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+button,select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:38%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · FX_05</small><a href="README.md">Review notes</a></header>
+<h1>Rain at the Cathedral</h1>
+<nav>
+<select aria-label="View">
+<option value="Cathedral-0">Central door</option>
+<option value="Cathedral--38">West door</option>
+<option value="Cathedral-38">East door</option>
+<option value="Nave">Nave</option>
+<option value="Órgano">Organ</option>
+<option value="Catedral">Cathedral approach</option>
+<option value="Pileta">Fountain</option>
+<option value="Pórtico">Entrance</option>
+<option value="Bóvedas">Covered walk</option>
+<option value="Flores-0">Flores</option>
+<option value="San Agustín-0">San Agustín</option>
+<option value="Municipal-0">Municipal</option>
+<option value="drops">Ripples</option>
+</select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+<div>
+<button id="advance">Next position</button>
+<button id="weather">Show rain</button>
+</div>
+</nav>
+<figure>
+<img id="after" alt="After reflection culling">
+<img id="before" alt="Before reflection culling">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="38">
+<footer><a href="comparison.json">Image checks</a><a id="original">Full before</a><a id="revised">Full after</a></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+const steps=[-3,1,3]
+let frame=0,wet=true
+function draw(){
+ const label=pose.value
+ const walk=label.includes('-')
+ const ripple=label==='drops'
+ const distance=steps[frame]
+ el('advance').hidden=!(walk||ripple)
+ el('advance').textContent=ripple?'Next frame':'Next position'
+ el('weather').hidden=walk||ripple
+ el('weather').textContent=wet?'Show dry':'Show rain'
+ const file=walk?label+'-at-'+distance:ripple?'drops-'+(1000+100*frame):(wet?'wet-':'dry-')+label
+ const path=backend.value+'/'+file+'.png'
+ el('before').src=el('original').href='before/'+path
+ el('after').src=el('revised').href='after/'+path
+ const indoor=['Nave','Órgano'].includes(label)
+ const hint=walk?Math.abs(distance)+' m '+(distance<0?'inside':'outside'):ripple?frame*100+' ms':wet?'Rain':'Dry'
+ const note=backend.value==='WebGL2'?'WebGL 2 uses approximate lamp highlights.':
+   indoor&&wet?'The hidden reflection pass is skipped here.':wet||walk||ripple?'Reflections stay active when wet paving can be seen.':'The dry route has no rain reflection pass.'
+ document.querySelector('p').textContent=hint+' · '+note
+}
+el('advance').onclick=()=>{frame=(frame+1)%steps.length;draw()}
+el('weather').onclick=()=>{wet=!wet;draw()}
+pose.onchange=()=>{frame=0;wet=true;draw()}
+backend.onchange=draw
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+draw()
+</script>
+</html>
