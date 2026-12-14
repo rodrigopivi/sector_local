@@ -1,0 +1,387 @@
+{
+ "apertura": {
+  "note": "Unmodified build, fresh page per sample, harness pose sequence (two draws)",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 171,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 9,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "autoshadow": {
+  "note": "Shadow maps re-rendered on every draw (autoUpdate left on)",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 175,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 5,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "control": {
+  "note": "Unmodified source built through the variant builder",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 176,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 4,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "gc": {
+  "note": "Forced major GC before the second draw",
+  "pages": 20,
+  "draws": 60,
+  "modal": "34df5443fc36",
+  "modalCount": 57,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 3,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "idle5": {
+  "note": "As apertura, 5 s idle after load before sampling",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 174,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 6,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "instrument": {
+  "note": "Variant logging frame id, draw calls and render calls for every post.render()",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 179,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 1,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true,
+  "drawProfiles": [
+   "34df5443fc36 [[0,296,18],[2,296,18]]",
+   "1d5f96a6f5f6 [[0,296,18],[2,296,18]]"
+  ]
+ },
+ "noao": {
+  "note": "GTAO removed from the output",
+  "pages": 60,
+  "draws": 180,
+  "modal": "bf7127b5f334",
+  "modalCount": 177,
+  "alternates": [
+   {
+    "hash": "a1a231374f64",
+    "count": 3,
+    "pixels": 95,
+    "channels": 167,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "nobloom": {
+  "note": "Bloom removed from the output",
+  "pages": 60,
+  "draws": 180,
+  "modal": "1e0dcdc77234",
+  "modalCount": 175,
+  "alternates": [
+   {
+    "hash": "e06362121a0c",
+    "count": 5,
+    "pixels": 94,
+    "channels": 163,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "noshadow": {
+  "note": "Sun shadows disabled",
+  "pages": 60,
+  "draws": 180,
+  "modal": "44d1903705e5",
+  "modalCount": 180,
+  "alternates": [],
+  "readbackStable": true
+ },
+ "nospray": {
+  "note": "Fountain spray and foam removed",
+  "pages": 60,
+  "draws": 180,
+  "modal": "75e904cec467",
+  "modalCount": 177,
+  "alternates": [
+   {
+    "hash": "d6b2d041de7e",
+    "count": 3,
+    "pixels": 97,
+    "channels": 171,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "order": {
+  "note": "As apertura, with rAF callback and dispatch order logged",
+  "pages": 180,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 173,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 7,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": null
+ },
+ "readback": {
+  "note": "As apertura, each draw read back three times (immediately twice, then after 6 frames)",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 174,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 6,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "single": {
+  "note": "One draw per pose instead of two",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 130,
+  "alternates": [
+   {
+    "hash": "2ef1f2fc852f",
+    "count": 41,
+    "pixels": 97,
+    "channels": 168,
+    "max": 48,
+    "box": [
+     10,
+     313,
+     1227,
+     713
+    ]
+   },
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 9,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "static": {
+  "note": "Spray buffers use static instead of dynamic usage",
+  "pages": 60,
+  "draws": 180,
+  "modal": "34df5443fc36",
+  "modalCount": 174,
+  "alternates": [
+   {
+    "hash": "1d5f96a6f5f6",
+    "count": 6,
+    "pixels": 93,
+    "channels": 164,
+    "max": 48,
+    "box": [
+     10,
+     356,
+     1227,
+     713
+    ]
+   }
+  ],
+  "readbackStable": true
+ },
+ "webgl": {
+  "note": "WebGL 2 backend on the same GPU (navigator.gpu removed)",
+  "pages": 40,
+  "draws": 120,
+  "modal": "0f1ef2746ab4",
+  "modalCount": 120,
+  "alternates": [],
+  "readbackStable": true
+ },
+ "longLivedPage": {
+  "note": "One page reused, Apertura drawn after Catedral/Apertura/Pileta (single draw) and with gaps -1,0,1,2,8 frames between draws",
+  "draws": 420,
+  "modalCount": 420,
+  "alternates": []
+ },
+ "originalHarness": {
+  "note": "Unmodified tools/capture.mjs, full matrix, 7 consecutive runs",
+  "runs": 7,
+  "failedRuns": 2,
+  "mismatches": [
+   "compact study-Portal (run 2, 2 channels, max 1)",
+   "desktop plaza-Apertura (run 2, 164 channels, max 48)"
+  ]
+ },
+ "timeprobe": {
+  "note": "Apertura with scene clock frozen at other values, compared with the canonical frame",
+  "results": {
+   "0": {
+    "channels": 1481,
+    "max": 217
+   },
+   "1000": {
+    "channels": 0,
+    "max": 0
+   },
+   "1016": {
+    "channels": 1378,
+    "max": 215
+   },
+   "1033": {
+    "channels": 1388,
+    "max": 222
+   }
+  },
+  "alternateVsCanonical": {
+   "channels": 164,
+   "max": 48
+  }
+ },
+ "staleFirstDraw": {
+  "note": "Single-draw first frame after load (2ef1f2fc852f) against the transient (1d5f96a6f5f6), both against the canonical 34df5443fc36",
+  "sharedPixels": 93,
+  "identicalValuesOnSharedPixels": 93,
+  "extraPixelsInStaleOnly": 4,
+  "staleVsTransient": {
+   "pixels": 4,
+   "channels": 4,
+   "max": 1
+  }
+ }
+}
