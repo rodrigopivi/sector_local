@@ -1,0 +1,7 @@
+$ STARTUP_LIMIT=20000000 STARTUP_SCENARIOS="WebGPU desktop" node tools/startup-budget.mjs
+
+WebGPU desktop · WebGPU · control 2268 ms · 26.46 MB through control · 26.46 MB conservative · 16 requests
+Report qa-output/QA_10/final-limit/startup-budget.json
+Over budget: 26461700 >= 20000000
+$ echo $?
+1
