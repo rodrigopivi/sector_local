@@ -1,3 +1,4 @@
+import { barrierLimit } from './barriers'
 import { MathUtils, Vector3, type Matrix4, type PerspectiveCamera } from 'three/webgpu'
 import plan from '../tasks/evidence/REF_01/plan.json'
 
@@ -35,6 +36,14 @@ if(typeof location!=='undefined' && new URLSearchParams(location.search).has('ar
     'Municipal este':[64,1.65,49,58,5.6,66],
     'Cubiertas':[-24,38,-67,-66,6,-36],
     'Umbral':[-58.3,1.65,-9.1,-62,1.9,-5.9],
+  })
+}
+if(typeof location!=='undefined' && new URLSearchParams(location.search).has('weatherAudit')){
+  Object.assign(studies,{
+    Noroeste:[-47,1.65,-57,-60,1.15,-72],
+    Noreste:[56,1.65,-56,69,1.15,-71],
+    Suroeste:[-45,1.65,40,-57,1.15,55],
+    Sureste:[56,1.65,44,68,1.15,57],
   })
 }
 const cathedralViews:typeof studies={
@@ -103,7 +112,9 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
     for(const next of points.slice(1)) {
       const distance=camera.position.distanceTo(next)
       if(!distance) continue
-      camera.position.lerp(next,Math.min(remaining/distance,1))
+      const limit=barrierLimit(camera.position,next)
+      camera.position.lerp(next,Math.min(remaining/distance,limit))
+      if(limit<1)break
       remaining-=distance
       if(remaining<=0) break
     }

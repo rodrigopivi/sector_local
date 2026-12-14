@@ -7,7 +7,9 @@ import assert from 'node:assert/strict'
 const nave=process.argv.includes('--nave')
 const arcade=process.argv.includes('--arcade')
 const depth=process.argv.includes('--depth')
-const out=depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
+const weather=process.argv.includes('--weather')
+const baseline=process.argv.includes('--baseline')
+const out=weather ? process.env.WEATHER_DIR || 'qa-output/ENV_18' : depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
 await mkdir(out,{recursive:true})
 const files={}
 for(const file of (await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile())){
@@ -43,7 +45,7 @@ try{
         if(count>before)samples.push({start,calls:count-before,cpu:performance.now()-start})
       })
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(depth?'/?arcadeDepth':arcade?'/?rainAudit':nave?'/?naveAudit':''))
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(weather?'/?weatherAudit':depth?'/?arcadeDepth':arcade?'/?rainAudit':nave?'/?naveAudit':''))
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     const transfer=await page.evaluate(()=>['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).map(e=>({path:new URL(e.name).pathname,bytes:e.transferSize})))
@@ -52,7 +54,11 @@ try{
     await mkdir(folder,{recursive:true})
     await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
-    for(const [mood,pose,step] of depth ? [
+    for(const [mood,pose,step] of weather ? [
+      ...['Noroeste','Noreste','Suroeste','Sureste'].map(v=>['Amanecer',v]),
+      ['Noche','Catedral'],['Noche','San Agustín'],['Noche','Noroeste'],['Noche','Catedral','-rain'],
+      ...baseline ? [] : ['Tarde','Ocaso','Erupción'].flatMap(m=>[[m,'Catedral','-rain'],[m,'Catedral']]),
+    ] : depth ? [
       ...['San Agustín norte','San Agustín sur','Flores norte','Flores sur','Municipal oeste','Municipal este',
         'Cubiertas','Umbral','Bóvedas','Galería municipal'].map(v=>['Amanecer',v]),
       ['Noche','Umbral'],['Tarde','Flores norte'],
@@ -76,7 +82,17 @@ try{
         await page.mouse.move(640,284,{steps:6})
         await page.mouse.up()
       }else await page.selectOption('select',{label:pose},{force:true})
-      if(step)await page.locator('input[type=range]').evaluate((e,v)=>{
+      if(weather){
+        const button=page.locator('.weather')
+        assert.equal(await button.evaluate(b=>b.hidden),mood==='Amanecer')
+        const on=await button.getAttribute('aria-pressed')==='true'
+        if(!baseline && mood==='Tarde' && step)assert.ok(on,'rain persists from Noche')
+        if(on!==Boolean(step)){
+          await button.evaluate(b=>b.click())
+          await page.waitForFunction(wet=>document.querySelector('.weather').getAttribute('aria-pressed')===String(wet),Boolean(step))
+        }
+      }
+      if(!weather&&step)await page.locator('input[type=range]').evaluate((e,v)=>{
         e.value=String(v)
         e.dispatchEvent(new Event('input'))
       },step)
@@ -95,6 +111,17 @@ try{
           await page.screenshot({path:folder+'/pan-'+x+'.png'})
         }
         await page.mouse.up()
+      }
+    }
+    if(weather && !baseline){
+      const rain=page.locator('.weather')
+      await rain.evaluate(b=>b.click())
+      await page.waitForSelector('.weather[aria-pressed=true]',{state:'attached'})
+      await page.locator('.lighting button').first().evaluate(b=>b.click())
+      await page.waitForSelector('.weather[hidden][aria-pressed=false]',{state:'attached'})
+      for(const m of ['Tarde','Ocaso','Erupción','Noche']){
+        const path=folder+'/'+m+'-Catedral'
+        assert.ok(!(await readFile(path+'.png')).equals(await readFile(path+'-rain.png')))
       }
     }
     const bytes=transfer.reduce((n,e)=>n+e.bytes,0)

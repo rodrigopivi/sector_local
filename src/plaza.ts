@@ -1,3 +1,4 @@
+import { roadBarriers } from './barriers'
 import { streets } from './streets'
 import { pathPools } from './fixtureLight'
 import { municipalFlag } from './municipalFlag'
@@ -62,7 +63,7 @@ export async function plazaScene(detailed:boolean) {
   street.position.y=-.01
   street.receiveShadow=true
   scene.add(street)
-  scene.add(streets(sillar))
+  scene.add(streets(sillar),roadBarriers())
   scene.add(await gardens(slabs))
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
