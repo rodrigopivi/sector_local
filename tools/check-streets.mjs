@@ -5,7 +5,8 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const nave=process.argv.includes('--nave')
-const out=nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
+const arcade=process.argv.includes('--arcade')
+const out=arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
 await mkdir(out,{recursive:true})
 const files={}
 for(const file of (await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile())){
@@ -41,7 +42,7 @@ try{
         if(count>before)samples.push({start,calls:count-before,cpu:performance.now()-start})
       })
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(nave?'/?naveAudit':''))
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(arcade?'/?rainAudit':nave?'/?naveAudit':''))
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     const transfer=await page.evaluate(()=>['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).map(e=>({path:new URL(e.name).pathname,bytes:e.transferSize})))
@@ -50,7 +51,10 @@ try{
     await mkdir(folder,{recursive:true})
     await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
-    for(const [mood,pose,step] of nave ? [
+    for(const [mood,pose,step] of arcade ? [
+      ...['Amanecer','Tarde'].flatMap(m=>['Portal','San Agustín','Galería municipal','Calle Flores','Bandera'].map(v=>[m,v])),
+      ['Amanecer','Bóvedas'],['Noche','Portal'],
+    ] : nave ? [
       ...['Nave','Piso','Izquierda','Avance','Derecha','Santuario','Altar','Órgano'].map(v=>['Amanecer',v]),
       ['Ocaso','Piso'],['Ocaso','Santuario'],
     ] : [
@@ -59,7 +63,14 @@ try{
       ['Noche','San Agustín'],['Noche','Calle Flores'],
     ]){
       await page.locator('.lighting button').filter({hasText:mood}).evaluate(b=>b.click())
-      await page.selectOption('select',{label:pose},{force:true})
+      if(pose==='Portal'){
+        await page.locator('canvas').evaluate(c=>c.dispatchEvent(new CustomEvent('cross',
+          {detail:{name:'San Agustín',offset:0,distance:4.3}})))
+        await page.mouse.move(12,360)
+        await page.mouse.down()
+        await page.mouse.move(640,284,{steps:6})
+        await page.mouse.up()
+      }else await page.selectOption('select',{label:pose},{force:true})
       if(step)await page.locator('input[type=range]').evaluate((e,v)=>{
         e.value=String(v)
         e.dispatchEvent(new Event('input'))
@@ -72,6 +83,14 @@ try{
       const row={mood,pose,step,calls:median(samples.map(s=>s.calls)),cpuMs:median(samples.map(s=>s.cpu)),intervalMs:median(intervals),samples}
       results.push(row)
       await page.screenshot({path:folder+'/'+mood+'-'+pose+(step||'')+'.png'})
+      if(pose==='Portal' && mood==='Amanecer'){
+        await page.mouse.down()
+        for(const x of [660,680,700]){
+          await page.mouse.move(x,284,{steps:8})
+          await page.screenshot({path:folder+'/pan-'+x+'.png'})
+        }
+        await page.mouse.up()
+      }
     }
     const bytes=transfer.reduce((n,e)=>n+e.bytes,0)
     await writeFile(folder+'/route.json',JSON.stringify({backend,chrome:browser.version(),viewport,files,bytes,transfer,results,errors},null,2))

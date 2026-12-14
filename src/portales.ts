@@ -1,8 +1,10 @@
+import { materialColor, texture, uv } from 'three/tsl'
+import { arcadeFinish, arcadeGrain } from './arcadeFinish'
 import { arcadePools } from './fixtureLight'
 import { cutBlock, weathered } from './stone'
 import {
   BoxGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
-  Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, Shape,
+  Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, MeshStandardNodeMaterial, PlaneGeometry, RingGeometry, Shape,
   SphereGeometry, TorusGeometry, type BufferGeometry,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -22,11 +24,17 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   const stone=sillar.clone()
   stone.vertexColors=true
   const worn=weathered(stone)
+  arcadeFinish(worn,pitch,floor,centers[0]!,spring,municipal)
   worn.emissiveNode=arcadePools(pitch,floor,centers[0]!,centers[count-1]!)
-  const plain=new MeshStandardMaterial({roughness:.77})
+  const plain=new MeshStandardNodeMaterial({roughness:.66,vertexColors:true})
+  const grain=texture(arcadeGrain,uv()).r
+  plain.colorNode=materialColor.mul(grain.mul(.43).add(.85))
+  plain.emissiveNode=arcadePools(pitch,floor,centers[0]!,centers[count-1]!).mul(.82)
   const lamp=new MeshStandardMaterial({emissive:0xffcd86,emissiveIntensity:.76})
-  const parts=new Map<MeshStandardMaterial,BufferGeometry[]>()
-  function put(g:BufferGeometry,x:number,y:number,z:number,color:number,m=stone) {
+  type Finish=MeshStandardMaterial|MeshStandardNodeMaterial
+  const parts=new Map<Finish,BufferGeometry[]>()
+  const timber=new Set([wood,0x825e4a,0x426661,0x385751,0x72422c,0xc17a4f])
+  function put(g:BufferGeometry,x:number,y:number,z:number,color:number,m:Finish=stone) {
     const geo=g.index?g.toNonIndexed():g
     geo.translate(x,y,z)
     const p=geo.getAttribute('position'),n=geo.getAttribute('normal'),uv=geo.getAttribute('uv')
@@ -34,16 +42,28 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     const c=new Color(color)
     const phase=Math.sin(x*8+y*12+z*3)
     if(m===stone)c.multiplyScalar(.95+.05*phase)
+    // Map grain along the long axis of each board. Non-wood parts in the
+    // same batch sample a constant texel, including glass and ironwork.
+    const board=m===plain && timber.has(color)
+    if(board)geo.computeBoundingBox()
+    const bounds=geo.boundingBox
+    const upright=board && bounds!.max.y-bounds!.min.y>bounds!.max.x-bounds!.min.x
     for(let i=0;i<p.count;i++){
       c.toArray(rgb,3*i)
-      if(Math.abs(n.getY(i))>.72)uv.setXY(i,p.getX(i)+phase,-p.getZ(i))
+      if(m===plain){
+        if(!board)uv.setXY(i,0,0)
+        else {
+          const a=p.getX(i),b=p.getY(i)+p.getZ(i)
+          uv.setXY(i,(upright?a:b)*.33+phase,(upright?b:a)*.021)
+        }
+      }else if(Math.abs(n.getY(i))>.72)uv.setXY(i,p.getX(i)+phase,-p.getZ(i))
       else uv.setXY(i,(Math.abs(n.getX(i))>.7?-p.getZ(i):p.getX(i))+phase,p.getY(i))
     }
     geo.setAttribute('color',new Float32BufferAttribute(rgb,3))
     if(!parts.has(m))parts.set(m,[])
     parts.get(m)!.push(geo)
   }
-  function box(x:number,y:number,z:number,w:number,h:number,d:number,col=tint,m=stone) {
+  function box(x:number,y:number,z:number,w:number,h:number,d:number,col=tint,m:Finish=stone) {
     put(new BoxGeometry(w,h,d),x,y,z,col,m)
   }
   function repeat(at:number[]) {
@@ -98,6 +118,10 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     for(const [offset,width,h] of [[.3,1.25,.45],[.57,1.13,.09],[spring-.31,1.1,.12],
       [spring-.15,1.21,.19],[spring,1.35,.12]] as const)
       box(0,y+offset,0,w*width,h,width*1.08,plaster)
+    // Chamfered coping and a narrow recessed course above the splash zone.
+    for(const [h,scale,depth,col] of [[.155,1.34,.15,0xbbafa0],[.51,1.27,.075,tint],
+      [.652,1.09,.057,0xb6ac9b]] as const)
+      put(cutBlock(w*scale,depth,scale*1.08,.015),0,y+h,0,col)
     if(!round)for(const sign of sides){
       box(sign*(w*.47),y+spring*.5,.54,.074,spring-.87,.13,plaster)
       box(sign*w*.44,y+spring-.26,.655,.19,.24,.17,plaster)
@@ -219,11 +243,23 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         box(s*(width/2+.08),y+1.99,-4.92,.17,3.81,.16,frame,plain)
         if(!y && variant!==1) {
           for(let j=0;j<3;j++)box(s*width/4,.61+j,face+.04,width/2-.08,.91,.14,frame,plain)
-          box(s*.14,1.44,face+.19,.06,.31,.1,iron,plain)
+          const brass=0xc69a55
+          box(s*.14,1.44,face+.126,.095,.32,.027,brass,plain)
+          put(new TorusGeometry(.067,.014,6,14),s*.14,1.427,face+.175,brass,plain)
+          put(new SphereGeometry(.034,8,5),s*.14,1.498,face+.161,brass,plain)
+          for(let j=0;j<3;j++){
+            const cx=s*width/4,cy=.61+j
+            for(const t of sides){
+              box(cx+t*(width/4-.13),cy,face+.155,.044,.755,.042,frame,plain)
+              box(cx,cy+t*.355,face+.155,width/2-.24,.045,.042,frame,plain)
+            }
+          }
         }
         const sx=s*pitch*.327
         box(sx,y+2.16,-5.56,pane,2.5,.25,glass,plain)
         for(let k=-3;k<=3;k++)box(sx+k*pane*.13,y+2.16,-5.28,.031,2.5,.035,iron,plain)
+        for(const h of [1.56,2.76])for(const t of [-1,0,1])
+          put(new RingGeometry(pane*.127-.014,pane*.127+.014,14),sx+t*pane*.26,y+h,-5.266,iron,plain)
         for(const sign of sides)box(sx+sign*(pane/2+.036),y+2.16,-5.39,.11,2.48,.72,tint)
         for(const h of [1.33,2.99])box(sx,y+h,-5.28,pane,.052,.058,iron,plain)
         for(const h of [.94,3.39])box(sx,y+h,-5.35,pane+.17,.15,.87,plaster)
