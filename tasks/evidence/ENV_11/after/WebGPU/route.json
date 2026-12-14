@@ -1,0 +1,661 @@
+{
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.58",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "files": {
+    "dist/index.html": {
+      "bytes": 773,
+      "sha256": "3dcf018e9e6a3660143ef2cb2fd2582a0e936c6c75cf1c00400309ac67b95f6f"
+    },
+    "dist/terrain.txt": {
+      "bytes": 358,
+      "sha256": "ed2ef94019b8c5c85f07b96c9045843346eaad0f009b7131eede4f44e553a582"
+    },
+    "dist/assets/arm-Biz9Tqp6.png": {
+      "bytes": 807841,
+      "sha256": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+    },
+    "dist/assets/arm-HGwC1jIV.png": {
+      "bytes": 1629116,
+      "sha256": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+    },
+    "dist/assets/bark-C8ANRV_t.jpg": {
+      "bytes": 274974,
+      "sha256": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+    },
+    "dist/assets/diff-BBZpmQ5A.png": {
+      "bytes": 1315020,
+      "sha256": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+    },
+    "dist/assets/diff-CYIYowSD.png": {
+      "bytes": 866761,
+      "sha256": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+    },
+    "dist/assets/grass-DYMd8c8u.jpg": {
+      "bytes": 578110,
+      "sha256": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+    },
+    "dist/assets/index-BB2UdIFC.css": {
+      "bytes": 2379,
+      "sha256": "6b9d59580e62e53ce75bff8d7380b3f55d3013b30177a3e90d89104a68ec10f2"
+    },
+    "dist/assets/index-BoiPOemi.js": {
+      "bytes": 885126,
+      "sha256": "aa0271448062ec143b2e0166d4743684b8ad2361e0e78399ace0c879922cd5d6"
+    },
+    "dist/assets/kiara_1_dawn_2k-UCgBu0ch.hdr": {
+      "bytes": 6149550,
+      "sha256": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+    },
+    "dist/assets/nor_gl-BxGD78Bv.png": {
+      "bytes": 1961915,
+      "sha256": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+    },
+    "dist/assets/nor_gl-DWZMrlqP.png": {
+      "bytes": 1362938,
+      "sha256": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+    },
+    "dist/assets/ridges-Tz9dkjxu.png": {
+      "bytes": 623690,
+      "sha256": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+    },
+    "dist/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg": {
+      "bytes": 3593615,
+      "sha256": "3e2cba8752467042c6701df13ac852f13827c7d9998705c48f463e09ddc3997d"
+    },
+    "dist/assets/square_cobblestone_diff_2k-BlKnqU28.jpg": {
+      "bytes": 4454725,
+      "sha256": "a6c5e0e7c4218ec10ddf9c7eb16709ab9e6ceafdf1ae5b917fd9129f80816ed4"
+    },
+    "dist/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg": {
+      "bytes": 3990570,
+      "sha256": "fe0754946e6df5aec23a4d3ec76edfee01b608c6c7777fca97160f2575764885"
+    },
+    "dist/assets/sunrise-JSdPdxgF.js": {
+      "bytes": 10588,
+      "sha256": "9614439a182b630412ce31966ead93d417e0f27219eac0065d9b33743f38a871"
+    }
+  },
+  "bytes": 26445865,
+  "transfer": [
+    {
+      "path": "/",
+      "bytes": 1073
+    },
+    {
+      "path": "/assets/index-BoiPOemi.js",
+      "bytes": 256589
+    },
+    {
+      "path": "/assets/index-BB2UdIFC.css",
+      "bytes": 1251
+    },
+    {
+      "path": "/assets/diff-CYIYowSD.png",
+      "bytes": 867061
+    },
+    {
+      "path": "/assets/nor_gl-BxGD78Bv.png",
+      "bytes": 1962215
+    },
+    {
+      "path": "/assets/arm-Biz9Tqp6.png",
+      "bytes": 808141
+    },
+    {
+      "path": "/assets/ridges-Tz9dkjxu.png",
+      "bytes": 623990
+    },
+    {
+      "path": "/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+      "bytes": 3593915
+    },
+    {
+      "path": "/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+      "bytes": 3990870
+    },
+    {
+      "path": "/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+      "bytes": 4455025
+    },
+    {
+      "path": "/assets/bark-C8ANRV_t.jpg",
+      "bytes": 275274
+    },
+    {
+      "path": "/assets/grass-DYMd8c8u.jpg",
+      "bytes": 578410
+    },
+    {
+      "path": "/assets/diff-BBZpmQ5A.png",
+      "bytes": 1315320
+    },
+    {
+      "path": "/assets/nor_gl-DWZMrlqP.png",
+      "bytes": 1363238
+    },
+    {
+      "path": "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+      "bytes": 4724077
+    },
+    {
+      "path": "/assets/arm-HGwC1jIV.png",
+      "bytes": 1629416
+    }
+  ],
+  "results": [
+    {
+      "mood": "Amanecer",
+      "pose": "Jardines",
+      "calls": 108,
+      "cpuMs": 2.4000000953674316,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 2042,
+          "calls": 108,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 2091.9000000953674,
+          "calls": 108,
+          "cpu": 2.5999999046325684
+        },
+        {
+          "start": 2124.5,
+          "calls": 108,
+          "cpu": 2.4000000953674316
+        },
+        {
+          "start": 2174.800000190735,
+          "calls": 108,
+          "cpu": 3
+        },
+        {
+          "start": 2208.600000143051,
+          "calls": 108,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "start": 2258.600000143051,
+          "calls": 108,
+          "cpu": 3.0999999046325684
+        },
+        {
+          "start": 2308.600000143051,
+          "calls": 108,
+          "cpu": 6.8999998569488525
+        },
+        {
+          "start": 2341.9000000953674,
+          "calls": 108,
+          "cpu": 2.4000000953674316
+        },
+        {
+          "start": 2391.800000190735,
+          "calls": 108,
+          "cpu": 1.5999999046325684
+        },
+        {
+          "start": 2441.9000000953674,
+          "calls": 108,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 2491.2000000476837,
+          "calls": 108,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 2525.2000000476837,
+          "calls": 108,
+          "cpu": 2.299999952316284
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Alameda",
+      "calls": 101,
+      "cpuMs": 4.6000001430511475,
+      "intervalMs": 50.09999990463257,
+      "samples": [
+        {
+          "start": 2858.600000143051,
+          "calls": 101,
+          "cpu": 2.3999998569488525
+        },
+        {
+          "start": 2908,
+          "calls": 101,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 2958.600000143051,
+          "calls": 101,
+          "cpu": 2.3999998569488525
+        },
+        {
+          "start": 3008.600000143051,
+          "calls": 101,
+          "cpu": 2.5
+        },
+        {
+          "start": 3058.7000000476837,
+          "calls": 101,
+          "cpu": 6.6000001430511475
+        },
+        {
+          "start": 3107.9000000953674,
+          "calls": 101,
+          "cpu": 7
+        },
+        {
+          "start": 3158.4000000953674,
+          "calls": 101,
+          "cpu": 5.200000047683716
+        },
+        {
+          "start": 3208.2000000476837,
+          "calls": 101,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 3258.9000000953674,
+          "calls": 101,
+          "cpu": 6.400000095367432
+        },
+        {
+          "start": 3308.100000143051,
+          "calls": 101,
+          "cpu": 3.8999998569488525
+        },
+        {
+          "start": 3358.4000000953674,
+          "calls": 101,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 3408.7000000476837,
+          "calls": 101,
+          "cpu": 4.6000001430511475
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Galería",
+      "calls": 117,
+      "cpuMs": 4.6000001430511475,
+      "intervalMs": 49.299999952316284,
+      "samples": [
+        {
+          "start": 3725.2000000476837,
+          "calls": 117,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 3775.100000143051,
+          "calls": 117,
+          "cpu": 2.5
+        },
+        {
+          "start": 3824.800000190735,
+          "calls": 117,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "start": 3875.4000000953674,
+          "calls": 117,
+          "cpu": 6.200000047683716
+        },
+        {
+          "start": 3908.600000143051,
+          "calls": 117,
+          "cpu": 2.700000047683716
+        },
+        {
+          "start": 3958.7000000476837,
+          "calls": 117,
+          "cpu": 6.1000001430511475
+        },
+        {
+          "start": 3992,
+          "calls": 117,
+          "cpu": 4
+        },
+        {
+          "start": 4025.2000000476837,
+          "calls": 117,
+          "cpu": 4.1000001430511475
+        },
+        {
+          "start": 4074.5,
+          "calls": 117,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 4108.600000143051,
+          "calls": 117,
+          "cpu": 5.5
+        },
+        {
+          "start": 4158.800000190735,
+          "calls": 117,
+          "cpu": 6.299999952316284
+        },
+        {
+          "start": 4191.700000047684,
+          "calls": 117,
+          "cpu": 6.1000001430511475
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Misti",
+      "calls": 96,
+      "cpuMs": 4.700000047683716,
+      "intervalMs": 49.89999985694885,
+      "samples": [
+        {
+          "start": 4508.400000095367,
+          "calls": 96,
+          "cpu": 2
+        },
+        {
+          "start": 4541.300000190735,
+          "calls": 96,
+          "cpu": 2
+        },
+        {
+          "start": 4591.900000095367,
+          "calls": 96,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 4624.700000047684,
+          "calls": 96,
+          "cpu": 3.4000000953674316
+        },
+        {
+          "start": 4675.200000047684,
+          "calls": 96,
+          "cpu": 5.5
+        },
+        {
+          "start": 4724.800000190735,
+          "calls": 96,
+          "cpu": 4.5
+        },
+        {
+          "start": 4774.800000190735,
+          "calls": 96,
+          "cpu": 5.599999904632568
+        },
+        {
+          "start": 4825.300000190735,
+          "calls": 96,
+          "cpu": 6.799999952316284
+        },
+        {
+          "start": 4858.800000190735,
+          "calls": 96,
+          "cpu": 6
+        },
+        {
+          "start": 4908.700000047684,
+          "calls": 96,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 4941.800000190735,
+          "calls": 96,
+          "cpu": 2.5
+        },
+        {
+          "start": 4992,
+          "calls": 96,
+          "cpu": 4.700000047683716
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Paseo",
+      "calls": 114,
+      "cpuMs": 4,
+      "intervalMs": 49.09999990463257,
+      "samples": [
+        {
+          "start": 5275.100000143051,
+          "calls": 114,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 5308.400000095367,
+          "calls": 114,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 5358.400000095367,
+          "calls": 114,
+          "cpu": 2.4000000953674316
+        },
+        {
+          "start": 5391.700000047684,
+          "calls": 114,
+          "cpu": 2.5
+        },
+        {
+          "start": 5441.800000190735,
+          "calls": 114,
+          "cpu": 4
+        },
+        {
+          "start": 5491.200000047684,
+          "calls": 114,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 5542.100000143051,
+          "calls": 114,
+          "cpu": 6.5
+        },
+        {
+          "start": 5575.400000095367,
+          "calls": 114,
+          "cpu": 5.099999904632568
+        },
+        {
+          "start": 5624.5,
+          "calls": 114,
+          "cpu": 5
+        },
+        {
+          "start": 5658.700000047684,
+          "calls": 114,
+          "cpu": 7.6000001430511475
+        },
+        {
+          "start": 5691.100000143051,
+          "calls": 114,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 5741.200000047684,
+          "calls": 114,
+          "cpu": 5.299999952316284
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Pileta",
+      "calls": 104,
+      "cpuMs": 2.5,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 6058.300000190735,
+          "calls": 104,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 6108.400000095367,
+          "calls": 104,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 6158.100000143051,
+          "calls": 104,
+          "cpu": 1.5
+        },
+        {
+          "start": 6208.400000095367,
+          "calls": 104,
+          "cpu": 1.5
+        },
+        {
+          "start": 6241.600000143051,
+          "calls": 104,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 6291.600000143051,
+          "calls": 104,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 6341.700000047684,
+          "calls": 104,
+          "cpu": 2.5
+        },
+        {
+          "start": 6391,
+          "calls": 104,
+          "cpu": 2.6000001430511475
+        },
+        {
+          "start": 6442,
+          "calls": 104,
+          "cpu": 3.9000000953674316
+        },
+        {
+          "start": 6491.800000190735,
+          "calls": 104,
+          "cpu": 6.599999904632568
+        },
+        {
+          "start": 6540.800000190735,
+          "calls": 104,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 6591.800000190735,
+          "calls": 104,
+          "cpu": 4.5
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Apertura",
+      "calls": 118,
+      "cpuMs": 5.700000047683716,
+      "intervalMs": 49.80000019073486,
+      "samples": [
+        {
+          "start": 6858.400000095367,
+          "calls": 118,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 6908.300000190735,
+          "calls": 118,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 6957.900000095367,
+          "calls": 118,
+          "cpu": 2.799999952316284
+        },
+        {
+          "start": 7007.600000143051,
+          "calls": 118,
+          "cpu": 5.099999904632568
+        },
+        {
+          "start": 7058,
+          "calls": 118,
+          "cpu": 7.200000047683716
+        },
+        {
+          "start": 7107.700000047684,
+          "calls": 118,
+          "cpu": 6
+        },
+        {
+          "start": 7158.600000143051,
+          "calls": 118,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 7191.900000095367,
+          "calls": 118,
+          "cpu": 4.799999952316284
+        },
+        {
+          "start": 7241.300000190735,
+          "calls": 118,
+          "cpu": 6.099999904632568
+        },
+        {
+          "start": 7292,
+          "calls": 118,
+          "cpu": 7.700000047683716
+        },
+        {
+          "start": 7342,
+          "calls": 118,
+          "cpu": 6.900000095367432
+        },
+        {
+          "start": 7391.800000190735,
+          "calls": 118,
+          "cpu": 5.5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "layers": {
+    "Furniture": {
+      "draws": 7,
+      "triangles": 182512
+    },
+    "Palm 0": {
+      "draws": 3,
+      "triangles": 128744
+    },
+    "Palm 1": {
+      "draws": 3,
+      "triangles": 116480
+    },
+    "Broadleaf": {
+      "draws": 3,
+      "triangles": 31480
+    },
+    "Hedge": {
+      "draws": 4,
+      "triangles": 27072
+    },
+    "Roses": {
+      "draws": 2,
+      "triangles": 12704
+    }
+  }
+}

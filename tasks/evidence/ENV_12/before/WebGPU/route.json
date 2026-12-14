@@ -1,0 +1,704 @@
+{
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.58",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "files": {
+    "dist/index.html": {
+      "bytes": 773,
+      "sha256": "3dcf018e9e6a3660143ef2cb2fd2582a0e936c6c75cf1c00400309ac67b95f6f"
+    },
+    "dist/terrain.txt": {
+      "bytes": 358,
+      "sha256": "ed2ef94019b8c5c85f07b96c9045843346eaad0f009b7131eede4f44e553a582"
+    },
+    "dist/assets/arm-Biz9Tqp6.png": {
+      "bytes": 807841,
+      "sha256": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+    },
+    "dist/assets/arm-HGwC1jIV.png": {
+      "bytes": 1629116,
+      "sha256": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+    },
+    "dist/assets/bark-C8ANRV_t.jpg": {
+      "bytes": 274974,
+      "sha256": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+    },
+    "dist/assets/diff-BBZpmQ5A.png": {
+      "bytes": 1315020,
+      "sha256": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+    },
+    "dist/assets/diff-CYIYowSD.png": {
+      "bytes": 866761,
+      "sha256": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+    },
+    "dist/assets/grass-DYMd8c8u.jpg": {
+      "bytes": 578110,
+      "sha256": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+    },
+    "dist/assets/index-BB2UdIFC.css": {
+      "bytes": 2379,
+      "sha256": "6b9d59580e62e53ce75bff8d7380b3f55d3013b30177a3e90d89104a68ec10f2"
+    },
+    "dist/assets/index-BoiPOemi.js": {
+      "bytes": 885126,
+      "sha256": "aa0271448062ec143b2e0166d4743684b8ad2361e0e78399ace0c879922cd5d6"
+    },
+    "dist/assets/kiara_1_dawn_2k-UCgBu0ch.hdr": {
+      "bytes": 6149550,
+      "sha256": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+    },
+    "dist/assets/nor_gl-BxGD78Bv.png": {
+      "bytes": 1961915,
+      "sha256": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+    },
+    "dist/assets/nor_gl-DWZMrlqP.png": {
+      "bytes": 1362938,
+      "sha256": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+    },
+    "dist/assets/ridges-Tz9dkjxu.png": {
+      "bytes": 623690,
+      "sha256": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+    },
+    "dist/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg": {
+      "bytes": 3593615,
+      "sha256": "3e2cba8752467042c6701df13ac852f13827c7d9998705c48f463e09ddc3997d"
+    },
+    "dist/assets/square_cobblestone_diff_2k-BlKnqU28.jpg": {
+      "bytes": 4454725,
+      "sha256": "a6c5e0e7c4218ec10ddf9c7eb16709ab9e6ceafdf1ae5b917fd9129f80816ed4"
+    },
+    "dist/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg": {
+      "bytes": 3990570,
+      "sha256": "fe0754946e6df5aec23a4d3ec76edfee01b608c6c7777fca97160f2575764885"
+    },
+    "dist/assets/sunrise-JSdPdxgF.js": {
+      "bytes": 10588,
+      "sha256": "9614439a182b630412ce31966ead93d417e0f27219eac0065d9b33743f38a871"
+    }
+  },
+  "bytes": 26445865,
+  "transfer": [
+    {
+      "path": "/",
+      "bytes": 1073
+    },
+    {
+      "path": "/assets/index-BoiPOemi.js",
+      "bytes": 256589
+    },
+    {
+      "path": "/assets/index-BB2UdIFC.css",
+      "bytes": 1251
+    },
+    {
+      "path": "/assets/arm-Biz9Tqp6.png",
+      "bytes": 808141
+    },
+    {
+      "path": "/assets/diff-CYIYowSD.png",
+      "bytes": 867061
+    },
+    {
+      "path": "/assets/nor_gl-BxGD78Bv.png",
+      "bytes": 1962215
+    },
+    {
+      "path": "/assets/ridges-Tz9dkjxu.png",
+      "bytes": 623990
+    },
+    {
+      "path": "/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+      "bytes": 4455025
+    },
+    {
+      "path": "/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+      "bytes": 3990870
+    },
+    {
+      "path": "/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+      "bytes": 3593915
+    },
+    {
+      "path": "/assets/bark-C8ANRV_t.jpg",
+      "bytes": 275274
+    },
+    {
+      "path": "/assets/grass-DYMd8c8u.jpg",
+      "bytes": 578410
+    },
+    {
+      "path": "/assets/diff-BBZpmQ5A.png",
+      "bytes": 1315320
+    },
+    {
+      "path": "/assets/nor_gl-DWZMrlqP.png",
+      "bytes": 1363238
+    },
+    {
+      "path": "/assets/arm-HGwC1jIV.png",
+      "bytes": 1629416
+    },
+    {
+      "path": "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+      "bytes": 4724077
+    }
+  ],
+  "results": [
+    {
+      "mood": "Amanecer",
+      "pose": "Pileta",
+      "calls": 104,
+      "cpuMs": 4.1000001430511475,
+      "intervalMs": 49.80000019073486,
+      "samples": [
+        {
+          "start": 3067.7999999523163,
+          "calls": 104,
+          "cpu": 2.4000000953674316
+        },
+        {
+          "start": 3118.5999999046326,
+          "calls": 104,
+          "cpu": 2.5
+        },
+        {
+          "start": 3151.899999856949,
+          "calls": 104,
+          "cpu": 2.9000000953674316
+        },
+        {
+          "start": 3202.0999999046326,
+          "calls": 104,
+          "cpu": 5.1000001430511475
+        },
+        {
+          "start": 3251.899999856949,
+          "calls": 104,
+          "cpu": 4.1000001430511475
+        },
+        {
+          "start": 3285.2999999523163,
+          "calls": 104,
+          "cpu": 6
+        },
+        {
+          "start": 3335.2999999523163,
+          "calls": 104,
+          "cpu": 6.799999952316284
+        },
+        {
+          "start": 3385.399999856949,
+          "calls": 104,
+          "cpu": 6.300000190734863
+        },
+        {
+          "start": 3435.2000000476837,
+          "calls": 104,
+          "cpu": 2.799999952316284
+        },
+        {
+          "start": 3468.5,
+          "calls": 104,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 3518.7000000476837,
+          "calls": 104,
+          "cpu": 7.099999904632568
+        },
+        {
+          "start": 3551.2999999523163,
+          "calls": 104,
+          "cpu": 2.0999999046325684
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Cascadas",
+      "calls": 95,
+      "cpuMs": 5,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 3851.899999856949,
+          "calls": 95,
+          "cpu": 2
+        },
+        {
+          "start": 3901.7999999523163,
+          "calls": 95,
+          "cpu": 2.299999952316284
+        },
+        {
+          "start": 3935.0999999046326,
+          "calls": 95,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 3985.2000000476837,
+          "calls": 95,
+          "cpu": 2.299999952316284
+        },
+        {
+          "start": 4035.2999999523163,
+          "calls": 95,
+          "cpu": 4.900000095367432
+        },
+        {
+          "start": 4085.2999999523163,
+          "calls": 95,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 4135.399999856949,
+          "calls": 95,
+          "cpu": 5.400000095367432
+        },
+        {
+          "start": 4185.200000047684,
+          "calls": 95,
+          "cpu": 6.3999998569488525
+        },
+        {
+          "start": 4218.700000047684,
+          "calls": 95,
+          "cpu": 5.599999904632568
+        },
+        {
+          "start": 4268.700000047684,
+          "calls": 95,
+          "cpu": 6.199999809265137
+        },
+        {
+          "start": 4318.700000047684,
+          "calls": 95,
+          "cpu": 5
+        },
+        {
+          "start": 4368.700000047684,
+          "calls": 95,
+          "cpu": 6.5
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Tuturutu",
+      "calls": 91,
+      "cpuMs": 3.700000047683716,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 5684.099999904633,
+          "calls": 91,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 5735.200000047684,
+          "calls": 91,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 5768.399999856949,
+          "calls": 91,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 5818.5,
+          "calls": 91,
+          "cpu": 3.5999999046325684
+        },
+        {
+          "start": 5868.700000047684,
+          "calls": 91,
+          "cpu": 5.8999998569488525
+        },
+        {
+          "start": 5901.599999904633,
+          "calls": 91,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 5952,
+          "calls": 91,
+          "cpu": 5.099999904632568
+        },
+        {
+          "start": 5985.099999904633,
+          "calls": 91,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 6035.299999952316,
+          "calls": 91,
+          "cpu": 5.299999952316284
+        },
+        {
+          "start": 6068.5,
+          "calls": 91,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 6117.599999904633,
+          "calls": 91,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 6167.5,
+          "calls": 91,
+          "cpu": 4.299999952316284
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Trompeta",
+      "calls": 85,
+      "cpuMs": 4.200000047683716,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 6484.099999904633,
+          "calls": 85,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 6534.700000047684,
+          "calls": 85,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 6584.399999856949,
+          "calls": 85,
+          "cpu": 4.400000095367432
+        },
+        {
+          "start": 6634.399999856949,
+          "calls": 85,
+          "cpu": 4.5
+        },
+        {
+          "start": 6667.599999904633,
+          "calls": 85,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 6717.599999904633,
+          "calls": 85,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 6750.799999952316,
+          "calls": 85,
+          "cpu": 4.5
+        },
+        {
+          "start": 6801,
+          "calls": 85,
+          "cpu": 4.3999998569488525
+        },
+        {
+          "start": 6834.399999856949,
+          "calls": 85,
+          "cpu": 5.200000047683716
+        },
+        {
+          "start": 6884.399999856949,
+          "calls": 85,
+          "cpu": 4
+        },
+        {
+          "start": 6934.399999856949,
+          "calls": 85,
+          "cpu": 4
+        },
+        {
+          "start": 6967.5,
+          "calls": 85,
+          "cpu": 2.5
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Pileta",
+      "calls": 104,
+      "cpuMs": 5.299999952316284,
+      "intervalMs": 49.799999952316284,
+      "samples": [
+        {
+          "start": 7284.899999856949,
+          "calls": 104,
+          "cpu": 2.3000001907348633
+        },
+        {
+          "start": 7334.200000047684,
+          "calls": 104,
+          "cpu": 2.3999998569488525
+        },
+        {
+          "start": 7384.299999952316,
+          "calls": 104,
+          "cpu": 5.299999952316284
+        },
+        {
+          "start": 7417.700000047684,
+          "calls": 104,
+          "cpu": 5.299999952316284
+        },
+        {
+          "start": 7467.799999952316,
+          "calls": 104,
+          "cpu": 4.5
+        },
+        {
+          "start": 7517.5,
+          "calls": 104,
+          "cpu": 5
+        },
+        {
+          "start": 7567.799999952316,
+          "calls": 104,
+          "cpu": 6.299999952316284
+        },
+        {
+          "start": 7617.599999904633,
+          "calls": 104,
+          "cpu": 6.200000047683716
+        },
+        {
+          "start": 7667.700000047684,
+          "calls": 104,
+          "cpu": 8
+        },
+        {
+          "start": 7717.5,
+          "calls": 104,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 7751,
+          "calls": 104,
+          "cpu": 6.099999904632568
+        },
+        {
+          "start": 7801,
+          "calls": 104,
+          "cpu": 5
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Cascadas",
+      "calls": 95,
+      "cpuMs": 4.099999904632568,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 8100.799999952316,
+          "calls": 95,
+          "cpu": 1.2999999523162842
+        },
+        {
+          "start": 8150.799999952316,
+          "calls": 95,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 8200.799999952316,
+          "calls": 95,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 8250.899999856949,
+          "calls": 95,
+          "cpu": 6.6000001430511475
+        },
+        {
+          "start": 8284.700000047684,
+          "calls": 95,
+          "cpu": 4.699999809265137
+        },
+        {
+          "start": 8334.200000047684,
+          "calls": 95,
+          "cpu": 2
+        },
+        {
+          "start": 8384.5,
+          "calls": 95,
+          "cpu": 6.799999952316284
+        },
+        {
+          "start": 8434.200000047684,
+          "calls": 95,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "start": 8467.5,
+          "calls": 95,
+          "cpu": 2.5999999046325684
+        },
+        {
+          "start": 8517.700000047684,
+          "calls": 95,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 8551.099999904633,
+          "calls": 95,
+          "cpu": 6.1000001430511475
+        },
+        {
+          "start": 8601.099999904633,
+          "calls": 95,
+          "cpu": 5.1000001430511475
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Tuturutu",
+      "calls": 91,
+      "cpuMs": 4.700000047683716,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 8884.200000047684,
+          "calls": 91,
+          "cpu": 1.5999999046325684
+        },
+        {
+          "start": 8934.099999904633,
+          "calls": 91,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 8984.200000047684,
+          "calls": 91,
+          "cpu": 2.5999999046325684
+        },
+        {
+          "start": 9034.399999856949,
+          "calls": 91,
+          "cpu": 5.6000001430511475
+        },
+        {
+          "start": 9067.700000047684,
+          "calls": 91,
+          "cpu": 5
+        },
+        {
+          "start": 9117.700000047684,
+          "calls": 91,
+          "cpu": 6.199999809265137
+        },
+        {
+          "start": 9167.599999904633,
+          "calls": 91,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 9217.599999904633,
+          "calls": 91,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 9267.599999904633,
+          "calls": 91,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 9317.5,
+          "calls": 91,
+          "cpu": 4.700000047683716
+        },
+        {
+          "start": 9351.5,
+          "calls": 91,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 9400.899999856949,
+          "calls": 91,
+          "cpu": 6.1000001430511475
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Trompeta",
+      "calls": 85,
+      "cpuMs": 4.400000095367432,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 9734.200000047684,
+          "calls": 85,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 9767.5,
+          "calls": 85,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 9817.799999952316,
+          "calls": 85,
+          "cpu": 3.9000000953674316
+        },
+        {
+          "start": 9851.099999904633,
+          "calls": 85,
+          "cpu": 5.400000095367432
+        },
+        {
+          "start": 9901,
+          "calls": 85,
+          "cpu": 5
+        },
+        {
+          "start": 9950.899999856949,
+          "calls": 85,
+          "cpu": 3.8000001907348633
+        },
+        {
+          "start": 9984.399999856949,
+          "calls": 85,
+          "cpu": 5.300000190734863
+        },
+        {
+          "start": 10034.299999952316,
+          "calls": 85,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 10067.599999904633,
+          "calls": 85,
+          "cpu": 4
+        },
+        {
+          "start": 10117.799999952316,
+          "calls": 85,
+          "cpu": 4.400000095367432
+        },
+        {
+          "start": 10167.700000047684,
+          "calls": 85,
+          "cpu": 4.799999952316284
+        },
+        {
+          "start": 10217.700000047684,
+          "calls": 85,
+          "cpu": 6.199999809265137
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

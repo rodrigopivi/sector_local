@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arequipa · Photo comparisons</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1600px;padding:clamp(14px,3vw,48px);background:#14191a;color:#f7efdf;font:16px/1.45 system-ui,sans-serif}
+header,nav,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,figcaption,footer{color:#bbbeb5;font-size:13px}
+header small{letter-spacing:.16em;text-transform:uppercase;color:#edc592}
+h1{font:normal clamp(28px,4vw,52px) Georgia,serif;letter-spacing:-.03em;margin:8px 0 16px}
+a{color:#efc891;text-underline-offset:4px}
+nav{border-block:1px solid #444c49;padding:12px 0}
+button,select{background:#232b2c;color:inherit;border:1px solid #57605d;border-radius:6px;padding:10px 14px;font:inherit;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#efc891}
+nav div{display:flex;gap:8px;align-items:center}
+main,section{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;min-width:0}
+figcaption{padding:14px 0 8px}
+figure a{display:grid;background:#0c0e0f}
+img{width:100%;height:clamp(270px,46vh,650px);object-fit:contain}
+section{margin:18px 0;border-left:3px solid #d9b176;padding-left:18px}
+p{margin:5px 0}
+footer{border-top:1px solid #444c49;padding-top:14px}
+@media(max-width:740px){main,section{grid-template-columns:1fr;gap:6px}img{height:30vh}nav select{width:100%}nav div{width:100%;justify-content:space-between}}
+</style>
+<header><small>Arequipa · A2P / Visual review</small><a href="../../../references/README.md">Photo credits</a></header>
+<h1>Plaza de Armas</h1>
+<nav><select aria-label="Comparison"></select><div><button id="prev">← Previous</button><small id="position" aria-live="polite"></small><button id="next">Next →</button></div></nav>
+<main>
+<figure><figcaption>Reference photo <span id="ref"></span></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<figure><figcaption>ART_02 · Baseline <span id="view"></span></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+</main>
+<section aria-live="polite"><div><small id="owner"></small><p id="gap"></p></div><div><small>View limits</small><p id="limit"></p></div></section>
+<footer><span>Select either image to inspect the original. Use ← and → to change views.</span><a id="compact">Compact render</a><a href="../../ROADMAP.md">Roadmap</a></footer>
+<script>
+const pairs=[
+ ['Cathedral façade','00','Fachada','ENV_10 · ART_05','Deepen the tower openings and sculpt the cornices. The broad pale walls need contrasting joints and weathering around the plinth.','Both look along the façade. The photo contains more of the street, with a different angle on the end wall.'],
+ ['Portal de Flores','10','Calle Flores','ART_05 · ENV_10','Bring out the worn paving joints and build deeper shadow inside the column bays. The uniform dark road loses its surface pattern.','Both look down the street. The photo has stronger direct sun. Compare relief and curb scale before color.'],
+ ['Municipal gallery','21','Bandera','ENV_10','Restore roof finials, recessed bays and flag folds. Vary the value of the stone around each opening.','The close photo shows mainly the upper gallery. The render includes both levels.'],
+ ['San Agustín','37','San Agustín','ENV_10 · ART_05','Break up repeated shopfronts and refine balcony projections and the column bases along the west side.','The photo is shaded. Compare the perspective of the arch line. Only REF_03 can establish the puzzle count.'],
+ ['Gardens and paths','48','Jardines','ENV_11 · ART_05','Build a denser edge between lawn and paving. Vary palm heights, trunk lean and shade. Check the scale of the chain posts.','The render is closer to a lamp. The fountain and perimeter chain are the shared landmarks.'],
+ ['Fountain basin','411','Pileta','ENV_12','Replace the straight curtain of water with broken streams and impact spray. Round the basin edges and weather the stone near the waterline.','The background faces a different frontage. Compare the pool lip and tiers against one another.'],
+ ['Tuturutu','419','Trompeta','ENV_12','Refine the face, garment folds and metal finish. Preserve the trumpet silhouette from the path as well as up close.','Night lighting and a different angle obscure the patina. Never infer the puzzle bearing from this pair.'],
+ ['Misti and skyline','033','Misti','ART_06 · ENV_11','Recover depth between the ridges and tower silhouettes. Compare atmospheric contrast and the irregular height of the foreground canopy.','Both are elevated views. The photo shows more of the plaza. Neither is a player-height proof.'],
+ ['Nave and pews','616','Nave','ENV_13 · ART_06','Model the ornamental vault borders and soften the bright capitals. Give the polished aisle and wood highlights that respond to the lamps.','The portrait photo emphasizes the ceiling and floor. Compare adjacent bays and central aisle width before judging length.'],
+ ['Altar and choir stalls','62','Altar','ENV_13','Replace flat choir panels with recessed carvings. Add relief and varied gilding around the altar and sanctuary ribs.','The photograph looks across the sanctuary. The centered render hides the side detail behind the front stalls. Add an oblique review pose.'],
+ ['Pipe organ','54','Órgano','ENV_13','Refine the crown figures, carved case and metallic pipe highlights. Keep the central mounting area legible at eye level.','Different framing and exposure. The blank mount is fictional and should stay empty until the story reveal.'],
+ ['Night lighting','417','light-Ocaso-Apertura','ART_06 · FX_04','Separate the cool fountain illumination from the warm tower lighting. Capture a closer night view before testing puddle reflections.','The baseline is a wide, dry dusk view. The photo is a night close-up and provides no evidence of rain or wet paving.']
+]
+const el=id=>document.getElementById(id)
+const menu=document.querySelector('select')
+pairs.forEach(([title],i)=>menu.add(new Option(title,i)))
+function show(index){
+ const i=(index+pairs.length)%pairs.length
+ menu.selectedIndex=i
+ const [title,ref,pose,owner,gap,limit]=pairs[i]
+ const file=encodeURIComponent((pose.startsWith('light-')?'':'plaza-')+pose)+'.png'
+ const paths=['../../../references/'+ref+'.jpg','../ART_02/desktop/'+file]
+ document.querySelectorAll('img').forEach((img,j)=>{
+   img.parentElement.href=img.src=paths[j]
+   img.alt=title+(j?' in the browser':' in Arequipa')
+ })
+ el('compact').href='../ART_02/compact/'+file
+ el('ref').textContent=ref+'.jpg'
+ el('view').textContent=pose.replace('light-Ocaso-','Ocaso · ')
+ el('position').textContent=(i+1)+' / '+pairs.length
+ el('owner').textContent=owner
+ el('gap').textContent=gap
+ el('limit').textContent=limit
+}
+menu.onchange=()=>show(menu.selectedIndex)
+el('prev').onclick=()=>show(menu.selectedIndex-1)
+el('next').onclick=()=>show(menu.selectedIndex+1)
+document.addEventListener('keydown',e=>{
+ if(e.target===menu||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft')el('prev').click()
+ if(e.key==='ArrowRight')el('next').click()
+})
+show(0)
+</script>
+</html>

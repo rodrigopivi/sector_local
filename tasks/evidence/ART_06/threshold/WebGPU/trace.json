@@ -1,0 +1,378 @@
+{
+  "backend": "WebGPU",
+  "trace": [
+    {
+      "direction": "in",
+      "step": 0,
+      "phase": 2,
+      "file": "in-0.png"
+    },
+    {
+      "direction": "in",
+      "step": 1,
+      "phase": 2.0065,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 2,
+      "phase": 2.0255,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 3,
+      "phase": 2.056,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 4,
+      "phase": 2.0972,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 5,
+      "phase": 2.1481,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 6,
+      "phase": 2.208,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 7,
+      "phase": 2.2759,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 8,
+      "phase": 2.3508,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 9,
+      "phase": 2.432,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 10,
+      "phase": 2.5185,
+      "file": "in-10.png"
+    },
+    {
+      "direction": "in",
+      "step": 11,
+      "phase": 2.6095,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 12,
+      "phase": 2.704,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 13,
+      "phase": 2.8012,
+      "file": "in-13.png"
+    },
+    {
+      "direction": "in",
+      "step": 14,
+      "phase": 2.9001,
+      "file": "in-14.png"
+    },
+    {
+      "direction": "in",
+      "step": 15,
+      "phase": 3,
+      "file": "in-15.png"
+    },
+    {
+      "direction": "in",
+      "step": 16,
+      "phase": 3.0999,
+      "file": "in-16.png"
+    },
+    {
+      "direction": "in",
+      "step": 17,
+      "phase": 3.1988,
+      "file": "in-17.png"
+    },
+    {
+      "direction": "in",
+      "step": 18,
+      "phase": 3.296,
+      "file": "in-18.png"
+    },
+    {
+      "direction": "in",
+      "step": 19,
+      "phase": 3.3905,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 20,
+      "phase": 3.4815,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 21,
+      "phase": 3.568,
+      "file": "in-21.png"
+    },
+    {
+      "direction": "in",
+      "step": 22,
+      "phase": 3.6492,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 23,
+      "phase": 3.7241,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 24,
+      "phase": 3.792,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 25,
+      "phase": 3.8519,
+      "file": "in-25.png"
+    },
+    {
+      "direction": "in",
+      "step": 26,
+      "phase": 3.9028,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 27,
+      "phase": 3.944,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 28,
+      "phase": 3.9745,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 29,
+      "phase": 3.9935,
+      "file": null
+    },
+    {
+      "direction": "in",
+      "step": 30,
+      "phase": 4,
+      "file": "in-30.png"
+    },
+    {
+      "direction": "out",
+      "step": 30,
+      "phase": 4,
+      "file": "out-30.png"
+    },
+    {
+      "direction": "out",
+      "step": 29,
+      "phase": 3.9935,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 28,
+      "phase": 3.9745,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 27,
+      "phase": 3.944,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 26,
+      "phase": 3.9028,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 25,
+      "phase": 3.8519,
+      "file": "out-25.png"
+    },
+    {
+      "direction": "out",
+      "step": 24,
+      "phase": 3.792,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 23,
+      "phase": 3.7241,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 22,
+      "phase": 3.6492,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 21,
+      "phase": 3.568,
+      "file": "out-21.png"
+    },
+    {
+      "direction": "out",
+      "step": 20,
+      "phase": 3.4815,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 19,
+      "phase": 3.3905,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 18,
+      "phase": 3.296,
+      "file": "out-18.png"
+    },
+    {
+      "direction": "out",
+      "step": 17,
+      "phase": 3.1988,
+      "file": "out-17.png"
+    },
+    {
+      "direction": "out",
+      "step": 16,
+      "phase": 3.0999,
+      "file": "out-16.png"
+    },
+    {
+      "direction": "out",
+      "step": 15,
+      "phase": 3,
+      "file": "out-15.png"
+    },
+    {
+      "direction": "out",
+      "step": 14,
+      "phase": 2.9001,
+      "file": "out-14.png"
+    },
+    {
+      "direction": "out",
+      "step": 13,
+      "phase": 2.8012,
+      "file": "out-13.png"
+    },
+    {
+      "direction": "out",
+      "step": 12,
+      "phase": 2.704,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 11,
+      "phase": 2.6095,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 10,
+      "phase": 2.5185,
+      "file": "out-10.png"
+    },
+    {
+      "direction": "out",
+      "step": 9,
+      "phase": 2.432,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 8,
+      "phase": 2.3508,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 7,
+      "phase": 2.2759,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 6,
+      "phase": 2.208,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 5,
+      "phase": 2.1481,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 4,
+      "phase": 2.0972,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 3,
+      "phase": 2.056,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 2,
+      "phase": 2.0255,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 1,
+      "phase": 2.0065,
+      "file": null
+    },
+    {
+      "direction": "out",
+      "step": 0,
+      "phase": 2,
+      "file": "out-0.png"
+    }
+  ],
+  "errors": []
+}

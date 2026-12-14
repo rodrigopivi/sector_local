@@ -1,0 +1,56 @@
+import { cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionLocal, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
+import { lamps } from './gardenLayout'
+
+// Approximate the indirect contribution of repeated fixtures on their own
+// receiving surfaces. No additional shadow pass or lights outside each mesh.
+export const fixtures=uniform(0)
+const warm=vec3(1,.57,.23)
+const local=modelWorldMatrixInverse.mul(vec4(positionWorld,1)).xyz
+
+export function arcadePools(pitch:number,floor:number,first:number,last:number){
+  const x=local.x.sub(first).div(pitch).round().mul(pitch).add(first).clamp(first,last)
+  const y=local.y.div(floor).floor().clamp(0,1).mul(floor).add(5.25)
+  const offset=local.sub(vec3(x,y,-2.6))
+  const r2=offset.dot(offset)
+  const floorBounce=offset.y.smoothstep(-5.2,-3).oneMinus().mul(1.3).add(1)
+  const falloff=floorBounce.mul(r2.add(2).reciprocal().mul(2.9)).mul(r2.smoothstep(29,53).oneMinus())
+  return diffuseColor.rgb.mul(warm).mul(falloff).mul(fixtures)
+}
+
+export function towerPools(spacing:number){
+  const p=positionLocal
+  const x=p.x.abs().sub(spacing/2).abs()
+  const lower=vec3(x.sub(3.3),p.y.sub(20.7).mul(.57),p.z.sub(1.8))
+  const upper=vec3(x.sub(1.8),p.y.sub(34.6).mul(.72),p.z.add(.2))
+  const warmLight=lower.dot(lower).add(.84).reciprocal().mul(1.93)
+    .add(upper.dot(upper).add(.96).reciprocal().mul(1.16))
+  const bell=vec3(x,p.y.sub(23.4),p.z.add(3.3))
+  const cool=bell.dot(bell).add(.95).reciprocal().mul(5.3)
+  const light=warm.mul(warmLight).add(vec3(.19,.68,1).mul(cool))
+  return diffuseColor.rgb.mul(light).mul(fixtures).mul(p.y.smoothstep(13,19))
+}
+
+// Four quadrants share three sets of lampposts. Compare squared distances
+// to the actual stations so pavement pools stay put as the camera moves.
+const stations=lamps.filter(([x,z])=>x>0&&z>0)
+export function pathPools(){
+  const offsets=stations.map(([x,z])=>positionWorld.xz.abs().sub(vec3(x,0,z).xz))
+  const r2=offsets.map(d=>d.dot(d)).reduce((a,b)=>a.min(b))
+  return diffuseColor.rgb.mul(warm).mul(fixtures).mul(r2.add(14).reciprocal().mul(5.8))
+    .mul(r2.smoothstep(20,90).oneMinus())
+}
+
+// Reflect the four inner lampposts across the pool plane. Only the water mesh
+// receives this term. The upper dishes are above the lower lanterns.
+export function poolGlints(){
+  const p=positionWorld
+  const view=cameraPosition.sub(p).normalize()
+  const r=view.negate().reflect(normalWorld)
+  const station=stations[0]!
+  const elevation=vec3(0,4.15,0).y.sub(p.y)
+  const image=p.xz.add(r.xz.mul(elevation.div(r.y.max(.035))))
+  const delta=image.abs().sub(vec3(station[0],0,station[1]).xz)
+  const highlight=delta.dot(delta).mul(.65).add(1).reciprocal()
+  const visible=r.y.smoothstep(0,.09).mul(p.y.smoothstep(.55,1).oneMinus())
+  return materialEmissive.add(warm.mul(highlight).mul(visible).mul(fixtures).mul(1.8))
+}

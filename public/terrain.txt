@@ -1,0 +1,4 @@
+Arequipa terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+GLO-30, tile S17 W072. Adapted with local projection, directional shading, simulated snow and distance haze.
+https://registry.opendata.aws/copernicus-dem/

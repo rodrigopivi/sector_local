@@ -1,0 +1,20 @@
+# ENV_09 — Build tunnels
+
+Milestone: B2
+Depends on: QA_05
+Priority: required
+Owner: unassigned
+Blocked by: none
+
+## Outcome
+
+Build a fictional subterranean route with two or three short encounter areas, a seal chamber and return path. Stream it separately.
+
+## Acceptance
+
+- [ ] Inspect lighting with flashlight on and off, lava glow, landmarks, collision and boundaries.
+- [ ] Entry and exit connect without crossing the protected nave or increasing initial download beyond budget.
+
+## Evidence and handoff
+
+Pending

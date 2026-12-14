@@ -1,0 +1,566 @@
+{
+  "backend": "WebGL 2",
+  "chrome": "159.0.8154.58",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "files": {
+    "dist/index.html": {
+      "bytes": 773,
+      "sha256": "926aca2996543e11f949248667736853fcc0c6438c191fd7c36ce1c7d4331644"
+    },
+    "dist/terrain.txt": {
+      "bytes": 358,
+      "sha256": "ed2ef94019b8c5c85f07b96c9045843346eaad0f009b7131eede4f44e553a582"
+    },
+    "dist/assets/arm-Biz9Tqp6.png": {
+      "bytes": 807841,
+      "sha256": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+    },
+    "dist/assets/arm-HGwC1jIV.png": {
+      "bytes": 1629116,
+      "sha256": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+    },
+    "dist/assets/bark-C8ANRV_t.jpg": {
+      "bytes": 274974,
+      "sha256": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+    },
+    "dist/assets/diff-BBZpmQ5A.png": {
+      "bytes": 1315020,
+      "sha256": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+    },
+    "dist/assets/diff-CYIYowSD.png": {
+      "bytes": 866761,
+      "sha256": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+    },
+    "dist/assets/grass-DYMd8c8u.jpg": {
+      "bytes": 578110,
+      "sha256": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+    },
+    "dist/assets/index-BB2UdIFC.css": {
+      "bytes": 2379,
+      "sha256": "6b9d59580e62e53ce75bff8d7380b3f55d3013b30177a3e90d89104a68ec10f2"
+    },
+    "dist/assets/index-CXZD43mo.js": {
+      "bytes": 888102,
+      "sha256": "ff46d434f482dfcedaf12346eed39f3230ce3fd98859715c8c68e91f2790512b"
+    },
+    "dist/assets/kiara_1_dawn_2k-UCgBu0ch.hdr": {
+      "bytes": 6149550,
+      "sha256": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+    },
+    "dist/assets/nor_gl-BxGD78Bv.png": {
+      "bytes": 1961915,
+      "sha256": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+    },
+    "dist/assets/nor_gl-DWZMrlqP.png": {
+      "bytes": 1362938,
+      "sha256": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+    },
+    "dist/assets/ridges-Tz9dkjxu.png": {
+      "bytes": 623690,
+      "sha256": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+    },
+    "dist/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg": {
+      "bytes": 3593615,
+      "sha256": "3e2cba8752467042c6701df13ac852f13827c7d9998705c48f463e09ddc3997d"
+    },
+    "dist/assets/square_cobblestone_diff_2k-BlKnqU28.jpg": {
+      "bytes": 4454725,
+      "sha256": "a6c5e0e7c4218ec10ddf9c7eb16709ab9e6ceafdf1ae5b917fd9129f80816ed4"
+    },
+    "dist/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg": {
+      "bytes": 3990570,
+      "sha256": "fe0754946e6df5aec23a4d3ec76edfee01b608c6c7777fca97160f2575764885"
+    },
+    "dist/assets/sunrise-Wpp_zw5I.js": {
+      "bytes": 10588,
+      "sha256": "411a725dce42fa45efc6aa873012eda05814d506dc4dc958e6535fb08055bd7b"
+    }
+  },
+  "bytes": 26447234,
+  "transfer": [
+    {
+      "path": "/",
+      "bytes": 1073
+    },
+    {
+      "path": "/assets/index-CXZD43mo.js",
+      "bytes": 257958
+    },
+    {
+      "path": "/assets/index-BB2UdIFC.css",
+      "bytes": 1251
+    },
+    {
+      "path": "/assets/diff-CYIYowSD.png",
+      "bytes": 867061
+    },
+    {
+      "path": "/assets/nor_gl-BxGD78Bv.png",
+      "bytes": 1962215
+    },
+    {
+      "path": "/assets/arm-Biz9Tqp6.png",
+      "bytes": 808141
+    },
+    {
+      "path": "/assets/ridges-Tz9dkjxu.png",
+      "bytes": 623990
+    },
+    {
+      "path": "/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+      "bytes": 3593915
+    },
+    {
+      "path": "/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+      "bytes": 3990870
+    },
+    {
+      "path": "/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+      "bytes": 4455025
+    },
+    {
+      "path": "/assets/bark-C8ANRV_t.jpg",
+      "bytes": 275274
+    },
+    {
+      "path": "/assets/grass-DYMd8c8u.jpg",
+      "bytes": 578410
+    },
+    {
+      "path": "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+      "bytes": 4724077
+    },
+    {
+      "path": "/assets/diff-BBZpmQ5A.png",
+      "bytes": 1315320
+    },
+    {
+      "path": "/assets/nor_gl-DWZMrlqP.png",
+      "bytes": 1363238
+    },
+    {
+      "path": "/assets/arm-HGwC1jIV.png",
+      "bytes": 1629416
+    }
+  ],
+  "results": [
+    {
+      "mood": "Amanecer",
+      "pose": "Nave",
+      "calls": 49,
+      "cpuMs": 4,
+      "intervalMs": 49.200000047683716,
+      "samples": [
+        {
+          "start": 3230.9000000953674,
+          "calls": 49,
+          "cpu": 1.5999999046325684
+        },
+        {
+          "start": 3264.100000143051,
+          "calls": 49,
+          "cpu": 2
+        },
+        {
+          "start": 3296.7000000476837,
+          "calls": 49,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 3347.4000000953674,
+          "calls": 49,
+          "cpu": 2.700000047683716
+        },
+        {
+          "start": 3397.7000000476837,
+          "calls": 49,
+          "cpu": 5
+        },
+        {
+          "start": 3447.7999999523163,
+          "calls": 49,
+          "cpu": 5.5
+        },
+        {
+          "start": 3480.4000000953674,
+          "calls": 49,
+          "cpu": 1.8999998569488525
+        },
+        {
+          "start": 3530.7000000476837,
+          "calls": 49,
+          "cpu": 6.299999952316284
+        },
+        {
+          "start": 3564.4000000953674,
+          "calls": 49,
+          "cpu": 4.5
+        },
+        {
+          "start": 3614.4000000953674,
+          "calls": 49,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 3663.600000143051,
+          "calls": 49,
+          "cpu": 4
+        },
+        {
+          "start": 3697.4000000953674,
+          "calls": 49,
+          "cpu": 3
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Altar",
+      "calls": 37,
+      "cpuMs": 3.5999999046325684,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 3947.4000000953674,
+          "calls": 37,
+          "cpu": 1.5
+        },
+        {
+          "start": 3997.4000000953674,
+          "calls": 37,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 4030.7999999523163,
+          "calls": 37,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 4080.9000000953674,
+          "calls": 37,
+          "cpu": 2.5999999046325684
+        },
+        {
+          "start": 4130.5,
+          "calls": 37,
+          "cpu": 4.299999952316284
+        },
+        {
+          "start": 4180.400000095367,
+          "calls": 37,
+          "cpu": 4.8999998569488525
+        },
+        {
+          "start": 4230.900000095367,
+          "calls": 37,
+          "cpu": 3.5999999046325684
+        },
+        {
+          "start": 4280.700000047684,
+          "calls": 37,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 4314.100000143051,
+          "calls": 37,
+          "cpu": 1.6999998092651367
+        },
+        {
+          "start": 4364.299999952316,
+          "calls": 37,
+          "cpu": 3.8000001907348633
+        },
+        {
+          "start": 4414.200000047684,
+          "calls": 37,
+          "cpu": 3.5999999046325684
+        },
+        {
+          "start": 4464,
+          "calls": 37,
+          "cpu": 4.200000047683716
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Órgano",
+      "calls": 36,
+      "cpuMs": 2.6999998092651367,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 4729.900000095367,
+          "calls": 36,
+          "cpu": 1.2000000476837158
+        },
+        {
+          "start": 4779.700000047684,
+          "calls": 36,
+          "cpu": 1.4000000953674316
+        },
+        {
+          "start": 4830.700000047684,
+          "calls": 36,
+          "cpu": 1.5999999046325684
+        },
+        {
+          "start": 4880.799999952316,
+          "calls": 36,
+          "cpu": 2.4000000953674316
+        },
+        {
+          "start": 4930.100000143051,
+          "calls": 36,
+          "cpu": 2.6999998092651367
+        },
+        {
+          "start": 4980.700000047684,
+          "calls": 36,
+          "cpu": 2.5
+        },
+        {
+          "start": 5030.900000095367,
+          "calls": 36,
+          "cpu": 3.5999999046325684
+        },
+        {
+          "start": 5080,
+          "calls": 36,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 5129.900000095367,
+          "calls": 36,
+          "cpu": 2.700000047683716
+        },
+        {
+          "start": 5181,
+          "calls": 36,
+          "cpu": 4.400000095367432
+        },
+        {
+          "start": 5230.799999952316,
+          "calls": 36,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 5280.200000047684,
+          "calls": 36,
+          "cpu": 4.5
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Nave",
+      "calls": 49,
+      "cpuMs": 3.1000001430511475,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 5580.299999952316,
+          "calls": 49,
+          "cpu": 1.8000001907348633
+        },
+        {
+          "start": 5614,
+          "calls": 49,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 5664,
+          "calls": 49,
+          "cpu": 2.799999952316284
+        },
+        {
+          "start": 5714.100000143051,
+          "calls": 49,
+          "cpu": 2.5999999046325684
+        },
+        {
+          "start": 5764.200000047684,
+          "calls": 49,
+          "cpu": 4.5
+        },
+        {
+          "start": 5797.5,
+          "calls": 49,
+          "cpu": 4.1000001430511475
+        },
+        {
+          "start": 5847.400000095367,
+          "calls": 49,
+          "cpu": 5.5
+        },
+        {
+          "start": 5880.900000095367,
+          "calls": 49,
+          "cpu": 2.799999952316284
+        },
+        {
+          "start": 5930,
+          "calls": 49,
+          "cpu": 3.1000001430511475
+        },
+        {
+          "start": 5980.799999952316,
+          "calls": 49,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 6030.799999952316,
+          "calls": 49,
+          "cpu": 3.5
+        },
+        {
+          "start": 6080.799999952316,
+          "calls": 49,
+          "cpu": 2.8000001907348633
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Altar",
+      "calls": 37,
+      "cpuMs": 4.199999809265137,
+      "intervalMs": 49.799999952316284,
+      "samples": [
+        {
+          "start": 6380.700000047684,
+          "calls": 37,
+          "cpu": 1.5999999046325684
+        },
+        {
+          "start": 6430.900000095367,
+          "calls": 37,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 6480.900000095367,
+          "calls": 37,
+          "cpu": 3.200000047683716
+        },
+        {
+          "start": 6531,
+          "calls": 37,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 6580.799999952316,
+          "calls": 37,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 6614.299999952316,
+          "calls": 37,
+          "cpu": 4
+        },
+        {
+          "start": 6647.600000143051,
+          "calls": 37,
+          "cpu": 4.3999998569488525
+        },
+        {
+          "start": 6697.400000095367,
+          "calls": 37,
+          "cpu": 4.5
+        },
+        {
+          "start": 6747.5,
+          "calls": 37,
+          "cpu": 4
+        },
+        {
+          "start": 6797.100000143051,
+          "calls": 37,
+          "cpu": 4.799999952316284
+        },
+        {
+          "start": 6846.600000143051,
+          "calls": 37,
+          "cpu": 4.199999809265137
+        },
+        {
+          "start": 6897.5,
+          "calls": 37,
+          "cpu": 5
+        }
+      ]
+    },
+    {
+      "mood": "Ocaso",
+      "pose": "Órgano",
+      "calls": 36,
+      "cpuMs": 3.8999998569488525,
+      "intervalMs": 49.90000009536743,
+      "samples": [
+        {
+          "start": 7164,
+          "calls": 36,
+          "cpu": 1.1000001430511475
+        },
+        {
+          "start": 7213.900000095367,
+          "calls": 36,
+          "cpu": 1.5
+        },
+        {
+          "start": 7264,
+          "calls": 36,
+          "cpu": 1.2000000476837158
+        },
+        {
+          "start": 7297.400000095367,
+          "calls": 36,
+          "cpu": 3.8999998569488525
+        },
+        {
+          "start": 7346.5,
+          "calls": 36,
+          "cpu": 2.700000047683716
+        },
+        {
+          "start": 7397,
+          "calls": 36,
+          "cpu": 3.1000001430511475
+        },
+        {
+          "start": 7447.5,
+          "calls": 36,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 7480.900000095367,
+          "calls": 36,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 7530.900000095367,
+          "calls": 36,
+          "cpu": 4.299999952316284
+        },
+        {
+          "start": 7564.200000047684,
+          "calls": 36,
+          "cpu": 4.299999952316284
+        },
+        {
+          "start": 7614.200000047684,
+          "calls": 36,
+          "cpu": 4.900000095367432
+        },
+        {
+          "start": 7664.100000143051,
+          "calls": 36,
+          "cpu": 2.8999998569488525
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

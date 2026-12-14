@@ -1,0 +1,22 @@
+# ART_03 — Optimize scenery
+
+Milestone: A2P
+Depends on: QA_09, FX_04
+Priority: required
+Owner: unassigned
+Blocked by: none
+
+## Outcome
+
+Bake KTX2 and meshopt or Draco assets. Use instancing, LODs and frustum culling. Separate startup and streamed bundles.
+
+## Acceptance
+
+- [ ] Record transfer sizes, draw calls and frame costs before and after along the same route.
+- [ ] Inspect Low and High for visible seams, disappearing arches and texture shimmer.
+- [ ] Compare the original ART_02 build, enhanced scene and optimized build on the same route. Measure cold transfer before control against 30 MB and report laptop and phone timing separately from headless results.
+- [ ] Include dry and wet night, organ and fountain in regression captures. Confirm any reduced effects preserve landmark silhouettes and clue visibility.
+
+## Evidence and handoff
+
+Pending

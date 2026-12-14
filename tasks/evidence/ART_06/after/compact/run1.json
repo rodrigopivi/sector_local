@@ -1,0 +1,236 @@
+{
+  "preset": "compact",
+  "width": 800,
+  "height": 450,
+  "seed": 419,
+  "epoch": 1797246000000,
+  "chrome": "159.0.8154.58",
+  "log": [],
+  "frames": [
+    {
+      "key": "plaza-Misti",
+      "hash": "59fb2509f00923ea525e0a4f6e9ac185c22c2f187528382d87c2b7365511ee24",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 44,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Amanecer-Pileta",
+      "hash": "8599987c04e78fa8e8125f96ad8b945e96dbdb534eb11a540bd0c75f8214fb59",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 46,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Amanecer-Catedral",
+      "hash": "066f80008c55bd0834e2e62e0e675ac714c5c77886bd13e4643da0bf6dbb1d7d",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 47,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Amanecer-Bóvedas",
+      "hash": "631616dfbaa17a1449bdb033ff3e0cce909f6e5e5e0876cd023b0010615b9f09",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 49,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Amanecer-Nave",
+      "hash": "1c95758685efb142259bc44eed9c1df1c0bbed5439f20ef687c8c87143bea265",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 197,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Amanecer-Torre",
+      "hash": "662f31503c4608a026e2c04c2ee6af055ad3c18bf35b9004a197fd8713f03452",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 35,
+      "settleMs": 15
+    },
+    {
+      "key": "light-Amanecer-Pórtico",
+      "hash": "01c1d8cfbb500bfc4f87c5f48daf74ded49c03b5e17c2ba253b5deb9d0225bc6",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 43,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Tarde-Pileta",
+      "hash": "2b15f5c48d05546274c5967e18bc9c06f0921d9a6b2e6606c8f274b813c2fcbb",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 71,
+      "settleMs": 15
+    },
+    {
+      "key": "light-Tarde-Catedral",
+      "hash": "e29f913e39ffec32fd59cb27fbd4825169071a3c60f5813c551ff87085aabafa",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 38,
+      "settleMs": 14
+    },
+    {
+      "key": "light-Tarde-Bóvedas",
+      "hash": "4a01b804cb085174d0829bb420add7f2147f11bb6e8ac91f29ae3d9e1366a98a",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 41,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Tarde-Nave",
+      "hash": "72e2c33f33c64e7e3993792a4e8e6b9bd91ba2380ffbd06aa4ab90b3039447c6",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 37,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Tarde-Torre",
+      "hash": "627ec33c726d67e8d9c721ee5143a5dc3624fab7552827bd1fe1696b7081f3de",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 42,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Tarde-Pórtico",
+      "hash": "7b3057601429a624082f3122c00990587c4638d325e44cb1c83c1201e7162b20",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 36,
+      "settleMs": 15
+    },
+    {
+      "key": "light-Ocaso-Pileta",
+      "hash": "436151814d4f1089372c2ca271172e13f0c3555442792360c5d9fa55e7b08a39",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 79,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Ocaso-Catedral",
+      "hash": "c79a3920bb152daad8c6b45251837350822e5296bdaec2508dd8355820a97c20",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 48,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Ocaso-Bóvedas",
+      "hash": "c29edd98090c44531948beeac0f592d1a64fcaff3421ff2e7de98894339c438d",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 47,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Ocaso-Nave",
+      "hash": "43a141a259ddaa543234701051c42009d780b9d574903a9f44226a20e4225d14",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 45,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Ocaso-Torre",
+      "hash": "147031a71ed4d1a6f9b91dc09faabaa53943991b3a65f14eb2cfde957b0ce368",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 50,
+      "settleMs": 15
+    },
+    {
+      "key": "light-Ocaso-Pórtico",
+      "hash": "6eee233a7fe89b90d550fc260f3baddfd76617fec3d775342ae02d940122bea5",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 41,
+      "settleMs": 15
+    },
+    {
+      "key": "light-Erupción-Pileta",
+      "hash": "c28bb665827899c5b98eb5e373c6c4c3caec6452283888a474bf2e03c0f64aa6",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 75,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Erupción-Catedral",
+      "hash": "9c66232affd68728d9b790fe8731598abf9c0c7967d6d9d586278dddd566d074",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 38,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Erupción-Bóvedas",
+      "hash": "0c3e4087844638e2430848cc413eedb3c2945d649c5a96c47af86abba4551338",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 44,
+      "settleMs": 15
+    },
+    {
+      "key": "light-Erupción-Nave",
+      "hash": "b5b5d410d578696d376935d8fad4a084ff27d7a0257f4b7a71c748255b0b214b",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 47,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Erupción-Torre",
+      "hash": "a0c2c9f9b199a8a7df5656ba79ddbd659ec8b0da8de504fa8afd606cd6e1ea77",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 41,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Erupción-Pórtico",
+      "hash": "976b2dea80b559efef0fedf916e1ffc2f2340ef186d94fd01008b9c2bcffed8c",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 39,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Noche-Pileta",
+      "hash": "92a2fb1211c02aff3ba6355ecf25bb033ca929f008ca8bb59c3fdb858c442a16",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 77,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Noche-Catedral",
+      "hash": "99112475de35ecae976db7d364129cb9273461a072ad29ef79373f524dfb8433",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 37,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Noche-Bóvedas",
+      "hash": "ab914436c9167c6045661cd1e81708168882bb935d5f10fdba9a3ae85a00be35",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 35,
+      "settleMs": 16
+    },
+    {
+      "key": "light-Noche-Nave",
+      "hash": "66af9f8b4e70148c58b7dfc941c7bb84657599ad2805be0115f735ad62fe5825",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 48,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Noche-Torre",
+      "hash": "06e3bbad207bf36ae45e447a658a246f1aded686f3cca19b5f5cd11ac85112ec",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 48,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Noche-Pórtico",
+      "hash": "ac09cd13317c273a049b0da592a18223911221c999d0cebf1d24f84af2415829",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 40,
+      "settleMs": 17
+    },
+    {
+      "key": "light-Noche-Torre y pileta",
+      "hash": "a0ed1e299bba68a08bd3afdf34fa7db25b531f26887fc870098b52607970a4c9",
+      "backend": "WebGL 2",
+      "renderIntervalMs": 43,
+      "settleMs": 16
+    }
+  ],
+  "failures": []
+}

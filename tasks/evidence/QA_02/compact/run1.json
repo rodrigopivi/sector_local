@@ -1,0 +1,103 @@
+{
+  "preset": "compact",
+  "width": 800,
+  "height": 450,
+  "seed": 419,
+  "epoch": 1797246000000,
+  "chrome": "159.0.8154.58",
+  "log": [],
+  "frames": [
+    {
+      "key": "plaza-Apertura",
+      "hash": "841ed5034e5fac24ab1d1e1550aabdae69fa301b70b6cebf929c9e5900ef6c5a",
+      "backend": "WebGPU",
+      "renderIntervalMs": 10,
+      "settleMs": 14
+    },
+    {
+      "key": "plaza-Catedral",
+      "hash": "7ff7b3542617bdaa92ba767352b3a891f2d4d0b7e4af1b450be8c5c4dbcd6bfc",
+      "backend": "WebGPU",
+      "renderIntervalMs": 6,
+      "settleMs": 15
+    },
+    {
+      "key": "plaza-San Agustín",
+      "hash": "38d29ebc47f617072c3bb3de1806933def8816619dd53e82bbecc5d1b267c198",
+      "backend": "WebGPU",
+      "renderIntervalMs": 17,
+      "settleMs": 14
+    },
+    {
+      "key": "plaza-Flores",
+      "hash": "5c79a0857cba7b5ad5bff58713b9b8118f9da602baf51973d6f39a5057f8851b",
+      "backend": "WebGPU",
+      "renderIntervalMs": 13,
+      "settleMs": 13
+    },
+    {
+      "key": "plaza-Municipalidad",
+      "hash": "7300c428188c0379434f05b431772f5545945637caccdf479cad6509f62e686f",
+      "backend": "WebGPU",
+      "renderIntervalMs": 14,
+      "settleMs": 15
+    },
+    {
+      "key": "plaza-Pileta",
+      "hash": "b16af047ac2140e3f5f7e897dd940c085fde9f1a8d40ff0c1f792dbec2843484",
+      "backend": "WebGPU",
+      "renderIntervalMs": 8,
+      "settleMs": 13
+    },
+    {
+      "key": "plaza-Galería",
+      "hash": "7205c603b65ab719ec5f1483b303abd10f20e172ee819d0a9c8797036d2d926d",
+      "backend": "WebGPU",
+      "renderIntervalMs": 6,
+      "settleMs": 13
+    },
+    {
+      "key": "plaza-Esquina",
+      "hash": "c82bb3b8ade6442440777f085dbcf8f862afa71468a016454a7a65b6971ae80e",
+      "backend": "WebGPU",
+      "renderIntervalMs": 5,
+      "settleMs": 15
+    },
+    {
+      "key": "study-Portal",
+      "hash": "9ee4a1d01e1bbcd4ebb81c5456e5780d12a416530b9cd4109021bba9e1fb0f2f",
+      "backend": "WebGPU",
+      "renderIntervalMs": 11,
+      "settleMs": 15
+    },
+    {
+      "key": "study-Piedra",
+      "hash": "d2b5354a3dd3fd2799364dc7841493075360762327cfad266199392309a1f523",
+      "backend": "WebGPU",
+      "renderIntervalMs": 11,
+      "settleMs": 17
+    },
+    {
+      "key": "study-Galería",
+      "hash": "54318c33c72724bb0a2f201fb70b227892a7f22f56eb51e8977bbf8525bf600f",
+      "backend": "WebGPU",
+      "renderIntervalMs": 13,
+      "settleMs": 15
+    },
+    {
+      "key": "study-Conjunto",
+      "hash": "6aa1014eaac4873e7e99c567e3e32792930edb8f0a07d93b29cfc0fb318f4933",
+      "backend": "WebGPU",
+      "renderIntervalMs": 17,
+      "settleMs": 15
+    },
+    {
+      "key": "study-Fachada",
+      "hash": "b1aad12bd1cd7ec0a23fb02fb01ba2481df785b21740b8f2eadb7c5e83d96c65",
+      "backend": "WebGPU",
+      "renderIntervalMs": 12,
+      "settleMs": 14
+    }
+  ],
+  "failures": []
+}

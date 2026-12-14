@@ -1,0 +1,60 @@
+# El Fuego del Apu
+
+[Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md)
+
+The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 28 fixed views include Nave, Altar and Órgano. The camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
+
+Append `?calibration` for the CORE_02 material test. Both scenes prefer WebGPU with WebGL 2 fallback. One unit is one metre. The layout uses [OpenStreetMap contributor data under ODbL](https://www.openstreetmap.org/copyright). See the [survey](tasks/evidence/REF_01/README.md).
+
+## Local development
+
+Use Node.js 22.19 and npm 11 as tested. Run from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Use Ctrl+C to stop it.
+
+## Verification and deployment
+
+- `npm run typecheck` runs strict TypeScript checks.
+- `npm run build` checks types and generates the production files in `dist/`.
+- `npm run preview` serves the existing build locally.
+- `npm test` builds and tests the nested production URL in headless Google Chrome. Install Chrome locally first. The test exercises desktop, portrait, landscape and missing WebGL 2. Set `CAPTURE_DIR=tasks/evidence/CORE_02` before the command for desktop backend comparisons. Use `PLAZA_DIR=/tmp/plaza npm test` for the guided views.
+- `python3 tasks/check.py` validates the development board.
+
+Copy the contents of `dist/` to a static HTTP host at the root or a subdirectory such as `/games/aqp/`. Keep the assets folder beside index.html and use a trailing slash on the directory URL. Runtime assets are local.
+
+## Photo review
+
+Open the [A2P comparison gallery](tasks/evidence/QA_08/index.html) locally to inspect the reference photography alongside the ART_02 baseline. Choose a location or use the arrow keys. The gallery is separate from the game build. Run `node tools/check-gallery.mjs` to verify images, links and navigation in Chrome.
+
+[Compare the stone and paving pass](tasks/evidence/ART_05/index.html) using the divider, lighting and renderer controls. See the [material route](tasks/evidence/ART_05/README.md) for cost measurements and reproduction steps.
+
+Inspect the [Cathedral and arcades](tasks/evidence/ENV_10/index.html) against the photo library. In the plaza, choose **Torre**, **Arco oeste**, **Puerta oeste**, **Puerta este** or **Soportales** for the new architectural views. Run `node tools/check-material-viewer.mjs` to check the comparison pages.
+
+[Compare the gardens and street furniture](tasks/evidence/ENV_11/index.html) before and after ENV_11. Select Jardines, Alameda, Galería or Misti to step through camera pans. The [garden report](tasks/evidence/ENV_11/README.md) includes measurements on both renderers.
+
+[Compare Tuturutu and the fountain](tasks/evidence/ENV_12/index.html) at dawn and dusk. Choose Pileta or Tuturutu and play the water sequence. The [fountain report](tasks/evidence/ENV_12/README.md) covers landing tests and rendering costs.
+
+[Compare the Cathedral interior](tasks/evidence/ENV_13/index.html) with the nine reference photos. Choose Piso for floor reflections or Ingreso for the route to the organ. See the [interior report](tasks/evidence/ENV_13/README.md) for unsurveyed details.
+
+## Plaza lighting
+
+Select **Amanecer**, **Tarde**, **Ocaso**, **Erupción** or **Noche** above the view controls to [compare lighting](tasks/evidence/ART_06/index.html). The camera stays in place as the light changes. With reduced motion enabled, the new state appears immediately. Choose **Torre y pileta** for a closer view of the dry night lighting. WebGL 2 uses the cheaper environment reflection path. Append `?reflections=low` to select it on WebGPU. See the [lighting report](tasks/evidence/ART_06/README.md). The eruption sequence and weather are separate tasks.
+
+## Sunrise study
+
+Select **Estudio →** in the plaza or append `?sunrise` to the local URL. Choose Portal, Piedra, Galería, Conjunto or Fachada to inspect the isolated architectural sample. The study loads about 21.8 MB of textures and HDR lighting on demand. Use **← Plaza** to return.
+
+Run `SUN_DIR=tasks/evidence/ENV_02 npm test` to refresh the five screenshots and print the headless GPU measurements. The `?sunrise&measure` route requests renderer timestamps when supported. Empty timings indicate that the browser did not supply them.
+
+## Reproducible visual review
+
+Run `QA_DIR=/tmp/aqp-review npm run qa` with Google Chrome installed. Omit QA_DIR to write to the ignored qa-output folder. Historical evidence stays unchanged. Two fresh pages per viewport (desktop 1280 × 720 and compact 800 × 450, DPR 1) exercise 35 dawn views, 32 additional lighting comparisons and five study poses against the production build. These are capture sizes, independent of future game quality settings.
+
+The harness fixes the date, animation timestamps, performance clock and random seed, waits for the rendered canvas, fonts and four frame callbacks after the last render request for each pose, then compares exact PNG hashes within each preset. Plaza poses get a second stationary draw with the clock frozen. HUD controls are hidden and reduced motion is enabled to sample the endpoints. Each run JSON stores the browser version, console messages, hashes and real presentation intervals around the pose switch. These intervals include browser scheduling and are unsuitable as GPU benchmarks. Compare across builds by reviewing images under the same renderer and machine.
+
+To prove the error guard, run `QA_INJECT=1 QA_DIR=/tmp/aqp-error npm run qa`. Expect a nonzero exit mentioning QA sentinel. Remove the inline QA_INJECT setting to resume normal checks. Injection is confined to the test page.

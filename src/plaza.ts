@@ -1,0 +1,124 @@
+import { pathPools } from './fixtureLight'
+import { municipalFlag } from './municipalFlag'
+import { slabPaving, slabSpan, weathered } from './stone'
+import { skyline } from './skyline'
+import { gardens } from './gardens'
+import { fountain } from './fountain'
+import { portales } from './portales'
+import { surface } from './surface'
+import { cathedral } from './cathedral'
+import {
+  Mesh, PlaneGeometry, BoxGeometry, Color, ExtrudeGeometry,
+  InstancedMesh, Matrix4, MeshStandardMaterial, Object3D,
+  PerspectiveCamera, Scene, Shape, Vector2, type BufferGeometry,
+} from 'three/webgpu'
+import plan from '../tasks/evidence/REF_01/plan.json'
+
+// Disposable bay estimates, never puzzle answers. Dimensions in metres.
+export const estimates = {
+  bays: { Flores: 15, Municipal: 15, 'San Agustín': 15 },
+  floor: 6.8, towerSpacing: 52, statueYaw: -.52,
+}
+const ivory = 0x93918b, stone = 0xcabca5
+const cube = new BoxGeometry()
+export async function plazaScene(detailed:boolean) {
+  const scene = new Scene()
+  const camera = new PerspectiveCamera(56,1,.25,42000)
+  // Batch each shared shape, including differently colored instances.
+  const batches = new Map<BufferGeometry, {matrix:Matrix4,color:Color}[]>()
+  const local = new Object3D(), origin = new Object3D()
+  function place(shape:BufferGeometry, tint:number, x:number,y:number,z:number,
+                 w:number,h:number,d:number, yaw=0,roll=0) {
+    local.position.set(x,y,z)
+    local.scale.set(w,h,d)
+    local.rotation.set(0,yaw,roll,'YXZ')
+    local.updateMatrix()
+    if (!batches.has(shape)) batches.set(shape,[])
+    batches.get(shape)!.push({matrix:local.matrix.clone().premultiply(origin.matrix),color:new Color(tint)})
+  }
+  const slabs=slabPaving()
+  slabs.emissiveNode=pathPools()
+  function pavedSurface(g:BufferGeometry){
+    const p=g.getAttribute('position'),uv=g.getAttribute('uv')
+    const normal=g.getAttribute('normal')
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),z=p.getZ(i)
+      if(Math.abs(normal.getY(i))>.7)uv.setXY(i,x/slabSpan,z/slabSpan)
+      else uv.setXY(i,(normal.getZ(i)*x-normal.getX(i)*z)/slabSpan,p.getY(i)/slabSpan)
+    }
+    const mesh=new Mesh(g,slabs)
+    mesh.receiveShadow=true
+    scene.add(mesh)
+  }
+  const [sillar,paving,horizon]=await Promise.all([
+    surface('sillar/','.png'),surface('square_cobblestone/square_cobblestone_','_2k.jpg'),skyline()
+  ])
+  scene.add(horizon)
+  const road=new PlaneGeometry(300,300).rotateX(-Math.PI/2)
+  const uv=road.getAttribute('uv')
+  for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*150,uv.getY(i)*150)
+  const street=new Mesh(road,weathered(paving,true))
+  street.position.y=-.01
+  street.receiveShadow=true
+  scene.add(street)
+  // Low surrounding blocks keep the cross streets open without an empty horizon.
+  for(const side of [-1,1]) {
+    for(let i=-6;i<=6;i++) {
+      const height=9+Math.abs(i*7)%6
+      place(cube,stone,i*18,height/2,side*116,18,height,14)
+      place(cube,stone,side*103,height/2,i*18,14,height,18)
+    }
+  }
+  scene.add(await gardens(slabs))
+  const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
+  pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
+  for (const points of Object.values(plan.lawns)) {
+    for (let i=1;i<points.length;i++) {
+      const [x,z] = points[i-1]! as [number,number]
+      const [u,v] = points[i]! as [number,number]
+      place(cube,ivory,(x+u)/2,.151,(z+v)/2,Math.hypot(x-u,z-v)+.06,.242,.18,Math.atan2(z-v,u-x))
+    }
+  }
+  const pileta=await fountain(sillar,estimates.statueYaw,detailed)
+  scene.add(pileta.root)
+  scene.environment=pileta.env
+
+  const cathedralFrame=new Matrix4()
+  let updateDetail: (camera:PerspectiveCamera)=>void = ()=>{}
+  for(const [name,edge] of Object.entries(plan.fronts)) {
+    const [[x,z],[u,v]]=edge as [[number,number],[number,number]]
+    origin.position.set((x+u)/2,0,(z+v)/2)
+    origin.rotation.y=Math.atan2(z-v,u-x)+(name==='Flores'?Math.PI:0)
+    origin.updateMatrix()
+    const length=Math.hypot(u-x,v-z)
+    if(name==='Cathedral') {
+      const basilica=cathedral(length,estimates.towerSpacing,sillar.clone())
+      cathedralFrame.copy(origin.matrix)
+      basilica.root.applyMatrix4(cathedralFrame)
+      scene.add(basilica.root)
+      pavedSurface(new PlaneGeometry(length,15.4).rotateX(-Math.PI/2)
+        .translate(0,.11,7.7).applyMatrix4(cathedralFrame))
+      updateDetail=basilica.updateDetail
+    }
+    else {
+      const portal=name as keyof typeof estimates.bays
+      const run=portales(portal,length,estimates.bays[portal],estimates.floor,sillar)
+      if(portal==='Municipal')run.add(municipalFlag())
+      run.applyMatrix4(origin.matrix)
+      scene.add(run)
+    }
+  }
+  const material = new MeshStandardMaterial({roughness:.86})
+  for (const [geometry,items] of batches) {
+    // WebGL 2 guarantees 16 KiB uniform blocks. Each matrix occupies 64 bytes.
+    const maxInstances=256
+    for(let i=0;i<items.length;i+=maxInstances) {
+      const part=items.slice(i,i+maxInstances)
+      const mesh=new InstancedMesh(geometry,material,part.length)
+      part.forEach(({matrix,color},j)=>{mesh.setMatrixAt(j,matrix);mesh.setColorAt(j,color)})
+      mesh.castShadow=mesh.receiveShadow=true
+      scene.add(mesh)
+    }
+  }
+  return {scene,camera,cathedralFrame,updateDetail,animate:pileta.animate,reflections:pileta.reflections}
+}

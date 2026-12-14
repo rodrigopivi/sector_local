@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuturutu and the fountain · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:50%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · ENV_12</small><a href="README.md">Review notes</a></header>
+<h1>Tuturutu and the fountain</h1>
+<nav>
+<select aria-label="View"><option>Pileta</option><option>Cascadas</option><option>Tuturutu</option><option>Trompeta</option></select>
+<select aria-label="Camera"><option>Amanecer</option><option>Ocaso</option><option value="0">Flow 1</option><option value="1">Flow 2</option><option value="2">Flow 3</option><option value="3">Flow 4</option></select>
+<button type="button" style="font:inherit;padding:8px;border-radius:6px">Play flow</button>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+</nav>
+<figure>
+<img id="after" alt="Revised fountain">
+<img id="before" alt="Original ENV_11 render">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="50">
+<footer><a id="source">Reference photo</a><a id="original">Full before</a><a id="revised">Full after</a></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,camera,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+function show(){
+ const i=pose.selectedIndex
+ const canPlay=i===0||i===2
+ for(const option of [...camera.options].slice(2))option.disabled=!canPlay
+ play.disabled=!canPlay
+ if(!canPlay && camera.selectedIndex>=2)camera.selectedIndex=0
+ const image=camera.selectedIndex>=2?'flow-'+pose.value+'-'+camera.value:camera.value+'-'+pose.value
+ const file=backend.value+'/'+image+'.png'
+ el('original').href=el('before').src='before/'+file
+ el('revised').href=el('after').src='after/'+file
+ el('source').href='../../../references/'+(camera.value==='Ocaso'?['417','417','419','419']:['411','420','415','419'])[i]+'.jpg'
+ document.querySelector('p').textContent=[
+   'Watch the impact spray from the path and compare the curved wet coping.',
+   'Follow the water from the upper bowl to the pool. Look for gaps and changing stream widths.',
+   'Compare the gathered hem and the hand on the hip. Choose Play flow for the overhead view.',
+   'Inspect the mouthpiece, finger placement and flared bell in profile. The bearing is provisional.'
+ ][i]
+}
+const play=document.querySelector('button')
+let loop
+function stop(){
+ clearInterval(loop)
+ loop=undefined
+ play.textContent='Play flow'
+}
+play.onclick=()=>{
+ if(loop)return stop()
+ play.textContent='Pause flow'
+ function advance(){
+   camera.selectedIndex=camera.selectedIndex<2?2:2+(camera.selectedIndex-1)%4
+   show()
+ }
+ advance()
+ loop=setInterval(advance,420)
+}
+for(const menu of [pose,camera,backend])menu.onchange=()=>{stop();show()}
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+show()
+</script>
+</html>

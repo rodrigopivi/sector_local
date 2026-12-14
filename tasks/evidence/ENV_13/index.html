@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the Cathedral · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:50%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+#photos{display:flex;gap:12px;flex-wrap:wrap}
+#photos img{width:100%;height:200px;object-fit:contain;background:#0e1517}
+#photos a{flex:1 1 218px;text-decoration:none}
+</style>
+<header><small>Arequipa · ENV_13</small><a href="README.md">Review notes</a></header>
+<h1>Inside the Cathedral</h1>
+<nav>
+<select aria-label="View">
+<option>Nave</option><option>Altar</option><option>Órgano</option><option>Piso</option>
+<option>Ingreso-25</option><option>Ingreso-35</option><option>Ingreso-45</option><option>Ingreso-75</option><option>Ingreso-100</option>
+</select>
+<select aria-label="Lighting"><option>Amanecer</option><option>Ocaso</option></select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+</nav>
+<figure>
+<img id="after" alt="Revised interior"><img id="before" alt="Original interior">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="50">
+<footer><a id="original">Full before</a><a id="revised">Full after</a><a href="../../../references/README.md">Photo credits</a></footer>
+<p></p>
+<section id="photos" aria-label="Reference photographs"></section>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,mood,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+function show(){
+ const i=pose.selectedIndex
+ mood.disabled=i>2
+ if(mood.disabled)mood.selectedIndex=0
+ const file=backend.value+'/'+(mood.disabled?'':mood.value+'-')+pose.value+'.png'
+ el('original').href=el('before').src='before/'+file
+ el('revised').href=el('after').src='after/'+file
+ const group=[0,1,2,0,3,3,0,2,2][i]
+ document.querySelector('p').textContent=[
+   'Follow the pendant reflections on the central aisle. Compare the vault ribs and the capitals under each arch.',
+   'Look for the radial ribs, pale sanctuary columns, carved choir stalls and altar relief.',
+   'All three crowned pipe groups face the aisle. The brass mount below the central pipes is intentionally empty.',
+   'The pale surrounds and two levels of niches draw on these photographs. Their locations are estimates.'
+ ][group]
+ const refs=[[616,61],[62,68,610],[54],[64,65,67]][group]
+ el('photos').replaceChildren(...refs.map(id=>{
+   const link=document.createElement('a'),photo=new Image()
+   photo.src=link.href='../../../references/'+id+'.jpg'
+   photo.alt='Cathedral interior reference '+id
+   link.append(photo,'Photo '+id)
+   return link
+ }))
+}
+for(const menu of [pose,mood,backend])menu.onchange=show
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+show()
+</script>
+</html>

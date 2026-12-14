@@ -1,0 +1,199 @@
+import { fixtures } from './fixtureLight'
+import { leafSun, leafStrength } from './vegetation'
+import {
+  Color, DataTexture, DirectionalLight, Fog,
+  HemisphereLight, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  PointLight, PostProcessing, RedFormat, RepeatWrapping, Vector3,
+  type PerspectiveCamera, type Scene, type WebGPURenderer,
+} from 'three/webgpu'
+import { mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
+import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
+import { ao } from 'three/addons/tsl/display/GTAONode.js'
+import { bloom } from 'three/addons/tsl/display/BloomNode.js'
+
+const moods=[
+  {label:'Amanecer',top:0x528dc6,horizon:0xcadcf1,cloud:.16,sun:0xffdfb8,key:3.4,sky:0xe6f3ff,fill:.89,
+    ground:0xffe9d7,fog:0xc0d2e2,far:408,env:.085,ridge:0xe6edfa,nave:0xffedd6,lamp:.65},
+  {label:'Tarde',top:0x354763,horizon:0xadc0d3,cloud:.82,sun:0xd8e8ff,key:1.19,sky:0xc9dcff,fill:.8,
+    ground:0xbac1d2,fog:0xaabbd0,far:308,env:.048,ridge:0xb0c4de,nave:0xd4d9ed,lamp:1.3},
+  {label:'Ocaso',top:0x141539,horizon:0xcc786b,cloud:.47,sun:0xff975d,key:.56,sky:0x9ebaff,fill:.74,
+    ground:0x958da3,fog:0x555473,far:290,env:.018,ridge:0x62618e,nave:0xf4dfc4,lamp:3.8},
+  {label:'Erupción',top:0x361626,horizon:0xff7023,cloud:.88,sun:0xff905a,key:1.57,sky:0xb6a4cd,fill:.74,
+    ground:0xda7852,fog:0xc75b39,far:228,env:.021,ridge:0x963c34,nave:0xf7ceb0,lamp:3.3},
+  {label:'Noche',top:0x03091c,horizon:0x182641,cloud:.22,sun:0x9fbffc,key:.19,sky:0x859dcd,fill:.42,
+    ground:0x766d70,fog:0x19233c,far:336,env:.006,ridge:0x1b2945,nave:0xffe9c8,lamp:4.6},
+]
+
+// Tileable fractal noise, independent of the fountain's random sequence.
+function cloudMap(){
+  const size=256, data=new Uint8Array(size*size)
+  for(let i=0;i<data.length;i++){
+    let value=0
+    for(let n=4;n<=128;n*=2){
+      const u=i%size*n/size,v=Math.floor(i/size)*n/size
+      const x=Math.floor(u),y=Math.floor(v)
+      const hash=(a:number,b:number)=>{
+        const h=Math.sin(a%n*132.73+b%n*56.21+n)*43758.5
+        return h-Math.floor(h)
+      }
+      const smooth=(t:number)=>t*t*(3-2*t)
+      const f=smooth(u-x),g=smooth(v-y)
+      const row=(j:number)=>hash(x,j)*(1-f)+hash(x+1,j)*f
+      value+=(row(y)*(1-g)+row(y+1)*g)*Math.pow(4/n,.7)
+    }
+    data[i]=Math.min(255,value*107)
+  }
+  const map=new DataTexture(data,size,size,RedFormat)
+  map.wrapS=map.wrapT=RepeatWrapping
+  map.minFilter=map.magFilter=LinearFilter
+  map.needsUpdate=true
+  return map
+}
+
+export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
+                           reflections:(strength:number,dusk:number)=>void){
+  const sun=new DirectionalLight(),fill=new HemisphereLight()
+  sun.position.set(86,55,56)
+  leafSun.value.copy(sun.position).normalize()
+  sun.castShadow=true
+  sun.shadow.mapSize.set(1536,1536)
+  sun.shadow.camera.far=530
+  sun.shadow.normalBias=.056
+  sun.shadow.bias=-.00013
+  const cascades=new CSMShadowNode(sun,{cascades:3,maxFar:185,lightMargin:170})
+  cascades.fade=true
+  Object.assign(sun.shadow,{shadowNode:cascades})
+  scene.add(sun,fill)
+  const facade=[-20,6,32].map(x=>{
+    const light=new PointLight(0xffc78a,0,34,2)
+    light.position.set(x,5.8,-65)
+    scene.add(light)
+    return light
+  })
+  const poolLight=new PointLight(0x4b9dff,0,9,2)
+  poolLight.position.set(1.25,1.18,2.64)
+  scene.add(poolLight)
+  const fog=scene.fog=new Fog(0xffffff,63,330)
+  const zenith=uniform(new Color()),haze=uniform(new Color()),cover=uniform(0)
+  const ray=positionWorldDirection
+  const height=ray.y.max(0)
+  const gradient=mix(haze,zenith,height.mul(1.9).clamp().pow(.8))
+  const uv=ray.xz.div(height.add(.075)).mul(.089).add(cover.mul(.094))
+  const clouds=texture(cloudMap(),uv).r.smoothstep(.25,.79).mul(cover)
+  const halo=ray.dot(uniform(new Vector3().copy(sun.position).normalize())).max(0).pow(32)
+  scene.backgroundNode=mix(gradient,zenith.mul(.41),clouds).add(haze.mul(halo).mul(cover.oneMinus()))
+  const lamps=new Set<MeshStandardMaterial>()
+  let ridge:MeshBasicMaterial|undefined,nave:MeshBasicMaterial|undefined
+  scene.traverse(obj=>{
+    if(!(obj instanceof Mesh))return
+    const mat=obj.material
+    if(mat instanceof MeshStandardMaterial && mat.emissive.getHex()!==0)lamps.add(mat)
+    if(mat instanceof MeshBasicMaterial){
+      if(obj.parent?.name==='Nave')nave=mat
+      if(obj.name==='Arequipa • Copernicus GLO-30')ridge=mat
+    }
+  })
+  const post=new PostProcessing(renderer)
+  const world=pass(scene,camera,{samples:0})
+  const color=world.getTextureNode('output')
+  // Three r180 reconstructs normals from depth when no normal attachment is supplied.
+  // @ts-expect-error The bundled declaration omits the nullable normal input.
+  const occlusion=ao(world.getTextureNode('depth'),null,camera)
+  occlusion.resolutionScale=.5
+  occlusion.samples.value=8
+  occlusion.radius.value=.54
+  occlusion.thickness.value=.42
+  const shaded=color.mul(mix(1,occlusion.getTextureNode().r,.47))
+  post.outputNode=shaded.add(bloom(shaded,.115,.32,1.16))
+  const controls=document.createElement('div')
+  controls.className='lighting'
+  controls.setAttribute('role','group')
+  controls.setAttribute('aria-label','Iluminación')
+  document.body.append(controls)
+  let current=0,from=0,target=0,elapsed=0
+  // Night is an independent preview. Blend directly to it without passing
+  // through eruption, including when a transition is interrupted.
+  let night=0,nightFrom=0,dayPhase=0,dayFrom=0
+  const buttons=moods.map(({label},i)=>{
+    const b=document.createElement('button')
+    b.textContent=label
+    b.setAttribute('aria-pressed',String(i===0))
+    b.onclick=()=>{
+      dayFrom=night===1&&i!==4?i:dayPhase
+      nightFrom=night
+      from=current
+      target=i
+      elapsed=0
+      buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)))
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+        night=target===4?1:0
+        if(target!==4)dayPhase=target
+        current=target
+        apply()
+        render()
+      }
+    }
+    controls.append(b)
+    return b
+  })
+  const other=new Color()
+  function apply(){
+    const phase=dayPhase
+    const i=Math.floor(phase),f=phase-i
+    const a=moods[i]!,b=moods[i+1]??a,n=moods[4]!
+    const blend=(x:number,y:number,z:number)=> (x+(y-x)*f)*(1-night)+night*z
+    const tint=(c:Color,x:number,y:number,z:number)=>c.setHex(x).lerp(other.setHex(y),f).lerp(other.setHex(z),night)
+    tint(zenith.value,a.top,b.top,n.top)
+    tint(haze.value,a.horizon,b.horizon,n.horizon)
+    cover.value=blend(a.cloud,b.cloud,n.cloud)
+    tint(sun.color,a.sun,b.sun,n.sun)
+    sun.intensity=blend(a.key,b.key,n.key)
+    leafStrength.value=sun.intensity/3.4
+    tint(fill.color,a.sky,b.sky,n.sky)
+    tint(fill.groundColor,a.ground,b.ground,n.ground)
+    fill.intensity=blend(a.fill,b.fill,n.fill)
+    tint(fog.color,a.fog,b.fog,n.fog)
+    fog.far=blend(a.far,b.far,n.far)
+    scene.environmentIntensity=blend(a.env,b.env,n.env)
+    const power=blend(a.lamp,b.lamp,n.lamp)
+    fixtures.value=Math.max(0,(power-.65)/3.95)
+    const fountainLight=(1-night)*Math.max(0,1-Math.abs(2-phase))+night
+    poolLight.intensity=fountainLight*26
+    reflections(scene.environmentIntensity/moods[0]!.env,fountainLight)
+    if(nave)tint(nave.color,a.nave,b.nave,n.nave)
+    if(ridge)tint(ridge.color,a.ridge,b.ridge,n.ridge)
+    for(const mat of lamps)mat.emissiveIntensity=power
+    for(const light of facade)light.intensity=fixtures.value*192
+    controls.dataset.phase=current.toFixed(4)
+  }
+  apply()
+  function advance(dt:number){
+    if(current===target && night===(target===4?1:0) && (target===4||dayPhase===target))return
+    elapsed+=Math.min(.1,dt)
+    const t=Math.min(1,elapsed/(1.5*Math.max(1,Math.abs(target-from))))
+    const eased=t*t*(3-2*t)
+    current=t===1?target:from+(target-from)*eased
+    const goal=target===4?1:0
+    night=t===1?goal:nightFrom+(goal-nightFrom)*eased
+    if(target!==4)dayPhase=t===1?target:dayFrom+(target-dayFrom)*eased
+    apply()
+  }
+  function render(cameraChanged=false){
+    if(cameraChanged)camera.updateMatrixWorld()
+    if(cameraChanged && cascades.camera){
+      cascades.updateFrustums()
+      // r180 positions cascade lights after the scene matrix pass. Sync both
+      // matrices before caching so a new view never uses the previous view's shadows.
+      ;(cascades as CSMShadowNode & {updateBefore():void}).updateBefore()
+      for(const light of cascades.lights){
+        light.updateMatrixWorld()
+        light.target.updateMatrixWorld()
+        if(light.shadow)light.shadow.needsUpdate=true
+      }
+    }
+    post.render()
+    // Animated water does not cast shadows. Reuse the static maps between camera moves.
+    for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
+  }
+  return {render,advance}
+}

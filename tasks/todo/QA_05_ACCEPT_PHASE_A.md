@@ -1,0 +1,20 @@
+# QA_05 — Accept phase a
+
+Milestone: A3
+Depends on: QA_04, CORE_05
+Priority: required
+Owner: unassigned
+Blocked by: none
+
+## Outcome
+
+Run the phase protocol for Parts 1–3 including all three real solutions, wrong input, hints, checkpoints and eruption exit.
+
+## Acceptance
+
+- [ ] Attach visual comparisons, collider sweep, bilingual desktop and touch runs, performance data and clean logs.
+- [ ] Resolve failures and rerun. Record rain as tested or deferred. Block Phase B until this passes.
+
+## Evidence and handoff
+
+Pending

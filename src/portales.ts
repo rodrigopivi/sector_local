@@ -1,0 +1,273 @@
+import { arcadePools } from './fixtureLight'
+import { cutBlock, weathered } from './stone'
+import {
+  BoxGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
+  Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, PlaneGeometry, Shape,
+  SphereGeometry, TorusGeometry, type BufferGeometry,
+} from 'three/webgpu'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { bayLayout } from './bays'
+
+type Portal = 'Flores'|'Municipal'|'San Agustín'
+const iron=0x282929, plaster=0xf3ecdd, wood=0x945f3c, glass=0x647d86, dark=0x242321
+const sides=[-1,1]
+
+// Merge a single module by material, then instance it at each measured station.
+export function portales(name:Portal,length:number,count:number,floor:number,sillar:MeshStandardMaterial) {
+  const {pitch,pier,radius,spring,columns,centers}=bayLayout(length,count,floor)
+  const group=new Group()
+  group.name=name
+  const municipal=name==='Municipal', flores=name==='Flores'
+  const tint=municipal?0xdedbd3:flores?0xe8e3dc:0xd3c8b9
+  const stone=sillar.clone()
+  stone.vertexColors=true
+  const worn=weathered(stone)
+  worn.emissiveNode=arcadePools(pitch,floor,centers[0]!,centers[count-1]!)
+  const plain=new MeshStandardMaterial({roughness:.77})
+  const lamp=new MeshStandardMaterial({emissive:0xffcd86,emissiveIntensity:.76})
+  const parts=new Map<MeshStandardMaterial,BufferGeometry[]>()
+  function put(g:BufferGeometry,x:number,y:number,z:number,color:number,m=stone) {
+    const geo=g.index?g.toNonIndexed():g
+    geo.translate(x,y,z)
+    const p=geo.getAttribute('position'),n=geo.getAttribute('normal'),uv=geo.getAttribute('uv')
+    const rgb=new Float32Array(p.count*3)
+    const c=new Color(color)
+    const phase=Math.sin(x*8+y*12+z*3)
+    if(m===stone)c.multiplyScalar(.95+.05*phase)
+    for(let i=0;i<p.count;i++){
+      c.toArray(rgb,3*i)
+      if(Math.abs(n.getY(i))>.72)uv.setXY(i,p.getX(i)+phase,-p.getZ(i))
+      else uv.setXY(i,(Math.abs(n.getX(i))>.7?-p.getZ(i):p.getX(i))+phase,p.getY(i))
+    }
+    geo.setAttribute('color',new Float32BufferAttribute(rgb,3))
+    if(!parts.has(m))parts.set(m,[])
+    parts.get(m)!.push(geo)
+  }
+  function box(x:number,y:number,z:number,w:number,h:number,d:number,col=tint,m=stone) {
+    put(new BoxGeometry(w,h,d),x,y,z,col,m)
+  }
+  function repeat(at:number[]) {
+    for(const [mat,pieces] of parts) {
+      if(!at.length)continue
+      mat.vertexColors=true
+      const mesh=new InstancedMesh(mergeGeometries(pieces),mat===stone?worn:mat,at.length)
+      at.forEach((x,i)=>{
+        mesh.setMatrixAt(i,new Matrix4().makeTranslation(x,0,0))
+        if(mat===stone)mesh.setColorAt(i,new Color().setScalar(.955+.045*Math.sin(x*4.83)))
+      })
+      mesh.castShadow=mat!==lamp
+      mesh.receiveShadow=true
+      group.add(mesh)
+    }
+    parts.clear()
+  }
+  function lantern(y:number,z:number) {
+    box(0,y+.71,z,.035,.83,.035,iron,plain)
+    put(new CylinderGeometry(.05,.33,.23,6),0,y+.34,z,iron,plain)
+    put(new CylinderGeometry(.24,.16,.45,6),0,y,z,0xf3dabb,lamp)
+    for(const a of sides)for(const b of sides)
+      box(.15*a,y,z+.15*b,.033,.5,.033,iron,plain)
+    put(new CylinderGeometry(.25,.045,.18,6),0,y-.31,z,iron,plain)
+  }
+  // A continuous floor and a strip of curb along each run.
+  for(const h of [0,floor]){
+    box(0,h-.125,-2.65,length+.84,.41,6.35)
+    for(const [dy,d,w] of [[-.47,.39,.16],[-.22,.61,.27],[0,.83,.15]] as const)
+      box(0,h+floor+dy,.45,length+.8,w,d,plaster)
+    // Set the back wall behind the shutter frames to give each opening real depth.
+    box(0,h+3.4,-5.93,length,6.8,.36,plaster)
+    box(0,h+.43,-5.67,length,.86,.17,0xa09689)
+    box(0,h+floor-.68,.61,length,.09,.19,0xbcb4a5)
+    box(0,h+floor-.59,.66,length,.07,.28,plaster)
+  }
+  box(0,2*floor-.13,-2.65,length+.8,.28,6.55)
+  box(0,.015,.97,length+.8,.13,1.7)
+  repeat([0])
+
+  for(const y of [0,floor]) {
+    const w=y?pier*.84:pier
+    const round=municipal && y>0
+    if(round){
+      put(new CylinderGeometry(w*.432,w*.485,spring,16),0,y+spring/2,0,tint)
+      for(const h of [.59,spring-.28,spring-.19])
+        put(new CylinderGeometry(w*.54,w*.54,.081,16),0,y+h,0,plaster)
+    }else{
+      box(0,y+spring/2,0,w-.03,spring,1.05,0x968b7d)
+      for(let j=0;j<7;j++)put(cutBlock(w,spring/7-.008,1.08,.009),0,y+(j+.5)*spring/7,0,tint)
+    }
+    for(const [offset,width,h] of [[.3,1.25,.45],[.57,1.13,.09],[spring-.31,1.1,.12],
+      [spring-.15,1.21,.19],[spring,1.35,.12]] as const)
+      box(0,y+offset,0,w*width,h,width*1.08,plaster)
+    if(!round)for(const sign of sides){
+      box(sign*(w*.47),y+spring*.5,.54,.074,spring-.87,.13,plaster)
+      box(sign*w*.44,y+spring-.26,.655,.19,.24,.17,plaster)
+      put(new TorusGeometry(.083,.032,4,10),sign*w*.44,y+spring-.25,.755,tint)
+    }
+    if(!round)for(let i=-2;i<=2;i++)
+      put(new SphereGeometry(.07,5,4).scale(1,1.85,1),i*w*.14,y+spring-.28,.637,plaster)
+    if(!y){
+      box(0,1.72,.56,w*.77,2.16,.06,plaster)
+      box(0,1.72,.596,w*.63,2.01,.02,tint)
+      if(!municipal)for(const s of sides)
+        put(new TorusGeometry(.103,.045,5,12),s*w*.4,spring-.16,.65,plaster)
+    }
+    // Rib spanning the walkway, normal to the façade.
+    const rib=new Shape()
+    rib.absarc(0,0,2.72,Math.PI,0,true)
+    rib.lineTo(2.72,3.31);rib.lineTo(-2.72,3.31);rib.closePath()
+    put(new ExtrudeGeometry(rib,{depth:.35,bevelEnabled:false,curveSegments:18})
+      .rotateY(Math.PI/2),-.175,y+3.24,-2.62,plaster)
+  }
+  for(let j=0;j<4;j++)box(0,floor-.88+.13*j,.47,.43+.11*j,.14,.27+.11*j,plaster)
+  box(0,2*floor+.24,0,.57,.47,.57)
+  box(0,2*floor+.46,0,.73,.12,.73,plaster)
+  box(0,2*floor+.61,0,.46,.19,.46)
+  if(!municipal)put(new CylinderGeometry(.08,.28,.62,4),0,2*floor+.98,0,plaster)
+  if(municipal){
+    box(0,2*floor+.76,.24,.38,.32,.43,plaster)
+    box(0,2*floor+.94,.42,.55,.12,.61,plaster)
+    put(new CylinderGeometry(.31,.14,.39,8),0,2*floor+1.19,.42,plaster)
+    box(0,2*floor+1.44,.42,.67,.13,.67)
+    put(new CylinderGeometry(.115,.21,.38,8),0,2*floor+1.69,.42,plaster)
+  }
+  if(flores) {
+    box(0,6.14,1.34,.075,.09,1.74,iron,plain)
+    put(new BoxGeometry(.072,.072,1.85).rotateX(-.56),0,5.65,1.29,iron,plain)
+    lantern(5.03,2.06)
+  }
+  repeat(columns)
+
+  for(const y of [0,floor]){
+    const r=radius+(y?pier*.08:0)
+    const top=y+Math.min(spring,floor-r-.54)
+    const front=new Shape()
+    front.moveTo(-pitch/2,0);front.lineTo(-r,0)
+    front.absarc(0,0,r,Math.PI,0,true)
+    front.lineTo(pitch/2,0);front.lineTo(pitch/2,y+floor-top)
+    front.lineTo(-pitch/2,y+floor-top);front.closePath()
+    put(new ExtrudeGeometry(front,{depth:.94,bevelEnabled:false,curveSegments:18}),0,top,-.51,tint)
+    for(let j=0;j<19;j++){
+      const rim=new Shape(),a=Math.PI*j/19+.002,b=Math.PI*(j+1)/19-.002
+      const outer=r+(y?.22:.32)+(j===9?.145:0)
+      rim.absarc(0,0,r,a,b,false);rim.absarc(0,0,outer,b,a,true);rim.closePath()
+      put(new ExtrudeGeometry(rim,{depth:j===9?.29:.18,bevelEnabled:false,curveSegments:3}),0,top,.43,j%5?plaster:tint)
+    }
+    for(const [offset,tube] of [[.039,.044],[y?.22:.32,.051]] as const)
+      put(new TorusGeometry(r+offset,tube,5,32,Math.PI),0,top,.606,plaster)
+    // Recessed inner band below the arch and paired shelf brackets.
+    put(new TorusGeometry(r+.061,.084,5,32,Math.PI),0,top,-.48,tint)
+    for(const sign of sides){
+      const x=sign*(pitch*.5-pier*.25)
+      box(x,y+floor-.84,.61,.26,.49,.35)
+      box(x,y+floor-.65,.72,.38,.12,.35,plaster)
+    }
+    const vault=new PlaneGeometry(pitch,5.44,22,14)
+    const points=vault.getAttribute('position')
+    for(let i=0;i<points.count;i++){
+      const x=points.getX(i),z=points.getY(i)
+      const across=3.57+Math.sqrt(Math.max(0,2.72**2-z*z))
+      const street=top-y+Math.sqrt(Math.max(0,r*r-x*x))
+      points.setXYZ(i,x,Math.max(across,street),z)
+    }
+    vault.computeVertexNormals()
+    put(vault,0,y,-2.62,plaster)
+    lantern(y+5.25,-2.6)
+    if(y) {
+      if(municipal){
+        for(const s of sides) {
+          box(s*.77,floor+.34,-.93,.084,.53,.45,iron,plain)
+          put(new TorusGeometry(.22,.033,5,16).rotateY(Math.PI/2),s*.77,floor+.67,-.93,iron,plain)
+        }
+        for(let j=0;j<4;j++){
+          box(0,floor+.59,-1.07+.12*j,1.92,.063,.1,wood,plain)
+          box(0,floor+.76+.12*j,-.6,1.92,.1,.06,wood,plain)
+        }
+      }
+      for(let j=-13;j<=13;j++)box(j*r/14,y+.67,0,.042,1.1,.042,iron,plain)
+      for(const offset of [.26,1.19])box(0,y+offset,0,r*2,.083,.1,iron,plain)
+    }
+    for(let j=0;j<7;j++)for(let k=0;k<6;k++)
+      put(cutBlock(pitch/7-.009,.02,.931,.006,true),(j-3)*pitch/7,y+.089,-.15-k*.94,municipal?0xb8aea1:0xa89e94)
+  }
+  for(let i=-3;i<=3;i++) box(i*pitch/7,.088,1.26,pitch/7-.009,.026,1.1)
+  repeat(centers)
+
+  for(let variant=0;variant<3;variant++) {
+    const frame=[wood,0x825e4a,0x426661][variant]!
+    for(const y of [0,floor]){
+      const width=Math.min(variant===1?1.78:2.48,pitch*.39)
+      const pane=Math.min(1.12,pitch*.17)
+      const depth=variant===1?.35:variant===2?.27:.18
+      const face=-5.2-depth
+      // Reveal walls and a sill return to the shop face. Stay behind the bench line.
+      for(const sign of sides){
+        box(sign*(width/2+.13),y+2,-5.32,.23,3.88,.84,plaster)
+        box(sign*(width/2+.27),y+2,-4.96,.11,3.83,.16,tint)
+        for(const h of [.39,3.68])box(sign*(width/2+.14),y+h,-4.93,.41,.14,.26,plaster)
+      }
+      box(0,y+3.99,-5.27,width+.72,.22,.98,plaster)
+      box(0,y+4.16,-5.19,width+.91,.12,1.14,tint)
+      box(0,y+.13,-5.31,width+.14,.09,.86,0x8f8173)
+      if(variant===0){
+        for(let i=-3;i<=3;i++)box(i*width/8,y+4.3,-4.95,.14,.22,.43,plaster)
+      }else if(variant===1){
+        for(const sign of sides)put(new BoxGeometry(width*.53,.12,.49).rotateZ(-sign*.32),
+          sign*width*.25,y+4.39,-4.95,plaster)
+      }
+      box(0,y+1.93,face-.065,width,3.71,.19,dark,plain)
+      for(const s of sides) {
+        box(s*(width/2+.08),y+1.99,-4.92,.17,3.81,.16,frame,plain)
+        if(!y && variant!==1) {
+          for(let j=0;j<3;j++)box(s*width/4,.61+j,face+.04,width/2-.08,.91,.14,frame,plain)
+          box(s*.14,1.44,face+.19,.06,.31,.1,iron,plain)
+        }
+        const sx=s*pitch*.327
+        box(sx,y+2.16,-5.56,pane,2.5,.25,glass,plain)
+        for(let k=-3;k<=3;k++)box(sx+k*pane*.13,y+2.16,-5.28,.031,2.5,.035,iron,plain)
+        for(const sign of sides)box(sx+sign*(pane/2+.036),y+2.16,-5.39,.11,2.48,.72,tint)
+        for(const h of [1.33,2.99])box(sx,y+h,-5.28,pane,.052,.058,iron,plain)
+        for(const h of [.94,3.39])box(sx,y+h,-5.35,pane+.17,.15,.87,plaster)
+      }
+      box(0,y+3.89,-5, width+.52,.21,.36,frame,plain)
+      if(y || variant===1) {
+        box(0,y+1.98,face+.081,width-.07,3.55,.06,glass,plain)
+        for(let k=-4;k<=4;k++)box(k*width/10,y+1.97,face+.14,.035,3.49,.045,iron,plain)
+        for(const h of [.48,1.67,2.89]) box(0,y+h,face+.14,width,.05,.055,iron,plain)
+      } else {
+        for(const side of sides) for(let k=0;k<3;k++)
+          box(side*width/4,.61+k,face+.124,width/2-.26,.72,.036,variant===2?0x385751:0x72422c,plain)
+        box(0,3.45,face+.08,width,.54,.07,glass,plain)
+        for(let k=-5;k<=5;k++)box(k*width/12,3.45,face+.14,.04,.57,.04,iron,plain)
+      }
+      if(!y && variant===2){
+        put(new TorusGeometry(width*.49,.101,6,20,Math.PI).scale(1,.56,1),0,4.18,-4.97,plaster)
+      }
+    }
+    if(municipal) {
+      // Upper gallery benches and planting, as seen in photo 20.
+      for(let j=0;j<4;j++) {
+        box(0,floor+.57,-4.23+.125*j,1.95,.074,.108,0xc17a4f,plain)
+        box(0,floor+.78+.13*j,-4.34,1.95,.11,.071,0xc17a4f,plain)
+      }
+      for(const s of sides) {
+        box(s*.76,floor+.36,-4.04,.09,.52,.4,iron,plain)
+        put(new TorusGeometry(.23,.036,5,16).rotateY(Math.PI/2),s*.76,floor+.68,-4,iron,plain)
+        if(s===1 && variant!==1){
+          put(new CylinderGeometry(.31,.21,.54,10),1.94,floor+.37,-4.5,0xaa6445,plain)
+          for(let j=0;j<8;j++) {
+            const angle=j*Math.PI/4
+            put(new SphereGeometry(.19,7,5).scale(1,1.91,1).rotateZ(-Math.cos(angle)*.66),
+              1.94+.23*Math.cos(angle),floor+.88+.14*Math.sin(angle*3),-4.5+.23*Math.sin(angle),
+              j%2?0x638753:0x496d40,plain)
+          }
+        }
+      }
+    }
+    repeat(centers.filter((_,i)=>(i+Math.floor(i/4))%3===variant))
+  }
+  if(municipal) {
+    box(0,17.36,.1,.083,7.65,.083,iron,plain)
+    repeat([0])
+  }
+  return group
+}

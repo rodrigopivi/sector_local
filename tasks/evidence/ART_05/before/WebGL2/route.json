@@ -1,0 +1,704 @@
+{
+  "backend": "WebGL 2",
+  "chrome": "159.0.8154.58",
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "files": {
+    "dist/index.html": {
+      "bytes": 773,
+      "sha256": "09cd141f05fd5909bcd0b2517776ee559e0f96449def861bc216695047b583c3"
+    },
+    "dist/terrain.txt": {
+      "bytes": 358,
+      "sha256": "ed2ef94019b8c5c85f07b96c9045843346eaad0f009b7131eede4f44e553a582"
+    },
+    "dist/assets/arm-Biz9Tqp6.png": {
+      "bytes": 807841,
+      "sha256": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+    },
+    "dist/assets/arm-HGwC1jIV.png": {
+      "bytes": 1629116,
+      "sha256": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+    },
+    "dist/assets/bark-C8ANRV_t.jpg": {
+      "bytes": 274974,
+      "sha256": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+    },
+    "dist/assets/diff-BBZpmQ5A.png": {
+      "bytes": 1315020,
+      "sha256": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+    },
+    "dist/assets/diff-CYIYowSD.png": {
+      "bytes": 866761,
+      "sha256": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+    },
+    "dist/assets/grass-DYMd8c8u.jpg": {
+      "bytes": 578110,
+      "sha256": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+    },
+    "dist/assets/index-BB2UdIFC.css": {
+      "bytes": 2379,
+      "sha256": "6b9d59580e62e53ce75bff8d7380b3f55d3013b30177a3e90d89104a68ec10f2"
+    },
+    "dist/assets/index-BP7si6O_.js": {
+      "bytes": 872559,
+      "sha256": "28ebe363bc63aff347888e4791cbd99ff62dc6b1f6e8c95d0953e24014a348aa"
+    },
+    "dist/assets/kiara_1_dawn_2k-UCgBu0ch.hdr": {
+      "bytes": 6149550,
+      "sha256": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+    },
+    "dist/assets/nor_gl-BxGD78Bv.png": {
+      "bytes": 1961915,
+      "sha256": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+    },
+    "dist/assets/nor_gl-DWZMrlqP.png": {
+      "bytes": 1362938,
+      "sha256": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+    },
+    "dist/assets/ridges-Tz9dkjxu.png": {
+      "bytes": 623690,
+      "sha256": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+    },
+    "dist/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg": {
+      "bytes": 3593615,
+      "sha256": "3e2cba8752467042c6701df13ac852f13827c7d9998705c48f463e09ddc3997d"
+    },
+    "dist/assets/square_cobblestone_diff_2k-BlKnqU28.jpg": {
+      "bytes": 4454725,
+      "sha256": "a6c5e0e7c4218ec10ddf9c7eb16709ab9e6ceafdf1ae5b917fd9129f80816ed4"
+    },
+    "dist/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg": {
+      "bytes": 3990570,
+      "sha256": "fe0754946e6df5aec23a4d3ec76edfee01b608c6c7777fca97160f2575764885"
+    },
+    "dist/assets/sunrise-BKW8qodD.js": {
+      "bytes": 10588,
+      "sha256": "9659a2b6e5c472d8f1527f19abd754dfbbf159898d25e8807c52b54c197d847f"
+    }
+  },
+  "bytes": 26440552,
+  "transfer": [
+    {
+      "path": "/",
+      "bytes": 1073
+    },
+    {
+      "path": "/assets/index-BB2UdIFC.css",
+      "bytes": 1251
+    },
+    {
+      "path": "/assets/index-BP7si6O_.js",
+      "bytes": 251276
+    },
+    {
+      "path": "/assets/arm-Biz9Tqp6.png",
+      "bytes": 808141
+    },
+    {
+      "path": "/assets/diff-CYIYowSD.png",
+      "bytes": 867061
+    },
+    {
+      "path": "/assets/nor_gl-BxGD78Bv.png",
+      "bytes": 1962215
+    },
+    {
+      "path": "/assets/ridges-Tz9dkjxu.png",
+      "bytes": 623990
+    },
+    {
+      "path": "/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+      "bytes": 3990870
+    },
+    {
+      "path": "/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+      "bytes": 3593915
+    },
+    {
+      "path": "/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+      "bytes": 4455025
+    },
+    {
+      "path": "/assets/bark-C8ANRV_t.jpg",
+      "bytes": 275274
+    },
+    {
+      "path": "/assets/grass-DYMd8c8u.jpg",
+      "bytes": 578410
+    },
+    {
+      "path": "/assets/diff-BBZpmQ5A.png",
+      "bytes": 1315320
+    },
+    {
+      "path": "/assets/nor_gl-DWZMrlqP.png",
+      "bytes": 1363238
+    },
+    {
+      "path": "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+      "bytes": 4724077
+    },
+    {
+      "path": "/assets/arm-HGwC1jIV.png",
+      "bytes": 1629416
+    }
+  ],
+  "results": [
+    {
+      "mood": "Amanecer",
+      "pose": "Pórtico",
+      "calls": 38,
+      "cpuMs": 2.200000047683716,
+      "intervalMs": 49.799999952316284,
+      "samples": [
+        {
+          "start": 10900.099999904633,
+          "calls": 38,
+          "cpu": 0.9000000953674316
+        },
+        {
+          "start": 10933.199999809265,
+          "calls": 38,
+          "cpu": 0.8000001907348633
+        },
+        {
+          "start": 10983.299999952316,
+          "calls": 38,
+          "cpu": 1.5
+        },
+        {
+          "start": 11032.699999809265,
+          "calls": 38,
+          "cpu": 0.9000000953674316
+        },
+        {
+          "start": 11083.299999952316,
+          "calls": 38,
+          "cpu": 1.0999999046325684
+        },
+        {
+          "start": 11133.399999856949,
+          "calls": 38,
+          "cpu": 2.200000047683716
+        },
+        {
+          "start": 11183.399999856949,
+          "calls": 38,
+          "cpu": 2.6000001430511475
+        },
+        {
+          "start": 11216.5,
+          "calls": 38,
+          "cpu": 2.3999998569488525
+        },
+        {
+          "start": 11266,
+          "calls": 38,
+          "cpu": 3.1999998092651367
+        },
+        {
+          "start": 11315.799999952316,
+          "calls": 38,
+          "cpu": 2.5
+        },
+        {
+          "start": 11349.699999809265,
+          "calls": 38,
+          "cpu": 2
+        },
+        {
+          "start": 11400.099999904633,
+          "calls": 38,
+          "cpu": 3.299999952316284
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Calle Flores",
+      "calls": 77,
+      "cpuMs": 3.6000001430511475,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 11966.599999904633,
+          "calls": 77,
+          "cpu": 1.5
+        },
+        {
+          "start": 12016.699999809265,
+          "calls": 77,
+          "cpu": 1.6000001430511475
+        },
+        {
+          "start": 12066.299999952316,
+          "calls": 77,
+          "cpu": 1.3999998569488525
+        },
+        {
+          "start": 12099.299999952316,
+          "calls": 77,
+          "cpu": 2.5
+        },
+        {
+          "start": 12150.099999904633,
+          "calls": 77,
+          "cpu": 3.299999952316284
+        },
+        {
+          "start": 12182.399999856949,
+          "calls": 77,
+          "cpu": 3.700000047683716
+        },
+        {
+          "start": 12233.399999856949,
+          "calls": 77,
+          "cpu": 3.4000000953674316
+        },
+        {
+          "start": 12283.399999856949,
+          "calls": 77,
+          "cpu": 3.799999952316284
+        },
+        {
+          "start": 12333.399999856949,
+          "calls": 77,
+          "cpu": 3.6000001430511475
+        },
+        {
+          "start": 12383.699999809265,
+          "calls": 77,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 12433.899999856949,
+          "calls": 77,
+          "cpu": 3.9000000953674316
+        },
+        {
+          "start": 12483.5,
+          "calls": 77,
+          "cpu": 4.099999904632568
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Bóvedas",
+      "calls": 62,
+      "cpuMs": 3.200000047683716,
+      "intervalMs": 49.59999990463257,
+      "samples": [
+        {
+          "start": 12766.699999809265,
+          "calls": 62,
+          "cpu": 1.3000001907348633
+        },
+        {
+          "start": 12816.899999856949,
+          "calls": 62,
+          "cpu": 4.1000001430511475
+        },
+        {
+          "start": 12866.899999856949,
+          "calls": 62,
+          "cpu": 4.299999952316284
+        },
+        {
+          "start": 12899.799999952316,
+          "calls": 62,
+          "cpu": 4
+        },
+        {
+          "start": 12933.299999952316,
+          "calls": 62,
+          "cpu": 2.3999998569488525
+        },
+        {
+          "start": 12982.699999809265,
+          "calls": 62,
+          "cpu": 3
+        },
+        {
+          "start": 13033.099999904633,
+          "calls": 62,
+          "cpu": 3.200000047683716
+        },
+        {
+          "start": 13065.799999952316,
+          "calls": 62,
+          "cpu": 3.3999998569488525
+        },
+        {
+          "start": 13116,
+          "calls": 62,
+          "cpu": 2.5
+        },
+        {
+          "start": 13166.099999904633,
+          "calls": 62,
+          "cpu": 2.700000047683716
+        },
+        {
+          "start": 13200.099999904633,
+          "calls": 62,
+          "cpu": 3.4000000953674316
+        },
+        {
+          "start": 13249.699999809265,
+          "calls": 62,
+          "cpu": 3
+        }
+      ]
+    },
+    {
+      "mood": "Amanecer",
+      "pose": "Jardines",
+      "calls": 103,
+      "cpuMs": 4,
+      "intervalMs": 49.89999985694885,
+      "samples": [
+        {
+          "start": 13516.199999809265,
+          "calls": 103,
+          "cpu": 2
+        },
+        {
+          "start": 13566.599999904633,
+          "calls": 103,
+          "cpu": 2.5
+        },
+        {
+          "start": 13600,
+          "calls": 103,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "start": 13649.299999952316,
+          "calls": 103,
+          "cpu": 5.700000047683716
+        },
+        {
+          "start": 13683.299999952316,
+          "calls": 103,
+          "cpu": 4.099999904632568
+        },
+        {
+          "start": 13733.399999856949,
+          "calls": 103,
+          "cpu": 4.700000047683716
+        },
+        {
+          "start": 13783.299999952316,
+          "calls": 103,
+          "cpu": 4
+        },
+        {
+          "start": 13816.799999952316,
+          "calls": 103,
+          "cpu": 3.8999998569488525
+        },
+        {
+          "start": 13866.699999809265,
+          "calls": 103,
+          "cpu": 4.200000047683716
+        },
+        {
+          "start": 13916.799999952316,
+          "calls": 103,
+          "cpu": 2.3999998569488525
+        },
+        {
+          "start": 13950,
+          "calls": 103,
+          "cpu": 3.6999998092651367
+        },
+        {
+          "start": 13999.899999856949,
+          "calls": 103,
+          "cpu": 4.200000047683716
+        }
+      ]
+    },
+    {
+      "mood": "Tarde",
+      "pose": "Pórtico",
+      "calls": 38,
+      "cpuMs": 1.9000000953674316,
+      "intervalMs": 49.10000014305115,
+      "samples": [
+        {
+          "start": 14282.399999856949,
+          "calls": 38,
+          "cpu": 0.7999999523162842
+        },
+        {
+          "start": 14333.599999904633,
+          "calls": 38,
+          "cpu": 2.299999952316284
+        },
+        {
+          "start": 14366.599999904633,
+          "calls": 38,
+          "cpu": 2.0999999046325684
+        },
+        {
+          "start": 14415.599999904633,
+          "calls": 38,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 14465.899999856949,
+          "calls": 38,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 14516.199999809265,
+          "calls": 38,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 14549.099999904633,
+          "calls": 38,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 14600,
+          "calls": 38,
+          "cpu": 2.5999999046325684
+        },
+        {
+          "start": 14633.199999809265,
+          "calls": 38,
+          "cpu": 2.3000001907348633
+        },
+        {
+          "start": 14682.299999952316,
+          "calls": 38,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "start": 14715.699999809265,
+          "calls": 38,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "start": 14767.199999809265,
+          "calls": 38,
+          "cpu": 1.9000000953674316
+        }
+      ]
+    },
+    {
+      "mood": "Tarde",
+      "pose": "Calle Flores",
+      "calls": 77,
+      "cpuMs": 4.3999998569488525,
+      "intervalMs": 49.89999985694885,
+      "samples": [
+        {
+          "start": 15049.299999952316,
+          "calls": 77,
+          "cpu": 1.3999998569488525
+        },
+        {
+          "start": 15082.199999809265,
+          "calls": 77,
+          "cpu": 1.1000001430511475
+        },
+        {
+          "start": 15132.799999952316,
+          "calls": 77,
+          "cpu": 3.299999952316284
+        },
+        {
+          "start": 15183.5,
+          "calls": 77,
+          "cpu": 4.3999998569488525
+        },
+        {
+          "start": 15216.399999856949,
+          "calls": 77,
+          "cpu": 3.1000001430511475
+        },
+        {
+          "start": 15266.799999952316,
+          "calls": 77,
+          "cpu": 5.8999998569488525
+        },
+        {
+          "start": 15299.399999856949,
+          "calls": 77,
+          "cpu": 4
+        },
+        {
+          "start": 15350.199999809265,
+          "calls": 77,
+          "cpu": 5.5
+        },
+        {
+          "start": 15400,
+          "calls": 77,
+          "cpu": 5.299999952316284
+        },
+        {
+          "start": 15449.899999856949,
+          "calls": 77,
+          "cpu": 5.900000095367432
+        },
+        {
+          "start": 15499.599999904633,
+          "calls": 77,
+          "cpu": 3.4000000953674316
+        },
+        {
+          "start": 15550.199999809265,
+          "calls": 77,
+          "cpu": 5.6000001430511475
+        }
+      ]
+    },
+    {
+      "mood": "Tarde",
+      "pose": "Bóvedas",
+      "calls": 62,
+      "cpuMs": 3,
+      "intervalMs": 49.200000047683716,
+      "samples": [
+        {
+          "start": 15849.799999952316,
+          "calls": 62,
+          "cpu": 1.0999999046325684
+        },
+        {
+          "start": 15883.199999809265,
+          "calls": 62,
+          "cpu": 0.8000001907348633
+        },
+        {
+          "start": 15932.399999856949,
+          "calls": 62,
+          "cpu": 1
+        },
+        {
+          "start": 15983.099999904633,
+          "calls": 62,
+          "cpu": 1.0999999046325684
+        },
+        {
+          "start": 16032.199999809265,
+          "calls": 62,
+          "cpu": 1.8000001907348633
+        },
+        {
+          "start": 16083.099999904633,
+          "calls": 62,
+          "cpu": 3
+        },
+        {
+          "start": 16116.699999809265,
+          "calls": 62,
+          "cpu": 3.8000001907348633
+        },
+        {
+          "start": 16166.099999904633,
+          "calls": 62,
+          "cpu": 4.799999952316284
+        },
+        {
+          "start": 16216.899999856949,
+          "calls": 62,
+          "cpu": 4.400000095367432
+        },
+        {
+          "start": 16249.899999856949,
+          "calls": 62,
+          "cpu": 1.7000000476837158
+        },
+        {
+          "start": 16299.299999952316,
+          "calls": 62,
+          "cpu": 3.5999999046325684
+        },
+        {
+          "start": 16333,
+          "calls": 62,
+          "cpu": 3.799999952316284
+        }
+      ]
+    },
+    {
+      "mood": "Tarde",
+      "pose": "Jardines",
+      "calls": 103,
+      "cpuMs": 5.599999904632568,
+      "intervalMs": 50,
+      "samples": [
+        {
+          "start": 16632.5,
+          "calls": 103,
+          "cpu": 1.5
+        },
+        {
+          "start": 16683.199999809265,
+          "calls": 103,
+          "cpu": 4.6000001430511475
+        },
+        {
+          "start": 16716.799999952316,
+          "calls": 103,
+          "cpu": 5
+        },
+        {
+          "start": 16766.799999952316,
+          "calls": 103,
+          "cpu": 7.599999904632568
+        },
+        {
+          "start": 16800.099999904633,
+          "calls": 103,
+          "cpu": 7.299999952316284
+        },
+        {
+          "start": 16849.599999904633,
+          "calls": 103,
+          "cpu": 7.5
+        },
+        {
+          "start": 16883.199999809265,
+          "calls": 103,
+          "cpu": 3
+        },
+        {
+          "start": 16933.199999809265,
+          "calls": 103,
+          "cpu": 2
+        },
+        {
+          "start": 16966,
+          "calls": 103,
+          "cpu": 2.0999999046325684
+        },
+        {
+          "start": 17016.799999952316,
+          "calls": 103,
+          "cpu": 7.5
+        },
+        {
+          "start": 17066.799999952316,
+          "calls": 103,
+          "cpu": 5.599999904632568
+        },
+        {
+          "start": 17116.799999952316,
+          "calls": 103,
+          "cpu": 6.200000047683716
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

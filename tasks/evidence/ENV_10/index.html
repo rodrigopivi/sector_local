@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cathedral and arcades · Arequipa</title>
+<style>
+*{box-sizing:border-box}body{background:#131b1c;color:#f7efdc;font:16px/1.5 system-ui;margin:3vh auto;padding:0 4vw;max-width:1600px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font:normal clamp(26px,4vw,46px) Georgia;margin:12px 0 18px}
+small,a,figcaption{color:#e6c397}small{text-transform:uppercase;letter-spacing:.16em}
+button,select{font:inherit;padding:8px 14px;color:inherit;background:#253334;border:1px solid #657571;border-radius:6px;cursor:pointer}
+main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));margin-top:18px}
+figure{margin:0;min-width:0}figcaption{font-size:14px;margin:6px 0}img{display:block;width:100%;height:clamp(260px,42vh,550px);object-fit:contain;background:#0c1112}
+p{color:#c9d2cc;max-width:80ch}footer{padding-top:12px;border-top:1px solid #414e47;font-size:14px}
+@media(max-width:750px){img{height:26vh}main{gap:4px}button,select{font-size:14px}}
+</style>
+<header><small>Arequipa · ENV_10</small><a href="../../../references/README.md">Photo credits</a></header>
+<h1>Cathedral and arcades</h1>
+<nav><select aria-label="View"></select><select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+<div><button id="prev">← Previous</button> <button id="next">Next →</button></div></nav>
+<main></main>
+<p aria-live="polite"></p>
+<footer>Open any image at its original size. Photos and renders differ in viewpoint, time of day and field of view. <a href="README.md">Review notes</a></footer>
+<script>
+const list=[
+ ['Fachada','00','Compare the belfry openings and the depth of the columns on the eastern return.'],
+ ['Campanario','12','Follow the layered cornices past the clock and across the arch toward Flores.'],
+ ['Pórtico','00','Inspect the carved capitals, voussoirs, fanlight and jambs. The open doors are a traversal choice.'],
+ ['Calle Flores','10','Check the depth behind the lamp brackets along the eastern arcade.'],
+ ['Galería municipal','20','Compare the upper columns, shutters and the sightline between the benches.'],
+ ['Bandera','21','Look for the hoist, folded cloth and simplified shield above the balustrade.'],
+ ['Bóvedas','24','Compare the pendant rhythm across adjacent bays. The photo shows the municipal arcade and this render shows San Agustín.'],
+ ['San Agustín','37','Inspect the western frontage and its approach toward the Cathedral.'],
+ ['Arco oeste','12','New view of the west arch. The photograph shows the opposite return.'],
+ ['Torre','14','New close view of the bells and upper spire. Photo 14 shows the tower from farther away.'],
+ ['Puerta oeste','00','New west threshold view toward the organ end.'],
+ ['Puerta este','12','New east threshold view toward the choir stalls.'],
+ ['Soportales','30','New street view of the west arches, frieze and ironwork.']
+]
+const [view,renderer]=document.querySelectorAll('select')
+list.forEach(([name],i)=>view.add(new Option(name,i)))
+function show(i){
+ view.selectedIndex=(i+list.length)%list.length
+ const [name,ref,notes]=list[view.selectedIndex]
+ const path=renderer.value+'/Amanecer-'+encodeURIComponent(name)+'.png'
+ const main=document.querySelector('main')
+ main.replaceChildren()
+ function frame(label,src){
+   const figure=document.createElement('figure')
+   const caption=document.createElement('figcaption')
+   caption.textContent=label
+   const link=document.createElement('a')
+   link.href=src
+   link.target='_blank'
+   link.rel='noopener'
+   const img=new Image()
+   img.src=src
+   img.alt=label+' · '+name
+   link.append(img)
+   figure.append(caption,link)
+   main.append(figure)
+ }
+ frame('Photo '+ref,'../../../references/'+ref+'.jpg')
+ if(view.selectedIndex<8)frame('Before · ART_05','before/'+path)
+ frame('After · ENV_10','after/'+path)
+ document.querySelector('p').textContent=notes
+}
+view.onchange=renderer.onchange=()=>show(view.selectedIndex)
+document.querySelector('#prev').onclick=()=>show(view.selectedIndex-1)
+document.querySelector('#next').onclick=()=>show(view.selectedIndex+1)
+show(0)
+</script>
+</html>

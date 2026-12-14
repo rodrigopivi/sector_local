@@ -1,0 +1,63 @@
+import { WebGPUCoordinateSystem } from 'three/webgpu'
+import { lightPlaza } from './lighting'
+import './style.css'
+import { createRenderer, displayScene } from './renderer'
+import { calibrationScene } from './calibration'
+import { plazaScene } from './plaza'
+import { setupTour } from './tour'
+
+const status = document.querySelector('footer')!
+async function start() {
+  const renderer = await createRenderer(document.querySelector('canvas')!)
+  if (new URLSearchParams(location.search).has('calibration')) {
+    const {scene,camera,frame}=calibrationScene()
+    status.textContent='Materiales · '+displayScene(renderer,scene,camera,frame)
+    return
+  }
+  document.body.classList.add('plaza')
+  const study = new URLSearchParams(location.search).has('sunrise')
+  const link=document.createElement('a')
+  link.className='switch'
+  link.href=study?'./':'?sunrise'
+  link.textContent=study?'← Plaza':'Estudio →'
+  document.body.append(link)
+  if(study) {
+    status.textContent='Cargando materiales…'
+    const {showStudy}=await import('./sunrise')
+    try { await showStudy(renderer) } catch(error) {
+      console.error(error)
+      status.textContent="No se pudo cargar el estudio. Vuelve a la plaza o recarga la página."
+    }
+    return
+  }
+  status.textContent='Cargando la plaza…'
+  const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
+    new URLSearchParams(location.search).get('reflections')!=='low'
+  renderer.domElement.dataset.reflections=detailed?'local':'environment'
+  const {scene,camera,cathedralFrame,updateDetail,animate,reflections}=await plazaScene(detailed).catch(error=>{
+    console.error(error)
+    status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
+    throw error
+  })
+  const lighting=lightPlaza(renderer,scene,camera,reflections)
+  setupTour(camera,cathedralFrame,()=>{
+    updateDetail(camera)
+    lighting.render(true)
+  })
+  status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
+  let last=-Infinity
+  function tick(ms:number) {
+    if(ms-last>=1000/30 && !document.hidden) {
+      lighting.advance((ms-last)/1000)
+      last=ms
+      animate(ms/1000)
+      lighting.render()
+    }
+    requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
+start().catch(error => {
+  console.warn(error)
+  if (!document.body.classList.contains('plaza')) status.textContent = 'Se necesita WebGL 2 o WebGPU para mostrar la escena.'
+})
