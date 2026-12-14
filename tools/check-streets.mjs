@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 
 const nave=process.argv.includes('--nave')
 const arcade=process.argv.includes('--arcade')
-const out=arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
+const depth=process.argv.includes('--depth')
+const out=depth ? process.env.DEPTH_DIR || 'qa-output/ENV_17' : arcade ? process.env.ARCADE_DIR || 'qa-output/ENV_16' : nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
 await mkdir(out,{recursive:true})
 const files={}
 for(const file of (await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile())){
@@ -42,7 +43,7 @@ try{
         if(count>before)samples.push({start,calls:count-before,cpu:performance.now()-start})
       })
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(arcade?'/?rainAudit':nave?'/?naveAudit':''))
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(depth?'/?arcadeDepth':arcade?'/?rainAudit':nave?'/?naveAudit':''))
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     const transfer=await page.evaluate(()=>['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).map(e=>({path:new URL(e.name).pathname,bytes:e.transferSize})))
@@ -51,7 +52,11 @@ try{
     await mkdir(folder,{recursive:true})
     await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
-    for(const [mood,pose,step] of arcade ? [
+    for(const [mood,pose,step] of depth ? [
+      ...['San Agustín norte','San Agustín sur','Flores norte','Flores sur','Municipal oeste','Municipal este',
+        'Cubiertas','Umbral','Bóvedas','Galería municipal'].map(v=>['Amanecer',v]),
+      ['Noche','Umbral'],['Tarde','Flores norte'],
+    ] : arcade ? [
       ...['Amanecer','Tarde'].flatMap(m=>['Portal','San Agustín','Galería municipal','Calle Flores','Bandera'].map(v=>[m,v])),
       ['Amanecer','Bóvedas'],['Noche','Portal'],
     ] : nave ? [

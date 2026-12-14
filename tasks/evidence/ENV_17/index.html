@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behind the arcades · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:38%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · ENV_17</small><a href="README.md">Review notes</a></header>
+<h1>Behind the arcades</h1>
+<nav>
+<select aria-label="View">
+<option value="Amanecer-San Agustín norte">San Agustín · North</option>
+<option value="Amanecer-San Agustín sur">San Agustín · South</option>
+<option value="Amanecer-Flores norte">Flores · North</option>
+<option value="Amanecer-Flores sur">Flores · South</option>
+<option value="Amanecer-Municipal oeste">Municipal · West</option>
+<option value="Amanecer-Municipal este">Municipal · East</option>
+<option value="Amanecer-Cubiertas">Roof study</option>
+<option value="Amanecer-Umbral">Threshold</option>
+<option value="Amanecer-Bóvedas">Covered walk</option>
+<option value="Amanecer-Galería municipal">Upper gallery</option>
+<option value="Noche-Umbral">Threshold · Night</option>
+<option value="Tarde-Flores norte">Flores · Afternoon</option>
+</select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+</nav>
+<figure>
+<img id="after" alt="Two-storey arcade building">
+<img id="before" alt="Covered walk and thin backing wall">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="38">
+<footer><a href="README.md">Dimensions and limits</a><a id="original">Full before</a><a id="revised">Full after</a></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+function show(){
+ const i=pose.selectedIndex
+ const image=pose.value
+ const file=backend.value+'/'+image+'.png'
+ el('original').href=el('before').src='before/'+file
+ el('revised').href=el('after').src='after/'+file
+ document.querySelector('p').textContent=[
+   'Look beyond the first arch. The side elevation now extends down the street.',
+   'Compare the opposite end, including the recessed side door and balcony shadows.',
+   'Follow the lamps to the corner and look behind the last arch.',
+   'Check the space between the two sides of the street.',
+   'Follow the cornice from the plaza around the corner.',
+   'Check the open ground passage and the railing above it.',
+   'Look down on the roof depth and compare the shadow behind the arcade.',
+   'The shop door sits behind the wall. The grille and the window behind it occupy different planes.',
+   'Look through the full length of the passage and across the recessed thresholds.',
+   'The circulation lane stays open between the benches.',
+   'The door remains closed behind a deep, shaded threshold.',
+   'Check the new roof and side windows in lower contrast.'
+ ][i]
+}
+for(const menu of [pose,backend])menu.onchange=show
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+show()
+</script>
+</html>
