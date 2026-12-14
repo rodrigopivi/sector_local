@@ -8,7 +8,7 @@ Follow dependencies within each phase. The milestones below describe review poin
 | --- | --- | --- | --- |
 | A1 • Prove the look | Scaled plaza blockout and one finished sunrise bay | REF_01–04, CORE_01–02, ART_01, QA_01, ENV_01–02 | QA_02 approves the sample |
 | A2 • Reconstruct Arequipa | Walkable-scale landmarks, interior and skyline across lighting states | ENV_03–08, ART_02 | ART_02 supplies the baseline |
-| A2P • Photorealism | Refine surfaces, landmarks, vegetation, light and night rain against the photos, then optimize | QA_08–11, ART_05–06, ENV_10–14, FX_04, ART_03, QA_03 | QA_03 approves the optimized scene before gameplay |
+| A2P • Photorealism | Refine surfaces, landmarks, vegetation, light and night rain against the photos, then optimize | QA_08–11, ART_05–06, ENV_10–15, FX_04, ART_03, QA_03 | QA_03 approves the optimized scene before gameplay |
 | A3 • Parts 1–3 | Sunrise, vendor, puzzles, quake and eruption | CORE_03–05, INPUT_01, UI_01, ART_04, QA_04, STORY_01–05, FX_01–03 | QA_05 passes before any Phase B work |
 | B1 • Part 4 | Three plaza waves, protected nave and escape | PLAY_01–04 | PLAY_04 verifies wave progression |
 | B2 • Part 5 and full run | Underground encounters, boss, dawn, credits and playtesting | ENV_09, PLAY_05–06, STORY_06, QA_06 | QA_07 accepts the entire game |
@@ -20,7 +20,7 @@ Use `python3 tasks/check.py` for current availability. This map describes depend
 
 | Stage | Independent work | Integration point |
 | --- | --- | --- |
-| A2P after FX_04 | QA_09 capture stability, QA_10 startup measurement and QA_11 reference indexing | ENV_14 follows QA_11. ART_03 uses QA_09, QA_10 and ENV_14. QA_03 combines ART_03 and QA_11 with QA_01. |
+| A2P after FX_04 | QA_09 capture stability, QA_10 startup measurement and QA_11 reference indexing | ENV_14 follows QA_11. ART_03 uses QA_09, QA_10, ENV_14 and ENV_15. QA_03 combines ART_03 and QA_11 with QA_01. |
 | A3 after QA_03 | CORE_03 traversal and ART_04 city life | Assign a single owner to scene wiring. Keep colliders and animated props in separate modules. |
 | A3 after CORE_03 | INPUT_01 actions and CORE_04 state | Agree on input events and transitions before UI and story integration. |
 | After QA_05 | ENV_09 environment and PLAY_01 planning | Keep the environment and design deliverables isolated. Check dependencies before subsequent assignments. |
@@ -42,7 +42,7 @@ REF_02 and REF_03 can receive independently collected field records at any time.
 2. Start ART_05 with one portal and one stretch of street. Check scale, wear, repetition and cost before rolling materials out. ENV_10–13 can then proceed independently. Review the architecture, gardens, fountain and nave in that order when working solo.
 3. ART_06 tunes light and reflections on the refined geometry. FX_04 proves wet and dry night visually. FX_01 remains optional for gameplay integration. Keep the dry path available throughout.
 4. QA_10 records cold startup transfer through first control. QA_11 indexes the photos, historic baselines and latest captures without issuing visual approval. Both can proceed alongside QA_09 after FX_04.
-5. ENV_14 addresses street depth after QA_11. ART_03 optimizes the combined scene after FX_04, QA_09, QA_10 and ENV_14. Log bytes and frame cost on each art change so the final comparison can identify regressions. Apply the delivery and hardware targets below.
+5. ENV_14 addresses street depth and ENV_15 refines nave lighting after QA_11. ART_03 optimizes the combined scene after FX_04, QA_09, QA_10, ENV_14 and ENV_15. Log bytes and frame cost on each art change so the final comparison can identify regressions. Apply the delivery and hardware targets below.
 6. QA_03 uses the QA_11 index and reviews each photo beside the frozen baseline and new render. Check silhouette, materials, light, scale and motion. Record remaining defects on the board and repeat affected views before approval. Matching hashes establish repeatability only.
 
 Use option (b) until usable scan data arrives. Field records REF_02 and REF_03 remain separate from visual approval. Preserve the configurable bearing and arch count.
