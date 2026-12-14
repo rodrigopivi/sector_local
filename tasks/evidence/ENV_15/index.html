@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light in the Cathedral · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:38%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · ENV_15</small><a href="README.md">Review notes</a></header>
+<h1>Light in the Cathedral</h1>
+<nav>
+<select aria-label="View">
+<option value="Amanecer-Piso">Center aisle · Dawn</option>
+<option value="Amanecer-Izquierda">Left offset · Dawn</option>
+<option value="Amanecer-Avance">Three metres forward · Dawn</option>
+<option value="Amanecer-Derecha">Right offset · Dawn</option>
+<option value="Amanecer-Nave">Nave · Dawn</option>
+<option value="Amanecer-Altar">Altar · Dawn</option>
+<option value="Amanecer-Santuario">Side view · Dawn</option>
+<option value="Amanecer-Órgano">Organ · Dawn</option>
+<option value="Ocaso-Piso">Center aisle · Dusk</option>
+<option value="Ocaso-Santuario">Side view · Dusk</option>
+</select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+</nav>
+<figure>
+<img id="after" alt="Refined interior lighting">
+<img id="before" alt="Original nave lighting">
+<span style="left:2%">Before</span><span style="right:2%">After</span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="38">
+<footer><a id="source">Reference photo</a><a id="original">Full before</a><a id="revised">Full after</a></footer>
+<p></p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+function show(){
+ const i=pose.selectedIndex
+ const image=pose.value
+ const file=backend.value+'/'+image+'.png'
+ el('original').href=el('before').src='before/'+file
+ el('revised').href=el('after').src='after/'+file
+ el('source').href='../../../references/'+['616', '616', '616', '616', '616', '62', '62', '54', '616', '62'][i]+'.jpg'
+ document.querySelector('p').textContent=[
+   'Slide across the center seam to compare the reflected pendants and pools of side light.',
+   'Follow the highlight toward the left edge of the aisle.',
+   'The fixed floor inlay recedes behind the viewer while the reflection moves along the tiles.',
+   'Compare with the left view. Light now falls on the opposite side of the tile seam.',
+   'Look under the capitals and along the ribs of the vault.',
+   'Check the plaster behind the pilasters and the candle stands against the choir stalls.',
+   'Follow the edge of the altar and the shadows on the curved apse.',
+   'Check the three crowns and the empty round mount beneath the center pipes.',
+   'Compare the warmer dusk tint across the same polished stone.',
+   'Compare the canopy and choir stalls at dusk.'
+ ][i]
+}
+for(const menu of [pose,backend])menu.onchange=show
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+show()
+</script>
+</html>

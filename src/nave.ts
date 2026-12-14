@@ -29,8 +29,31 @@ export function buildNave(){
       const light=.159+.057*bay+.103*n.getY(i)+.061*n.getZ(i)+.056*n.getX(i)
         +pool*.36+lamp*.31+door*.56+.24*Math.max(0,(Math.abs(u)-26)/18)
       const carving=.71+.29*Math.abs(n.getX(i)*.63+n.getY(i)*.52+n.getZ(i)*.57)
-      const k=Math.max(.067,light)*carving+shine*.49*Math.pow(Math.max(0,.86*n.getZ(i)+.51*Math.abs(n.getX(i))),18)
-      if(hex===0xfff8df||hex===0xffffff||hex===0xfffdee){
+      // Bake the overhang of the capital and the deep sanctuary mouldings
+      // into the existing colours. Keep the pendant bulbs self-lit.
+      const nx=n.getX(i),ny=n.getY(i),nz=n.getZ(i)
+      let visibility=1
+      if(v>7 && v<10.2 && Math.abs(Math.abs(w)-5)<1.5 && bay<-.38){
+        const lip=Math.exp(-3.2*Math.abs(9.66-v))+.58*Math.exp(-4*Math.abs(9.04-v))
+        visibility*=1-.54*lip
+        if(ny<0)visibility*=1+.46*ny
+      }
+      let bounce=0
+      if(u>30 && Math.abs(w)<5.5){
+        // The apse ribs and the canopy screen the back wall from the aisle.
+        if(u>40.3 && v<10){
+          const behind=Math.max(0,Math.min(1,(3.1-Math.abs(w))*.85))
+          visibility*=1-.56*behind*Math.min(1,(10-v)*.6)
+        }
+        if(v<5.5 && Math.abs(w)>3.6)visibility*=.64
+        const side=Math.abs(w)-3.1
+        bounce=.47*Math.exp(-.14*((u-37.4)**2+(v-5.1)**2+side*side))
+          *Math.max(0,.52-.48*nx-.32*Math.sign(w)*nz)
+      }
+      const relief=Math.max(.19,.77-.35*nx+.25*ny+.29*nz)
+      const k=(Math.max(.067,light+bounce)*carving*relief
+        +shine*.49*Math.pow(Math.max(0,.86*nz+.51*Math.abs(nx)),18))*visibility
+      if(hex===0xffdd65||hex===0xfffbd1||hex===0xfff8df||hex===0xffffff||hex===0xfffdee){
         rgb.set([3.1,2.78,2.22],i*3)
         continue
       }
@@ -193,6 +216,14 @@ export function buildNave(){
   organ()
   const mesh=new Mesh(mergeGeometries(parts),new MeshBasicMaterial({vertexColors:true,side:DoubleSide}))
   const materials=naveMaterials(mesh.material.color)
+  // Keep the lighting controller's shared tint. Project the fine finish in
+  // metres instead of stretching a complete repeat over each moulding.
+  const {position,uv}=mesh.geometry.attributes
+  for(let i=0;i<position!.count;i++){
+    const x=position!.getX(i),z=position!.getZ(i)
+    uv!.setXY(i,(x+.67*z)*.39,(position!.getY(i)-.41*z+.13*x)*.39)
+  }
+  mesh.material.map=materials.plaster
   nave.add(mesh,new Mesh(mergeGeometries(timber),materials.wood),
     new Mesh(mergeGeometries(tile),materials.floor),new Mesh(mergeGeometries(pipes),materials.pipe))
   return nave
@@ -243,6 +274,20 @@ export function buildNave(){
     }
     // Fan ribs across the curved end of the sanctuary.
     box(45,7.6,0,.3,15,10,cream)
+    // Recessed curved plaster behind the existing fan ribs. A darker
+    // reveal on either side of each pilaster separates it from the shell.
+    const shell=new CylinderGeometry(4.78,4.78,9.2,64,12,true,0,pi)
+    const pos=shell.getAttribute('position')
+    for(let i=0;i<pos.count;i++){
+      const a=Math.atan2(pos.getX(i),pos.getZ(i))
+      const r=4.78+.09*Math.cos(32*a)
+      pos.setXYZ(i,r*Math.sin(a),pos.getY(i),r*Math.cos(a))
+    }
+    shell.computeVertexNormals()
+    // The camera sees the inner surface.
+    const normals=shell.getAttribute('normal')
+    for(let i=0;i<normals.count;i++)normals.setXYZ(i,-normals.getX(i),0,-normals.getZ(i))
+    put(shell,39.8,5.4,0,0xeec698)
     for(let i=0;i<=16;i++){
       const a=i*pi/16
       put(new TorusGeometry(4.55,.108,6,24,pi/2).rotateY(a-pi/2),39.8,9.97,0,ivory)
@@ -289,19 +334,24 @@ export function buildNave(){
     for(let j=-4;j<=4;j++){
       box(31.21,1.74,j*.49,.1,1.08,.45,trim)
       box(31.14,1.74,j*.49,.06,.84,.36,walnut)
-      rose(31.095,1.74,j*.49,.17,gold,true)
+      const radius=j%2===0 ? .167 : .117
+      rose(31.095,1.74,j*.49,radius,gold,true)
+      if(j%2!==0)put(new TorusGeometry(.16,.014,5,20).rotateY(pi/2),31.086,1.74,j*.49,ochre)
       for(const t of sides)leaf(31.084,1.74+t*.284,j*.49,.109,t*.39,ochre,true)
       rod(31.073,1.74,j*.49+.219,.034,.96,ochre)
     }
     for(const y of [1.2,2.23])box(31.14,y,0,.1,.073,4.59,gold)
     box(32,1.72,0,1.51,1.31,4.6,walnut)
     box(32,2.4,0,1.69,.16,4.92,ivory)
+    // Warm red frontal and gold edge below the stone table, as in photo 62.
+    box(31.068,2.325,0,.09,.177,4.85,0x9a1824)
+    for(const y of [2.25,2.393])box(31.019,y,0,.016,.017,4.85,gold)
     for(const s of sides){
       rod(37.38,2.91,s*2.96,.064,3.68,ochre)
       for(let j=-2;j<=2;j++){
         const z=s*2.96+j*.226,y=4.73-.13*Math.abs(j)
         rod(37.38,y,z,.037,.57,gold)
-        bead(37.38,y+.31,z,.07,0xfffbd1,1.62)
+        bead(37.38,y+.332,z,.028,0xfffbd1,2.1)
       }
       box(37.38,4.28,s*2.96,.102,.089,1.05,ochre)
       rod(40,5,s*1.7,.22,5,gold)
@@ -309,7 +359,7 @@ export function buildNave(){
         const z=s*(1.1+.26*i),h=.46+.13*i
         rod(32,2.68,z,.07,.41,gold)
         rod(32,2.88+h/2,z,.052,h,ivory)
-        bead(32,2.98+h,z,.061,0xffdd65,1.91)
+        bead(32,2.934+h,z,.024,0xffdd65,2.4)
       }
     }
   }

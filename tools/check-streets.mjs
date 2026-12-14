@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const out=process.env.STREET_DIR || 'qa-output/ENV_14'
+const nave=process.argv.includes('--nave')
+const out=nave ? process.env.NAVE_DIR || 'qa-output/ENV_15' : process.env.STREET_DIR || 'qa-output/ENV_14'
 await mkdir(out,{recursive:true})
 const files={}
 for(const file of (await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile())){
@@ -40,7 +41,7 @@ try{
         if(count>before)samples.push({start,calls:count-before,cpu:performance.now()-start})
       })
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(nave?'/?naveAudit':''))
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     const transfer=await page.evaluate(()=>['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).map(e=>({path:new URL(e.name).pathname,bytes:e.transferSize})))
@@ -49,7 +50,10 @@ try{
     await mkdir(folder,{recursive:true})
     await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
-    for(const [mood,pose,step] of [
+    for(const [mood,pose,step] of nave ? [
+      ...['Nave','Piso','Izquierda','Avance','Derecha','Santuario','Altar','Órgano'].map(v=>['Amanecer',v]),
+      ['Ocaso','Piso'],['Ocaso','Santuario'],
+    ] : [
       ['Amanecer','San Agustín'],['Amanecer','San Agustín',5],['Amanecer','San Agustín',10],
       ['Amanecer','Calle Flores'],['Amanecer','Misti'],['Amanecer','Fachada'],
       ['Noche','San Agustín'],['Noche','Calle Flores'],
