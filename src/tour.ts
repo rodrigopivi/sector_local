@@ -33,6 +33,16 @@ const cathedralViews:typeof studies={
   'Puerta oeste':[-38,1.65,8,-38,3,0],
   'Puerta este':[38,1.65,8,38,3,0],
 }
+// Extra local camera positions only for matched interior lighting comparisons.
+if(typeof location!=='undefined' && new URLSearchParams(location.search).has('naveAudit')){
+  Object.assign(cathedralViews,{
+    Piso:[-19,2.08,-12,-12,.43,-12],
+    Izquierda:[-19,2.08,-12.85,-12,.43,-12.85],
+    Avance:[-16,2.08,-12.85,-9,.43,-12.85],
+    Derecha:[-19,2.08,-11.15,-12,.43,-11.15],
+    Santuario:[28,2.08,-15.1,40,5.7,-12],
+  })
+}
 const views = [
   { label:'Apertura', pose:'A', route: inbound(paths[967346769]) },
   { label:'Catedral', pose:'A', route:[[0,38],[0,14]] },
