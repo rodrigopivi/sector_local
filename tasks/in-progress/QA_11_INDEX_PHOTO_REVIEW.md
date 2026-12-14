@@ -3,7 +3,7 @@
 Milestone: A2P
 Depends on: QA_08, FX_04
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: tasks/evidence/QA_11, tools/check-photo-index.mjs
 Blocked by: none
 

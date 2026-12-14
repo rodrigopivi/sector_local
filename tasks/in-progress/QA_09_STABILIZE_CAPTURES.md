@@ -3,7 +3,7 @@
 Milestone: A2P
 Depends on: QA_08
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: tools/capture.mjs, tests/capture.test.mjs, tasks/evidence/QA_09
 Blocked by: none
 
