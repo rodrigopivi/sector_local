@@ -39,6 +39,8 @@ Inspect the [Cathedral and arcades](tasks/evidence/ENV_10/index.html) against th
 
 [Compare Tuturutu and the fountain](tasks/evidence/ENV_12/index.html) at dawn and dusk. Choose Pileta or Tuturutu and play the water sequence. The [fountain report](tasks/evidence/ENV_12/README.md) covers landing tests and rendering costs.
 
+[Inspect the revised bronze and cascades](tasks/evidence/ENV_19/index.html) at dawn and night. Choose Falling water to play the matched sequence, or open `/?fountainAudit` in the game for Bronce and Caída.
+
 [Compare the buildings behind the arcades](tasks/evidence/ENV_17/index.html) at all six street corners, above the roofs and beside a recessed door. Open the preview with `/?arcadeDepth` to access the extra views. [See the estimated dimensions and tests](tasks/evidence/ENV_17/README.md).
 
 [Inspect the arcade finishes](tasks/evidence/ENV_16/index.html) at dawn, in afternoon shade and under the lantern. [See the single-bay study and costs](tasks/evidence/ENV_16/README.md).
