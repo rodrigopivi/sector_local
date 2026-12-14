@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plaza frame pacing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;padding:0 4vw;background:#11191b;color:#f4ecdd;max-width:1080px;font:16px/1.5 system-ui}
+h1{font:normal clamp(30px,5vw,46px) Georgia;margin:12px 0}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+select,button{padding:9px 12px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+button{cursor:pointer}
+img{display:block;width:100%;max-height:55vh;object-fit:contain;background:#0a1012;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{font-weight:normal;text-align:right;padding:8px 3px;border-bottom:1px solid #475553}
+th:first-child{text-align:left}
+td:first-of-type{color:#9de3c3}
+p{color:#cad0cd}
+@media(max-width:550px){table{font-size:13px}}
+</style>
+<header><small>Arequipa · CORE_06</small><a href="README.md">Method and limits</a></header>
+<h1>Plaza frame pacing</h1>
+<nav>
+<select aria-label="Browser configuration"><option>WebGPU</option><option>WebGL 2</option><option>Touch emulation · WebGL 2</option></select>
+<select aria-label="View"><option>Fountain · Dawn</option><option>Organ · Dawn</option><option>Cathedral · Night</option><option>Cathedral · Rain</option></select>
+</nav>
+<p>Headless Chrome · 60 intervals per view. The rate counts animation submissions. Physical device performance remains unverified.</p>
+<table>
+<thead><tr><th>Build</th><th>Frames/s</th><th>p95 interval</th><th>Median CPU</th><th>Draws</th></tr></thead>
+<tbody></tbody>
+</table>
+<a id="full"><img alt="Selected plaza study at fixed simulation time"></a>
+<footer><span></span><button>Show earlier frame</button></footer>
+<script>
+const pairs=[{"device":"WebGPU","file":"Amanecer-Pileta.png","draws":114,"stats":[["22.4","50.2","4.7"],["60.0","17.1","2.1"]],"same":true},{"device":"WebGPU","file":"Amanecer-Órgano.png","draws":45,"stats":[["21.8","50.2","4.1"],["60.0","17.3","2.8"]],"same":true},{"device":"WebGPU","file":"Noche-Catedral.png","draws":124,"stats":[["22.8","50.3","6.0"],["60.1","17.4","2.2"]],"same":true},{"device":"WebGPU","file":"Noche-Catedral-rain.png","draws":233,"stats":[["22.0","50.3","8.0"],["60.0","17.3","2.9"]],"same":true},{"device":"WebGL2","file":"Amanecer-Pileta.png","draws":114,"stats":[["22.5","50.5","5.2"],["60.0","16.9","1.9"]],"same":true},{"device":"WebGL2","file":"Amanecer-Órgano.png","draws":45,"stats":[["22.2","50.9","4.4"],["60.0","16.9","3.2"]],"same":true},{"device":"WebGL2","file":"Noche-Catedral.png","draws":124,"stats":[["22.1","50.8","3.8"],["60.0","16.8","1.9"]],"same":true},{"device":"WebGL2","file":"Noche-Catedral-rain.png","draws":125,"stats":[["22.2","50.8","4.6"],["60.0","16.8","2.0"]],"same":true},{"device":"Touch","file":"Amanecer-Pileta.png","draws":77,"stats":[["21.7","50.7","6.0"],["30.0","34.2","4.8"]],"same":true},{"device":"Touch","file":"Amanecer-Órgano.png","draws":30,"stats":[["22.0","50.3","3.7"],["30.0","33.9","3.5"]],"same":true},{"device":"Touch","file":"Noche-Catedral.png","draws":92,"stats":[["21.3","50.2","4.6"],["30.0","33.9","5.0"]],"same":true},{"device":"Touch","file":"Noche-Catedral-rain.png","draws":93,"stats":[["22.2","50.3","4.5"],["30.0","33.6","4.8"]],"same":true}]
+const [device,pose]=document.querySelectorAll('select')
+let after=true
+const button=document.querySelector('button')
+function show(){
+ const row=pairs[4*device.selectedIndex+pose.selectedIndex]
+ document.querySelector('tbody').innerHTML=row.stats.map(([fps,p95,cpu],i)=>
+  '<tr><th>'+(i?'After':'Before')+'</th><td>'+fps+'</td><td>'+p95+' ms</td><td>'+cpu+' ms</td><td>'+row.draws+'</td></tr>').join('')
+ const src=(after?'after':'before')+'/'+row.device+'/'+row.file
+ document.querySelector('img').src=document.getElementById('full').href=src
+ document.querySelector('span').textContent=(after?'After':'Before')+' · '+(row.same?'Matched PNG hashes':'PNG hashes differ')
+ button.textContent=after?'Show earlier frame':'Show revised frame'
+}
+device.onchange=pose.onchange=show
+button.onclick=()=>{after=!after;show()}
+show()
+</script>
+</html>
