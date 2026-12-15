@@ -49,10 +49,12 @@ async function start() {
   const restoreTour=setupTour(camera,cathedralFrame,()=>{
     updateDetail(camera)
     lighting.render(true)
-  })
-  const walk=setupWalk(camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true))
+  },(dx,dy)=>walk.orbit(dx,dy))
+  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true))
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
-  const quality=new URLSearchParams(location.search).get('quality')
+  const params=new URLSearchParams(location.search)
+  if(params.has('play'))walk.toggleWalk()
+  const quality=params.get('quality')
   const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
   renderer.domElement.dataset.paving=low?'low':'streaming'
   if(!low)requestAnimationFrame(async()=>{
@@ -77,7 +79,7 @@ async function start() {
   function tick(ms:number) {
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
-      const moved=walk(dt)
+      const moved=walk.advance(dt)
       lighting.advance(dt)
       animate(ms/1000)
       lighting.render(moved)

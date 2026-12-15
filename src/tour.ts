@@ -99,7 +99,7 @@ const views = [
   ...Object.keys(studies).map(label=>({label,pose:'A',route:undefined})),
 ]
 
-export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void) {
+export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void, orbit:(dx:number,dy:number)=>boolean) {
   const panel=document.createElement('nav')
   panel.innerHTML = '<label>Vista <select></select></label><input aria-label="Acercarse a la pileta" type="range" min="0" max="100" value="0"><span>Arrastra para mirar</span>'
   document.body.append(panel)
@@ -167,6 +167,10 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
   }
   canvas.onpointermove=e=>{
     if(!canvas.hasPointerCapture(e.pointerId)) return
+    if(orbit(e.clientX-lastX,e.clientY-lastY)){
+      lastX=e.clientX;lastY=e.clientY
+      return
+    }
     camera.rotation.y-=(e.clientX-lastX)*.005
     camera.rotation.x=Math.max(-1.4,Math.min(1.4,camera.rotation.x-(e.clientY-lastY)*.005))
     lastX=e.clientX;lastY=e.clientY
