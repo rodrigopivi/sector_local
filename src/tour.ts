@@ -46,6 +46,12 @@ if(typeof location!=='undefined' && new URLSearchParams(location.search).has('we
     Sureste:[56,1.65,44,68,1.15,57],
   })
 }
+if(typeof location!=='undefined' && new URLSearchParams(location.search).has('sceneryAudit')){
+  Object.assign(studies,{
+    Adoquines:[54,1.65,-32,54,0,-29.9],
+    Juntas:[54,1.65,-31.5,54,0,-29.4],
+  })
+}
 // Telephoto study from the path, offset enough to see the bell in profile.
 if(typeof location!=='undefined' && new URLSearchParams(location.search).has('fountainAudit')){
   Object.assign(studies,{

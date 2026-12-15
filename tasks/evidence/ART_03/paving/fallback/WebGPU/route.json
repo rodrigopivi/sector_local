@@ -1,0 +1,219 @@
+{
+  "mode": "fallback",
+  "webgl": false,
+  "chrome": "159.0.8154.59",
+  "assets": [
+    "/",
+    "/assets/index-BtbXJWdM.js",
+    "/assets/index-BFyynnIJ.css",
+    "/assets/diff-CYIYowSD.png",
+    "/assets/nor_gl-BxGD78Bv.png",
+    "/assets/arm-Biz9Tqp6.png",
+    "/assets/diff-B_G3GE7C.jpg",
+    "/assets/nor_gl-DwEpMCgW.jpg",
+    "/assets/arm-Bv9vA1f3.jpg",
+    "/assets/ridges-Tz9dkjxu.png",
+    "/assets/bark-C8ANRV_t.jpg",
+    "/assets/grass-DYMd8c8u.jpg",
+    "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+    "/assets/diff-BBZpmQ5A.png",
+    "/assets/nor_gl-DWZMrlqP.png",
+    "/assets/arm-HGwC1jIV.png",
+    "/assets/textureLoader-Co-fIjT8.js",
+    "/assets/diff-C0NcPeN-.ktx2",
+    "/assets/nor_gl-DThQqQ0j.ktx2",
+    "/assets/arm-CAD1jDOp.ktx2",
+    "/assets/rain-C8V8PRrS.js"
+  ],
+  "transfer": [
+    [
+      "http://127.0.0.1:54309/assets/index-BtbXJWdM.js",
+      271038
+    ],
+    [
+      "http://127.0.0.1:54309/assets/index-BFyynnIJ.css",
+      1414
+    ],
+    [
+      "http://127.0.0.1:54309/assets/diff-CYIYowSD.png",
+      867061
+    ],
+    [
+      "http://127.0.0.1:54309/assets/nor_gl-BxGD78Bv.png",
+      1962215
+    ],
+    [
+      "http://127.0.0.1:54309/assets/arm-Biz9Tqp6.png",
+      808141
+    ],
+    [
+      "http://127.0.0.1:54309/assets/diff-B_G3GE7C.jpg",
+      139832
+    ],
+    [
+      "http://127.0.0.1:54309/assets/nor_gl-DwEpMCgW.jpg",
+      143340
+    ],
+    [
+      "http://127.0.0.1:54309/assets/arm-Bv9vA1f3.jpg",
+      114941
+    ],
+    [
+      "http://127.0.0.1:54309/assets/ridges-Tz9dkjxu.png",
+      623990
+    ],
+    [
+      "http://127.0.0.1:54309/assets/bark-C8ANRV_t.jpg",
+      275274
+    ],
+    [
+      "http://127.0.0.1:54309/assets/grass-DYMd8c8u.jpg",
+      578410
+    ],
+    [
+      "http://127.0.0.1:54309/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+      4724077
+    ],
+    [
+      "http://127.0.0.1:54309/assets/diff-BBZpmQ5A.png",
+      1315320
+    ],
+    [
+      "http://127.0.0.1:54309/assets/nor_gl-DWZMrlqP.png",
+      1363238
+    ],
+    [
+      "http://127.0.0.1:54309/assets/arm-HGwC1jIV.png",
+      1629416
+    ],
+    [
+      "http://127.0.0.1:54309/assets/textureLoader-Co-fIjT8.js",
+      24690
+    ],
+    [
+      "http://127.0.0.1:54309/assets/diff-C0NcPeN-.ktx2",
+      0
+    ],
+    [
+      "http://127.0.0.1:54309/assets/nor_gl-DThQqQ0j.ktx2",
+      0
+    ],
+    [
+      "http://127.0.0.1:54309/assets/arm-CAD1jDOp.ktx2",
+      0
+    ],
+    [
+      "http://127.0.0.1:54309/assets/rain-C8V8PRrS.js",
+      2620
+    ]
+  ],
+  "results": [
+    {
+      "file": "Noche-Catedral-rain.png",
+      "samples": [
+        {
+          "draws": 233,
+          "cpu": 3.0999999046325684
+        },
+        {
+          "draws": 233,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "draws": 233,
+          "cpu": 3.1000001430511475
+        },
+        {
+          "draws": 233,
+          "cpu": 3
+        },
+        {
+          "draws": 233,
+          "cpu": 3.1000001430511475
+        },
+        {
+          "draws": 233,
+          "cpu": 3.0999999046325684
+        },
+        {
+          "draws": 233,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "draws": 233,
+          "cpu": 2.8999998569488525
+        },
+        {
+          "draws": 233,
+          "cpu": 3
+        },
+        {
+          "draws": 233,
+          "cpu": 3.3999998569488525
+        },
+        {
+          "draws": 233,
+          "cpu": 3.1000001430511475
+        },
+        {
+          "draws": 233,
+          "cpu": 3.700000047683716
+        }
+      ]
+    },
+    {
+      "file": "Noche-Adoquines-rain.png",
+      "samples": [
+        {
+          "draws": 137,
+          "cpu": 1.9000000953674316
+        },
+        {
+          "draws": 137,
+          "cpu": 2.200000047683716
+        },
+        {
+          "draws": 137,
+          "cpu": 2
+        },
+        {
+          "draws": 137,
+          "cpu": 2.0999999046325684
+        },
+        {
+          "draws": 137,
+          "cpu": 2
+        },
+        {
+          "draws": 137,
+          "cpu": 1.7999999523162842
+        },
+        {
+          "draws": 137,
+          "cpu": 2
+        },
+        {
+          "draws": 137,
+          "cpu": 2
+        },
+        {
+          "draws": 137,
+          "cpu": 2.1000001430511475
+        },
+        {
+          "draws": 137,
+          "cpu": 2.200000047683716
+        },
+        {
+          "draws": 137,
+          "cpu": 2.1000001430511475
+        },
+        {
+          "draws": 137,
+          "cpu": 2
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

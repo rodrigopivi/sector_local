@@ -34,3 +34,9 @@ Reproduce on macOS from the project root with `sips -s formatOptions 82 assets/t
 [Ridges](terrain/ridges.png) and [peak positions](terrain/peaks.json) are derived from [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/), tile S17 W072. See the [skyline review](../tasks/evidence/ENV_07/README.md) for reconstruction. Retain the [terrain notice](../public/terrain.txt) in the static build.
 
 Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+## Streamed cobblestone
+
+ART_03 derives the three street maps from the CC0 Square Cobblestone set above. The initial 512 × 512 JPEGs use libjpeg-turbo 3.1.4.1 with 4:4:4 sampling. The 1024 × 1024 KTX2 maps use UASTC, Zstandard and 11 mip levels. The encoder flips the KTX2 images vertically to match Three's JPEG upload. Only diffuse is sRGB. Keep the linear normal and packed data maps aligned.
+
+Rebuild with `BASISU=/path/to/basisu node tools/bake-scenery.mjs` with djpeg and cjpeg on PATH. The recorded macOS arm64 encoder was the basisu v1.16.3 binary from @gpu-tex-enc/basis 1.16.4. No encoder is needed at runtime. The local decoder JS and WASM come from the installed Three.js package. Vite includes the [Basis Universal license](runtime/scenery/basis-license.txt) as an asset. Check all sources and derivatives with `shasum -a 256 -c assets/SHA256SUMS`.

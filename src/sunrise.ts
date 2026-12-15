@@ -11,13 +11,14 @@ import { estimates } from './plaza'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import sky from '../assets/lighting/kiara_1_dawn_2k.hdr?url'
 
-import { surface } from './surface'
+import { surface, streetPreview } from './surface'
 
 // Local X follows the west portal, +Z faces the plaza. Keep the study isolated
 // until the visual gate approves replicating it around the square.
-export async function sunriseScene() {
+export async function sunriseScene(renderer?:WebGPURenderer) {
+  const street=renderer?import('./textureLoader').then(m=>m.detailedPaving(renderer)).catch(()=>streetPreview()):streetPreview()
   const [stone,paving,env] = await Promise.all([
-    surface('sillar/','.png'),surface('square_cobblestone/square_cobblestone_','_2k.jpg'),
+    surface('sillar/','.png'),street,
     new HDRLoader().loadAsync(sky),
   ])
   env.mapping=EquirectangularReflectionMapping
@@ -282,7 +283,7 @@ export async function sunriseScene() {
 
 export async function showStudy(renderer:WebGPURenderer) {
   const {displayScene}=await import('./renderer')
-  const {scene,camera}=await sunriseScene()
+  const {scene,camera}=await sunriseScene(renderer)
   const poses = [
     ['Portal', 6.6, 7, -4, 3.75, 0],
     ['Piedra', 4.12, 2.04, 3.23, 1.6, .5],

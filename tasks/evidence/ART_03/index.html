@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calle Flores · Street materials · Arequipa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;background:#11191b;color:#f4ecdd;max-width:1080px;padding:0 4vw;font:16px/1.5 system-ui}
+h1{font:normal clamp(29px,5vw,48px) Georgia;margin:8px 0 20px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#e7c591}
+small{letter-spacing:.15em;text-transform:uppercase}
+button,select{padding:9px 14px;color:inherit;background:#233032;border:1px solid #616c65;border-radius:6px;font:inherit;max-width:100%}
+figure{position:relative;margin:16px 0 0;aspect-ratio:16/9;--split:50%;overflow:hidden;background:#263438}
+figure img{width:100%;height:100%;position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:'';position:absolute;left:var(--split);height:100%;width:2px;background:#f6d390;pointer-events:none}
+span{position:absolute;background:#142124dc;top:3%;padding:4px 10px;border-radius:4px;font-size:13px}
+input{width:100%;margin:12px 0 16px;accent-color:#e7c591;cursor:ew-resize}
+p{color:#cad0cd}
+footer{font-size:14px}
+</style>
+<header><small>Arequipa · ART_03</small><a href="README.md">Review notes</a></header>
+<h1>Calle Flores · Street materials</h1>
+<nav>
+<select aria-label="View">
+<option value="Amanecer-Adoquines">Cobblestones · Dawn</option>
+<option value="Amanecer-Juntas">Half a metre ahead · Dawn</option>
+<option value="Amanecer-Calle Flores">Calle Flores · Dawn</option>
+<option value="Amanecer-Órgano">Organ · Dawn</option>
+<option value="Noche-Pileta">Fountain · Night</option>
+<option value="Noche-Catedral">Cathedral · Night</option>
+<option value="Noche-Catedral-rain">Cathedral · Rain</option>
+<option value="Noche-Adoquines-rain">Cobblestones · Rain</option>
+</select>
+<select aria-label="Street detail">
+<option value="high">High · 1024 KTX2</option>
+<option value="low">Low · 512 JPEG</option>
+<option value="wet-upgrade">High loaded during rain</option>
+<option value="fallback">Download failed in rain</option>
+</select>
+<select aria-label="Renderer"><option>WebGPU</option><option value="WebGL2">WebGL 2</option></select>
+</nav>
+<figure>
+<img id="after" alt="Optimized paving">
+<img id="before" alt="Original paving">
+<span id="base" style="left:2%">Original · 2048</span><span style="right:2%" id="label"></span>
+</figure>
+<input type="range" aria-label="Before and after divider" value="50">
+<footer><a id="original">Left at full size</a><button id="historic" hidden>Compare with ART_02</button><a id="revised">Comparison at full size</a></footer>
+<p>Drag the divider across the joints. Switch between the first two views to check how the paving changes as you move. The two download tests show rainy views only.</p>
+<script>
+const el=id=>document.getElementById(id)
+const [pose,detail,backend]=document.querySelectorAll('select')
+const slider=document.querySelector('input')
+let archive=false
+function draw(){
+ for(const option of pose.options)option.disabled=detail.selectedIndex>=2&&!option.value.endsWith('-rain')
+ if(pose.selectedOptions[0].disabled)pose.value='Noche-Adoquines-rain'
+ const path='/'+backend.value+'/'+pose.value+'.png'
+ const historic=backend.value==='WebGPU' && [2,3].includes(pose.selectedIndex)
+ el('historic').hidden=!historic
+ if(!historic)archive=false
+ el('historic').textContent=archive?'Compare with enhanced build':'Compare with ART_02'
+ el('base').textContent=archive?'ART_02 · Archive':'Original · 2048'
+ el('before').src=el('original').href=archive?'../ART_02/desktop/plaza-'+pose.value.slice(9)+'.png':'paving/original'+path
+ el('after').src=el('revised').href='paving/'+detail.value+path
+ el('label').textContent=['High','Low','High · Rain','Fallback'][detail.selectedIndex]
+}
+el('historic').onclick=()=>{archive=!archive;draw()}
+pose.onchange=backend.onchange=detail.onchange=draw
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+draw()
+</script>
+</html>

@@ -1,0 +1,103 @@
+import {chromium} from 'playwright-core'
+import {preview} from 'vite'
+import {mkdir,writeFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+
+const out=process.env.SCENERY_DIR || 'qa-output/ART_03/replay'
+const modes=process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
+const server=await preview({preview:{host:'127.0.0.1',port:0}})
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ for(const mode of modes)for(const webgl of [false,true]){
+  const folder=out+'/'+mode+'/'+(webgl?'WebGL2':'WebGPU')
+  await mkdir(folder,{recursive:true})
+  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'})
+  const errors=[],assets=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{
+    if(m.type()==='warning'&&m.text().includes('KTX2'))console.log(m.text())
+    if(m.type()==='error'&&!(mode==='fallback'&&m.text().includes('ERR_FAILED')))errors.push(m.text())
+  })
+  page.on('request',r=>assets.push(new URL(r.url()).pathname))
+  await page.addInitScript(force=>{
+    if(force)Object.defineProperty(navigator,'gpu',{value:undefined})
+    let seed=419,draws=0
+    Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+    for(const proto of [globalThis.GPURenderPassEncoder?.prototype,WebGL2RenderingContext.prototype]){
+      if(!proto)continue
+      for(const key of ['draw','drawIndexed','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
+        const fn=proto[key]
+        if(fn)proto[key]=function(...args){draws++;return fn.apply(this,args)}
+      }
+    }
+    const raf=requestAnimationFrame.bind(window)
+    window.sim=1000
+    window.paint=()=>new Promise(resolve=>raf(resolve))
+    window.frames=[]
+    window.requestAnimationFrame=cb=>raf(()=>{
+      const count=draws,start=performance.now()
+      cb(window.sim)
+      if(draws>count)window.frames.push({draws:draws-count,cpu:performance.now()-start})
+    })
+  },webgl)
+  let resume
+  const gate=new Promise(r=>{resume=r})
+  const delayed=mode==='fallback'||mode==='wet-upgrade'
+  if(delayed)await page.route('**/*.ktx2',async r=>{
+    await gate
+    if(mode==='fallback')await r.abort()
+    else await r.continue()
+  })
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?sceneryAudit&quality='+(mode==='low'?'low':'high'))
+  const canvas=page.locator('canvas[data-backend]')
+  await canvas.waitFor({timeout:60000})
+  assert.equal(await canvas.getAttribute('data-backend'),webgl?'WebGL 2':'WebGPU')
+  const rain=page.locator('.weather')
+  const night=async()=>{
+    await page.getByRole('button',{name:'Noche'}).click()
+    await rain.click()
+    await page.waitForSelector('.weather[aria-pressed=true]')
+  }
+  if(delayed){
+    await night()
+    resume()
+  }
+  if(mode!=='original'){
+    await page.waitForFunction(m=>document.querySelector('canvas').dataset.paving===m,mode==='wet-upgrade'?'high':mode,{timeout:45000})
+    if(mode==='low')assert.ok(!assets.some(s=>/\.ktx2|basis_transcoder/.test(s)))
+    else assert.ok(assets.some(s=>s.endsWith('.ktx2')))
+  }
+  const results=[]
+  await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
+  for(const [pose,mood,wet] of [
+    ['Adoquines','Amanecer'],['Juntas','Amanecer'],['Calle Flores','Amanecer'],['Órgano','Amanecer'],
+    ['Pileta','Noche'],['Catedral','Noche'],['Catedral','Noche',true],['Adoquines','Noche',true]
+  ]){
+    if(delayed && !wet)continue
+    await page.selectOption('select',{label:pose},{force:true})
+    await page.locator('.lighting button').filter({hasText:mood}).evaluate(b=>b.click())
+    if(wet && await rain.getAttribute('aria-pressed')!=='true'){
+      await rain.evaluate(b=>b.click())
+      await page.waitForSelector('.weather[aria-pressed=true]',{state:'attached'})
+    }
+    const samples=await page.evaluate(async n=>{
+      window.frames=[]
+      for(let i=0;i<16;i++){
+        window.sim=n*100000+50*i
+        await window.paint()
+      }
+      await window.paint()
+      return window.frames.slice(4,16)
+    },(wet?100:0)+(delayed?6:0)+results.length+1)
+    assert.equal(samples.length,12)
+    const file=mood+'-'+pose+(wet?'-rain':'')+'.png'
+    await page.screenshot({path:folder+'/'+file})
+    results.push({file,samples})
+  }
+  const transfer=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>[r.name,r.transferSize]))
+  await writeFile(folder+'/route.json',JSON.stringify({mode,webgl,chrome:browser.version(),assets,transfer,results,errors},null,2))
+  console.log(folder,results.length,errors.slice(0,2))
+  assert.deepEqual(errors,[])
+  await page.close()
+ }
+}finally{await browser.close();await server.close()}
