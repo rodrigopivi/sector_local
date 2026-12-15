@@ -2,11 +2,11 @@
 
 [Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md) · [Agent instructions](AGENTS.md) · [Parallel work](tasks/PARALLEL.md) · [Ideas](tasks/IDEAS.md)
 
-## Explore on foot
+## Explore in third person
 
-Choose **Caminar** to start on the south path facing the fountain. Use **WASD** to walk, drag on the scene to look, hold **Shift** to sprint and press **Space** to jump. On touch screens, steer with the left pad, drag the view with another finger and tap **Saltar**. **Esc** or **Volver al recorrido** restores the selected guided viewpoint and slider position. Re-entering starts a fresh walk.
+Append `?play` to the local URL or choose **Caminar** in the tour. One visible protagonist starts on the south path facing the fountain. Drag to orbit independently. Use **WASD** to walk relative to the camera, hold **Shift** to sprint and press **Space** to jump. On touch screens, steer with the left pad, drag the view with another finger and tap **Saltar**. **Esc** or **Volver al recorrido** restores the selected guided viewpoint and slider position. Re-entering starts a fresh walk.
 
-Walk around the chained fountain garden, cross the road and pass through the central gate to climb the Cathedral steps. Turn left at the central crossing for the organ. The guided tour remains the default. This traversal preview has no story objectives yet.
+Walk around the chained fountain garden, cross the road and pass through the central gate to climb the Cathedral steps. Turn left at the central crossing for the organ. The camera moves closer when a wall or column is behind you, then pulls back as you clear it. The base URL still opens the guided tour. See the [third-person traversal review](tasks/evidence/CORE_07/README.md). This traversal preview has no story objectives yet.
 
 ## Guided tour
 

@@ -47,7 +47,7 @@ test('all eight road barriers stop the capsule including during a sprint jump',(
 test('normalized speed, gravity, no double jump and sliding against the chain',()=>{
   const p=player()
   p.step(.1,1,1)
-  near(Math.hypot(p.feet.x,p.feet.z-35),.36)
+  near(Math.hypot(p.feet.x,p.feet.z-35),.19)
   p.step(.1,0,0,false,true)
   p.step(.1,0,0,false,true)
   near(p.feet.y,.055+4.6*.2-6*.04)
@@ -61,7 +61,7 @@ test('normalized speed, gravity, no double jump and sliding against the chain',(
 })
 test('benches, pews and altar block movement and leave room to reverse',()=>{
   const p=player({x:9,z:36})
-  for(let i=0;i<10;i++)p.step(.1,0,1)
+  for(let i=0;i<15;i++)p.step(.1,0,1)
   near(p.feet.z,39-.44-radius)
   go(p,9,36)
   for(const sign of [-1,1]){
@@ -72,7 +72,7 @@ test('benches, pews and altar block movement and leave room to reverse',()=>{
     go(q,center.x,center.z)
   }
   const q=player(cathedral.world(27,-12))
-  for(let i=0;i<15;i++)q.step(.1,1,0)
+  for(let i=0;i<20;i++)q.step(.1,1,0)
   near(cathedral.local(q.feet).x,30.3-radius)
 })
 
@@ -171,6 +171,12 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
     if(touch)await toggle.tap()
     else await page.keyboard.press('Escape')
     assert.equal(await page.locator('nav').isVisible(),true)
+    assert.equal(await page.locator('input').inputValue(),'35')
+    // Return to Caminar after inspecting the guided route. Reuse one
+    // character and clear the prior heading, stride and camera orbit.
+    await toggle.click()
+    assert.deepEqual(await feet(),[0,.055,35])
+    await toggle.click()
     assert.equal(await page.locator('input').inputValue(),'35')
     assert.deepEqual(errors,[])
     await page.close()

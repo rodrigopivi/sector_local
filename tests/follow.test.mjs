@@ -1,0 +1,83 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { PerspectiveCamera, Vector3, Box3 } from 'three/webgpu'
+import { createServer } from 'vite'
+
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+const {clearance,followCamera}=await server.ssrLoadModule('/src/follow.ts')
+const {protagonist}=await server.ssrLoadModule('/src/protagonist.ts')
+const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
+await server.close()
+const spawn={x:0,y:.055,z:35}
+const makePlayer=()=>createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8)
+const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,a+' vs '+b)
+
+test('orbit is independent, returns to the same view and centers the protagonist',()=>{
+  const camera=new PerspectiveCamera(65,16/9,.07,42000)
+  const rig=followCamera(camera,makePlayer().blocks)
+  rig.follow(spawn,0,false)
+  const start=camera.position.clone()
+  for(let i=0;i<4;i++){
+    rig.orbit(-Math.PI*100,0)
+    rig.follow(spawn,.1,false)
+    const direction=new Vector3(spawn.x,spawn.y+1.22,spawn.z).sub(camera.position).normalize()
+    near(camera.getWorldDirection(new Vector3()).dot(direction),1)
+  }
+  near(start.distanceTo(camera.position),0)
+  assert.deepEqual(spawn,{x:0,y:.055,z:35})
+})
+test('camera clears walls, including parallel rays and rotated piers, then recovers',()=>{
+  const wall={x:0,z:1,c:1,s:0,w:2,d:.1,top:Infinity}
+  const camera=new PerspectiveCamera()
+  const rig=followCamera(camera,[wall])
+  const feet={x:0,y:0,z:0}
+  rig.follow(feet,0,false)
+  near(camera.position.z,.75)
+  assert.ok(camera.position.y>2)
+  rig.orbit(-Math.PI*100,0)
+  rig.follow(feet,.01,false)
+  assert.ok(camera.position.x>.75 && camera.position.x<2)
+  rig.follow(feet,.01,true)
+  assert.ok(camera.position.x>3)
+  const c=Math.SQRT1_2
+  near(clearance(feet,c,c,4,1,[{...wall,c,s:c,x:c,z:c}]),.75)
+  near(clearance(feet,1,0,4,1,[wall]),4)
+  near(clearance(feet,0,1,4,1,[{...wall,top:.6}]),4)
+})
+test('the nave crossing allows a full orbit without entering the pew banks',()=>{
+  const feet={...cathedral.world(0,-12),y:.43}
+  const camera=new PerspectiveCamera()
+  const player=makePlayer()
+  const rig=followCamera(camera,player.blocks)
+  for(let i=0;i<72;i++){
+    rig.orbit(200*Math.PI/36,0)
+    rig.follow(feet,.05,true)
+    const local=cathedral.local(camera.position)
+    assert.ok(Math.abs(local.x)<1.85 || Math.abs(local.z+12)<1.26)
+    assert.ok(camera.position.distanceTo(new Vector3(feet.x,feet.y+1.65,feet.z))>.7)
+  }
+})
+test('one articulated body animates, stops, jumps and resets without accumulating geometry',()=>{
+  const actor=protagonist()
+  const bounds=new Box3().setFromObject(actor.root,true)
+  assert.ok(bounds.min.y>-.01 && bounds.min.y<.01 && bounds.max.y>1.7 && bounds.max.y<1.9)
+  const transforms=()=>{
+    actor.root.updateMatrixWorld()
+    const list=[]
+    actor.root.traverse(part=>{if(part.isMesh)list.push(part.matrixWorld.toArray())})
+    return list
+  }
+  const start=transforms()
+  for(const speed of [1.9,6.4]){
+    for(let i=0;i<30;i++)actor.pose(1/60,speed,false,false)
+    const stride=transforms()
+    assert.notDeepEqual(stride,start)
+    actor.pose(.1,speed,true,false)
+    assert.notDeepEqual(transforms(),stride)
+    for(let i=0;i<90;i++)actor.pose(1/60,0,false,true)
+    assert.deepEqual(transforms(),start)
+  }
+  actor.root.rotation.y=1
+  actor.reset()
+  assert.deepEqual(transforms(),start)
+})

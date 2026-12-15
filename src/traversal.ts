@@ -7,7 +7,7 @@ export const spawn={x:0,z:35}
 export const radius=.32
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number}
-type Block=Point & {c:number,s:number,w:number,d:number}
+export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
 type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 // Use the same frontage transforms as plazaScene. Positive local Z faces the square.
@@ -33,8 +33,8 @@ function inside(p:Point,ring:number[][]){
 
 export function collisionLayout(bays:Counts,floor:number){
   const blocks:Block[]=[]
-  function block({x,z}:Point,width:number,depth:number,yaw=0){
-    blocks.push({x,z,c:Math.cos(yaw),s:Math.sin(yaw),w:width/2,d:depth/2})
+  function block({x,z}:Point,width:number,depth:number,yaw=0,top=Infinity){
+    blocks.push({x,z,top,c:Math.cos(yaw),s:Math.sin(yaw),w:width/2,d:depth/2})
   }
   const galleries=Object.keys(bays).map(key=>{
     const name=key as keyof Counts
@@ -65,11 +65,11 @@ export function collisionLayout(bays:Counts,floor:number){
   church(0,-23.5,92,1.85)
   church(-42.3,-12,6.4,10)
   church(38,-12,15.4,10.2)
-  for(const [x,z,yaw] of benches)block({x,z},2.14,.88,yaw)
+  for(const [x,z,yaw] of benches)block({x,z},2.14,.88,yaw,1.18)
   for(const [x,z] of [...lamps,...palms,...trees])block({x,z},.98,.98)
-  for(const [x,z] of planters)block({x,z},1.16,1.16)
+  for(const [x,z] of planters)block({x,z},1.16,1.16,0,1.05)
   // The chains enclose the basin and flower beds.
-  block({x:0,z:0},19.66,19.66)
+  block({x:0,z:0},19.66,19.66,0,1.04)
   for(const {axis,at,lo,hi} of exits){
     const mid=(lo+hi)/2
     if(axis==='x')block({x:at,z:mid},.72,hi-lo)
@@ -137,7 +137,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     if(jump && grounded){velocity=4.6;grounded=false}
     // Integrate at most 6 cm per step, even on slow frames.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*120)
-    const speed=(sprint?6.4:3.6)/Math.max(1,Math.hypot(x,z))
+    const speed=(sprint?6.4:1.9)/Math.max(1,Math.hypot(x,z))
     for(let i=0;i<steps;i++){
       const h=time/steps
       if(x || z)slide(x*speed*h,z*speed*h)
@@ -151,5 +151,5 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       }
     }
   }
-  return {feet,step}
+  return {feet,step,blocks,get airborne(){return !grounded}}
 }
