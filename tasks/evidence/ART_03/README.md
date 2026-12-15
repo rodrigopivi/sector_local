@@ -88,3 +88,9 @@ All 56 final PNG pairs matched byte for byte. The distant arcade floor line behi
 | WebGL 2 | 1,053 | 47,048,877 → 46,368,477 | 1.70 → 1.45 | 1.50 → 1.50 |
 
 Both settings returned the same geometry counts. Entry transfer increased from 271,038 to 271,426 bytes. The three index arrays occupy 47,880 bytes each before any driver overhead. The fixed views establish a small reduction in submitted geometry. They do not measure a sustained frame rate or exclude visible transitions while moving on a high-DPI display.
+
+## Indexed arcade geometry
+
+[Meshopt bake, comparison and delivery decision](mesh/README.md) · [Combined startup](mesh/startup.json)
+
+Reusing vertices reduced the three arcade geometry buffers by 4,105,208 bytes. The optional bake stays outside the browser bundle. See the report for exact WebGL 2 matches and the separate WebGPU differences.

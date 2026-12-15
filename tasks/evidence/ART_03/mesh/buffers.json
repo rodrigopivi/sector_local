@@ -1,0 +1,270 @@
+{
+  "before": {
+    "vertices": 268386,
+    "bytes": 11952624,
+    "encoded": 3928265,
+    "gzip": 1373406,
+    "sha256": "8dcac5069817c9fc4c567fc37d62037e788c2da62c1feb3db1c32f072a008a99"
+  },
+  "after": {
+    "vertices": 166151,
+    "bytes": 7847416,
+    "encoded": 2634522,
+    "gzip": 822313,
+    "sha256": "6e5e8644e78cf09e7feaf9024ea31637ad6056d255bfc3546d2cabf1e4d443f9"
+  },
+  "matching": [
+    {
+      "name": "Flores",
+      "instances": 1,
+      "expandedHash": "c0f19344c4da32413b55dded851a27797b9bab1992bf0d171f3d89a1a817a8ee",
+      "farCount": 12384
+    },
+    {
+      "name": "Flores",
+      "instances": 1,
+      "expandedHash": "db6c3123bed68a44d76a3fb3ade104f2209e93dee7a44a5e145762437b86b492",
+      "farCount": 14616
+    },
+    {
+      "name": "Flores",
+      "instances": 1,
+      "expandedHash": "02f673d75ccfdde55ad8f2908ae44b5ef7aa7f1698f12c0e390ad44ecdabdd7f",
+      "farCount": 504
+    },
+    {
+      "name": "Flores",
+      "instances": 16,
+      "expandedHash": "53cee846f02010d99d71febae4406dfb1e3efd5f2aa4153a451fe39b05a3ecc4",
+      "farCount": 6264
+    },
+    {
+      "name": "Flores",
+      "instances": 16,
+      "expandedHash": "735ea1dff02f04563a9aee5ff21d5e1fbab16924d36e7875a9874c6ff3dc0a3d",
+      "farCount": 396
+    },
+    {
+      "name": "Flores",
+      "instances": 16,
+      "expandedHash": "b29a4caf99ad9d1de3d4a8053f5e268c6b5f4874d8cbb24a76afe040ee7e4bc3",
+      "farCount": 72
+    },
+    {
+      "name": "Flores",
+      "instances": 15,
+      "expandedHash": "0715bbea6eae0755c0ebe470311386e99fe327b1d4ea083fcd2662c78478aafc",
+      "farCount": 19404
+    },
+    {
+      "name": "Flores",
+      "instances": 15,
+      "expandedHash": "bb7bdab9580b4cdde642582a0b3262065ecd24a1260905c81addfb42360563cc",
+      "farCount": 1692
+    },
+    {
+      "name": "Flores",
+      "instances": 15,
+      "expandedHash": "7249a4196259fdd3c89ae2bdf59f327ceb24d16bf440737a7858de7f13fd75bd",
+      "farCount": 144
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "0e9fc308ef4b353d1477e10685c49287feb8e4d0cc2d81f6c90035dac20d76c4",
+      "farCount": 3096
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "3c60049fd1ef02dc47b4c3bac49ec5ed046cb79646406e139c7f1048e47feb85",
+      "farCount": 7836
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "b045c5f202bd15858cd6e38c7f44f4fca74718bd40b842726960955ee757104d",
+      "farCount": 2736
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "bf6d38e4ff40a9e4c0ac71ec36d4abb543c803e39dec495e4db76cd93c81d52d",
+      "farCount": 5112
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "ef3e31d35b16216fd3a100f85788fbb3990cade321f6fc23e025b20f98d2fc93",
+      "farCount": 3312
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "eb0a9401793afc1baa03f897af9ed8542ae8abed2c699135a71e0c6e0436e7e4",
+      "farCount": 7836
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "3c39c853044b5574368eeffe9f012a8aa095d9d97d4a7911ef6616484fa9cbc8",
+      "farCount": 11016
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "5b7d0813c344c89ec5fd260697b665021e29c71108e4688d18a2537c72ecd833",
+      "farCount": 12600
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "45fbd3fd33e0bb4e485bc1f5663b2fad3f95138c68b2256cf08c027151765d28",
+      "farCount": 504
+    },
+    {
+      "name": "Municipal",
+      "instances": 16,
+      "expandedHash": "e811ce989b98676fdeb9b6e0db9caa11586a3caffa6f2dd4ed42ed7332662b8f",
+      "farCount": 4866
+    },
+    {
+      "name": "Municipal",
+      "instances": 15,
+      "expandedHash": "df046b88fdea4cc741d3af5cce10e351569abbbb47f7f3559912f2ffd38e2303",
+      "farCount": 19404
+    },
+    {
+      "name": "Municipal",
+      "instances": 15,
+      "expandedHash": "8844f5fe429c2cbde51d8446e0024f36c5f92e8c58076fb772b868e7e6dac127",
+      "farCount": 3012
+    },
+    {
+      "name": "Municipal",
+      "instances": 15,
+      "expandedHash": "7249a4196259fdd3c89ae2bdf59f327ceb24d16bf440737a7858de7f13fd75bd",
+      "farCount": 144
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "942e01bc03ab84b718fd982bb307b4105a3cb26140a6c88dfbcd49414409ebb6",
+      "farCount": 3096
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "31ba0d2a9e4f7ccb6f58cc289f701ae400d3073a3d679643bbaf694b788e9986",
+      "farCount": 10620
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "3bc22d6845c2d75144bba4569942fb0d4d9d8907470e098486513c1225605f01",
+      "farCount": 2736
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "5b5996de7875baad78e9e5f50acaed71b96d0f53b018c29547e1069736591e93",
+      "farCount": 6432
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "8fd711e8773ea6622fc3daa772b7e3100f76340b7d6fc123ff5aa82e6d9b623e",
+      "farCount": 3312
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "ef834cf1db366355a1f8382238125ea6c525070b588fe5807ed676fba6410fb5",
+      "farCount": 10620
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "3b2a32a5821302241ddaee28882a227552638e139c5ceb4ff77a959112178239",
+      "farCount": 36
+    },
+    {
+      "name": "San Agustín",
+      "instances": 1,
+      "expandedHash": "c73cab4fcd629193c54c2e383ce474cbbba20eb871dca1f3e27c281e8d29ff71",
+      "farCount": 10440
+    },
+    {
+      "name": "San Agustín",
+      "instances": 1,
+      "expandedHash": "6f23cd808f11ae45188b980bb055068f96ce813f11a685c26134939248e47232",
+      "farCount": 12600
+    },
+    {
+      "name": "San Agustín",
+      "instances": 1,
+      "expandedHash": "91f08bb18b564dd624fe8054148a7912fdfaf077aec21e961df1cec9ec7a4d22",
+      "farCount": 504
+    },
+    {
+      "name": "San Agustín",
+      "instances": 16,
+      "expandedHash": "c5c32a8d031cfbf3464de93b0702a7cd66445d4247415c99312f56bd9d328b77",
+      "farCount": 6264
+    },
+    {
+      "name": "San Agustín",
+      "instances": 15,
+      "expandedHash": "97ac5a0ef176c72460a8f657b4ad1677ebe5858ac8294a728a023cfa2fd0b6cb",
+      "farCount": 19404
+    },
+    {
+      "name": "San Agustín",
+      "instances": 15,
+      "expandedHash": "94353ad50c5b9248933fac502d2acb64d2aeed2e7ff589878e8d5a0a3fe45c35",
+      "farCount": 1692
+    },
+    {
+      "name": "San Agustín",
+      "instances": 15,
+      "expandedHash": "7249a4196259fdd3c89ae2bdf59f327ceb24d16bf440737a7858de7f13fd75bd",
+      "farCount": 144
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "7362a7a7744186ad353d17dc43f5681986d337e4bdc20280d55e2bd0a94ab6ab",
+      "farCount": 3096
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "e27d078a9a7818c020c3a360f13bcc9c41d207d97aa10171f3dd3e872e6d2d35",
+      "farCount": 7836
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "55fbac66efba37270ef2654dd3f3b31e20d1cf287ba93b745366ced46129aeb5",
+      "farCount": 2736
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "0c9bd68d1417a355a9e346acd96f865c50b4ead3ae7f23846d3d4386a8be2513",
+      "farCount": 5112
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "547a1f0add640ef189ab4856b02bc07836969e6d0e0dd19fa8426e6a4b112d39",
+      "farCount": 3312
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "4466576fb2f5439f9b455ad65f4825edd0cca36a0a46601d3ffdc1f129c761b2",
+      "farCount": 7836
+    }
+  ]
+}

@@ -102,8 +102,8 @@ test('distant arcades retain all tile tops, arches and detail near either end',a
     assert.equal(reduced.length,1)
     const {index,attributes,drawRange}=reduced[0].geometry
     const far=drawRange.count
-    assert.equal(new Set(index.array).size,attributes.position.count)
-    assert.equal(index.count,attributes.position.count)
+    assert.ok(index.count>attributes.position.count)
+    for(const i of index.array)assert.ok(i<attributes.position.count)
     assert.equal(index.count-far,84*18*3)
     for(const i of index.array.subarray(far)){
       assert.ok(attributes.normal.getY(i)<.1)
@@ -121,5 +121,33 @@ test('distant arcades retain all tile tops, arches and detail near either end',a
     eye.position.y=8.55
     group.updateFloorDetail(eye)
     assert.equal(drawRange.count,Infinity)
+  }
+})
+
+test('arcade batches reuse vertices without invalid indices or missing surface attributes',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {portales}=await server.ssrLoadModule('/src/portales.ts')
+  const {MeshStandardMaterial}=await import('three/webgpu')
+  const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
+  const {fronts}=JSON.parse(readFileSync('tasks/evidence/REF_01/plan.json','utf8'))
+  for(const [name,[[x,z],[u,v]]] of Object.entries(fronts)){
+    if(name==='Cathedral')continue
+    const group=portales(name,Math.hypot(x-u,z-v),15,6.8,stone)
+    let bytes=0,expanded=0
+    for(const {geometry:g} of group.children){
+      const count=g.getAttribute('position').count
+      assert.equal(g.index.count%3,0)
+      bytes+=g.index.array.byteLength
+      for(const i of g.index.array)assert.ok(i<count)
+      for(const key of ['position','normal','uv','color']){
+        const attr=g.getAttribute(key)
+        assert.equal(attr.count,count)
+        assert.ok(attr.array.every(Number.isFinite))
+        bytes+=attr.array.byteLength
+        expanded+=g.index.count*attr.itemSize*attr.array.BYTES_PER_ELEMENT
+      }
+    }
+    assert.ok(bytes<expanded*.8,name+' should save at least 20% including indices')
   }
 })

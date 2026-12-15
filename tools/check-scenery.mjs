@@ -4,7 +4,8 @@ import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const out=process.env.SCENERY_DIR || 'qa-output/ART_03/replay'
-const arcades=process.argv.includes('--arcades')
+const walk=process.argv.includes('--walk')
+const arcades=walk||process.argv.includes('--arcades')
 const modes=arcades?['high','low']:process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -56,7 +57,7 @@ try{
     if(mode==='fallback')await r.abort()
     else await r.continue()
   })
-  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?sceneryAudit&quality='+(mode==='low'?'low':'high'))
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?sceneryAudit'+(walk?'&rainAudit':'')+'&quality='+(mode==='low'?'low':'high'))
   const canvas=page.locator('canvas[data-backend]')
   await canvas.waitFor({timeout:60000})
   assert.equal(await canvas.getAttribute('data-backend'),webgl?'WebGL 2':'WebGPU')
@@ -77,7 +78,30 @@ try{
   }
   const results=[]
   await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
-  for(const [pose,mood,wet] of [
+  if(walk){
+    // Move east across the Flores floor LOD boundary using the existing
+    // street audit camera. Request each view at a fixed simulation time.
+    await page.selectOption('select',{label:'Flores'},{force:true})
+    for(let i=0;i<=24;i++){
+      const distance=74+i/4
+      const samples=await page.evaluate(async distance=>{
+        window.frames=[]
+        window.sim=100000+(distance-74)*1000
+        document.querySelector('canvas').dispatchEvent(new CustomEvent('cross',{
+          detail:{name:'San Agustín',offset:0,distance}
+        }))
+        for(let j=0;j<4;j++){
+          window.sim+=50
+          await window.paint()
+        }
+        return window.frames.slice(-1)
+      },distance)
+      assert.equal(samples.length,1)
+      const file='Flores-'+i+'.png'
+      await page.screenshot({path:folder+'/'+file})
+      results.push({file,distance,samples})
+    }
+  }else for(const [pose,mood,wet] of [
     ['Adoquines','Amanecer'],['Juntas','Amanecer'],['Calle Flores','Amanecer'],['Órgano','Amanecer'],
     ...(arcades?[
       ['Bóvedas','Amanecer'],['Galería municipal','Amanecer'],['Soportales','Tarde'],
