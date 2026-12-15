@@ -1,0 +1,491 @@
+{
+  "generated": "2026-12-15T14:44:22.154Z",
+  "runs": [
+    "r1__control",
+    "r1__no-mipmaps",
+    "r2__control",
+    "r2__no-mipmaps",
+    "r3__control",
+    "r3__no-mipmaps",
+    "r4__control",
+    "r4__no-mipmaps",
+    "r5__control",
+    "r5__no-mipmaps",
+    "r6__control",
+    "r6__no-mipmaps"
+  ],
+  "schedule": [
+    {
+      "batch": "r1",
+      "position": 1,
+      "variant": "control",
+      "run": "r1__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:36:10.319Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:36:50.608Z"
+    },
+    {
+      "batch": "r1",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "r1__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:36:50.666Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:37:31.149Z"
+    },
+    {
+      "batch": "r2",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "r2__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:37:31.206Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:38:11.867Z"
+    },
+    {
+      "batch": "r2",
+      "position": 2,
+      "variant": "control",
+      "run": "r2__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:38:11.928Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:38:52.610Z"
+    },
+    {
+      "batch": "r3",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "r3__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:38:52.665Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:39:33.097Z"
+    },
+    {
+      "batch": "r3",
+      "position": 2,
+      "variant": "control",
+      "run": "r3__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:39:33.154Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:40:13.561Z"
+    },
+    {
+      "batch": "r4",
+      "position": 1,
+      "variant": "control",
+      "run": "r4__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:40:13.615Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:40:54.094Z"
+    },
+    {
+      "batch": "r4",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "r4__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:40:54.149Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:41:34.368Z"
+    },
+    {
+      "batch": "r5",
+      "position": 1,
+      "variant": "control",
+      "run": "r5__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:41:34.422Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:42:14.991Z"
+    },
+    {
+      "batch": "r5",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "r5__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:42:15.051Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:42:56.150Z"
+    },
+    {
+      "batch": "r6",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "r6__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:42:56.212Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:43:36.943Z"
+    },
+    {
+      "batch": "r6",
+      "position": 2,
+      "variant": "control",
+      "run": "r6__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:43:37.002Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:44:17.720Z"
+    }
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "captures": 864,
+        "events": 3,
+        "launches": 18,
+        "launchesWithEvents": 3,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "79f9df46227b"
+        ],
+        "reference": "bc143d5010fd",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-DxY7cAvr.js"
+        ],
+        "batches": [
+          "r1__control",
+          "r2__control",
+          "r3__control",
+          "r4__control",
+          "r5__control",
+          "r6__control"
+        ],
+        "firstEvent": {
+          "unit": "r5/L1",
+          "rep": 19,
+          "hash": "79f9df46227b",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r19"
+        },
+        "lastEvent": {
+          "unit": "r6/L3",
+          "rep": 7,
+          "hash": "79f9df46227b",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r7"
+        },
+        "waterEvents": 3,
+        "nonWaterEvents": 0
+      },
+      "no-mipmaps": {
+        "captures": 864,
+        "events": 0,
+        "launches": 18,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "51f482d9381f",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-BvfZJ8FC.js"
+        ],
+        "batches": [
+          "r1__no-mipmaps",
+          "r2__no-mipmaps",
+          "r3__no-mipmaps",
+          "r4__no-mipmaps",
+          "r5__no-mipmaps",
+          "r6__no-mipmaps"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.24956572090300055,
+          "launches": 0.22857142857142387
+        },
+        "waterEvents": 0,
+        "nonWaterEvents": 0
+      }
+    }
+  },
+  "batches": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "r1": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r5": {
+          "captures": 144,
+          "events": 2,
+          "launches": 3,
+          "launchesWithEvents": 2
+        },
+        "r6": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        }
+      },
+      "no-mipmaps": {
+        "r1": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "reference": "bc143d5010fd",
+        "alternatives": {
+          "79f9df46227b": {
+            "pixels": 64,
+            "inWater": 64,
+            "maxByChannel": [
+              2,
+              2,
+              3
+            ],
+            "box": [
+              608,
+              340,
+              666,
+              426
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "r5/L1",
+            "rep": 19,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r19",
+            "class": "water"
+          },
+          {
+            "unit": "r5/L3",
+            "rep": 6,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r6",
+            "class": "water"
+          },
+          {
+            "unit": "r6/L3",
+            "rep": 7,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r7",
+            "class": "water"
+          }
+        ]
+      },
+      "no-mipmaps": {
+        "reference": "51f482d9381f",
+        "alternatives": {},
+        "events": []
+      }
+    }
+  }
+}
