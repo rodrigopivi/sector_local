@@ -21,6 +21,8 @@ The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five propos
 
 ## Renderer investigation
 
+QA_12 investigates the WebGL 2 differences recorded in [FX_05](evidence/FX_05/README.md) on a fixed build. QA_03 will use the replay after optimization. Keep this separate from the WebGPU shadow investigation below.
+
 CORE_06 addresses the fixed 30 fps animation ceiling before ART_03. Check frame pacing against the same camera, time and weather conditions. CORE_05 retains adaptive quality.
 
 [QA_09](evidence/QA_09/README.md) found intermittent differences associated with WebGPU sun shadows. Save a minimal scene with the same bronze material and shadow path, compare controlled shadow settings and test another browser build or device before attributing the cause. Keep this separate from QA_10. Revisit if ART_03 detects persistent shimmer or higher transient counts.
