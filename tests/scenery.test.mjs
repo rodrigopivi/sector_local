@@ -176,3 +176,32 @@ test('Municipal gallery seats leave an open frame and a clear aisle on both side
     }
   }
 })
+
+test('arcade ring profiles track each storey and Flores lanterns sit on their brackets',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {archProfile,archStones}=await server.ssrLoadModule('/src/arcadeFinish.ts')
+  const {bayLayout}=await server.ssrLoadModule('/src/bays.ts')
+  const {portales}=await server.ssrLoadModule('/src/portales.ts')
+  const {MeshStandardMaterial,Raycaster,Vector3}=await import('three/webgpu')
+  const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
+  assert.equal(archStones%2,1,'one central keystone')
+  for(const count of [14,15,16]){
+    const floor=6.8
+    const {columns,radius,pier,spring}=bayLayout(102,count,floor)
+    for(const upper of [false,true]){
+      const ring=archProfile(radius,pier,spring,floor,upper)
+      assert.ok(ring.r>=radius && ring.rise>0)
+      assert.ok(ring.r+ring.rise+ring.width+.145<floor)
+    }
+    const run=portales('Flores',102,count,floor,stone)
+    run.updateMatrixWorld()
+    for(const x of columns){
+      const hits=new Raycaster(new Vector3(x,floor+1,2.22),new Vector3(0,-1,0),0,2)
+        .intersectObject(run,true)
+      const glass=hits.find(h=>h.object.material.emissive.getHex()!==0)
+      assert.ok(glass && glass.point.y>floor-.79)
+      assert.ok(hits.some(h=>h.point.y<glass.point.y && Math.abs(h.point.y-(floor-.79))<.05))
+    }
+  }
+})
