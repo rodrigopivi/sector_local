@@ -63,3 +63,28 @@ Build each revision with `npm run build`. Use the harness from `b113c9c` for bot
 Counts sum the mean frame from each view, including secondary passes. The vertices field counts submitted indices or vertices multiplied by instance count. Both paving levels returned the same counts. The main script transfer rose from 271,038 to 271,230 bytes. The CPU timings do not establish an FPS improvement.
 
 In the Misti view both towers and the ridge remain distinct while WebGPU draws drop from 102 to 85. The Municipal gallery keeps the uninterrupted rhythm of columns, lamps and benches in [photo 20](../../../references/20.jpg), though the floor looks darker and the bench spacing more regular. San Agustín retains the two rows of arches and recessed doors in [photo 30](../../../references/30.jpg). Its stone still lacks some of the dark staining along the real arch joints. Rain on Flores preserves the lit arcade all the way to the corner. These stills cover fixed poses only.
+
+## Foliage integration and arcade floor detail
+
+[ENV_21 uploads](foliage-uploads.json) · [Combined startup before floor changes](foliage-startup.json) · [First distance trial](floor-trial.json)
+
+After merging Iris's fixed PNG, the two-launch upload check on 6adc6ec returned the exact reference A texels on WebGL 2 and WebGPU. Verify with `LEAF_LAUNCHES=2 node tools/check-leaf-texture.mjs uploads` and `shasum -a 256 -c assets/SHA256SUMS`. The combined startup audit on 0b62409 recorded 14,869,478 bytes through control and another 4,411,120 bytes for detailed paving. Iris's 26.51 MB result used the earlier paving system.
+
+### Floor geometry
+
+Each repeated bay has 42 floor tiles per level. The mesh keeps the top surface and upper bevel of every tile at every distance. One index buffer per frontage places sides, lower chamfers and bottoms last. Shortening the draw range skips 18 triangles per tile, or 22,680 triangles per full 15-bay frontage per pass. There is no additional draw call. The index buffer adds memory. This is a rendering optimization for procedurally generated geometry. Mesh compression remains separate.
+
+The distance test uses the nearest point on the entire covered walk. At a 56° vertical field of view the switch occurs at roughly 45 m, moving to 81 m at 33°. The first trial used distance and field of view alone (entry index-CPB6HByw.js). It changed a strip behind the railing in the Municipal gallery view, 41 pixels on WebGPU and 50 on WebGL 2. Misti also differed at five pixels on each renderer. Both paving levels exhibited the same discrepancies. The revised version preserves full geometry above half the first storey. The tests exercise changes of height, zoom and proximity to either end of rotated runs with different bay counts.
+
+Use `npm run build` at 0b62409 and f8af5b3, followed by `SCENERY_DIR=qa-output/ART_03/before-lod node tools/check-scenery.mjs --arcades` and the same command with final-lod respectively. Compare matching PNGs using SHA-256 and tools/capture.mjs compareImages. The configuration and counting method match the arcade visibility run above.
+
+[Final measurements and exact comparisons](floor-lod.json) · [Elevated view](floor-gallery.png) · [Rainy night](floor-rain.png)
+
+All 56 final PNG pairs matched byte for byte. The distant arcade floor line behind the Municipal railing is restored. The darker floor and regular bench spacing compared with photo 20 remain. The night view retains the tower reflections and the dark garden edge. Each linked High WebGPU capture represents both sides of its matched pair.
+
+| Renderer | Route draws | Submitted elements before → after | Median callback ms High | Median callback ms Low |
+| --- | ---: | ---: | ---: | ---: |
+| WebGPU | 1,291 | 59,777,073 → 58,824,513 | 1.90 → 1.70 | 1.70 → 1.70 |
+| WebGL 2 | 1,053 | 47,048,877 → 46,368,477 | 1.70 → 1.45 | 1.50 → 1.50 |
+
+Both settings returned the same geometry counts. Entry transfer increased from 271,038 to 271,426 bytes. The three index arrays occupy 47,880 bytes each before any driver overhead. The fixed views establish a small reduction in submitted geometry. They do not measure a sustained frame rate or exclude visible transitions while moving on a high-DPI display.

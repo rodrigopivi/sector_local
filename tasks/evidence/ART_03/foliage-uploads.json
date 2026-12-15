@@ -1,0 +1,220 @@
+{
+  "tool": "tools/check-leaf-texture.mjs uploads",
+  "commit": "6adc6ec73299b1de485c000f24efeeb97d9c2df5",
+  "generated": "2026-12-15T04:34:10.963Z",
+  "asset": {
+    "file": "assets/runtime/foliage/leaf-cluster.png",
+    "width": 256,
+    "height": 256,
+    "bytes": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab",
+    "pixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+  },
+  "launches": 2,
+  "summary": {
+    "webgl2 png": [
+      "6a8aae00fb41"
+    ],
+    "webgl2 canvas": [
+      "6a8aae00fb41"
+    ],
+    "webgpu png": [
+      "6a8aae00fb41"
+    ],
+    "webgpu canvas": [
+      "b69de201c89b"
+    ]
+  },
+  "checks": {
+    "pngStable": true,
+    "pngEqualsA": true,
+    "noErrors": true
+  },
+  "runs": [
+    {
+      "launch": 1,
+      "chrome": "159.0.8154.59",
+      "api": "webgl2",
+      "source": "png",
+      "texels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "canvasPixels": null,
+      "diffFromA": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      },
+      "errors": []
+    },
+    {
+      "launch": 1,
+      "chrome": "159.0.8154.59",
+      "api": "webgl2",
+      "source": "canvas",
+      "texels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "canvasPixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "diffFromA": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      },
+      "errors": []
+    },
+    {
+      "launch": 1,
+      "chrome": "159.0.8154.59",
+      "api": "webgpu",
+      "source": "png",
+      "texels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "canvasPixels": null,
+      "diffFromA": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      },
+      "errors": []
+    },
+    {
+      "launch": 1,
+      "chrome": "159.0.8154.59",
+      "api": "webgpu",
+      "source": "canvas",
+      "texels": "b69de201c89b401ded682c6029be312bf3f944ac40926846ab27423c6ac133fa",
+      "canvasPixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "diffFromA": {
+        "texels": 49,
+        "rgb": 49,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "box": [
+          41,
+          77,
+          208,
+          238
+        ]
+      },
+      "errors": []
+    },
+    {
+      "launch": 2,
+      "chrome": "159.0.8154.59",
+      "api": "webgl2",
+      "source": "png",
+      "texels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "canvasPixels": null,
+      "diffFromA": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      },
+      "errors": []
+    },
+    {
+      "launch": 2,
+      "chrome": "159.0.8154.59",
+      "api": "webgl2",
+      "source": "canvas",
+      "texels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "canvasPixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "diffFromA": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      },
+      "errors": []
+    },
+    {
+      "launch": 2,
+      "chrome": "159.0.8154.59",
+      "api": "webgpu",
+      "source": "png",
+      "texels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "canvasPixels": null,
+      "diffFromA": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      },
+      "errors": []
+    },
+    {
+      "launch": 2,
+      "chrome": "159.0.8154.59",
+      "api": "webgpu",
+      "source": "canvas",
+      "texels": "b69de201c89b401ded682c6029be312bf3f944ac40926846ab27423c6ac133fa",
+      "canvasPixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "diffFromA": {
+        "texels": 49,
+        "rgb": 49,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "box": [
+          41,
+          77,
+          208,
+          238
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

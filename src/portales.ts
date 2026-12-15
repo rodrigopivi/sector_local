@@ -6,7 +6,7 @@ import { cutBlock, weathered } from './stone'
 import {
   BoxGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
   Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, MeshStandardNodeMaterial, PlaneGeometry, RingGeometry, Shape,
-  SphereGeometry, TorusGeometry, type BufferGeometry,
+  SphereGeometry, TorusGeometry, Vector3, type BufferGeometry, type PerspectiveCamera,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { bayLayout } from './bays'
@@ -33,6 +33,8 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   plain.emissiveNode=arcadePools(pitch,floor,centers[0]!,centers[count-1]!).mul(.82)
   const lamp=new MeshStandardMaterial({emissive:0xffcd86,emissiveIntensity:.76})
   type Finish=MeshStandardMaterial|MeshStandardNodeMaterial
+  const tiles=new Set<BufferGeometry>()
+  let floorBatch:BufferGeometry|undefined,farCount=0
   const parts=new Map<Finish,BufferGeometry[]>()
   const timber=new Set([wood,0x825e4a,0x426661,0x385751,0x72422c,0xc17a4f])
   function put(g:BufferGeometry,x:number,y:number,z:number,color:number,m:Finish=stone) {
@@ -71,7 +73,27 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     for(const [mat,pieces] of parts) {
       if(!at.length)continue
       mat.vertexColors=true
-      const mesh=new InstancedMesh(mergeGeometries(pieces),mat===stone?masonry:mat,at.length)
+      const geometry=mergeGeometries(pieces)
+      if(mat===stone && tiles.size){
+        // Keep top faces and their chamfers at all distances. Append only
+        // the narrow sides and undersides so both levels share one draw.
+        const fixed:number[]=[],detail:number[]=[]
+        let start=0
+        for(const piece of pieces){
+          const normal=piece.getAttribute('normal')
+          const tile=tiles.has(piece)
+          for(let i=0;i<normal.count;i+=3){
+            const target=tile && normal.getY(i)<.1?detail:fixed
+            target.push(start+i,start+i+1,start+i+2)
+          }
+          start+=normal.count
+        }
+        geometry.setIndex(fixed.concat(detail))
+        floorBatch=geometry
+        farCount=fixed.length
+        tiles.clear()
+      }
+      const mesh=new InstancedMesh(geometry,mat===stone?masonry:mat,at.length)
       at.forEach((x,i)=>{
         mesh.setMatrixAt(i,new Matrix4().makeTranslation(x,0,0))
         if(mat===stone)mesh.setColorAt(i,new Color().setScalar(.955+.045*Math.sin(x*4.83)))
@@ -217,8 +239,11 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       for(let j=-13;j<=13;j++)box(j*r/14,y+.67,0,.042,1.1,.042,iron,plain)
       for(const offset of [.26,1.19])box(0,y+offset,0,r*2,.083,.1,iron,plain)
     }
-    for(let j=0;j<7;j++)for(let k=0;k<6;k++)
-      put(cutBlock(pitch/7-.009,.02,.931,.006,true),(j-3)*pitch/7,y+.089,-.15-k*.94,municipal?0xb8aea1:0xa89e94)
+    for(let j=0;j<7;j++)for(let k=0;k<6;k++){
+      const tile=cutBlock(pitch/7-.009,.02,.931,.006,true)
+      tiles.add(tile)
+      put(tile,(j-3)*pitch/7,y+.089,-.15-k*.94,municipal?0xb8aea1:0xa89e94)
+    }
   }
   for(let i=-3;i<=3;i++) box(i*pitch/7,.088,1.26,pitch/7-.009,.026,1.1)
   repeat(centers)
@@ -333,5 +358,16 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     box(0,17.36,.1,.083,7.65,.083,iron,plain)
     repeat([0])
   }
-  return group
+  const eye=new Vector3()
+  function updateFloorDetail(camera:PerspectiveCamera){
+    if(!floorBatch)return
+    group.worldToLocal(eye.copy(camera.position))
+    // Use the closest point of the whole run, including its recessed floor.
+    // For a zoomed view retain detail farther away.
+    const distance=Math.hypot(Math.max(0,Math.abs(eye.x)-length/2),Math.max(0,eye.z,-6-eye.z))
+    // Elevated views can see slivers of the distant floors through the railings.
+    const far=eye.y<floor/2 && distance*Math.tan(camera.getEffectiveFOV()*Math.PI/360)>24
+    floorBatch.setDrawRange(0,far?farCount:Infinity)
+  }
+  return Object.assign(group,{updateFloorDetail})
 }
