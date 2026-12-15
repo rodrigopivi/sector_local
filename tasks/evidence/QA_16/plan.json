@@ -1,0 +1,42 @@
+{
+  "written": "2026-12-15T15:04:22.603Z",
+  "commit": "475418d07579d1fa4b6c8820748b1cb7ee482c07",
+  "arms": [
+    "control",
+    "cpu-chain",
+    "gpu-nearest-mip",
+    "gpu-linear",
+    "no-generation"
+  ],
+  "primary": "Rainy Catedral, WebGL 2; each arm vs the interleaved control; Fisher exact two-sided at launch level (launches with any event), capture level secondary. Bonferroni threshold 0.05/4 = 0.0125 for the four arm-vs-control tests.",
+  "contrasts": [
+    {
+      "a": "cpu-chain",
+      "b": "control",
+      "question": "Generation source: does replacing GPU generation with a CPU chain, same trilinear sampling, change the rate?"
+    },
+    {
+      "a": "gpu-nearest-mip",
+      "b": "control",
+      "question": "Interpolation between levels: does sampling one level (LINEAR_MIPMAP_NEAREST) change the rate?"
+    },
+    {
+      "a": "gpu-linear",
+      "b": "control",
+      "question": "Level selection: does sampling only level zero with generation kept change the rate?"
+    },
+    {
+      "a": "no-generation",
+      "b": "control",
+      "question": "QA_15 replication: no generation, level zero only."
+    },
+    {
+      "a": "gpu-linear",
+      "b": "no-generation",
+      "question": "Generation itself with base-only sampling: should match pixel for pixel; any rate difference implicates generation, not sampling."
+    }
+  ],
+  "inconclusive": "If the control shows no water events in the campaign, every comparison is inconclusive.",
+  "confirmation": "Arms with zero or clearly fewer events than control go to rainy Pileta with a fresh interleaved control (same design).",
+  "classes": "Events are water when at least half their changed pixels lie on the no-veil mask, non-water otherwise, unclassified without a mask. WebGPU bronze is out of scope and kept separate."
+}

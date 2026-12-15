@@ -1,0 +1,324 @@
+{
+  "cpuVsGpu": [
+    {
+      "level": 0,
+      "width": 64,
+      "height": 256,
+      "texelsDiffering": 0,
+      "of": 16384,
+      "max": 0,
+      "meanAbs": 0
+    },
+    {
+      "level": 1,
+      "width": 32,
+      "height": 128,
+      "texelsDiffering": 2357,
+      "of": 4096,
+      "max": 1,
+      "meanAbs": 0.1866455078125
+    },
+    {
+      "level": 2,
+      "width": 16,
+      "height": 64,
+      "texelsDiffering": 679,
+      "of": 1024,
+      "max": 1,
+      "meanAbs": 0.247314453125
+    },
+    {
+      "level": 3,
+      "width": 8,
+      "height": 32,
+      "texelsDiffering": 197,
+      "of": 256,
+      "max": 2,
+      "meanAbs": 0.314453125
+    },
+    {
+      "level": 4,
+      "width": 4,
+      "height": 16,
+      "texelsDiffering": 59,
+      "of": 64,
+      "max": 1,
+      "meanAbs": 0.48828125
+    },
+    {
+      "level": 5,
+      "width": 2,
+      "height": 8,
+      "texelsDiffering": 15,
+      "of": 16,
+      "max": 1,
+      "meanAbs": 0.46875
+    },
+    {
+      "level": 6,
+      "width": 1,
+      "height": 4,
+      "texelsDiffering": 4,
+      "of": 4,
+      "max": 1,
+      "meanAbs": 0.875
+    },
+    {
+      "level": 7,
+      "width": 1,
+      "height": 2,
+      "texelsDiffering": 2,
+      "of": 2,
+      "max": 2,
+      "meanAbs": 1.125
+    },
+    {
+      "level": 8,
+      "width": 1,
+      "height": 1,
+      "texelsDiffering": 1,
+      "of": 1,
+      "max": 2,
+      "meanAbs": 1.25
+    }
+  ],
+  "stepRules": {
+    "halfUp": [
+      {
+        "level": 0,
+        "width": 32,
+        "height": 128,
+        "texelsDiffering": 2357,
+        "of": 4096,
+        "max": 1,
+        "meanAbs": 0.1866455078125
+      },
+      {
+        "level": 0,
+        "width": 16,
+        "height": 64,
+        "texelsDiffering": 418,
+        "of": 1024,
+        "max": 1,
+        "meanAbs": 0.119140625
+      },
+      {
+        "level": 0,
+        "width": 8,
+        "height": 32,
+        "texelsDiffering": 85,
+        "of": 256,
+        "max": 1,
+        "meanAbs": 0.0908203125
+      },
+      {
+        "level": 0,
+        "width": 4,
+        "height": 16,
+        "texelsDiffering": 29,
+        "of": 64,
+        "max": 1,
+        "meanAbs": 0.13671875
+      },
+      {
+        "level": 0,
+        "width": 2,
+        "height": 8,
+        "texelsDiffering": 8,
+        "of": 16,
+        "max": 1,
+        "meanAbs": 0.125
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 4,
+        "texelsDiffering": 2,
+        "of": 4,
+        "max": 1,
+        "meanAbs": 0.125
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 2,
+        "texelsDiffering": 2,
+        "of": 2,
+        "max": 1,
+        "meanAbs": 0.25
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 1,
+        "texelsDiffering": 0,
+        "of": 1,
+        "max": 0,
+        "meanAbs": 0
+      }
+    ],
+    "truncate": [
+      {
+        "level": 0,
+        "width": 32,
+        "height": 128,
+        "texelsDiffering": 3210,
+        "of": 4096,
+        "max": 1,
+        "meanAbs": 0.3094482421875
+      },
+      {
+        "level": 0,
+        "width": 16,
+        "height": 64,
+        "texelsDiffering": 929,
+        "of": 1024,
+        "max": 1,
+        "meanAbs": 0.439453125
+      },
+      {
+        "level": 0,
+        "width": 8,
+        "height": 32,
+        "texelsDiffering": 226,
+        "of": 256,
+        "max": 1,
+        "meanAbs": 0.4033203125
+      },
+      {
+        "level": 0,
+        "width": 4,
+        "height": 16,
+        "texelsDiffering": 51,
+        "of": 64,
+        "max": 1,
+        "meanAbs": 0.328125
+      },
+      {
+        "level": 0,
+        "width": 2,
+        "height": 8,
+        "texelsDiffering": 16,
+        "of": 16,
+        "max": 1,
+        "meanAbs": 0.53125
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 4,
+        "texelsDiffering": 1,
+        "of": 4,
+        "max": 1,
+        "meanAbs": 0.0625
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 2,
+        "texelsDiffering": 0,
+        "of": 2,
+        "max": 0,
+        "meanAbs": 0
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 1,
+        "texelsDiffering": 0,
+        "of": 1,
+        "max": 0,
+        "meanAbs": 0
+      }
+    ],
+    "halfEven": [
+      {
+        "level": 0,
+        "width": 32,
+        "height": 128,
+        "texelsDiffering": 1668,
+        "of": 4096,
+        "max": 1,
+        "meanAbs": 0.12176513671875
+      },
+      {
+        "level": 0,
+        "width": 16,
+        "height": 64,
+        "texelsDiffering": 535,
+        "of": 1024,
+        "max": 1,
+        "meanAbs": 0.1689453125
+      },
+      {
+        "level": 0,
+        "width": 8,
+        "height": 32,
+        "texelsDiffering": 144,
+        "of": 256,
+        "max": 1,
+        "meanAbs": 0.1826171875
+      },
+      {
+        "level": 0,
+        "width": 4,
+        "height": 16,
+        "texelsDiffering": 30,
+        "of": 64,
+        "max": 1,
+        "meanAbs": 0.15234375
+      },
+      {
+        "level": 0,
+        "width": 2,
+        "height": 8,
+        "texelsDiffering": 9,
+        "of": 16,
+        "max": 1,
+        "meanAbs": 0.234375
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 4,
+        "texelsDiffering": 1,
+        "of": 4,
+        "max": 1,
+        "meanAbs": 0.0625
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 2,
+        "texelsDiffering": 2,
+        "of": 2,
+        "max": 1,
+        "meanAbs": 0.25
+      },
+      {
+        "level": 0,
+        "width": 1,
+        "height": 1,
+        "texelsDiffering": 0,
+        "of": 1,
+        "max": 0,
+        "meanAbs": 0
+      }
+    ]
+  },
+  "level1": {
+    "gpuMinusCpuSum": [
+      -990,
+      -1037,
+      -1015,
+      -16
+    ],
+    "channelsDiffering": [
+      990,
+      1037,
+      1015,
+      16
+    ],
+    "values": 4096
+  }
+}

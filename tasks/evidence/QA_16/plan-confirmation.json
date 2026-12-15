@@ -1,0 +1,11 @@
+{
+  "written": "2026-12-15T15:27:30Z",
+  "after": "Catedral campaign (control 3/864: predeclared contrasts inconclusive)",
+  "runs": [
+    { "dir": "qa-output/QA_16/pileta", "pose": "wet-Pileta", "arms": ["control", "gpu-linear"], "design": "6 interleaved batches x 3 launches x 48 captures" },
+    { "dir": "qa-output/QA_16/replication", "pose": "wet-Catedral", "arms": ["control", "gpu-linear"], "design": "6 interleaved batches x 3 launches x 48 captures" }
+  ],
+  "why gpu-linear": "Promising (0 vs 3) and it keeps GPU generation, so a confirmed difference would point at mip-level sampling rather than generation. no-generation is pixel-identical to gpu-linear and was already confirmed on Pileta in QA_15.",
+  "primary": "gpu-linear vs control, launch-level Fisher, in each confirmation run and pooled with the Catedral campaign.",
+  "exploratory, labelled post hoc": "Arms that sample mip levels (control, cpu-chain, gpu-nearest-mip) vs base-level-only arms (gpu-linear, no-generation) in the Catedral campaign."
+}
