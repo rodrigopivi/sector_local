@@ -37,8 +37,10 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   let floorBatch:BufferGeometry|undefined,farCount=0
   const parts=new Map<Finish,BufferGeometry[]>()
   const timber=new Set([wood,0x825e4a,0x426661,0x385751,0x72422c,0xc17a4f])
-  function put(g:BufferGeometry,x:number,y:number,z:number,color:number,m:Finish=stone) {
-    const geo=g.index?g.toNonIndexed():g
+  function put(geo:BufferGeometry,x:number,y:number,z:number,color:number,m:Finish=stone) {
+    // Each piece has one finish. Preserve the shape's split vertices at
+    // sharp normals and UV seams while sharing corners within each face.
+    if(!geo.index)geo.setIndex(Array.from({length:geo.getAttribute('position').count},(_,i)=>i))
     geo.translate(x,y,z)
     const p=geo.getAttribute('position'),n=geo.getAttribute('normal'),uv=geo.getAttribute('uv')
     const rgb=new Float32Array(p.count*3)
@@ -78,15 +80,18 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         // Keep top faces and their chamfers at all distances. Append only
         // the narrow sides and undersides so both levels share one draw.
         const fixed:number[]=[],detail:number[]=[]
+        const normal=geometry.getAttribute('normal')
+        const indices=geometry.index!
         let start=0
         for(const piece of pieces){
-          const normal=piece.getAttribute('normal')
           const tile=tiles.has(piece)
-          for(let i=0;i<normal.count;i+=3){
-            const target=tile && normal.getY(i)<.1?detail:fixed
-            target.push(start+i,start+i+1,start+i+2)
+          const end=start+piece.index!.count
+          for(let i=start;i<end;i+=3){
+            const a=indices.getX(i)
+            const target=tile && normal.getY(a)<.1?detail:fixed
+            target.push(a,indices.getX(i+1),indices.getX(i+2))
           }
-          start+=normal.count
+          start=end
         }
         geometry.setIndex(fixed.concat(detail))
         floorBatch=geometry
