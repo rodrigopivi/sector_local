@@ -2,7 +2,7 @@ import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
   MeshStandardMaterial, Uint8BufferAttribute, type Material,
 } from 'three/webgpu'
-import { attribute, float, positionWorld, texture, vec2, vec3 } from 'three/tsl'
+import { attribute, float, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
 import { arcadeGrain } from './arcadeFinish'
 import { weathered } from './stone'
 
@@ -14,6 +14,9 @@ const trim=0xfff6e5, iron=0x292929
 const unit=new BoxGeometry()
 const pane=new PlaneGeometry()
 type Infill='pier'|'head'|'sill'|'plinth'|'surround'
+// The fourth finish byte stores a ledge distance (0–39 or 255) on
+// masonry. Reserve the middle range for joinery in the same draw.
+const timber=128, crossGrain=160, forged=192, strap=224
 const joinery=[0x563e30,0x36504b,0x67402c,0x40494c]
 
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
@@ -25,6 +28,8 @@ function batch(detailed=false){
   function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill,jambs=0){
     let start=xyz.length/3
     color.setHex(tint)
+    const metal=tint===iron
+    const wood=joinery.includes(tint) || tint===0x30231f
     const geometry=d?unit:pane
     const {position,normal}=geometry.attributes
     // Both primitives use four vertices and six indices per flat face.
@@ -54,7 +59,9 @@ function batch(detailed=false){
           else if(infill==='pier')shade=Y<1 ? .60+.26*exposure : .84+.16*exposure
           else if(infill==='sill' && Y>y)shade=.66+.24*exposure
         }
-        if(detailed){
+        if(detailed && (wood || metal)){
+          finish.push(255,255,0,metal ? forged : w>h && tint!==0x30231f ? crossGrain : timber)
+        }else if(detailed){
           // Distances to both jambs and the course above in 2 cm steps.
           // 255 disables contact on open edges and non-masonry faces.
           const front=b>0 && infill==='pier'
@@ -75,6 +82,33 @@ function batch(detailed=false){
       start+=4
     }
   }
+  // A flat center and four sloping edges. The outer ring meets the backing
+  // board, so no hidden rear face is needed. Local XY also locate the studs.
+  function raised(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,tint:number){
+    const first=xyz.length/3
+    const metal=tint===iron, bevel=metal ? .014 : .046
+    color.setHex(tint)
+    for(const rim of [false,true]){
+      const inset=rim ? 0 : bevel
+      const depth=rim ? (metal ? -.037 : -.034) : 0
+      for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]] as const){
+        const u=sx*(w/2-inset),v=sy*(h/2-inset)
+        xyz.push(x+nz*u+nx*depth,y+v,z-nx*u+nz*depth)
+        const slope=rim ? (metal ? .64 : .48) : 0
+        const front=Math.sqrt(1-2*slope*slope)
+        normals.push(nx*front+nz*sx*slope,sy*slope,nz*front-nx*sx*slope)
+        const shade=rim ? .55 : 1
+        rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
+        uv.push(u/3+x*.23,(y+v)/3+z*.13)
+        finish.push(Math.round((.5+u/w)*255),Math.round((.5+v/h)*255),0,metal ? strap : timber)
+      }
+    }
+    indices.push(first,first+1,first+2,first,first+2,first+3)
+    for(let i=0;i<4;i++){
+      const a=first+i,b=first+(i+1)%4
+      indices.push(a+4,b+4,b,a+4,b,a)
+    }
+  }
   function mesh(material:Material){
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(xyz,3))
@@ -85,7 +119,7 @@ function batch(detailed=false){
     g.setIndex(indices)
     return new Mesh(g,material)
   }
-  return {box,mesh}
+  return {box,raised,mesh}
 }
 
 // Keep courses continuous across separate piers, lintels and corner returns.
@@ -112,7 +146,25 @@ function coursedStone(source:MeshStandardMaterial){
   const jamb=finish.x.min(finish.y).mul(5.1).smoothstep(.16,.31).oneMinus()
   const ledge=finish.w.mul(5.1).smoothstep(.08,.34).oneMinus()
   const contact=jamb.mul(.32).add(ledge.mul(.31)).oneMinus()
-  wall.colorNode=vec3(wall.colorNode!).mul(stone).mul(contact)
+  const tag=finish.w.mul(255)
+  const fitted=tag.greaterThan(timber-1).and(tag.lessThan(strap+1))
+  const metal=tag.greaterThan(forged-1).and(fitted)
+  const cross=tag.sub(crossGrain).abs().lessThan(1)
+  const along=cross.select(across,p.y), width=cross.select(p.y,across)
+  const fibers=texture(arcadeGrain,vec2(width.mul(.52),along.mul(.022))).r
+  const wood=vec3(1.12,1.04,.96).mul(fibers.mul(.74).add(.78))
+  // Four fasteners on the door strap only. Fade them before they sparkle.
+  const studX=finish.x.mul(4).fract().sub(.5)
+  const radius=vec2(studX.mul(4),finish.y.sub(.5)).length()
+  const stud=radius.smoothstep(.09,.19).oneMinus().mul(fade).mul(tag.sub(strap).abs().lessThan(1).select(1,0))
+  const metalTone=vec3(.93,.98,1.04).mul(grain.mul(.52).add(.87)).add(stud.mul(4))
+  const masonry=vec3(wall.colorNode!).mul(stone).mul(contact)
+  // Sample stone maps outside divergent branches to preserve derivatives.
+  const mask=fitted.select(1,0)
+  wall.colorNode=mix(masonry,metal.select(metalTone,wood),mask)
+  wall.normalNode=mix(materialNormal,normalViewGeometry,mask)
+  wall.roughnessNode=mix(wall.roughnessNode!,metal.select(grain.mul(.19).add(.39),fibers.mul(.16).add(.56)),mask)
+  wall.metalnessNode=metal.select(.54,0)
   return wall
 }
 
@@ -193,10 +245,14 @@ export function streets(source:MeshStandardMaterial){
         piece(c,transom,-.27,w,.105,0,frame)
         const balcony=near && level===1 && (seed+i)%3!==1
         if(!level){
-          for(const sign of [-1,1]){
-            piece(c+sign*w*.25,(base+sill+transom)/2,-.295,w*.425,transom-base-sill-.24,0,frame)
+          function fitting(u:number,y:number,v:number,width:number,height:number,tint:number){
+            if(near)masonry.raised(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,width,height,tint)
+            else piece(u,y,v,width,height,0,tint)
           }
-          piece(c,base+1.03,-.26,w,.115,0,iron)
+          for(const sign of [-1,1]){
+            fitting(c+sign*w*.25,(base+sill+transom)/2,-.295,w*.425,transom-base-sill-.24,frame)
+          }
+          fitting(c,base+1.03,-.26,w,.115,iron)
         }else{
           if(!balcony)piece(c,base+sill-.045,.115,w+.35,.135,near ? .37 : 0,trim)
           if((seed+i)%3===1)piece(c,middle,-.25,w,.074,0,frame)
