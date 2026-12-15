@@ -108,3 +108,37 @@ test('terrace returns close setbacks and balcony rails face along the street',as
     for(let i=0;i<color.count;i++)assert.equal(color.getW(i),1)
   }
 })
+
+test('near street courses stop at joinery and contact follows actual trim edges',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {streets}=await server.ssrLoadModule('/src/streets.ts')
+  const root=streets(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
+  root.updateMatrixWorld()
+  const detailed=root.children.filter(m=>m.geometry.hasAttribute('stoneFinish'))
+  assert.equal(detailed.length,4)
+  for(const {geometry:g} of detailed){
+    const finish=g.getAttribute('stoneFinish')
+    assert.equal(finish.count,g.getAttribute('position').count)
+    assert.equal(finish.normalized,true)
+    assert.equal(finish.array.byteLength,finish.count*4)
+  }
+  // First northwest opening. Inspect the whole hit face, since the shader
+  // interpolates the two distances from its corner values.
+  function face(x,y){
+    const ray=new Raycaster(new Vector3(x,y,-70),new Vector3(0,0,-1))
+    const {object,face:{a,b,c}}=ray.intersectObject(root,true)[0]
+    const finish=object.geometry.getAttribute('stoneFinish')
+    return [a,b,c].map(i=>Array.from(finish.array.slice(i*4,i*4+4)))
+  }
+  assert.ok(face(-70.125,1.5).every(v=>v[2]===0)) // door
+  assert.ok(face(-70.125,3.95).every(v=>v[2]===0)) // solid lintel
+  assert.ok(face(-69.125,1.5).every(v=>v[2]===190)) // upright
+  assert.ok(face(-68.25,.25).every(v=>v[2]===255)) // base
+  const end=face(-71.7,1.5)
+  assert.ok(end.every(v=>v[0]===255 && v[2]===112))
+  assert.ok(end.some(v=>v[1]===0))
+  const inner=face(-68.25,1.5)
+  assert.ok(inner.some(v=>v[0]===0) && inner.some(v=>v[1]===0))
+  assert.ok(face(-68.25,4.22).some(v=>v[3]===0))
+})

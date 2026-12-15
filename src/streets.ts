@@ -2,6 +2,8 @@ import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
   MeshStandardMaterial, Uint8BufferAttribute, type Material,
 } from 'three/webgpu'
+import { attribute, float, positionWorld, texture, vec2, vec3 } from 'three/tsl'
+import { arcadeGrain } from './arcadeFinish'
 import { weathered } from './stone'
 
 // Metres, provisional. Keep the cross streets open past the ends of the portals.
@@ -16,10 +18,11 @@ const joinery=[0x563e30,0x36504b,0x67402c,0x40494c]
 
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
 // Only the outward face is needed for glazing and thin joinery.
-function batch(){
+function batch(detailed=false){
+  const finish:number[]=[]
   const xyz:number[]=[], rgba:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
   const color=new Color()
-  function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill){
+  function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill,jambs=0){
     let start=xyz.length/3
     color.setHex(tint)
     const geometry=d?unit:pane
@@ -51,6 +54,18 @@ function batch(){
           else if(infill==='pier')shade=Y<1 ? .60+.26*exposure : .84+.16*exposure
           else if(infill==='sill' && Y>y)shade=.66+.24*exposure
         }
+        if(detailed){
+          // Distances to both jambs and the course above in 2 cm steps.
+          // 255 disables contact on open edges and non-masonry faces.
+          const front=b>0 && infill==='pier'
+          const left=front && (jambs&1) ? Math.round((w/2+u)*50) : 255
+          const right=front && (jambs&2) ? Math.round((w/2-u)*50) : 255
+          const top=b>0 && infill==='head' ? Math.round((y+h/2-Y)*50) : 255
+          // Joint strength also distinguishes the three cuts of stone.
+          const strength=!infill || ny ? 0 : infill==='plinth' ? 255
+            : infill==='surround' ? (h>w ? 190 : 0) : 112
+          finish.push(Math.min(255,left),Math.min(255,right),strength,top)
+        }
         // Opaque RGBA8 keeps a four-byte stride for both graphics backends.
         rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
         uv.push((a?v:b?u:X)/3+x*.23,(a||b?Y:Z)/3+z*.13)
@@ -66,30 +81,58 @@ function batch(){
     g.setAttribute('normal',new Float32BufferAttribute(normals,3))
     g.setAttribute('color',new Uint8BufferAttribute(rgba,4,true))
     g.setAttribute('uv',new Float32BufferAttribute(uv,2))
+    if(detailed)g.setAttribute('stoneFinish',new Uint8BufferAttribute(finish,4,true))
     g.setIndex(indices)
     return new Mesh(g,material)
   }
   return {box,mesh}
 }
 
+// Keep courses continuous across separate piers, lintels and corner returns.
+// The dimensions are provisional. Fade narrow seams before they alias.
+function coursedStone(source:MeshStandardMaterial){
+  const wall=weathered(source)
+  const finish=attribute('stoneFinish','vec4')
+  const p=positionWorld
+  const across=p.x.add(p.z)
+  // Uprights have only bed joints. The low base is a single course.
+  const base=finish.z.greaterThan(.9)
+  const upright=finish.z.greaterThan(.6).and(finish.z.lessThan(.9))
+  const row=base.select(0,p.y.div(.41))
+  const column=across.div(.79).add(row.floor().mod(2).mul(.5))
+  const grain=texture(arcadeGrain,vec2(across,p.y).mul(.24)).r
+  const irregular=grain.sub(.5).mul(.009)
+  const horizontal=base.select(1,row.sub(row.round()).abs().mul(.41))
+  const vertical=upright.select(1,column.sub(column.round()).abs().mul(.79))
+  const seam=horizontal.min(vertical).add(irregular).smoothstep(.001,.012).oneMinus()
+  const fade=across.fwidth().max(p.y.fwidth()).smoothstep(.009,.055).oneMinus()
+  const tone=texture(arcadeGrain,vec2(upright.select(0,column.floor()),row.floor()).add(.5).div(256)).level(float(0)).r
+  const wear=tone.mul(.12).add(.94).sub(seam.mul(.42)).sub(grain.smoothstep(.72,.91).mul(.13))
+  const stone=wear.sub(1).mul(fade).mul(finish.z).add(1)
+  const jamb=finish.x.min(finish.y).mul(5.1).smoothstep(.16,.31).oneMinus()
+  const ledge=finish.w.mul(5.1).smoothstep(.08,.34).oneMinus()
+  const contact=jamb.mul(.32).add(ledge.mul(.31)).oneMinus()
+  wall.colorNode=vec3(wall.colorNode!).mul(stone).mul(contact)
+  return wall
+}
+
 export function streets(source:MeshStandardMaterial){
   const root=new Group()
   const stone=source.clone()
   stone.vertexColors=true
-  const wall=weathered(stone)
+  const wall=coursedStone(stone)
   const lights=batch()
   // Split by quadrant for frustum culling. The far terraces share a fifth mesh.
-  let masonry=batch()
-  function flush(){
-    const mesh=masonry.mesh(wall)
+  let masonry:ReturnType<typeof batch>
+  function flush(material:Material){
+    const mesh=masonry.mesh(material)
     mesh.castShadow=mesh.receiveShadow=true
     root.add(mesh)
-    masonry=batch()
   }
   function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean){
-    function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,lit=false,infill?:Infill){
+    function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,lit=false,infill?:Infill,jambs=0){
       const target=lit?lights:masonry
-      target.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill)
+      target.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs)
     }
     const tint=!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!
     const count=Math.round(width/(near?3.65:4.65)), span=width/count
@@ -126,7 +169,7 @@ export function streets(source:MeshStandardMaterial){
         const w=narrow?1.32:standardWidth
         const left=i===count ? width/2 : c-w/2
         const axis=(previousRight+left)/2, pier=left-previousRight
-        piece(axis,middle,-.16,pier,head-sill,.36,tint,false,'pier')
+        piece(axis,middle,-.16,pier,head-sill,.36,tint,false,'pier',(i>0?1:0)|(i<count?2:0))
         // Keep the low threshold visible across each opening. Distant
         // terraces need only the front face, close corners expose the ends.
         if(!level){
@@ -190,6 +233,7 @@ export function streets(source:MeshStandardMaterial){
     }
   }
   corners.forEach(([x,z,h],i)=>{
+    masonry=batch(true)
     const sx=Math.sign(x),sz=Math.sign(z)
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,setback,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
@@ -205,8 +249,9 @@ export function streets(source:MeshStandardMaterial){
     front(inner,end+10*sz,sx,0,20,11.8-i*.65,i+7,true)
     front(outer+5*sx,end-9*sz,0,-sz,10,8.5+i,i+3,true)
     front(outer,end+sz*4,-sx,0,26,8.5+i,i+1,true)
-    flush()
+    flush(wall)
   })
+  masonry=batch()
   // Continue beyond the sightlines with a second rank of lower roofs.
   for(const sign of [-1,1]){
     // Split some 24 m runs into two narrower properties. Keep the setback
@@ -228,7 +273,7 @@ export function streets(source:MeshStandardMaterial){
       terrace(sign*depth,i*24,-sign,0,h,seed+3)
     }
   }
-  flush()
+  flush(weathered(stone))
   root.add(lights.mesh(new MeshStandardMaterial({vertexColors:true,emissive:0xa96025})))
   return root
 }
