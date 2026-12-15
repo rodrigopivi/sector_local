@@ -11,7 +11,7 @@ const washes=[0xeee4d4,0xd6b18a,0xfff9eb,0xbcb8aa,0xe0c3a5,0xe4ddd0]
 const trim=0xfff6e5, iron=0x292929
 const unit=new BoxGeometry()
 const pane=new PlaneGeometry()
-type Infill='pier'|'head'|'sill'
+type Infill='pier'|'head'|'sill'|'plinth'|'surround'
 const joinery=[0x563e30,0x36504b,0x67402c,0x40494c]
 
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
@@ -28,8 +28,10 @@ function batch(){
     // Infill backs and buried horizontal joins are hidden by adjoining stone.
     for(let face=0;face<position!.count;face+=4){
       const ny=normal!.getY(face)
-      if(infill && (normal!.getZ(face)<0 || (ny && (infill==='pier' ||
-        (ny>0 && infill==='head') || (ny<0 && infill==='sill')))))continue
+      if(infill && normal!.getZ(face)<0)continue
+      if(ny && infill==='pier')continue
+      if(ny>0 && infill==='head')continue
+      if(ny<0 && (infill==='sill' || infill==='plinth'))continue
       for(let i=face;i<face+4;i++){
         const u=position!.getX(i)*w, v=position!.getZ(i)*d
         const a=normal!.getX(i), b=normal!.getZ(i)
@@ -38,9 +40,13 @@ function batch(){
         normals.push(a*nz+b*nx,normal!.getY(i),-a*nx+b*nz)
         // Dim the inside of each reveal and the strip just below a cornice.
         let shade=1
-        if(infill){
+        if(infill && infill!=='surround'){
           const exposure=.5+.5*Math.sin(X*1.73+Z*2.31)
-          if(v<0)shade=.42
+          if(infill==='plinth'){
+            // A darker splash line fades unevenly up each block. Keep the
+            // upper ledge lighter where it projects beyond the door trim.
+            shade=Y<y ? .32+.23*exposure : .74+.23*exposure
+          }else if(v<0)shade=.42
           else if(infill==='head' && Y>y)shade=.36+.28*exposure
           else if(infill==='pier')shade=Y<1 ? .60+.26*exposure : .84+.16*exposure
           else if(infill==='sill' && Y>y)shade=.66+.24*exposure
@@ -100,7 +106,8 @@ export function streets(source:MeshStandardMaterial){
         piece(end,h+.45,-.13,.65,.12,.72,trim)
       }
     }
-    piece(0,.31,.02,width,.62,.18,0x897d70)
+    const plinthHeight=.49+.065*(seed%4)
+    const plinthColor=[0xb6a999,0x9d9287,0xafa394][seed%3]!
     for(let level=0;level<floors;level++){
       const base=level*rise
       if(level)piece(0,base,.05,width,.17,.34,trim)
@@ -118,7 +125,18 @@ export function streets(source:MeshStandardMaterial){
         const narrow=i===sideEntry
         const w=narrow?1.32:standardWidth
         const left=i===count ? width/2 : c-w/2
-        piece((previousRight+left)/2,middle,-.16,left-previousRight,head-sill,.36,tint,false,'pier')
+        const axis=(previousRight+left)/2, pier=left-previousRight
+        piece(axis,middle,-.16,pier,head-sill,.36,tint,false,'pier')
+        // Keep the low threshold visible across each opening. Distant
+        // terraces need only the front face, close corners expose the ends.
+        if(!level){
+          // A small return past the trim avoids coincident side faces.
+          const lip=near ? .025 : 0
+          const start=previousRight-(i>0 ? lip : 0)
+          const end=left+(i<count ? lip : 0)
+          piece((start+end)/2,plinthHeight/2,near ? .09 : .07,end-start,
+            plinthHeight,near ? .18 : 0,plinthColor,false,'plinth')
+        }
         if(i===count)break
         previousRight=c+w/2
         const lit=(seed+level*3+i*7)%5===0
@@ -149,8 +167,8 @@ export function streets(source:MeshStandardMaterial){
           for(const sign of [-1,1])piece(c+sign*(w+.12)/2,middle,.045,.12,head-sill,0,trim)
           continue
         }
-        piece(c,base+head+.1,.08,w+.52,.2,.27,trim)
-        for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.05,.16,head-sill,.17,trim)
+        piece(c,base+head+.1,.08,w+.52,.2,.27,trim,false,'surround')
+        for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.05,.16,head-sill,.17,trim,false,'surround')
         if(balcony){
           const y=base+sill
           piece(c,y,.32,w+.57,.17,.89,0xb0a698)
