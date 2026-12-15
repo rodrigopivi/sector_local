@@ -55,6 +55,8 @@ test('side street door panels stay opaque below inset fanlights within the stree
   // Check both jambs and the stone between it and its wider neighbors.
   for(const sign of [-1,1]){
     const center=-4.8
+    assert.ok(surface(center+sign*.58,.3).distance>10.25)
+    assert.ok(surface(center+sign*.85,.3).distance<9.95)
     assert.ok(surface(center+sign*.58,1.5).distance>10.25)
     assert.ok(surface(center+sign*.85,1.5).distance<10.05)
     assert.ok(surface(center+sign*2.4,1.5).distance<10.05)
@@ -83,6 +85,16 @@ test('terrace returns close setbacks and balcony rails face along the street',as
   assert.ok(hit(2.32,6,-120,0,-1))
   assert.equal(hit(2.48,6,-120,0,-1),undefined)
   assert.ok(hit(3,2,-130.4,-1,0).distance<.61)
+  // At street level the plinth wraps the pier, leaving a low threshold.
+  const front=(x,y)=>hit(x,y,-70,0,-1)
+  assert.ok(front(-70.125,.06).distance<4)
+  assert.ok(front(-70.125,.3).distance>4.25)
+  const stone=front(-68.25,.25)
+  assert.ok(stone.distance<front(-68.25,.85).distance-.1)
+  const colors=stone.object.geometry.getAttribute('color')
+  const positions=stone.object.geometry.getAttribute('position')
+  const corners=[stone.face.a,stone.face.b,stone.face.c].sort((a,b)=>positions.getY(a)-positions.getY(b))
+  assert.ok(colors.getX(corners[0])<colors.getX(corners[2]))
   // Look at the right return of the first northwest balcony. A picket,
   // an open gap and a handrail should be distinguishable from the side.
   const side=(y,z)=>hit(-68.275,y,z,-1,0)?.distance??Infinity

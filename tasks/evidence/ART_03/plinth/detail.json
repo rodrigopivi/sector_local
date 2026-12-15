@@ -1,0 +1,457 @@
+[
+ {
+  "mode": "high",
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.59",
+  "totals": [
+   {
+    "entry": "/assets/index-Bq3vdpDc.js",
+    "transfer": 274251,
+    "ms": 1.0999999046325684,
+    "draws": 64,
+    "submitted": 360020
+   },
+   {
+    "entry": "/assets/index-C-G8QgzK.js",
+    "transfer": 274407,
+    "ms": 1.0999999046325684,
+    "draws": 64,
+    "submitted": 355106
+   }
+  ],
+  "views": [
+   {
+    "file": "Amanecer-San Agustín norte.png",
+    "sha256": [
+     "f4fb0ea5ee6611f650ed1db214004e78eaa5eeee37be5e183952c7f2383598a9",
+     "1b6fc9cded9ee8a09e3ca66f8baa152ea0aecf23ba75c8dc2aed174cf2783666"
+    ],
+    "delta": {
+     "pixels": 84868,
+     "channels": 239207,
+     "max": 137,
+     "box": [
+      0,
+      239,
+      1279,
+      606
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 0.7999997138977051
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.299999713897705
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.200000286102295
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.5
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 4.300000190734863
+      }
+     ],
+     [
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.7999997138977051
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.5
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.5
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.6000003814697266
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.6000003814697266
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Tarde-San Agustín norte.png",
+    "sha256": [
+     "a233601e8da5cc4a335614775df336c6ce8730ba5d7104ea64aafdfe99f39be8",
+     "d7ab021be26d19a695b6c222baf2d9dadd1da6cc4c105482e22e4c800d8e7296"
+    ],
+    "delta": {
+     "pixels": 83680,
+     "channels": 234433,
+     "max": 126,
+     "box": [
+      0,
+      299,
+      1279,
+      606
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 0.7999997138977051
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 0.8000001907348633
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 0.8999996185302734
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.3999996185302734
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 21,
+       "vertices": 95430,
+       "cpu": 1.5
+      }
+     ],
+     [
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.8000001907348633
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.7999997138977051
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.8000001907348633
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 0.6999998092651367
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.700000286102295
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 21,
+       "vertices": 93792,
+       "cpu": 3
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Noche-San Agustín norte-rain.png",
+    "sha256": [
+     "c78e42abadb327c58cbdff07100c4ffd9de4a36d97ec51e32aaaef51c3538f53",
+     "72d5a598be0d3526a3247baf67419ae9cb4229cb8c710877220f7bb0bfe077f3"
+    ],
+    "delta": {
+     "pixels": 79680,
+     "channels": 219511,
+     "max": 97,
+     "box": [
+      0,
+      41,
+      1279,
+      606
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1.299999713897705
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1.5
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1.5
+      },
+      {
+       "draws": 22,
+       "vertices": 169160,
+       "cpu": 1.6999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 0.8000001907348633
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 1.1000003814697266
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 1
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 1.700000286102295
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 22,
+       "vertices": 167522,
+       "cpu": 2.5999999046325684
+      }
+     ]
+    ]
+   }
+  ]
+ }
+]
