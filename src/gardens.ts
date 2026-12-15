@@ -1,7 +1,7 @@
 import { turf, vegetation } from './vegetation'
 import { slabPaving, slabSpan } from './stone'
 import {
-  BoxGeometry, BufferGeometry, CanvasTexture, Color, CylinderGeometry,
+  BoxGeometry, BufferGeometry, Color, CylinderGeometry,
   Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, LatheGeometry,
   Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, RepeatWrapping, Shape,
   ShapeGeometry, SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry,
@@ -11,38 +11,17 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import barkFile from '../assets/runtime/bark.jpg'
 import grassFile from '../assets/runtime/grass.jpg'
+import { leafTexture } from './leafTexture'
 import { palms,trees,benches,lamps,planters,posts,chains,links,roses,palmBend,palmSpread,grassEdge,type Spot } from './gardenLayout'
 
 const tau=Math.PI*2
 const iron=0x29403c, wood=0x985831, granite=0x877f70
 const sides=[-1,1]
-// Overlapping leaves with a ragged outer edge. A local seed keeps captures stable.
-function leafCluster() {
-  const canvas=document.createElement('canvas')
-  canvas.width=canvas.height=256
-  const ctx=canvas.getContext('2d')!
-  let state=48
-  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)
-  for(let i=0;i<2250;i++){
-    const a=random()*tau,r=Math.sqrt(random())*(88+17*Math.sin(a*7)+random()*19)
-    const y=Math.sin(a)*r
-    const shade=Math.round(115+random()*110-y*.28)
-    ctx.fillStyle='rgb('+shade+','+shade+','+shade+')'
-    ctx.beginPath()
-    ctx.ellipse(128+Math.cos(a)*r,128+y,3+random()*5,1.6+random()*2.6,random()*tau,0,tau)
-    ctx.fill()
-  }
-  const map=new CanvasTexture(canvas)
-  map.colorSpace=SRGBColorSpace
-  map.anisotropy=4
-  return vegetation(map,.21)
-}
-
 export async function gardens(pavement:ReturnType<typeof slabPaving>){
   const root=new Group()
   root.name='Jardines'
   const loader=new TextureLoader()
-  const [bark,grass]=await Promise.all([loader.loadAsync(barkFile),loader.loadAsync(grassFile)])
+  const [bark,grass,leaf]=await Promise.all([loader.loadAsync(barkFile),loader.loadAsync(grassFile),leafTexture(loader)])
   for(const texture of [bark,grass]){
     texture.wrapS=texture.wrapT=RepeatWrapping
     texture.colorSpace=SRGBColorSpace
@@ -52,7 +31,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
   const lawn=turf(grass)
   const trunk=new MeshStandardMaterial({map:bark,roughness:.96})
   const matte=new MeshStandardMaterial({roughness:.8})
-  const leaves=leafCluster()
+  const leaves=vegetation(leaf,.21)
   const foliage=vegetation(null,.36)
   const glass=new MeshStandardMaterial({emissive:0xffcf88,emissiveIntensity:.62})
   function ground(points:number[][],height:number,repeat:number,mat:MeshStandardMaterial|typeof pavement){

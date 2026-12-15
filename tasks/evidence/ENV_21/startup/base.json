@@ -1,0 +1,6986 @@
+{
+ "tool": "tools/startup-budget.mjs",
+ "schema": 1,
+ "generated": "2026-12-15T04:16:08.850Z",
+ "command": "node tools/startup-budget.mjs",
+ "commit": "0ce3e26bd8ccaade4a23423c963060548cf0e47b",
+ "dirty": true,
+ "build": {
+  "dist": "qa-output/ENV_21/dist-base",
+  "builtByTool": false,
+  "manifest": false
+ },
+ "server": {
+  "name": "vite preview",
+  "url": "http://127.0.0.1:57223/"
+ },
+ "browser": {
+  "chrome": "159.0.8154.59",
+  "headless": true,
+  "platform": "darwin arm64"
+ },
+ "units": {
+  "bytes": "Integer bytes. MB in summaries means 1,000,000 bytes.",
+  "transfer": "Network.loadingFinished encodedDataLength: response headers plus body as received on the wire. Request headers are not counted.",
+  "decoded": "Sum of Network.dataReceived dataLength: the body after content decoding.",
+  "throughControl": "Completed transfers plus the bytes already received from requests in flight at first control.",
+  "conservative": "Completed transfers plus the full transfer of every request started before first control. The gate uses this."
+ },
+ "budget": {
+  "limit": 30000000,
+  "pass": true,
+  "worst": 26463317,
+  "worstUncompressed": 28536379
+ },
+ "distribution": {
+  "root": "qa-output/ENV_21/dist-base",
+  "files": [
+   {
+    "path": "assets/arm-Biz9Tqp6.png",
+    "source": null,
+    "bytes": 807841,
+    "gzip": 808109,
+    "brotli": 807846
+   },
+   {
+    "path": "assets/arm-HGwC1jIV.png",
+    "source": null,
+    "bytes": 1629116,
+    "gzip": 1629634,
+    "brotli": 1629124
+   },
+   {
+    "path": "assets/bark-C8ANRV_t.jpg",
+    "source": null,
+    "bytes": 274974,
+    "gzip": 274849,
+    "brotli": 274979
+   },
+   {
+    "path": "assets/diff-BBZpmQ5A.png",
+    "source": null,
+    "bytes": 1315020,
+    "gzip": 1315443,
+    "brotli": 1315028
+   },
+   {
+    "path": "assets/diff-CYIYowSD.png",
+    "source": null,
+    "bytes": 866761,
+    "gzip": 867044,
+    "brotli": 866766
+   },
+   {
+    "path": "assets/grass-DYMd8c8u.jpg",
+    "source": null,
+    "bytes": 578110,
+    "gzip": 578095,
+    "brotli": 578115
+   },
+   {
+    "path": "assets/index-BFyynnIJ.css",
+    "source": null,
+    "bytes": 2901,
+    "gzip": 1114,
+    "brotli": 938
+   },
+   {
+    "path": "assets/index-CIEmxftz.js",
+    "source": null,
+    "bytes": 918767,
+    "gzip": 269295,
+    "brotli": 218548
+   },
+   {
+    "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+    "source": null,
+    "bytes": 6149550,
+    "gzip": 4723894,
+    "brotli": 4075898
+   },
+   {
+    "path": "assets/nor_gl-BxGD78Bv.png",
+    "source": null,
+    "bytes": 1961915,
+    "gzip": 1962533,
+    "brotli": 1961923
+   },
+   {
+    "path": "assets/nor_gl-DWZMrlqP.png",
+    "source": null,
+    "bytes": 1362938,
+    "gzip": 1363376,
+    "brotli": 1362946
+   },
+   {
+    "path": "assets/rain-BjbwY1WN.js",
+    "source": null,
+    "bytes": 4385,
+    "gzip": 2245,
+    "brotli": 2064
+   },
+   {
+    "path": "assets/ridges-Tz9dkjxu.png",
+    "source": null,
+    "bytes": 623690,
+    "gzip": 580767,
+    "brotli": 579059
+   },
+   {
+    "path": "assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+    "source": null,
+    "bytes": 3593615,
+    "gzip": 3583480,
+    "brotli": 3593627
+   },
+   {
+    "path": "assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+    "source": null,
+    "bytes": 4454725,
+    "gzip": 4422632,
+    "brotli": 4389395
+   },
+   {
+    "path": "assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+    "source": null,
+    "bytes": 3990570,
+    "gzip": 3982190,
+    "brotli": 3990252
+   },
+   {
+    "path": "assets/sunrise-DyaSWOQD.js",
+    "source": null,
+    "bytes": 10588,
+    "gzip": 4922,
+    "brotli": 4350
+   },
+   {
+    "path": "index.html",
+    "source": null,
+    "bytes": 773,
+    "gzip": 466,
+    "brotli": 334
+   },
+   {
+    "path": "terrain.txt",
+    "source": null,
+    "bytes": 358,
+    "gzip": 288,
+    "brotli": 230
+   }
+  ],
+  "bytes": 28546597,
+  "gzip": 26370376,
+  "brotli": 25651422
+ },
+ "runs": [
+  {
+   "name": "WebGPU desktop",
+   "viewport": {
+    "width": 1280,
+    "height": 720
+   },
+   "requestedRenderer": "WebGPU",
+   "backend": "WebGPU",
+   "renderer": {
+    "api": "WebGPU",
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": ""
+   },
+   "cache": {
+    "cold": "New browser context, Network.clearBrowserCache, service workers blocked, cache enabled",
+    "warm": "Same context reloaded after the rain and study phases; memory and disk cache allowed"
+   },
+   "control": {
+    "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+    "ms": 2150,
+    "views": 35,
+    "buttons": [
+     "Amanecer",
+     "Tarde",
+     "Ocaso",
+     "Erupción",
+     "Noche"
+    ],
+    "verified": {
+     "clicked": "Tarde",
+     "responseMs": 50
+    },
+    "status": [
+     {
+      "ms": 10,
+      "text": "Preparando escena…"
+     },
+     {
+      "ms": 109,
+      "text": "Cargando la plaza…"
+     },
+     {
+      "ms": 2150,
+      "text": "Maqueta · WebGPU"
+     }
+    ]
+   },
+   "warmControlMs": 1986,
+   "rain": {
+    "enabledMs": 1112,
+    "modules": [
+     {
+      "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+      "transfer": 2616,
+      "decoded": 4385,
+      "phase": "rain"
+     }
+    ]
+   },
+   "study": {
+    "url": "http://127.0.0.1:57223/?sunrise",
+    "transfer": 7886
+   },
+   "phases": {
+    "cold": {
+     "requests": 16,
+     "transfer": 26463317,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 270568,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 1478,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 21463158,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 4727090,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 26463317,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 1023,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 270568,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 1478,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 21463158,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 4727090,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 26463317,
+     "throughControlConservative": 26463317,
+     "startMs": 0,
+     "controlMs": 2150
+    },
+    "rain": {
+     "requests": 1,
+     "transfer": 2616,
+     "decoded": 4385,
+     "byCategory": {
+      "script": {
+       "requests": 1,
+       "transfer": 2616,
+       "decoded": 4385
+      }
+     },
+     "startMs": 4894
+    },
+    "study": {
+     "requests": 11,
+     "transfer": 7886,
+     "decoded": 22758006,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 2,
+       "transfer": 5476,
+       "decoded": 929355
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 6,
+       "transfer": 1080,
+       "decoded": 15675427
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "startMs": 8539
+    },
+    "warm": {
+     "requests": 16,
+     "transfer": 2774,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 2160,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 2774,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 2160,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 2774,
+     "throughControlConservative": 2774,
+     "startMs": 11528,
+     "controlMs": 13515
+    }
+   },
+   "repeats": [
+    {
+     "url": "http://127.0.0.1:57223/",
+     "count": 2,
+     "transfers": [
+      1023,
+      127
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 127
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "count": 3,
+     "transfers": [
+      270568,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "count": 3,
+     "transfers": [
+      1478,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "count": 3,
+     "transfers": [
+      867083,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "count": 3,
+     "transfers": [
+      1962239,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "count": 3,
+     "transfers": [
+      808163,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "count": 3,
+     "transfers": [
+      4455050,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "count": 3,
+     "transfers": [
+      3990895,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "count": 3,
+     "transfers": [
+      3593940,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "count": 2,
+     "transfers": [
+      624012,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "count": 2,
+     "transfers": [
+      275297,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "count": 2,
+     "transfers": [
+      578433,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "count": 3,
+     "transfers": [
+      4727090,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "count": 2,
+     "transfers": [
+      1315344,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "count": 2,
+     "transfers": [
+      1363262,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "count": 2,
+     "transfers": [
+      1629440,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    }
+   ],
+   "requests": [
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 0,
+     "finishedMs": 4,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 270568,
+     "headers": 356,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 8,
+     "finishedMs": 29,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1478,
+     "headers": 347,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 8,
+     "finishedMs": 13,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 867083,
+     "headers": 322,
+     "decoded": 866761,
+     "contentLength": 866761,
+     "sentMs": 109,
+     "finishedMs": 118,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1962239,
+     "headers": 324,
+     "decoded": 1961915,
+     "contentLength": 1961915,
+     "sentMs": 109,
+     "finishedMs": 121,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 808163,
+     "headers": 322,
+     "decoded": 807841,
+     "contentLength": 807841,
+     "sentMs": 109,
+     "finishedMs": 117,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4455050,
+     "headers": 325,
+     "decoded": 4454725,
+     "contentLength": 4454725,
+     "sentMs": 109,
+     "finishedMs": 128,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3990895,
+     "headers": 325,
+     "decoded": 3990570,
+     "contentLength": 3990570,
+     "sentMs": 109,
+     "finishedMs": 126,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3593940,
+     "headers": 325,
+     "decoded": 3593615,
+     "contentLength": 3593615,
+     "sentMs": 109,
+     "finishedMs": 126,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 624012,
+     "headers": 322,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 109,
+     "finishedMs": 125,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 275297,
+     "headers": 323,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 139,
+     "finishedMs": 140,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 578433,
+     "headers": 323,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 139,
+     "finishedMs": 141,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4727090,
+     "headers": 289,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 182,
+     "finishedMs": 333,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1315344,
+     "headers": 324,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 183,
+     "finishedMs": 187,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1363262,
+     "headers": 324,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 183,
+     "finishedMs": 187,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1629440,
+     "headers": 324,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 183,
+     "finishedMs": 188,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "rain",
+     "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 2616,
+     "headers": 354,
+     "decoded": 4385,
+     "contentLength": null,
+     "sentMs": 4921,
+     "finishedMs": 4922,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/?sunrise",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 8578,
+     "finishedMs": 8580,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 8584,
+     "finishedMs": 8587,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 8584,
+     "finishedMs": 8587,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/sunrise-DyaSWOQD.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 5296,
+     "headers": 355,
+     "decoded": 10588,
+     "contentLength": null,
+     "sentMs": 8631,
+     "finishedMs": 8632,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 8633,
+     "finishedMs": 8634,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 8633,
+     "finishedMs": 8635,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 8633,
+     "finishedMs": 8636,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 8634,
+     "finishedMs": 8636,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 8634,
+     "finishedMs": 8636,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 8634,
+     "finishedMs": 8635,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 8634,
+     "finishedMs": 8654,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 11534,
+     "finishedMs": 11536,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 11542,
+     "finishedMs": 11546,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 11542,
+     "finishedMs": 11543,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 11642,
+     "finishedMs": 11643,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 11642,
+     "finishedMs": 11644,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 11642,
+     "finishedMs": 11644,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 11642,
+     "finishedMs": 11644,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 11642,
+     "finishedMs": 11644,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 11642,
+     "finishedMs": 11644,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 11643,
+     "finishedMs": 11644,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 11653,
+     "finishedMs": 11654,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 11654,
+     "finishedMs": 11655,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 11692,
+     "finishedMs": 11712,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 11692,
+     "finishedMs": 11700,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 11692,
+     "finishedMs": 11700,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 11692,
+     "finishedMs": 11700,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    }
+   ],
+   "errors": [],
+   "notes": [],
+   "budget": {
+    "limit": 30000000,
+    "throughControl": 26463317,
+    "conservative": 26463317,
+    "uncompressed": 28536379,
+    "pass": true
+   }
+  },
+  {
+   "name": "WebGPU compact",
+   "viewport": {
+    "width": 800,
+    "height": 450
+   },
+   "requestedRenderer": "WebGPU",
+   "backend": "WebGPU",
+   "renderer": {
+    "api": "WebGPU",
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": ""
+   },
+   "cache": {
+    "cold": "New browser context, Network.clearBrowserCache, service workers blocked, cache enabled",
+    "warm": "Same context reloaded after the rain and study phases; memory and disk cache allowed"
+   },
+   "control": {
+    "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+    "ms": 2099,
+    "views": 35,
+    "buttons": [
+     "Amanecer",
+     "Tarde",
+     "Ocaso",
+     "Erupción",
+     "Noche"
+    ],
+    "verified": {
+     "clicked": "Tarde",
+     "responseMs": 45
+    },
+    "status": [
+     {
+      "ms": 5,
+      "text": "Preparando escena…"
+     },
+     {
+      "ms": 103,
+      "text": "Cargando la plaza…"
+     },
+     {
+      "ms": 2098,
+      "text": "Maqueta · WebGPU"
+     }
+    ]
+   },
+   "warmControlMs": 2006,
+   "rain": {
+    "enabledMs": 1108,
+    "modules": [
+     {
+      "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+      "transfer": 2616,
+      "decoded": 4385,
+      "phase": "rain"
+     }
+    ]
+   },
+   "study": {
+    "url": "http://127.0.0.1:57223/?sunrise",
+    "transfer": 7886
+   },
+   "phases": {
+    "cold": {
+     "requests": 16,
+     "transfer": 26463317,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 270568,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 1478,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 21463158,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 4727090,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 26463317,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 1023,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 270568,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 1478,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 21463158,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 4727090,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 26463317,
+     "throughControlConservative": 26463317,
+     "startMs": 0,
+     "controlMs": 2099
+    },
+    "rain": {
+     "requests": 1,
+     "transfer": 2616,
+     "decoded": 4385,
+     "byCategory": {
+      "script": {
+       "requests": 1,
+       "transfer": 2616,
+       "decoded": 4385
+      }
+     },
+     "startMs": 4834
+    },
+    "study": {
+     "requests": 11,
+     "transfer": 7886,
+     "decoded": 22758006,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 2,
+       "transfer": 5476,
+       "decoded": 929355
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 6,
+       "transfer": 1080,
+       "decoded": 15675427
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "startMs": 8477
+    },
+    "warm": {
+     "requests": 16,
+     "transfer": 2774,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 2160,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 2774,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 2160,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 2774,
+     "throughControlConservative": 2774,
+     "startMs": 11458,
+     "controlMs": 13464
+    }
+   },
+   "repeats": [
+    {
+     "url": "http://127.0.0.1:57223/",
+     "count": 2,
+     "transfers": [
+      1023,
+      127
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 127
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "count": 3,
+     "transfers": [
+      270568,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "count": 3,
+     "transfers": [
+      1478,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "count": 3,
+     "transfers": [
+      867083,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "count": 3,
+     "transfers": [
+      1962239,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "count": 3,
+     "transfers": [
+      808163,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "count": 3,
+     "transfers": [
+      4455050,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "count": 3,
+     "transfers": [
+      3990895,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "count": 3,
+     "transfers": [
+      3593940,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "count": 2,
+     "transfers": [
+      624012,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "count": 2,
+     "transfers": [
+      275297,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "count": 2,
+     "transfers": [
+      578433,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "count": 3,
+     "transfers": [
+      4727090,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "count": 2,
+     "transfers": [
+      1315344,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "count": 2,
+     "transfers": [
+      1363262,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "count": 2,
+     "transfers": [
+      1629440,
+      180
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    }
+   ],
+   "requests": [
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 0,
+     "finishedMs": 1,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 270568,
+     "headers": 356,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 4,
+     "finishedMs": 22,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1478,
+     "headers": 347,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 4,
+     "finishedMs": 7,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 867083,
+     "headers": 322,
+     "decoded": 866761,
+     "contentLength": 866761,
+     "sentMs": 103,
+     "finishedMs": 108,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1962239,
+     "headers": 324,
+     "decoded": 1961915,
+     "contentLength": 1961915,
+     "sentMs": 103,
+     "finishedMs": 112,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 808163,
+     "headers": 322,
+     "decoded": 807841,
+     "contentLength": 807841,
+     "sentMs": 103,
+     "finishedMs": 110,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4455050,
+     "headers": 325,
+     "decoded": 4454725,
+     "contentLength": 4454725,
+     "sentMs": 103,
+     "finishedMs": 119,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3990895,
+     "headers": 325,
+     "decoded": 3990570,
+     "contentLength": 3990570,
+     "sentMs": 103,
+     "finishedMs": 118,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3593940,
+     "headers": 325,
+     "decoded": 3593615,
+     "contentLength": 3593615,
+     "sentMs": 103,
+     "finishedMs": 117,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 624012,
+     "headers": 322,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 103,
+     "finishedMs": 113,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 275297,
+     "headers": 323,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 129,
+     "finishedMs": 131,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 578433,
+     "headers": 323,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 129,
+     "finishedMs": 131,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4727090,
+     "headers": 289,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 173,
+     "finishedMs": 323,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1315344,
+     "headers": 324,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 174,
+     "finishedMs": 178,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1363262,
+     "headers": 324,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 174,
+     "finishedMs": 178,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1629440,
+     "headers": 324,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 174,
+     "finishedMs": 179,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "rain",
+     "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 2616,
+     "headers": 354,
+     "decoded": 4385,
+     "contentLength": null,
+     "sentMs": 4860,
+     "finishedMs": 4862,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/?sunrise",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 8515,
+     "finishedMs": 8516,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 8518,
+     "finishedMs": 8521,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 8519,
+     "finishedMs": 8521,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/sunrise-DyaSWOQD.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 5296,
+     "headers": 355,
+     "decoded": 10588,
+     "contentLength": null,
+     "sentMs": 8561,
+     "finishedMs": 8562,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 8563,
+     "finishedMs": 8565,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 8564,
+     "finishedMs": 8565,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 8564,
+     "finishedMs": 8565,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 8564,
+     "finishedMs": 8565,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 8564,
+     "finishedMs": 8565,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 8564,
+     "finishedMs": 8565,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 8564,
+     "finishedMs": 8583,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 11463,
+     "finishedMs": 11465,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 11470,
+     "finishedMs": 11474,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 11470,
+     "finishedMs": 11472,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 11574,
+     "finishedMs": 11575,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 11574,
+     "finishedMs": 11575,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 11574,
+     "finishedMs": 11576,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 11574,
+     "finishedMs": 11576,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 11575,
+     "finishedMs": 11576,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 11575,
+     "finishedMs": 11576,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 11575,
+     "finishedMs": 11577,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 11586,
+     "finishedMs": 11586,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 11586,
+     "finishedMs": 11587,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 11622,
+     "finishedMs": 11642,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 11623,
+     "finishedMs": 11630,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 11623,
+     "finishedMs": 11630,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 11623,
+     "finishedMs": 11630,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    }
+   ],
+   "errors": [],
+   "notes": [],
+   "budget": {
+    "limit": 30000000,
+    "throughControl": 26463317,
+    "conservative": 26463317,
+    "uncompressed": 28536379,
+    "pass": true
+   }
+  },
+  {
+   "name": "WebGL 2 desktop",
+   "viewport": {
+    "width": 1280,
+    "height": 720
+   },
+   "requestedRenderer": "WebGL 2 (navigator.gpu removed)",
+   "backend": "WebGL 2",
+   "renderer": {
+    "api": "WebGL 2",
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+   },
+   "cache": {
+    "cold": "New browser context, Network.clearBrowserCache, service workers blocked, cache enabled",
+    "warm": "Same context reloaded after the rain and study phases; memory and disk cache allowed"
+   },
+   "control": {
+    "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+    "ms": 3877,
+    "views": 35,
+    "buttons": [
+     "Amanecer",
+     "Tarde",
+     "Ocaso",
+     "Erupción",
+     "Noche"
+    ],
+    "verified": {
+     "clicked": "Tarde",
+     "responseMs": 38
+    },
+    "status": [
+     {
+      "ms": 5,
+      "text": "Preparando escena…"
+     },
+     {
+      "ms": 109,
+      "text": "Cargando la plaza…"
+     },
+     {
+      "ms": 3877,
+      "text": "Maqueta · WebGL 2"
+     }
+    ]
+   },
+   "warmControlMs": 3317,
+   "rain": {
+    "enabledMs": 163,
+    "modules": [
+     {
+      "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+      "transfer": 2616,
+      "decoded": 4385,
+      "phase": "rain"
+     }
+    ]
+   },
+   "study": {
+    "url": "http://127.0.0.1:57223/?sunrise",
+    "transfer": 7886
+   },
+   "phases": {
+    "cold": {
+     "requests": 16,
+     "transfer": 26463317,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 270568,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 1478,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 21463158,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 4727090,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 26463317,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 1023,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 270568,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 1478,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 21463158,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 4727090,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 26463317,
+     "throughControlConservative": 26463317,
+     "startMs": 0,
+     "controlMs": 3877
+    },
+    "rain": {
+     "requests": 1,
+     "transfer": 2616,
+     "decoded": 4385,
+     "byCategory": {
+      "script": {
+       "requests": 1,
+       "transfer": 2616,
+       "decoded": 4385
+      }
+     },
+     "startMs": 6617
+    },
+    "study": {
+     "requests": 11,
+     "transfer": 7886,
+     "decoded": 22758006,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 2,
+       "transfer": 5476,
+       "decoded": 929355
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 6,
+       "transfer": 1080,
+       "decoded": 15675427
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "startMs": 9315
+    },
+    "warm": {
+     "requests": 16,
+     "transfer": 2774,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 2160,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 2774,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 2160,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 2774,
+     "throughControlConservative": 2774,
+     "startMs": 12401,
+     "controlMs": 15718
+    }
+   },
+   "repeats": [
+    {
+     "url": "http://127.0.0.1:57223/",
+     "count": 2,
+     "transfers": [
+      1023,
+      127
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 127
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "count": 3,
+     "transfers": [
+      270568,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "count": 3,
+     "transfers": [
+      1478,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "count": 3,
+     "transfers": [
+      867083,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "count": 3,
+     "transfers": [
+      1962239,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "count": 3,
+     "transfers": [
+      808163,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "count": 3,
+     "transfers": [
+      4455050,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "count": 3,
+     "transfers": [
+      3990895,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "count": 3,
+     "transfers": [
+      3593940,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "count": 2,
+     "transfers": [
+      624012,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "count": 2,
+     "transfers": [
+      275297,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "count": 2,
+     "transfers": [
+      578433,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "count": 3,
+     "transfers": [
+      4727090,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "count": 2,
+     "transfers": [
+      1315344,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "count": 2,
+     "transfers": [
+      1363262,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "count": 2,
+     "transfers": [
+      1629440,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    }
+   ],
+   "requests": [
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 0,
+     "finishedMs": 1,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 270568,
+     "headers": 356,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 3,
+     "finishedMs": 22,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1478,
+     "headers": 347,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 4,
+     "finishedMs": 7,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 867083,
+     "headers": 322,
+     "decoded": 866761,
+     "contentLength": 866761,
+     "sentMs": 109,
+     "finishedMs": 113,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1962239,
+     "headers": 324,
+     "decoded": 1961915,
+     "contentLength": 1961915,
+     "sentMs": 109,
+     "finishedMs": 120,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 808163,
+     "headers": 322,
+     "decoded": 807841,
+     "contentLength": 807841,
+     "sentMs": 109,
+     "finishedMs": 117,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4455050,
+     "headers": 325,
+     "decoded": 4454725,
+     "contentLength": 4454725,
+     "sentMs": 109,
+     "finishedMs": 123,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3990895,
+     "headers": 325,
+     "decoded": 3990570,
+     "contentLength": 3990570,
+     "sentMs": 109,
+     "finishedMs": 122,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3593940,
+     "headers": 325,
+     "decoded": 3593615,
+     "contentLength": 3593615,
+     "sentMs": 109,
+     "finishedMs": 122,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 624012,
+     "headers": 322,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 109,
+     "finishedMs": 118,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 275297,
+     "headers": 323,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 134,
+     "finishedMs": 136,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 578433,
+     "headers": 323,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 134,
+     "finishedMs": 136,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4727090,
+     "headers": 289,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 179,
+     "finishedMs": 338,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1315344,
+     "headers": 324,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 180,
+     "finishedMs": 184,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1363262,
+     "headers": 324,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 180,
+     "finishedMs": 184,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1629440,
+     "headers": 324,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 180,
+     "finishedMs": 185,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "rain",
+     "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 2616,
+     "headers": 354,
+     "decoded": 4385,
+     "contentLength": null,
+     "sentMs": 6643,
+     "finishedMs": 6645,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/?sunrise",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 9348,
+     "finishedMs": 9349,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 9380,
+     "finishedMs": 9382,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 9380,
+     "finishedMs": 9382,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/sunrise-DyaSWOQD.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 5296,
+     "headers": 355,
+     "decoded": 10588,
+     "contentLength": null,
+     "sentMs": 9410,
+     "finishedMs": 9412,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9414,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9414,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9414,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9414,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9414,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9414,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 9413,
+     "finishedMs": 9432,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 12407,
+     "finishedMs": 12410,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 12425,
+     "finishedMs": 12426,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 12425,
+     "finishedMs": 12426,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12512,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12512,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12513,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12513,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12513,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12513,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 623690,
+     "contentLength": null,
+     "sentMs": 12511,
+     "finishedMs": 12514,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 274974,
+     "contentLength": null,
+     "sentMs": 12531,
+     "finishedMs": 12533,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 578110,
+     "contentLength": null,
+     "sentMs": 12532,
+     "finishedMs": 12534,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1315020,
+     "contentLength": null,
+     "sentMs": 12571,
+     "finishedMs": 12572,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1362938,
+     "contentLength": null,
+     "sentMs": 12571,
+     "finishedMs": 12572,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1629116,
+     "contentLength": null,
+     "sentMs": 12571,
+     "finishedMs": 12572,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 12571,
+     "finishedMs": 12589,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    }
+   ],
+   "errors": [],
+   "notes": [],
+   "budget": {
+    "limit": 30000000,
+    "throughControl": 26463317,
+    "conservative": 26463317,
+    "uncompressed": 28536379,
+    "pass": true
+   }
+  },
+  {
+   "name": "WebGL 2 compact",
+   "viewport": {
+    "width": 800,
+    "height": 450
+   },
+   "requestedRenderer": "WebGL 2 (navigator.gpu removed)",
+   "backend": "WebGL 2",
+   "renderer": {
+    "api": "WebGL 2",
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+   },
+   "cache": {
+    "cold": "New browser context, Network.clearBrowserCache, service workers blocked, cache enabled",
+    "warm": "Same context reloaded after the rain and study phases; memory and disk cache allowed"
+   },
+   "control": {
+    "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+    "ms": 3552,
+    "views": 35,
+    "buttons": [
+     "Amanecer",
+     "Tarde",
+     "Ocaso",
+     "Erupción",
+     "Noche"
+    ],
+    "verified": {
+     "clicked": "Tarde",
+     "responseMs": 36
+    },
+    "status": [
+     {
+      "ms": 5,
+      "text": "Preparando escena…"
+     },
+     {
+      "ms": 107,
+      "text": "Cargando la plaza…"
+     },
+     {
+      "ms": 3551,
+      "text": "Maqueta · WebGL 2"
+     }
+    ]
+   },
+   "warmControlMs": 3312,
+   "rain": {
+    "enabledMs": 156,
+    "modules": [
+     {
+      "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+      "transfer": 2616,
+      "decoded": 4385,
+      "phase": "rain"
+     }
+    ]
+   },
+   "study": {
+    "url": "http://127.0.0.1:57223/?sunrise",
+    "transfer": 7886
+   },
+   "phases": {
+    "cold": {
+     "requests": 16,
+     "transfer": 26463317,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 270568,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 1478,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 21463158,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 4727090,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 26463317,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 1023,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 270568,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 1478,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 21463158,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 4727090,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 26463317,
+     "throughControlConservative": 26463317,
+     "startMs": 0,
+     "controlMs": 3552
+    },
+    "rain": {
+     "requests": 1,
+     "transfer": 2616,
+     "decoded": 4385,
+     "byCategory": {
+      "script": {
+       "requests": 1,
+       "transfer": 2616,
+       "decoded": 4385
+      }
+     },
+     "startMs": 6268
+    },
+    "study": {
+     "requests": 11,
+     "transfer": 7886,
+     "decoded": 22758006,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 2,
+       "transfer": 5476,
+       "decoded": 929355
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 6,
+       "transfer": 1080,
+       "decoded": 15675427
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "startMs": 8959
+    },
+    "warm": {
+     "requests": 16,
+     "transfer": 2774,
+     "decoded": 28531266,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 918767
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 2901
+      },
+      "image": {
+       "requests": 12,
+       "transfer": 2160,
+       "decoded": 21459275
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      }
+     },
+     "completed": {
+      "requests": 16,
+      "transfer": 2774,
+      "decoded": 28531266,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 918767
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 2901
+       },
+       "image": {
+        "requests": 12,
+        "transfer": 2160,
+        "decoded": 21459275
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {}
+     },
+     "throughControl": 2774,
+     "throughControlConservative": 2774,
+     "startMs": 12014,
+     "controlMs": 15326
+    }
+   },
+   "repeats": [
+    {
+     "url": "http://127.0.0.1:57223/",
+     "count": 2,
+     "transfers": [
+      1023,
+      127
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 127
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "count": 3,
+     "transfers": [
+      270568,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "count": 3,
+     "transfers": [
+      1478,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "count": 3,
+     "transfers": [
+      867083,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "count": 3,
+     "transfers": [
+      1962239,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "count": 3,
+     "transfers": [
+      808163,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "count": 3,
+     "transfers": [
+      4455050,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "count": 3,
+     "transfers": [
+      3990895,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "count": 3,
+     "transfers": [
+      3593940,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "count": 2,
+     "transfers": [
+      624012,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "count": 2,
+     "transfers": [
+      275297,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "count": 2,
+     "transfers": [
+      578433,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "count": 3,
+     "transfers": [
+      4727090,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "count": 2,
+     "transfers": [
+      1315344,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "count": 2,
+     "transfers": [
+      1363262,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "count": 2,
+     "transfers": [
+      1629440,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    }
+   ],
+   "requests": [
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 0,
+     "finishedMs": 1,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 270568,
+     "headers": 356,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 3,
+     "finishedMs": 21,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1478,
+     "headers": 347,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 3,
+     "finishedMs": 7,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 867083,
+     "headers": 322,
+     "decoded": 866761,
+     "contentLength": 866761,
+     "sentMs": 107,
+     "finishedMs": 112,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1962239,
+     "headers": 324,
+     "decoded": 1961915,
+     "contentLength": 1961915,
+     "sentMs": 107,
+     "finishedMs": 114,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 808163,
+     "headers": 322,
+     "decoded": 807841,
+     "contentLength": 807841,
+     "sentMs": 107,
+     "finishedMs": 112,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4455050,
+     "headers": 325,
+     "decoded": 4454725,
+     "contentLength": 4454725,
+     "sentMs": 107,
+     "finishedMs": 122,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3990895,
+     "headers": 325,
+     "decoded": 3990570,
+     "contentLength": 3990570,
+     "sentMs": 107,
+     "finishedMs": 119,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 3593940,
+     "headers": 325,
+     "decoded": 3593615,
+     "contentLength": 3593615,
+     "sentMs": 107,
+     "finishedMs": 119,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 624012,
+     "headers": 322,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 107,
+     "finishedMs": 116,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 275297,
+     "headers": 323,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 132,
+     "finishedMs": 134,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 578433,
+     "headers": 323,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 132,
+     "finishedMs": 134,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4727090,
+     "headers": 289,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 175,
+     "finishedMs": 326,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1315344,
+     "headers": 324,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 175,
+     "finishedMs": 179,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1363262,
+     "headers": 324,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 175,
+     "finishedMs": 179,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1629440,
+     "headers": 324,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 175,
+     "finishedMs": 180,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "rain",
+     "url": "http://127.0.0.1:57223/assets/rain-BjbwY1WN.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 2616,
+     "headers": 354,
+     "decoded": 4385,
+     "contentLength": null,
+     "sentMs": 6294,
+     "finishedMs": 6295,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/?sunrise",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 9001,
+     "finishedMs": 9002,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 9033,
+     "finishedMs": 9036,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 9033,
+     "finishedMs": 9036,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/sunrise-DyaSWOQD.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 5296,
+     "headers": 355,
+     "decoded": 10588,
+     "contentLength": null,
+     "sentMs": 9061,
+     "finishedMs": 9062,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 9066,
+     "finishedMs": 9068,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 9067,
+     "finishedMs": 9068,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 9067,
+     "finishedMs": 9068,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 9067,
+     "finishedMs": 9068,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 9067,
+     "finishedMs": 9069,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 9067,
+     "finishedMs": 9068,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 9067,
+     "finishedMs": 9087,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 12019,
+     "finishedMs": 12022,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-CIEmxftz.js",
+     "type": "Script",
+     "category": "script",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 918767,
+     "contentLength": null,
+     "sentMs": 12048,
+     "finishedMs": 12049,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/index-BFyynnIJ.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 2901,
+     "contentLength": null,
+     "sentMs": 12048,
+     "finishedMs": 12049,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 12134,
+     "finishedMs": 12135,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 12134,
+     "finishedMs": 12135,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 12134,
+     "finishedMs": 12135,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4454725,
+     "contentLength": null,
+     "sentMs": 12134,
+     "finishedMs": 12136,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3990570,
+     "contentLength": null,
+     "sentMs": 12134,
+     "finishedMs": 12136,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 3593615,
+     "contentLength": null,
+     "sentMs": 12134,
+     "finishedMs": 12136,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 623690,
+     "contentLength": null,
+     "sentMs": 12135,
+     "finishedMs": 12137,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 274974,
+     "contentLength": null,
+     "sentMs": 12155,
+     "finishedMs": 12157,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 578110,
+     "contentLength": null,
+     "sentMs": 12156,
+     "finishedMs": 12157,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1315020,
+     "contentLength": null,
+     "sentMs": 12192,
+     "finishedMs": 12193,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1362938,
+     "contentLength": null,
+     "sentMs": 12192,
+     "finishedMs": 12193,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1629116,
+     "contentLength": null,
+     "sentMs": 12192,
+     "finishedMs": 12193,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:57223/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 12192,
+     "finishedMs": 12210,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:57223/assets/index-CIEmxftz.js"
+    }
+   ],
+   "errors": [],
+   "notes": [],
+   "budget": {
+    "limit": 30000000,
+    "throughControl": 26463317,
+    "conservative": 26463317,
+    "uncompressed": 28536379,
+    "pass": true
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "rank": 1,
+   "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+   "source": null,
+   "category": "environment",
+   "transfer": 4727090,
+   "decoded": 6149550,
+   "share": 0.1786,
+   "encoding": "gzip",
+   "fileBytes": 6149550,
+   "gzip": 4723894,
+   "brotli": 4075898,
+   "bestCompressed": 4075898,
+   "compressionSaving": 650903,
+   "leads": [
+    "Served with gzip; Brotli 11 would save 650903 bytes (measured on the file)",
+    "Radiance HDR environment; resolution, prefiltering or a compressed HDR format could be reviewed (not measured)"
+   ]
+  },
+  {
+   "rank": 2,
+   "path": "assets/square_cobblestone_diff_2k-BlKnqU28.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 4455050,
+   "decoded": 4454725,
+   "share": 0.1683,
+   "encoding": null,
+   "fileBytes": 4454725,
+   "gzip": 4422632,
+   "brotli": 4389395,
+   "bestCompressed": 4389395,
+   "compressionSaving": 65330,
+   "leads": [
+    "2k JPEG texture; resolution or GPU-compressed format could be reviewed (not measured)"
+   ]
+  },
+  {
+   "rank": 3,
+   "path": "assets/square_cobblestone_nor_gl_2k-NBLuvwgq.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 3990895,
+   "decoded": 3990570,
+   "share": 0.1508,
+   "encoding": null,
+   "fileBytes": 3990570,
+   "gzip": 3982190,
+   "brotli": 3990252,
+   "bestCompressed": 3982190,
+   "compressionSaving": 318,
+   "leads": [
+    "2k JPEG texture; resolution or GPU-compressed format could be reviewed (not measured)"
+   ]
+  },
+  {
+   "rank": 4,
+   "path": "assets/square_cobblestone_arm_2k-Blv9iNl8.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 3593940,
+   "decoded": 3593615,
+   "share": 0.1358,
+   "encoding": null,
+   "fileBytes": 3593615,
+   "gzip": 3583480,
+   "brotli": 3593627,
+   "bestCompressed": 3583480,
+   "compressionSaving": 0,
+   "leads": [
+    "2k JPEG texture; resolution or GPU-compressed format could be reviewed (not measured)"
+   ]
+  },
+  {
+   "rank": 5,
+   "path": "assets/nor_gl-BxGD78Bv.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1962239,
+   "decoded": 1961915,
+   "share": 0.0741,
+   "encoding": null,
+   "fileBytes": 1961915,
+   "gzip": 1962533,
+   "brotli": 1961923,
+   "bestCompressed": 1961923,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 6,
+   "path": "assets/arm-HGwC1jIV.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1629440,
+   "decoded": 1629116,
+   "share": 0.0616,
+   "encoding": null,
+   "fileBytes": 1629116,
+   "gzip": 1629634,
+   "brotli": 1629124,
+   "bestCompressed": 1629124,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 7,
+   "path": "assets/nor_gl-DWZMrlqP.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1363262,
+   "decoded": 1362938,
+   "share": 0.0515,
+   "encoding": null,
+   "fileBytes": 1362938,
+   "gzip": 1363376,
+   "brotli": 1362946,
+   "bestCompressed": 1362946,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 8,
+   "path": "assets/diff-BBZpmQ5A.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1315344,
+   "decoded": 1315020,
+   "share": 0.0497,
+   "encoding": null,
+   "fileBytes": 1315020,
+   "gzip": 1315443,
+   "brotli": 1315028,
+   "bestCompressed": 1315028,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 9,
+   "path": "assets/diff-CYIYowSD.png",
+   "source": null,
+   "category": "image",
+   "transfer": 867083,
+   "decoded": 866761,
+   "share": 0.0328,
+   "encoding": null,
+   "fileBytes": 866761,
+   "gzip": 867044,
+   "brotli": 866766,
+   "bestCompressed": 866766,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 10,
+   "path": "assets/arm-Biz9Tqp6.png",
+   "source": null,
+   "category": "image",
+   "transfer": 808163,
+   "decoded": 807841,
+   "share": 0.0305,
+   "encoding": null,
+   "fileBytes": 807841,
+   "gzip": 808109,
+   "brotli": 807846,
+   "bestCompressed": 807846,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 11,
+   "path": "assets/ridges-Tz9dkjxu.png",
+   "source": null,
+   "category": "image",
+   "transfer": 624012,
+   "decoded": 623690,
+   "share": 0.0236,
+   "encoding": null,
+   "fileBytes": 623690,
+   "gzip": 580767,
+   "brotli": 579059,
+   "bestCompressed": 579059,
+   "compressionSaving": 44631,
+   "leads": [
+    "Served without Content-Encoding; Brotli 11 would save 44631 bytes (measured on the file)",
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 12,
+   "path": "assets/grass-DYMd8c8u.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 578433,
+   "decoded": 578110,
+   "share": 0.0219,
+   "encoding": null,
+   "fileBytes": 578110,
+   "gzip": 578095,
+   "brotli": 578115,
+   "bestCompressed": 578095,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 13,
+   "path": "assets/bark-C8ANRV_t.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 275297,
+   "decoded": 274974,
+   "share": 0.0104,
+   "encoding": null,
+   "fileBytes": 274974,
+   "gzip": 274849,
+   "brotli": 274979,
+   "bestCompressed": 274849,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 14,
+   "path": "assets/index-CIEmxftz.js",
+   "source": null,
+   "category": "script",
+   "transfer": 270568,
+   "decoded": 918767,
+   "share": 0.0102,
+   "encoding": "gzip",
+   "fileBytes": 918767,
+   "gzip": 269295,
+   "brotli": 218548,
+   "bestCompressed": 218548,
+   "compressionSaving": 51664,
+   "leads": [
+    "Served with gzip; Brotli 11 would save 51664 bytes (measured on the file)"
+   ]
+  },
+  {
+   "rank": 15,
+   "path": "assets/index-BFyynnIJ.css",
+   "source": null,
+   "category": "style",
+   "transfer": 1478,
+   "decoded": 2901,
+   "share": 0.0001,
+   "encoding": "gzip",
+   "fileBytes": 2901,
+   "gzip": 1114,
+   "brotli": 938,
+   "bestCompressed": 938,
+   "compressionSaving": 193,
+   "leads": [
+    "Served with gzip; Brotli 11 would save 193 bytes (measured on the file)"
+   ]
+  },
+  {
+   "rank": 16,
+   "path": "index.html",
+   "source": null,
+   "category": "document",
+   "transfer": 1023,
+   "decoded": 773,
+   "share": 0,
+   "encoding": null,
+   "fileBytes": 773,
+   "gzip": 466,
+   "brotli": 334,
+   "bestCompressed": 334,
+   "compressionSaving": 451,
+   "leads": [
+    "Served without Content-Encoding; Brotli 11 would save 451 bytes (measured on the file)"
+   ]
+  }
+ ]
+}
