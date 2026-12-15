@@ -142,3 +142,39 @@ test('near street courses stop at joinery and contact follows actual trim edges'
   assert.ok(inner.some(v=>v[0]===0) && inner.some(v=>v[1]===0))
   assert.ok(face(-68.25,4.22).some(v=>v[3]===0))
 })
+
+test('wood panels and straps have sloping returns and separate surface finishes',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {streets}=await server.ssrLoadModule('/src/streets.ts')
+  const root=streets(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
+  root.updateMatrixWorld()
+  function front(offset,y){
+    const ray=new Raycaster(new Vector3(-70.125+offset,y,-70),new Vector3(0,0,-1))
+    const {object,face,distance}=ray.intersectObject(root,true)[0]
+    const tag=object.geometry.getAttribute('stoneFinish').array[4*face.a+3]
+    return {tag,distance,normal:face.normal}
+  }
+  for(const sign of [-1,1]){
+    const panel=front(sign*.46,1.5)
+    const slope=front(sign*.83,1.5)
+    const rail=front(sign*.46,1.03)
+    assert.equal(panel.tag,128)
+    assert.equal(slope.tag,panel.tag)
+    assert.ok(slope.normal.x*sign>.4 && slope.normal.z>0)
+    assert.ok(slope.distance>panel.distance && slope.distance<panel.distance+.034)
+    assert.equal(rail.tag,224)
+    assert.ok(rail.distance<panel.distance-.03)
+    assert.ok(front(sign*.46,1.08).normal.y>.5)
+  }
+  assert.equal(front(0,3.34).tag,160)
+  assert.equal(front(0,6.33).tag,192)
+  for(const mesh of root.children.slice(0,4)){
+    const {position,normal,stoneFinish}=mesh.geometry.attributes
+    assert.ok(mesh.material.roughnessNode && mesh.material.normalNode && mesh.material.metalnessNode)
+    for(let i=0;i<position.count;i++){
+      if(stoneFinish.array[i*4+3]!==224)continue
+      assert.ok(Math.abs(new Vector3().fromBufferAttribute(normal,i).length()-1)<1e-5)
+    }
+  }
+})

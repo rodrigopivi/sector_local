@@ -210,3 +210,13 @@ San Agustín north at dawn [before](plinth/before-dawn.png) and [after](plinth/a
 Baseline cbdd1a2 uses the previous plinth captures. Rebuild with npm run build and run `SCENERY_DIR=qa-output/ART_03/courses-final node tools/check-scenery.mjs --bays`. For the three diagnostic close-ups follow the San Agustín pose and lighting sequence above. All 48 route and three WebGPU High close-up captures completed without browser errors. The organ stayed identical in all four configurations. The offline viewer uses the exact preceding dawn and night images and passed at 390 and 1280 px. Still comparisons cannot verify continuous movement.
 
 No added asset downloads. The four nearest quadrant meshes use a packed four-byte attribute per vertex, and the material reuses the arcade grain texture. Street geometry storage rose by 250,528 bytes to 4,125,412. Entry transfer grew 414 bytes. All route totals stayed at 555 draws and 20,176,086 submitted elements. Median instrumented CPU callbacks held at 1.30 ms on WebGPU High and 1.20 ms on WebGPU Low and WebGL 2 High. WebGL 2 Low rose from 1.20 to 1.30 ms. The close-ups held at 1.10 ms. Extra fragment shader cost and sustained performance on physical devices remain unmeasured.
+
+## Side-street doors and ironwork • 15 December 2026
+
+[Compare door finishes](joinery/index.html) · [Close-ups](joinery/detail.json) · [Route](joinery/route.json)
+
+The panel edges and dark ironwork in [photo 30](../../../references/30.jpg) and [photo 34](../../../references/34.jpg) informed the material separation. At dawn, vertical grain and a narrow shadow at the panel rim break up the flat brown rectangles. At rainy night the transoms stand out, but the strap and timber still blend in deep shadow. The 34 mm panel relief and 37 mm strap relief are estimates. The four studs are shaded highlights that fade with distance. Distant doors retain simple faces.
+
+Reproduce the masonry run above against 74293d5 with SCENERY_DIR=qa-output/ART_03/joinery-final and the same three San Agustín close-ups. All 48 route frames and three close-ups rendered without browser errors. The organ matched exactly in all four configurations. The viewer reuses the preceding dawn and night frames and passed at 390 and 1280 px.
+
+Reusing the arcade texture adds no asset downloads. Entry transfer rose 644 bytes and geometry grew 107,328 bytes to 4,232,740. Each route kept 555 draws, with submitted elements rising from 20,176,086 to 20,247,294. Median headless CPU callback time rose from 1.30 to 1.40 ms on WebGPU High and from 1.20 to 1.30 ms on WebGPU Low and WebGL 2 High. WebGL 2 Low held at 1.30 ms. Close-ups rose from 1.10 to 1.30 ms with 64 draws. These samples cannot establish GPU cost or sustained frame rate on physical devices.
