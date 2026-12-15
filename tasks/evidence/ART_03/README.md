@@ -220,3 +220,13 @@ The panel edges and dark ironwork in [photo 30](../../../references/30.jpg) and 
 Reproduce the masonry run above against 74293d5 with SCENERY_DIR=qa-output/ART_03/joinery-final and the same three San Agustín close-ups. All 48 route frames and three close-ups rendered without browser errors. The organ matched exactly in all four configurations. The viewer reuses the preceding dawn and night frames and passed at 390 and 1280 px.
 
 Reusing the arcade texture adds no asset downloads. Entry transfer rose 644 bytes and geometry grew 107,328 bytes to 4,232,740. Each route kept 555 draws, with submitted elements rising from 20,176,086 to 20,247,294. Median headless CPU callback time rose from 1.30 to 1.40 ms on WebGPU High and from 1.20 to 1.30 ms on WebGPU Low and WebGL 2 High. WebGL 2 Low held at 1.30 ms. Close-ups rose from 1.10 to 1.30 ms with 64 draws. These samples cannot establish GPU cost or sustained frame rate on physical devices.
+
+## Entrance lighting • 15 December 2026
+
+[Compare Tarde and rainy Noche](entrances/index.html) · [Close-ups](entrances/detail.json) · [Route](entrances/route.json)
+
+[Photo 34](../../../references/34.jpg) shows the recessed openings along San Agustín. [Photo 416](../../../references/416.jpg) informs the warm light against cool shadow, though it shows the tower. The fanlight spill is an artistic approximation. Its falloff follows the inside stone faces and timber beneath lit glass. In the rainy close-up the panel grain and upper iron edge are clearer. The adjacent door stays much darker. The lit glass itself still looks uniform. This pass leaves the distant terraces and street surface unchanged.
+
+Baseline d007e1e reuses the joinery captures (no intervening runtime changes). Run npm run build and SCENERY_DIR=qa-output/ART_03/light-final node tools/check-scenery.mjs --bays. Repeat the three San Agustín diagnostic poses above. All 51 frames completed without browser errors. Every dawn view including the organ matched exactly. The local viewer passed at 390 and 1280 px. An early shader variant darkened the walls by evaluating the normal map inside a metal-only branch. The final version uses the bevel geometry directly.
+
+The existing fixture uniform and packed vertex bytes keep geometry at 4,232,740 bytes. Entry transfer increased by 246 bytes. Each route held at 555 draws and 20,247,294 submitted elements. Median headless CPU callbacks held at 1.40 ms on WebGPU High and 1.30 ms on WebGPU Low and WebGL 2 High. WebGL 2 Low measured 1.30 then 1.20 ms. Close-ups measured 1.30 then 1.10 ms at 64 draws. These timings do not establish a speedup, physical GPU cost or stability in motion.

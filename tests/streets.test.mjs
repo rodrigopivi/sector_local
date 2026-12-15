@@ -131,7 +131,23 @@ test('near street courses stop at joinery and contact follows actual trim edges'
     const finish=object.geometry.getAttribute('stoneFinish')
     return [a,b,c].map(i=>Array.from(finish.array.slice(i*4,i*4+4)))
   }
-  assert.ok(face(-70.125,1.5).every(v=>v[2]===0)) // door
+  const door=face(-70.125,1.5)
+  assert.ok(door.every(v=>v[3]===128)) // timber tag bypasses stone courses
+  assert.ok(door.some(v=>v[2]>240) && door.some(v=>v[2]<120))
+  assert.ok(face(-66.375,1.5).every(v=>v[3]===128 && v[2]===0)) // unlit neighbor
+  for(const sign of [-1,1]){
+    for(const [x,lit] of [[-70.125,true],[-66.375,false]]){
+      const ray=new Raycaster(new Vector3(x,1.5,-74.15),new Vector3(sign,0,0))
+      const {object,face:{a,b,c}}=ray.intersectObject(root,true)[0]
+      const finish=object.geometry.getAttribute('stoneFinish')
+      const corners=[a,b,c].map(i=>finish.array.slice(i*4,i*4+4))
+      assert.ok(corners.every(v=>v[3]===(lit?64:255)))
+      if(lit){
+        assert.deepEqual(new Set(corners.map(v=>v[0])),new Set([0,255]))
+        assert.ok(corners.some(v=>v[1]===255) && corners.some(v=>v[1]<120))
+      }
+    }
+  }
   assert.ok(face(-70.125,3.95).every(v=>v[2]===0)) // solid lintel
   assert.ok(face(-69.125,1.5).every(v=>v[2]===190)) // upright
   assert.ok(face(-68.25,.25).every(v=>v[2]===255)) // base

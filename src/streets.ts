@@ -2,8 +2,9 @@ import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
   MeshStandardMaterial, Uint8BufferAttribute, type Material,
 } from 'three/webgpu'
-import { attribute, float, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
+import { attribute, diffuseColor, float, normalWorldGeometry, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
 import { arcadeGrain } from './arcadeFinish'
+import { fixtures } from './fixtureLight'
 import { weathered } from './stone'
 
 // Metres, provisional. Keep the cross streets open past the ends of the portals.
@@ -16,8 +17,14 @@ const pane=new PlaneGeometry()
 type Infill='pier'|'head'|'sill'|'plinth'|'surround'
 // The fourth finish byte stores a ledge distance (0–39 or 255) on
 // masonry. Reserve the middle range for joinery in the same draw.
-const timber=128, crossGrain=160, forged=192, strap=224
+const reveal=64, timber=128, crossGrain=160, forged=192, strap=224
 const joinery=[0x563e30,0x36504b,0x67402c,0x40494c]
+
+// On joinery the unused mortar byte records proximity to a lit fanlight.
+// All parts of a door share the same falloff in world metres.
+function spill(y:number,lightY:number){
+  return lightY ? Math.round(255*Math.max(0,Math.min(1,1+(y-lightY)/5))) : 0
+}
 
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
 // Only the outward face is needed for glazing and thin joinery.
@@ -25,7 +32,7 @@ function batch(detailed=false){
   const finish:number[]=[]
   const xyz:number[]=[], rgba:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
   const color=new Color()
-  function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill,jambs=0){
+  function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill,jambs=0,lightY=0){
     let start=xyz.length/3
     color.setHex(tint)
     const metal=tint===iron
@@ -60,7 +67,11 @@ function batch(detailed=false){
           else if(infill==='sill' && Y>y)shade=.66+.24*exposure
         }
         if(detailed && (wood || metal)){
-          finish.push(255,255,0,metal ? forged : w>h && tint!==0x30231f ? crossGrain : timber)
+          finish.push(255,255,spill(Y,lightY),metal ? forged : w>h && tint!==0x30231f ? crossGrain : timber)
+        }else if(detailed && infill==='pier' && a && (jambs & (a<0 ? 4 : 8))){
+          // Side faces see only the adjacent opening. Reuse the two
+          // front contact distances for recess depth and vertical falloff.
+          finish.push(v<0 ? 255 : 0,spill(Y,lightY),112,reveal)
         }else if(detailed){
           // Distances to both jambs and the course above in 2 cm steps.
           // 255 disables contact on open edges and non-masonry faces.
@@ -84,7 +95,7 @@ function batch(detailed=false){
   }
   // A flat center and four sloping edges. The outer ring meets the backing
   // board, so no hidden rear face is needed. Local XY also locate the studs.
-  function raised(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,tint:number){
+  function raised(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,tint:number,lightY:number){
     const first=xyz.length/3
     const metal=tint===iron, bevel=metal ? .014 : .046
     color.setHex(tint)
@@ -100,7 +111,7 @@ function batch(detailed=false){
         const shade=rim ? .55 : 1
         rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
         uv.push(u/3+x*.23,(y+v)/3+z*.13)
-        finish.push(Math.round((.5+u/w)*255),Math.round((.5+v/h)*255),0,metal ? strap : timber)
+        finish.push(Math.round((.5+u/w)*255),Math.round((.5+v/h)*255),spill(y+v,lightY),metal ? strap : timber)
       }
     }
     indices.push(first,first+1,first+2,first,first+2,first+3)
@@ -143,10 +154,11 @@ function coursedStone(source:MeshStandardMaterial){
   const tone=texture(arcadeGrain,vec2(upright.select(0,column.floor()),row.floor()).add(.5).div(256)).level(float(0)).r
   const wear=tone.mul(.12).add(.94).sub(seam.mul(.42)).sub(grain.smoothstep(.72,.91).mul(.13))
   const stone=wear.sub(1).mul(fade).mul(finish.z).add(1)
-  const jamb=finish.x.min(finish.y).mul(5.1).smoothstep(.16,.31).oneMinus()
+  const tag=finish.w.mul(255)
+  const inside=tag.sub(reveal).abs().lessThan(1)
+  const jamb=inside.select(0,finish.x.min(finish.y).mul(5.1).smoothstep(.16,.31).oneMinus())
   const ledge=finish.w.mul(5.1).smoothstep(.08,.34).oneMinus()
   const contact=jamb.mul(.32).add(ledge.mul(.31)).oneMinus()
-  const tag=finish.w.mul(255)
   const fitted=tag.greaterThan(timber-1).and(tag.lessThan(strap+1))
   const metal=tag.greaterThan(forged-1).and(fitted)
   const cross=tag.sub(crossGrain).abs().lessThan(1)
@@ -165,6 +177,14 @@ function coursedStone(source:MeshStandardMaterial){
   wall.normalNode=mix(materialNormal,normalViewGeometry,mask)
   wall.roughnessNode=mix(wall.roughnessNode!,metal.select(grain.mul(.19).add(.39),fibers.mul(.16).add(.56)),mask)
   wall.metalnessNode=metal.select(.54,0)
+  // Warm indirect light stays inside the opening. A weaker street
+  // bounce catches the top bevel of iron straps even on unlit doors.
+  const falloff=inside.select(finish.y,fitted.select(finish.z,0))
+  const pool=falloff.pow(3).mul(inside.select(finish.x.smoothstep(.16,.9).mul(.42),.78))
+  // Use geometric normals here so the metal branch never samples the stone normal map.
+  const edge=normalWorldGeometry.y.max(0).mul(.28).add(.045)
+  const bounce=diffuseColor.rgb.mul(pool.add(fitted.select(.065,0)))
+  wall.emissiveNode=bounce.add(metal.select(edge.mul(.16),0)).mul(vec3(1,.57,.26)).mul(fixtures)
   return wall
 }
 
@@ -182,9 +202,9 @@ export function streets(source:MeshStandardMaterial){
     root.add(mesh)
   }
   function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean){
-    function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,lit=false,infill?:Infill,jambs=0){
+    function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,lit=false,infill?:Infill,jambs=0,lightY=0){
       const target=lit?lights:masonry
-      target.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs)
+      target.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
     }
     const tint=!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!
     const count=Math.round(width/(near?3.65:4.65)), span=width/count
@@ -214,6 +234,8 @@ export function streets(source:MeshStandardMaterial){
       piece(0,base+sill/2,-.16,width,sill,.36,tint,false,'sill')
       // Span the masonry between actual jambs so the smaller entry stays
       // centered under its window without leaving gaps at either end.
+      const transom=base+head-.53
+      const illuminated=(i:number)=>i>=0 && i<count && (seed+level*3+i*7)%5===0
       let previousRight=-width/2
       for(let i=0;i<=count;i++){
         const c=(i+.5)*span-width/2
@@ -221,7 +243,10 @@ export function streets(source:MeshStandardMaterial){
         const w=narrow?1.32:standardWidth
         const left=i===count ? width/2 : c-w/2
         const axis=(previousRight+left)/2, pier=left-previousRight
-        piece(axis,middle,-.16,pier,head-sill,.36,tint,false,'pier',(i>0?1:0)|(i<count?2:0))
+        const lit=illuminated(i)
+        const edges=(i>0?1:0)|(i<count?2:0)
+        const spillSides=level ? 0 : (illuminated(i-1)?4:0)|(lit?8:0)
+        piece(axis,middle,-.16,pier,head-sill,.36,tint,false,'pier',edges|spillSides,transom)
         // Keep the low threshold visible across each opening. Distant
         // terraces need only the front face, close corners expose the ends.
         if(!level){
@@ -234,19 +259,18 @@ export function streets(source:MeshStandardMaterial){
         }
         if(i===count)break
         previousRight=c+w/2
-        const lit=(seed+level*3+i*7)%5===0
+        const lightY=lit && !level ? transom : 0
         const frame=joinery[(seed+level+Number(narrow))%joinery.length]!
-        const transom=base+head-.53
         // Recess glazing behind the wood. Ground-floor light comes through
         // the fanlight only, leaving the paired door panels opaque.
-        piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f)
+        piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,false,undefined,0,lightY)
         if(lit)piece(c,level?middle:transom+.265,-.318,w-.13,level?head-sill-.12:.48,0,0x725338,true)
-        piece(c,middle,-.28,.093,head-sill,0,frame)
-        piece(c,transom,-.27,w,.105,0,frame)
+        piece(c,middle,-.28,.093,head-sill,0,frame,false,undefined,0,lightY)
+        piece(c,transom,-.27,w,.105,0,frame,false,undefined,0,lightY)
         const balcony=near && level===1 && (seed+i)%3!==1
         if(!level){
           function fitting(u:number,y:number,v:number,width:number,height:number,tint:number){
-            if(near)masonry.raised(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,width,height,tint)
+            if(near)masonry.raised(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,width,height,tint,lightY)
             else piece(u,y,v,width,height,0,tint)
           }
           for(const sign of [-1,1]){
