@@ -1,0 +1,1817 @@
+{
+  "totals": {
+    "vertices": 166151,
+    "bytes": 7847416,
+    "encoded": 2634522,
+    "gzip": 822313,
+    "sha256": "6e5e8644e78cf09e7feaf9024ea31637ad6056d255bfc3546d2cabf1e4d443f9"
+  },
+  "batches": [
+    {
+      "name": "Flores",
+      "instances": 1,
+      "expandedHash": "c0f19344c4da32413b55dded851a27797b9bab1992bf0d171f3d89a1a817a8ee",
+      "farCount": 12384,
+      "streams": {
+        "position": {
+          "offset": 0,
+          "length": 54903,
+          "count": 8256,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 54903,
+          "length": 19113,
+          "count": 8256,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 74016,
+          "length": 45148,
+          "count": 8256,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 119164,
+          "length": 17491,
+          "count": 8256,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 136655,
+          "length": 12389,
+          "count": 12384,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 1,
+      "expandedHash": "db6c3123bed68a44d76a3fb3ade104f2209e93dee7a44a5e145762437b86b492",
+      "farCount": 14616,
+      "streams": {
+        "position": {
+          "offset": 149044,
+          "length": 58420,
+          "count": 9744,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 207464,
+          "length": 22563,
+          "count": 9744,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 230027,
+          "length": 1257,
+          "count": 9744,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 231284,
+          "length": 5062,
+          "count": 9744,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 236346,
+          "length": 14621,
+          "count": 14616,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 1,
+      "expandedHash": "02f673d75ccfdde55ad8f2908ae44b5ef7aa7f1698f12c0e390ad44ecdabdd7f",
+      "farCount": 504,
+      "streams": {
+        "position": {
+          "offset": 250967,
+          "length": 1970,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 252937,
+          "length": 807,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 253744,
+          "length": 2140,
+          "count": 336,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 255884,
+          "length": 737,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 256621,
+          "length": 509,
+          "count": 504,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 16,
+      "expandedHash": "53cee846f02010d99d71febae4406dfb1e3efd5f2aa4153a451fe39b05a3ecc4",
+      "farCount": 6264,
+      "streams": {
+        "position": {
+          "offset": 257130,
+          "length": 26321,
+          "count": 3992,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 283451,
+          "length": 16167,
+          "count": 3992,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 299618,
+          "length": 23607,
+          "count": 3992,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 323225,
+          "length": 3868,
+          "count": 3992,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 327093,
+          "length": 6269,
+          "count": 6264,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 16,
+      "expandedHash": "735ea1dff02f04563a9aee5ff21d5e1fbab16924d36e7875a9874c6ff3dc0a3d",
+      "farCount": 396,
+      "streams": {
+        "position": {
+          "offset": 333362,
+          "length": 1623,
+          "count": 248,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 334985,
+          "length": 740,
+          "count": 248,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 335725,
+          "length": 65,
+          "count": 248,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 335790,
+          "length": 81,
+          "count": 248,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 335871,
+          "length": 401,
+          "count": 396,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 16,
+      "expandedHash": "b29a4caf99ad9d1de3d4a8053f5e268c6b5f4874d8cbb24a76afe040ee7e4bc3",
+      "farCount": 72,
+      "streams": {
+        "position": {
+          "offset": 336272,
+          "length": 331,
+          "count": 40,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 336603,
+          "length": 158,
+          "count": 40,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 336761,
+          "length": 249,
+          "count": 40,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 337010,
+          "length": 45,
+          "count": 40,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 337055,
+          "length": 77,
+          "count": 72,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 15,
+      "expandedHash": "0715bbea6eae0755c0ebe470311386e99fe327b1d4ea083fcd2662c78478aafc",
+      "farCount": 19404,
+      "streams": {
+        "position": {
+          "offset": 337132,
+          "length": 108176,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 445308,
+          "length": 60932,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 506240,
+          "length": 90175,
+          "count": 16182,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 596415,
+          "length": 8546,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 604961,
+          "length": 23957,
+          "count": 23940,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 15,
+      "expandedHash": "bb7bdab9580b4cdde642582a0b3262065ecd24a1260905c81addfb42360563cc",
+      "farCount": 1692,
+      "streams": {
+        "position": {
+          "offset": 628918,
+          "length": 6266,
+          "count": 1096,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 635184,
+          "length": 2772,
+          "count": 1096,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 637956,
+          "length": 177,
+          "count": 1096,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 638133,
+          "length": 249,
+          "count": 1096,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 638382,
+          "length": 1697,
+          "count": 1692,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 15,
+      "expandedHash": "7249a4196259fdd3c89ae2bdf59f327ceb24d16bf440737a7858de7f13fd75bd",
+      "farCount": 144,
+      "streams": {
+        "position": {
+          "offset": 640079,
+          "length": 590,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 640669,
+          "length": 338,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 641007,
+          "length": 426,
+          "count": 80,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 641433,
+          "length": 57,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 641490,
+          "length": 149,
+          "count": 144,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "0e9fc308ef4b353d1477e10685c49287feb8e4d0cc2d81f6c90035dac20d76c4",
+      "farCount": 3096,
+      "streams": {
+        "position": {
+          "offset": 641639,
+          "length": 14663,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 656302,
+          "length": 4803,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 661105,
+          "length": 12084,
+          "count": 2064,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 673189,
+          "length": 4327,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 677516,
+          "length": 3101,
+          "count": 3096,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "3c60049fd1ef02dc47b4c3bac49ec5ed046cb79646406e139c7f1048e47feb85",
+      "farCount": 7836,
+      "streams": {
+        "position": {
+          "offset": 680617,
+          "length": 25792,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 706409,
+          "length": 9614,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 716023,
+          "length": 8194,
+          "count": 3990,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 724217,
+          "length": 2455,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 726672,
+          "length": 7841,
+          "count": 7836,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "b045c5f202bd15858cd6e38c7f44f4fca74718bd40b842726960955ee757104d",
+      "farCount": 2736,
+      "streams": {
+        "position": {
+          "offset": 734513,
+          "length": 13275,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 747788,
+          "length": 4401,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 752189,
+          "length": 10849,
+          "count": 1824,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 763038,
+          "length": 3857,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 766895,
+          "length": 2741,
+          "count": 2736,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "bf6d38e4ff40a9e4c0ac71ec36d4abb543c803e39dec495e4db76cd93c81d52d",
+      "farCount": 5112,
+      "streams": {
+        "position": {
+          "offset": 769636,
+          "length": 17479,
+          "count": 2784,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 787115,
+          "length": 4955,
+          "count": 2784,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 792070,
+          "length": 3208,
+          "count": 2784,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 795278,
+          "length": 1965,
+          "count": 2784,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 797243,
+          "length": 5117,
+          "count": 5112,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "ef3e31d35b16216fd3a100f85788fbb3990cade321f6fc23e025b20f98d2fc93",
+      "farCount": 3312,
+      "streams": {
+        "position": {
+          "offset": 802360,
+          "length": 13498,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 815858,
+          "length": 5459,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 821317,
+          "length": 11018,
+          "count": 1875,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 832335,
+          "length": 3716,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 836051,
+          "length": 3317,
+          "count": 3312,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Flores",
+      "instances": 5,
+      "expandedHash": "eb0a9401793afc1baa03f897af9ed8542ae8abed2c699135a71e0c6e0436e7e4",
+      "farCount": 7836,
+      "streams": {
+        "position": {
+          "offset": 839368,
+          "length": 25752,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 865120,
+          "length": 9614,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 874734,
+          "length": 8196,
+          "count": 3990,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 882930,
+          "length": 2446,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 885376,
+          "length": 7841,
+          "count": 7836,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "3c39c853044b5574368eeffe9f012a8aa095d9d97d4a7911ef6616484fa9cbc8",
+      "farCount": 11016,
+      "streams": {
+        "position": {
+          "offset": 893217,
+          "length": 47139,
+          "count": 7344,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 940356,
+          "length": 17007,
+          "count": 7344,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 957363,
+          "length": 39813,
+          "count": 7344,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 997176,
+          "length": 15533,
+          "count": 7344,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1012709,
+          "length": 11021,
+          "count": 11016,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "5b7d0813c344c89ec5fd260697b665021e29c71108e4688d18a2537c72ecd833",
+      "farCount": 12600,
+      "streams": {
+        "position": {
+          "offset": 1023730,
+          "length": 50299,
+          "count": 8400,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1074029,
+          "length": 19455,
+          "count": 8400,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1093484,
+          "length": 1089,
+          "count": 8400,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1094573,
+          "length": 4112,
+          "count": 8400,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1098685,
+          "length": 12605,
+          "count": 12600,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "45fbd3fd33e0bb4e485bc1f5663b2fad3f95138c68b2256cf08c027151765d28",
+      "farCount": 504,
+      "streams": {
+        "position": {
+          "offset": 1111290,
+          "length": 1974,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1113264,
+          "length": 807,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1114071,
+          "length": 2125,
+          "count": 336,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1116196,
+          "length": 737,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1116933,
+          "length": 509,
+          "count": 504,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 16,
+      "expandedHash": "e811ce989b98676fdeb9b6e0db9caa11586a3caffa6f2dd4ed42ed7332662b8f",
+      "farCount": 4866,
+      "streams": {
+        "position": {
+          "offset": 1117442,
+          "length": 22521,
+          "count": 3416,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1139963,
+          "length": 11949,
+          "count": 3416,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1151912,
+          "length": 19789,
+          "count": 3416,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1171701,
+          "length": 3201,
+          "count": 3416,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1174902,
+          "length": 4879,
+          "count": 4866,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 15,
+      "expandedHash": "df046b88fdea4cc741d3af5cce10e351569abbbb47f7f3559912f2ffd38e2303",
+      "farCount": 19404,
+      "streams": {
+        "position": {
+          "offset": 1179781,
+          "length": 108709,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1288490,
+          "length": 60942,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1349432,
+          "length": 90331,
+          "count": 16182,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1439763,
+          "length": 8579,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1448342,
+          "length": 23957,
+          "count": 23940,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 15,
+      "expandedHash": "8844f5fe429c2cbde51d8446e0024f36c5f92e8c58076fb772b868e7e6dac127",
+      "farCount": 3012,
+      "streams": {
+        "position": {
+          "offset": 1472299,
+          "length": 9067,
+          "count": 1540,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1481366,
+          "length": 5258,
+          "count": 1540,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1486624,
+          "length": 941,
+          "count": 1540,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1487565,
+          "length": 449,
+          "count": 1540,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1488014,
+          "length": 3017,
+          "count": 3012,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 15,
+      "expandedHash": "7249a4196259fdd3c89ae2bdf59f327ceb24d16bf440737a7858de7f13fd75bd",
+      "farCount": 144,
+      "streams": {
+        "position": {
+          "offset": 1491031,
+          "length": 590,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1491621,
+          "length": 338,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1491959,
+          "length": 426,
+          "count": 80,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1492385,
+          "length": 57,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1492442,
+          "length": 149,
+          "count": 144,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "942e01bc03ab84b718fd982bb307b4105a3cb26140a6c88dfbcd49414409ebb6",
+      "farCount": 3096,
+      "streams": {
+        "position": {
+          "offset": 1492591,
+          "length": 14510,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1507101,
+          "length": 4803,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1511904,
+          "length": 12068,
+          "count": 2064,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1523972,
+          "length": 4351,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1528323,
+          "length": 3101,
+          "count": 3096,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "31ba0d2a9e4f7ccb6f58cc289f701ae400d3073a3d679643bbaf694b788e9986",
+      "farCount": 10620,
+      "streams": {
+        "position": {
+          "offset": 1531424,
+          "length": 31222,
+          "count": 4882,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1562646,
+          "length": 15801,
+          "count": 4882,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1578447,
+          "length": 8992,
+          "count": 4882,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1587439,
+          "length": 3164,
+          "count": 4882,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1590603,
+          "length": 10625,
+          "count": 10620,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "3bc22d6845c2d75144bba4569942fb0d4d9d8907470e098486513c1225605f01",
+      "farCount": 2736,
+      "streams": {
+        "position": {
+          "offset": 1601228,
+          "length": 13155,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1614383,
+          "length": 4401,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1618784,
+          "length": 10834,
+          "count": 1824,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1629618,
+          "length": 3883,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1633501,
+          "length": 2741,
+          "count": 2736,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "5b5996de7875baad78e9e5f50acaed71b96d0f53b018c29547e1069736591e93",
+      "farCount": 6432,
+      "streams": {
+        "position": {
+          "offset": 1636242,
+          "length": 19976,
+          "count": 3228,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1656218,
+          "length": 7449,
+          "count": 3228,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1663667,
+          "length": 3955,
+          "count": 3228,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1667622,
+          "length": 2167,
+          "count": 3228,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1669789,
+          "length": 6437,
+          "count": 6432,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "8fd711e8773ea6622fc3daa772b7e3100f76340b7d6fc123ff5aa82e6d9b623e",
+      "farCount": 3312,
+      "streams": {
+        "position": {
+          "offset": 1676226,
+          "length": 13347,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1689573,
+          "length": 5459,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1695032,
+          "length": 11010,
+          "count": 1875,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1706042,
+          "length": 3738,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1709780,
+          "length": 3317,
+          "count": 3312,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 5,
+      "expandedHash": "ef834cf1db366355a1f8382238125ea6c525070b588fe5807ed676fba6410fb5",
+      "farCount": 10620,
+      "streams": {
+        "position": {
+          "offset": 1713097,
+          "length": 31182,
+          "count": 4882,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1744279,
+          "length": 15801,
+          "count": 4882,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1760080,
+          "length": 8994,
+          "count": 4882,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1769074,
+          "length": 3155,
+          "count": 4882,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1772229,
+          "length": 10625,
+          "count": 10620,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "Municipal",
+      "instances": 1,
+      "expandedHash": "3b2a32a5821302241ddaee28882a227552638e139c5ceb4ff77a959112178239",
+      "farCount": 36,
+      "streams": {
+        "position": {
+          "offset": 1782854,
+          "length": 184,
+          "count": 24,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1783038,
+          "length": 88,
+          "count": 24,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1783126,
+          "length": 41,
+          "count": 24,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1783167,
+          "length": 45,
+          "count": 24,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1783212,
+          "length": 41,
+          "count": 36,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 1,
+      "expandedHash": "c73cab4fcd629193c54c2e383ce474cbbba20eb871dca1f3e27c281e8d29ff71",
+      "farCount": 10440,
+      "streams": {
+        "position": {
+          "offset": 1783253,
+          "length": 45014,
+          "count": 6960,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1828267,
+          "length": 16119,
+          "count": 6960,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1844386,
+          "length": 37854,
+          "count": 6960,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1882240,
+          "length": 15227,
+          "count": 6960,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1897467,
+          "length": 10445,
+          "count": 10440,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 1,
+      "expandedHash": "6f23cd808f11ae45188b980bb055068f96ce813f11a685c26134939248e47232",
+      "farCount": 12600,
+      "streams": {
+        "position": {
+          "offset": 1907912,
+          "length": 50085,
+          "count": 8400,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1957997,
+          "length": 19455,
+          "count": 8400,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1977452,
+          "length": 1089,
+          "count": 8400,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 1978541,
+          "length": 4128,
+          "count": 8400,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 1982669,
+          "length": 12605,
+          "count": 12600,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 1,
+      "expandedHash": "91f08bb18b564dd624fe8054148a7912fdfaf077aec21e961df1cec9ec7a4d22",
+      "farCount": 504,
+      "streams": {
+        "position": {
+          "offset": 1995274,
+          "length": 1970,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 1997244,
+          "length": 807,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 1998051,
+          "length": 2134,
+          "count": 336,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2000185,
+          "length": 749,
+          "count": 336,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2000934,
+          "length": 509,
+          "count": 504,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 16,
+      "expandedHash": "c5c32a8d031cfbf3464de93b0702a7cd66445d4247415c99312f56bd9d328b77",
+      "farCount": 6264,
+      "streams": {
+        "position": {
+          "offset": 2001443,
+          "length": 26322,
+          "count": 3992,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2027765,
+          "length": 16167,
+          "count": 3992,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2043932,
+          "length": 23549,
+          "count": 3992,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2067481,
+          "length": 3908,
+          "count": 3992,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2071389,
+          "length": 6269,
+          "count": 6264,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 15,
+      "expandedHash": "97ac5a0ef176c72460a8f657b4ad1677ebe5858ac8294a728a023cfa2fd0b6cb",
+      "farCount": 19404,
+      "streams": {
+        "position": {
+          "offset": 2077658,
+          "length": 108686,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2186344,
+          "length": 60967,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2247311,
+          "length": 90181,
+          "count": 16182,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2337492,
+          "length": 8671,
+          "count": 16182,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2346163,
+          "length": 23957,
+          "count": 23940,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 15,
+      "expandedHash": "94353ad50c5b9248933fac502d2acb64d2aeed2e7ff589878e8d5a0a3fe45c35",
+      "farCount": 1692,
+      "streams": {
+        "position": {
+          "offset": 2370120,
+          "length": 6270,
+          "count": 1096,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2376390,
+          "length": 2772,
+          "count": 1096,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2379162,
+          "length": 177,
+          "count": 1096,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2379339,
+          "length": 249,
+          "count": 1096,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2379588,
+          "length": 1697,
+          "count": 1692,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 15,
+      "expandedHash": "7249a4196259fdd3c89ae2bdf59f327ceb24d16bf440737a7858de7f13fd75bd",
+      "farCount": 144,
+      "streams": {
+        "position": {
+          "offset": 2381285,
+          "length": 590,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2381875,
+          "length": 338,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2382213,
+          "length": 426,
+          "count": 80,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2382639,
+          "length": 57,
+          "count": 80,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2382696,
+          "length": 149,
+          "count": 144,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "7362a7a7744186ad353d17dc43f5681986d337e4bdc20280d55e2bd0a94ab6ab",
+      "farCount": 3096,
+      "streams": {
+        "position": {
+          "offset": 2382845,
+          "length": 14634,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2397479,
+          "length": 4803,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2402282,
+          "length": 12084,
+          "count": 2064,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2414366,
+          "length": 4404,
+          "count": 2064,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2418770,
+          "length": 3101,
+          "count": 3096,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "e27d078a9a7818c020c3a360f13bcc9c41d207d97aa10171f3dd3e872e6d2d35",
+      "farCount": 7836,
+      "streams": {
+        "position": {
+          "offset": 2421871,
+          "length": 25810,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2447681,
+          "length": 9614,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2457295,
+          "length": 8168,
+          "count": 3990,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2465463,
+          "length": 2455,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2467918,
+          "length": 7841,
+          "count": 7836,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "55fbac66efba37270ef2654dd3f3b31e20d1cf287ba93b745366ced46129aeb5",
+      "farCount": 2736,
+      "streams": {
+        "position": {
+          "offset": 2475759,
+          "length": 13279,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2489038,
+          "length": 4401,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2493439,
+          "length": 10846,
+          "count": 1824,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2504285,
+          "length": 3908,
+          "count": 1824,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2508193,
+          "length": 2741,
+          "count": 2736,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "0c9bd68d1417a355a9e346acd96f865c50b4ead3ae7f23846d3d4386a8be2513",
+      "farCount": 5112,
+      "streams": {
+        "position": {
+          "offset": 2510934,
+          "length": 17495,
+          "count": 2784,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2528429,
+          "length": 4955,
+          "count": 2784,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2533384,
+          "length": 3186,
+          "count": 2784,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2536570,
+          "length": 1965,
+          "count": 2784,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2538535,
+          "length": 5117,
+          "count": 5112,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "547a1f0add640ef189ab4856b02bc07836969e6d0e0dd19fa8426e6a4b112d39",
+      "farCount": 3312,
+      "streams": {
+        "position": {
+          "offset": 2543652,
+          "length": 13470,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2557122,
+          "length": 5459,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2562581,
+          "length": 11020,
+          "count": 1875,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2573601,
+          "length": 3763,
+          "count": 1875,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2577364,
+          "length": 3317,
+          "count": 3312,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    },
+    {
+      "name": "San Agustín",
+      "instances": 5,
+      "expandedHash": "4466576fb2f5439f9b455ad65f4825edd0cca36a0a46601d3ffdc1f129c761b2",
+      "farCount": 7836,
+      "streams": {
+        "position": {
+          "offset": 2580681,
+          "length": 25770,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "normal": {
+          "offset": 2606451,
+          "length": 9614,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "uv": {
+          "offset": 2616065,
+          "length": 8170,
+          "count": 3990,
+          "stride": 8,
+          "mode": "ATTRIBUTES"
+        },
+        "color": {
+          "offset": 2624235,
+          "length": 2446,
+          "count": 3990,
+          "stride": 12,
+          "mode": "ATTRIBUTES"
+        },
+        "index": {
+          "offset": 2626681,
+          "length": 7841,
+          "count": 7836,
+          "stride": 2,
+          "mode": "INDICES"
+        }
+      }
+    }
+  ]
+}

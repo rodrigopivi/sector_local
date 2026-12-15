@@ -1,0 +1,236 @@
+[
+  {
+    "list": "route",
+    "file": "Amanecer-Adoquines.png",
+    "hash": "938a642e9e1c62f000a3b44f10862cd715440b169a3e225d745dcc63d256da26",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Amanecer-Juntas.png",
+    "hash": "975e07be7b36372ce0d8bc7da3a316e8d5b3d9d4825eefecaca94c3b3bbd3b20",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Amanecer-Calle Flores.png",
+    "hash": "bebe9a7680ed5f04533fada166e64b1a40c84771c8ce426be30b3af0bc46b8c2",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Amanecer-Órgano.png",
+    "hash": "820357fbdc79be204af68840ad6d21e14bd3803a2ebb55473cffb77d48308ec3",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Amanecer-Bóvedas.png",
+    "hash": "e9a52d29eadfe4be06e93bca3c6c6615f29cd1a6663ee72785011278e4545ad7",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Amanecer-Galería municipal.png",
+    "hash": "ae24a9719a85b38ec47163b104ea8ea4b00739a423f4f47348ec93105ad07ce9",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Tarde-Soportales.png",
+    "hash": "720e01d5fc57f260fa7ec78fd68dfff85d6c024ebd5677777506a7a18b90d645",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Amanecer-Misti.png",
+    "hash": "9ddea14e7c323c0713bed4cf7a6099923ecf6f213429d9b5a69fa018035de53b",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Ocaso-Bandera.png",
+    "hash": "bb66e7eb6637eda602926a9b669c8f6d598690be3e473677c0177c0c59a54e82",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Noche-Pileta.png",
+    "hash": "426c36205f4cae54bb80b47720c2fbca9462bb58612d9ddc9905547909e3e776",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Noche-Catedral.png",
+    "hash": "6aceca60bf4e3d4e6085983ce6b6fa8984eac85036b852bb82dc90e007921647",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Noche-Catedral-rain.png",
+    "hash": "7e5e0d5f08c33f5dadd2522fd81d678dc77aee2383ad007afc6a8e8f27d56c7a",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Noche-Adoquines-rain.png",
+    "hash": "b9432f2e9acfb5324c7b5656f86781cc49e22b78ca35640657e9b7188394eeb2",
+    "exact": true
+  },
+  {
+    "list": "route",
+    "file": "Noche-Calle Flores-rain.png",
+    "hash": "82e3b15315e1fb3e91044f5c8cc79b4fb93cd391294ca5011560555b717eb901",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-0.png",
+    "hash": "f8c5d45f3e37ed0ce3238db24c01a66064d38ec4baa9cf1b4856aab35b2e8e50",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-1.png",
+    "hash": "5a5853f179fe99b930b7eabe747fdad771b84965da16ffbd4db2112bfd7e98fc",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-2.png",
+    "hash": "c1ff9f32c90a81ee4f766a6713a02ff59ef3c2bfe96a3f84122dc93de5a4eb19",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-3.png",
+    "hash": "3a3f5703cf00822a8889632eff707311ccfe5f80272b893951eb9ffd73190d61",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-4.png",
+    "hash": "869939d15dc32d75f5f48326ff5d50f60b30c906ee31264bcf000a52877310c2",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-5.png",
+    "hash": "ce4988397748261a1cd9f2fdbd762fe152e884caef0f8aea8ae64e7a728743ad",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-6.png",
+    "hash": "36c273f2417de5a5812f725de097c43d6b48cb64be03f0f5fd8954b464dbdb5a",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-7.png",
+    "hash": "c9b54e070049c2f57f92890d7df885df0f87ccf94525a15c16aa45a460b8e3f6",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-8.png",
+    "hash": "e8e65d3f7472ee285cb176ebb01b91b8a953552aa64cb8741fef81a69b1ee797",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-9.png",
+    "hash": "251328724d19615f0d8ec304cdda1503bd2a40e94d9656cfff09c79d06385c87",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-10.png",
+    "hash": "54fc608082fadcb1eae29d4562f0e5bc9e85c36da0bb9e4116e88f7d8670e0c7",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-11.png",
+    "hash": "119e98b3eb364d8e88354b9ef35cf72663e49bf55b6ee230361f6a6892b77769",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-12.png",
+    "hash": "690f57d7063c2e11faccdef73b376a0d9c3bc33169b8373507a6778645f636db",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-13.png",
+    "hash": "d29b9ba0ab06644ec190aa3d36cbbad856d378ce1863312ef8b9154bb703a213",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-14.png",
+    "hash": "1a5184cb67ac23c65aad04e37081bc502e1a39fc5f2fcf26bffbb8f093cf3e55",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-15.png",
+    "hash": "0261fa8b2df70523e28d4fc5cde15decb2fd0af21dcba5d8a0ed6b69795034d7",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-16.png",
+    "hash": "7b13d4c0f6a3a99ecf87975e094c141074fae5eb59e01a2d9ba5d5877cc122c0",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-17.png",
+    "hash": "706e18fb7e05e7867f99f74edb484c310029a1764ee25a7554597255783213e1",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-18.png",
+    "hash": "93e5395afbb2669fbcba0f1d4acd2ec192a48eb9ed919547798dd528a6e7348e",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-19.png",
+    "hash": "26237ba6d164c6bed91e9c15c712441c222bbb47667a746b149cabe46f7e5f4a",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-20.png",
+    "hash": "45195baf95b54887900077706d33f9c6cfec8eac101fb6b67c07aa5967804d8b",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-21.png",
+    "hash": "4d141379ebfa6ccbdf2c17d74091774391e29f60088de613e607ac4caf2bd2ca",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-22.png",
+    "hash": "13c8906424e0eeb01a7f541e8f75437fadfbdf3a3c525689ecce30cffdb2241f",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-23.png",
+    "hash": "4a75c4537a8b0b9c267f1cda9d096b11f79aa6c35a15f590ade527ce0055f10f",
+    "exact": true
+  },
+  {
+    "list": "walk",
+    "file": "Flores-24.png",
+    "hash": "f6892a73e2af43c6c1d50f6d79ca715a4d777e06d62d31df045a1f123fe85e57",
+    "exact": true
+  }
+]

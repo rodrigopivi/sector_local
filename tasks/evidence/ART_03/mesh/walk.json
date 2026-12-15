@@ -1,0 +1,3094 @@
+[
+ {
+  "mode": "high",
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.59",
+  "totals": [
+   {
+    "entry": "/assets/index-BqUp8SN2.js",
+    "transfer": 271426,
+    "ms": 1.2000000476837158,
+    "draws": 1559,
+    "submitted": 52428705
+   },
+   {
+    "entry": "/assets/index-Bf7pZcC8.js",
+    "transfer": 271459,
+    "ms": 1.2999999523162842,
+    "draws": 1559,
+    "submitted": 52428705
+   }
+  ],
+  "views": [
+   {
+    "file": "Flores-0.png",
+    "distance": 74,
+    "sha256": [
+     "b7bcddb679b5f83c360584c76e8fa5c8fd18039e25ba877fcb24926d9fe0995e",
+     "f8c5d45f3e37ed0ce3238db24c01a66064d38ec4baa9cf1b4856aab35b2e8e50"
+    ],
+    "delta": {
+     "pixels": 2473,
+     "channels": 4289,
+     "max": 10,
+     "box": [
+      10,
+      4,
+      1278,
+      205
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-1.png",
+    "distance": 74.25,
+    "sha256": [
+     "d38c9b4e478ca5a84500daa47eb4e5d51bb281953536b5c731e7947db6e241e8",
+     "5a5853f179fe99b930b7eabe747fdad771b84965da16ffbd4db2112bfd7e98fc"
+    ],
+    "delta": {
+     "pixels": 2504,
+     "channels": 4407,
+     "max": 8,
+     "box": [
+      6,
+      4,
+      1279,
+      207
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-2.png",
+    "distance": 74.5,
+    "sha256": [
+     "bdaff30b8543fb0b6764a4c71840dff2ee3bba1fbf10ea13d3b21fe3f1bdb088",
+     "c1ff9f32c90a81ee4f766a6713a02ff59ef3c2bfe96a3f84122dc93de5a4eb19"
+    ],
+    "delta": {
+     "pixels": 2380,
+     "channels": 4099,
+     "max": 7,
+     "box": [
+      4,
+      7,
+      1279,
+      216
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-3.png",
+    "distance": 74.75,
+    "sha256": [
+     "919eb58437e3c27ef7d9c1e6b364f7c142a3a6a0ed0ed930f713611ce61023f5",
+     "3a3f5703cf00822a8889632eff707311ccfe5f80272b893951eb9ffd73190d61"
+    ],
+    "delta": {
+     "pixels": 2503,
+     "channels": 4441,
+     "max": 7,
+     "box": [
+      1,
+      0,
+      1279,
+      208
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-4.png",
+    "distance": 75,
+    "sha256": [
+     "1af7c3576d73a8cb65c98237459c80e50efb2858b568a8caff05d52c66a984a8",
+     "869939d15dc32d75f5f48326ff5d50f60b30c906ee31264bcf000a52877310c2"
+    ],
+    "delta": {
+     "pixels": 2421,
+     "channels": 4178,
+     "max": 6,
+     "box": [
+      2,
+      0,
+      1279,
+      217
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-5.png",
+    "distance": 75.25,
+    "sha256": [
+     "048b936d61896dc601561ada3049a0381c4ac2b9f76b50649c51c4c64d868564",
+     "ce4988397748261a1cd9f2fdbd762fe152e884caef0f8aea8ae64e7a728743ad"
+    ],
+    "delta": {
+     "pixels": 2447,
+     "channels": 4212,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1208,
+      216
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-6.png",
+    "distance": 75.5,
+    "sha256": [
+     "b87d906f7c7e0b8307ee7ec8f898f996c8e0376db4d9f108410bdf6feafafe45",
+     "36c273f2417de5a5812f725de097c43d6b48cb64be03f0f5fd8954b464dbdb5a"
+    ],
+    "delta": {
+     "pixels": 2399,
+     "channels": 4209,
+     "max": 6,
+     "box": [
+      2,
+      0,
+      1229,
+      203
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-7.png",
+    "distance": 75.75,
+    "sha256": [
+     "b1b045840f0d03a09716dfaeb38ab5233414a6adf586b642769222f127768d9c",
+     "c9b54e070049c2f57f92890d7df885df0f87ccf94525a15c16aa45a460b8e3f6"
+    ],
+    "delta": {
+     "pixels": 2584,
+     "channels": 4523,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1249,
+      202
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-8.png",
+    "distance": 76,
+    "sha256": [
+     "c66f4031daee86ad6ae1582820079fe73d78bd5e5428d2c21415a98565ffeb91",
+     "e8e65d3f7472ee285cb176ebb01b91b8a953552aa64cb8741fef81a69b1ee797"
+    ],
+    "delta": {
+     "pixels": 2753,
+     "channels": 4797,
+     "max": 6,
+     "box": [
+      3,
+      1,
+      1269,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-9.png",
+    "distance": 76.25,
+    "sha256": [
+     "17d8e4049bb5293b2ccacb4d73fd781a5bf0ed65e563f856a930d927f2ca71b8",
+     "251328724d19615f0d8ec304cdda1503bd2a40e94d9656cfff09c79d06385c87"
+    ],
+    "delta": {
+     "pixels": 2712,
+     "channels": 4858,
+     "max": 8,
+     "box": [
+      5,
+      1,
+      1279,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.1000001430511475
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-10.png",
+    "distance": 76.5,
+    "sha256": [
+     "1a64c6584d055b9bbf712fd3588cd0df71ae382748ea83540ecd8c143090ad3f",
+     "54fc608082fadcb1eae29d4562f0e5bc9e85c36da0bb9e4116e88f7d8670e0c7"
+    ],
+    "delta": {
+     "pixels": 2810,
+     "channels": 4938,
+     "max": 6,
+     "box": [
+      1,
+      0,
+      1279,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-11.png",
+    "distance": 76.75,
+    "sha256": [
+     "ae89e3d465bcf901a4400d14d5739add62cf0ac6dd1bde7eb3525bb4b852319a",
+     "119e98b3eb364d8e88354b9ef35cf72663e49bf55b6ee230361f6a6892b77769"
+    ],
+    "delta": {
+     "pixels": 2799,
+     "channels": 4939,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      217
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-12.png",
+    "distance": 77,
+    "sha256": [
+     "8bd9b4e2da11685f3a0e80a39a1e889fbd3a5d4a1c05bced9cb04bd84d47496e",
+     "690f57d7063c2e11faccdef73b376a0d9c3bc33169b8373507a6778645f636db"
+    ],
+    "delta": {
+     "pixels": 2744,
+     "channels": 4797,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      217
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-13.png",
+    "distance": 77.25,
+    "sha256": [
+     "74efbf7410e424193a7bc76fff4697a0ba0317e09845f72e553a805574fa94dd",
+     "d29b9ba0ab06644ec190aa3d36cbbad856d378ce1863312ef8b9154bb703a213"
+    ],
+    "delta": {
+     "pixels": 2724,
+     "channels": 4863,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      207
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-14.png",
+    "distance": 77.5,
+    "sha256": [
+     "151b27d860712a7a99aa06fad793c11214631fa67a98b7182c66a30e31844dce",
+     "1a5184cb67ac23c65aad04e37081bc502e1a39fc5f2fcf26bffbb8f093cf3e55"
+    ],
+    "delta": {
+     "pixels": 2781,
+     "channels": 4851,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1279,
+      199
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-15.png",
+    "distance": 77.75,
+    "sha256": [
+     "ff645486753d716668d7a6760b57bcc4eece886447ca8dfaff477750a48f83ca",
+     "0261fa8b2df70523e28d4fc5cde15decb2fd0af21dcba5d8a0ed6b69795034d7"
+    ],
+    "delta": {
+     "pixels": 2806,
+     "channels": 4898,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      213
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.1999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-16.png",
+    "distance": 78,
+    "sha256": [
+     "d2208b11c1c8ab65406fab8075746ce89c2695beb6fc58405edc238a1bf3884c",
+     "7b13d4c0f6a3a99ecf87975e094c141074fae5eb59e01a2d9ba5d5877cc122c0"
+    ],
+    "delta": {
+     "pixels": 2801,
+     "channels": 4923,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1279,
+      205
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-17.png",
+    "distance": 78.25,
+    "sha256": [
+     "34f48ce8fa82552c90d84a39cfb1367673fadb73e39e99532d315a211aa19131",
+     "706e18fb7e05e7867f99f74edb484c310029a1764ee25a7554597255783213e1"
+    ],
+    "delta": {
+     "pixels": 2720,
+     "channels": 4687,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      212
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-18.png",
+    "distance": 78.5,
+    "sha256": [
+     "64f8bb2cf104fe67bdfc2c136bf6e7027b9d5e437c1f36a08d0092ac202b4b45",
+     "93e5395afbb2669fbcba0f1d4acd2ec192a48eb9ed919547798dd528a6e7348e"
+    ],
+    "delta": {
+     "pixels": 2696,
+     "channels": 4745,
+     "max": 8,
+     "box": [
+      0,
+      0,
+      1279,
+      203
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-19.png",
+    "distance": 78.75,
+    "sha256": [
+     "0c13266caf850573216ebfd1c7e850b5fb61a4a091784e3c475d7aacf3cfe07b",
+     "26237ba6d164c6bed91e9c15c712441c222bbb47667a746b149cabe46f7e5f4a"
+    ],
+    "delta": {
+     "pixels": 2628,
+     "channels": 4676,
+     "max": 7,
+     "box": [
+      1,
+      0,
+      1279,
+      218
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-20.png",
+    "distance": 79,
+    "sha256": [
+     "bb735036ff2f22ad29d56e5a8dcea6614946dcf2258fe575b077c1e5df3c13e4",
+     "45195baf95b54887900077706d33f9c6cfec8eac101fb6b67c07aa5967804d8b"
+    ],
+    "delta": {
+     "pixels": 2623,
+     "channels": 4723,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      202
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-21.png",
+    "distance": 79.25,
+    "sha256": [
+     "b9ddd50febd3188036ad8e6da5cd21fe0cb13a426f1f178edc0fe5d807e67f2b",
+     "4d141379ebfa6ccbdf2c17d74091774391e29f60088de613e607ac4caf2bd2ca"
+    ],
+    "delta": {
+     "pixels": 2622,
+     "channels": 4681,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      211
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-22.png",
+    "distance": 79.5,
+    "sha256": [
+     "fe4c1edf4f3e8858ce952f5ce66340f0d21648b452af8a45fec8381a08a7b10e",
+     "13c8906424e0eeb01a7f541e8f75437fadfbdf3a3c525689ecce30cffdb2241f"
+    ],
+    "delta": {
+     "pixels": 2614,
+     "channels": 4627,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      211
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-23.png",
+    "distance": 79.75,
+    "sha256": [
+     "fc921ca4211b20d700c92b40419e0ffa66d747c980893952f22994c11eb24d97",
+     "4a75c4537a8b0b9c267f1cda9d096b11f79aa6c35a15f590ade527ce0055f10f"
+    ],
+    "delta": {
+     "pixels": 2649,
+     "channels": 4735,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1279,
+      215
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-24.png",
+    "distance": 80,
+    "sha256": [
+     "f021d6121951e0392d7b8750e74aaf9ffd195fbf7b5984e91d9af2c9f2ee4fa8",
+     "f6892a73e2af43c6c1d50f6d79ca715a4d777e06d62d31df045a1f123fe85e57"
+    ],
+    "delta": {
+     "pixels": 2543,
+     "channels": 4497,
+     "max": 8,
+     "box": [
+      0,
+      0,
+      1279,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.3999998569488525
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "high",
+  "backend": "WebGL2",
+  "chrome": "159.0.8154.59",
+  "totals": [
+   {
+    "entry": "/assets/index-BqUp8SN2.js",
+    "transfer": 271426,
+    "ms": 1.1000001430511475,
+    "draws": 1559,
+    "submitted": 52428705
+   },
+   {
+    "entry": "/assets/index-Bf7pZcC8.js",
+    "transfer": 271459,
+    "ms": 1.2000000476837158,
+    "draws": 1559,
+    "submitted": 52428705
+   }
+  ],
+  "views": [
+   {
+    "file": "Flores-0.png",
+    "distance": 74,
+    "sha256": [
+     "d959eb1afc65f7a789a1d04a9cfb3b4eb6b8d7a91e8488ef4556ff07aa5c078e",
+     "d959eb1afc65f7a789a1d04a9cfb3b4eb6b8d7a91e8488ef4556ff07aa5c078e"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-1.png",
+    "distance": 74.25,
+    "sha256": [
+     "a7cbca89fc11187d6a4ad407edb604e0bbd2f5f1cc69ab057e166efeb6a694fb",
+     "a7cbca89fc11187d6a4ad407edb604e0bbd2f5f1cc69ab057e166efeb6a694fb"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-2.png",
+    "distance": 74.5,
+    "sha256": [
+     "2d5d72f63760c689f5c6352458d48d4fe356314bd4f082d992a1d88803f40ebd",
+     "2d5d72f63760c689f5c6352458d48d4fe356314bd4f082d992a1d88803f40ebd"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 0.9000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-3.png",
+    "distance": 74.75,
+    "sha256": [
+     "15deb77808651d41eb994583b7a1f14c1e6cda5d8cc532aa1ccad6a8ee52756d",
+     "15deb77808651d41eb994583b7a1f14c1e6cda5d8cc532aa1ccad6a8ee52756d"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-4.png",
+    "distance": 75,
+    "sha256": [
+     "eeae7f5cbf3427a6625c421d032bd1001bf17f099b11cf3d249e87553ea2362c",
+     "eeae7f5cbf3427a6625c421d032bd1001bf17f099b11cf3d249e87553ea2362c"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-5.png",
+    "distance": 75.25,
+    "sha256": [
+     "a263b2b8b3d22ea7a98873fbfc4f193a1a7597d49f45a11c08b3e5c1dda84557",
+     "a263b2b8b3d22ea7a98873fbfc4f193a1a7597d49f45a11c08b3e5c1dda84557"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-6.png",
+    "distance": 75.5,
+    "sha256": [
+     "83fa1701bb65fa8bfa5f92adfacaa273671412ae008bde3498205d3b796297c4",
+     "83fa1701bb65fa8bfa5f92adfacaa273671412ae008bde3498205d3b796297c4"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 0.9000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-7.png",
+    "distance": 75.75,
+    "sha256": [
+     "fd9a1fe2b466ac564e78a7ada221144022b8e7d700cd33251f2b48196d1b061c",
+     "fd9a1fe2b466ac564e78a7ada221144022b8e7d700cd33251f2b48196d1b061c"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 0.8999998569488525
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-8.png",
+    "distance": 76,
+    "sha256": [
+     "f57dc7d82715149bc50300009b1b6d0d5c79f2bbbce8114fb2fa55462bdb57f1",
+     "f57dc7d82715149bc50300009b1b6d0d5c79f2bbbce8114fb2fa55462bdb57f1"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-9.png",
+    "distance": 76.25,
+    "sha256": [
+     "cf8514fedf7b03fca81ad105e9fe6c29f010d6464530be9ac4fb8d191ba224ca",
+     "cf8514fedf7b03fca81ad105e9fe6c29f010d6464530be9ac4fb8d191ba224ca"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-10.png",
+    "distance": 76.5,
+    "sha256": [
+     "7a411b1ceaadb1cc9a23e99815d80c749fbb88418485a93802fb9eaaabf138b8",
+     "7a411b1ceaadb1cc9a23e99815d80c749fbb88418485a93802fb9eaaabf138b8"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-11.png",
+    "distance": 76.75,
+    "sha256": [
+     "e7787bedecf51ca3a27464e7a3ef6524ca405cd9d56d8a73776895d517515380",
+     "e7787bedecf51ca3a27464e7a3ef6524ca405cd9d56d8a73776895d517515380"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-12.png",
+    "distance": 77,
+    "sha256": [
+     "a89e4b5b97c3957c48c0d629a307ed375c68801052be2ede4fbbebeac7d08803",
+     "a89e4b5b97c3957c48c0d629a307ed375c68801052be2ede4fbbebeac7d08803"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.1000001430511475
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-13.png",
+    "distance": 77.25,
+    "sha256": [
+     "733e299f4e16dc2036741602f027850343ae335bc6f93ee1668f23ec7ed5132e",
+     "733e299f4e16dc2036741602f027850343ae335bc6f93ee1668f23ec7ed5132e"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-14.png",
+    "distance": 77.5,
+    "sha256": [
+     "01f9f44a7d7c50d4926b7c0685a1c8d962c1d73cd1efa554e51ced7cea4aa66e",
+     "01f9f44a7d7c50d4926b7c0685a1c8d962c1d73cd1efa554e51ced7cea4aa66e"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-15.png",
+    "distance": 77.75,
+    "sha256": [
+     "9f316eb3a6233d785f1c83b00c4fd8eb7ca609b915cd9ba7257cdbab274d2c77",
+     "9f316eb3a6233d785f1c83b00c4fd8eb7ca609b915cd9ba7257cdbab274d2c77"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-16.png",
+    "distance": 78,
+    "sha256": [
+     "8f9ac7575caed467729d13dfe7fb37afb117fef1143dc330af3eeeb244b0f20d",
+     "8f9ac7575caed467729d13dfe7fb37afb117fef1143dc330af3eeeb244b0f20d"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-17.png",
+    "distance": 78.25,
+    "sha256": [
+     "24c88cc5e10feea91571da7bc9fe11857041d9c8a8e22901ff947ce5a8806c12",
+     "24c88cc5e10feea91571da7bc9fe11857041d9c8a8e22901ff947ce5a8806c12"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-18.png",
+    "distance": 78.5,
+    "sha256": [
+     "19c3d75a1ae3784090513964a8a0fa7c9116e28701d32375468dd61938b88b3c",
+     "19c3d75a1ae3784090513964a8a0fa7c9116e28701d32375468dd61938b88b3c"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-19.png",
+    "distance": 78.75,
+    "sha256": [
+     "48cb5eed372c522263aaf2e4b73b6bfb33d124c7d6f538a82ee8e0a6468b7f6f",
+     "48cb5eed372c522263aaf2e4b73b6bfb33d124c7d6f538a82ee8e0a6468b7f6f"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1000001430511475
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-20.png",
+    "distance": 79,
+    "sha256": [
+     "eae8f57cda8bdf17f9c30857e59c80b9ad397c18d70617c31cc06ceb1905cd19",
+     "eae8f57cda8bdf17f9c30857e59c80b9ad397c18d70617c31cc06ceb1905cd19"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-21.png",
+    "distance": 79.25,
+    "sha256": [
+     "73c6c19502fe2ee6705a7f2b0ba8c5184fb7abd3ae7a803e52f9b85ddbb84008",
+     "73c6c19502fe2ee6705a7f2b0ba8c5184fb7abd3ae7a803e52f9b85ddbb84008"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1000001430511475
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-22.png",
+    "distance": 79.5,
+    "sha256": [
+     "9286ca985f3ef1df92f8e2d1bbab81923e0054435ac13ca8876827806eff9255",
+     "9286ca985f3ef1df92f8e2d1bbab81923e0054435ac13ca8876827806eff9255"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-23.png",
+    "distance": 79.75,
+    "sha256": [
+     "2f7d34783043cce10330fb8ae5f64f8c062d914ff503540e380b2c66e4de7178",
+     "2f7d34783043cce10330fb8ae5f64f8c062d914ff503540e380b2c66e4de7178"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1000001430511475
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-24.png",
+    "distance": 80,
+    "sha256": [
+     "4bacc54887b83e2dc46c24a6ed3a62066015aa2ce6290c1cb2076206a626b16d",
+     "4bacc54887b83e2dc46c24a6ed3a62066015aa2ce6290c1cb2076206a626b16d"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "low",
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.59",
+  "totals": [
+   {
+    "entry": "/assets/index-BqUp8SN2.js",
+    "transfer": 271426,
+    "ms": 1.1999998092651367,
+    "draws": 1559,
+    "submitted": 52428705
+   },
+   {
+    "entry": "/assets/index-Bf7pZcC8.js",
+    "transfer": 271459,
+    "ms": 1.2000000476837158,
+    "draws": 1559,
+    "submitted": 52428705
+   }
+  ],
+  "views": [
+   {
+    "file": "Flores-0.png",
+    "distance": 74,
+    "sha256": [
+     "0d0d9a00e00288e1d437f6c3e56031cfb55e9f8f2cdebc5d493ac54e42d8f63a",
+     "ca06011ce130bee23227cb342e8668c59fdeee783d1aa9d2970f2aa8c18932f3"
+    ],
+    "delta": {
+     "pixels": 2473,
+     "channels": 4289,
+     "max": 10,
+     "box": [
+      10,
+      4,
+      1278,
+      205
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-1.png",
+    "distance": 74.25,
+    "sha256": [
+     "1304ff81386048d2317612dd13a27ce33174c54ed9106e1c731e9fdf192e892b",
+     "fed16876e4e6c7bbf2398ac0cb73a070f780e0a0fac1549c8af4204fb8b16071"
+    ],
+    "delta": {
+     "pixels": 2504,
+     "channels": 4407,
+     "max": 8,
+     "box": [
+      6,
+      4,
+      1279,
+      207
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.6000001430511475
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-2.png",
+    "distance": 74.5,
+    "sha256": [
+     "5bdf36506a90dbd144ff662fd308b129798d424c38aaadd847e9d8e721caf6df",
+     "0a8d733fb35e86fb789e6490fa4c50106557b91efbcddbe7a941e1ed8c0a8650"
+    ],
+    "delta": {
+     "pixels": 2380,
+     "channels": 4099,
+     "max": 7,
+     "box": [
+      4,
+      7,
+      1279,
+      216
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 0.9000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-3.png",
+    "distance": 74.75,
+    "sha256": [
+     "1d0e8bceee8c2cfd5d9b085c630de58d5b9b5e36115f76ede7179f83e5574f4b",
+     "2236772f70c8eb4bda8b9780b6dfca609a7e8b958569d75eca3f25763490bf13"
+    ],
+    "delta": {
+     "pixels": 2503,
+     "channels": 4441,
+     "max": 7,
+     "box": [
+      1,
+      0,
+      1279,
+      208
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-4.png",
+    "distance": 75,
+    "sha256": [
+     "58898928567e29ebb4d80ea6258008f2b31762b676cc234df66a201ff175f830",
+     "1499f7df7a67e7d74a52d0fe6c36c98bd4d5b1866e8c0ca35db7b40b21c1421b"
+    ],
+    "delta": {
+     "pixels": 2421,
+     "channels": 4178,
+     "max": 6,
+     "box": [
+      2,
+      0,
+      1279,
+      217
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-5.png",
+    "distance": 75.25,
+    "sha256": [
+     "40b64fcdad28099263e7157a184daafcbdf9aa8dac93d062d9bbbaf6d80e197b",
+     "120802c54b5fa8f4af18e3ecf6369f9d65ec11c79585365c5c169763dcd20213"
+    ],
+    "delta": {
+     "pixels": 2447,
+     "channels": 4212,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1208,
+      216
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-6.png",
+    "distance": 75.5,
+    "sha256": [
+     "10d38302482fdf267eae723818e5e5aa911ef0c55d6595a018bb9bc083f847db",
+     "9583f1642512de805c7fe6ef6b654d6560751b841acbd1ebc287bef6e630cc87"
+    ],
+    "delta": {
+     "pixels": 2399,
+     "channels": 4209,
+     "max": 6,
+     "box": [
+      2,
+      0,
+      1229,
+      203
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-7.png",
+    "distance": 75.75,
+    "sha256": [
+     "69b1152eb09b5135828deefb157ecbd0722cdcb3c07b8d5b6c93e6bc90477e9e",
+     "b2e9d134289c6bcdae12f2439ea1e9b9ee6251edd89bd4d1838275cee9885aef"
+    ],
+    "delta": {
+     "pixels": 2584,
+     "channels": 4523,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1249,
+      202
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-8.png",
+    "distance": 76,
+    "sha256": [
+     "28b0d7783556e2e43b35ea36c5f006979c1143aaf2d56b95342c9b53cd797915",
+     "18c282b1e40aab4e588004ce711ea85dec805de2ceadd9ad5b249dc85f15b4f4"
+    ],
+    "delta": {
+     "pixels": 2753,
+     "channels": 4797,
+     "max": 6,
+     "box": [
+      3,
+      1,
+      1269,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 0.9000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.1999998092651367
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-9.png",
+    "distance": 76.25,
+    "sha256": [
+     "2d1955dffb854f06fdb16c0573df7066bb10d9784e85b89c9ebb0a301b42bd73",
+     "8a5ce0246d0142d18bebc0f89ab0f52fe6ab46927318f4b39b1283ec9318178a"
+    ],
+    "delta": {
+     "pixels": 2712,
+     "channels": 4858,
+     "max": 8,
+     "box": [
+      5,
+      1,
+      1279,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 0.9000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-10.png",
+    "distance": 76.5,
+    "sha256": [
+     "6e0147794bd0ed75cfaf04521f7398e1ce200984ee544e2b5247ce094d8833db",
+     "574bba6214876ee67ae3f8bb735a58f4a812091a81f31841e1888dd85af5d101"
+    ],
+    "delta": {
+     "pixels": 2810,
+     "channels": 4938,
+     "max": 6,
+     "box": [
+      1,
+      0,
+      1279,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-11.png",
+    "distance": 76.75,
+    "sha256": [
+     "954791af3e60a815a2e68e88a139c5a2fa3c5f7d263627d5d3f625a2824a95d5",
+     "bcff393ae36311e5154536df4f092e007d89b5f35c9d87b175ec23040df9e2a1"
+    ],
+    "delta": {
+     "pixels": 2799,
+     "channels": 4939,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      217
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-12.png",
+    "distance": 77,
+    "sha256": [
+     "94da0993fa71e20214da02f298635b24c060c29196ea2a2c84a3b950aa324032",
+     "5fc8f17d71e271e4cea30dcc6be705c4352bccfc37b97152fed91b331914131c"
+    ],
+    "delta": {
+     "pixels": 2744,
+     "channels": 4797,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      217
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-13.png",
+    "distance": 77.25,
+    "sha256": [
+     "10331e790b1a68c2adbed302f9559bd4724ff5db99262bb6f134a575679ef020",
+     "fdfb69334ee67f0f277cc81d82f8ccc015db265087b51c05070e805e4881f316"
+    ],
+    "delta": {
+     "pixels": 2724,
+     "channels": 4863,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      207
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-14.png",
+    "distance": 77.5,
+    "sha256": [
+     "a557b52dc58e7b5af0658de3186e4f83c3b56fa6468222883b09fa705bb654a7",
+     "8fb5d55c74f93ac43236eba0e634d0c0cc3de10723e4e415c4495bc1bcc9deee"
+    ],
+    "delta": {
+     "pixels": 2781,
+     "channels": 4851,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1279,
+      199
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.1999998092651367
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-15.png",
+    "distance": 77.75,
+    "sha256": [
+     "e5d0080b45e00adab6558638fc0c75fb79867412632902f39a49c55c3a1cd99b",
+     "436d634244c2239dd805988579e8e19a32447399ec4da18c92f070ba88fe9185"
+    ],
+    "delta": {
+     "pixels": 2806,
+     "channels": 4898,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      213
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-16.png",
+    "distance": 78,
+    "sha256": [
+     "a04db81966856b264845ca96a06aa996ae4515a1e3077b94f7bf20ac1534abe8",
+     "4dc508f5a5ac497048e2b4b3c74a58eff0e829b7d7b1fa33088c90a01d8d2310"
+    ],
+    "delta": {
+     "pixels": 2801,
+     "channels": 4923,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1279,
+      205
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.1999998092651367
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-17.png",
+    "distance": 78.25,
+    "sha256": [
+     "b85c2710f0725f254a757f10f80c61c6b862fd3083aa9d2eacb5a7892f666993",
+     "6a1acb8a8342ff328a847575a223396a33a45f83ba2a829188c380eeafc5dce9"
+    ],
+    "delta": {
+     "pixels": 2720,
+     "channels": 4687,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      212
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.1999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-18.png",
+    "distance": 78.5,
+    "sha256": [
+     "4cc607efec0a3c29646e6e618c1b01c5d2bfb1c39d1d492004d1d4926f392407",
+     "e05c32b70b94739a22a6be9246edb19dec70d0baa879624de7978ec5e127502a"
+    ],
+    "delta": {
+     "pixels": 2696,
+     "channels": 4745,
+     "max": 8,
+     "box": [
+      0,
+      0,
+      1279,
+      203
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1999998092651367
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-19.png",
+    "distance": 78.75,
+    "sha256": [
+     "a3c6ddf8312246e76e94dc801b1c7e3a9952839877a54cfa80189b7d9e59e1c5",
+     "8720985571a71c7d695cbda25bb6dee9b5c2aabf5531b8eea8a54ffc9cdbd984"
+    ],
+    "delta": {
+     "pixels": 2628,
+     "channels": 4676,
+     "max": 7,
+     "box": [
+      1,
+      0,
+      1279,
+      218
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-20.png",
+    "distance": 79,
+    "sha256": [
+     "e9cdb07848b30b781f6d8e0497361d5f6c83de6cc9448893cc2530606cb2bf48",
+     "8495bf3236e70cd9517e3f6b479da1a8bece074421f33d5c2be6e4595a6d50e7"
+    ],
+    "delta": {
+     "pixels": 2623,
+     "channels": 4723,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      202
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-21.png",
+    "distance": 79.25,
+    "sha256": [
+     "ad1ba89d3d084c20f88325452acc4648ead8a465022fd17ff72d4831525b638d",
+     "2d837313e3792a71757968f3754e518edb656505f4dcffea4abb9155d6614bca"
+    ],
+    "delta": {
+     "pixels": 2622,
+     "channels": 4681,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      211
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-22.png",
+    "distance": 79.5,
+    "sha256": [
+     "9e1769fee068d394494c4d8a2c1aa997890a72fbc2e06408f3a5ce4cd4a1a341",
+     "c8e939c6ca1824e4530d0b3e0281e545d6b0a199dccce9f8ad24a6c900fdfb4b"
+    ],
+    "delta": {
+     "pixels": 2614,
+     "channels": 4627,
+     "max": 6,
+     "box": [
+      0,
+      0,
+      1279,
+      211
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1999998092651367
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-23.png",
+    "distance": 79.75,
+    "sha256": [
+     "89f8310c58fc78a196fd342fe4e95054ffd320f0b89ecd1473a32fd999de4ff5",
+     "9ecdbdc11e8df32c814482297ecf2aa95773a6b13b153e21d0b4fac4a670f245"
+    ],
+    "delta": {
+     "pixels": 2649,
+     "channels": 4735,
+     "max": 7,
+     "box": [
+      0,
+      0,
+      1279,
+      215
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1999998092651367
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-24.png",
+    "distance": 80,
+    "sha256": [
+     "a57b5d226dd046ae2c990ba40a33aa8ee2dceb314d98a0f54af460ea4f055475",
+     "505315b8a466e384e1b3d6424065075886a2705809d9f7aeee01d192a206ebe0"
+    ],
+    "delta": {
+     "pixels": 2543,
+     "channels": 4497,
+     "max": 8,
+     "box": [
+      0,
+      0,
+      1279,
+      219
+     ]
+    },
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1000001430511475
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "low",
+  "backend": "WebGL2",
+  "chrome": "159.0.8154.59",
+  "totals": [
+   {
+    "entry": "/assets/index-BqUp8SN2.js",
+    "transfer": 271426,
+    "ms": 1.0999999046325684,
+    "draws": 1559,
+    "submitted": 52428705
+   },
+   {
+    "entry": "/assets/index-Bf7pZcC8.js",
+    "transfer": 271459,
+    "ms": 1.2999999523162842,
+    "draws": 1559,
+    "submitted": 52428705
+   }
+  ],
+  "views": [
+   {
+    "file": "Flores-0.png",
+    "distance": 74,
+    "sha256": [
+     "e5680ce1b5e829d68f16305d6e69ae8ca8aaa4573be143f2ac8fb19b863c0895",
+     "e5680ce1b5e829d68f16305d6e69ae8ca8aaa4573be143f2ac8fb19b863c0895"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-1.png",
+    "distance": 74.25,
+    "sha256": [
+     "23cb8a61f74e9542137fd469a765e1c5c4bb767126710d23e79b8edf2b3ad5e5",
+     "23cb8a61f74e9542137fd469a765e1c5c4bb767126710d23e79b8edf2b3ad5e5"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-2.png",
+    "distance": 74.5,
+    "sha256": [
+     "c4c68809be4b072a8ecfe2085361a23d5b84aea5e4698eefe66e2cb3847000b3",
+     "c4c68809be4b072a8ecfe2085361a23d5b84aea5e4698eefe66e2cb3847000b3"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-3.png",
+    "distance": 74.75,
+    "sha256": [
+     "5c5ef2bf97cba05e637686a4db96657026f6148a521d82244819fa4dd2176cef",
+     "5c5ef2bf97cba05e637686a4db96657026f6148a521d82244819fa4dd2176cef"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.1999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-4.png",
+    "distance": 75,
+    "sha256": [
+     "a6c852e4acc5fd76b1b7ac74473449dab998a41e4d8b96884d171d462b1e20e5",
+     "a6c852e4acc5fd76b1b7ac74473449dab998a41e4d8b96884d171d462b1e20e5"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-5.png",
+    "distance": 75.25,
+    "sha256": [
+     "6ec57d9fccbe28fda0894a4fc66b4f91b4ef96b8ac381e4524195ebe2100c56f",
+     "6ec57d9fccbe28fda0894a4fc66b4f91b4ef96b8ac381e4524195ebe2100c56f"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-6.png",
+    "distance": 75.5,
+    "sha256": [
+     "e56826c223aa6f3a48821af20d1793e69cf6a138bc904643f7d22c8ef9e8148b",
+     "e56826c223aa6f3a48821af20d1793e69cf6a138bc904643f7d22c8ef9e8148b"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-7.png",
+    "distance": 75.75,
+    "sha256": [
+     "0429fc0b75102c3719e37755659e6468dbb6c33a82bd9ed21a409bf5b5806851",
+     "0429fc0b75102c3719e37755659e6468dbb6c33a82bd9ed21a409bf5b5806851"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-8.png",
+    "distance": 76,
+    "sha256": [
+     "5d28ad505d94f439aef1aafae8e7eeeda0f3340c704b987ee5b4aa8be36837f7",
+     "5d28ad505d94f439aef1aafae8e7eeeda0f3340c704b987ee5b4aa8be36837f7"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.1000001430511475
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-9.png",
+    "distance": 76.25,
+    "sha256": [
+     "c01ac80964a7ed000581f936ae1769fa84c4993974e8c6dd551e1a9699cd2a4a",
+     "c01ac80964a7ed000581f936ae1769fa84c4993974e8c6dd551e1a9699cd2a4a"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-10.png",
+    "distance": 76.5,
+    "sha256": [
+     "bfe9281b8367d6fec7a91122b0f4132cad189d43ffa853718ef4370897957325",
+     "bfe9281b8367d6fec7a91122b0f4132cad189d43ffa853718ef4370897957325"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.2000000476837158
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.5
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-11.png",
+    "distance": 76.75,
+    "sha256": [
+     "b7c0042f0b974b1a921911e976c10899f300006f792473ef06070a14bc54e146",
+     "b7c0042f0b974b1a921911e976c10899f300006f792473ef06070a14bc54e146"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2168097,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-12.png",
+    "distance": 77,
+    "sha256": [
+     "1e9ade4b4e64ce2699fa340ecb44233b46a51b4de035bd25adb612a40a4fa345",
+     "1e9ade4b4e64ce2699fa340ecb44233b46a51b4de035bd25adb612a40a4fa345"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.1999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-13.png",
+    "distance": 77.25,
+    "sha256": [
+     "7ae581d97341cfd6a2635984ec32a6684b03116aa3afaf450b9bd8f48a3cfabf",
+     "7ae581d97341cfd6a2635984ec32a6684b03116aa3afaf450b9bd8f48a3cfabf"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-14.png",
+    "distance": 77.5,
+    "sha256": [
+     "a0a698c18061159df307f9d83b4f6a780a4941a8f58bd352537b15a04a2eba07",
+     "a0a698c18061159df307f9d83b4f6a780a4941a8f58bd352537b15a04a2eba07"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.1000001430511475
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-15.png",
+    "distance": 77.75,
+    "sha256": [
+     "25691cbf9af1211ca69067014babc088099841615ccfc4d923229e4cf57fc1ac",
+     "25691cbf9af1211ca69067014babc088099841615ccfc4d923229e4cf57fc1ac"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 63,
+       "vertices": 2236137,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-16.png",
+    "distance": 78,
+    "sha256": [
+     "6c161efee5cb2a3a93d3b5abe0db95285cc089b07e8c343f9e5e0fe76462555f",
+     "6c161efee5cb2a3a93d3b5abe0db95285cc089b07e8c343f9e5e0fe76462555f"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-17.png",
+    "distance": 78.25,
+    "sha256": [
+     "6836a8c2d29e479f297192ed78f61b92ec36fa28e9b542818f6def2c941a1781",
+     "6836a8c2d29e479f297192ed78f61b92ec36fa28e9b542818f6def2c941a1781"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 0.9000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 62,
+       "vertices": 1985577,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-18.png",
+    "distance": 78.5,
+    "sha256": [
+     "44952d37e3ad18f07ef958030eaf9dfcda6fb1403ff2b8f5ee6bedfd76b13423",
+     "44952d37e3ad18f07ef958030eaf9dfcda6fb1403ff2b8f5ee6bedfd76b13423"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.1999998092651367
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.7999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-19.png",
+    "distance": 78.75,
+    "sha256": [
+     "af9277363ad1ea5672b8320bc8e69b1454789fc248a06932b942c87547595db3",
+     "af9277363ad1ea5672b8320bc8e69b1454789fc248a06932b942c87547595db3"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-20.png",
+    "distance": 79,
+    "sha256": [
+     "e827f52ee3cdfe9e32aafa24ee44b228f10a410c618be5023a0f461a866b79dd",
+     "e827f52ee3cdfe9e32aafa24ee44b228f10a410c618be5023a0f461a866b79dd"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.9000000953674316
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.9000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-21.png",
+    "distance": 79.25,
+    "sha256": [
+     "95f74f15461bcc9f3a7516fb1bafcb519d8eac9fa10c50dc86341eda07f0b4b9",
+     "95f74f15461bcc9f3a7516fb1bafcb519d8eac9fa10c50dc86341eda07f0b4b9"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1.0999999046325684
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-22.png",
+    "distance": 79.5,
+    "sha256": [
+     "a70e5643aea45a39adc6b6a3be7e96c62cbdf797302265999307a984736b3896",
+     "a70e5643aea45a39adc6b6a3be7e96c62cbdf797302265999307a984736b3896"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.7999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.7999999523162842
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-23.png",
+    "distance": 79.75,
+    "sha256": [
+     "6ae34f48d4495d7e5deb5ae4521897c21998b0e81262f72124c6e8838b2db3ae",
+     "6ae34f48d4495d7e5deb5ae4521897c21998b0e81262f72124c6e8838b2db3ae"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.7999999523162842
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 0.9000000953674316
+      }
+     ]
+    ]
+   },
+   {
+    "file": "Flores-24.png",
+    "distance": 80,
+    "sha256": [
+     "c3e9606318c1acaed5c82d90a6bb97fd6a9ecf57c26c3c376b0636ae1f2e7688",
+     "c3e9606318c1acaed5c82d90a6bb97fd6a9ecf57c26c3c376b0636ae1f2e7688"
+    ],
+    "delta": 0,
+    "samples": [
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ],
+     [
+      {
+       "draws": 61,
+       "vertices": 1927977,
+       "cpu": 1
+      }
+     ]
+    ]
+   }
+  ]
+ }
+]
