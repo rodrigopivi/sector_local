@@ -58,9 +58,22 @@ test('side street door panels stay opaque below inset fanlights within the stree
       assert.equal(uv.getX(i+k),k%2)
       assert.equal(uv.getY(i+k),k<2?1:0)
       assert.equal(paneInfo.getZ(i+k),paneInfo.getZ(i))
+      assert.equal(paneInfo.getW(i+k),paneInfo.getW(i))
     }
   }
   assert.ok(variations.size>10)
+  // In the northwest street the first fanlight is on, the next is
+  // dark and the upstairs windows reverse those states.
+  function lamp(x,y){
+    const ray=new Raycaster(new Vector3(x,y,-73.9),new Vector3(0,0,-1))
+    const hit=ray.intersectObject(root,true)[0]
+    assert.equal(hit.object,light.object)
+    return paneInfo.getW(hit.face.a)
+  }
+  assert.equal(lamp(-69.9,3.6),1)
+  assert.equal(lamp(-66.15,3.6),0)
+  assert.equal(lamp(-69.9,7),0)
+  assert.equal(lamp(-66.15,7),1)
   for(const x of [-10,-9.2]){
     const door=surface(x,1.5)
     assert.equal(door.object.material.emissive.r,0)
@@ -122,7 +135,10 @@ test('terrace returns close setbacks and balcony rails face along the street',as
     const color=mesh.geometry.getAttribute('color')??mesh.geometry.getAttribute('paneInfo')
     assert.equal(color.normalized,true)
     assert.equal(color.itemSize,4)
-    for(let i=0;i<color.count;i++)assert.equal(color.getW(i),1)
+    for(let i=0;i<color.count;i++){
+      if(mesh.geometry.hasAttribute('paneInfo'))assert.ok([0,1].includes(color.getW(i)))
+      else assert.equal(color.getW(i),1)
+    }
   }
 })
 
