@@ -59,3 +59,31 @@ test('side street door panels stay opaque below inset fanlights within the stree
   }
   assert.ok(bytes<=4248988,'exceeded the previous street geometry buffer size')
 })
+
+test('terrace returns close setbacks and balcony rails face along the street',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {streets}=await server.ssrLoadModule('/src/streets.ts')
+  const root=streets(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
+  root.updateMatrixWorld()
+  const hit=(x,y,z,dx,dz)=>new Raycaster(new Vector3(x,y,z),new Vector3(dx,0,dz)).intersectObject(root,true)[0]
+  // The north terrace steps back after the third opening. The next
+  // property's upper silhouette drops, but the lower wall stays closed.
+  const left=hit(2.32,1.6,-120,0,-1),right=hit(2.48,1.6,-120,0,-1)
+  assert.ok(Math.abs(right.distance-left.distance-.76)<.001)
+  assert.ok(hit(2.32,6,-120,0,-1))
+  assert.equal(hit(2.48,6,-120,0,-1),undefined)
+  assert.ok(hit(3,2,-130.4,-1,0).distance<.61)
+  // Look at the right return of the first northwest balcony. A picket,
+  // an open gap and a handrail should be distinguishable from the side.
+  const side=(y,z)=>hit(-68.275,y,z,-1,0)?.distance??Infinity
+  assert.ok(Math.abs(side(5.85,-73.65)-1)<.001)
+  assert.ok(side(5.85,-73.55)>1.5)
+  assert.ok(Math.abs(side(6.33,-73.55)-1)<.001)
+  for(const mesh of root.children){
+    const color=mesh.geometry.getAttribute('color')
+    assert.equal(color.normalized,true)
+    assert.equal(color.itemSize,4)
+    for(let i=0;i<color.count;i++)assert.equal(color.getW(i),1)
+  }
+})
