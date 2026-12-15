@@ -130,3 +130,23 @@ Use the tour cameras and harness from db27553 on both builds. For the baseline u
 | WebGL 2 | 521 | 18,196,173 → 18,342,957 | 3.40 → 3.25 | 3.85 → 4.10 |
 
 Draw counts were unchanged. Counts sum mean frames per pose. Median instrumented callback time increased on WebGPU. Hardware and sustained frame timing remain open. Script transfer grew by 751 bytes with matched audit cameras. Geometry buffers grew by 37,536 bytes to 8,016,200 across the three frontages using `node tools/bake-scenery.mjs --arcades`. No extra runtime assets were introduced.
+
+## San Agustín pavement and arch cost
+
+[Step through 11 matched floor crops](joints/index.html) or inspect [samples, PNG hashes and deltas](joints/route.json). Each pair lists 9ec2b8e followed by 307b689. Use the latter's src/tour.ts and tools/check-scenery.mjs on both builds for matching cameras. Run `npm run build` then `SCENERY_DIR=qa-output/ART_03/joints-final node tools/check-scenery.mjs --joints` with a distinct directory for each build. Chrome 159 headless, 1280 × 720, DPR 1, reduced motion, seed 419. Each configuration covers 11 dawn poses spaced 1 cm apart, four other dawn views and two rainy night views.
+
+[Photo 30](../../../references/30.jpg) shows subdued but legible joints beneath the arches. The old floor flashed in dotted rows. The new rolled edges leave a quieter floor, though some diagonal joints fade too far at distance and the stone still looks warmer and more regular than the reference. The simpler arch curves read smoothly at this scale in the [night view](joints/rain.png). A narrower trial reduced bright spots but increased close dark spots from 152 to 321 on WebGPU High. The chosen 12 mm edge uses upward shading and a softer dark lip.
+
+Count pixels differing by more than 20 luma levels from the mean of four axial neighbors two pixels away, using Rec. 709 weights on 8-bit RGB. The walk samples 150 × 29 pixels at (375,670) in each frame. The close view samples 160 × 135 at (655,335). Mean absolute luma change across ten steps includes real camera motion. High and Low agreed within each renderer.
+
+| Renderer | Walk bright | Walk dark | Mean change | Close bright | Close dark |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WebGPU | 1246 → 0 | 9 → 1 | 0.941 → 0.699 | 329 → 3 | 152 → 117 |
+| WebGL 2 | 1235 → 0 | 8 → 1 | 0.942 → 0.712 | 334 → 3 | 155 → 120 |
+
+| 17 poses | Draws | Submitted elements | High CPU ms | Low CPU ms |
+| --- | ---: | ---: | ---: | ---: |
+| WebGPU | 908 | 27,894,383 → 26,591,183 | 4.30 → 4.00 | 3.50 → 3.90 |
+| WebGL 2 | 848 | 25,609,963 → 24,437,083 | 4.20 → 4.05 | 4.00 → 4.00 |
+
+Draw counts stayed constant. Counts sum per-pose means. CPU is the median instrumented callback across 12 samples per pose after four warmups. WebGPU Low regressed in this run. Sustained hardware frame times and shimmer outside these crops remain unverified. Entry transfer grew 318 bytes. The offline `node tools/bake-scenery.mjs --arcades` geometry estimate fell from 8,016,200 to 7,084,088 bytes excluding textures, instance matrices and driver overhead. No runtime assets added.
