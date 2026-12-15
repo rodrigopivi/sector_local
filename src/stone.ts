@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, DataTexture, ExtrudeGeometry, Shape, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial,
+  BufferGeometry, Float32BufferAttribute, DataTexture, ExtrudeGeometry, Shape, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial,
   RedFormat, RepeatWrapping, RGBAFormat, SRGBColorSpace, type MeshStandardMaterial,
 } from 'three/webgpu'
 import { materialColor, materialRoughness, mix, positionWorld, texture, vec2, vec3 } from 'three/tsl'
@@ -130,5 +130,34 @@ export function cutBlock(w:number,h:number,d:number,bevel:number,horizontal=fals
     p.setXYZ(i,fit(p.getX(i),w),fit(p.getY(i),height),fit(p.getZ(i),depth))
   }
   if(horizontal)g.rotateX(-Math.PI/2)
+  return g
+}
+
+// The arcade floor plate covers the bottom millimetre. Leave out the
+// buried bottom and its bevel. Share upward normals across the 12 mm lip
+// so grazing sun cannot light a row of subpixel, outward-facing facets.
+export function arcadeTile(width:number,depth:number){
+  const positions:number[]=[],normals:number[]=[],indices=[0,1,2,0,2,3]
+  const corners=[[-1,-1],[-1,1],[1,1],[1,-1]] as const
+  for(const inset of [.012,0])for(const [x,z] of corners){
+    positions.push(x*(width/2-inset),inset ? .01 : -.008,z*(depth/2-inset))
+    normals.push(0,1,0)
+  }
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4
+    indices.push(i,4+i,4+j,i,4+j,j)
+    const [x,z]=corners[i]!,[u,v]=corners[j]!
+    const start=positions.length/3
+    for(const y of [-.008,-.01]){
+      positions.push(x*width/2,y,z*depth/2,u*width/2,y,v*depth/2)
+      for(let k=0;k<2;k++)normals.push((x+u)/2,0,(z+v)/2)
+    }
+    indices.push(start,start+2,start+3,start,start+3,start+1)
+  }
+  const g=new BufferGeometry()
+  g.setAttribute('position',new Float32BufferAttribute(positions,3))
+  g.setAttribute('normal',new Float32BufferAttribute(normals,3))
+  g.setAttribute('uv',new Float32BufferAttribute(new Float32Array(positions.length/3*2),2))
+  g.setIndex(indices)
   return g
 }

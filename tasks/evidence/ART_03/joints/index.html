@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>San Agustín · Comparación de losas</title>
+<style>
+body{margin:3vh auto;padding:0 4vw;max-width:1200px;background:#191916;color:#f3ebde;font:1rem/1.4 system-ui}
+h1{font:normal clamp(1.8rem,4vw,3rem) Georgia;margin:.25em 0}
+a,output,small{color:#efbb84}small{letter-spacing:.14em}
+nav,label{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+label{margin:1em 0}input{flex:1;min-width:8em;accent-color:#efbb84}
+output{min-width:4em;font-variant-numeric:tabular-nums}
+figure{margin:1rem 0}img{display:block;width:100%;height:auto;image-rendering:pixelated;margin-top:.3rem}
+</style>
+<main>
+<small>AREQUIPA / AMANECER / WEBGPU ALTA</small>
+<h1>Losas del Portal de San Agustín</h1>
+Mueve la cámara a lo largo del portal. Observa las juntas a la izquierda de la columna central.
+<label>Recorrido <input type="range" min="0" max="10" value="0" aria-label="Desplazamiento en centímetros"><output>0 cm</output></label>
+<figure><figcaption>Antes</figcaption><img src="base-0.png" alt="Juntas con puntos brillantes" width="640" height="120"></figure>
+<figure><figcaption>Después</figcaption><img src="final-0.png" alt="Juntas con bordes suavizados" width="640" height="120"></figure>
+<nav><a href="base-close.png">Detalle anterior</a><a href="final-close.png">Detalle actual</a><a href="rain.png">Noche con lluvia</a><a href="../../../../references/30.jpg">Referencia</a><a href="route.json">Mediciones</a></nav>
+</main>
+<script>
+const slider=document.querySelector('input')
+function update(){
+  document.querySelector('output').value=slider.value+' cm'
+  document.images[0].src='base-'+slider.value+'.png'
+  document.images[1].src='final-'+slider.value+'.png'
+}
+slider.oninput=update
+update()
+</script>
+</html>
