@@ -1,6 +1,6 @@
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
-  MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, type Material,
+  MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, Uint16BufferAttribute, type Material,
 } from 'three/webgpu'
 import { attribute, cameraPosition, diffuseColor, materialEmissive, uv, float, normalWorldGeometry, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
 import { arcadeGrain } from './arcadeFinish'
@@ -84,13 +84,6 @@ function batch(detailed=false,glazing=false){
             : infill==='surround' ? (h>w ? 190 : 0) : 112
           finish.push(Math.min(255,left),Math.min(255,right),strength,top)
         }
-        if(glazing){
-          // The glazing batch uses its four bytes for pane dimensions
-          // (2 cm steps) and a stable variation shared by all four corners.
-          rgba.push(Math.round(w*50),Math.round(h*50),Math.round(127+126*Math.sin(x*3+y+z*7)),255)
-          uv.push(position!.getX(i)+.5,position!.getY(i)+.5)
-          continue
-        }
         // Opaque RGBA8 keeps a four-byte stride for both graphics backends.
         rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
         uv.push((a?v:b?u:X)/3+x*.23,(a||b?Y:Z)/3+z*.13)
@@ -99,6 +92,20 @@ function batch(detailed=false,glazing=false){
       for(let i=offset;i<offset+6;i++)indices.push(start+geometry.index!.getX(i)-face)
       start+=4
     }
+  }
+  function windowPane(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,lit:boolean){
+    const start=xyz.length/3
+    const variation=Math.round(127+126*Math.sin(x*3+y+z*7))
+    for(let i=0;i<4;i++){
+      const u=i%2,v=i<2?1:0
+      xyz.push(x+nz*(u-.5)*w,y+(v-.5)*h,z-nx*(u-.5)*w)
+      normals.push(nx,0,nz)
+      // Pane dimensions in 2 cm steps, tint and lamp state. All panes
+      // are opaque. Normalized 16-bit UVs store both endpoints exactly.
+      rgba.push(Math.round(w*50),Math.round(h*50),variation,lit?255:0)
+      uv.push(u*65535,v*65535)
+    }
+    indices.push(start,start+2,start+1,start+2,start+3,start+1)
   }
   // A flat center and four sloping edges. The outer ring meets the backing
   // board, so no hidden rear face is needed. Local XY also locate the studs.
@@ -132,12 +139,12 @@ function batch(detailed=false,glazing=false){
     g.setAttribute('position',new Float32BufferAttribute(xyz,3))
     g.setAttribute('normal',new Float32BufferAttribute(normals,3))
     g.setAttribute(glazing?'paneInfo':'color',new Uint8BufferAttribute(rgba,4,true))
-    g.setAttribute('uv',new Float32BufferAttribute(uv,2))
+    g.setAttribute('uv',glazing?new Uint16BufferAttribute(uv,2,true):new Float32BufferAttribute(uv,2))
     if(detailed)g.setAttribute('stoneFinish',new Uint8BufferAttribute(finish,4,true))
     g.setIndex(indices)
     return new Mesh(g,material)
   }
-  return {box,raised,mesh}
+  return {box,raised,windowPane,mesh}
 }
 
 // Keep courses continuous across separate piers, lintels and corner returns.
@@ -227,7 +234,19 @@ function windowGlass(){
     .mul(facing.oneMinus().mul(.72).add(.21))
   const interior=materialEmissive.mul(warmth).mul(transmission)
     .mul(fixtures.mul(4.35).add(.25)).mul(mix(vec3(1,.76,.62),vec3(.93,1.09,1.3),info.z))
-  glass.emissiveNode=interior.add(reflection)
+  // In dark rooms the sky is the light source. Keep a faint cool
+  // reflection at night, with the reveal and frame shading the edges.
+  const exposure=edge.mul(.64).add(.36)
+  const ambient=vec3(.038,.058,.087).mul(opening).mul(transmission)
+    .mul(info.z.mul(.5).add(.5)).mul(fixtures.mul(-.92).add(1))
+  const nightSky=vec3(.004,.008,.016).mul(sky).mul(fixtures)
+  // The reflected sky grades toward a brighter horizon. A recessed
+  // lintel shades the upper strip as the viewpoint moves along the street.
+  const horizon=eye.y.negate().smoothstep(.16,.83).oneMinus()
+  const gradient=horizon.mul(.67).add(.55).mul(opening.mul(.48).add(.52))
+  const dark=reflection.mul(.53).add(nightSky).mul(gradient).add(ambient)
+    .mul(exposure).mul(grain.mul(.1).add(.95))
+  glass.emissiveNode=mix(dark,interior.add(reflection),info.w)
   return glass
 }
 
@@ -236,7 +255,7 @@ export function streets(source:MeshStandardMaterial){
   const stone=source.clone()
   stone.vertexColors=true
   const wall=coursedStone(stone)
-  const lights=batch(false,true)
+  const glazing=batch(false,true)
   // Split by quadrant for frustum culling. The far terraces share a fifth mesh.
   let masonry:ReturnType<typeof batch>
   function flush(material:Material){
@@ -245,9 +264,8 @@ export function streets(source:MeshStandardMaterial){
     root.add(mesh)
   }
   function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean){
-    function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,lit=false,infill?:Infill,jambs=0,lightY=0){
-      const target=lit?lights:masonry
-      target.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
+    function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
+      masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
     }
     const tint=!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!
     const count=Math.round(width/(near?3.65:4.65)), span=width/count
@@ -273,8 +291,8 @@ export function streets(source:MeshStandardMaterial){
       const middle=base+(head+sill)/2
       const standardWidth=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
       const sideEntry=level===0 && count>1 ? (seed+2)%count : -1
-      piece(0,base+head+.39,-.16,width,.78,.36,tint,false,'head')
-      piece(0,base+sill/2,-.16,width,sill,.36,tint,false,'sill')
+      piece(0,base+head+.39,-.16,width,.78,.36,tint,'head')
+      piece(0,base+sill/2,-.16,width,sill,.36,tint,'sill')
       // Span the masonry between actual jambs so the smaller entry stays
       // centered under its window without leaving gaps at either end.
       const transom=base+head-.53
@@ -289,7 +307,7 @@ export function streets(source:MeshStandardMaterial){
         const lit=illuminated(i)
         const edges=(i>0?1:0)|(i<count?2:0)
         const spillSides=level ? 0 : (illuminated(i-1)?4:0)|(lit?8:0)
-        piece(axis,middle,-.16,pier,head-sill,.36,tint,false,'pier',edges|spillSides,transom)
+        piece(axis,middle,-.16,pier,head-sill,.36,tint,'pier',edges|spillSides,transom)
         // Keep the low threshold visible across each opening. Distant
         // terraces need only the front face, close corners expose the ends.
         if(!level){
@@ -298,7 +316,7 @@ export function streets(source:MeshStandardMaterial){
           const start=previousRight-(i>0 ? lip : 0)
           const end=left+(i<count ? lip : 0)
           piece((start+end)/2,plinthHeight/2,near ? .09 : .07,end-start,
-            plinthHeight,near ? .18 : 0,plinthColor,false,'plinth')
+            plinthHeight,near ? .18 : 0,plinthColor,'plinth')
         }
         if(i===count)break
         previousRight=c+w/2
@@ -306,10 +324,17 @@ export function streets(source:MeshStandardMaterial){
         const frame=joinery[(seed+level+Number(narrow))%joinery.length]!
         // Recess glazing behind the wood. Ground-floor light comes through
         // the fanlight only, leaving the paired door panels opaque.
-        piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,false,undefined,0,lightY)
-        if(lit)piece(c,level?middle:transom+.265,-.318,w-.13,level?head-sill-.12:.48,0,0x725338,true)
-        piece(c,middle,-.28,.093,head-sill,0,frame,false,undefined,0,lightY)
-        piece(c,transom,-.27,w,.105,0,frame,false,undefined,0,lightY)
+        // Replace unlit upper infill in place. At street level keep
+        // the opaque backing below the fanlight and the far doors simple.
+        if(lit || !level)piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,undefined,0,lightY)
+        if(lit || level || near){
+          const depth=!lit && level ? -.329 : -.318
+          const inset=lit || !level
+          glazing.windowPane(x+nz*c+nx*depth,level?middle:transom+.265,z-nx*c+nz*depth,nx,nz,
+            inset?w-.13:w,level?head-sill-(lit ? .12 : 0):.48,lit)
+        }
+        piece(c,middle,-.28,.093,head-sill,0,frame,undefined,0,lightY)
+        piece(c,transom,-.27,w,.105,0,frame,undefined,0,lightY)
         const balcony=near && level===1 && (seed+i)%3!==1
         if(!level){
           function fitting(u:number,y:number,v:number,width:number,height:number,tint:number){
@@ -333,8 +358,8 @@ export function streets(source:MeshStandardMaterial){
           for(const sign of [-1,1])piece(c+sign*(w+.12)/2,middle,.045,.12,head-sill,0,trim)
           continue
         }
-        piece(c,base+head+.1,.08,w+.52,.2,.27,trim,false,'surround')
-        for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.05,.16,head-sill,.17,trim,false,'surround')
+        piece(c,base+head+.1,.08,w+.52,.2,.27,trim,'surround')
+        for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.05,.16,head-sill,.17,trim,'surround')
         if(balcony){
           const y=base+sill
           piece(c,y,.32,w+.57,.17,.89,0xb0a698)
@@ -397,6 +422,6 @@ export function streets(source:MeshStandardMaterial){
     }
   }
   flush(weathered(stone))
-  root.add(lights.mesh(windowGlass()))
+  root.add(glazing.mesh(windowGlass()))
   return root
 }
