@@ -42,3 +42,40 @@ test('detail arriving in rain replaces both road materials without clearing the 
   rain.enable(false)
   assert.equal(street.material,next)
 })
+
+test('arcade bounds follow rotated rows and only cull the player view',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {cullArcades}=await server.ssrLoadModule('/src/renderer.ts')
+  const {Box3,Vector3,PerspectiveCamera,WebGPUCoordinateSystem,WebGLCoordinateSystem}=await import('three/webgpu')
+  const row=new Mesh(),scene=new Scene(),eye=new PerspectiveCamera(60,1,.25,500)
+  const bounds=new Box3(new Vector3(-60,0,-2),new Vector3(60,12,2))
+  let draw
+  const calls=[]
+  cullArcades({setRenderObjectFunction(fn){draw=fn},renderObject(...args){calls.push(args)}},eye,new Map([[row,bounds]]))
+  for(const system of [WebGPUCoordinateSystem,WebGLCoordinateSystem]){
+    eye.coordinateSystem=system
+    eye.updateProjectionMatrix()
+    eye.position.set(10,2,0)
+    eye.updateMatrixWorld()
+    row.matrixWorld.makeTranslation(10,0,8)
+    calls.length=0
+    draw(row,scene,eye)
+    assert.equal(calls.length,0)
+    assert.equal(row.visible,true)
+    draw(row,scene,eye.clone())
+    draw(new Mesh(),scene,eye)
+    assert.equal(calls.length,2)
+    // One end crosses into view even though the row's center remains behind us.
+    row.matrixWorld.makeRotationY(Math.PI/2).setPosition(10,0,8)
+    const args=[row,scene,eye,row.geometry,row.material,null,null,{},'pass']
+    draw(...args)
+    assert.deepEqual(calls[2],args)
+    eye.rotation.y=Math.PI
+    eye.updateMatrixWorld()
+    row.matrixWorld.makeTranslation(10,0,8)
+    draw(row,scene,eye)
+    assert.equal(calls.length,4)
+    eye.rotation.y=0
+  }
+})
