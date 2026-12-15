@@ -4,6 +4,7 @@ Milestone: A3
 Depends on: QA_03
 Priority: required
 Owner: unassigned
+Writes: src/traversal.ts, src/walk.ts, src/main.ts, src/tour.ts, src/style.css, tests/traversal.test.mjs, tasks/evidence/CORE_03, README.md
 Blocked by: none
 
 ## Outcome

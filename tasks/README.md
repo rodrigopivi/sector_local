@@ -46,6 +46,6 @@ Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the n
 
 For a defect, create a card in the affected module with reproduction steps, expected result and a regression check. Add it as a dependency of the next affected gate. If prior evidence is invalid, reopen the affected card and dependent approvals, preserve their history and return dependent work to todo for revalidation. Avoid circular dependencies. Add new required work to the dependency chain leading to REL_02. Optional work may remain in todo with a dated deferral and rationale. If included, finish and test it before the applicable gate.
 
-A2P is the photorealism review between A2 and A3. [See its sequence and review criteria](ROADMAP.md#a2p--photorealism-before-gameplay).
+A2P ends with gameplay readiness in QA_03. QA_18 requires final photographic approval before packaging. [See its sequence and review criteria](ROADMAP.md#a2p--photorealism-before-gameplay).
 
 The checker validates structure and readiness. Human review determines visual fidelity, local accuracy and evidence quality.

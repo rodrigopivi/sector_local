@@ -1,7 +1,7 @@
 # REL_01 — Package static build
 
 Milestone: R1
-Depends on: QA_07
+Depends on: QA_07, QA_18
 Priority: required
 Owner: unassigned
 Blocked by: none

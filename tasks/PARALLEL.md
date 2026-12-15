@@ -10,7 +10,7 @@ These are proposed assignments. Check the live board before claiming anything. T
 | --- | --- | --- | --- |
 | QA_09 | Reproducible image captures and a diagnosis of the drift | `tools/capture.mjs`, `tests/capture.test.mjs` | ART_03 uses the stable route |
 | QA_10 | Cold-start byte accounting with a reusable report | `tools/startup-budget.mjs`, `tests/startup-budget.test.mjs` | ART_03 measures the effect of compression |
-| QA_11 | Reference and camera index with gaps and discrepancies | `tools/check-photo-index.mjs` | QA_03 reviews the optimized build |
+| QA_11 | Reference and camera index with gaps and discrepancies | `tools/check-photo-index.mjs` | QA_03 checks playability risks and QA_18 reviews the final photos |
 
 All three can start from the same dry and wet night build. QA_11 uses existing artifacts. QA_10 and QA_09 can write code simultaneously, but schedule timed browser runs separately on the same GPU. Never compare results from different revisions without labeling both. ART_03 waits for QA_09, QA_10 and FX_04. QA_03 also needs QA_11. Do not start gameplay until QA_03 passes.
 

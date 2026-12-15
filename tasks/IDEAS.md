@@ -6,12 +6,12 @@ This is a proposal list. Only a ready, claimed card authorizes implementation. W
 
 ## Photorealism candidates
 
-The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. [ENV_14](evidence/ENV_14/README.md) covers the street endings beside the Cathedral. [ENV_15](evidence/ENV_15/README.md) covers the aisle reflection and sanctuary shadows. [ENV_16](evidence/ENV_16/README.md) covers arcade shading and wear. [ENV_19](evidence/ENV_19/README.md) covers the low frontal bronze study and moving cascades. [ENV_20](evidence/ENV_20/README.md) covers the fifth correction, garden edges and palm crowns, with a dry and rainy path review. QA_03 retains visual approval.
+The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five proposed corrections and their verification views. [ENV_14](evidence/ENV_14/README.md) covers the street endings beside the Cathedral. [ENV_15](evidence/ENV_15/README.md) covers the aisle reflection and sanctuary shadows. [ENV_16](evidence/ENV_16/README.md) covers arcade shading and wear. [ENV_19](evidence/ENV_19/README.md) covers the low frontal bronze study and moving cascades. [ENV_20](evidence/ENV_20/README.md) covers the fifth correction, garden edges and palm crowns, with a dry and rainy path review. QA_18 retains final visual approval. Defer balcony and ledge refinements until the playable route exposes a need.
 
 | Proposal | Observation and intended effect | Smallest useful experiment | Decision point |
 | --- | --- | --- | --- |
 | Reduce repeated detail in the arcades | Inspect [Bóvedas](evidence/ART_06/after/desktop/light-Noche-Bóvedas.png) for repeated shutter tones and identical stone wear. | Vary one material parameter per bay with a stable seed. Compare a slow pan at dawn and night for visible seams and extra draws. | QA_11 identifies the strongest mismatch. Consider an ENV card before QA_03 if supported. |
-| Improve the rain reflection budget | [FX_04](evidence/FX_04/README.md) records a reflection pass even with no visible wet paving. | Prototype a visibility check and compare GPU time inside, facing a doorway and walking through it. Reject popping or loss of reflected lamps. | [FX_05](evidence/FX_05/README.md) saved one pass in two indoor views. Check WebGL 2 drift in QA_03. |
+| Improve the rain reflection budget | [FX_04](evidence/FX_04/README.md) records a reflection pass even with no visible wet paving. | Prototype a visibility check and compare GPU time inside, facing a doorway and walking through it. Reject popping or loss of reflected lamps. | [FX_05](evidence/FX_05/README.md) saved one pass in two indoor views. Check WebGL 2 drift in QA_18. |
 | Refine the silhouette of the bronze | Compare [photo 415](../references/415.jpg) with [Tuturutu](evidence/ENV_12/after/WebGPU/Amanecer-Tuturutu.png) at the hem, sleeve and horn. | Compare a single revised silhouette at two distances with the existing geometry budget. Preserve configurable yaw. | Defer measured bearing changes to REF_02. |
 | Reduce the first download | [The brief](../TASK.md) sets a 30 MB target through first control. | Use QA_10 to rank late-load candidates. Compare the first view and transfer report on the same browser and build settings. | Already covered by QA_10 and ART_03. Avoid a duplicate assignment. |
 
@@ -21,7 +21,7 @@ The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five propos
 
 ## Renderer investigation
 
-[QA_12](evidence/QA_12/integration/README.md) reproduced the WebGL 2 differences from FX_05 with two leaf texture variants. ENV_21 will stabilize the texture. QA_03 will use the replay after optimization. Keep this separate from the WebGPU shadow investigation below.
+[QA_12](evidence/QA_12/integration/README.md) reproduced the WebGL 2 differences from FX_05 with two leaf texture variants. ENV_21 will stabilize the texture. QA_18 will use the replay after optimization. Keep this separate from the WebGPU shadow investigation below.
 
 CORE_06 addresses the fixed 30 fps animation ceiling before ART_03. Check frame pacing against the same camera, time and weather conditions. CORE_05 retains adaptive quality.
 
