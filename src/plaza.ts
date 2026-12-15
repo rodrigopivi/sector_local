@@ -7,7 +7,7 @@ import { skyline } from './skyline'
 import { gardens } from './gardens'
 import { fountain } from './fountain'
 import { portales } from './portales'
-import { surface } from './surface'
+import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
 import {
   Mesh, PlaneGeometry, BoxGeometry, Color, ExtrudeGeometry,
@@ -53,7 +53,7 @@ export async function plazaScene(detailed:boolean) {
     scene.add(mesh)
   }
   const [sillar,paving,horizon]=await Promise.all([
-    surface('sillar/','.png'),surface('square_cobblestone/square_cobblestone_','_2k.jpg'),skyline()
+    surface('sillar/','.png'),streetPreview(),skyline()
   ])
   scene.add(horizon)
   const road=new PlaneGeometry(300,300).rotateX(-Math.PI/2)
@@ -116,6 +116,19 @@ export async function plazaScene(detailed:boolean) {
     }
   }
   let rain:ReturnType<typeof import('./rain').createRain>|undefined
+  // Replace the complete material at once. A rain toggle during download
+  // must keep using the wet shader, including its new roughness sampler.
+  function replacePaving(source:MeshStandardMaterial){
+    const next=weathered(source,true)
+    if(rain)rain.replaceRoad(next)
+    else{
+      street.material.dispose()
+      street.material=next
+    }
+    for(const map of [paving.map,paving.normalMap,paving.roughnessMap])map?.dispose()
+    paving.dispose()
+    source.dispose()
+  }
   let seconds=0
   async function setRain(active:boolean){
     if(active&&!rain){
@@ -130,5 +143,5 @@ export async function plazaScene(detailed:boolean) {
     pileta.animate(time)
     rain?.animate(time)
   }
-  return {scene,camera,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain}
+  return {scene,camera,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
 }

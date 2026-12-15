@@ -35,7 +35,7 @@ async function start() {
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     new URLSearchParams(location.search).get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {scene,camera,cathedralFrame,updateDetail,animate,reflections,setRain}=await plazaScene(detailed).catch(error=>{
+  const {scene,camera,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
     console.error(error)
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
@@ -49,6 +49,23 @@ async function start() {
     lighting.render(true)
   })
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
+  const quality=new URLSearchParams(location.search).get('quality')
+  const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
+  renderer.domElement.dataset.paving=low?'low':'streaming'
+  if(!low)requestAnimationFrame(async()=>{
+    let paving
+    try{
+      const {detailedPaving}=await import('./textureLoader')
+      paving=await detailedPaving(renderer)
+    }catch(error){
+      renderer.domElement.dataset.paving='fallback'
+      console.warn('KTX2 no disponible. Se mantienen los adoquines iniciales.',error)
+      return
+    }
+    replacePaving(paving)
+    lighting.render()
+    renderer.domElement.dataset.paving='high'
+  })
   const touch=matchMedia('(pointer: coarse)')
   const makePacer=()=>framePacer(touch.matches?30:60)
   let pacer=makePacer()

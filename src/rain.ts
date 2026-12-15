@@ -68,7 +68,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const clock=elapsed()
   const surfaces:Mesh[]=[]
   scene.traverse(obj=>{if(obj instanceof Mesh&&obj.material===slabs)surfaces.push(obj)})
-  const dryRoad=street.material as MeshStandardNodeMaterial
+  let dryRoad=street.material as MeshStandardNodeMaterial
   const drops=shower(clock)
   drops.visible=false
   scene.add(drops)
@@ -91,10 +91,21 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     return delta.dot(delta)
   }).reduce((a,b)=>a.min(b))
   const warm=vec3(1,.59,.27).mul(fixtures).mul(exposed).mul(streaks.add(1.8).reciprocal())
-  const wetRoad=rainStone(dryRoad)
-  wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6))
-  wetRoad.colorNode=vec3(dryRoad.colorNode??materialColor).mul(exposed.mul(-.32).add(1))
-  wetRoad.roughnessNode=mix(dryRoad.roughnessNode??materialRoughness,float(.39),exposed)
+  function makeWetRoad(){
+    const wetRoad=rainStone(dryRoad)
+    wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6))
+    wetRoad.colorNode=vec3(dryRoad.colorNode??materialColor).mul(exposed.mul(-.32).add(1))
+    wetRoad.roughnessNode=mix(dryRoad.roughnessNode??materialRoughness,float(.39),exposed)
+    return wetRoad
+  }
+  let wetRoad=makeWetRoad()
+  function replaceRoad(next:MeshStandardNodeMaterial){
+    wetRoad.dispose()
+    dryRoad.dispose()
+    dryRoad=next
+    wetRoad=makeWetRoad()
+    street.material=drops.visible?wetRoad:dryRoad
+  }
   const wet=rainStone(slabs)
   const arm=texture(slabs.roughnessMap!,uv())
   const lip=arm.r.smoothstep(.66,.98)
@@ -151,5 +162,5 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     for(const surface of surfaces)surface.material=active?wet:slabs
     street.material=active?wetRoad:dryRoad
   }
-  return {enable,animate(seconds:number){clock.value=seconds}}
+  return {enable,replaceRoad,animate(seconds:number){clock.value=seconds}}
 }
