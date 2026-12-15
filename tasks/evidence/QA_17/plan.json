@@ -1,0 +1,48 @@
+{
+  "written": "2026-12-15T17:21:33.489Z",
+  "commit": "f0296c1c17538102280b7fb35e9f105abb8705f4",
+  "arms": [
+    "control",
+    "lod-0-1",
+    "base-only"
+  ],
+  "design": "Rainy Catedral, WebGL 2 (three WebGPURenderer fallback). 18 batches; each batch runs every arm once, order by rotation() (Latin square over three arms, reversed on alternate cycles). Each run: 3 fresh Chrome launches × 48 captures. 54 launches and 2,592 captures per arm, 7,776 in total. Fixed in advance: no early stopping, no retries, no batch dropped.",
+  "instrumentation": "Same production bundle in every arm. One injected hook (lodHook) in every arm, including the control; after generateMipmap on the veil it writes MIN_FILTER and MAX_LOD with the arm values (control: three's value and 1000; lod-0-1: three's value and 1; base-only: LINEAR and 1000). Real draw-time state on veil draws 1–4 and every 32nd.",
+  "primary": {
+    "contrast": "lod-0-1 vs control",
+    "level": "launch (launches with any capture off the arm reference)",
+    "test": "Fisher exact, two-sided",
+    "alpha": 0.05
+  },
+  "secondary": [
+    {
+      "contrast": "base-only vs control",
+      "level": "launch",
+      "test": "Fisher exact, two-sided",
+      "alpha": 0.05,
+      "role": "benchmark"
+    },
+    {
+      "contrast": "lod-0-1 vs base-only",
+      "level": "launch",
+      "role": "descriptive"
+    }
+  ],
+  "captureLevel": "Capture-level Fisher for the same contrasts is reported as secondary; captures within a launch are not independent.",
+  "decision": {
+    "reduction": "Primary p < 0.05 with fewer launches with events under lod-0-1, every lod-0-1 launch instrumented and effective, and the instrumented control matching production pixels.",
+    "increase": "Primary p < 0.05 with more launches with events under lod-0-1.",
+    "otherwise": "Inconclusive. No claim of equivalence.",
+    "promising": "Goes to Pileta confirmation when lod-0-1 has fewer launches with events than control and primary p ≤ 0.25 (screening only, not a decision).",
+    "confirmation": "Rainy Pileta, control vs lod-0-1 only, 6 fresh interleaved batches of the same size (18 launches, 864 captures per arm). Reported with its own Fisher p; never pooled with Catedral. A reduction there is decision-grade only at p < 0.05."
+  },
+  "sparse": {
+    "minimumControlLaunchesForSignificance": 6,
+    "launchesPerArm": 54,
+    "rule": "With 54 launches per arm, even zero events under lod-0-1 reaches p < 0.05 only if the control has at least 6 launches with events. Below that the primary comparison is underpowered and reported as inconclusive; zero control events makes every comparison uninformative."
+  },
+  "overlap": "Each run waits for no foreign headless Chrome (executable-based check) and samples every 5 s. Sensitivity: the primary and secondary contrasts are recomputed without runs that overlapped at start or during; if the category (reduction / increase / inconclusive) changes, the result is reported as contested and not decision-grade.",
+  "failures": "Every run is kept whatever its exit. Instrumentation failures (hook console errors, missing target, missing override, no real checks) are recorded per launch; the arm is flagged and a sensitivity without those runs is reported, the primary analysis keeps them.",
+  "classes": "An event is water when at least half its changed pixels lie on the no-veil mask of the same pose (instrumented control vs instrumented no-veil source variant), otherwise non-water. WebGPU bronze is out of scope.",
+  "detail": "Water detail per pose (Catedral, Pileta) from steady short replays: pixels changed on and off the water, water pixels returned to the no-veil value, remaining veil signal, mean absolute change on water and channel maxima, each arm vs instrumented control. lod-0-1 preserves more detail than base-only on a pose when its water L1 change vs control is smaller. Descriptive only; no photographic approval."
+}
