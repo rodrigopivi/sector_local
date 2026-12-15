@@ -1,0 +1,540 @@
+{
+  "generated": "2026-12-15T21:14:18.320Z",
+  "commit": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+  "plan": {
+    "arms": {
+      "control": "claim revision d007e1ee0351590b819429e3fb2a2c9b5b1322df, unchanged",
+      "candidate": "HEAD: src/veilSampling.ts limits the veil to an explicit two-level chain (levels 0–1, trilinear)"
+    },
+    "builds": "Each arm is the normal Vite production build of its revision (git archive). No hooks, no injected scripts. The candidate build equals dist/. The replay harness (tools/fountain-drift.mjs) freezes time and counts draws identically for both arms, as in QA_13–QA_17.",
+    "design": "Rainy Catedral, WebGL 2 (three WebGPURenderer fallback). 18 batches; each batch runs both arms once, order by rotation() (control first on even batches, then reversed per cycle). Each run: 3 fresh Chrome launches × 48 captures. 54 launches and 2,592 captures per arm. Pileta separately: rainy Pileta, WebGL 2, 6 batches of the same size (18 launches, 864 captures per arm). Fixed in advance: no early stopping, no retries, no batch dropped, no pooling across poses.",
+    "primary": {
+      "contrast": "candidate vs control, rainy Catedral WebGL 2",
+      "level": "launch (launches with any capture off the arm reference)",
+      "test": "Fisher exact, two-sided",
+      "alpha": 0.05
+    },
+    "secondary": [
+      {
+        "contrast": "candidate vs control, rainy Pileta WebGL 2",
+        "level": "launch",
+        "test": "Fisher exact, two-sided",
+        "alpha": 0.05,
+        "role": "separate confirmation, never pooled"
+      },
+      {
+        "contrast": "capture-level Fisher for both poses",
+        "role": "descriptive; captures within a launch are not independent"
+      }
+    ],
+    "decision": {
+      "reduction": "Primary p < 0.05 with fewer launches with events under the candidate, and the candidate build verified (inspect) as two-level.",
+      "increase": "Primary p < 0.05 with more launches with events under the candidate.",
+      "otherwise": "Inconclusive. No claim of equivalence."
+    },
+    "sparse": {
+      "minimumControlLaunchesForSignificance": 6,
+      "launchesPerArm": 54,
+      "pileta": {
+        "launchesPerArm": 18,
+        "minimumControlLaunchesForSignificance": 5
+      },
+      "rule": "With 54 launches per arm, even zero candidate events reaches p < 0.05 only if the control has at least 6 launches with events (Pileta: 5 of 18). Below that a comparison is underpowered and reported as inconclusive; zero control events makes it uninformative."
+    },
+    "overlap": "Each run waits for no foreign headless Chrome and samples every 5 s. Sensitivity: the contrast is recomputed without runs that overlapped; if its category changes, the result is reported as contested and not decision-grade.",
+    "failures": "Every run is kept whatever its exit, with schedules, hashes and alternative frames. No masks for acceptance: the event count is every capture off the arm reference. Water / non-water classes (no-veil mask of the same revision) are descriptive only.",
+    "baselines": "No baseline or existing tool is changed. WebGPU is measured in frames, timing and motion only; WebGPU bronze variation is reported separately and is not an event in this campaign."
+  },
+  "runs": [
+    "p1__candidate",
+    "p1__control",
+    "p2__candidate",
+    "p2__control",
+    "p3__candidate",
+    "p3__control",
+    "p4__candidate",
+    "p4__control",
+    "p5__candidate",
+    "p5__control",
+    "p6__candidate",
+    "p6__control"
+  ],
+  "schedule": [
+    {
+      "batch": "p1",
+      "position": 1,
+      "variant": "control",
+      "run": "p1__control",
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:54:20.162Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:54:56.081Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Pileta"
+      ]
+    },
+    {
+      "batch": "p1",
+      "position": 2,
+      "variant": "candidate",
+      "run": "p1__candidate",
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:54:56.139Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:55:31.544Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p2",
+      "position": 1,
+      "variant": "candidate",
+      "run": "p2__candidate",
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:55:31.600Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:56:07.079Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p2",
+      "position": 2,
+      "variant": "control",
+      "run": "p2__control",
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:56:07.138Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:56:42.518Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p3",
+      "position": 1,
+      "variant": "candidate",
+      "run": "p3__candidate",
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:56:42.576Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:57:17.861Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p3",
+      "position": 2,
+      "variant": "control",
+      "run": "p3__control",
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:57:17.917Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:57:53.515Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p4",
+      "position": 1,
+      "variant": "control",
+      "run": "p4__control",
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:57:53.571Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:58:29.208Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p4",
+      "position": 2,
+      "variant": "candidate",
+      "run": "p4__candidate",
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:58:29.264Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:59:04.900Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p5",
+      "position": 1,
+      "variant": "control",
+      "run": "p5__control",
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:59:04.956Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T20:59:40.737Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p5",
+      "position": 2,
+      "variant": "candidate",
+      "run": "p5__candidate",
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T20:59:40.798Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T21:00:16.494Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p6",
+      "position": 1,
+      "variant": "candidate",
+      "run": "p6__candidate",
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:00:16.550Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T21:00:52.264Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": []
+    },
+    {
+      "batch": "p6",
+      "position": 2,
+      "variant": "control",
+      "run": "p6__control",
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:00:52.321Z",
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T21:01:27.959Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Pileta"
+      ]
+    }
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Pileta": {
+      "candidate": {
+        "captures": 864,
+        "events": 0,
+        "launches": 18,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "f5937dfa4fac",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-BcgmiZjh.js"
+        ],
+        "batches": [
+          "p1__candidate",
+          "p2__candidate",
+          "p3__candidate",
+          "p4__candidate",
+          "p5__candidate",
+          "p6__candidate"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.49971048060169526,
+          "launches": 0.4857142857142804
+        },
+        "water": 0,
+        "non-water": 0,
+        "unclassified": 0
+      },
+      "control": {
+        "captures": 864,
+        "events": 2,
+        "launches": 18,
+        "launchesWithEvents": 2,
+        "perLaunch": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "4751d336e1cb"
+        ],
+        "reference": "1e5775456f62",
+        "errors": 0,
+        "exits": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "builds": [
+          "index-D8uupbyc.js"
+        ],
+        "batches": [
+          "p1__control",
+          "p2__control",
+          "p3__control",
+          "p4__control",
+          "p5__control",
+          "p6__control"
+        ],
+        "firstEvent": {
+          "unit": "p1/L3",
+          "rep": 4,
+          "hash": "4751d336e1cb",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Pileta-r4"
+        },
+        "lastEvent": {
+          "unit": "p6/L1",
+          "rep": 41,
+          "hash": "4751d336e1cb",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Pileta-r41"
+        },
+        "water": 2,
+        "non-water": 0,
+        "unclassified": 0
+      }
+    }
+  },
+  "contrasts": {
+    "WebGL 2 wet-Pileta": {
+      "candidate vs control": {
+        "captures": 0.49971048060169526,
+        "launches": 0.4857142857142804,
+        "category": "inconclusive"
+      }
+    }
+  },
+  "batches": {
+    "WebGL 2 wet-Pileta": {
+      "candidate": {
+        "p1": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      },
+      "control": {
+        "p1": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "p2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p6": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Pileta": {
+      "candidate": {
+        "reference": "f5937dfa4faceddfce6c062dd198ceda4c7b50ae46b8fe13d9e14d97576dcc68",
+        "referenceImage": "qa-output/FX_06/campaign-pileta/runs/p1__candidate/frames/WebGL2-wet-Pileta-f5937dfa4fac.png",
+        "alternatives": {},
+        "events": []
+      },
+      "control": {
+        "reference": "1e5775456f62d67aae5f01b74e385557aa7ccff9e04222c8920dd3153cbdaa93",
+        "referenceImage": "qa-output/FX_06/campaign-pileta/runs/p1__control/frames/WebGL2-wet-Pileta-1e5775456f62.png",
+        "alternatives": {
+          "4751d336e1cb": {
+            "pixels": 1836,
+            "inWater": 1836,
+            "maxByChannel": [
+              5,
+              7,
+              9
+            ],
+            "box": [
+              520,
+              258,
+              760,
+              560
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "p1/L3",
+            "rep": 4,
+            "hash": "4751d336e1cb",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Pileta-r4",
+            "class": "water"
+          },
+          {
+            "unit": "p6/L1",
+            "rep": 41,
+            "hash": "4751d336e1cb",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Pileta-r41",
+            "class": "water"
+          }
+        ]
+      }
+    }
+  },
+  "overlapSensitivity": null
+}

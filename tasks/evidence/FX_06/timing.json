@@ -1,0 +1,433 @@
+{
+  "generated": "2026-12-15T21:18:30.282Z",
+  "commit": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+  "note": "Headless Chrome on this Mac, not GPU time. render*: CPU ms per lighting.render() (sample event), 60 calls after 30 warm-up calls; most calls are below the 0.1 ms timer resolution, so mean and p90 are reported. frame*: real interval of 120 animated frames (scene time +1/60 s per paint, vsync-paced). Values are medians over rounds; arms alternate within each round.",
+  "rows": [
+    {
+      "round": 1,
+      "renderer": "WebGL 2",
+      "arm": "control",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.2266666571299235,
+      "p90": 1.9000000953674316,
+      "frameMedian": 16.59999990463257,
+      "frameMean": 16.67666666507721,
+      "frameP90": 17.40000009536743,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGL 2",
+      "arm": "control",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.20499999523162843,
+      "p90": 1.6999998092651367,
+      "frameMedian": 16.59999990463257,
+      "frameMean": 16.689166669050852,
+      "frameP90": 17.399999618530273,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGL 2",
+      "arm": "candidate",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.2466666618982951,
+      "p90": 2,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.68583333492279,
+      "frameP90": 17.300000190734863,
+      "framesOver20ms": 0,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGL 2",
+      "arm": "candidate",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.2716666618982951,
+      "p90": 1.6999998092651367,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.677499997615815,
+      "frameP90": 17.40000009536743,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGPU",
+      "arm": "control",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.2900000015894572,
+      "p90": 2.5999999046325684,
+      "frameMedian": 16.600000381469727,
+      "frameMean": 16.688333336512247,
+      "frameP90": 17.09999990463257,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGPU",
+      "arm": "control",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.2916666666666667,
+      "p90": 2.200000286102295,
+      "frameMedian": 16.600000381469727,
+      "frameMean": 16.69416666428248,
+      "frameP90": 17.300000190734863,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGPU",
+      "arm": "candidate",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.3066666682561239,
+      "p90": 2.6999998092651367,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.69249999920527,
+      "frameP90": 17.09999990463257,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 1,
+      "renderer": "WebGPU",
+      "arm": "candidate",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.3,
+      "p90": 2.5,
+      "frameMedian": 16.59999990463257,
+      "frameMean": 16.691666666666666,
+      "frameP90": 17.5,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGL 2",
+      "arm": "candidate",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.22166667779286703,
+      "p90": 1.8000001907348633,
+      "frameMedian": 16.600000381469727,
+      "frameMean": 16.688333336512247,
+      "frameP90": 17.5,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGL 2",
+      "arm": "candidate",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.20666666825612387,
+      "p90": 1.8000001907348633,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.68416666587194,
+      "frameP90": 17.09999990463257,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGL 2",
+      "arm": "control",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.24333333174387614,
+      "p90": 2.0999999046325684,
+      "frameMedian": 16.600000381469727,
+      "frameMean": 16.68250000079473,
+      "frameP90": 17,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGL 2",
+      "arm": "control",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.2633333206176758,
+      "p90": 1.9000000953674316,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.683333333333334,
+      "frameP90": 17.09999990463257,
+      "framesOver20ms": 0,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGPU",
+      "arm": "candidate",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.33166666825612384,
+      "p90": 2.9000000953674316,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.697499998410542,
+      "frameP90": 17.199999809265137,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGPU",
+      "arm": "candidate",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.350000007947286,
+      "p90": 3.0999999046325684,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.68250000079473,
+      "frameP90": 17.399999618530273,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGPU",
+      "arm": "control",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.3400000015894572,
+      "p90": 3,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.697499998410542,
+      "frameP90": 17.299999713897705,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "renderer": "WebGPU",
+      "arm": "control",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.25333333015441895,
+      "p90": 2.200000286102295,
+      "frameMedian": 16.59999990463257,
+      "frameMean": 16.6875,
+      "frameP90": 17.40000009536743,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGL 2",
+      "arm": "control",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.27333333492279055,
+      "p90": 1.5999999046325684,
+      "frameMedian": 16.700000286102295,
+      "frameMean": 16.685833330949148,
+      "frameP90": 17.299999713897705,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGL 2",
+      "arm": "control",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.22833333015441895,
+      "p90": 1.5999999046325684,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.686666667461395,
+      "frameP90": 17.40000009536743,
+      "framesOver20ms": 0,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGL 2",
+      "arm": "candidate",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.2400000015894572,
+      "p90": 1.8999996185302734,
+      "frameMedian": 16.600000381469727,
+      "frameMean": 16.682499996821086,
+      "frameP90": 17.299999713897705,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGL 2",
+      "arm": "candidate",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.2400000015894572,
+      "p90": 1.6999998092651367,
+      "frameMedian": 16.59999990463257,
+      "frameMean": 16.688333332538605,
+      "frameP90": 17.5,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGPU",
+      "arm": "control",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.3333333333333333,
+      "p90": 2.799999713897705,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.694999996821085,
+      "frameP90": 17,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGPU",
+      "arm": "control",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.31666666666666665,
+      "p90": 2.8000001907348633,
+      "frameMedian": 16.59999990463257,
+      "frameMean": 16.693333331743876,
+      "frameP90": 17.09999990463257,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGPU",
+      "arm": "candidate",
+      "pose": "wet-Catedral",
+      "median": 0,
+      "mean": 0.3200000047683716,
+      "p90": 2.8000001907348633,
+      "frameMedian": 16.600000381469727,
+      "frameMean": 16.69666666984558,
+      "frameP90": 17.300000190734863,
+      "framesOver20ms": 1,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "renderer": "WebGPU",
+      "arm": "candidate",
+      "pose": "wet-Pileta",
+      "median": 0,
+      "mean": 0.2566666762034098,
+      "p90": 2.299999713897705,
+      "frameMedian": 16.699999809265137,
+      "frameMean": 16.68416666587194,
+      "frameP90": 17.300000190734863,
+      "framesOver20ms": 1,
+      "errors": []
+    }
+  ],
+  "medians": {
+    "WebGL 2 wet-Catedral control": {
+      "renderMean": 0.24,
+      "renderP90": 1.9,
+      "frameMedian": 16.6,
+      "frameP90": 17.3,
+      "framesOver20ms": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WebGL 2 wet-Catedral candidate": {
+      "renderMean": 0.24,
+      "renderP90": 1.9,
+      "frameMedian": 16.6,
+      "frameP90": 17.3,
+      "framesOver20ms": [
+        0,
+        1,
+        1
+      ]
+    },
+    "WebGL 2 wet-Pileta control": {
+      "renderMean": 0.23,
+      "renderP90": 1.7,
+      "frameMedian": 16.7,
+      "frameP90": 17.4,
+      "framesOver20ms": [
+        1,
+        0,
+        0
+      ]
+    },
+    "WebGL 2 wet-Pileta candidate": {
+      "renderMean": 0.24,
+      "renderP90": 1.7,
+      "frameMedian": 16.7,
+      "frameP90": 17.4,
+      "framesOver20ms": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WebGPU wet-Catedral control": {
+      "renderMean": 0.33,
+      "renderP90": 2.8,
+      "frameMedian": 16.7,
+      "frameP90": 17.1,
+      "framesOver20ms": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WebGPU wet-Catedral candidate": {
+      "renderMean": 0.32,
+      "renderP90": 2.8,
+      "frameMedian": 16.7,
+      "frameP90": 17.2,
+      "framesOver20ms": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WebGPU wet-Pileta control": {
+      "renderMean": 0.29,
+      "renderP90": 2.2,
+      "frameMedian": 16.6,
+      "frameP90": 17.3,
+      "framesOver20ms": [
+        1,
+        1,
+        1
+      ]
+    },
+    "WebGPU wet-Pileta candidate": {
+      "renderMean": 0.3,
+      "renderP90": 2.5,
+      "frameMedian": 16.7,
+      "frameP90": 17.4,
+      "framesOver20ms": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

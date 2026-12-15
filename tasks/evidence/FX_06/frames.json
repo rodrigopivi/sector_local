@@ -1,0 +1,826 @@
+{
+  "generated": "2026-12-15T21:03:51.736Z",
+  "commit": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+  "builds": {
+    "control": {
+      "rev": "d007e1ee0351590b819429e3fb2a2c9b5b1322df",
+      "bytes": {
+        "total": 21463182,
+        "js": 1063947
+      },
+      "index": "acbcd1dc4e2a132ddb36936dd682d221319dfbb4918c4af804e9e6f30bae56a3"
+    },
+    "candidate": {
+      "rev": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+      "bytes": {
+        "total": 21463821,
+        "js": 1064586
+      },
+      "index": "81340852e91038e1a54c4743e090443468cbb143264d06deb333b3151d17a69d"
+    },
+    "control-no-veil": {
+      "rev": "d007e1ee0351590b819429e3fb2a2c9b5b1322df",
+      "bytes": {
+        "total": 21463180,
+        "js": 1063945
+      },
+      "index": "b6815c216c65ffc7e282bbba10accf069ddd67c071bd2a91e7fbe835c4abe7e4"
+    },
+    "candidate-no-veil": {
+      "rev": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+      "bytes": {
+        "total": 21463819,
+        "js": 1064584
+      },
+      "index": "8894e9ec78c93dfc9eb5e4023d564737bbff05920c2e15e03c7748010b4c04fb"
+    },
+    "candidate-gpu1": {
+      "rev": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+      "bytes": {
+        "total": 21485732,
+        "js": 1086497
+      },
+      "index": "2f7ed440024c9e5982b91277abe20730fcb95a88334baa9c90deb356a85ba5b6"
+    }
+  },
+  "poses": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "hash": "3a37123469a0cf22752dfd284e7298e573a56e3288a0957989e62cbfa60c6cd0",
+        "stable": true,
+        "distinct": [
+          "3a37123469a0×12"
+        ],
+        "pngBytes": 984544,
+        "draws": [
+          112
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate": {
+        "hash": "296c6a5ef88933071b7d5d8411ac668b74f31a7499847e3018032b5f64f0f912",
+        "stable": true,
+        "distinct": [
+          "296c6a5ef889×12"
+        ],
+        "pngBytes": 985828,
+        "draws": [
+          112
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "control-no-veil": {
+        "hash": "0c4bddbecf21f738da27f21ce3f3be71a2d410119cb3bf86958fc9b09f2cf6a2",
+        "stable": true,
+        "distinct": [
+          "0c4bddbecf21×12"
+        ],
+        "pngBytes": 983460,
+        "draws": [
+          111
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate-no-veil": {
+        "hash": "0c4bddbecf21f738da27f21ce3f3be71a2d410119cb3bf86958fc9b09f2cf6a2",
+        "stable": true,
+        "distinct": [
+          "0c4bddbecf21×12"
+        ],
+        "pngBytes": 983460,
+        "draws": [
+          111
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate-gpu1": {
+        "hash": "8972efc1d01985e2a0b1772e0e90b884e8c52467e7847f6365eae630ce273e66",
+        "stable": true,
+        "distinct": [
+          "8972efc1d019×12"
+        ],
+        "pngBytes": 985830,
+        "draws": [
+          112
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "effect": {
+        "waterPixels": 2021,
+        "changed": 1998,
+        "changedOnWater": 1998,
+        "changedOffWater": 0,
+        "waterGone": 18,
+        "veilContribution": 0.9208262571069925,
+        "maxByChannel": [
+          84,
+          93,
+          104
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          427
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 13.803562592775853
+      },
+      "identical": false,
+      "noVeilIdentical": true,
+      "gpuLevel1": {
+        "identicalToCandidate": false,
+        "vsCandidate": {
+          "waterPixels": 2003,
+          "changed": 163,
+          "changedOnWater": 163,
+          "changedOffWater": 0,
+          "waterGone": 0,
+          "veilContribution": 0.9988974199627128,
+          "maxByChannel": [
+            1,
+            1,
+            1
+          ],
+          "box": [
+            599,
+            331,
+            678,
+            427
+          ],
+          "noOp": false
+        }
+      },
+      "qa17": {
+        "controlEqualsQa17Production": false,
+        "candidateEqualsQa17Lod01": false,
+        "gpuLevel1EqualsQa17Lod01": false,
+        "controlVsProduction": {
+          "onWater": 0,
+          "offWater": 2686
+        },
+        "candidateVsLod01": {
+          "onWater": 163,
+          "offWater": 2686
+        },
+        "gpuLevel1VsLod01": {
+          "onWater": 0,
+          "offWater": 2686
+        }
+      },
+      "crop": [
+        583,
+        313,
+        696,
+        443
+      ]
+    },
+    "WebGL 2 wet-Pileta": {
+      "control": {
+        "hash": "1e5775456f62d67aae5f01b74e385557aa7ccff9e04222c8920dd3153cbdaa93",
+        "stable": true,
+        "distinct": [
+          "1e5775456f62×12"
+        ],
+        "pngBytes": 868113,
+        "draws": [
+          93
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate": {
+        "hash": "f5937dfa4faceddfce6c062dd198ceda4c7b50ae46b8fe13d9e14d97576dcc68",
+        "stable": true,
+        "distinct": [
+          "f5937dfa4fac×12"
+        ],
+        "pngBytes": 877376,
+        "draws": [
+          93
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "control-no-veil": {
+        "hash": "8e4dc6fbbad7530fde6ffecc7d0f88910b6d2ca7a7f3fc5694c59d40b8e93871",
+        "stable": true,
+        "distinct": [
+          "8e4dc6fbbad7×12"
+        ],
+        "pngBytes": 859553,
+        "draws": [
+          92
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate-no-veil": {
+        "hash": "8e4dc6fbbad7530fde6ffecc7d0f88910b6d2ca7a7f3fc5694c59d40b8e93871",
+        "stable": true,
+        "distinct": [
+          "8e4dc6fbbad7×12"
+        ],
+        "pngBytes": 859553,
+        "draws": [
+          92
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate-gpu1": {
+        "hash": "a6643714b7f89a39c02ed786361a17e0d4132406ebebc6f2e195bf45834372ef",
+        "stable": true,
+        "distinct": [
+          "a6643714b7f8×12"
+        ],
+        "pngBytes": 877344,
+        "draws": [
+          93
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "effect": {
+        "waterPixels": 17263,
+        "changed": 17069,
+        "changedOnWater": 17069,
+        "changedOffWater": 0,
+        "waterGone": 88,
+        "veilContribution": 0.926926898948529,
+        "maxByChannel": [
+          110,
+          114,
+          112
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 15.360520573867037
+      },
+      "identical": false,
+      "noVeilIdentical": true,
+      "gpuLevel1": {
+        "identicalToCandidate": false,
+        "vsCandidate": {
+          "waterPixels": 17175,
+          "changed": 1399,
+          "changedOnWater": 1399,
+          "changedOffWater": 0,
+          "waterGone": 0,
+          "veilContribution": 0.9990575316310734,
+          "maxByChannel": [
+            1,
+            1,
+            1
+          ],
+          "box": [
+            519,
+            259,
+            761,
+            560
+          ],
+          "noOp": false
+        }
+      },
+      "qa17": {
+        "controlEqualsQa17Production": false,
+        "candidateEqualsQa17Lod01": false,
+        "gpuLevel1EqualsQa17Lod01": false,
+        "controlVsProduction": {
+          "onWater": 0,
+          "offWater": 5310
+        },
+        "candidateVsLod01": {
+          "onWater": 1399,
+          "offWater": 5310
+        },
+        "gpuLevel1VsLod01": {
+          "onWater": 0,
+          "offWater": 5310
+        }
+      },
+      "crop": [
+        498,
+        240,
+        780,
+        577
+      ]
+    },
+    "WebGL 2 dry-Pileta": {
+      "control": {
+        "hash": "b3747a69ce662dd545cc40911cff1fd136787e3ec9016fe81b00252125a79e97",
+        "stable": true,
+        "distinct": [
+          "b3747a69ce66×12"
+        ],
+        "pngBytes": 845003,
+        "draws": [
+          92
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate": {
+        "hash": "79a5917cca2e3edad771dcb7d8db814d23fb568d6687a9ed240f4c534fcc9b7d",
+        "stable": true,
+        "distinct": [
+          "79a5917cca2e×12"
+        ],
+        "pngBytes": 854758,
+        "draws": [
+          92
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "control-no-veil": {
+        "hash": "efc9b60793c16e20f9516a1679828860a43d0fa6285eac64e615face64cbbc4f",
+        "stable": true,
+        "distinct": [
+          "efc9b60793c1×12"
+        ],
+        "pngBytes": 835443,
+        "draws": [
+          91
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate-no-veil": {
+        "hash": "efc9b60793c16e20f9516a1679828860a43d0fa6285eac64e615face64cbbc4f",
+        "stable": true,
+        "distinct": [
+          "efc9b60793c1×12"
+        ],
+        "pngBytes": 835443,
+        "draws": [
+          91
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "candidate-gpu1": {
+        "hash": "41a2d3420eeea0595496646a2e6c488d376122b534ad367840fb26c818d5a26d",
+        "stable": true,
+        "distinct": [
+          "41a2d3420eee×12"
+        ],
+        "pngBytes": 854749,
+        "draws": [
+          92
+        ],
+        "submits": [
+          0
+        ]
+      },
+      "effect": {
+        "waterPixels": 17263,
+        "changed": 17071,
+        "changedOnWater": 17071,
+        "changedOffWater": 0,
+        "waterGone": 89,
+        "veilContribution": 0.926871308348489,
+        "maxByChannel": [
+          110,
+          114,
+          113
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 15.310992681843635
+      },
+      "identical": false,
+      "noVeilIdentical": true,
+      "gpuLevel1": {
+        "identicalToCandidate": false,
+        "vsCandidate": {
+          "waterPixels": 17174,
+          "changed": 1392,
+          "changedOnWater": 1392,
+          "changedOffWater": 0,
+          "waterGone": 0,
+          "veilContribution": 0.9990650240321064,
+          "maxByChannel": [
+            1,
+            1,
+            1
+          ],
+          "box": [
+            519,
+            259,
+            761,
+            560
+          ],
+          "noOp": false
+        }
+      },
+      "crop": [
+        498,
+        240,
+        780,
+        577
+      ]
+    },
+    "WebGPU wet-Catedral": {
+      "control": {
+        "hash": "0d33adb4b63766ed889c08dd7652c0ee84b954e3c6e9f968ea8220a618fb779e",
+        "stable": true,
+        "distinct": [
+          "0d33adb4b637×12"
+        ],
+        "pngBytes": 1045506,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "candidate": {
+        "hash": "7338e77c70bb1dfc946da9b9c67a23aa823256aaaff23f737c99b4328565f88a",
+        "stable": true,
+        "distinct": [
+          "7338e77c70bb×12"
+        ],
+        "pngBytes": 1046487,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "control-no-veil": {
+        "hash": "9ba0be4af7d458658831b8d8f05e6f8276aface76fecf93e8104b729b34caecc",
+        "stable": true,
+        "distinct": [
+          "9ba0be4af7d4×12"
+        ],
+        "pngBytes": 1043800,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "candidate-no-veil": {
+        "hash": "9ba0be4af7d458658831b8d8f05e6f8276aface76fecf93e8104b729b34caecc",
+        "stable": true,
+        "distinct": [
+          "9ba0be4af7d4×12"
+        ],
+        "pngBytes": 1043800,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "candidate-gpu1": {
+        "hash": "21f184adfd424729b8de68773cbf51682f9657f221da1f848881612f87daa28e",
+        "stable": true,
+        "distinct": [
+          "21f184adfd42×12"
+        ],
+        "pngBytes": 1046417,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "effect": {
+        "waterPixels": 5201,
+        "changed": 4756,
+        "changedOnWater": 4723,
+        "changedOffWater": 33,
+        "waterGone": 222,
+        "veilContribution": 0.9340469908279935,
+        "maxByChannel": [
+          83,
+          93,
+          105
+        ],
+        "box": [
+          598,
+          329,
+          682,
+          547
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 6.615971287572902
+      },
+      "identical": false,
+      "noVeilIdentical": true,
+      "gpuLevel1": {
+        "identicalToCandidate": false,
+        "vsCandidate": {
+          "waterPixels": 5012,
+          "changed": 202,
+          "changedOnWater": 202,
+          "changedOffWater": 0,
+          "waterGone": 0,
+          "veilContribution": 0.9989564338007865,
+          "maxByChannel": [
+            1,
+            1,
+            1
+          ],
+          "box": [
+            599,
+            329,
+            678,
+            531
+          ],
+          "noOp": false
+        }
+      },
+      "crop": [
+        582,
+        313,
+        698,
+        563
+      ]
+    },
+    "WebGPU wet-Pileta": {
+      "control": {
+        "hash": "ddbdaaf511d9e945789ec9fc048c4264ed5e9b010d42283fd8a0696ef4bdaec4",
+        "stable": true,
+        "distinct": [
+          "ddbdaaf511d9×12"
+        ],
+        "pngBytes": 890482,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "candidate": {
+        "hash": "22306f5a646f08b51ce2e34f238942004db929c649e59d78688e3fbfc6d0027d",
+        "stable": true,
+        "distinct": [
+          "22306f5a646f×12"
+        ],
+        "pngBytes": 899687,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "control-no-veil": {
+        "hash": "52db06612e22ebc25789ce804f560356fdb9f22b7c0c653d7eeecdf8cc2f0952",
+        "stable": true,
+        "distinct": [
+          "52db06612e22×12"
+        ],
+        "pngBytes": 881359,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "candidate-no-veil": {
+        "hash": "52db06612e22ebc25789ce804f560356fdb9f22b7c0c653d7eeecdf8cc2f0952",
+        "stable": true,
+        "distinct": [
+          "52db06612e22×12"
+        ],
+        "pngBytes": 881359,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "candidate-gpu1": {
+        "hash": "829d3f1297bd5186955e34e93d22c179cc107fc987bbb1aa17371f3531af2768",
+        "stable": true,
+        "distinct": [
+          "829d3f1297bd×12"
+        ],
+        "pngBytes": 899663,
+        "draws": [
+          0
+        ],
+        "submits": [
+          16
+        ]
+      },
+      "effect": {
+        "waterPixels": 17263,
+        "changed": 17083,
+        "changedOnWater": 17083,
+        "changedOffWater": 0,
+        "waterGone": 85,
+        "veilContribution": 0.9163430868459905,
+        "maxByChannel": [
+          109,
+          113,
+          116
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 15.17969066790245
+      },
+      "identical": false,
+      "noVeilIdentical": true,
+      "gpuLevel1": {
+        "identicalToCandidate": false,
+        "vsCandidate": {
+          "waterPixels": 17178,
+          "changed": 1410,
+          "changedOnWater": 1410,
+          "changedOffWater": 0,
+          "waterGone": 1,
+          "veilContribution": 0.999026327319808,
+          "maxByChannel": [
+            1,
+            1,
+            1
+          ],
+          "box": [
+            515,
+            257,
+            762,
+            561
+          ],
+          "noOp": false
+        }
+      },
+      "crop": [
+        498,
+        240,
+        780,
+        577
+      ]
+    },
+    "WebGPU dry-Pileta": {
+      "control": {
+        "hash": "1fdf89de70d53e9cf98848f19695b486b01e3151f3e564ea56220848c7ae8f1b",
+        "stable": true,
+        "distinct": [
+          "1fdf89de70d5×12"
+        ],
+        "pngBytes": 858775,
+        "draws": [
+          0
+        ],
+        "submits": [
+          15
+        ]
+      },
+      "candidate": {
+        "hash": "a176d67a47e6056b821bd715ae5e89d85b57c465dfe9d437744575597beb95dd",
+        "stable": true,
+        "distinct": [
+          "a176d67a47e6×12"
+        ],
+        "pngBytes": 868387,
+        "draws": [
+          0
+        ],
+        "submits": [
+          15
+        ]
+      },
+      "control-no-veil": {
+        "hash": "c8e5ba13c0eda5af8008ca8b5493d7cf21a9d91f23f5acd9cd6a59cc2054131d",
+        "stable": true,
+        "distinct": [
+          "c8e5ba13c0ed×12"
+        ],
+        "pngBytes": 848351,
+        "draws": [
+          0
+        ],
+        "submits": [
+          15
+        ]
+      },
+      "candidate-no-veil": {
+        "hash": "c8e5ba13c0eda5af8008ca8b5493d7cf21a9d91f23f5acd9cd6a59cc2054131d",
+        "stable": true,
+        "distinct": [
+          "c8e5ba13c0ed×12"
+        ],
+        "pngBytes": 848351,
+        "draws": [
+          0
+        ],
+        "submits": [
+          15
+        ]
+      },
+      "candidate-gpu1": {
+        "hash": "ec9df6c5e0febbaaca4b2662886a5f485a3e5e68ffaeb90d7c735a5c1245df27",
+        "stable": true,
+        "distinct": [
+          "ec9df6c5e0fe×12"
+        ],
+        "pngBytes": 868377,
+        "draws": [
+          0
+        ],
+        "submits": [
+          15
+        ]
+      },
+      "effect": {
+        "waterPixels": 17263,
+        "changed": 17082,
+        "changedOnWater": 17082,
+        "changedOffWater": 0,
+        "waterGone": 86,
+        "veilContribution": 0.9174385313158935,
+        "maxByChannel": [
+          109,
+          113,
+          116
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 15.30041128424955
+      },
+      "identical": false,
+      "noVeilIdentical": true,
+      "gpuLevel1": {
+        "identicalToCandidate": false,
+        "vsCandidate": {
+          "waterPixels": 17177,
+          "changed": 1389,
+          "changedOnWater": 1389,
+          "changedOffWater": 0,
+          "waterGone": 1,
+          "veilContribution": 0.9990525107162732,
+          "maxByChannel": [
+            1,
+            1,
+            1
+          ],
+          "box": [
+            515,
+            257,
+            761,
+            561
+          ],
+          "noOp": false
+        }
+      },
+      "crop": [
+        498,
+        240,
+        780,
+        577
+      ]
+    }
+  }
+}

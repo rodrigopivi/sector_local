@@ -1,0 +1,77 @@
+[
+  {
+    "run": "control",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T21:01:28.262Z",
+    "result": {
+      "exit": 0,
+      "varied": [],
+      "unstable": [],
+      "errors": []
+    },
+    "overlapSamples": 0,
+    "samples": 5,
+    "end": "2026-12-15T21:01:56.954Z"
+  },
+  {
+    "run": "candidate",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T21:01:57.011Z",
+    "result": {
+      "exit": 0,
+      "varied": [],
+      "unstable": [],
+      "errors": []
+    },
+    "overlapSamples": 0,
+    "samples": 5,
+    "end": "2026-12-15T21:02:25.549Z"
+  },
+  {
+    "run": "control-no-veil",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T21:02:25.606Z",
+    "result": {
+      "exit": 0,
+      "varied": [],
+      "unstable": [],
+      "errors": []
+    },
+    "overlapSamples": 0,
+    "samples": 5,
+    "end": "2026-12-15T21:02:54.272Z"
+  },
+  {
+    "run": "candidate-no-veil",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T21:02:54.329Z",
+    "result": {
+      "exit": 0,
+      "varied": [],
+      "unstable": [],
+      "errors": []
+    },
+    "overlapSamples": 0,
+    "samples": 5,
+    "end": "2026-12-15T21:03:23.003Z"
+  },
+  {
+    "run": "candidate-gpu1",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T21:03:23.063Z",
+    "result": {
+      "exit": 0,
+      "varied": [],
+      "unstable": [],
+      "errors": []
+    },
+    "overlapSamples": 0,
+    "samples": 5,
+    "end": "2026-12-15T21:03:51.730Z"
+  }
+]

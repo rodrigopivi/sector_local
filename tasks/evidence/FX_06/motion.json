@@ -1,0 +1,4301 @@
+{
+  "generated": "2026-12-15T21:06:06.677Z",
+  "commit": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+  "sequences": {
+    "lower-streams": {
+      "view": "Ca\u00edda",
+      "rain": true,
+      "steps": 24,
+      "dt": 33.333333333333336
+    },
+    "lower-streams-dry": {
+      "view": "Ca\u00edda",
+      "rain": false,
+      "steps": 24,
+      "dt": 33.333333333333336
+    },
+    "pileta": {
+      "view": "Pileta",
+      "rain": true,
+      "steps": 24,
+      "dt": 33.333333333333336
+    },
+    "cascadas": {
+      "view": "Cascadas",
+      "rain": true,
+      "steps": 24,
+      "dt": 33.333333333333336
+    },
+    "catedral-distant": {
+      "view": "Catedral",
+      "rain": true,
+      "steps": 24,
+      "dt": 33.333333333333336
+    },
+    "catedral-approach": {
+      "view": "Catedral",
+      "rain": true,
+      "steps": 24,
+      "dt": 33.333333333333336,
+      "slider": [
+        0,
+        46
+      ]
+    },
+    "catedral-approach-frozen": {
+      "view": "Catedral",
+      "rain": true,
+      "steps": 24,
+      "dt": 0,
+      "slider": [
+        0,
+        46
+      ]
+    }
+  },
+  "runs": [
+    {
+      "renderer": "WebGL 2",
+      "name": "lower-streams",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:06:06.772Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:06:16.115Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "37836e64c9d2",
+        "eb4827d32c38",
+        "510876751f29",
+        "f3062e00e3e8",
+        "29001f256f14",
+        "b9fc045329c6",
+        "4e7a833772e7",
+        "ae7a3b2a9968",
+        "9d91fe24985c",
+        "093f64d04c95",
+        "5edaf55ef836",
+        "6d6e8419419f",
+        "46f39423dc21",
+        "14d78ea3724f",
+        "a90330b81acc",
+        "6afb2eb78fb7",
+        "a5c36f2e6bbd",
+        "eb821197aafe",
+        "fc37cfd20b7c",
+        "a15324aa0f37",
+        "813d4a3254fa",
+        "eb54b59bf051",
+        "aed0c935d5c7",
+        "22f7f9d34771"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "lower-streams",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:06:16.656Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:06:25.971Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "a0862804bf56",
+        "94951d963ea9",
+        "a716f60763a5",
+        "7dc8eb25818f",
+        "ddac0731073a",
+        "a67535e6c05a",
+        "15081ba5dd56",
+        "ea0671882cec",
+        "7730a494b839",
+        "a06109e4e8d3",
+        "ce005d8f9a7e",
+        "b1dfdf87b3bc",
+        "fe0632777497",
+        "6e34e6f175d3",
+        "b435e391828d",
+        "40f910e7a088",
+        "6e4d33348979",
+        "c2e7206e8850",
+        "25332ce33bdf",
+        "f4b6980ac830",
+        "07187fa4ddf4",
+        "9f1781c398a9",
+        "80754d242bf1",
+        "b13db67d44b4"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "lower-streams",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:06:26.517Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:06:35.908Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "225f03ca1afd",
+        "b47c7efc43e3",
+        "4c2a6f8aa90b",
+        "8ae11786950c",
+        "de4bb933678d",
+        "beaf4a08981f",
+        "585f95051d15",
+        "f606b3ba87fb",
+        "3d7a1cc4ba22",
+        "e50d1707cc94",
+        "0f34d81e6bc4",
+        "63f5a3b26e2f",
+        "0694301f2e47",
+        "03ae7404cc66",
+        "3015e83320d4",
+        "5437e7b45c36",
+        "e6f198d7cec7",
+        "e7d2a7ec6a2e",
+        "6e96ccf2de0b",
+        "a3feece8349b",
+        "d1808da01cb7",
+        "ce129b6a4c8a",
+        "86123593870d",
+        "0bd73df5bd23"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "lower-streams-dry",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:06:40.546Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:06:50.191Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "a012546385b4",
+        "4912a5bd81ed",
+        "8b2d3c229abc",
+        "3d0e52043569",
+        "9cb9cce4effd",
+        "9a4bf1fb1129",
+        "0f91ca4add87",
+        "6c106d92aa9a",
+        "68707153aedd",
+        "5ef73c1ae9cb",
+        "b2257b3f7ae8",
+        "7cc546f65f00",
+        "765eff71830a",
+        "3d8d50a7e202",
+        "42b696ce2bc6",
+        "21c26d570ff0",
+        "4ad0582a8133",
+        "caffbec150e3",
+        "fb1d150abf44",
+        "739e98253a24",
+        "a249fb095dbe",
+        "ed3b4cf97b36",
+        "b4b4fd290463",
+        "36350abb591a"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "lower-streams-dry",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:06:50.732Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:07:00.218Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "1b9a58707b38",
+        "198d557c89ec",
+        "c80920b3bdd9",
+        "3fc276230167",
+        "79249682d8f7",
+        "94fdcb2c192b",
+        "04caeb5af2d7",
+        "fde22096ae4e",
+        "e3afb927037d",
+        "b5e7cdf500f0",
+        "1730485cdb3c",
+        "e26926dcc243",
+        "88df658c1ef6",
+        "8f02159b8f35",
+        "a5224b33d3ec",
+        "488acbf29e6f",
+        "c1ffe2ac174a",
+        "5708f3848b4f",
+        "f113a1ded833",
+        "006550ed988b",
+        "4c29bce5558e",
+        "83c426d7b339",
+        "2b5d9ca6a5f7",
+        "2884624c83dd"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "lower-streams-dry",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:07:00.766Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:07:09.924Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "53b30c105c0d",
+        "86b6d627dad4",
+        "a8b8be57324b",
+        "48b60952022b",
+        "db6acc688a3c",
+        "c9679ff99211",
+        "a5516f9e0724",
+        "764506c95cc7",
+        "49109b1dd116",
+        "264bdaee7518",
+        "2fa1007ed4e9",
+        "8729349c9449",
+        "3a912b9f37c1",
+        "13d7ee1cc088",
+        "d239a7ce15fb",
+        "75a26dfe333a",
+        "4db7dbaafd19",
+        "e6b73d5ad889",
+        "b541809dbe10",
+        "72de5d7cb012",
+        "86f69f515841",
+        "92decfa698b4",
+        "1175a453e66e",
+        "9131683fa1da"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "pileta",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:07:14.496Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:07:23.678Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "145ef944401e",
+        "082f327105a5",
+        "4b4f4c7ecbd3",
+        "04362e5e61e5",
+        "abbeab5cd99d",
+        "1efac5a5d712",
+        "f64aba48fc27",
+        "83b36fd6955c",
+        "12570b55accc",
+        "f72b66f10b55",
+        "337d7e6fee10",
+        "137c2f62016b",
+        "1c31f75f8c9d",
+        "3d5674dcca41",
+        "5ffaf87c7405",
+        "3e090d940d32",
+        "d1c8cf281746",
+        "ad4a93fb86cd",
+        "f702da075335",
+        "25dcab943e08",
+        "85eabb2cdedb",
+        "50f523858a19",
+        "f43f105d53b0",
+        "26667be3133b"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "pileta",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:07:24.223Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:07:33.340Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "203de6b9fa04",
+        "4f54f1c6e0e6",
+        "1dcb0915df89",
+        "75906f3af733",
+        "9065f4373a3e",
+        "2c27a5f4170d",
+        "01e75584cd3d",
+        "6cb793c5e5c0",
+        "82c4207519f9",
+        "05316e368996",
+        "3165786f1576",
+        "16fea578dc51",
+        "f16bd157dbda",
+        "c4cbc6c20106",
+        "9ae8b6d88992",
+        "05e452035510",
+        "348040579140",
+        "9c36b361a241",
+        "21d5dfead7ce",
+        "e27b1c42bd58",
+        "0de3fe6c7757",
+        "82e498910456",
+        "33799ccb04e6",
+        "831db84e7d4c"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "pileta",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:07:33.880Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:07:43.171Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "1f88ceeaa1cb",
+        "00db05f84373",
+        "de37b7d822f2",
+        "358a7ccd99d7",
+        "b631bb9515a6",
+        "e2b658f19be7",
+        "ff1aef5c7847",
+        "7f05516fa5e3",
+        "dcace1852a15",
+        "db9ad89ee6bd",
+        "6319e6c14ab2",
+        "7d5120e5df87",
+        "1a5420be7262",
+        "279c4d0950b4",
+        "3bb054f02352",
+        "6b80b62e62ca",
+        "1ed5bea3344b",
+        "81e7e7e336d2",
+        "2fbe9a5c6f6d",
+        "ccfc15a2ab4c",
+        "2df46a0f75f2",
+        "5d42aba4ae98",
+        "9bd3c6b5c18a",
+        "d8dd7f5d5997"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "cascadas",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:07:46.166Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:07:55.764Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "e8d6665b9f5d",
+        "8957b3a7f67f",
+        "d29588da79ca",
+        "481fd2f12dfa",
+        "5d7ded140a64",
+        "640890b6f051",
+        "a7be1599fccb",
+        "47da467efeff",
+        "b3bfc6610916",
+        "1f49d2bffe7f",
+        "0fd6a11f597d",
+        "bbae31537275",
+        "0987081bcdbe",
+        "32e96918ff00",
+        "2fe7444f0606",
+        "4d052b30d818",
+        "1cdafac15d6e",
+        "876754bab247",
+        "091f18e8513e",
+        "33b676e7282e",
+        "b3dca8ddd4fd",
+        "315aacab6051",
+        "a3eb62974886",
+        "870a3fad4fbe"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "cascadas",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:07:56.301Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:08:06.018Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "da8a2ab5273d",
+        "fed8cf9eb757",
+        "46025b2f7c0b",
+        "acffe4031124",
+        "18178d1d2a5a",
+        "6b57379ed511",
+        "12919aec754f",
+        "51b419d45835",
+        "dab0d5fabe77",
+        "2ec225875206",
+        "c4dc89ac0342",
+        "73879012f0a0",
+        "e4433e368a97",
+        "31c967a4f265",
+        "87410ec4c133",
+        "274c5907bb60",
+        "df34d34839d9",
+        "c44dda08f78e",
+        "23b03b27ee6d",
+        "5932bdf902af",
+        "5983a88f8dce",
+        "f6356d7e6859",
+        "ac8dbcccf08c",
+        "620213adcf0d"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "cascadas",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:08:06.553Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:08:15.764Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "62d541a02f84",
+        "4d46edc6b6b8",
+        "e015630e032d",
+        "9abaaa11b044",
+        "15bf876c6873",
+        "a57f8ea9ad77",
+        "15ac10eb2875",
+        "8f616b344cbf",
+        "ef930e030c4f",
+        "7aec84c12120",
+        "cf0e8520d11e",
+        "82964f457201",
+        "628f7dcfa37c",
+        "54f88d028e1f",
+        "98648eab726d",
+        "39c20105a6b5",
+        "10138c638d28",
+        "7ab39f12ad6f",
+        "1fa1fa8c0c7f",
+        "4fbab3b689db",
+        "a6e9d000c054",
+        "a590916d3c84",
+        "f226e0c093bc",
+        "df1a1f386279"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-distant",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:08:18.976Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:08:28.642Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "ca029fc9300d",
+        "88c33ef84f82",
+        "03052c56312c",
+        "1f9f51549860",
+        "b5987d9a0e15",
+        "39cb5c0b43cf",
+        "a46a8b0b02e6",
+        "aac5ecc8f8eb",
+        "514d4355ffbd",
+        "1c8ed7b8e080",
+        "3759bf3d9a5e",
+        "e233f0158b35",
+        "d7893b131043",
+        "a28f43b2bdfb",
+        "4cf27c8f1a74",
+        "d8f1a1429e98",
+        "9fc277a5e74f",
+        "6e1f124437c4",
+        "cd41dc812db9",
+        "8e671af91246",
+        "85bcaa2a66b7",
+        "56b9b06f0ad6",
+        "1cee364a2f0c",
+        "ad5ff72e44e6"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-distant",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:08:29.208Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:08:38.887Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "c97581c2d509",
+        "4fd5660cef1f",
+        "814cfa3442d4",
+        "f8e20caee4d1",
+        "8c329cc735f0",
+        "863266f916bb",
+        "4e5ad0523bfc",
+        "018e49bfd8bf",
+        "d806adda8a9f",
+        "bc3624ae3d58",
+        "16a959a88fca",
+        "9d72c536d1e0",
+        "3806eb8079a4",
+        "de2bfd613807",
+        "17d7b0441577",
+        "1773f4cbe8d2",
+        "418cb4bb244e",
+        "38510b1851a9",
+        "0488556fb65c",
+        "370d5d8030dc",
+        "888c61f5f4eb",
+        "46f40aa0e0c9",
+        "a565e1dbe564",
+        "d71e6136666e"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-distant",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:08:39.450Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:08:49.363Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "dd663d604435",
+        "b2520b0ea234",
+        "efbef2312798",
+        "4a50705577ce",
+        "372dd62bdd47",
+        "86ba57ae332b",
+        "874738fb4ed7",
+        "13aa5cb41b12",
+        "ff8fd9931a35",
+        "fcb8958ab3fb",
+        "6679fbf0325f",
+        "e94542d79991",
+        "7090c41e7a78",
+        "5cf6016a270a",
+        "ea8eb9cec08d",
+        "540651004cc7",
+        "13f4cb93d579",
+        "6cf551b76fe8",
+        "be389ad65339",
+        "55cf978d62de",
+        "4ddba79666ef",
+        "48efa9fe5f7c",
+        "c845beb7e25a",
+        "db6dab07ba46"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-approach",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:08:52.157Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:09:01.909Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "dd663d604435",
+        "36e06ad77d5e",
+        "af203d31f2ef",
+        "8f0ff9b019e2",
+        "567a07e0a5c1",
+        "7a12e26dcee7",
+        "7c3dc4b8b78b",
+        "f69986f7e21e",
+        "49c67c4546c7",
+        "e9c8e409b3bf",
+        "5157ae802ff7",
+        "a0d6741997de",
+        "250b1546b4a9",
+        "6790421abcc9",
+        "ef72389aac14",
+        "314f1e629135",
+        "7d5411e59a0b",
+        "419118b37b55",
+        "50f3ee04de5e",
+        "261c2d03959c",
+        "5d82021d08ea",
+        "96c25604a816",
+        "9444f7abca12",
+        "fc8c8ac2305b"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-approach",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:09:02.468Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:09:12.154Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "c97581c2d509",
+        "e846b7799098",
+        "26c7b01ec1c2",
+        "13ef163ba866",
+        "f28bf474a893",
+        "063cf24e926c",
+        "ccc6e331227d",
+        "c0a21b3b0ed2",
+        "79866c85b2e3",
+        "8ef8a89ba211",
+        "5019538f4d04",
+        "8fa5ee2048a0",
+        "3708921e1aef",
+        "a05e9441e7c7",
+        "8d3fe25bc5a0",
+        "ff44f120f8b6",
+        "a55eb6b9bbbd",
+        "8bba2fc9b1d2",
+        "fc9be8c4c955",
+        "60d01da60e4b",
+        "b85d7531e662",
+        "6c293c2573b0",
+        "ad827de140ba",
+        "762cc21ab53e"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-approach",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:09:12.717Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:09:22.387Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "ca029fc9300d",
+        "155b3ba2c5ee",
+        "555596de23f3",
+        "5c0c26b45f7b",
+        "d7431c528063",
+        "0af2780cd5a9",
+        "4c7d325597fb",
+        "1ef3dbb16289",
+        "4893007f88a2",
+        "0ee94d381a6c",
+        "db6f30d787e1",
+        "8f6d376cc0ea",
+        "7011677e3f65",
+        "4b260257c527",
+        "bb43f68000d0",
+        "a36a3bfd4b0d",
+        "890589c228b5",
+        "e0faa5764dd8",
+        "266a2e20a57d",
+        "7b8328cf0457",
+        "c8a42435b209",
+        "cd1cf7b1d759",
+        "467c64e1eedf",
+        "39e14b3740cf"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-approach-frozen",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:09:25.252Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:09:34.949Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "ca029fc9300d",
+        "de55be8d09f4",
+        "6350dd422713",
+        "b199552e37ac",
+        "08dcd53a6a58",
+        "dd2b5dc11000",
+        "bb75cfe439be",
+        "fec7a3570340",
+        "e95b8cb8a96e",
+        "5475e013bfbb",
+        "1b5c068107e2",
+        "f8c0cae8dca4",
+        "1f8740a73ea7",
+        "f1db3af7cd68",
+        "6ebf6c8889b6",
+        "8e5a60985059",
+        "344d8ba54d87",
+        "d887f5bb91a2",
+        "49cf73a0019f",
+        "7a0a5c8c4198",
+        "7017174f8c87",
+        "33a87c369f62",
+        "667ad95fd540",
+        "69f7ead987fd"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-approach-frozen",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:09:35.508Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:09:45.158Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "c97581c2d509",
+        "2ed43b325422",
+        "a7b49d5d5065",
+        "0c0932897520",
+        "73210125e66a",
+        "19b9a2999db9",
+        "46e37cd4fa40",
+        "654882b7dbf0",
+        "91ddd8e7ec3d",
+        "8c0f863373b3",
+        "e21f9140ff80",
+        "b322e968f069",
+        "46c3dab833dc",
+        "a4fba08ba007",
+        "bdbd6d860c88",
+        "1239944e2e39",
+        "c216751f9364",
+        "2a1cd0da1c55",
+        "feae2af48c38",
+        "e9f222b940a3",
+        "bfc826e12381",
+        "a42ed44ee0c0",
+        "ddbedf2b2bd7",
+        "a7782ee503b8"
+      ]
+    },
+    {
+      "renderer": "WebGL 2",
+      "name": "catedral-approach-frozen",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:09:45.734Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:09:55.450Z",
+      "errors": [],
+      "backend": "WebGL 2",
+      "hashes": [
+        "dd663d604435",
+        "368a86ea0542",
+        "2738718e3715",
+        "3268640328a9",
+        "b7bd29074927",
+        "9a8c756511b1",
+        "3eb08714106a",
+        "dc5a7ee199eb",
+        "3b41b1a233fa",
+        "90f8d1eaac62",
+        "c5ab7ce30916",
+        "f026139061f1",
+        "666cb63a5e01",
+        "557266420b0d",
+        "333e8b591df3",
+        "c6d611df7edf",
+        "fa8415e3af77",
+        "0a0eb842ca5b",
+        "1bf76062a1e2",
+        "0cebe47574cd",
+        "911dab3f455e",
+        "aed3948a6a28",
+        "1bbbfc4742fc",
+        "ed7d209830ef"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "lower-streams",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:09:58.330Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:10:07.231Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "2ea768b7eba9",
+        "e2e72c4e6efd",
+        "6142bba92233",
+        "d7f414116e94",
+        "b447ca9490b6",
+        "38cdd04fffe9",
+        "f07cffeba436",
+        "caae6a95bfb9",
+        "8bb808552b1a",
+        "e99fc465abc9",
+        "da33330d9680",
+        "117f71f21817",
+        "9481a67166f0",
+        "62bf26dc30a2",
+        "752d2996aaeb",
+        "26673f3b51cf",
+        "f77d919111d3",
+        "efd8c00ca5b6",
+        "fc4a07f447fb",
+        "a6ceb905d46d",
+        "e2f2e6cd0bc2",
+        "f7f0651040f9",
+        "ffa7c90bd63e",
+        "0df2c9905af5"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "lower-streams",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:10:07.775Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:10:16.593Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "a6d2200ffaa4",
+        "cb1cd66c0aee",
+        "052dea2a8db4",
+        "ed47cf92666a",
+        "1ec2824a0dcd",
+        "ab8796e6f079",
+        "f30c56d3f54a",
+        "c0a8d6338b9a",
+        "50fa80fcd618",
+        "4b8139771a04",
+        "f3f21974f901",
+        "0909fee3cecd",
+        "a5a7ec9b6ca7",
+        "98a94965c447",
+        "69df9d55325d",
+        "b0e0bcc0aef7",
+        "8a777dc97a06",
+        "b5ec3ee9cd4a",
+        "deb3bc43c2ab",
+        "bb9f57638f82",
+        "e607a27b6934",
+        "67e93bb5dd07",
+        "d4a97fa59efa",
+        "5e506faa6588"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "lower-streams",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:10:17.150Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:10:25.978Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "92ff0dbd5506",
+        "ad5f7a5a9a93",
+        "45897a5b5111",
+        "6985a1b775ed",
+        "3af1ae9dd8e0",
+        "44a6844d9064",
+        "2375ca2a1dd4",
+        "c7382ef2f904",
+        "a154b6f76fd9",
+        "e0847e2b98f2",
+        "9f11bb2579d4",
+        "720fee84c39f",
+        "c79b5cd2155a",
+        "0e63852cb9d9",
+        "5b5c480bc092",
+        "a27d3aa31fce",
+        "a636fc0282a9",
+        "d23963cd493b",
+        "a9793bf5288a",
+        "a05cc8be7568",
+        "7789c41a507d",
+        "2286df640db5",
+        "7e8d0fbb6298",
+        "2098974d829a"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "lower-streams-dry",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:10:30.499Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:10:38.221Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "e51c0216d75e",
+        "071ffd347c23",
+        "fbbd04ef87a2",
+        "e89abd3b0d0e",
+        "255fa431aed3",
+        "3644a3214b3b",
+        "355eb2499933",
+        "8f2af6c3e64d",
+        "051bfbf4cc36",
+        "94f830eff99e",
+        "bd81b8dd2cd9",
+        "55f035d9e9c6",
+        "5c2652e54828",
+        "307af3914149",
+        "dc672713f65b",
+        "17b25dfe4cb9",
+        "e4327c6a6e0b",
+        "93b7a013e213",
+        "1e54bd03700d",
+        "4b385554d883",
+        "04b35838d70d",
+        "fb93d134e382",
+        "6b5a0a3449a7",
+        "f1d4b421a83f"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "lower-streams-dry",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:10:38.765Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:10:46.507Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "141397069038",
+        "fd43fdc0bd18",
+        "3830c688466d",
+        "5c97b3b0be9d",
+        "3133770208ef",
+        "0b0f02b76e36",
+        "e6883df0910d",
+        "08a4cd16b93b",
+        "396b0e04b870",
+        "b9b11baf76b0",
+        "9be24365ca84",
+        "325d2049d5b9",
+        "f7668e94e2fa",
+        "e9555b6bd5d1",
+        "70856391233b",
+        "7d335f2e6844",
+        "cd21f4ea80f2",
+        "0f16b6b42871",
+        "c4422dee6eea",
+        "528f3466e38b",
+        "79f55f4423ca",
+        "1ce09cdad671",
+        "f354689c01b2",
+        "b1e50deeb506"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "lower-streams-dry",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:10:47.054Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:10:54.786Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "65d84fc61617",
+        "bbc8d1dad72e",
+        "71a7fc3e888e",
+        "053c0c15f60b",
+        "d260b1075f92",
+        "719bdf266842",
+        "4bff31ed3378",
+        "a5e1ffe48bb4",
+        "ad76bde06d2f",
+        "a19fd7c25552",
+        "b061b6ddb6a6",
+        "944c02f09e27",
+        "5d9f3814b571",
+        "632cc29bcb07",
+        "7df277985d14",
+        "b1a59bcc8f0b",
+        "40e69cd422aa",
+        "e48cb4c6fd04",
+        "2f76131e7533",
+        "e62ab2693cc2",
+        "2dfa09052548",
+        "48a568f83a66",
+        "639bc09294bc",
+        "9268ea00fa80"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "pileta",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:10:59.300Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:11:07.969Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "b61686db668b",
+        "0f3fba132212",
+        "3638e84c172d",
+        "40a23617f605",
+        "3de3d1609faf",
+        "b1a8a93e19ea",
+        "9b353b2bb1e4",
+        "369e886a07eb",
+        "c2297c1263ed",
+        "fc20caa1d677",
+        "b0a25cb714b4",
+        "a58d69ea4fb0",
+        "13633400bdb1",
+        "584f3266d2b7",
+        "73b3a851b5bb",
+        "787a11172cbe",
+        "373886136e59",
+        "2cb6efbb126a",
+        "081d65412e7f",
+        "a3b2a06db398",
+        "ea88d6da1502",
+        "cb116014d73b",
+        "cc77fe208613",
+        "3f24b3d242f1"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "pileta",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:11:08.520Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:11:17.199Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "e98abc126a9d",
+        "d7778cdcabfb",
+        "5e89bed10f21",
+        "0abba33265d8",
+        "15cee06c1db5",
+        "5eff0ff59bd9",
+        "66086ae2be40",
+        "9217a149b21b",
+        "9fff2e24cbb9",
+        "ff1280d588e1",
+        "58b7bdabd19a",
+        "4c8fe24d065e",
+        "498cd041c361",
+        "a1003f596c03",
+        "4552ecdb1832",
+        "4b30caf573ab",
+        "7734961a4a5b",
+        "5e0fbe048d3f",
+        "4b7824fbb6f5",
+        "f503758b24dd",
+        "bf9660323914",
+        "2d0d6f0e92da",
+        "6d484ce81616",
+        "3705d41b3cef"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "pileta",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:11:17.751Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:11:26.522Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "c2fb527fa9ec",
+        "db63acf3029b",
+        "72ad814bf30f",
+        "503d65faf766",
+        "fae1bcdf1c57",
+        "eae444d05073",
+        "eabad502c107",
+        "c265cb8bdfe9",
+        "fb3eed8dee1a",
+        "c4a27e8929b2",
+        "065aa0688430",
+        "10547fce2dc4",
+        "8ed559bafa00",
+        "c49c50a2e897",
+        "3182e1c3c86c",
+        "ac2869d05359",
+        "d914820ef9a2",
+        "a9c2283bbba2",
+        "4e5a0454f8a9",
+        "33b4c566b30f",
+        "d7c88365d25f",
+        "2a940b814584",
+        "cf3249862642",
+        "305466970f1d"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "cascadas",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:11:29.576Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:11:38.427Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "f3295d46676f",
+        "016270ce7ed9",
+        "6f0040353e96",
+        "2e71b7c84d6b",
+        "b76edb94d596",
+        "5a7eafc90b04",
+        "6b9de56aebf0",
+        "1f27e80cb813",
+        "f21d287ddba4",
+        "6d88a950c321",
+        "d5d477aae9a6",
+        "69d49971a38a",
+        "ac7712a1d96a",
+        "711f3ec235a6",
+        "da5d2d91e6af",
+        "f4f6c1d76c5b",
+        "6c6f4e7af6e7",
+        "0d932ced7d84",
+        "66e4a51cb8e6",
+        "b29d98ca46ec",
+        "52e591ec7713",
+        "7986eb021ee1",
+        "24e1717996ef",
+        "da9f1ae95623"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "cascadas",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:11:38.981Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:11:47.815Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "3ff0d0277910",
+        "edfdb328aded",
+        "16d47214c9d7",
+        "072a1405438c",
+        "f4cb1bcdde47",
+        "11c4a68d5672",
+        "89e40930e0a8",
+        "2e10e7faad4c",
+        "f78fec8646ce",
+        "40219a4909a0",
+        "af493031b86b",
+        "b017241590c6",
+        "ef9292c9f9f5",
+        "5b723231eb26",
+        "1635791b83cd",
+        "4bb7033febe0",
+        "e41279dbfc66",
+        "c054d2807fd9",
+        "43e0536e3716",
+        "70e3f415a21d",
+        "cc933a6ea977",
+        "86930c8ad9f5",
+        "30b65d4d50d2",
+        "c18cf6f97e00"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "cascadas",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:11:48.384Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:11:57.232Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "7b5f5c4977d0",
+        "363eb586aab8",
+        "8877e4e900c2",
+        "a3a217cefac4",
+        "de7f7a546140",
+        "1e3d07b548eb",
+        "8c72e0199deb",
+        "84216b857ba3",
+        "0f64a3f9db17",
+        "6fc48f29d59e",
+        "f670248c3455",
+        "942ab67e763d",
+        "15bda8ccef50",
+        "aba815d16956",
+        "d59937184df4",
+        "1c64892c8738",
+        "2969cab75914",
+        "c97fd2c25aec",
+        "efadf80bd8fd",
+        "2d4eaf27bf86",
+        "37f58d191dae",
+        "3601d07f0dc6",
+        "cbec31482dad",
+        "9a3292f4c6fb"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-distant",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:12:00.514Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:12:09.961Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "fe0e6932a72b",
+        "069fc29284dc",
+        "4d347f64850b",
+        "b5ed29723863",
+        "132967eecb44",
+        "0fc08b809f97",
+        "f6d430d2f267",
+        "8ef5bb1b801b",
+        "4274ec24cf4a",
+        "ea73d3d654a2",
+        "275c9eecd3c8",
+        "31becad37859",
+        "819c8d5cf6bc",
+        "c1ad5a486147",
+        "b259bbbbe560",
+        "ac751cec9334",
+        "d63a14db22df",
+        "7f1019862465",
+        "1304d49be247",
+        "15106936e349",
+        "b162edcc36fa",
+        "e82c67aebb71",
+        "c02cd09c84e1",
+        "6a252f1bc8a6"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-distant",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:12:10.546Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:12:19.912Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "5c3f253b3dd6",
+        "e422a4bbeaa7",
+        "fb4020a837a4",
+        "8dc4bcb278e7",
+        "f99dae16ca14",
+        "82e9258b9a19",
+        "6271f13cb3c0",
+        "417b7b763351",
+        "f57ff381a14d",
+        "7eb4cc0e7525",
+        "d4bef8834211",
+        "d38cd191b109",
+        "766f95631c87",
+        "6bdd9a4ed3b2",
+        "bed1ab3b63c8",
+        "384964cf046d",
+        "49dfe5ce960a",
+        "88bc168e7637",
+        "e0c55897dd97",
+        "238fb9dbed18",
+        "1386292f402c",
+        "a58a82256163",
+        "0e2dc57bafcd",
+        "e1ca3ddd933e"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-distant",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:12:20.492Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:12:29.917Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "dbd63b734fba",
+        "786af36f397a",
+        "8d915a66b783",
+        "d3aaa454c758",
+        "c2f44476274f",
+        "15293686443c",
+        "08d341886386",
+        "27726f43bd62",
+        "ef20df2e10d8",
+        "010a23815b0a",
+        "4f5af3f9b1b5",
+        "1a482794157f",
+        "5d2d7c89447b",
+        "21eea943ad8f",
+        "3a9d0e6d0742",
+        "f82daf78abd5",
+        "ac70b5661300",
+        "5dfb09686f40",
+        "af1bc80188d3",
+        "4bc731be8882",
+        "344b9e03da79",
+        "9b6b54e13b15",
+        "2affbc5bf85d",
+        "4f2191e98257"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-approach",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:12:32.836Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:12:42.152Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "dbd63b734fba",
+        "135fd15a5e67",
+        "6d1957fc9a0f",
+        "4d8daf1f841a",
+        "4959183a5a23",
+        "e8352ef30716",
+        "22407b2312e0",
+        "b5c0d0171c57",
+        "7500d69315c9",
+        "ed5aa24adeda",
+        "81429e05e682",
+        "0f1f7115a54d",
+        "c8955139b67b",
+        "93187aea4b72",
+        "b317f5964d70",
+        "ad3359f30e9a",
+        "b2b86db75a43",
+        "aa2df94f3830",
+        "2d0b236ecde9",
+        "fe9e41a3394e",
+        "621a5cf63d5a",
+        "7e1ce7e57395",
+        "9e7e9e481284",
+        "9da03cbdf4d9"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-approach",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:12:42.718Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:12:52.089Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "5c3f253b3dd6",
+        "5a3c70f859bf",
+        "1363020cd669",
+        "694a26069e4a",
+        "ebcccd1e2dbc",
+        "3770b8cf16f1",
+        "2d14d78573df",
+        "2bce2732588e",
+        "850b8af0c5d3",
+        "4a4656dbe364",
+        "9d6bed63a0e0",
+        "1e1805406643",
+        "23774c655d6c",
+        "c954796a0bda",
+        "c1b335b15630",
+        "e3cceafec26e",
+        "8e9bf947f873",
+        "b2e62ab603bc",
+        "65f152163662",
+        "4e4d9dc82679",
+        "41278d6c4342",
+        "eeb267e99096",
+        "e4f569b50eca",
+        "dd5c1dfc8a92"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-approach",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:12:52.659Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:13:02.041Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "fe0e6932a72b",
+        "f4a8ce073fce",
+        "895d7e375bbc",
+        "3d47203d603d",
+        "c160875350de",
+        "ef69a9d38c4f",
+        "49a22934e809",
+        "3330d88b5155",
+        "58675877354c",
+        "37e0c49530f3",
+        "e54899966a0f",
+        "ab193a538298",
+        "a3d9dd955a79",
+        "c530a544db05",
+        "2e4e64d5c087",
+        "e7dd286872ad",
+        "2cd97e2301f7",
+        "2b6c3fa6fb51",
+        "e3520480fe47",
+        "82fe568b5ffe",
+        "e40381863681",
+        "c05d70549d8c",
+        "93effb92b2ab",
+        "4b015988ac1f"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-approach-frozen",
+      "arm": "control-no-veil",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:13:05.090Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:13:14.419Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "fe0e6932a72b",
+        "f0028fe7910d",
+        "7bc449fbd16a",
+        "8f956a05d0e6",
+        "63de1f969835",
+        "9f79577fed8c",
+        "d2fd4b5c70f7",
+        "38f6606894d6",
+        "29b9097099ab",
+        "f24633b82dcf",
+        "e15a8ce74a06",
+        "d43d211ac6f7",
+        "95859cef6da4",
+        "7057aeec420b",
+        "d00d9afa6fa1",
+        "a1713bdea616",
+        "588ebe668712",
+        "0e7a7467ebba",
+        "c0bd10e353a5",
+        "6cca5e9f7414",
+        "03e5f0c5d332",
+        "36e0f511907b",
+        "cacf2792c103",
+        "eb670f34f3c4"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-approach-frozen",
+      "arm": "candidate",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:13:14.999Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:13:24.357Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "5c3f253b3dd6",
+        "f2a7e2f6630d",
+        "d470976b47ff",
+        "90e730f437f9",
+        "124709562465",
+        "3bd08246e685",
+        "a4af73de03d7",
+        "e64d8d43c472",
+        "10a300ea8a6a",
+        "bac5ab87d089",
+        "33c6a79b1673",
+        "175479bd1d34",
+        "517399aa34b8",
+        "128fe631614e",
+        "e88ff0eb76ab",
+        "e2a84d53218f",
+        "a56e54454671",
+        "c8e7ae22d8ee",
+        "687c5f8281e9",
+        "ccead23972bf",
+        "c08678379a2d",
+        "65db06b65c21",
+        "6c24de67e37d",
+        "653ad5b7038f"
+      ]
+    },
+    {
+      "renderer": "WebGPU",
+      "name": "catedral-approach-frozen",
+      "arm": "control",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T21:13:24.925Z",
+      "overlapSamples": 0,
+      "samples": 1,
+      "end": "2026-12-15T21:13:34.289Z",
+      "errors": [],
+      "backend": "WebGPU",
+      "hashes": [
+        "dbd63b734fba",
+        "c567a1003868",
+        "8de9aee567ca",
+        "49fcb0faa938",
+        "7976c3e01dda",
+        "8a6a136bdc5f",
+        "ee4c6ccf915c",
+        "15ed7cc7fba7",
+        "46407b950cbe",
+        "f1683a7566fd",
+        "2d793ad2f26e",
+        "dbcea932c12f",
+        "4dc45e02ff69",
+        "cb527a772bba",
+        "29176356cc06",
+        "adbedf1305e6",
+        "20caf44f09b7",
+        "f3eca59ca2a7",
+        "3a0722acb48e",
+        "1373cf66ce4d",
+        "c62d78a54596",
+        "3b24d9ae9069",
+        "250e04a5abfa",
+        "ca9e0c1e1077"
+      ]
+    }
+  ],
+  "metrics": {
+    "WebGL 2 lower-streams": {
+      "veilPixels": 162611,
+      "lowerPixels": 66864,
+      "core": [
+        129,
+        100,
+        918,
+        707
+      ],
+      "box": [
+        367,
+        513,
+        726,
+        712
+      ],
+      "lowerFromY": 505,
+      "perStep": [
+        {
+          "changed": 70436,
+          "onVeil": 70422
+        },
+        {
+          "changed": 77187,
+          "onVeil": 76983
+        },
+        {
+          "changed": 71243,
+          "onVeil": 71206
+        },
+        {
+          "changed": 70904,
+          "onVeil": 70900
+        },
+        {
+          "changed": 71041,
+          "onVeil": 71027
+        },
+        {
+          "changed": 70250,
+          "onVeil": 70236
+        },
+        {
+          "changed": 70862,
+          "onVeil": 70841
+        },
+        {
+          "changed": 76069,
+          "onVeil": 76069
+        },
+        {
+          "changed": 72249,
+          "onVeil": 72165
+        },
+        {
+          "changed": 70935,
+          "onVeil": 70932
+        },
+        {
+          "changed": 73371,
+          "onVeil": 73297
+        },
+        {
+          "changed": 72452,
+          "onVeil": 72452
+        },
+        {
+          "changed": 70391,
+          "onVeil": 70390
+        },
+        {
+          "changed": 71082,
+          "onVeil": 71079
+        },
+        {
+          "changed": 71500,
+          "onVeil": 71456
+        },
+        {
+          "changed": 71489,
+          "onVeil": 71489
+        },
+        {
+          "changed": 75931,
+          "onVeil": 75931
+        },
+        {
+          "changed": 72132,
+          "onVeil": 72132
+        },
+        {
+          "changed": 71231,
+          "onVeil": 71228
+        },
+        {
+          "changed": 71098,
+          "onVeil": 71098
+        },
+        {
+          "changed": 70944,
+          "onVeil": 70931
+        },
+        {
+          "changed": 71220,
+          "onVeil": 71179
+        },
+        {
+          "changed": 74777,
+          "onVeil": 74634
+        },
+        {
+          "changed": 74426,
+          "onVeil": 74426
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 162611,
+          "frames": 24,
+          "change": 9.994,
+          "flicker": 18.188,
+          "sparklePerFrame": 13031.667,
+          "togglesPerFrame": 14665.87,
+          "detail": 10.416
+        },
+        "lower": {
+          "pixels": 66864,
+          "frames": 24,
+          "change": 10.974,
+          "flicker": 19.814,
+          "sparklePerFrame": 4709.25,
+          "togglesPerFrame": 6259,
+          "detail": 9.746
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 162611,
+          "frames": 24,
+          "change": 15.882,
+          "flicker": 28.107,
+          "sparklePerFrame": 19804.875,
+          "togglesPerFrame": 24117,
+          "detail": 14.119
+        },
+        "lower": {
+          "pixels": 66864,
+          "frames": 24,
+          "change": 17.609,
+          "flicker": 31.055,
+          "sparklePerFrame": 8061.042,
+          "togglesPerFrame": 11113.348,
+          "detail": 14.002
+        }
+      },
+      "ratio": {
+        "veil.change": 1.589,
+        "veil.flicker": 1.545,
+        "veil.sparklePerFrame": 1.52,
+        "veil.togglesPerFrame": 1.644,
+        "veil.detail": 1.356,
+        "lower.change": 1.605,
+        "lower.flicker": 1.567,
+        "lower.sparklePerFrame": 1.712,
+        "lower.togglesPerFrame": 1.776,
+        "lower.detail": 1.437
+      },
+      "apng": "motion/WebGL2-lower-streams.png",
+      "archived": true
+    },
+    "WebGL 2 lower-streams-dry": {
+      "veilPixels": 160772,
+      "lowerPixels": 66220,
+      "core": [
+        130,
+        102,
+        916,
+        707
+      ],
+      "box": [
+        367,
+        513,
+        726,
+        712
+      ],
+      "lowerFromY": 505,
+      "perStep": [
+        {
+          "changed": 70433,
+          "onVeil": 70419
+        },
+        {
+          "changed": 77185,
+          "onVeil": 76993
+        },
+        {
+          "changed": 71213,
+          "onVeil": 71169
+        },
+        {
+          "changed": 70865,
+          "onVeil": 70865
+        },
+        {
+          "changed": 71055,
+          "onVeil": 71039
+        },
+        {
+          "changed": 70243,
+          "onVeil": 70230
+        },
+        {
+          "changed": 70820,
+          "onVeil": 70803
+        },
+        {
+          "changed": 75967,
+          "onVeil": 75967
+        },
+        {
+          "changed": 72308,
+          "onVeil": 72233
+        },
+        {
+          "changed": 70915,
+          "onVeil": 70913
+        },
+        {
+          "changed": 73348,
+          "onVeil": 73277
+        },
+        {
+          "changed": 72526,
+          "onVeil": 72526
+        },
+        {
+          "changed": 70390,
+          "onVeil": 70388
+        },
+        {
+          "changed": 71089,
+          "onVeil": 71086
+        },
+        {
+          "changed": 71459,
+          "onVeil": 71418
+        },
+        {
+          "changed": 71511,
+          "onVeil": 71511
+        },
+        {
+          "changed": 75938,
+          "onVeil": 75938
+        },
+        {
+          "changed": 72107,
+          "onVeil": 72107
+        },
+        {
+          "changed": 71240,
+          "onVeil": 71237
+        },
+        {
+          "changed": 71094,
+          "onVeil": 71094
+        },
+        {
+          "changed": 70913,
+          "onVeil": 70899
+        },
+        {
+          "changed": 71211,
+          "onVeil": 71171
+        },
+        {
+          "changed": 74856,
+          "onVeil": 74728
+        },
+        {
+          "changed": 74405,
+          "onVeil": 74405
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 160772,
+          "frames": 24,
+          "change": 9.92,
+          "flicker": 18.033,
+          "sparklePerFrame": 12871,
+          "togglesPerFrame": 14340.13,
+          "detail": 10.401
+        },
+        "lower": {
+          "pixels": 66220,
+          "frames": 24,
+          "change": 10.851,
+          "flicker": 19.579,
+          "sparklePerFrame": 4627.583,
+          "togglesPerFrame": 6122,
+          "detail": 9.675
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 160772,
+          "frames": 24,
+          "change": 15.868,
+          "flicker": 28.059,
+          "sparklePerFrame": 19623.25,
+          "togglesPerFrame": 23799.087,
+          "detail": 14.133
+        },
+        "lower": {
+          "pixels": 66220,
+          "frames": 24,
+          "change": 17.484,
+          "flicker": 30.821,
+          "sparklePerFrame": 7935.792,
+          "togglesPerFrame": 10943.913,
+          "detail": 13.917
+        }
+      },
+      "ratio": {
+        "veil.change": 1.6,
+        "veil.flicker": 1.556,
+        "veil.sparklePerFrame": 1.525,
+        "veil.togglesPerFrame": 1.66,
+        "veil.detail": 1.359,
+        "lower.change": 1.611,
+        "lower.flicker": 1.574,
+        "lower.sparklePerFrame": 1.715,
+        "lower.togglesPerFrame": 1.788,
+        "lower.detail": 1.438
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGL2-lower-streams-dry.png",
+      "archived": false
+    },
+    "WebGL 2 pileta": {
+      "veilPixels": 17264,
+      "lowerPixels": 7110,
+      "core": [
+        530,
+        279,
+        749,
+        554
+      ],
+      "box": [
+        458,
+        412,
+        817,
+        611
+      ],
+      "lowerFromY": 462,
+      "perStep": [
+        {
+          "changed": 17063,
+          "onVeil": 17063
+        },
+        {
+          "changed": 17066,
+          "onVeil": 17066
+        },
+        {
+          "changed": 17057,
+          "onVeil": 17057
+        },
+        {
+          "changed": 17061,
+          "onVeil": 17061
+        },
+        {
+          "changed": 17070,
+          "onVeil": 17070
+        },
+        {
+          "changed": 17037,
+          "onVeil": 17037
+        },
+        {
+          "changed": 17062,
+          "onVeil": 17062
+        },
+        {
+          "changed": 17050,
+          "onVeil": 17050
+        },
+        {
+          "changed": 17036,
+          "onVeil": 17036
+        },
+        {
+          "changed": 17032,
+          "onVeil": 17032
+        },
+        {
+          "changed": 17051,
+          "onVeil": 17051
+        },
+        {
+          "changed": 17066,
+          "onVeil": 17066
+        },
+        {
+          "changed": 17054,
+          "onVeil": 17054
+        },
+        {
+          "changed": 17029,
+          "onVeil": 17029
+        },
+        {
+          "changed": 17062,
+          "onVeil": 17062
+        },
+        {
+          "changed": 17068,
+          "onVeil": 17068
+        },
+        {
+          "changed": 17037,
+          "onVeil": 17037
+        },
+        {
+          "changed": 17052,
+          "onVeil": 17052
+        },
+        {
+          "changed": 17051,
+          "onVeil": 17051
+        },
+        {
+          "changed": 17079,
+          "onVeil": 17079
+        },
+        {
+          "changed": 17046,
+          "onVeil": 17046
+        },
+        {
+          "changed": 17075,
+          "onVeil": 17075
+        },
+        {
+          "changed": 17066,
+          "onVeil": 17066
+        },
+        {
+          "changed": 17047,
+          "onVeil": 17047
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 17264,
+          "frames": 24,
+          "change": 16.126,
+          "flicker": 29.862,
+          "sparklePerFrame": 3728.417,
+          "togglesPerFrame": 3267.609,
+          "detail": 22.409
+        },
+        "lower": {
+          "pixels": 7110,
+          "frames": 24,
+          "change": 16.002,
+          "flicker": 29.527,
+          "sparklePerFrame": 1295.667,
+          "togglesPerFrame": 1325.609,
+          "detail": 20.554
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 17264,
+          "frames": 24,
+          "change": 29.016,
+          "flicker": 51.237,
+          "sparklePerFrame": 5058.583,
+          "togglesPerFrame": 4845.435,
+          "detail": 29.731
+        },
+        "lower": {
+          "pixels": 7110,
+          "frames": 24,
+          "change": 31.484,
+          "flicker": 55.464,
+          "sparklePerFrame": 2017.75,
+          "togglesPerFrame": 2249.13,
+          "detail": 28.843
+        }
+      },
+      "ratio": {
+        "veil.change": 1.799,
+        "veil.flicker": 1.716,
+        "veil.sparklePerFrame": 1.357,
+        "veil.togglesPerFrame": 1.483,
+        "veil.detail": 1.327,
+        "lower.change": 1.968,
+        "lower.flicker": 1.878,
+        "lower.sparklePerFrame": 1.557,
+        "lower.togglesPerFrame": 1.697,
+        "lower.detail": 1.403
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGL2-pileta.png",
+      "archived": false
+    },
+    "WebGL 2 cascadas": {
+      "veilPixels": 52984,
+      "lowerPixels": 14471,
+      "core": [
+        304,
+        154,
+        992,
+        656
+      ],
+      "box": [
+        484,
+        441,
+        843,
+        640
+      ],
+      "lowerFromY": 489,
+      "perStep": [
+        {
+          "changed": 21632,
+          "onVeil": 21568
+        },
+        {
+          "changed": 19027,
+          "onVeil": 18969
+        },
+        {
+          "changed": 19006,
+          "onVeil": 18926
+        },
+        {
+          "changed": 19440,
+          "onVeil": 19313
+        },
+        {
+          "changed": 21182,
+          "onVeil": 20225
+        },
+        {
+          "changed": 19958,
+          "onVeil": 19897
+        },
+        {
+          "changed": 19024,
+          "onVeil": 19008
+        },
+        {
+          "changed": 19618,
+          "onVeil": 19599
+        },
+        {
+          "changed": 19512,
+          "onVeil": 19368
+        },
+        {
+          "changed": 19112,
+          "onVeil": 19105
+        },
+        {
+          "changed": 21743,
+          "onVeil": 21725
+        },
+        {
+          "changed": 18921,
+          "onVeil": 18872
+        },
+        {
+          "changed": 19554,
+          "onVeil": 19553
+        },
+        {
+          "changed": 19270,
+          "onVeil": 19212
+        },
+        {
+          "changed": 18896,
+          "onVeil": 18886
+        },
+        {
+          "changed": 19011,
+          "onVeil": 18996
+        },
+        {
+          "changed": 19546,
+          "onVeil": 19530
+        },
+        {
+          "changed": 18915,
+          "onVeil": 18910
+        },
+        {
+          "changed": 21583,
+          "onVeil": 21557
+        },
+        {
+          "changed": 22064,
+          "onVeil": 20905
+        },
+        {
+          "changed": 20185,
+          "onVeil": 20179
+        },
+        {
+          "changed": 18955,
+          "onVeil": 18900
+        },
+        {
+          "changed": 19004,
+          "onVeil": 19003
+        },
+        {
+          "changed": 18963,
+          "onVeil": 18947
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 52984,
+          "frames": 24,
+          "change": 7.563,
+          "flicker": 14.021,
+          "sparklePerFrame": 4350.417,
+          "togglesPerFrame": 4397.652,
+          "detail": 12.353
+        },
+        "lower": {
+          "pixels": 14471,
+          "frames": 24,
+          "change": 8.826,
+          "flicker": 16.109,
+          "sparklePerFrame": 1079.583,
+          "togglesPerFrame": 1424.783,
+          "detail": 11.306
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 52984,
+          "frames": 24,
+          "change": 13.384,
+          "flicker": 23.74,
+          "sparklePerFrame": 6412.917,
+          "togglesPerFrame": 6874.609,
+          "detail": 15.623
+        },
+        "lower": {
+          "pixels": 14471,
+          "frames": 24,
+          "change": 17.156,
+          "flicker": 30.136,
+          "sparklePerFrame": 1907.75,
+          "togglesPerFrame": 2508.261,
+          "detail": 15.817
+        }
+      },
+      "ratio": {
+        "veil.change": 1.77,
+        "veil.flicker": 1.693,
+        "veil.sparklePerFrame": 1.474,
+        "veil.togglesPerFrame": 1.563,
+        "veil.detail": 1.265,
+        "lower.change": 1.944,
+        "lower.flicker": 1.871,
+        "lower.sparklePerFrame": 1.767,
+        "lower.togglesPerFrame": 1.76,
+        "lower.detail": 1.399
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGL2-cascadas.png",
+      "archived": false
+    },
+    "WebGL 2 catedral-distant": {
+      "veilPixels": 2021,
+      "lowerPixels": 802,
+      "core": [
+        603,
+        335,
+        675,
+        425
+      ],
+      "box": [
+        591,
+        323,
+        687,
+        437
+      ],
+      "lowerFromY": 395,
+      "perStep": [
+        {
+          "changed": 1993,
+          "onVeil": 1993
+        },
+        {
+          "changed": 1996,
+          "onVeil": 1996
+        },
+        {
+          "changed": 1994,
+          "onVeil": 1994
+        },
+        {
+          "changed": 1987,
+          "onVeil": 1987
+        },
+        {
+          "changed": 1992,
+          "onVeil": 1992
+        },
+        {
+          "changed": 2000,
+          "onVeil": 2000
+        },
+        {
+          "changed": 1996,
+          "onVeil": 1996
+        },
+        {
+          "changed": 1991,
+          "onVeil": 1991
+        },
+        {
+          "changed": 2001,
+          "onVeil": 2001
+        },
+        {
+          "changed": 1997,
+          "onVeil": 1997
+        },
+        {
+          "changed": 1992,
+          "onVeil": 1992
+        },
+        {
+          "changed": 1984,
+          "onVeil": 1984
+        },
+        {
+          "changed": 1991,
+          "onVeil": 1991
+        },
+        {
+          "changed": 1995,
+          "onVeil": 1995
+        },
+        {
+          "changed": 1994,
+          "onVeil": 1994
+        },
+        {
+          "changed": 2000,
+          "onVeil": 2000
+        },
+        {
+          "changed": 1992,
+          "onVeil": 1992
+        },
+        {
+          "changed": 1996,
+          "onVeil": 1996
+        },
+        {
+          "changed": 1993,
+          "onVeil": 1993
+        },
+        {
+          "changed": 1997,
+          "onVeil": 1997
+        },
+        {
+          "changed": 1994,
+          "onVeil": 1994
+        },
+        {
+          "changed": 1995,
+          "onVeil": 1995
+        },
+        {
+          "changed": 1988,
+          "onVeil": 1988
+        },
+        {
+          "changed": 1993,
+          "onVeil": 1993
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 2021,
+          "frames": 24,
+          "change": 11.641,
+          "flicker": 22.04,
+          "sparklePerFrame": 692.167,
+          "togglesPerFrame": 338.739,
+          "detail": 26.25
+        },
+        "lower": {
+          "pixels": 802,
+          "frames": 24,
+          "change": 13.908,
+          "flicker": 26.357,
+          "sparklePerFrame": 318.083,
+          "togglesPerFrame": 158.391,
+          "detail": 30.786
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 2021,
+          "frames": 24,
+          "change": 22.164,
+          "flicker": 39.067,
+          "sparklePerFrame": 741.625,
+          "togglesPerFrame": 485.87,
+          "detail": 30.545
+        },
+        "lower": {
+          "pixels": 802,
+          "frames": 24,
+          "change": 28.109,
+          "flicker": 49.494,
+          "sparklePerFrame": 348.583,
+          "togglesPerFrame": 243.348,
+          "detail": 36.571
+        }
+      },
+      "ratio": {
+        "veil.change": 1.904,
+        "veil.flicker": 1.773,
+        "veil.sparklePerFrame": 1.071,
+        "veil.togglesPerFrame": 1.434,
+        "veil.detail": 1.164,
+        "lower.change": 2.021,
+        "lower.flicker": 1.878,
+        "lower.sparklePerFrame": 1.096,
+        "lower.togglesPerFrame": 1.536,
+        "lower.detail": 1.188
+      },
+      "apng": "motion/WebGL2-catedral-distant.png",
+      "archived": true
+    },
+    "WebGL 2 catedral-approach": {
+      "veilPixels": 16688,
+      "lowerPixels": 1984,
+      "core": [
+        390,
+        148,
+        955,
+        617
+      ],
+      "box": [
+        496,
+        414,
+        855,
+        613
+      ],
+      "lowerFromY": 461,
+      "perStep": [
+        {
+          "changed": 1993,
+          "onVeil": 1993
+        },
+        {
+          "changed": 2052,
+          "onVeil": 2052
+        },
+        {
+          "changed": 2111,
+          "onVeil": 2111
+        },
+        {
+          "changed": 2112,
+          "onVeil": 2112
+        },
+        {
+          "changed": 2166,
+          "onVeil": 2166
+        },
+        {
+          "changed": 2282,
+          "onVeil": 2282
+        },
+        {
+          "changed": 2292,
+          "onVeil": 2292
+        },
+        {
+          "changed": 2378,
+          "onVeil": 2378
+        },
+        {
+          "changed": 2421,
+          "onVeil": 2421
+        },
+        {
+          "changed": 2527,
+          "onVeil": 2527
+        },
+        {
+          "changed": 2597,
+          "onVeil": 2597
+        },
+        {
+          "changed": 2651,
+          "onVeil": 2651
+        },
+        {
+          "changed": 2740,
+          "onVeil": 2740
+        },
+        {
+          "changed": 2856,
+          "onVeil": 2856
+        },
+        {
+          "changed": 2883,
+          "onVeil": 2883
+        },
+        {
+          "changed": 2991,
+          "onVeil": 2987
+        },
+        {
+          "changed": 3021,
+          "onVeil": 3021
+        },
+        {
+          "changed": 5837,
+          "onVeil": 4174
+        },
+        {
+          "changed": 3322,
+          "onVeil": 3322
+        },
+        {
+          "changed": 3420,
+          "onVeil": 3420
+        },
+        {
+          "changed": 3584,
+          "onVeil": 3584
+        },
+        {
+          "changed": 3634,
+          "onVeil": 3634
+        },
+        {
+          "changed": 3854,
+          "onVeil": 3854
+        },
+        {
+          "changed": 3902,
+          "onVeil": 3902
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 16688,
+          "frames": 24,
+          "change": 15.835,
+          "flicker": 28.065,
+          "sparklePerFrame": 1815.917,
+          "togglesPerFrame": 2178.696,
+          "detail": 15.266
+        },
+        "lower": {
+          "pixels": 1984,
+          "frames": 24,
+          "change": 4.279,
+          "flicker": 6.513,
+          "sparklePerFrame": 2.583,
+          "togglesPerFrame": 4.739,
+          "detail": 1.315
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 16688,
+          "frames": 24,
+          "change": 16.936,
+          "flicker": 29.858,
+          "sparklePerFrame": 1904.875,
+          "togglesPerFrame": 2316.174,
+          "detail": 16.028
+        },
+        "lower": {
+          "pixels": 1984,
+          "frames": 24,
+          "change": 4.279,
+          "flicker": 6.513,
+          "sparklePerFrame": 2.583,
+          "togglesPerFrame": 4.739,
+          "detail": 1.315
+        }
+      },
+      "ratio": {
+        "veil.change": 1.07,
+        "veil.flicker": 1.064,
+        "veil.sparklePerFrame": 1.049,
+        "veil.togglesPerFrame": 1.063,
+        "veil.detail": 1.05,
+        "lower.change": 1,
+        "lower.flicker": 1,
+        "lower.sparklePerFrame": 1,
+        "lower.togglesPerFrame": 1,
+        "lower.detail": 1
+      },
+      "apng": "motion/WebGL2-catedral-approach.png",
+      "archived": true
+    },
+    "WebGL 2 catedral-approach-frozen": {
+      "veilPixels": 16482,
+      "lowerPixels": 1975,
+      "core": [
+        389,
+        140,
+        942,
+        616
+      ],
+      "box": [
+        498,
+        411,
+        857,
+        610
+      ],
+      "lowerFromY": 457,
+      "perStep": [
+        {
+          "changed": 1993,
+          "onVeil": 1993
+        },
+        {
+          "changed": 2063,
+          "onVeil": 2063
+        },
+        {
+          "changed": 2114,
+          "onVeil": 2114
+        },
+        {
+          "changed": 2118,
+          "onVeil": 2118
+        },
+        {
+          "changed": 2172,
+          "onVeil": 2172
+        },
+        {
+          "changed": 2278,
+          "onVeil": 2278
+        },
+        {
+          "changed": 2285,
+          "onVeil": 2285
+        },
+        {
+          "changed": 2376,
+          "onVeil": 2376
+        },
+        {
+          "changed": 2429,
+          "onVeil": 2429
+        },
+        {
+          "changed": 2522,
+          "onVeil": 2522
+        },
+        {
+          "changed": 2593,
+          "onVeil": 2593
+        },
+        {
+          "changed": 2647,
+          "onVeil": 2647
+        },
+        {
+          "changed": 2746,
+          "onVeil": 2746
+        },
+        {
+          "changed": 2861,
+          "onVeil": 2861
+        },
+        {
+          "changed": 2884,
+          "onVeil": 2884
+        },
+        {
+          "changed": 3019,
+          "onVeil": 3014
+        },
+        {
+          "changed": 3027,
+          "onVeil": 3027
+        },
+        {
+          "changed": 5581,
+          "onVeil": 5564
+        },
+        {
+          "changed": 3324,
+          "onVeil": 3324
+        },
+        {
+          "changed": 3435,
+          "onVeil": 3435
+        },
+        {
+          "changed": 3571,
+          "onVeil": 3571
+        },
+        {
+          "changed": 3642,
+          "onVeil": 3642
+        },
+        {
+          "changed": 3850,
+          "onVeil": 3850
+        },
+        {
+          "changed": 3909,
+          "onVeil": 3908
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 16482,
+          "frames": 24,
+          "change": 15.832,
+          "flicker": 27.993,
+          "sparklePerFrame": 1814.667,
+          "togglesPerFrame": 2165.478,
+          "detail": 15.396
+        },
+        "lower": {
+          "pixels": 1975,
+          "frames": 24,
+          "change": 4.38,
+          "flicker": 6.655,
+          "sparklePerFrame": 3.583,
+          "togglesPerFrame": 6.739,
+          "detail": 1.371
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 16482,
+          "frames": 24,
+          "change": 16.947,
+          "flicker": 29.808,
+          "sparklePerFrame": 1899.833,
+          "togglesPerFrame": 2295.304,
+          "detail": 16.146
+        },
+        "lower": {
+          "pixels": 1975,
+          "frames": 24,
+          "change": 4.379,
+          "flicker": 6.654,
+          "sparklePerFrame": 3.583,
+          "togglesPerFrame": 6.739,
+          "detail": 1.371
+        }
+      },
+      "ratio": {
+        "veil.change": 1.07,
+        "veil.flicker": 1.065,
+        "veil.sparklePerFrame": 1.047,
+        "veil.togglesPerFrame": 1.06,
+        "veil.detail": 1.049,
+        "lower.change": 1,
+        "lower.flicker": 1,
+        "lower.sparklePerFrame": 1,
+        "lower.togglesPerFrame": 1,
+        "lower.detail": 1
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGL2-catedral-approach-frozen.png",
+      "archived": false
+    },
+    "WebGPU lower-streams": {
+      "veilPixels": 158550,
+      "lowerPixels": 63018,
+      "core": [
+        131,
+        98,
+        907,
+        707
+      ],
+      "box": [
+        375,
+        508,
+        734,
+        707
+      ],
+      "lowerFromY": 504,
+      "perStep": [
+        {
+          "changed": 70173,
+          "onVeil": 70172
+        },
+        {
+          "changed": 76480,
+          "onVeil": 76294
+        },
+        {
+          "changed": 70740,
+          "onVeil": 70716
+        },
+        {
+          "changed": 71256,
+          "onVeil": 71256
+        },
+        {
+          "changed": 71275,
+          "onVeil": 71272
+        },
+        {
+          "changed": 70248,
+          "onVeil": 70247
+        },
+        {
+          "changed": 70502,
+          "onVeil": 70493
+        },
+        {
+          "changed": 76786,
+          "onVeil": 76786
+        },
+        {
+          "changed": 71570,
+          "onVeil": 71514
+        },
+        {
+          "changed": 70991,
+          "onVeil": 70981
+        },
+        {
+          "changed": 72721,
+          "onVeil": 72668
+        },
+        {
+          "changed": 72881,
+          "onVeil": 72881
+        },
+        {
+          "changed": 70921,
+          "onVeil": 70921
+        },
+        {
+          "changed": 72214,
+          "onVeil": 72214
+        },
+        {
+          "changed": 71211,
+          "onVeil": 71194
+        },
+        {
+          "changed": 72041,
+          "onVeil": 72041
+        },
+        {
+          "changed": 76272,
+          "onVeil": 76272
+        },
+        {
+          "changed": 72716,
+          "onVeil": 72716
+        },
+        {
+          "changed": 71823,
+          "onVeil": 71821
+        },
+        {
+          "changed": 71717,
+          "onVeil": 71717
+        },
+        {
+          "changed": 70700,
+          "onVeil": 70697
+        },
+        {
+          "changed": 70595,
+          "onVeil": 70581
+        },
+        {
+          "changed": 74071,
+          "onVeil": 73946
+        },
+        {
+          "changed": 74850,
+          "onVeil": 74850
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 158550,
+          "frames": 24,
+          "change": 10.894,
+          "flicker": 18.872,
+          "sparklePerFrame": 14926.458,
+          "togglesPerFrame": 15403.87,
+          "detail": 12.247
+        },
+        "lower": {
+          "pixels": 63018,
+          "frames": 24,
+          "change": 13.129,
+          "flicker": 21.52,
+          "sparklePerFrame": 6596.5,
+          "togglesPerFrame": 6972.261,
+          "detail": 14.114
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 158550,
+          "frames": 24,
+          "change": 16.727,
+          "flicker": 28.727,
+          "sparklePerFrame": 21274.542,
+          "togglesPerFrame": 24276.174,
+          "detail": 15.848
+        },
+        "lower": {
+          "pixels": 63018,
+          "frames": 24,
+          "change": 19.637,
+          "flicker": 32.615,
+          "sparklePerFrame": 9540.375,
+          "togglesPerFrame": 11258.652,
+          "detail": 18.136
+        }
+      },
+      "ratio": {
+        "veil.change": 1.535,
+        "veil.flicker": 1.522,
+        "veil.sparklePerFrame": 1.425,
+        "veil.togglesPerFrame": 1.576,
+        "veil.detail": 1.294,
+        "lower.change": 1.496,
+        "lower.flicker": 1.516,
+        "lower.sparklePerFrame": 1.446,
+        "lower.togglesPerFrame": 1.615,
+        "lower.detail": 1.285
+      },
+      "apng": "motion/WebGPU-lower-streams.png",
+      "archived": true
+    },
+    "WebGPU lower-streams-dry": {
+      "veilPixels": 156632,
+      "lowerPixels": 62331,
+      "core": [
+        132,
+        100,
+        906,
+        707
+      ],
+      "box": [
+        375,
+        509,
+        734,
+        708
+      ],
+      "lowerFromY": 505,
+      "perStep": [
+        {
+          "changed": 70168,
+          "onVeil": 70167
+        },
+        {
+          "changed": 76487,
+          "onVeil": 76312
+        },
+        {
+          "changed": 70751,
+          "onVeil": 70727
+        },
+        {
+          "changed": 71230,
+          "onVeil": 71229
+        },
+        {
+          "changed": 71279,
+          "onVeil": 71276
+        },
+        {
+          "changed": 70255,
+          "onVeil": 70254
+        },
+        {
+          "changed": 70452,
+          "onVeil": 70450
+        },
+        {
+          "changed": 76823,
+          "onVeil": 76823
+        },
+        {
+          "changed": 71585,
+          "onVeil": 71536
+        },
+        {
+          "changed": 70947,
+          "onVeil": 70942
+        },
+        {
+          "changed": 72717,
+          "onVeil": 72667
+        },
+        {
+          "changed": 72952,
+          "onVeil": 72952
+        },
+        {
+          "changed": 70925,
+          "onVeil": 70925
+        },
+        {
+          "changed": 72225,
+          "onVeil": 72225
+        },
+        {
+          "changed": 71192,
+          "onVeil": 71177
+        },
+        {
+          "changed": 72003,
+          "onVeil": 72003
+        },
+        {
+          "changed": 76286,
+          "onVeil": 76286
+        },
+        {
+          "changed": 72689,
+          "onVeil": 72689
+        },
+        {
+          "changed": 71813,
+          "onVeil": 71812
+        },
+        {
+          "changed": 71703,
+          "onVeil": 71703
+        },
+        {
+          "changed": 70684,
+          "onVeil": 70681
+        },
+        {
+          "changed": 70581,
+          "onVeil": 70569
+        },
+        {
+          "changed": 74090,
+          "onVeil": 73978
+        },
+        {
+          "changed": 74841,
+          "onVeil": 74841
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 156632,
+          "frames": 24,
+          "change": 10.856,
+          "flicker": 18.77,
+          "sparklePerFrame": 14745.25,
+          "togglesPerFrame": 15095.565,
+          "detail": 12.248
+        },
+        "lower": {
+          "pixels": 62331,
+          "frames": 24,
+          "change": 13.073,
+          "flicker": 21.378,
+          "sparklePerFrame": 6509.208,
+          "togglesPerFrame": 6852,
+          "detail": 14.062
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 156632,
+          "frames": 24,
+          "change": 16.77,
+          "flicker": 28.767,
+          "sparklePerFrame": 21094.958,
+          "togglesPerFrame": 23996.739,
+          "detail": 15.895
+        },
+        "lower": {
+          "pixels": 62331,
+          "frames": 24,
+          "change": 19.617,
+          "flicker": 32.542,
+          "sparklePerFrame": 9431.542,
+          "togglesPerFrame": 11125.609,
+          "detail": 18.103
+        }
+      },
+      "ratio": {
+        "veil.change": 1.545,
+        "veil.flicker": 1.533,
+        "veil.sparklePerFrame": 1.431,
+        "veil.togglesPerFrame": 1.59,
+        "veil.detail": 1.298,
+        "lower.change": 1.501,
+        "lower.flicker": 1.522,
+        "lower.sparklePerFrame": 1.449,
+        "lower.togglesPerFrame": 1.624,
+        "lower.detail": 1.287
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGPU-lower-streams-dry.png",
+      "archived": false
+    },
+    "WebGPU pileta": {
+      "veilPixels": 17264,
+      "lowerPixels": 7110,
+      "core": [
+        530,
+        279,
+        749,
+        554
+      ],
+      "box": [
+        458,
+        412,
+        817,
+        611
+      ],
+      "lowerFromY": 462,
+      "perStep": [
+        {
+          "changed": 17041,
+          "onVeil": 17041
+        },
+        {
+          "changed": 17071,
+          "onVeil": 17071
+        },
+        {
+          "changed": 17061,
+          "onVeil": 17061
+        },
+        {
+          "changed": 17075,
+          "onVeil": 17075
+        },
+        {
+          "changed": 17057,
+          "onVeil": 17057
+        },
+        {
+          "changed": 17060,
+          "onVeil": 17060
+        },
+        {
+          "changed": 17079,
+          "onVeil": 17079
+        },
+        {
+          "changed": 17062,
+          "onVeil": 17062
+        },
+        {
+          "changed": 17050,
+          "onVeil": 17050
+        },
+        {
+          "changed": 17030,
+          "onVeil": 17030
+        },
+        {
+          "changed": 17059,
+          "onVeil": 17059
+        },
+        {
+          "changed": 17066,
+          "onVeil": 17066
+        },
+        {
+          "changed": 17023,
+          "onVeil": 17023
+        },
+        {
+          "changed": 17046,
+          "onVeil": 17046
+        },
+        {
+          "changed": 17063,
+          "onVeil": 17063
+        },
+        {
+          "changed": 17086,
+          "onVeil": 17086
+        },
+        {
+          "changed": 17034,
+          "onVeil": 17034
+        },
+        {
+          "changed": 17052,
+          "onVeil": 17052
+        },
+        {
+          "changed": 17056,
+          "onVeil": 17056
+        },
+        {
+          "changed": 17069,
+          "onVeil": 17069
+        },
+        {
+          "changed": 17052,
+          "onVeil": 17052
+        },
+        {
+          "changed": 17069,
+          "onVeil": 17069
+        },
+        {
+          "changed": 17047,
+          "onVeil": 17047
+        },
+        {
+          "changed": 17070,
+          "onVeil": 17070
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 17264,
+          "frames": 24,
+          "change": 15.778,
+          "flicker": 29.19,
+          "sparklePerFrame": 3765.25,
+          "togglesPerFrame": 3256,
+          "detail": 22.39
+        },
+        "lower": {
+          "pixels": 7110,
+          "frames": 24,
+          "change": 15.419,
+          "flicker": 28.389,
+          "sparklePerFrame": 1327.375,
+          "togglesPerFrame": 1322.826,
+          "detail": 20.612
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 17264,
+          "frames": 24,
+          "change": 28.423,
+          "flicker": 50.184,
+          "sparklePerFrame": 5027.875,
+          "togglesPerFrame": 4783.696,
+          "detail": 29.488
+        },
+        "lower": {
+          "pixels": 7110,
+          "frames": 24,
+          "change": 30.277,
+          "flicker": 53.325,
+          "sparklePerFrame": 1997.458,
+          "togglesPerFrame": 2201.217,
+          "detail": 28.393
+        }
+      },
+      "ratio": {
+        "veil.change": 1.801,
+        "veil.flicker": 1.719,
+        "veil.sparklePerFrame": 1.335,
+        "veil.togglesPerFrame": 1.469,
+        "veil.detail": 1.317,
+        "lower.change": 1.964,
+        "lower.flicker": 1.878,
+        "lower.sparklePerFrame": 1.505,
+        "lower.togglesPerFrame": 1.664,
+        "lower.detail": 1.377
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGPU-pileta.png",
+      "archived": false
+    },
+    "WebGPU cascadas": {
+      "veilPixels": 52220,
+      "lowerPixels": 14297,
+      "core": [
+        292,
+        146,
+        1003,
+        650
+      ],
+      "box": [
+        480,
+        434,
+        839,
+        633
+      ],
+      "lowerFromY": 482,
+      "perStep": [
+        {
+          "changed": 21600,
+          "onVeil": 21552
+        },
+        {
+          "changed": 18982,
+          "onVeil": 18943
+        },
+        {
+          "changed": 18969,
+          "onVeil": 18911
+        },
+        {
+          "changed": 19388,
+          "onVeil": 19273
+        },
+        {
+          "changed": 21124,
+          "onVeil": 20209
+        },
+        {
+          "changed": 20128,
+          "onVeil": 20069
+        },
+        {
+          "changed": 19048,
+          "onVeil": 19016
+        },
+        {
+          "changed": 19689,
+          "onVeil": 19676
+        },
+        {
+          "changed": 19463,
+          "onVeil": 19330
+        },
+        {
+          "changed": 19139,
+          "onVeil": 19137
+        },
+        {
+          "changed": 21692,
+          "onVeil": 21662
+        },
+        {
+          "changed": 18857,
+          "onVeil": 18834
+        },
+        {
+          "changed": 19636,
+          "onVeil": 19632
+        },
+        {
+          "changed": 19259,
+          "onVeil": 19215
+        },
+        {
+          "changed": 18832,
+          "onVeil": 18823
+        },
+        {
+          "changed": 19054,
+          "onVeil": 19038
+        },
+        {
+          "changed": 19485,
+          "onVeil": 19475
+        },
+        {
+          "changed": 18946,
+          "onVeil": 18945
+        },
+        {
+          "changed": 21568,
+          "onVeil": 21530
+        },
+        {
+          "changed": 21838,
+          "onVeil": 20801
+        },
+        {
+          "changed": 20207,
+          "onVeil": 20205
+        },
+        {
+          "changed": 18939,
+          "onVeil": 18896
+        },
+        {
+          "changed": 19076,
+          "onVeil": 19075
+        },
+        {
+          "changed": 18975,
+          "onVeil": 18965
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 52220,
+          "frames": 24,
+          "change": 7.783,
+          "flicker": 14.143,
+          "sparklePerFrame": 4814.417,
+          "togglesPerFrame": 4468.478,
+          "detail": 13.454
+        },
+        "lower": {
+          "pixels": 14297,
+          "frames": 24,
+          "change": 10.376,
+          "flicker": 17.952,
+          "sparklePerFrame": 1646.5,
+          "togglesPerFrame": 1663.783,
+          "detail": 16.129
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 52220,
+          "frames": 24,
+          "change": 13.574,
+          "flicker": 23.841,
+          "sparklePerFrame": 6749.708,
+          "togglesPerFrame": 6821.87,
+          "detail": 16.633
+        },
+        "lower": {
+          "pixels": 14297,
+          "frames": 24,
+          "change": 18.888,
+          "flicker": 32.354,
+          "sparklePerFrame": 2406.583,
+          "togglesPerFrame": 2670.304,
+          "detail": 20.549
+        }
+      },
+      "ratio": {
+        "veil.change": 1.744,
+        "veil.flicker": 1.686,
+        "veil.sparklePerFrame": 1.402,
+        "veil.togglesPerFrame": 1.527,
+        "veil.detail": 1.236,
+        "lower.change": 1.82,
+        "lower.flicker": 1.802,
+        "lower.sparklePerFrame": 1.462,
+        "lower.togglesPerFrame": 1.605,
+        "lower.detail": 1.274
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGPU-cascadas.png",
+      "archived": false
+    },
+    "WebGPU catedral-distant": {
+      "veilPixels": 5402,
+      "lowerPixels": 2324,
+      "core": [
+        605,
+        342,
+        675,
+        532
+      ],
+      "box": [
+        540,
+        300,
+        739,
+        569
+      ],
+      "lowerFromY": 469,
+      "perStep": [
+        {
+          "changed": 4743,
+          "onVeil": 4740
+        },
+        {
+          "changed": 4815,
+          "onVeil": 4809
+        },
+        {
+          "changed": 4850,
+          "onVeil": 4847
+        },
+        {
+          "changed": 4802,
+          "onVeil": 4799
+        },
+        {
+          "changed": 4857,
+          "onVeil": 4854
+        },
+        {
+          "changed": 4882,
+          "onVeil": 4877
+        },
+        {
+          "changed": 4813,
+          "onVeil": 4810
+        },
+        {
+          "changed": 4841,
+          "onVeil": 4836
+        },
+        {
+          "changed": 4815,
+          "onVeil": 4809
+        },
+        {
+          "changed": 4787,
+          "onVeil": 4785
+        },
+        {
+          "changed": 4777,
+          "onVeil": 4774
+        },
+        {
+          "changed": 4805,
+          "onVeil": 4800
+        },
+        {
+          "changed": 4795,
+          "onVeil": 4787
+        },
+        {
+          "changed": 4856,
+          "onVeil": 4851
+        },
+        {
+          "changed": 4809,
+          "onVeil": 4809
+        },
+        {
+          "changed": 4852,
+          "onVeil": 4850
+        },
+        {
+          "changed": 4824,
+          "onVeil": 4818
+        },
+        {
+          "changed": 4780,
+          "onVeil": 4772
+        },
+        {
+          "changed": 4781,
+          "onVeil": 4775
+        },
+        {
+          "changed": 4820,
+          "onVeil": 4814
+        },
+        {
+          "changed": 4877,
+          "onVeil": 4873
+        },
+        {
+          "changed": 4766,
+          "onVeil": 4762
+        },
+        {
+          "changed": 4774,
+          "onVeil": 4771
+        },
+        {
+          "changed": 4749,
+          "onVeil": 4743
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 5402,
+          "frames": 24,
+          "change": 6.322,
+          "flicker": 11.78,
+          "sparklePerFrame": 789.917,
+          "togglesPerFrame": 386.391,
+          "detail": 13.715
+        },
+        "lower": {
+          "pixels": 2324,
+          "frames": 24,
+          "change": 3.018,
+          "flicker": 5.484,
+          "sparklePerFrame": 39.125,
+          "togglesPerFrame": 29.174,
+          "detail": 5.385
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 5402,
+          "frames": 24,
+          "change": 10.942,
+          "flicker": 19.231,
+          "sparklePerFrame": 836,
+          "togglesPerFrame": 538.652,
+          "detail": 15.346
+        },
+        "lower": {
+          "pixels": 2324,
+          "frames": 24,
+          "change": 4.028,
+          "flicker": 7.065,
+          "sparklePerFrame": 42.375,
+          "togglesPerFrame": 31.87,
+          "detail": 5.547
+        }
+      },
+      "ratio": {
+        "veil.change": 1.731,
+        "veil.flicker": 1.633,
+        "veil.sparklePerFrame": 1.058,
+        "veil.togglesPerFrame": 1.394,
+        "veil.detail": 1.119,
+        "lower.change": 1.335,
+        "lower.flicker": 1.288,
+        "lower.sparklePerFrame": 1.083,
+        "lower.togglesPerFrame": 1.092,
+        "lower.detail": 1.03
+      },
+      "apng": "motion/WebGPU-catedral-distant.png",
+      "apngBox": [
+        540,
+        300,
+        739,
+        569
+      ],
+      "apngScale": 1,
+      "archived": true
+    },
+    "WebGPU catedral-approach": {
+      "veilPixels": 27369,
+      "lowerPixels": 11727,
+      "core": [
+        487,
+        187,
+        887,
+        597
+      ],
+      "box": [
+        465,
+        418,
+        824,
+        617
+      ],
+      "lowerFromY": 460,
+      "perStep": [
+        {
+          "changed": 4743,
+          "onVeil": 4743
+        },
+        {
+          "changed": 4984,
+          "onVeil": 4979
+        },
+        {
+          "changed": 5027,
+          "onVeil": 5027
+        },
+        {
+          "changed": 5146,
+          "onVeil": 5146
+        },
+        {
+          "changed": 5175,
+          "onVeil": 5175
+        },
+        {
+          "changed": 5360,
+          "onVeil": 5360
+        },
+        {
+          "changed": 5509,
+          "onVeil": 5509
+        },
+        {
+          "changed": 5634,
+          "onVeil": 5634
+        },
+        {
+          "changed": 5745,
+          "onVeil": 5745
+        },
+        {
+          "changed": 5955,
+          "onVeil": 5955
+        },
+        {
+          "changed": 6234,
+          "onVeil": 6234
+        },
+        {
+          "changed": 6168,
+          "onVeil": 6168
+        },
+        {
+          "changed": 6357,
+          "onVeil": 6357
+        },
+        {
+          "changed": 6306,
+          "onVeil": 6306
+        },
+        {
+          "changed": 6448,
+          "onVeil": 6448
+        },
+        {
+          "changed": 6667,
+          "onVeil": 6663
+        },
+        {
+          "changed": 6854,
+          "onVeil": 6854
+        },
+        {
+          "changed": 7405,
+          "onVeil": 7326
+        },
+        {
+          "changed": 7548,
+          "onVeil": 7545
+        },
+        {
+          "changed": 8112,
+          "onVeil": 8111
+        },
+        {
+          "changed": 7701,
+          "onVeil": 7701
+        },
+        {
+          "changed": 8113,
+          "onVeil": 8105
+        },
+        {
+          "changed": 8353,
+          "onVeil": 8351
+        },
+        {
+          "changed": 8653,
+          "onVeil": 8639
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 27369,
+          "frames": 24,
+          "change": 15.169,
+          "flicker": 25.874,
+          "sparklePerFrame": 2028.917,
+          "togglesPerFrame": 2560.565,
+          "detail": 11.413
+        },
+        "lower": {
+          "pixels": 11727,
+          "frames": 24,
+          "change": 12.036,
+          "flicker": 19.038,
+          "sparklePerFrame": 148.25,
+          "togglesPerFrame": 283.13,
+          "detail": 4.362
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 27369,
+          "frames": 24,
+          "change": 15.876,
+          "flicker": 27.065,
+          "sparklePerFrame": 2115.208,
+          "togglesPerFrame": 2702.913,
+          "detail": 11.879
+        },
+        "lower": {
+          "pixels": 11727,
+          "frames": 24,
+          "change": 12.168,
+          "flicker": 19.311,
+          "sparklePerFrame": 155.292,
+          "togglesPerFrame": 296.565,
+          "detail": 4.433
+        }
+      },
+      "ratio": {
+        "veil.change": 1.047,
+        "veil.flicker": 1.046,
+        "veil.sparklePerFrame": 1.043,
+        "veil.togglesPerFrame": 1.056,
+        "veil.detail": 1.041,
+        "lower.change": 1.011,
+        "lower.flicker": 1.014,
+        "lower.sparklePerFrame": 1.048,
+        "lower.togglesPerFrame": 1.047,
+        "lower.detail": 1.016
+      },
+      "apng": "motion/WebGPU-catedral-approach.png",
+      "archived": true
+    },
+    "WebGPU catedral-approach-frozen": {
+      "veilPixels": 25856,
+      "lowerPixels": 10751,
+      "core": [
+        506,
+        210,
+        852,
+        595
+      ],
+      "box": [
+        462,
+        421,
+        821,
+        620
+      ],
+      "lowerFromY": 467,
+      "perStep": [
+        {
+          "changed": 4743,
+          "onVeil": 4743
+        },
+        {
+          "changed": 5003,
+          "onVeil": 5001
+        },
+        {
+          "changed": 5008,
+          "onVeil": 5007
+        },
+        {
+          "changed": 5170,
+          "onVeil": 5170
+        },
+        {
+          "changed": 5277,
+          "onVeil": 5277
+        },
+        {
+          "changed": 5405,
+          "onVeil": 5405
+        },
+        {
+          "changed": 5461,
+          "onVeil": 5461
+        },
+        {
+          "changed": 5653,
+          "onVeil": 5653
+        },
+        {
+          "changed": 5780,
+          "onVeil": 5780
+        },
+        {
+          "changed": 6003,
+          "onVeil": 6003
+        },
+        {
+          "changed": 6262,
+          "onVeil": 6262
+        },
+        {
+          "changed": 6199,
+          "onVeil": 6199
+        },
+        {
+          "changed": 6455,
+          "onVeil": 6454
+        },
+        {
+          "changed": 6243,
+          "onVeil": 6242
+        },
+        {
+          "changed": 6534,
+          "onVeil": 6533
+        },
+        {
+          "changed": 6796,
+          "onVeil": 6793
+        },
+        {
+          "changed": 6942,
+          "onVeil": 6942
+        },
+        {
+          "changed": 7495,
+          "onVeil": 7494
+        },
+        {
+          "changed": 7579,
+          "onVeil": 7578
+        },
+        {
+          "changed": 8054,
+          "onVeil": 7901
+        },
+        {
+          "changed": 7705,
+          "onVeil": 7703
+        },
+        {
+          "changed": 8122,
+          "onVeil": 8115
+        },
+        {
+          "changed": 8275,
+          "onVeil": 8268
+        },
+        {
+          "changed": 8514,
+          "onVeil": 8506
+        }
+      ],
+      "control": {
+        "veil": {
+          "pixels": 25856,
+          "frames": 24,
+          "change": 15.281,
+          "flicker": 25.962,
+          "sparklePerFrame": 1962.167,
+          "togglesPerFrame": 2448.478,
+          "detail": 11.589
+        },
+        "lower": {
+          "pixels": 10751,
+          "frames": 24,
+          "change": 11.95,
+          "flicker": 18.888,
+          "sparklePerFrame": 131.458,
+          "togglesPerFrame": 250.217,
+          "detail": 4.28
+        }
+      },
+      "candidate": {
+        "veil": {
+          "pixels": 25856,
+          "frames": 24,
+          "change": 16.018,
+          "flicker": 27.202,
+          "sparklePerFrame": 2042.958,
+          "togglesPerFrame": 2579.609,
+          "detail": 12.066
+        },
+        "lower": {
+          "pixels": 10751,
+          "frames": 24,
+          "change": 12.085,
+          "flicker": 19.176,
+          "sparklePerFrame": 138.833,
+          "togglesPerFrame": 264.913,
+          "detail": 4.36
+        }
+      },
+      "ratio": {
+        "veil.change": 1.048,
+        "veil.flicker": 1.048,
+        "veil.sparklePerFrame": 1.041,
+        "veil.togglesPerFrame": 1.054,
+        "veil.detail": 1.041,
+        "lower.change": 1.011,
+        "lower.flicker": 1.015,
+        "lower.sparklePerFrame": 1.056,
+        "lower.togglesPerFrame": 1.059,
+        "lower.detail": 1.019
+      },
+      "apng": "qa-output/FX_06/motion-apng/WebGPU-catedral-approach-frozen.png",
+      "archived": false
+    }
+  },
+  "reducedMotion": {
+    "WebGL 2 control": {
+      "reduce": [
+        "37836e64c9d2",
+        "eb4827d32c38",
+        "510876751f29",
+        "f3062e00e3e8",
+        "29001f256f14",
+        "b9fc045329c6",
+        "4e7a833772e7",
+        "ae7a3b2a9968",
+        "9d91fe24985c",
+        "093f64d04c95",
+        "5edaf55ef836",
+        "6d6e8419419f",
+        "46f39423dc21",
+        "14d78ea3724f",
+        "a90330b81acc",
+        "6afb2eb78fb7",
+        "a5c36f2e6bbd",
+        "eb821197aafe",
+        "fc37cfd20b7c",
+        "a15324aa0f37",
+        "813d4a3254fa",
+        "eb54b59bf051",
+        "aed0c935d5c7",
+        "22f7f9d34771"
+      ],
+      "sameAsNoPreference": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "distinct": 24,
+      "errors": [],
+      "overlapSamples": 0
+    },
+    "WebGL 2 candidate": {
+      "reduce": [
+        "a0862804bf56",
+        "94951d963ea9",
+        "a716f60763a5",
+        "7dc8eb25818f",
+        "ddac0731073a",
+        "a67535e6c05a",
+        "15081ba5dd56",
+        "ea0671882cec",
+        "7730a494b839",
+        "a06109e4e8d3",
+        "ce005d8f9a7e",
+        "b1dfdf87b3bc",
+        "fe0632777497",
+        "6e34e6f175d3",
+        "b435e391828d",
+        "40f910e7a088",
+        "6e4d33348979",
+        "c2e7206e8850",
+        "25332ce33bdf",
+        "f4b6980ac830",
+        "07187fa4ddf4",
+        "9f1781c398a9",
+        "80754d242bf1",
+        "b13db67d44b4"
+      ],
+      "sameAsNoPreference": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "distinct": 24,
+      "errors": [],
+      "overlapSamples": 0
+    },
+    "WebGPU control": {
+      "reduce": [
+        "92ff0dbd5506",
+        "ad5f7a5a9a93",
+        "45897a5b5111",
+        "6985a1b775ed",
+        "3af1ae9dd8e0",
+        "44a6844d9064",
+        "2375ca2a1dd4",
+        "c7382ef2f904",
+        "a154b6f76fd9",
+        "e0847e2b98f2",
+        "9f11bb2579d4",
+        "720fee84c39f",
+        "c79b5cd2155a",
+        "0e63852cb9d9",
+        "5b5c480bc092",
+        "a27d3aa31fce",
+        "a636fc0282a9",
+        "d23963cd493b",
+        "a9793bf5288a",
+        "a05cc8be7568",
+        "7789c41a507d",
+        "2286df640db5",
+        "7e8d0fbb6298",
+        "2098974d829a"
+      ],
+      "sameAsNoPreference": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "distinct": 24,
+      "errors": [],
+      "overlapSamples": 0
+    },
+    "WebGPU candidate": {
+      "reduce": [
+        "a6d2200ffaa4",
+        "cb1cd66c0aee",
+        "052dea2a8db4",
+        "ed47cf92666a",
+        "1ec2824a0dcd",
+        "ab8796e6f079",
+        "f30c56d3f54a",
+        "c0a8d6338b9a",
+        "50fa80fcd618",
+        "4b8139771a04",
+        "f3f21974f901",
+        "0909fee3cecd",
+        "a5a7ec9b6ca7",
+        "98a94965c447",
+        "69df9d55325d",
+        "b0e0bcc0aef7",
+        "8a777dc97a06",
+        "b5ec3ee9cd4a",
+        "deb3bc43c2ab",
+        "bb9f57638f82",
+        "e607a27b6934",
+        "67e93bb5dd07",
+        "d4a97fa59efa",
+        "5e506faa6588"
+      ],
+      "sameAsNoPreference": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "distinct": 24,
+      "errors": [],
+      "overlapSamples": 0
+    }
+  }
+}

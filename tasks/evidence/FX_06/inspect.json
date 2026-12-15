@@ -1,0 +1,1838 @@
+{
+  "generated": "2026-12-15T20:28:49.251Z",
+  "commit": "77b01ac8dcaee53dcf12702b43a180a96b04505b",
+  "base": "d007e1ee0351590b819429e3fb2a2c9b5b1322df",
+  "probes": {
+    "control": {
+      "observerSha256": "0e887ea7dc608cf7baeb3e35dbc771d78fdc2a046880d414547ad6cf0e274b4d",
+      "WebGL 2 Catedral": {
+        "backend": "WebGL 2",
+        "state": {
+          "min": 9987,
+          "mag": 9729,
+          "wrapS": 33071,
+          "wrapT": 10497,
+          "minLod": -1000,
+          "maxLod": 1000,
+          "base": 0,
+          "maxLevel": 1000,
+          "immutableLevels": 9
+        },
+        "observed": {
+          "candidates": 1,
+          "storage": [
+            {
+              "levels": 9,
+              "internalFormat": 32856
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "hash": "3ca90ac1"
+            }
+          ],
+          "generated": 1,
+          "params": [],
+          "samplerBinds": 0,
+          "draws": 12319,
+          "veilDraws": 356,
+          "unsampled": 10,
+          "checks": 5,
+          "last": {
+            "unit": 0,
+            "bound": true,
+            "sampler": null,
+            "min": 9987,
+            "mag": 9729,
+            "wrapS": 33071,
+            "wrapT": 10497,
+            "minLod": -1000,
+            "maxLod": 1000,
+            "base": 0,
+            "maxLevel": 1000,
+            "immutableLevels": 9,
+            "blend": true,
+            "blendSrc": 770,
+            "blendDst": 771,
+            "depthMask": false
+          },
+          "failures": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "657e90fc"
+          },
+          {
+            "level": 2,
+            "width": 16,
+            "height": 64,
+            "hash": "49539d25"
+          },
+          {
+            "level": 3,
+            "width": 8,
+            "height": 32,
+            "hash": "cb9f0581"
+          },
+          {
+            "level": 4,
+            "width": 4,
+            "height": 16,
+            "hash": "7e275023"
+          },
+          {
+            "level": 5,
+            "width": 2,
+            "height": 8,
+            "hash": "4e78d1f2"
+          },
+          {
+            "level": 6,
+            "width": 1,
+            "height": 4,
+            "hash": "37a63f29"
+          },
+          {
+            "level": 7,
+            "width": 1,
+            "height": 2,
+            "hash": "6a38a6b5"
+          },
+          {
+            "level": 8,
+            "width": 1,
+            "height": 1,
+            "hash": "7bf386f3"
+          }
+        ],
+        "level1": {
+          "hash": "657e90fc",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": false,
+          "vsBox": {
+            "comparable": true,
+            "values": 3058,
+            "max": 1,
+            "byChannel": [
+              990,
+              1037,
+              1015,
+              16
+            ],
+            "bLower": 3058,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94,
+              142.77,
+              139.55,
+              146.81,
+              153.91,
+              153.95,
+              154,
+              154
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "80a782f5",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94,
+              94.77,
+              111.04,
+              129.38,
+              143.94,
+              146.18,
+              146,
+              146
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "de074ec5",
+            "maxError": 0.5,
+            "meanError": 0.25,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5,
+              62.72,
+              101.52,
+              122.67,
+              138.68,
+              141.18,
+              141,
+              141
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1.5,
+            "hash": "13166552",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              120,
+              30.88,
+              31.72,
+              82.05,
+              108.04,
+              119.39,
+              120.73,
+              120,
+              120
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 2,
+            "hash": "a23ce062",
+            "maxError": 0.53,
+            "meanError": 0.25,
+            "ok": true,
+            "maxErrorPerLevel": [
+              143,
+              62.88,
+              0.53,
+              70.05,
+              96.58,
+              108.35,
+              109.73,
+              109,
+              109
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 4,
+            "hash": "6cd0617b",
+            "maxError": 0.53,
+            "meanError": 0.245,
+            "ok": true,
+            "maxErrorPerLevel": [
+              147,
+              123.38,
+              97.41,
+              63.47,
+              0.53,
+              22.37,
+              25.13,
+              25,
+              25
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 8,
+            "hash": "180e9dc5",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              154,
+              141.13,
+              109.41,
+              80.87,
+              24.86,
+              5.92,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "problems": []
+      },
+      "WebGL 2 Caída": {
+        "backend": "WebGL 2",
+        "state": {
+          "min": 9987,
+          "mag": 9729,
+          "wrapS": 33071,
+          "wrapT": 10497,
+          "minLod": -1000,
+          "maxLod": 1000,
+          "base": 0,
+          "maxLevel": 1000,
+          "immutableLevels": 9
+        },
+        "observed": {
+          "candidates": 1,
+          "storage": [
+            {
+              "levels": 9,
+              "internalFormat": 32856
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "hash": "3ca90ac1"
+            }
+          ],
+          "generated": 1,
+          "params": [],
+          "samplerBinds": 0,
+          "draws": 9885,
+          "veilDraws": 356,
+          "unsampled": 10,
+          "checks": 5,
+          "last": {
+            "unit": 0,
+            "bound": true,
+            "sampler": null,
+            "min": 9987,
+            "mag": 9729,
+            "wrapS": 33071,
+            "wrapT": 10497,
+            "minLod": -1000,
+            "maxLod": 1000,
+            "base": 0,
+            "maxLevel": 1000,
+            "immutableLevels": 9,
+            "blend": true,
+            "blendSrc": 770,
+            "blendDst": 771,
+            "depthMask": false
+          },
+          "failures": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "657e90fc"
+          },
+          {
+            "level": 2,
+            "width": 16,
+            "height": 64,
+            "hash": "49539d25"
+          },
+          {
+            "level": 3,
+            "width": 8,
+            "height": 32,
+            "hash": "cb9f0581"
+          },
+          {
+            "level": 4,
+            "width": 4,
+            "height": 16,
+            "hash": "7e275023"
+          },
+          {
+            "level": 5,
+            "width": 2,
+            "height": 8,
+            "hash": "4e78d1f2"
+          },
+          {
+            "level": 6,
+            "width": 1,
+            "height": 4,
+            "hash": "37a63f29"
+          },
+          {
+            "level": 7,
+            "width": 1,
+            "height": 2,
+            "hash": "6a38a6b5"
+          },
+          {
+            "level": 8,
+            "width": 1,
+            "height": 1,
+            "hash": "7bf386f3"
+          }
+        ],
+        "level1": {
+          "hash": "657e90fc",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": false,
+          "vsBox": {
+            "comparable": true,
+            "values": 3058,
+            "max": 1,
+            "byChannel": [
+              990,
+              1037,
+              1015,
+              16
+            ],
+            "bLower": 3058,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94,
+              142.77,
+              139.55,
+              146.81,
+              153.91,
+              153.95,
+              154,
+              154
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "80a782f5",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94,
+              94.77,
+              111.04,
+              129.38,
+              143.94,
+              146.18,
+              146,
+              146
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "de074ec5",
+            "maxError": 0.5,
+            "meanError": 0.25,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5,
+              62.72,
+              101.52,
+              122.67,
+              138.68,
+              141.18,
+              141,
+              141
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1.5,
+            "hash": "13166552",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              120,
+              30.88,
+              31.72,
+              82.05,
+              108.04,
+              119.39,
+              120.73,
+              120,
+              120
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 2,
+            "hash": "a23ce062",
+            "maxError": 0.53,
+            "meanError": 0.25,
+            "ok": true,
+            "maxErrorPerLevel": [
+              143,
+              62.88,
+              0.53,
+              70.05,
+              96.58,
+              108.35,
+              109.73,
+              109,
+              109
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 4,
+            "hash": "6cd0617b",
+            "maxError": 0.53,
+            "meanError": 0.245,
+            "ok": true,
+            "maxErrorPerLevel": [
+              147,
+              123.38,
+              97.41,
+              63.47,
+              0.53,
+              22.37,
+              25.13,
+              25,
+              25
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 8,
+            "hash": "180e9dc5",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              154,
+              141.13,
+              109.41,
+              80.87,
+              24.86,
+              5.92,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "problems": []
+      },
+      "WebGPU Catedral": {
+        "backend": "WebGPU",
+        "state": {
+          "mipLevelCount": 9,
+          "format": "rgba8unorm",
+          "usage": 23,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "observed": {
+          "candidates": 1,
+          "textures": [
+            {
+              "mipLevelCount": 9,
+              "usage": 23,
+              "format": "rgba8unorm"
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "bytesPerRow": 256,
+              "hash": "3ca90ac1"
+            }
+          ],
+          "generationPasses": 8,
+          "levelViews": 8,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "657e90fc"
+          },
+          {
+            "level": 2,
+            "width": 16,
+            "height": 64,
+            "hash": "2b8c3d87"
+          },
+          {
+            "level": 3,
+            "width": 8,
+            "height": 32,
+            "hash": "5fd8c995"
+          },
+          {
+            "level": 4,
+            "width": 4,
+            "height": 16,
+            "hash": "eac47667"
+          },
+          {
+            "level": 5,
+            "width": 2,
+            "height": 8,
+            "hash": "c841d688"
+          },
+          {
+            "level": 6,
+            "width": 1,
+            "height": 4,
+            "hash": "f2c958af"
+          },
+          {
+            "level": 7,
+            "width": 1,
+            "height": 2,
+            "hash": "e82352dd"
+          },
+          {
+            "level": 8,
+            "width": 1,
+            "height": 1,
+            "hash": "6eaeb182"
+          }
+        ],
+        "level1": {
+          "hash": "657e90fc",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": false,
+          "vsBox": {
+            "comparable": true,
+            "values": 3058,
+            "max": 1,
+            "byChannel": [
+              990,
+              1037,
+              1015,
+              16
+            ],
+            "bLower": 3058,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94,
+              142.77,
+              139.55,
+              146.81,
+              153.43,
+              152.95,
+              153,
+              153
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "80a782f5",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94,
+              94.77,
+              111.04,
+              128.85,
+              143.89,
+              145.18,
+              145,
+              145
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "de074ec5",
+            "maxError": 0.5,
+            "meanError": 0.25,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5,
+              62.72,
+              101.52,
+              122.11,
+              138.63,
+              140.18,
+              140,
+              140
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1.5,
+            "hash": "81c91a3f",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              120,
+              30.88,
+              31.72,
+              82.05,
+              107.45,
+              119.39,
+              119.73,
+              119,
+              119
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 2,
+            "hash": "b45b0624",
+            "maxError": 0.53,
+            "meanError": 0.252,
+            "ok": true,
+            "maxErrorPerLevel": [
+              143,
+              62.88,
+              0.53,
+              70.05,
+              95.98,
+              108.35,
+              108.73,
+              108,
+              108
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 4,
+            "hash": "71b737de",
+            "maxError": 0.53,
+            "meanError": 0.244,
+            "ok": true,
+            "maxErrorPerLevel": [
+              147,
+              122.38,
+              96.41,
+              63.47,
+              0.53,
+              23.3,
+              25.13,
+              25,
+              25
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 8,
+            "hash": "10e39dc5",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              153,
+              140.13,
+              108.41,
+              79.87,
+              24.79,
+              4.92,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "problems": []
+      },
+      "WebGPU Caída": {
+        "backend": "WebGPU",
+        "state": {
+          "mipLevelCount": 9,
+          "format": "rgba8unorm",
+          "usage": 23,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "observed": {
+          "candidates": 1,
+          "textures": [
+            {
+              "mipLevelCount": 9,
+              "usage": 23,
+              "format": "rgba8unorm"
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "bytesPerRow": 256,
+              "hash": "3ca90ac1"
+            }
+          ],
+          "generationPasses": 8,
+          "levelViews": 8,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "657e90fc"
+          },
+          {
+            "level": 2,
+            "width": 16,
+            "height": 64,
+            "hash": "2b8c3d87"
+          },
+          {
+            "level": 3,
+            "width": 8,
+            "height": 32,
+            "hash": "5fd8c995"
+          },
+          {
+            "level": 4,
+            "width": 4,
+            "height": 16,
+            "hash": "eac47667"
+          },
+          {
+            "level": 5,
+            "width": 2,
+            "height": 8,
+            "hash": "c841d688"
+          },
+          {
+            "level": 6,
+            "width": 1,
+            "height": 4,
+            "hash": "f2c958af"
+          },
+          {
+            "level": 7,
+            "width": 1,
+            "height": 2,
+            "hash": "e82352dd"
+          },
+          {
+            "level": 8,
+            "width": 1,
+            "height": 1,
+            "hash": "6eaeb182"
+          }
+        ],
+        "level1": {
+          "hash": "657e90fc",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": false,
+          "vsBox": {
+            "comparable": true,
+            "values": 3058,
+            "max": 1,
+            "byChannel": [
+              990,
+              1037,
+              1015,
+              16
+            ],
+            "bLower": 3058,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94,
+              142.77,
+              139.55,
+              146.81,
+              153.43,
+              152.95,
+              153,
+              153
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "80a782f5",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94,
+              94.77,
+              111.04,
+              128.85,
+              143.89,
+              145.18,
+              145,
+              145
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "de074ec5",
+            "maxError": 0.5,
+            "meanError": 0.25,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5,
+              62.72,
+              101.52,
+              122.11,
+              138.63,
+              140.18,
+              140,
+              140
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1.5,
+            "hash": "81c91a3f",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              120,
+              30.88,
+              31.72,
+              82.05,
+              107.45,
+              119.39,
+              119.73,
+              119,
+              119
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 2,
+            "hash": "b45b0624",
+            "maxError": 0.53,
+            "meanError": 0.252,
+            "ok": true,
+            "maxErrorPerLevel": [
+              143,
+              62.88,
+              0.53,
+              70.05,
+              95.98,
+              108.35,
+              108.73,
+              108,
+              108
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 4,
+            "hash": "71b737de",
+            "maxError": 0.53,
+            "meanError": 0.244,
+            "ok": true,
+            "maxErrorPerLevel": [
+              147,
+              122.38,
+              96.41,
+              63.47,
+              0.53,
+              23.3,
+              25.13,
+              25,
+              25
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 8,
+            "hash": "10e39dc5",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              153,
+              140.13,
+              108.41,
+              79.87,
+              24.79,
+              4.92,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "problems": []
+      }
+    },
+    "candidate": {
+      "observerSha256": "0e887ea7dc608cf7baeb3e35dbc771d78fdc2a046880d414547ad6cf0e274b4d",
+      "WebGL 2 Catedral": {
+        "backend": "WebGL 2",
+        "state": {
+          "min": 9987,
+          "mag": 9729,
+          "wrapS": 33071,
+          "wrapT": 10497,
+          "minLod": -1000,
+          "maxLod": 1000,
+          "base": 0,
+          "maxLevel": 1000,
+          "immutableLevels": 2
+        },
+        "observed": {
+          "candidates": 1,
+          "storage": [
+            {
+              "levels": 2,
+              "internalFormat": 32856
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "hash": "3ca90ac1"
+            },
+            {
+              "level": 1,
+              "width": 32,
+              "height": 128,
+              "hash": "42d67b1c"
+            }
+          ],
+          "generated": 0,
+          "params": [],
+          "samplerBinds": 0,
+          "draws": 12430,
+          "veilDraws": 357,
+          "unsampled": 10,
+          "checks": 5,
+          "last": {
+            "unit": 0,
+            "bound": true,
+            "sampler": null,
+            "min": 9987,
+            "mag": 9729,
+            "wrapS": 33071,
+            "wrapT": 10497,
+            "minLod": -1000,
+            "maxLod": 1000,
+            "base": 0,
+            "maxLevel": 1000,
+            "immutableLevels": 2,
+            "blend": true,
+            "blendSrc": 770,
+            "blendDst": 771,
+            "depthMask": false
+          },
+          "failures": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "42d67b1c"
+          }
+        ],
+        "level1": {
+          "hash": "42d67b1c",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": true,
+          "vsBox": {
+            "comparable": true,
+            "values": 0,
+            "max": 0,
+            "byChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bLower": 0,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "84f512b3",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          }
+        ],
+        "problems": []
+      },
+      "WebGL 2 Caída": {
+        "backend": "WebGL 2",
+        "state": {
+          "min": 9987,
+          "mag": 9729,
+          "wrapS": 33071,
+          "wrapT": 10497,
+          "minLod": -1000,
+          "maxLod": 1000,
+          "base": 0,
+          "maxLevel": 1000,
+          "immutableLevels": 2
+        },
+        "observed": {
+          "candidates": 1,
+          "storage": [
+            {
+              "levels": 2,
+              "internalFormat": 32856
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "hash": "3ca90ac1"
+            },
+            {
+              "level": 1,
+              "width": 32,
+              "height": 128,
+              "hash": "42d67b1c"
+            }
+          ],
+          "generated": 0,
+          "params": [],
+          "samplerBinds": 0,
+          "draws": 10001,
+          "veilDraws": 357,
+          "unsampled": 10,
+          "checks": 5,
+          "last": {
+            "unit": 0,
+            "bound": true,
+            "sampler": null,
+            "min": 9987,
+            "mag": 9729,
+            "wrapS": 33071,
+            "wrapT": 10497,
+            "minLod": -1000,
+            "maxLod": 1000,
+            "base": 0,
+            "maxLevel": 1000,
+            "immutableLevels": 2,
+            "blend": true,
+            "blendSrc": 770,
+            "blendDst": 771,
+            "depthMask": false
+          },
+          "failures": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "42d67b1c"
+          }
+        ],
+        "level1": {
+          "hash": "42d67b1c",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": true,
+          "vsBox": {
+            "comparable": true,
+            "values": 0,
+            "max": 0,
+            "byChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bLower": 0,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "84f512b3",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          }
+        ],
+        "problems": []
+      },
+      "WebGPU Catedral": {
+        "backend": "WebGPU",
+        "state": {
+          "mipLevelCount": 2,
+          "format": "rgba8unorm",
+          "usage": 23,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "observed": {
+          "candidates": 1,
+          "textures": [
+            {
+              "mipLevelCount": 2,
+              "usage": 23,
+              "format": "rgba8unorm"
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "bytesPerRow": 256,
+              "hash": "3ca90ac1"
+            },
+            {
+              "level": 1,
+              "width": 32,
+              "height": 128,
+              "bytesPerRow": 128,
+              "hash": "42d67b1c"
+            }
+          ],
+          "generationPasses": 0,
+          "levelViews": 0,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "42d67b1c"
+          }
+        ],
+        "level1": {
+          "hash": "42d67b1c",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": true,
+          "vsBox": {
+            "comparable": true,
+            "values": 0,
+            "max": 0,
+            "byChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bLower": 0,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "84f512b3",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          }
+        ],
+        "problems": []
+      },
+      "WebGPU Caída": {
+        "backend": "WebGPU",
+        "state": {
+          "mipLevelCount": 2,
+          "format": "rgba8unorm",
+          "usage": 23,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "observed": {
+          "candidates": 1,
+          "textures": [
+            {
+              "mipLevelCount": 2,
+              "usage": 23,
+              "format": "rgba8unorm"
+            }
+          ],
+          "uploads": [
+            {
+              "level": 0,
+              "width": 64,
+              "height": 256,
+              "bytesPerRow": 256,
+              "hash": "3ca90ac1"
+            },
+            {
+              "level": 1,
+              "width": 32,
+              "height": 128,
+              "bytesPerRow": 128,
+              "hash": "42d67b1c"
+            }
+          ],
+          "generationPasses": 0,
+          "levelViews": 0,
+          "sampler": {
+            "addressModeU": "clamp-to-edge",
+            "addressModeV": "repeat",
+            "addressModeW": "clamp-to-edge",
+            "magFilter": "linear",
+            "minFilter": "linear",
+            "mipmapFilter": "linear",
+            "maxAnisotropy": 1
+          }
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 64,
+            "height": 256,
+            "hash": "3ca90ac1"
+          },
+          {
+            "level": 1,
+            "width": 32,
+            "height": 128,
+            "hash": "42d67b1c"
+          }
+        ],
+        "level1": {
+          "hash": "42d67b1c",
+          "boxOfLevel0": "42d67b1c",
+          "equalsBox": true,
+          "vsBox": {
+            "comparable": true,
+            "values": 0,
+            "max": 0,
+            "byChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bLower": 0,
+            "bHigher": 0,
+            "of": 16384
+          }
+        },
+        "probes": [
+          {
+            "lod": 0,
+            "effectiveLod": 0,
+            "hash": "3ca90ac1",
+            "maxError": 0,
+            "meanError": 0,
+            "ok": true,
+            "maxErrorPerLevel": [
+              0,
+              102.94
+            ]
+          },
+          {
+            "lod": 0.5,
+            "effectiveLod": 0.5,
+            "hash": "84f512b3",
+            "maxError": 0.53,
+            "meanError": 0.251,
+            "ok": true,
+            "maxErrorPerLevel": [
+              51,
+              51.94
+            ]
+          },
+          {
+            "lod": 1,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 1.5,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 2,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 4,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          },
+          {
+            "lod": 8,
+            "effectiveLod": 1,
+            "hash": "dab88c4f",
+            "maxError": 0.5,
+            "meanError": 0.249,
+            "ok": true,
+            "maxErrorPerLevel": [
+              103,
+              0.5
+            ]
+          }
+        ],
+        "problems": []
+      }
+    }
+  },
+  "problems": [],
+  "levels": {
+    "WebGL 2": {
+      "level0Equal": true,
+      "level1": {
+        "comparable": true,
+        "values": 3058,
+        "max": 1,
+        "byChannel": [
+          990,
+          1037,
+          1015,
+          16
+        ],
+        "bLower": 0,
+        "bHigher": 3058,
+        "of": 16384
+      },
+      "sameAcrossViews": true
+    },
+    "WebGPU": {
+      "level0Equal": true,
+      "level1": {
+        "comparable": true,
+        "values": 3058,
+        "max": 1,
+        "byChannel": [
+          990,
+          1037,
+          1015,
+          16
+        ],
+        "bLower": 0,
+        "bHigher": 3058,
+        "of": 16384
+      },
+      "sameAcrossViews": true
+    },
+    "qa17": {
+      "source": "tasks/evidence/QA_17/inspect.json",
+      "level1Hash": "657e90fc",
+      "candidateVsQa17GpuLevel1": {
+        "comparable": true,
+        "values": 3058,
+        "max": 1,
+        "byChannel": [
+          990,
+          1037,
+          1015,
+          16
+        ],
+        "bLower": 0,
+        "bHigher": 3058,
+        "of": 16384
+      },
+      "controlEqualsQa17": true
+    }
+  },
+  "ok": true
+}

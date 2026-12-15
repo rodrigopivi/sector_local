@@ -522,14 +522,15 @@ async function pageInspectGpu(lods) {
   } finally { window.__fx06Probe(false) }
 }
 
-async function openPage(browser, url, renderer, { reducedMotion = 'reduce', freezeArgs, observe = false } = {}) {
+async function openPage(browser, url, renderer, { reducedMotion = 'reduce', freezeArgs, observe = false, fixedClock = true } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, reducedMotion, timezoneId: 'America/Lima' })
   const tab = await context.newPage()
   const errors = []
   tab.on('pageerror', e => errors.push(e.message))
   tab.on('console', m => { if (m.type() === 'error' || /Invalid RenderPipeline|Invalid ShaderModule|Invalid CommandBuffer|GL_INVALID|CONTEXT_LOST/i.test(m.text())) errors.push(m.text()) })
   tab.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()) })
-  await tab.clock.setFixedTime(new Date('2026-06-21T12:00:00Z'))
+  // Playwright's fixed clock also fakes performance.now; timing pages skip it.
+  if (fixedClock) await tab.clock.setFixedTime(new Date('2026-06-21T12:00:00Z'))
   await tab.addInitScript(freeze, { webgl: renderer === 'WebGL 2', seed: 419, sim: 1000, ...freezeArgs })
   // fountainAudit only adds the Caída and Bronce study views to the menu.
   await tab.goto(url + '?rainAudit&fountainAudit')
@@ -847,13 +848,13 @@ export function boxOf(mask, width, height, pad) {
 async function timing(dir) {
   const built = JSON.parse(await readFile(join(dir, 'builds.json'), 'utf8'))
   const rounds = Number(process.env.VEIL_TIMING_ROUNDS || 3), calls = 60
-  const out = { generated: new Date().toISOString(), commit: gitHead(), note: 'Median CPU ms per lighting.render() call, 60 calls after 30 warm-up calls, headless Chrome; not GPU time. Arms alternate within each round.', rows: [] }
+  const out = { generated: new Date().toISOString(), commit: gitHead(), note: 'Headless Chrome on this Mac, not GPU time. render*: CPU ms per lighting.render() (sample event), 60 calls after 30 warm-up calls; most calls are below the 0.1 ms timer resolution, so mean and p90 are reported. frame*: real interval of 120 animated frames (scene time +1/60 s per paint, vsync-paced). Values are medians over rounds; arms alternate within each round.', rows: [] }
   for (let r = 0; r < rounds; r++) for (const renderer of ['WebGL 2', 'WebGPU']) for (const n of r % 2 ? [...ARMS].reverse() : ARMS) for (const pose of ['wet-Catedral', 'wet-Pileta']) {
     const { server, url } = await serve(resolve(built.builds[n].dist))
     await waitForGpu()
     const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
     try {
-      const p = await openPage(browser, url, renderer)
+      const p = await openPage(browser, url, renderer, { fixedClock: false })
       await setScene(p.tab, { view: pose.includes('Catedral') ? 'Catedral' : 'Pileta' })
       const ms = await p.tab.evaluate(async calls => {
         const c = document.querySelector('canvas'), now = () => window.__realNow()
@@ -862,7 +863,14 @@ async function timing(dir) {
         const t = []
         for (let i = 0; i < calls; i++) { const a = now(); c.dispatchEvent(new Event('sample')); t.push(now() - a); if (i % 10 === 9) await window.paint() }
         t.sort((a, b) => a - b)
-        return { median: t[t.length >> 1], p90: t[Math.floor(t.length * 0.9)] }
+        // Animated frames: scene time advances 1/60 s per paint, so every
+        // frame runs animate() and a full render; real interval per frame.
+        const f = []
+        let last = now()
+        for (let i = 0; i < 120; i++) { window.sim += 1000 / 60; await window.paint(); const x = now(); f.push(x - last); last = x }
+        f.sort((a, b) => a - b)
+        const mean = a => a.reduce((x, y) => x + y, 0) / a.length
+        return { median: t[t.length >> 1], mean: mean(t), p90: t[Math.floor(t.length * 0.9)], frameMedian: f[f.length >> 1], frameMean: mean(f), frameP90: f[Math.floor(f.length * 0.9)], framesOver20ms: f.filter(x => x > 20).length }
       }, calls).catch(e => ({ error: String(e) }))
       out.rows.push({ round: r + 1, renderer, arm: n, pose, ...ms, errors: p.errors })
       console.log(`round ${r + 1} ${renderer} ${n} ${pose}: ${JSON.stringify(ms)}`)
@@ -871,7 +879,11 @@ async function timing(dir) {
   }
   const med = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1] }
   out.medians = {}
-  for (const renderer of ['WebGL 2', 'WebGPU']) for (const pose of ['wet-Catedral', 'wet-Pileta']) for (const n of ARMS) out.medians[`${renderer} ${pose} ${n}`] = med(out.rows.filter(x => x.renderer === renderer && x.pose === pose && x.arm === n && x.median !== undefined).map(x => x.median))
+  for (const renderer of ['WebGL 2', 'WebGPU']) for (const pose of ['wet-Catedral', 'wet-Pileta']) for (const n of ARMS) {
+    const rows = out.rows.filter(x => x.renderer === renderer && x.pose === pose && x.arm === n && x.median !== undefined)
+    const r = v => Math.round(v * 100) / 100
+    out.medians[`${renderer} ${pose} ${n}`] = { renderMean: r(med(rows.map(x => x.mean))), renderP90: r(med(rows.map(x => x.p90))), frameMedian: r(med(rows.map(x => x.frameMedian))), frameP90: r(med(rows.map(x => x.frameP90))), framesOver20ms: rows.map(x => x.framesOver20ms) }
+  }
   await writeFile(resolve(process.env.VEIL_EVIDENCE || 'tasks/evidence/FX_06', 'timing.json'), JSON.stringify(out, null, 2) + '\n')
   console.log(out.medians)
   return 0
@@ -1060,6 +1072,24 @@ async function motion(dir) {
   return 0
 }
 
+// Rebuild one sequence's APNG from the saved frames with a fixed box, e.g.
+// VEIL_STRIP='WebGPU catedral-distant' VEIL_BOX=540,300,739,569 VEIL_SCALE=1.
+async function rebuildStrip(dir) {
+  const [renderer, name] = [process.env.VEIL_STRIP.replace(/ \S+$/, ''), process.env.VEIL_STRIP.split(' ').at(-1)]
+  const box = process.env.VEIL_BOX.split(',').map(Number), scale = Number(process.env.VEIL_SCALE || 1)
+  const sdir = join(dir, 'motion', `${renderer.replace(' ', '')}-${name}`)
+  const load = async arm => Promise.all((await readdir(join(sdir, arm))).sort().map(async f => decodePng(await readFile(join(sdir, arm, f)))))
+  const c = await load('control'), k = await load('candidate')
+  const strips = c.map((im, t) => triptych(im, k[t], box, scale))
+  const evid = resolve(process.env.VEIL_EVIDENCE || 'tasks/evidence/FX_06'), file = `motion/${renderer.replace(' ', '')}-${name}.png`
+  await writeFile(join(evid, file), encodeApng(strips[0].width, strips[0].height, strips.map(x => x.data), 100))
+  const mj = join(evid, 'motion.json'), m = JSON.parse(await readFile(mj, 'utf8'))
+  Object.assign(m.metrics[`${renderer} ${name}`], { box, apngBox: box, apngScale: scale, apng: file })
+  await writeFile(mj, JSON.stringify(m, null, 2) + '\n')
+  console.log(file, box, scale)
+  return 0
+}
+
 // ------------------------------------------------------------- plan, campaign
 
 const LAUNCHES = 18 * 3
@@ -1210,6 +1240,7 @@ async function main() {
   else if (mode === 'frame-report') process.exitCode = await frameReport(dir, JSON.parse(await readFile(join(dir, 'builds.json'), 'utf8')))
   else if (mode === 'timing') process.exitCode = await timing(dir)
   else if (mode === 'motion') process.exitCode = await motion(dir)
+  else if (mode === 'strip') process.exitCode = await rebuildStrip(dir)
   else if (mode === 'plan') await writeFile(resolve(process.env.VEIL_EVIDENCE || 'tasks/evidence/FX_06', 'plan.json'), JSON.stringify({ written: new Date().toISOString(), commit: gitHead(), ...PLAN }, null, 2) + '\n')
   else if (mode === 'campaign') process.exitCode = await campaign(dir)
   else if (mode === 'summary') await summary(dir)
