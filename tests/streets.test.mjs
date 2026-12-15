@@ -51,6 +51,15 @@ test('side street door panels stay opaque below inset fanlights within the stree
     assert.ok(door.distance>surface(-9.6,1.5).distance)
     assert.ok(door.distance-surface(-8.5,1.5).distance>.25)
   }
+  // The narrower second entrance stays centered below its window.
+  // Check both jambs and the stone between it and its wider neighbors.
+  for(const sign of [-1,1]){
+    const center=-4.8
+    assert.ok(surface(center+sign*.58,1.5).distance>10.25)
+    assert.ok(surface(center+sign*.85,1.5).distance<10.05)
+    assert.ok(surface(center+sign*2.4,1.5).distance<10.05)
+    assert.ok(surface(center+sign*4,1.5).distance>10.25)
+  }
   let bytes=0
   for(const {geometry:g} of root.children){
     bytes+=g.index.array.byteLength
