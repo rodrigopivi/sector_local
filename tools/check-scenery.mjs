@@ -1,13 +1,15 @@
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import {mkdir,writeFile} from 'node:fs/promises'
+import {decodePng} from './capture.mjs'
 import assert from 'node:assert/strict'
 
 const out=process.env.SCENERY_DIR || 'qa-output/ART_03/replay'
 const walk=process.argv.includes('--walk')
 const gallery=process.argv.includes('--gallery')
 const fronts=process.argv.includes('--fronts')
-const arcades=fronts||gallery||walk||process.argv.includes('--arcades')
+const joints=process.argv.includes('--joints')
+const arcades=joints||fronts||gallery||walk||process.argv.includes('--arcades')
 const modes=arcades?['high','low']:process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -79,6 +81,7 @@ try{
     else assert.ok(assets.some(s=>s.endsWith('.ktx2')))
   }
   const results=[]
+  let previousStrip
   await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
   if(walk){
     // Move east across the Flores floor LOD boundary using the existing
@@ -103,7 +106,12 @@ try{
       await page.screenshot({path:folder+'/'+file})
       results.push({file,distance,samples})
     }
-  }else for(const [pose,mood,wet] of fronts?[
+  }else for(const [pose,mood,wet] of joints?[
+    ...Array.from({length:11},(_,i)=>['Junta '+i,'Amanecer']),
+    ['Losas de San Agustín','Amanecer'],['Galería municipal','Amanecer'],
+    ['Arcos de Flores','Amanecer'],['Arcos municipales','Amanecer'],
+    ['Losas de San Agustín','Noche',true],['Arcos de San Agustín','Noche',true]
+  ]:fronts?[
     ['Arcos de Flores','Amanecer'],['Arcos municipales','Amanecer'],['Arcos de San Agustín','Amanecer'],
     ['Soportales','Tarde'],['Calle Flores','Tarde'],['Bandera','Ocaso'],['Órgano','Amanecer'],
     ['Arcos de Flores','Noche',true],['Arcos municipales','Noche',true],['Arcos de San Agustín','Noche',true]
@@ -138,8 +146,15 @@ try{
     },(wet?100:0)+(delayed?6:0)+results.length+1)
     assert.equal(samples.length,12)
     const file=mood+'-'+pose+(wet?'-rain':'')+'.png'
-    await page.screenshot({path:folder+'/'+file})
-    results.push({file,samples})
+    const png=await page.screenshot({path:folder+'/'+file})
+    const result={file,samples}
+    if(joints && !wet && (pose.startsWith('Junta ') || pose.startsWith('Losas'))){
+      const near=pose.startsWith('Losas')
+      const {pixels,...stats}=jointStats(png,near,near?undefined:previousStrip)
+      result.pavement=stats
+      if(!near)previousStrip=pixels
+    }
+    results.push(result)
   }
   const transfer=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>[r.name,r.transferSize]))
   await writeFile(folder+'/route.json',JSON.stringify({mode,webgl,chrome:browser.version(),assets,transfer,results,errors},null,2))
@@ -148,3 +163,27 @@ try{
   await page.close()
  }
 }finally{await browser.close();await server.close()}
+
+// Fixed 1280 × 720 crops of the shaded floor, away from columns and curb.
+// Measure both polarities so replacing bright specks with dark ones is visible.
+function jointStats(png,near,previous){
+  const {data,width,height,channels}=decodePng(png)
+  assert.deepEqual([width,height],[1280,720])
+  const rect=near?[655,335,160,135]:[375,670,150,29]
+  const [x0,y0,w,h]=rect
+  const luma=(x,y)=>{
+    const k=(width*y+x)*channels
+    return .2126*data[k]+.7152*data[k+1]+.0722*data[k+2]
+  }
+  const pixels=[]
+  let bright=0,dark=0,change=0
+  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){
+    const value=luma(x,y)
+    const delta=value-(luma(x-2,y)+luma(x+2,y)+luma(x,y-2)+luma(x,y+2))/4
+    if(delta>20)bright++
+    if(delta< -20)dark++
+    if(previous)change+=Math.abs(value-previous[pixels.length])
+    pixels.push(value)
+  }
+  return {rect,pixels,bright,dark,meanStep:previous?change/pixels.length:null}
+}

@@ -104,7 +104,7 @@ test('distant arcades retain all tile tops, arches and detail near either end',a
     const far=drawRange.count
     assert.ok(index.count>attributes.position.count)
     for(const i of index.array)assert.ok(i<attributes.position.count)
-    assert.equal(index.count-far,84*18*3)
+    assert.equal(index.count-far,84*8*3)
     for(const i of index.array.subarray(far)){
       assert.ok(attributes.normal.getY(i)<.1)
       const y=attributes.position.getY(i)
@@ -202,6 +202,34 @@ test('arcade ring profiles track each storey and Flores lanterns sit on their br
       const glass=hits.find(h=>h.object.material.emissive.getHex()!==0)
       assert.ok(glass && glass.point.y>floor-.79)
       assert.ok(hits.some(h=>h.point.y<glass.point.y && Math.abs(h.point.y-(floor-.79))<.05))
+    }
+  }
+})
+
+test('arcade tiles have a continuous recessed edge and no buried bottom faces',async()=>{
+  const {arcadeTile}=await import('../src/stone.ts')
+  const {Vector3}=await import('three/webgpu')
+  for(const width of [.8,1,1.2]){
+    const tile=arcadeTile(width,.931)
+    tile.computeBoundingBox()
+    const size=tile.boundingBox.getSize(new Vector3())
+    assert.ok(size.distanceTo(new Vector3(width,.02,.931))<1e-6)
+    const {position,normal}=tile.attributes
+    const v=i=>new Vector3().fromBufferAttribute(position,i)
+    const triangles=tile.index.array
+    assert.equal(triangles.length,18*3)
+    for(let j=0;j<triangles.length;j+=3){
+      const [a,b,c]=triangles.subarray(j,j+3)
+      const face=v(b).sub(v(a)).cross(v(c).sub(v(a))).normalize()
+      assert.ok(face.y>=0)
+      for(const i of [a,b,c]){
+        const n=new Vector3().fromBufferAttribute(normal,i)
+        assert.ok(n.dot(face)>.55)
+        if(face.y>0){
+          assert.equal(n.y,1)
+          assert.ok(position.getY(i)>-.009)
+        }
+      }
     }
   }
 })

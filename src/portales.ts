@@ -2,7 +2,7 @@ import { arcadeBuilding, buildingDepth, frontage } from './arcadeBuilding'
 import { materialColor, texture, uv } from 'three/tsl'
 import { arcadeFinish, arcadeGrain, archProfile, archStones } from './arcadeFinish'
 import { arcadePools } from './fixtureLight'
-import { cutBlock, weathered } from './stone'
+import { arcadeTile, cutBlock, weathered } from './stone'
 import {
   BoxGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
   Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, MeshStandardNodeMaterial, PlaneGeometry, RingGeometry, Shape,
@@ -49,12 +49,17 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     if(m===stone)c.multiplyScalar(.95+.05*phase)
     // Map grain along the long axis of each board. Non-wood parts in the
     // same batch sample a constant texel, including glass and ironwork.
+    const isTile=tiles.has(geo)
     const board=m===plain && timber.has(color)
     if(board)geo.computeBoundingBox()
     const bounds=geo.boundingBox
     const upright=board && bounds!.max.y-bounds!.min.y>bounds!.max.x-bounds!.min.x
     for(let i=0;i<p.count;i++){
-      c.toArray(rgb,3*i)
+      // Recessed sides receive less light than the worn upper surface.
+      const shade=isTile && p.getY(i)<y ? .68 : 1
+      rgb[3*i]=c.r*shade
+      rgb[3*i+1]=c.g*shade
+      rgb[3*i+2]=c.b*shade
       if(m===plain){
         if(!board)uv.setXY(i,0,0)
         else {
@@ -78,7 +83,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       const geometry=mergeGeometries(pieces)
       if(mat===stone && tiles.size){
         // Keep top faces and their chamfers at all distances. Append only
-        // the narrow sides and undersides so both levels share one draw.
+        // the narrow sides so both levels share one draw.
         const fixed:number[]=[],detail:number[]=[]
         const normal=geometry.getAttribute('normal')
         const indices=geometry.index!
@@ -250,7 +255,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       const key=j===(archStones-1)/2
       const outer=r+width+(key?.145:0)
       rim.absarc(0,0,r,a,b,false);rim.absarc(0,0,outer,b,a,true);rim.closePath()
-      put(new ExtrudeGeometry(rim,{depth:key?.29:.18,bevelEnabled:false,curveSegments:3}),0,top,.43,plaster)
+      put(new ExtrudeGeometry(rim,{depth:key?.29:.18,bevelEnabled:false,curveSegments:2}),0,top,.43,plaster)
     }
     for(const [offset,tube] of [[.039,.044],[width,.051]] as const)
       put(new TorusGeometry(r+offset,tube,5,32,Math.PI),0,top,.606,plaster)
@@ -284,7 +289,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       for(const offset of [.26,1.19])box(0,y+offset,0,r*2,.083,.1,iron,plain)
     }
     for(let j=0;j<7;j++)for(let k=0;k<6;k++){
-      const tile=cutBlock(pitch/7-.009,.02,.931,.006,true)
+      const tile=arcadeTile(pitch/7-.009,.931)
       tiles.add(tile)
       put(tile,(j-3)*pitch/7,y+.089,-.15-k*.94,municipal?0xb8aea1:0xa89e94)
     }
