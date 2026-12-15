@@ -4,7 +4,7 @@ Milestone: A2P
 Depends on: QA_09, FX_04, QA_10, ENV_14, ENV_15, ENV_16, ENV_17, ENV_18, ENV_19, ENV_20, CORE_06, FX_05
 Priority: required
 Owner: codex
-Writes: src/surface.ts, src/textureLoader.ts, src/plaza.ts, src/portales.ts, src/main.ts, src/renderer.ts, src/terrainGeometry.ts, src/skyline.ts, src/stone.ts, src/rain.ts, src/sunrise.ts, src/tour.ts, src/quality.ts, assets/runtime/scenery, assets/README.md, assets/SHA256SUMS, tools/bake-scenery.mjs, tools/check-scenery.mjs, tests/scenery.test.mjs, tasks/evidence/ART_03
+Writes: src/surface.ts, src/textureLoader.ts, src/plaza.ts, src/portales.ts, src/arcadeFinish.ts, src/main.ts, src/renderer.ts, src/terrainGeometry.ts, src/skyline.ts, src/stone.ts, src/rain.ts, src/sunrise.ts, src/tour.ts, src/quality.ts, assets/runtime/scenery, assets/README.md, assets/SHA256SUMS, tools/bake-scenery.mjs, tools/check-scenery.mjs, tests/scenery.test.mjs, tasks/evidence/ART_03
 Blocked by: none
 
 ## Outcome
@@ -21,4 +21,4 @@ Bake KTX2 and meshopt or Draco assets. Use instancing, LODs and frustum culling.
 
 ## Evidence and handoff
 
-Pending
+The [paving, culling, floor LOD and indexed geometry passes](../evidence/ART_03/README.md) are integrated through 17d7792. Compare the optimized Municipal gallery against photo 20, improving the shaded floor and stone light response within existing draw batches. Retain matched evidence for QA_03. Physical devices and the original ART_02 executable remain unavailable.
