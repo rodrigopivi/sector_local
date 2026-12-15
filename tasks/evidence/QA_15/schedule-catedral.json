@@ -1,0 +1,524 @@
+[
+  {
+    "batch": "c1",
+    "position": 1,
+    "variant": "control",
+    "run": "c1__control",
+    "entry": "assets/index-DxY7cAvr.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:06:40.104Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 5,
+    "samples": 8,
+    "end": "2026-12-15T14:07:22.076Z"
+  },
+  {
+    "batch": "c1",
+    "position": 2,
+    "variant": "front-side",
+    "run": "c1__front-side",
+    "entry": "assets/index-CqXF--A9.js",
+    "waitedSeconds": 30,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:07:52.262Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:08:34.521Z"
+  },
+  {
+    "batch": "c1",
+    "position": 3,
+    "variant": "no-mipmaps",
+    "run": "c1__no-mipmaps",
+    "entry": "assets/index-BvfZJ8FC.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:08:34.582Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:09:15.582Z"
+  },
+  {
+    "batch": "c1",
+    "position": 4,
+    "variant": "two-pass",
+    "run": "c1__two-pass",
+    "entry": "assets/index-DVkfpynN.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:09:15.639Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:09:57.874Z"
+  },
+  {
+    "batch": "c1",
+    "position": 5,
+    "variant": "depth-write",
+    "run": "c1__depth-write",
+    "entry": "assets/index-Dx4RZeSm.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:09:57.939Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:10:38.843Z"
+  },
+  {
+    "batch": "c2",
+    "position": 1,
+    "variant": "front-side",
+    "run": "c2__front-side",
+    "entry": "assets/index-CqXF--A9.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:10:38.907Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:11:20.513Z"
+  },
+  {
+    "batch": "c2",
+    "position": 2,
+    "variant": "no-mipmaps",
+    "run": "c2__no-mipmaps",
+    "entry": "assets/index-BvfZJ8FC.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:11:20.569Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:12:01.387Z"
+  },
+  {
+    "batch": "c2",
+    "position": 3,
+    "variant": "two-pass",
+    "run": "c2__two-pass",
+    "entry": "assets/index-DVkfpynN.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:12:01.445Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:12:42.214Z"
+  },
+  {
+    "batch": "c2",
+    "position": 4,
+    "variant": "depth-write",
+    "run": "c2__depth-write",
+    "entry": "assets/index-Dx4RZeSm.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:12:42.272Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:13:22.852Z"
+  },
+  {
+    "batch": "c2",
+    "position": 5,
+    "variant": "control",
+    "run": "c2__control",
+    "entry": "assets/index-DxY7cAvr.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:13:22.910Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:14:03.509Z"
+  },
+  {
+    "batch": "c3",
+    "position": 1,
+    "variant": "no-mipmaps",
+    "run": "c3__no-mipmaps",
+    "entry": "assets/index-BvfZJ8FC.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:14:03.568Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:14:44.065Z"
+  },
+  {
+    "batch": "c3",
+    "position": 2,
+    "variant": "two-pass",
+    "run": "c3__two-pass",
+    "entry": "assets/index-DVkfpynN.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:14:44.123Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:15:24.569Z"
+  },
+  {
+    "batch": "c3",
+    "position": 3,
+    "variant": "depth-write",
+    "run": "c3__depth-write",
+    "entry": "assets/index-Dx4RZeSm.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:15:24.627Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:16:05.231Z"
+  },
+  {
+    "batch": "c3",
+    "position": 4,
+    "variant": "control",
+    "run": "c3__control",
+    "entry": "assets/index-DxY7cAvr.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:16:05.289Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:16:45.868Z"
+  },
+  {
+    "batch": "c3",
+    "position": 5,
+    "variant": "front-side",
+    "run": "c3__front-side",
+    "entry": "assets/index-CqXF--A9.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:16:45.927Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:17:26.473Z"
+  },
+  {
+    "batch": "c4",
+    "position": 1,
+    "variant": "two-pass",
+    "run": "c4__two-pass",
+    "entry": "assets/index-DVkfpynN.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:17:26.531Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:18:07.226Z"
+  },
+  {
+    "batch": "c4",
+    "position": 2,
+    "variant": "depth-write",
+    "run": "c4__depth-write",
+    "entry": "assets/index-Dx4RZeSm.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:18:07.284Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:18:47.915Z"
+  },
+  {
+    "batch": "c4",
+    "position": 3,
+    "variant": "control",
+    "run": "c4__control",
+    "entry": "assets/index-DxY7cAvr.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:18:47.974Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:19:28.685Z"
+  },
+  {
+    "batch": "c4",
+    "position": 4,
+    "variant": "front-side",
+    "run": "c4__front-side",
+    "entry": "assets/index-CqXF--A9.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:19:28.744Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:20:09.406Z"
+  },
+  {
+    "batch": "c4",
+    "position": 5,
+    "variant": "no-mipmaps",
+    "run": "c4__no-mipmaps",
+    "entry": "assets/index-BvfZJ8FC.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:20:09.469Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:20:50.150Z"
+  },
+  {
+    "batch": "c5",
+    "position": 1,
+    "variant": "depth-write",
+    "run": "c5__depth-write",
+    "entry": "assets/index-Dx4RZeSm.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:20:50.206Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:21:30.756Z"
+  },
+  {
+    "batch": "c5",
+    "position": 2,
+    "variant": "control",
+    "run": "c5__control",
+    "entry": "assets/index-DxY7cAvr.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:21:30.816Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:22:11.465Z"
+  },
+  {
+    "batch": "c5",
+    "position": 3,
+    "variant": "front-side",
+    "run": "c5__front-side",
+    "entry": "assets/index-CqXF--A9.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:22:11.531Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:22:52.940Z"
+  },
+  {
+    "batch": "c5",
+    "position": 4,
+    "variant": "no-mipmaps",
+    "run": "c5__no-mipmaps",
+    "entry": "assets/index-BvfZJ8FC.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:22:52.997Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:23:34.093Z"
+  },
+  {
+    "batch": "c5",
+    "position": 5,
+    "variant": "two-pass",
+    "run": "c5__two-pass",
+    "entry": "assets/index-DVkfpynN.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:23:34.152Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:24:14.986Z"
+  },
+  {
+    "batch": "c6",
+    "position": 1,
+    "variant": "depth-write",
+    "run": "c6__depth-write",
+    "entry": "assets/index-Dx4RZeSm.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:24:15.047Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:24:55.618Z"
+  },
+  {
+    "batch": "c6",
+    "position": 2,
+    "variant": "two-pass",
+    "run": "c6__two-pass",
+    "entry": "assets/index-DVkfpynN.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:24:55.677Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:25:36.589Z"
+  },
+  {
+    "batch": "c6",
+    "position": 3,
+    "variant": "no-mipmaps",
+    "run": "c6__no-mipmaps",
+    "entry": "assets/index-BvfZJ8FC.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:25:36.648Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:26:17.302Z"
+  },
+  {
+    "batch": "c6",
+    "position": 4,
+    "variant": "front-side",
+    "run": "c6__front-side",
+    "entry": "assets/index-CqXF--A9.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:26:17.360Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:26:57.991Z"
+  },
+  {
+    "batch": "c6",
+    "position": 5,
+    "variant": "control",
+    "run": "c6__control",
+    "entry": "assets/index-DxY7cAvr.js",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T14:26:58.047Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T14:27:38.714Z"
+  }
+]

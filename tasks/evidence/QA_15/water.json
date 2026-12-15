@@ -1,0 +1,202 @@
+{
+  "generated": "2026-12-15T14:05:56.955Z",
+  "detail": "/Users/rodrigo/Trabajo/Astra/AQP_2/iris-qa15/qa-output/QA_15/detail",
+  "poses": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "reference": "bc143d5010fd",
+        "draws": 112
+      },
+      "withoutVeil": {
+        "reference": "d3bd288eeeca",
+        "draws": 111
+      },
+      "depth-write": {
+        "reference": "48310579f6ca",
+        "draws": 112,
+        "waterPixels": 2021,
+        "changed": 2873,
+        "changedOnWater": 1230,
+        "changedOffWater": 1643,
+        "waterGone": 1,
+        "veilContribution": 1.083327180093037,
+        "maxByChannel": [
+          114,
+          129,
+          126
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          428
+        ],
+        "noOp": false
+      },
+      "front-side": {
+        "reference": "d3679ae9848c",
+        "draws": 112,
+        "waterPixels": 2021,
+        "changed": 1375,
+        "changedOnWater": 1375,
+        "changedOffWater": 0,
+        "waterGone": 1163,
+        "veilContribution": 0.3405264712397549,
+        "maxByChannel": [
+          67,
+          81,
+          106
+        ],
+        "box": [
+          599,
+          329,
+          679,
+          427
+        ],
+        "noOp": false
+      },
+      "no-mipmaps": {
+        "reference": "51f482d9381f",
+        "draws": 112,
+        "waterPixels": 2021,
+        "changed": 2005,
+        "changedOnWater": 2005,
+        "changedOffWater": 0,
+        "waterGone": 32,
+        "veilContribution": 0.8875310738634965,
+        "maxByChannel": [
+          106,
+          112,
+          111
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          427
+        ],
+        "noOp": false
+      },
+      "two-pass": {
+        "reference": "b889f6f7657b",
+        "draws": 113,
+        "waterPixels": 2021,
+        "changed": 9,
+        "changedOnWater": 9,
+        "changedOffWater": 0,
+        "waterGone": 0,
+        "veilContribution": 1.0000123064805926,
+        "maxByChannel": [
+          1,
+          1,
+          1
+        ],
+        "box": [
+          608,
+          346,
+          651,
+          420
+        ],
+        "noOp": false
+      }
+    },
+    "WebGL 2 wet-Pileta": {
+      "control": {
+        "reference": "bcbe846de0d6",
+        "draws": 93
+      },
+      "withoutVeil": {
+        "reference": "82c61d9d9caf",
+        "draws": 92
+      },
+      "depth-write": {
+        "reference": "cd642f120c6f",
+        "draws": 93,
+        "waterPixels": 17263,
+        "changed": 19867,
+        "changedOnWater": 9258,
+        "changedOffWater": 10609,
+        "waterGone": 7,
+        "veilContribution": 1.1067991476906114,
+        "maxByChannel": [
+          131,
+          146,
+          152
+        ],
+        "box": [
+          509,
+          257,
+          766,
+          562
+        ],
+        "noOp": false
+      },
+      "front-side": {
+        "reference": "a4f0f94ad3c0",
+        "draws": 93,
+        "waterPixels": 17263,
+        "changed": 12352,
+        "changedOnWater": 12352,
+        "changedOffWater": 0,
+        "waterGone": 10312,
+        "veilContribution": 0.3526873138992679,
+        "maxByChannel": [
+          97,
+          100,
+          137
+        ],
+        "box": [
+          518,
+          256,
+          764,
+          561
+        ],
+        "noOp": false
+      },
+      "no-mipmaps": {
+        "reference": "41f478b083c0",
+        "draws": 93,
+        "waterPixels": 17263,
+        "changed": 17107,
+        "changedOnWater": 17107,
+        "changedOffWater": 0,
+        "waterGone": 231,
+        "veilContribution": 0.8891920485219283,
+        "maxByChannel": [
+          117,
+          120,
+          116
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false
+      },
+      "two-pass": {
+        "reference": "b439744fcae8",
+        "draws": 94,
+        "waterPixels": 17263,
+        "changed": 186,
+        "changedOnWater": 186,
+        "changedOffWater": 0,
+        "waterGone": 0,
+        "veilContribution": 1.0000089203466567,
+        "maxByChannel": [
+          2,
+          3,
+          5
+        ],
+        "box": [
+          538,
+          270,
+          690,
+          539
+        ],
+        "noOp": false
+      }
+    }
+  }
+}

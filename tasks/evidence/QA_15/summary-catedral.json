@@ -1,0 +1,2223 @@
+{
+  "generated": "2026-12-15T14:27:42.767Z",
+  "runs": [
+    "c1__control",
+    "c1__depth-write",
+    "c1__front-side",
+    "c1__no-mipmaps",
+    "c1__two-pass",
+    "c2__control",
+    "c2__depth-write",
+    "c2__front-side",
+    "c2__no-mipmaps",
+    "c2__two-pass",
+    "c3__control",
+    "c3__depth-write",
+    "c3__front-side",
+    "c3__no-mipmaps",
+    "c3__two-pass",
+    "c4__control",
+    "c4__depth-write",
+    "c4__front-side",
+    "c4__no-mipmaps",
+    "c4__two-pass",
+    "c5__control",
+    "c5__depth-write",
+    "c5__front-side",
+    "c5__no-mipmaps",
+    "c5__two-pass",
+    "c6__control",
+    "c6__depth-write",
+    "c6__front-side",
+    "c6__no-mipmaps",
+    "c6__two-pass"
+  ],
+  "schedule": [
+    {
+      "batch": "c1",
+      "position": 1,
+      "variant": "control",
+      "run": "c1__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:06:40.104Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 5,
+      "samples": 8,
+      "end": "2026-12-15T14:07:22.076Z"
+    },
+    {
+      "batch": "c1",
+      "position": 2,
+      "variant": "front-side",
+      "run": "c1__front-side",
+      "entry": "assets/index-CqXF--A9.js",
+      "waitedSeconds": 30,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:07:52.262Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:08:34.521Z"
+    },
+    {
+      "batch": "c1",
+      "position": 3,
+      "variant": "no-mipmaps",
+      "run": "c1__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:08:34.582Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:09:15.582Z"
+    },
+    {
+      "batch": "c1",
+      "position": 4,
+      "variant": "two-pass",
+      "run": "c1__two-pass",
+      "entry": "assets/index-DVkfpynN.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:09:15.639Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:09:57.874Z"
+    },
+    {
+      "batch": "c1",
+      "position": 5,
+      "variant": "depth-write",
+      "run": "c1__depth-write",
+      "entry": "assets/index-Dx4RZeSm.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:09:57.939Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:10:38.843Z"
+    },
+    {
+      "batch": "c2",
+      "position": 1,
+      "variant": "front-side",
+      "run": "c2__front-side",
+      "entry": "assets/index-CqXF--A9.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:10:38.907Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:11:20.513Z"
+    },
+    {
+      "batch": "c2",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "c2__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:11:20.569Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:12:01.387Z"
+    },
+    {
+      "batch": "c2",
+      "position": 3,
+      "variant": "two-pass",
+      "run": "c2__two-pass",
+      "entry": "assets/index-DVkfpynN.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:12:01.445Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:12:42.214Z"
+    },
+    {
+      "batch": "c2",
+      "position": 4,
+      "variant": "depth-write",
+      "run": "c2__depth-write",
+      "entry": "assets/index-Dx4RZeSm.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:12:42.272Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:13:22.852Z"
+    },
+    {
+      "batch": "c2",
+      "position": 5,
+      "variant": "control",
+      "run": "c2__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:13:22.910Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:14:03.509Z"
+    },
+    {
+      "batch": "c3",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "c3__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:14:03.568Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:14:44.065Z"
+    },
+    {
+      "batch": "c3",
+      "position": 2,
+      "variant": "two-pass",
+      "run": "c3__two-pass",
+      "entry": "assets/index-DVkfpynN.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:14:44.123Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:15:24.569Z"
+    },
+    {
+      "batch": "c3",
+      "position": 3,
+      "variant": "depth-write",
+      "run": "c3__depth-write",
+      "entry": "assets/index-Dx4RZeSm.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:15:24.627Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:16:05.231Z"
+    },
+    {
+      "batch": "c3",
+      "position": 4,
+      "variant": "control",
+      "run": "c3__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:16:05.289Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:16:45.868Z"
+    },
+    {
+      "batch": "c3",
+      "position": 5,
+      "variant": "front-side",
+      "run": "c3__front-side",
+      "entry": "assets/index-CqXF--A9.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:16:45.927Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:17:26.473Z"
+    },
+    {
+      "batch": "c4",
+      "position": 1,
+      "variant": "two-pass",
+      "run": "c4__two-pass",
+      "entry": "assets/index-DVkfpynN.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:17:26.531Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:18:07.226Z"
+    },
+    {
+      "batch": "c4",
+      "position": 2,
+      "variant": "depth-write",
+      "run": "c4__depth-write",
+      "entry": "assets/index-Dx4RZeSm.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:18:07.284Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:18:47.915Z"
+    },
+    {
+      "batch": "c4",
+      "position": 3,
+      "variant": "control",
+      "run": "c4__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:18:47.974Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:19:28.685Z"
+    },
+    {
+      "batch": "c4",
+      "position": 4,
+      "variant": "front-side",
+      "run": "c4__front-side",
+      "entry": "assets/index-CqXF--A9.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:19:28.744Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:20:09.406Z"
+    },
+    {
+      "batch": "c4",
+      "position": 5,
+      "variant": "no-mipmaps",
+      "run": "c4__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:20:09.469Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:20:50.150Z"
+    },
+    {
+      "batch": "c5",
+      "position": 1,
+      "variant": "depth-write",
+      "run": "c5__depth-write",
+      "entry": "assets/index-Dx4RZeSm.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:20:50.206Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:21:30.756Z"
+    },
+    {
+      "batch": "c5",
+      "position": 2,
+      "variant": "control",
+      "run": "c5__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:21:30.816Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:22:11.465Z"
+    },
+    {
+      "batch": "c5",
+      "position": 3,
+      "variant": "front-side",
+      "run": "c5__front-side",
+      "entry": "assets/index-CqXF--A9.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:22:11.531Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:22:52.940Z"
+    },
+    {
+      "batch": "c5",
+      "position": 4,
+      "variant": "no-mipmaps",
+      "run": "c5__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:22:52.997Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:23:34.093Z"
+    },
+    {
+      "batch": "c5",
+      "position": 5,
+      "variant": "two-pass",
+      "run": "c5__two-pass",
+      "entry": "assets/index-DVkfpynN.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:23:34.152Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:24:14.986Z"
+    },
+    {
+      "batch": "c6",
+      "position": 1,
+      "variant": "depth-write",
+      "run": "c6__depth-write",
+      "entry": "assets/index-Dx4RZeSm.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:24:15.047Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:24:55.618Z"
+    },
+    {
+      "batch": "c6",
+      "position": 2,
+      "variant": "two-pass",
+      "run": "c6__two-pass",
+      "entry": "assets/index-DVkfpynN.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:24:55.677Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:25:36.589Z"
+    },
+    {
+      "batch": "c6",
+      "position": 3,
+      "variant": "no-mipmaps",
+      "run": "c6__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:25:36.648Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:26:17.302Z"
+    },
+    {
+      "batch": "c6",
+      "position": 4,
+      "variant": "front-side",
+      "run": "c6__front-side",
+      "entry": "assets/index-CqXF--A9.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:26:17.360Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:26:57.991Z"
+    },
+    {
+      "batch": "c6",
+      "position": 5,
+      "variant": "control",
+      "run": "c6__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:26:58.047Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T14:27:38.714Z"
+    }
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "captures": 864,
+        "events": 5,
+        "launches": 18,
+        "launchesWithEvents": 5,
+        "perLaunch": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "firstCapture": 1,
+        "notReturned": 0,
+        "alternatives": [
+          "79f9df46227b"
+        ],
+        "reference": "bc143d5010fd",
+        "errors": 0,
+        "exits": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "builds": [
+          "index-DxY7cAvr.js"
+        ],
+        "batches": [
+          "c1__control",
+          "c2__control",
+          "c3__control",
+          "c4__control",
+          "c5__control",
+          "c6__control"
+        ],
+        "firstEvent": {
+          "unit": "c1/L2",
+          "rep": 39,
+          "hash": "79f9df46227b",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r39"
+        },
+        "lastEvent": {
+          "unit": "c6/L3",
+          "rep": 1,
+          "hash": "79f9df46227b",
+          "first": true,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r1"
+        },
+        "waterEvents": 5,
+        "nonWaterEvents": 0
+      },
+      "depth-write": {
+        "captures": 864,
+        "events": 78,
+        "launches": 18,
+        "launchesWithEvents": 17,
+        "perLaunch": [
+          8,
+          4,
+          9,
+          3,
+          5,
+          2,
+          0,
+          4,
+          3,
+          3,
+          2,
+          4,
+          5,
+          6,
+          2,
+          5,
+          7,
+          6
+        ],
+        "firstCapture": 1,
+        "notReturned": 0,
+        "alternatives": [
+          "f8d94b68fc52",
+          "0de8a687cb6e"
+        ],
+        "reference": "48310579f6ca",
+        "errors": 0,
+        "exits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "builds": [
+          "index-Dx4RZeSm.js"
+        ],
+        "batches": [
+          "c1__depth-write",
+          "c2__depth-write",
+          "c3__depth-write",
+          "c4__depth-write",
+          "c5__depth-write",
+          "c6__depth-write"
+        ],
+        "firstEvent": {
+          "unit": "c1/L1",
+          "rep": 4,
+          "hash": "f8d94b68fc52",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r4"
+        },
+        "lastEvent": {
+          "unit": "c6/L3",
+          "rep": 44,
+          "hash": "0de8a687cb6e",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r44"
+        },
+        "vsControl": {
+          "captures": 1.2924828563444903e-18,
+          "launches": 0.00008286179490899634
+        },
+        "waterEvents": 78,
+        "nonWaterEvents": 0
+      },
+      "front-side": {
+        "captures": 864,
+        "events": 8,
+        "launches": 18,
+        "launchesWithEvents": 8,
+        "perLaunch": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "2d8b5c69fb14"
+        ],
+        "reference": "d3679ae9848c",
+        "errors": 0,
+        "exits": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "builds": [
+          "index-CqXF--A9.js"
+        ],
+        "batches": [
+          "c1__front-side",
+          "c2__front-side",
+          "c3__front-side",
+          "c4__front-side",
+          "c5__front-side",
+          "c6__front-side"
+        ],
+        "firstEvent": {
+          "unit": "c1/L1",
+          "rep": 16,
+          "hash": "2d8b5c69fb14",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r16"
+        },
+        "lastEvent": {
+          "unit": "c6/L3",
+          "rep": 30,
+          "hash": "2d8b5c69fb14",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r30"
+        },
+        "vsControl": {
+          "captures": 0.5795928210843193,
+          "launches": 0.4886763070077795
+        },
+        "waterEvents": 8,
+        "nonWaterEvents": 0
+      },
+      "no-mipmaps": {
+        "captures": 864,
+        "events": 0,
+        "launches": 18,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "51f482d9381f",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-BvfZJ8FC.js"
+        ],
+        "batches": [
+          "c1__no-mipmaps",
+          "c2__no-mipmaps",
+          "c3__no-mipmaps",
+          "c4__no-mipmaps",
+          "c5__no-mipmaps",
+          "c6__no-mipmaps"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.062138415447829276,
+          "launches": 0.045454545454545525
+        },
+        "waterEvents": 0,
+        "nonWaterEvents": 0
+      },
+      "two-pass": {
+        "captures": 864,
+        "events": 8,
+        "launches": 18,
+        "launchesWithEvents": 8,
+        "perLaunch": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "firstCapture": 2,
+        "notReturned": 2,
+        "alternatives": [
+          "ffa9307b47af"
+        ],
+        "reference": "b889f6f7657b",
+        "errors": 0,
+        "exits": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-DVkfpynN.js"
+        ],
+        "batches": [
+          "c1__two-pass",
+          "c2__two-pass",
+          "c3__two-pass",
+          "c4__two-pass",
+          "c5__two-pass",
+          "c6__two-pass"
+        ],
+        "firstEvent": {
+          "unit": "c1/L1",
+          "rep": 48,
+          "hash": "ffa9307b47af",
+          "first": false,
+          "last": true,
+          "returned": false,
+          "id": "L1-WebGL2-wet-Catedral-r48"
+        },
+        "lastEvent": {
+          "unit": "c6/L2",
+          "rep": 24,
+          "hash": "ffa9307b47af",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r24"
+        },
+        "vsControl": {
+          "captures": 0.5795928210843193,
+          "launches": 0.4886763070077795
+        },
+        "waterEvents": 8,
+        "nonWaterEvents": 0
+      }
+    }
+  },
+  "batches": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "c1": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c3": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c4": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c5": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c6": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        }
+      },
+      "depth-write": {
+        "c1": {
+          "captures": 144,
+          "events": 21,
+          "launches": 3,
+          "launchesWithEvents": 3
+        },
+        "c2": {
+          "captures": 144,
+          "events": 10,
+          "launches": 3,
+          "launchesWithEvents": 3
+        },
+        "c3": {
+          "captures": 144,
+          "events": 7,
+          "launches": 3,
+          "launchesWithEvents": 2
+        },
+        "c4": {
+          "captures": 144,
+          "events": 9,
+          "launches": 3,
+          "launchesWithEvents": 3
+        },
+        "c5": {
+          "captures": 144,
+          "events": 13,
+          "launches": 3,
+          "launchesWithEvents": 3
+        },
+        "c6": {
+          "captures": 144,
+          "events": 18,
+          "launches": 3,
+          "launchesWithEvents": 3
+        }
+      },
+      "front-side": {
+        "c1": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c3": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c4": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c5": {
+          "captures": 144,
+          "events": 3,
+          "launches": 3,
+          "launchesWithEvents": 3
+        },
+        "c6": {
+          "captures": 144,
+          "events": 2,
+          "launches": 3,
+          "launchesWithEvents": 2
+        }
+      },
+      "no-mipmaps": {
+        "c1": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      },
+      "two-pass": {
+        "c1": {
+          "captures": 144,
+          "events": 2,
+          "launches": 3,
+          "launchesWithEvents": 2
+        },
+        "c2": {
+          "captures": 144,
+          "events": 2,
+          "launches": 3,
+          "launchesWithEvents": 2
+        },
+        "c3": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "c4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "c5": {
+          "captures": 144,
+          "events": 2,
+          "launches": 3,
+          "launchesWithEvents": 2
+        },
+        "c6": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "reference": "bc143d5010fd",
+        "alternatives": {
+          "79f9df46227b": {
+            "pixels": 64,
+            "inWater": 64,
+            "maxByChannel": [
+              2,
+              2,
+              3
+            ],
+            "box": [
+              608,
+              340,
+              666,
+              426
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "c1/L2",
+            "rep": 39,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r39",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L1",
+            "rep": 28,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r28",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L1",
+            "rep": 7,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r7",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L3",
+            "rep": 10,
+            "hash": "79f9df46227b",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r10",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 1,
+            "hash": "79f9df46227b",
+            "first": true,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r1",
+            "class": "water"
+          }
+        ]
+      },
+      "depth-write": {
+        "reference": "48310579f6ca",
+        "alternatives": {
+          "f8d94b68fc52": {
+            "pixels": 1,
+            "inWater": 1,
+            "maxByChannel": [
+              0,
+              1,
+              1
+            ],
+            "box": [
+              663,
+              387,
+              663,
+              387
+            ],
+            "class": "water"
+          },
+          "0de8a687cb6e": {
+            "pixels": 76,
+            "inWater": 76,
+            "maxByChannel": [
+              2,
+              2,
+              2
+            ],
+            "box": [
+              608,
+              329,
+              673,
+              426
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "c1/L1",
+            "rep": 4,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r4",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 7,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r7",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 14,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r14",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 22,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r22",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 25,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r25",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 32,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r32",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 39,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r39",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L1",
+            "rep": 40,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r40",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L2",
+            "rep": 4,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r4",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L2",
+            "rep": 11,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r11",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L2",
+            "rep": 36,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r36",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L2",
+            "rep": 39,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r39",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 2,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r2",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 8,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r8",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 13,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r13",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 19,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r19",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 20,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r20",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 22,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r22",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 39,
+            "hash": "0de8a687cb6e",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r39",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 42,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r42",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 45,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r45",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L1",
+            "rep": 19,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r19",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L1",
+            "rep": 21,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r21",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L1",
+            "rep": 30,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r30",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L2",
+            "rep": 2,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r2",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L2",
+            "rep": 11,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r11",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L2",
+            "rep": 13,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r13",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L2",
+            "rep": 30,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r30",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L2",
+            "rep": 44,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r44",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L3",
+            "rep": 9,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r9",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L3",
+            "rep": 34,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r34",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L2",
+            "rep": 6,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r6",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L2",
+            "rep": 28,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r28",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L2",
+            "rep": 33,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r33",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L2",
+            "rep": 40,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r40",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L3",
+            "rep": 1,
+            "hash": "0de8a687cb6e",
+            "first": true,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r1",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L3",
+            "rep": 40,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r40",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L3",
+            "rep": 41,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r41",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L1",
+            "rep": 4,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r4",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L1",
+            "rep": 8,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r8",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L1",
+            "rep": 21,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r21",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L2",
+            "rep": 8,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r8",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L2",
+            "rep": 38,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r38",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L3",
+            "rep": 22,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r22",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L3",
+            "rep": 36,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r36",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L3",
+            "rep": 38,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r38",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L3",
+            "rep": 39,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r39",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L1",
+            "rep": 25,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r25",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L1",
+            "rep": 27,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r27",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L1",
+            "rep": 38,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r38",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L1",
+            "rep": 42,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r42",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L1",
+            "rep": 44,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r44",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 12,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r12",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 23,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r23",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 28,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r28",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 31,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r31",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 36,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r36",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 42,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r42",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L3",
+            "rep": 2,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r2",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L3",
+            "rep": 20,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r20",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L1",
+            "rep": 4,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r4",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L1",
+            "rep": 32,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r32",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L1",
+            "rep": 33,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r33",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L1",
+            "rep": 35,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r35",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L1",
+            "rep": 38,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r38",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 2,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r2",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 6,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r6",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 10,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r10",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 13,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r13",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 23,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r23",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 29,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r29",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 34,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r34",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 3,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r3",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 24,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r24",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 28,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r28",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 34,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r34",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 40,
+            "hash": "f8d94b68fc52",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r40",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 44,
+            "hash": "0de8a687cb6e",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r44",
+            "class": "water"
+          }
+        ]
+      },
+      "front-side": {
+        "reference": "d3679ae9848c",
+        "alternatives": {
+          "2d8b5c69fb14": {
+            "pixels": 16,
+            "inWater": 16,
+            "maxByChannel": [
+              1,
+              1,
+              1
+            ],
+            "box": [
+              611,
+              346,
+              666,
+              424
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "c1/L1",
+            "rep": 16,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r16",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L1",
+            "rep": 20,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r20",
+            "class": "water"
+          },
+          {
+            "unit": "c4/L3",
+            "rep": 14,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r14",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L1",
+            "rep": 21,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L1-WebGL2-wet-Catedral-r21",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 39,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r39",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L3",
+            "rep": 2,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r2",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 10,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r10",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L3",
+            "rep": 30,
+            "hash": "2d8b5c69fb14",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r30",
+            "class": "water"
+          }
+        ]
+      },
+      "no-mipmaps": {
+        "reference": "51f482d9381f",
+        "alternatives": {},
+        "events": []
+      },
+      "two-pass": {
+        "reference": "b889f6f7657b",
+        "alternatives": {
+          "ffa9307b47af": {
+            "pixels": 68,
+            "inWater": 68,
+            "maxByChannel": [
+              2,
+              2,
+              3
+            ],
+            "box": [
+              608,
+              340,
+              666,
+              426
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "c1/L1",
+            "rep": 48,
+            "hash": "ffa9307b47af",
+            "first": false,
+            "last": true,
+            "returned": false,
+            "id": "L1-WebGL2-wet-Catedral-r48",
+            "class": "water"
+          },
+          {
+            "unit": "c1/L3",
+            "rep": 48,
+            "hash": "ffa9307b47af",
+            "first": false,
+            "last": true,
+            "returned": false,
+            "id": "L3-WebGL2-wet-Catedral-r48",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L2",
+            "rep": 22,
+            "hash": "ffa9307b47af",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r22",
+            "class": "water"
+          },
+          {
+            "unit": "c2/L3",
+            "rep": 32,
+            "hash": "ffa9307b47af",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r32",
+            "class": "water"
+          },
+          {
+            "unit": "c3/L2",
+            "rep": 1,
+            "hash": "ffa9307b47af",
+            "first": true,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r1",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L2",
+            "rep": 1,
+            "hash": "ffa9307b47af",
+            "first": true,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r1",
+            "class": "water"
+          },
+          {
+            "unit": "c5/L3",
+            "rep": 29,
+            "hash": "ffa9307b47af",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r29",
+            "class": "water"
+          },
+          {
+            "unit": "c6/L2",
+            "rep": 24,
+            "hash": "ffa9307b47af",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Catedral-r24",
+            "class": "water"
+          }
+        ]
+      }
+    }
+  }
+}

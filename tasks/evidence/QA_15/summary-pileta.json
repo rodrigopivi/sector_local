@@ -1,0 +1,481 @@
+{
+  "generated": "2026-12-15T14:43:36.707Z",
+  "runs": [
+    "p1__control",
+    "p1__no-mipmaps",
+    "p2__control",
+    "p2__no-mipmaps",
+    "p3__control",
+    "p3__no-mipmaps",
+    "p4__control",
+    "p4__no-mipmaps",
+    "p5__control",
+    "p5__no-mipmaps",
+    "p6__control",
+    "p6__no-mipmaps"
+  ],
+  "schedule": [
+    {
+      "batch": "p1",
+      "position": 1,
+      "variant": "control",
+      "run": "p1__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:27:56.746Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Pileta"
+      ],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:28:33.889Z"
+    },
+    {
+      "batch": "p1",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "p1__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:28:33.949Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:29:09.840Z"
+    },
+    {
+      "batch": "p2",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "p2__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:29:09.895Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:29:46.003Z"
+    },
+    {
+      "batch": "p2",
+      "position": 2,
+      "variant": "control",
+      "run": "p2__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:29:46.060Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:30:22.095Z"
+    },
+    {
+      "batch": "p3",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "p3__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:30:22.152Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 3,
+      "samples": 7,
+      "end": "2026-12-15T14:30:58.323Z"
+    },
+    {
+      "batch": "p3",
+      "position": 2,
+      "variant": "control",
+      "run": "p3__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 30,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:31:28.494Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Pileta"
+      ],
+      "overlapSamples": 4,
+      "samples": 7,
+      "end": "2026-12-15T14:32:06.013Z"
+    },
+    {
+      "batch": "p4",
+      "position": 1,
+      "variant": "control",
+      "run": "p4__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 30,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:32:36.201Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:33:12.305Z"
+    },
+    {
+      "batch": "p4",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "p4__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:33:12.360Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:33:47.615Z"
+    },
+    {
+      "batch": "p5",
+      "position": 1,
+      "variant": "control",
+      "run": "p5__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:33:47.669Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:34:22.870Z"
+    },
+    {
+      "batch": "p5",
+      "position": 2,
+      "variant": "no-mipmaps",
+      "run": "p5__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:34:22.924Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:34:57.988Z"
+    },
+    {
+      "batch": "p6",
+      "position": 1,
+      "variant": "no-mipmaps",
+      "run": "p6__no-mipmaps",
+      "entry": "assets/index-BvfZJ8FC.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:34:58.044Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:35:33.180Z"
+    },
+    {
+      "batch": "p6",
+      "position": 2,
+      "variant": "control",
+      "run": "p6__control",
+      "entry": "assets/index-DxY7cAvr.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T14:35:33.234Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 7,
+      "end": "2026-12-15T14:36:08.480Z"
+    }
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Pileta": {
+      "control": {
+        "captures": 864,
+        "events": 2,
+        "launches": 18,
+        "launchesWithEvents": 2,
+        "perLaunch": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "02d10c3863a2"
+        ],
+        "reference": "bcbe846de0d6",
+        "errors": 0,
+        "exits": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-DxY7cAvr.js"
+        ],
+        "batches": [
+          "p1__control",
+          "p2__control",
+          "p3__control",
+          "p4__control",
+          "p5__control",
+          "p6__control"
+        ],
+        "firstEvent": {
+          "unit": "p1/L3",
+          "rep": 23,
+          "hash": "02d10c3863a2",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Pileta-r23"
+        },
+        "lastEvent": {
+          "unit": "p3/L2",
+          "rep": 40,
+          "hash": "02d10c3863a2",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Pileta-r40"
+        },
+        "waterEvents": 2,
+        "nonWaterEvents": 0
+      },
+      "no-mipmaps": {
+        "captures": 864,
+        "events": 0,
+        "launches": 18,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "41f478b083c0",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-BvfZJ8FC.js"
+        ],
+        "batches": [
+          "p1__no-mipmaps",
+          "p2__no-mipmaps",
+          "p3__no-mipmaps",
+          "p4__no-mipmaps",
+          "p5__no-mipmaps",
+          "p6__no-mipmaps"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.49971048060169526,
+          "launches": 0.4857142857142804
+        },
+        "waterEvents": 0,
+        "nonWaterEvents": 0
+      }
+    }
+  },
+  "batches": {
+    "WebGL 2 wet-Pileta": {
+      "control": {
+        "p1": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "p2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p3": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "p4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      },
+      "no-mipmaps": {
+        "p1": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "p6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Pileta": {
+      "control": {
+        "reference": "bcbe846de0d6",
+        "alternatives": {
+          "02d10c3863a2": {
+            "pixels": 1836,
+            "inWater": 1836,
+            "maxByChannel": [
+              5,
+              7,
+              9
+            ],
+            "box": [
+              520,
+              258,
+              760,
+              560
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "p1/L3",
+            "rep": 23,
+            "hash": "02d10c3863a2",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Pileta-r23",
+            "class": "water"
+          },
+          {
+            "unit": "p3/L2",
+            "rep": 40,
+            "hash": "02d10c3863a2",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L2-WebGL2-wet-Pileta-r40",
+            "class": "water"
+          }
+        ]
+      },
+      "no-mipmaps": {
+        "reference": "41f478b083c0",
+        "alternatives": {},
+        "events": []
+      }
+    }
+  }
+}
