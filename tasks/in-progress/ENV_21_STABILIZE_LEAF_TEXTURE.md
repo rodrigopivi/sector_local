@@ -3,7 +3,8 @@
 Milestone: A2P
 Depends on: QA_12
 Priority: required
-Owner: unassigned
+Owner: iris
+Writes: src/gardens.ts, src/leafTexture.ts, assets/runtime/foliage, tools/check-leaf-texture.mjs, tests/leaf-texture.test.mjs, tasks/evidence/ENV_21
 Blocked by: none
 
 ## Outcome
