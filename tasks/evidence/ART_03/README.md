@@ -111,3 +111,22 @@ Build both revisions and use tools/check-scenery.mjs from f3f54c0 with `SCENERY_
 | WebGL 2 | 625 | 24,656,299 → 24,919,099 | 1.50 → 1.50 | 1.60 → 1.70 |
 
 Counts are summed mean frames. CPU values are median callbacks after four warmups and twelve samples per view. The higher measured CPU cost warrants a hardware check. No GPU timing or sustained FPS is inferred. Entry transfer rose 577 bytes to 272,036. The three arcade geometry buffers increased 131,248 bytes to 7,978,664 as measured by `node tools/bake-scenery.mjs --arcades`. The prior baked binary remains archived with the revision that produced it.
+
+## Exterior sillar and ironwork • 15 December 2026
+
+[Compare all three portales in daylight and rain](fronts/index.html) · [Frame samples and exact comparisons](fronts/route.json)
+
+The geometry and finish use one opening profile per storey. Mortar follows the wedge angles. Individual stones sample deterministic tones on either side of the crown. The shader softens narrow joints with distance and concentrates runoff below ledges. Bay counts and the decorative divisions remain model estimates.
+
+- [Flores, photo 10](../../../references/10.jpg). The lanterns stand above the projecting arms. The diagonal supports now return to the wall and the curled iron fills the space below each arm. The reference has finer scrolls and less regular lantern spacing.
+- [Municipal, photo 21](../../../references/21.jpg). The upper round columns and simpler crown stay distinct from the other two frontages. The darker reveals and lighter faces separate the ring from the shaded vault. The stone still reads warmer at sunrise than the daylight reference.
+- [San Agustín, photo 30](../../../references/30.jpg). A single stepped support aligns with each pier below the gallery. Radial joints, a projecting keystone and darker edges under the ledge replace the uniform band. The real carvings and erosion are more varied. The bright flecks along pavement joints still need a motion check.
+
+Use the tour cameras and harness from db27553 on both builds. For the baseline use 54866ec with only src/tour.ts and tools/check-scenery.mjs from the revised build. Run `npm run build` then `SCENERY_DIR=qa-output/ART_03/fronts-base node tools/check-scenery.mjs --fronts` and repeat with fronts-final for db27553. Entry files were index-8IsIFvGL.js and index-B877Mg-C.js. The viewer uses High WebGPU. The report records all 40 pairs, SHA-256s, exact RGB differences and 12 frame samples after four warmups per pose. Headless Chrome 159, 1280 × 720, DPR 1, seed 419 and reduced motion. The Órgano control differed by 213 pixels in each configuration. All changes were within columns 0–14, where the open doorway shows the exterior. No change reached the instrument.
+
+| Ten views | Draws | Submitted elements before → after | High CPU ms | Low CPU ms |
+| --- | ---: | ---: | ---: | ---: |
+| WebGPU | 613 | 21,938,025 → 22,128,969 | 3.25 → 4.50 | 3.10 → 4.30 |
+| WebGL 2 | 521 | 18,196,173 → 18,342,957 | 3.40 → 3.25 | 3.85 → 4.10 |
+
+Draw counts were unchanged. Counts sum mean frames per pose. Median instrumented callback time increased on WebGPU. Hardware and sustained frame timing remain open. Script transfer grew by 751 bytes with matched audit cameras. Geometry buffers grew by 37,536 bytes to 8,016,200 across the three frontages using `node tools/bake-scenery.mjs --arcades`. No extra runtime assets were introduced.

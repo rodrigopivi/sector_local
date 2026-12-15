@@ -48,6 +48,9 @@ if(typeof location!=='undefined' && new URLSearchParams(location.search).has('we
 }
 if(typeof location!=='undefined' && new URLSearchParams(location.search).has('sceneryAudit')){
   Object.assign(studies,{
+    'Arcos de Flores':[56,1.65,-7,66,5.8,-1],
+    'Arcos municipales':[11,1.65,45,4,6.3,57],
+    'Arcos de San Agustín':[-48,1.65,-3,-56,5,-10],
     Adoquines:[54,1.65,-32,54,0,-29.9],
     Juntas:[54,1.65,-31.5,54,0,-29.4],
   })

@@ -1,6 +1,6 @@
 import { arcadeBuilding, buildingDepth, frontage } from './arcadeBuilding'
 import { materialColor, texture, uv } from 'three/tsl'
-import { arcadeFinish, arcadeGrain } from './arcadeFinish'
+import { arcadeFinish, arcadeGrain, archProfile, archStones } from './arcadeFinish'
 import { arcadePools } from './fixtureLight'
 import { cutBlock, weathered } from './stone'
 import {
@@ -26,7 +26,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   stone.vertexColors=true
   const worn=weathered(stone)
   worn.emissiveNode=arcadePools(pitch,floor,centers[0]!,centers[count-1]!)
-  arcadeFinish(worn,pitch,floor,centers[0]!,spring,municipal)
+  arcadeFinish(worn,pitch,floor,centers[0]!,spring,municipal,radius,pier)
   const plain=new MeshStandardNodeMaterial({roughness:.66,vertexColors:true})
   const grain=texture(arcadeGrain,uv()).r
   plain.colorNode=materialColor.mul(grain.mul(.43).add(.85))
@@ -134,8 +134,9 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         0,floor+.687+.124*j,z-(.23+.021*j)*facing,finish,plain)
     }
   }
-  function lantern(y:number,z:number) {
-    box(0,y+.71,z,.035,.83,.035,iron,plain)
+  function lantern(y:number,z:number,standing=false) {
+    if(standing)put(new CylinderGeometry(.025,.06,.155,6),0,y+.51,z,iron,plain)
+    else box(0,y+.71,z,.035,.83,.035,iron,plain)
     put(new CylinderGeometry(.05,.33,.23,6),0,y+.34,z,iron,plain)
     put(new CylinderGeometry(.24,.16,.45,6),0,y,z,0xf3dabb,lamp)
     for(const a of sides)for(const b of sides)
@@ -213,33 +214,55 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     box(0,2*floor+1.44,.42,.67,.13,.67)
     put(new CylinderGeometry(.115,.21,.38,8),0,2*floor+1.69,.42,plaster)
   }
+  // A single stepped corbel sits on the column axis (photos 10 and 30).
+  if(!municipal){
+    for(const [dy,width,depth] of [[1.08,.26,.2],[.92,.32,.31],[.75,.39,.45],[.58,.53,.56]] as const)
+      box(0,floor-dy,.42+depth/2,width,.18,depth,plaster)
+    if(!flores)for(const s of sides)
+      put(new TorusGeometry(.1,.029,4,10).rotateY(Math.PI/2),s*.17,floor-.89,.69,tint)
+  }
   if(flores) {
-    box(0,6.14,1.34,.075,.09,1.74,iron,plain)
-    put(new BoxGeometry(.072,.072,1.85).rotateX(-.56),0,5.65,1.29,iron,plain)
-    lantern(5.03,2.06)
+    // The lantern stands on the projecting arm. A diagonal returns to
+    // the wall below it, with progressively smaller cast-iron scrolls.
+    const arm=floor-.79
+    box(0,arm-.29,.56,.16,.85,.16,iron,plain)
+    box(0,arm,1.45,.069,.073,1.88,iron,plain)
+    put(new BoxGeometry(.05,.05,Math.hypot(1.59,.64)).rotateX(-Math.atan2(.64,1.59)),
+      0,arm-.32,1.405,iron,plain)
+    for(const [z,size] of [[.89,.209],[1.29,.144],[1.58,.097],[1.79,.063]] as const)
+      put(new TorusGeometry(size,.019,4,14).rotateY(Math.PI/2),0,arm-size-.027,z,iron,plain)
+    box(0,arm+.044,2.22,.24,.06,.26,iron,plain)
+    lantern(arm+.47,2.22,true)
   }
   repeat(columns)
 
   for(const y of [0,floor]){
-    const r=radius+(y?pier*.08:0)
-    const top=y+Math.min(spring,floor-r-.54)
+    const {r,rise,width}=archProfile(radius,pier,spring,floor,y>0)
+    const top=y+rise
     const front=new Shape()
     front.moveTo(-pitch/2,0);front.lineTo(-r,0)
     front.absarc(0,0,r,Math.PI,0,true)
     front.lineTo(pitch/2,0);front.lineTo(pitch/2,y+floor-top)
     front.lineTo(-pitch/2,y+floor-top);front.closePath()
     put(new ExtrudeGeometry(front,{depth:.94,bevelEnabled:false,curveSegments:18}),0,top,-.51,tint)
-    for(let j=0;j<19;j++){
-      const rim=new Shape(),a=Math.PI*j/19+.002,b=Math.PI*(j+1)/19-.002
-      const outer=r+(y?.22:.32)+(j===9?.145:0)
+    for(let j=0;j<archStones;j++){
+      const rim=new Shape(),a=Math.PI*j/archStones+.002,b=Math.PI*(j+1)/archStones-.002
+      const key=j===(archStones-1)/2
+      const outer=r+width+(key?.145:0)
       rim.absarc(0,0,r,a,b,false);rim.absarc(0,0,outer,b,a,true);rim.closePath()
-      put(new ExtrudeGeometry(rim,{depth:j===9?.29:.18,bevelEnabled:false,curveSegments:3}),0,top,.43,j%5?plaster:tint)
+      put(new ExtrudeGeometry(rim,{depth:key?.29:.18,bevelEnabled:false,curveSegments:3}),0,top,.43,plaster)
     }
-    for(const [offset,tube] of [[.039,.044],[y?.22:.32,.051]] as const)
+    for(const [offset,tube] of [[.039,.044],[width,.051]] as const)
       put(new TorusGeometry(r+offset,tube,5,32,Math.PI),0,top,.606,plaster)
-    // Recessed inner band below the arch and paired shelf brackets.
+    if(!y && !municipal){
+      // Project the crown past the moulding without narrowing the opening.
+      box(0,top+r+.18,.73,.275,.37,.11,plaster)
+      box(0,top+r+.365,.775,.36,.08,.17,plaster)
+      put(new TorusGeometry(.087,.029,5,12),0,top+r+.144,.797,tint)
+    }
+    // Recessed inner band below the arch.
     put(new TorusGeometry(r+.061,.084,5,32,Math.PI),0,top,-.48,tint)
-    for(const sign of sides){
+    if(municipal || y)for(const sign of sides){
       const x=sign*(pitch*.5-pier*.25)
       box(x,y+floor-.84,.61,.26,.49,.35)
       box(x,y+floor-.65,.72,.38,.12,.35,plaster)

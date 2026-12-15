@@ -1,6 +1,6 @@
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RedFormat, RepeatWrapping, type MeshStandardNodeMaterial } from 'three/webgpu'
 import { fixtures } from './fixtureLight'
-import { cameraPosition, diffuseColor, modelWorldMatrixInverse, positionWorld, vec4, vec3, mix, normalWorld, texture, vec2 } from 'three/tsl'
+import { atan, float, cameraPosition, diffuseColor, modelWorldMatrixInverse, positionWorld, vec4, vec3, mix, normalWorld, texture, vec2 } from 'three/tsl'
 
 // Mipmapped grain shared by the stone and wood finishes. Stretch along Y
 // for damp streaks and sample at a finer scale for pores.
@@ -21,13 +21,21 @@ function grain(){
 }
 export const arcadeGrain=grain()
 
+// The ring mesh and its mortar must follow the same provisional opening.
+export const archStones=19
+export function archProfile(radius:number,pier:number,spring:number,floor:number,upper:boolean){
+  const r=radius+(upper?pier*.08:0)
+  return {r,rise:Math.min(spring,floor-r-.54),width:upper?.22:.32}
+}
+
 // Evaluate in metres across the entire arcade, including the instanced bays.
 // The weathered material supplies continuous world-space variation in the stone.
 export function arcadeFinish(mat:MeshStandardNodeMaterial, pitch:number, floor:number,
-                             first:number, spring:number, municipal:boolean){
+                             first:number, spring:number, municipal:boolean, radius:number, pierWidth:number){
   const p=modelWorldMatrixInverse.mul(vec4(positionWorld,1)).xyz
   const bay=p.x.sub(first).div(pitch)
-  const center=bay.sub(bay.round()).abs().mul(pitch)
+  const across=bay.sub(bay.round()).mul(pitch)
+  const center=across.abs()
   const pier=center.negate().add(pitch/2)
   const upper=p.y.greaterThanEqual(floor).select(1,0)
   const h=p.y.sub(upper.mul(floor))
@@ -60,13 +68,41 @@ export function arcadeFinish(mat:MeshStandardNodeMaterial, pitch:number, floor:n
     .mul(streak.add(.54)).min(1)
   const patina=pores.smoothstep(.68,.91).mul(.32).add(streak.mul(.13)).oneMinus()
   mat.colorNode=vec3(mat.colorNode!).mul(mix(vec3(1.02,1.03,1.05),vec3(.47,.48,.47),stain)).mul(shade).mul(patina.add(.08))
+  // Darken the porous reveals, the radial joints and the masonry directly
+  // below the drip edge. Fade narrow lines as they become subpixel.
+  const lowerRing=archProfile(radius,pierWidth,spring,floor,false)
+  const upperRing=archProfile(radius,pierWidth,spring,floor,true)
+  const rise=h.sub(mix(lowerRing.rise,upperRing.rise,upper))
+  const r=mix(lowerRing.r,upperRing.r,upper)
+  const thickness=mix(lowerRing.width,upperRing.width,upper)
+  const offset=vec2(center,rise).length().sub(r)
+  const band=offset.smoothstep(-.1,-.025).mul(offset.sub(thickness).smoothstep(.01,.12).oneMinus())
+    .mul(rise.smoothstep(-.055,.015))
+  const sector=atan(across,rise.max(.001)).mul(archStones/Math.PI)
+  const joint=sector.fract().sub(.5).abs()
+  const mortar=joint.smoothstep(.012,.065).oneMinus().mul(sector.fwidth().smoothstep(.04,.28).oneMinus())
+  const reveal=p.z.smoothstep(.32,.58).oneMinus()
+  // Sample one texel per wedge. Keep the left and right halves independent
+  // and use different rows of the existing noise texture on each storey.
+  const blockId=vec2(bay.round(),sector.round().add(upper.mul(archStones)))
+  const stone=texture(arcadeGrain,blockId.add(.5).div(256)).level(float(0)).r
+  const ring=band.mul(mortar.mul(.49).add(reveal.mul(.31)).add(stone.mul(.19)))
+  const course=h.mul(7/spring)
+  const seam=course.sub(course.round()).abs().smoothstep(.01,.048).oneMinus()
+    .mul(course.fwidth().smoothstep(.05,.32).oneMinus())
+  const blocks=seam.mul(edge).mul(h.smoothstep(.63,.78)).mul(rise.smoothstep(-.16,0).oneMinus())
+  const drip=h.sub(floor-.68).abs().smoothstep(.05,.59).oneMinus().mul(streak.mul(.3).add(.05))
+  const outer=p.z.smoothstep(-.57,-.4).mul(h.smoothstep(.12,.31))
+  const deposit=ring.add(blocks.mul(.39)).add(drip).mul(outer).min(.72)
+  mat.colorNode=vec3(mat.colorNode!).mul(mix(vec3(1),vec3(1.07,1.1,1.14),outer))
+    .mul(mix(vec3(1),vec3(.16,.15,.13),deposit))
   if(!municipal)return
 
   // Photo 20. Light enters through the side arches and the open ends.
   // Project a reflected sightline onto the gallery openings in local metres.
   const eye=modelWorldMatrixInverse.mul(vec4(cameraPosition,1)).xyz
   const ray=p.sub(eye)
-  const rise=ray.y.negate().max(0)
+  const reflectedRise=ray.y.negate().max(0)
   const sideT=p.z.negate().div(ray.z.max(.02)).clamp(0,80)
   const cross=p.x.add(sideT.mul(ray.x))
   const halfLength=pitch/2-first
@@ -75,10 +111,10 @@ export function arcadeFinish(mat:MeshStandardNodeMaterial, pitch:number, floor:n
   const side=column.smoothstep(.22,.5).oneMinus()
     .mul(cross.abs().smoothstep(halfLength-2,halfLength).oneMinus())
     .mul(ray.z.smoothstep(0,.65))
-    .mul(sideT.mul(rise).smoothstep(3,6).oneMinus())
+    .mul(sideT.mul(reflectedRise).smoothstep(3,6).oneMinus())
   const endT=ray.x.greaterThanEqual(0).select(halfLength,-halfLength).sub(p.x).abs().div(ray.x.abs().max(.02)).min(80)
   const end=p.z.add(endT.mul(ray.z)).add(2.7).abs().smoothstep(.85,3.3).oneMinus()
-    .mul(endT.mul(rise).smoothstep(2.5,6).oneMinus()).mul(ray.x.abs().smoothstep(0,.5))
+    .mul(endT.mul(reflectedRise).smoothstep(2.5,6).oneMinus()).mul(ray.x.abs().smoothstep(0,.5))
   const daylight=fixtures.oneMinus().clamp(0,1)
   const openingLight=side.mul(.7).max(end).mul(ray.y.smoothstep(-.5,0).oneMinus())
   const wear=streak.mul(.22).add(.89)
