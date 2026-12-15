@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arequipa · Ventanas de San Agustín</title>
+<style>
+*{box-sizing:border-box}
+body{background:#191b1a;color:#ede9df;font:1rem/1.5 system-ui;margin:4vh auto;max-width:1192px;padding:0 4vw}
+h1{font:normal clamp(2rem,5vw,3.6rem) Georgia;margin:.1em 0 .4em}
+small,a{color:#eac085}small{letter-spacing:.13em}
+nav,label,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+select,button{background:#292d2b;border:1px solid #676960;color:inherit;padding:.55rem .8rem;border-radius:.3rem;font:inherit;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:#edca95;color:#201f1c}
+figure{position:relative;overflow:hidden;margin:1.25em 0 .5em;aspect-ratio:16/9;background:#101211;--cut:50%}
+img{position:absolute;width:100%;display:block}
+.focus{aspect-ratio:16/9}
+.focus img{width:220%;left:-60%;top:-60%}
+.focus.wet img{width:225%;left:-87%;top:-41%}
+#overlay{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+figure:after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff8de}
+input{accent-color:#eac085;flex:1;min-width:5rem}p{color:#cdc9be}
+</style>
+<main>
+<small>AREQUIPA · PLAZA DE ARMAS</small>
+<h1>Ventanas de San Agustín</h1>
+<nav>
+<select aria-label="Vista">
+<option value="front">Ventana alta · Noche de frente</option>
+<option value="angle">Ventana alta · Noche en diagonal</option>
+<option value="day">Ventana alta · Amanecer</option>
+<option value="wet">Puerta · Noche con lluvia</option>
+</select>
+<button aria-pressed="true">Ampliar detalle</button>
+</nav>
+<figure class="focus">
+<img id="before" alt="Fachadas anteriores">
+<div id="overlay"><img id="after" alt="Vidrio con reflejos y luz interior"></div>
+</figure>
+<label>Antes <input type="range" min="0" max="100" value="50" aria-label="Porcentaje de la vista anterior"> Después</label>
+<p>Mueve el control para comparar la luz detrás del vidrio. Cambia de ángulo para ver la profundidad del vano.</p>
+<footer>WebGPU · Alta · 1280 × 720 <a href="../../../../references/34.jpg">Foto 34</a><a href="upper.json">Mediciones</a></footer>
+</main>
+<script>
+const select=document.querySelector('select'), toggle=document.querySelector('button')
+const frame=document.querySelector('figure'), slider=document.querySelector('input')
+function view(){
+  const name=select.value
+  frame.classList.toggle('wet',name==='wet')
+  document.querySelector('#before').src=name==='wet'?'../entrances/light-wet.png':'before-'+name+'.png'
+  document.querySelector('#after').src='glass-'+name+'.png'
+}
+toggle.onclick=()=>toggle.setAttribute('aria-pressed',String(frame.classList.toggle('focus')))
+select.onchange=view
+slider.oninput=()=>frame.style.setProperty('--cut',slider.value+'%')
+slider.oninput()
+view()
+</script>
+</html>

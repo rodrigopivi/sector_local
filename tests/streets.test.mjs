@@ -44,6 +44,23 @@ test('side street door panels stay opaque below inset fanlights within the stree
   }
   const light=surface(-9.2,2.4)
   assert.ok(light.object.material.emissive.r>0)
+  const {position,uv,paneInfo}=light.object.geometry.attributes
+  assert.ok(light.object.material.emissiveNode)
+  assert.equal(light.object.material.transparent,false)
+  const variations=new Set()
+  for(let i=0;i<position.count;i+=4){
+    const width=new Vector3().fromBufferAttribute(position,i).distanceTo(new Vector3().fromBufferAttribute(position,i+1))
+    const height=Math.abs(position.getY(i)-position.getY(i+2))
+    assert.ok(Math.abs(width-paneInfo.getX(i)*5.1)<.011)
+    assert.ok(Math.abs(height-paneInfo.getY(i)*5.1)<.011)
+    variations.add(paneInfo.getZ(i))
+    for(let k=0;k<4;k++){
+      assert.equal(uv.getX(i+k),k%2)
+      assert.equal(uv.getY(i+k),k<2?1:0)
+      assert.equal(paneInfo.getZ(i+k),paneInfo.getZ(i))
+    }
+  }
+  assert.ok(variations.size>10)
   for(const x of [-10,-9.2]){
     const door=surface(x,1.5)
     assert.equal(door.object.material.emissive.r,0)
@@ -102,7 +119,7 @@ test('terrace returns close setbacks and balcony rails face along the street',as
   assert.ok(side(5.85,-73.55)>1.5)
   assert.ok(Math.abs(side(6.33,-73.55)-1)<.001)
   for(const mesh of root.children){
-    const color=mesh.geometry.getAttribute('color')
+    const color=mesh.geometry.getAttribute('color')??mesh.geometry.getAttribute('paneInfo')
     assert.equal(color.normalized,true)
     assert.equal(color.itemSize,4)
     for(let i=0;i<color.count;i++)assert.equal(color.getW(i),1)

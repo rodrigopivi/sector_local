@@ -1,8 +1,8 @@
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
-  MeshStandardMaterial, Uint8BufferAttribute, type Material,
+  MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, type Material,
 } from 'three/webgpu'
-import { attribute, diffuseColor, float, normalWorldGeometry, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
+import { attribute, cameraPosition, diffuseColor, materialEmissive, uv, float, normalWorldGeometry, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
 import { arcadeGrain } from './arcadeFinish'
 import { fixtures } from './fixtureLight'
 import { weathered } from './stone'
@@ -28,7 +28,7 @@ function spill(y:number,lightY:number){
 
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
 // Only the outward face is needed for glazing and thin joinery.
-function batch(detailed=false){
+function batch(detailed=false,glazing=false){
   const finish:number[]=[]
   const xyz:number[]=[], rgba:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
   const color=new Color()
@@ -84,6 +84,13 @@ function batch(detailed=false){
             : infill==='surround' ? (h>w ? 190 : 0) : 112
           finish.push(Math.min(255,left),Math.min(255,right),strength,top)
         }
+        if(glazing){
+          // The glazing batch uses its four bytes for pane dimensions
+          // (2 cm steps) and a stable variation shared by all four corners.
+          rgba.push(Math.round(w*50),Math.round(h*50),Math.round(127+126*Math.sin(x*3+y+z*7)),255)
+          uv.push(position!.getX(i)+.5,position!.getY(i)+.5)
+          continue
+        }
         // Opaque RGBA8 keeps a four-byte stride for both graphics backends.
         rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
         uv.push((a?v:b?u:X)/3+x*.23,(a||b?Y:Z)/3+z*.13)
@@ -124,7 +131,7 @@ function batch(detailed=false){
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(xyz,3))
     g.setAttribute('normal',new Float32BufferAttribute(normals,3))
-    g.setAttribute('color',new Uint8BufferAttribute(rgba,4,true))
+    g.setAttribute(glazing?'paneInfo':'color',new Uint8BufferAttribute(rgba,4,true))
     g.setAttribute('uv',new Float32BufferAttribute(uv,2))
     if(detailed)g.setAttribute('stoneFinish',new Uint8BufferAttribute(finish,4,true))
     g.setIndex(indices)
@@ -188,12 +195,48 @@ function coursedStone(source:MeshStandardMaterial){
   return wall
 }
 
+// A shallow recess behind the pane. Project the sightline onto a warm
+// backing and darken the returns where the ray leaves the opening.
+function windowGlass(){
+  const glass=new MeshStandardNodeMaterial({color:0x32373a,emissive:0xa96025,roughness:.21})
+  const info=attribute('paneInfo','vec4')
+  const size=info.xy.mul(5.1)
+  const eye=cameraPosition.sub(positionWorld).normalize()
+  const n=normalWorldGeometry
+  const facing=eye.dot(n).clamp(0,1)
+  const tangent=vec2(eye.x.mul(n.z).sub(eye.z.mul(n.x)),eye.y)
+  const depth=size.y.mul(.32).min(.62)
+  const back=uv().sub(tangent.mul(depth.div(facing.max(.18))).div(size))
+  const inset=back.min(back.oneMinus()).mul(size)
+  const opening=inset.x.min(inset.y).smoothstep(-.14,.1)
+  const center=vec2(info.z.mul(.52).add(.24),.68)
+  const offset=back.sub(center).mul(vec2(1,1.2))
+  const lamp=offset.dot(offset).mul(8).add(1).reciprocal()
+  const rim=uv().min(uv().oneMinus()).mul(size)
+  const edge=rim.x.min(rim.y).smoothstep(0,.085)
+  const grain=texture(arcadeGrain,uv().mul(size).mul(.36)).r
+  const warmth=opening.mul(lamp.mul(.83).add(.38)).add(.16)
+    .mul(edge.mul(.65).add(.35)).mul(grain.mul(.14).add(.93))
+  // The standard material supplies environment reflections. Reduce the
+  // transmitted light at grazing angles as more sky reflects off the glass.
+  const transmission=facing.oneMinus().pow(5).oneMinus()
+  // Broad sky reflection for the vertical panes. The bright sky is
+  // procedural and absent from the environment probe used by the material.
+  const sky=eye.y.negate().smoothstep(-.12,.6)
+  const reflection=vec3(.13,.23,.36).mul(sky).mul(fixtures.oneMinus())
+    .mul(facing.oneMinus().mul(.72).add(.21))
+  const interior=materialEmissive.mul(warmth).mul(transmission)
+    .mul(fixtures.mul(4.35).add(.25)).mul(mix(vec3(1,.76,.62),vec3(.93,1.09,1.3),info.z))
+  glass.emissiveNode=interior.add(reflection)
+  return glass
+}
+
 export function streets(source:MeshStandardMaterial){
   const root=new Group()
   const stone=source.clone()
   stone.vertexColors=true
   const wall=coursedStone(stone)
-  const lights=batch()
+  const lights=batch(false,true)
   // Split by quadrant for frustum culling. The far terraces share a fifth mesh.
   let masonry:ReturnType<typeof batch>
   function flush(material:Material){
@@ -354,6 +397,6 @@ export function streets(source:MeshStandardMaterial){
     }
   }
   flush(weathered(stone))
-  root.add(lights.mesh(new MeshStandardMaterial({vertexColors:true,emissive:0xa96025})))
+  root.add(lights.mesh(windowGlass()))
   return root
 }
