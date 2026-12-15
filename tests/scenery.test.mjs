@@ -79,3 +79,47 @@ test('arcade bounds follow rotated rows and only cull the player view',async t=>
     eye.rotation.y=0
   }
 })
+
+test('distant arcades retain all tile tops, arches and detail near either end',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {portales}=await server.ssrLoadModule('/src/portales.ts')
+  const {MeshStandardMaterial,PerspectiveCamera}=await import('three/webgpu')
+  const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
+  const eye=new PerspectiveCamera(56,1,.25,500)
+  for(const [name,bays] of [['Flores',15],['San Agustín',16],['Municipal',14]]){
+    const group=portales(name,100,bays,6.8,stone)
+    group.position.set(5,0,9)
+    group.rotation.y=Math.PI/2
+    group.updateMatrixWorld()
+    const look=(x,z,fov)=>{
+      eye.position.set(x,1.65,z).applyMatrix4(group.matrixWorld)
+      eye.fov=fov
+      group.updateFloorDetail(eye)
+    }
+    look(0,60,56)
+    const reduced=group.children.filter(m=>Number.isFinite(m.geometry.drawRange.count))
+    assert.equal(reduced.length,1)
+    const {index,attributes,drawRange}=reduced[0].geometry
+    const far=drawRange.count
+    assert.equal(new Set(index.array).size,attributes.position.count)
+    assert.equal(index.count,attributes.position.count)
+    assert.equal(index.count-far,84*18*3)
+    for(const i of index.array.subarray(far)){
+      assert.ok(attributes.normal.getY(i)<.1)
+      const y=attributes.position.getY(i)
+      assert.ok([.089,6.889].some(h=>Math.abs(y-h)<.011))
+    }
+    for(const x of [-51,0,51]){
+      look(x,-3,56)
+      assert.equal(drawRange.count,Infinity)
+    }
+    look(0,60,33)
+    assert.equal(drawRange.count,Infinity)
+    look(0,60,56)
+    assert.equal(drawRange.count,far)
+    eye.position.y=8.55
+    group.updateFloorDetail(eye)
+    assert.equal(drawRange.count,Infinity)
+  }
+})

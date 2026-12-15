@@ -80,7 +80,10 @@ export async function plazaScene(detailed:boolean) {
 
   const arcadeBounds=new Map<Object3D,Box3>()
   const cathedralFrame=new Matrix4()
-  let updateDetail: (camera:PerspectiveCamera)=>void = ()=>{}
+  const details:((camera:PerspectiveCamera)=>void)[]=[]
+  function updateDetail(camera:PerspectiveCamera){
+    for(const update of details)update(camera)
+  }
   for(const [name,edge] of Object.entries(plan.fronts)) {
     const [[x,z],[u,v]]=edge as [[number,number],[number,number]]
     origin.position.set((x+u)/2,0,(z+v)/2)
@@ -94,11 +97,12 @@ export async function plazaScene(detailed:boolean) {
       scene.add(basilica.root)
       pavedSurface(new PlaneGeometry(length,15.4).rotateX(-Math.PI/2)
         .translate(0,.11,7.7).applyMatrix4(cathedralFrame))
-      updateDetail=basilica.updateDetail
+      details.push(basilica.updateDetail)
     }
     else {
       const portal=name as keyof typeof estimates.bays
       const run=portales(portal,length,estimates.bays[portal],estimates.floor,sillar)
+      details.push(run.updateFloorDetail)
       // Each static batch spans a long, shallow row. Keep its bounds local
       // so the test follows the surveyed orientation of each frontage.
       for(const batch of run.children){
