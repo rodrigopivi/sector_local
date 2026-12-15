@@ -1,6 +1,6 @@
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
-  MeshStandardMaterial, type Material,
+  MeshStandardMaterial, Uint8BufferAttribute, type Material,
 } from 'three/webgpu'
 import { weathered } from './stone'
 
@@ -17,7 +17,7 @@ const joinery=[0x563e30,0x36504b,0x67402c,0x40494c]
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
 // Only the outward face is needed for glazing and thin joinery.
 function batch(){
-  const xyz:number[]=[], rgb:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
+  const xyz:number[]=[], rgba:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
   const color=new Color()
   function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill){
     let start=xyz.length/3
@@ -37,8 +37,16 @@ function batch(){
         xyz.push(X,Y,Z)
         normals.push(a*nz+b*nx,normal!.getY(i),-a*nx+b*nz)
         // Dim the inside of each reveal and the strip just below a cornice.
-        const shade=!infill ? 1 : v<0 ? .42 : infill==='head' && Y>y ? .68 : 1
-        rgb.push(color.r*shade,color.g*shade,color.b*shade)
+        let shade=1
+        if(infill){
+          const exposure=.5+.5*Math.sin(X*1.73+Z*2.31)
+          if(v<0)shade=.42
+          else if(infill==='head' && Y>y)shade=.36+.28*exposure
+          else if(infill==='pier')shade=Y<1 ? .60+.26*exposure : .84+.16*exposure
+          else if(infill==='sill' && Y>y)shade=.66+.24*exposure
+        }
+        // Opaque RGBA8 keeps a four-byte stride for both graphics backends.
+        rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
         uv.push((a?v:b?u:X)/3+x*.23,(a||b?Y:Z)/3+z*.13)
       }
       const offset=face/4*6
@@ -50,7 +58,7 @@ function batch(){
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(xyz,3))
     g.setAttribute('normal',new Float32BufferAttribute(normals,3))
-    g.setAttribute('color',new Float32BufferAttribute(rgb,3))
+    g.setAttribute('color',new Uint8BufferAttribute(rgba,4,true))
     g.setAttribute('uv',new Float32BufferAttribute(uv,2))
     g.setIndex(indices)
     return new Mesh(g,material)
@@ -79,17 +87,26 @@ export function streets(source:MeshStandardMaterial){
     }
     const tint=!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!
     const count=Math.round(width/(near?3.65:4.65)), span=width/count
-    const floors=h>11?3:2, rise=h/floors
+    const floors=h<6?1:h>11?3:2, rise=h/floors
     piece(0,h/2,-.85,width,h,1.028,tint)
-    piece(0,h-.32,.04,width+.21,.27,.54,trim)
-    piece(0,h,.03,width+.32,.12,.78,trim)
+    // Plain stone parapets alternate with projecting two-course cornices.
+    const plain=seed%3===0 || floors===1
+    if(!plain)piece(0,h-.32,.04,width+.21,.27,.54,trim)
+    piece(0,h,.03,width+.32,plain ? .22 : .12,.78,plain?0xb7aa96:trim)
+    if(!near && !plain && seed%2){
+      for(const side of [-1,1]){
+        const end=side*(width/2-.27)
+        piece(end,h+.18,-.13,.5,.48,.57,tint)
+        piece(end,h+.45,-.13,.65,.12,.72,trim)
+      }
+    }
     piece(0,.31,.02,width,.62,.18,0x897d70)
     for(let level=0;level<floors;level++){
       const base=level*rise
       if(level)piece(0,base,.05,width,.17,.34,trim)
       const sill=level ? .68:.12, head=rise-.78
       const middle=base+(head+sill)/2
-      const w=level?1.28+(seed%3)*.18:2.08
+      const w=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
       piece(0,base+head+.39,-.16,width,.78,.36,tint,false,'head')
       piece(0,base+sill/2,-.16,width,sill,.36,tint,false,'sill')
       for(let i=0;i<=count;i++){
@@ -99,7 +116,8 @@ export function streets(source:MeshStandardMaterial){
         piece(u+(i===0?1:i===count?-1:0)*pier/2,middle,-.16,pier,head-sill,.36,tint,false,'pier')
         if(i===count)break
         const c=u+span/2, lit=(seed+level*3+i*7)%5===0
-        const frame=joinery[(seed+level)%joinery.length]!
+        const cornerDoor=!level && i===0 && seed%2===0
+        const frame=joinery[(seed+level+Number(cornerDoor))%joinery.length]!
         const transom=base+head-.53
         // Recess glazing behind the wood. Ground-floor light comes through
         // the fanlight only, leaving the paired door panels opaque.
@@ -119,6 +137,10 @@ export function streets(source:MeshStandardMaterial){
         }
         if(!near){
           piece(c,base+head+.09,.06,w+.43,.18,0,trim)
+          if(level && !plain && seed%2===1){
+            piece(c,base+sill+.79,.13,w+.14,.085,0,iron)
+            for(let k=-3;k<=3;k++)piece(c+k*w/6,base+sill+.395,.13,.055,.79,0,iron)
+          }
           for(const sign of [-1,1])piece(c+sign*(w+.12)/2,middle,.045,.12,head-sill,0,trim)
           continue
         }
@@ -129,6 +151,17 @@ export function streets(source:MeshStandardMaterial){
           piece(c,y,.32,w+.57,.17,.89,0xb0a698)
           piece(c,y+1,.75,w+.5,.085,.08,iron)
           for(let k=-5;k<=5;k++)piece(c+k*(w+.42)/10,y+.53,.75,.053,.96,0,iron)
+          // Face each return along the street. The main balusters become
+          // edge-on at the corner, where the return carries the silhouette.
+          for(const side of [-1,1]){
+            const end=c+side*(w+.42)/2
+            const sx=side*nz,sz=-side*nx
+            function rail(v:number,dy:number,width:number,height:number){
+              masonry.box(x+nz*end+nx*v,y+dy,z-nx*end+nz*v,sx,sz,width,height,0,iron)
+            }
+            rail(.39,1,.76,.085)
+            for(const v of [.15,.35,.55,.75])rail(v,.53,.061,.96)
+          }
         }
       }
     }
@@ -153,11 +186,23 @@ export function streets(source:MeshStandardMaterial){
   })
   // Continue beyond the sightlines with a second rank of lower roofs.
   for(const sign of [-1,1]){
+    // Split some 24 m runs into two narrower properties. Keep the setback
+    // smaller than the wall depth so the returns always overlap.
+    function terrace(x:number,z:number,nx:number,nz:number,h:number,seed:number){
+      if(seed%3===0){
+        front(x,z,nx,nz,24,h,seed,false)
+        return
+      }
+      const step=seed%2 ? .76 : .42
+      const next=seed%4===1 ? 5.05 : h>9 ? h-1.62 : h+2.14
+      front(x-4.8*nz,z+4.8*nx,nx,nz,14.4,h,seed,false)
+      front(x+7.2*nz-step*nx,z-7.2*nx-step*nz,nx,nz,9.6,next,seed+2,false)
+    }
     for(let i=-5;i<=5;i++){
       const seed=i+5+(sign+1)*4
       const depth=130,h=6.9+seed*7%5
-      front(i*24,sign*depth,0,-sign,24,h,seed,false)
-      front(sign*depth,i*24,-sign,0,24,h,seed+3,false)
+      terrace(i*24,sign*depth,0,-sign,h,seed)
+      terrace(sign*depth,i*24,-sign,0,h,seed+3)
     }
   }
   flush()
