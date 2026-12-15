@@ -4,6 +4,7 @@
 //
 //   node tools/fountain-mipmaps.mjs build [arm ...]      diagnostic builds in MIP_DIR/builds
 //   node tools/fountain-mipmaps.mjs inspect [arm ...]    instrumented page: uploads, generation, filters, GPU levels
+//   node tools/fountain-mipmaps.mjs chain                CPU chain vs GPU levels from inspect.json (MIP_DIR/chain.json)
 //   node tools/fountain-mipmaps.mjs plan                 write the predeclared comparisons (MIP_DIR/plan.json)
 //   node tools/fountain-mipmaps.mjs campaign [arm ...]   interleaved batches, replayed with tools/fountain-drift.mjs
 //   node tools/fountain-mipmaps.mjs detail [arm ...]     short reference replays of every build, per pose
@@ -31,7 +32,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { decodePng } from './capture.mjs'
 import { MODULE, pool, compare, events, fisher } from './fountain-layers.mjs'
-import { veilPlugin, checkBuilds, rotation, campaignExit, foreignHeadless, perBatch, classify, waterEffect, waterMask } from './fountain-veil.mjs'
+import { veilPlugin, checkBuilds, rotation, campaignExit, perBatch, classify, waterEffect, waterMask } from './fountain-veil.mjs'
 
 export { MODULE }
 
@@ -58,6 +59,33 @@ export function qa16Chain(data, width, height) {
     src = out; w = nw; h = nh
   }
   return levels
+}
+
+// One reduction step with a chosen rounding of sum/n, to test which rule the
+// GPU's generated levels follow (each GPU level from the GPU level above).
+export const ROUNDING = {
+  halfUp: (sum, n) => Math.floor((sum + (n >> 1)) / n),
+  truncate: (sum, n) => Math.floor(sum / n),
+  halfEven: (sum, n) => { const q = sum / n, f = Math.floor(q); return q - f === 0.5 ? (f % 2 ? f + 1 : f) : Math.round(q) },
+}
+export function boxStep(src, w, h, round) {
+  const nw = Math.max(1, w >> 1), nh = Math.max(1, h >> 1), out = new Uint8Array(nw * nh * 4)
+  for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) {
+    const xs = w > 1 ? [2 * x, 2 * x + 1] : [0], ys = h > 1 ? [2 * y, 2 * y + 1] : [0], n = xs.length * ys.length
+    for (let c = 0; c < 4; c++) { let sum = 0; for (const sy of ys) for (const sx of xs) sum += src[(sy * w + sx) * 4 + c]; out[(y * nw + x) * 4 + c] = round(sum, n) }
+  }
+  return { data: out, width: nw, height: nh }
+}
+
+// CPU chain vs GPU-generated levels read back by inspect, plus per-step
+// rounding rules and the signed per-channel bias at level 1.
+export function chainReport(inspection) {
+  const gpu = inspection.gpuLevels.map(l => ({ width: l.width, height: l.height, data: Uint8Array.from(Buffer.from(l.base64, 'base64')) }))
+  const cpu = qa16Chain(gpu[0].data, gpu[0].width, gpu[0].height)
+  const steps = Object.fromEntries(Object.entries(ROUNDING).map(([name, round]) => [name, gpu.slice(1).map((g, i) => compareLevels([boxStep(gpu[i].data, gpu[i].width, gpu[i].height, round)], [g])[0])]))
+  const bias = [0, 0, 0, 0], channels = [0, 0, 0, 0]
+  for (let i = 0; i < cpu[1].data.length; i++) { const d = gpu[1].data[i] - cpu[1].data[i]; bias[i % 4] += d; if (d) channels[i % 4]++ }
+  return { cpuVsGpu: compareLevels(cpu, gpu), stepRules: steps, level1: { gpuMinusCpuSum: bias, channelsDiffering: channels, values: cpu[1].data.length / 4 } }
 }
 
 // three constants written by value so the import list stays untouched;
@@ -318,8 +346,24 @@ function gitHead() { try { return execFileSync('git', ['rev-parse', 'HEAD'], { e
 
 // ------------------------------------------------------------- campaign
 
+// Stricter than QA_15's foreignHeadless: the executable itself must be a
+// Chrome/Chromium binary (shells or scripts whose text mentions Chrome and
+// --headless do not count). Processes started by this one are excluded.
+const SHELLS = new Set(['zsh', 'bash', 'sh', 'node', 'pgrep', 'grep', 'python3', 'ps'])
+export function foreignChrome(psOutput, self) {
+  const rows = psOutput.trim().split('\n').map(l => l.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/)).filter(Boolean).map(m => ({ pid: +m[1], ppid: +m[2], cmd: m[3] }))
+  const parent = new Map(rows.map(r => [r.pid, r.ppid]))
+  const mine = pid => { for (let p = pid, i = 0; p > 1 && i < 64; p = parent.get(p), i++) if (p === self) return true; return false }
+  const chrome = cmd => {
+    if (SHELLS.has(cmd.split(/\s/)[0].split('/').pop())) return false
+    const exe = cmd.split(' --')[0]
+    return /chrom(e|ium)/i.test(exe) && /\s--headless\b/.test(cmd)
+  }
+  return rows.filter(r => chrome(r.cmd) && !mine(r.pid)).length
+}
+
 function otherBrowsers() {
-  try { return foreignHeadless(execFileSync('ps', ['-axo', 'pid=,ppid=,command='], { encoding: 'utf8', maxBuffer: 1 << 26 }), process.pid) } catch { return -1 }
+  try { return foreignChrome(execFileSync('ps', ['-axo', 'pid=,ppid=,command='], { encoding: 'utf8', maxBuffer: 1 << 26 }), process.pid) } catch { return -1 }
 }
 const pause = ms => new Promise(r => setTimeout(r, ms))
 async function waitForGpu() {
@@ -398,7 +442,7 @@ async function masks(detailDir) {
   const reports = await readReports(join(detailDir, 'runs'))
   if (!reports.control || !reports['no-veil']) return out
   for (const key of Object.keys(reports.control.poses)) {
-    const c = reports.control.poses[key]?.reference, w = reports['no-veil'].poses[key]?.reference
+    const c = steady(reports.control.poses[key]), w = steady(reports['no-veil'].poses[key])
     if (!c || !w) continue
     const load = async (run, h) => decodePng(await readFile(join(detailDir, 'runs', run, 'frames', imageName(key, h))))
     out[key] = waterMask(await load('control', c), await load('no-veil', w))
@@ -477,6 +521,13 @@ async function summary(dir, detailDir) {
   return out
 }
 
+// Steady image of a short detail run: the hash with most captures (the
+// replay's own reference breaks launch ties by first capture).
+export function steady(pose) {
+  if (!pose) return null
+  return [...pose.variants].sort((a, b) => b.captures - a.captures)[0]?.hash ?? pose.reference
+}
+
 async function water(detailDir) {
   const reports = await readReports(join(detailDir, 'runs'))
   if (!reports.control || !reports['no-veil']) throw Error('detail runs for control and no-veil required')
@@ -484,8 +535,8 @@ async function water(detailDir) {
   const loaded = {}
   for (const key of Object.keys(reports.control.poses)) {
     const load = async run => {
-      const h = reports[run]?.poses[key]?.reference
-      return h ? { hash: h, image: await decodePng(await readFile(join(detailDir, 'runs', run, 'frames', imageName(key, h)))), draws: reports[run].frames.find(f => `${f.renderer} ${f.pose}` === key)?.draws, stable: reports[run].poses[key].distinct === 1 } : null
+      const h = steady(reports[run]?.poses[key])
+      return h ? { hash: h, image: await decodePng(await readFile(join(detailDir, 'runs', run, 'frames', imageName(key, h)))), draws: reports[run].frames.find(f => `${f.renderer} ${f.pose}` === key)?.draws, stable: reports[run].poses[key].distinct === 1, distinct: reports[run].poses[key].variants.map(v => `${v.hash.slice(0, 12)}×${v.captures}`) } : null
     }
     const c = await load('control'), w = await load('no-veil')
     if (!c || !w) continue
@@ -496,7 +547,7 @@ async function water(detailDir) {
       const v = await load(n)
       if (!v) continue
       loaded[key][n] = v
-      out.poses[key][n] = { reference: v.hash, draws: v.draws, stable: v.stable, ...waterEffect(c.image, v.image, w.image) }
+      out.poses[key][n] = { reference: v.hash, draws: v.draws, stable: v.stable, distinct: v.distinct, ...waterEffect(c.image, v.image, w.image) }
     }
     // Base-only sampling with and without generation: same pixels expected.
     const a = loaded[key]['gpu-linear'], b = loaded[key]['no-generation']
@@ -523,6 +574,12 @@ async function main() {
     for (const b of Object.values(r.builds)) console.log(b.name.padEnd(16), b.entry, b.transformedSha256.slice(0, 12), b.differsFromControl?.join(' ') ?? (r.controlMatchesDist.equal ? 'control = dist/' : ''))
   } else if (mode === 'inspect') {
     process.exitCode = await inspect(names.length ? names : ARMS, dir)
+  } else if (mode === 'chain') {
+    const r = chainReport(JSON.parse(await readFile(join(dir, 'inspect.json'), 'utf8')))
+    await writeFile(join(dir, 'chain.json'), JSON.stringify(r, null, 2) + '\n')
+    console.log('cpu vs gpu', r.cpuVsGpu.map(l => `${l.width}x${l.height} ${l.texelsDiffering}/${l.of} max ${l.max}`).join(' | '))
+    for (const [k, v] of Object.entries(r.stepRules)) console.log(k.padEnd(9), v.map(l => `${l.texelsDiffering}/${l.of}`).join(' '))
+    console.log('level 1 gpu - cpu', JSON.stringify(r.level1))
   } else if (mode === 'plan') {
     await writeFile(join(dir, 'plan.json'), JSON.stringify({ written: new Date().toISOString(), commit: gitHead(), arms: ARMS, ...PLAN }, null, 2) + '\n')
   } else if (mode === 'campaign') {

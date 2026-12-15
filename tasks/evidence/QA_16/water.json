@@ -1,0 +1,273 @@
+{
+  "generated": "2026-12-15T15:05:19.739Z",
+  "detail": "/Users/rodrigo/Trabajo/Astra/AQP_2/iris-qa16/qa-output/QA_16/detail",
+  "poses": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "reference": "5bee3947cfdabfce3d372505a413ad55052b3ec3d4217389d938a7f861e43874",
+        "draws": 112,
+        "stable": true
+      },
+      "withoutVeil": {
+        "reference": "dabd4798d6ec6b648c7e576a73fc0346cd72ab305735c86f0d5dc3e697826949",
+        "draws": 111,
+        "stable": true
+      },
+      "cpu-chain": {
+        "reference": "a7f4db38884bc2f389b4c01bef016016cfcf79a4ff02725fca17758e7ca00ecd",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "a7f4db38884b×4"
+        ],
+        "waterPixels": 2021,
+        "changed": 1692,
+        "changedOnWater": 1692,
+        "changedOffWater": 0,
+        "waterGone": 0,
+        "veilContribution": 1.027431145241084,
+        "maxByChannel": [
+          2,
+          3,
+          3
+        ],
+        "box": [
+          599,
+          329,
+          679,
+          427
+        ],
+        "noOp": false
+      },
+      "gpu-linear": {
+        "reference": "2485d8bf0a02359f2579cf10911dfaa4c231cc36d85eda986f6f4d645e3954ab",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "2485d8bf0a02×4"
+        ],
+        "waterPixels": 2021,
+        "changed": 2005,
+        "changedOnWater": 2005,
+        "changedOffWater": 0,
+        "waterGone": 32,
+        "veilContribution": 0.8875310738634965,
+        "maxByChannel": [
+          106,
+          112,
+          111
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          427
+        ],
+        "noOp": false
+      },
+      "gpu-nearest-mip": {
+        "reference": "74da5f353c69ebde6f771f8c317fbf442e29682b6faedfc2811fef97e0a57ad0",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "74da5f353c69×4"
+        ],
+        "waterPixels": 2021,
+        "changed": 658,
+        "changedOnWater": 658,
+        "changedOffWater": 0,
+        "waterGone": 0,
+        "veilContribution": 0.9997231041866647,
+        "maxByChannel": [
+          3,
+          3,
+          4
+        ],
+        "box": [
+          601,
+          329,
+          676,
+          427
+        ],
+        "noOp": false
+      },
+      "no-generation": {
+        "reference": "2485d8bf0a02359f2579cf10911dfaa4c231cc36d85eda986f6f4d645e3954ab",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "2485d8bf0a02×4"
+        ],
+        "waterPixels": 2021,
+        "changed": 2005,
+        "changedOnWater": 2005,
+        "changedOffWater": 0,
+        "waterGone": 32,
+        "veilContribution": 0.8875310738634965,
+        "maxByChannel": [
+          106,
+          112,
+          111
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          427
+        ],
+        "noOp": false
+      }
+    },
+    "WebGL 2 wet-Pileta": {
+      "control": {
+        "reference": "403a55e2c11b72c2da1ee8398ca5bc0ff0000a50ee961477a991d99e53b8adec",
+        "draws": 93,
+        "stable": true
+      },
+      "withoutVeil": {
+        "reference": "41570bf33ad78f74fc46318806a775e92a34abbd836c494c8a430a3c93eb96fb",
+        "draws": 92,
+        "stable": true
+      },
+      "cpu-chain": {
+        "reference": "ea4c3a586ccdc5f96c8f34f82eee64f4acd3bc0eabb4b660d43514ec318ffe42",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "ea4c3a586ccd×4"
+        ],
+        "waterPixels": 17263,
+        "changed": 11431,
+        "changedOnWater": 11431,
+        "changedOffWater": 0,
+        "waterGone": 0,
+        "veilContribution": 1.0155315129086337,
+        "maxByChannel": [
+          2,
+          3,
+          3
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false
+      },
+      "gpu-linear": {
+        "reference": "446d62e09f68aeccbc32f707543d97b21d203dd188f4f43979fdfe15bc41c043",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "446d62e09f68×4"
+        ],
+        "waterPixels": 17263,
+        "changed": 17107,
+        "changedOnWater": 17107,
+        "changedOffWater": 0,
+        "waterGone": 231,
+        "veilContribution": 0.8891920485219283,
+        "maxByChannel": [
+          117,
+          120,
+          116
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false
+      },
+      "gpu-nearest-mip": {
+        "reference": "d893d2a61661615571b4c96bde1cc800ae55e2c10626923af038aa3699ea4552",
+        "draws": 93,
+        "stable": false,
+        "distinct": [
+          "070c9845ec73×1",
+          "d893d2a61661×3"
+        ],
+        "waterPixels": 17263,
+        "changed": 12079,
+        "changedOnWater": 12079,
+        "changedOffWater": 0,
+        "waterGone": 0,
+        "veilContribution": 0.9985025711412513,
+        "maxByChannel": [
+          16,
+          13,
+          17
+        ],
+        "box": [
+          518,
+          256,
+          761,
+          561
+        ],
+        "noOp": false
+      },
+      "no-generation": {
+        "reference": "446d62e09f68aeccbc32f707543d97b21d203dd188f4f43979fdfe15bc41c043",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "446d62e09f68×4"
+        ],
+        "waterPixels": 17263,
+        "changed": 17107,
+        "changedOnWater": 17107,
+        "changedOffWater": 0,
+        "waterGone": 231,
+        "veilContribution": 0.8891920485219283,
+        "maxByChannel": [
+          117,
+          120,
+          116
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false
+      }
+    }
+  },
+  "pairs": {
+    "WebGL 2 wet-Catedral: gpu-linear vs no-generation": {
+      "identical": true,
+      "waterPixels": 1989,
+      "changed": 0,
+      "changedOnWater": 0,
+      "changedOffWater": 0,
+      "waterGone": 0,
+      "veilContribution": 1,
+      "maxByChannel": [
+        0,
+        0,
+        0
+      ],
+      "box": null,
+      "noOp": true
+    },
+    "WebGL 2 wet-Pileta: gpu-linear vs no-generation": {
+      "identical": true,
+      "waterPixels": 17032,
+      "changed": 0,
+      "changedOnWater": 0,
+      "changedOffWater": 0,
+      "waterGone": 0,
+      "veilContribution": 1,
+      "maxByChannel": [
+        0,
+        0,
+        0
+      ],
+      "box": null,
+      "noOp": true
+    }
+  }
+}

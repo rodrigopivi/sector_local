@@ -1,0 +1,513 @@
+{
+  "generated": "2026-12-15T15:43:04.709Z",
+  "plan": {
+    "primary": "Rainy Catedral, WebGL 2; each arm vs the interleaved control; Fisher exact two-sided at launch level (launches with any event), capture level secondary. Bonferroni threshold 0.05/4 = 0.0125 for the four arm-vs-control tests.",
+    "contrasts": [
+      {
+        "a": "cpu-chain",
+        "b": "control",
+        "question": "Generation source: does replacing GPU generation with a CPU chain, same trilinear sampling, change the rate?"
+      },
+      {
+        "a": "gpu-nearest-mip",
+        "b": "control",
+        "question": "Interpolation between levels: does sampling one level (LINEAR_MIPMAP_NEAREST) change the rate?"
+      },
+      {
+        "a": "gpu-linear",
+        "b": "control",
+        "question": "Level selection: does sampling only level zero with generation kept change the rate?"
+      },
+      {
+        "a": "no-generation",
+        "b": "control",
+        "question": "QA_15 replication: no generation, level zero only."
+      },
+      {
+        "a": "gpu-linear",
+        "b": "no-generation",
+        "question": "Generation itself with base-only sampling: should match pixel for pixel; any rate difference implicates generation, not sampling."
+      }
+    ],
+    "inconclusive": "If the control shows no water events in the campaign, every comparison is inconclusive.",
+    "confirmation": "Arms with zero or clearly fewer events than control go to rainy Pileta with a fresh interleaved control (same design).",
+    "classes": "Events are water when at least half their changed pixels lie on the no-veil mask, non-water otherwise, unclassified without a mask. WebGPU bronze is out of scope and kept separate."
+  },
+  "runs": [
+    "r1__control",
+    "r1__gpu-linear",
+    "r2__control",
+    "r2__gpu-linear",
+    "r3__control",
+    "r3__gpu-linear",
+    "r4__control",
+    "r4__gpu-linear",
+    "r5__control",
+    "r5__gpu-linear",
+    "r6__control",
+    "r6__gpu-linear"
+  ],
+  "schedule": [
+    {
+      "batch": "r1",
+      "position": 1,
+      "variant": "control",
+      "run": "r1__control",
+      "entry": "assets/index-B65W5UL0.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:34:44.513Z",
+      "exit": 1,
+      "errors": 0,
+      "varied": [
+        "WebGL 2 wet-Catedral"
+      ],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:35:25.277Z"
+    },
+    {
+      "batch": "r1",
+      "position": 2,
+      "variant": "gpu-linear",
+      "run": "r1__gpu-linear",
+      "entry": "assets/index-PZ96WMLb.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:35:25.345Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:36:06.522Z"
+    },
+    {
+      "batch": "r2",
+      "position": 1,
+      "variant": "gpu-linear",
+      "run": "r2__gpu-linear",
+      "entry": "assets/index-PZ96WMLb.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:36:06.579Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:36:47.142Z"
+    },
+    {
+      "batch": "r2",
+      "position": 2,
+      "variant": "control",
+      "run": "r2__control",
+      "entry": "assets/index-B65W5UL0.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:36:47.199Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:37:28.015Z"
+    },
+    {
+      "batch": "r3",
+      "position": 1,
+      "variant": "gpu-linear",
+      "run": "r3__gpu-linear",
+      "entry": "assets/index-PZ96WMLb.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:37:28.071Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:38:08.626Z"
+    },
+    {
+      "batch": "r3",
+      "position": 2,
+      "variant": "control",
+      "run": "r3__control",
+      "entry": "assets/index-B65W5UL0.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:38:08.682Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:38:49.227Z"
+    },
+    {
+      "batch": "r4",
+      "position": 1,
+      "variant": "control",
+      "run": "r4__control",
+      "entry": "assets/index-B65W5UL0.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:38:49.285Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:39:30.035Z"
+    },
+    {
+      "batch": "r4",
+      "position": 2,
+      "variant": "gpu-linear",
+      "run": "r4__gpu-linear",
+      "entry": "assets/index-PZ96WMLb.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:39:30.095Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:40:10.520Z"
+    },
+    {
+      "batch": "r5",
+      "position": 1,
+      "variant": "control",
+      "run": "r5__control",
+      "entry": "assets/index-B65W5UL0.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:40:10.576Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:40:51.031Z"
+    },
+    {
+      "batch": "r5",
+      "position": 2,
+      "variant": "gpu-linear",
+      "run": "r5__gpu-linear",
+      "entry": "assets/index-PZ96WMLb.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:40:51.095Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:41:31.440Z"
+    },
+    {
+      "batch": "r6",
+      "position": 1,
+      "variant": "gpu-linear",
+      "run": "r6__gpu-linear",
+      "entry": "assets/index-PZ96WMLb.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:41:31.496Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:42:12.283Z"
+    },
+    {
+      "batch": "r6",
+      "position": 2,
+      "variant": "control",
+      "run": "r6__control",
+      "entry": "assets/index-B65W5UL0.js",
+      "waitedSeconds": 0,
+      "otherAtStart": 0,
+      "start": "2026-12-15T15:42:12.342Z",
+      "exit": 0,
+      "errors": 0,
+      "varied": [],
+      "overlapSamples": 0,
+      "samples": 8,
+      "end": "2026-12-15T15:42:53.153Z"
+    }
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "captures": 864,
+        "events": 1,
+        "launches": 18,
+        "launchesWithEvents": 1,
+        "perLaunch": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "c3a5b58160a1"
+        ],
+        "reference": "5bee3947cfda",
+        "errors": 0,
+        "exits": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-B65W5UL0.js"
+        ],
+        "batches": [
+          "r1__control",
+          "r2__control",
+          "r3__control",
+          "r4__control",
+          "r5__control",
+          "r6__control"
+        ],
+        "firstEvent": {
+          "unit": "r1/L3",
+          "rep": 28,
+          "hash": "c3a5b58160a1",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r28"
+        },
+        "lastEvent": {
+          "unit": "r1/L3",
+          "rep": 28,
+          "hash": "c3a5b58160a1",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r28"
+        },
+        "water": 1,
+        "non-water": 0,
+        "unclassified": 0
+      },
+      "gpu-linear": {
+        "captures": 864,
+        "events": 0,
+        "launches": 18,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "2485d8bf0a02",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-PZ96WMLb.js"
+        ],
+        "batches": [
+          "r1__gpu-linear",
+          "r2__gpu-linear",
+          "r3__gpu-linear",
+          "r4__gpu-linear",
+          "r5__gpu-linear",
+          "r6__gpu-linear"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.9999999999998276,
+          "launches": 1
+        },
+        "water": 0,
+        "non-water": 0,
+        "unclassified": 0
+      }
+    }
+  },
+  "contrasts": {
+    "WebGL 2 wet-Catedral": {
+      "gpu-linear vs control": {
+        "captures": 0.9999999999998276,
+        "launches": 1
+      }
+    }
+  },
+  "batches": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "r1": {
+          "captures": 144,
+          "events": 1,
+          "launches": 3,
+          "launchesWithEvents": 1
+        },
+        "r2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      },
+      "gpu-linear": {
+        "r1": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r2": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r3": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r4": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r5": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        },
+        "r6": {
+          "captures": 144,
+          "events": 0,
+          "launches": 3,
+          "launchesWithEvents": 0
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "reference": "5bee3947cfdabfce3d372505a413ad55052b3ec3d4217389d938a7f861e43874",
+        "alternatives": {
+          "c3a5b58160a1": {
+            "pixels": 64,
+            "inWater": 64,
+            "maxByChannel": [
+              2,
+              2,
+              3
+            ],
+            "box": [
+              608,
+              340,
+              666,
+              426
+            ],
+            "class": "water"
+          }
+        },
+        "events": [
+          {
+            "unit": "r1/L3",
+            "rep": 28,
+            "hash": "c3a5b58160a1",
+            "first": false,
+            "last": false,
+            "returned": true,
+            "id": "L3-WebGL2-wet-Catedral-r28",
+            "class": "water"
+          }
+        ]
+      },
+      "gpu-linear": {
+        "reference": "2485d8bf0a02359f2579cf10911dfaa4c231cc36d85eda986f6f4d645e3954ab",
+        "alternatives": {},
+        "events": []
+      }
+    }
+  },
+  "overlapSensitivity": null
+}
