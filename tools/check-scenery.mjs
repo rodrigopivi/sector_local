@@ -9,7 +9,8 @@ const walk=process.argv.includes('--walk')
 const gallery=process.argv.includes('--gallery')
 const fronts=process.argv.includes('--fronts')
 const joints=process.argv.includes('--joints')
-const arcades=joints||fronts||gallery||walk||process.argv.includes('--arcades')
+const bays=process.argv.includes('--bays')
+const arcades=bays||joints||fronts||gallery||walk||process.argv.includes('--arcades')
 const modes=arcades?['high','low']:process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -61,7 +62,7 @@ try{
     if(mode==='fallback')await r.abort()
     else await r.continue()
   })
-  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?sceneryAudit'+(walk?'&rainAudit':'')+'&quality='+(mode==='low'?'low':'high'))
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?sceneryAudit'+(bays?'&arcadeDepth':'')+(walk?'&rainAudit':'')+'&quality='+(mode==='low'?'low':'high'))
   const canvas=page.locator('canvas[data-backend]')
   await canvas.waitFor({timeout:60000})
   assert.equal(await canvas.getAttribute('data-backend'),webgl?'WebGL 2':'WebGPU')
@@ -106,7 +107,13 @@ try{
       await page.screenshot({path:folder+'/'+file})
       results.push({file,distance,samples})
     }
-  }else for(const [pose,mood,wet] of joints?[
+  }else for(const [pose,mood,wet] of bays?[
+    ['San Agustín norte','Amanecer'],['San Agustín sur','Amanecer'],
+    ['Flores norte','Tarde'],['Flores sur','Tarde'],
+    ['Municipal oeste','Ocaso'],['Municipal este','Ocaso'],
+    ['Órgano','Amanecer'],['Pileta','Noche'],['Bóvedas','Noche'],
+    ['San Agustín sur','Noche',true],['Flores norte','Noche',true],['Municipal este','Noche',true]
+  ]:joints?[
     ...Array.from({length:11},(_,i)=>['Junta '+i,'Amanecer']),
     ['Losas de San Agustín','Amanecer'],['Galería municipal','Amanecer'],
     ['Arcos de Flores','Amanecer'],['Arcos municipales','Amanecer'],

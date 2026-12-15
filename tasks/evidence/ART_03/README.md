@@ -150,3 +150,21 @@ Count pixels differing by more than 20 luma levels from the mean of four axial n
 | WebGL 2 | 848 | 25,609,963 → 24,437,083 | 4.20 → 4.05 | 4.00 → 4.00 |
 
 Draw counts stayed constant. Counts sum per-pose means. CPU is the median instrumented callback across 12 samples per pose after four warmups. WebGPU Low regressed in this run. Sustained hardware frame times and shimmer outside these crops remain unverified. Entry transfer grew 318 bytes. The offline `node tools/bake-scenery.mjs --arcades` geometry estimate fell from 8,016,200 to 7,084,088 bytes excluding textures, instance matrices and driver overhead. No runtime assets added.
+
+## Arcade visibility at street corners • 15 December 2026
+
+### Recheck of the pavement pass
+
+The earlier WebGPU Low CPU increase did not reproduce. [Four fresh runs](bays/recheck.json) used 9ec2b8e with the audit cameras and c65edb7 in A/B/B/A order. Both entry hashes matched the previous builds and all 68 PNG hashes matched their respective archived frames. Median callback time was 1.40 ms each time, with 95th percentiles of 1.90, 1.80, 1.90 and 1.90 ms. Each run sampled 204 callbacks. The large difference in absolute times from the earlier session makes cross-session timing comparisons unreliable.
+
+### Offscreen bays
+
+The player camera now skips consecutive offscreen instances at the end of a static row. Keeping the start fixed preserves instance colors and indexing. Hidden bays before a visible one still cost work. Local boxes include a centimetre of slack on every side. The full row is restored even if a draw throws. Other cameras bypass this test.
+
+Rebuild c65edb7 and the revised renderer with `npm run build`. Run the revised `tools/check-scenery.mjs` with Node and either `--joints` or `--bays`, setting a separate SCENERY_DIR per build and route. Same headless setup as the pavement pass. [Pavement results](bays/joints.json) reuse the previous baseline. All 68 PNGs matched exactly. Submissions fell by 72,048 elements per 17 poses on each backend, about 0.3%. Draw counts stayed constant. The entry script increased from 273,218 to 273,375 transferred bytes. Extra per-instance boxes live in CPU memory. No assets changed.
+
+[Street corner measurements](bays/ends.json) compare c65edb7 with eada5f9. All 48 PNGs matched exactly, including the organ, fountain, vaults and rainy corners. The 12-pose sum of per-pose means fell from 22,939,572 to 20,014,758 submitted elements (12.75%) with 555 draws on both renderers and both quality presets. Municipal east at sunset saved 40.29% while Municipal west saved nothing. The view direction matters. Median instrumented CPU time went from 1.30 to 1.40 ms on WebGPU High, held at 1.40 ms on WebGPU Low and held at 1.20 ms on WebGL 2 High and Low. These captures do not establish a sustained frame-rate change.
+
+The [south end of San Agustín](bays/south.png) keeps the shadow under the upper gallery and the last pier at the right edge. At [Municipal east in rain](bays/east.png) the lit arches still recede behind the corner. Compared with [photo 30](../../../references/30.jpg), the sillar remains uniform and the side streets have sparse window detail. The photo shows the materials and arches from a different angle.
+
+[QA_10 rerun](bays/startup-budget.json) on eada5f9 with `STARTUP_DIR=qa-output/ART_03/ends-startup node tools/startup-budget.mjs` passed all four scenarios with no errors. Conservative transfer was 14,871,815 bytes against 30,000,000. First control took 1,678–1,679 ms on WebGPU and 2,606–2,783 ms on WebGL 2. Compact viewports share the same headless host. Physical laptop and phone tests and the original ART_02 executable remain outstanding.
