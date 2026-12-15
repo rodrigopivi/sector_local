@@ -21,7 +21,7 @@ The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five propos
 
 ## Renderer investigation
 
-QA_12 investigates the WebGL 2 differences recorded in [FX_05](evidence/FX_05/README.md) on a fixed build. QA_03 will use the replay after optimization. Keep this separate from the WebGPU shadow investigation below.
+[QA_12](evidence/QA_12/integration/README.md) reproduced the WebGL 2 differences from FX_05 with two leaf texture variants. ENV_21 will stabilize the texture. QA_03 will use the replay after optimization. Keep this separate from the WebGPU shadow investigation below.
 
 CORE_06 addresses the fixed 30 fps animation ceiling before ART_03. Check frame pacing against the same camera, time and weather conditions. CORE_05 retains adaptive quality.
 
