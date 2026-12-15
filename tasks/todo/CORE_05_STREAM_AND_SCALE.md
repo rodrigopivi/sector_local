@@ -14,6 +14,7 @@ Implement progress, retry and staged loading. Tune Low, Medium, High and sustain
 
 - [ ] Cold startup transfers under 30 MB including dependencies before control. Test delayed assets and failures.
 - [ ] Show stable switching under load, readable effects on Low and no external runtime requests.
+- [ ] Show visible loading progress on a throttled cold load, then exercise retry after an interrupted request. Confirm the first usable view stays responsive as deferred scenery arrives.
 
 ## Evidence and handoff
 

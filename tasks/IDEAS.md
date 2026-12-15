@@ -15,6 +15,10 @@ The lead’s [QA_11 ranked review](evidence/QA_11/README.md) records five propos
 | Refine the silhouette of the bronze | Compare [photo 415](../references/415.jpg) with [Tuturutu](evidence/ENV_12/after/WebGPU/Amanecer-Tuturutu.png) at the hem, sleeve and horn. | Compare a single revised silhouette at two distances with the existing geometry budget. Preserve configurable yaw. | Defer measured bearing changes to REF_02. |
 | Reduce the first download | [The brief](../TASK.md) sets a 30 MB target through first control. | Use QA_10 to rank late-load candidates. Compare the first view and transfer report on the same browser and build settings. | Already covered by QA_10 and ART_03. Avoid a duplicate assignment. |
 
+## Browser test reliability
+
+[QA_10 suite observations](evidence/QA_10/tests.md) include earlier timeouts and hangs under concurrent GPU load. Keep the production startup matrix separate from the test suite. If hangs recur, capture the blocked operation and compare serial and parallel runs before changing browser timeouts or scheduling. The final fixture runs with GPU acceleration disabled.
+
 ## Renderer investigation
 
 CORE_06 addresses the fixed 30 fps animation ceiling before ART_03. Check frame pacing against the same camera, time and weather conditions. CORE_05 retains adaptive quality.

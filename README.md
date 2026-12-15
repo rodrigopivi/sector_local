@@ -27,6 +27,10 @@ Open the local URL printed by Vite. Use Ctrl+C to stop it.
 
 Copy the contents of `dist/` to a static HTTP host at the root or a subdirectory such as `/games/aqp/`. Keep the assets folder beside index.html and use a trailing slash on the directory URL. Runtime assets are local.
 
+## Startup budget
+
+Run `node tools/startup-budget.mjs` separately from the browser test suite. The command builds a production preview and checks four cold loads against the 30,000,000-byte limit through first control. It writes `qa-output/QA_10/report/startup-budget.json`. Set `STARTUP_DIST=dist` to measure an existing build. [Integrated measurements](tasks/evidence/QA_10/integration.md) · [Method and options](tasks/evidence/QA_10/README.md)
+
 ## Animation timing
 
 The plaza targets 60 animation frames per second or 30 when the primary pointer is coarse. Run `npm run build` followed by `node tools/frame-route.mjs` for a local timing sample under `qa-output/CORE_06/replay`. [Compare the matched views](tasks/evidence/CORE_06/index.html) and [read the headless measurement limits](tasks/evidence/CORE_06/README.md).

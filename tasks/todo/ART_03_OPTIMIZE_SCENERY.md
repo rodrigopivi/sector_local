@@ -16,6 +16,7 @@ Bake KTX2 and meshopt or Draco assets. Use instancing, LODs and frustum culling.
 - [ ] Inspect Low and High for visible seams, disappearing arches and texture shimmer.
 - [ ] Compare the original ART_02 build, enhanced scene and optimized build on the same route. Measure cold transfer before control against 30 MB and report laptop and phone timing separately from headless results.
 - [ ] Include dry and wet night, organ and fountain in regression captures. Confirm any reduced effects preserve landmark silhouettes and clue visibility.
+- [ ] Rerun [QA_10](../evidence/QA_10/integration.md) on the optimized build. Compare the three cobblestone maps first, checking near-field detail, seams and wet reflections before adopting a smaller format. Record which assets stream after first control and verify a dry start.
 
 ## Evidence and handoff
 
