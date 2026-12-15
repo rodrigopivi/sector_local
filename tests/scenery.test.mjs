@@ -233,3 +233,45 @@ test('arcade tiles have a continuous recessed edge and no buried bottom faces',a
     }
   }
 })
+
+test('arcade draws trim only trailing hidden bays and restore the full shadow row',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {cullArcades}=await server.ssrLoadModule('/src/renderer.ts')
+  const {BoxGeometry,InstancedMesh,Matrix4,PerspectiveCamera,WebGPUCoordinateSystem,WebGLCoordinateSystem}=await import('three/webgpu')
+  const eye=new PerspectiveCamera(90,1,.25,200)
+  const row=new InstancedMesh(new BoxGeometry(),undefined,4)
+  for(const [i,x] of [-15,0,5.4,15].entries())row.setMatrixAt(i,new Matrix4().makeTranslation(x,0,0))
+  row.computeBoundingBox()
+  row.matrixWorld.makeTranslation(0,0,-5)
+  const counts=[]
+  let draw,fail=false
+  cullArcades({
+    setRenderObjectFunction(fn){draw=fn},
+    renderObject(mesh){
+      counts.push(mesh.count)
+      if(fail)throw Error('draw failed')
+    }
+  },eye,new Map([[row,row.boundingBox]]))
+  for(const system of [WebGPUCoordinateSystem,WebGLCoordinateSystem]){
+    counts.length=0
+    eye.coordinateSystem=system
+    eye.updateProjectionMatrix()
+    const look=x=>{
+      eye.position.x=x
+      eye.updateMatrixWorld()
+      draw(row,null,eye)
+      assert.equal(row.count,4)
+    }
+    look(0) // The third bay clips the right edge. Keep the hidden first bay too.
+    draw(row,null,eye.clone())
+    look(15)
+    look(-15)
+    look(-8) // The full box intersects, but the view falls between bays.
+    assert.deepEqual(counts,[3,4,4,1])
+    fail=true
+    assert.throws(()=>look(0),/draw failed/)
+    assert.equal(row.count,4)
+    fail=false
+  }
+})

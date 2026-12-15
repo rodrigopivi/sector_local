@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, ColorManagement, Frustum, Matrix4, type Box3, type Object3D, PCFShadowMap, SRGBColorSpace,
+  ACESFilmicToneMapping, ColorManagement, Frustum, InstancedMesh, Matrix4, Box3, type Object3D, PCFShadowMap, SRGBColorSpace,
   WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
 } from 'three/webgpu'
 
@@ -56,6 +56,19 @@ export function displayScene(renderer: WebGPURenderer, scene: Scene, camera: Per
 // Never hide the object globally, since a shadow or reflection can need it.
 export function cullArcades(renderer:WebGPURenderer,eye:PerspectiveCamera,bounds:ReadonlyMap<Object3D,Box3>){
   const clip=new Matrix4(),frustum=new Frustum()
+  // Each static bay keeps its original instance index, color and transform.
+  // A draw starts at instance zero, so only trim the invisible tail.
+  const bays=new Map<Object3D,Box3[]>()
+  const matrix=new Matrix4()
+  for(const object of bounds.keys()){
+    if(!(object instanceof InstancedMesh) || object.count<2)continue
+    const geometry=object.geometry
+    if(!geometry.boundingBox)geometry.computeBoundingBox()
+    bays.set(object,Array.from({length:object.count},(_,i)=>{
+      object.getMatrixAt(i,matrix)
+      return geometry.boundingBox!.clone().applyMatrix4(matrix).expandByScalar(.01)
+    }))
+  }
   renderer.setRenderObjectFunction((...args)=>{
     const [object,,camera]=args
     const box=camera===eye && bounds.get(object)
@@ -63,6 +76,19 @@ export function cullArcades(renderer:WebGPURenderer,eye:PerspectiveCamera,bounds
       clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(object.matrixWorld)
       frustum.setFromProjectionMatrix(clip,camera.coordinateSystem,camera.reversedDepth)
       if(!frustum.intersectsBox(box))return
+      const row=bays.get(object)
+      if(row && object instanceof InstancedMesh){
+        const full=object.count
+        let end=full
+        while(end && !frustum.intersectsBox(row[end-1]!))end--
+        if(!end)return
+        if(end<full){
+          object.count=end
+          try{renderer.renderObject(...args)}
+          finally{object.count=full}
+          return
+        }
+      }
     }
     renderer.renderObject(...args)
   })
