@@ -1,0 +1,1859 @@
+{
+  "tool": "tools/check-leaf-texture.mjs frames",
+  "commit": "0ce3e26bd8ccaade4a23423c963060548cf0e47b",
+  "generated": "2026-12-15T04:06:28.530Z",
+  "builds": {
+    "dist": {
+      "index-IfIMVn2U.js": "3c699f34b996a9aceb996a9d667b882fec81e51e49a651d439d11d8cefbc8c56",
+      "leaf-cluster-DeAgAD5g.png": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+    },
+    "qa-output/ENV_21/dist-base": {
+      "index-CIEmxftz.js": "20eeea4231c3d2d7ca3059ecbb4210c6b38e6b046322bf8cba2531cca19e9d8e"
+    }
+  },
+  "settings": {
+    "launches": 2,
+    "renderers": [
+      "WebGL 2",
+      "WebGPU"
+    ],
+    "moods": [
+      {
+        "name": "dawn",
+        "light": "Amanecer",
+        "rain": false
+      },
+      {
+        "name": "night-rain",
+        "light": "Noche",
+        "rain": true
+      }
+    ],
+    "views": [
+      "Catedral",
+      "Pileta",
+      "Flores",
+      "Apertura"
+    ],
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "seed": 419,
+    "clock": "raf+perf+Date fixed",
+    "variants": [
+      {
+        "name": "png-A",
+        "dist": "dist",
+        "swap": null
+      },
+      {
+        "name": "png-B",
+        "dist": "dist",
+        "swap": "tasks/evidence/QA_12/images/leaf-B-d23de7cd1f36.png"
+      },
+      {
+        "name": "canvas",
+        "dist": "qa-output/ENV_21/dist-base",
+        "swap": null
+      }
+    ]
+  },
+  "checks": {
+    "noErrors": true,
+    "stableWithinPage": true,
+    "pngVariantsRepeat": true
+  },
+  "unstable": [],
+  "split": [],
+  "errors": [],
+  "poses": {
+    "WebGL 2 dawn-Catedral": {
+      "png-A": [
+        {
+          "hash": "824f43d9538b11ab569c15aca899218072a27c40b44a91df551166e618c62f60",
+          "pages": 2,
+          "image": "WebGL2-dawn-Catedral-png-A-824f43d9538b.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "6b1292bdaec354da41ae6b1e42ebd88510d22147e0d184c6dd6a9483250b8552",
+          "pages": 2,
+          "image": "WebGL2-dawn-Catedral-png-B-6b1292bdaec3.png",
+          "diffFromPngA": {
+            "pixels": 4664,
+            "channels": 6367,
+            "max": 206,
+            "maxByChannel": [
+              182,
+              166,
+              206,
+              0
+            ],
+            "box": [
+              0,
+              55,
+              1279,
+              582
+            ],
+            "tiles": 39
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "824f43d9538b11ab569c15aca899218072a27c40b44a91df551166e618c62f60",
+          "pages": 2,
+          "image": "WebGL2-dawn-Catedral-canvas-6a8aae00fb41-824f43d9538b.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 dawn-Pileta": {
+      "png-A": [
+        {
+          "hash": "b5b2f70eef66ba7bb876f8538250d2a256c6c34e402074171ed9e1697acf2e30",
+          "pages": 2,
+          "image": "WebGL2-dawn-Pileta-png-A-b5b2f70eef66.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "6b598c66e5e680397c65c047c2915a483afb2dccd8e32894a464b09753cbf2b4",
+          "pages": 2,
+          "image": "WebGL2-dawn-Pileta-png-B-6b598c66e5e6.png",
+          "diffFromPngA": {
+            "pixels": 1341,
+            "channels": 1573,
+            "max": 87,
+            "maxByChannel": [
+              87,
+              83,
+              45,
+              0
+            ],
+            "box": [
+              0,
+              317,
+              1278,
+              530
+            ],
+            "tiles": 19
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "b5b2f70eef66ba7bb876f8538250d2a256c6c34e402074171ed9e1697acf2e30",
+          "pages": 2,
+          "image": "WebGL2-dawn-Pileta-canvas-6a8aae00fb41-b5b2f70eef66.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 dawn-Flores": {
+      "png-A": [
+        {
+          "hash": "d564731b4098bbf80529df75ce7b44b4a127bd6ddc9ee2e0bbaa315195ae99a7",
+          "pages": 2,
+          "image": "WebGL2-dawn-Flores-png-A-d564731b4098.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "dd8fb077ea0a5190e9c2fd712ec25b32dd70f2e8421f82eed8d04a3ee6bdd0f3",
+          "pages": 2,
+          "image": "WebGL2-dawn-Flores-png-B-dd8fb077ea0a.png",
+          "diffFromPngA": {
+            "pixels": 902,
+            "channels": 1117,
+            "max": 193,
+            "maxByChannel": [
+              148,
+              146,
+              193,
+              0
+            ],
+            "box": [
+              0,
+              145,
+              719,
+              455
+            ],
+            "tiles": 15
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "d564731b4098bbf80529df75ce7b44b4a127bd6ddc9ee2e0bbaa315195ae99a7",
+          "pages": 2,
+          "image": "WebGL2-dawn-Flores-canvas-6a8aae00fb41-d564731b4098.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 dawn-Apertura": {
+      "png-A": [
+        {
+          "hash": "3ef549df1ac5942740510f0777d9fa80aaf825c2ba3e6568793016a659aef4be",
+          "pages": 2,
+          "image": "WebGL2-dawn-Apertura-png-A-3ef549df1ac5.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "1d85535c2dbea05cd51739e5d90b1184a2598f0e9c32ed1d82e6314e70c7810e",
+          "pages": 2,
+          "image": "WebGL2-dawn-Apertura-png-B-1d85535c2dbe.png",
+          "diffFromPngA": {
+            "pixels": 1989,
+            "channels": 2369,
+            "max": 53,
+            "maxByChannel": [
+              53,
+              47,
+              25,
+              0
+            ],
+            "box": [
+              0,
+              252,
+              1279,
+              476
+            ],
+            "tiles": 25
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "3ef549df1ac5942740510f0777d9fa80aaf825c2ba3e6568793016a659aef4be",
+          "pages": 2,
+          "image": "WebGL2-dawn-Apertura-canvas-6a8aae00fb41-3ef549df1ac5.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 night-rain-Catedral": {
+      "png-A": [
+        {
+          "hash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Catedral-png-A-0a127bea007d.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "c014adb6b1bb8caf1bfc44624dfa40433b19b0c7557b253c5ffb7e777629b277",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Catedral-png-B-c014adb6b1bb.png",
+          "diffFromPngA": {
+            "pixels": 1785,
+            "channels": 2115,
+            "max": 103,
+            "maxByChannel": [
+              103,
+              88,
+              93,
+              0
+            ],
+            "box": [
+              0,
+              55,
+              1276,
+              581
+            ],
+            "tiles": 39
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Catedral-canvas-6a8aae00fb41-0a127bea007d.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 night-rain-Pileta": {
+      "png-A": [
+        {
+          "hash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Pileta-png-A-b7f5a1fc76d2.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "89991d67deea70bb36e161f56712d0c8b8039bec1077edbf3cf2b02a1ece9195",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Pileta-png-B-89991d67deea.png",
+          "diffFromPngA": {
+            "pixels": 494,
+            "channels": 540,
+            "max": 23,
+            "maxByChannel": [
+              19,
+              23,
+              13,
+              0
+            ],
+            "box": [
+              0,
+              317,
+              1279,
+              528
+            ],
+            "tiles": 19
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Pileta-canvas-6a8aae00fb41-b7f5a1fc76d2.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 night-rain-Flores": {
+      "png-A": [
+        {
+          "hash": "02292dff823006a232ecc593e91783213458bba8c697618feb657a5e127bfe23",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Flores-png-A-02292dff8230.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "1c69eba5f06101df79570d026e3eb668336e7b19f97f3e89d3765472148e9e1c",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Flores-png-B-1c69eba5f061.png",
+          "diffFromPngA": {
+            "pixels": 370,
+            "channels": 417,
+            "max": 63,
+            "maxByChannel": [
+              32,
+              42,
+              63,
+              0
+            ],
+            "box": [
+              1,
+              146,
+              720,
+              449
+            ],
+            "tiles": 14
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "02292dff823006a232ecc593e91783213458bba8c697618feb657a5e127bfe23",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Flores-canvas-6a8aae00fb41-02292dff8230.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGL 2 night-rain-Apertura": {
+      "png-A": [
+        {
+          "hash": "249ea37b6484c8894681fb5306c994fc4e3440cefd566e9f532aebaa9cb03476",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Apertura-png-A-249ea37b6484.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "068553c94534cd57933924a77de351b1b33367d3b787118a777d577f2b287f2d",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Apertura-png-B-068553c94534.png",
+          "diffFromPngA": {
+            "pixels": 706,
+            "channels": 788,
+            "max": 23,
+            "maxByChannel": [
+              23,
+              21,
+              8,
+              0
+            ],
+            "box": [
+              9,
+              251,
+              1279,
+              476
+            ],
+            "tiles": 25
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "249ea37b6484c8894681fb5306c994fc4e3440cefd566e9f532aebaa9cb03476",
+          "pages": 2,
+          "image": "WebGL2-night-rain-Apertura-canvas-6a8aae00fb41-249ea37b6484.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ]
+    },
+    "WebGPU dawn-Catedral": {
+      "png-A": [
+        {
+          "hash": "c179ce3737646d1a971e0d2c6b0fbca94f3621e295402bf67b1953d30cfb4341",
+          "pages": 2,
+          "image": "WebGPU-dawn-Catedral-png-A-c179ce373764.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "992830def015e802a0d7306b6ff522c4ceb74af61a3513f2dd4a02e1ebdcbb55",
+          "pages": 2,
+          "image": "WebGPU-dawn-Catedral-png-B-992830def015.png",
+          "diffFromPngA": {
+            "pixels": 4930,
+            "channels": 6620,
+            "max": 206,
+            "maxByChannel": [
+              180,
+              166,
+              206,
+              0
+            ],
+            "box": [
+              0,
+              55,
+              1277,
+              585
+            ],
+            "tiles": 39
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "135a5bfde18878bc9dee513a3dc5d2d96881d07732742835362c9bbf410e4d0e",
+          "pages": 2,
+          "image": "WebGPU-dawn-Catedral-canvas-6a8aae00fb41-135a5bfde188.png",
+          "diffFromPngA": {
+            "pixels": 154,
+            "channels": 167,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              2,
+              95,
+              1249,
+              577
+            ],
+            "tiles": 25
+          }
+        }
+      ]
+    },
+    "WebGPU dawn-Pileta": {
+      "png-A": [
+        {
+          "hash": "c1853acc0af30cc037fb9337f5a1b3e4dfe8538d857744c3d719333af8864279",
+          "pages": 2,
+          "image": "WebGPU-dawn-Pileta-png-A-c1853acc0af3.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "cacb22d6bae364acdf309ab28db330c628b2c90ae6e333c6255ea1dca8d0a527",
+          "pages": 2,
+          "image": "WebGPU-dawn-Pileta-png-B-cacb22d6bae3.png",
+          "diffFromPngA": {
+            "pixels": 1611,
+            "channels": 1888,
+            "max": 89,
+            "maxByChannel": [
+              89,
+              85,
+              46,
+              0
+            ],
+            "box": [
+              0,
+              317,
+              1278,
+              530
+            ],
+            "tiles": 19
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "45f4bc3b634222724f9ac8d0676366dc292836014a8a1bb293c488145efa2177",
+          "pages": 2,
+          "image": "WebGPU-dawn-Pileta-canvas-6a8aae00fb41-45f4bc3b6342.png",
+          "diffFromPngA": {
+            "pixels": 39,
+            "channels": 42,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              3,
+              359,
+              1275,
+              451
+            ],
+            "tiles": 10
+          }
+        }
+      ]
+    },
+    "WebGPU dawn-Flores": {
+      "png-A": [
+        {
+          "hash": "fb15b0fb15aec8e9a69c61a8d07ae784a515b36ad794660f2828a248a2872a34",
+          "pages": 2,
+          "image": "WebGPU-dawn-Flores-png-A-fb15b0fb15ae.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "ad3da938b92766c903f1081f6dfe6224faa3bf8922e3d3dc09d78092a8142ccc",
+          "pages": 2,
+          "image": "WebGPU-dawn-Flores-png-B-ad3da938b927.png",
+          "diffFromPngA": {
+            "pixels": 1154,
+            "channels": 1427,
+            "max": 214,
+            "maxByChannel": [
+              214,
+              199,
+              192,
+              0
+            ],
+            "box": [
+              0,
+              146,
+              745,
+              455
+            ],
+            "tiles": 15
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "8469ba7e5df9d2fff8fd5802ab47f636d9f64ade72511697448da3905478d231",
+          "pages": 2,
+          "image": "WebGPU-dawn-Flores-canvas-6a8aae00fb41-8469ba7e5df9.png",
+          "diffFromPngA": {
+            "pixels": 15,
+            "channels": 18,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              4,
+              236,
+              704,
+              450
+            ],
+            "tiles": 6
+          }
+        }
+      ]
+    },
+    "WebGPU dawn-Apertura": {
+      "png-A": [
+        {
+          "hash": "def1ad1ba5631bc8f1fec4850c78328c7ccacfae53d1da3330cb737f331d72e2",
+          "pages": 2,
+          "image": "WebGPU-dawn-Apertura-png-A-def1ad1ba563.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "d1f188d7df1e9feead5d235d2e976fe1011d2ffe261684d9287ec08858d6bb3c",
+          "pages": 2,
+          "image": "WebGPU-dawn-Apertura-png-B-d1f188d7df1e.png",
+          "diffFromPngA": {
+            "pixels": 2308,
+            "channels": 2678,
+            "max": 150,
+            "maxByChannel": [
+              150,
+              130,
+              130,
+              0
+            ],
+            "box": [
+              1,
+              252,
+              1279,
+              476
+            ],
+            "tiles": 25
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "12c0ec4836371a81c33773af7071b455e3ba020d88c124951f5ff0ac41799cf2",
+          "pages": 2,
+          "image": "WebGPU-dawn-Apertura-canvas-6a8aae00fb41-12c0ec483637.png",
+          "diffFromPngA": {
+            "pixels": 33,
+            "channels": 37,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              231,
+              268,
+              1111,
+              377
+            ],
+            "tiles": 10
+          }
+        }
+      ]
+    },
+    "WebGPU night-rain-Catedral": {
+      "png-A": [
+        {
+          "hash": "1295bb90be38a74db3a39774bb4b162ddada44972d2351647e67857734051b53",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Catedral-png-A-1295bb90be38.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "e019e371b2bec472b0db854e33bfd73a220c5edd130806e6c79f4b9756739175",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Catedral-png-B-e019e371b2be.png",
+          "diffFromPngA": {
+            "pixels": 2040,
+            "channels": 2381,
+            "max": 102,
+            "maxByChannel": [
+              102,
+              88,
+              93,
+              0
+            ],
+            "box": [
+              0,
+              55,
+              1275,
+              719
+            ],
+            "tiles": 46
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "501836e7af41f621e8ee1f3e4ed9c6c9c3d42b9f65001833805489f5ee70fce3",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Catedral-canvas-6a8aae00fb41-501836e7af41.png",
+          "diffFromPngA": {
+            "pixels": 42,
+            "channels": 43,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              0,
+              158,
+              1252,
+              648
+            ],
+            "tiles": 20
+          }
+        }
+      ]
+    },
+    "WebGPU night-rain-Pileta": {
+      "png-A": [
+        {
+          "hash": "e8766f2f104dc3750e424cb167278804b58ca0e325da950c764764ca02d68785",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Pileta-png-A-e8766f2f104d.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "f019a47982c34eda1ce69330335cd022e357741317f0697b4fc81fe07059f58e",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Pileta-png-B-f019a47982c3.png",
+          "diffFromPngA": {
+            "pixels": 652,
+            "channels": 736,
+            "max": 23,
+            "maxByChannel": [
+              19,
+              23,
+              13,
+              0
+            ],
+            "box": [
+              0,
+              317,
+              1279,
+              555
+            ],
+            "tiles": 20
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "67556ebc4b0a7adeebc294373df6f98c80f44ee186072b080d6aff8c73986479",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Pileta-canvas-6a8aae00fb41-67556ebc4b0a.png",
+          "diffFromPngA": {
+            "pixels": 19,
+            "channels": 19,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              5,
+              333,
+              1244,
+              449
+            ],
+            "tiles": 7
+          }
+        }
+      ]
+    },
+    "WebGPU night-rain-Flores": {
+      "png-A": [
+        {
+          "hash": "c085a752fcbf9b6d41bf91272b5aa74327c76e0f57fcafe2fba335500818346c",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Flores-png-A-c085a752fcbf.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "c4afc1f4894cec3c7db25c640a9643e26e6adaa5ba3a88915b229377fffb0ae2",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Flores-png-B-c4afc1f4894c.png",
+          "diffFromPngA": {
+            "pixels": 432,
+            "channels": 490,
+            "max": 165,
+            "maxByChannel": [
+              165,
+              137,
+              122,
+              0
+            ],
+            "box": [
+              0,
+              146,
+              747,
+              471
+            ],
+            "tiles": 16
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "175fba0ef0f9218c63dcf1df2b27e51ba23107ca984037a05de49969170177bb",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Flores-canvas-6a8aae00fb41-175fba0ef0f9.png",
+          "diffFromPngA": {
+            "pixels": 9,
+            "channels": 10,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              4,
+              221,
+              684,
+              357
+            ],
+            "tiles": 5
+          }
+        }
+      ]
+    },
+    "WebGPU night-rain-Apertura": {
+      "png-A": [
+        {
+          "hash": "c4960307e489d87097cca05f897e859adc59e213fe82e6b476c59fa3e85fda1e",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Apertura-png-A-c4960307e489.png",
+          "diffFromPngA": {
+            "pixels": 0,
+            "channels": 0,
+            "max": 0,
+            "maxByChannel": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "box": null,
+            "tiles": 0
+          }
+        }
+      ],
+      "png-B": [
+        {
+          "hash": "d534205930686e663b04e85803abb622ec3fff70c8e607c912be062f67b367d5",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Apertura-png-B-d53420593068.png",
+          "diffFromPngA": {
+            "pixels": 896,
+            "channels": 961,
+            "max": 107,
+            "maxByChannel": [
+              107,
+              81,
+              69,
+              0
+            ],
+            "box": [
+              3,
+              251,
+              1279,
+              510
+            ],
+            "tiles": 25
+          }
+        }
+      ],
+      "canvas-6a8aae00fb41": [
+        {
+          "hash": "00f1cff4f50f8e1f1100c693d739e76c4a84817247d6b5497751e60f15eb54f6",
+          "pages": 2,
+          "image": "WebGPU-night-rain-Apertura-canvas-6a8aae00fb41-00f1cff4f50f.png",
+          "diffFromPngA": {
+            "pixels": 14,
+            "channels": 14,
+            "max": 1,
+            "maxByChannel": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "box": [
+              210,
+              311,
+              1111,
+              373
+            ],
+            "tiles": 7
+          }
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "png-A-L1-WebGL2",
+      "variant": "png-A",
+      "label": "png-A",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "824f43d9538b11ab569c15aca899218072a27c40b44a91df551166e618c62f60",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "b5b2f70eef66ba7bb876f8538250d2a256c6c34e402074171ed9e1697acf2e30",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "d564731b4098bbf80529df75ce7b44b4a127bd6ddc9ee2e0bbaa315195ae99a7",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "3ef549df1ac5942740510f0777d9fa80aaf825c2ba3e6568793016a659aef4be",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "02292dff823006a232ecc593e91783213458bba8c697618feb657a5e127bfe23",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "249ea37b6484c8894681fb5306c994fc4e3440cefd566e9f532aebaa9cb03476",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-A-L1-WebGPU",
+      "variant": "png-A",
+      "label": "png-A",
+      "launch": 1,
+      "renderer": "WebGPU",
+      "backend": "WebGPU",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "c179ce3737646d1a971e0d2c6b0fbca94f3621e295402bf67b1953d30cfb4341",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "c1853acc0af30cc037fb9337f5a1b3e4dfe8538d857744c3d719333af8864279",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "fb15b0fb15aec8e9a69c61a8d07ae784a515b36ad794660f2828a248a2872a34",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "def1ad1ba5631bc8f1fec4850c78328c7ccacfae53d1da3330cb737f331d72e2",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "1295bb90be38a74db3a39774bb4b162ddada44972d2351647e67857734051b53",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "e8766f2f104dc3750e424cb167278804b58ca0e325da950c764764ca02d68785",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "c085a752fcbf9b6d41bf91272b5aa74327c76e0f57fcafe2fba335500818346c",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "c4960307e489d87097cca05f897e859adc59e213fe82e6b476c59fa3e85fda1e",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-A-L2-WebGL2",
+      "variant": "png-A",
+      "label": "png-A",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "824f43d9538b11ab569c15aca899218072a27c40b44a91df551166e618c62f60",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "b5b2f70eef66ba7bb876f8538250d2a256c6c34e402074171ed9e1697acf2e30",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "d564731b4098bbf80529df75ce7b44b4a127bd6ddc9ee2e0bbaa315195ae99a7",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "3ef549df1ac5942740510f0777d9fa80aaf825c2ba3e6568793016a659aef4be",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "02292dff823006a232ecc593e91783213458bba8c697618feb657a5e127bfe23",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "249ea37b6484c8894681fb5306c994fc4e3440cefd566e9f532aebaa9cb03476",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-A-L2-WebGPU",
+      "variant": "png-A",
+      "label": "png-A",
+      "launch": 2,
+      "renderer": "WebGPU",
+      "backend": "WebGPU",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "c179ce3737646d1a971e0d2c6b0fbca94f3621e295402bf67b1953d30cfb4341",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "c1853acc0af30cc037fb9337f5a1b3e4dfe8538d857744c3d719333af8864279",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "fb15b0fb15aec8e9a69c61a8d07ae784a515b36ad794660f2828a248a2872a34",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "def1ad1ba5631bc8f1fec4850c78328c7ccacfae53d1da3330cb737f331d72e2",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "1295bb90be38a74db3a39774bb4b162ddada44972d2351647e67857734051b53",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "e8766f2f104dc3750e424cb167278804b58ca0e325da950c764764ca02d68785",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "c085a752fcbf9b6d41bf91272b5aa74327c76e0f57fcafe2fba335500818346c",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "c4960307e489d87097cca05f897e859adc59e213fe82e6b476c59fa3e85fda1e",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-B-L1-WebGL2",
+      "variant": "png-B",
+      "label": "png-B",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "6b1292bdaec354da41ae6b1e42ebd88510d22147e0d184c6dd6a9483250b8552",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "6b598c66e5e680397c65c047c2915a483afb2dccd8e32894a464b09753cbf2b4",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "dd8fb077ea0a5190e9c2fd712ec25b32dd70f2e8421f82eed8d04a3ee6bdd0f3",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "1d85535c2dbea05cd51739e5d90b1184a2598f0e9c32ed1d82e6314e70c7810e",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "c014adb6b1bb8caf1bfc44624dfa40433b19b0c7557b253c5ffb7e777629b277",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "89991d67deea70bb36e161f56712d0c8b8039bec1077edbf3cf2b02a1ece9195",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "1c69eba5f06101df79570d026e3eb668336e7b19f97f3e89d3765472148e9e1c",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "068553c94534cd57933924a77de351b1b33367d3b787118a777d577f2b287f2d",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-B-L1-WebGPU",
+      "variant": "png-B",
+      "label": "png-B",
+      "launch": 1,
+      "renderer": "WebGPU",
+      "backend": "WebGPU",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "992830def015e802a0d7306b6ff522c4ceb74af61a3513f2dd4a02e1ebdcbb55",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "cacb22d6bae364acdf309ab28db330c628b2c90ae6e333c6255ea1dca8d0a527",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "ad3da938b92766c903f1081f6dfe6224faa3bf8922e3d3dc09d78092a8142ccc",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "d1f188d7df1e9feead5d235d2e976fe1011d2ffe261684d9287ec08858d6bb3c",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "e019e371b2bec472b0db854e33bfd73a220c5edd130806e6c79f4b9756739175",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "f019a47982c34eda1ce69330335cd022e357741317f0697b4fc81fe07059f58e",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "c4afc1f4894cec3c7db25c640a9643e26e6adaa5ba3a88915b229377fffb0ae2",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "d534205930686e663b04e85803abb622ec3fff70c8e607c912be062f67b367d5",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-B-L2-WebGL2",
+      "variant": "png-B",
+      "label": "png-B",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "6b1292bdaec354da41ae6b1e42ebd88510d22147e0d184c6dd6a9483250b8552",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "6b598c66e5e680397c65c047c2915a483afb2dccd8e32894a464b09753cbf2b4",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "dd8fb077ea0a5190e9c2fd712ec25b32dd70f2e8421f82eed8d04a3ee6bdd0f3",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "1d85535c2dbea05cd51739e5d90b1184a2598f0e9c32ed1d82e6314e70c7810e",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "c014adb6b1bb8caf1bfc44624dfa40433b19b0c7557b253c5ffb7e777629b277",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "89991d67deea70bb36e161f56712d0c8b8039bec1077edbf3cf2b02a1ece9195",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "1c69eba5f06101df79570d026e3eb668336e7b19f97f3e89d3765472148e9e1c",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "068553c94534cd57933924a77de351b1b33367d3b787118a777d577f2b287f2d",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "png-B-L2-WebGPU",
+      "variant": "png-B",
+      "label": "png-B",
+      "launch": 2,
+      "renderer": "WebGPU",
+      "backend": "WebGPU",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [],
+      "leafRequests": [
+        "/assets/leaf-cluster-DeAgAD5g.png"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "992830def015e802a0d7306b6ff522c4ceb74af61a3513f2dd4a02e1ebdcbb55",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "cacb22d6bae364acdf309ab28db330c628b2c90ae6e333c6255ea1dca8d0a527",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "ad3da938b92766c903f1081f6dfe6224faa3bf8922e3d3dc09d78092a8142ccc",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "d1f188d7df1e9feead5d235d2e976fe1011d2ffe261684d9287ec08858d6bb3c",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "e019e371b2bec472b0db854e33bfd73a220c5edd130806e6c79f4b9756739175",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "f019a47982c34eda1ce69330335cd022e357741317f0697b4fc81fe07059f58e",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "c4afc1f4894cec3c7db25c640a9643e26e6adaa5ba3a88915b229377fffb0ae2",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "d534205930686e663b04e85803abb622ec3fff70c8e607c912be062f67b367d5",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "canvas-L1-WebGL2",
+      "variant": "canvas",
+      "label": "canvas-6a8aae00fb41",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [
+        "6a8aae00fb41"
+      ],
+      "leafRequests": [],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "824f43d9538b11ab569c15aca899218072a27c40b44a91df551166e618c62f60",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "b5b2f70eef66ba7bb876f8538250d2a256c6c34e402074171ed9e1697acf2e30",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "d564731b4098bbf80529df75ce7b44b4a127bd6ddc9ee2e0bbaa315195ae99a7",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "3ef549df1ac5942740510f0777d9fa80aaf825c2ba3e6568793016a659aef4be",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "02292dff823006a232ecc593e91783213458bba8c697618feb657a5e127bfe23",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "249ea37b6484c8894681fb5306c994fc4e3440cefd566e9f532aebaa9cb03476",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "canvas-L1-WebGPU",
+      "variant": "canvas",
+      "label": "canvas-6a8aae00fb41",
+      "launch": 1,
+      "renderer": "WebGPU",
+      "backend": "WebGPU",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [
+        "6a8aae00fb41"
+      ],
+      "leafRequests": [],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "135a5bfde18878bc9dee513a3dc5d2d96881d07732742835362c9bbf410e4d0e",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "45f4bc3b634222724f9ac8d0676366dc292836014a8a1bb293c488145efa2177",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "8469ba7e5df9d2fff8fd5802ab47f636d9f64ade72511697448da3905478d231",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "12c0ec4836371a81c33773af7071b455e3ba020d88c124951f5ff0ac41799cf2",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "501836e7af41f621e8ee1f3e4ed9c6c9c3d42b9f65001833805489f5ee70fce3",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "67556ebc4b0a7adeebc294373df6f98c80f44ee186072b080d6aff8c73986479",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "175fba0ef0f9218c63dcf1df2b27e51ba23107ca984037a05de49969170177bb",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "00f1cff4f50f8e1f1100c693d739e76c4a84817247d6b5497751e60f15eb54f6",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "canvas-L2-WebGL2",
+      "variant": "canvas",
+      "label": "canvas-6a8aae00fb41",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [
+        "6a8aae00fb41"
+      ],
+      "leafRequests": [],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "824f43d9538b11ab569c15aca899218072a27c40b44a91df551166e618c62f60",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "b5b2f70eef66ba7bb876f8538250d2a256c6c34e402074171ed9e1697acf2e30",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "d564731b4098bbf80529df75ce7b44b4a127bd6ddc9ee2e0bbaa315195ae99a7",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "3ef549df1ac5942740510f0777d9fa80aaf825c2ba3e6568793016a659aef4be",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "02292dff823006a232ecc593e91783213458bba8c697618feb657a5e127bfe23",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "249ea37b6484c8894681fb5306c994fc4e3440cefd566e9f532aebaa9cb03476",
+          "stable": true
+        }
+      ]
+    },
+    {
+      "id": "canvas-L2-WebGPU",
+      "variant": "canvas",
+      "label": "canvas-6a8aae00fb41",
+      "launch": 2,
+      "renderer": "WebGPU",
+      "backend": "WebGPU",
+      "chrome": "159.0.8154.59",
+      "leafCanvas": [
+        "6a8aae00fb41"
+      ],
+      "leafRequests": [],
+      "errors": [],
+      "frames": [
+        {
+          "pose": "dawn-Catedral",
+          "hash": "135a5bfde18878bc9dee513a3dc5d2d96881d07732742835362c9bbf410e4d0e",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Pileta",
+          "hash": "45f4bc3b634222724f9ac8d0676366dc292836014a8a1bb293c488145efa2177",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Flores",
+          "hash": "8469ba7e5df9d2fff8fd5802ab47f636d9f64ade72511697448da3905478d231",
+          "stable": true
+        },
+        {
+          "pose": "dawn-Apertura",
+          "hash": "12c0ec4836371a81c33773af7071b455e3ba020d88c124951f5ff0ac41799cf2",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Catedral",
+          "hash": "501836e7af41f621e8ee1f3e4ed9c6c9c3d42b9f65001833805489f5ee70fce3",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Pileta",
+          "hash": "67556ebc4b0a7adeebc294373df6f98c80f44ee186072b080d6aff8c73986479",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Flores",
+          "hash": "175fba0ef0f9218c63dcf1df2b27e51ba23107ca984037a05de49969170177bb",
+          "stable": true
+        },
+        {
+          "pose": "night-rain-Apertura",
+          "hash": "00f1cff4f50f8e1f1100c693d739e76c4a84817247d6b5497751e60f15eb54f6",
+          "stable": true
+        }
+      ]
+    }
+  ]
+}

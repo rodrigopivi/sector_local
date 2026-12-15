@@ -1,0 +1,145 @@
+{
+  "file": "assets/runtime/foliage/leaf-cluster.png",
+  "bytes": 46791,
+  "sha256": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab",
+  "pixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "colourChunks": [],
+  "coverage": {
+    "texels": 65536,
+    "transparent": 32310,
+    "opaque": 31041,
+    "partial": 2185,
+    "kept": 32674,
+    "meanAlpha": 0.4913006352443321,
+    "meanShade": 170.1749076391466,
+    "box": [
+      5,
+      6,
+      248,
+      243
+    ]
+  },
+  "references": {
+    "A": {
+      "file": "tasks/evidence/QA_12/images/leaf-A-6a8aae00fb41.png",
+      "pixels": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1",
+      "pixelsMatch": true,
+      "coverage": {
+        "texels": 65536,
+        "transparent": 32310,
+        "opaque": 31041,
+        "partial": 2185,
+        "kept": 32674,
+        "meanAlpha": 0.4913006352443321,
+        "meanShade": 170.1749076391466,
+        "box": [
+          5,
+          6,
+          248,
+          243
+        ]
+      },
+      "diff": {
+        "texels": 0,
+        "rgb": 0,
+        "alphaOnly": 0,
+        "coverageFlips": 0,
+        "max": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "box": null
+      }
+    },
+    "B": {
+      "file": "tasks/evidence/QA_12/images/leaf-B-d23de7cd1f36.png",
+      "pixels": "d23de7cd1f3684a31c2cc8de2124060616350357bee11d841074b9fa91cd8fb6",
+      "pixelsMatch": true,
+      "coverage": {
+        "texels": 65536,
+        "transparent": 32310,
+        "opaque": 30961,
+        "partial": 2265,
+        "kept": 32676,
+        "meanAlpha": 0.4913168514476103,
+        "meanShade": 170.17873514291665,
+        "box": [
+          5,
+          6,
+          248,
+          243
+        ]
+      },
+      "diff": {
+        "texels": 295,
+        "rgb": 263,
+        "alphaOnly": 32,
+        "coverageFlips": 2,
+        "max": [
+          33,
+          33,
+          33,
+          64
+        ],
+        "box": [
+          13,
+          14,
+          234,
+          238
+        ]
+      }
+    },
+    "software": {
+      "file": "tasks/evidence/QA_12/images/leaf-software-d62eedd351ce.png",
+      "pixels": "d62eedd351ce0445e689c2306a3f51cf98f11a6e8318529535bcd76aa81f1ed9",
+      "pixelsMatch": true,
+      "coverage": {
+        "texels": 65536,
+        "transparent": 31763,
+        "opaque": 30007,
+        "partial": 3766,
+        "kept": 32775,
+        "meanAlpha": 0.4931311513863358,
+        "meanShade": 169.91426492983297,
+        "box": [
+          5,
+          6,
+          248,
+          243
+        ]
+      },
+      "diff": {
+        "texels": 14220,
+        "rgb": 13504,
+        "alphaOnly": 716,
+        "coverageFlips": 281,
+        "max": [
+          255,
+          255,
+          255,
+          150
+        ],
+        "box": [
+          5,
+          6,
+          248,
+          243
+        ]
+      }
+    }
+  },
+  "checks": {
+    "bytes": true,
+    "pixels": true,
+    "size": true,
+    "referencesIntact": true,
+    "equalsA": true,
+    "orientation": true
+  },
+  "ok": true
+}
