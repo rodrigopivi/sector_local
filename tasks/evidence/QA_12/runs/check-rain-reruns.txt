@@ -1,0 +1,8 @@
+qa-output/QA_12/fx05-1 WebGL2 both 6 A(after) 27 B(before) 0 neither 0
+qa-output/QA_12/fx05-1 WebGPU both 33 A(after) 0 B(before) 0 neither 0
+qa-output/QA_12/fx05-2 WebGL2 both 6 A(after) 27 B(before) 0 neither 0
+qa-output/QA_12/fx05-2 WebGPU both 33 A(after) 0 B(before) 0 neither 0
+qa-output/QA_12/fx05-3 WebGL2 both 6 A(after) 27 B(before) 0 neither 0
+qa-output/QA_12/fx05-3 WebGPU both 33 A(after) 0 B(before) 0 neither 0
+qa-output/QA_12/fx05-4 WebGL2 both 6 A(after) 0 B(before) 27 neither 0
+qa-output/QA_12/fx05-4 WebGPU both 33 A(after) 0 B(before) 0 neither 0
