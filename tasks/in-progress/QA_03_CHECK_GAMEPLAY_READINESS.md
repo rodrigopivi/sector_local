@@ -3,7 +3,7 @@
 Milestone: A2P
 Depends on: QA_01, ART_03, QA_11, QA_12, ENV_21, QA_13
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: tasks/evidence/QA_03
 Blocked by: none
 
