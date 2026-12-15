@@ -1,0 +1,7830 @@
+[
+ {
+  "mode": "high",
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.59",
+  "entries": [
+   "/assets/index-BtbXJWdM.js",
+   "/assets/index-Bb4m-2yu.js"
+  ],
+  "views": [
+   {
+    "file": "Amanecer-Adoquines.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "938a642e9e1c62f000a3b44f10862cd715440b169a3e225d745dcc63d256da26",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    },
+    "after": {
+     "sha256": "938a642e9e1c62f000a3b44f10862cd715440b169a3e225d745dcc63d256da26",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Juntas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "975e07be7b36372ce0d8bc7da3a316e8d5b3d9d4825eefecaca94c3b3bbd3b20",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2.0999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "975e07be7b36372ce0d8bc7da3a316e8d5b3d9d4825eefecaca94c3b3bbd3b20",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Calle Flores.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "29cab6c9e252bc395146c2056796c8d8b98b242752323ef75880c6807712d1be",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.0999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "29cab6c9e252bc395146c2056796c8d8b98b242752323ef75880c6807712d1be",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.8999998569488525
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Órgano.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "d17b10bc2a4a96595dbf919291361a1d4348a45b996ac392787fee72f97bd455",
+     "samples": [
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "d17b10bc2a4a96595dbf919291361a1d4348a45b996ac392787fee72f97bd455",
+     "samples": [
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.5
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.5
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Bóvedas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "0fb0a7c209010912769074f98542326c484a61e09b8b675264de29a7cfeaa262",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    },
+    "after": {
+     "sha256": "0fb0a7c209010912769074f98542326c484a61e09b8b675264de29a7cfeaa262",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Galería municipal.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "1c66715a636f0bd3a2e3a5f6deb4bfee1e9af8d8d96c4a20479ae2399a5dd305",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 2
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8999998569488525
+      }
+     ]
+    },
+    "after": {
+     "sha256": "1c66715a636f0bd3a2e3a5f6deb4bfee1e9af8d8d96c4a20479ae2399a5dd305",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Tarde-Soportales.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "536fd05b98fbec675a95f94cecadf2ddce4ed267a34458a61b4fceb346c76cbe",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.8999998569488525
+      }
+     ]
+    },
+    "after": {
+     "sha256": "536fd05b98fbec675a95f94cecadf2ddce4ed267a34458a61b4fceb346c76cbe",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Misti.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "668fcdaa9f3b45d6e8e592dc676e5bf6779c491a9c9f86344c76d5719047425d",
+     "samples": [
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.5
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.1999998092651367
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      }
+     ]
+    },
+    "after": {
+     "sha256": "668fcdaa9f3b45d6e8e592dc676e5bf6779c491a9c9f86344c76d5719047425d",
+     "samples": [
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Ocaso-Bandera.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "a00fab09bcd9cf92af0a59a33d337f7f262daa8e40037df0f1d64099971877ce",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "a00fab09bcd9cf92af0a59a33d337f7f262daa8e40037df0f1d64099971877ce",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Pileta.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "21c1b47e6a467f0559cc2791bd90b15b14c86aadbc4dd7da2ba8c726dee38744",
+     "samples": [
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.200000047683716
+      }
+     ]
+    },
+    "after": {
+     "sha256": "21c1b47e6a467f0559cc2791bd90b15b14c86aadbc4dd7da2ba8c726dee38744",
+     "samples": [
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "8b51eb30c39ed864f22d3f83650b28f24ee72e7f2d7b797d4904b83b4fe04584",
+     "samples": [
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.0999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "8b51eb30c39ed864f22d3f83650b28f24ee72e7f2d7b797d4904b83b4fe04584",
+     "samples": [
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.5
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "3c03bbcbf24a37dc5f536789d26d7c0b81a56b129aa71f0471677156de324a67",
+     "samples": [
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.299999952316284
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 2.9000000953674316
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 2.8999998569488525
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 2.799999952316284
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.299999952316284
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.1000001430511475
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.299999952316284
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.6000001430511475
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.3000001907348633
+      }
+     ]
+    },
+    "after": {
+     "sha256": "3c03bbcbf24a37dc5f536789d26d7c0b81a56b129aa71f0471677156de324a67",
+     "samples": [
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.0999999046325684
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.9000000953674316
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.8000001907348633
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.8000001907348633
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.3999998569488525
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.299999952316284
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.5
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.3999998569488525
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Adoquines-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "b9432f2e9acfb5324c7b5656f86781cc49e22b78ca35640657e9b7188394eeb2",
+     "samples": [
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      }
+     ]
+    },
+    "after": {
+     "sha256": "b9432f2e9acfb5324c7b5656f86781cc49e22b78ca35640657e9b7188394eeb2",
+     "samples": [
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.3999998569488525
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.3999998569488525
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Calle Flores-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "52d2ec2625d5974f802a3ba8ea834fed2a1a70c4c5092db8f6c008c8f31d5cc9",
+     "samples": [
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.8000001907348633
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.700000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 3
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.700000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.8999998569488525
+      }
+     ]
+    },
+    "after": {
+     "sha256": "52d2ec2625d5974f802a3ba8ea834fed2a1a70c4c5092db8f6c008c8f31d5cc9",
+     "samples": [
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.3999998569488525
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.3000001907348633
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.299999952316284
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "mode": "high",
+  "backend": "WebGL2",
+  "chrome": "159.0.8154.59",
+  "entries": [
+   "/assets/index-BtbXJWdM.js",
+   "/assets/index-Bb4m-2yu.js"
+  ],
+  "views": [
+   {
+    "file": "Amanecer-Adoquines.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "de30672cc78f1459da15dcddb53f73bd40bec96a1e641fb083f288b3073780d3",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8000001907348633
+      }
+     ]
+    },
+    "after": {
+     "sha256": "de30672cc78f1459da15dcddb53f73bd40bec96a1e641fb083f288b3073780d3",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Juntas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "f9b9bc62a35f6c431f7797c05129546c78a9f8847d5ea3ac11c0ec301ab6ecad",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      }
+     ]
+    },
+    "after": {
+     "sha256": "f9b9bc62a35f6c431f7797c05129546c78a9f8847d5ea3ac11c0ec301ab6ecad",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 2
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Calle Flores.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "369ac53fb0637e3cec41ff0aebf0e81fe040d66430237535827c1869381d9241",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.1000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "369ac53fb0637e3cec41ff0aebf0e81fe040d66430237535827c1869381d9241",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 3.200000047683716
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Órgano.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "63a0af4d1fec2ef70987aafd80a1012ada36e54647fc866bd44b81b5c8ea8a97",
+     "samples": [
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "63a0af4d1fec2ef70987aafd80a1012ada36e54647fc866bd44b81b5c8ea8a97",
+     "samples": [
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 0.8999998569488525
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.5
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Bóvedas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "a11ebfd4930a7be4f45477e65d82cf942bd06f65081136a92c43e4a7c7569ba6",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    },
+    "after": {
+     "sha256": "a11ebfd4930a7be4f45477e65d82cf942bd06f65081136a92c43e4a7c7569ba6",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Galería municipal.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "7045c52f1c0a1f521cf58c7fb561d615e9ecdad3cb2bf79f5e1f145c98a08571",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 2
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "7045c52f1c0a1f521cf58c7fb561d615e9ecdad3cb2bf79f5e1f145c98a08571",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 2
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Tarde-Soportales.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "0572d19feed796ed1509238e8bdd723d625ec50799517b595d6b686d3dcad8d7",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    },
+    "after": {
+     "sha256": "0572d19feed796ed1509238e8bdd723d625ec50799517b595d6b686d3dcad8d7",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Misti.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "a1901847b7c6a88395923a3e3e2d0415754cde31db380d09a6421bd52cb63aac",
+     "samples": [
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      }
+     ]
+    },
+    "after": {
+     "sha256": "a1901847b7c6a88395923a3e3e2d0415754cde31db380d09a6421bd52cb63aac",
+     "samples": [
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2.8999998569488525
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Ocaso-Bandera.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "2c452589acca2f0773aa6c372421078b7630a64f2c3572d7b600c3ad35c3280b",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.0999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "2c452589acca2f0773aa6c372421078b7630a64f2c3572d7b600c3ad35c3280b",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Pileta.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "1f92c2340307b3b8d89d6957ab6c30aec63571cbdfe8a83e314b6fb1bee26f7c",
+     "samples": [
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    },
+    "after": {
+     "sha256": "1f92c2340307b3b8d89d6957ab6c30aec63571cbdfe8a83e314b6fb1bee26f7c",
+     "samples": [
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8999998569488525
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "867528e201e012f478e884f6bb5ce788278b426be535c24eb2954efd7fb122a5",
+     "samples": [
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    },
+    "after": {
+     "sha256": "867528e201e012f478e884f6bb5ce788278b426be535c24eb2954efd7fb122a5",
+     "samples": [
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "877c97426046914e4350a56b8a3a74259f57986677b6055d2f89183b2ca0b430",
+     "samples": [
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.5
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.6999998092651367
+      }
+     ]
+    },
+    "after": {
+     "sha256": "877c97426046914e4350a56b8a3a74259f57986677b6055d2f89183b2ca0b430",
+     "samples": [
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.1999998092651367
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Adoquines-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "2c3aa8d43da1bfac7417a9b5422f04817b473c30d456dcd35b314db3c052a969",
+     "samples": [
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.3000001907348633
+      }
+     ]
+    },
+    "after": {
+     "sha256": "2c3aa8d43da1bfac7417a9b5422f04817b473c30d456dcd35b314db3c052a969",
+     "samples": [
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Calle Flores-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "0784d617db86512b359c4d74b7aae033090ce74d47ee4d437e8080704830072e",
+     "samples": [
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    },
+    "after": {
+     "sha256": "0784d617db86512b359c4d74b7aae033090ce74d47ee4d437e8080704830072e",
+     "samples": [
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.5
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "mode": "low",
+  "backend": "WebGPU",
+  "chrome": "159.0.8154.59",
+  "entries": [
+   "/assets/index-BtbXJWdM.js",
+   "/assets/index-Bb4m-2yu.js"
+  ],
+  "views": [
+   {
+    "file": "Amanecer-Adoquines.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "06f4e53131b8ad048ddc63cc01a0174a9eb03dcfec64dc6361f11e9800327489",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 2
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      }
+     ]
+    },
+    "after": {
+     "sha256": "06f4e53131b8ad048ddc63cc01a0174a9eb03dcfec64dc6361f11e9800327489",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Juntas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "23ef847922646b07b264a07f03a4dfe9b5167068724432134f8a1fd9d6ff3f18",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    },
+    "after": {
+     "sha256": "23ef847922646b07b264a07f03a4dfe9b5167068724432134f8a1fd9d6ff3f18",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Calle Flores.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "514341b929a3988ba5097d2fa1ec726af6cabf0cad04a350b85cd8a104a8c27b",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.1999998092651367
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.1000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "514341b929a3988ba5097d2fa1ec726af6cabf0cad04a350b85cd8a104a8c27b",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Órgano.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "d17b10bc2a4a96595dbf919291361a1d4348a45b996ac392787fee72f97bd455",
+     "samples": [
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "d17b10bc2a4a96595dbf919291361a1d4348a45b996ac392787fee72f97bd455",
+     "samples": [
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Bóvedas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "ea3d627482d67b3c2138158a3e8835b3d99fd463c1b388fccae61bd8df4a3663",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    },
+    "after": {
+     "sha256": "ea3d627482d67b3c2138158a3e8835b3d99fd463c1b388fccae61bd8df4a3663",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Galería municipal.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "5f4e454f602fd627560c954899869ad6b09f1aaed30d117dac20c7d42a73ea53",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "5f4e454f602fd627560c954899869ad6b09f1aaed30d117dac20c7d42a73ea53",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "file": "Tarde-Soportales.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "0fb3817d15bca292e6a0149f4adf7a6ea0cbadcf8cba7d2617407ff341531a4c",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    },
+    "after": {
+     "sha256": "0fb3817d15bca292e6a0149f4adf7a6ea0cbadcf8cba7d2617407ff341531a4c",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Misti.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "9b1b136fde21426fec01b67b049b01abb4d55b7ca3ece84d7e0975bd56576aa2",
+     "samples": [
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.5
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.200000047683716
+      }
+     ]
+    },
+    "after": {
+     "sha256": "9b1b136fde21426fec01b67b049b01abb4d55b7ca3ece84d7e0975bd56576aa2",
+     "samples": [
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2
+      }
+     ]
+    }
+   },
+   {
+    "file": "Ocaso-Bandera.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "a00fab09bcd9cf92af0a59a33d337f7f262daa8e40037df0f1d64099971877ce",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 0.8999998569488525
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 2.1000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "a00fab09bcd9cf92af0a59a33d337f7f262daa8e40037df0f1d64099971877ce",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Pileta.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "eb48b3b0a49ae33db0f3f878a6bc4f94622e052e8f24df0c7d4bd292c4b5b552",
+     "samples": [
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.700000047683716
+      }
+     ]
+    },
+    "after": {
+     "sha256": "eb48b3b0a49ae33db0f3f878a6bc4f94622e052e8f24df0c7d4bd292c4b5b552",
+     "samples": [
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "81c84d39792253348a5faa2f11c94cacded8ddafa06beb6eb6e756e022236052",
+     "samples": [
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.5
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.5
+      }
+     ]
+    },
+    "after": {
+     "sha256": "81c84d39792253348a5faa2f11c94cacded8ddafa06beb6eb6e756e022236052",
+     "samples": [
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "b9acea83520327ff8016e314b740f33d044d0518add8e80c39fb872ad63f7c2c",
+     "samples": [
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 2.700000047683716
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 2.9000000953674316
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 2.700000047683716
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.299999952316284
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.0999999046325684
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.0999999046325684
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.1000001430511475
+      },
+      {
+       "draws": 233,
+       "vertices": 12577720,
+       "cpu": 3.4000000953674316
+      }
+     ]
+    },
+    "after": {
+     "sha256": "b9acea83520327ff8016e314b740f33d044d0518add8e80c39fb872ad63f7c2c",
+     "samples": [
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.4000000953674316
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.299999952316284
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.8999998569488525
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.8999998569488525
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.200000047683716
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.799999952316284
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 2.9000000953674316
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3.0999999046325684
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3
+      },
+      {
+       "draws": 220,
+       "vertices": 11885224,
+       "cpu": 3
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Adoquines-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "52244ca9b5f33a760a5e8aef79972b8d100cb30e85bfdcb8971cac3b8c24b93e",
+     "samples": [
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.3000001907348633
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.3999998569488525
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5
+      },
+      {
+       "draws": 137,
+       "vertices": 6115996,
+       "cpu": 2.5999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "52244ca9b5f33a760a5e8aef79972b8d100cb30e85bfdcb8971cac3b8c24b93e",
+     "samples": [
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.6000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.6000001430511475
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5
+      },
+      {
+       "draws": 124,
+       "vertices": 5423500,
+       "cpu": 2.5999999046325684
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Calle Flores-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "ecc0d4575749a700b0648da2c5ca571ba9f5380cf1a36e45cae465ddd1fdc2b9",
+     "samples": [
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.700000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5999999046325684
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.799999952316284
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.8000001907348633
+      }
+     ]
+    },
+    "after": {
+     "sha256": "ecc0d4575749a700b0648da2c5ca571ba9f5380cf1a36e45cae465ddd1fdc2b9",
+     "samples": [
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.5
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 149,
+       "vertices": 6019186,
+       "cpu": 2.1000001430511475
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "mode": "low",
+  "backend": "WebGL2",
+  "chrome": "159.0.8154.59",
+  "entries": [
+   "/assets/index-BtbXJWdM.js",
+   "/assets/index-Bb4m-2yu.js"
+  ],
+  "views": [
+   {
+    "file": "Amanecer-Adoquines.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "9d26f4e37ff309dfd037b5102f409af5dde4552baa3ba8147ea4cb5f811dda30",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "9d26f4e37ff309dfd037b5102f409af5dde4552baa3ba8147ea4cb5f811dda30",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Juntas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "5774e320ec31995ca8555b2c2e8dbcf1e35f79f4cc9e01a59e6f7532fbef6031",
+     "samples": [
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 73,
+       "vertices": 2612394,
+       "cpu": 1.8000001907348633
+      }
+     ]
+    },
+    "after": {
+     "sha256": "5774e320ec31995ca8555b2c2e8dbcf1e35f79f4cc9e01a59e6f7532fbef6031",
+     "samples": [
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      },
+      {
+       "draws": 60,
+       "vertices": 1919898,
+       "cpu": 1.5
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Calle Flores.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "d0b8656582025b688a0eca213d0bb0b1d9203cd322f3574bc7279982be43c2b2",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2.200000047683716
+      }
+     ]
+    },
+    "after": {
+     "sha256": "d0b8656582025b688a0eca213d0bb0b1d9203cd322f3574bc7279982be43c2b2",
+     "samples": [
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 81,
+       "vertices": 2935911,
+       "cpu": 2
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Órgano.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "63a0af4d1fec2ef70987aafd80a1012ada36e54647fc866bd44b81b5c8ea8a97",
+     "samples": [
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 45,
+       "vertices": 3002910,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    },
+    "after": {
+     "sha256": "63a0af4d1fec2ef70987aafd80a1012ada36e54647fc866bd44b81b5c8ea8a97",
+     "samples": [
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1
+      },
+      {
+       "draws": 43,
+       "vertices": 2948250,
+       "cpu": 1.1000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Bóvedas.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "a8e91d8851e46cb9668f56938b5ca9d337a557bae37bfd9edf5606a9c5c4efdb",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.1999998092651367
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    },
+    "after": {
+     "sha256": "a8e91d8851e46cb9668f56938b5ca9d337a557bae37bfd9edf5606a9c5c4efdb",
+     "samples": [
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 2
+      },
+      {
+       "draws": 67,
+       "vertices": 4060245,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Galería municipal.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "a89446a6909c19e923b8286456358ac9b530cc80c45ee8c10c2977d63f82ec15",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.0999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 2
+      }
+     ]
+    },
+    "after": {
+     "sha256": "a89446a6909c19e923b8286456358ac9b530cc80c45ee8c10c2977d63f82ec15",
+     "samples": [
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 2
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 79,
+       "vertices": 2649771,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    }
+   },
+   {
+    "file": "Tarde-Soportales.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "5db36117b892cdcc84e09c53b86eb9214fbe361f2844044a595e6c329d182aa5",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      }
+     ]
+    },
+    "after": {
+     "sha256": "5db36117b892cdcc84e09c53b86eb9214fbe361f2844044a595e6c329d182aa5",
+     "samples": [
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.5
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 2.700000047683716
+      },
+      {
+       "draws": 70,
+       "vertices": 2584218,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Amanecer-Misti.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "781fa3cefb1cd543f8360930e3b814d2cd3ac0bab032eec7dadb270672664ab1",
+     "samples": [
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.5
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.799999952316284
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.1999998092651367
+      },
+      {
+       "draws": 102,
+       "vertices": 5688354,
+       "cpu": 2.299999952316284
+      }
+     ]
+    },
+    "after": {
+     "sha256": "781fa3cefb1cd543f8360930e3b814d2cd3ac0bab032eec7dadb270672664ab1",
+     "samples": [
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 85,
+       "vertices": 4855974,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    }
+   },
+   {
+    "file": "Ocaso-Bandera.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "2c452589acca2f0773aa6c372421078b7630a64f2c3572d7b600c3ad35c3280b",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.1000001430511475
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 0.9000000953674316
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 2.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.6000001430511475
+      }
+     ]
+    },
+    "after": {
+     "sha256": "2c452589acca2f0773aa6c372421078b7630a64f2c3572d7b600c3ad35c3280b",
+     "samples": [
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.3000001907348633
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.5
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2999999523162842
+      },
+      {
+       "draws": 50,
+       "vertices": 1813104,
+       "cpu": 1.2000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Pileta.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "4f87520b7ce5fa715ca6b8b10b2ba58b3925826a0d3618201dd382c575756e9f",
+     "samples": [
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 1.8000001907348633
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 114,
+       "vertices": 6065763,
+       "cpu": 2
+      }
+     ]
+    },
+    "after": {
+     "sha256": "4f87520b7ce5fa715ca6b8b10b2ba58b3925826a0d3618201dd382c575756e9f",
+     "samples": [
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 92,
+       "vertices": 5239179,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "02a1c5f46b852aef05884a0c03e91bd92ade663b5f97e39dd0c5afe20b5143d3",
+     "samples": [
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2
+      },
+      {
+       "draws": 124,
+       "vertices": 6215211,
+       "cpu": 2.0999999046325684
+      }
+     ]
+    },
+    "after": {
+     "sha256": "02a1c5f46b852aef05884a0c03e91bd92ade663b5f97e39dd0c5afe20b5143d3",
+     "samples": [
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.0999999046325684
+      },
+      {
+       "draws": 111,
+       "vertices": 5522715,
+       "cpu": 2.1000001430511475
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Catedral-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "c9526f634fe0b80ebd9e448bad6648f8c89c11e270574dfbe824130adcdc5801",
+     "samples": [
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.3000001907348633
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.5
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 125,
+       "vertices": 6288941,
+       "cpu": 2.299999952316284
+      }
+     ]
+    },
+    "after": {
+     "sha256": "c9526f634fe0b80ebd9e448bad6648f8c89c11e270574dfbe824130adcdc5801",
+     "samples": [
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.299999952316284
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.200000047683716
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.4000000953674316
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.1999998092651367
+      },
+      {
+       "draws": 112,
+       "vertices": 5596445,
+       "cpu": 2.299999952316284
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Adoquines-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "b0bea5304c2f202777a5a895401045f1f64e5ebf746dc5ca723fd87a0d571008",
+     "samples": [
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.5
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.6999998092651367
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 2
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 74,
+       "vertices": 2686124,
+       "cpu": 1.9000000953674316
+      }
+     ]
+    },
+    "after": {
+     "sha256": "b0bea5304c2f202777a5a895401045f1f64e5ebf746dc5ca723fd87a0d571008",
+     "samples": [
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.3999998569488525
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.5
+      },
+      {
+       "draws": 61,
+       "vertices": 1993628,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   },
+   {
+    "file": "Noche-Calle Flores-rain.png",
+    "delta": {
+     "pixels": 0,
+     "channels": 0,
+     "max": 0,
+     "box": null
+    },
+    "before": {
+     "sha256": "e818094d0235d9d741fe8ec6f3d6c5e4a2a79f9ee32cdd1a50d0e5960c67aff6",
+     "samples": [
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.4000000953674316
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.2000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 2
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.9000000953674316
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.8999998569488525
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 2.1000001430511475
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 2
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      }
+     ]
+    },
+    "after": {
+     "sha256": "e818094d0235d9d741fe8ec6f3d6c5e4a2a79f9ee32cdd1a50d0e5960c67aff6",
+     "samples": [
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 2
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7999999523162842
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.5999999046325684
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7000000476837158
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.6000001430511475
+      },
+      {
+       "draws": 82,
+       "vertices": 3009641,
+       "cpu": 1.7000000476837158
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

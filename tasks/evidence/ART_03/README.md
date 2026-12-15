@@ -46,3 +46,20 @@ On both renderers the rainy close-up matched High exactly when the upgrade compl
 ## Still open
 
 The archive toggle shows ART_02 dawn stills at Calle Flores and Órgano. The earliest available revision already includes ART_06, so the original ART_02 executable is unavailable for a matched three-build run. Geometry compression, LOD and culling work, sustained motion review, clue checks and physical laptop and phone tests remain open.
+
+## Arcade visibility • 14 December 2026
+
+From `f853474` to `b113c9c`, the player camera tests a padded box around each static instanced arcade batch after Three's sphere test. The box stays aligned with its frontage. A row with even one visible end stays intact. Other cameras retain their normal visibility checks, including shadow and reflection passes. Recompute these bounds if instance transforms become dynamic.
+
+[All 56 comparisons, SHA-256 pairs and frame samples](arcades.json) · [Misti](arcades/Amanecer-Misti.png) · [Municipal gallery](arcades/Amanecer-Galería%20municipal.png) · [San Agustín](arcades/Tarde-Soportales.png) · [Rain on Flores](arcades/Noche-Calle%20Flores-rain.png)
+
+Build each revision with `npm run build`. Use the harness from `b113c9c` for both, running `SCENERY_DIR=qa-output/ART_03/before-box node tools/check-scenery.mjs --arcades` and changing before-box to after-box for the second run. Compare each corresponding PNG with tools/capture.mjs compareImages and SHA-256. Same headless setup as above. All 14 views × two renderers × two paving levels had zero differing pixels and identical file hashes. Each linked image represents both sides of its High WebGPU pair.
+
+| Renderer | Draws before → after | Submitted elements before → after | Median callback ms High | Median callback ms Low |
+| --- | ---: | ---: | ---: | ---: |
+| WebGPU | 1,397 → 1,291 | 64,953,177 → 59,777,073 | 1.8 → 1.6 | 1.7 → 1.7 |
+| WebGL 2 | 1,159 → 1,053 | 52,224,981 → 47,048,877 | 1.6 → 1.6 | 1.6 → 1.6 |
+
+Counts sum the mean frame from each view, including secondary passes. The vertices field counts submitted indices or vertices multiplied by instance count. Both paving levels returned the same counts. The main script transfer rose from 271,038 to 271,230 bytes. The CPU timings do not establish an FPS improvement.
+
+In the Misti view both towers and the ridge remain distinct while WebGPU draws drop from 102 to 85. The Municipal gallery keeps the uninterrupted rhythm of columns, lamps and benches in [photo 20](../../../references/20.jpg), though the floor looks darker and the bench spacing more regular. San Agustín retains the two rows of arches and recessed doors in [photo 30](../../../references/30.jpg). Its stone still lacks some of the dark staining along the real arch joints. Rain on Flores preserves the lit arcade all the way to the corner. These stills cover fixed poses only.
