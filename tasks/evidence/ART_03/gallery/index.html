@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería municipal · Arequipa</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1344px;padding:clamp(14px,3vw,32px);background:#181817;color:#f6efe3;font:16px/1.45 system-ui,sans-serif}
+header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font:normal clamp(30px,5vw,52px) Georgia,serif;margin:3px 0 16px}
+small,a{color:#d7ba8d}small{letter-spacing:.11em}button{border:1px solid #686059;border-radius:22px;background:none;color:inherit;padding:8px 14px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ecd5af;color:#221e1a}nav{justify-content:start;gap:6px;margin-bottom:16px}
+figure{margin:0;position:relative;aspect-ratio:16/9;--cut:50%}
+img{position:absolute;width:100%;height:100%;display:block}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure:after{content:"";position:absolute;left:var(--cut);height:100%;width:2px;background:#ffe7bd;pointer-events:none}
+label{display:flex;gap:14px;align-items:center;padding:14px 0}input{flex:1;min-width:0;accent-color:#e1c290;cursor:ew-resize}
+footer{color:#bfb7a9;font-size:14px}a{padding:6px 0}
+</style>
+<header><div><small>AREQUIPA  /  PORTAL DE LA MUNICIPALIDAD</small><h1>Galería municipal</h1></div>
+<a href="../../../../references/20.jpg">Ver foto de referencia</a></header>
+<nav aria-label="Iluminación"></nav>
+<figure><img id="after" alt="Galería con luz reflejada y bancos de hierro"><img id="before" alt="Vista anterior"></figure>
+<label>Antes<input aria-label="Proporción de la vista anterior" type="range" value="50" min="0" max="100">Ahora</label>
+<footer><span>WebGPU · Alta · 1280 × 720</span><a href="route.json">Ver mediciones</a></footer>
+<script>
+const nav=document.querySelector('nav'),slider=document.querySelector('input')
+for(const name of ['Amanecer','Tarde','Ocaso','Noche','Noche-rain']){
+ const button=document.createElement('button')
+ button.textContent=name==='Noche-rain'?'Noche con lluvia':name
+ button.onclick=()=>{
+   for(const item of nav.children)item.setAttribute('aria-pressed',item===button)
+   document.querySelector('#before').src='base-'+name+'.png'
+   document.querySelector('#after').src='final-'+name+'.png'
+ }
+ nav.append(button)
+}
+nav.firstChild.click()
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--cut',slider.value+'%')
+</script>
+</html>
