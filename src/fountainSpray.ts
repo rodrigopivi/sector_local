@@ -4,6 +4,7 @@ import {
   PlaneGeometry, RepeatWrapping, LinearMipmapLinearFilter, Sphere, Vector3,
 } from 'three/webgpu'
 import { veilPoint, dropPosition, splashPosition, splashDuration, type Stream } from './fountainModel'
+import { limitLevels } from './veilSampling'
 
 // A porous center, fine bubbles and a pair of incomplete crests. The texture
 // covers a world-space disk, so rings remain horizontal from any viewpoint.
@@ -49,6 +50,7 @@ function fallingWater(jets:Stream[]){
   map.magFilter=LinearFilter
   map.minFilter=LinearMipmapLinearFilter
   map.needsUpdate=true
+  limitLevels(map)
   const xyz:number[]=[],uv:number[]=[],indices:number[]=[]
   for(const s of jets){
     for(let i=0;i<=16;i++){

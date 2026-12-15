@@ -1,0 +1,46 @@
+{
+  "written": "2026-12-15T20:28:05.161Z",
+  "commit": "d007e1ee0351590b819429e3fb2a2c9b5b1322df",
+  "arms": {
+    "control": "claim revision d007e1ee0351590b819429e3fb2a2c9b5b1322df, unchanged",
+    "candidate": "HEAD: src/veilSampling.ts limits the veil to an explicit two-level chain (levels 0–1, trilinear)"
+  },
+  "builds": "Each arm is the normal Vite production build of its revision (git archive). No hooks, no injected scripts. The candidate build equals dist/. The replay harness (tools/fountain-drift.mjs) freezes time and counts draws identically for both arms, as in QA_13–QA_17.",
+  "design": "Rainy Catedral, WebGL 2 (three WebGPURenderer fallback). 18 batches; each batch runs both arms once, order by rotation() (control first on even batches, then reversed per cycle). Each run: 3 fresh Chrome launches × 48 captures. 54 launches and 2,592 captures per arm. Pileta separately: rainy Pileta, WebGL 2, 6 batches of the same size (18 launches, 864 captures per arm). Fixed in advance: no early stopping, no retries, no batch dropped, no pooling across poses.",
+  "primary": {
+    "contrast": "candidate vs control, rainy Catedral WebGL 2",
+    "level": "launch (launches with any capture off the arm reference)",
+    "test": "Fisher exact, two-sided",
+    "alpha": 0.05
+  },
+  "secondary": [
+    {
+      "contrast": "candidate vs control, rainy Pileta WebGL 2",
+      "level": "launch",
+      "test": "Fisher exact, two-sided",
+      "alpha": 0.05,
+      "role": "separate confirmation, never pooled"
+    },
+    {
+      "contrast": "capture-level Fisher for both poses",
+      "role": "descriptive; captures within a launch are not independent"
+    }
+  ],
+  "decision": {
+    "reduction": "Primary p < 0.05 with fewer launches with events under the candidate, and the candidate build verified (inspect) as two-level.",
+    "increase": "Primary p < 0.05 with more launches with events under the candidate.",
+    "otherwise": "Inconclusive. No claim of equivalence."
+  },
+  "sparse": {
+    "minimumControlLaunchesForSignificance": 6,
+    "launchesPerArm": 54,
+    "pileta": {
+      "launchesPerArm": 18,
+      "minimumControlLaunchesForSignificance": 5
+    },
+    "rule": "With 54 launches per arm, even zero candidate events reaches p < 0.05 only if the control has at least 6 launches with events (Pileta: 5 of 18). Below that a comparison is underpowered and reported as inconclusive; zero control events makes it uninformative."
+  },
+  "overlap": "Each run waits for no foreign headless Chrome and samples every 5 s. Sensitivity: the contrast is recomputed without runs that overlapped; if its category changes, the result is reported as contested and not decision-grade.",
+  "failures": "Every run is kept whatever its exit, with schedules, hashes and alternative frames. No masks for acceptance: the event count is every capture off the arm reference. Water / non-water classes (no-veil mask of the same revision) are descriptive only.",
+  "baselines": "No baseline or existing tool is changed. WebGPU is measured in frames, timing and motion only; WebGPU bronze variation is reported separately and is not an event in this campaign."
+}
