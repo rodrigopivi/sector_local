@@ -25,8 +25,8 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   const stone=sillar.clone()
   stone.vertexColors=true
   const worn=weathered(stone)
-  arcadeFinish(worn,pitch,floor,centers[0]!,spring,municipal)
   worn.emissiveNode=arcadePools(pitch,floor,centers[0]!,centers[count-1]!)
+  arcadeFinish(worn,pitch,floor,centers[0]!,spring,municipal)
   const plain=new MeshStandardNodeMaterial({roughness:.66,vertexColors:true})
   const grain=texture(arcadeGrain,uv()).r
   plain.colorNode=materialColor.mul(grain.mul(.43).add(.85))
@@ -108,6 +108,31 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       group.add(mesh)
     }
     parts.clear()
+  }
+  // Both rows face the aisle. The ironwork stays in the existing joinery
+  // batch, with space below each seat and a slight rake to the backrest.
+  function bench(z:number,facing:number,finish:number){
+    const frame=0x424344
+    for(const side of sides){
+      const x=.76*side
+      box(x,floor+.505,z,.048,.055,.51,frame,plain)
+      for(const leg of sides){
+        put(new BoxGeometry(.041,.39,.046).rotateX(-leg*.19),
+          x,floor+.31,z+leg*.18,frame,plain)
+        box(x,floor+.116,z+leg*.218,.068,.034,.097,frame,plain)
+      }
+      put(new TorusGeometry(.167,.018,5,14).rotateY(Math.PI/2),
+        x,floor+.663,z+.045*facing,frame,plain)
+      put(new TorusGeometry(.102,.014,5,12).rotateY(Math.PI/2),
+        x,floor+.397,z,frame,plain)
+      put(new BoxGeometry(.045,.64,.043).rotateX(-facing*.17),
+        x,floor+.81,z-.291*facing,frame,plain)
+    }
+    for(let j=0;j<4;j++){
+      box(0,floor+.552,z+(.18-.12*j)*facing,1.87,.043,.104,finish,plain)
+      put(new BoxGeometry(1.87,.105,.04).rotateX(-facing*.17),
+        0,floor+.687+.124*j,z-(.23+.021*j)*facing,finish,plain)
+    }
   }
   function lantern(y:number,z:number) {
     box(0,y+.71,z,.035,.83,.035,iron,plain)
@@ -231,16 +256,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     put(vault,0,y,-2.62,plaster)
     lantern(y+5.25,-2.6)
     if(y) {
-      if(municipal){
-        for(const s of sides) {
-          box(s*.77,floor+.34,-.93,.084,.53,.45,iron,plain)
-          put(new TorusGeometry(.22,.033,5,16).rotateY(Math.PI/2),s*.77,floor+.67,-.93,iron,plain)
-        }
-        for(let j=0;j<4;j++){
-          box(0,floor+.59,-1.07+.12*j,1.92,.063,.1,wood,plain)
-          box(0,floor+.76+.12*j,-.6,1.92,.1,.06,wood,plain)
-        }
-      }
+      if(municipal)bench(-.93,-1,0x825e4a)
       for(let j=-13;j<=13;j++)box(j*r/14,y+.67,0,.042,1.1,.042,iron,plain)
       for(const offset of [.26,1.19])box(0,y+offset,0,r*2,.083,.1,iron,plain)
     }
@@ -338,22 +354,17 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       }
     }
     if(municipal) {
-      // Upper gallery benches and planting, as seen in photo 20.
-      for(let j=0;j<4;j++) {
-        box(0,floor+.57,-4.23+.125*j,1.95,.074,.108,0xc17a4f,plain)
-        box(0,floor+.78+.13*j,-4.34,1.95,.11,.071,0xc17a4f,plain)
-      }
-      for(const s of sides) {
-        box(s*.76,floor+.36,-4.04,.09,.52,.4,iron,plain)
-        put(new TorusGeometry(.23,.036,5,16).rotateY(Math.PI/2),s*.76,floor+.68,-4,iron,plain)
-        if(s===1 && variant!==1){
-          put(new CylinderGeometry(.31,.21,.54,10),1.94,floor+.37,-4.5,0xaa6445,plain)
-          for(let j=0;j<8;j++) {
-            const angle=j*Math.PI/4
-            put(new SphereGeometry(.19,7,5).scale(1,1.91,1).rotateZ(-Math.cos(angle)*.66),
-              1.94+.23*Math.cos(angle),floor+.88+.14*Math.sin(angle*3),-4.5+.23*Math.sin(angle),
-              j%2?0x638753:0x496d40,plain)
-          }
+      bench(-4.04,1,variant===1?wood:0xc17a4f)
+      if(variant!==1){
+        put(new CylinderGeometry(.31,.21,.54,10),1.94,floor+.37,-4.5,0xaa6445,plain)
+        put(new CylinderGeometry(.333,.33,.073,12),1.94,floor+.605,-4.5,0x925137,plain)
+        for(let j=0;j<30;j++){
+          const angle=j*2.4
+          const spread=.12+.25*(j%7)/6
+          const leaf=new SphereGeometry(1,5,4).scale(.075,.24+.09*Math.sin(angle),.024)
+            .rotateZ(-spread*2.9).rotateY(-angle)
+          put(leaf,1.94+spread*.8*Math.cos(angle),floor+.92-spread*.48,
+            -4.5+spread*.8*Math.sin(angle),j%2?0x48612c:0x324e29,plain)
         }
       }
     }

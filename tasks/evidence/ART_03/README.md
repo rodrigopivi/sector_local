@@ -94,3 +94,20 @@ Both settings returned the same geometry counts. Entry transfer increased from 2
 [Meshopt bake, comparison and delivery decision](mesh/README.md) · [Combined startup](mesh/startup.json)
 
 Reusing vertices reduced the three arcade geometry buffers by 4,105,208 bytes. The optional bake stays outside the browser bundle. See the report for exact WebGL 2 matches and the separate WebGPU differences.
+
+## Upper Municipal gallery • 15 December 2026
+
+[Compare five lighting states](gallery/index.html) · [Reference 20](../../../references/20.jpg) · [Exact pairs and samples](gallery/route.json)
+
+The optimized gallery at 17d7792 applied the shadow under the cornice to the top of the upper floor. The revised finish at f3f54c0 reduces that shadow and estimates daylight reflected through the openings from the viewer's position. This is a soft approximation on the stone material. It adds no reflection pass and fades as the fixtures come on. There is no rain coating under the gallery. Benches use separate slats, open iron frames and small feet. The pots have darker, individually angled leaves.
+
+The side openings now produce the soft vertical highlights seen in photo 20. The aisle stays darker near the benches and the boards have visible gaps. The photograph still has finer iron scrollwork, more varied furniture placement and a brighter opening at the far end. The photo and game have different outdoor lighting. The comparison supports this local change only.
+
+Build both revisions and use tools/check-scenery.mjs from f3f54c0 with `SCENERY_DIR=qa-output/ART_03/gallery-base node tools/check-scenery.mjs --gallery` and then gallery-final for the second build. Headless Chrome 159.0.8154.59 on Mac, 1280 × 720, DPR 1, reduced motion and seed 419. The viewer uses High WebGPU. The report includes both rendering backends and both paving settings. A zero delta means equal PNG bytes. Other entries contain decoded RGB differences from tools/capture.mjs. Both Bóvedas and rainy Catedral matched byte for byte in all four configurations. The gallery and its exterior at Bandera changed in all four.
+
+| Eight views | Draws before and after | Submitted elements before → after | High CPU ms | Low CPU ms |
+| --- | ---: | ---: | ---: | ---: |
+| WebGPU | 796 | 33,525,167 → 33,875,567 | 1.50 → 1.90 | 1.60 → 1.80 |
+| WebGL 2 | 625 | 24,656,299 → 24,919,099 | 1.50 → 1.50 | 1.60 → 1.70 |
+
+Counts are summed mean frames. CPU values are median callbacks after four warmups and twelve samples per view. The higher measured CPU cost warrants a hardware check. No GPU timing or sustained FPS is inferred. Entry transfer rose 577 bytes to 272,036. The three arcade geometry buffers increased 131,248 bytes to 7,978,664 as measured by `node tools/bake-scenery.mjs --arcades`. The prior baked binary remains archived with the revision that produced it.

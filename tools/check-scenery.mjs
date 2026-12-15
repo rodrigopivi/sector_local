@@ -5,7 +5,8 @@ import assert from 'node:assert/strict'
 
 const out=process.env.SCENERY_DIR || 'qa-output/ART_03/replay'
 const walk=process.argv.includes('--walk')
-const arcades=walk||process.argv.includes('--arcades')
+const gallery=process.argv.includes('--gallery')
+const arcades=gallery||walk||process.argv.includes('--arcades')
 const modes=arcades?['high','low']:process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -101,7 +102,11 @@ try{
       await page.screenshot({path:folder+'/'+file})
       results.push({file,distance,samples})
     }
-  }else for(const [pose,mood,wet] of [
+  }else for(const [pose,mood,wet] of gallery?[
+    ['Galería municipal','Amanecer'],['Bóvedas','Amanecer'],['Galería municipal','Tarde'],
+    ['Galería municipal','Ocaso'],['Bandera','Ocaso'],['Galería municipal','Noche'],
+    ['Galería municipal','Noche',true],['Catedral','Noche',true]
+  ]:[
     ['Adoquines','Amanecer'],['Juntas','Amanecer'],['Calle Flores','Amanecer'],['Órgano','Amanecer'],
     ...(arcades?[
       ['Bóvedas','Amanecer'],['Galería municipal','Amanecer'],['Soportales','Tarde'],
