@@ -2,7 +2,15 @@
 
 [Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md) · [Agent instructions](AGENTS.md) · [Parallel work](tasks/PARALLEL.md) · [Ideas](tasks/IDEAS.md)
 
-The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 29 fixed views include Nave, Altar and Órgano. The camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
+## Explore on foot
+
+Choose **Caminar** to start on the south path facing the fountain. Use **WASD** to walk, drag on the scene to look, hold **Shift** to sprint and press **Space** to jump. On touch screens, steer with the left pad, drag the view with another finger and tap **Saltar**. **Esc** or **Volver al recorrido** restores the selected guided viewpoint and slider position. Re-entering starts a fresh walk.
+
+Walk around the chained fountain garden, cross the road and pass through the central gate to climb the Cathedral steps. Turn left at the central crossing for the organ. The guided tour remains the default. This traversal preview has no story objectives yet.
+
+## Guided tour
+
+The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 29 fixed views include Nave, Altar and Órgano. In the guided tour the camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
 
 Append `?calibration` for the CORE_02 material test. Both scenes prefer WebGPU with WebGL 2 fallback. One unit is one metre. The layout uses [OpenStreetMap contributor data under ODbL](https://www.openstreetmap.org/copyright). See the [survey](tasks/evidence/REF_01/README.md).
 

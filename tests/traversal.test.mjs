@@ -1,0 +1,207 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createServer } from 'vite'
+
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+const {createTraversal,cathedral,radius,collisionLayout}=await server.ssrLoadModule('/src/traversal.ts')
+const {exits}=await server.ssrLoadModule('/src/barriers.ts')
+await server.close()
+const player=start=>createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8,start)
+function near(a,b,tolerance=.001){assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)}
+function go(p,x,z,fps=60){
+  for(let i=0;i<30*fps;i++){
+    const dx=x-p.feet.x,dz=z-p.feet.z,d=Math.hypot(dx,dz)
+    if(d<.001)return
+    p.step(Math.min(d/6.4,1/fps),dx/d,dz/d,true)
+  }
+  assert.fail('Blocked at '+JSON.stringify(p.feet)+' going to '+[x,z])
+}
+test('walk around the fountain, climb the central steps and return from the organ',()=>{
+  for(const fps of [15,30,60,144]){
+    const p=player()
+    const path=[[0,13],[13.5,13],[13.5,-45],[6,-45],...[18,3,2,1.6,1,0,-12].map(z=>{
+      const q=cathedral.world(0,z)
+      return [q.x,q.z]
+    })]
+    const organ=cathedral.world(-37,-12)
+    for(const [x,z] of path)go(p,x,z,fps)
+    near(p.feet.y,.43)
+    go(p,organ.x,organ.z,fps)
+    for(const [x,z] of path.reverse())go(p,x,z,fps)
+    go(p,0,35,fps)
+    near(p.feet.y,.055)
+  }
+})
+test('all eight road barriers stop the capsule including during a sprint jump',()=>{
+  for(const {axis,at,lo,hi} of exits){
+    const along=axis==='x'?'z':'x',s=Math.sign(at)
+    for(const distance of [lo+1,(lo+hi)/2,hi-1]){
+      const p=player({[axis]:at-s*2,[along]:distance})
+      for(let i=0;i<12;i++)p.step(.1,axis==='x'?s:0,axis==='z'?s:0,true,i===0)
+      near(p.feet[axis],at-s*(.36+radius))
+      p.step(.1,axis==='x'?-s:0,axis==='z'?-s:0,true)
+      assert.ok(Math.abs(p.feet[axis]-at)>1)
+    }
+  }
+})
+test('normalized speed, gravity, no double jump and sliding against the chain',()=>{
+  const p=player()
+  p.step(.1,1,1)
+  near(Math.hypot(p.feet.x,p.feet.z-35),.36)
+  p.step(.1,0,0,false,true)
+  p.step(.1,0,0,false,true)
+  near(p.feet.y,.055+4.6*.2-6*.04)
+  for(let i=0;i<10;i++)p.step(.1,0,0)
+  near(p.feet.y,.055)
+  go(p,0,11)
+  for(let i=0;i<10;i++)p.step(.1,1,-1,true)
+  near(p.feet.z,9.83+radius)
+  assert.ok(p.feet.x>4)
+  go(p,0,15)
+})
+test('benches, pews and altar block movement and leave room to reverse',()=>{
+  const p=player({x:9,z:36})
+  for(let i=0;i<10;i++)p.step(.1,0,1)
+  near(p.feet.z,39-.44-radius)
+  go(p,9,36)
+  for(const sign of [-1,1]){
+    const q=player(cathedral.world(10,-12))
+    for(let i=0;i<12;i++)q.step(.1,0,sign)
+    near(cathedral.local(q.feet).z,-12+sign*(2.8-1.54-radius))
+    const center=cathedral.world(10,-12)
+    go(q,center.x,center.z)
+  }
+  const q=player(cathedral.world(27,-12))
+  for(let i=0;i<15;i++)q.step(.1,1,0)
+  near(cathedral.local(q.feet).x,30.3-radius)
+})
+
+test('each arcade allows a full covered walk and stops at its piers',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  const {fronts}=JSON.parse(await readFile(new URL('../tasks/evidence/REF_01/plan.json',import.meta.url)))
+  for(const name of ['Flores','Municipal','San Agustín']){
+    const [[x,z],[u,v]]=fronts[name]
+    const length=Math.hypot(u-x,v-z),sign=name==='Flores'?-1:1
+    const nx=(z-v)*sign/length,nz=(u-x)*sign/length
+    const point=(t,d)=>({x:x+t*(u-x)+nx*d,z:z+t*(v-z)+nz*d})
+    const p=player(point(.03,-2))
+    const end=point(.97,-2)
+    go(p,end.x,end.z)
+    near(p.feet.y,.101)
+    const gate=point(.5,3)
+    const start=point(.5,-2)
+    go(p,start.x,start.z)
+    go(p,gate.x,gate.z)
+    const pier=point(7/15,3)
+    go(p,pier.x,pier.z)
+    for(let i=0;i<20;i++)p.step(.05,-nx,-nz,true)
+    near((p.feet.x-x)*nx+(p.feet.z-z)*nz,.74+radius)
+    go(p,pier.x,pier.z)
+  }
+})
+
+test('both lateral Cathedral entrances allow returning through the gates',()=>{
+  for(const x of [-38,38]){
+    const p=player(cathedral.world(x,18))
+    for(const z of [9,2,0,-4,0,2,9,18]){
+      const dest=cathedral.world(x,z)
+      go(p,dest.x,dest.z)
+    }
+  }
+})
+
+test('diagonal sprints into the four street corners leave a clear return',()=>{
+  for(const [x,z] of [[-57,-74],[66,-72],[-56,57],[66,58]]){
+    const sx=Math.sign(x),sz=Math.sign(z)
+    const start={x:x-sx*4,z:z-sz*4}
+    const p=player(start)
+    for(let i=0;i<40;i++)p.step(.15,sx,sz,true)
+    assert.ok(p.feet.x*sx<Math.abs(x) && p.feet.z*sz<Math.abs(z))
+    go(p,start.x,start.z)
+  }
+})
+
+test('Caminar accepts keyboard and touch, releases input and restores the guided tour',async t=>{
+  const {chromium}=await import('playwright-core')
+  const {preview}=await import('vite')
+  const site=await preview({preview:{host:'127.0.0.1',port:0}})
+  t.after(()=>site.close())
+  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+  t.after(()=>browser.close())
+  for(const touch of [false,true]){
+    const page=await browser.newPage({hasTouch:touch,viewport:touch?{width:390,height:844}:{width:1280,height:720},reducedMotion:'reduce'})
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+    if(touch)await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
+    await page.goto('http://127.0.0.1:'+site.httpServer.address().port+'/?walkAudit')
+    await page.waitForSelector('canvas[data-backend]')
+    const toggle=page.locator('.walk-toggle')
+    const capture=async label=>{
+      if(process.env.WALK_DIR)await page.screenshot({path:process.env.WALK_DIR+'/'+(touch?'touch':'desktop')+'-'+label+'.png'})
+    }
+    const feet=async()=>JSON.parse(await toggle.getAttribute('data-feet'))
+    await capture('tour')
+    await page.locator('select').selectOption({label:'Ingreso'})
+    await page.locator('input').fill('35')
+    await toggle.click()
+    assert.equal(await page.locator('nav').isVisible(),false)
+    assert.deepEqual(await feet(),[0,.055,35])
+    // Wait for the canvas swap as well as the DOM overlay on WebGL 2.
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
+    await capture('walk')
+    if(touch){
+      const session=await page.context().newCDPSession(page)
+      const r=await page.getByRole('button',{name:'Moverse'}).boundingBox()
+      const thumb={x:r.x+r.width/2,y:r.y+10,id:1}
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[thumb]})
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet)[2]<34.6)
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      await page.getByRole('button',{name:'Saltar'}).tap()
+    }else{
+      await page.keyboard.down('w')
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet)[2]<34.6)
+      await page.evaluate(()=>window.dispatchEvent(new Event('blur')))
+      await page.keyboard.press('Space')
+    }
+    await page.waitForFunction(()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet)[1]>.2)
+    const z=(await feet())[2]
+    await page.waitForFunction(()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet)[1]===.055)
+    near((await feet())[2],z)
+    if(touch)await toggle.tap()
+    else await page.keyboard.press('Escape')
+    assert.equal(await page.locator('nav').isVisible(),true)
+    assert.equal(await page.locator('input').inputValue(),'35')
+    assert.deepEqual(errors,[])
+    await page.close()
+  }
+})
+
+test('no connected gap around the building and barrier perimeter',()=>{
+  const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
+  // Flood the capsule configuration space at 10 cm, shrinking blockers to
+  // allow for the worst-case distance between a point and its nearest sample.
+  const n=2200,center=1100,grid=new Uint8Array(n*n)
+  for(const {x,z,c,s,w,d} of blocks){
+   const sx=Math.abs(c)*w+Math.abs(s)*d+1,sz=Math.abs(c)*d+Math.abs(s)*w+1
+   for(let i=Math.floor((x-sx)*10);i<=(x+sx)*10;i++)for(let j=Math.floor((z-sz)*10);j<=(z+sz)*10;j++){
+    const a=i/10-x,b=j/10-z
+    const u=Math.max(0,Math.abs(a*c-b*s)-w),v=Math.max(0,Math.abs(a*s+b*c)-d)
+    if(u*u+v*v<(radius-.071)**2)grid[(j+center)*n+i+center]=1
+   }
+  }
+  const root=(350+center)*n+center
+  const q=[root]
+  grid[root]=2
+
+  for(let i=0;i<q.length;i++){
+    const k=q[i]
+    if(k%n<300||k%n>1900||k<80*n||k>1800*n)assert.fail('reachable outside the plaza perimeter')
+    for(const d of [1,-1,n,-n,n+1,n-1,-n+1,-n-1]){
+      if(grid[k+d])continue
+      grid[k+d]=2
+      q.push(k+d)
+    }
+  }
+  assert.ok(q.length>1500000,'unexpectedly small reachable area')
+})

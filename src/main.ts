@@ -5,6 +5,7 @@ import './style.css'
 import { createRenderer, displayScene, cullArcades } from './renderer'
 import { calibrationScene } from './calibration'
 import { plazaScene } from './plaza'
+import { setupWalk } from './walk'
 import { setupTour } from './tour'
 
 const status = document.querySelector('footer')!
@@ -45,10 +46,11 @@ async function start() {
   if(new URLSearchParams(location.search).has('rainAudit')){
     renderer.domElement.addEventListener('sample',()=>lighting.render())
   }
-  setupTour(camera,cathedralFrame,()=>{
+  const restoreTour=setupTour(camera,cathedralFrame,()=>{
     updateDetail(camera)
     lighting.render(true)
   })
+  const walk=setupWalk(camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true))
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
   const quality=new URLSearchParams(location.search).get('quality')
   const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
@@ -75,9 +77,10 @@ async function start() {
   function tick(ms:number) {
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
+      const moved=walk(dt)
       lighting.advance(dt)
       animate(ms/1000)
-      lighting.render()
+      lighting.render(moved)
     }
     requestAnimationFrame(tick)
   }
