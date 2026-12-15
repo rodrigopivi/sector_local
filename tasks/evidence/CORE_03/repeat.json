@@ -1,0 +1,2875 @@
+{
+ "tool": "tools/startup-budget.mjs",
+ "schema": 1,
+ "generated": "2026-12-15T21:22:10.361Z",
+ "command": "node tools/startup-budget.mjs",
+ "commit": "6e79e9e145f6c7c0ba4b2c6fa276c43d6e55e918",
+ "dirty": true,
+ "build": {
+  "dist": "dist",
+  "builtByTool": false,
+  "manifest": false
+ },
+ "server": {
+  "name": "vite preview",
+  "url": "http://127.0.0.1:54566/"
+ },
+ "browser": {
+  "chrome": "159.0.8154.59",
+  "headless": true,
+  "platform": "darwin arm64"
+ },
+ "units": {
+  "bytes": "Integer bytes. MB in summaries means 1,000,000 bytes.",
+  "transfer": "Network.loadingFinished encodedDataLength: response headers plus body as received on the wire. Request headers are not counted.",
+  "decoded": "Sum of Network.dataReceived dataLength: the body after content decoding.",
+  "throughControl": "Completed transfers plus the bytes already received from requests in flight at first control.",
+  "conservative": "Completed transfers plus the full transfer of every request started before first control. The gate uses this."
+ },
+ "budget": {
+  "limit": 30000000,
+  "pass": true,
+  "worst": 14877443,
+  "worstUncompressed": 16962871
+ },
+ "distribution": {
+  "root": "dist",
+  "files": [
+   {
+    "path": "assets/arm-Biz9Tqp6.png",
+    "source": null,
+    "bytes": 807841,
+    "gzip": 808109,
+    "brotli": 807846
+   },
+   {
+    "path": "assets/arm-Bv9vA1f3.jpg",
+    "source": null,
+    "bytes": 114641,
+    "gzip": 114630,
+    "brotli": 114646
+   },
+   {
+    "path": "assets/arm-CAD1jDOp.ktx2",
+    "source": null,
+    "bytes": 1238845,
+    "gzip": 1239000,
+    "brotli": 1238850
+   },
+   {
+    "path": "assets/arm-HGwC1jIV.png",
+    "source": null,
+    "bytes": 1629116,
+    "gzip": 1629634,
+    "brotli": 1629124
+   },
+   {
+    "path": "assets/bark-C8ANRV_t.jpg",
+    "source": null,
+    "bytes": 274974,
+    "gzip": 274849,
+    "brotli": 274979
+   },
+   {
+    "path": "assets/basis-license-BARBN1ZB.txt",
+    "source": null,
+    "bytes": 11518,
+    "gzip": 4033,
+    "brotli": 3138
+   },
+   {
+    "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+    "source": null,
+    "bytes": 527333,
+    "gzip": 247535,
+    "brotli": 203605
+   },
+   {
+    "path": "assets/basis_transcoder-o4Hde_L7.js",
+    "source": null,
+    "bytes": 57529,
+    "gzip": 15143,
+    "brotli": 13699
+   },
+   {
+    "path": "assets/diff-BBZpmQ5A.png",
+    "source": null,
+    "bytes": 1315020,
+    "gzip": 1315443,
+    "brotli": 1315028
+   },
+   {
+    "path": "assets/diff-B_G3GE7C.jpg",
+    "source": null,
+    "bytes": 139532,
+    "gzip": 139546,
+    "brotli": 139537
+   },
+   {
+    "path": "assets/diff-C0NcPeN-.ktx2",
+    "source": null,
+    "bytes": 1337963,
+    "gzip": 1338174,
+    "brotli": 1337971
+   },
+   {
+    "path": "assets/diff-CYIYowSD.png",
+    "source": null,
+    "bytes": 866761,
+    "gzip": 867044,
+    "brotli": 866766
+   },
+   {
+    "path": "assets/grass-DYMd8c8u.jpg",
+    "source": null,
+    "bytes": 578110,
+    "gzip": 578095,
+    "brotli": 578115
+   },
+   {
+    "path": "assets/index-5QuLBC1R.css",
+    "source": null,
+    "bytes": 4069,
+    "gzip": 1392,
+    "brotli": 1192
+   },
+   {
+    "path": "assets/index-D4OcqYgR.js",
+    "source": null,
+    "bytes": 938683,
+    "gzip": 277749,
+    "brotli": 225423
+   },
+   {
+    "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+    "source": null,
+    "bytes": 6149550,
+    "gzip": 4723894,
+    "brotli": 4075898
+   },
+   {
+    "path": "assets/leaf-cluster-DeAgAD5g.png",
+    "source": null,
+    "bytes": 46791,
+    "gzip": 46652,
+    "brotli": 46650
+   },
+   {
+    "path": "assets/nor_gl-BxGD78Bv.png",
+    "source": null,
+    "bytes": 1961915,
+    "gzip": 1962533,
+    "brotli": 1961923
+   },
+   {
+    "path": "assets/nor_gl-DThQqQ0j.ktx2",
+    "source": null,
+    "bytes": 1265625,
+    "gzip": 1265802,
+    "brotli": 1265630
+   },
+   {
+    "path": "assets/nor_gl-DWZMrlqP.png",
+    "source": null,
+    "bytes": 1362938,
+    "gzip": 1363376,
+    "brotli": 1362946
+   },
+   {
+    "path": "assets/nor_gl-DwEpMCgW.jpg",
+    "source": null,
+    "bytes": 143040,
+    "gzip": 143045,
+    "brotli": 143045
+   },
+   {
+    "path": "assets/rain-DVKMZsNm.js",
+    "source": null,
+    "bytes": 4545,
+    "gzip": 2322,
+    "brotli": 2121
+   },
+   {
+    "path": "assets/ridges-Tz9dkjxu.png",
+    "source": null,
+    "bytes": 623690,
+    "gzip": 580767,
+    "brotli": 579059
+   },
+   {
+    "path": "assets/sunrise-FHhzLXX6.js",
+    "source": null,
+    "bytes": 10724,
+    "gzip": 4978,
+    "brotli": 4412
+   },
+   {
+    "path": "assets/textureLoader-CUzyt24O.js",
+    "source": null,
+    "bytes": 60022,
+    "gzip": 24371,
+    "brotli": 21062
+   },
+   {
+    "path": "index.html",
+    "source": null,
+    "bytes": 773,
+    "gzip": 469,
+    "brotli": 337
+   },
+   {
+    "path": "terrain.txt",
+    "source": null,
+    "bytes": 358,
+    "gzip": 288,
+    "brotli": 230
+   }
+  ],
+  "bytes": 21471906,
+  "gzip": 18968873,
+  "brotli": 18213232
+ },
+ "runs": [
+  {
+   "name": "WebGL 2 desktop",
+   "viewport": {
+    "width": 1280,
+    "height": 720
+   },
+   "requestedRenderer": "WebGL 2 (navigator.gpu removed)",
+   "backend": "WebGL 2",
+   "renderer": {
+    "api": "WebGL 2",
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+   },
+   "cache": {
+    "cold": "New browser context, Network.clearBrowserCache, service workers blocked, cache enabled",
+    "warm": "Same context reloaded after the rain and study phases; memory and disk cache allowed"
+   },
+   "control": {
+    "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+    "ms": 2891,
+    "views": 35,
+    "buttons": [
+     "Amanecer",
+     "Tarde",
+     "Ocaso",
+     "Erupción",
+     "Noche"
+    ],
+    "verified": {
+     "clicked": "Tarde",
+     "responseMs": 64
+    },
+    "status": [
+     {
+      "ms": 8,
+      "text": "Preparando escena…"
+     },
+     {
+      "ms": 113,
+      "text": "Cargando la plaza…"
+     },
+     {
+      "ms": 2890,
+      "text": "Maqueta · WebGL 2"
+     }
+    ]
+   },
+   "warmControlMs": 2515,
+   "rain": {
+    "enabledMs": 863,
+    "modules": [
+     {
+      "url": "http://127.0.0.1:54566/assets/rain-DVKMZsNm.js",
+      "transfer": 2693,
+      "decoded": 4545,
+      "phase": "rain"
+     }
+    ]
+   },
+   "study": {
+    "url": "http://127.0.0.1:54566/?sunrise",
+    "transfer": 8218
+   },
+   "phases": {
+    "cold": {
+     "requests": 25,
+     "transfer": 19288563,
+     "decoded": 21444761,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 3,
+       "transfer": 319270,
+       "decoded": 1056234
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 1756,
+       "decoded": 4069
+      },
+      "image": {
+       "requests": 16,
+       "transfer": 13711815,
+       "decoded": 13706802
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 4727090,
+       "decoded": 6149550
+      },
+      "other": {
+       "requests": 3,
+       "transfer": 527609,
+       "decoded": 527333
+      }
+     },
+     "completed": {
+      "requests": 17,
+      "transfer": 14877443,
+      "decoded": 16957444,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 1023,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 279008,
+        "decoded": 938683
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 1756,
+        "decoded": 4069
+       },
+       "image": {
+        "requests": 13,
+        "transfer": 9868566,
+        "decoded": 9864369
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 4727090,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 8,
+      "transfer": 4411120,
+      "decoded": 4487317,
+      "byCategory": {
+       "script": {
+        "requests": 2,
+        "transfer": 40262,
+        "decoded": 117551
+       },
+       "image": {
+        "requests": 3,
+        "transfer": 3843249,
+        "decoded": 3842433
+       },
+       "other": {
+        "requests": 3,
+        "transfer": 527609,
+        "decoded": 527333
+       }
+      }
+     },
+     "throughControl": 14877443,
+     "throughControlConservative": 14877443,
+     "startMs": 0,
+     "controlMs": 2891
+    },
+    "rain": {
+     "requests": 1,
+     "transfer": 2693,
+     "decoded": 4545,
+     "byCategory": {
+      "script": {
+       "requests": 1,
+       "transfer": 2693,
+       "decoded": 4545
+      }
+     },
+     "startMs": 6084
+    },
+    "study": {
+     "requests": 16,
+     "transfer": 8218,
+     "decoded": 15227633,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 1023,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 4,
+       "transfer": 5840,
+       "decoded": 1066958
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 4069
+      },
+      "image": {
+       "requests": 6,
+       "transfer": 921,
+       "decoded": 7478950
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      },
+      "other": {
+       "requests": 3,
+       "transfer": 127,
+       "decoded": 527333
+      }
+     },
+     "startMs": 9488
+    },
+    "warm": {
+     "requests": 25,
+     "transfer": 3769,
+     "decoded": 21444761,
+     "byCategory": {
+      "document": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 773
+      },
+      "script": {
+       "requests": 3,
+       "transfer": 487,
+       "decoded": 1056234
+      },
+      "style": {
+       "requests": 1,
+       "transfer": 180,
+       "decoded": 4069
+      },
+      "image": {
+       "requests": 16,
+       "transfer": 2721,
+       "decoded": 13706802
+      },
+      "environment": {
+       "requests": 1,
+       "transfer": 127,
+       "decoded": 6149550
+      },
+      "other": {
+       "requests": 3,
+       "transfer": 127,
+       "decoded": 527333
+      }
+     },
+     "completed": {
+      "requests": 17,
+      "transfer": 2954,
+      "decoded": 16957444,
+      "byCategory": {
+       "document": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 773
+       },
+       "script": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 938683
+       },
+       "style": {
+        "requests": 1,
+        "transfer": 180,
+        "decoded": 4069
+       },
+       "image": {
+        "requests": 13,
+        "transfer": 2340,
+        "decoded": 9864369
+       },
+       "environment": {
+        "requests": 1,
+        "transfer": 127,
+        "decoded": 6149550
+       }
+      }
+     },
+     "inFlight": {
+      "requests": 0,
+      "transfer": 0,
+      "decoded": 0,
+      "byCategory": {},
+      "transferByMarker": 0,
+      "urls": []
+     },
+     "afterControl": {
+      "requests": 8,
+      "transfer": 815,
+      "decoded": 4487317,
+      "byCategory": {
+       "script": {
+        "requests": 2,
+        "transfer": 307,
+        "decoded": 117551
+       },
+       "image": {
+        "requests": 3,
+        "transfer": 381,
+        "decoded": 3842433
+       },
+       "other": {
+        "requests": 3,
+        "transfer": 127,
+        "decoded": 527333
+       }
+      }
+     },
+     "throughControl": 2954,
+     "throughControlConservative": 2954,
+     "startMs": 12523,
+     "controlMs": 15038
+    }
+   },
+   "repeats": [
+    {
+     "url": "http://127.0.0.1:54566/",
+     "count": 2,
+     "transfers": [
+      1023,
+      127
+     ],
+     "statuses": [
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 127
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js",
+     "count": 3,
+     "transfers": [
+      279008,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/index-5QuLBC1R.css",
+     "count": 3,
+     "transfers": [
+      1756,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/diff-CYIYowSD.png",
+     "count": 3,
+     "transfers": [
+      867083,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/nor_gl-BxGD78Bv.png",
+     "count": 3,
+     "transfers": [
+      1962239,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/arm-Biz9Tqp6.png",
+     "count": 3,
+     "transfers": [
+      808163,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/diff-B_G3GE7C.jpg",
+     "count": 2,
+     "transfers": [
+      139855,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DwEpMCgW.jpg",
+     "count": 2,
+     "transfers": [
+      143363,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/arm-Bv9vA1f3.jpg",
+     "count": 2,
+     "transfers": [
+      114964,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/ridges-Tz9dkjxu.png",
+     "count": 2,
+     "transfers": [
+      624012,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/bark-C8ANRV_t.jpg",
+     "count": 2,
+     "transfers": [
+      275297,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/grass-DYMd8c8u.jpg",
+     "count": 2,
+     "transfers": [
+      578433,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/leaf-cluster-DeAgAD5g.png",
+     "count": 2,
+     "transfers": [
+      47111,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "count": 3,
+     "transfers": [
+      4727090,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold",
+      "study",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/diff-BBZpmQ5A.png",
+     "count": 2,
+     "transfers": [
+      1315344,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DWZMrlqP.png",
+     "count": 2,
+     "transfers": [
+      1363262,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/arm-HGwC1jIV.png",
+     "count": 2,
+     "transfers": [
+      1629440,
+      180
+     ],
+     "statuses": [
+      200,
+      304
+     ],
+     "phases": [
+      "cold",
+      "warm"
+     ],
+     "cached": [
+      null,
+      null
+     ],
+     "extraTransfer": 180
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/textureLoader-CUzyt24O.js",
+     "count": 3,
+     "transfers": [
+      24773,
+      180,
+      180
+     ],
+     "statuses": [
+      200,
+      304,
+      304
+     ],
+     "phases": [
+      "cold:afterControl",
+      "study",
+      "warm:afterControl"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 360
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/diff-C0NcPeN-.ktx2",
+     "count": 3,
+     "transfers": [
+      1338235,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold:afterControl",
+      "study",
+      "warm:afterControl"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DThQqQ0j.ktx2",
+     "count": 3,
+     "transfers": [
+      1265897,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold:afterControl",
+      "study",
+      "warm:afterControl"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/arm-CAD1jDOp.ktx2",
+     "count": 3,
+     "transfers": [
+      1239117,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold:afterControl",
+      "study",
+      "warm:afterControl"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-o4Hde_L7.js",
+     "count": 3,
+     "transfers": [
+      15489,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold:afterControl",
+      "study",
+      "warm:afterControl"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    },
+    {
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-VXdx5NbI.wasm",
+     "count": 3,
+     "transfers": [
+      527609,
+      127,
+      127
+     ],
+     "statuses": [
+      200,
+      200,
+      200
+     ],
+     "phases": [
+      "cold:afterControl",
+      "study",
+      "warm:afterControl"
+     ],
+     "cached": [
+      null,
+      null,
+      null
+     ],
+     "extraTransfer": 254
+    }
+   ],
+   "requests": [
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 0,
+     "finishedMs": 4,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 279008,
+     "headers": 356,
+     "decoded": 938683,
+     "contentLength": null,
+     "sentMs": 6,
+     "finishedMs": 28,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/index-5QuLBC1R.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1756,
+     "headers": 347,
+     "decoded": 4069,
+     "contentLength": null,
+     "sentMs": 6,
+     "finishedMs": 11,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 867083,
+     "headers": 322,
+     "decoded": 866761,
+     "contentLength": 866761,
+     "sentMs": 114,
+     "finishedMs": 120,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1962239,
+     "headers": 324,
+     "decoded": 1961915,
+     "contentLength": 1961915,
+     "sentMs": 114,
+     "finishedMs": 121,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 808163,
+     "headers": 322,
+     "decoded": 807841,
+     "contentLength": 807841,
+     "sentMs": 114,
+     "finishedMs": 120,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/diff-B_G3GE7C.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 139855,
+     "headers": 323,
+     "decoded": 139532,
+     "contentLength": 139532,
+     "sentMs": 114,
+     "finishedMs": 118,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DwEpMCgW.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 143363,
+     "headers": 323,
+     "decoded": 143040,
+     "contentLength": 143040,
+     "sentMs": 114,
+     "finishedMs": 119,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/arm-Bv9vA1f3.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 114964,
+     "headers": 323,
+     "decoded": 114641,
+     "contentLength": 114641,
+     "sentMs": 114,
+     "finishedMs": 118,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 624012,
+     "headers": 322,
+     "decoded": 623690,
+     "contentLength": 623690,
+     "sentMs": 114,
+     "finishedMs": 121,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 275297,
+     "headers": 323,
+     "decoded": 274974,
+     "contentLength": 274974,
+     "sentMs": 139,
+     "finishedMs": 142,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 578433,
+     "headers": 323,
+     "decoded": 578110,
+     "contentLength": 578110,
+     "sentMs": 139,
+     "finishedMs": 142,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/leaf-cluster-DeAgAD5g.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 47111,
+     "headers": 320,
+     "decoded": 46791,
+     "contentLength": 46791,
+     "sentMs": 139,
+     "finishedMs": 141,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 4727090,
+     "headers": 289,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 182,
+     "finishedMs": 337,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1315344,
+     "headers": 324,
+     "decoded": 1315020,
+     "contentLength": 1315020,
+     "sentMs": 183,
+     "finishedMs": 188,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1363262,
+     "headers": 324,
+     "decoded": 1362938,
+     "contentLength": 1362938,
+     "sentMs": 183,
+     "finishedMs": 188,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold",
+     "url": "http://127.0.0.1:54566/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1629440,
+     "headers": 324,
+     "decoded": 1629116,
+     "contentLength": 1629116,
+     "sentMs": 183,
+     "finishedMs": 189,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "http://127.0.0.1:54566/assets/textureLoader-CUzyt24O.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": null,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 24773,
+     "headers": 355,
+     "decoded": 60022,
+     "contentLength": null,
+     "sentMs": 2891,
+     "finishedMs": 2893,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "http://127.0.0.1:54566/assets/diff-C0NcPeN-.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1338235,
+     "headers": 272,
+     "decoded": 1337963,
+     "contentLength": 1337963,
+     "sentMs": 3476,
+     "finishedMs": 3483,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DThQqQ0j.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1265897,
+     "headers": 272,
+     "decoded": 1265625,
+     "contentLength": 1265625,
+     "sentMs": 3476,
+     "finishedMs": 3482,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "http://127.0.0.1:54566/assets/arm-CAD1jDOp.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1239117,
+     "headers": 272,
+     "decoded": 1238845,
+     "contentLength": 1238845,
+     "sentMs": 3476,
+     "finishedMs": 3482,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-o4Hde_L7.js",
+     "type": "Fetch",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 15489,
+     "headers": 302,
+     "decoded": 57529,
+     "contentLength": null,
+     "sentMs": 3493,
+     "finishedMs": 3494,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-VXdx5NbI.wasm",
+     "type": "Fetch",
+     "category": "other",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "application/wasm",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 527609,
+     "headers": 276,
+     "decoded": 527333,
+     "contentLength": 527333,
+     "sentMs": 3493,
+     "finishedMs": 3494,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "blob:http://127.0.0.1:54566/a8f58704-0aaa-47ac-88cb-5815092ee649",
+     "type": "Script",
+     "category": "other",
+     "status": null,
+     "wireStatus": null,
+     "mime": null,
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": null,
+     "cache": null,
+     "transfer": 0,
+     "headers": 0,
+     "decoded": 0,
+     "contentLength": null,
+     "sentMs": 3497,
+     "finishedMs": null,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "cold:afterControl",
+     "url": "blob:http://127.0.0.1:54566/a8f58704-0aaa-47ac-88cb-5815092ee649",
+     "type": "Script",
+     "category": "other",
+     "status": null,
+     "wireStatus": null,
+     "mime": null,
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": null,
+     "cache": null,
+     "transfer": 0,
+     "headers": 0,
+     "decoded": 0,
+     "contentLength": null,
+     "sentMs": 3497,
+     "finishedMs": null,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "rain",
+     "url": "http://127.0.0.1:54566/assets/rain-DVKMZsNm.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 2693,
+     "headers": 354,
+     "decoded": 4545,
+     "contentLength": null,
+     "sentMs": 6119,
+     "finishedMs": 6120,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/?sunrise",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 1023,
+     "headers": 238,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 9532,
+     "finishedMs": 9534,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 938683,
+     "contentLength": null,
+     "sentMs": 9565,
+     "finishedMs": 9568,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/index-5QuLBC1R.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4069,
+     "contentLength": null,
+     "sentMs": 9565,
+     "finishedMs": 9568,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/sunrise-FHhzLXX6.js",
+     "type": "Script",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 200,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 5353,
+     "headers": 355,
+     "decoded": 10724,
+     "contentLength": null,
+     "sentMs": 9594,
+     "finishedMs": 9596,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/textureLoader-CUzyt24O.js",
+     "type": "Script",
+     "category": "script",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 60022,
+     "contentLength": null,
+     "sentMs": 9596,
+     "finishedMs": 9597,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 9597,
+     "finishedMs": 9598,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 9597,
+     "finishedMs": 9603,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 9597,
+     "finishedMs": 9604,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 9597,
+     "finishedMs": 9616,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/diff-C0NcPeN-.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 1337963,
+     "contentLength": 1337963,
+     "sentMs": 9599,
+     "finishedMs": 9606,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DThQqQ0j.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 1265625,
+     "contentLength": 1265625,
+     "sentMs": 9599,
+     "finishedMs": 9606,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/arm-CAD1jDOp.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 1238845,
+     "contentLength": 1238845,
+     "sentMs": 9599,
+     "finishedMs": 9606,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-o4Hde_L7.js",
+     "type": "Fetch",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 57529,
+     "contentLength": null,
+     "sentMs": 9611,
+     "finishedMs": 9617,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-VXdx5NbI.wasm",
+     "type": "Fetch",
+     "category": "other",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "application/wasm",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 527333,
+     "contentLength": 527333,
+     "sentMs": 9611,
+     "finishedMs": 9617,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "study",
+     "url": "blob:http://127.0.0.1:54566/5008c88d-e93b-45d6-8e33-6c855de1e3f0",
+     "type": "Script",
+     "category": "other",
+     "status": null,
+     "wireStatus": null,
+     "mime": null,
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": null,
+     "cache": null,
+     "transfer": 0,
+     "headers": 0,
+     "decoded": 0,
+     "contentLength": null,
+     "sentMs": 9669,
+     "finishedMs": null,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/?sunrise"
+    },
+    {
+     "phase": "study",
+     "url": "blob:http://127.0.0.1:54566/5008c88d-e93b-45d6-8e33-6c855de1e3f0",
+     "type": "Script",
+     "category": "other",
+     "status": null,
+     "wireStatus": null,
+     "mime": null,
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": null,
+     "cache": null,
+     "transfer": 0,
+     "headers": 0,
+     "decoded": 0,
+     "contentLength": null,
+     "sentMs": 9669,
+     "finishedMs": null,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/?sunrise"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/",
+     "type": "Document",
+     "category": "document",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/html",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 773,
+     "contentLength": null,
+     "sentMs": 12528,
+     "finishedMs": 12530,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "other"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js",
+     "type": "Script",
+     "category": "script",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 938683,
+     "contentLength": null,
+     "sentMs": 12541,
+     "finishedMs": 12543,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/index-5QuLBC1R.css",
+     "type": "Stylesheet",
+     "category": "style",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "text/css",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 4069,
+     "contentLength": null,
+     "sentMs": 12541,
+     "finishedMs": 12542,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/diff-CYIYowSD.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 866761,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12632,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-BxGD78Bv.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1961915,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12633,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/arm-Biz9Tqp6.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 807841,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12633,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/diff-B_G3GE7C.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 139532,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12633,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DwEpMCgW.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 143040,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12633,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/arm-Bv9vA1f3.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 114641,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12633,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/ridges-Tz9dkjxu.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 623690,
+     "contentLength": null,
+     "sentMs": 12631,
+     "finishedMs": 12634,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/bark-C8ANRV_t.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 274974,
+     "contentLength": null,
+     "sentMs": 12655,
+     "finishedMs": 12657,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/grass-DYMd8c8u.jpg",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/jpeg",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 578110,
+     "contentLength": null,
+     "sentMs": 12656,
+     "finishedMs": 12657,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/leaf-cluster-DeAgAD5g.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 46791,
+     "contentLength": null,
+     "sentMs": 12657,
+     "finishedMs": 12658,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/diff-BBZpmQ5A.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1315020,
+     "contentLength": null,
+     "sentMs": 12693,
+     "finishedMs": 12694,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DWZMrlqP.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1362938,
+     "contentLength": null,
+     "sentMs": 12693,
+     "finishedMs": 12694,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/arm-HGwC1jIV.png",
+     "type": "Image",
+     "category": "image",
+     "status": 304,
+     "wireStatus": 304,
+     "mime": "image/png",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 1629116,
+     "contentLength": null,
+     "sentMs": 12693,
+     "finishedMs": 12694,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm",
+     "url": "http://127.0.0.1:54566/assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+     "type": "Fetch",
+     "category": "environment",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 6149550,
+     "contentLength": null,
+     "sentMs": 12693,
+     "finishedMs": 12710,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "http://127.0.0.1:54566/assets/textureLoader-CUzyt24O.js",
+     "type": "Script",
+     "category": "script",
+     "status": 304,
+     "wireStatus": null,
+     "mime": "text/javascript",
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 180,
+     "headers": 180,
+     "decoded": 60022,
+     "contentLength": null,
+     "sentMs": 15039,
+     "finishedMs": 15039,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "http://127.0.0.1:54566/assets/diff-C0NcPeN-.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 1337963,
+     "contentLength": 1337963,
+     "sentMs": 15578,
+     "finishedMs": 15580,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "http://127.0.0.1:54566/assets/nor_gl-DThQqQ0j.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 1265625,
+     "contentLength": 1265625,
+     "sentMs": 15579,
+     "finishedMs": 15580,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "http://127.0.0.1:54566/assets/arm-CAD1jDOp.ktx2",
+     "type": "Fetch",
+     "category": "image",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "image/ktx2",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 1238845,
+     "contentLength": 1238845,
+     "sentMs": 15579,
+     "finishedMs": 15580,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-o4Hde_L7.js",
+     "type": "Fetch",
+     "category": "script",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "text/javascript",
+     "encoding": "gzip",
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 57529,
+     "contentLength": null,
+     "sentMs": 15584,
+     "finishedMs": 15585,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "http://127.0.0.1:54566/assets/basis_transcoder-VXdx5NbI.wasm",
+     "type": "Fetch",
+     "category": "other",
+     "status": 200,
+     "wireStatus": 304,
+     "mime": "application/wasm",
+     "encoding": null,
+     "cacheControl": "no-cache",
+     "protocol": "http/1.1",
+     "cache": null,
+     "transfer": 127,
+     "headers": 127,
+     "decoded": 527333,
+     "contentLength": 527333,
+     "sentMs": 15584,
+     "finishedMs": 15586,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/assets/index-D4OcqYgR.js"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "blob:http://127.0.0.1:54566/a2ff5dc7-c3eb-47e0-97a7-a94aabf3557a",
+     "type": "Script",
+     "category": "other",
+     "status": null,
+     "wireStatus": null,
+     "mime": null,
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": null,
+     "cache": null,
+     "transfer": 0,
+     "headers": 0,
+     "decoded": 0,
+     "contentLength": null,
+     "sentMs": 15589,
+     "finishedMs": null,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    },
+    {
+     "phase": "warm:afterControl",
+     "url": "blob:http://127.0.0.1:54566/a2ff5dc7-c3eb-47e0-97a7-a94aabf3557a",
+     "type": "Script",
+     "category": "other",
+     "status": null,
+     "wireStatus": null,
+     "mime": null,
+     "encoding": null,
+     "cacheControl": null,
+     "protocol": null,
+     "cache": null,
+     "transfer": 0,
+     "headers": 0,
+     "decoded": 0,
+     "contentLength": null,
+     "sentMs": 15590,
+     "finishedMs": null,
+     "inFlightAtControl": false,
+     "failed": null,
+     "initiator": "http://127.0.0.1:54566/"
+    }
+   ],
+   "errors": [],
+   "notes": [],
+   "budget": {
+    "limit": 30000000,
+    "throughControl": 14877443,
+    "conservative": 14877443,
+    "uncompressed": 16962871,
+    "pass": true
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "rank": 1,
+   "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+   "source": null,
+   "category": "environment",
+   "transfer": 4727090,
+   "decoded": 6149550,
+   "share": 0.3177,
+   "encoding": "gzip",
+   "fileBytes": 6149550,
+   "gzip": 4723894,
+   "brotli": 4075898,
+   "bestCompressed": 4075898,
+   "compressionSaving": 650903,
+   "leads": [
+    "Served with gzip; Brotli 11 would save 650903 bytes (measured on the file)",
+    "Radiance HDR environment; resolution, prefiltering or a compressed HDR format could be reviewed (not measured)"
+   ]
+  },
+  {
+   "rank": 2,
+   "path": "assets/nor_gl-BxGD78Bv.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1962239,
+   "decoded": 1961915,
+   "share": 0.1319,
+   "encoding": null,
+   "fileBytes": 1961915,
+   "gzip": 1962533,
+   "brotli": 1961923,
+   "bestCompressed": 1961923,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 3,
+   "path": "assets/arm-HGwC1jIV.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1629440,
+   "decoded": 1629116,
+   "share": 0.1095,
+   "encoding": null,
+   "fileBytes": 1629116,
+   "gzip": 1629634,
+   "brotli": 1629124,
+   "bestCompressed": 1629124,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 4,
+   "path": "assets/nor_gl-DWZMrlqP.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1363262,
+   "decoded": 1362938,
+   "share": 0.0916,
+   "encoding": null,
+   "fileBytes": 1362938,
+   "gzip": 1363376,
+   "brotli": 1362946,
+   "bestCompressed": 1362946,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 5,
+   "path": "assets/diff-BBZpmQ5A.png",
+   "source": null,
+   "category": "image",
+   "transfer": 1315344,
+   "decoded": 1315020,
+   "share": 0.0884,
+   "encoding": null,
+   "fileBytes": 1315020,
+   "gzip": 1315443,
+   "brotli": 1315028,
+   "bestCompressed": 1315028,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 6,
+   "path": "assets/diff-CYIYowSD.png",
+   "source": null,
+   "category": "image",
+   "transfer": 867083,
+   "decoded": 866761,
+   "share": 0.0583,
+   "encoding": null,
+   "fileBytes": 866761,
+   "gzip": 867044,
+   "brotli": 866766,
+   "bestCompressed": 866766,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 7,
+   "path": "assets/arm-Biz9Tqp6.png",
+   "source": null,
+   "category": "image",
+   "transfer": 808163,
+   "decoded": 807841,
+   "share": 0.0543,
+   "encoding": null,
+   "fileBytes": 807841,
+   "gzip": 808109,
+   "brotli": 807846,
+   "bestCompressed": 807846,
+   "compressionSaving": 0,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 8,
+   "path": "assets/ridges-Tz9dkjxu.png",
+   "source": null,
+   "category": "image",
+   "transfer": 624012,
+   "decoded": 623690,
+   "share": 0.0419,
+   "encoding": null,
+   "fileBytes": 623690,
+   "gzip": 580767,
+   "brotli": 579059,
+   "bestCompressed": 579059,
+   "compressionSaving": 44631,
+   "leads": [
+    "Served without Content-Encoding; Brotli 11 would save 44631 bytes (measured on the file)",
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 9,
+   "path": "assets/grass-DYMd8c8u.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 578433,
+   "decoded": 578110,
+   "share": 0.0389,
+   "encoding": null,
+   "fileBytes": 578110,
+   "gzip": 578095,
+   "brotli": 578115,
+   "bestCompressed": 578095,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 10,
+   "path": "assets/index-D4OcqYgR.js",
+   "source": null,
+   "category": "script",
+   "transfer": 279008,
+   "decoded": 938683,
+   "share": 0.0188,
+   "encoding": "gzip",
+   "fileBytes": 938683,
+   "gzip": 277749,
+   "brotli": 225423,
+   "bestCompressed": 225423,
+   "compressionSaving": 53229,
+   "leads": [
+    "Served with gzip; Brotli 11 would save 53229 bytes (measured on the file)"
+   ]
+  },
+  {
+   "rank": 11,
+   "path": "assets/bark-C8ANRV_t.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 275297,
+   "decoded": 274974,
+   "share": 0.0185,
+   "encoding": null,
+   "fileBytes": 274974,
+   "gzip": 274849,
+   "brotli": 274979,
+   "bestCompressed": 274849,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 12,
+   "path": "assets/nor_gl-DwEpMCgW.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 143363,
+   "decoded": 143040,
+   "share": 0.0096,
+   "encoding": null,
+   "fileBytes": 143040,
+   "gzip": 143045,
+   "brotli": 143045,
+   "bestCompressed": 143045,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 13,
+   "path": "assets/diff-B_G3GE7C.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 139855,
+   "decoded": 139532,
+   "share": 0.0094,
+   "encoding": null,
+   "fileBytes": 139532,
+   "gzip": 139546,
+   "brotli": 139537,
+   "bestCompressed": 139537,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 14,
+   "path": "assets/arm-Bv9vA1f3.jpg",
+   "source": null,
+   "category": "image",
+   "transfer": 114964,
+   "decoded": 114641,
+   "share": 0.0077,
+   "encoding": null,
+   "fileBytes": 114641,
+   "gzip": 114630,
+   "brotli": 114646,
+   "bestCompressed": 114630,
+   "compressionSaving": 0,
+   "leads": []
+  },
+  {
+   "rank": 15,
+   "path": "assets/leaf-cluster-DeAgAD5g.png",
+   "source": null,
+   "category": "image",
+   "transfer": 47111,
+   "decoded": 46791,
+   "share": 0.0032,
+   "encoding": null,
+   "fileBytes": 46791,
+   "gzip": 46652,
+   "brotli": 46650,
+   "bestCompressed": 46650,
+   "compressionSaving": 141,
+   "leads": [
+    "Lossless PNG texture; a GPU-compressed or lossy format could be smaller (not measured)"
+   ]
+  },
+  {
+   "rank": 16,
+   "path": "assets/index-5QuLBC1R.css",
+   "source": null,
+   "category": "style",
+   "transfer": 1756,
+   "decoded": 4069,
+   "share": 0.0001,
+   "encoding": "gzip",
+   "fileBytes": 4069,
+   "gzip": 1392,
+   "brotli": 1192,
+   "bestCompressed": 1192,
+   "compressionSaving": 217,
+   "leads": [
+    "Served with gzip; Brotli 11 would save 217 bytes (measured on the file)"
+   ]
+  },
+  {
+   "rank": 17,
+   "path": "index.html",
+   "source": null,
+   "category": "document",
+   "transfer": 1023,
+   "decoded": 773,
+   "share": 0.0001,
+   "encoding": null,
+   "fileBytes": 773,
+   "gzip": 469,
+   "brotli": 337,
+   "bestCompressed": 337,
+   "compressionSaving": 448,
+   "leads": [
+    "Served without Content-Encoding; Brotli 11 would save 448 bytes (measured on the file)"
+   ]
+  }
+ ]
+}

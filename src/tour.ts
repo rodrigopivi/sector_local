@@ -185,4 +185,5 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
     })
   }
   update()
+  return update
 }
