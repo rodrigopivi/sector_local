@@ -1,14 +1,14 @@
 # INPUT_01 — Map controls
 
 Milestone: A3
-Depends on: CORE_03
+Depends on: CORE_07
 Priority: required
 Owner: unassigned
 Blocked by: none
 
 ## Outcome
 
-Map TASK.md actions to keyboard, pointer lock and simultaneous touch joystick, look and buttons. Support pause, focus loss and resize.
+Map TASK.md actions to camera-relative keyboard movement, third-person orbit with pointer lock and simultaneous touch joystick, look and buttons. Support pause, focus loss and resize.
 
 ## Acceptance
 

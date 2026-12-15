@@ -1,7 +1,7 @@
 # CORE_04 — Manage parts
 
 Milestone: A3
-Depends on: CORE_03
+Depends on: CORE_07
 Priority: required
 Owner: unassigned
 Blocked by: none

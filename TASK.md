@@ -1,13 +1,13 @@
 # Project: "El Fuego del Apu" — a browser 3D game in Arequipa's Plaza de Armas
 
-You are building a complete, playable first-person 3D browser game. Work autonomously
+You are building a complete, playable third-person 3D browser game. Work autonomously
 through both phases below, testing as you go. Do not stop at a prototype: the goal is a
 polished, shareable game that people from Arequipa will recognize as THEIR plaza.
 
 ## 1. Vision
-A ~30-minute first-person game: a calm, photorealistic morning in Arequipa's Plaza de
+A ~30-minute third-person game: a calm, photorealistic morning in Arequipa's Plaza de
 Armas → a mystery with three riddles → an earthquake and an eruption of the Misti volcano
-→ FPS combat in the burning plaza and in tunnels under the Cathedral.
+→ third-person combat in the burning plaza and in tunnels under the Cathedral.
 Priorities, in order: (1) the plaza looks and feels real, (2) it is fun and easy to
 play, (3) it runs smoothly in a browser.
 
@@ -42,8 +42,7 @@ before fixing the stone location or lock combination.
      towers. Align the fictional seal below the tallest central group of pipes.
 
 ## 3. Visual quality (most important)
-- Aim for photorealism throughout, indoors and outdoors, from the player's eye
-  level. Match the photos for scale, surface texture, weathering and how light
+- Aim for photorealism throughout, indoors and outdoors, from the follow camera and at pedestrian height. Match the photos for scale, surface texture, weathering and how light
   falls across the stone. Keep that realism through dusk, night and the eruption.
 - Stack: TypeScript + Vite + Three.js (WebGL2; WebGPU renderer if available with
   fallback). Physics/collision: Rapier or a simple capsule-vs-mesh system.
@@ -68,7 +67,9 @@ before fixing the stone location or lock combination.
   fountain water, ambient city sound, Cathedral bells.
 
 ## 4. Gameplay — keep it simple
-Controls (desktop): WASD move, mouse look, Shift sprint, Space jump, E interact, LMB
+Play as one visible protagonist throughout the game. Follow behind the character, allow free camera orbit and keep the camera clear of walls. Walk, sprint, turn and jump with the same character.
+
+Controls (desktop): WASD move relative to camera, mouse orbit, Shift sprint, Space jump, E interact, LMB
 shoot, RMB aim, R reload, F flashlight, H hint. Mobile: virtual joystick + touch-look +
 buttons. Settings: mouse sensitivity, quality (Low/Medium/High), volume.
 UI language: Spanish by default, English toggle.
