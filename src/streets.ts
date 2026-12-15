@@ -106,18 +106,23 @@ export function streets(source:MeshStandardMaterial){
       if(level)piece(0,base,.05,width,.17,.34,trim)
       const sill=level ? .68:.12, head=rise-.78
       const middle=base+(head+sill)/2
-      const w=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
+      const standardWidth=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
+      const sideEntry=level===0 && count>1 ? (seed+2)%count : -1
       piece(0,base+head+.39,-.16,width,.78,.36,tint,false,'head')
       piece(0,base+sill/2,-.16,width,sill,.36,tint,false,'sill')
+      // Span the masonry between actual jambs so the smaller entry stays
+      // centered under its window without leaving gaps at either end.
+      let previousRight=-width/2
       for(let i=0;i<=count;i++){
-        const u=(i-count/2)*span
-        const edge=i===0||i===count
-        const pier=(span-w)/(edge?2:1)
-        piece(u+(i===0?1:i===count?-1:0)*pier/2,middle,-.16,pier,head-sill,.36,tint,false,'pier')
+        const c=(i+.5)*span-width/2
+        const narrow=i===sideEntry
+        const w=narrow?1.32:standardWidth
+        const left=i===count ? width/2 : c-w/2
+        piece((previousRight+left)/2,middle,-.16,left-previousRight,head-sill,.36,tint,false,'pier')
         if(i===count)break
-        const c=u+span/2, lit=(seed+level*3+i*7)%5===0
-        const cornerDoor=!level && i===0 && seed%2===0
-        const frame=joinery[(seed+level+Number(cornerDoor))%joinery.length]!
+        previousRight=c+w/2
+        const lit=(seed+level*3+i*7)%5===0
+        const frame=joinery[(seed+level+Number(narrow))%joinery.length]!
         const transom=base+head-.53
         // Recess glazing behind the wood. Ground-floor light comes through
         // the fanlight only, leaving the paired door panels opaque.
