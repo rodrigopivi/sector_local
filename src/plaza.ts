@@ -12,7 +12,7 @@ import { cathedral } from './cathedral'
 import {
   Mesh, PlaneGeometry, BoxGeometry, Color, ExtrudeGeometry,
   InstancedMesh, Matrix4, MeshStandardMaterial, Object3D,
-  PerspectiveCamera, Scene, Shape, Vector2, type BufferGeometry,
+  PerspectiveCamera, Scene, Shape, Vector2, type BufferGeometry, type Box3,
 } from 'three/webgpu'
 import plan from '../tasks/evidence/REF_01/plan.json'
 
@@ -78,6 +78,7 @@ export async function plazaScene(detailed:boolean) {
   scene.add(pileta.root)
   scene.environment=pileta.env
 
+  const arcadeBounds=new Map<Object3D,Box3>()
   const cathedralFrame=new Matrix4()
   let updateDetail: (camera:PerspectiveCamera)=>void = ()=>{}
   for(const [name,edge] of Object.entries(plan.fronts)) {
@@ -98,6 +99,13 @@ export async function plazaScene(detailed:boolean) {
     else {
       const portal=name as keyof typeof estimates.bays
       const run=portales(portal,length,estimates.bays[portal],estimates.floor,sillar)
+      // Each static batch spans a long, shallow row. Keep its bounds local
+      // so the test follows the surveyed orientation of each frontage.
+      for(const batch of run.children){
+        if(!(batch instanceof InstancedMesh))continue
+        batch.computeBoundingBox()
+        arcadeBounds.set(batch,batch.boundingBox!.clone().expandByScalar(.01))
+      }
       if(portal==='Municipal')run.add(municipalFlag())
       run.applyMatrix4(origin.matrix)
       scene.add(run)
@@ -143,5 +151,5 @@ export async function plazaScene(detailed:boolean) {
     pileta.animate(time)
     rain?.animate(time)
   }
-  return {scene,camera,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
+  return {scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
 }

@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, ColorManagement, PCFShadowMap, SRGBColorSpace,
+  ACESFilmicToneMapping, ColorManagement, Frustum, Matrix4, type Box3, type Object3D, PCFShadowMap, SRGBColorSpace,
   WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
 } from 'three/webgpu'
 
@@ -49,4 +49,21 @@ export function displayScene(renderer: WebGPURenderer, scene: Scene, camera: Per
   window.addEventListener('resize', resize)
   resize()
   return backend
+}
+
+// Three has already rejected distant spheres here. The sphere around an entire
+// arcade can still reach well behind the player. Test its box in local space.
+// Never hide the object globally, since a shadow or reflection can need it.
+export function cullArcades(renderer:WebGPURenderer,eye:PerspectiveCamera,bounds:ReadonlyMap<Object3D,Box3>){
+  const clip=new Matrix4(),frustum=new Frustum()
+  renderer.setRenderObjectFunction((...args)=>{
+    const [object,,camera]=args
+    const box=camera===eye && bounds.get(object)
+    if(box){
+      clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(object.matrixWorld)
+      frustum.setFromProjectionMatrix(clip,camera.coordinateSystem,camera.reversedDepth)
+      if(!frustum.intersectsBox(box))return
+    }
+    renderer.renderObject(...args)
+  })
 }

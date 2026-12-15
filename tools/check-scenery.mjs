@@ -4,7 +4,8 @@ import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const out=process.env.SCENERY_DIR || 'qa-output/ART_03/replay'
-const modes=process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
+const arcades=process.argv.includes('--arcades')
+const modes=arcades?['high','low']:process.argv.includes('--baseline')?['original']:['high','low','fallback','wet-upgrade']
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
@@ -21,13 +22,20 @@ try{
   page.on('request',r=>assets.push(new URL(r.url()).pathname))
   await page.addInitScript(force=>{
     if(force)Object.defineProperty(navigator,'gpu',{value:undefined})
-    let seed=419,draws=0
+    let seed=419,draws=0,vertices=0
     Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
     for(const proto of [globalThis.GPURenderPassEncoder?.prototype,WebGL2RenderingContext.prototype]){
       if(!proto)continue
       for(const key of ['draw','drawIndexed','drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){
         const fn=proto[key]
-        if(fn)proto[key]=function(...args){draws++;return fn.apply(this,args)}
+        if(fn)proto[key]=function(...args){
+          draws++
+          const gl=proto===WebGL2RenderingContext.prototype
+          const count=gl?args[key.startsWith('drawArrays')?2:1]:args[0]
+          const instances=gl?(key.endsWith('Instanced')?args.at(-1):1):(args[1]??1)
+          vertices+=count*instances
+          return fn.apply(this,args)
+        }
       }
     }
     const raf=requestAnimationFrame.bind(window)
@@ -35,9 +43,9 @@ try{
     window.paint=()=>new Promise(resolve=>raf(resolve))
     window.frames=[]
     window.requestAnimationFrame=cb=>raf(()=>{
-      const count=draws,start=performance.now()
+      const count=draws,submitted=vertices,start=performance.now()
       cb(window.sim)
-      if(draws>count)window.frames.push({draws:draws-count,cpu:performance.now()-start})
+      if(draws>count)window.frames.push({draws:draws-count,vertices:vertices-submitted,cpu:performance.now()-start})
     })
   },webgl)
   let resume
@@ -71,7 +79,12 @@ try{
   await page.addStyleTag({content:'body > :not(canvas){visibility:hidden!important}'})
   for(const [pose,mood,wet] of [
     ['Adoquines','Amanecer'],['Juntas','Amanecer'],['Calle Flores','Amanecer'],['Órgano','Amanecer'],
-    ['Pileta','Noche'],['Catedral','Noche'],['Catedral','Noche',true],['Adoquines','Noche',true]
+    ...(arcades?[
+      ['Bóvedas','Amanecer'],['Galería municipal','Amanecer'],['Soportales','Tarde'],
+      ['Misti','Amanecer'],['Bandera','Ocaso']
+    ]:[]),
+    ['Pileta','Noche'],['Catedral','Noche'],['Catedral','Noche',true],['Adoquines','Noche',true],
+    ...(arcades?[['Calle Flores','Noche',true]]:[])
   ]){
     if(delayed && !wet)continue
     await page.selectOption('select',{label:pose},{force:true})

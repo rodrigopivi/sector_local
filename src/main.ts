@@ -2,7 +2,7 @@ import { framePacer } from './framePacing'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
 import { lightPlaza } from './lighting'
 import './style.css'
-import { createRenderer, displayScene } from './renderer'
+import { createRenderer, displayScene, cullArcades } from './renderer'
 import { calibrationScene } from './calibration'
 import { plazaScene } from './plaza'
 import { setupTour } from './tour'
@@ -35,11 +35,12 @@ async function start() {
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     new URLSearchParams(location.search).get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {scene,camera,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
+  const {scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
     console.error(error)
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
   })
+  cullArcades(renderer,camera,arcadeBounds)
   const lighting=lightPlaza(renderer,scene,camera,reflections,setRain)
   if(new URLSearchParams(location.search).has('rainAudit')){
     renderer.domElement.addEventListener('sample',()=>lighting.render())
