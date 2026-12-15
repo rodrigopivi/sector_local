@@ -1,0 +1,57 @@
+[
+  {
+    "run": "production",
+    "waitedSeconds": 15,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:25:37.284Z",
+    "exit": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 2,
+    "end": "2026-12-15T17:25:50.306Z"
+  },
+  {
+    "run": "control",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:25:50.364Z",
+    "exit": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 2,
+    "end": "2026-12-15T17:26:02.863Z"
+  },
+  {
+    "run": "lod-0-1",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:26:02.921Z",
+    "exit": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 2,
+    "end": "2026-12-15T17:26:15.454Z"
+  },
+  {
+    "run": "base-only",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:26:15.517Z",
+    "exit": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 2,
+    "end": "2026-12-15T17:26:28.341Z"
+  },
+  {
+    "run": "no-veil",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:26:28.404Z",
+    "exit": 0,
+    "varied": [],
+    "overlapSamples": 0,
+    "samples": 2,
+    "end": "2026-12-15T17:26:41.328Z"
+  }
+]

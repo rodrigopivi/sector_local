@@ -1,0 +1,586 @@
+{
+  "generated": "2026-12-15T18:11:20.694Z",
+  "detail": "qa-output/QA_17/detail",
+  "poses": {
+    "WebGL 2 wet-Catedral": {
+      "production": {
+        "reference": "5bee3947cfdabfce3d372505a413ad55052b3ec3d4217389d938a7f861e43874",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "5bee3947cfda×12"
+        ]
+      },
+      "control": {
+        "reference": "5bee3947cfdabfce3d372505a413ad55052b3ec3d4217389d938a7f861e43874",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "5bee3947cfda×12"
+        ],
+        "instrumentation": [
+          {
+            "mode": "control",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          },
+          {
+            "mode": "control",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          }
+        ],
+        "matchesProduction": true
+      },
+      "withoutVeil": {
+        "reference": "dabd4798d6ec6b648c7e576a73fc0346cd72ab305735c86f0d5dc3e697826949",
+        "draws": 111,
+        "stable": true
+      },
+      "lod-0-1": {
+        "reference": "589d8509ad7c3b9bf0fbe3999d88126208ddcaa00b3902608e1797d4fa231f4d",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "589d8509ad7c×12"
+        ],
+        "instrumentation": [
+          {
+            "mode": "lod-0-1",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          },
+          {
+            "mode": "lod-0-1",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          }
+        ],
+        "waterPixels": 2021,
+        "changed": 1998,
+        "changedOnWater": 1998,
+        "changedOffWater": 0,
+        "waterGone": 18,
+        "veilContribution": 0.9198109724580964,
+        "maxByChannel": [
+          84,
+          93,
+          104
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          427
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 13.800428830611908,
+        "changeRelativeToVeil": 0.5148539220753648
+      },
+      "base-only": {
+        "reference": "2485d8bf0a02359f2579cf10911dfaa4c231cc36d85eda986f6f4d645e3954ab",
+        "draws": 112,
+        "stable": true,
+        "distinct": [
+          "2485d8bf0a02×12"
+        ],
+        "instrumentation": [
+          {
+            "mode": "base-only",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9729,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          },
+          {
+            "mode": "base-only",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9729,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          }
+        ],
+        "waterPixels": 2021,
+        "changed": 2005,
+        "changedOnWater": 2005,
+        "changedOffWater": 0,
+        "waterGone": 32,
+        "veilContribution": 0.8875310738634965,
+        "maxByChannel": [
+          106,
+          112,
+          111
+        ],
+        "box": [
+          599,
+          329,
+          680,
+          427
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 16.218373742371764,
+        "changeRelativeToVeil": 0.60506042481971
+      }
+    },
+    "WebGL 2 wet-Pileta": {
+      "production": {
+        "reference": "403a55e2c11b72c2da1ee8398ca5bc0ff0000a50ee961477a991d99e53b8adec",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "403a55e2c11b×12"
+        ]
+      },
+      "control": {
+        "reference": "403a55e2c11b72c2da1ee8398ca5bc0ff0000a50ee961477a991d99e53b8adec",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "403a55e2c11b×12"
+        ],
+        "instrumentation": [
+          {
+            "mode": "control",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          },
+          {
+            "mode": "control",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          }
+        ],
+        "matchesProduction": true
+      },
+      "withoutVeil": {
+        "reference": "41570bf33ad78f74fc46318806a775e92a34abbd836c494c8a430a3c93eb96fb",
+        "draws": 92,
+        "stable": true
+      },
+      "lod-0-1": {
+        "reference": "8c476616132f03c6721a7bebc52a48bdd8c3972670728faee16ab0009a3f5465",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "8c476616132f×12"
+        ],
+        "instrumentation": [
+          {
+            "mode": "lod-0-1",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          },
+          {
+            "mode": "lod-0-1",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9987,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          }
+        ],
+        "waterPixels": 17263,
+        "changed": 17066,
+        "changedOnWater": 17066,
+        "changedOffWater": 0,
+        "waterGone": 88,
+        "veilContribution": 0.9260532996659627,
+        "maxByChannel": [
+          110,
+          114,
+          112
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 15.356330494892738,
+        "changeRelativeToVeil": 0.4729502381435212
+      },
+      "base-only": {
+        "reference": "446d62e09f68aeccbc32f707543d97b21d203dd188f4f43979fdfe15bc41c043",
+        "draws": 93,
+        "stable": true,
+        "distinct": [
+          "446d62e09f68×12"
+        ],
+        "instrumentation": [
+          {
+            "mode": "base-only",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9729,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          },
+          {
+            "mode": "base-only",
+            "veilDraws": 18,
+            "checks": 4,
+            "failures": 0,
+            "last": {
+              "unit": 0,
+              "uniform": "nodeUniform1",
+              "bound": true,
+              "sampler": null,
+              "min": 9729,
+              "mag": 9729,
+              "minLod": -1000,
+              "maxLod": 1000,
+              "base": 0,
+              "maxLevel": 1000,
+              "immutableLevels": 9,
+              "veilDraw": 4
+            }
+          }
+        ],
+        "waterPixels": 17263,
+        "changed": 17107,
+        "changedOnWater": 17107,
+        "changedOffWater": 0,
+        "waterGone": 231,
+        "veilContribution": 0.8891920485219283,
+        "maxByChannel": [
+          117,
+          120,
+          116
+        ],
+        "box": [
+          514,
+          256,
+          764,
+          561
+        ],
+        "noOp": false,
+        "meanAbsOnWater": 18.505493444553863,
+        "changeRelativeToVeil": 0.5699393832710198
+      }
+    }
+  },
+  "pairs": {
+    "WebGL 2 wet-Catedral: lod-0-1 vs base-only": {
+      "identical": false,
+      "lodChangesLessThanBaseOnly": true,
+      "pixelsBetween": 1839
+    },
+    "WebGL 2 wet-Pileta: lod-0-1 vs base-only": {
+      "identical": false,
+      "lodChangesLessThanBaseOnly": true,
+      "pixelsBetween": 15886
+    }
+  },
+  "crops": [
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-production.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-control.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-lod-0-1.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-base-only.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-no-veil.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-lod-0-1-diff-x8.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Catedral",
+      "file": "WebGL2-wet-Catedral-crop-base-only-diff-x8.png",
+      "box": [
+        583,
+        313,
+        696,
+        443
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-production.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-control.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-lod-0-1.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-base-only.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-no-veil.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-lod-0-1-diff-x8.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    },
+    {
+      "pose": "WebGL 2 wet-Pileta",
+      "file": "WebGL2-wet-Pileta-crop-base-only-diff-x8.png",
+      "box": [
+        498,
+        240,
+        780,
+        577
+      ],
+      "scale": 2
+    }
+  ]
+}

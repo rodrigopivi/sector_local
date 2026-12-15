@@ -1,0 +1,2404 @@
+[
+  {
+    "batch": "c1",
+    "position": 1,
+    "variant": "control",
+    "run": "c1__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:26:51.677Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:27:33.480Z"
+  },
+  {
+    "batch": "c1",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "c1__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:27:33.538Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:28:14.314Z"
+  },
+  {
+    "batch": "c1",
+    "position": 3,
+    "variant": "base-only",
+    "run": "c1__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:28:14.371Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:28:55.185Z"
+  },
+  {
+    "batch": "c2",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "c2__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:28:55.243Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:29:35.968Z"
+  },
+  {
+    "batch": "c2",
+    "position": 2,
+    "variant": "base-only",
+    "run": "c2__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:29:36.025Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:30:16.989Z"
+  },
+  {
+    "batch": "c2",
+    "position": 3,
+    "variant": "control",
+    "run": "c2__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:30:17.046Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:30:57.959Z"
+  },
+  {
+    "batch": "c3",
+    "position": 1,
+    "variant": "base-only",
+    "run": "c3__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:30:58.017Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:31:38.859Z"
+  },
+  {
+    "batch": "c3",
+    "position": 2,
+    "variant": "control",
+    "run": "c3__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:31:38.917Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:32:19.728Z"
+  },
+  {
+    "batch": "c3",
+    "position": 3,
+    "variant": "lod-0-1",
+    "run": "c3__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:32:19.790Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:33:00.497Z"
+  },
+  {
+    "batch": "c4",
+    "position": 1,
+    "variant": "base-only",
+    "run": "c4__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:33:00.555Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:33:41.596Z"
+  },
+  {
+    "batch": "c4",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "c4__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:33:41.658Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:34:22.422Z"
+  },
+  {
+    "batch": "c4",
+    "position": 3,
+    "variant": "control",
+    "run": "c4__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:34:22.482Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:35:03.154Z"
+  },
+  {
+    "batch": "c5",
+    "position": 1,
+    "variant": "control",
+    "run": "c5__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:35:03.210Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:35:43.765Z"
+  },
+  {
+    "batch": "c5",
+    "position": 2,
+    "variant": "base-only",
+    "run": "c5__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:35:43.821Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:36:24.352Z"
+  },
+  {
+    "batch": "c5",
+    "position": 3,
+    "variant": "lod-0-1",
+    "run": "c5__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:36:24.409Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:37:05.159Z"
+  },
+  {
+    "batch": "c6",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "c6__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:37:05.215Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:37:45.924Z"
+  },
+  {
+    "batch": "c6",
+    "position": 2,
+    "variant": "control",
+    "run": "c6__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:37:45.983Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:38:26.539Z"
+  },
+  {
+    "batch": "c6",
+    "position": 3,
+    "variant": "base-only",
+    "run": "c6__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:38:26.596Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:39:07.223Z"
+  },
+  {
+    "batch": "c7",
+    "position": 1,
+    "variant": "control",
+    "run": "c7__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:39:07.279Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:39:48.033Z"
+  },
+  {
+    "batch": "c7",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "c7__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:39:48.093Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:40:28.662Z"
+  },
+  {
+    "batch": "c7",
+    "position": 3,
+    "variant": "base-only",
+    "run": "c7__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:40:28.727Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:41:09.329Z"
+  },
+  {
+    "batch": "c8",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "c8__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:41:09.385Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:41:50.150Z"
+  },
+  {
+    "batch": "c8",
+    "position": 2,
+    "variant": "base-only",
+    "run": "c8__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:41:50.205Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:42:31.372Z"
+  },
+  {
+    "batch": "c8",
+    "position": 3,
+    "variant": "control",
+    "run": "c8__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:42:31.436Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:43:13.113Z"
+  },
+  {
+    "batch": "c9",
+    "position": 1,
+    "variant": "base-only",
+    "run": "c9__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:43:13.170Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:43:53.976Z"
+  },
+  {
+    "batch": "c9",
+    "position": 2,
+    "variant": "control",
+    "run": "c9__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:43:54.036Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:44:34.766Z"
+  },
+  {
+    "batch": "c9",
+    "position": 3,
+    "variant": "lod-0-1",
+    "run": "c9__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:44:34.824Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:45:15.571Z"
+  },
+  {
+    "batch": "c10",
+    "position": 1,
+    "variant": "base-only",
+    "run": "c10__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:45:15.629Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:45:56.131Z"
+  },
+  {
+    "batch": "c10",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "c10__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:45:56.194Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:46:36.791Z"
+  },
+  {
+    "batch": "c10",
+    "position": 3,
+    "variant": "control",
+    "run": "c10__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:46:36.847Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:47:17.324Z"
+  },
+  {
+    "batch": "c11",
+    "position": 1,
+    "variant": "control",
+    "run": "c11__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:47:17.380Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:47:58.162Z"
+  },
+  {
+    "batch": "c11",
+    "position": 2,
+    "variant": "base-only",
+    "run": "c11__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:47:58.218Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:48:39.203Z"
+  },
+  {
+    "batch": "c11",
+    "position": 3,
+    "variant": "lod-0-1",
+    "run": "c11__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:48:39.261Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:49:19.821Z"
+  },
+  {
+    "batch": "c12",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "c12__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:49:19.878Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:50:00.554Z"
+  },
+  {
+    "batch": "c12",
+    "position": 2,
+    "variant": "control",
+    "run": "c12__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:50:00.610Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:50:41.218Z"
+  },
+  {
+    "batch": "c12",
+    "position": 3,
+    "variant": "base-only",
+    "run": "c12__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:50:41.275Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:51:21.958Z"
+  },
+  {
+    "batch": "c13",
+    "position": 1,
+    "variant": "control",
+    "run": "c13__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:51:22.015Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:52:02.540Z"
+  },
+  {
+    "batch": "c13",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "c13__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:52:02.596Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:52:43.158Z"
+  },
+  {
+    "batch": "c13",
+    "position": 3,
+    "variant": "base-only",
+    "run": "c13__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:52:43.214Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:53:23.918Z"
+  },
+  {
+    "batch": "c14",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "c14__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:53:23.976Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:54:04.560Z"
+  },
+  {
+    "batch": "c14",
+    "position": 2,
+    "variant": "base-only",
+    "run": "c14__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:54:04.617Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:54:45.193Z"
+  },
+  {
+    "batch": "c14",
+    "position": 3,
+    "variant": "control",
+    "run": "c14__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:54:45.258Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:55:26.522Z"
+  },
+  {
+    "batch": "c15",
+    "position": 1,
+    "variant": "base-only",
+    "run": "c15__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:55:26.588Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:56:08.435Z"
+  },
+  {
+    "batch": "c15",
+    "position": 2,
+    "variant": "control",
+    "run": "c15__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:56:08.497Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:56:49.256Z"
+  },
+  {
+    "batch": "c15",
+    "position": 3,
+    "variant": "lod-0-1",
+    "run": "c15__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:56:49.313Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:57:29.891Z"
+  },
+  {
+    "batch": "c16",
+    "position": 1,
+    "variant": "base-only",
+    "run": "c16__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:57:29.949Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:58:10.518Z"
+  },
+  {
+    "batch": "c16",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "c16__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:58:10.574Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:58:51.073Z"
+  },
+  {
+    "batch": "c16",
+    "position": 3,
+    "variant": "control",
+    "run": "c16__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:58:51.137Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Catedral"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T17:59:31.377Z"
+  },
+  {
+    "batch": "c17",
+    "position": 1,
+    "variant": "control",
+    "run": "c17__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T17:59:31.432Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T18:00:12.148Z"
+  },
+  {
+    "batch": "c17",
+    "position": 2,
+    "variant": "base-only",
+    "run": "c17__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:00:12.205Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T18:00:53.417Z"
+  },
+  {
+    "batch": "c17",
+    "position": 3,
+    "variant": "lod-0-1",
+    "run": "c17__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:00:53.478Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T18:01:34.691Z"
+  },
+  {
+    "batch": "c18",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "c18__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:01:34.760Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T18:02:16.462Z"
+  },
+  {
+    "batch": "c18",
+    "position": 2,
+    "variant": "control",
+    "run": "c18__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:02:16.521Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 6490,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T18:02:57.574Z"
+  },
+  {
+    "batch": "c18",
+    "position": 3,
+    "variant": "base-only",
+    "run": "c18__base-only",
+    "indexHtml": "8d4adad8e87cedf743890b70b73f546d79b55e5fbfeea486db93063d5cf24b40",
+    "hookSha256": "794c09085ceed36508eaa0a687cd6b5609f3ecb9c2637eda1e07855c49a45585",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:02:57.633Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6606,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 6600,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 8,
+    "end": "2026-12-15T18:03:38.413Z"
+  }
+]

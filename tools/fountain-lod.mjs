@@ -599,9 +599,20 @@ async function detail(names, dir) {
   await writeFile(join(dir, 'builds.json'), JSON.stringify(summaryOfBuilds(built), null, 2) + '\n')
   const dists = { production: built.production.dist, ...Object.fromEntries(ARMS.map(n => [n, built.arms[n].dist])), 'no-veil': built.noVeil.dist }
   let ok = true
+  const schedule = []
   for (const n of names.length ? names : Object.keys(dists)) {
-    const r = await replayRun(dists[n], join(dir, 'runs', n), { FOUNTAIN_POSES: process.env.LOD_POSES || 'wet-Catedral,wet-Pileta', FOUNTAIN_LAUNCHES: process.env.LOD_LAUNCHES || '2', FOUNTAIN_REPEATS: process.env.LOD_REPEATS || '6' })
-    ok &&= r.ok
+    const waitedSeconds = await waitForGpu()
+    const entry = { run: n, waitedSeconds, otherAtStart: otherBrowsers(), start: new Date().toISOString() }
+    const samples = []
+    const timer = setInterval(() => samples.push(otherBrowsers()), 5000)
+    try {
+      const r = await replayRun(dists[n], join(dir, 'runs', n), { FOUNTAIN_POSES: process.env.LOD_POSES || 'wet-Catedral,wet-Pileta', FOUNTAIN_LAUNCHES: process.env.LOD_LAUNCHES || '2', FOUNTAIN_REPEATS: process.env.LOD_REPEATS || '6' })
+      Object.assign(entry, { exit: r.ok ? 0 : 1, varied: r.varied ?? [] })
+      ok &&= r.ok
+    } finally { clearInterval(timer) }
+    Object.assign(entry, { overlapSamples: samples.filter(x => x > 0).length, samples: samples.length, end: new Date().toISOString() })
+    schedule.push(entry)
+    await writeFile(join(dir, 'schedule.json'), JSON.stringify(schedule, null, 2) + '\n')
   }
   return ok ? 0 : 1
 }

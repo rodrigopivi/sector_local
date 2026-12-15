@@ -1,0 +1,536 @@
+[
+  {
+    "batch": "p1",
+    "position": 1,
+    "variant": "control",
+    "run": "p1__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:03:53.836Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:04:29.651Z"
+  },
+  {
+    "batch": "p1",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "p1__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:04:29.709Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:05:05.432Z"
+  },
+  {
+    "batch": "p2",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "p2__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:05:05.491Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:05:41.126Z"
+  },
+  {
+    "batch": "p2",
+    "position": 2,
+    "variant": "control",
+    "run": "p2__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:05:41.184Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Pileta"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:06:17.006Z"
+  },
+  {
+    "batch": "p3",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "p3__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:06:17.064Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:06:53.016Z"
+  },
+  {
+    "batch": "p3",
+    "position": 2,
+    "variant": "control",
+    "run": "p3__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:06:53.072Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Pileta"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:07:29.163Z"
+  },
+  {
+    "batch": "p4",
+    "position": 1,
+    "variant": "control",
+    "run": "p4__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:07:29.222Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 5557,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:08:05.147Z"
+  },
+  {
+    "batch": "p4",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "p4__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:08:05.204Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 52,
+        "checks": 5,
+        "draws": 5557,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:08:41.110Z"
+  },
+  {
+    "batch": "p5",
+    "position": 1,
+    "variant": "control",
+    "run": "p5__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:08:41.166Z",
+    "exit": 1,
+    "errors": 0,
+    "varied": [
+      "WebGL 2 wet-Pileta"
+    ],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:09:16.835Z"
+  },
+  {
+    "batch": "p5",
+    "position": 2,
+    "variant": "lod-0-1",
+    "run": "p5__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:09:16.892Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:09:53.083Z"
+  },
+  {
+    "batch": "p6",
+    "position": 1,
+    "variant": "lod-0-1",
+    "run": "p6__lod-0-1",
+    "indexHtml": "01dcc2d6a618cbcb409442541558838421f3099e12f1e631cf12f060688821c3",
+    "hookSha256": "bb55e48dd8e21e3ea0a93328dba35915bf8b5a9dd14a66d9cfceab365843cfe8",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:09:53.147Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5648,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:10:29.570Z"
+  },
+  {
+    "batch": "p6",
+    "position": 2,
+    "variant": "control",
+    "run": "p6__control",
+    "indexHtml": "555a821de5b41347c69618a6662934eecc73984c62d2031f61fc98b3b88ca10a",
+    "hookSha256": "afc17622329e1f02050984bd4af41488adf5b62c97ebb9c120dc7721c3f626a4",
+    "waitedSeconds": 0,
+    "otherAtStart": 0,
+    "start": "2026-12-15T18:10:29.628Z",
+    "exit": 0,
+    "errors": 0,
+    "varied": [],
+    "instrumentation": [
+      {
+        "launch": 1,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 2,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      },
+      {
+        "launch": 3,
+        "veilDraws": 53,
+        "checks": 5,
+        "draws": 5673,
+        "problems": [],
+        "effective": true
+      }
+    ],
+    "effective": true,
+    "overlapSamples": 0,
+    "samples": 7,
+    "end": "2026-12-15T18:11:05.822Z"
+  }
+]
