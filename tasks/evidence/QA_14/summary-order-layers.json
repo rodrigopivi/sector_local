@@ -1,0 +1,397 @@
+{
+  "generated": "2026-12-15T12:28:23.299Z",
+  "runs": [
+    "b1__control",
+    "b1__ripple3",
+    "b2__control",
+    "b2__ripple3",
+    "b3__control",
+    "b3__ripple3",
+    "b4__control",
+    "b4__ripple3",
+    "b5__control",
+    "b5__no-mist",
+    "b5__no-ripples",
+    "b5__no-veil",
+    "b6__control",
+    "b6__no-mist",
+    "b6__no-ripples",
+    "b6__no-veil",
+    "b7__control",
+    "b7__no-mist",
+    "b7__no-ripples",
+    "b7__no-veil",
+    "b8__control",
+    "b8__no-mist",
+    "b8__no-ripples",
+    "b8__no-veil"
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "captures": 384,
+        "events": 2,
+        "launches": 24,
+        "launchesWithEvents": 2,
+        "perLaunch": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "32b5ed3886a5"
+        ],
+        "reference": "5de4b52ed024",
+        "errors": 0,
+        "exits": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-hpJLCthi.js"
+        ],
+        "batches": [
+          "b1__control",
+          "b2__control",
+          "b3__control",
+          "b4__control",
+          "b5__control",
+          "b6__control",
+          "b7__control",
+          "b8__control"
+        ],
+        "firstEvent": {
+          "unit": "b1/L2",
+          "rep": 6,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r6"
+        },
+        "lastEvent": {
+          "unit": "b2/L2",
+          "rep": 14,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r14"
+        }
+      },
+      "ripple3": {
+        "captures": 192,
+        "events": 2,
+        "launches": 12,
+        "launchesWithEvents": 2,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "32b5ed3886a5"
+        ],
+        "reference": "5de4b52ed024",
+        "errors": 0,
+        "exits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "builds": [
+          "index-DK-1xInZ.js"
+        ],
+        "batches": [
+          "b1__ripple3",
+          "b2__ripple3",
+          "b3__ripple3",
+          "b4__ripple3"
+        ],
+        "firstEvent": {
+          "unit": "b2/L2",
+          "rep": 10,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r10"
+        },
+        "lastEvent": {
+          "unit": "b4/L3",
+          "rep": 7,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r7"
+        },
+        "vsControl": {
+          "captures": 0.6039064788159273,
+          "launches": 0.5876750700280122
+        }
+      },
+      "no-mist": {
+        "captures": 192,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "5882d6b0b170",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-DrlE7OWj.js"
+        ],
+        "batches": [
+          "b5__no-mist",
+          "b6__no-mist",
+          "b7__no-mist",
+          "b8__no-mist"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.5547826086955796,
+          "launches": 0.5428571428571572
+        }
+      },
+      "no-ripples": {
+        "captures": 192,
+        "events": 2,
+        "launches": 12,
+        "launchesWithEvents": 2,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "2154bb45e602"
+        ],
+        "reference": "ea82f14cb607",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-CygMHHEm.js"
+        ],
+        "batches": [
+          "b5__no-ripples",
+          "b6__no-ripples",
+          "b7__no-ripples",
+          "b8__no-ripples"
+        ],
+        "firstEvent": {
+          "unit": "b7/L2",
+          "rep": 6,
+          "hash": "2154bb45e602",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r6"
+        },
+        "lastEvent": {
+          "unit": "b8/L1",
+          "rep": 4,
+          "hash": "2154bb45e602",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r4"
+        },
+        "vsControl": {
+          "captures": 0.6039064788159273,
+          "launches": 0.5876750700280122
+        }
+      },
+      "no-veil": {
+        "captures": 192,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "1850c882ac87",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "builds": [
+          "index-BhdK7Sdf.js"
+        ],
+        "batches": [
+          "b5__no-veil",
+          "b6__no-veil",
+          "b7__no-veil",
+          "b8__no-veil"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.5547826086955796,
+          "launches": 0.5428571428571572
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Catedral": {
+      "control": [
+        {
+          "unit": "b1/L2",
+          "rep": 6,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r6"
+        },
+        {
+          "unit": "b2/L2",
+          "rep": 14,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r14"
+        }
+      ],
+      "ripple3": [
+        {
+          "unit": "b2/L2",
+          "rep": 10,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r10"
+        },
+        {
+          "unit": "b4/L3",
+          "rep": 7,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGL2-wet-Catedral-r7"
+        }
+      ],
+      "no-ripples": [
+        {
+          "unit": "b7/L2",
+          "rep": 6,
+          "hash": "2154bb45e602",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r6"
+        },
+        {
+          "unit": "b8/L1",
+          "rep": 4,
+          "hash": "2154bb45e602",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r4"
+        }
+      ]
+    }
+  }
+}

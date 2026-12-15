@@ -1,0 +1,450 @@
+{
+  "generated": "2026-12-15T12:53:21.807Z",
+  "runs": [
+    "d1__control",
+    "d1__no-veil",
+    "d2__control",
+    "d2__no-veil",
+    "d3__control",
+    "d3__no-veil",
+    "d4__control",
+    "d4__no-veil"
+  ],
+  "comparisons": {
+    "WebGL 2 wet-Catedral": {
+      "control": {
+        "captures": 288,
+        "events": 2,
+        "launches": 12,
+        "launchesWithEvents": 2,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "32b5ed3886a5"
+        ],
+        "reference": "5de4b52ed024",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-hpJLCthi.js"
+        ],
+        "batches": [
+          "d1__control",
+          "d2__control",
+          "d3__control",
+          "d4__control"
+        ],
+        "firstEvent": {
+          "unit": "d3/L2",
+          "rep": 8,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r8"
+        },
+        "lastEvent": {
+          "unit": "d4/L1",
+          "rep": 14,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r14"
+        }
+      },
+      "no-veil": {
+        "captures": 288,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "1850c882ac87",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "builds": [
+          "index-BhdK7Sdf.js"
+        ],
+        "batches": [
+          "d1__no-veil",
+          "d2__no-veil",
+          "d3__no-veil",
+          "d4__no-veil"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 0.4991304347829008,
+          "launches": 0.4782608695652162
+        }
+      }
+    },
+    "WebGL 2 dry-Pileta": {
+      "control": {
+        "captures": 288,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "2288e5a37f9f",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-hpJLCthi.js"
+        ],
+        "batches": [
+          "d1__control",
+          "d2__control",
+          "d3__control",
+          "d4__control"
+        ],
+        "firstEvent": null,
+        "lastEvent": null
+      },
+      "no-veil": {
+        "captures": 288,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "be68e4eecd5f",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "builds": [
+          "index-BhdK7Sdf.js"
+        ],
+        "batches": [
+          "d1__no-veil",
+          "d2__no-veil",
+          "d3__no-veil",
+          "d4__no-veil"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 1,
+          "launches": 0.9999999999999929
+        }
+      }
+    },
+    "WebGPU wet-Catedral": {
+      "control": {
+        "captures": 288,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "18093b5a11ed",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-hpJLCthi.js"
+        ],
+        "batches": [
+          "d1__control",
+          "d2__control",
+          "d3__control",
+          "d4__control"
+        ],
+        "firstEvent": null,
+        "lastEvent": null
+      },
+      "no-veil": {
+        "captures": 288,
+        "events": 1,
+        "launches": 12,
+        "launchesWithEvents": 1,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [
+          "d3c09b634f00"
+        ],
+        "reference": "e94be13e892b",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "builds": [
+          "index-BhdK7Sdf.js"
+        ],
+        "batches": [
+          "d1__no-veil",
+          "d2__no-veil",
+          "d3__no-veil",
+          "d4__no-veil"
+        ],
+        "firstEvent": {
+          "unit": "d3/L3",
+          "rep": 11,
+          "hash": "d3c09b634f00",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGPU-wet-Catedral-r11"
+        },
+        "lastEvent": {
+          "unit": "d3/L3",
+          "rep": 11,
+          "hash": "d3c09b634f00",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGPU-wet-Catedral-r11"
+        },
+        "vsControl": {
+          "captures": 1,
+          "launches": 0.999999999999991
+        }
+      }
+    },
+    "WebGPU dry-Pileta": {
+      "control": {
+        "captures": 288,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "8740fcf9b649",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "builds": [
+          "index-hpJLCthi.js"
+        ],
+        "batches": [
+          "d1__control",
+          "d2__control",
+          "d3__control",
+          "d4__control"
+        ],
+        "firstEvent": null,
+        "lastEvent": null
+      },
+      "no-veil": {
+        "captures": 288,
+        "events": 0,
+        "launches": 12,
+        "launchesWithEvents": 0,
+        "perLaunch": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstCapture": 0,
+        "notReturned": 0,
+        "alternatives": [],
+        "reference": "e4c0016b5677",
+        "errors": 0,
+        "exits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "builds": [
+          "index-BhdK7Sdf.js"
+        ],
+        "batches": [
+          "d1__no-veil",
+          "d2__no-veil",
+          "d3__no-veil",
+          "d4__no-veil"
+        ],
+        "firstEvent": null,
+        "lastEvent": null,
+        "vsControl": {
+          "captures": 1,
+          "launches": 0.9999999999999929
+        }
+      }
+    }
+  },
+  "events": {
+    "WebGL 2 wet-Catedral": {
+      "control": [
+        {
+          "unit": "d3/L2",
+          "rep": 8,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L2-WebGL2-wet-Catedral-r8"
+        },
+        {
+          "unit": "d4/L1",
+          "rep": 14,
+          "hash": "32b5ed3886a5",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L1-WebGL2-wet-Catedral-r14"
+        }
+      ]
+    },
+    "WebGL 2 dry-Pileta": {},
+    "WebGPU wet-Catedral": {
+      "no-veil": [
+        {
+          "unit": "d3/L3",
+          "rep": 11,
+          "hash": "d3c09b634f00",
+          "first": false,
+          "last": false,
+          "returned": true,
+          "id": "L3-WebGPU-wet-Catedral-r11"
+        }
+      ]
+    },
+    "WebGPU dry-Pileta": {}
+  }
+}

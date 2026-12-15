@@ -1,0 +1,1124 @@
+{
+  "tool": "tools/fountain-drift.mjs",
+  "schema": 1,
+  "generated": "2026-12-15T12:25:21.494Z",
+  "commit": "54866ec05b12de3ae62042fd23e049df159fea59",
+  "build": {
+    "dist": "/Users/rodrigo/Trabajo/Astra/AQP_2/iris-qa14/qa-output/QA_14/builds/no-ripples",
+    "files": {
+      "basis_transcoder-o4Hde_L7.js": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "index-CygMHHEm.js": "0cf3c94af1736595a5f5a12d32d2b3ada19fd7d114438acf954ee11b7e5eeb1a",
+      "rain-ablYJiT5.js": "0f8f18195bf045dcb939a2ebc058c4f8a183d2707d6c7415cc1e4445eb1887f6",
+      "sunrise-Bv7_BC1o.js": "76922a1f38bb14910894e71fde08e2224e6269d4608bb1dbe748bfffcf1ed02a",
+      "textureLoader-C0P9CoiP.js": "6da93dce3ec133237c9b9b3437b7182c12b664e395d93aa5b04cbb556b19ab7a",
+      "index.html": "9dcfcc9f85d7a987290d1060cc09b3c3203b848c7d009e62a1d96f3745b19e48"
+    }
+  },
+  "chrome": "159.0.8154.59",
+  "platform": "darwin arm64",
+  "settings": {
+    "launches": 3,
+    "repeats": 16,
+    "renderers": [
+      "WebGL 2"
+    ],
+    "poses": [
+      "wet-Catedral"
+    ],
+    "order": "forward",
+    "clock": "all",
+    "seed": 419,
+    "dpr": 1,
+    "light": "Noche",
+    "paving": "any",
+    "sim": 1000,
+    "paints": 2,
+    "settle": 4,
+    "reshoot": false,
+    "dist": "/Users/rodrigo/Trabajo/Astra/AQP_2/iris-qa14/qa-output/QA_14/builds/no-ripples",
+    "out": "/Users/rodrigo/Trabajo/Astra/AQP_2/iris-qa14/qa-output/QA_14/runs/b7__no-ripples"
+  },
+  "viewport": [
+    1280,
+    720
+  ],
+  "pages": [
+    {
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+      "adapter": null,
+      "paving": [
+        {
+          "value": "streaming",
+          "paints": 0,
+          "submits": 0,
+          "draws": 304
+        },
+        {
+          "value": "high",
+          "paints": 0,
+          "submits": 0,
+          "draws": 1241
+        }
+      ],
+      "marks": [
+        {
+          "label": "ready",
+          "ms": 3951,
+          "paving": "streaming",
+          "paints": 0,
+          "submits": 0,
+          "draws": 657
+        },
+        {
+          "label": "done",
+          "ms": 7416,
+          "paving": "high",
+          "paints": 52,
+          "submits": 0,
+          "draws": 3017
+        }
+      ],
+      "requests": [
+        {
+          "url": "textureLoader-C0P9CoiP.js",
+          "ms": 3951
+        },
+        {
+          "url": "diff-C0NcPeN-.ktx2",
+          "ms": 3957
+        },
+        {
+          "url": "nor_gl-DThQqQ0j.ktx2",
+          "ms": 3958
+        },
+        {
+          "url": "arm-CAD1jDOp.ktx2",
+          "ms": 3959
+        },
+        {
+          "url": "basis_transcoder-o4Hde_L7.js",
+          "ms": 3962
+        },
+        {
+          "url": "basis_transcoder-VXdx5NbI.wasm",
+          "ms": 3962
+        },
+        {
+          "url": "rain-ablYJiT5.js",
+          "ms": 3973
+        }
+      ],
+      "errors": []
+    },
+    {
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+      "adapter": null,
+      "paving": [
+        {
+          "value": "streaming",
+          "paints": 0,
+          "submits": 0,
+          "draws": 304
+        },
+        {
+          "value": "high",
+          "paints": 0,
+          "submits": 0,
+          "draws": 1241
+        }
+      ],
+      "marks": [
+        {
+          "label": "ready",
+          "ms": 3966,
+          "paving": "streaming",
+          "paints": 0,
+          "submits": 0,
+          "draws": 657
+        },
+        {
+          "label": "done",
+          "ms": 7463,
+          "paving": "high",
+          "paints": 52,
+          "submits": 0,
+          "draws": 3017
+        }
+      ],
+      "requests": [
+        {
+          "url": "textureLoader-C0P9CoiP.js",
+          "ms": 3957
+        },
+        {
+          "url": "nor_gl-DThQqQ0j.ktx2",
+          "ms": 3967
+        },
+        {
+          "url": "arm-CAD1jDOp.ktx2",
+          "ms": 3967
+        },
+        {
+          "url": "diff-C0NcPeN-.ktx2",
+          "ms": 3968
+        },
+        {
+          "url": "basis_transcoder-VXdx5NbI.wasm",
+          "ms": 3976
+        },
+        {
+          "url": "basis_transcoder-o4Hde_L7.js",
+          "ms": 3976
+        },
+        {
+          "url": "rain-ablYJiT5.js",
+          "ms": 3990
+        }
+      ],
+      "errors": []
+    },
+    {
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "backend": "WebGL 2",
+      "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+      "adapter": null,
+      "paving": [
+        {
+          "value": "streaming",
+          "paints": 0,
+          "submits": 0,
+          "draws": 304
+        },
+        {
+          "value": "high",
+          "paints": 0,
+          "submits": 0,
+          "draws": 1241
+        }
+      ],
+      "marks": [
+        {
+          "label": "ready",
+          "ms": 3402,
+          "paving": "streaming",
+          "paints": 0,
+          "submits": 0,
+          "draws": 657
+        },
+        {
+          "label": "done",
+          "ms": 7551,
+          "paving": "high",
+          "paints": 52,
+          "submits": 0,
+          "draws": 3017
+        }
+      ],
+      "requests": [
+        {
+          "url": "textureLoader-C0P9CoiP.js",
+          "ms": 3967
+        },
+        {
+          "url": "nor_gl-DThQqQ0j.ktx2",
+          "ms": 3973
+        },
+        {
+          "url": "arm-CAD1jDOp.ktx2",
+          "ms": 3974
+        },
+        {
+          "url": "diff-C0NcPeN-.ktx2",
+          "ms": 3975
+        },
+        {
+          "url": "basis_transcoder-VXdx5NbI.wasm",
+          "ms": 3981
+        },
+        {
+          "url": "basis_transcoder-o4Hde_L7.js",
+          "ms": 3981
+        },
+        {
+          "url": "rain-ablYJiT5.js",
+          "ms": 3989
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "unstable": [
+    "WebGL 2 wet-Catedral L2"
+  ],
+  "varied": [
+    "WebGL 2 wet-Catedral"
+  ],
+  "frames": [
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r1",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 1,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4391,
+      "paints": 7,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r2",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 2,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4580,
+      "paints": 10,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r3",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 3,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4782,
+      "paints": 13,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r4",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 4,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4982,
+      "paints": 16,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r5",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 5,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5180,
+      "paints": 19,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r6",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 6,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5381,
+      "paints": 22,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r7",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 7,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5581,
+      "paints": 25,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r8",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 8,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5783,
+      "paints": 28,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r9",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 9,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5982,
+      "paints": 31,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r10",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 10,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6182,
+      "paints": 34,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r11",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 11,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6380,
+      "paints": 37,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r12",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 12,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6593,
+      "paints": 40,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r13",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 13,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6817,
+      "paints": 43,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r14",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 14,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7021,
+      "paints": 46,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r15",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 15,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7213,
+      "paints": 49,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L1-WebGL2-wet-Catedral-r16",
+      "launch": 1,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 16,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7416,
+      "paints": 52,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r1",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 1,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4401,
+      "paints": 7,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r2",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 2,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4598,
+      "paints": 10,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r3",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 3,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4803,
+      "paints": 13,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r4",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 4,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5037,
+      "paints": 16,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r5",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 5,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5230,
+      "paints": 19,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r6",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 6,
+      "hash": "2154bb45e602252c28df163a8268d050eec8f74a0bb33b03e96023a3988cccc9",
+      "png": "dbed61da6d010d557f4979b5320fabd40eb47f107fc05aca7105ada75a610728",
+      "paving": "high",
+      "ms": 5430,
+      "paints": 22,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r7",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 7,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5631,
+      "paints": 25,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r8",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 8,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5835,
+      "paints": 28,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r9",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 9,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6036,
+      "paints": 31,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r10",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 10,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6270,
+      "paints": 34,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r11",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 11,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6464,
+      "paints": 37,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r12",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 12,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6664,
+      "paints": 40,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r13",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 13,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6866,
+      "paints": 43,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r14",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 14,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7064,
+      "paints": 46,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r15",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 15,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7267,
+      "paints": 49,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L2-WebGL2-wet-Catedral-r16",
+      "launch": 2,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 16,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7463,
+      "paints": 52,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r1",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 1,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4383,
+      "paints": 7,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r2",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 2,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4609,
+      "paints": 10,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r3",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 3,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 4835,
+      "paints": 13,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r4",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 4,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5032,
+      "paints": 16,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r5",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 5,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5227,
+      "paints": 19,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r6",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 6,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5443,
+      "paints": 22,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r7",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 7,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5664,
+      "paints": 25,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r8",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 8,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 5887,
+      "paints": 28,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r9",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 9,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6096,
+      "paints": 31,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r10",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 10,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6324,
+      "paints": 34,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r11",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 11,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6549,
+      "paints": 37,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r12",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 12,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6745,
+      "paints": 40,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r13",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 13,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 6954,
+      "paints": 43,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r14",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 14,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7146,
+      "paints": 46,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r15",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 15,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7353,
+      "paints": 49,
+      "submits": 0,
+      "draws": 111
+    },
+    {
+      "reshoot": null,
+      "id": "L3-WebGL2-wet-Catedral-r16",
+      "launch": 3,
+      "renderer": "WebGL 2",
+      "pose": "wet-Catedral",
+      "rep": 16,
+      "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "png": "09d87f6ff9ceaab0a28c372a1103b965662f79462065b1505e8ca86a35404da3",
+      "paving": "high",
+      "ms": 7551,
+      "paints": 52,
+      "submits": 0,
+      "draws": 111
+    }
+  ],
+  "poses": {
+    "WebGL 2 wet-Catedral": {
+      "pages": 3,
+      "captures": 48,
+      "distinct": 2,
+      "reference": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+      "stablePages": 2,
+      "pagesOnReference": 2,
+      "transientCaptures": 1,
+      "variants": [
+        {
+          "hash": "ea82f14cb607940f44b1c2629ad6a3cdb2652568f627664ae0b5beadb0eefe4a",
+          "pages": 3,
+          "captures": 47,
+          "image": "WebGL2-wet-Catedral-ea82f14cb607.png"
+        },
+        {
+          "hash": "2154bb45e602252c28df163a8268d050eec8f74a0bb33b03e96023a3988cccc9",
+          "pages": 1,
+          "captures": 1,
+          "image": "WebGL2-wet-Catedral-2154bb45e602.png",
+          "diff": {
+            "pixels": 64,
+            "channels": 92,
+            "max": 3,
+            "maxByChannel": [
+              2,
+              2,
+              3,
+              0
+            ],
+            "box": [
+              608,
+              340,
+              666,
+              426
+            ],
+            "tiles": [
+              {
+                "x": 480,
+                "y": 360,
+                "pixels": 29
+              },
+              {
+                "x": 640,
+                "y": 360,
+                "pixels": 28
+              },
+              {
+                "x": 480,
+                "y": 270,
+                "pixels": 4
+              },
+              {
+                "x": 640,
+                "y": 270,
+                "pixels": 3
+              }
+            ]
+          }
+        }
+      ],
+      "perPage": {
+        "L1": {
+          "captures": 16,
+          "distinct": 1,
+          "runs": 1,
+          "changes": [],
+          "firstDivergent": null,
+          "transients": [],
+          "settledOnFirst": true,
+          "window": []
+        },
+        "L2": {
+          "captures": 16,
+          "distinct": 2,
+          "runs": 3,
+          "changes": [
+            5,
+            6
+          ],
+          "firstDivergent": 5,
+          "transients": [
+            {
+              "start": 5,
+              "count": 1,
+              "hash": "2154bb45e602252c28df163a8268d050eec8f74a0bb33b03e96023a3988cccc9"
+            }
+          ],
+          "settledOnFirst": true,
+          "window": [
+            4,
+            5,
+            6
+          ],
+          "windowFrames": [
+            {
+              "rep": 5,
+              "hash": "ea82f14cb607",
+              "image": "WebGL2-wet-Catedral-ea82f14cb607.png",
+              "paving": "high",
+              "submits": 0,
+              "draws": 111
+            },
+            {
+              "rep": 6,
+              "hash": "2154bb45e602",
+              "image": "WebGL2-wet-Catedral-2154bb45e602.png",
+              "paving": "high",
+              "submits": 0,
+              "draws": 111
+            },
+            {
+              "rep": 7,
+              "hash": "ea82f14cb607",
+              "image": "WebGL2-wet-Catedral-ea82f14cb607.png",
+              "paving": "high",
+              "submits": 0,
+              "draws": 111
+            }
+          ]
+        },
+        "L3": {
+          "captures": 16,
+          "distinct": 1,
+          "runs": 1,
+          "changes": [],
+          "firstDivergent": null,
+          "transients": [],
+          "settledOnFirst": true,
+          "window": []
+        }
+      },
+      "referenceImage": "WebGL2-wet-Catedral-ea82f14cb607.png"
+    }
+  },
+  "reshootMismatches": [],
+  "ok": false
+}

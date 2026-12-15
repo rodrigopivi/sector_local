@@ -1,0 +1,38 @@
+{
+  "coverage": {
+    "no-veil": {
+      "changed": 64,
+      "covered": 64,
+      "maxShift": 106,
+      "framePixelsAffected": 2021
+    },
+    "no-mist": {
+      "changed": 64,
+      "covered": 2,
+      "maxShift": 86,
+      "framePixelsAffected": 516
+    },
+    "no-ripples": {
+      "changed": 64,
+      "covered": 0,
+      "maxShift": 0,
+      "framePixelsAffected": 8
+    }
+  },
+  "patterns": {
+    "no-mist": {
+      "changedA": 64,
+      "changedB": 70,
+      "samePositions": 64,
+      "sameDeltas": 64,
+      "referencesDifferAt": 516
+    },
+    "no-ripples": {
+      "changedA": 64,
+      "changedB": 64,
+      "samePositions": 64,
+      "sameDeltas": 64,
+      "referencesDifferAt": 8
+    }
+  }
+}
