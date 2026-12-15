@@ -1,0 +1,4385 @@
+{
+ "WebGPU": {
+  "pairs": 33,
+  "shaMatchesJson": 33,
+  "bytesEqual": 33,
+  "pixelsEqual": 33,
+  "bytesDifferPixelsEqual": 0,
+  "diffMatchesJson": 33,
+  "unseededBytesEqual": 33,
+  "seededBeforeIsUnseededAfter": 33,
+  "seededAfterIsUnseededBefore": 33,
+  "rows": [
+   {
+    "file": "Cathedral--38-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "a3340d99f9ce087e7f6a1f1390ab5861c7820dcbdba45e99731fb015c0106b87",
+    "afterHash": "a3340d99f9ce087e7f6a1f1390ab5861c7820dcbdba45e99731fb015c0106b87",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral--38-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "f2018d5bdefc21522ea0f879e23461f75c1b26f802bac73491981089777afa85",
+    "afterHash": "f2018d5bdefc21522ea0f879e23461f75c1b26f802bac73491981089777afa85",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral--38-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "92ec67a22d04b8e7a74156947c0966e8b6187e5d3f3ef3d02222e2f9db4b0142",
+    "afterHash": "92ec67a22d04b8e7a74156947c0966e8b6187e5d3f3ef3d02222e2f9db4b0142",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "3ee0208afd8cebe711bff65f92228c4b963472890d121e14e6690416e502581b",
+    "afterHash": "3ee0208afd8cebe711bff65f92228c4b963472890d121e14e6690416e502581b",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "f473d06064e467645719b0f09fa3788d2a2e7e5c55a8dbd823a909cc9d1d4081",
+    "afterHash": "f473d06064e467645719b0f09fa3788d2a2e7e5c55a8dbd823a909cc9d1d4081",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "3e0cc63dbcf7ced40daffb6402c1aeefbc117d6a9d5abcd944bb08f7c96a4703",
+    "afterHash": "3e0cc63dbcf7ced40daffb6402c1aeefbc117d6a9d5abcd944bb08f7c96a4703",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-38-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "2ef2308a85d3bb449c57a2c204c018c21819015ecab649257c4dde85744fe8f6",
+    "afterHash": "2ef2308a85d3bb449c57a2c204c018c21819015ecab649257c4dde85744fe8f6",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-38-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "20a9218d37370d481104c7de310ee465625d0e3a33bee948d3a8261a4f0287c2",
+    "afterHash": "20a9218d37370d481104c7de310ee465625d0e3a33bee948d3a8261a4f0287c2",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-38-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "b327038c0697bb38e14d83d021da06194e77024c011b8771c1b68fd951a07b99",
+    "afterHash": "b327038c0697bb38e14d83d021da06194e77024c011b8771c1b68fd951a07b99",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Flores-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "edd52d7cab0068fc88e73228a0efccc005de6c155a716c779b2f0dd37d5a864d",
+    "afterHash": "edd52d7cab0068fc88e73228a0efccc005de6c155a716c779b2f0dd37d5a864d",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Flores-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "d8475bf79462153fd7599a942849b5e3a49d87013a2b195be45391acc09de5de",
+    "afterHash": "d8475bf79462153fd7599a942849b5e3a49d87013a2b195be45391acc09de5de",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Flores-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "c1862287771c82fd4781a4717ff6cebbe66df4974ade6f9fb2eab1826913e3c1",
+    "afterHash": "c1862287771c82fd4781a4717ff6cebbe66df4974ade6f9fb2eab1826913e3c1",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Municipal-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "41c0600e387bc1239ff779cc1692501b5858be8e18d60a99032a7921e12eeec4",
+    "afterHash": "41c0600e387bc1239ff779cc1692501b5858be8e18d60a99032a7921e12eeec4",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Municipal-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "be27210b983ee9e903e2854b46d6008217a4d8e9f6206102fef75eb94c26be7d",
+    "afterHash": "be27210b983ee9e903e2854b46d6008217a4d8e9f6206102fef75eb94c26be7d",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Municipal-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "a0165d756287fc09d5ee0e2864923a646f50c9054352b57e024b9001510da47f",
+    "afterHash": "a0165d756287fc09d5ee0e2864923a646f50c9054352b57e024b9001510da47f",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "San Agustín-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "8d3009323424fd6ad7a4a22b17fe2c65fb22b4a7212f5b091e256356ac64c0ca",
+    "afterHash": "8d3009323424fd6ad7a4a22b17fe2c65fb22b4a7212f5b091e256356ac64c0ca",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "San Agustín-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "c03a0fee9e66ab14648c24a9ad5b327d6417e5fa595ce8495c9bc65a2b434211",
+    "afterHash": "c03a0fee9e66ab14648c24a9ad5b327d6417e5fa595ce8495c9bc65a2b434211",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "San Agustín-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "e233026c7fc380fa3352da1981bf48436977709f5e1de7fe8a4c94c89372254e",
+    "afterHash": "e233026c7fc380fa3352da1981bf48436977709f5e1de7fe8a4c94c89372254e",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "drops-1000.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "3befcd952c1399a4eaaec881df500d332d4033901910a49681f3c2223425b029",
+    "afterHash": "3befcd952c1399a4eaaec881df500d332d4033901910a49681f3c2223425b029",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "drops-1100.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "e1be647bf53de31b8ac8a7e550569290dc5d5e823d1f51cdcd110066145d455a",
+    "afterHash": "e1be647bf53de31b8ac8a7e550569290dc5d5e823d1f51cdcd110066145d455a",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "drops-1200.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "0c1b893b8a163bbdfc2fd4ddfab16d30ab7749773d9ca6b601c868102d2325b0",
+    "afterHash": "0c1b893b8a163bbdfc2fd4ddfab16d30ab7749773d9ca6b601c868102d2325b0",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Bóvedas.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "b0f0a03ce32d1c3318993e41b19f36eecc2d4d2236f47f7b83c563978074ad40",
+    "afterHash": "b0f0a03ce32d1c3318993e41b19f36eecc2d4d2236f47f7b83c563978074ad40",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Catedral.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "faf0b1bbf30db9dabec30caf8efa9ba7a54b0820d1554e7fc8b881e97099402d",
+    "afterHash": "faf0b1bbf30db9dabec30caf8efa9ba7a54b0820d1554e7fc8b881e97099402d",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Nave.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "23c53e05680d76ed80ee8a6275151566c4dcf829f1e3eae6f320b0a0daad46c4",
+    "afterHash": "23c53e05680d76ed80ee8a6275151566c4dcf829f1e3eae6f320b0a0daad46c4",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Pileta.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "8d37fcba4e109d1d744e11f51767ac018fcbc34de29ffbd5edc8ad2bfb7600c5",
+    "afterHash": "8d37fcba4e109d1d744e11f51767ac018fcbc34de29ffbd5edc8ad2bfb7600c5",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Pórtico.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "33355173763f17a38976e15432f80f6e40ea02edbfa89b37a756156b9a787399",
+    "afterHash": "33355173763f17a38976e15432f80f6e40ea02edbfa89b37a756156b9a787399",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Órgano.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "5d53cd5fb5a847e2cb70494c2c117fdfeeedf806fd849c1d8e8d34422234494d",
+    "afterHash": "5d53cd5fb5a847e2cb70494c2c117fdfeeedf806fd849c1d8e8d34422234494d",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Bóvedas.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "81ae6237694bc762406da99d1d96278891c912894e13bf38513b6a5f2ff4d66a",
+    "afterHash": "81ae6237694bc762406da99d1d96278891c912894e13bf38513b6a5f2ff4d66a",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Catedral.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "501836e7af41f621e8ee1f3e4ed9c6c9c3d42b9f65001833805489f5ee70fce3",
+    "afterHash": "501836e7af41f621e8ee1f3e4ed9c6c9c3d42b9f65001833805489f5ee70fce3",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Nave.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "23c53e05680d76ed80ee8a6275151566c4dcf829f1e3eae6f320b0a0daad46c4",
+    "afterHash": "23c53e05680d76ed80ee8a6275151566c4dcf829f1e3eae6f320b0a0daad46c4",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Pileta.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "67556ebc4b0a7adeebc294373df6f98c80f44ee186072b080d6aff8c73986479",
+    "afterHash": "67556ebc4b0a7adeebc294373df6f98c80f44ee186072b080d6aff8c73986479",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Pórtico.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "21d4f08c57ddb03c8879367fc377bcb9d4d7eef001617376dfb36af6978fbc61",
+    "afterHash": "21d4f08c57ddb03c8879367fc377bcb9d4d7eef001617376dfb36af6978fbc61",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Órgano.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "5d53cd5fb5a847e2cb70494c2c117fdfeeedf806fd849c1d8e8d34422234494d",
+    "afterHash": "5d53cd5fb5a847e2cb70494c2c117fdfeeedf806fd849c1d8e8d34422234494d",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   }
+  ]
+ },
+ "WebGL2": {
+  "pairs": 33,
+  "shaMatchesJson": 33,
+  "bytesEqual": 6,
+  "pixelsEqual": 6,
+  "bytesDifferPixelsEqual": 0,
+  "diffMatchesJson": 33,
+  "unseededBytesEqual": 6,
+  "seededBeforeIsUnseededAfter": 33,
+  "seededAfterIsUnseededBefore": 32,
+  "rows": [
+   {
+    "file": "Cathedral--38-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 229,
+     "channels": 257,
+     "max": 10,
+     "maxByChannel": [
+      9,
+      10,
+      3,
+      0
+     ],
+     "box": [
+      251,
+      48,
+      709,
+      219
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 56
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 49
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 39
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 38
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 20
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 6
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 4
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 3
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "e2f30532fcec1b01e0aa1b6ef531f18bb5fa5cd374fbdc4d2c3259361ffdca9e",
+    "afterHash": "f54202e12f711bc1741ab477e3f653305a0ceced06255185e9fdc4f2028c8277",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral--38-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 276,
+     "channels": 301,
+     "max": 12,
+     "maxByChannel": [
+      8,
+      12,
+      2,
+      0
+     ],
+     "box": [
+      4,
+      29,
+      709,
+      223
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 55
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 46
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 44
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 44
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 26
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 20
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 10
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 9
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 8
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 7
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 2
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "e29e6b8cc5440480063617a246af9443c6c25d857c2cdacb6e50e100e95434a9",
+    "afterHash": "a06fab0077528092d466e31b65fcc91254a46235caa3146bae2d59f3d987b224",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral--38-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 327,
+     "channels": 350,
+     "max": 79,
+     "maxByChannel": [
+      22,
+      40,
+      79,
+      0
+     ],
+     "box": [
+      8,
+      15,
+      719,
+      219
+     ],
+     "tiles": [
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 54
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 52
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 45
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 43
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 38
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 37
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 19
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 12
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 8
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 7
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "d2b7b2016e0799012883b09019229416962d4d95d4cd77c1d56a1c684fe0a739",
+    "afterHash": "c6c217fb7ce54d1115c40e26a119e9ed0dde543930e9152e7eb3d953124dbb80",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 267,
+     "channels": 278,
+     "max": 1,
+     "maxByChannel": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "box": [
+      174,
+      53,
+      1088,
+      223
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 76
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 68
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 29
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 26
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 19
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 15
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 7
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 6
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 6
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 5
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 1
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "0e6df30479e8eb219de0324d6d7275c5063b57bfe9f4619d43f4215ff567bc4e",
+    "afterHash": "0d2b47d7c7f224bfedf35ec4b6804a88786b01ba128f5a74af1c3adfd5be0c46",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 507,
+     "channels": 579,
+     "max": 75,
+     "maxByChannel": [
+      11,
+      31,
+      75,
+      0
+     ],
+     "box": [
+      43,
+      32,
+      1278,
+      224
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 91
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 62
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 61
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 47
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 40
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 38
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 32
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 21
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 20
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 14
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 13
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 12
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 11
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 10
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 9
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 8
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 5
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 2
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "e84b9e200cb940b50d9a4e1a754a96ae3efe4102393a212e35c3b0edb89f78c7",
+    "afterHash": "66218384ba6ad59032b9f98815a56a453dbdf4703bb93349ce3d59a691c0e6d6",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 514,
+     "channels": 562,
+     "max": 98,
+     "maxByChannel": [
+      98,
+      79,
+      74,
+      0
+     ],
+     "box": [
+      0,
+      18,
+      1278,
+      220
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 68
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 66
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 57
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 49
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 46
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 40
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 25
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 24
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 23
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 23
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 18
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 16
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 12
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 9
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 7
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 3
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "4206e5c33a9e7e7aa79524b7daa98554c8d12f93249c6092b43e266fd06909ec",
+    "afterHash": "9e8a061f0bfe184b0da6e2e5bfae34b3b1a6b99783ac0310ecd5c720c0b0278e",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-38-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 141,
+     "channels": 151,
+     "max": 10,
+     "maxByChannel": [
+      8,
+      10,
+      2,
+      0
+     ],
+     "box": [
+      679,
+      49,
+      1002,
+      219
+     ],
+     "tiles": [
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 49
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 47
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 32
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 6
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 3
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "1148b2baf5a4f16e70f51e7cafdf3094a9242f204c48b46acfa0f1205dfe5c99",
+    "afterHash": "27b63c2611971f076fe70f042cd2611367e0cec0610cdfba97a9a7a0748a04fd",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-38-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 251,
+     "channels": 274,
+     "max": 37,
+     "maxByChannel": [
+      29,
+      37,
+      23,
+      0
+     ],
+     "box": [
+      669,
+      32,
+      1254,
+      224
+     ],
+     "tiles": [
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 81
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 44
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 41
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 29
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 26
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 16
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 3
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 2
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "866438ab51e1f5e2ff59d860d6106b695a2369544eb3893606ca5f9842de0ef3",
+    "afterHash": "41a7a7698f4097c57937f43ae52dbcb6477c409b4f9c2b6eb3fa13bf3da241df",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Cathedral-38-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 236,
+     "channels": 254,
+     "max": 15,
+     "maxByChannel": [
+      8,
+      15,
+      4,
+      0
+     ],
+     "box": [
+      683,
+      21,
+      1252,
+      219
+     ],
+     "tiles": [
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 58
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 52
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 30
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 27
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 24
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 16
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 9
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 5
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 5
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "5a3c965ebed76ff3252a66b7cbdc34530ca94a4c7bfc4bbe659efa651777ccf9",
+    "afterHash": "84e7337c87351af69961644cc492d7e6047b3ef7154553267fe7ca07fe022c34",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Flores-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 729,
+     "channels": 829,
+     "max": 27,
+     "maxByChannel": [
+      16,
+      27,
+      12,
+      0
+     ],
+     "box": [
+      55,
+      1,
+      1206,
+      224
+     ],
+     "tiles": [
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 103
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 82
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 73
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 71
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 56
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 51
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 51
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 36
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 33
+      },
+      {
+       "x": 320,
+       "y": 0,
+       "pixels": 26
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 17
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 17
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 16
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 15
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 15
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 13
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 13
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 12
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 8
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 7
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 7
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 6
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "682519a396afee85e74aaf0fe54b0a4c67113b686246c1e9c180b601448b3ab7",
+    "afterHash": "2b3e32fb5505047f73f651c8020fe60f281f622d40b457fd92ba69c8af1ace30",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Flores-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 871,
+     "channels": 970,
+     "max": 36,
+     "maxByChannel": [
+      31,
+      27,
+      36,
+      0
+     ],
+     "box": [
+      8,
+      0,
+      1279,
+      237
+     ],
+     "tiles": [
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 146
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 107
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 85
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 76
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 62
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 51
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 49
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 30
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 29
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 27
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 25
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 25
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 24
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 20
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 19
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 18
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 18
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 17
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 13
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 12
+      },
+      {
+       "x": 320,
+       "y": 0,
+       "pixels": 7
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 7
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 4
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "eb944e1128d1a0a1e6591c5ecd72ee7d9690604c12823f2ff278e0ff65c00949",
+    "afterHash": "3ce0fba304ef74861fd63b94386cecd2fafbb58d707617c61d7897bbcce3f140",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Flores-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 909,
+     "channels": 987,
+     "max": 16,
+     "maxByChannel": [
+      10,
+      16,
+      4,
+      0
+     ],
+     "box": [
+      25,
+      0,
+      1279,
+      235
+     ],
+     "tiles": [
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 141
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 132
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 84
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 80
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 78
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 72
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 48
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 38
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 29
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 27
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 26
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 22
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 19
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 18
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 18
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 17
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 15
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 13
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 11
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 10
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 10
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "94c291a97f048af8ac5b4aac21d5e406a2534819a4748ab4ebe4f5611809c555",
+    "afterHash": "b46814cc005595bafb29703dc36aaa733da040bfb3be8077b88cae2ca635f44f",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Municipal-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 563,
+     "channels": 613,
+     "max": 154,
+     "maxByChannel": [
+      154,
+      130,
+      117,
+      0
+     ],
+     "box": [
+      132,
+      38,
+      1221,
+      235
+     ],
+     "tiles": [
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 67
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 61
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 58
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 53
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 50
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 40
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 32
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 27
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 26
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 26
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 19
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 16
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 14
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 12
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 12
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 10
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 8
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 7
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 7
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "a95ac8d5c434791d1db13cef57d0c97a7a861243e1d2522b775a305dde4f15e4",
+    "afterHash": "b49807776e9ca1e4d6a4acb37c7c443558729a9a9274adcfe3c44fad78407450",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Municipal-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 788,
+     "channels": 909,
+     "max": 110,
+     "maxByChannel": [
+      110,
+      90,
+      94,
+      0
+     ],
+     "box": [
+      4,
+      15,
+      1279,
+      243
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 76
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 76
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 62
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 60
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 56
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 55
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 47
+      },
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 46
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 37
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 30
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 25
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 23
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 22
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 22
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 21
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 20
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 20
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 20
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 19
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 17
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 16
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 13
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 5
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "b2894291470bfea04aa54521ab2194252a6662428aebcb434f63ed47d1655078",
+    "afterHash": "f8b440f39a1950cab298f9b4c2470eb7c67cf84f5021d78da556aca4186a79a2",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "Municipal-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 898,
+     "channels": 1015,
+     "max": 127,
+     "maxByChannel": [
+      127,
+      99,
+      89,
+      0
+     ],
+     "box": [
+      0,
+      2,
+      1271,
+      247
+     ],
+     "tiles": [
+      {
+       "x": 800,
+       "y": 0,
+       "pixels": 91
+      },
+      {
+       "x": 640,
+       "y": 0,
+       "pixels": 83
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 82
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 72
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 60
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 56
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 47
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 47
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 43
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 40
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 39
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 34
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 34
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 31
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 30
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 29
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 25
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 18
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 13
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 9
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 7
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 6
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "7a00576c59eeafbd3fbcce034df81d5f636ee2a3e09badf7f044fef3c0b7b1ca",
+    "afterHash": "55601a35578c44dc525b84f8587e988289ac0b56686940280a37498b5c49c566",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "San Agustín-0-at--3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 623,
+     "channels": 727,
+     "max": 83,
+     "maxByChannel": [
+      28,
+      42,
+      83,
+      0
+     ],
+     "box": [
+      79,
+      0,
+      1185,
+      242
+     ],
+     "tiles": [
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 70
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 61
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 55
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 50
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 48
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 46
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 45
+      },
+      {
+       "x": 960,
+       "y": 0,
+       "pixels": 36
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 31
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 29
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 26
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 25
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 21
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 19
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 13
+      },
+      {
+       "x": 320,
+       "y": 0,
+       "pixels": 12
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 10
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 8
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 7
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 6
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 4
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 1
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "1cc1aa86ec93442d781978559ddc5d74de221b020c9f3263b5731655b82c3640",
+    "afterHash": "dd46b15dbdf048647a2e7d0e0d15a77a067b5a6121d491c902282aca651b282a",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "San Agustín-0-at-1.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 789,
+     "channels": 879,
+     "max": 37,
+     "maxByChannel": [
+      32,
+      31,
+      37,
+      0
+     ],
+     "box": [
+      1,
+      0,
+      1275,
+      252
+     ],
+     "tiles": [
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 112
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 94
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 64
+      },
+      {
+       "x": 320,
+       "y": 0,
+       "pixels": 58
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 53
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 52
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 51
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 47
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 47
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 39
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 35
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 33
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 28
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 16
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 16
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 14
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 10
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 10
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 5
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "8257fc9be225281864792277c0bd101e716bccf44ede7bb6697c1aab0dc81c16",
+    "afterHash": "b38bac236ea66d918b4f124c44b2dd176067b5a9fc4107bdb79053c9cf712465",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "San Agustín-0-at-3.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 848,
+     "channels": 974,
+     "max": 79,
+     "maxByChannel": [
+      79,
+      68,
+      70,
+      0
+     ],
+     "box": [
+      2,
+      0,
+      1279,
+      261
+     ],
+     "tiles": [
+      {
+       "x": 320,
+       "y": 0,
+       "pixels": 103
+      },
+      {
+       "x": 1120,
+       "y": 0,
+       "pixels": 84
+      },
+      {
+       "x": 320,
+       "y": 90,
+       "pixels": 78
+      },
+      {
+       "x": 480,
+       "y": 0,
+       "pixels": 73
+      },
+      {
+       "x": 1120,
+       "y": 90,
+       "pixels": 72
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 55
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 52
+      },
+      {
+       "x": 480,
+       "y": 90,
+       "pixels": 52
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 43
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 39
+      },
+      {
+       "x": 320,
+       "y": 180,
+       "pixels": 36
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 30
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 29
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 23
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 18
+      },
+      {
+       "x": 480,
+       "y": 180,
+       "pixels": 16
+      },
+      {
+       "x": 640,
+       "y": 180,
+       "pixels": 14
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 13
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 13
+      },
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 90,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "6df6855930c0b6ace6c7988933b3a66afcb93859e28fdb99d12a18bb96691478",
+    "afterHash": "9e10f5c2b65d960842e2d55c8427de5b293edb4e1401ff68815127b4a73af3a2",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "drops-1000.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 1785,
+     "channels": 2115,
+     "max": 103,
+     "maxByChannel": [
+      103,
+      88,
+      93,
+      0
+     ],
+     "box": [
+      0,
+      55,
+      1276,
+      581
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 135
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 121
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 100
+      },
+      {
+       "x": 0,
+       "y": 540,
+       "pixels": 94
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 93
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 85
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 81
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 79
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 77
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 75
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 74
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 69
+      },
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 69
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 69
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 66
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 59
+      },
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 45
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 44
+      },
+      {
+       "x": 160,
+       "y": 540,
+       "pixels": 39
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 36
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 35
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 34
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 28
+      },
+      {
+       "x": 800,
+       "y": 270,
+       "pixels": 25
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 960,
+       "y": 540,
+       "pixels": 15
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 14
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 14
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 12
+      },
+      {
+       "x": 480,
+       "y": 270,
+       "pixels": 11
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 11
+      },
+      {
+       "x": 320,
+       "y": 540,
+       "pixels": 10
+      },
+      {
+       "x": 1120,
+       "y": 540,
+       "pixels": 9
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 5
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 320,
+       "y": 270,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 270,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "dcab56d75f9fb692cb600df1c2a5e54c44048fb07e2a40b4e781a4b0934e6e37",
+    "afterHash": "b767fc3a191c9ade2231e0b14fb0a50f010ab3df02edaee07566863a89d1548b",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "drops-1100.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 1789,
+     "channels": 2113,
+     "max": 103,
+     "maxByChannel": [
+      103,
+      88,
+      93,
+      0
+     ],
+     "box": [
+      0,
+      55,
+      1276,
+      581
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 136
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 121
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 101
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 94
+      },
+      {
+       "x": 0,
+       "y": 540,
+       "pixels": 94
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 83
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 82
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 80
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 76
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 75
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 74
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 69
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 69
+      },
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 68
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 66
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 58
+      },
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 44
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 43
+      },
+      {
+       "x": 160,
+       "y": 540,
+       "pixels": 39
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 36
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 36
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 34
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 29
+      },
+      {
+       "x": 800,
+       "y": 270,
+       "pixels": 27
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 24
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 19
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 15
+      },
+      {
+       "x": 960,
+       "y": 540,
+       "pixels": 15
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 14
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 13
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 11
+      },
+      {
+       "x": 320,
+       "y": 540,
+       "pixels": 10
+      },
+      {
+       "x": 1120,
+       "y": 540,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 270,
+       "pixels": 8
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 5
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 320,
+       "y": 270,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 270,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "6f3525a4789e09d1924d38d90c71387e03e2243dc290089732a9687e6fee8955",
+    "afterHash": "15076a0b1a3f7d4e56aeab52e8e12a057cf68238d2220bd3a3719ffe83bf4ca0",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "drops-1200.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 1789,
+     "channels": 2112,
+     "max": 103,
+     "maxByChannel": [
+      103,
+      88,
+      93,
+      0
+     ],
+     "box": [
+      0,
+      55,
+      1276,
+      581
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 135
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 121
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 101
+      },
+      {
+       "x": 0,
+       "y": 540,
+       "pixels": 95
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 94
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 85
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 82
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 79
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 77
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 75
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 73
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 69
+      },
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 69
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 69
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 66
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 58
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 44
+      },
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 44
+      },
+      {
+       "x": 160,
+       "y": 540,
+       "pixels": 39
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 35
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 35
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 35
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 29
+      },
+      {
+       "x": 800,
+       "y": 270,
+       "pixels": 25
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 24
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 960,
+       "y": 540,
+       "pixels": 15
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 14
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 14
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 12
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 11
+      },
+      {
+       "x": 320,
+       "y": 540,
+       "pixels": 10
+      },
+      {
+       "x": 1120,
+       "y": 540,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 270,
+       "pixels": 8
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 5
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 320,
+       "y": 270,
+       "pixels": 4
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 270,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "9906c31ff6eabb0ab8eb673118e00b803cc556ef8c5f3d168b82294584f52631",
+    "afterHash": "2315143104610aabc7c175722e9da06ebce996b385db8a66aff38580be7966b2",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Bóvedas.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 217,
+     "channels": 231,
+     "max": 11,
+     "maxByChannel": [
+      7,
+      11,
+      10,
+      0
+     ],
+     "box": [
+      958,
+      281,
+      1279,
+      448
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 82
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 67
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 46
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "84dd575d555fe78a4a2dd38740f1a2f82ef6820469aede78c54f8ada875cc53b",
+    "afterHash": "5399a0bcc85d7914101edbc8619421385bed8cc4dfbc508a266aa259cc2a0045",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Catedral.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 1789,
+     "channels": 2114,
+     "max": 103,
+     "maxByChannel": [
+      103,
+      88,
+      93,
+      0
+     ],
+     "box": [
+      0,
+      55,
+      1276,
+      581
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 135
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 120
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 101
+      },
+      {
+       "x": 0,
+       "y": 540,
+       "pixels": 95
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 93
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 85
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 82
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 80
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 77
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 75
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 73
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 69
+      },
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 69
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 69
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 67
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 59
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 44
+      },
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 44
+      },
+      {
+       "x": 160,
+       "y": 540,
+       "pixels": 39
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 36
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 35
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 34
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 29
+      },
+      {
+       "x": 800,
+       "y": 270,
+       "pixels": 24
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 24
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 960,
+       "y": 540,
+       "pixels": 15
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 14
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 14
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 12
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 11
+      },
+      {
+       "x": 320,
+       "y": 540,
+       "pixels": 10
+      },
+      {
+       "x": 1120,
+       "y": 540,
+       "pixels": 9
+      },
+      {
+       "x": 480,
+       "y": 270,
+       "pixels": 8
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 5
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 320,
+       "y": 270,
+       "pixels": 4
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 270,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "d47a2ca4f126d845389e5b0b62262f21829a51af9c4348fe793b71559690a773",
+    "afterHash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Nave.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "d01d262c01153bc7860ad3d47e8f6b413273afbba831b6b1e7681a30cfdd7375",
+    "afterHash": "d01d262c01153bc7860ad3d47e8f6b413273afbba831b6b1e7681a30cfdd7375",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Pileta.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 499,
+     "channels": 548,
+     "max": 23,
+     "maxByChannel": [
+      19,
+      23,
+      13,
+      0
+     ],
+     "box": [
+      0,
+      317,
+      1279,
+      528
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 103
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 58
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 51
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 50
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 34
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 29
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 25
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 22
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 19
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 18
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 15
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 10
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 10
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 9
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 8
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 7
+      },
+      {
+       "x": 640,
+       "y": 450,
+       "pixels": 7
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 4
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "b3c79c51787097e4b4a825f4ee8b515742bdcdf3d9d9b017522dade88b6893ef",
+    "afterHash": "e1c78733af9556f14f88f82c8b7fd8013a34d51ac365569084d0ddd460ad1c0b",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Pórtico.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "9d7401ae2f37ea39f0b7cb047ab088aacd5d31c2fd13366fb2decbcf01d32fd9",
+    "afterHash": "9d7401ae2f37ea39f0b7cb047ab088aacd5d31c2fd13366fb2decbcf01d32fd9",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "dry-Órgano.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "81955cd5e5dc67fa0cf70c32c7df7a2b96d6425d14427fad91644480310858d7",
+    "afterHash": "81955cd5e5dc67fa0cf70c32c7df7a2b96d6425d14427fad91644480310858d7",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Bóvedas.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 218,
+     "channels": 232,
+     "max": 11,
+     "maxByChannel": [
+      7,
+      11,
+      10,
+      0
+     ],
+     "box": [
+      958,
+      281,
+      1279,
+      448
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 82
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 67
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 46
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 21
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "f3f17c0346c5e2327830e2bdf5f780f556d863863a0230f7c4eab7de5fa99b01",
+    "afterHash": "b0dfb6c53c17a86c032d4311141aaf2bdd3efac71b61a6acf17b30cc001104f4",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Catedral.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 1785,
+     "channels": 2115,
+     "max": 103,
+     "maxByChannel": [
+      103,
+      88,
+      93,
+      0
+     ],
+     "box": [
+      0,
+      55,
+      1276,
+      581
+     ],
+     "tiles": [
+      {
+       "x": 960,
+       "y": 180,
+       "pixels": 135
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 121
+      },
+      {
+       "x": 160,
+       "y": 180,
+       "pixels": 100
+      },
+      {
+       "x": 0,
+       "y": 540,
+       "pixels": 94
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 93
+      },
+      {
+       "x": 0,
+       "y": 90,
+       "pixels": 85
+      },
+      {
+       "x": 160,
+       "y": 90,
+       "pixels": 81
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 79
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 77
+      },
+      {
+       "x": 0,
+       "y": 180,
+       "pixels": 75
+      },
+      {
+       "x": 800,
+       "y": 180,
+       "pixels": 74
+      },
+      {
+       "x": 960,
+       "y": 90,
+       "pixels": 69
+      },
+      {
+       "x": 960,
+       "y": 270,
+       "pixels": 69
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 69
+      },
+      {
+       "x": 800,
+       "y": 90,
+       "pixels": 66
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 59
+      },
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 45
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 44
+      },
+      {
+       "x": 160,
+       "y": 540,
+       "pixels": 39
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 36
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 35
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 34
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 28
+      },
+      {
+       "x": 800,
+       "y": 270,
+       "pixels": 25
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 20
+      },
+      {
+       "x": 960,
+       "y": 540,
+       "pixels": 15
+      },
+      {
+       "x": 0,
+       "y": 0,
+       "pixels": 14
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 14
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 12
+      },
+      {
+       "x": 480,
+       "y": 270,
+       "pixels": 11
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 11
+      },
+      {
+       "x": 320,
+       "y": 540,
+       "pixels": 10
+      },
+      {
+       "x": 1120,
+       "y": 540,
+       "pixels": 9
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 5
+      },
+      {
+       "x": 1120,
+       "y": 180,
+       "pixels": 4
+      },
+      {
+       "x": 160,
+       "y": 0,
+       "pixels": 3
+      },
+      {
+       "x": 320,
+       "y": 270,
+       "pixels": 3
+      },
+      {
+       "x": 640,
+       "y": 270,
+       "pixels": 2
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "c014adb6b1bb8caf1bfc44624dfa40433b19b0c7557b253c5ffb7e777629b277",
+    "afterHash": "0a127bea007dfdb2e295ff26b07aefba688c59807f8f70569ef8f4160364fec3",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Nave.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "d01d262c01153bc7860ad3d47e8f6b413273afbba831b6b1e7681a30cfdd7375",
+    "afterHash": "d01d262c01153bc7860ad3d47e8f6b413273afbba831b6b1e7681a30cfdd7375",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Pileta.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": false,
+    "pixelsEqual": false,
+    "diff": {
+     "pixels": 494,
+     "channels": 540,
+     "max": 23,
+     "maxByChannel": [
+      19,
+      23,
+      13,
+      0
+     ],
+     "box": [
+      0,
+      317,
+      1279,
+      528
+     ],
+     "tiles": [
+      {
+       "x": 160,
+       "y": 360,
+       "pixels": 99
+      },
+      {
+       "x": 0,
+       "y": 360,
+       "pixels": 58
+      },
+      {
+       "x": 480,
+       "y": 360,
+       "pixels": 52
+      },
+      {
+       "x": 1120,
+       "y": 360,
+       "pixels": 51
+      },
+      {
+       "x": 800,
+       "y": 360,
+       "pixels": 34
+      },
+      {
+       "x": 1120,
+       "y": 270,
+       "pixels": 31
+      },
+      {
+       "x": 0,
+       "y": 270,
+       "pixels": 23
+      },
+      {
+       "x": 0,
+       "y": 450,
+       "pixels": 23
+      },
+      {
+       "x": 960,
+       "y": 360,
+       "pixels": 21
+      },
+      {
+       "x": 160,
+       "y": 450,
+       "pixels": 19
+      },
+      {
+       "x": 960,
+       "y": 450,
+       "pixels": 18
+      },
+      {
+       "x": 320,
+       "y": 360,
+       "pixels": 17
+      },
+      {
+       "x": 320,
+       "y": 450,
+       "pixels": 11
+      },
+      {
+       "x": 640,
+       "y": 360,
+       "pixels": 10
+      },
+      {
+       "x": 800,
+       "y": 450,
+       "pixels": 7
+      },
+      {
+       "x": 1120,
+       "y": 450,
+       "pixels": 7
+      },
+      {
+       "x": 640,
+       "y": 450,
+       "pixels": 5
+      },
+      {
+       "x": 160,
+       "y": 270,
+       "pixels": 4
+      },
+      {
+       "x": 480,
+       "y": 450,
+       "pixels": 4
+      }
+     ]
+    },
+    "matchesRecorded": true,
+    "beforeHash": "89991d67deea70bb36e161f56712d0c8b8039bec1077edbf3cf2b02a1ece9195",
+    "afterHash": "b7f5a1fc76d2a821f64bad4804132266b34e261e03c7f7204ee2188d54cb52a7",
+    "unseeded": {
+     "bytesEqual": false,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": false
+    }
+   },
+   {
+    "file": "wet-Pórtico.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "b2ac1b88dd11f0acaad9c3246902f4ad525bfc3c056ef3b9d1bca9d78b8750bd",
+    "afterHash": "b2ac1b88dd11f0acaad9c3246902f4ad525bfc3c056ef3b9d1bca9d78b8750bd",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   },
+   {
+    "file": "wet-Órgano.png",
+    "beforeSha": true,
+    "afterSha": true,
+    "bytesEqual": true,
+    "pixelsEqual": true,
+    "diff": null,
+    "matchesRecorded": true,
+    "beforeHash": "81955cd5e5dc67fa0cf70c32c7df7a2b96d6425d14427fad91644480310858d7",
+    "afterHash": "81955cd5e5dc67fa0cf70c32c7df7a2b96d6425d14427fad91644480310858d7",
+    "unseeded": {
+     "bytesEqual": true,
+     "seededBeforeIsUnseededAfter": true,
+     "seededAfterIsUnseededBefore": true
+    }
+   }
+  ]
+ }
+}

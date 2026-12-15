@@ -1,0 +1,1028 @@
+{
+ "tool": "tools/webgl-drift.mjs",
+ "schema": 1,
+ "generated": "2026-12-15T00:32:27.547Z",
+ "commit": "30b1e5c78c17db3826a25d1e91c0093e03b7635c",
+ "build": {
+  "dist": "dist",
+  "files": {
+   "index-CIEmxftz.js": "20eeea4231c3d2d7ca3059ecbb4210c6b38e6b046322bf8cba2531cca19e9d8e",
+   "rain-BjbwY1WN.js": "871f0bb0a1dfbdd1cd3a60e22f984e1eeea04f66f559d1eb34e70d1b967f42a2",
+   "sunrise-DyaSWOQD.js": "84521bc69ed51692278eafdc3e87ccf7450bb5c9a9581f826ef67d234fd9c011",
+   "index.html": "a2baa36d217983b49f53e2407e6b31a49a7a85d1cca172a146486222f1213908"
+  }
+ },
+ "chrome": "159.0.8154.59",
+ "platform": "darwin arm64",
+ "settings": {
+  "out": "qa-output/QA_12/final/raf-dpr2",
+  "launches": 8,
+  "repeats": 2,
+  "renderers": [
+   "WebGL 2"
+  ],
+  "poses": [
+   "dry-Catedral"
+  ],
+  "seed": 419,
+  "clock": "raf",
+  "light": "Noche",
+  "order": "forward",
+  "isolate": false,
+  "delay": "",
+  "dpr": 2,
+  "args": [],
+  "dist": "dist",
+  "probe": ""
+ },
+ "viewport": {
+  "width": 1280,
+  "height": 720,
+  "deviceScaleFactor": 2
+ },
+ "time": {
+  "sceneMs": 1000,
+  "performanceNow": "real",
+  "date": "real"
+ },
+ "pages": [
+  {
+   "launch": 1,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 2,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 3,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "d23de7cd1f3684a31c2cc8de2124060616350357bee11d841074b9fa91cd8fb6"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 4,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 5,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 6,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 7,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 8,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  }
+ ],
+ "errors": [],
+ "frames": [
+  {
+   "id": "L1-WebGL2-dry-Catedral-r1",
+   "launch": 1,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L1-WebGL2-dry-Catedral-r2",
+   "launch": 1,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L2-WebGL2-dry-Catedral-r1",
+   "launch": 2,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L2-WebGL2-dry-Catedral-r2",
+   "launch": 2,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L3-WebGL2-dry-Catedral-r1",
+   "launch": 3,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "3e40640c2485c2b1834bd73a6a56222c484fe6b2c71ddd7c039fba6b46cee890",
+   "png": "ecaf0819d3f4c13f70c3949795b128861a22ece59ba25721928b524f783d13cd"
+  },
+  {
+   "id": "L3-WebGL2-dry-Catedral-r2",
+   "launch": 3,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "3e40640c2485c2b1834bd73a6a56222c484fe6b2c71ddd7c039fba6b46cee890",
+   "png": "ecaf0819d3f4c13f70c3949795b128861a22ece59ba25721928b524f783d13cd"
+  },
+  {
+   "id": "L4-WebGL2-dry-Catedral-r1",
+   "launch": 4,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L4-WebGL2-dry-Catedral-r2",
+   "launch": 4,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L5-WebGL2-dry-Catedral-r1",
+   "launch": 5,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L5-WebGL2-dry-Catedral-r2",
+   "launch": 5,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L6-WebGL2-dry-Catedral-r1",
+   "launch": 6,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L6-WebGL2-dry-Catedral-r2",
+   "launch": 6,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L7-WebGL2-dry-Catedral-r1",
+   "launch": 7,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L7-WebGL2-dry-Catedral-r2",
+   "launch": 7,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L8-WebGL2-dry-Catedral-r1",
+   "launch": 8,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  },
+  {
+   "id": "L8-WebGL2-dry-Catedral-r2",
+   "launch": 8,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+   "png": "a813d947f6cc956dca21ab1028fb513d1bc2a584a6f27eb17edbe60cb714940c"
+  }
+ ],
+ "poses": {
+  "WebGL 2 dry-Catedral": {
+   "frames": 16,
+   "distinct": 2,
+   "withinPage": {
+    "groups": 8,
+    "stable": 8
+   },
+   "firstFrames": 2,
+   "lastFrames": 2,
+   "variants": [
+    {
+     "hash": "60a2b60f09990cd2edc48d8640b9583925d5a3c427988c9cfeffb93e61b501f5",
+     "count": 14,
+     "frames": [
+      "L1-WebGL2-dry-Catedral-r1",
+      "L1-WebGL2-dry-Catedral-r2",
+      "L2-WebGL2-dry-Catedral-r1",
+      "L2-WebGL2-dry-Catedral-r2",
+      "L4-WebGL2-dry-Catedral-r1",
+      "L4-WebGL2-dry-Catedral-r2",
+      "L5-WebGL2-dry-Catedral-r1",
+      "L5-WebGL2-dry-Catedral-r2",
+      "L6-WebGL2-dry-Catedral-r1",
+      "L6-WebGL2-dry-Catedral-r2",
+      "L7-WebGL2-dry-Catedral-r1",
+      "L7-WebGL2-dry-Catedral-r2",
+      "L8-WebGL2-dry-Catedral-r1",
+      "L8-WebGL2-dry-Catedral-r2"
+     ],
+     "diff": null
+    },
+    {
+     "hash": "3e40640c2485c2b1834bd73a6a56222c484fe6b2c71ddd7c039fba6b46cee890",
+     "count": 2,
+     "frames": [
+      "L3-WebGL2-dry-Catedral-r1",
+      "L3-WebGL2-dry-Catedral-r2"
+     ],
+     "diff": {
+      "pixels": 6817,
+      "channels": 8976,
+      "max": 111,
+      "maxByChannel": [
+       111,
+       101,
+       105,
+       0
+      ],
+      "box": [
+       0,
+       111,
+       2559,
+       1165
+      ],
+      "tiles": [
+       {
+        "x": 800,
+        "y": 990,
+        "pixels": 190
+       },
+       {
+        "x": 640,
+        "y": 990,
+        "pixels": 186
+       },
+       {
+        "x": 2080,
+        "y": 990,
+        "pixels": 179
+       },
+       {
+        "x": 320,
+        "y": 270,
+        "pixels": 163
+       },
+       {
+        "x": 2080,
+        "y": 450,
+        "pixels": 150
+       },
+       {
+        "x": 1760,
+        "y": 900,
+        "pixels": 146
+       },
+       {
+        "x": 160,
+        "y": 990,
+        "pixels": 146
+       },
+       {
+        "x": 1760,
+        "y": 270,
+        "pixels": 142
+       },
+       {
+        "x": 480,
+        "y": 990,
+        "pixels": 142
+       },
+       {
+        "x": 320,
+        "y": 360,
+        "pixels": 141
+       },
+       {
+        "x": 160,
+        "y": 1080,
+        "pixels": 139
+       },
+       {
+        "x": 480,
+        "y": 630,
+        "pixels": 137
+       },
+       {
+        "x": 320,
+        "y": 540,
+        "pixels": 136
+       },
+       {
+        "x": 320,
+        "y": 990,
+        "pixels": 135
+       },
+       {
+        "x": 1760,
+        "y": 360,
+        "pixels": 132
+       },
+       {
+        "x": 1920,
+        "y": 450,
+        "pixels": 129
+       },
+       {
+        "x": 960,
+        "y": 900,
+        "pixels": 125
+       },
+       {
+        "x": 160,
+        "y": 270,
+        "pixels": 121
+       },
+       {
+        "x": 0,
+        "y": 1080,
+        "pixels": 120
+       },
+       {
+        "x": 1920,
+        "y": 540,
+        "pixels": 115
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 109
+       },
+       {
+        "x": 2240,
+        "y": 990,
+        "pixels": 109
+       },
+       {
+        "x": 160,
+        "y": 450,
+        "pixels": 108
+       },
+       {
+        "x": 160,
+        "y": 360,
+        "pixels": 104
+       },
+       {
+        "x": 2400,
+        "y": 990,
+        "pixels": 104
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 98
+       },
+       {
+        "x": 1760,
+        "y": 450,
+        "pixels": 92
+       },
+       {
+        "x": 1760,
+        "y": 540,
+        "pixels": 91
+       },
+       {
+        "x": 1920,
+        "y": 360,
+        "pixels": 90
+       },
+       {
+        "x": 1920,
+        "y": 270,
+        "pixels": 88
+       },
+       {
+        "x": 2080,
+        "y": 360,
+        "pixels": 87
+       },
+       {
+        "x": 1920,
+        "y": 900,
+        "pixels": 87
+       },
+       {
+        "x": 1600,
+        "y": 900,
+        "pixels": 83
+       },
+       {
+        "x": 2080,
+        "y": 900,
+        "pixels": 81
+       },
+       {
+        "x": 480,
+        "y": 810,
+        "pixels": 77
+       },
+       {
+        "x": 2080,
+        "y": 540,
+        "pixels": 75
+       },
+       {
+        "x": 320,
+        "y": 810,
+        "pixels": 74
+       },
+       {
+        "x": 1920,
+        "y": 630,
+        "pixels": 72
+       },
+       {
+        "x": 320,
+        "y": 180,
+        "pixels": 70
+       },
+       {
+        "x": 1920,
+        "y": 990,
+        "pixels": 70
+       },
+       {
+        "x": 800,
+        "y": 900,
+        "pixels": 68
+       },
+       {
+        "x": 2080,
+        "y": 810,
+        "pixels": 65
+       },
+       {
+        "x": 2240,
+        "y": 810,
+        "pixels": 64
+       },
+       {
+        "x": 160,
+        "y": 810,
+        "pixels": 61
+       },
+       {
+        "x": 320,
+        "y": 630,
+        "pixels": 59
+       },
+       {
+        "x": 960,
+        "y": 720,
+        "pixels": 59
+       },
+       {
+        "x": 640,
+        "y": 900,
+        "pixels": 58
+       },
+       {
+        "x": 160,
+        "y": 540,
+        "pixels": 55
+       },
+       {
+        "x": 640,
+        "y": 1080,
+        "pixels": 55
+       },
+       {
+        "x": 0,
+        "y": 180,
+        "pixels": 54
+       },
+       {
+        "x": 320,
+        "y": 1080,
+        "pixels": 54
+       },
+       {
+        "x": 1760,
+        "y": 810,
+        "pixels": 52
+       },
+       {
+        "x": 160,
+        "y": 90,
+        "pixels": 50
+       },
+       {
+        "x": 800,
+        "y": 1080,
+        "pixels": 50
+       },
+       {
+        "x": 0,
+        "y": 990,
+        "pixels": 48
+       },
+       {
+        "x": 2080,
+        "y": 630,
+        "pixels": 46
+       },
+       {
+        "x": 1440,
+        "y": 720,
+        "pixels": 46
+       },
+       {
+        "x": 160,
+        "y": 900,
+        "pixels": 44
+       },
+       {
+        "x": 2080,
+        "y": 270,
+        "pixels": 43
+       },
+       {
+        "x": 0,
+        "y": 270,
+        "pixels": 42
+       },
+       {
+        "x": 320,
+        "y": 720,
+        "pixels": 39
+       },
+       {
+        "x": 800,
+        "y": 810,
+        "pixels": 38
+       },
+       {
+        "x": 800,
+        "y": 720,
+        "pixels": 37
+       },
+       {
+        "x": 2400,
+        "y": 900,
+        "pixels": 37
+       },
+       {
+        "x": 160,
+        "y": 630,
+        "pixels": 35
+       },
+       {
+        "x": 1600,
+        "y": 810,
+        "pixels": 35
+       },
+       {
+        "x": 480,
+        "y": 720,
+        "pixels": 34
+       },
+       {
+        "x": 2240,
+        "y": 900,
+        "pixels": 34
+       },
+       {
+        "x": 480,
+        "y": 1080,
+        "pixels": 32
+       },
+       {
+        "x": 1760,
+        "y": 180,
+        "pixels": 31
+       },
+       {
+        "x": 960,
+        "y": 810,
+        "pixels": 31
+       },
+       {
+        "x": 1440,
+        "y": 630,
+        "pixels": 30
+       },
+       {
+        "x": 160,
+        "y": 720,
+        "pixels": 30
+       },
+       {
+        "x": 320,
+        "y": 900,
+        "pixels": 30
+       },
+       {
+        "x": 1920,
+        "y": 180,
+        "pixels": 29
+       },
+       {
+        "x": 0,
+        "y": 360,
+        "pixels": 29
+       },
+       {
+        "x": 1760,
+        "y": 720,
+        "pixels": 29
+       },
+       {
+        "x": 640,
+        "y": 810,
+        "pixels": 29
+       },
+       {
+        "x": 1920,
+        "y": 810,
+        "pixels": 28
+       },
+       {
+        "x": 1760,
+        "y": 630,
+        "pixels": 26
+       },
+       {
+        "x": 960,
+        "y": 630,
+        "pixels": 26
+       },
+       {
+        "x": 1120,
+        "y": 720,
+        "pixels": 26
+       },
+       {
+        "x": 2400,
+        "y": 810,
+        "pixels": 26
+       },
+       {
+        "x": 480,
+        "y": 360,
+        "pixels": 25
+       },
+       {
+        "x": 1120,
+        "y": 630,
+        "pixels": 25
+       },
+       {
+        "x": 640,
+        "y": 720,
+        "pixels": 24
+       },
+       {
+        "x": 480,
+        "y": 900,
+        "pixels": 24
+       },
+       {
+        "x": 960,
+        "y": 990,
+        "pixels": 22
+       },
+       {
+        "x": 480,
+        "y": 270,
+        "pixels": 20
+       },
+       {
+        "x": 1920,
+        "y": 720,
+        "pixels": 20
+       },
+       {
+        "x": 2080,
+        "y": 1080,
+        "pixels": 19
+       },
+       {
+        "x": 2240,
+        "y": 1080,
+        "pixels": 19
+       },
+       {
+        "x": 0,
+        "y": 450,
+        "pixels": 18
+       },
+       {
+        "x": 2400,
+        "y": 1080,
+        "pixels": 18
+       },
+       {
+        "x": 640,
+        "y": 630,
+        "pixels": 17
+       },
+       {
+        "x": 2080,
+        "y": 720,
+        "pixels": 13
+       },
+       {
+        "x": 0,
+        "y": 540,
+        "pixels": 12
+       },
+       {
+        "x": 2240,
+        "y": 450,
+        "pixels": 11
+       },
+       {
+        "x": 2240,
+        "y": 360,
+        "pixels": 10
+       },
+       {
+        "x": 480,
+        "y": 450,
+        "pixels": 10
+       },
+       {
+        "x": 800,
+        "y": 630,
+        "pixels": 10
+       },
+       {
+        "x": 1440,
+        "y": 810,
+        "pixels": 10
+       },
+       {
+        "x": 320,
+        "y": 90,
+        "pixels": 9
+       },
+       {
+        "x": 2240,
+        "y": 720,
+        "pixels": 8
+       },
+       {
+        "x": 1280,
+        "y": 810,
+        "pixels": 6
+       },
+       {
+        "x": 1600,
+        "y": 450,
+        "pixels": 5
+       },
+       {
+        "x": 480,
+        "y": 540,
+        "pixels": 5
+       },
+       {
+        "x": 1760,
+        "y": 990,
+        "pixels": 4
+       },
+       {
+        "x": 2080,
+        "y": 180,
+        "pixels": 3
+       },
+       {
+        "x": 2240,
+        "y": 630,
+        "pixels": 3
+       },
+       {
+        "x": 1120,
+        "y": 810,
+        "pixels": 3
+       },
+       {
+        "x": 1600,
+        "y": 720,
+        "pixels": 2
+       },
+       {
+        "x": 0,
+        "y": 810,
+        "pixels": 2
+       },
+       {
+        "x": 0,
+        "y": 900,
+        "pixels": 2
+       },
+       {
+        "x": 0,
+        "y": 90,
+        "pixels": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "unstable": 1,
+ "canvases": {
+  "WebGL 2 256x256": {
+   "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1": 7,
+   "d23de7cd1f3684a31c2cc8de2124060616350357bee11d841074b9fa91cd8fb6": 1
+  },
+  "WebGL 2 768x512": {
+   "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2": 8
+  }
+ }
+}

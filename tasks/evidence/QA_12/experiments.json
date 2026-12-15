@@ -1,0 +1,1915 @@
+{
+ "final/date": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "date",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 8,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 16,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/default": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 3,
+   "repeats": 3,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Catedral",
+    "wet-Pileta",
+    "door-out",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "all",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 3,
+    "leafA": 3,
+    "leafB": 0,
+    "other": 0
+   },
+   "WebGPU": {
+    "pages": 3,
+    "leafA": 3,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Catedral": [
+    {
+     "hash": "0a127bea007d",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 door-out": [
+    {
+     "hash": "0d2b47d7c7f2",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Catedral": [
+    {
+     "hash": "501836e7af41",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Pileta": [
+    {
+     "hash": "67556ebc4b0a",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU door-out": [
+    {
+     "hash": "3ee0208afd8c",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 9,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/default-b": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 3,
+   "repeats": 3,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Catedral",
+    "wet-Pileta",
+    "door-out",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "all",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 3,
+    "leafA": 3,
+    "leafB": 0,
+    "other": 0
+   },
+   "WebGPU": {
+    "pages": 3,
+    "leafA": 3,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Catedral": [
+    {
+     "hash": "0a127bea007d",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 door-out": [
+    {
+     "hash": "0d2b47d7c7f2",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Catedral": [
+    {
+     "hash": "501836e7af41",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Pileta": [
+    {
+     "hash": "67556ebc4b0a",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU door-out": [
+    {
+     "hash": "3ee0208afd8c",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 9,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/default-noseed": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 3,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "wet-Pileta",
+    "wet-Catedral"
+   ],
+   "seed": null,
+   "clock": "all",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 2,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 3,
+    "leafA": 2,
+    "leafB": 1,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 4,
+     "diff": null
+    },
+    {
+     "hash": "89991d67deea",
+     "count": 2,
+     "diff": {
+      "pixels": 494,
+      "channels": 540,
+      "max": 23,
+      "maxByChannel": [
+       19,
+       23,
+       13,
+       0
+      ],
+      "box": [
+       0,
+       317,
+       1279,
+       528
+      ],
+      "topTiles": [
+       {
+        "x": 160,
+        "y": 360,
+        "pixels": 99
+       },
+       {
+        "x": 0,
+        "y": 360,
+        "pixels": 58
+       },
+       {
+        "x": 480,
+        "y": 360,
+        "pixels": 52
+       }
+      ]
+     }
+    }
+   ],
+   "WebGL 2 wet-Catedral": [
+    {
+     "hash": "0a127bea007d",
+     "count": 4,
+     "diff": null
+    },
+    {
+     "hash": "c014adb6b1bb",
+     "count": 2,
+     "diff": {
+      "pixels": 1785,
+      "channels": 2115,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 121
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 100
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "final/default-noseed-rate": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 12,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": null,
+   "clock": "all",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 12,
+    "leafA": 12,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 24,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/default-rate": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 20,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "all",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 20,
+    "leafA": 20,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 40,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/perf": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "perf",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 1,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 6,
+    "leafB": 2,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 12,
+     "diff": null
+    },
+    {
+     "hash": "d47a2ca4f126",
+     "count": 4,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "final/raf": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 6,
+   "repeats": 3,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Catedral",
+    "wet-Pileta",
+    "door-out",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 4,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 6,
+    "leafA": 4,
+    "leafB": 2,
+    "other": 0
+   },
+   "WebGPU": {
+    "pages": 6,
+    "leafA": 6,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 12,
+     "diff": null
+    },
+    {
+     "hash": "d47a2ca4f126",
+     "count": 6,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ],
+   "WebGL 2 wet-Catedral": [
+    {
+     "hash": "0a127bea007d",
+     "count": 12,
+     "diff": null
+    },
+    {
+     "hash": "c014adb6b1bb",
+     "count": 6,
+     "diff": {
+      "pixels": 1785,
+      "channels": 2115,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 121
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 100
+       }
+      ]
+     }
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 12,
+     "diff": null
+    },
+    {
+     "hash": "89991d67deea",
+     "count": 6,
+     "diff": {
+      "pixels": 494,
+      "channels": 540,
+      "max": 23,
+      "maxByChannel": [
+       19,
+       23,
+       13,
+       0
+      ],
+      "box": [
+       0,
+       317,
+       1279,
+       528
+      ],
+      "topTiles": [
+       {
+        "x": 160,
+        "y": 360,
+        "pixels": 99
+       },
+       {
+        "x": 0,
+        "y": 360,
+        "pixels": 58
+       },
+       {
+        "x": 480,
+        "y": 360,
+        "pixels": 52
+       }
+      ]
+     }
+    }
+   ],
+   "WebGL 2 door-out": [
+    {
+     "hash": "0d2b47d7c7f2",
+     "count": 12,
+     "diff": null
+    },
+    {
+     "hash": "0e6df30479e8",
+     "count": 6,
+     "diff": {
+      "pixels": 267,
+      "channels": 278,
+      "max": 1,
+      "maxByChannel": [
+       1,
+       1,
+       1,
+       0
+      ],
+      "box": [
+       174,
+       53,
+       1088,
+       223
+      ],
+      "topTiles": [
+       {
+        "x": 160,
+        "y": 90,
+        "pixels": 76
+       },
+       {
+        "x": 800,
+        "y": 90,
+        "pixels": 68
+       },
+       {
+        "x": 960,
+        "y": 90,
+        "pixels": 29
+       }
+      ]
+     }
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Catedral": [
+    {
+     "hash": "501836e7af41",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Pileta": [
+    {
+     "hash": "67556ebc4b0a",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU door-out": [
+    {
+     "hash": "3ee0208afd8c",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 18,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/raf-dpr2": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 2,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 1,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 7,
+    "leafB": 1,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "60a2b60f0999",
+     "count": 14,
+     "diff": null
+    },
+    {
+     "hash": "3e40640c2485",
+     "count": 2,
+     "diff": {
+      "pixels": 6817,
+      "channels": 8976,
+      "max": 111,
+      "maxByChannel": [
+       111,
+       101,
+       105,
+       0
+      ],
+      "box": [
+       0,
+       111,
+       2559,
+       1165
+      ],
+      "topTiles": [
+       {
+        "x": 800,
+        "y": 990,
+        "pixels": 190
+       },
+       {
+        "x": 640,
+        "y": 990,
+        "pixels": 186
+       },
+       {
+        "x": 2080,
+        "y": 990,
+        "pixels": 179
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "final/raf-flush": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 6,
+   "repeats": 3,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Catedral",
+    "wet-Pileta",
+    "door-out",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [],
+   "probe": "flush"
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 6,
+    "leafA": 6,
+    "leafB": 0,
+    "other": 0
+   },
+   "WebGPU": {
+    "pages": 6,
+    "leafA": 6,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Catedral": [
+    {
+     "hash": "0a127bea007d",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGL 2 door-out": [
+    {
+     "hash": "0d2b47d7c7f2",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Catedral": [
+    {
+     "hash": "501836e7af41",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Pileta": [
+    {
+     "hash": "67556ebc4b0a",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU door-out": [
+    {
+     "hash": "3ee0208afd8c",
+     "count": 18,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 18,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/raf-noseed": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": null,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 1,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 3,
+    "leafB": 5,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 6,
+     "diff": null
+    },
+    {
+     "hash": "d47a2ca4f126",
+     "count": 10,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "final/raf-swcanvas": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 4,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [
+    "--disable-accelerated-2d-canvas"
+   ],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 4,
+    "leafA": 0,
+    "leafB": 0,
+    "other": 4
+   },
+   "WebGPU": {
+    "pages": 4,
+    "leafA": 0,
+    "leafB": 0,
+    "other": 4
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "5535dd99fcf1",
+     "count": 8,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 8,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "2361c25770ee",
+     "count": 8,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 8,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "final/raf-webgpu-first": {
+  "commit": "30b1e5c",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGPU",
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 1,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGPU": {
+    "pages": 8,
+    "leafA": 8,
+    "leafB": 0,
+    "other": 0
+   },
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 4,
+    "leafB": 4,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 16,
+     "diff": null
+    }
+   ],
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "d47a2ca4f126",
+     "count": 8,
+     "diff": null
+    },
+    {
+     "hash": "759a74677e13",
+     "count": 8,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "QA_12/base1": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 3,
+   "repeats": 3,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Catedral",
+    "wet-Pileta",
+    "door-out",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "all",
+   "dpr": 1,
+   "args": []
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 3,
+    "leafA": 0,
+    "leafB": 0,
+    "other": 0,
+    "notRecorded": 3
+   },
+   "WebGPU": {
+    "pages": 3,
+    "leafA": 0,
+    "leafB": 0,
+    "other": 0,
+    "notRecorded": 3
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Catedral": [
+    {
+     "hash": "0a127bea007d",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 door-out": [
+    {
+     "hash": "0d2b47d7c7f2",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Catedral": [
+    {
+     "hash": "501836e7af41",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Pileta": [
+    {
+     "hash": "67556ebc4b0a",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU door-out": [
+    {
+     "hash": "3ee0208afd8c",
+     "count": 9,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 9,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "QA_12/e-order": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 3,
+   "repeats": 2,
+   "renderers": [
+    "WebGPU",
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Pileta",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "all",
+   "dpr": 1,
+   "args": []
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGPU": {
+    "pages": 3,
+    "leafA": 3,
+    "leafB": 0,
+    "other": 0
+   },
+   "WebGL 2": {
+    "pages": 3,
+    "leafA": 3,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 6,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Pileta": [
+    {
+     "hash": "67556ebc4b0a",
+     "count": 6,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 6,
+     "diff": null
+    }
+   ],
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 6,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 6,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 6,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "QA_12/e-clock-raf": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Pileta"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": []
+  },
+  "errors": 0,
+  "unstablePoses": 2,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 2,
+    "leafB": 6,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 4,
+     "diff": null
+    },
+    {
+     "hash": "d47a2ca4f126",
+     "count": 12,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ],
+   "WebGL 2 wet-Pileta": [
+    {
+     "hash": "b7f5a1fc76d2",
+     "count": 4,
+     "diff": null
+    },
+    {
+     "hash": "89991d67deea",
+     "count": 12,
+     "diff": {
+      "pixels": 494,
+      "channels": 540,
+      "max": 23,
+      "maxByChannel": [
+       19,
+       23,
+       13,
+       0
+      ],
+      "box": [
+       0,
+       317,
+       1279,
+       528
+      ],
+      "topTiles": [
+       {
+        "x": 160,
+        "y": 360,
+        "pixels": 99
+       },
+       {
+        "x": 0,
+        "y": 360,
+        "pixels": 58
+       },
+       {
+        "x": 480,
+        "y": 360,
+        "pixels": 52
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "QA_12/e-clock-perf": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "perf",
+   "dpr": 1,
+   "args": []
+  },
+  "errors": 0,
+  "unstablePoses": 1,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 3,
+    "leafB": 5,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 6,
+     "diff": null
+    },
+    {
+     "hash": "d47a2ca4f126",
+     "count": 10,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "QA_12/e-clock-date": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "date",
+   "dpr": 1,
+   "args": []
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 8,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 16,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "QA_12/e-webgpu-raf": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": []
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGPU": {
+    "pages": 8,
+    "leafA": 8,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "faf0b1bbf30d",
+     "count": 16,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "QA_12/e-flush": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 8,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [],
+   "probe": "flush"
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 8,
+    "leafA": 8,
+    "leafB": 0,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 16,
+     "diff": null
+    }
+   ]
+  }
+ },
+ "QA_12/e-canvas": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 6,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2"
+   ],
+   "poses": [
+    "dry-Catedral"
+   ],
+   "seed": 419,
+   "clock": "raf",
+   "dpr": 1,
+   "args": [],
+   "probe": ""
+  },
+  "errors": 0,
+  "unstablePoses": 1,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 6,
+    "leafA": 5,
+    "leafB": 1,
+    "other": 0
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "759a74677e13",
+     "count": 10,
+     "diff": null
+    },
+    {
+     "hash": "d47a2ca4f126",
+     "count": 2,
+     "diff": {
+      "pixels": 1789,
+      "channels": 2114,
+      "max": 103,
+      "maxByChannel": [
+       103,
+       88,
+       93,
+       0
+      ],
+      "box": [
+       0,
+       55,
+       1276,
+       581
+      ],
+      "topTiles": [
+       {
+        "x": 960,
+        "y": 180,
+        "pixels": 135
+       },
+       {
+        "x": 320,
+        "y": 450,
+        "pixels": 120
+       },
+       {
+        "x": 160,
+        "y": 180,
+        "pixels": 101
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "QA_12/e-canvas-sw": {
+  "commit": "14752b7",
+  "chrome": "159.0.8154.59",
+  "settings": {
+   "launches": 2,
+   "repeats": 2,
+   "renderers": [
+    "WebGL 2",
+    "WebGPU"
+   ],
+   "poses": [
+    "dry-Catedral",
+    "wet-Nave"
+   ],
+   "seed": 419,
+   "clock": "all",
+   "dpr": 1,
+   "args": [
+    "--disable-accelerated-2d-canvas"
+   ]
+  },
+  "errors": 0,
+  "unstablePoses": 0,
+  "repeatsStableWithinEveryPage": true,
+  "leaf": {
+   "WebGL 2": {
+    "pages": 2,
+    "leafA": 0,
+    "leafB": 0,
+    "other": 2
+   },
+   "WebGPU": {
+    "pages": 2,
+    "leafA": 0,
+    "leafB": 0,
+    "other": 2
+   }
+  },
+  "leafPredictsFrames": true,
+  "poses": {
+   "WebGL 2 dry-Catedral": [
+    {
+     "hash": "5535dd99fcf1",
+     "count": 4,
+     "diff": null
+    }
+   ],
+   "WebGL 2 wet-Nave": [
+    {
+     "hash": "d01d262c0115",
+     "count": 4,
+     "diff": null
+    }
+   ],
+   "WebGPU dry-Catedral": [
+    {
+     "hash": "2361c25770ee",
+     "count": 4,
+     "diff": null
+    }
+   ],
+   "WebGPU wet-Nave": [
+    {
+     "hash": "23c53e05680d",
+     "count": 4,
+     "diff": null
+    }
+   ]
+  }
+ }
+}

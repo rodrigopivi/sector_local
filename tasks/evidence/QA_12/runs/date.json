@@ -1,0 +1,427 @@
+{
+ "tool": "tools/webgl-drift.mjs",
+ "schema": 1,
+ "generated": "2026-12-15T00:29:25.614Z",
+ "commit": "30b1e5c78c17db3826a25d1e91c0093e03b7635c",
+ "build": {
+  "dist": "dist",
+  "files": {
+   "index-CIEmxftz.js": "20eeea4231c3d2d7ca3059ecbb4210c6b38e6b046322bf8cba2531cca19e9d8e",
+   "rain-BjbwY1WN.js": "871f0bb0a1dfbdd1cd3a60e22f984e1eeea04f66f559d1eb34e70d1b967f42a2",
+   "sunrise-DyaSWOQD.js": "84521bc69ed51692278eafdc3e87ccf7450bb5c9a9581f826ef67d234fd9c011",
+   "index.html": "a2baa36d217983b49f53e2407e6b31a49a7a85d1cca172a146486222f1213908"
+  }
+ },
+ "chrome": "159.0.8154.59",
+ "platform": "darwin arm64",
+ "settings": {
+  "out": "qa-output/QA_12/final/date",
+  "launches": 8,
+  "repeats": 2,
+  "renderers": [
+   "WebGL 2"
+  ],
+  "poses": [
+   "dry-Catedral"
+  ],
+  "seed": 419,
+  "clock": "date",
+  "light": "Noche",
+  "order": "forward",
+  "isolate": false,
+  "delay": "",
+  "dpr": 1,
+  "args": [],
+  "dist": "dist",
+  "probe": ""
+ },
+ "viewport": {
+  "width": 1280,
+  "height": 720,
+  "deviceScaleFactor": 1
+ },
+ "time": {
+  "sceneMs": 1000,
+  "performanceNow": "real",
+  "date": "2026-06-21T12:00:00Z (Playwright clock)"
+ },
+ "pages": [
+  {
+   "launch": 1,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 2,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 3,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 4,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 5,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 6,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 7,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  },
+  {
+   "launch": 8,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "backend": "WebGL 2",
+   "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+   "adapter": null,
+   "canvases": [
+    {
+     "width": 256,
+     "height": 256,
+     "sha256": "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1"
+    },
+    {
+     "width": 768,
+     "height": 512,
+     "sha256": "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2"
+    }
+   ],
+   "errors": []
+  }
+ ],
+ "errors": [],
+ "frames": [
+  {
+   "id": "L1-WebGL2-dry-Catedral-r1",
+   "launch": 1,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L1-WebGL2-dry-Catedral-r2",
+   "launch": 1,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L2-WebGL2-dry-Catedral-r1",
+   "launch": 2,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L2-WebGL2-dry-Catedral-r2",
+   "launch": 2,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L3-WebGL2-dry-Catedral-r1",
+   "launch": 3,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L3-WebGL2-dry-Catedral-r2",
+   "launch": 3,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L4-WebGL2-dry-Catedral-r1",
+   "launch": 4,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L4-WebGL2-dry-Catedral-r2",
+   "launch": 4,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L5-WebGL2-dry-Catedral-r1",
+   "launch": 5,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L5-WebGL2-dry-Catedral-r2",
+   "launch": 5,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L6-WebGL2-dry-Catedral-r1",
+   "launch": 6,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L6-WebGL2-dry-Catedral-r2",
+   "launch": 6,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L7-WebGL2-dry-Catedral-r1",
+   "launch": 7,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L7-WebGL2-dry-Catedral-r2",
+   "launch": 7,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L8-WebGL2-dry-Catedral-r1",
+   "launch": 8,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 1,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  },
+  {
+   "id": "L8-WebGL2-dry-Catedral-r2",
+   "launch": 8,
+   "page": 1,
+   "renderer": "WebGL 2",
+   "pose": "dry-Catedral",
+   "rep": 2,
+   "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+   "png": "64135210eaffd4be37aea4f47dd1ea9baafd0949a1d592dd01be91d013a8ff3a"
+  }
+ ],
+ "poses": {
+  "WebGL 2 dry-Catedral": {
+   "frames": 16,
+   "distinct": 1,
+   "withinPage": {
+    "groups": 8,
+    "stable": 8
+   },
+   "firstFrames": 1,
+   "lastFrames": 1,
+   "variants": [
+    {
+     "hash": "759a74677e1397c38c1fe29556e1a56032c10f43a6fabcd4c39442c812bcac2d",
+     "count": 16,
+     "frames": [
+      "L1-WebGL2-dry-Catedral-r1",
+      "L1-WebGL2-dry-Catedral-r2",
+      "L2-WebGL2-dry-Catedral-r1",
+      "L2-WebGL2-dry-Catedral-r2",
+      "L3-WebGL2-dry-Catedral-r1",
+      "L3-WebGL2-dry-Catedral-r2",
+      "L4-WebGL2-dry-Catedral-r1",
+      "L4-WebGL2-dry-Catedral-r2",
+      "L5-WebGL2-dry-Catedral-r1",
+      "L5-WebGL2-dry-Catedral-r2",
+      "L6-WebGL2-dry-Catedral-r1",
+      "L6-WebGL2-dry-Catedral-r2",
+      "L7-WebGL2-dry-Catedral-r1",
+      "L7-WebGL2-dry-Catedral-r2",
+      "L8-WebGL2-dry-Catedral-r1",
+      "L8-WebGL2-dry-Catedral-r2"
+     ],
+     "diff": null
+    }
+   ]
+  }
+ },
+ "unstable": 0,
+ "canvases": {
+  "WebGL 2 256x256": {
+   "6a8aae00fb412c86bb969ba3d8694bde6ee90a6e4440732ff67dd2cdfaccb8d1": 8
+  },
+  "WebGL 2 768x512": {
+   "baa74cad216ebc3c6029c9b4c7efafac0b13f717fadde98c52e28608b69ba4f2": 8
+  }
+ }
+}
