@@ -30,3 +30,32 @@ test('street corners keep the crossings clear and step back to a visible far blo
     assert.ok(mesh.geometry.boundingBox.max.y<13)
   }
 })
+
+test('side street door panels stay opaque below inset fanlights within the street budget',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {streets}=await server.ssrLoadModule('/src/streets.ts')
+  const root=streets(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
+  root.updateMatrixWorld()
+  // First lit doorway on the north terrace, viewed from inside the street.
+  function surface(x,y){
+    const ray=new Raycaster(new Vector3(x,y,-120),new Vector3(0,0,-1))
+    return ray.intersectObject(root,true)[0]
+  }
+  const light=surface(-9.2,2.4)
+  assert.ok(light.object.material.emissive.r>0)
+  for(const x of [-10,-9.2]){
+    const door=surface(x,1.5)
+    assert.equal(door.object.material.emissive.r,0)
+    assert.ok(door.distance<light.distance)
+    assert.ok(door.distance>surface(-9.6,1.5).distance)
+    assert.ok(door.distance-surface(-8.5,1.5).distance>.25)
+  }
+  let bytes=0
+  for(const {geometry:g} of root.children){
+    bytes+=g.index.array.byteLength
+    for(const attr of Object.values(g.attributes))bytes+=attr.array.byteLength
+    assert.ok(g.index.array.every(i=>i<g.attributes.position.count))
+  }
+  assert.ok(bytes<=4248988,'exceeded the previous street geometry buffer size')
+})
