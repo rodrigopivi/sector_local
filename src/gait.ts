@@ -65,14 +65,17 @@ export function createGait(){
     if(stopped>.4 && weight<.001 && weight>0)reset()
     const jog=smooth((pace-1.9)/1.7),run=smooth((pace-3.6)/2.8)
     const stride=mix(mix(.46+1.06*clamp(pace/1.9),2.35,jog),3.25,run)
-    const stance=mix(mix(.54,.36,jog),.25,run)
+    const stance=mix(mix(.50,.36,jog),.25,run)
     const reach=stride*stance*.5
     const step=air?0:distance/stride
     phase=(phase+step)%1
     const effort=weight*(.35+.65*clamp(pace/1.9))
     const rest=air?0:1-weight
-    const bob=reduced?0:Math.cos(2*tau*(phase-.06))*mix(.016,.031,jog)
-    body.height=.96-effort*(.065+.04*jog+.018*run+bob)
+    // At walking speed the ankles are farthest apart at handoff.
+    // Centre the low point there so neither knee has to snap straight.
+    const walkDrop=.079+(reduced ? .009 : .009*Math.cos(2*tau*phase))
+    const jogDrop=.105+.018*run+(reduced ? 0 : .031*Math.cos(2*tau*(phase-.06)))
+    body.height=.96-effort*mix(walkDrop,jogDrop,jog)
     body.lean=-effort*(.055+.093*jog+.12*run)
     body.twist=rest*.065+effort*Math.cos(tau*(phase-.035))*(.105+.043*jog)
     body.roll=rest*.018+(reduced?0:effort*.023*Math.sin(tau*phase))
