@@ -1,5 +1,6 @@
 import { type Scene, type PerspectiveCamera } from 'three/webgpu'
-import { createTraversal } from './traversal'
+import { actionState, bindings, type Action } from './input'
+import { cathedral, createTraversal } from './traversal'
 import { protagonist } from './protagonist'
 import { followCamera } from './follow'
 import { estimates } from './plaza'
@@ -11,13 +12,51 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   toggle.setAttribute('aria-pressed','false')
   const hud=document.createElement('div')
   hud.className='walk-hud'
-  hud.innerHTML='<span>WASD · Mayús correr · Espacio saltar · Arrastra o haz clic para mirar · Rueda zoom · C centrar</span><button aria-label="Moverse">✥</button><button>Saltar</button>'
-  document.body.append(toggle,hud)
-  const stick=hud.querySelector('button')!
-  const jumpButton=hud.querySelectorAll('button')[1]!
+  hud.innerHTML=`
+    <span>WASD mover · Mayús correr · Espacio saltar · E explorar · P pausa<br>Arrastra o haz clic para mirar · Rueda zoom · C centrar</span>
+    <button class="pad" aria-label="Moverse">✥</button>
+    <button class="jump">Saltar</button>
+    <button class="explore">Explorar</button>
+    <button class="pause" aria-label="Pausa" title="Pausa (P)">Ⅱ</button>
+    <output aria-live="polite"></output>`
+  const pause=document.createElement('dialog')
+  pause.className='walk-pause'
+  pause.setAttribute('aria-label','Juego en pausa')
+  pause.innerHTML=`<small>PLAZA DE ARMAS · AREQUIPA</small><h2>En pausa</h2>
+    <p class="keys">WASD mover · Mayús correr · Espacio saltar<br>
+    E explorar · H pista · C centrar · P continuar</p>
+    <p class="touch-help">Mueve el círculo para caminar. Arrastra más allá del borde para correr.
+    Desliza otro dedo sobre la plaza para mirar alrededor.</p>
+    <button>Continuar</button>`
+  document.body.append(toggle,hud,pause)
+  const stick=hud.querySelector<HTMLButtonElement>('.pad')!
+  const notice=hud.querySelector('output')!
   const audit=new URLSearchParams(location.search).has('walkAudit')
   const near=camera.near
-  const keys=new Set<string>()
+  let noticeTime=0
+  function announce(text:string){
+    notice.textContent=text
+    noticeTime=4
+  }
+  const actions=actionState((action,pressed)=>{
+    if(!player)return
+    if(pressed){
+      if(action==='jump')jump=true
+      if(action==='center' && rig && actor){
+        rig.center(actor.root.rotation.y)
+        changed=true
+      }
+      if(action==='interact'){
+        const {x,z}=player.feet
+        const local=cathedral.local(player.feet)
+        if(Math.abs(local.x)<45 && local.z<0)announce('Catedral de Arequipa · Nave')
+        else if(Math.max(Math.abs(x),Math.abs(z))<14)announce('Pileta · El Tuturutu corona la fuente')
+        else announce('Plaza de Armas · A '+Math.round(Math.hypot(x,z))+' m del centro de la pileta')
+      }
+      if(action==='hint')announce('Acércate a la pileta y pulsa Explorar o la tecla E.')
+    }
+    canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
+  })
   let player:ReturnType<typeof createTraversal>|undefined
   let actor:ReturnType<typeof protagonist>|undefined
   let rig:ReturnType<typeof followCamera>|undefined
@@ -25,27 +64,36 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   let changed=false
   function orbit(dx:number,dy:number){
     if(!rig)return false
+    if(pause.open)return true
     rig.orbit(dx,dy)
     changed=true
     return true
   }
   let jump=false,stickX=0,stickY=0,pointer:number|undefined
   function release(){
+    actions.release('pad')
+    stick.classList.remove('sprinting')
     pointer=undefined
     stickX=stickY=0
     stick.style.removeProperty('--x')
     stick.style.removeProperty('--y')
   }
-  function clear(){keys.clear();jump=false;click=undefined;release()}
+  function clear(){
+    actions.clear()
+    jump=false
+    click=undefined
+    release()
+  }
   window.addEventListener('blur',clear)
+  window.addEventListener('resize',clear)
   document.addEventListener('visibilitychange',clear)
   const canvas=document.querySelector('canvas')!
   const hint=hud.querySelector('span')!
-  const unlocked=hint.textContent
+  const unlocked=hint.innerHTML
   const locked=()=>document.pointerLockElement===canvas
   let click:{id:number,x:number,y:number}|undefined
   canvas.addEventListener('pointerdown',e=>{
-    if(player && !locked() && e.pointerType==='mouse' && e.button===0){
+    if(player && !pause.open && !locked() && e.pointerType==='mouse' && e.button===0){
       click={id:e.pointerId,x:e.clientX,y:e.clientY}
     }
   })
@@ -57,24 +105,26 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(click?.id!==e.pointerId)return
     click=undefined
     // Capture is optional. A denied request leaves drag orbit enabled.
-    if(player && canvas.requestPointerLock)canvas.requestPointerLock()?.catch(()=>{})
+    if(player && !pause.open && canvas.requestPointerLock)canvas.requestPointerLock()?.catch(()=>{})
   })
   document.addEventListener('pointerlockchange',()=>{
-    if(locked() && !player){document.exitPointerLock();return}
+    if(locked() && (!player || pause.open)){document.exitPointerLock();return}
     if(!locked())clear()
-    hint.textContent=locked()?'WASD · Mayús correr · Espacio saltar · Rueda zoom · C centrar · Esc liberar ratón':unlocked
+    hint.innerHTML=locked()?unlocked.replace('Arrastra o haz clic para mirar','Esc liberar ratón'):unlocked
   })
   document.addEventListener('mousemove',e=>{
     if(locked())orbit(e.movementX,e.movementY)
   })
   canvas.addEventListener('wheel',e=>{
-    if(!rig || e.ctrlKey)return
+    if(!rig || pause.open || e.ctrlKey)return
     e.preventDefault()
     rig.zoom(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))
     changed=true
   },{passive:false})
   function toggleWalk(){
     clear()
+    notice.textContent=''
+    noticeTime=0
     const starting=!player
     document.body.classList.toggle('walking',starting)
     toggle.textContent=starting?'Volver al recorrido':'Caminar'
@@ -103,51 +153,97 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     refresh()
   }
   toggle.onclick=toggleWalk
+  function togglePause(){
+    clear()
+    if(pause.open)pause.close()
+    else {
+      if(locked())document.exitPointerLock()
+      pause.showModal()
+    }
+  }
+  const pauseButton=hud.querySelector<HTMLButtonElement>('.pause')!
+  pauseButton.onclick=()=>{
+    pauseButton.blur()
+    togglePause()
+  }
+  pause.querySelector('button')!.onclick=togglePause
+  pause.oncancel=e=>{e.preventDefault();togglePause()}
   window.addEventListener('keydown',e=>{
-    if(!player || e.ctrlKey || e.altKey || e.metaKey)return
+    if(!player || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
+    if(e.code==='KeyP'){e.preventDefault();togglePause();return}
+    if(pause.open)return
     if(e.code==='Escape'){
       if(locked())document.exitPointerLock()
       else toggleWalk()
       return
     }
-    if(e.code==='KeyC' && !e.repeat){
-      rig!.center(actor!.root.rotation.y)
-      changed=true
-      return
-    }
     if(e.code==='Space' && e.target instanceof HTMLButtonElement)return
-    if(!['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','Space'].includes(e.code))return
+    if(!Object.hasOwn(bindings,e.code))return
+    const action=bindings[e.code as keyof typeof bindings]
     e.preventDefault()
-    if(e.code==='Space' && !e.repeat)jump=true
-    keys.add(e.code)
+    actions.press(e.code,action)
   })
-  window.addEventListener('keyup',e=>keys.delete(e.code))
+  window.addEventListener('keyup',e=>actions.release(e.code))
+  canvas.addEventListener('mousedown',e=>{
+    if(!player || pause.open || !locked())return
+    const code='Mouse'+e.button
+    const action=bindings[code as keyof typeof bindings]
+    if(action)actions.press(code,action)
+  })
+  window.addEventListener('mouseup',e=>actions.release('Mouse'+e.button))
+  canvas.addEventListener('contextmenu',e=>{if(locked())e.preventDefault()})
+  function bindButton(selector:string,action:Action){
+    const button=hud.querySelector<HTMLButtonElement>(selector)!
+    button.onpointerdown=e=>{
+      if(e.button!==0 || !player || pause.open)return
+      e.preventDefault()
+      button.setPointerCapture(e.pointerId)
+      actions.press('touch'+e.pointerId,action)
+    }
+    button.onlostpointercapture=e=>actions.release('touch'+e.pointerId)
+    button.onclick=e=>{
+      if(e.detail || !player || pause.open)return
+      actions.press(selector,action)
+      actions.release(selector)
+      button.blur()
+    }
+  }
+  bindButton('.jump','jump')
+  bindButton('.explore','interact')
   function steer(e:PointerEvent){
     if(e.pointerId!==pointer)return
     const r=stick.getBoundingClientRect()
     const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
-    const scale=Math.max(32,Math.hypot(x,y))
+    const distance=Math.hypot(x,y)
+    const scale=Math.max(32,distance)
+    const sprint=distance>(stick.classList.contains('sprinting')?46:55)
+    stick.classList.toggle('sprinting',sprint)
+    if(sprint)actions.press('pad','sprint')
+    else actions.release('pad')
     stickX=x/scale;stickY=y/scale
     stick.style.setProperty('--x',stickX*30+'px')
     stick.style.setProperty('--y',stickY*30+'px')
   }
   stick.onpointerdown=e=>{
-    if(pointer!==undefined)return
+    if(pointer!==undefined || e.button!==0 || pause.open)return
     pointer=e.pointerId
     stick.setPointerCapture(pointer)
     steer(e)
   }
   stick.onpointermove=steer
   stick.onlostpointercapture=e=>{if(pointer===e.pointerId)release()}
-  jumpButton.onclick=()=>{jump=true;jumpButton.blur()}
-  const down=(key:string)=>Number(keys.has(key))
+  const down=(action:Action)=>Number(actions.down(action))
   function advance(dt:number){
     if(!player || !actor || !rig)return false
-    const side=down('KeyD')-down('KeyA')+stickX
-    const forward=down('KeyW')-down('KeyS')-stickY
+    if(noticeTime>0){
+      noticeTime-=dt
+      if(noticeTime<=0)notice.textContent=''
+    }
+    const side=down('right')-down('left')+stickX
+    const forward=down('forward')-down('back')-stickY
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
-    player.step(dt,side*c-forward*s,-side*s-forward*c,keys.has('ShiftLeft')||keys.has('ShiftRight'),jump)
+    player.step(dt,side*c-forward*s,-side*s-forward*c,actions.down('sprint'),jump)
     jump=false
     const {x,y,z}=player.feet
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
@@ -166,5 +262,5 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     detail()
     return true
   }
-  return {advance,orbit,toggleWalk}
+  return {advance,orbit,toggleWalk,get paused(){return pause.open}}
 }

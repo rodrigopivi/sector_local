@@ -56,5 +56,26 @@ nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
 @media(pointer:fine) and (min-width:871px){
   .walking .lighting{top:20px;bottom:auto;left:24px;transform:none}
   .walking .weather{top:20px;bottom:auto;left:405px}
-  .walk-hud span{max-width:calc(50vw - 160px);line-height:1.55}
+  .walk-hud span{max-width:calc(50vw - 125px);line-height:1.55}
 }
+.walk-hud .pause {display:block;top:20px;right:24px;bottom:auto;width:44px;height:44px;padding:0;border-radius:50%;background:#14232def;color:#ffda9e;font:bold 18px system-ui}
+.walk-hud output:not(:empty) {position:fixed;top:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:80vw;background:#14232def;padding:12px 18px;border-radius:12px;font:500 14px system-ui;pointer-events:none}
+.walk-hud .pad.sprinting {border:2px solid #ffda9e;box-shadow:0 0 0 6px #ffda9e50}
+.walk-hud .explore {bottom:90px;background:#14232def;color:#fff2da;border:1px solid #fff6}
+.walk-pause {max-width:min(440px,80vw);box-sizing:border-box;background:#132532f5;color:#fff2da;border:1px solid #ffe4bc44;border-radius:18px;padding:30px;text-align:center}
+.walk-pause::backdrop {background:#07182182}
+.walk-pause small {font:600 11px system-ui;letter-spacing:.16em;color:#ffda9e}
+.walk-pause h2 {font:normal 36px Georgia,serif;margin:12px 0}
+.walk-pause p {font:14px/1.7 system-ui;letter-spacing:normal;text-transform:none;margin:16px 0 24px}
+.walk-pause button {background:#ffda9e;color:#182334;border:0;border-radius:9px;padding:12px 30px;font:600 15px system-ui;cursor:pointer}
+.touch-help {display:none}
+@media(max-width:1000px){.walk-hud .pause{right:210px;top:12px}}
+@media(pointer:coarse),(max-width:870px){
+  .walk-hud .pause{right:186px;top:12px}
+  .walk-hud output:not(:empty){top:116px}
+  .walk-hud .explore,.walk-hud .jump{right:18px;min-height:48px;min-width:94px}
+  .walk-pause .keys{display:none}
+  .walk-pause .touch-help{display:block}
+}
+@media(max-width:354px){.walking .weather{top:110px}.walk-hud output:not(:empty){top:160px}}
+@media(max-height:480px){.walk-pause{padding:14px 20px}.walk-pause h2{font-size:26px}.walk-pause p{margin:8px 0 14px}}
