@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: QA_01, CORE_04
 Priority: required
 Owner: iris
-Writes: src/debug, src/main.ts, src/walk.ts, tests/debug.test.mjs, tasks/evidence/QA_04
+Writes: src/debug, src/main.ts, src/walk.ts, src/turn.ts, src/traversal.ts, tests/debug.test.mjs, tasks/evidence/QA_04
 Blocked by: none
 
 ## Outcome
