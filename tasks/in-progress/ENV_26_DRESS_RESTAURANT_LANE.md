@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_24
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/passageLayout.ts, src/passage.ts, src/passageDining.ts, src/plaza.ts, src/traversal.ts, src/follow.ts, tests/passage.test.mjs, tasks/evidence/ENV_26
 Blocked by: none
 
