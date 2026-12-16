@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_27
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: tests/cathedralLoop.test.mjs, tools/cathedralLoop.mjs, tasks/evidence/QA_19
 Blocked by: none
 
