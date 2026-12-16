@@ -1,7 +1,7 @@
 # QA_05 — Accept phase a
 
 Milestone: A3
-Depends on: QA_04, CORE_05, ANIM_07, ENV_23, CORE_08, CORE_09, ART_04, ART_10, ART_11, ART_12, ART_13, QA_19, ENV_28
+Depends on: QA_04, CORE_05, ANIM_07, ENV_23, CORE_08, CORE_09, ART_04, ART_10, ART_11, ART_12, ART_13, QA_19, ENV_28, ENV_29
 Priority: required
 Owner: unassigned
 Blocked by: none
