@@ -1,3 +1,4 @@
+import type { StairPlan } from './portalStairs'
 // Depth beyond the covered walk in metres. These are design estimates, not
 // parcel measurements. The plaza edge and the two cross streets stay fixed.
 export const buildingDepth={'San Agustín':16,Flores:18,Municipal:15}
@@ -9,20 +10,28 @@ const sides=[-1,1]
 // Two storeys enclosing the commercial bays. Side elevations have openings
 // cut through the masonry, with shutters and joinery behind the street plane.
 export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,floor:number,
-                               stone:Box,joinery:Box){
+                               stair:StairPlan,stone:Box,joinery:Box){
   const depth=buildingDepth[name],rear=frontage-depth,mid=(rear+frontage)/2
   const half=length/2,roof=2*floor
   const tint=name==='Flores'?0xebe2d1:name==='Municipal'?0xe1dcd1:0xd4c9b7
   const frame=name==='Flores'?0x734739:name==='Municipal'?0x4d493f:0x355052
   const count=Math.round(depth/4),pitch=depth/count
-  // Continuous floor plates, back wall, roof and coping.
-  for(const y of [0,floor,roof])
-    stone(0,y-.12,mid,length,.4,depth,0xb7ae9f)
-  stone(0,floor,rear+.18,length,roof,.36,tint)
-  for(const z of [rear+.16,frontage-.16]){
-    stone(0,roof+.38,z,length,.62,.32,tint)
-    stone(0,roof+.73,z,length+.14,.12,.46,trim)
+  // Cut only the rising flight from each plate. The other side
+  // of the well remains solid at that elevation.
+  stone(0,-.12,mid,length,.4,depth,0xb7ae9f)
+  const {front,back,lane}=stair
+  for(const y of [floor,roof]){
+    const x=stair.x+(y===floor?-lane:lane)
+    const plate=(a:number,b:number,c:number,d:number)=>
+      stone((a+b)/2,y-.12,(c+d)/2,b-a,.4,d-c,0xb7ae9f)
+    plate(-half,x-lane/2,rear,frontage)
+    plate(x+lane/2,half,rear,frontage)
+    plate(x-lane/2,x+lane/2,rear,back)
+    plate(x-lane/2,x+lane/2,front,frontage)
   }
+  stone(0,floor,rear+.18,length,roof,.36,tint)
+  stone(0,roof+.38,rear+.16,length,.62,.32,tint)
+  stone(0,roof+.73,rear+.16,length+.14,.12,.46,trim)
   for(const sign of sides){
     const edge=sign*half
     // Build from the street face inward, with positive offsets toward the street.

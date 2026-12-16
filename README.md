@@ -8,6 +8,8 @@ Append `?play` to the local URL or choose **Caminar** in the tour. One visible p
 
 Walk around the chained fountain garden, cross the road and pass through the central gate to climb the Cathedral steps. Turn left at the central crossing for the organ. The camera moves closer when a wall or column is behind you, then pulls back as you clear it. The base URL still opens the guided tour. See the [third-person traversal review](tasks/evidence/CORE_07/README.md). This traversal preview has no story objectives yet.
 
+Face **San Agustín**, **Flores** or **Municipalidad** from the plaza. Enter the arch just right of center and look for the green **ESCALERA** sign. Climb to the landing and turn right. The middle passage marked **GALERÍA** leads to the second-floor balcony. The far flight marked **AZOTEA** leads up to the roof. Use **BAJADA** to return. These are provisional game routes. [Portal staircase review](tasks/evidence/ENV_22/README.md).
+
 While walking, the canvas emits `plaza-action` events with `detail: { action, pressed }` for the first press and final release of a logical button. See [the action map](src/input.ts). The first mouse click captures the pointer. Subsequent mouse buttons and the reserved R and F keys only report intent. Story and encounter modules must validate context before responding. The current exploration feedback uses in-game distances and grants no progression.
 
 ### Character motion
