@@ -1,10 +1,12 @@
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute,
-  Group, IcosahedronGeometry, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D,
+  Group, IcosahedronGeometry, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardNodeMaterial, Object3D,
   PlaneGeometry, TorusGeometry, Vector3,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
+import { diffuseColor, vec3 } from 'three/tsl'
+import { fixtures } from './fixtureLight'
+import { posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
 
 // A broad slab and a chamfer along the road. Keep the ramp stations identical
 // to the ground solver, including the transition onto the higher lane paving.
@@ -39,10 +41,13 @@ export function passageDining(){
     g.setAttribute('color',new Float32BufferAttribute(rgb,3))
     parts.push(g)
   }
-  function batch(name:string,spots:Spot[],both=false){
-    const mesh=new InstancedMesh(mergeGeometries(parts),new MeshStandardMaterial({
+  function batch(name:string,spots:Spot[],both=false,bounce=0,glowing=false){
+    const material=new MeshStandardNodeMaterial({
       vertexColors:true,roughness:.78,...(both?{side:DoubleSide}:{}),
-    }),spots.length)
+    })
+    if(bounce)material.emissiveNode=diffuseColor.rgb.mul(vec3(1,.48,.15)).mul(fixtures).mul(bounce)
+    if(glowing)material.emissiveNode=vec3(2.7,1.27,.38).mul(fixtures)
+    const mesh=new InstancedMesh(mergeGeometries(parts),material,spots.length)
     mesh.name=name
     spots.forEach(({x,z,angle,size=1},i)=>{
       pose.position.set(x,lane.level,z)
@@ -53,7 +58,8 @@ export function passageDining(){
       const tint=Math.sin(x*19)
       mesh.setColorAt(i,new Color().setRGB(.92+.08*tint,.89+.1*tint,.84+.15*tint))
     })
-    mesh.castShadow=mesh.receiveShadow=true
+    mesh.castShadow=!glowing
+    mesh.receiveShadow=true
     root.add(mesh)
     parts.length=0
   }
@@ -77,6 +83,54 @@ export function passageDining(){
   function disc(y:number,top:number,base:number,h:number,color:number,x=0,z=0){
     part(new CylinderGeometry(top,base,h,16),x,y,z,color)
   }
+
+  // Fluted plinth and tapered post. Both lantern heads face across the
+  // lane, so the pair remains legible from either end of the passage.
+  part(new BoxGeometry(.44,.135,.44),0,.067,0,iron)
+  for(const [y,r,b,h] of [[.19,.178,.21,.13],[.49,.127,.164,.48],[.79,.104,.159,.14],
+    [1.94,.051,.093,2.2],[3.05,.092,.103,.19]] as const)disc(y,r,b,h,iron)
+  for(const y of [.28,.71,.86,2.94])disc(y,y<1?.159:.103,y<1?.159:.103,.029,0x725538)
+  for(let i=0;i<10;i++)disc(.49,.014,.018,.41,iron,.142*Math.sin(i*tau/10),.142*Math.cos(i*tau/10))
+  batch('Faroles • bases',posts)
+  part(new BoxGeometry(.1,.69,.24),.85,3.1,0,iron)
+  part(new BoxGeometry(.92,.066,.081),.42,3.32,0,iron)
+  rod(new Vector3(.82,2.84,0),new Vector3(0,3.32,0),.035,iron)
+  batch('Faroles • ménsulas',brackets)
+
+  const pairs=[...posts,...brackets]
+  disc(3.31,.042,.068,.55,iron)
+  disc(3.62,.012,.083,.17,brass)
+  for(const sign of [-1,1]){
+    const z=sign*.59
+    part(new BoxGeometry(.062,.058,.61),0,3.27,z/2,iron)
+    for(const [r,y,offset] of [[.182,3.248,.26],[.092,3.19,.504],[.081,3.4,.105]] as const)
+      part(new TorusGeometry(r,.021,6,18).rotateY(Math.PI/2),0,y,sign*offset,iron)
+    disc(3.425,.118,.043,.31,iron,0,z)
+    disc(3.59,.157,.131,.052,iron,0,z)
+    disc(4.128,.247,.252,.056,iron,0,z)
+    disc(4.23,.064,.238,.165,iron,0,z)
+    disc(4.366,.017,.063,.128,brass,0,z)
+    for(let i=0;i<6;i++){
+      const a=i*tau/6
+      const point=(r:number,y:number)=>new Vector3(r*Math.sin(a),y,z+r*Math.cos(a))
+      rod(point(.132,3.6),point(.214,4.11),.015,iron)
+      rod(point(.185,4.185),point(.235,4.31),.017,iron,.004)
+    }
+  }
+  batch('Faroles • forja',pairs)
+  for(const sign of [-1,1])part(new CylinderGeometry(.21,.13,.5,6),0,3.856,.59*sign,0xffefce)
+  batch('Faroles • vidrio',pairs,false,0,true)
+  for(let i=0;i<4;i++){
+    const a=i*tau/4+tau/8
+    const x=.96*Math.sin(a),z=.96*Math.cos(a)
+    disc(2.515,.034,.048,.195,iron,x,z)
+  }
+  batch('Sombrillas • casquillos',shades)
+  for(let i=0;i<4;i++){
+    const a=i*tau/4+tau/8
+    part(new IcosahedronGeometry(.061,1).scale(1,1.26,1),.96*Math.sin(a),2.368,.96*Math.cos(a),0xffedbd)
+  }
+  batch('Sombrillas • bombillas',shades,false,0,true)
 
   // Slatted cedar tops, cast pedestal bases and bent iron cafe chairs.
   disc(.035,.19,.265,.07,iron)
@@ -105,7 +159,7 @@ export function passageDining(){
     disc(.771,.109,.09,.02,0xeee4cd,s*.265,-.045)
     part(new BoxGeometry(.118,.014,.052),s*.25,.767,-.225,0xb6a785)
   }
-  batch('Terrazas',tables)
+  batch('Terrazas',tables,false,.48)
 
   // Eight cloth gores. Sag between ribs and gather the valance into
   // scallops. Separate seams and spokes remain visible from underneath.
@@ -129,7 +183,7 @@ export function passageDining(){
     g.computeVertexNormals()
     part(g,0,0,0,i%2?0xf6e4be:0xffefd1)
   }
-  batch('Sombrillas',tables.filter(t=>t.shade),true)
+  batch('Sombrillas',shades,true,.36)
 
   // Flowering oleanders in stone beds and smaller terracotta pots.
   let seed=273
@@ -191,10 +245,12 @@ function contactShadows(){
         patch(x+s*w+t*.19*angle,z+t*.19-s*w*angle,.11,.1,.55)
     }
   }
+  for(const {x,z} of posts)patch(x,z,.55,.55,.7)
   for(const {x,z} of plantBeds)patch(x,z,.89,.89,.73)
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(positions,3))
   g.setAttribute('color',new Float32BufferAttribute(colors,4))
   g.setIndex(indices)
+  g.computeVertexNormals()
   return new Mesh(g,new MeshBasicMaterial({transparent:true,depthWrite:false,vertexColors:true}))
 }

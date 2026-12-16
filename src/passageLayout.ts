@@ -65,3 +65,14 @@ export const terraceBlocks=[
   ...tables.map(t=>({...t,width:2.08,depth:1.16,top:t.shade?3.32:1.1})),
   ...plantBeds.map(p=>({...p,width:1.18,depth:1.18,angle:0,top:4.6})),
 ]
+
+// The shop-side piers leave the doors clear. On the side streets the same
+// lantern pairs hang from brackets so the entire sidewalk stays walkable.
+export const postZ=-122.52
+export const postXs=[-49,-33.24,-14.24,2.76,19.76,35.76,48.76,57]
+export const posts=postXs.map(x=>({x,z:postZ,angle:0}))
+export const sideStations=[-80,-95,-110]
+export const brackets=approaches.flatMap(({inner})=>sideStations.map(z=>({
+  x:inner+Math.sign(inner)*.86,z,angle:inner<0?0:Math.PI,
+})))
+export const shades=tables.filter(t=>t.shade)

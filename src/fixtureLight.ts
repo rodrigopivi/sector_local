@@ -1,4 +1,5 @@
 import { cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionLocal, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
+import { brackets, postXs, postZ, sideStations } from './passageLayout'
 import { lamps } from './gardenLayout'
 
 // Approximate the indirect contribution of repeated fixtures on their own
@@ -33,11 +34,28 @@ export function towerPools(spacing:number){
 // Four quadrants share three sets of lampposts. Compare squared distances
 // to the actual stations so pavement pools stay put as the camera moves.
 const stations=lamps.filter(([x,z])=>x>0&&z>0)
+// Nearest physical fixture, with one shared elevation for the virtual
+// image on wet paving. Keep paired lobes visible across each street.
+export function passageFalloff(p:typeof positionWorld.xz,reflection=false){
+  const dx=postXs.map(x=>p.x.sub(x).abs()).reduce((a,b)=>a.min(b))
+  const dz=sideStations.map(z=>p.y.sub(z).abs()).reduce((a,b)=>a.min(b))
+  const side=p.x.sub(brackets[0]!.x).abs().min(p.x.sub(brackets[sideStations.length]!.x).abs())
+  const row=p.y.sub(postZ).abs()
+  const split=reflection ? .59 : 0
+  return dx.pow(2).add(row.sub(split).mul(row.sub(split))).min(side.pow(2).add(dz.sub(split).mul(dz.sub(split))))
+}
+
+export function passagePools(){
+  const d=passageFalloff(positionWorld.xz)
+  const pool=d.add(6).reciprocal().mul(7.6).mul(d.smoothstep(34,90).oneMinus())
+  return diffuseColor.rgb.mul(warm).mul(fixtures).mul(pool)
+}
+
 export function pathPools(){
   const offsets=stations.map(([x,z])=>positionWorld.xz.abs().sub(vec3(x,0,z).xz))
   const r2=offsets.map(d=>d.dot(d)).reduce((a,b)=>a.min(b))
-  return diffuseColor.rgb.mul(warm).mul(fixtures).mul(r2.add(14).reciprocal().mul(5.8))
-    .mul(r2.smoothstep(20,90).oneMinus())
+  const plaza=r2.add(14).reciprocal().mul(5.8).mul(r2.smoothstep(20,90).oneMinus())
+  return diffuseColor.rgb.mul(warm).mul(fixtures).mul(plaza).add(passagePools())
 }
 
 // Reflect the four inner lampposts across the pool plane. Only the water mesh
