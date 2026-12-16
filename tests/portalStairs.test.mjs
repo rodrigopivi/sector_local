@@ -173,8 +173,9 @@ for(const [mode,pace] of Object.entries(PACES))for(const hz of [30,60])for(const
   assert.ok(Math.abs(switches-expected)<=1.5,switches+' steps vs '+expected)
 })
 
-test('walk, automatic run and sprint on the lower flight of all three portals',()=>{
-  const hz=60,dt=1/hz
+for(const hz of [30,60,120,144])test('all three paces on every lower portal flight at '+hz+' Hz',()=>{
+  const dt=1/hz
+  assert.deepEqual(stairSpeed,{walk:.9,run:2.2,sprint:2.75})
   for(const [i,name] of Object.keys(counts).entries())for(const [mode,pace] of Object.entries(PACES)){
     const edge=collisionLayout(counts,floor).galleries[i],s=edge.stair
     const fastest=stairSpeed[mode==='walk'?'walk':mode]*pace.input,rate=fastest*s.rise/s.going

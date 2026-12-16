@@ -15,7 +15,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const hud=document.createElement('div')
   hud.className='walk-hud'
   hud.innerHTML=`
-    <span>WASD mover · Mayús correr · Espacio saltar · E explorar · P pausa<br>Arrastra o haz clic para mirar · Rueda zoom · C centrar</span>
+    <span>WASD mover · Mayús esprintar · Espacio saltar · E explorar · P pausa<br>Arrastra o haz clic para mirar · Rueda zoom · C centrar</span>
     <button class="pad" aria-label="Moverse">✥</button>
     <button class="jump">Saltar</button>
     <button class="explore">Explorar</button>
@@ -25,9 +25,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   pause.className='walk-pause'
   pause.setAttribute('aria-label','Juego en pausa')
   pause.innerHTML=`<small>PLAZA DE ARMAS · AREQUIPA</small><h2>En pausa</h2>
-    <p class="keys">WASD mover · Mayús correr · Espacio saltar<br>
+    <p class="keys">Mantén WASD durante 2 s para correr.<br>Mayús esprintar · Espacio saltar<br>
     E explorar · H pista · C centrar · P continuar</p>
-    <p class="touch-help">Mueve el círculo para caminar. Arrastra más allá del borde para correr.
+    <p class="touch-help">Mueve un poco el círculo para caminar. Mantenlo en el borde 2 s para correr o arrástralo más allá para esprintar.
     Desliza otro dedo sobre la plaza para mirar alrededor.</p>
     <button>Continuar</button>`
   document.body.append(toggle,hud,pause)

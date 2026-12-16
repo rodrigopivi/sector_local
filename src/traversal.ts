@@ -202,7 +202,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   let vx=0,vz=0
   // Seconds of continuous full input, the last input direction and the pace used.
   let held=0,lastX=0,lastZ=0,pace:Pace='walk'
-  function stop(){vx=vz=0;held=0}
+  function stop(){vx=vz=0;held=0;pace='walk'}
   function slide(dx:number,dz:number){
     const oldX=feet.x,oldZ=feet.z
     feet.x+=dx;feet.z+=dz
@@ -263,7 +263,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   }
   function step(dt:number,x:number,z:number,sprint=false,jump=false){
     if(jump && grounded){velocity=4.6;grounded=false}
-    // Integrate at most 6 cm per step, even on slow frames.
+    // Integrate at most 6.7 cm per step, even on slow frames.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*120)
     const amount=Math.hypot(x,z),input=Math.max(1,amount)
     // Releasing, easing off or reversing the input starts the walk again.
@@ -278,9 +278,10 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       while(left>0){
         const mode:Pace=sprint?'sprint':held>=RUN_DELAY?'run':'walk'
         const span=mode==='walk' && full && held<RUN_DELAY?Math.min(left,RUN_DELAY-held):left
-        drive(span,x,z,input,mode)
-        if(full)held=span===RUN_DELAY-held?RUN_DELAY:held+span
+        // A head-on collision during drive must clear this interval too.
+        if(full)held+=span
         pace=mode
+        drive(span,x,z,input,mode)
         left-=span
       }
       const ground=height(feet)
