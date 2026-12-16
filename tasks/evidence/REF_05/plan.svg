@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="940" viewBox="0 0 1240 940">
+<title>Pasaje de la Catedral • proposed walking loop</title>
+<desc>Both northbound barriers move beyond the passage. The Cathedral rear connection is conceptual.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#183534;font-size:19px}.small{font-size:16px}.label{font-size:21px;font-weight:bold}.cap{font-size:15px;font-weight:bold;letter-spacing:2px}</style>
+<rect width="1240" height="940" fill="#f9f7f0"/>
+<text x="48" y="44" class="cap">AREQUIPA   /   REF_05                       ROUTE STUDY     •     PROPOSED</text>
+<text x="46" y="99" style="font-size:45px;font-family:Georgia,serif">Pasaje de la Catedral</text>
+<text x="1190" y="61" text-anchor="end">Plaza coordinates   ·   −Z up</text>
+<text x="1190" y="91" text-anchor="end" class="small">True north is 20° left of up</text>
+<clipPath id="crop"><rect x="40" y="135" width="1160" height="640" rx="14"/></clipPath>
+<g clip-path="url(#crop)"><rect x="40" y="135" width="1160" height="640" fill="#ede9de"/>
+<g transform="translate(590 1100) scale(7)">
+<polyline points="-48.3,-153.9 -49.1,-127.0 -37.6,-126.8 -36.9,-153.6 -48.3,-153.9" stroke="#b9a88e" stroke-width="0.25" fill="#e1d7c5" stroke-linejoin="round" />
+<polyline points="42.5,-174.8 42.1,-125.9 59.8,-125.8 60.1,-174.8 42.5,-174.8" stroke="#b9a88e" stroke-width="0.25" fill="#e1d7c5" stroke-linejoin="round" />
+<polyline points="26.9,-132.9 26.5,-124.3 36.6,-123.9 37.0,-132.4 26.9,-132.9" stroke="#b9a88e" stroke-width="0.25" fill="#e1d7c5" stroke-linejoin="round" />
+<polyline points="-2.0,-130.4 -2.3,-124.1 24.1,-123.0 24.4,-129.1 13.4,-129.5 13.7,-134.4 7.0,-134.7 6.8,-130.0 -2.0,-130.4" stroke="#b9a88e" stroke-width="0.25" fill="#e1d7c5" stroke-linejoin="round" />
+<polyline points="-31.5,-134.4 -31.8,-125.2 -5.6,-124.4 -5.3,-133.7 -31.5,-134.4" stroke="#b9a88e" stroke-width="0.25" fill="#e1d7c5" stroke-linejoin="round" />
+<polyline points="-50.4,-116.3 -48.8,-67.7 -48.8,-63.7 -49.9,-61.4 -49.0,-58.8 -46.6,-57.7 -44.1,-58.7 -43.0,-61.0 -44.2,-64.4 -43.8,-73.7 -40.2,-73.5 -39.5,-90.9 -46.6,-91.1 -46.0,-103.7 45.6,-100.2 44.9,-93.3 46.3,-92.4 52.4,-92.4 56.3,-89.4 56.2,-80.9 54.5,-79.0 47.1,-78.8 47.2,-73.8 52.2,-74.0 52.2,-71.1 52.4,-67.1 51.0,-62.1 52.2,-58.7 55.4,-57.9 60.1,-60.1 57.6,-65.5 58.4,-116.7 -50.4,-116.3" stroke="#b9a88e" stroke-width="0.25" fill="#e1d7c5" stroke-linejoin="round" />
+<polyline points="-40.2,-73.5 -39.5,-90.9 -46.6,-91.1 -46.0,-103.7 45.6,-100.2 44.9,-93.3 46.3,-92.4 52.4,-92.4 56.3,-89.4 56.2,-80.9 54.5,-79.0 47.1,-78.8 47.2,-73.8 52.2,-74.0 52.2,-71.1 -40.2,-73.5" stroke="#b9a88e" stroke-width="0.25" fill="#d2c2a6" stroke-linejoin="round" />
+<polyline points="-54.0,-65.9 -55.6,-120.6 63.6,-120.7 63.2,-110.3 61.4,-65.2" stroke="#c0ded3" stroke-width="3.8" fill="none" stroke-linejoin="round" />
+<polyline points="-54.0,-65.9 -55.6,-120.6 63.6,-120.7 63.2,-110.3 61.4,-65.2" stroke="#087662" stroke-width="0.85" fill="none" stroke-linejoin="round" />
+<circle cx="63.6" cy="-120.7" r="1.15" fill="#087662" stroke="white" stroke-width=".38"/>
+<circle cx="-55.6" cy="-120.6" r="1.15" fill="#087662" stroke="white" stroke-width=".38"/>
+<circle cx="-54.0" cy="-65.9" r="1.15" fill="#087662" stroke="white" stroke-width=".38"/>
+<circle cx="61.4" cy="-65.2" r="1.15" fill="#087662" stroke="white" stroke-width=".38"/>
+<polyline points="-57,-78 -40,-78" stroke="#bd5a37" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-dasharray="1.1 .7"/>
+<polyline points="52,-76 66,-76" stroke="#bd5a37" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-dasharray="1.1 .7"/>
+<polyline points="-59.6,-127 -51.6,-127" stroke="#bd502b" stroke-width="1.25" fill="none" stroke-linejoin="round" />
+<polyline points="-55.6,-120.7 -55.6,-127" stroke="#087662" stroke-width="0.55" fill="none" stroke-linejoin="round" />
+<polyline points="59.6,-127 67.6,-127" stroke="#bd502b" stroke-width="1.25" fill="none" stroke-linejoin="round" />
+<polyline points="63.6,-120.7 63.6,-127" stroke="#087662" stroke-width="0.55" fill="none" stroke-linejoin="round" />
+<polyline points="-65,-74 -65,-55.8" stroke="#5e6664" stroke-width="0.9" fill="none" stroke-linejoin="round" />
+<polyline points="74,-72 74,-56.2" stroke="#5e6664" stroke-width="0.9" fill="none" stroke-linejoin="round" />
+<polyline points="-9,-116 15,-116" stroke="#92642a" stroke-width="0.8" fill="none" stroke-linejoin="round" stroke-dasharray="1.2 .7"/>
+</g>
+<text x="611" y="213" text-anchor="middle" class="label">Pasaje de la Catedral   ·   ≈119 m</text>
+<text x="611" y="320" text-anchor="middle" class="small">Rear entrance alignment to verify</text>
+<text x="611" y="348" text-anchor="middle">Cathedral block   ·   model the depth behind the nave</text>
+<text x="615" y="500" text-anchor="middle" style="font-family:Georgia,serif;font-size:33px">Basílica Catedral</text>
+<text x="615" y="652" text-anchor="middle" class="label">Forecourt</text>
+<text x="615" y="748" text-anchor="middle" class="cap">TO PLAZA DE ARMAS   ↓</text>
+<text transform="translate(163 422) rotate(-90)" text-anchor="middle" class="label">Santa Catalina</text>
+<text transform="translate(1075 422) rotate(90)" text-anchor="middle" class="label">San Francisco</text>
+<path d="M265 728v10h140v-10" fill="none" stroke="#183534" stroke-width="3"/>
+<text x="335" y="719" text-anchor="middle" class="small">20 m</text></g>
+<path stroke="#087662" stroke-width="6" d="M50 816h45"/><text x="108" y="823">Mapped route</text>
+<path stroke="#bd5a37" stroke-dasharray="7 5" stroke-width="6" d="M294 816h45"/><text x="352" y="823">Current closures</text>
+<path stroke="#bd502b" stroke-width="8" d="M570 816h45"/><text x="628" y="823">Proposed closures</text>
+<path stroke="#5e6664" stroke-width="6" d="M873 816h45"/><text x="931" y="823">Keep side rails</text>
+<text x="48" y="873" class="small">Concept only   ·   Lane width, rear door zone and relocated rail spans are schematic. Other buildings omitted for clarity.</text>
+<text x="48" y="905" class="small">© OpenStreetMap contributors   ·   ODbL 1.0   ·   openstreetmap.org/copyright   ·   REF_01 frame</text></svg>
