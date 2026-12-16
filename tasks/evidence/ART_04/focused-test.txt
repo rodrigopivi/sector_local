@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: every flock home is open paving, clear of colliders and away from the nave
+ok 1 - every flock home is open paving, clear of colliders and away from the nave
+  ---
+  duration_ms: 20.129625
+  type: 'test'
+  ...
+# Subtest: the simulation is seeded and repeatable
+ok 2 - the simulation is seeded and repeatable
+  ---
+  duration_ms: 11.255708
+  type: 'test'
+  ...
+# Subtest: grounded birds peck and wander inside their home
+ok 3 - grounded birds peck and wander inside their home
+  ---
+  duration_ms: 7.221916
+  type: 'test'
+  ...
+# Subtest: a walking player alarms one flock at 3 m, a runner from 5.5 m
+ok 4 - a walking player alarms one flock at 3 m, a runner from 5.5 m
+  ---
+  duration_ms: 0.865625
+  type: 'test'
+  ...
+# Subtest: birds circle while the player lingers, then land back in their home
+ok 5 - birds circle while the player lingers, then land back in their home
+  ---
+  duration_ms: 22.119
+  type: 'test'
+  ...
+# Subtest: a tremor scatters every flock once and flight stays above the plaza, outside the Cathedral
+ok 6 - a tremor scatters every flock once and flight stays above the plaza, outside the Cathedral
+  ---
+  duration_ms: 7.445834
+  type: 'test'
+  ...
+# Subtest: reduced motion keeps escapes low, short and calm
+ok 7 - reduced motion keeps escapes low, short and calm
+  ---
+  duration_ms: 6.1365
+  type: 'test'
+  ...
+# Subtest: rendering uses three instanced draws without casting into static shadow maps and disposes them
+ok 8 - rendering uses three instanced draws without casting into static shadow maps and disposes them
+  ---
+  duration_ms: 4.680709
+  type: 'test'
+  ...
+# Subtest: main.ts feeds the walking player and tremor events, never the tour camera
+ok 9 - main.ts feeds the walking player and tremor events, never the tour camera
+  ---
+  duration_ms: 0.378834
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 269.574375

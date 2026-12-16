@@ -1,0 +1,194 @@
+{
+  "base": "df5a8bb0d1",
+  "branch": "ac3a2cf",
+  "headless": true,
+  "note": "Headless Chrome with SwiftShader allowed on the development Mac. Not a physical hardware measurement.",
+  "bytes": {
+    "base": {
+      "total": 21608429,
+      "mainJs": 979622
+    },
+    "branch": {
+      "total": 21615238,
+      "mainJs": 986431
+    }
+  },
+  "runs": [
+    {
+      "variant": "base",
+      "renderer": "WebGPU",
+      "quality": "low",
+      "phases": {
+        "standing": {
+          "draws": 127,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.8,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 412,
+          "cpuMedianMs": 6.3,
+          "cpuP95Ms": 6.7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "phases": {
+        "standing": {
+          "draws": 127,
+          "cpuMedianMs": 2.5,
+          "cpuP95Ms": 3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 412,
+          "cpuMedianMs": 6.5,
+          "cpuP95Ms": 6.9,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "phases": {
+        "standing": {
+          "draws": 127,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 4.5,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 412,
+          "cpuMedianMs": 5.5,
+          "cpuP95Ms": 6.2,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "renderer": "WebGL 2",
+      "quality": "high",
+      "phases": {
+        "standing": {
+          "draws": 127,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4.8,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 412,
+          "cpuMedianMs": 6.1,
+          "cpuP95Ms": 6.6,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "renderer": "WebGPU",
+      "quality": "low",
+      "phases": {
+        "standing": {
+          "draws": 130,
+          "cpuMedianMs": 2.5,
+          "cpuP95Ms": 2.9,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 415,
+          "cpuMedianMs": 6.5,
+          "cpuP95Ms": 7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "phases": {
+        "standing": {
+          "draws": 130,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 2.8,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 415,
+          "cpuMedianMs": 6.7,
+          "cpuP95Ms": 7.1,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "phases": {
+        "standing": {
+          "draws": 130,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 2.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 415,
+          "cpuMedianMs": 5.7,
+          "cpuP95Ms": 6.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "renderer": "WebGL 2",
+      "quality": "high",
+      "phases": {
+        "standing": {
+          "draws": 130,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 2.3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 415,
+          "cpuMedianMs": 5.6,
+          "cpuP95Ms": 6.5,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    }
+  ]
+}
