@@ -9,6 +9,8 @@ export const spawn={x:0,z:35}
 export const radius=.32
 // Metres per second squared, tuned independently of the top speeds.
 const walkAcceleration=14,sprintAcceleration=18,brake=32
+// Horizontal cruise on a portal flight. Shift runs two treads per stride (CORE_08).
+export const stairSpeed={walk:.78,run:2.2}
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number}
 export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
@@ -240,7 +242,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     const cruise=sprint?6.4:1.9
     for(let i=0;i<steps;i++){
       const h=time/steps
-      const speed=(cruise+((sprint?1.28:.78)-cruise)*stairPace)/input
+      const speed=(cruise+((sprint?stairSpeed.run:stairSpeed.walk)-cruise)*stairPace)/input
       const tx=x*speed,tz=z*speed
       // Split the velocity segment at its slowest point. A full reversal
       // brakes to zero first. A glancing turn keeps tangential momentum.

@@ -1,0 +1,73 @@
+{
+  "renderer": "webgl2",
+  "chrome": "159.0.8154.60",
+  "headless": true,
+  "runs": {
+    "walk-up": {
+      "frames": 48,
+      "sampleEvery": 1,
+      "meanSpeed": 0.7799983806173292,
+      "meanRiseMm": 8.499982352881155,
+      "largestRiseMm": 8.499982352881963,
+      "largestRiseChangeMm": 2.220446049250313e-12,
+      "start": [
+        1.2040103226864254,
+        0.9567112028901075
+      ],
+      "end": [
+        1.81500905417,
+        1.3562103734755218
+      ]
+    },
+    "run-up": {
+      "frames": 48,
+      "sampleEvery": 1,
+      "meanSpeed": 2.199998551324579,
+      "meanRiseMm": 23.97434318751144,
+      "largestRiseMm": 23.974343187512794,
+      "largestRiseChangeMm": 2.220446049250313e-12,
+      "start": [
+        1.2285493569616897,
+        0.972755956070088
+      ],
+      "end": [
+        2.951881555499277,
+        2.0995500858831257
+      ]
+    },
+    "run-down": {
+      "frames": 48,
+      "sampleEvery": 1,
+      "meanSpeed": 2.199994382884183,
+      "meanRiseMm": -23.974297762199424,
+      "largestRiseMm": 23.974297762213048,
+      "largestRiseChangeMm": 1.7763568394002505e-11,
+      "start": [
+        9.194184543044136,
+        6.181055885431687
+      ],
+      "end": [
+        7.470855609784859,
+        5.054263890608314
+      ]
+    },
+    "walk-down": {
+      "frames": 48,
+      "sampleEvery": 3,
+      "meanSpeed": 0.7799996659045239,
+      "meanRiseMm": -25.499989077647886,
+      "largestRiseMm": 25.49998907765172,
+      "largestRiseChangeMm": 7.105427357601002e-12,
+      "start": [
+        9.19678805411869,
+        6.18275818113428
+      ],
+      "end": [
+        7.363788839243059,
+        4.984258694484829
+      ]
+    }
+  },
+  "backend": "WebGL 2",
+  "errors": []
+}

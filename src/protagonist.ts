@@ -260,7 +260,7 @@ export function protagonist(){
     return t*t*(3-2*t)
   }
   const sampleStairs=stairSampler()
-  let stepping=0
+  let stepping=0,striding=0
   let previousY:number|undefined
   function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
     const settling=gait.active || turn.active
@@ -277,30 +277,43 @@ export function protagonist(){
     const facing=flight?Math.cos(pivot.yaw-flight.yaw):0
     stepping=mix(stepping,Math.min(1,speed/.36),1-Math.exp(-dt*22))
     if(stepping<.001)stepping=0
+    // A stair run takes two treads per stride. Blend from single treads
+    // between a brisk walk (1 m/s) and the stair run (2.2 m/s, CORE_08).
+    striding=mix(striding,flight?smooth((speed-1)/.8):0,1-Math.exp(-dt*12))
+    if(striding<.001)striding=0
     // Keep the pelvis moving along the incline. Bend the uphill knee
     // instead of hoisting the whole skeleton on each new contact.
-    hips.position.y=mix(body.height,.838,blend)-pivot.drop
-    const lean=mix(body.lean,-.06-.084*facing*stepping,blend)
+    hips.position.y=mix(body.height,.838-.025*striding,blend)-pivot.drop
+    const lean=mix(body.lean,-.06-(.084+.11*striding)*facing*stepping,blend)
     chest.rotation.set(lean,body.twist+pivot.lead,body.roll+pivot.bank)
     head.rotation.set(-lean*.78,-body.twist*.8+pivot.lead*.38,-pivot.bank*.48)
     for(const [i,{s,thigh,knee,shin,foot,arm,elbow}] of limbs.entries()){
       const target=body.feet[i]!
       let {z,lift,pitch,arm:swing}=target
+      let elbowX=target.elbow
       if(flight && blend){
         const {stairs,base,depth}=flight
         const {going,rise,steps}=stairs
-        // Reverse the same trajectory downhill. One foot stays at the
-        // tread centre while the other clears the nosing and passes it.
-        const u=depth/going,k=Math.floor(u),t=u-k
-        const support=(k&1)===i
-        const arc=support?0:Math.sin(Math.PI*t)**2*stepping
-        const offset=support?0:(2*smooth(t)-1)*stepping
-        const centre=k+.5+offset
-        const level=Math.min(steps,Math.max(0,k+1+offset))
-        z=mix(z,(u-centre)*going*facing+.043,blend)
-        lift=mix(lift,base+level*rise-y+.145*arc,blend)
-        pitch=mix(pitch,-.08*arc,blend)
-        swing=mix(swing,-.13+s*.23*stepping*facing*Math.cos(Math.PI*u),blend)
+        const u=depth/going
+        // Reverse the same trajectory downhill. One foot stays at a tread
+        // centre while the other clears the nosings and passes it. With n
+        // treads per stride the support foot sits on tread centre n·k + ½.
+        const tread=(n:number)=>{
+          const v=(u-.5)/n+.5,k=Math.floor(v),t=v-k
+          const support=(k&1)===i
+          const arc=support?0:Math.sin(Math.PI*t)**2*stepping
+          const offset=support?0:(2*smooth(t)-1)*stepping
+          const centre=n*k+.5+offset*n
+          const level=Math.min(steps,Math.max(0,centre+.5))
+          return {z:(u-centre)*going*facing+.043,lift:base+level*rise-y+(.145+.07*(n-1))*arc,
+            pitch:-.08*arc,swing:-.13+s*(.23+.22*(n-1))*stepping*facing*Math.cos(Math.PI*v)}
+        }
+        const one=tread(1),two=striding?tread(2):one
+        z=mix(z,mix(one.z,two.z,striding),blend)
+        lift=mix(lift,mix(one.lift,two.lift,striding),blend)
+        pitch=mix(pitch,mix(one.pitch,two.pitch,striding),blend)
+        swing=mix(swing,mix(one.swing,two.swing,striding),blend)
+        elbowX=mix(elbowX,1.5,striding*blend)
       }
       const down=hips.position.y-.099-lift
       const bend=Math.acos(Math.min(1,(down*down+z*z-.438**2-.432**2)/(2*.438*.432)))
@@ -313,7 +326,7 @@ export function protagonist(){
       foot.rotation.x=-thigh.rotation.x+bend+pitch
       arm.rotation.set(swing,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42))
       elbow.rotation.z=-s*.22
-      elbow.rotation.x=target.elbow
+      elbow.rotation.x=elbowX
     }
     return settling || gait.active || turn.active || air
   }
@@ -322,6 +335,7 @@ export function protagonist(){
     turn.reset()
     pose(0,0,false,false)
     stepping=0
+    striding=0
     previousY=undefined
   }
   reset()

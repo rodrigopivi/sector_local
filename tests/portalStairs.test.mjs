@@ -3,7 +3,7 @@ import test from 'node:test'
 import {createServer} from 'vite'
 import {PerspectiveCamera,MeshStandardMaterial,Texture,Raycaster,Vector3} from 'three/webgpu'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-const {createTraversal,collisionLayout}=await server.ssrLoadModule('/src/traversal.ts')
+const {createTraversal,collisionLayout,stairSpeed}=await server.ssrLoadModule('/src/traversal.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {protagonist}=await server.ssrLoadModule('/src/protagonist.ts')
 const {portales}=await server.ssrLoadModule('/src/portales.ts')
@@ -99,8 +99,11 @@ for(const [i,name] of Object.keys(counts).entries()){
   })
 }
 
-for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair motion and alternating sole contacts '+hz+' Hz, direction '+dir,()=>{
+for(const run of [false,true])for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair '+(run?'run':'walk')+' and alternating sole contacts '+hz+' Hz, direction '+dir,()=>{
   const edge=collisionLayout(counts,floor).galleries[1],s=edge.stair
+  // A run covers the flight faster, so it stops sooner. Both descents start
+  // 6.8 m up the flight, where the trailing camera is already above the incline.
+  const T=run?2.6:4,rate=(run?stairSpeed.run:stairSpeed.walk)*s.rise/s.going
   const player=createTraversal(counts,floor,edge.world(s.x-s.lane,s.front-(dir===1?1:6.8)))
   const actor=protagonist(),shoes=[]
   actor.root.traverse(mesh=>{
@@ -111,11 +114,11 @@ for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair motion an
   const yaw=edge.yaw+(dir===1?0:Math.PI)
   rig.center(yaw)
   const contacts=[0,0],dt=1/hz
-  let previous
-  for(let i=0;i<hz*5;i++){
+  let previous,last=-1,switches=0
+  for(let i=0;i<hz*(T+1);i++){
     const old={...player.feet}
-    const input=i<hz*4?1:0
-    player.step(dt,-Math.sin(yaw)*input,-Math.cos(yaw)*input)
+    const input=i<hz*T?1:0
+    player.step(dt,-Math.sin(yaw)*input,-Math.cos(yaw)*input,run)
     const {x,y,z}=player.feet
     const speed=Math.hypot(x-old.x,z-old.z)*hz
     actor.root.position.set(x,y,z)
@@ -123,8 +126,8 @@ for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair motion an
     actor.root.updateMatrixWorld(true)
     rig.follow(player.feet,dt,false)
     const current=[y,hips.getWorldPosition(new Vector3()).y,camera.position.y]
-    if(i>hz && i<hz*4){
-      for(const [j,v] of current.entries())assert.ok(Math.abs((v-previous[j])*hz-.51*dir)<.003,[j,i,(v-previous[j])*hz].join(","))
+    if(i>hz && i<hz*T){
+      for(const [j,v] of current.entries())assert.ok(Math.abs((v-previous[j])*hz-rate*dir)<.003,[j,i,(v-previous[j])*hz].join(","))
       let planted=false
       for(const [j,shoe] of shoes.entries()){
         const sole=shoe.localToWorld(new Vector3(0,-.099,-.043))
@@ -133,13 +136,52 @@ for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair motion an
         assert.ok(sole.y>=ground-.01,'sole below tread '+(sole.y-ground))
         if(Math.abs(sole.y-ground)<.001){
           contacts[j]++
-          planted=true
+          planted=planted===false?j:-2
         }
       }
-      assert.ok(planted)
+      assert.ok(planted!==false)
+      // Count support handoffs between single-support frames.
+      if(planted>=0 && planted!==last){if(last>=0)switches++;last=planted}
     }
-    if(i>hz*4.6)assert.deepEqual(current,previous)
+    if(i>hz*(T+.6))assert.deepEqual(current,previous)
     previous=current
   }
-  for(const n of contacts)assert.ok(n>hz)
+  // Walking plants each foot more than a second in three. A run still alternates.
+  for(const n of contacts)assert.ok(n>(run?hz*.5:hz),contacts.join())
+  // One tread per step walking, two per stride running: about 2.8 and 4.0 steps per second.
+  const cadence=switches/(T-1),expected=(run?stairSpeed.run/2:stairSpeed.walk)/s.going
+  assert.ok(Math.abs(cadence-expected)<expected*.15,cadence+' vs '+expected)
+})
+
+test('Shift runs every flight of all three portals and leaves flat and walking speeds unchanged',()=>{
+  const hz=60,dt=1/hz
+  for(const [i,name] of Object.keys(counts).entries())for(const run of [false,true]){
+    const edge=collisionLayout(counts,floor).galleries[i],s=edge.stair
+    const target=run?stairSpeed.run:stairSpeed.walk,rate=target*s.rise/s.going
+    const origin=edge.world(0,0),inward=edge.world(0,-1)
+    const into={x:inward.x-origin.x,z:inward.z-origin.z}
+    const p=createTraversal(counts,floor,edge.world(s.x-s.lane,-2.6))
+    const flights=[[],[]],flat=[]
+    // Climb the lower flight, then turn and come back down it.
+    for(const dir of [1,-1]){
+      for(let k=0;k<hz*20;k++){
+        const old={...p.feet}
+        p.step(dt,into.x*dir,into.z*dir,run)
+        assert.ok(!p.airborne,name+' left the ground')
+        const q=edge.local(p.feet),v=Math.hypot(p.feet.x-old.x,p.feet.z-old.z)*hz
+        assert.ok(Math.abs(p.feet.y-old.y)<=rate*dt+.002,name+' height step '+(p.feet.y-old.y))
+        if(q.z<s.front-1 && q.z>s.back+1)flights[dir>0?0:1].push(v)
+        if(q.z>s.front+1.2)flat.push(v)
+        if(dir>0 && q.z<s.back-.6 || dir<0 && q.z>-3)break
+      }
+      p.stop()
+      if(dir>0)assert.ok(Math.abs(p.feet.y-(floor+.08))<.01,name+' reached the gallery floor '+p.feet.y)
+    }
+    assert.ok(Math.abs(p.feet.y-.101)<.01,name+' back on the arcade '+p.feet.y)
+    for(const speeds of flights){
+      assert.ok(speeds.length>hz)
+      for(const v of speeds.slice(hz/2))assert.ok(Math.abs(v-target)<.01,name+' flight speed '+v)
+    }
+    assert.ok(Math.abs(Math.max(...flat)-(run?6.4:1.9))<.05,name+' flat cruise '+Math.max(...flat))
+  }
 })
