@@ -1,9 +1,8 @@
 import {
-  CanvasTexture, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, Frustum, Group, InstancedMesh,
-  LatheGeometry, Matrix4, MeshBasicMaterial, MeshStandardMaterial, Object3D, SphereGeometry, Vector2, Vector3,
-  type BufferGeometry, type PerspectiveCamera,
+  CanvasTexture, CircleGeometry, Color, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
+  Object3D, Vector3, type BufferGeometry, type PerspectiveCamera,
 } from 'three/webgpu'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import * as L from './residentLooks'
 import { createGait } from './gait'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, type Block } from './traversal'
@@ -18,9 +17,11 @@ export type Role='walk'|'sit'|'pray'|'browse'
 export interface Look{
   readonly height:number,readonly build:number
   readonly skin:number,readonly hair:number,readonly top:number,readonly bottom:number,readonly shoes:number,readonly hat:number
-  readonly hairStyle:'short'|'long'|'hat'
+  readonly hairStyle:'short'|'long'|'bun'|'hat'
   readonly sleeves:'long'|'short'
   readonly legs:'pants'|'shorts'|'skirt'
+  /** Accessories and features (ART_13). */
+  readonly glasses:boolean,readonly moustache:boolean,readonly bag:boolean,readonly bagColor:number
 }
 export interface Route{readonly points:readonly XZ[],readonly loop:boolean,readonly y:number}
 
@@ -84,6 +85,7 @@ const TOPS=[0x2f4a6d,0x7d2f2f,0xd8d2c4,0x3f5f3a,0x5a5560,0xc79a3c,0x2a2a2e,0x9a6
 const BOTTOMS=[0x2c3446,0x3d3b38,0x1f2227,0x6a5d4d,0x4a5568,0x7a6a58,0x2b2f3a]
 const SHOES=[0x1d1d1f,0x3a2c22,0xe8e6e0,0x4a3b2e,0x2a2f3a]
 const HATS=[0xd9cba6,0xb59b6d,0x2e2b28,0x8a6f4c]
+const BAGS=[0x5a3a26,0x2b2b2e,0x7d5a3c,0x40506a,0x8c3b2f]
 /** Euclidean distance between two colours in 0–255 RGB. */
 export function contrast(a:number,b:number){
   return Math.hypot((a>>16&255)-(b>>16&255),(a>>8&255)-(b>>8&255),(a&255)-(b&255))
@@ -92,10 +94,11 @@ export function looks(count:number,seed=10):Look[]{
   const r=seeded(seed),pick=<T,>(a:readonly T[])=>a[Math.floor(r()*a.length)]!
   const out:Look[]=[],seen=new Set<string>()
   while(out.length<count){
-    const hairStyle=r()<.3?'hat':r()<.5?'long':'short'
+    const hairStyle=r()<.28?'hat':r()<.4?'long':r()<.3?'bun':'short'
     const legs=r()<.18?'skirt':r()<.2?'shorts':'pants'
     const look:Look={height:1.55+r()*.3,build:.9+r()*.22,skin:pick(SKIN),hair:pick(HAIR),top:pick(TOPS),bottom:pick(BOTTOMS),
-      shoes:pick(SHOES),hat:pick(HATS),hairStyle,sleeves:r()<.65?'long':'short',legs}
+      shoes:pick(SHOES),hat:pick(HATS),hairStyle,sleeves:r()<.65?'long':'short',legs,
+      glasses:r()<.22,moustache:hairStyle!=='long' && hairStyle!=='bun' && legs!=='skirt' && r()<.3,bag:r()<.32,bagColor:pick(BAGS)}
     // No two residents share the same outfit.
     const key=[look.top,look.bottom,look.hairStyle,look.legs].join()
     // Neighbours in the list share benches and routes: never the same top.
@@ -337,38 +340,15 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
 
 // ---------- Rendering ----------
 
-const lathe=(profile:[number,number][],segments=14)=>new LatheGeometry(profile.map(([r,y])=>new Vector2(r,y)),segments)
-function capsule(radius:number,length:number,top=radius){
-  // Pivot at the top end, extending down −Y.
-  return new CapsuleGeometry(radius,length,4,10).scale(1,1,top/radius).translate(0,-length/2,0)
-}
-function merged(...parts:BufferGeometry[]){
-  const list=parts.map(g=>{const n=g.index?g.toNonIndexed():g;n.deleteAttribute('uv');return n})
-  const g=mergeGeometries(list)!
-  g.computeVertexNormals()
-  return g
-}
 // Unit body for a 1.75 m adult; each resident scales it uniformly.
 const LEG={thigh:.438,shin:.432,ankle:.099}
 function parts(){
   return {
-    pelvis:new SphereGeometry(1,14,10).scale(.17,.12,.12),
-    // Waist to shoulders, flattened front to back, with a slight chest.
-    torso:lathe([[.13,-.03],[.14,.06],[.15,.17],[.168,.28],[.19,.37],[.2,.43],[.175,.48],[.1,.52],[.05,.53],[0,.53]],18).scale(1,1,.6),
-    head:merged(new SphereGeometry(.1,16,12).scale(.94,1.12,1).translate(0,.16,0),new CylinderGeometry(.045,.05,.1,10).translate(0,.04,0),
-      new SphereGeometry(.022,8,6).scale(.8,1,1.2).translate(0,.15,-.1)),
-    short:new SphereGeometry(.107,16,10,0,TAU,0,Math.PI*.55).scale(.97,1.05,1.04).translate(0,.17,.008),
-    long:merged(new SphereGeometry(.108,16,10,0,TAU,0,Math.PI*.6).scale(.98,1.08,1.06).translate(0,.17,.01),
-      lathe([[.09,-.2],[.105,-.05],[.105,.1],[0,.1]],12).scale(1,1,.6).translate(0,.13,.05)),
-    // A brimmed sun hat resting on the crown of the head.
-    hat:merged(new CylinderGeometry(.185,.19,.012,24).translate(0,.222,0),new SphereGeometry(.112,18,10,0,TAU,0,Math.PI*.5).scale(1,1.05,1.05).translate(0,.222,.004),
-      new CylinderGeometry(.108,.113,.03,18).translate(0,.235,.004)),
-    upper:capsule(.05,.25),
-    fore:merged(capsule(.041,.23),new SphereGeometry(.045,8,6).scale(.75,1.15,.45).translate(0,-.31,0)),
-    thigh:capsule(.078,.36),
-    shin:capsule(.056,.37),
-    shoe:new SphereGeometry(1,10,6,0,TAU,0,Math.PI/2).scale(.052,.06,.13).translate(0,-.099,-.04),
-    skirt:new ConeGeometry(.3,.5,16,1,true).translate(0,-.2,0),
+    pelvis:L.pelvisGeometry(),torso:L.torsoGeometry(),belt:L.beltGeometry(),head:L.headGeometry(),eyes:L.eyesGeometry(),
+    short:L.shortHairGeometry(),long:L.longHairGeometry(),bun:L.bunHairGeometry(),hat:L.hatGeometry(),
+    moustache:L.moustacheGeometry(),glasses:L.glassesGeometry(),
+    upper:L.upperArmGeometry(),fore:L.forearmGeometry(),hand:L.handGeometry(),thigh:L.thighGeometry(),shin:L.shinGeometry(),
+    shoe:L.shoeGeometry(),skirt:L.skirtGeometry(),bag:L.bagGeometry(),
   }
 }
 function shadowTexture(){
@@ -401,7 +381,7 @@ function skeleton():Skeleton{
 }
 
 /**
- * Instanced residents: thirteen draw calls in total whatever the head count.
+ * Instanced residents: twenty draw calls in total whatever the head count.
  * None cast into the static shadow maps; soft blob shadows ground them.
  */
 export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
@@ -410,9 +390,17 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
   const root=new Group()
   root.name='Residentes'
   const g=parts()
-  const material=new MeshStandardMaterial({color:0xffffff,roughness:.86,metalness:0})
-  const make=(geometry:BufferGeometry,count:number,name:string)=>{
-    const mesh=new InstancedMesh(geometry,material,count)
+  // Clothing, skin with the face atlas, hair strands, eyes and spectacle frames.
+  const fabric=L.fabricTexture(),skinMap=L.skinTexture(),strands=L.hairTexture()
+  const materials={
+    cloth:new MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0,vertexColors:true,...(fabric?{map:fabric}:{})}),
+    skin:new MeshStandardMaterial({color:0xffffff,roughness:.62,metalness:0,vertexColors:true,...(skinMap?{map:skinMap}:{})}),
+    hair:new MeshStandardMaterial({color:0xffffff,roughness:.58,metalness:0,vertexColors:true,...(strands?{map:strands}:{})}),
+    eyes:new MeshStandardMaterial({color:0xffffff,roughness:.25,metalness:0,vertexColors:true}),
+    frames:new MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.45,vertexColors:true}),
+  }
+  const make=(geometry:BufferGeometry,count:number,name:string,material:MeshStandardMaterial=materials.cloth)=>{
+    const mesh=new InstancedMesh(L.withColor(geometry),material,count)
     mesh.name=name
     mesh.frustumCulled=false
     mesh.castShadow=false
@@ -421,10 +409,13 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
     return mesh
   }
   const meshes={
-    pelvis:make(g.pelvis,n,'pelvis'),torso:make(g.torso,n,'torso'),head:make(g.head,n,'head'),
-    short:make(g.short,n,'short'),long:make(g.long,n,'long'),hat:make(g.hat,n,'hat'),
-    upper:make(g.upper,2*n,'upper'),fore:make(g.fore,2*n,'fore'),thigh:make(g.thigh,2*n,'thigh'),
-    shin:make(g.shin,2*n,'shin'),shoe:make(g.shoe,2*n,'shoe'),skirt:make(g.skirt,n,'skirt'),
+    pelvis:make(g.pelvis,n,'pelvis'),torso:make(g.torso,n,'torso'),belt:make(g.belt,n,'belt'),
+    head:make(g.head,n,'head',materials.skin),eyes:make(g.eyes,n,'eyes',materials.eyes),
+    short:make(g.short,n,'short',materials.hair),long:make(g.long,n,'long',materials.hair),bun:make(g.bun,n,'bun',materials.hair),
+    hat:make(g.hat,n,'hat'),moustache:make(g.moustache,n,'moustache',materials.hair),glasses:make(g.glasses,n,'glasses',materials.frames),
+    upper:make(g.upper,2*n,'upper'),fore:make(g.fore,2*n,'fore'),hand:make(g.hand,2*n,'hand',materials.skin),
+    thigh:make(g.thigh,2*n,'thigh'),shin:make(g.shin,2*n,'shin'),shoe:make(g.shoe,2*n,'shoe'),
+    skirt:make(g.skirt,n,'skirt'),bag:make(g.bag,n,'bag'),
   }
   const map=shadowTexture()
   const shadow=new InstancedMesh(new CircleGeometry(.42,16).rotateX(-Math.PI/2),
@@ -436,11 +427,12 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
   sim.people.forEach((p,i)=>{
     const l=p.look
     const set=(mesh:InstancedMesh,index:number,hex:number)=>mesh.setColorAt(index,color.setHex(hex))
-    set(meshes.pelvis,i,l.bottom)
-    set(meshes.torso,i,l.top);set(meshes.head,i,l.skin)
-    set(meshes.short,i,l.hair);set(meshes.long,i,l.hair);set(meshes.hat,i,l.hat);set(meshes.skirt,i,l.bottom)
+    set(meshes.pelvis,i,l.bottom);set(meshes.belt,i,l.legs==='skirt'?l.bottom:0x2a211c)
+    set(meshes.torso,i,l.top);set(meshes.head,i,l.skin);set(meshes.eyes,i,0xffffff)
+    for(const hair of [meshes.short,meshes.long,meshes.bun,meshes.moustache])set(hair,i,l.hair)
+    set(meshes.hat,i,l.hat);set(meshes.skirt,i,l.bottom);set(meshes.glasses,i,0x2a2624);set(meshes.bag,i,l.bagColor)
     for(const j of [2*i,2*i+1]){
-      set(meshes.upper,j,l.top);set(meshes.fore,j,l.sleeves==='long'?l.top:l.skin)
+      set(meshes.upper,j,l.top);set(meshes.fore,j,l.sleeves==='long'?l.top:l.skin);set(meshes.hand,j,l.skin)
       set(meshes.thigh,j,l.legs==='skirt'?l.skin:l.bottom)
       set(meshes.shin,j,l.legs==='pants'?l.bottom:l.skin);set(meshes.shoe,j,l.shoes)
     }
@@ -494,15 +486,22 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
     const l=p.look
     const put=(mesh:InstancedMesh,index:number,node:Object3D,show=true)=>mesh.setMatrixAt(index,show && !p.gone?node.matrixWorld:hidden)
     put(meshes.pelvis,i,rig.hips)
+    put(meshes.belt,i,rig.hips,l.legs!=='skirt')
     put(meshes.torso,i,rig.chest)
+    put(meshes.bag,i,rig.chest,l.bag)
     put(meshes.head,i,rig.head)
-    put(meshes.short,i,rig.head,l.hairStyle==='short')
+    put(meshes.eyes,i,rig.head)
+    // Hat wearers keep short hair under the brim.
+    put(meshes.short,i,rig.head,l.hairStyle==='short' || l.hairStyle==='hat')
     put(meshes.long,i,rig.head,l.hairStyle==='long')
+    put(meshes.bun,i,rig.head,l.hairStyle==='bun')
     put(meshes.hat,i,rig.head,l.hairStyle==='hat')
+    put(meshes.moustache,i,rig.head,l.moustache)
+    put(meshes.glasses,i,rig.head,l.glasses)
     put(meshes.skirt,i,rig.hips,l.legs==='skirt')
     for(const [j,{thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
       const index=2*i+j
-      put(meshes.upper,index,arm);put(meshes.fore,index,elbow)
+      put(meshes.upper,index,arm);put(meshes.fore,index,elbow);put(meshes.hand,index,elbow)
       put(meshes.thigh,index,thigh);put(meshes.shin,index,shin);put(meshes.shoe,index,foot)
     }
     o.position.set(p.x,p.y+.004,p.z)
@@ -545,8 +544,8 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
     dispose(){
       root.removeFromParent()
       for(const mesh of [...Object.values(meshes),shadow])mesh.geometry.dispose()
-      material.dispose()
-      map?.dispose()
+      for(const m of Object.values(materials))m.dispose()
+      for(const t of [fabric,skinMap,strands,map])t?.dispose()
       ;(shadow.material as MeshBasicMaterial).dispose()
       for(const mesh of [...Object.values(meshes),shadow])mesh.dispose()
     },

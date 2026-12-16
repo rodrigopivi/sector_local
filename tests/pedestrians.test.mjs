@@ -8,6 +8,7 @@ const R=await server.ssrLoadModule('/src/pedestrians.ts')
 const {createTraversal,collisionLayout,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {HOMES,flockSimulation}=await server.ssrLoadModule('/src/pigeons.ts')
 const {DEFAULT_SPAWNS}=await server.ssrLoadModule('/src/progression/index.ts')
+const L=await server.ssrLoadModule('/src/residentLooks.ts')
 const {BufferGeometry}=await import('three/webgpu')
 await server.close()
 
@@ -69,7 +70,7 @@ test('residents look different and walkers never move in step',()=>{
   for(let i=1;i<all.length;i++)assert.notEqual(all[i].top,all[i-1].top)
   for(const l of all)assert.ok(R.contrast(l.top,l.skin)>=60,'top too close to skin')
   assert.ok(R.crowdSimulation().people.filter(p=>p.y>.3).every(p=>p.look.hairStyle!=='hat'),'hat worn in the nave')
-  assert.ok(new Set(all.map(l=>l.hairStyle)).size===3 && new Set(all.map(l=>l.legs)).size===3)
+  assert.ok(new Set(all.map(l=>l.hairStyle)).size===4 && new Set(all.map(l=>l.legs)).size===3)
   const heights=all.map(l=>l.height)
   assert.ok(Math.max(...heights)-Math.min(...heights)>.15)
   const crowd=R.pedestrians()
@@ -171,27 +172,69 @@ test('pigeons are untouched by residents',()=>{
   assert.ok(flocks.birds.every(b=>b.state==='ground'))
 })
 
-test('thirteen instanced draws, no shadow casting, full disposal',()=>{
+test('twenty instanced draws, no shadow casting, one hair style each, full disposal',()=>{
   const crowd=R.pedestrians()
   const meshes=crowd.root.children
-  assert.equal(meshes.length,13)
+  const byName=Object.fromEntries(meshes.map(m=>[m.name,m]))
+  assert.equal(meshes.length,20)
   for(const m of meshes){assert.equal(m.isInstancedMesh,true);assert.equal(m.castShadow,false)}
-  assert.deepEqual(meshes.map(m=>m.count),[19,19,19,19,19,19,38,38,38,38,38,19,19])
-  const before=Array.from(meshes[1].instanceMatrix.array)
+  const pairs=['upper','fore','hand','thigh','shin','shoe']
+  for(const m of meshes)if(m.name)assert.equal(m.count,pairs.includes(m.name)?38:19,m.name)
+  const before=Array.from(byName.torso.instanceMatrix.array)
   crowd.update(1/60,null)
-  assert.notDeepEqual(Array.from(meshes[1].instanceMatrix.array),before)
-  // Exactly one hair or hat style is shown per resident.
+  assert.notDeepEqual(Array.from(byName.torso.instanceMatrix.array),before)
   const scale=(m,i)=>Math.hypot(m.instanceMatrix.array[16*i],m.instanceMatrix.array[16*i+1],m.instanceMatrix.array[16*i+2])
-  for(let i=0;i<19;i++)assert.equal([3,4,5].filter(j=>scale(meshes[j],i)>0).length,1)
+  const shown=(name,i)=>scale(byName[name],i)>0
+  crowd.people.forEach((p,i)=>{
+    const l=p.look
+    // Exactly one hairstyle; hat wearers keep short hair under the brim.
+    assert.equal(['long','bun','hat'].filter(n=>shown(n,i)).length,l.hairStyle==='short'?0:1,'hair '+i)
+    assert.equal(shown('short',i),l.hairStyle==='short' || l.hairStyle==='hat')
+    for(const [name,on] of [['glasses',l.glasses],['moustache',l.moustache],['bag',l.bag],['skirt',l.legs==='skirt'],['belt',l.legs!=='skirt']])
+      assert.equal(shown(name,i),on,name+' '+i)
+    assert.ok(shown('head',i) && shown('eyes',i))
+  })
   crowd.evacuate()
   for(let i=0;i<60*13;i++)crowd.update(1/60,null)
   assert.ok(crowd.cleared)
-  assert.ok(Array.from({length:19},(_,i)=>scale(meshes[1],i)).every(s=>s===0),'hidden when gone')
+  assert.ok(Array.from({length:19},(_,i)=>scale(byName.torso,i)).every(s=>s===0),'hidden when gone')
   let disposed=0
   const g=BufferGeometry.prototype.dispose
   BufferGeometry.prototype.dispose=function(){disposed++;return g.call(this)}
   try{crowd.dispose()}finally{BufferGeometry.prototype.dispose=g}
-  assert.equal(disposed,13)
+  assert.equal(disposed,20)
+})
+
+test('resident parts: shared channels, face on the front, overlapping joints and a triangle budget',()=>{
+  const parts=Object.fromEntries(Object.entries(L).filter(([k])=>k.endsWith('Geometry')).map(([k,f])=>[k,L.withColor(f())]))
+  let triangles=0
+  for(const [name,g] of Object.entries(parts)){
+    for(const a of ['position','normal','uv','color'])assert.ok(g.getAttribute(a),name+' lacks '+a)
+    const n=g.getAttribute('position').count/(g.index?1:1)
+    triangles+=(g.index?g.index.count:n)/3*(['upperArmGeometry','forearmGeometry','handGeometry','thighGeometry','shinGeometry','shoeGeometry'].includes(name)?2:1)
+  }
+  assert.ok(triangles<16000,'triangles per resident '+triangles)
+  const box=g=>{g.computeBoundingBox();return g.boundingBox}
+  // Joints overlap: no gap opens at the knee, elbow or wrist.
+  assert.ok(box(parts.thighGeometry).min.y<=-.438-.03 && box(parts.shinGeometry).max.y>=.02)
+  assert.ok(box(parts.upperArmGeometry).min.y<=-.303-.03 && box(parts.forearmGeometry).max.y>=.03)
+  assert.ok(box(parts.handGeometry).max.y>=-.27,'hand meets the wrist')
+  // Face uv only where the head faces forward; the back of the head is plain skin.
+  const head=parts.headGeometry,p=head.getAttribute('position'),uv=head.getAttribute('uv')
+  for(let i=0;i<p.count;i++)if(p.getZ(i)>.02){assert.equal(uv.getX(i),.75);assert.equal(uv.getY(i),.5)}
+  assert.ok(Array.from({length:p.count},(_,i)=>uv.getX(i)<.5).some(Boolean),'no face region')
+  // Eyes sit on the face, in front of the skull.
+  const eyes=box(parts.eyesGeometry)
+  assert.ok(eyes.max.z<-L.HEAD.d+.03 && eyes.min.y>L.HEAD.y-.01 && eyes.max.y<L.HEAD.y+.04)
+  // Textures are drawn on canvases only in the browser.
+  assert.equal(L.skinTexture(),undefined)
+})
+
+test('features vary and follow their rules',()=>{
+  const all=R.looks(19)
+  for(const k of ['glasses','moustache','bag'])assert.ok(all.some(l=>l[k]) && all.some(l=>!l[k]),k)
+  assert.equal(new Set(all.map(l=>l.hairStyle)).size,4)
+  for(const l of all)if(l.moustache)assert.ok(l.hairStyle!=='long' && l.hairStyle!=='bun' && l.legs!=='skirt')
 })
 
 test('main.ts updates residents with the player and camera and listens for evacuation',()=>{
