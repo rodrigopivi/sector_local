@@ -5,6 +5,7 @@ import {PerspectiveCamera,MeshStandardMaterial,Texture,Raycaster,Vector3} from '
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,collisionLayout}=await server.ssrLoadModule('/src/traversal.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
+const {protagonist}=await server.ssrLoadModule('/src/protagonist.ts')
 const {portales}=await server.ssrLoadModule('/src/portales.ts')
 await server.close()
 const floor=6.8
@@ -60,6 +61,14 @@ for(const [i,name] of Object.keys(counts).entries()){
     go(a,landing,upper)
     go(s.x,landing,upper)
     go(s.x,-2.6,upper)
+    // A bench on each side of a normal bay, no seat in the gallery door.
+    go(count%2?0:-edge.length/(2*count),-2.6,upper)
+    for(const dir of [-1,1]){
+      for(let k=0;k<hz;k++)p.step(1/hz,dir*Math.sin(edge.yaw),dir*Math.cos(edge.yaw),true)
+      near(edge.local(p.feet).z,dir>0?-1.66:-3.31)
+      go(count%2?0:-edge.length/(2*count),-2.6,upper)
+    }
+    go(s.x,-2.6,upper)
     // Try to jump through the balcony railing before walking the gallery.
     for(let k=0;k<hz*2;k++)p.step(1/hz,Math.sin(edge.yaw),Math.cos(edge.yaw),true,k===6)
     assert.ok(edge.local(p.feet).z<-.6)
@@ -89,3 +98,48 @@ for(const [i,name] of Object.keys(counts).entries()){
     go(a,-2.6,.101)
   })
 }
+
+for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair motion and alternating sole contacts '+hz+' Hz, direction '+dir,()=>{
+  const edge=collisionLayout(counts,floor).galleries[1],s=edge.stair
+  const player=createTraversal(counts,floor,edge.world(s.x-s.lane,s.front-(dir===1?1:6.8)))
+  const actor=protagonist(),shoes=[]
+  actor.root.traverse(mesh=>{
+    if(mesh.isSkinnedMesh)shoes.push(mesh.skeleton.bones[2].children.find(b=>b.isBone))
+  })
+  const hips=actor.root.children.find(part=>part.isBone)
+  const camera=new PerspectiveCamera(),rig=followCamera(camera,player.blocks)
+  const yaw=edge.yaw+(dir===1?0:Math.PI)
+  rig.center(yaw)
+  const contacts=[0,0],dt=1/hz
+  let previous
+  for(let i=0;i<hz*5;i++){
+    const old={...player.feet}
+    const input=i<hz*4?1:0
+    player.step(dt,-Math.sin(yaw)*input,-Math.cos(yaw)*input)
+    const {x,y,z}=player.feet
+    const speed=Math.hypot(x-old.x,z-old.z)*hz
+    actor.root.position.set(x,y,z)
+    actor.pose(dt,speed,player.airborne,false,yaw)
+    actor.root.updateMatrixWorld(true)
+    rig.follow(player.feet,dt,false)
+    const current=[y,hips.getWorldPosition(new Vector3()).y,camera.position.y]
+    if(i>hz && i<hz*4){
+      for(const [j,v] of current.entries())assert.ok(Math.abs((v-previous[j])*hz-.51*dir)<.003,[j,i,(v-previous[j])*hz].join(","))
+      let planted=false
+      for(const [j,shoe] of shoes.entries()){
+        const sole=shoe.localToWorld(new Vector3(0,-.099,-.043))
+        const local=edge.local(sole)
+        const ground=.08+s.rise*s.tread(local.z,false)
+        assert.ok(sole.y>=ground-.01,'sole below tread '+(sole.y-ground))
+        if(Math.abs(sole.y-ground)<.001){
+          contacts[j]++
+          planted=true
+        }
+      }
+      assert.ok(planted)
+    }
+    if(i>hz*4.6)assert.deepEqual(current,previous)
+    previous=current
+  }
+  for(const n of contacts)assert.ok(n>hz)
+})

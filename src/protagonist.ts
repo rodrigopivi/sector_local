@@ -1,3 +1,4 @@
+import { stairSampler } from './portalStairs'
 import { createTurn } from './turn'
 import { createGait } from './gait'
 import { fitFace } from './face'
@@ -253,6 +254,13 @@ export function protagonist(){
   })
 
   const gait=createGait(),turn=createTurn()
+  const mix=(a:number,b:number,t:number)=>a+(b-a)*t
+  const smooth=(n:number)=>{
+    const t=Math.min(1,Math.max(0,n))
+    return t*t*(3-2*t)
+  }
+  const sampleStairs=stairSampler()
+  let stepping=0
   let previousY:number|undefined
   function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
     const settling=gait.active || turn.active
@@ -264,12 +272,36 @@ export function protagonist(){
     const pivot=turn.update(dt,heading,speed,air,reduced)
     root.rotation.y=pivot.yaw
     hips.rotation.y=-pivot.lag
-    hips.position.y=body.height-pivot.drop
-    chest.rotation.set(body.lean,body.twist+pivot.lead,body.roll+pivot.bank)
-    head.rotation.set(-body.lean*.78,-body.twist*.8+pivot.lead*.38,-pivot.bank*.48)
+    const flight=air?undefined:sampleStairs(root.position)
+    const blend=flight?smooth(1+Math.min(flight.depth,flight.stairs.front-flight.stairs.back-flight.depth)/.55):0
+    const facing=flight?Math.cos(pivot.yaw-flight.yaw):0
+    stepping=mix(stepping,Math.min(1,speed/.36),1-Math.exp(-dt*22))
+    if(stepping<.001)stepping=0
+    // Keep the pelvis moving along the incline. Bend the uphill knee
+    // instead of hoisting the whole skeleton on each new contact.
+    hips.position.y=mix(body.height,.838,blend)-pivot.drop
+    const lean=mix(body.lean,-.06-.084*facing*stepping,blend)
+    chest.rotation.set(lean,body.twist+pivot.lead,body.roll+pivot.bank)
+    head.rotation.set(-lean*.78,-body.twist*.8+pivot.lead*.38,-pivot.bank*.48)
     for(const [i,{s,thigh,knee,shin,foot,arm,elbow}] of limbs.entries()){
       const target=body.feet[i]!
-      const {z,lift}=target
+      let {z,lift,pitch,arm:swing}=target
+      if(flight && blend){
+        const {stairs,base,depth}=flight
+        const {going,rise,steps}=stairs
+        // Reverse the same trajectory downhill. One foot stays at the
+        // tread centre while the other clears the nosing and passes it.
+        const u=depth/going,k=Math.floor(u),t=u-k
+        const support=(k&1)===i
+        const arc=support?0:Math.sin(Math.PI*t)**2*stepping
+        const offset=support?0:(2*smooth(t)-1)*stepping
+        const centre=k+.5+offset
+        const level=Math.min(steps,Math.max(0,k+1+offset))
+        z=mix(z,(u-centre)*going*facing+.043,blend)
+        lift=mix(lift,base+level*rise-y+.145*arc,blend)
+        pitch=mix(pitch,-.08*arc,blend)
+        swing=mix(swing,-.13+s*.23*stepping*facing*Math.cos(Math.PI*u),blend)
+      }
       const down=hips.position.y-.099-lift
       const bend=Math.acos(Math.min(1,(down*down+z*z-.438**2-.432**2)/(2*.438*.432)))
       thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),.438+.432*Math.cos(bend))
@@ -278,8 +310,8 @@ export function protagonist(){
       knee.rotation.x=-bend*.5
       foot.rotation.y=-s*.075
       foot.rotation.z=0
-      foot.rotation.x=-thigh.rotation.x+bend+target.pitch
-      arm.rotation.set(target.arm,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42))
+      foot.rotation.x=-thigh.rotation.x+bend+pitch
+      arm.rotation.set(swing,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42))
       elbow.rotation.z=-s*.22
       elbow.rotation.x=target.elbow
     }
@@ -289,6 +321,7 @@ export function protagonist(){
     gait.reset()
     turn.reset()
     pose(0,0,false,false)
+    stepping=0
     previousY=undefined
   }
   reset()
