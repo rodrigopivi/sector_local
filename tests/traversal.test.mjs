@@ -250,7 +250,7 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
 })
 
 test('no connected gap around the building and barrier perimeter',()=>{
-  const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
+  const {blocks,galleries}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   // Flood the capsule configuration space at 10 cm, shrinking blockers to
   // allow for the worst-case distance between a point and its nearest sample.
   const n=2200,center=1100,grid=new Uint8Array(n*n)
@@ -268,7 +268,15 @@ test('no connected gap around the building and barrier perimeter',()=>{
 
   for(let i=0;i<q.length;i++){
     const k=q[i]
-    if(k%n<300||k%n>1900||k<80*n||k>1800*n)assert.fail('reachable outside the plaza perimeter')
+    if(k%n<300||k%n>1900||k<80*n||k>1800*n){
+      // Projecting the new first flights onto the ground map reaches
+      // beyond the old test rectangle. Only their exact footprints qualify.
+      const point={x:(k%n-center)/10,z:(Math.floor(k/n)-center)/10}
+      assert.ok(galleries.some(edge=>{
+        const {x,z}=edge.local(point),s=edge.stair
+        return z>=s.end && z<=s.front && Math.abs(x-s.x+s.lane)<s.lane/2
+      }),'reachable outside the plaza perimeter '+JSON.stringify(point))
+    }
     for(const d of [1,-1,n,-n,n+1,n-1,-n+1,-n-1]){
       if(grid[k+d])continue
       grid[k+d]=2
