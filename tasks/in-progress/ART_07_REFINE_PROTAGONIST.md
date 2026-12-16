@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_07
 Priority: required
 Owner: codex
-Writes: src/protagonist.ts, src/characterTexture.ts, src/follow.ts, src/walk.ts, src/tour.ts, tests/follow.test.mjs, tasks/evidence/ART_07, README.md
+Writes: src/protagonist.ts, src/characterTexture.ts, src/follow.ts, src/walk.ts, src/tour.ts, src/style.css, tests/follow.test.mjs, tasks/evidence/ART_07, README.md
 Blocked by: none
 
 ## Outcome
