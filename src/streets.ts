@@ -1,3 +1,5 @@
+import { approaches, lane, setback } from './passageLayout'
+import { cathedralBlock } from './passage'
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, PlaneGeometry,
   MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, Uint16BufferAttribute, type Material,
@@ -14,7 +16,8 @@ const washes=[0xeee4d4,0xd6b18a,0xfff9eb,0xbcb8aa,0xe0c3a5,0xe4ddd0]
 const trim=0xfff6e5, iron=0x292929
 const unit=new BoxGeometry()
 const pane=new PlaneGeometry()
-type Infill='pier'|'head'|'sill'|'plinth'|'surround'
+export type StreetBatch=ReturnType<typeof batch>
+type Infill='ashlar'|'pier'|'head'|'sill'|'plinth'|'surround'
 // The fourth finish byte stores a ledge distance (0–39 or 255) on
 // masonry. Reserve the middle range for joinery in the same draw.
 const reveal=64, timber=128, crossGrain=160, forged=192, strap=224
@@ -43,8 +46,11 @@ function batch(detailed=false,glazing=false){
     // Infill backs and buried horizontal joins are hidden by adjoining stone.
     for(let face=0;face<position!.count;face+=4){
       const ny=normal!.getY(face)
-      if(infill && normal!.getZ(face)<0)continue
-      if(ny && infill==='pier')continue
+      if(infill && infill!=='ashlar' && normal!.getZ(face)<0)continue
+      // Surround uprights butt into the sill and lintel. Their caps and
+      // the end faces of continuous heads/sills are buried in the trim.
+      if(ny && (infill==='pier' || (infill==='surround' && h>w)))continue
+      if(normal!.getX(face) && (infill==='head' || infill==='sill'))continue
       if(ny>0 && infill==='head')continue
       if(ny<0 && (infill==='sill' || infill==='plinth'))continue
       for(let i=face;i<face+4;i++){
@@ -55,7 +61,7 @@ function batch(detailed=false,glazing=false){
         normals.push(a*nz+b*nx,normal!.getY(i),-a*nx+b*nz)
         // Dim the inside of each reveal and the strip just below a cornice.
         let shade=1
-        if(infill && infill!=='surround'){
+        if(infill && infill!=='surround' && infill!=='ashlar'){
           const exposure=.5+.5*Math.sin(X*1.73+Z*2.31)
           if(infill==='plinth'){
             // A darker splash line fades unevenly up each block. Keep the
@@ -384,10 +390,21 @@ export function streets(source:MeshStandardMaterial){
     masonry=batch(true)
     const sx=Math.sign(x),sz=Math.sign(z)
     // Two elevations meet at the corner. Step their neighbours back independently.
-    for(const [offset,span,setback,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
+    for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
-      front(x+sx*mid,z+sz*setback,0,-sz,span,height,i*2+offset,true)
-      front(x+sx*setback,z+sz*mid,-sx,0,span,height,i*2+offset+2,true)
+      front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true)
+      if(z<0 && offset===27)continue
+      const width=z<0 && offset===15?z-15-setback:span
+      front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true)
+    }
+    if(z<0){
+      const {outer}=approaches[i]!
+      // Turn the outer building line back at the setback. Keep both
+      // junctions clear all the way to the northern street closures.
+      front(outer,setback-8, -sx,0,16,10.6,i*2+29,true)
+      front(outer,setback-24,-sx,0,16,8.5+i,i+1,true)
+      flush(wall)
+      return
     }
     // The street narrows beyond the landmark. Turn both sides back into
     // the next block so the far elevation is visible through a smaller gap.
@@ -399,6 +416,13 @@ export function streets(source:MeshStandardMaterial){
     front(outer,end+sz*4,-sx,0,26,8.5+i,i+1,true)
     flush(wall)
   })
+  masonry=batch(true)
+  cathedralBlock(masonry)
+  for(const [a,b,h,seed] of [[-50,-34,6.1,2],[-34,-15,5.35,7],[-15,2,7.8,5],
+    [2,19,5.6,3],[19,35,6.45,9],[35,48,8.8,6],[48,58,7.4,1]] as const)
+    front((a+b)/2,lane.shops,0,1,b-a,h,seed,true)
+  flush(wall)
+  root.children.at(-1)!.name='Pasaje de la Catedral'
   masonry=batch()
   // Continue beyond the sightlines with a second rank of lower roofs.
   for(const sign of [-1,1]){

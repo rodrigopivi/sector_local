@@ -1,4 +1,5 @@
 import { portalDimensions } from './portalStairs'
+import { lane, approaches, laneHeight, laneRamp, streetLevel } from './passageLayout'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
 import { pathPools } from './fixtureLight'
@@ -60,10 +61,19 @@ export async function plazaScene(detailed:boolean) {
   const uv=road.getAttribute('uv')
   for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*150,uv.getY(i)*150)
   const street=new Mesh(road,weathered(paving,true))
-  street.position.y=-.01
+  street.position.y=streetLevel
   street.receiveShadow=true
   scene.add(street)
   scene.add(streets(sillar),roadBarriers())
+  const left=approaches[0].outer,right=approaches[1].outer
+  const pavingStrip=new PlaneGeometry(right-left,1,1,3).rotateX(-Math.PI/2)
+  const vertices=pavingStrip.getAttribute('position')
+  for(const [i,z] of [lane.shops-laneRamp,lane.shops,lane.rear,lane.rear+laneRamp].entries()){
+    vertices.setXYZ(i*2,left,laneHeight(z),z)
+    vertices.setXYZ(i*2+1,right,laneHeight(z),z)
+  }
+  pavingStrip.computeVertexNormals()
+  pavedSurface(pavingStrip)
   scene.add(await gardens(slabs))
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))

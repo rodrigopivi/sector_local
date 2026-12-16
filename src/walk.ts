@@ -1,3 +1,4 @@
+import { insideNave, passageName } from './passageLayout'
 import { travelHeading } from './turn'
 import { type Scene, type PerspectiveCamera } from 'three/webgpu'
 import { actionState, bindings, type Action } from './input'
@@ -51,7 +52,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(action==='interact'){
         const {x,z}=player.feet
         const local=cathedral.local(player.feet)
-        if(Math.abs(local.x)<45 && local.z<0)announce('Catedral de Arequipa · Nave')
+        const street=passageName(x,z)
+        if(insideNave(local.x,local.z))announce('Catedral de Arequipa · Nave')
+        else if(street)announce(street)
         else if(Math.max(Math.abs(x),Math.abs(z))<14)announce('Pileta · El Tuturutu corona la fuente')
         else announce('Plaza de Armas · A '+Math.round(Math.hypot(x,z))+' m del centro de la pileta')
       }
