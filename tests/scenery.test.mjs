@@ -152,27 +152,29 @@ test('arcade batches reuse vertices without invalid indices or missing surface a
   }
 })
 
-test('Municipal gallery seats leave an open frame and a clear aisle on both sides',async t=>{
+test('All three portals’ gallery seats leave an open frame and a clear aisle on both sides',async t=>{
   const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
   t.after(()=>server.close())
   const {portales}=await server.ssrLoadModule('/src/portales.ts')
   const {MeshStandardMaterial,Raycaster,Vector3}=await import('three/webgpu')
   const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
   const floor=6.8
-  const gallery=portales('Municipal',102,15,floor,stone)
-  gallery.updateMatrixWorld()
-  const cast=(x,h,z,dx,dy,dz,range)=>new Raycaster(
-    new Vector3(x,floor+h,z),new Vector3(dx,dy,dz),0,range
-  ).intersectObject(gallery,true)
-  for(const [z,front] of [[-.93,-1],[-4.04,1]]){
-    // A ray through the leg plane passes under the iron scroll.
-    assert.equal(cast(.76,.21,z-.1,0,0,1,.2).length,0)
-    assert.ok(cast(0,.9,z+.06*front,0,-1,0,.4).length)
-    assert.ok(cast(0,.69,z,0,0,-front,.4).length)
-  }
-  for(const z of [-1.85,-2.6,-3.3]){
-    for(const h of [.25,.65,1.1,1.75]){
-      assert.equal(cast(-50,h,z,1,0,0,100).length,0)
+  for(const name of ['Municipal','Flores','San Agustín']){
+    const gallery=portales(name,102,15,floor,stone)
+    gallery.updateMatrixWorld()
+    const cast=(x,h,z,dx,dy,dz,range)=>new Raycaster(
+      new Vector3(x,floor+h,z),new Vector3(dx,dy,dz),0,range
+    ).intersectObject(gallery,true)
+    for(const [z,front] of [[-.93,-1],[-4.04,1]]){
+      // A ray through the leg plane passes under the iron scroll.
+      assert.equal(cast(.76,.21,z-.1,0,0,1,.2).length,0)
+      assert.ok(cast(0,.9,z+.06*front,0,-1,0,.4).length)
+      assert.ok(cast(0,.69,z,0,0,-front,.4).length)
+    }
+    for(const z of [-1.85,-2.6,-3.3]){
+      for(const h of [.25,.65,1.1,1.75]){
+        assert.equal(cast(-50,h,z,1,0,0,100).length,0)
+      }
     }
   }
 })

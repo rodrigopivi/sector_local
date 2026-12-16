@@ -1,3 +1,4 @@
+import { portalDimensions } from './portalStairs'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
 import { pathPools } from './fixtureLight'
@@ -18,8 +19,7 @@ import plan from '../tasks/evidence/REF_01/plan.json'
 
 // Disposable bay estimates, never puzzle answers. Dimensions in metres.
 export const estimates = {
-  bays: { Flores: 15, Municipal: 15, 'San Agustín': 15 },
-  floor: 6.8, towerSpacing: 52, statueYaw: -.52,
+  ...portalDimensions, towerSpacing: 52, statueYaw: -.52,
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()

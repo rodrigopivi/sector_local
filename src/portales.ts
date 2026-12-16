@@ -207,12 +207,22 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     for(const upper of [false,true]){
       const base=upper?floor:0,sign=upper?1:-1
       const axis=x+sign*lane
+      // A single closed profile eliminates intersecting cap boxes and
+      // narrow, high-contrast stripes as the stair recedes from the eye.
+      const profile=new Shape()
+      profile.moveTo(0,0)
       for(let i=0;i<steps;i++){
-        const z=(upper?back:front)+sign*(i+.5)*going
-        const top=base+.08+(i+1)*rise
-        box(axis,top-.252,z,lane-.16,.376,going,0xa99682)
-        box(axis,top-.032,z-sign*.013,lane-.16,.064,going+.026,0xe6d8c3)
+        const run=i*going,h=(i+1)*rise
+        profile.lineTo(run,h-.018)
+        profile.lineTo(run+.018,h)
+        profile.lineTo(run+going,h)
       }
+      profile.lineTo(front-back,floor-.32)
+      profile.lineTo(0,-.32)
+      profile.closePath()
+      const flight=new ExtrudeGeometry(profile,{depth:lane-.16,bevelEnabled:false})
+      flight.translate(0,0,-(lane-.16)/2).rotateY(-sign*Math.PI/2)
+      put(flight,axis,base+.08,upper?back:front,0xcbbda9)
       const incline=Math.atan2(floor,front-back)
       for(const side of sides){
         const rail=axis+side*(lane/2-.19)
@@ -411,7 +421,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     put(vault,0,y,-2.62,plaster)
     lantern(y+5.25,-2.6)
     if(y) {
-      if(municipal)bench(-.93,-1,0x825e4a)
+      bench(-.93,-1,0x825e4a)
       for(let j=-13;j<=13;j++)box(j*r/14,y+.67,0,.042,1.1,.042,iron,plain)
       for(const offset of [.26,1.19])box(0,y+offset,0,r*2,.083,.1,iron,plain)
     }
@@ -508,19 +518,17 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         put(new TorusGeometry(width*.49,.101,6,20,Math.PI).scale(1,.56,1),0,4.18,-4.97,plaster)
       }
     }
-    if(municipal) {
-      bench(-4.04,1,variant===1?wood:0xc17a4f)
-      if(variant!==1){
-        put(new CylinderGeometry(.31,.21,.54,10),1.94,floor+.37,-4.5,0xaa6445,plain)
-        put(new CylinderGeometry(.333,.33,.073,12),1.94,floor+.605,-4.5,0x925137,plain)
-        for(let j=0;j<30;j++){
-          const angle=j*2.4
-          const spread=.12+.25*(j%7)/6
-          const leaf=new SphereGeometry(1,5,4).scale(.075,.24+.09*Math.sin(angle),.024)
-            .rotateZ(-spread*2.9).rotateY(-angle)
-          put(leaf,1.94+spread*.8*Math.cos(angle),floor+.92-spread*.48,
-            -4.5+spread*.8*Math.sin(angle),j%2?0x48612c:0x324e29,plain)
-        }
+    bench(-4.04,1,variant===1?wood:0xc17a4f)
+    if(municipal && variant!==1){
+      put(new CylinderGeometry(.31,.21,.54,10),1.94,floor+.37,-4.5,0xaa6445,plain)
+      put(new CylinderGeometry(.333,.33,.073,12),1.94,floor+.605,-4.5,0x925137,plain)
+      for(let j=0;j<30;j++){
+        const angle=j*2.4
+        const spread=.12+.25*(j%7)/6
+        const leaf=new SphereGeometry(1,5,4).scale(.075,.24+.09*Math.sin(angle),.024)
+          .rotateZ(-spread*2.9).rotateY(-angle)
+        put(leaf,1.94+spread*.8*Math.cos(angle),floor+.92-spread*.48,
+          -4.5+spread*.8*Math.sin(angle),j%2?0x48612c:0x324e29,plain)
       }
     }
     repeat(centers.filter((_,i)=>i!==stairs.index && (i+Math.floor(i/4))%3===variant))

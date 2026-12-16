@@ -1,4 +1,4 @@
-import { stairPlan } from './portalStairs'
+import { stairPlan, frontage } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
@@ -14,15 +14,6 @@ type Point={x:number,z:number}
 export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
 type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
-// Use the same frontage transforms as plazaScene. Positive local Z faces the square.
-function frontage(name:keyof typeof plan.fronts){
-  const [[x,z],[u,v]]=plan.fronts[name] as [[number,number],[number,number]]
-  const yaw=Math.atan2(z-v,u-x)+(name==='Flores'?Math.PI:0)
-  const c=Math.cos(yaw),s=Math.sin(yaw),cx=(x+u)/2,cz=(z+v)/2
-  return {yaw,length:Math.hypot(u-x,v-z),
-    world:(a:number,b:number)=>({x:cx+c*a+s*b,z:cz-s*a+c*b}),
-    local:(p:Point)=>({x:c*(p.x-cx)-s*(p.z-cz),z:s*(p.x-cx)+c*(p.z-cz)})}
-}
 export const cathedral=frontage('Cathedral')
 
 function inside(p:Point,ring:number[][]){
@@ -67,7 +58,7 @@ export function collisionLayout(bays:Counts,floor:number){
       }
       wall(left,x-lane/2,-6.13,-4.75)
       wall(x+lane/2,right,-6.13,-4.75)
-      if(name==='Municipal')for(const axis of centers){
+      for(const axis of centers){
         wall(axis-1,axis+1,-1.34,-.54)
         if(axis!==x)wall(axis-1,axis+1,-4.5,-3.63)
       }
@@ -134,8 +125,10 @@ export function collisionLayout(bays:Counts,floor:number){
 export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   const {blocks,galleries,select}=collisionLayout(bays,floor)
   const lawns=Object.values(plan.lawns)
+  let stairPace=0
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
+    stairPace=0
     // Switch the horizontal collision set halfway up each enclosed run.
     // The two sets have identical side clearances there. Airborne height
     // never selects a floor, so jumping cannot bypass a wall or railing.
@@ -145,18 +138,26 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       const offset=q.x-s.x
       const lower=Math.abs(offset+s.lane)<s.lane/2 && level!==2
       const upper=Math.abs(offset-s.lane)<s.lane/2 && level!==0
-      if((lower || upper) && q.z<=s.front && q.z>=s.back){
-        const next=q.z<s.middle?1:upper?2:0
-        if(next!==level){
-          level=next
-          building=level?edge:undefined
-          select(edge,level)
+      if((lower || upper) && q.z<=s.front+1 && q.z>=s.back-.85){
+        const depth=upper?q.z-s.back:s.front-q.z
+        const margin=Math.min(depth,s.front-s.back-depth)
+        // Brake before the first riser, without slowing the level passage.
+        stairPace=clamp((margin+.85)/.65,0,1)
+        if(margin>=-.5*s.going){
+          const next=q.z<s.middle?1:upper?2:0
+          if(next!==level){
+            level=next
+            building=level?edge:undefined
+            select(edge,level)
+          }
+          return .08+(upper?floor:0)+s.ramp(depth)
         }
-        return .08+(upper?floor:0)+s.tread(q.z,upper)*s.rise
       }
-      if(level===2)return floor*2+(q.z>shopFront? .01:.08)
-      if(level===1)return floor+(q.z>shopFront? .101:.08)
-      if(lower && q.z<shopFront)return .08
+      // Ease over the small lip between interior and arcade slabs.
+      if(level || lower && q.z<shopFront+.4){
+        const threshold=clamp((q.z-shopFront+.4)/.8,0,1)
+        return level*floor+.08+threshold*(level===2?-.07:.021)
+      }
     }
     const {x,z}=cathedral.local(p)
     if(Math.abs(x)<=46.2 && z<15.4){
@@ -235,10 +236,12 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     if(jump && grounded){velocity=4.6;grounded=false}
     // Integrate at most 6 cm per step, even on slow frames.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*120)
-    const speed=(sprint?6.4:1.9)/Math.max(1,Math.hypot(x,z))
-    const tx=x*speed,tz=z*speed
+    const input=Math.max(1,Math.hypot(x,z))
+    const cruise=sprint?6.4:1.9
     for(let i=0;i<steps;i++){
       const h=time/steps
+      const speed=(cruise+((sprint?1.28:.78)-cruise)*stairPace)/input
+      const tx=x*speed,tz=z*speed
       // Split the velocity segment at its slowest point. A full reversal
       // brakes to zero first. A glancing turn keeps tangential momentum.
       const dx=tx-vx,dz=tz-vz
