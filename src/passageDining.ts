@@ -1,0 +1,200 @@
+import {
+  BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute,
+  Group, IcosahedronGeometry, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D,
+  PlaneGeometry, TorusGeometry, Vector3,
+} from 'three/webgpu'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
+
+// A broad slab and a chamfer along the road. Keep the ramp stations identical
+// to the ground solver, including the transition onto the higher lane paving.
+export function sidewalkPaving(){
+  return mergeGeometries(sidewalks.map(walk=>{
+    const {edge,wall,end}=walk
+    const xs=[edge,edge+Math.sign(wall-edge)*curb,wall].sort((a,b)=>a-b)
+    const zs=[lane.rear,lane.rear+laneRamp,lane.rear+1.2,end-1.25,end]
+    const g=new PlaneGeometry(1,1,xs.length-1,zs.length-1)
+    const pos=g.getAttribute('position')
+    zs.forEach((z,j)=>xs.forEach((x,i)=>pos.setXYZ(j*xs.length+i,x,sidewalkHeight(walk,x,z),z)))
+    g.computeVertexNormals()
+    return g
+  }))
+}
+
+type Spot={x:number,z:number,angle:number,size?:number}
+const tau=2*Math.PI
+const iron=0x302b26
+const brass=0xb68849
+
+export function passageDining(){
+  const root=new Group(),pose=new Object3D()
+  const parts:BufferGeometry[]=[]
+  function part(shape:BufferGeometry,x:number,y:number,z:number,tint:number){
+    const g=shape.index?shape.toNonIndexed():shape
+    g.deleteAttribute('uv')
+    g.translate(x,y,z)
+    const rgb=new Float32Array(g.getAttribute('position').count*3)
+    const color=new Color(tint)
+    for(let i=0;i<rgb.length;i+=3)color.toArray(rgb,i)
+    g.setAttribute('color',new Float32BufferAttribute(rgb,3))
+    parts.push(g)
+  }
+  function batch(name:string,spots:Spot[],both=false){
+    const mesh=new InstancedMesh(mergeGeometries(parts),new MeshStandardMaterial({
+      vertexColors:true,roughness:.78,...(both?{side:DoubleSide}:{}),
+    }),spots.length)
+    mesh.name=name
+    spots.forEach(({x,z,angle,size=1},i)=>{
+      pose.position.set(x,lane.level,z)
+      pose.rotation.set(0,angle,0)
+      pose.scale.setScalar(size)
+      pose.updateMatrix()
+      mesh.setMatrixAt(i,pose.matrix)
+      const tint=Math.sin(x*19)
+      mesh.setColorAt(i,new Color().setRGB(.92+.08*tint,.89+.1*tint,.84+.15*tint))
+    })
+    mesh.castShadow=mesh.receiveShadow=true
+    root.add(mesh)
+    parts.length=0
+  }
+  // Individual coping stones along the pitched curb with narrow mortar joints.
+  for(const {edge,wall,end} of sidewalks){
+    const side=Math.sign(wall-edge)
+    const length=end-1.25-(lane.rear+1.2),count=Math.round(length/.8)
+    for(let i=0;i<count;i++){
+      const z=end-1.25-(i+.5)*length/count
+      part(new BoxGeometry(.195,.031,length/count-.009),
+        edge+side*(curb+.094),.074-lane.level,z,[0xc3b6a3,0xafa597,0xbdb1a1][i%3]!)
+    }
+  }
+  batch('Bordillos',[{x:0,z:0,angle:0}])
+  function rod(a:Vector3,b:Vector3,r:number,tint:number,tip=r){
+    const tube=new CylinderGeometry(tip,r,a.distanceTo(b),6)
+    const mid=a.clone().lerp(b,.5)
+    tube.applyQuaternion(pose.quaternion.setFromUnitVectors(new Vector3(0,1,0),b.clone().sub(a).normalize()))
+    part(tube,mid.x,mid.y,mid.z,tint)
+  }
+  function disc(y:number,top:number,base:number,h:number,color:number,x=0,z=0){
+    part(new CylinderGeometry(top,base,h,16),x,y,z,color)
+  }
+
+  // Slatted cedar tops, cast pedestal bases and bent iron cafe chairs.
+  disc(.035,.19,.265,.07,iron)
+  disc(.35,.047,.069,.63,iron)
+  disc(.655,.19,.05,.09,iron)
+  disc(.13,.074,.074,.022,brass)
+  for(let i=-3;i<=3;i++)part(new BoxGeometry(.81,.055,.107),0,.73,i*.112,
+    [0xa96536,0xb57641,0xc28751,0xaa6d38][(i+3)%4]!)
+  for(const s of [-1,1]){
+    const x=s*.701
+    disc(.455,.218,.206,.065,0xe6cfa2,x)
+    disc(.407,.21,.196,.04,iron,x)
+    for(const t of [-1,1]){
+      const back=s*.937
+      rod(new Vector3(x-s*.2,0,t*.183),new Vector3(x-s*.14,.412,t*.142),.016,iron)
+      rod(new Vector3(back,0,t*.2),new Vector3(x+s*.15,.42,t*.147),.017,iron)
+      rod(new Vector3(x+s*.15,.42,t*.147),new Vector3(back,.938,t*.19),.017,iron)
+      part(new TorusGeometry(.088,.011,5,16).rotateY(Math.PI/2),s*.913,.745,t*.087,iron)
+      disc(.95,.022,.022,.029,brass,back,t*.19)
+    }
+    for(const h of [.596,.9])part(new BoxGeometry(.036,.041,.385),s*(.824+h*.125),h,0,iron)
+  }
+  // Small ceramic bud vase and two settings.
+  disc(.824,.041,.058,.136,0x637470,.22,.24)
+  for(const s of [-1,1]){
+    disc(.771,.109,.09,.02,0xeee4cd,s*.265,-.045)
+    part(new BoxGeometry(.118,.014,.052),s*.25,.767,-.225,0xb6a785)
+  }
+  batch('Terrazas',tables)
+
+  // Eight cloth gores. Sag between ribs and gather the valance into
+  // scallops. Separate seams and spokes remain visible from underneath.
+  disc(1.91,.026,.034,2.3,0x644129)
+  disc(2.34,.067,.052,.14,brass)
+  disc(3.115,.042,.071,.18,0x744c2d)
+  for(let i=0;i<8;i++){
+    const theta=i*tau/8
+    const point=(r:number,y:number)=>new Vector3(Math.sin(theta)*r,y,Math.cos(theta)*r)
+    rod(point(0,3.019),point(1.415,2.459),.014,0x755338)
+    rod(point(0,2.34),point(.78,2.71),.011,0x86623f)
+    const g=new PlaneGeometry(1,1,8,6)
+    const pos=g.getAttribute('position')
+    for(let j=0;j<=6;j++)for(let k=0;k<=8;k++){
+      const u=k/8,v=Math.min(1,j/5),wave=Math.sin(Math.PI*u)
+      const r=1.43*v*(1-.065*wave)+.012*Math.sin(k*Math.PI/2)*v*v
+      const a=theta+u*tau/8
+      const y=3.095-.54*v-.075*wave*v-.064*Math.sin(v*Math.PI)-(j===6?.115+.077*wave:0)
+      pos.setXYZ(j*9+k,r*Math.sin(a),y,r*Math.cos(a))
+    }
+    g.computeVertexNormals()
+    part(g,0,0,0,i%2?0xf6e4be:0xffefd1)
+  }
+  batch('Sombrillas',tables.filter(t=>t.shade),true)
+
+  // Flowering oleanders in stone beds and smaller terracotta pots.
+  let seed=273
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  for(const tall of [true,false]){
+    const clay=tall?0xb4a492:0xb56540
+    disc(.245,.54,.397,.49,clay)
+    disc(.475,.59,.574,.106,tall?0xe2d7bd:0xcd8050)
+    disc(.536,.51,.51,.02,0x46342b)
+    disc(.112,.451,.45,.049,clay)
+    for(let i=0;i<14;i++){
+      const a=tau*(i*.382),r=.36+.5*random()
+      const y=(tall?2.65:1.02)+random()*.94-r*.38
+      const end=new Vector3(Math.cos(a)*r,y,Math.sin(a)*r)
+      const trunk=new Vector3(.19*Math.cos(a),tall?1.64:.82,.19*Math.sin(a))
+      rod(new Vector3(.12*Math.sin(a),.5,.06),trunk,.034,0x624c32,.022)
+      rod(trunk,end,.024,0x70573a,.009)
+      for(let j=0;j<27;j++){
+        const b=random()*tau
+        const p=trunk.clone().lerp(end,.56+.53*random())
+        const leaf=new IcosahedronGeometry(1).scale(.065,.224,.036).rotateX(.38+random()*1.66).rotateY(b)
+        part(leaf,p.x+.158*Math.sin(b),p.y,p.z+.158*Math.cos(b),
+          [0x30431e,0x617730,0x45612a,0x849345,0x354f21][j%5]!)
+      }
+      for(let j=0;j<14;j++){
+        const b=j*2.4
+        part(new IcosahedronGeometry(.035+random()*.035),end.x+.127*Math.sin(b),
+          y+.14*random(),end.z+.117*Math.cos(b),[0xb72856,0xf47692,0xda3f63][j%3]!)
+      }
+    }
+    batch(tall?'Adelfas':'Macetas',plantBeds.filter(p=>(p.z> -120)===tall)
+      .map(p=>({...p,angle:p.x,size:.93+.066*Math.sin(p.x)})))
+  }
+  root.add(contactShadows())
+  return root
+}
+
+// Soft occlusion at feet, pedestals and pots where the sun is hidden by the
+// Cathedral. One transparent mesh, no new textures or dynamic shadow maps.
+function contactShadows(){
+  const positions:number[]=[],colors:number[]=[],indices:number[]=[]
+  function patch(x:number,z:number,w:number,d:number,opacity:number){
+    const start=positions.length/3
+    positions.push(x,lane.level+.006,z)
+    colors.push(0,0,0,opacity)
+    for(let i=0;i<16;i++){
+      const a=i*tau/16
+      positions.push(x+w*Math.sin(a),lane.level+.006,z+d*Math.cos(a))
+      colors.push(0,0,0,0)
+      indices.push(start,start+i+1,start+(i+1)%16+1)
+    }
+  }
+  for(const {x,z,angle,shade} of tables){
+    patch(x,z,1.38,shade?1.12:.76,shade?.36:.23)
+    patch(x,z,.46,.46,.6)
+    for(const s of [-1,1]){
+      patch(x+s*.71,z-s*.71*angle,.44,.39,.34)
+      for(const t of [-1,1])for(const w of [.501,.937])
+        patch(x+s*w+t*.19*angle,z+t*.19-s*w*angle,.11,.1,.55)
+    }
+  }
+  for(const {x,z} of plantBeds)patch(x,z,.89,.89,.73)
+  const g=new BufferGeometry()
+  g.setAttribute('position',new Float32BufferAttribute(positions,3))
+  g.setAttribute('color',new Float32BufferAttribute(colors,4))
+  g.setIndex(indices)
+  return new Mesh(g,new MeshBasicMaterial({transparent:true,depthWrite:false,vertexColors:true}))
+}
