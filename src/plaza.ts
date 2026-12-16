@@ -3,7 +3,7 @@ import { portalDimensions } from './portalStairs'
 import { lane, approaches, laneHeight, laneRamp, streetLevel } from './passageLayout'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
-import { pathPools } from './fixtureLight'
+import { passagePools, pathPools } from './fixtureLight'
 import { municipalFlag } from './municipalFlag'
 import { slabPaving, slabSpan, weathered } from './stone'
 import { skyline } from './skyline'
@@ -62,6 +62,7 @@ export async function plazaScene(detailed:boolean) {
   const uv=road.getAttribute('uv')
   for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*150,uv.getY(i)*150)
   const street=new Mesh(road,weathered(paving,true))
+  street.material.emissiveNode=passagePools()
   street.position.y=streetLevel
   street.receiveShadow=true
   scene.add(street)
@@ -145,6 +146,7 @@ export async function plazaScene(detailed:boolean) {
   // must keep using the wet shader, including its new roughness sampler.
   function replacePaving(source:MeshStandardMaterial){
     const next=weathered(source,true)
+    next.emissiveNode=passagePools()
     if(rain)rain.replaceRoad(next)
     else{
       street.material.dispose()

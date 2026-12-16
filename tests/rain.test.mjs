@@ -87,3 +87,72 @@ test('the mirror stays active through each doorway and drops out behind solid wa
   // A diagonal view out of a side door must survive even off the centerline.
   assert.ok(check([-30,2.08,-12],[-39,.12,1]))
 })
+
+test('rain reaches the restaurant lane and four footways without entering the sheltered footprints',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {createRain,clearance,passageClearance}=await server.ssrLoadModule('/src/rain.ts')
+  const {shades,sidewalks,lane,posts,brackets}=await server.ssrLoadModule('/src/passageLayout.ts')
+  const {passageDining}=await server.ssrLoadModule('/src/passageDining.ts')
+  for(const {x,z} of shades){
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4
+      assert.ok(clearance(x+Math.sin(a)*1.25,z+Math.cos(a)*1.25)<0)
+    }
+    assert.ok(clearance(x,z)<0)
+  }
+  for(const {wall,edge} of sidewalks){
+    for(const z of [-77,-90,-103,-115])assert.ok(passageClearance(edge+Math.sign(wall-edge)*.8,z)>.3)
+  }
+  for(let x=lane.west;x<=lane.east;x+=.5){
+    assert.ok(clearance(x,-120.7)>.5)
+    assert.ok(clearance(x,lane.rear+.2)<0)
+  }
+  for(const z of [-116,-100,-85,-75])assert.ok(clearance(lane.gate,z)<0)
+  const scene=new Scene(),mat=new MeshStandardNodeMaterial({map:new Texture(),roughnessMap:new Texture(),normalMap:new Texture()})
+  const road=new Mesh(undefined,mat),floor=new Mesh(undefined,mat)
+  const dining=passageDining()
+  const pairCount=posts.length+brackets.length
+  assert.equal(dining.getObjectByName('Faroles • vidrio').count,pairCount)
+  assert.equal(dining.getObjectByName('Sombrillas • bombillas').count,shades.length)
+  const table=dining.getObjectByName('Terrazas'),dry=table.material
+  scene.add(dining,floor)
+  const weather=createRain(scene,mat,road,false)
+  const pos=scene.getObjectByName('Lluvia').geometry.getAttribute('position')
+  const counts=[0,0,0]
+  for(let i=0;i<pos.count;i+=2){
+    const x=pos.getX(i),z=pos.getZ(i)
+    if(z>=-74)continue
+    counts[z<lane.rear?0:x<0?1:2]++
+    for(let j=0;j<=32;j++){
+      const h=16.2*j/32
+      assert.ok(passageClearance(x-h*.06,z+h*.016)>0,'sheltered streak at '+[x,z,h])
+    }
+  }
+  assert.ok(counts.every(n=>n>300),JSON.stringify(counts))
+  weather.enable(true)
+  assert.equal(table.material,dry)
+  assert.notEqual(floor.material,mat)
+  weather.enable(false)
+  assert.equal(floor.material,mat)
+})
+
+test('lantern posts have solid bases and the brackets leave both sidewalks clear',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+  t.after(()=>server.close())
+  const {posts,brackets}=await server.ssrLoadModule('/src/passageLayout.ts')
+  const {createTraversal,radius}=await server.ssrLoadModule('/src/traversal.ts')
+  const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
+  const player=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
+  for(const {x,z} of posts){
+    const p=player(x,z+2)
+    for(let i=0;i<30;i++)p.step(1/60,0,-1,true,i===1)
+    assert.ok(Math.abs(p.feet.z-z-.22-radius)<.001)
+  }
+  for(const {x,z} of brackets){
+    const p=player(x,z+2)
+    for(let i=0;i<45;i++)p.step(1/60,0,-1,true)
+    assert.equal(p.feet.x,x)
+    assert.ok(p.feet.z<z-1)
+  }
+})

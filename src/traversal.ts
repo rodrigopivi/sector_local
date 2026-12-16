@@ -2,7 +2,7 @@ import { stairPlan, frontage } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
-import { sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
+import { posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
 import { exits } from './barriers'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
 
@@ -122,6 +122,7 @@ export function collisionLayout(bays:Counts,floor:number){
   }
   // Side street walls return at the two new northern junctions.
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)
+  for(const spot of posts)block(spot,.44,.44)
   for(const spot of terraceBlocks)block(spot,spot.width,spot.depth,spot.angle,spot.top)
   for(const [l,r,f,n] of rearBlock)rect(l,r,f,n)
   rect(lane.west,lane.east,-130,lane.shops+.23)

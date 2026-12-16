@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
+  BufferGeometry, DataTexture, LinearFilter, RedFormat, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
   MeshStandardNodeMaterial, type Scene, type Matrix4, type PerspectiveCamera,
 } from 'three/webgpu'
 import {
@@ -10,7 +10,8 @@ import {
 import { pavingVisibility } from './rainVisibility'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { lamps } from './gardenLayout'
-import { fixtures, pathPools } from './fixtureLight'
+import { approaches, lane, setback, shades } from './passageLayout'
+import { fixtures, passageFalloff, passagePools, pathPools } from './fixtureLight'
 
 // The surveyed fronts face the plaza origin. Use the same inward planes for
 // rain trajectories and the wet material, leaving an eave margin at the walls.
@@ -22,10 +23,48 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
   return {name,nx,nz,d:-nx*x-nz*z-(name==='Cathedral'?1.25:.82)}
 })
 
-export function clearance(x:number,z:number){
+// Signed clearance from the exterior building lines and fabric hems.
+// The two side corridors overlap the lane at its ends. No opening through
+// the rear wall, including the recessed closed gate.
+export function passageClearance(x:number,z:number){
+  if(z> -67 || z< -127)return -1
+  let open=Math.min(z-lane.shops-.32,lane.rear-z-.32,x-lane.west+.7,lane.east+.7)
+  for(const a of approaches){
+    const side=Math.sign(a.inner)
+    const outer=z<setback?a.outer:a.x+(z<a.z-15?.8*side:0)
+    open=Math.max(open,Math.min((x-a.inner)*side-.36,(outer-x)*side-.42,z+127,-67-z))
+  }
+  if(open>0 && z<lane.rear){
+    for(const t of shades){
+      if(Math.abs(t.x-x)>4)continue
+      open=Math.min(open,Math.hypot(x-t.x,z-t.z)-1.45)
+    }
+  }
+  return open
+}
+
+// A lazy ten-centimetre coverage map avoids looping over every umbrella
+// per fragment. A black border keeps texture clamping dry everywhere else.
+function passageMask(){
+  const w=1320,h=640,data=new Uint8Array(w*h)
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const d=passageClearance((i+.5)/10-62,(j+.5)/10-129)
+    data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
+  }
+  const map=new DataTexture(data,w,h,RedFormat)
+  map.minFilter=map.magFilter=LinearFilter
+  map.needsUpdate=true
+  return map
+}
+
+function plazaClearance(x:number,z:number){
   let distance=Infinity
   for(const edge of eaves)distance=Math.min(distance,x*edge.nx+z*edge.nz+edge.d)
   return distance
+}
+
+export function clearance(x:number,z:number){
+  return Math.max(plazaClearance(x,z),passageClearance(x,z))
 }
 
 // Seed each pair of endpoints once. Both move at the same terminal velocity,
@@ -34,14 +73,27 @@ function shower(clock:ReturnType<typeof elapsed>){
   let seed=417
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
   const positions:number[]=[],params:number[]=[]
-  for(let i=0;i<42000;i++){
-    const x=random()*125-58,z=random()*134-74
-    if(clearance(x,z)<1.2)continue
+  function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip)
     }
+  }
+  // Preserve the original seeded shower and sample the extension separately.
+  for(let i=0;i<42000;i++){
+    const x=random()*125-58,z=random()*134-74
+    if(plazaClearance(x,z)>=1.2)drop(x,z)
+  }
+  for(let i=0;i<30000;i++){
+    const x=random()*126-58,z=random()*60-127
+    let clear=true
+    // Check the whole wind-slanted streak with spare clearance between samples.
+    for(let j=0;j<=8;j++){
+      const h=j*16.2/8
+      if(passageClearance(x-h*.06,z+h*.016)<.08){clear=false;break}
+    }
+    if(clear)drop(x,z)
   }
   const geo=new BufferGeometry()
   geo.setAttribute('position',new Float32BufferAttribute(positions,3))
@@ -74,7 +126,8 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   scene.add(drops)
   const p=positionWorld.xz
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
-  const exposed=distance.smoothstep(0,.92)
+  const coverage=texture(passageMask(),p.add(vec2(62,129)).div(vec2(132,64))).r
+  const exposed=distance.smoothstep(0,.92).max(coverage)
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){
     const mat=new MeshStandardNodeMaterial({map:source.map,normalMap:source.normalMap,
@@ -90,10 +143,12 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     const delta=reflected.abs().sub(vec2(x,z))
     return delta.dot(delta)
   }).reduce((a,b)=>a.min(b))
-  const warm=vec3(1,.59,.27).mul(fixtures).mul(exposed).mul(streaks.add(1.8).reciprocal())
+  const image=p.add(ray.xz.mul(float(3.89).sub(positionWorld.y).div(ray.y.negate().max(.2))))
+  const lantern=passageFalloff(image,true).add(.68).reciprocal().mul(coverage)
+  const warm=vec3(1,.59,.27).mul(fixtures).mul(exposed).mul(streaks.add(1.8).reciprocal().add(lantern))
   function makeWetRoad(){
     const wetRoad=rainStone(dryRoad)
-    wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6))
+    wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6)).add(passagePools())
     wetRoad.colorNode=vec3(dryRoad.colorNode??materialColor).mul(exposed.mul(-.32).add(1))
     wetRoad.roughnessNode=mix(dryRoad.roughnessNode??materialRoughness,float(.39),exposed)
     return wetRoad
