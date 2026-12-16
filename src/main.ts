@@ -8,6 +8,7 @@ import { plazaScene } from './plaza'
 import { setupWalk } from './walk'
 import { setupTour } from './tour'
 import { pigeons, type Threat } from './pigeons'
+import { pedestrians } from './pedestrians'
 
 const status = document.querySelector('footer')!
 async function start() {
@@ -83,6 +84,14 @@ async function start() {
     flocks.scatter(origin && Number.isFinite(origin.x) && Number.isFinite(origin.z)?origin:undefined)
   })
   let lastX:number|undefined,lastZ=0
+  // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
+  // their distance from the player. An 'evacuate' event on the canvas clears
+  // the plaza before the disaster and 'residents-return' restores them.
+  const residents=pedestrians({reduced:()=>reducedMotion.matches})
+  scene.add(residents.root)
+  if(import.meta.env.DEV)Object.assign(window,{__residents:residents,__camera:camera})
+  renderer.domElement.addEventListener('evacuate',()=>residents.evacuate())
+  renderer.domElement.addEventListener('residents-return',()=>residents.restore())
   function threat(dt:number):Threat|null{
     const near=walk.feet
     if(!near){lastX=undefined;return null}
@@ -130,6 +139,8 @@ async function start() {
     if(dt!==undefined) {
       const moved=walk.advance(dt)
       flocks.update(dt,threat(dt))
+      // Development captures can keep the tour lively with a distant stand-in player.
+      residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       lighting.render(moved)
