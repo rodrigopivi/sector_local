@@ -5,6 +5,7 @@ import { cathedral, createTraversal } from './traversal'
 import { protagonist } from './protagonist'
 import { followCamera } from './follow'
 import { estimates } from './plaza'
+import { registerWalk } from './debug/hooks'
 
 export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void){
   const toggle=document.createElement('button')
@@ -262,5 +263,24 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     detail()
     return true
   }
+  // Development only (QA_04). Production builds replace DEV with false and drop this call.
+  if(import.meta.env.DEV)registerWalk({
+    get player(){return player},
+    release:clear,
+    place(x,z,yaw){
+      if(!player)toggleWalk()
+      clear()
+      if(locked())document.exitPointerLock()
+      player=createTraversal(estimates.bays,estimates.floor,{x,z})
+      rig=followCamera(camera,player.blocks)
+      actor!.reset()
+      actor!.root.rotation.y=yaw
+      rig.center(yaw)
+      changed=true
+      advance(0)
+      refresh()
+      return player.feet
+    },
+  })
   return {advance,orbit,toggleWalk,get paused(){return pause.open}}
 }

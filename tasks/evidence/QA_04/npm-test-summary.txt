@@ -1,0 +1,197 @@
+ok 1 - arcade finish preserves lanterns and foot clearance with alternate bay counts
+ok 2 - all arcade ends have deep openings, roof and back walls behind both walks
+ok 3 - actual portal meshes leave the three thresholds, side arches and galleries open
+ok 4 - eight street closures match their visible rails and stop fast steps in either direction
+ok 5 - the plaza routes, Cathedral approach and covered walkways remain open
+ok 6 - Flores keeps its measured endpoints and clear openings
+ok 7 - Municipal keeps its measured endpoints and clear openings
+ok 8 - San Agustín keeps its measured endpoints and clear openings
+ok 9 - pixel comparison reproduces the recorded ART_02 Municipalidad drift
+ok 10 - stationary renders settle only on consecutive identical captures
+ok 11 - replayed drift poses match across fresh pages with a frozen clock
+ok 12 - the error sentinel still fails the capture
+ok 13 - a persistent difference between pages fails with a pixel report
+ok 14 - a transient frame is redrawn, recorded and kept out of the comparison
+ok 15 - invalid replay settings fail instead of skipping comparisons
+ok 16 - frame statistics report rate, percentiles and CPU cost from a fixed ring
+ok 17 - god mode is only a flag until a damage gate attaches
+ok 18 - placement accepts built Part spawns and refuses tunnels, colliders and wrong floors
+ok 19 - collider edges come from traversal blocks and use its exact transform
+ok 20 - collider overlay reads blocks without changing them and disposes on hide
+ok 21 - debug progression storage is memory only and isolated from the player key
+ok 22 - main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV
+ok 23 - production bundle and runtime contain no debug toolkit
+ok 24 - debug menu, Part jumps, tools and hooks on default renderer
+ok 25 - debug menu, Part jumps, tools and hooks on WebGL 2 fallback
+ok 26 - touch joystick and reduced motion keep working, and the open menu blocks touch input
+ok 27 - orbit is independent, returns to the same view and centers the protagonist
+ok 28 - camera clears walls, including parallel rays and rotated piers, then recovers
+ok 29 - the nave crossing allows a full orbit without entering the pew banks
+ok 30 - one articulated body animates, stops, jumps and resets without accumulating geometry
+ok 31 - zoom eases to bounded distances, clears obstacles and recenters behind the actor
+ok 32 - continuous knees blend both sides and retain calf attachment through the sprint cycle
+ok 33 - clear glasses and sculpted face stay together during movement and reset
+ok 34 - a stable page has one run and no divergent capture
+ok 35 - a single changed capture that returns is a transient
+ok 36 - a different first capture and a persistent change are not transients
+ok 37 - summaries pick the reference seen on most pages and count transients
+ok 38 - archived drift reports are scanned without recomputation
+ok 39 - the archive holds five in-page rainy Pileta changes and matching images
+ok 40 - a deliberate one-value change in an archived frame is detected
+ok 41 - settings default to the documented matrix and reject invalid factors
+ok 42 - every variant substitution matches the pinned source exactly once
+ok 43 - the ripple order variant changes one value and nothing else
+ok 44 - layer variants remove exactly one water layer from the group
+ok 45 - unexpected source fails instead of building silently
+ok 46 - file maps compare exactly
+ok 47 - events count captures off the variant reference, with launch clustering
+ok 48 - a whole launch on another image is counted, not hidden
+ok 49 - batches pool by variant and keep exits and errors
+ok 50 - Fisher exact test matches known values
+ok 51 - attribution finds which layer covers the changed pixels
+ok 52 - archived QA_14 frames: the water alternative lies on the veil only
+ok 53 - GL constants are the WebGL 2 values
+ok 54 - target selection: only the 64×256 texture whose level-0 upload has the veil hash
+ok 55 - every arm writes the same two parameters after generation, with its own values
+ok 56 - draw-time checks: sampled veil draws pass, bound-but-unsampled draws are counted apart
+ok 57 - draw-time checks catch a reset limit, a sampler object and a draw before the override
+ok 58 - injected tag goes first in <head> and strips back to production
+ok 59 - build checks: production equals dist and arms differ in index.html only
+ok 60 - bilinear at texel centres of level 0 returns the texels
+ok 61 - probeLevel names the level a textureLod probe sampled
+ok 62 - expected levels per arm
+ok 63 - verifyArm accepts effective arms and flags an ineffective limit
+ok 64 - instrumentation per launch from replay marks
+ok 65 - design: rotation balances positions over 18 batches
+ok 66 - plan: sparse-control threshold, decision categories and screening
+ok 67 - water change relative to the veil signal
+ok 68 - PNG crops round-trip through decodePng
+ok 69 - archived inspection: every arm effective, identical chains
+ok 70 - every substitution matches the pinned source exactly once
+ok 71 - three filter constants are written by value
+ok 72 - each arm changes only the veil texture lines
+ok 73 - unexpected source fails instead of building
+ok 74 - build guards are shared with QA_15
+ok 75 - CPU chain runs 64 × 256 down to 1 × 1 with level 0 untouched
+ok 76 - CPU chain box filter and rounding, including one-texel widths
+ok 77 - the injected chain source behaves like the tested function
+ok 78 - level comparison counts texels, maximum and mean
+ok 79 - effective texture state is checked against each arm
+ok 80 - steady image is the most captured hash
+ok 81 - contention, contrasts and retained failures
+ok 82 - archived inspection: arms effective, level 0 shared, GPU levels within 2 of the CPU chain
+ok 83 - other agents' Chrome is detected by executable, not by command text
+ok 84 - rounding rules and the archived chain report are reproducible
+ok 85 - every veil substitution matches the pinned source exactly once
+ok 86 - each arm changes one veil property and nothing else
+ok 87 - front-side writes three FrontSide by value
+ok 88 - unexpected source fails instead of building
+ok 89 - matched builds: control equals dist, variants differ only in JS
+ok 90 - rotation is a Latin square, then reversed
+ok 91 - failed runs are retained and fail the campaign
+ok 92 - event accounting per batch and launch
+ok 93 - water and non-water events are told apart by the veil mask
+ok 94 - water effect counts changed, hidden and off-water pixels
+ok 95 - foreign headless browsers exclude this process tree
+ok 96 - each stream clears its rim and lands in the next basin
+ok 97 - projected horn axis follows positive Three.js rotation about Y
+ok 98 - all jets, ripples and splash arcs stay inside their receiving lips
+ok 99 - both edges of the water sheets follow each drop into the receiving bowl
+ok 100 - 30 fps uses the available refresh slots without rounding drift
+ok 101 - 60 fps uses the available refresh slots without rounding drift
+ok 102 - no duplicate submissions with a frozen clock or burst after a stall
+ok 103 - small refresh-rate offsets do not alternate short and long touch frames
+ok 104 - flat-ground shoe contact and speed transitions at 30 Hz
+ok 105 - flat-ground shoe contact and speed transitions at 60 Hz
+ok 106 - walk, jog and sprint increase lift and elbow flex without changing phase on reset
+ok 107 - a blocked sprint settles both feet even with input held
+ok 108 - a standing jump returns both shoes to ground without an extra recovery step
+ok 109 - walking has one smooth weight transfer per step at 30 Hz
+ok 110 - walking has one smooth weight transfer per step at 60 Hz
+ok 111 - walking has one smooth weight transfer per step at 120 Hz
+ok 112 - garden trunks sit in lawns and furniture sits on pavement
+ok 113 - mapped paths keep at least 0.9 m clearance from fixed props
+ok 114 - palm rings keep a finite centered base and lean toward the crown
+ok 115 - hanging runs connect neighboring collars and stay over turf
+ok 116 - palm footprints vary by location within the existing trunk allowance
+ok 117 - turf joins the paving inside the chains without covering the links
+ok 118 - each device binding emits a single press and release, including future actions
+ok 119 - lifting a thumb does not release a held keyboard action
+ok 120 - the shipped leaf PNG is the QA_12 leaf A raster, byte for byte
+ok 121 - A and B rasters keep their archived differences and coverage
+ok 122 - one changed value in any channel is reported
+ok 123 - alpha crossing the cutout threshold counts as a coverage change
+ok 124 - orientation and size changes are detected
+ok 125 - verifyAsset fails on a deliberately altered runtime copy
+ok 126 - runtime loads the PNG, not a canvas or archived evidence
+ok 127 - the build ships the leaf PNG unchanged
+ok 128 - nave finish preserves the walk, empty seal mount and four material batches
+ok 129 - plaza viewpoints and approaches
+ok 130 - each Part restores from its checkpoint with spawn, inventory, seals and mood
+ok 131 - story events complete all five Parts and checkpoint each start
+ok 132 - Part 5 starts equipped whether or not the shotgun was taken
+ok 133 - invalid transitions are rejected without changing state
+ok 134 - every repeated trigger is a duplicate with no side effects
+ok 135 - Part 2 seals follow the dusk rule and Part 5 seals accept all six orders
+ok 136 - raw input and malformed events are refused
+ok 137 - corrupt and unsupported checkpoints start a new game without losing the stored value
+ok 138 - denied, failing or missing storage keeps play in memory
+ok 139 - new game clears the checkpoint and all Part progress
+ok 140 - listeners see changes in order, may send events and cannot break state
+ok 141 - pure transitions never mutate input states
+ok 142 - locations stay configurable and puzzle facts stay unresolved
+ok 143 - plaza and nave spawns stand on walkable ground clear of colliders
+ok 144 - the module stays standalone and its evidence matches
+ok 145 - rain stays clear of every portal and restores dry surfaces without reinitialization
+ok 146 - the mirror stays active through each doorway and drops out behind solid walls
+ok 147 - street KTX2 maps have aligned mip chains and color transfer functions
+ok 148 - detail arriving in rain replaces both road materials without clearing the weather
+ok 149 - arcade bounds follow rotated rows and only cull the player view
+ok 150 - distant arcades retain all tile tops, arches and detail near either end
+ok 151 - arcade batches reuse vertices without invalid indices or missing surface attributes
+ok 152 - Municipal gallery seats leave an open frame and a clear aisle on both sides
+ok 153 - arcade ring profiles track each storey and Flores lanterns sit on their brackets
+ok 154 - arcade tiles have a continuous recessed edge and no buried bottom faces
+ok 155 - arcade draws trim only trailing hidden bays and restore the full shadow row
+ok 156 - nested production renderer and fallback
+ok 157 - aggregation separates completed, in-flight, late and repeated requests
+ok 158 - browser measurement counts repeated, in-flight, late and on-demand requests
+ok 159 - chamfers preserve the masonry envelope and threshold height
+ok 160 - paving has staggered recessed joints, linear roughness and matching mipmaps
+ok 161 - street corners keep the crossings clear and step back to a visible far block
+ok 162 - side street door panels stay opaque below inset fanlights within the street budget
+ok 163 - terrace returns close setbacks and balcony rails face along the street
+ok 164 - near street courses stop at joinery and contact follows actual trim edges
+ok 165 - wood panels and straps have sloping returns and separate surface finishes
+ok 166 - sunrise material study
+ok 167 - horizon closes at both elevations and wraps exactly once
+ok 168 - fixed skyline vertices and eruption anchor match the surveyed bearings
+ok 169 - walk around the fountain, climb the central steps and return from the organ
+ok 170 - all eight road barriers stop the capsule including during a sprint jump
+ok 171 - normalized speed, gravity, no double jump and sliding against the chain
+ok 172 - benches, pews and altar block movement and leave room to reverse
+ok 173 - each arcade allows a full covered walk and stops at its piers
+ok 174 - both lateral Cathedral entrances allow returning through the gates
+ok 175 - diagonal sprints into the four street corners leave a clear return
+ok 176 - Caminar accepts keyboard and touch, releases input and restores the guided tour
+ok 177 - no connected gap around the building and barrier perimeter
+ok 178 - keyboard and analog travel agree through acceleration, sprint, reversal and braking
+ok 179 - braking finishes before reversing and focus reset cancels horizontal momentum only
+ok 180 - a head-on sprint stores no momentum against the fountain chain
+ok 181 - diagonal and straight sprints have the same cruise speed
+ok 182 - orbit and blocked input cannot steer idle feet, slides follow travel, braking anticipates a reversal
+ok 183 - bounded reversal, reduced lean and idle settle at 30 Hz
+ok 184 - bounded reversal, reduced lean and idle settle at 60 Hz
+ok 185 - bounded reversal, reduced lean and idle settle at 120 Hz
+ok 186 - two sides mirror, zero time freezes and reset removes residual twist
+ok 187 - identical images hash and compare as equal
+ok 188 - a one-step change in one channel of one pixel is caught exactly
+ok 189 - several changes report channels, maxima, bounds and regions
+ok 190 - different sizes never compare as equal
+ok 191 - variants and reproducibility group frames by exact hash
+ok 192 - a deliberate change in an archived frame is found and located
+ok 193 - settings reject runs that cannot compare anything
+ok 194 - the FX_05 archive matches its JSON and shows two WebGL 2 patterns
+# tests 194
+# pass 194
+# fail 0
