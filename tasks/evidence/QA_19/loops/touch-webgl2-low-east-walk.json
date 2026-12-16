@@ -1,0 +1,628 @@
+{
+  "spec": "touch:webgl2:low:east:walk",
+  "input": "touch",
+  "renderer": "WebGL 2",
+  "quality": "low",
+  "direction": "east",
+  "pace": "walk",
+  "reducedMotion": true,
+  "seconds": 362.56,
+  "topSpeed": 2.04,
+  "cruise": 1.925,
+  "paceOk": false,
+  "errors": [],
+  "failures": 1,
+  "events": [
+    {
+      "op": "start",
+      "feet": {
+        "x": 0,
+        "y": 0.055,
+        "z": 35,
+        "t": 0.001
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -52,
+        35
+      ],
+      "seconds": 26.55,
+      "speedMax": 1.94,
+      "feet": {
+        "x": -50.94214124999851,
+        "y": -0.01,
+        "z": 35,
+        "t": 26.551
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -54,
+        -66
+      ],
+      "seconds": 52.95,
+      "speedMax": 2.04,
+      "feet": {
+        "x": -53.972794110750556,
+        "y": -0.01,
+        "z": -65.06890590782379,
+        "t": 79.498
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Plaza de Armas",
+      "text": "Plaza de Armas · A 85 m del centro de la pileta",
+      "ok": true,
+      "feet": {
+        "x": -53.972794110750556,
+        "y": -0.01,
+        "z": -65.06890590782379,
+        "t": 79.961
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -32.14,
+        -67.29
+      ],
+      "seconds": 10.94,
+      "speedMax": 1.93,
+      "feet": {
+        "x": -33.23046643547557,
+        "y": 0.11,
+        "z": -67.17906435872557,
+        "t": 90.896
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -31.83,
+        -79.28
+      ],
+      "seconds": 6.73,
+      "speedMax": 1.93,
+      "feet": {
+        "x": -31.934314043446516,
+        "y": 0.43,
+        "z": -78.26357979941926,
+        "t": 97.626
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Nave",
+      "text": "Catedral de Arequipa · Nave",
+      "ok": true,
+      "feet": {
+        "x": -31.934314043446516,
+        "y": 0.43,
+        "z": -78.26357979941926,
+        "t": 98.073
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -32.14,
+        -67.29
+      ],
+      "seconds": 5.28,
+      "speedMax": 1.93,
+      "feet": {
+        "x": -32.12061997493682,
+        "y": 0.11,
+        "z": -68.32395054155819,
+        "t": 103.35
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        5.84,
+        -66.3
+      ],
+      "seconds": 19.25,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 4.746739113285443,
+        "y": 0.11,
+        "z": -66.35521384784151,
+        "t": 122.596
+      }
+    },
+    {
+      "op": "frames",
+      "label": "route",
+      "frames": 3678,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 33.4,
+      "drawsMedian": 414,
+      "drawsMax": 478,
+      "cpuMedianMs": 7.1,
+      "cpuP95Ms": 7.9
+    },
+    {
+      "op": "go",
+      "to": [
+        6.16,
+        -78.3
+      ],
+      "seconds": 6.66,
+      "speedMax": 1.94,
+      "feet": {
+        "x": 6.0593575223442055,
+        "y": 0.43,
+        "z": -77.27944504384801,
+        "t": 129.291
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Nave",
+      "text": "Catedral de Arequipa · Nave",
+      "ok": true,
+      "feet": {
+        "x": 6.0593575223442055,
+        "y": 0.43,
+        "z": -77.27944504384801,
+        "t": 129.743
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        5.84,
+        -66.3
+      ],
+      "seconds": 5.28,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 5.860775370377586,
+        "y": 0.11,
+        "z": -67.33986168903463,
+        "t": 135.018
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        43.83,
+        -65.32
+      ],
+      "seconds": 19.3,
+      "speedMax": 1.94,
+      "feet": {
+        "x": 42.79380780467245,
+        "y": 0.11,
+        "z": -65.3704557327861,
+        "t": 154.321
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        44.14,
+        -77.31
+      ],
+      "seconds": 6.69,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 44.04670992650343,
+        "y": 0.43,
+        "z": -76.36230721852259,
+        "t": 161.014
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Nave",
+      "text": "Catedral de Arequipa · Nave",
+      "ok": true,
+      "feet": {
+        "x": 44.04670992650343,
+        "y": 0.43,
+        "z": -76.36230721852259,
+        "t": 161.472
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        43.83,
+        -65.32
+      ],
+      "seconds": 5.32,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 43.85038228340135,
+        "y": 0.11,
+        "z": -66.35856865737306,
+        "t": 166.79
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        62.4,
+        -66
+      ],
+      "seconds": 9.19,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 61.38290765841244,
+        "y": -0.01,
+        "z": -66.01016528899191,
+        "t": 175.983
+      }
+    },
+    {
+      "op": "frames",
+      "label": "route",
+      "frames": 1602,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 33.4,
+      "drawsMedian": 312,
+      "drawsMax": 344,
+      "cpuMedianMs": 5.6,
+      "cpuP95Ms": 6.5
+    },
+    {
+      "op": "go",
+      "to": [
+        62.4,
+        -95
+      ],
+      "seconds": 15.49,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 62.37046689063002,
+        "y": -0.01,
+        "z": -93.98713165309117,
+        "t": 191.492
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Calle San Francisco",
+      "text": "Calle San Francisco",
+      "ok": true,
+      "feet": {
+        "x": 62.37046689063002,
+        "y": -0.01,
+        "z": -93.98713165309117,
+        "t": 191.942
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        62.4,
+        -117
+      ],
+      "seconds": 11.54,
+      "speedMax": 1.93,
+      "jump": 0.88,
+      "feet": {
+        "x": 62.398705854985465,
+        "y": -0.0031379533396632547,
+        "z": -115.99149395547116,
+        "t": 203.483
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        62.4,
+        -120.6
+      ],
+      "seconds": 2.76,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 62.39974482270238,
+        "y": 0.035,
+        "z": -119.64259927837962,
+        "t": 206.241
+      }
+    },
+    {
+      "op": "push",
+      "label": "east-outer",
+      "worst": {
+        "x": 66.33,
+        "z": -126.32
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "push",
+      "label": "east-outer-corner",
+      "worst": {
+        "x": 66.48,
+        "z": -126.32
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "push",
+      "label": "east-inner",
+      "worst": {
+        "x": 58.57,
+        "z": -126.32
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "push",
+      "label": "east-inner-corner",
+      "worst": {
+        "x": 57.42,
+        "z": -124.45
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "go",
+      "to": [
+        52,
+        -120.6
+      ],
+      "seconds": 3.7,
+      "speedMax": 1.93,
+      "feet": {
+        "x": 52.993996191085486,
+        "y": 0.035,
+        "z": -121.03367664798328,
+        "t": 233.58
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        6,
+        -120.6
+      ],
+      "seconds": 24.81,
+      "speedMax": 1.94,
+      "feet": {
+        "x": 6.940055374219711,
+        "y": 0.035,
+        "z": -120.60793203381253,
+        "t": 258.394
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Pasaje de la Catedral",
+      "text": "Pasaje de la Catedral",
+      "ok": true,
+      "feet": {
+        "x": 6.940055374219711,
+        "y": 0.035,
+        "z": -120.60793203381253,
+        "t": 258.853
+      }
+    },
+    {
+      "op": "push",
+      "label": "gate",
+      "worst": {
+        "x": 5.91,
+        "z": -116.82
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "pause",
+      "movingBefore": 1.4,
+      "open": true,
+      "frozen": true,
+      "closed": true,
+      "heldAfterResume": 0,
+      "movesAfterRepress": 1
+    },
+    {
+      "op": "orbit",
+      "before": 0,
+      "turned": 0.75,
+      "after": 0,
+      "expectedTurn": 0.75,
+      "pointerLocked": false,
+      "shot": "qa-output/QA_19/loops/touch-webgl2-low-east-walk-orbit.jpg"
+    },
+    {
+      "op": "go",
+      "to": [
+        -54,
+        -120.6
+      ],
+      "seconds": 29.4,
+      "speedMax": 1.93,
+      "jump": 0.88,
+      "feet": {
+        "x": -52.93774499818955,
+        "y": 0.035,
+        "z": -120.57858910688415,
+        "t": 303.727
+      }
+    },
+    {
+      "op": "frames",
+      "label": "route",
+      "frames": 3788,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 33.4,
+      "drawsMedian": 269,
+      "drawsMax": 329,
+      "cpuMedianMs": 4.6,
+      "cpuP95Ms": 5.9
+    },
+    {
+      "op": "go",
+      "to": [
+        -54,
+        -120.6
+      ],
+      "seconds": 0.91,
+      "speedMax": 0,
+      "feet": {
+        "x": -53.123812580550656,
+        "y": 0.035,
+        "z": -120.58233939297543,
+        "t": 304.674
+      }
+    },
+    {
+      "op": "push",
+      "label": "west-outer",
+      "worst": {
+        "x": -57.35,
+        "z": -126.32
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "push",
+      "label": "west-outer-corner",
+      "worst": {
+        "x": -57.48,
+        "z": -126.32
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "push",
+      "label": "west-inner",
+      "worst": {
+        "x": -50.66,
+        "z": -126.32
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "push",
+      "label": "west-inner-corner",
+      "worst": {
+        "x": -49.41,
+        "z": -124.45
+      },
+      "jump": 0.88,
+      "held": true,
+      "recovered": true
+    },
+    {
+      "op": "go",
+      "to": [
+        -54,
+        -95
+      ],
+      "seconds": 15.37,
+      "speedMax": 1.94,
+      "feet": {
+        "x": -53.884248166836656,
+        "y": -0.01,
+        "z": -96.0050123662821,
+        "t": 342.922
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Calle Santa Catalina",
+      "text": "Calle Santa Catalina",
+      "ok": true,
+      "feet": {
+        "x": -53.884248166836656,
+        "y": -0.01,
+        "z": -96.0050123662821,
+        "t": 343.367
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -54,
+        -69
+      ],
+      "seconds": 13.59,
+      "speedMax": 1.93,
+      "jump": 0.88,
+      "feet": {
+        "x": -53.99534107785624,
+        "y": -0.01,
+        "z": -70.08694216771717,
+        "t": 356.957
+      }
+    },
+    {
+      "op": "go",
+      "to": [
+        -54,
+        -66
+      ],
+      "seconds": 2.48,
+      "speedMax": 1.93,
+      "feet": {
+        "x": -53.99896643036219,
+        "y": -0.01,
+        "z": -66.9492382164582,
+        "t": 359.44
+      }
+    },
+    {
+      "op": "explore",
+      "expect": "Plaza de Armas",
+      "text": "Plaza de Armas · A 86 m del centro de la pileta",
+      "ok": true,
+      "feet": {
+        "x": -53.99896643036219,
+        "y": -0.01,
+        "z": -66.9492382164582,
+        "t": 359.887
+      }
+    },
+    {
+      "op": "frames",
+      "label": "route",
+      "frames": 1685,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 33.4,
+      "drawsMedian": 310,
+      "drawsMax": 387,
+      "cpuMedianMs": 6,
+      "cpuP95Ms": 7.1
+    },
+    {
+      "op": "blur",
+      "stoppedWhileHeld": true
+    },
+    {
+      "op": "respawn",
+      "feet": {
+        "x": 0,
+        "z": 35
+      },
+      "ok": true
+    }
+  ]
+}
