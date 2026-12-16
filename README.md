@@ -10,6 +10,10 @@ Walk around the chained fountain garden, cross the road and pass through the cen
 
 While walking, the canvas emits `plaza-action` events with `detail: { action, pressed }` for the first press and final release of a logical button. See [the action map](src/input.ts). The first mouse click captures the pointer. Subsequent mouse buttons and the reserved R and F keys only report intent. Story and encounter modules must validate context before responding. The current exploration feedback uses in-game distances and grants no progression.
 
+### Character motion
+
+Walking, jogging and sprinting blend automatically from actual travel. The slowed gait also responds to partial thumbstick movement. Arm timing uses short samples from the [Carnegie Mellon Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/) (02_01 and 02_03, funded by NSF EIA-0196217). Foot placement uses the local rig and a distance-based contact solver. See [motion sources, comparisons and limitations](tasks/evidence/ANIM_02/README.md).
+
 ## Guided tour
 
 The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 29 fixed views include Nave, Altar and Órgano. In the guided tour the camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
