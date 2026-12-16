@@ -274,8 +274,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(locked())document.exitPointerLock()
       player=createTraversal(estimates.bays,estimates.floor,{x,z})
       rig=followCamera(camera,player.blocks)
-      actor!.reset()
-      actor!.pose(0,0,false,reduced.matches,yaw)
+      actor!.reset(yaw)
       rig.center(yaw)
       changed=true
       advance(0)

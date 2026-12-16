@@ -325,5 +325,10 @@ export function protagonist(){
     previousY=undefined
   }
   reset()
-  return {root,pose,reset}
+  function resetFacing(yaw=0){
+    reset()
+    turn.reset(yaw)
+    root.rotation.y=yaw
+  }
+  return {root,pose,reset:import.meta.env.DEV?resetFacing:reset}
 }
