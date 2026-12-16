@@ -34,11 +34,18 @@ export const rearBlock=[
 
 // Keep a straight curb while the shop walls step back. Each strip runs from
 // the corner crossing to the first full row of slabs in the passage.
-export const sidewalks=approaches.flatMap(({x,z,outer,inner})=>{
+// Sidewalk returns extend under the higher forecourt and portico slabs.
+export const corners=approaches.map(({inner,z},i)=>({
+  inner,start:z,end:i===0?-53.3:-53.2,join:i===0?-39:48
+}))
+export function cornerHeight(end:number,z:number){
+  return streetLevel+.095*Math.min(1,Math.max(0,(end-z)/1.25))
+}
+export const sidewalks=approaches.flatMap(({x,z,outer,inner},i)=>{
   const side=Math.sign(x)
   return [
     {wall:outer,edge:x-side*2.1,end:z},
-    {wall:inner,edge:inner+side*2.1,end:z},
+    {wall:inner,edge:inner+side*2.1,end:corners[i]!.end},
   ]
 })
 export type Sidewalk=typeof sidewalks[number]
@@ -77,11 +84,18 @@ export const brackets=approaches.flatMap(({inner})=>sideStations.map(z=>({
 })))
 export const shades=tables.filter(t=>t.shade)
 
-// Paired leaves swing towards the wider streets. Each hinge is recessed
-// inside the passage to keep the approach from the plaza unobstructed.
+// Fixed grilles bridge the masonry to each hinge. The open leaves fold
+// into the passage beside the lanterns, leaving the middle unobstructed.
+export const wing=.78
+const offset=.53
+export const panelWidth=Math.hypot(wing,offset)
 export const gates=approaches.flatMap(({inner})=>[-1,1].map(end=>{
-  const side=Math.sign(inner),width=3.82
-  const hinge={x:inner-side*.95,z:(lane.rear+lane.shops)/2+end*width}
-  const angle=Math.atan2(end*.47,side*Math.sqrt(1-.47**2))
-  return {hinge,width,angle,x:hinge.x+Math.cos(angle)*width/2,z:hinge.z-Math.sin(angle)*width/2}
+  const side=Math.sign(inner),span=(lane.rear-lane.shops)/2-wing,width=span/2
+  const hinge={x:inner+side*offset,z:(lane.rear+lane.shops)/2+end*span}
+  const angle=Math.atan2(end*.085,-side*Math.sqrt(1-.085**2))
+  // Two hinged sections fold against one another clear of the first shop door.
+  const panel={x:(hinge.x+inner)/2,z:hinge.z+end*wing/2,angle:Math.atan2(-end*wing,-side*offset)}
+  const x=hinge.x+Math.cos(angle)*width/2,z=hinge.z-Math.sin(angle)*width/2
+  const fold={x:x+Math.sin(angle)*side*end*.12,z:z-Math.cos(angle)*side*end*.12,angle:angle+Math.PI}
+  return {hinge,panel,fold,width,angle,x,z}
 }))

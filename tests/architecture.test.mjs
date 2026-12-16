@@ -14,7 +14,7 @@ function check(root,origin,direction,range){
   assert.equal(hits.length,0,'Obstruction from '+origin+' toward '+direction+' at '+hits[0]?.point.toArray())
 }
 
-test('actual portal meshes leave the three thresholds, side arches and galleries open',async t=>{
+test('closed side gates leave the high arches, three front thresholds and galleries open',async t=>{
   const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
   t.after(()=>server.close())
   const {cathedral}=await server.ssrLoadModule('/src/cathedral.ts')
@@ -27,7 +27,13 @@ test('actual portal meshes leave the three thresholds, side arches and galleries
       check(root,[x+dx,y,-4],[0,0,1],20)
     }
   }
-  for(const s of [-1,1])check(root,[s*51,1.65,7.65],[-s,0,0],10)
+  for(const s of [-1,1]){
+    for(const z of [4,6,7.65,9,11]){
+      const ray=new Raycaster(new Vector3(s*51,1.95,z),new Vector3(-s,0,0),0,10)
+      assert.ok(ray.intersectObject(root,true).some(hit=>Math.abs(hit.distance-5.4)<.15))
+      check(root,[s*51,3.1,z],[-s,0,0],10)
+    }
+  }
   for(const [name,edge] of Object.entries(fronts)){
     if(name==='Cathedral')continue
     const run=length(edge)

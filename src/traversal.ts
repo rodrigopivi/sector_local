@@ -2,7 +2,7 @@ import { stairPlan, frontage } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
-import { gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
+import { cornerHeight, corners, panelWidth, gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
 import { exits } from './barriers'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
 
@@ -92,6 +92,7 @@ export function collisionLayout(bays:Counts,floor:number){
   })
   const church=(x:number,z:number,w:number,d:number)=>block(cathedral.world(x,z),w,d,cathedral.yaw)
   for(const sign of [-1,1]){
+    block(cathedral.world(sign*(cathedral.length/2-.6),7.65),.15,8.7,cathedral.yaw,2.75)
     church(sign*45.7,-12,1.6,25)
     church(sign*45.6,1.6,4.2,4.2)
     church(sign*45.6,14.3,4.2,4.6)
@@ -124,6 +125,8 @@ export function collisionLayout(bays:Counts,floor:number){
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)
   for(const g of gates){
     block(g,g.width,.135,g.angle,3.5)
+    block(g.fold,g.width,.135,g.fold.angle,3.5)
+    block(g.panel,panelWidth,.11,g.panel.angle,3.4)
     block(g.hinge,.39,.39,0,4.1)
   }
   for(const spot of posts)block(spot,.44,.44)
@@ -152,7 +155,7 @@ export function collisionLayout(bays:Counts,floor:number){
 
 // The same curb and crossing heights support the player and residents.
 export function passageFloor(p:Point){
-  if(p.z>lane.rear && p.z< -72){
+  if(p.z>lane.rear && p.z< -53){
     for(const walk of sidewalks){
       if(p.z<=walk.end && (p.x-walk.wall)*(p.x-walk.edge)<=.00002)return sidewalkHeight(walk,p.x,p.z)
     }
@@ -216,6 +219,10 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       if(Math.abs(q.x)<=edge.length/2+.4 && q.z>=-5.8 && q.z<1.82)return .101
     }
     if(inside(p,plan.forecourt[391465238]))return .12
+    for(const {inner,join,start,end} of corners){
+      if(p.z>=start && p.z<=end && (p.x-inner)*(p.x-join)<=0)
+        return cornerHeight(end,p.z)
+    }
     if(!inside(p,plan.plaza[23811932]))return -.01
     for(const ring of lawns)if(inside(p,ring))return .23
     return .055

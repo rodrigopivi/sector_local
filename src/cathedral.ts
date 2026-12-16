@@ -346,6 +346,23 @@ export function cathedral(length:number, spacing:number,stone:MeshStandardMateri
       for(const b of sides) for(const c of sides)
         shaft(a*6.05+b*.82,8.23,c*1.36,.7,14.2)
     }
+    // Low closed double gates beneath the tall transverse arches.
+    // The three openings in the long plaza fence stay clear.
+    box(0,1.33,0,.052,2.42,.105,iron,plain)
+    for(const a of sides){
+      for(const y of [.24,.49,1.95,2.18])
+        box(a*2.17,y,0,4.32,.063,.09,iron,plain)
+      for(let i=0;i<=24;i++){
+        const x=a*(.055+i*.177),h=2.37+.16*Math.cos(i*Math.PI/12)
+        box(x,(h+.16)/2,0,i%6===0?.068:.035,h-.16,.05,iron,plain)
+        add(new CylinderGeometry(.004,.064,.21,4),iron,x,h+.095,0,plain)
+        if(i%3===0)box(x,2.18,0,.085,.085,.117,copper,plain,Math.PI/4)
+        if(i<24)for(const y of [.365,2.065])
+          add(new TorusGeometry(.079,.012,4,12),iron,x+a*.0885,y,0,plain)
+      }
+      box(a*.114,1.16,0,.2,.37,.124,iron,plain)
+      add(new TorusGeometry(.076,.017,6,16),copper,a*.124,1.13,.086,plain)
+    }
     const lintel=new Shape()
     lintel.moveTo(-4.4,0)
     lintel.absarc(0,0,4.4,Math.PI,0,true)
