@@ -20,7 +20,7 @@ before fixing the stone location or lock combination.
   neoclassical facade in white sillar (volcanic stone), with two bell towers.
 - Extend the walkable area behind the Cathedral along Santa Catalina, the
   [Pasaje de la Catedral](tasks/evidence/REF_05/README.md) and San Francisco.
-  Connect the rear entrance to the nave and move the two northbound barriers
+  Add pedestrian sidewalks on both streets. Keep the rear entrance closed unless requested. Move the two northbound barriers
   beyond the passage. Match the [restaurant and street references](references/pasaje/README.md)
   in daylight, warm night lighting and rain.
 - The other three sides are two-storey arcades (portales) with repeating stone arches,
