@@ -53,3 +53,8 @@ nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
   .walk-hud button:first-of-type{left:20px;right:auto;width:104px;height:104px;border-radius:50%;background:#14232d99;color:transparent;border:1px solid #fff6}
   .walk-hud button:first-of-type:after{content:"";position:absolute;inset:32px;border-radius:50%;background:#ffda9e;transform:translate(var(--x,0),var(--y,0))}
 }
+@media(pointer:fine) and (min-width:871px){
+  .walking .lighting{top:20px;bottom:auto;left:24px;transform:none}
+  .walking .weather{top:20px;bottom:auto;left:405px}
+  .walk-hud span{max-width:calc(50vw - 160px);line-height:1.55}
+}
