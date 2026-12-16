@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: CORE_07
 Priority: required
-Owner: unassigned
+Owner: iris
+Writes: src/progression, tests/progression.test.mjs, tasks/evidence/CORE_04
 Blocked by: none
 
 ## Outcome

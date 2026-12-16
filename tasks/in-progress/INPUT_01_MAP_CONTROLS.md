@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ART_07
 Priority: required
-Owner: unassigned
+Owner: codex
+Writes: src/input.ts, src/walk.ts, src/main.ts, src/tour.ts, src/style.css, tests/input.test.mjs, tests/traversal.test.mjs, tasks/evidence/INPUT_01, README.md
 Blocked by: none
 
 ## Outcome
