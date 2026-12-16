@@ -17,13 +17,18 @@ test('street corners keep the crossings clear and step back to a visible far blo
   }
   for(const sign of [-1,1]){
     for(const z of [-66,-62,51,54])assert.ok(depth(0,z,sign,0)>120)
+    if(sign<0){
+      for(const center of [-54,62])for(const delta of [-1,0,1])assert.ok(depth(center+delta,0,0,sign)>127)
+      for(const x of [-45,55])assert.ok(depth(x,0,0,sign)>70 && depth(x,0,0,sign)<75)
+      continue
+    }
     for(const [center,side] of [[-51,1],[60,-1]]){
       for(const delta of [-2,0,2])assert.ok(depth(center+delta,0,0,sign)>120)
       const nearer=depth(center+side*6,0,0,sign)
       assert.ok(nearer>80 && nearer<105)
     }
   }
-  assert.ok(root.children.length<=6)
+  assert.ok(root.children.length<=7)
   for(const mesh of root.children){
     assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite))
     mesh.geometry.computeBoundingBox()
@@ -39,9 +44,10 @@ test('side street door panels stay opaque below inset fanlights within the stree
   root.updateMatrixWorld()
   // First lit doorway on the north terrace, viewed from inside the street.
   function surface(x,y){
-    const ray=new Raycaster(new Vector3(x,y,-120),new Vector3(0,0,-1))
+    const ray=new Raycaster(new Vector3(x,y,-126),new Vector3(0,0,-1))
     return ray.intersectObject(root,true)[0]
   }
+  // Sample the original north terrace behind the new restaurant row.
   const light=surface(-9.2,2.4)
   assert.ok(light.object.material.emissive.r>0)
   const {position,uv,paneInfo}=light.object.geometry.attributes
@@ -85,12 +91,12 @@ test('side street door panels stay opaque below inset fanlights within the stree
   // Check both jambs and the stone between it and its wider neighbors.
   for(const sign of [-1,1]){
     const center=-4.8
-    assert.ok(surface(center+sign*.58,.3).distance>10.25)
-    assert.ok(surface(center+sign*.85,.3).distance<9.95)
-    assert.ok(surface(center+sign*.58,1.5).distance>10.25)
-    assert.ok(surface(center+sign*.85,1.5).distance<10.05)
-    assert.ok(surface(center+sign*2.4,1.5).distance<10.05)
-    assert.ok(surface(center+sign*4,1.5).distance>10.25)
+    assert.ok(surface(center+sign*.58,.3).distance>4.25)
+    assert.ok(surface(center+sign*.85,.3).distance<3.95)
+    assert.ok(surface(center+sign*.58,1.5).distance>4.25)
+    assert.ok(surface(center+sign*.85,1.5).distance<4.05)
+    assert.ok(surface(center+sign*2.4,1.5).distance<4.05)
+    assert.ok(surface(center+sign*4,1.5).distance>4.25)
   }
   let bytes=0
   for(const {geometry:g} of root.children){
@@ -98,7 +104,7 @@ test('side street door panels stay opaque below inset fanlights within the stree
     for(const attr of Object.values(g.attributes))bytes+=attr.array.byteLength
     assert.ok(g.index.array.every(i=>i<g.attributes.position.count))
   }
-  assert.ok(bytes<=4248988,'exceeded the previous street geometry buffer size')
+  assert.ok(bytes<=4248988,'street geometry bytes '+bytes)
 })
 
 test('terrace returns close setbacks and balcony rails face along the street',async t=>{
@@ -110,10 +116,10 @@ test('terrace returns close setbacks and balcony rails face along the street',as
   const hit=(x,y,z,dx,dz)=>new Raycaster(new Vector3(x,y,z),new Vector3(dx,0,dz)).intersectObject(root,true)[0]
   // The north terrace steps back after the third opening. The next
   // property's upper silhouette drops, but the lower wall stays closed.
-  const left=hit(2.32,1.6,-120,0,-1),right=hit(2.48,1.6,-120,0,-1)
+  const left=hit(2.32,1.6,-126,0,-1),right=hit(2.48,1.6,-126,0,-1)
   assert.ok(Math.abs(right.distance-left.distance-.76)<.001)
-  assert.ok(hit(2.32,6,-120,0,-1))
-  assert.equal(hit(2.48,6,-120,0,-1),undefined)
+  assert.ok(hit(2.32,6,-126,0,-1))
+  assert.equal(hit(2.48,6,-126,0,-1),undefined)
   assert.ok(hit(3,2,-130.4,-1,0).distance<.61)
   // At street level the plinth wraps the pier, leaving a low threshold.
   const front=(x,y)=>hit(x,y,-70,0,-1)
@@ -149,7 +155,7 @@ test('near street courses stop at joinery and contact follows actual trim edges'
   const root=streets(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
   root.updateMatrixWorld()
   const detailed=root.children.filter(m=>m.geometry.hasAttribute('stoneFinish'))
-  assert.equal(detailed.length,4)
+  assert.equal(detailed.length,5)
   for(const {geometry:g} of detailed){
     const finish=g.getAttribute('stoneFinish')
     assert.equal(finish.count,g.getAttribute('position').count)

@@ -253,7 +253,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
   const {blocks,galleries}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   // Flood the capsule configuration space at 10 cm, shrinking blockers to
   // allow for the worst-case distance between a point and its nearest sample.
-  const n=2200,center=1100,grid=new Uint8Array(n*n)
+  const n=2800,center=1400,grid=new Uint8Array(n*n)
   for(const {x,z,c,s,w,d} of blocks){
    const sx=Math.abs(c)*w+Math.abs(s)*d+1,sz=Math.abs(c)*d+Math.abs(s)*w+1
    for(let i=Math.floor((x-sx)*10);i<=(x+sx)*10;i++)for(let j=Math.floor((z-sz)*10);j<=(z+sz)*10;j++){
@@ -268,11 +268,13 @@ test('no connected gap around the building and barrier perimeter',()=>{
 
   for(let i=0;i<q.length;i++){
     const k=q[i]
-    if(k%n<300||k%n>1900||k<80*n||k>1800*n){
-      // Projecting the new first flights onto the ground map reaches
-      // beyond the old test rectangle. Only their exact footprints qualify.
+    if(k%n<center-800||k%n>center+800||k<(center-1020)*n||k>(center+700)*n){
+      // Outside the old perimeter admit only the flights and three new street strips.
       const point={x:(k%n-center)/10,z:(Math.floor(k/n)-center)/10}
-      assert.ok(galleries.some(edge=>{
+      const {x,z}=point
+      const street=z>=-127 && z<-102 && ((x>=-58 && x<=-50) || (x>=58 && x<=67))
+      const passage=z>=-125 && z<=-116.5 && x>=-50 && x<=58
+      assert.ok(street || passage || galleries.some(edge=>{
         const {x,z}=edge.local(point),s=edge.stair
         return z>=s.end && z<=s.front && Math.abs(x-s.x+s.lane)<s.lane/2
       }),'reachable outside the plaza perimeter '+JSON.stringify(point))
