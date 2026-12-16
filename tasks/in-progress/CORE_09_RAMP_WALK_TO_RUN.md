@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_08
 Priority: required
 Owner: iris
-Writes: src/traversal.ts, tests/traversal.test.mjs, tests/portalStairs.test.mjs, tests/jump.test.mjs, tasks/evidence/CORE_09
+Writes: src/traversal.ts, src/walk.ts, README.md, tests/traversal.test.mjs, tests/portalStairs.test.mjs, tests/jump.test.mjs, tasks/evidence/CORE_09
 Blocked by: none
 
 ## Outcome
