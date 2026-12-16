@@ -1,7 +1,7 @@
 # ANIM_04 — Animate landings
 
 Milestone: A3
-Depends on: ANIM_03
+Depends on: ANIM_08
 Priority: required
 Owner: unassigned
 Blocked by: none
