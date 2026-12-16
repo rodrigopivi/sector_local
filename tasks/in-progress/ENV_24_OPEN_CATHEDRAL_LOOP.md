@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: REF_05, CORE_09, ART_10
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/passageLayout.ts, src/passage.ts, src/barriers.ts, src/streets.ts, src/plaza.ts, src/traversal.ts, src/walk.ts, src/follow.ts, tests/passage.test.mjs, tests/barriers.test.mjs, tests/traversal.test.mjs, tests/streets.test.mjs, tests/follow.test.mjs, tasks/evidence/ENV_24
 Blocked by: none
 
