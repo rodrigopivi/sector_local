@@ -4,13 +4,17 @@
 
 This is separate route evidence. The ENV_24, ENV_26 and ENV_27 captures are unchanged and remain the original comparisons.
 
-## Result
+## Integration on the widened streets
+
+See the [ENV_29 review and corrected route](integration/README.md) for the current gates, rail contacts and production checks. The following original measurements use the ENV_27 map. Use commit `19a6896` to reproduce the historical runner.
+
+## Original result
 
 All 14 continuous loops passed on the production build with real keyboard or emulated touch input and no browser errors. Every rail end, the closed rear gate, both street approaches, the complete lane and the three front doors behaved as intended in both directions at walking, running and sprint speeds. `npm test` passed after one known startup timeout was rerun, and the startup budget passed. The extension adds 8.5 KB to the worst cold start and 13–24 draw calls to existing views. Frame pacing did not change in headless Chrome.
 
 Two new issues need attention. They do not block the loop.
 
-1. **Rear gate first-view stall.** The first time the closed rear gate enters view, a single frame stalls for about 250 ms on WebGPU. On WebGL 2 it stalls for 4.1 s when the browser cache is cold and about 470 ms when it is warm. The view also draws 169 calls, against 85 for the lane, which suggests the nave interior renders behind the closed wall. The stall reproduced on two fresh pages, whether the gate came first or after the lane view ([hitch.json](hitch.json)). The production loops pass the gate at walking height and recorded no failures. The frame statistics there report only the median and p95, so they would not reveal a single stall.
+1. **Rear gate first-view stall.** The first time the closed rear gate enters view, a single frame stalls for about 250 ms on WebGPU. On WebGL 2 it stalls for 4.1 s when the browser cache is cold and about 470 ms when it is warm. The view also draws 169 calls, against 85 for the lane, which suggests the nave interior renders behind the closed wall. The stall reproduced on two fresh pages, whether the gate came first or after the lane view ([hitch.json](hitch.json)). The production loops pass the gate at walking height and recorded no traversal failures. The frame statistics there report only the median and p95, so they would not reveal a single stall.
 2. **Empty terraces.** REF_05 asks to check seated visitors. The lane has 33 table groups but no seated diners. Residents sit only on plaza benches and nave pews.
 
 ## Loops
@@ -27,7 +31,7 @@ Each loop starts at the spawn, crosses the plaza and then completes the circuit:
 
 Each loop also includes these checks:
 
-- **Explorar or E**, read at nine points. It must name the plaza, Santa Catalina, the lane, San Francisco, the nave at each door, and the plaza at the finish.
+- **Explorar or E**, read at eight points. It must name the plaza, Santa Catalina, the lane, San Francisco, the nave at each door, and the plaza at the finish.
 - **Jumps** at both corners and in the lane, plus one in every push. Apex heights ranged from 0.60 to 0.88 m.
 - **Containment pushes (9):** a sprint and jump into each end of both rear rails, both head on and diagonally into the corner, and a sprint into the closed gate. The player then walks back.
 - **Pause** while moving: the player freezes for 1.2 s. On resume, held input is released, and the player moves again when the key is pressed again.

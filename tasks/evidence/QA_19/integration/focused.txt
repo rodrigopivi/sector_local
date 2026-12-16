@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: the door axes and rail stops agree with the Cathedral frame and the barricades
+ok 1 - the door axes and rail stops agree with the Cathedral frame and the barricades
+  ---
+  duration_ms: 0.635083
+  type: 'test'
+  ...
+# Subtest: the REF_05 review cameras match the published table
+ok 2 - the REF_05 review cameras match the published table
+  ---
+  duration_ms: 0.539458
+  type: 'test'
+  ...
+# Subtest: keyboard and joystick commands produce the intended paces
+ok 3 - keyboard and joystick commands produce the intended paces
+  ---
+  duration_ms: 0.330417
+  type: 'test'
+  ...
+# Subtest: keyboard walk loop via Santa Catalina first at 60 Hz
+ok 4 - keyboard walk loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 92.970375
+  type: 'test'
+  ...
+# Subtest: keyboard walk loop via the Cathedral front first at 60 Hz
+ok 5 - keyboard walk loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 132.35675
+  type: 'test'
+  ...
+# Subtest: keyboard run loop via Santa Catalina first at 60 Hz
+ok 6 - keyboard run loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 64.336459
+  type: 'test'
+  ...
+# Subtest: keyboard run loop via the Cathedral front first at 60 Hz
+ok 7 - keyboard run loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 62.851458
+  type: 'test'
+  ...
+# Subtest: keyboard sprint loop via Santa Catalina first at 120 Hz
+ok 8 - keyboard sprint loop via Santa Catalina first at 120 Hz
+  ---
+  duration_ms: 55.051417
+  type: 'test'
+  ...
+# Subtest: keyboard sprint loop via the Cathedral front first at 120 Hz
+ok 9 - keyboard sprint loop via the Cathedral front first at 120 Hz
+  ---
+  duration_ms: 55.164167
+  type: 'test'
+  ...
+# Subtest: touch walk loop via Santa Catalina first at 60 Hz
+ok 10 - touch walk loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 144.48325
+  type: 'test'
+  ...
+# Subtest: touch walk loop via the Cathedral front first at 60 Hz
+ok 11 - touch walk loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 143.826042
+  type: 'test'
+  ...
+# Subtest: touch run loop via Santa Catalina first at 60 Hz
+ok 12 - touch run loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 72.6735
+  type: 'test'
+  ...
+# Subtest: touch run loop via the Cathedral front first at 60 Hz
+ok 13 - touch run loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 72.233417
+  type: 'test'
+  ...
+# Subtest: touch sprint loop via Santa Catalina first at 30 Hz
+ok 14 - touch sprint loop via Santa Catalina first at 30 Hz
+  ---
+  duration_ms: 57.493708
+  type: 'test'
+  ...
+# Subtest: touch sprint loop via the Cathedral front first at 30 Hz
+ok 15 - touch sprint loop via the Cathedral front first at 30 Hz
+  ---
+  duration_ms: 55.185375
+  type: 'test'
+  ...
+# Subtest: every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+ok 16 - every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+  ---
+  duration_ms: 87.338917
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1289.199959
