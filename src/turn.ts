@@ -15,8 +15,6 @@ export function createTurn(){
     pose.yaw=pose.lag=pose.lead=pose.bank=pose.drop=0
   }
   function update(dt:number,heading:number|undefined,speed:number,air:boolean,reduced:boolean){
-    // Debug teleports seed both headings on the zero-time pose after reset.
-    if(import.meta.env.DEV && dt===0 && heading!==undefined)target=pose.yaw=heading
     if(dt<=0)return pose
     if(heading!==undefined)target=heading
     const h=Math.min(.15,dt)
@@ -39,5 +37,9 @@ export function createTurn(){
     pose.drop=.048*Math.abs(weight)
     return pose
   }
-  return {update,reset,get active(){return drive!==0 || Math.abs(Math.sin((target-pose.yaw)/2))>1e-8}}
+  function resetFacing(yaw=0){
+    reset()
+    target=pose.yaw=yaw
+  }
+  return {update,reset:import.meta.env.DEV?resetFacing:reset,get active(){return drive!==0 || Math.abs(Math.sin((target-pose.yaw)/2))>1e-8}}
 }
