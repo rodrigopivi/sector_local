@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_28
 Priority: required
 Owner: codex
-Writes: src/passageLayout.ts, src/passageDining.ts, src/cathedral.ts, src/traversal.ts, tests/passage.test.mjs, tasks/evidence/ENV_29
+Writes: src/passageLayout.ts, src/passageDining.ts, src/cathedral.ts, src/traversal.ts, tests/passage.test.mjs, tests/architecture.test.mjs, tasks/evidence/ENV_29
 Blocked by: none
 
 ## Outcome
