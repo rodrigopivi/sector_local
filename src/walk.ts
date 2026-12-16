@@ -1,3 +1,4 @@
+import { travelHeading } from './turn'
 import { type Scene, type PerspectiveCamera } from 'three/webgpu'
 import { actionState, bindings, type Action } from './input'
 import { cathedral, createTraversal } from './traversal'
@@ -244,17 +245,15 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const forward=down('forward')-down('back')-stickY
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
-    player.step(dt,side*c-forward*s,-side*s-forward*c,actions.down('sprint'),jump)
+    const wishX=side*c-forward*s,wishZ=-side*s-forward*c
+    player.step(dt,wishX,wishZ,actions.down('sprint'),jump)
     jump=false
     const {x,y,z}=player.feet
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
     const root=actor.root
-    if(distance>1e-6){
-      const turn=Math.atan2(-dx,-dz)-root.rotation.y
-      root.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*(1-Math.exp(-dt*19))
-    }
+    const heading=travelHeading(dx,dz,wishX,wishZ)
     root.position.set(x,y,z)
-    const animating=actor.pose(dt,dt?distance/Math.min(dt,.15):0,player.airborne,reduced.matches)
+    const animating=actor.pose(dt,dt?distance/Math.min(dt,.15):0,player.airborne,reduced.matches,heading)
     const eye=camera.position,ox=eye.x,oy=eye.y,oz=eye.z
     rig.follow(player.feet,dt,reduced.matches)
     if(!changed && ox===eye.x && oy===eye.y && oz===eye.z)return animating
