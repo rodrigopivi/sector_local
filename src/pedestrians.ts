@@ -84,6 +84,10 @@ const TOPS=[0x2f4a6d,0x7d2f2f,0xd8d2c4,0x3f5f3a,0x5a5560,0xc79a3c,0x2a2a2e,0x9a6
 const BOTTOMS=[0x2c3446,0x3d3b38,0x1f2227,0x6a5d4d,0x4a5568,0x7a6a58,0x2b2f3a]
 const SHOES=[0x1d1d1f,0x3a2c22,0xe8e6e0,0x4a3b2e,0x2a2f3a]
 const HATS=[0xd9cba6,0xb59b6d,0x2e2b28,0x8a6f4c]
+/** Euclidean distance between two colours in 0–255 RGB. */
+export function contrast(a:number,b:number){
+  return Math.hypot((a>>16&255)-(b>>16&255),(a>>8&255)-(b>>8&255),(a&255)-(b&255))
+}
 export function looks(count:number,seed=10):Look[]{
   const r=seeded(seed),pick=<T,>(a:readonly T[])=>a[Math.floor(r()*a.length)]!
   const out:Look[]=[],seen=new Set<string>()
@@ -95,7 +99,8 @@ export function looks(count:number,seed=10):Look[]{
     // No two residents share the same outfit.
     const key=[look.top,look.bottom,look.hairStyle,look.legs].join()
     // Neighbours in the list share benches and routes: never the same top.
-    if(seen.has(key) || out.at(-1)?.top===look.top)continue
+    // A top close to the skin tone reads as bare skin at a distance.
+    if(seen.has(key) || out.at(-1)?.top===look.top || contrast(look.top,look.skin)<60)continue
     seen.add(key)
     out.push(look)
   }
@@ -168,7 +173,11 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     p.yaw=facing(q.tx*p.dir,q.tz*p.dir)
     people.push(p)
   }
-  for(const s of SEATS)people.push(base(s.role,all[k++]!,s.x,s.floor,s.z,s.yaw,s.seat))
+  for(const s of SEATS){
+    // Visitors in the nave are bareheaded.
+    const look=all[k++]!
+    people.push(base(s.role,s.floor>.3 && look.hairStyle==='hat'?{...look,hairStyle:'short'}:look,s.x,s.floor,s.z,s.yaw,s.seat))
+  }
   for(const s of SHOPS)people.push(base('browse',all[k++]!,s.x,s.y,s.z,s.yaw))
   const start=people.map(p=>({...p,gait:p.gait}))
 

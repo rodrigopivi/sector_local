@@ -67,6 +67,8 @@ test('residents look different and walkers never move in step',()=>{
   const all=R.looks(19)
   assert.equal(new Set(all.map(l=>[l.top,l.bottom,l.hairStyle,l.legs].join())).size,19)
   for(let i=1;i<all.length;i++)assert.notEqual(all[i].top,all[i-1].top)
+  for(const l of all)assert.ok(R.contrast(l.top,l.skin)>=60,'top too close to skin')
+  assert.ok(R.crowdSimulation().people.filter(p=>p.y>.3).every(p=>p.look.hairStyle!=='hat'),'hat worn in the nave')
   assert.ok(new Set(all.map(l=>l.hairStyle)).size===3 && new Set(all.map(l=>l.legs)).size===3)
   const heights=all.map(l=>l.height)
   assert.ok(Math.max(...heights)-Math.min(...heights)>.15)
