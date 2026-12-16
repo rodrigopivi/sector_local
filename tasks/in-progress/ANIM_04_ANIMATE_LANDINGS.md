@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ANIM_08
 Priority: required
-Owner: unassigned
+Owner: codex
+Writes: src/protagonist.ts, src/gait.ts, src/jump.ts, tests/jump.test.mjs, tasks/evidence/ANIM_04
 Blocked by: none
 
 ## Outcome
