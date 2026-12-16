@@ -1,3 +1,4 @@
+import { tables, lane } from './passageLayout'
 import { MathUtils, type PerspectiveCamera } from 'three/webgpu'
 import type { Block } from './traversal'
 
@@ -62,7 +63,20 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
     const close=1-MathUtils.smoothstep(reach,.25,Math.min(2.15,distance*.85))
     const cx=feet.x+x*reach,cz=feet.z+z*reach
     const uphill=blocks.stairClearance?.(cx,cz)??-Infinity
-    const height=Math.max(MathUtils.lerp(rise,1.96,close),uphill+.65-target)
+    let height=Math.max(MathUtils.lerp(rise,1.96,close),uphill+.65-target)
+    // The cloth extends beyond the solid chairs. Keep the whole line of
+    // sight below its hem, including during a close orbit or jump.
+    if(feet.z<lane.rear+6 && target+height>2.14){
+      let headroom=1
+      for(const table of tables){
+        if(!table.shade)continue
+        const dx=table.x-feet.x,dz=table.z-feet.z
+        const along=MathUtils.clamp(dx*x+dz*z,0,reach)
+        const gap=Math.hypot(dx-along*x,dz-along*z)
+        headroom=Math.min(headroom,MathUtils.smoothstep(gap,1.59,2.18))
+      }
+      height=MathUtils.lerp(2.14-target,height,headroom)
+    }
     camera.position.set(cx,target+height,cz)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
   }

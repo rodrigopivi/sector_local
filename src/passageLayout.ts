@@ -31,3 +31,37 @@ export const rearBlock=[
   [52.8,lane.east,lane.rear,-72],
   [-40.1,52.8,lane.rear,-96.9],
 ] as const
+
+// Keep a straight curb while the shop walls step back. Each strip runs from
+// the corner crossing to the first full row of slabs in the passage.
+export const sidewalks=approaches.flatMap(({x,z,outer,inner})=>{
+  const side=Math.sign(x)
+  return [
+    {wall:outer,edge:x-side*1.65,end:z},
+    {wall:inner,edge:inner+side*1.65,end:z},
+  ]
+})
+export type Sidewalk=typeof sidewalks[number]
+export const curb=.22
+export function sidewalkHeight({wall,edge,end}:Sidewalk,x:number,z:number){
+  const across=Math.min(1,Math.max(0,(x-edge)*Math.sign(wall-edge)/curb))
+  const base=laneHeight(z)
+  const rise=Math.min(1,(end-z)/1.25,(z-lane.rear)/1.2)
+  return base+across*Math.max(0,rise)*.095
+}
+
+// Pairs of chairs face along the lane. Shop-side groups align with the
+// masonry between doors. The two long gaps leave the gate and turns open.
+const shopTables=[-46,-42,-38,-30.2,-26.4,-18.8,-11.6,-8.2,-1.4,5.4,8.8,15.6,23,27,31,38.25,44.75,51.33,54.67]
+const wallTables=[-39,-35.5,-32,-19,-15.5,-5,-1.5,15,18.5,22,34,37.5,48,51.5]
+export const tables=[shopTables,wallTables].flatMap((row,side)=>row.map((x,i)=>({
+  x,z:side?-118.04:-123.15,shade:i%4!==2,angle:Math.sin(x*5)*.085,
+})))
+export const plantBeds=[
+  ...[-46,-25,-10,10,28,43,55].map(x=>({x,z:-117.86})),
+  ...[-34,-15,2,19,35,48].map(x=>({x,z:-123.35})),
+]
+export const terraceBlocks=[
+  ...tables.map(t=>({...t,width:2.08,depth:1.16,top:t.shade?3.32:1.1})),
+  ...plantBeds.map(p=>({...p,width:1.18,depth:1.18,angle:0,top:4.6})),
+]

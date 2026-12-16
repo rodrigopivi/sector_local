@@ -5,10 +5,11 @@ import {PerspectiveCamera,Raycaster,Vector3,MeshStandardMaterial,Texture} from '
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
-const {lane,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
+const {lane,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
 const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
+const {passageDining,sidewalkPaving}=await server.ssrLoadModule('/src/passageDining.ts')
 await server.close()
 const player=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
 const route=[[-54,-66],[-55.6,-120.6],[63.6,-120.7],[61.4,-65.2]]
@@ -96,4 +97,68 @@ test('rear gate is closed and the lane never inherits nave labels or floor heigh
   for(let i=0;i<90;i++)p.step(1/60,0,1,true,i===10)
   assert.ok(Math.abs(p.feet.z-(lane.rear-.32))<.001)
   assert.equal(p.feet.y,lane.level)
+})
+
+test('both sidewalks on both streets match visual heights and ramp into each crossing',()=>{
+  const g=sidewalkPaving(),v=g.getAttribute('position')
+  assert.equal(sidewalks.length,4)
+  for(let i=0;i<v.count;i++){
+    const actual=player(v.getX(i),v.getZ(i)).feet.y
+    assert.ok(Math.abs(actual-v.getY(i))<.001,'paving mismatch at '+i)
+  }
+  for(const {edge,wall,end} of sidewalks){
+    const x=edge+Math.sign(wall-edge)*.895
+    for(const dir of [-1,1]){
+      const p=player(x,dir<0?end+1:lane.rear-1)
+      for(let i=0;i<225;i++){
+        const prev=p.feet.y
+        p.step(1/30,0,dir,true)
+        assert.ok(Math.abs(prev-p.feet.y)<.023)
+        assert.ok(Math.abs(p.feet.x-x)<.001)
+        if(p.feet.z<end-2 && p.feet.z>lane.rear+2)assert.ok(Math.abs(p.feet.y-.085)<1e-6)
+        if(dir>0?p.feet.z>end+.5:p.feet.z<lane.rear-.5)break
+      }
+      assert.ok(dir>0?p.feet.z>end+.5:p.feet.z<lane.rear-.5)
+    }
+  }
+})
+
+test('a 2.4 m clear route and the shop door axes remain accessible',()=>{
+  for(const z of [-121.9,-120.7,-119.5]){
+    const p=player(-54,z)
+    for(let i=0;i<900;i++)p.step(1/60,1,0,true)
+    assert.ok(p.feet.x>61)
+    assert.equal(p.feet.z,z)
+  }
+  for(const [a,b] of [[-50,-34],[-34,-15],[-15,2],[2,19],[19,35],[35,48],[48,58]]){
+    const n=Math.round((b-a)/3.65)
+    for(let i=0;i<n;i++){
+      const x=a+(i+.5)*(b-a)/n
+      const p=player(x,-120.7)
+      for(let frame=0;frame<60;frame++)p.step(1/60,0,-1,true)
+      assert.ok(p.feet.z< -124.4,'door at '+x)
+      assert.equal(p.feet.x,x)
+    }
+  }
+})
+
+test('tables and planters block sprint jumps, and orbiting stays below nearby canvas',()=>{
+  const dining=passageDining()
+  dining.updateMatrixWorld()
+  assert.equal(dining.getObjectByName('Terrazas').count,tables.length)
+  assert.equal(dining.getObjectByName('Sombrillas').count,tables.filter(t=>t.shade).length)
+  for(const spot of terraceBlocks){
+    const dir=Math.sign(spot.z+120.7)
+    const p=player(spot.x,-120.7)
+    for(let i=0;i<35;i++)p.step(1/60,0,dir,true,i===5)
+    assert.ok(Math.abs(p.feet.z-spot.z)>=spot.depth/2+.31)
+    assert.ok(Math.abs(p.feet.z-spot.z)<spot.depth/2+.36)
+    if(!spot.shade)continue
+    const camera=new PerspectiveCamera(),rig=followCamera(camera,p.blocks)
+    rig.center(dir>0?0:Math.PI)
+    rig.orbit(0,140)
+    rig.follow(p.feet,1/60,true)
+    assert.ok(camera.position.y<=2.141)
+    assert.ok(Math.abs(camera.position.z-spot.z)>spot.depth/2)
+  }
 })

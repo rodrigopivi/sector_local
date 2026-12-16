@@ -1,0 +1,30 @@
+{
+  "backend": "WebGL 2",
+  "errors": [],
+  "lane": {
+    "frames": 240,
+    "fps": 60.0075009376172,
+    "meanMs": 16.664583333333333,
+    "p95Ms": 17.5,
+    "worstMs": 18.200000286102295,
+    "cpuMeanMs": 2.8195833285649616,
+    "cpuP95Ms": 3.200000286102295,
+    "backend": "WebGL 2",
+    "drawCalls": 174,
+    "triangles": 2897694,
+    "geometries": 167,
+    "textures": 55,
+    "width": 1280,
+    "height": 720,
+    "pixelRatio": 1,
+    "measuring": true,
+    "headless": true
+  },
+  "finish": {
+    "x": 61.751,
+    "y": -0.01,
+    "z": -66.3992,
+    "yaw": -3.1416,
+    "airborne": false
+  }
+}

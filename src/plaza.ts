@@ -1,3 +1,4 @@
+import { passageDining, sidewalkPaving } from './passageDining'
 import { portalDimensions } from './portalStairs'
 import { lane, approaches, laneHeight, laneRamp, streetLevel } from './passageLayout'
 import { roadBarriers } from './barriers'
@@ -74,6 +75,8 @@ export async function plazaScene(detailed:boolean) {
   }
   pavingStrip.computeVertexNormals()
   pavedSurface(pavingStrip)
+  pavedSurface(sidewalkPaving())
+  scene.add(passageDining())
   scene.add(await gardens(slabs))
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
