@@ -5,7 +5,7 @@ Depends on: ENV_24
 Priority: optional
 Owner: unassigned
 Writes: src/passageLayout.ts, src/passage.ts, src/cathedral.ts, src/nave.ts, src/traversal.ts, src/walk.ts, src/follow.ts, src/rainVisibility.ts, tests/passage.test.mjs, tests/nave.test.mjs, tests/follow.test.mjs, tasks/evidence/ENV_25
-Blocked by: none
+Blocked by: deferred until the owner requests rear access
 
 ## Outcome
 
