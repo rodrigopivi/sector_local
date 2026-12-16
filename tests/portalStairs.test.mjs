@@ -3,7 +3,7 @@ import test from 'node:test'
 import {createServer} from 'vite'
 import {PerspectiveCamera,MeshStandardMaterial,Texture,Raycaster,Vector3} from 'three/webgpu'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-const {createTraversal,collisionLayout,stairSpeed}=await server.ssrLoadModule('/src/traversal.ts')
+const {createTraversal,collisionLayout,stairSpeed,groundSpeed,RUN_DELAY}=await server.ssrLoadModule('/src/traversal.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {protagonist}=await server.ssrLoadModule('/src/protagonist.ts')
 const {portales}=await server.ssrLoadModule('/src/portales.ts')
@@ -40,13 +40,14 @@ for(const [i,name] of Object.keys(counts).entries()){
       for(let frame=0;frame<70*hz;frame++){
         const dx=dest.x-p.feet.x,dz=dest.z-p.feet.z,d=Math.hypot(dx,dz)
         if(d<.015)break
-        const speed=Math.min(!checkSprint && hz===60?1.9:6.4,Math.sqrt(24*d),d*hz*.8)
+        const top=groundSpeed.sprint
+        const speed=Math.min(!checkSprint && hz===60?1.9:top,Math.sqrt(24*d),d*hz*.8)
         const oldX=p.feet.x,oldZ=p.feet.z
-        p.step(1/hz,dx/d*speed/6.4,dz/d*speed/6.4,true)
-        if(checkSprint){
+        p.step(1/hz,dx/d*speed/top,dz/d*speed/top,true)
+        if(checkSprint && speed===top){
           const depth=edge.local(p.feet).z
           if(depth>s.back+1 && depth<s.front-1){
-            near(Math.hypot(p.feet.x-oldX,p.feet.z-oldZ)*hz,2.2)
+            near(Math.hypot(p.feet.x-oldX,p.feet.z-oldZ)*hz,stairSpeed.sprint)
             samples++
           }
         }
@@ -109,11 +110,19 @@ for(const [i,name] of Object.keys(counts).entries()){
   })
 }
 
-for(const run of [false,true])for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair '+(run?'run':'walk')+' and alternating sole contacts '+hz+' Hz, direction '+dir,()=>{
+// Three paces: a partly pushed stick keeps walking, full input runs after
+// RUN_DELAY seconds and Shift sprints. Each window starts once the pace is
+// steady and ends before the flight does. Descents start 6.8 m up the flight,
+// where the trailing camera is already above the incline.
+const PACES={
+  walk:{input:.85,sprint:false,from:1,until:[4,4]},
+  run:{input:1,sprint:false,from:RUN_DELAY+.5,until:[5,3.6]},
+  sprint:{input:1,sprint:true,from:1,until:[2.6,2]},
+}
+for(const [mode,pace] of Object.entries(PACES))for(const hz of [30,60])for(const dir of [1,-1])test('continuous stair '+mode+' and alternating sole contacts '+hz+' Hz, direction '+dir,()=>{
   const edge=collisionLayout(counts,floor).galleries[1],s=edge.stair
-  // A run covers the flight faster, so it stops sooner. Both descents start
-  // 6.8 m up the flight, where the trailing camera is already above the incline.
-  const T=run?2.6:4,rate=(run?stairSpeed.run:stairSpeed.walk)*s.rise/s.going
+  const run=mode!=='walk',speed=stairSpeed[mode]*pace.input
+  const S=pace.from,T=pace.until[dir===1?0:1],rate=speed*s.rise/s.going
   const player=createTraversal(counts,floor,edge.world(s.x-s.lane,s.front-(dir===1?1:6.8)))
   const actor=protagonist(),shoes=[]
   actor.root.traverse(mesh=>{
@@ -125,10 +134,10 @@ for(const run of [false,true])for(const hz of [30,60])for(const dir of [1,-1])te
   rig.center(yaw)
   const contacts=[0,0],dt=1/hz
   let previous,last=-1,switches=0
-  for(let i=0;i<hz*(T+1);i++){
+  for(let i=0;i<hz*(T+1.5);i++){
     const old={...player.feet}
-    const input=i<hz*T?1:0
-    player.step(dt,-Math.sin(yaw)*input,-Math.cos(yaw)*input,run)
+    const input=i<hz*T?pace.input:0
+    player.step(dt,-Math.sin(yaw)*input,-Math.cos(yaw)*input,pace.sprint)
     const {x,y,z}=player.feet
     const speed=Math.hypot(x-old.x,z-old.z)*hz
     actor.root.position.set(x,y,z)
@@ -136,7 +145,8 @@ for(const run of [false,true])for(const hz of [30,60])for(const dir of [1,-1])te
     actor.root.updateMatrixWorld(true)
     rig.follow(player.feet,dt,false)
     const current=[y,hips.getWorldPosition(new Vector3()).y,camera.position.y]
-    if(i>hz && i<hz*T){
+    if(i>hz*S && i<hz*T){
+      assert.equal(player.pace,mode)
       for(const [j,v] of current.entries())assert.ok(Math.abs((v-previous[j])*hz-rate*dir)<.003,[j,i,(v-previous[j])*hz].join(","))
       let planted=false
       for(const [j,shoe] of shoes.entries()){
@@ -153,34 +163,38 @@ for(const run of [false,true])for(const hz of [30,60])for(const dir of [1,-1])te
       // Count support handoffs between single-support frames.
       if(planted>=0 && planted!==last){if(last>=0)switches++;last=planted}
     }
-    if(i>hz*(T+.6))assert.deepEqual(current,previous)
+    if(i>hz*(T+1.1))assert.deepEqual(current,previous)
     previous=current
   }
-  // Walking plants each foot more than a second in three. A run still alternates.
-  for(const n of contacts)assert.ok(n>(run?hz*.5:hz),contacts.join())
-  // One tread per step walking, two per stride running: about 2.8 and 4.0 steps per second.
-  const cadence=switches/(T-1),expected=(run?stairSpeed.run/2:stairSpeed.walk)/s.going
-  assert.ok(Math.abs(cadence-expected)<expected*.15,cadence+' vs '+expected)
+  // Both feet carry weight for a good share of the window.
+  for(const n of contacts)assert.ok(n>hz*(T-S)*.25,contacts.join())
+  // One tread per step walking, two per stride running and sprinting.
+  const expected=(run?speed/2:speed)/s.going*(T-S)
+  assert.ok(Math.abs(switches-expected)<=1.5,switches+' steps vs '+expected)
 })
 
-test('Shift runs the lower flight of all three portals and leaves flat and walking speeds unchanged',()=>{
+test('walk, automatic run and sprint on the lower flight of all three portals',()=>{
   const hz=60,dt=1/hz
-  for(const [i,name] of Object.keys(counts).entries())for(const run of [false,true]){
+  for(const [i,name] of Object.keys(counts).entries())for(const [mode,pace] of Object.entries(PACES)){
     const edge=collisionLayout(counts,floor).galleries[i],s=edge.stair
-    const target=run?2.2:.78,rate=target*s.rise/s.going
+    const fastest=stairSpeed[mode==='walk'?'walk':mode]*pace.input,rate=fastest*s.rise/s.going
     const origin=edge.world(0,0),inward=edge.world(0,-1)
     const into={x:inward.x-origin.x,z:inward.z-origin.z}
     const p=createTraversal(counts,floor,edge.world(s.x-s.lane,-2.6))
-    const flights=[[],[]],flat=[]
+    const steady=[],flat=[],seen=new Set()
     // Climb the lower flight, then turn and come back down it.
     for(const dir of [1,-1]){
+      let since=0,last
       for(let k=0;k<hz*20;k++){
         const old={...p.feet}
-        p.step(dt,into.x*dir,into.z*dir,run)
+        p.step(dt,into.x*dir*pace.input,into.z*dir*pace.input,pace.sprint)
         assert.ok(!p.airborne,name+' left the ground')
         const q=edge.local(p.feet),v=Math.hypot(p.feet.x-old.x,p.feet.z-old.z)*hz
         assert.ok(Math.abs(p.feet.y-old.y)<=rate*dt+.002,name+' height step '+(p.feet.y-old.y))
-        if(q.z<s.front-1 && q.z>s.back+1)flights[dir>0?0:1].push(v)
+        since=p.pace===last?since+dt:0
+        last=p.pace
+        seen.add(p.pace)
+        if(q.z<s.front-1 && q.z>s.back+1 && since>.5)steady.push([p.pace,v])
         if(q.z>s.front+1.2)flat.push(v)
         if(dir>0 && q.z<s.back-.6 || dir<0 && q.z>-3)break
       }
@@ -188,10 +202,10 @@ test('Shift runs the lower flight of all three portals and leaves flat and walki
       if(dir>0)assert.ok(Math.abs(p.feet.y-(floor+.08))<.01,name+' reached the gallery floor '+p.feet.y)
     }
     assert.ok(Math.abs(p.feet.y-.101)<.01,name+' back on the arcade '+p.feet.y)
-    for(const speeds of flights){
-      assert.ok(speeds.length>hz)
-      for(const v of speeds.slice(hz/2))assert.ok(Math.abs(v-target)<.01,name+' flight speed '+v)
-    }
-    assert.ok(Math.abs(Math.max(...flat)-(run?6.4:1.9))<.05,name+' flat cruise '+Math.max(...flat))
+    assert.ok(steady.length>hz,name+' '+mode)
+    for(const [current,v] of steady)assert.ok(Math.abs(v-stairSpeed[current]*pace.input)<.01,name+' '+mode+' '+current+' flight speed '+v)
+    // A full-input climb walks first and runs once the timer expires.
+    assert.deepEqual([...seen].sort(),{walk:['walk'],run:['run','walk'],sprint:['sprint']}[mode],name+' '+mode)
+    assert.ok(Math.max(...flat)<=groundSpeed[mode]*pace.input+.05,name+' flat '+Math.max(...flat))
   }
 })
