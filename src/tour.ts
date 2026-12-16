@@ -162,6 +162,7 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
   slider.oninput=update
   let lastX=0,lastY=0
   canvas.onpointerdown=e=>{
+    if(document.pointerLockElement===canvas)return
     canvas.setPointerCapture(e.pointerId)
     lastX=e.clientX;lastY=e.clientY
   }

@@ -28,28 +28,41 @@ export function clearance(p:Position,dx:number,dz:number,distance:number,low:num
 }
 
 export function followCamera(camera:PerspectiveCamera,blocks:Block[]){
-  let yaw=0,pitch=-.15,reach=3.50
+  let yaw=0,pitch=-.15,distance=3.5,desired=3.5,reach=3.5
   let base:number|undefined
   function orbit(x:number,y:number){
     yaw-=x*.005
     pitch=MathUtils.clamp(pitch-y*.005,-.95,.235)
   }
+  function zoom(pixels:number){
+    desired=MathUtils.clamp(desired*Math.exp(pixels*.0015),1.65,5.5)
+  }
+  function center(heading:number){
+    yaw=heading
+    pitch=-.15
+    desired=3.5
+  }
   function follow(feet:Position,dt:number,reduced:boolean){
     const x=Math.sin(yaw),z=Math.cos(yaw)
-    const rise=-Math.sin(pitch)*3.50
+    distance=reduced ? desired : MathUtils.damp(distance,desired,14,dt)
+    if(Math.abs(distance-desired)<.001)distance=desired
+    // Frame the full body when deliberately zooming in. Keep the camera
+    // above ground even at the longest boom and lowest viewing angle.
+    const aim=MathUtils.lerp(.94,1.22,MathUtils.smoothstep(distance,1.65,3.5))
+    const rise=Math.max(.24-aim,-Math.sin(pitch)*distance)
     // Keep stair edges and jump landings out of the camera motion.
     base=base===undefined || reduced ? feet.y : MathUtils.damp(base,feet.y,13,dt)
     if(Math.abs(base-feet.y)<.001)base=feet.y
-    const target=base+1.22
-    const limit=clearance(feet,x,z,3.50*Math.cos(pitch),target+Math.min(0,rise),blocks)
+    const target=base+aim
+    const limit=clearance(feet,x,z,distance*Math.cos(pitch),target+Math.min(0,rise),blocks)
     // Retract immediately and ease outward after the obstruction clears.
     reach=limit<reach || reduced ? limit : MathUtils.damp(reach,limit,9,dt)
     if(Math.abs(reach-limit)<.001)reach=limit
     // Look down over the shoulders in tight spaces instead of entering the head.
-    const close=1-MathUtils.smoothstep(reach,.25,2.15)
+    const close=1-MathUtils.smoothstep(reach,.25,Math.min(2.15,distance*.85))
     const height=MathUtils.lerp(rise,1.96,close)
     camera.position.set(feet.x+x*reach,target+height,feet.z+z*reach)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
   }
-  return {orbit,follow,get yaw(){return yaw}}
+  return {orbit,zoom,center,follow,get yaw(){return yaw}}
 }

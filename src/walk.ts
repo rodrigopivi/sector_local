@@ -11,7 +11,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   toggle.setAttribute('aria-pressed','false')
   const hud=document.createElement('div')
   hud.className='walk-hud'
-  hud.innerHTML='<span>WASD · Arrastra para mirar · Mayús para correr · Espacio para saltar</span><button aria-label="Moverse">✥</button><button>Saltar</button>'
+  hud.innerHTML='<span>WASD · Mayús correr · Espacio saltar · Arrastra o haz clic para mirar · Rueda zoom · C centrar</span><button aria-label="Moverse">✥</button><button>Saltar</button>'
   document.body.append(toggle,hud)
   const stick=hud.querySelector('button')!
   const jumpButton=hud.querySelectorAll('button')[1]!
@@ -36,9 +36,43 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     stick.style.removeProperty('--x')
     stick.style.removeProperty('--y')
   }
-  function clear(){keys.clear();jump=false;release()}
+  function clear(){keys.clear();jump=false;click=undefined;release()}
   window.addEventListener('blur',clear)
   document.addEventListener('visibilitychange',clear)
+  const canvas=document.querySelector('canvas')!
+  const hint=hud.querySelector('span')!
+  const unlocked=hint.textContent
+  const locked=()=>document.pointerLockElement===canvas
+  let click:{id:number,x:number,y:number}|undefined
+  canvas.addEventListener('pointerdown',e=>{
+    if(player && !locked() && e.pointerType==='mouse' && e.button===0){
+      click={id:e.pointerId,x:e.clientX,y:e.clientY}
+    }
+  })
+  canvas.addEventListener('pointermove',e=>{
+    if(click?.id===e.pointerId && Math.hypot(e.clientX-click.x,e.clientY-click.y)>4)click=undefined
+  })
+  canvas.addEventListener('pointercancel',()=>{click=undefined})
+  canvas.addEventListener('pointerup',e=>{
+    if(click?.id!==e.pointerId)return
+    click=undefined
+    // Capture is optional. A denied request leaves drag orbit enabled.
+    if(player && canvas.requestPointerLock)canvas.requestPointerLock()?.catch(()=>{})
+  })
+  document.addEventListener('pointerlockchange',()=>{
+    if(locked() && !player){document.exitPointerLock();return}
+    if(!locked())clear()
+    hint.textContent=locked()?'WASD · Mayús correr · Espacio saltar · Rueda zoom · C centrar · Esc liberar ratón':unlocked
+  })
+  document.addEventListener('mousemove',e=>{
+    if(locked())orbit(e.movementX,e.movementY)
+  })
+  canvas.addEventListener('wheel',e=>{
+    if(!rig || e.ctrlKey)return
+    e.preventDefault()
+    rig.zoom(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))
+    changed=true
+  },{passive:false})
   function toggleWalk(){
     clear()
     const starting=!player
@@ -47,6 +81,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     toggle.setAttribute('aria-pressed',String(starting))
     toggle.blur()
     if(player){
+      if(locked())document.exitPointerLock()
       player=undefined
       rig=undefined
       actor!.root.removeFromParent()
@@ -70,7 +105,16 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   toggle.onclick=toggleWalk
   window.addEventListener('keydown',e=>{
     if(!player || e.ctrlKey || e.altKey || e.metaKey)return
-    if(e.code==='Escape'){toggleWalk();return}
+    if(e.code==='Escape'){
+      if(locked())document.exitPointerLock()
+      else toggleWalk()
+      return
+    }
+    if(e.code==='KeyC' && !e.repeat){
+      rig!.center(actor!.root.rotation.y)
+      changed=true
+      return
+    }
     if(e.code==='Space' && e.target instanceof HTMLButtonElement)return
     if(!['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','Space'].includes(e.code))return
     e.preventDefault()
