@@ -108,3 +108,46 @@ test('zoom eases to bounded distances, clears obstacles and recenters behind the
   rig.follow(spawn,.02,true)
   near(camera.position.x,3.5*Math.cos(.15))
 })
+
+test('continuous knees blend both sides and retain calf attachment through the sprint cycle',()=>{
+  const actor=protagonist(),legs=[]
+  actor.root.traverse(o=>{if(o.isSkinnedMesh)legs.push(o)})
+  assert.equal(legs.length,2)
+  const samples=legs.map(mesh=>{
+    const {position,skinWeight}=mesh.geometry.attributes
+    const zones=new Set()
+    let calf=-1
+    for(let i=0;i<position.count;i++){
+      const a=skinWeight.getX(i),b=skinWeight.getY(i),c=skinWeight.getZ(i)
+      near(a+b+c,1)
+      if(a*b>0)zones.add('above')
+      if(c*b>0)zones.add('below')
+      if(b===1)zones.add('cap')
+      if(Math.abs(position.getY(i)+.594)<.001 && position.getZ(i)>.07){
+        near(c,1)
+        calf=i
+      }
+    }
+    assert.equal(zones.size,3)
+    assert.ok(calf>=0)
+    return {mesh,calf,rest:new Vector3().fromBufferAttribute(position,calf)}
+  })
+  let deepest=0
+  for(let i=0;i<90;i++){
+    actor.pose(1/60,6.4,i>=80,false)
+    actor.root.updateMatrixWorld(true)
+    for(const {mesh,calf,rest} of samples){
+      const [,knee,shin]=mesh.skeleton.bones
+      deepest=Math.max(deepest,-shin.rotation.x)
+      near(knee.rotation.x,shin.rotation.x/2)
+      const actual=mesh.applyBoneTransform(calf,rest.clone()).applyMatrix4(mesh.matrixWorld)
+      const expected=rest.clone().sub(shin.position).applyMatrix4(shin.matrixWorld)
+      near(actual.distanceTo(expected),0)
+    }
+  }
+  assert.ok(deepest>Math.PI/2)
+  actor.reset()
+  actor.root.updateMatrixWorld(true)
+  const bounds=new Box3().setFromObject(actor.root,true)
+  near(bounds.min.y,0,.01)
+})

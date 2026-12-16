@@ -1,6 +1,7 @@
+import { bindLeg } from './legSkin'
 import { characterTexture } from './characterTexture'
 import {
-  BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial,
+  Bone, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial,
   SphereGeometry, Vector3, CatmullRomCurve3, TubeGeometry,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -18,8 +19,8 @@ export function protagonist(){
   root.name='Caminante'
   const material=new MeshStandardMaterial({vertexColors:true,roughness:.79,map:characterTexture()})
   const parts:BufferGeometry[]=[]
-  function joint(parent:Group,x:number,y:number,z:number){
-    const g=new Group()
+  function joint(parent:Group | Bone,x:number,y:number,z:number){
+    const g=new Bone()
     parent.add(g)
     g.position.set(x,y,z)
     return g
@@ -60,7 +61,7 @@ export function protagonist(){
         const wave=Math.sin(5*a+29*y)+.53*Math.sin(11*a-48*y)+.4*Math.cos(3*a+123*y)
         const crease=cloth ? .0034*wave:0
         p.push(x+(w+crease)*shape(Math.cos(a)),y+crease,z+(d+crease)*shape(Math.sin(a)))
-        uv.push(.5*(1-i/n),1+y/.36)
+        uv.push(.5*(1-i/n),Math.min(1,1+y/.36))
         shade.push(cloth ? .96+.115*wave : ink || tint===skin ? .94+.06*Math.cos(3*a+y*12):1)
         const u=j*(n+1)+i,v=u+1
         if(j && i<n)indices.push(u-n-1,u,v-n-1,v-n-1,u,v)
@@ -83,8 +84,8 @@ export function protagonist(){
     }
     add(g,tint)
   }
-  // One draw per rigid segment. Joint overlaps are hidden inside the folds.
-  function finish(parent:Group){
+  // Merge rigid clothing and accessories once per bone.
+  function finish(parent:Bone){
     const mesh=new Mesh(mergeGeometries(parts),material)
     mesh.castShadow=mesh.receiveShadow=true
     parent.add(mesh)
@@ -194,7 +195,6 @@ export function protagonist(){
 
   const limbs=[-1,1].map(s=>{
     const thigh=joint(hips,s*.081,0,0)
-    form(skin,0,[[-.467,.027,.028],[-.449,.046,.047],[-.436,.05,.052],[-.419,.05,.053],[-.394,.051,.054],[-.326,.062,.067],[-.245,.071,.074]])
     form(denim,0,[[-.327,.076,.08],[-.312,.08,.084],[-.263,.076,.081],[-.204,.083,.086],
       [-.168,.081,.089],[-.095,.089,.103,.009],[-.056,.086,.096,.005],[.032,.076,.093]],.87)
     form(0x43453f,0,[[-.333,.08,.084],[-.317,.081,.085]],.86)
@@ -205,10 +205,20 @@ export function protagonist(){
     form(skin,0,[[-.355,.033,.037,.005],[-.318,.032,.039,.006],[-.278,.035,.044,.01],
       [-.208,.047,.055,.016],[-.156,.054,.062,.016],[-.117,.055,.064,.012],
       [-.088,.052,.058,.006],[-.056,.046,.051],[-.022,.047,.05,-.003],
-      [.004,.049,.052,-.003],[.018,.039,.042]],1,s>0)
+      [-.011,.048,.053,-.005],[0,.049,.055,-.006],[.012,.05,.055,-.005],
+      [.026,.05,.053,-.002],[.045,.051,.055],[.073,.055,.06],[.107,.061,.067],
+      [.144,.066,.071]],1,s>0)
+    // Soft contact shadow beneath the shorts, fading down to the kneecap.
+    const leg=parts[0]!
+    const colors=leg.getAttribute('color'),points=leg.getAttribute('position')
+    for(let i=0;i<points.count;i++){
+      const occlusion=1-.45*Math.min(1,Math.max(0,(points.getY(i)-.052)/.06))
+      colors.setXYZ(i,colors.getX(i)*occlusion,colors.getY(i)*occlusion,colors.getZ(i)*occlusion)
+    }
     form(0xe0d8c8,0,[[-.402,.04,.048],[-.36,.038,.043],[-.309,.037,.043,.006]])
     for(const y of [-.322,-.338])form(sole,0,[[y,.038,.044,.006],[y+.007,.038,.044,.006]])
-    finish(shin)
+    const knee=bindLeg(mergeGeometries(parts),material,thigh,shin)
+    parts.length=0
     const foot=joint(shin,0,-.432,0)
     form(boot,0,[[-.083,.057,.134,-.052],[-.049,.057,.131,-.052],[-.034,.054,.108,-.037],
       [.012,.049,.075,-.012],[.045,.047,.056]],.76)
@@ -235,7 +245,7 @@ export function protagonist(){
     for(let i=0;i<4;i++)oval(skin,-s*.009,-.369+.003*i,(i-1.5)*.016,.011,.038-.002*i,.009,-s*.28)
     oval(skin,-s*.017,-.332,-.032,.011,.035,.014)
     finish(elbow)
-    return {s,thigh,shin,foot,arm,elbow}
+    return {s,thigh,knee,shin,foot,arm,elbow}
   })
 
   let phase=0,weight=0
@@ -251,7 +261,7 @@ export function protagonist(){
     hips.position.y=.96-weight*(.068+.043*run+.021*Math.cos((phase-.02)*2*tau)*(reduced?0:1))
     chest.rotation.set(-weight*(.08+run*.21),swing*.13+rest*.065,rest*.018)
     head.rotation.set(-chest.rotation.x*.78,-chest.rotation.y*.8,0)
-    for(const {s,thigh,shin,foot,arm,elbow} of limbs){
+    for(const {s,thigh,knee,shin,foot,arm,elbow} of limbs){
       // Plant the sole for the stance interval, then swing the ankle back
       // to the next contact. Solve the two leg lengths at the knee.
       const t=(phase+(s===1 ? .5 : 0))%1,stance=.52-.24*run
@@ -264,6 +274,7 @@ export function protagonist(){
       thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),.438+.432*Math.cos(bend))
       thigh.rotation.z=s*.045*rest
       shin.rotation.x=-bend
+      knee.rotation.x=-bend*.5
       foot.rotation.y=-s*.16*rest
       foot.rotation.z=-thigh.rotation.z
       foot.rotation.x=-thigh.rotation.x+bend-lift*1.8
