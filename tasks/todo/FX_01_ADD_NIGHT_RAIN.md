@@ -1,7 +1,7 @@
 # FX_01 — Add night rain
 
 Milestone: A3
-Depends on: FX_04, ART_04, STORY_02
+Depends on: FX_04, ART_12, STORY_02
 Priority: optional
 Owner: unassigned
 Blocked by: none
