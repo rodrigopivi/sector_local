@@ -1,7 +1,7 @@
 # INPUT_01 — Map controls
 
 Milestone: A3
-Depends on: CORE_07
+Depends on: ART_07
 Priority: required
 Owner: unassigned
 Blocked by: none
