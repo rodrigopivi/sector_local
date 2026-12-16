@@ -90,3 +90,25 @@ test('a standing jump returns both shoes to ground without an extra recovery ste
     }
   }
 })
+
+for(const fps of [30,60,120])test('walking has one smooth weight transfer per step at '+fps+' Hz',()=>{
+  for(const speed of [.8,1.5,1.8,1.9])for(const reduced of [false,true]){
+    const gait=createGait()
+    const heights=[]
+    for(let i=0;i<fps*4;i++){
+      const body=gait.update(1/fps,speed,false,reduced)
+      if(i>=fps*2)heights.push(body.height)
+    }
+    const span=Math.max(...heights)-Math.min(...heights)
+    if(reduced)assert.ok(span<1e-6)
+    else assert.ok(span>.008 && span<.020)
+    // A reach clamp at heel strike can cause a second dip even if the
+    // total excursion looks small. Bound both velocity and acceleration.
+    for(let i=2;i<heights.length;i++){
+      const dy=heights[i]-heights[i-1]
+      const previous=heights[i-1]-heights[i-2]
+      assert.ok(Math.abs(dy)*fps<.16)
+      assert.ok(Math.abs(dy-previous)*fps*fps<2.5)
+    }
+  }
+})
