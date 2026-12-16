@@ -9,8 +9,18 @@ export const spawn={x:0,z:35}
 export const radius=.32
 // Metres per second squared, tuned independently of the top speeds.
 const walkAcceleration=14,sprintAcceleration=18,brake=32
-// Horizontal cruise on a portal flight. Shift runs two treads per stride (CORE_08).
-export const stairSpeed={walk:.78,run:2.2}
+// Horizontal cruise in metres per second (CORE_09). Holding full input for
+// RUN_DELAY seconds turns the walk into a run. Shift or the outer joystick
+// ring sprints. Portal flights use slower speeds with two treads per stride
+// from the run upwards (CORE_08).
+export type Pace='walk'|'run'|'sprint'
+export const RUN_DELAY=2
+export const groundSpeed={walk:2.2,run:6.4,sprint:8}
+export const stairSpeed={walk:.9,run:2.2,sprint:2.75}
+// Input below this deflection keeps walking, for example a partly pushed joystick.
+const FULL_INPUT=.9
+// Metres before a flight where the cruise starts easing to the stair speed.
+const STAIR_BRAKE=1.6
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number}
 export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
@@ -140,11 +150,12 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       const offset=q.x-s.x
       const lower=Math.abs(offset+s.lane)<s.lane/2 && level!==2
       const upper=Math.abs(offset-s.lane)<s.lane/2 && level!==0
-      if((lower || upper) && q.z<=s.front+1 && q.z>=s.back-.85){
+      if((lower || upper) && q.z<=s.front+STAIR_BRAKE && q.z>=s.back-STAIR_BRAKE){
         const depth=upper?q.z-s.back:s.front-q.z
         const margin=Math.min(depth,s.front-s.back-depth)
         // Brake before the first riser, without slowing the level passage.
-        stairPace=clamp((margin+.85)/.65,0,1)
+        // The zone fits the 8 m/s sprint braking to 2.75 m/s at 32 m/s².
+        stairPace=clamp((margin+STAIR_BRAKE)/(STAIR_BRAKE-.2),0,1)
         if(margin>=-.5*s.going){
           const next=q.z<s.middle?1:upper?2:0
           if(next!==level){
@@ -189,7 +200,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // Planar velocity in world metres per second. Vertical motion remains
   // independent so an input reset cannot cancel gravity or a jump.
   let vx=0,vz=0
-  function stop(){vx=vz=0}
+  // Seconds of continuous full input, the last input direction and the pace used.
+  let held=0,lastX=0,lastZ=0,pace:Pace='walk'
+  function stop(){vx=vz=0;held=0}
   function slide(dx:number,dz:number){
     const oldX=feet.x,oldZ=feet.z
     feet.x+=dx;feet.z+=dz
@@ -234,24 +247,42 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     vz=nextZ
     if(moveX || moveZ)slide(moveX,moveZ)
   }
+  // Move toward the cruise velocity of one pace for h seconds.
+  function drive(h:number,x:number,z:number,input:number,mode:Pace){
+    const cruise=groundSpeed[mode]
+    const speed=(cruise+(stairSpeed[mode]-cruise)*stairPace)/input
+    const tx=x*speed,tz=z*speed
+    // Split the velocity segment at its slowest point. A full reversal
+    // brakes to zero first. A glancing turn keeps tangential momentum.
+    const dx=tx-vx,dz=tz-vz
+    const lengthSq=dx*dx+dz*dz
+    const fraction=lengthSq ? clamp(-(vx*dx+vz*dz)/lengthSq,0,1) : 0
+    const braking=Math.min(h,fraction*Math.sqrt(lengthSq)/brake)
+    if(braking>0)ramp(braking,vx+fraction*dx,vz+fraction*dz,brake)
+    if(h>braking)ramp(h-braking,tx,tz,mode==='walk'?walkAcceleration:sprintAcceleration)
+  }
   function step(dt:number,x:number,z:number,sprint=false,jump=false){
     if(jump && grounded){velocity=4.6;grounded=false}
     // Integrate at most 6 cm per step, even on slow frames.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*120)
-    const input=Math.max(1,Math.hypot(x,z))
-    const cruise=sprint?6.4:1.9
+    const amount=Math.hypot(x,z),input=Math.max(1,amount)
+    // Releasing, easing off or reversing the input starts the walk again.
+    const full=amount>=FULL_INPUT
+    if(!full || x*lastX+z*lastZ<0)held=0
+    lastX=x;lastZ=z
     for(let i=0;i<steps;i++){
+      // Split the substep exactly where the run begins, so every frame
+      // rate reaches the same position.
       const h=time/steps
-      const speed=(cruise+((sprint?stairSpeed.run:stairSpeed.walk)-cruise)*stairPace)/input
-      const tx=x*speed,tz=z*speed
-      // Split the velocity segment at its slowest point. A full reversal
-      // brakes to zero first. A glancing turn keeps tangential momentum.
-      const dx=tx-vx,dz=tz-vz
-      const lengthSq=dx*dx+dz*dz
-      const fraction=lengthSq ? clamp(-(vx*dx+vz*dz)/lengthSq,0,1) : 0
-      const braking=Math.min(h,fraction*Math.sqrt(lengthSq)/brake)
-      if(braking>0)ramp(braking,vx+fraction*dx,vz+fraction*dz,brake)
-      if(h>braking)ramp(h-braking,tx,tz,sprint?sprintAcceleration:walkAcceleration)
+      let left=h
+      while(left>0){
+        const mode:Pace=sprint?'sprint':held>=RUN_DELAY?'run':'walk'
+        const span=mode==='walk' && full && held<RUN_DELAY?Math.min(left,RUN_DELAY-held):left
+        drive(span,x,z,input,mode)
+        if(full)held=span===RUN_DELAY-held?RUN_DELAY:held+span
+        pace=mode
+        left-=span
+      }
       const ground=height(feet)
       if(grounded && Math.abs(ground-feet.y)<=.25)feet.y=ground
       else{
@@ -261,6 +292,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
         if(grounded){feet.y=ground;velocity=0}
       }
     }
+    if(!full)pace=sprint?'sprint':'walk'
   }
   // The camera may be several metres uphill behind a descending player.
   // Sample the continuous incline above the noses to avoid camera bob.
@@ -282,5 +314,5 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The active collision floor can differ from the character's height on stairs.
   if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
-  return {feet,step,stop,blocks,get airborne(){return !grounded}}
+  return {feet,step,stop,blocks,get airborne(){return !grounded},get pace(){return pace},get held(){return held}}
 }

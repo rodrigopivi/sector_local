@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-const {createTraversal,cathedral,radius,collisionLayout}=await server.ssrLoadModule('/src/traversal.ts')
+const {createTraversal,cathedral,radius,collisionLayout,groundSpeed,stairSpeed,RUN_DELAY}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
 await server.close()
 const player=start=>createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8,start)
@@ -304,7 +304,7 @@ test('keyboard and analog travel agree through acceleration, sprint, reversal an
         }
         return p.feet.z-start
       }
-      const walk=input*1.9,run=input*6.4
+      const walk=input*groundSpeed.walk,run=input*groundSpeed.sprint
       near(move(-input,false,1),-walk+walk**2/(2*14))
       near(move(-input,true,1),-run+(run-walk)**2/(2*18))
       near(move(input,true,1),run-1.5*run**2/32-run**2/(2*18))
@@ -321,10 +321,14 @@ test('braking finishes before reversing and focus reset cancels horizontal momen
     const p=player()
     for(let i=0;i<fps;i++)p.step(1/fps,0,-1,true)
     const z=p.feet.z
-    for(let i=0;i<fps/5;i++)p.step(1/fps,0,1,true)
-    near(z-p.feet.z,.64)
+    // Reverse for exactly the braking time, including a final partial frame.
+    const brakeTime=groundSpeed.sprint/32
+    for(let i=0;i<Math.floor(brakeTime*fps);i++)p.step(1/fps,0,1,true)
+    if(brakeTime*fps%1)p.step(brakeTime-Math.floor(brakeTime*fps)/fps,0,1,true)
+    const stopping=groundSpeed.sprint**2/(2*32)
+    near(z-p.feet.z,stopping)
     p.step(1/fps,0,1,true,true)
-    assert.ok(p.feet.z>z-.64)
+    assert.ok(p.feet.z>z-stopping)
     p.stop()
     const at=p.feet.z
     for(let i=0;i<fps;i++)p.step(1/fps,0,0)
@@ -348,6 +352,83 @@ test('diagonal and straight sprints have the same cruise speed',()=>{
     for(let i=0;i<30;i++)p.step(1/60,x,z,true)
     const start={...p.feet}
     for(let i=0;i<30;i++)p.step(1/60,x,z,true)
-    near(Math.hypot(p.feet.x-start.x,p.feet.z-start.z),3.2)
+    near(Math.hypot(p.feet.x-start.x,p.feet.z-start.z),groundSpeed.sprint/2)
   }
+})
+
+test('full input walks for two seconds, then runs; Shift sprints faster',()=>{
+  assert.deepEqual([groundSpeed.walk,groundSpeed.run,groundSpeed.sprint,RUN_DELAY],[2.2,6.4,8,2])
+  const reference=[]
+  for(const fps of [30,60,120,144]){
+    const p=player(),track=[]
+    for(let i=0;i<5*fps;i++){
+      p.step(1/fps,0,-1)
+      if((i+1)%(fps/6)===0)track.push([p.feet.z,p.pace])
+    }
+    // Walk for exactly RUN_DELAY seconds at every frame rate, then accelerate into the run.
+    const t=RUN_DELAY,walk=groundSpeed.walk,run=groundSpeed.run
+    const walked=walk*t-walk**2/(2*14)
+    near(35-track[Math.round(t*6)-1][0],walked)
+    assert.equal(track[Math.round(t*6)-1][1],'walk')
+    assert.equal(track[Math.round(t*6)][1],'run')
+    near(35-track.at(-1)[0],walked+run*3-(run-walk)**2/(2*18))
+    if(fps===30)reference.push(...track.map(([z])=>z))
+    else track.forEach(([z],i)=>near(z,reference[i],1e-7))
+    // From rest, Shift sprints at 8 m/s. Releasing it after two seconds of
+    // full input keeps the run instead of dropping back to a walk.
+    const q=player()
+    for(let i=0;i<fps*1.5;i++)q.step(1/fps,0,-1,true)
+    assert.equal(q.pace,'sprint')
+    const a=q.feet.z
+    for(let i=0;i<fps/2;i++)q.step(1/fps,0,-1,true)
+    near(a-q.feet.z,groundSpeed.sprint/2)
+    const b=q.feet.z
+    for(let i=0;i<fps;i++)q.step(1/fps,0,-1)
+    assert.equal(q.pace,'run')
+    near(b-q.feet.z,run+(groundSpeed.sprint-run)**2/(2*32))
+  }
+})
+
+test('releasing, easing off, reversing, stopping or hitting a wall restarts the walk',()=>{
+  const fps=60
+  const hold=(p,seconds,x,z,sprint=false)=>{for(let i=0;i<Math.round(seconds*fps);i++)p.step(1/fps,x,z,sprint)}
+  const resets={
+    release:p=>{hold(p,.05,0,0)},
+    partial:p=>{hold(p,.05,0,-.85)},
+    reverse:p=>{hold(p,.05,0,1)},
+    stop:p=>{p.stop()},
+  }
+  for(const [name,interrupt] of Object.entries(resets)){
+    const p=player()
+    hold(p,1.9,0,-1)
+    assert.equal(p.pace,'walk',name)
+    interrupt(p)
+    assert.ok(p.held<=.05+1e-9,name+' '+p.held)
+    hold(p,1.9,0,-1)
+    assert.equal(p.pace,'walk',name+' timer restarted')
+    hold(p,.2,0,-1)
+    assert.equal(p.pace,'run',name)
+  }
+  // A partly pushed joystick never runs and moves at its share of the walk.
+  const slow=player()
+  hold(slow,6,0,-.85)
+  assert.equal(slow.pace,'walk')
+  const z=slow.feet.z
+  hold(slow,1,0,-.85)
+  near(z-slow.feet.z,.85*groundSpeed.walk)
+  // Smooth steering and a 90° change keep the timer; a head-on wall resets it.
+  const turn=player()
+  for(let i=0;i<3*fps;i++){const a=i/fps*.8;turn.step(1/fps,-Math.sin(a),-Math.cos(a))}
+  assert.equal(turn.pace,'run')
+  // Perpendicular to the last heading: not a reversal.
+  const last=(3*fps-1)/fps*.8
+  hold(turn,.1,-Math.cos(last),Math.sin(last))
+  assert.equal(turn.pace,'run','a 90° change keeps running')
+  hold(turn,.05,Math.sin(last+Math.PI/2),Math.cos(last+Math.PI/2))
+  assert.equal(turn.pace,'walk','pressing back restarts the walk')
+  const wall=player({x:0,z:11})
+  hold(wall,1.5,0,-1)
+  assert.ok(wall.held<.1,'the chain stops the walk head-on '+wall.held)
+  hold(wall,1.5,0,-1)
+  assert.equal(wall.pace,'walk')
 })
