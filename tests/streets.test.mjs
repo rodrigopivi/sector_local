@@ -76,10 +76,10 @@ test('side street door panels stay opaque below inset fanlights within the stree
     assert.equal(hit.object,light.object)
     return paneInfo.getW(hit.face.a)
   }
-  assert.equal(lamp(-69.9,3.6),1)
-  assert.equal(lamp(-66.15,3.6),0)
-  assert.equal(lamp(-69.9,7),0)
-  assert.equal(lamp(-66.15,7),1)
+  assert.equal(lamp(-74.8,3.6),1)
+  assert.equal(lamp(-71.05,3.6),0)
+  assert.equal(lamp(-74.8,7),0)
+  assert.equal(lamp(-71.05,7),1)
   for(const x of [-10,-9.2]){
     const door=surface(x,1.5)
     assert.equal(door.object.material.emissive.r,0)
@@ -123,17 +123,17 @@ test('terrace returns close setbacks and balcony rails face along the street',as
   assert.ok(hit(3,2,-130.4,-1,0).distance<.61)
   // At street level the plinth wraps the pier, leaving a low threshold.
   const front=(x,y)=>hit(x,y,-70,0,-1)
-  assert.ok(front(-70.125,.06).distance<4)
-  assert.ok(front(-70.125,.3).distance>4.25)
-  const stone=front(-68.25,.25)
-  assert.ok(stone.distance<front(-68.25,.85).distance-.1)
+  assert.ok(front(-75.025,.06).distance<4)
+  assert.ok(front(-75.025,.3).distance>4.25)
+  const stone=front(-73.15,.25)
+  assert.ok(stone.distance<front(-73.15,.85).distance-.1)
   const colors=stone.object.geometry.getAttribute('color')
   const positions=stone.object.geometry.getAttribute('position')
   const corners=[stone.face.a,stone.face.b,stone.face.c].sort((a,b)=>positions.getY(a)-positions.getY(b))
   assert.ok(colors.getX(corners[0])<colors.getX(corners[2]))
   // Look at the right return of the first northwest balcony. A picket,
   // an open gap and a handrail should be distinguishable from the side.
-  const side=(y,z)=>hit(-68.275,y,z,-1,0)?.distance??Infinity
+  const side=(y,z)=>hit(-73.175,y,z,-1,0)?.distance??Infinity
   assert.ok(Math.abs(side(5.85,-73.65)-1)<.001)
   assert.ok(side(5.85,-73.55)>1.5)
   assert.ok(Math.abs(side(6.33,-73.55)-1)<.001)
@@ -170,12 +170,12 @@ test('near street courses stop at joinery and contact follows actual trim edges'
     const finish=object.geometry.getAttribute('stoneFinish')
     return [a,b,c].map(i=>Array.from(finish.array.slice(i*4,i*4+4)))
   }
-  const door=face(-70.125,1.5)
+  const door=face(-75.025,1.5)
   assert.ok(door.every(v=>v[3]===128)) // timber tag bypasses stone courses
   assert.ok(door.some(v=>v[2]>240) && door.some(v=>v[2]<120))
-  assert.ok(face(-66.375,1.5).every(v=>v[3]===128 && v[2]===0)) // unlit neighbor
+  assert.ok(face(-71.275,1.5).every(v=>v[3]===128 && v[2]===0)) // unlit neighbor
   for(const sign of [-1,1]){
-    for(const [x,lit] of [[-70.125,true],[-66.375,false]]){
+    for(const [x,lit] of [[-75.025,true],[-71.275,false]]){
       const ray=new Raycaster(new Vector3(x,1.5,-74.15),new Vector3(sign,0,0))
       const {object,face:{a,b,c}}=ray.intersectObject(root,true)[0]
       const finish=object.geometry.getAttribute('stoneFinish')
@@ -187,15 +187,15 @@ test('near street courses stop at joinery and contact follows actual trim edges'
       }
     }
   }
-  assert.ok(face(-70.125,3.95).every(v=>v[2]===0)) // solid lintel
-  assert.ok(face(-69.125,1.5).every(v=>v[2]===190)) // upright
-  assert.ok(face(-68.25,.25).every(v=>v[2]===255)) // base
-  const end=face(-71.7,1.5)
+  assert.ok(face(-75.025,3.95).every(v=>v[2]===0)) // solid lintel
+  assert.ok(face(-74.025,1.5).every(v=>v[2]===190)) // upright
+  assert.ok(face(-73.15,.25).every(v=>v[2]===255)) // base
+  const end=face(-76.6,1.5)
   assert.ok(end.every(v=>v[0]===255 && v[2]===112))
   assert.ok(end.some(v=>v[1]===0))
-  const inner=face(-68.25,1.5)
+  const inner=face(-73.15,1.5)
   assert.ok(inner.some(v=>v[0]===0) && inner.some(v=>v[1]===0))
-  assert.ok(face(-68.25,4.22).some(v=>v[3]===0))
+  assert.ok(face(-73.15,4.22).some(v=>v[3]===0))
 })
 
 test('wood panels and straps have sloping returns and separate surface finishes',async t=>{
@@ -205,7 +205,7 @@ test('wood panels and straps have sloping returns and separate surface finishes'
   const root=streets(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
   root.updateMatrixWorld()
   function front(offset,y){
-    const ray=new Raycaster(new Vector3(-70.125+offset,y,-70),new Vector3(0,0,-1))
+    const ray=new Raycaster(new Vector3(-75.025+offset,y,-70),new Vector3(0,0,-1))
     const {object,face,distance}=ray.intersectObject(root,true)[0]
     const tag=object.geometry.getAttribute('stoneFinish').array[4*face.a+3]
     return {tag,distance,normal:face.normal}

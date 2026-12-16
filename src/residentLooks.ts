@@ -15,6 +15,9 @@ type Profile=[r:number,y:number][]
 
 /** Lathe from [radius, y] pairs, with uv kept for the fabric texture. */
 export function lathe(profile:Profile,segments=16){
+  // Three winds a lathe from bottom to top. Descending limb profiles
+  // otherwise show the inside of the sleeve and split at the shoulder.
+  if(profile[0]![1]>profile.at(-1)![1])profile=[...profile].reverse()
   return new LatheGeometry(profile.map(([r,y])=>new Vector2(Math.max(r,1e-4),y)),segments)
 }
 /** Merge parts, keeping uv (adding zero uv where a part has none) and recomputing normals. */
@@ -72,58 +75,68 @@ function keep(g:BufferGeometry,test:(x:number,y:number,z:number)=>boolean){
 
 // Head centre above the neck pivot and the half sizes of the skull.
 export const HEAD={y:.165,w:.088,h:.112,d:.1}
-/** Front-projected face uv inside the left half of the skin atlas; plain skin elsewhere. */
-function faceUv(x:number,y:number,z:number,nz:number){
-  if(nz> -.25 || z>-.02)return [.75,.5]
-  return [.25+x/.2*.5,.5+(y-HEAD.y+.01)/.24]
+// The eye surface, brows, upper lip and nose use one depth profile in metres.
+// Keeping these on the same surface prevents the eyes and nose floating in profile.
+function faceDepth(x:number,y:number){
+  const bell=(a:number,b:number)=>Math.exp(-a*a-b*b)
+  const u=Math.abs(x)
+  const skull=.1*Math.sqrt(Math.max(0,1-(x/.088)**2-(y/.112)**2))
+  return skull+.011*bell(u/.051,(y+.067)/.032)
+    +.006*bell((u-.039)/.022,(y+.002)/.017)
+    +.005*bell((u-.031)/.026,(y-.033)/.011)
+    -.007*bell((u-.032)/.018,(y-.016)/.011)
+    +.012*bell(x/.009,(y-.006)/.029)
+    +.018*bell(x/.012,(y+.014)/.011)
+    +.008*bell((u-.011)/.007,(y+.019)/.007)
+    +.004*bell(x/.022,(y+.044)/.009)
 }
-/**
- * Sculpted head: tapered jaw and chin, cheekbones, a brow ridge, eye sockets,
- * a fuller back of the skull, nose, ears and neck.
- */
 export function headGeometry(){
-  const skull=new SphereGeometry(1,36,28)
-  const p=skull.getAttribute('position')
+  const skull=new SphereGeometry(1,48,36)
+  const p=skull.getAttribute('position'),uv=skull.getAttribute('uv')
   for(let i=0;i<p.count;i++){
-    let x=p.getX(i),y=p.getY(i),z=p.getZ(i)
-    // Jaw narrows below the cheekbones and the chin comes forward.
-    const low=Math.max(0,-y)
-    x*=1-.3*low**1.4
-    if(z<0)z*=1+.06*low-.04*Math.max(0,y)
-    // Fuller back of the skull, flatter sides.
-    if(z>0)z*=1.08
-    x*=1-.04*Math.abs(z)
-    // Cheekbones and a gentle brow ridge on the face.
-    if(z<-.5){
-      x*=1+.05*Math.exp(-(((y+.05)/.15)**2))
-      z*=1+.05*Math.exp(-(((y-.22)/.08)**2))*Math.exp(-((x/.5)**2))
-      // Eye sockets.
-      for(const s of [-1,1])z*=1-.06*Math.exp(-(((x-s*.36)/.16)**2+((y-.08)/.1)**2))
-    }
-    p.setXYZ(i,x*HEAD.w,y*HEAD.h+HEAD.y,z*HEAD.d)
+    const sx=p.getX(i),sy=p.getY(i),sz=p.getZ(i)
+    const low=Math.max(0,-sy)
+    const x=sx*HEAD.w*(1-.23*low**1.5-.045*Math.abs(sz)),y=sy*HEAD.h
+    const blend=Math.min(1,Math.max(0,(-sz-.17)/.4))
+    const z=sz*HEAD.d*(sz>0?1.08:1)*(1-blend)-faceDepth(x,y)*blend
+    p.setXYZ(i,x,y+HEAD.y,z)
+    if(sz<-.1)uv.setXY(i,.25+x*2.5,.5+(y+.01)/.24)
+    else uv.setXY(i,.75,.5)
   }
   skull.computeVertexNormals()
-  const n=skull.getAttribute('normal'),uv=skull.getAttribute('uv')
-  for(let i=0;i<p.count;i++){const [u,v]=faceUv(p.getX(i),p.getY(i),p.getZ(i),n.getZ(i));uv.setXY(i,u!,v!)}
-  const nose=new CylinderGeometry(.004,.016,.042,8,1).rotateX(-Math.PI/2-.55).translate(0,HEAD.y-.005,-HEAD.d-.006)
-  const tip=new SphereGeometry(.0105,10,8).scale(1.15,.85,1).translate(0,HEAD.y-.022,-HEAD.d-.018)
-  const ears=[-1,1].map(s=>new SphereGeometry(1,10,8).scale(.011,.03,.02).translate(s*(HEAD.w+.004),HEAD.y,.006))
-  const neck=new CylinderGeometry(.043,.05,.12,16,1,true).translate(0,.035,.004)
-  for(const g of [nose,tip,...ears,neck])flatUv(g,.75,.5)
-  return merge(skull,nose,tip,...ears,neck)
-}
-/** Eyeballs with white sclera and a coloured iris and pupil, from vertex colours. */
-export function eyesGeometry(){
-  const parts:BufferGeometry[]=[]
-  for(const s of [-1,1]){
-    const x=s*.033,y=HEAD.y+.018,z=-HEAD.d+.017
-    parts.push(paint(new SphereGeometry(.0125,12,8).scale(1,.78,.6).translate(x,y,z),[.93,.91,.88]))
-    parts.push(paint(new CylinderGeometry(.0062,.0062,.002,12).rotateX(Math.PI/2).translate(x,y,z-.0075),[.33,.22,.14]))
-    parts.push(paint(new CylinderGeometry(.0028,.0028,.0024,10).rotateX(Math.PI/2).translate(x,y,z-.0082),[.05,.04,.04]))
-  }
-  return merge(...parts)
+  const ears=[-1,1].map(s=>new SphereGeometry(1,10,8).scale(.01,.025,.015).translate(s*.082,HEAD.y-.004,.004))
+  const neck=lathe([[.065,-.01],[.052,.029],[.046,.077],[.054,.109]],16).scale(1,1,.93).translate(0,0,.012)
+  for(const g of [...ears,neck])flatUv(g,.75,.5)
+  return merge(skull,...ears,neck)
 }
 
+// Almond apertures, occluded iris edges, lash line and a small catchlight.
+export function eyesGeometry(){
+  const xyz:number[]=[],rgb:number[]=[],idx:number[]=[]
+  for(const s of [-1,1]){
+    const start=xyz.length/3
+    for(let i=0;i<=22;i++)for(let j=0;j<=10;j++){
+      const u=i/11-1,v=j/10,arch=1-u*u
+      const x=s*.032+u*.014,y=.015+s*u*.001+arch*(v*.009-.0038)
+      const z=-faceDepth(x,y)-.0017-.0023*arch*Math.sin(v*Math.PI)
+      xyz.push(x,y+HEAD.y,z)
+      const r=Math.hypot(u*.014,y-.016)
+      const shade=.48+.42*Math.sin(Math.PI*v)
+      const c=j===10?[.026,.014,.011]:j===0?[.25,.123,.084]:
+        Math.hypot(u*.014+.0013,y-.0178)<.0008?[.92,.91,.82]:
+        r<.0028?[.009,.005,.004]:r<.0053?[.118,.054,.022]:r<.006?[.03,.013,.008]:[.66,.59,.52]
+      rgb.push(...c.map(k=>k*shade))
+      const a=start+i*11+j
+      if(i<22 && j<10)idx.push(a,a+1,a+11,a+1,a+12,a+11)
+    }
+  }
+  const g=new BufferGeometry()
+  g.setAttribute('position',new Float32BufferAttribute(xyz,3))
+  g.setAttribute('color',new Float32BufferAttribute(rgb,3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return flatUv(g,0,0)
+}
 // ---------- Hair and headwear ----------
 
 function hairUv(g:BufferGeometry){
@@ -137,21 +150,20 @@ function hairUv(g:BufferGeometry){
 }
 /** A scalp cap a little larger than the skull, cut to a hairline at the forehead, temples and nape. */
 function cap(volume:number,nape:number){
-  const g=new SphereGeometry(1,32,20)
+  const g=new SphereGeometry(1,36,16)
   const p=g.getAttribute('position')
   for(let i=0;i<p.count;i++){
-    const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
-    const lift=y>0?1+volume*y:1
-    p.setXYZ(i,x*(HEAD.w+.008)*(1+volume*.5),(y*(HEAD.h+.01))*lift+HEAD.y+.004,z*(HEAD.d+.008)*(z>0?1.1+volume:1))
+    const a=(i%37)/36*TAU,t=Math.floor(i/37)/16
+    const front=-Math.sin(a),temple=Math.min(1,Math.max(0,(front-.32)/.49))
+    const line=nape+(.012-nape)*Math.max(0,1+Math.min(front,0))
+      +temple*(.05+.006*Math.sin(5*a))
+    const angle=t*Math.acos(line/.122),r=Math.sin(angle)*(1+.012*Math.sin(a*7+t*2))
+    const lift=1+volume*Math.cos(angle)**2*.66
+    p.setXYZ(i,-Math.cos(a)*r*(HEAD.w+.008)*(1+volume*.4),
+      HEAD.y+.004+Math.cos(angle)*.119*lift,Math.sin(a)*r*(HEAD.d+.009)*(front<0?1.15:1))
   }
-  return keep(g,(x,y,z)=>{
-    const front=z<-.03,side=Math.abs(x)>.055
-    const rel=y-HEAD.y
-    if(front && !side)return rel>.052-.15*Math.max(0,Math.abs(x)-.03)
-    if(front)return rel>.02
-    if(side && z<.03)return rel>-.005
-    return rel>nape
-  })
+  g.computeVertexNormals()
+  return g
 }
 export function shortHairGeometry(){return hairUv(cap(.12,-.075))}
 export function longHairGeometry(){
@@ -159,7 +171,17 @@ export function longHairGeometry(){
   const fall=lathe([[.0,-.25],[.075,-.24],[.095,-.16],[.1,-.05],[.098,.02],[0,.02]],18)
   const back=keep(fall,(x,y,z)=>z>-.01).scale(1.02,1,1.05).translate(0,HEAD.y-.02,.012)
   // Soft locks framing the face, tapering toward the collarbone.
-  const locks=[-1,1].map(s=>lathe([[0,.06],[.018,.04],[.016,-.04],[.01,-.11],[0,-.13]],10).scale(.75,1,1.3).rotateZ(-s*.08).translate(s*(HEAD.w+.002),HEAD.y-.035,-.018))
+  const locks=[-1,1].map(s=>{
+    const lock=lathe([[0,.062],[.02,.042],[.019,-.034],[.016,-.076],[.008,-.113],[0,-.14]],10)
+    const pos=lock.getAttribute('position')
+    for(let i=0;i<pos.count;i++){
+      const y=pos.getY(i)
+      pos.setXYZ(i,pos.getX(i)*.82+s*.012*Math.sin(y*32+.6),y,
+        pos.getZ(i)*1.45+.024*Math.sin(y*18+.9))
+    }
+    lock.computeVertexNormals()
+    return lock.translate(s*HEAD.w,HEAD.y-.038,-.014)
+  })
   return hairUv(merge(cap(.16,-.06),back,...locks))
 }
 export function bunHairGeometry(){
@@ -175,13 +197,14 @@ export function hatGeometry(){
   return merge(brim,crown,band)
 }
 export function moustacheGeometry(){
-  return merge(new SphereGeometry(1,12,6).scale(.028,.007,.008).translate(0,HEAD.y-.045,-HEAD.d-.002))
+  return merge(...[-1,1].map(s=>new SphereGeometry(1,12,6).scale(.015,.004,.005)
+    .rotateZ(-s*.21).rotateY(-s*.15).translate(s*.012,HEAD.y-.034,-faceDepth(.012,-.034))))
 }
 export function glassesGeometry(){
   const parts:BufferGeometry[]=[]
   for(const s of [-1,1]){
-    parts.push(new TorusGeometry(.017,.0018,5,18).scale(1.15,.9,1).translate(s*.033,HEAD.y+.018,-HEAD.d-.006))
-    parts.push(new CylinderGeometry(.0014,.0014,.1,5).rotateX(Math.PI/2).translate(s*(HEAD.w-.004),HEAD.y+.02,-HEAD.d/2+.005))
+    parts.push(new TorusGeometry(.018,.00135,5,22).scale(1.29,.75,1).translate(s*.033,HEAD.y+.018,-HEAD.d-.006))
+    parts.push(new CylinderGeometry(.0014,.0014,.1,5).rotateX(Math.PI/2).translate(s*.056,HEAD.y+.02,-HEAD.d/2-.006))
   }
   parts.push(new CylinderGeometry(.0015,.0015,.018,5).rotateZ(Math.PI/2).translate(0,HEAD.y+.022,-HEAD.d-.007))
   return merge(...parts)
@@ -191,8 +214,8 @@ export function glassesGeometry(){
 
 /** Waist to shoulders with chest, shoulder slope and a collar at the neck. */
 export function torsoGeometry(){
-  const body=lathe([[.128,-.04],[.132,.04],[.138,.13],[.15,.22],[.166,.3],[.178,.37],[.18,.42],[.168,.465],[.13,.5],[.075,.53],[.05,.54],[0,.54]],24).scale(1,1,.62)
-  const collar=new TorusGeometry(.052,.012,6,20).rotateX(Math.PI/2).scale(1,1,.9).translate(0,.533,.004)
+  const body=lathe([[.128,-.04],[.132,.04],[.138,.13],[.15,.22],[.166,.3],[.178,.37],[.192,.42],[.179,.454],[.13,.485],[.084,.509],[.062,.524],[0,.524]],24).scale(1,1,.62)
+  const collar=new TorusGeometry(.064,.01,6,20).rotateX(Math.PI/2).scale(1,1,.9).translate(0,.512,-.006)
   return merge(body,collar)
 }
 /** Hips and seat, joining the waist to both thighs. */
@@ -207,11 +230,11 @@ export function beltGeometry(){
 export function upperArmGeometry(){
   // A rounded shoulder dome blends into the torso; the elbow end stays full
   // width through the joint so the forearm overlap hides the seam.
-  return lathe([[0,.05],[.032,.044],[.048,.028],[.054,.004],[.052,-.07],[.047,-.15],[.042,-.24],[.04,-.3],[.038,-.33],[.02,-.345],[0,-.348]],16).scale(1,1,.94)
+  return lathe([[0,.067],[.032,.056],[.05,.033],[.059,.004],[.052,-.07],[.047,-.15],[.042,-.24],[.04,-.3],[.038,-.33],[.02,-.345],[0,-.348]],16).scale(1,1,.94)
 }
 /** Forearm from the elbow, tapering to the wrist. */
 export function forearmGeometry(){
-  return lathe([[0,.045],[.03,.04],[.039,.02],[.04,0],[.041,-.06],[.035,-.16],[.027,-.25],[.025,-.27],[0,-.275]],16)
+  return lathe([[0,.031],[.027,.023],[.035,.012],[.04,0],[.041,-.06],[.035,-.16],[.027,-.25],[.025,-.27],[0,-.275]],16)
 }
 /** Hand from the wrist: palm, closed fingers and thumb. */
 export function handGeometry(){
@@ -240,7 +263,7 @@ export function shoeGeometry(){
 }
 /** An A-line skirt from the waist to just above the knee, with a hem. */
 export function skirtGeometry(){
-  return merge(lathe([[.14,.09],[.165,.0],[.2,-.18],[.235,-.36],[.24,-.39],[.232,-.395]],28).scale(1,1,.8))
+  return merge(lathe([[.14,.09],[.165,.0],[.19,-.18],[.216,-.36],[.22,-.39],[.215,-.395]],28).scale(1,1,.8))
 }
 /** A crossbody bag on the right hip with its strap across the chest (chest space). */
 export function bagGeometry(){
@@ -278,25 +301,31 @@ export function skinTexture(){
     g.save();g.translate(cx,cy);g.scale(1,ry/rx);g.translate(-cx,-cy);g.fillStyle=gr;g.fillRect(cx-rx,cy-rx,2*rx,2*rx);g.restore()
   }
   for(const s of [-1,1]){
-    shade(s*.033,.018,22,12,.35)
-    // Brows.
-    const [bx,by]=at(s*.035,.044)
-    g.strokeStyle='rgba(55,35,25,0.85)';g.lineWidth=5;g.lineCap='round'
-    g.beginPath();g.moveTo(bx-s*15,by+3);g.quadraticCurveTo(bx,by-4,bx+s*16,by+2);g.stroke()
-    // Upper lid line.
-    const [ex,ey]=at(s*.033,.024)
-    g.strokeStyle='rgba(40,25,20,0.75)';g.lineWidth=2.5
-    g.beginPath();g.moveTo(ex-13,ey+1);g.quadraticCurveTo(ex,ey-5,ex+13,ey+1);g.stroke()
-    shade(s*.018,-.015,10,16,.25)
+    shade(s*.033,.016,32,15,.5)
+    shade(s*.042,-.01,30,18,.18)
+    shade(s*.013,-.006,10,24,.28)
+    shade(s*.009,-.021,6,4,.85)
+    const [bx,by]=at(s*.032,.033)
+    g.strokeStyle='rgba(47,29,22,.9)';g.lineCap='round'
+    for(let j=0;j<4;j++){
+      g.lineWidth=1.7-j*.18
+      g.beginPath();g.moveTo(bx-s*18,by+j)
+      g.quadraticCurveTo(bx+s*5,by-7+j*1.25,bx+s*22,by+2+j*.55);g.stroke()
+    }
+    const [ex,ey]=at(s*.032,.016)
+    g.strokeStyle='rgba(72,34,23,.62)';g.lineWidth=1.1
+    g.beginPath();g.moveTo(ex-17,ey);g.quadraticCurveTo(ex,ey-14,ex+17,ey);g.stroke()
   }
-  // Lips.
-  const [mx,my]=at(0,-.042)
-  g.fillStyle='rgba(150,75,70,0.75)'
-  g.beginPath();g.ellipse(mx,my,15,4.5,0,0,TAU);g.fill()
-  g.strokeStyle='rgba(90,40,35,0.8)';g.lineWidth=1.6
-  g.beginPath();g.moveTo(mx-15,my);g.quadraticCurveTo(mx,my+2,mx+15,my);g.stroke()
-  shade(0,-.058,14,6,.2)
-  shade(0,-.072,22,10,.12)
+  const [mx,my]=at(0,-.044)
+  g.save();g.translate(mx,my)
+  g.fillStyle='rgba(165,69,72,.68)'
+  g.beginPath();g.moveTo(-27,-1);g.bezierCurveTo(-8,-3,-10,-8,0,-5)
+  g.bezierCurveTo(10,-8,8,-3,27,-1);g.bezierCurveTo(14,9,-14,9,-27,-1);g.fill()
+  g.strokeStyle='rgba(70,22,18,.85)';g.lineWidth=1.8
+  g.beginPath();g.moveTo(-27,-1);g.quadraticCurveTo(0,2,27,-1);g.stroke()
+  g.restore()
+  shade(0,-.055,18,5,.32)
+  shade(0,-.086,53,15,.45)
   const texture=new CanvasTexture(c)
   texture.colorSpace=SRGBColorSpace
   return texture

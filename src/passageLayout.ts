@@ -10,8 +10,8 @@ export function laneHeight(z:number){
   return lane.level+(lane.level-streetLevel)*Math.max(-1,edge/laneRamp)
 }
 export const approaches=[
-  {x:-57,z:-74,outer:-58,inner:lane.west,street:'Calle Santa Catalina'},
-  {x:66,z:-72,outer:67,inner:lane.east,street:'Calle San Francisco'},
+  {x:-61.9,z:-74,outer:-63.6,inner:lane.west,street:'Calle Santa Catalina'},
+  {x:71.6,z:-72,outer:73.3,inner:lane.east,street:'Calle San Francisco'},
 ] as const
 export const setback=-101
 export const naveRear=-24.6
@@ -37,8 +37,8 @@ export const rearBlock=[
 export const sidewalks=approaches.flatMap(({x,z,outer,inner})=>{
   const side=Math.sign(x)
   return [
-    {wall:outer,edge:x-side*1.65,end:z},
-    {wall:inner,edge:inner+side*1.65,end:z},
+    {wall:outer,edge:x-side*2.1,end:z},
+    {wall:inner,edge:inner+side*2.1,end:z},
   ]
 })
 export type Sidewalk=typeof sidewalks[number]
@@ -76,3 +76,12 @@ export const brackets=approaches.flatMap(({inner})=>sideStations.map(z=>({
   x:inner+Math.sign(inner)*.86,z,angle:inner<0?0:Math.PI,
 })))
 export const shades=tables.filter(t=>t.shade)
+
+// Paired leaves swing towards the wider streets. Each hinge is recessed
+// inside the passage to keep the approach from the plaza unobstructed.
+export const gates=approaches.flatMap(({inner})=>[-1,1].map(end=>{
+  const side=Math.sign(inner),width=3.82
+  const hinge={x:inner-side*.95,z:(lane.rear+lane.shops)/2+end*width}
+  const angle=Math.atan2(end*.47,side*Math.sqrt(1-.47**2))
+  return {hinge,width,angle,x:hinge.x+Math.cos(angle)*width/2,z:hinge.z-Math.sin(angle)*width/2}
+}))

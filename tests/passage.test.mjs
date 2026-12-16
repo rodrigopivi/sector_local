@@ -5,7 +5,7 @@ import {PerspectiveCamera,Raycaster,Vector3,MeshStandardMaterial,Texture} from '
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
-const {lane,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
+const {lane,gates,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
 const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
@@ -51,7 +51,7 @@ test('both approaches and the entire lane have open sightlines and solid returns
     assert.ok(!clear(x,-120.6,0,-1,6),'shop opening at '+x)
     assert.ok(!clear(x,-120.6,0,1,5),'block opening at '+x)
   }
-  for(const x of [-54,62]){
+  for(const x of [-56,65]){
     for(let z=-76;z>-116;z-=.5)for(const dir of [-1,1])
       assert.ok(!clear(x,z,dir,0,9),'missing side wall '+[x,z,dir])
   }
@@ -160,5 +160,35 @@ test('tables and planters block sprint jumps, and orbiting stays below nearby ca
     rig.follow(p.feet,1/60,true)
     assert.ok(camera.position.y<=2.141)
     assert.ok(Math.abs(camera.position.z-spot.z)>spot.depth/2)
+  }
+})
+
+test('both widened streets reach the walls and the two pairs of iron leaves stay open',()=>{
+  const dining=passageDining()
+  dining.updateMatrixWorld()
+  const leaves=dining.getObjectByName('Rejas abiertas')
+  assert.equal(leaves.count,4)
+  for(const [i,a] of approaches.entries()){
+    assert.ok(Math.abs(Math.abs(a.inner-a.x)-[7,8][i]*1.7)<1e-6)
+    assert.ok(Math.abs(Math.abs(a.inner-a.outer)-[8,9][i]*1.7)<1e-6)
+    for(const walk of sidewalks.slice(i*2,i*2+2))
+      assert.ok(Math.abs(walk.wall-walk.edge)>=2.09)
+    const middle=(a.inner+a.outer)/2
+    for(const direction of [-1,1]){
+      assert.ok(clear(middle,-106,direction,0,6.2))
+      assert.ok(!clear(middle,-106,direction,0,8))
+    }
+    const ray=new Raycaster(new Vector3(middle,1.6,-120.75),new Vector3(-Math.sign(middle),0,0),0,14)
+    assert.equal(ray.intersectObject(dining,true).length,0)
+  }
+  for(const g of gates){
+    // Shoot through the middle rail along the normal and approach from the lane.
+    const s=Math.sin(g.angle),c=Math.cos(g.angle),sign=Math.sign((lane.rear+lane.shops)/2-g.z)*Math.sign(c)
+    const x=g.x+sign*s,z=g.z+sign*c
+    const ray=new Raycaster(new Vector3(x,lane.level+1.06,z),new Vector3(-sign*s,0,-sign*c),0,1.1)
+    assert.ok(ray.intersectObject(leaves).length)
+    const p=player(x,z)
+    for(let i=0;i<35;i++)p.step(1/60,-sign*s,-sign*c,true,i===0)
+    assert.ok(Math.abs(Math.hypot(p.feet.x-g.x,p.feet.z-g.z)-.3875)<.002)
   }
 })

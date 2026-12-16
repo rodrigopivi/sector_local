@@ -24,10 +24,11 @@ test('every walking route is clear ground, away from pigeons, stairs and the ven
     const {total,at}=R.measure(route)
     for(let d=0;d<=total;d+=.25){
       const q=at(d)
-      for(const side of [-.9,0,.9]){
+      const width=route.maxSide??.9
+      for(const side of [-width,0,width]){
         const x=q.x-q.tz*side,z=q.z+q.tx*side
         assert.ok(R.clearance(x,z,blocks)>=.35,name+' collider near '+[x,z])
-        assert.ok(Math.abs(floor(x,z)-route.y)<1e-6,name+' off its floor at '+[x,z]+' '+floor(x,z))
+        assert.ok(Math.abs(floor(x,z)-(route.ground?.(x,z)??route.y))<1e-6,name+' off its floor at '+[x,z]+' '+floor(x,z))
         for(const h of HOMES)assert.ok(Math.hypot(x-h.x,z-h.z)>=h.radius+.6,name+' crosses a pigeon home')
         assert.ok(Math.hypot(x-vendor.x,z-vendor.z)>6,name+' passes the vendor bay')
         for(const g of galleries){
@@ -42,7 +43,7 @@ test('every walking route is clear ground, away from pigeons, stairs and the ven
 test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
   const sim=R.crowdSimulation()
   const roles=sim.people.reduce((m,p)=>(m[p.role]=(m[p.role]??0)+1,m),{})
-  assert.deepEqual(roles,{walk:8,sit:7,pray:1,browse:3})
+  assert.deepEqual(roles,{walk:12,sit:7,pray:1,browse:3})
   for(const p of sim.people.filter(p=>p.role==='sit'||p.role==='pray')){
     if(p.y>.3){
       // Pews: inside a pew bank, off the central aisle and crossing.
@@ -65,8 +66,8 @@ test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
 })
 
 test('residents look different and walkers never move in step',()=>{
-  const all=R.looks(19)
-  assert.equal(new Set(all.map(l=>[l.top,l.bottom,l.hairStyle,l.legs].join())).size,19)
+  const all=R.looks(23)
+  assert.equal(new Set(all.map(l=>[l.top,l.bottom,l.hairStyle,l.legs].join())).size,23)
   for(let i=1;i<all.length;i++)assert.notEqual(all[i].top,all[i-1].top)
   for(const l of all)assert.ok(R.contrast(l.top,l.skin)>=60,'top too close to skin')
   assert.ok(R.crowdSimulation().people.filter(p=>p.y>.3).every(p=>p.look.hairStyle!=='hat'),'hat worn in the nave')
@@ -74,14 +75,20 @@ test('residents look different and walkers never move in step',()=>{
   const heights=all.map(l=>l.height)
   assert.ok(Math.max(...heights)-Math.min(...heights)>.15)
   const crowd=R.pedestrians()
-  for(let i=0;i<60*6;i++)crowd.update(1/60,null)
+  const distant={x:1000,z:1000}
+  for(let i=0;i<60*6;i++)crowd.update(1/60,distant)
   const walkers=crowd.people.filter(p=>p.role==='walk')
   assert.equal(new Set(walkers.map(p=>p.cruise.toFixed(3))).size,walkers.length)
   // Left thigh angle per walker, read from the rendered instances.
   const thigh=crowd.root.children.find(m=>m.name==='thigh').instanceMatrix.array
   const index=crowd.people.map((p,i)=>i).filter(i=>crowd.people[i].role==='walk')
-  const angles=index.map(i=>Math.atan2(thigh[32*i+6],thigh[32*i+5]).toFixed(2))
-  assert.ok(new Set(angles).size>=walkers.length-1,'strides in step: '+angles)
+  const angles=index.map(()=>[])
+  for(let frame=0;frame<30;frame++){
+    crowd.update(1/60,distant)
+    index.forEach((i,j)=>angles[j].push(Math.atan2(thigh[32*i+6],thigh[32*i+5]).toFixed(2)))
+  }
+  assert.ok(angles.every(series=>new Set(series).size>3),'a walker never stepped')
+  assert.equal(new Set(angles.map(series=>series.join())).size,walkers.length,'matching stride sequences')
   // Determinism.
   const a=R.crowdSimulation(),b=R.crowdSimulation()
   run(a,20,t=>t>5&&t<9?{x:13.8,z:5-t}:null);run(b,20,t=>t>5&&t<9?{x:13.8,z:5-t}:null)
@@ -131,7 +138,7 @@ test('walkers wait for a player on their path, then turn back; nobody stays insi
 test('evacuation clears everyone, out of view when possible, and a new game restores them',()=>{
   const sim=R.crowdSimulation()
   run(sim,3)
-  assert.equal(sim.evacuate(),19)
+  assert.equal(sim.evacuate(),23)
   assert.equal(sim.evacuate(),0,'already leaving')
   // Everyone is watched: residents still leave within 12 s.
   let t=0
@@ -179,7 +186,7 @@ test('twenty instanced draws, no shadow casting, one hair style each, full dispo
   assert.equal(meshes.length,20)
   for(const m of meshes){assert.equal(m.isInstancedMesh,true);assert.equal(m.castShadow,false)}
   const pairs=['upper','fore','hand','thigh','shin','shoe']
-  for(const m of meshes)if(m.name)assert.equal(m.count,pairs.includes(m.name)?38:19,m.name)
+  for(const m of meshes)if(m.name)assert.equal(m.count,pairs.includes(m.name)?46:23,m.name)
   const before=Array.from(byName.torso.instanceMatrix.array)
   crowd.update(1/60,null)
   assert.notDeepEqual(Array.from(byName.torso.instanceMatrix.array),before)
@@ -197,7 +204,7 @@ test('twenty instanced draws, no shadow casting, one hair style each, full dispo
   crowd.evacuate()
   for(let i=0;i<60*13;i++)crowd.update(1/60,null)
   assert.ok(crowd.cleared)
-  assert.ok(Array.from({length:19},(_,i)=>scale(byName.torso,i)).every(s=>s===0),'hidden when gone')
+  assert.ok(Array.from({length:23},(_,i)=>scale(byName.torso,i)).every(s=>s===0),'hidden when gone')
   let disposed=0
   const g=BufferGeometry.prototype.dispose
   BufferGeometry.prototype.dispose=function(){disposed++;return g.call(this)}
@@ -231,7 +238,7 @@ test('resident parts: shared channels, face on the front, overlapping joints and
 })
 
 test('features vary and follow their rules',()=>{
-  const all=R.looks(19)
+  const all=R.looks(23)
   for(const k of ['glasses','moustache','bag'])assert.ok(all.some(l=>l[k]) && all.some(l=>!l[k]),k)
   assert.equal(new Set(all.map(l=>l.hairStyle)).size,4)
   for(const l of all)if(l.moustache)assert.ok(l.hairStyle!=='long' && l.hairStyle!=='bun' && l.legs!=='skirt')
@@ -286,4 +293,25 @@ test('shop visitors ignore an upstairs player but yield even at exact ground ove
   sim.update(1/60,{...start,y:b.y})
   assert.ok(dist(b,start)>=R.PERSONAL-1e-6)
   assert.ok(R.clearance(b.x,b.z,blocks)>=.3)
+})
+
+test('customers cross both gates, use the sidewalk grades and pause by the terraces',()=>{
+  const sim=R.crowdSimulation()
+  const customers=sim.people.filter(p=>p.route==='passage')
+  assert.equal(customers.length,4)
+  const p=customers[0],q=customers.at(-1)
+  const first=sim.people.map(p=>p.route)
+  let cafe=false,west=false,east=false,connection=false
+  for(let i=0;i<30*255;i++){
+    sim.update(1/30,null)
+    for(const person of customers){
+      assert.ok(R.clearance(person.x,person.z,blocks)>.31)
+      if(i%30===0)assert.ok(Math.abs(person.y-floor(person.x,person.z))<1e-5)
+      if(person.pause>0 && person.speed<.05 && person.z< -119)cafe=true
+    }
+    if(p.x>60)east=true
+    if(q.x< -53)west=true
+    if(sim.people.some((person,j)=>person.route!==first[j]))connection=true
+  }
+  assert.ok(east && west && cafe && connection,JSON.stringify({east,west,cafe,connection}))
 })

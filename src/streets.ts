@@ -11,7 +11,7 @@ import { weathered } from './stone'
 
 // Metres, provisional. Keep the cross streets open past the ends of the portals.
 // Each tuple gives the inner corner and the height of its first parapet.
-const corners = [[-57,-74,9.3],[66,-72,12.2],[-56,57,8.6],[66,58,10.4]] as const
+const corners = [[approaches[0].x,approaches[0].z,9.3],[approaches[1].x,approaches[1].z,12.2],[-56,57,8.6],[66,58,10.4]] as const
 const washes=[0xeee4d4,0xd6b18a,0xfff9eb,0xbcb8aa,0xe0c3a5,0xe4ddd0]
 const trim=0xfff6e5, iron=0x292929
 const unit=new BoxGeometry()

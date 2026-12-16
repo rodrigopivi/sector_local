@@ -46,9 +46,9 @@ export function passageClearance(x:number,z:number){
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
 function passageMask(){
-  const w=1320,h=640,data=new Uint8Array(w*h)
+  const w=1440,h=640,data=new Uint8Array(w*h)
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-    const d=passageClearance((i+.5)/10-62,(j+.5)/10-129)
+    const d=passageClearance((i+.5)/10-67,(j+.5)/10-129)
     data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
   }
   const map=new DataTexture(data,w,h,RedFormat)
@@ -86,7 +86,7 @@ function shower(clock:ReturnType<typeof elapsed>){
     if(plazaClearance(x,z)>=1.2)drop(x,z)
   }
   for(let i=0;i<30000;i++){
-    const x=random()*126-58,z=random()*60-127
+    const x=random()*138-64,z=random()*60-127
     let clear=true
     // Check the whole wind-slanted streak with spare clearance between samples.
     for(let j=0;j<=8;j++){
@@ -126,7 +126,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   scene.add(drops)
   const p=positionWorld.xz
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
-  const coverage=texture(passageMask(),p.add(vec2(62,129)).div(vec2(132,64))).r
+  const coverage=texture(passageMask(),p.add(vec2(67,129)).div(vec2(144,64))).r
   const exposed=distance.smoothstep(0,.92).max(coverage)
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){
