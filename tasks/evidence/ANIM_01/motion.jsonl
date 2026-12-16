@@ -1,0 +1,4 @@
+{"fps":30,"input":0.5,"walk100ms":0.06277,"walk":0.91777,"sprint100ms":0.185,"sprint":3.05937,"reverse100ms":0.16,"reversalOvershoot":0.16,"reverse":-2.43556,"stop100ms":-0.16,"stopTime":0.1,"stop":-0.16}
+{"fps":30,"input":1,"walk100ms":0.07,"walk":1.77107,"sprint100ms":0.28,"sprint":5.8375,"reverse100ms":0.48,"reversalOvershoot":0.64,"reverse":-3.34222,"stop100ms":-0.48,"stopTime":0.2,"stop":-0.64}
+{"fps":60,"input":0.5,"walk100ms":0.06277,"walk":0.91777,"sprint100ms":0.185,"sprint":3.05937,"reverse100ms":0.16,"reversalOvershoot":0.16,"reverse":-2.43556,"stop100ms":-0.16,"stopTime":0.1,"stop":-0.16}
+{"fps":60,"input":1,"walk100ms":0.07,"walk":1.77107,"sprint100ms":0.28,"sprint":5.8375,"reverse100ms":0.48,"reversalOvershoot":0.64,"reverse":-3.34222,"stop100ms":-0.48,"stopTime":0.2,"stop":-0.64}
