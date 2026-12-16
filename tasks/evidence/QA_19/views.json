@@ -1,0 +1,558 @@
+{
+  "headless": true,
+  "cameraHeight": 1.65,
+  "result": {
+    "base-webgpu-roofs": {
+      "backend": "WebGPU",
+      "errors": [],
+      "views": {
+        "roof-west": {
+          "frames": 72,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 53,
+          "drawsMax": 269,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 3.5
+        },
+        "roof-east": {
+          "frames": 72,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 51,
+          "drawsMax": 146,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 3.4
+        }
+      }
+    },
+    "base-webgl2-roofs": {
+      "backend": "WebGL 2",
+      "errors": [],
+      "views": {
+        "roof-west": {
+          "frames": 66,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 53,
+          "drawsMax": 269,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4.4
+        },
+        "roof-east": {
+          "frames": 67,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 51,
+          "drawsMax": 146,
+          "cpuMedianMs": 1.5,
+          "cpuP95Ms": 2.2
+        }
+      }
+    },
+    "branch-webgpu-roofs": {
+      "backend": "WebGPU",
+      "errors": [],
+      "views": {
+        "roof-west": {
+          "frames": 72,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 75,
+          "drawsMax": 320,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 3.2
+        },
+        "roof-east": {
+          "frames": 72,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 73,
+          "drawsMax": 73,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 3.6
+        }
+      }
+    },
+    "branch-webgl2-roofs": {
+      "backend": "WebGL 2",
+      "errors": [],
+      "views": {
+        "roof-west": {
+          "frames": 64,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 75,
+          "drawsMax": 320,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 4.4
+        },
+        "roof-east": {
+          "frames": 67,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 73,
+          "drawsMax": 199,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 3
+        }
+      }
+    },
+    "webgpu-high": {
+      "backend": "WebGPU",
+      "errors": [],
+      "views": {
+        "dry-day-west": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 59,
+          "drawsMax": 232,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 4.6
+        },
+        "dry-day-lane": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 2.8
+        },
+        "dry-day-dining": {
+          "frames": 55,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 85,
+          "drawsMax": 85,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 2.9
+        },
+        "dry-day-east": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 59,
+          "drawsMax": 59,
+          "cpuMedianMs": 1.8,
+          "cpuP95Ms": 2.8
+        },
+        "dry-day-gate": {
+          "frames": 44,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.8,
+          "cpuP95Ms": 3.4
+        },
+        "dry-day-gate-out": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 62,
+          "drawsMax": 165,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4.4
+        },
+        "wet-night-west": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 104,
+          "drawsMax": 104,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 5
+        },
+        "wet-night-lane": {
+          "frames": 70,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 154,
+          "drawsMax": 317,
+          "cpuMedianMs": 2.6,
+          "cpuP95Ms": 3.3
+        },
+        "wet-night-dining": {
+          "frames": 85,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 154,
+          "drawsMax": 154,
+          "cpuMedianMs": 3,
+          "cpuP95Ms": 3.4
+        },
+        "wet-night-east": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 104,
+          "drawsMax": 167,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 3
+        },
+        "wet-night-gate": {
+          "frames": 85,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 321,
+          "drawsMax": 321,
+          "cpuMedianMs": 4.1,
+          "cpuP95Ms": 4.5
+        },
+        "wet-night-gate-out": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 110,
+          "drawsMax": 213,
+          "cpuMedianMs": 2.5,
+          "cpuP95Ms": 3.1
+        }
+      }
+    },
+    "webgpu-low": {
+      "backend": "WebGPU",
+      "errors": [],
+      "views": {
+        "dry-day-west": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 59,
+          "drawsMax": 232,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 2.9
+        },
+        "dry-day-lane": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4
+        },
+        "dry-day-dining": {
+          "frames": 55,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 85,
+          "drawsMax": 85,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 3.3
+        },
+        "dry-day-east": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 59,
+          "drawsMax": 122,
+          "cpuMedianMs": 1.8,
+          "cpuP95Ms": 3
+        },
+        "dry-day-gate": {
+          "frames": 43,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3.1
+        },
+        "dry-day-gate-out": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 62,
+          "drawsMax": 165,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 4.1
+        },
+        "wet-night-west": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 104,
+          "drawsMax": 277,
+          "cpuMedianMs": 2.5,
+          "cpuP95Ms": 3.2
+        },
+        "wet-night-lane": {
+          "frames": 70,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 154,
+          "drawsMax": 317,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3.1
+        },
+        "wet-night-dining": {
+          "frames": 72,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 154,
+          "drawsMax": 355,
+          "cpuMedianMs": 2.9,
+          "cpuP95Ms": 3.7
+        },
+        "wet-night-east": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 104,
+          "drawsMax": 167,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 4
+        },
+        "wet-night-gate": {
+          "frames": 51,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 321,
+          "drawsMax": 541,
+          "cpuMedianMs": 4,
+          "cpuP95Ms": 4.7
+        },
+        "wet-night-gate-out": {
+          "frames": 85,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 110,
+          "drawsMax": 213,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 3.1
+        }
+      }
+    },
+    "webgl2-high": {
+      "backend": "WebGL 2",
+      "errors": [],
+      "views": {
+        "dry-day-west": {
+          "frames": 52,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 59,
+          "drawsMax": 232,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 4.3
+        },
+        "dry-day-lane": {
+          "frames": 44,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 1.6,
+          "cpuP95Ms": 2.2
+        },
+        "dry-day-dining": {
+          "frames": 40,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 33.3,
+          "drawsMedian": 85,
+          "drawsMax": 286,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 2.8
+        },
+        "dry-day-east": {
+          "frames": 55,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 59,
+          "drawsMax": 122,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 4
+        },
+        "dry-day-gate": {
+          "frames": 1,
+          "frameMedianMs": null,
+          "frameP95Ms": null,
+          "drawsMedian": 389,
+          "drawsMax": 389,
+          "cpuMedianMs": 3441,
+          "cpuP95Ms": 3441
+        },
+        "dry-day-gate-out": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 62,
+          "drawsMax": 165,
+          "cpuMedianMs": 1.8,
+          "cpuP95Ms": 3.8
+        },
+        "wet-night-west": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 60,
+          "drawsMax": 233,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 4.2
+        },
+        "wet-night-lane": {
+          "frames": 71,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 86,
+          "drawsMax": 249,
+          "cpuMedianMs": 2.2,
+          "cpuP95Ms": 3.7
+        },
+        "wet-night-dining": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 86,
+          "drawsMax": 287,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 3.4
+        },
+        "wet-night-east": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 60,
+          "drawsMax": 60,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4
+        },
+        "wet-night-gate": {
+          "frames": 85,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 170,
+          "drawsMax": 390,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.8
+        },
+        "wet-night-gate-out": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 63,
+          "drawsMax": 166,
+          "cpuMedianMs": 1.8,
+          "cpuP95Ms": 3.7
+        }
+      }
+    },
+    "webgl2-low": {
+      "backend": "WebGL 2",
+      "errors": [],
+      "views": {
+        "dry-day-west": {
+          "frames": 50,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 59,
+          "drawsMax": 232,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 2.7
+        },
+        "dry-day-lane": {
+          "frames": 44,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 2.6
+        },
+        "dry-day-dining": {
+          "frames": 39,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 33.3,
+          "drawsMedian": 85,
+          "drawsMax": 286,
+          "cpuMedianMs": 1.7,
+          "cpuP95Ms": 4.9
+        },
+        "dry-day-east": {
+          "frames": 54,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 59,
+          "drawsMax": 122,
+          "cpuMedianMs": 1.7,
+          "cpuP95Ms": 4.1
+        },
+        "dry-day-gate": {
+          "frames": 1,
+          "frameMedianMs": null,
+          "frameP95Ms": null,
+          "drawsMedian": 389,
+          "drawsMax": 389,
+          "cpuMedianMs": 3447.5,
+          "cpuP95Ms": 3447.5
+        },
+        "dry-day-gate-out": {
+          "frames": 52,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 62,
+          "drawsMax": 62,
+          "cpuMedianMs": 1.4,
+          "cpuP95Ms": 2.6
+        },
+        "wet-night-west": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 60,
+          "drawsMax": 233,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4.3
+        },
+        "wet-night-lane": {
+          "frames": 72,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "drawsMedian": 86,
+          "drawsMax": 249,
+          "cpuMedianMs": 2.2,
+          "cpuP95Ms": 3.3
+        },
+        "wet-night-dining": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 86,
+          "drawsMax": 86,
+          "cpuMedianMs": 2.2,
+          "cpuP95Ms": 3.7
+        },
+        "wet-night-east": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 60,
+          "drawsMax": 123,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 3.9
+        },
+        "wet-night-gate": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 170,
+          "drawsMax": 390,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.7
+        },
+        "wet-night-gate-out": {
+          "frames": 84,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "drawsMedian": 63,
+          "drawsMax": 166,
+          "cpuMedianMs": 1.8,
+          "cpuP95Ms": 3.8
+        }
+      }
+    }
+  }
+}

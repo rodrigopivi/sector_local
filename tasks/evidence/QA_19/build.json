@@ -1,0 +1,17 @@
+{
+  "branch": "027609d",
+  "base": "3860d43",
+  "sourceChanges": false,
+  "bytes": {
+    "branch": {
+      "total": 21652385,
+      "entryJs": 1022504,
+      "allJs": 1156398
+    },
+    "base": {
+      "total": 21631097,
+      "entryJs": 1002290,
+      "allJs": 1135110
+    }
+  }
+}

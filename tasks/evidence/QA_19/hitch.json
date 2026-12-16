@@ -1,0 +1,309 @@
+{
+  "headless": true,
+  "runs": [
+    {
+      "renderer": "webgpu",
+      "order": "gate → gate",
+      "trial": 1,
+      "steps": [
+        {
+          "view": "gate",
+          "frames": 137,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 233.3,
+          "cpuMaxMs": 248.8,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3.1
+        },
+        {
+          "view": "gate",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 7.5,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.8,
+          "cpuP95Ms": 3.1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgpu",
+      "order": "gate → gate",
+      "trial": 2,
+      "steps": [
+        {
+          "view": "gate",
+          "frames": 136,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 249.9,
+          "cpuMaxMs": 254.2,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 3,
+          "cpuP95Ms": 3.2
+        },
+        {
+          "view": "gate",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 7.2,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.9,
+          "cpuP95Ms": 3.2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgpu",
+      "order": "lane → gate → gate",
+      "trial": 1,
+      "steps": [
+        {
+          "view": "lane",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 23.3,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 2,
+          "cpuP95Ms": 4.1
+        },
+        {
+          "view": "gate",
+          "frames": 138,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 233.4,
+          "cpuMaxMs": 248,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.9,
+          "cpuP95Ms": 3.3
+        },
+        {
+          "view": "gate",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 7.4,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.9,
+          "cpuP95Ms": 3.3
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgpu",
+      "order": "lane → gate → gate",
+      "trial": 2,
+      "steps": [
+        {
+          "view": "lane",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 24.6,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 1.9,
+          "cpuP95Ms": 4.1
+        },
+        {
+          "view": "gate",
+          "frames": 137,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 233.3,
+          "cpuMaxMs": 246.2,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.9,
+          "cpuP95Ms": 3.3
+        },
+        {
+          "view": "gate",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 7.6,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 3,
+          "cpuP95Ms": 3.3
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgl2",
+      "order": "gate → gate",
+      "trial": 1,
+      "steps": [
+        {
+          "view": "gate",
+          "frames": 1,
+          "frameMedianMs": null,
+          "frameP95Ms": null,
+          "frameMaxMs": null,
+          "cpuMaxMs": 4076.2,
+          "drawsMedian": 389,
+          "drawsMax": 389,
+          "cpuMedianMs": 4076.2,
+          "cpuP95Ms": 4076.2
+        },
+        {
+          "view": "gate",
+          "frames": 148,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 49.9,
+          "cpuMaxMs": 5.4,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.5,
+          "cpuP95Ms": 2.8
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgl2",
+      "order": "gate → gate",
+      "trial": 2,
+      "steps": [
+        {
+          "view": "gate",
+          "frames": 123,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 466.7,
+          "cpuMaxMs": 480.7,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 2.9
+        },
+        {
+          "view": "gate",
+          "frames": 150,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 6.7,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.6,
+          "cpuP95Ms": 3
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgl2",
+      "order": "lane → gate → gate",
+      "trial": 1,
+      "steps": [
+        {
+          "view": "lane",
+          "frames": 149,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 33.4,
+          "cpuMaxMs": 36,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 3.8
+        },
+        {
+          "view": "gate",
+          "frames": 1,
+          "frameMedianMs": null,
+          "frameP95Ms": null,
+          "frameMaxMs": null,
+          "cpuMaxMs": 4057.7,
+          "drawsMedian": 389,
+          "drawsMax": 389,
+          "cpuMedianMs": 4057.7,
+          "cpuP95Ms": 4057.7
+        },
+        {
+          "view": "gate",
+          "frames": 148,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 50,
+          "cpuMaxMs": 5.5,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 2.6
+        }
+      ],
+      "errors": []
+    },
+    {
+      "renderer": "webgl2",
+      "order": "lane → gate → gate",
+      "trial": 2,
+      "steps": [
+        {
+          "view": "lane",
+          "frames": 149,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 33.3,
+          "cpuMaxMs": 37.1,
+          "drawsMedian": 85,
+          "drawsMax": 248,
+          "cpuMedianMs": 2.1,
+          "cpuP95Ms": 4.7
+        },
+        {
+          "view": "gate",
+          "frames": 124,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 450.1,
+          "cpuMaxMs": 465,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 2.7
+        },
+        {
+          "view": "gate",
+          "frames": 151,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 16.8,
+          "cpuMaxMs": 6.4,
+          "drawsMedian": 169,
+          "drawsMax": 389,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 2.6
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

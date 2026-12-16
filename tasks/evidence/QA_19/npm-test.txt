@@ -1,0 +1,9 @@
+# failed 1 WebGL 2
+not ok 269 - Caminar accepts keyboard and touch, releases input and restores the guided tour
+# tests 289
+# pass 288
+# fail 1
+--- rerun: node --test tests/traversal.test.mjs
+# tests 15
+# pass 15
+# fail 0
