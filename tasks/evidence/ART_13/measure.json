@@ -1,0 +1,273 @@
+{
+  "base": "adf0863f33",
+  "branch": "065596d",
+  "headless": true,
+  "note": "Headless Chrome with SwiftShader allowed on the development Mac. Not a physical hardware measurement.",
+  "bytes": {
+    "base": {
+      "total": 21631097,
+      "mainJs": 1002290
+    },
+    "branch": {
+      "total": 21639111,
+      "mainJs": 1010304
+    }
+  },
+  "runs": [
+    {
+      "variant": "base",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 143,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3.3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 428,
+          "cpuMedianMs": 6.6,
+          "cpuP95Ms": 7.1,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 143,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3.1,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 428,
+          "cpuMedianMs": 6.7,
+          "cpuP95Ms": 7.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 143,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.8,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 428,
+          "cpuMedianMs": 6,
+          "cpuP95Ms": 6.8,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 143,
+          "cpuMedianMs": 2.2,
+          "cpuP95Ms": 2.5,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 428,
+          "cpuMedianMs": 5.7,
+          "cpuP95Ms": 6.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "Touch WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": true,
+      "phases": {
+        "standing": {
+          "draws": 146,
+          "cpuMedianMs": 3,
+          "cpuP95Ms": 4,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        },
+        "walking": {
+          "draws": 432,
+          "cpuMedianMs": 7,
+          "cpuP95Ms": 7.7,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 150,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.8,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 435,
+          "cpuMedianMs": 6.9,
+          "cpuP95Ms": 7.3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 150,
+          "cpuMedianMs": 2.2,
+          "cpuP95Ms": 3.9,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 435,
+          "cpuMedianMs": 6.9,
+          "cpuP95Ms": 7.3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 150,
+          "cpuMedianMs": 2.4,
+          "cpuP95Ms": 2.7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 435,
+          "cpuMedianMs": 6,
+          "cpuP95Ms": 6.7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 150,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 435,
+          "cpuMedianMs": 6,
+          "cpuP95Ms": 7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "Touch WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": true,
+      "phases": {
+        "standing": {
+          "draws": 153,
+          "cpuMedianMs": 2.9,
+          "cpuP95Ms": 3.7,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        },
+        "walking": {
+          "draws": 439,
+          "cpuMedianMs": 7.1,
+          "cpuP95Ms": 7.9,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "dev-stills",
+      "config": "webgpu",
+      "errors": []
+    },
+    {
+      "variant": "dev-stills",
+      "config": "webgl2",
+      "errors": []
+    }
+  ],
+  "evacuation": {
+    "cleared": true,
+    "present": 0
+  },
+  "restored": 19
+}

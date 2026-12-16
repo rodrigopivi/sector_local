@@ -1,0 +1,2 @@
+{"pelvis":308,"torso":768,"belt":272,"head":2428,"eyes":512,"short":693,"long":931,"bun":931,"hat":600,"moustache":120,"glasses":420,"upper":320,"fore":256,"hand":436,"thigh":288,"shin":288,"shoe":484,"skirt":280,"bag":424,"shadow":16}
+instances x triangles (upper bound, all styles counted): 244093
