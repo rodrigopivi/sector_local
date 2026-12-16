@@ -52,6 +52,24 @@ async function start() {
   },(dx,dy)=>walk.orbit(dx,dy))
   const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true))
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
+  // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
+  if(import.meta.env.DEV){
+    try{
+      const {installDebug}=await import('./debug')
+      const debug=installDebug({renderer,scene,walk})
+      // Time each rendered frame from walk.advance to the end of lighting.render without touching tick().
+      const advance=walk.advance,render=lighting.render
+      let begin:number|undefined
+      walk.advance=dt=>{begin=performance.now();return advance(dt)}
+      lighting.render=changed=>{
+        render(changed)
+        if(begin===undefined)return
+        const end=performance.now()
+        debug.frame(end,end-begin)
+        begin=undefined
+      }
+    }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
+  }
   const params=new URLSearchParams(location.search)
   if(params.has('play'))walk.toggleWalk()
   const quality=params.get('quality')
