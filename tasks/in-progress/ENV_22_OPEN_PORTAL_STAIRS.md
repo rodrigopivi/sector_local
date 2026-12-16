@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_17, ANIM_04
 Priority: required
 Owner: codex
-Writes: src/portalStairs.ts, src/arcadeBuilding.ts, src/portales.ts, src/traversal.ts, src/follow.ts, tests/portalStairs.test.mjs, tasks/evidence/ENV_22, README.md
+Writes: src/portalStairs.ts, src/arcadeBuilding.ts, src/portales.ts, src/traversal.ts, src/follow.ts, tests/portalStairs.test.mjs, tests/traversal.test.mjs, tasks/evidence/ENV_22, README.md
 Blocked by: none
 
 ## Outcome
