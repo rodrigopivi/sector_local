@@ -21,7 +21,8 @@ function stairSigns(){
   if(typeof document==='undefined')return null
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=512
-  const ctx=canvas.getContext('2d')!
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return null
   ctx.fillStyle='#15403c'
   ctx.fillRect(0,0,512,512)
   ctx.textAlign='center'
