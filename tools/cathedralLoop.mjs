@@ -34,7 +34,7 @@ export const WEST_X=-54,EAST_X=62.4,LANE_Z=-120.6,FRONT_Z=-66
 // Rear rails at Z −127 between the street walls (src/barriers.ts). The capsule
 // stops 0.68 m short of the rail axis: half the weighted feet plus the radius.
 export const RAIL_Z=-127,RAIL_STOP=RAIL_Z+.68
-export const STREETS={west:{outer:-58,inner:-50},east:{outer:67,inner:58}}
+export const STREETS={west:{outer:-63.6,inner:-50},east:{outer:73.3,inner:58}}
 // Cathedral door axes (local X −38, 0 and 38) 6 m outside and 6 m inside the
 // façade, from the Cathedral frontage transform. The test checks them.
 export const DOORS=[
@@ -76,16 +76,28 @@ const push=(label,keys,from,bound)=>({op:'push',label,keys,from,bound})
 function rails(side){
   const {outer,inner}=STREETS[side]
   const out=Math.sign(outer)>0?'d':'a',inn=out==='d'?'a':'d'
-  const z=-123.4,ox=outer-Math.sign(outer)*.75,ix=inner+Math.sign(outer)*.75
+  // Approach from the roadway outside the inward-folded leaves. Aim the
+  // diagonal at the actual rail end, clear of the shop wall at z = -125.
+  const z=-123.4,sign=Math.sign(outer),axis=side==='west'?WEST_X:EAST_X
+  const ox=outer-sign*.85,ix=inner+sign*.85
   return [
     push(side+'-outer','w',[ox,z],{zMin:RAIL_STOP}),
-    push(side+'-outer-corner','w'+out,[ox,z],{zMin:RAIL_STOP}),
+    push(side+'-outer-corner','w'+out,[outer-sign*3.8,z],{zMin:RAIL_STOP}),
     push(side+'-inner','w',[ix,z],{zMin:RAIL_STOP}),
-    push(side+'-inner-corner','w'+inn,[ix,z],{zMin:RAIL_STOP}),
+    push(side+'-inner-corner','w'+inn,[inner+sign*3.8,z],{zMin:RAIL_STOP}),
+    go(axis,LANE_Z,{stop:true}),
   ]
 }
 function doors(order){
-  return order.flatMap(d=>[go(...d.out),go(...d.in,{stop:true}),explore('Nave'),go(...d.out)])
+  // Both transverse arches are gated. Turn around each front pier on
+  // the plaza side and enter through the matching gap in the front fence.
+  const street=d=>d.local>0?EAST_X:WEST_X
+  const first=order[0],last=order.at(-1)
+  return [
+    go(street(first),-51),go(first.out[0],-51,{stop:true}),
+    ...order.flatMap(d=>[go(...d.out),go(...d.in,{stop:true}),explore('Nave'),go(...d.out)]),
+    go(last.out[0],-51),go(street(last),-51,{stop:true}),
+  ]
 }
 const lane=x=>[
   go(GATE.x,LANE_Z,{stop:true}),explore('Pasaje de la Catedral'),
@@ -404,14 +416,15 @@ async function runLoop(browser,url,spec){
     await page.evaluate(()=>{window.qaTrack=[]})
     tol??=1.1
     let jumped=jumpAt===undefined,ground=0,peak=-Infinity,f=await feet()
-    const legSamples=[]
+    let nearest=Infinity,lastProgress=start
     while(Math.hypot(to[0]-f.x,to[1]-f.z)>tol){
-      if(now()-start>300)throw new Error(spec+' stuck before '+to+' at '+JSON.stringify(f))
+      const remaining=Math.hypot(to[0]-f.x,to[1]-f.z)
+      if(remaining<nearest-.1){nearest=remaining;lastProgress=now()}
+      if(now()-lastProgress>12 || now()-start>300)throw new Error(spec+' stuck before '+to+' at '+JSON.stringify(f))
       await apply(steer(state,f,to,{input,pace:speed,now:now()}))
       if(!jumped && Math.hypot(to[0]-f.x,to[1]-f.z)<jumpAt){jumped=true;ground=f.y;await press('.jump','Space')}
       await sleep(40)
       f=await feet()
-      legSamples.push(f)
       if(jumpAt!==undefined && jumped)peak=Math.max(peak,f.y-ground)
     }
     // Settle, then finish a stop at walking pace so the braking overshoot of
@@ -448,7 +461,10 @@ async function runLoop(browser,url,spec){
     await still(300)
     let back
     for(const point of recovery(await feet(),step.from))back=await goTo(point,{tol:.35,speed:'walk'})
-    const held=(step.bound.zMin===undefined || worst.z>=step.bound.zMin-.02)&&(step.bound.zMax===undefined || worst.z<=step.bound.zMax+.02)
+    // Require contact. Stopping short against unrelated geometry is a failure.
+    const [side,end]=step.label.split('-')
+    const targetX=step.label==='gate'?GATE.x:STREETS[side][end]
+    const held=Math.abs(worst.z-(step.bound.zMin??step.bound.zMax))<=.02 && Math.abs(worst.x-targetX)<1.6
     return {label:step.label,worst:{x:round(worst.x),z:round(worst.z)},jump:round(peak),held,recovered:Math.hypot(back.feet.x-step.from[0],back.feet.z-step.from[1])<.5}
   }
   async function pauseCheck(keys){
@@ -582,6 +598,7 @@ async function loops(){
     }
   }finally{await browser.close();await server.close()}
   writeFileSync(OUT+'loops.json',JSON.stringify({headless:true,hardware:await probeHardware(),runs:results.map(({events,...r})=>r)},null,2)+'\n')
+  if(results.some(r=>r.failures))throw new Error('Cathedral loop checks failed. See '+OUT+'loops.json')
 }
 async function probeHardware(){
   const browser=await launch()

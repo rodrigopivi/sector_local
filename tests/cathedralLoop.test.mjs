@@ -94,6 +94,11 @@ for(const input of ['keyboard','touch'])for(const pace of PACES)for(const direct
     for(const e of pushes){
       if(e.bound.zMin!==undefined)assert.ok(e.worst.z>=e.bound.zMin-1e-6,e.label+' crossed to '+e.worst.z)
       if(e.bound.zMax!==undefined)assert.ok(e.worst.z<=e.bound.zMax+1e-6,e.label+' entered '+e.worst.z)
+      assert.ok(Math.abs(e.worst.z-(e.bound.zMin??e.bound.zMax))<.001,e.label+' missed contact '+JSON.stringify(e.worst))
+      if(e.label!=='gate'){
+        const [side,end]=e.label.split('-')
+        assert.ok(Math.abs(e.worst.x-STREETS[side][end])<1.6,e.label+' missed end '+JSON.stringify(e.worst))
+      }
       assert.ok(e.jump>.6 && e.reached && e.recovered,e.label)
     }
     assert.deepEqual(log.filter(e=>e.op==='explore' && e.expect==='Nave').length,3)
@@ -108,12 +113,12 @@ test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets 
   for(const {axis,at,lo,hi} of exits)for(const end of [lo,hi])for(const hz of [30,120]){
     const along=axis==='x'?'z':'x'
     // Approach from the walkable side, which is the side nearer the plaza.
-    const side=axis==='x'?(at<0?1:-1):(at<0?1:-1)
+    const side=at<0?1:-1
     const inward=end===lo?1:-1
     for(const slant of [0,-1]){
-      const start={[axis]:at+side*2.2,[along]:end+inward*.7}
+      const start={[axis]:at+side*2.2,[along]:end+inward*(slant===0?.7:2.3)}
       const p=player([start.x,start.z])
-      if(Math.hypot(p.feet.x-start.x,p.feet.z-start.z)>1e-6)continue
+      assert.ok(Math.hypot(p.feet.x-start.x,p.feet.z-start.z)<1e-6)
       const dir={[axis]:-side,[along]:slant*inward}
       let worst=Infinity
       for(let i=0;i<hz*1.5;i++){
@@ -121,6 +126,7 @@ test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets 
         worst=Math.min(worst,side*(p.feet[axis]-at))
       }
       assert.ok(worst>=.68-1e-6,[axis,at,end,hz,slant,worst].join(' '))
+      assert.ok(Math.abs(worst-.68)<.001,JSON.stringify({axis,at,end,slant,worst}))
       const back={x:p.feet.x,z:p.feet.z}
       for(let i=0;i<hz;i++)p.step(1/hz,-dir.x,-dir.z,false,false)
       assert.ok(Math.hypot(p.feet.x-back.x,p.feet.z-back.z)>1.5,'stuck at '+[axis,at,end])
