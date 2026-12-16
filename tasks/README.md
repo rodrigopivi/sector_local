@@ -36,6 +36,7 @@ Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the n
 | CORE | Browser runtime, state, movement and loading |
 | ART | Materials, lighting, optimization and ambient life |
 | ENV | Architecture, props, terrain and tunnels |
+| ANIM | Character movement, gait, foot placement and secondary motion |
 | INPUT | Desktop and touch actions |
 | UI | Interface, settings and languages |
 | STORY | Narrative, riddles and ending |
