@@ -282,5 +282,6 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       return player.feet
     },
   })
-  return {advance,orbit,toggleWalk,get paused(){return pause.open}}
+  // Read-only feet position while walking, for ambient reactions such as pigeons (ART_04).
+  return {advance,orbit,toggleWalk,get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

@@ -7,6 +7,7 @@ import { calibrationScene } from './calibration'
 import { plazaScene } from './plaza'
 import { setupWalk } from './walk'
 import { setupTour } from './tour'
+import { pigeons, type Threat } from './pigeons'
 
 const status = document.querySelector('footer')!
 async function start() {
@@ -71,6 +72,24 @@ async function start() {
       }
     }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
   }
+  // Pigeon flocks scatter from the walking player and from a 'tremor' event
+  // dispatched on the canvas (ART_04). The guided tour camera never alarms them.
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+  const flocks=pigeons({reduced:()=>reducedMotion.matches})
+  scene.add(flocks.root)
+  if(import.meta.env.DEV)Object.assign(window,{__pigeons:flocks})
+  renderer.domElement.addEventListener('tremor',event=>{
+    const origin=(event as CustomEvent<{x:number,z:number}|undefined>).detail
+    flocks.scatter(origin && Number.isFinite(origin.x) && Number.isFinite(origin.z)?origin:undefined)
+  })
+  let lastX:number|undefined,lastZ=0
+  function threat(dt:number):Threat|null{
+    const near=walk.feet
+    if(!near){lastX=undefined;return null}
+    const speed=lastX===undefined || !dt?0:Math.hypot(near.x-lastX,near.z-lastZ)/dt
+    lastX=near.x;lastZ=near.z
+    return {x:near.x,z:near.z,speed}
+  }
   const params=new URLSearchParams(location.search)
   if(params.has('play'))walk.toggleWalk()
   const quality=params.get('quality')
@@ -110,6 +129,7 @@ async function start() {
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
       const moved=walk.advance(dt)
+      flocks.update(dt,threat(dt))
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       lighting.render(moved)
