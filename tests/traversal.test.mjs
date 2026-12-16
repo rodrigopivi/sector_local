@@ -150,6 +150,69 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
     // Wait for the canvas swap as well as the DOM overlay on WebGL 2.
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
     await capture('walk')
+    await page.evaluate(()=>{
+      window.actions=[]
+      document.querySelector('canvas').addEventListener('plaza-action',e=>window.actions.push(e.detail))
+    })
+    const actions=()=>page.evaluate(()=>window.actions)
+    const waitForMovement=()=>page.waitForFunction(()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet)[2]<34.6)
+    if(touch){
+      const session=await page.context().newCDPSession(page)
+      const send=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
+      const pad=await page.locator('.pad').boundingBox()
+      const use=await page.locator('.explore').boundingBox()
+      const thumb={x:pad.x+52,y:pad.y-18,id:1}
+      const look={x:275,y:355,id:2}
+      const tap={x:use.x+20,y:use.y+20,id:3}
+      await send('touchStart',{...thumb,y:pad.y+20})
+      await send('touchMove',thumb)
+      await send('touchStart',thumb,look)
+      await send('touchMove',thumb,{...look,x:180})
+      await send('touchStart',thumb,{...look,x:180},tap)
+      await waitForMovement()
+      await page.waitForFunction(()=>Math.abs(JSON.parse(document.querySelector('.walk-toggle').dataset.feet)[0])>.1)
+      await send('touchEnd')
+      assert.ok((await actions()).some(e=>e.action==='sprint' && e.pressed))
+      await capture('explore')
+      await page.locator('.pause').tap()
+    }else{
+      await page.keyboard.down('w')
+      await waitForMovement()
+      await page.keyboard.down('e')
+      await page.keyboard.down('e')
+      await page.keyboard.up('e')
+      await page.keyboard.press('p')
+    }
+    assert.deepEqual((await actions()).filter(e=>e.action==='interact').map(e=>e.pressed),[true,false])
+    assert.match(await page.locator('.walk-hud output').textContent(),/Plaza de Armas/)
+    await page.locator('dialog[open]').waitFor()
+    const paused=await feet()
+    await capture('paused')
+    await page.keyboard.press('e',{delay:100})
+    assert.deepEqual(await feet(),paused)
+    assert.equal((await actions()).filter(e=>e.action==='interact').length,2)
+    await page.getByText('Continuar',{exact:true}).click()
+    await page.keyboard.up('w')
+    await page.waitForTimeout(130)
+    assert.deepEqual(await feet(),paused)
+    if(!touch){
+      await page.mouse.click(630,325)
+      await page.waitForFunction(()=>!!document.pointerLockElement)
+      for(const button of ['left','right'])await page.mouse.click(610,310,{button})
+      for(const key of ['r','h','f'])await page.keyboard.press(key)
+      for(const action of ['reload','hint','flashlight','shoot','aim'])
+        assert.deepEqual((await actions()).filter(e=>e.action===action).map(e=>e.pressed),[true,false])
+      await page.keyboard.press('Escape')
+      await page.waitForFunction(()=>!document.pointerLockElement)
+    }
+    await page.keyboard.down('a')
+    await page.setViewportSize({width:touch?844:1180,height:touch?390:700})
+    await page.waitForFunction(()=>window.actions.some(e=>e.action==='left' && !e.pressed))
+    await page.keyboard.up('a')
+    if(touch)await capture('landscape')
+    await toggle.click()
+    await toggle.click()
+
     if(touch){
       const session=await page.context().newCDPSession(page)
       const r=await page.getByRole('button',{name:'Moverse'}).boundingBox()

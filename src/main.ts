@@ -76,12 +76,23 @@ async function start() {
   let pacer=makePacer()
   touch.addEventListener('change',()=>{pacer=makePacer()})
   document.addEventListener('visibilitychange',()=>pacer.reset())
+  let pauseStart:number|undefined,pausedMs=0
   function tick(ms:number) {
+    if(walk.paused){
+      pauseStart??=ms
+      pacer.reset()
+      requestAnimationFrame(tick)
+      return
+    }
+    if(pauseStart!==undefined){
+      pausedMs+=ms-pauseStart
+      pauseStart=undefined
+    }
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
       const moved=walk.advance(dt)
       lighting.advance(dt)
-      animate(ms/1000)
+      animate((ms-pausedMs)/1000)
       lighting.render(moved)
     }
     requestAnimationFrame(tick)

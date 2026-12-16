@@ -4,9 +4,11 @@
 
 ## Explore in third person
 
-Append `?play` to the local URL or choose **Caminar** in the tour. One visible protagonist starts on the south path facing the fountain. Drag to orbit independently or click the scene to capture the mouse where supported. Press **Esc** to release it. Scroll to zoom and press **C** to restore the default view behind the character. Use **WASD** to walk relative to the camera, hold **Shift** to sprint and press **Space** to jump. On touch screens, steer with the left pad, drag the view with another finger and tap **Saltar**. With the mouse free, **Esc** or **Volver al recorrido** restores the selected guided viewpoint and slider position. Re-entering starts a fresh walk.
+Append `?play` to the local URL or choose **Caminar** in the tour. One visible protagonist starts on the south path facing the fountain. Drag to orbit independently or click the scene to capture the mouse where supported. Press **Esc** to release it. Scroll to zoom and press **C** to restore the default view behind the character. Use **WASD** to walk relative to the camera, hold **Shift** to sprint and press **Space** to jump. Press **E** to explore your surroundings and **H** for a hint. Press **P** or select **Ⅱ** to pause. Resume with **P**, **Esc** or **Continuar**. On touch screens, steer with the left pad, pull beyond its edge to sprint, drag the scene with another finger and tap **Saltar** or **Explorar**. Pause, blur and resizing release held inputs. With the mouse free, **Esc** or **Volver al recorrido** restores the selected guided viewpoint and slider position. Re-entering starts a fresh walk.
 
 Walk around the chained fountain garden, cross the road and pass through the central gate to climb the Cathedral steps. Turn left at the central crossing for the organ. The camera moves closer when a wall or column is behind you, then pulls back as you clear it. The base URL still opens the guided tour. See the [third-person traversal review](tasks/evidence/CORE_07/README.md). This traversal preview has no story objectives yet.
+
+While walking, the canvas emits `plaza-action` events with `detail: { action, pressed }` for the first press and final release of a logical button. See [the action map](src/input.ts). The first mouse click captures the pointer. Subsequent mouse buttons and the reserved R and F keys only report intent. Story and encounter modules must validate context before responding. The current exploration feedback uses in-game distances and grants no progression.
 
 ## Guided tour
 
