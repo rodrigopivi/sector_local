@@ -27,7 +27,7 @@ export function clearance(p:Position,dx:number,dz:number,distance:number,low:num
   return limit
 }
 
-export function followCamera(camera:PerspectiveCamera,blocks:Block[]){
+export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairClearance?:(x:number,z:number)=>number}){
   let yaw=0,pitch=-.15,distance=3.5,desired=3.5,reach=3.5
   let base:number|undefined
   function orbit(x:number,y:number){
@@ -60,8 +60,10 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[]){
     if(Math.abs(reach-limit)<.001)reach=limit
     // Look down over the shoulders in tight spaces instead of entering the head.
     const close=1-MathUtils.smoothstep(reach,.25,Math.min(2.15,distance*.85))
-    const height=MathUtils.lerp(rise,1.96,close)
-    camera.position.set(feet.x+x*reach,target+height,feet.z+z*reach)
+    const cx=feet.x+x*reach,cz=feet.z+z*reach
+    const uphill=blocks.stairClearance?.(cx,cz)??-Infinity
+    const height=Math.max(MathUtils.lerp(rise,1.96,close),uphill+.65-target)
+    camera.position.set(cx,target+height,cz)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
   }
   return {orbit,zoom,center,follow,get yaw(){return yaw}}

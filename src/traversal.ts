@@ -1,3 +1,5 @@
+import { stairPlan } from './portalStairs'
+import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
 import { exits } from './barriers'
@@ -41,11 +43,48 @@ export function collisionLayout(bays:Counts,floor:number){
   const galleries=Object.keys(bays).map(key=>{
     const name=key as keyof Counts
     const edge=frontage(name)
-    const {columns,pier}=bayLayout(edge.length,bays[name],floor)
-    for(const x of columns)block(edge.world(x,0),pier*1.34,1.48,edge.yaw)
-    // Shop doors stay closed. Keep the full covered walkway accessible.
-    block(edge.world(0,-15),edge.length+.8,20.5,edge.yaw)
-    return edge
+    const {columns,centers,pier,pitch}=bayLayout(edge.length,bays[name],floor)
+    const stair=stairPlan(centers,pitch,floor)
+    const {lane,back,end,front,x}=stair
+    const half=edge.length/2,rear=shopFront-buildingDepth[name]
+    function wall(left:number,right:number,far:number,near:number){
+      block(edge.world((left+right)/2,(far+near)/2),right-left,near-far,edge.yaw)
+    }
+    const left=x-lane*1.5,right=x+lane*1.5
+    for(const axis of columns)block(edge.world(axis,0),pier*1.34,1.48,edge.yaw)
+    // The left lane enters the stairwell. All other shop doors stay shut.
+    wall(-half-.4,left+.16,rear,-4.75)
+    wall(x-lane/2-.16,half+.4,rear,-4.75)
+    wall(left,right,end-.2,end+.12)
+    function gallery(){
+      wall(-half,half,-.67,.2)
+      for(const sign of [-1,1])wall(sign*half-.1,sign*half+.1,-6,0)
+      wall(-half,left+.16,end,-4.75)
+      wall(right-.16,half,end,-4.75)
+      wall(left,right,end-.2,end+.12)
+      for(const offset of [-lane/2,lane/2]){
+        wall(x+offset-.16,x+offset+.16,back-.12,-4.75)
+      }
+      wall(left,x-lane/2,-6.13,-4.75)
+      wall(x+lane/2,right,-6.13,-4.75)
+      if(name==='Municipal')for(const axis of centers){
+        wall(axis-1,axis+1,-1.34,-.54)
+        if(axis!==x)wall(axis-1,axis+1,-4.5,-3.63)
+      }
+    }
+    function roof(){
+      wall(-half,half,-.55,.15)
+      wall(-half,half,rear,rear+.44)
+      for(const sign of [-1,1]){
+        wall(sign*half-.35,sign*half+.35,rear,0)
+        const center=sign*edge.length*.28,w=edge.length*.12+.18
+        const mid=(rear+shopFront)/2,d=buildingDepth[name]*.255+.18
+        wall(center-w,center+w,mid-d,mid+d)
+      }
+      for(const axis of [x+lane/2,right])wall(axis-.16,axis+.16,back,front+.07)
+      wall(x+lane/2,right,back-.12,back+.12)
+    }
+    return {...edge,stair,gallery,roof}
   })
   const church=(x:number,z:number,w:number,d:number)=>block(cathedral.world(x,z),w,d,cathedral.yaw)
   for(const sign of [-1,1]){
@@ -81,13 +120,44 @@ export function collisionLayout(bays:Counts,floor:number){
   for(const [x,z] of [[-57,-74],[66,-72],[-56,57],[66,58]] as const)
     block({x:x+Math.sign(x)*10,z:z+Math.sign(z)*10},20.4,20.4)
 
-  return {blocks,galleries}
+  // Keep the same array for the follow camera and collider overlays.
+  const groundBlocks=blocks.slice()
+  function select(edge:typeof galleries[number],level:number){
+    blocks.length=0
+    if(level===0)blocks.push(...groundBlocks)
+    else if(level===1)edge.gallery()
+    else edge.roof()
+  }
+  return {blocks,galleries,select}
 }
 
 export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
-  const {blocks,galleries}=collisionLayout(bays,floor)
+  const {blocks,galleries,select}=collisionLayout(bays,floor)
   const lawns=Object.values(plan.lawns)
+  let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
+    // Switch the horizontal collision set halfway up each enclosed run.
+    // The two sets have identical side clearances there. Airborne height
+    // never selects a floor, so jumping cannot bypass a wall or railing.
+    for(const edge of galleries){
+      if(building && building!==edge)continue
+      const q=edge.local(p),s=edge.stair
+      const offset=q.x-s.x
+      const lower=Math.abs(offset+s.lane)<s.lane/2 && level!==2
+      const upper=Math.abs(offset-s.lane)<s.lane/2 && level!==0
+      if((lower || upper) && q.z<=s.front && q.z>=s.back){
+        const next=q.z<s.middle?1:upper?2:0
+        if(next!==level){
+          level=next
+          building=level?edge:undefined
+          select(edge,level)
+        }
+        return .08+(upper?floor:0)+s.tread(q.z,upper)*s.rise
+      }
+      if(level===2)return floor*2+(q.z>shopFront? .01:.08)
+      if(level===1)return floor+(q.z>shopFront? .101:.08)
+      if(lower && q.z<shopFront)return .08
+    }
     const {x,z}=cathedral.local(p)
     if(Math.abs(x)<=46.2 && z<15.4){
       if(z<=0)return .43
@@ -187,5 +257,23 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       }
     }
   }
+  // The camera may be several metres uphill behind a descending player.
+  // Sample the continuous incline above the noses to avoid camera bob.
+  function stairClearance(x:number,z:number){
+    for(const edge of galleries){
+      if(building && building!==edge)continue
+      const q=edge.local({x,z}),s=edge.stair
+      const upper=q.x>s.x
+      if(upper && level===0 || !upper && level===2)continue
+      if(upper && level===1 && edge.local(feet).z>s.front)continue
+      if(Math.abs(q.x-s.x-(upper?s.lane:-s.lane))>s.lane/2)continue
+      if(q.z<s.back-2 || q.z>s.front+6)continue
+      const depth=upper?q.z-s.back:s.front-q.z
+      return .08+(upper?floor:0)+clamp(depth/s.going,0,s.steps)*s.rise+s.rise
+    }
+    return -Infinity
+  }
+  // Keep collider snapshots serializable for debug tooling.
+  Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
   return {feet,step,stop,blocks,get airborne(){return !grounded}}
 }

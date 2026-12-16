@@ -1,12 +1,13 @@
+import { stairPlan } from './portalStairs'
 import { arcadeBuilding, buildingDepth, frontage } from './arcadeBuilding'
 import { materialColor, texture, uv } from 'three/tsl'
 import { arcadeFinish, arcadeGrain, archProfile, archStones } from './arcadeFinish'
 import { arcadePools } from './fixtureLight'
 import { arcadeTile, cutBlock, weathered } from './stone'
 import {
-  BoxGeometry, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
+  BoxGeometry, CanvasTexture, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
   Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, MeshStandardNodeMaterial, PlaneGeometry, RingGeometry, Shape,
-  SphereGeometry, TorusGeometry, Vector3, type BufferGeometry, type PerspectiveCamera,
+  SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3, type BufferGeometry, type PerspectiveCamera,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { bayLayout } from './bays'
@@ -14,6 +15,31 @@ import { bayLayout } from './bays'
 type Portal = 'Flores'|'Municipal'|'San Agustín'
 const iron=0x282929, plaster=0xf3ecdd, wood=0x945f3c, glass=0x647d86, dark=0x242321
 const sides=[-1,1]
+
+// One local atlas for the small painted wayfinding plaques on all three runs.
+function stairSigns(){
+  if(typeof document==='undefined')return null
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=512
+  const ctx=canvas.getContext('2d')!
+  ctx.fillStyle='#15403c'
+  ctx.fillRect(0,0,512,512)
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  ctx.strokeStyle=ctx.fillStyle='#ffdfa0'
+  ctx.lineWidth=4
+  for(const [i,label] of ['ESCALERA','GALERÍA','AZOTEA','BAJADA'].entries()){
+    const y=i*128
+    ctx.strokeRect(9,y+9,494,110)
+    ctx.font='bold 66px Georgia, serif'
+    ctx.fillText(label,256,y+70,450)
+  }
+  const map=new CanvasTexture(canvas)
+  map.colorSpace=SRGBColorSpace
+  map.anisotropy=4
+  return map
+}
+const signs=new MeshStandardMaterial({map:stairSigns(),roughness:.68})
 
 // Merge a single module by material, then instance it at each measured station.
 export function portales(name:Portal,length:number,count:number,floor:number,sillar:MeshStandardMaterial) {
@@ -60,6 +86,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       rgb[3*i]=c.r*shade
       rgb[3*i+1]=c.g*shade
       rgb[3*i+2]=c.b*shade
+      if(m===signs)continue
       if(m===plain){
         if(!board)uv.setXY(i,0,0)
         else {
@@ -149,12 +176,111 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     put(new CylinderGeometry(.25,.045,.18,6),0,y-.31,z,iron,plain)
   }
   // Separate exterior stone from the occlusion under the covered walk.
-  arcadeBuilding(name,length,floor,box,(x,y,z,w,h,d,c)=>box(x,y,z,w,h,d,c,plain))
+  const stairs=stairPlan(centers,pitch,floor)
+  arcadeBuilding(name,length,floor,stairs,box,(x,y,z,w,h,d,c)=>box(x,y,z,w,h,d,c,plain))
   // Only interior stations get party walls. The two end stations have
   // fenestrated side elevations and must stay open behind their shutters.
   const span=buildingDepth[name]-.65
   for(const x of columns.slice(1,-1))
     box(x,floor,frontage-.29-span/2,.19,2*floor,span,tint)
+  {
+    const {x,lane,front,back,end,steps,rise,going,middle}=stairs
+    // A return passage separates the two flights. Recessed courses,
+    // darker skirting and oak rails make the narrow hall readable.
+    function plaque(row:number,cx:number,y:number,z:number,w:number,dir=1){
+      box(cx,y,z,w+.055,w/4+.052,.072,iron,plain)
+      const face=new PlaneGeometry(w,w/4).rotateY(dir===1?0:Math.PI)
+      const uv=face.getAttribute('uv')
+      for(let j=0;j<uv.count;j++)uv.setY(j,(3-row+uv.getY(j))/4)
+      put(face,cx,y,z+dir*.04,0xffffff,signs)
+    }
+    const depth=frontage-back
+    box(x,floor,end,pitch,2*floor,.22,tint)
+    for(const sign of sides){
+      const divider=x+sign*lane/2
+      box(divider,floor,(frontage+back)/2,.16,2*floor,depth,plaster)
+      box(divider,floor+.34,(frontage+back)/2,.21,.5,depth,0x978676)
+      box(divider,floor+1.12,(frontage+back)/2,.23,.085,depth,wood,plain)
+      box(divider,floor,back,.24,2*floor,.24,tint)
+    }
+    for(const upper of [false,true]){
+      const base=upper?floor:0,sign=upper?1:-1
+      const axis=x+sign*lane
+      for(let i=0;i<steps;i++){
+        const z=(upper?back:front)+sign*(i+.5)*going
+        const top=base+.08+(i+1)*rise
+        box(axis,top-.252,z,lane-.16,.376,going,0xa99682)
+        box(axis,top-.032,z-sign*.013,lane-.16,.064,going+.026,0xe6d8c3)
+      }
+      const incline=Math.atan2(floor,front-back)
+      for(const side of sides){
+        const rail=axis+side*(lane/2-.19)
+        for(const dy of [.21,1.02]){
+          put(new BoxGeometry(.081,.082,Math.hypot(front-back,floor)).rotateX(-sign*incline),
+            rail,base+floor/2+dy+.08,middle,dy===.21?iron:wood,plain)
+        }
+        for(let i=0;i<steps;i+=3){
+          const z=(upper?back:front)+sign*(i+.5)*going
+          box(rail,base+(i+1)*rise+.55,z,.039,.99,.039,iron,plain)
+        }
+      }
+      // A framed opening on each level. Keep the landing clear of shops.
+      const door=upper?x:x-lane
+      for(const side of sides){
+        const w=pitch/2+side*(x-door)-lane/2
+        if(w>.01)box(door+side*(lane+w)/2,base+floor/2,frontage-.18,w,floor,.36,tint)
+        box(door+side*lane/2,base+2,frontage,.24,4,.58,plaster)
+        box(door+side*lane/2,base+.42,frontage,.33,.84,.67,0x948578)
+      }
+      box(door,base+floor/2+2,frontage-.18,lane,floor-4,.36,tint)
+      box(door,base+4,frontage,lane+.54,.26,.68,plaster)
+      for(const side of sides){
+        for(let k=0;k<6;k++)box(door+side*lane/2,base+1.094+.484*k,frontage+.306,
+          .27,.474,.075,0xe2d8c7)
+        // Closed shutters flank the stair, in the same palette as the shops.
+        const panel=x+side*lane
+        if(panel===door)continue
+        box(panel,base+1.91,frontage+.025,lane*.72,2.36,.12,0x49392f,plain)
+        for(let k=-4;k<=4;k++)box(panel+k*lane*.072,base+1.91,frontage+.106,
+          lane*.069,2.24,.068,0x426661,plain)
+        for(const dy of [.86,2.96])box(panel,base+dy,frontage+.16,lane*.72,.114,.085,0x385751,plain)
+        box(panel,base+.67,frontage+.09,lane*.86,.15,.4,base?plaster:0xab9b85)
+      }
+      plaque(upper?3:0,door,base+3.5,frontage+.15,lane-.23)
+    }
+    // Face the visitor arriving at the return landing from either direction.
+    for(const [i,label] of [3,1,2].entries()){
+      const cx=x+(i-1)*lane
+      box(cx,floor+3.32,back,lane,.68,.17,0x544236,plain)
+      plaque(label,cx,floor+3.32,back-.13,lane-.25,-1)
+    }
+    for(const side of sides){
+      const cx=x+side*lane
+      plaque(1,cx,floor+2.21,end+.155,lane-.39)
+      plaque(side===-1?2:3,cx,floor+1.6,end+.155,lane-.39)
+      for(const dy of [1.6,2.21]){
+        const dx=cx-side*lane*.48
+        for(const a of sides)put(new BoxGeometry(.20,.045,.036).rotateZ(side*a*.71),
+          dx,floor+dy+a*.06,end+.148,0x385751,plain)
+      }
+    }
+    // Guard the roof opening on three sides and the outer gallery edge.
+    const roof=floor*2
+    for(const side of sides){
+      const rail=x+lane+side*lane/2
+      box(rail,roof+.55,middle,.18,.98,front-back,tint)
+      box(rail,roof+1.08,middle,.26,.1,front-back+.16,plaster)
+      box(side*length/2,roof+.45,-2.88,.25,.86,5.8,tint)
+      box(side*length/2,roof+.93,-2.88,.32,.11,5.8,plaster)
+    }
+    box(x+lane,roof+.55,back,lane,.98,.18,tint)
+    box(x+lane,roof+1.08,back,lane,.1,.26,plaster)
+    // Lime joints segment the exposed roof deck.
+    for(const axis of columns.slice(1,-1))box(axis,roof+.012,-2.88,.018,.006,5.72,0x988c80)
+    for(const z of [-1.56,-2.96,-4.36])box(0,roof+.012,z,length,.006,.018,0x988c80)
+    box(0,roof+.35,-.15,length,.67,.26,tint)
+    box(0,roof+.735,-.15,length,.1,.33,plaster)
+  }
   repeat([0],weathered(stone))
 
   // A continuous floor and a strip of curb along each run.
@@ -396,7 +522,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         }
       }
     }
-    repeat(centers.filter((_,i)=>(i+Math.floor(i/4))%3===variant))
+    repeat(centers.filter((_,i)=>i!==stairs.index && (i+Math.floor(i/4))%3===variant))
   }
   if(municipal) {
     box(0,17.36,.1,.083,7.65,.083,iron,plain)
