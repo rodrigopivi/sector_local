@@ -1,0 +1,24 @@
+{
+  "headless": true,
+  "hardware": {
+    "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+    "webgpu": null
+  },
+  "runs": [
+    {
+      "spec": "touch:webgl2:low:east:sprint",
+      "input": "touch",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "direction": "east",
+      "pace": "sprint",
+      "reducedMotion": true,
+      "seconds": 178.33,
+      "topSpeed": 8,
+      "cruise": 8,
+      "paceOk": true,
+      "errors": [],
+      "failures": 0
+    }
+  ]
+}

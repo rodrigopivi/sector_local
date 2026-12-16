@@ -1,0 +1,39 @@
+{
+  "headless": true,
+  "hardware": {
+    "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+    "webgpu": null
+  },
+  "runs": [
+    {
+      "spec": "keyboard:webgpu:high:west:sprint",
+      "input": "keyboard",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "direction": "west",
+      "pace": "sprint",
+      "reducedMotion": false,
+      "seconds": 180.01,
+      "topSpeed": 8.07,
+      "cruise": 8,
+      "paceOk": true,
+      "errors": [],
+      "failures": 0
+    },
+    {
+      "spec": "touch:webgl2:low:east:sprint",
+      "input": "touch",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "direction": "east",
+      "pace": "sprint",
+      "reducedMotion": true,
+      "seconds": 177.95,
+      "topSpeed": 8.7,
+      "cruise": 8,
+      "paceOk": false,
+      "errors": [],
+      "failures": 1
+    }
+  ]
+}

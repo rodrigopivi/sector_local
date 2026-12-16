@@ -1,0 +1,19 @@
+ok 1 - the door axes and rail stops agree with the Cathedral frame and the barricades
+ok 2 - the REF_05 review cameras match the published table
+ok 3 - keyboard and joystick commands produce the intended paces
+ok 4 - keyboard walk loop via Santa Catalina first at 60 Hz
+ok 5 - keyboard walk loop via the Cathedral front first at 60 Hz
+ok 6 - keyboard run loop via Santa Catalina first at 60 Hz
+ok 7 - keyboard run loop via the Cathedral front first at 60 Hz
+ok 8 - keyboard sprint loop via Santa Catalina first at 120 Hz
+ok 9 - keyboard sprint loop via the Cathedral front first at 120 Hz
+ok 10 - touch walk loop via Santa Catalina first at 60 Hz
+ok 11 - touch walk loop via the Cathedral front first at 60 Hz
+ok 12 - touch run loop via Santa Catalina first at 60 Hz
+ok 13 - touch run loop via the Cathedral front first at 60 Hz
+ok 14 - touch sprint loop via Santa Catalina first at 30 Hz
+ok 15 - touch sprint loop via the Cathedral front first at 30 Hz
+ok 16 - every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+# tests 16
+# pass 16
+# fail 0
