@@ -1,7 +1,7 @@
 # FX_02 — Stage earthquake
 
 Milestone: A3
-Depends on: STORY_05
+Depends on: STORY_05, ART_10
 Priority: required
 Owner: unassigned
 Blocked by: none

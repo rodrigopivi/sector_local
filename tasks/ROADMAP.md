@@ -9,7 +9,7 @@ Follow dependencies within each phase. The milestones below describe review poin
 | A1 • Prove the look | Scaled plaza blockout and one finished sunrise bay | REF_01–04, CORE_01–02, ART_01, QA_01, ENV_01–02 | QA_02 approves the sample |
 | A2 • Reconstruct Arequipa | Walkable-scale landmarks, interior and skyline across lighting states | ENV_03–08, ART_02 | ART_02 supplies the baseline |
 | A2P • Photorealism | Refine surfaces, landmarks, vegetation, light and night rain against the photos, then optimize | CORE_06, QA_08–17, ART_05–06, ENV_10–21, FX_04–06, ART_03, QA_03 | QA_03 checks readiness for traversal |
-| A3 • Parts 1–3 | Sunrise, vendor, puzzles, quake and eruption | CORE_03–05, CORE_07–09, ART_07–09, INPUT_01, ANIM_01–07, UI_01, ART_04, QA_04, STORY_01–05, FX_01–03 | QA_05 passes before any Phase B work |
+| A3 • Parts 1–3 | Sunrise, vendor, puzzles, quake and eruption | CORE_03–05, CORE_07–09, ART_07–09, INPUT_01, ANIM_01–07, UI_01, ART_04, ART_10–12, QA_04, STORY_01–05, FX_01–03 | QA_05 passes before any Phase B work |
 | B1 • Part 4 | Three plaza waves, protected nave and escape | PLAY_01–04 | PLAY_04 verifies wave progression |
 | B2 • Part 5 and full run | Underground encounters, boss, dawn, credits and playtesting | ENV_09, PLAY_05–06, STORY_06, QA_06 | QA_07 accepts the entire game |
 | R1 • Release | Reproducible static build, documentation and report | QA_18, REL_01–02 | REL_02 signs off the tested build |
@@ -21,7 +21,7 @@ Use `python3 tasks/check.py` for current availability. This map describes depend
 | Stage | Independent work | Integration point |
 | --- | --- | --- |
 | A2P after FX_04 | QA_09 capture stability, QA_10 startup measurement and QA_11 reference indexing | ENV_14–16 follow QA_11. ART_03 uses QA_09, QA_10, ENV_14, ENV_15, ENV_16, ENV_17, ENV_18, ENV_19, ENV_20, CORE_06 and FX_05. QA_12 isolates WebGL 2 capture drift alongside ART_03. ENV_21 follows QA_12. QA_13 isolates rainy fountain drift after ENV_21. QA_03 combines ART_03, QA_11, QA_12, QA_13 and ENV_21 with QA_01. |
-| A3 after QA_03 | CORE_03 traversal and ART_04 city life | Assign a single owner to scene wiring. Keep colliders and animated props in separate modules. |
+| A3 after QA_03 | CORE_03 traversal, then city life in ART_04 pigeons, ART_10 pedestrians, ART_11 vegetation sway and ART_12 audio after UI_01 | Assign a single owner to scene wiring. Keep colliders and animated props in separate modules. |
 | A3 after ART_07 | INPUT_01 actions and CORE_04 state | INPUT_01 reports player intent. Story code validates interactions and supplies objective events to CORE_04. |
 | A3 after INPUT_01 | ANIM_01–03 movement and UI_01 controls | Keep movement in traversal and pose code. Review acceleration, gait and turns before STORY_01. Finish ANIM_04–07 by QA_05. |
 | After QA_05 | ENV_09 environment and PLAY_01 planning | Keep the environment and design deliverables isolated. Check dependencies before subsequent assignments. |
@@ -50,7 +50,7 @@ Use option (b) until usable scan data arrives. Field records REF_02 and REF_03 r
 
 ## Playable route first
 
-QA_03 releases the scene for development when loading, renderer fallback, landmark visibility and connected routes support traversal. Follow CORE_03 with CORE_07 for one visible third-person protagonist and an orbiting follow camera, then ART_07–09 for character detail, camera controls, leg rigging and facial detail, then INPUT_01 and CORE_04. Connect UI_01 and the minimum city activity in ART_04 for STORY_01. The first playable goal is to walk from sunrise to the vendor, receive the manuscript and unlock the first riddle. Fix defects that impede this route before optional cosmetic work.
+QA_03 releases the scene for development when loading, renderer fallback, landmark visibility and connected routes support traversal. Follow CORE_03 with CORE_07 for one visible third-person protagonist and an orbiting follow camera, then ART_07–09 for character detail, camera controls, leg rigging and facial detail, then INPUT_01 and CORE_04. Connect UI_01 and the minimum city activity, the ART_04 pigeons, for STORY_01. ART_10 pedestrians must clear the plaza before FX_02. The first playable goal is to walk from sunrise to the vendor, receive the manuscript and unlock the first riddle. Fix defects that impede this route before optional cosmetic work.
 
 QA_05 and QA_07 retain their phase checks. After QA_07, required QA_18 owns the full photographic comparisons, drift replays, historical evidence and device verification before REL_01. Keep balcony wear and extra ironwork detail in the backlog unless they obstruct play.
 
