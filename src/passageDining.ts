@@ -6,11 +6,20 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { diffuseColor, vec3 } from 'three/tsl'
 import { fixtures } from './fixtureLight'
-import { gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
+import { cornerHeight, corners, panelWidth, gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
 
 // A broad slab and a chamfer along the road. Keep the ramp stations identical
 // to the ground solver, including the transition onto the higher lane paving.
 export function sidewalkPaving(){
+  const returns=corners.map(({inner,join,start,end})=>{
+    const g=new PlaneGeometry(1,1,1,2)
+    const xs=[inner,join].sort((a,b)=>a-b)
+    const zs=[start,end-1.25,end]
+    zs.forEach((z,j)=>xs.forEach((x,i)=>
+      g.getAttribute('position').setXYZ(j*2+i,x,cornerHeight(end,z),z)))
+    g.computeVertexNormals()
+    return g
+  })
   return mergeGeometries(sidewalks.map(walk=>{
     const {edge,wall,end}=walk
     const xs=[edge,edge+Math.sign(wall-edge)*curb,wall].sort((a,b)=>a-b)
@@ -20,7 +29,7 @@ export function sidewalkPaving(){
     zs.forEach((z,j)=>xs.forEach((x,i)=>pos.setXYZ(j*xs.length+i,x,sidewalkHeight(walk,x,z),z)))
     g.computeVertexNormals()
     return g
-  }))
+  }).concat(returns))
 }
 
 type Spot={x:number,z:number,angle:number,size?:number}
@@ -76,20 +85,27 @@ export function passageDining(){
   batch('Bordillos',[{x:0,z:0,angle:0}])
   // Dark forged iron with pairs of scrolls, spear tips and bronze collars.
   const forged=0x282725,accent=0xa17839
+  for(const x of [-.45,-.15,.15,.45])part(new BoxGeometry(.044,3.3,.055),x,1.69,0,forged)
+  for(let i=0;i<6;i++){
+    const y=.16+i*.52
+    part(new BoxGeometry(panelWidth,.046,.065),0,y,0,forged)
+    for(const x of [-.3,0,.3])part(new TorusGeometry(.127,.017,5,18),x,y+.26,0,forged)
+  }
+  batch('Paños fijos',gates.map(g=>g.panel))
   const width=gates[0]!.width
   for(const y of [.22,.44,1.06,2.52,2.76])
     part(new BoxGeometry(width,.057,.08),0,y,0,forged)
-  for(let i=0;i<=20;i++){
-    const f=i/20,x=(f-.5)*width,h=2.97+.33*f*f
+  for(let i=0;i<=10;i++){
+    const f=i/10,x=(f-.5)*width,h=2.97+.33*f*f
     const bar=i%5===0?.057:.029
     part(new BoxGeometry(bar,h-.14,bar),x,(h+.14)/2,0,forged)
     disc(h,.012,.055,.17,accent,x)
     disc(h-.105,.04,.04,.05,accent,x)
-    if(i<20)for(const y of [.33,2.64])
-      part(new TorusGeometry(.081,.013,5,14),x+width/40,y,0,forged)
+    if(i<10)for(const y of [.33,2.64])
+      part(new TorusGeometry(.081,.013,5,14),x+width/20,y,0,forged)
     if(i%5===0)disc(1.06,.049,.049,.11,accent,x)
   }
-  for(const x of [-1.43,-.477,.477,1.43]){
+  for(const x of [-width/4,width/4]){
     part(new TorusGeometry(.35,.019,6,28),x,1.8,0,forged)
     for(const s of [-1,1]){
       part(new TorusGeometry(.147,.015,6,16),x+s*.16,1.8,0,accent)
@@ -97,7 +113,7 @@ export function passageDining(){
     }
   }
   for(const y of [.43,1.06,2.66])disc(y,.067,.067,.23,forged,-width/2)
-  batch('Rejas abiertas',gates)
+  batch('Rejas abiertas',[...gates,...gates.map(g=>g.fold)])
   part(new BoxGeometry(.25,3.48,.25),0,1.74,0,forged)
   for(const y of [.155,.49,3.18,3.44])
     part(new BoxGeometry(.38,y<.2?.31:.115,.38),0,y,0,forged)

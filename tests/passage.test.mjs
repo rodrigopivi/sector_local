@@ -5,7 +5,7 @@ import {PerspectiveCamera,Raycaster,Vector3,MeshStandardMaterial,Texture} from '
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
-const {lane,gates,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
+const {lane,cornerHeight,gates,wing,corners,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
 const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
@@ -104,13 +104,16 @@ test('both sidewalks on both streets match visual heights and ramp into each cro
   assert.equal(sidewalks.length,4)
   for(let i=0;i<v.count;i++){
     const actual=player(v.getX(i),v.getZ(i)).feet.y
-    assert.ok(Math.abs(actual-v.getY(i))<.001,'paving mismatch at '+i)
+    // The inside ends of the corner returns tuck below the existing higher slabs.
+    const buried=corners.some(c=>v.getX(i)===c.join)
+    if(buried)assert.ok(actual>=v.getY(i)-.001)
+    else assert.ok(Math.abs(actual-v.getY(i))<.001,'paving mismatch at '+i)
   }
   for(const {edge,wall,end} of sidewalks){
     const x=edge+Math.sign(wall-edge)*.895
     for(const dir of [-1,1]){
       const p=player(x,dir<0?end+1:lane.rear-1)
-      for(let i=0;i<225;i++){
+      for(let i=0;i<300;i++){
         const prev=p.feet.y
         p.step(1/30,0,dir,true)
         assert.ok(Math.abs(prev-p.feet.y)<.023)
@@ -167,7 +170,7 @@ test('both widened streets reach the walls and the two pairs of iron leaves stay
   const dining=passageDining()
   dining.updateMatrixWorld()
   const leaves=dining.getObjectByName('Rejas abiertas')
-  assert.equal(leaves.count,4)
+  assert.equal(leaves.count,8)
   for(const [i,a] of approaches.entries()){
     assert.ok(Math.abs(Math.abs(a.inner-a.x)-[7,8][i]*1.7)<1e-6)
     assert.ok(Math.abs(Math.abs(a.inner-a.outer)-[8,9][i]*1.7)<1e-6)
@@ -181,7 +184,11 @@ test('both widened streets reach the walls and the two pairs of iron leaves stay
     const ray=new Raycaster(new Vector3(middle,1.6,-120.75),new Vector3(-Math.sign(middle),0,0),0,14)
     assert.equal(ray.intersectObject(dining,true).length,0)
   }
+  assert.equal(dining.getObjectByName('Paños fijos').count,4)
   for(const g of gates){
+    const side=Math.sign(g.hinge.x)
+    assert.ok((g.x-g.hinge.x)*side<0 && (g.fold.x-g.hinge.x)*side<0)
+    assert.ok(Math.abs(g.width*2+wing-(lane.rear-lane.shops)/2)<1e-6)
     // Shoot through the middle rail along the normal and approach from the lane.
     const s=Math.sin(g.angle),c=Math.cos(g.angle),sign=Math.sign((lane.rear+lane.shops)/2-g.z)*Math.sign(c)
     const x=g.x+sign*s,z=g.z+sign*c
@@ -190,5 +197,25 @@ test('both widened streets reach the walls and the two pairs of iron leaves stay
     const p=player(x,z)
     for(let i=0;i<35;i++)p.step(1/60,-sign*s,-sign*c,true,i===0)
     assert.ok(Math.abs(Math.hypot(p.feet.x-g.x,p.feet.z-g.z)-.3875)<.002)
+  }
+})
+
+test('both side arches stop a sprint jump from either face and both corners meet the forecourt',()=>{
+  for(const side of [-1,1]){
+    for(const dir of [-1,1])for(const z of [4.3,7.65,11]){
+      const mid=cathedral.length/2-.6
+      const start=cathedral.world(side*(mid-dir*3),z)
+      const target=cathedral.world(side*mid,z)
+      const p=player(start.x,start.z)
+      for(let i=0;i<50;i++)p.step(1/60,(target.x-start.x)/3,(target.z-start.z)/3,true,i===8)
+      assert.ok(Math.abs((mid-side*cathedral.local(p.feet).x)*dir-.395)<.002)
+    }
+    const {inner,join,end}=corners.find(c=>Math.sign(c.inner)===side)
+    const p=player(inner+side,-54.12)
+    for(let i=0;i<150 && (p.feet.x-join)*side>0;i++){
+      p.step(1/60,-side,0,true)
+      assert.ok(p.feet.y>=cornerHeight(end,p.feet.z)-.001 && p.feet.y>.05 && p.feet.y<=.12,JSON.stringify(p.feet))
+    }
+    assert.ok((p.feet.x-join)*side<=0,JSON.stringify(p.feet))
   }
 })
