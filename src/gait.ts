@@ -1,3 +1,4 @@
+import { jumpMotion } from './jump'
 // A cycle starts at front contact. Stride is metres per full cycle.
 // Upper-arm and elbow cues sampled from CMU 02_01 and 02_03, in degrees.
 // See tasks/evidence/ANIM_02/reference.py for the samples and provenance.
@@ -27,23 +28,26 @@ function foot(side:number){
 
 export function createGait(){
   const feet=[foot(-1),foot(1)]
-  const body={height:.96,lean:0,twist:.065,roll:.018,feet}
+  const body={height:.96,lean:0,twist:.065,roll:.018,spread:.104,feet}
+  const jump=jumpMotion(body)
   let phase=.2,weight=0,pace=0,wasAir=false,stopped=1
   function reset(){
+    jump.reset()
     phase=.2
     weight=pace=0
     stopped=1
     wasAir=false
     for(const f of feet)Object.assign(f,foot(f.side))
   }
-  function update(dt:number,speed:number,air:boolean,reduced:boolean){
+  function update(dt:number,speed:number,air:boolean,reduced:boolean,vertical=0){
+    jump.update(dt,air,vertical)
     if(!air && speed && (wasAir || stopped>0)){
-      phase=.2
+      phase=wasAir ? .04:.2
       for(const f of feet){
         f.contact=f.side<0
-        if(wasAir)f.z=f.side*.063
+        if(wasAir)f.z=f.side<0?Math.min(-.063,f.z):Math.max(.063,f.z)
         f.from=f.z
-        f.release=.7
+        f.release=phase+.5
       }
     }
     if(!speed && !air && !stopped){
@@ -79,19 +83,15 @@ export function createGait(){
     body.lean=-effort*(.055+.093*jog+.12*run)
     body.twist=rest*.065+effort*Math.cos(tau*(phase-.035))*(.105+.043*jog)
     body.roll=rest*.018+(reduced?0:effort*.023*Math.sin(tau*phase))
+    body.spread=.104
     for(const f of feet){
+      if(air)continue
       const s=f.side,t=(phase+(s>0 ? .5 : 0))%1
       // Remove the capture skeleton's shoulder rest angle, then fit arm
       // range and elbow flexion to clear the pack and hoodie.
       const shoulder=mix(cycle(walkArm,t)+29,cycle(jogArm,t)+39,jog)
-      f.arm=air?s*.57:-.16+effort*(shoulder*radians*(1+.16*run)-.13*jog)
-      f.elbow=air ? .87 : mix(.31,radians*mix(cycle(walkElbow,t),cycle(jogElbow,t)*.86,jog),effort)
-      if(air){
-        f.z=s*.19
-        f.lift=s>0 ? .21 : .1
-        f.pitch=-1.8*f.lift
-        continue
-      }
+      f.arm=-.16+effort*(shoulder*radians*(1+.16*run)-.13*jog)
+      f.elbow=mix(.31,radians*mix(cycle(walkElbow,t),cycle(jogElbow,t)*.86,jog),effort)
       if(!speed){
         const u=clamp((stopped-f.delay)/.16)
         const offset=f.stopZ-s*.063
@@ -124,11 +124,14 @@ export function createGait(){
           f.pitch=f.lift*(1.2-4.4*(1-u))
         }
       }
+    }
+    jump.apply(pace,reduced)
+    for(const f of feet){
       // Both knees must be able to reach their ankle targets, even on
       // the last frame of stance or when accelerating into a longer step.
       body.height=Math.min(body.height,.099+f.lift+Math.sqrt(Math.max(0,.869**2-f.z**2)))
     }
     return body
   }
-  return {update,reset,get active(){return weight>0 || stopped<.32}}
+  return {update,reset,get active(){return jump.active || weight>0 || stopped<.32}}
 }
