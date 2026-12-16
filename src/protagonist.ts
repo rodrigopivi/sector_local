@@ -253,9 +253,14 @@ export function protagonist(){
   })
 
   const gait=createGait(),turn=createTurn()
+  let previousY:number|undefined
   function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
     const settling=gait.active || turn.active
-    const body=gait.update(dt,speed,air,reduced)
+    // Walk sets the root from the resolved capsule before posing.
+    const y=root.position.y
+    const vertical=dt>0 && previousY!==undefined?(y-previousY)/Math.min(dt,.15):0
+    previousY=y
+    const body=gait.update(dt,speed,air,reduced,vertical)
     const pivot=turn.update(dt,heading,speed,air,reduced)
     root.rotation.y=pivot.yaw
     hips.rotation.y=-pivot.lag
@@ -274,7 +279,7 @@ export function protagonist(){
       foot.rotation.y=-s*.075
       foot.rotation.z=0
       foot.rotation.x=-thigh.rotation.x+bend+target.pitch
-      arm.rotation.set(target.arm,0,s*(air ? .54 : .104+Math.abs(pivot.bank)-s*pivot.bank*.42))
+      arm.rotation.set(target.arm,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42))
       elbow.rotation.z=-s*.22
       elbow.rotation.x=target.elbow
     }
@@ -284,6 +289,7 @@ export function protagonist(){
     gait.reset()
     turn.reset()
     pose(0,0,false,false)
+    previousY=undefined
   }
   reset()
   return {root,pose,reset}
