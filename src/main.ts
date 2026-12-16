@@ -62,6 +62,7 @@ async function start() {
       let begin:number|undefined
       walk.advance=dt=>{begin=performance.now();return advance(dt)}
       lighting.render=changed=>{
+        debug.beforeRender()
         render(changed)
         if(begin===undefined)return
         const end=performance.now()

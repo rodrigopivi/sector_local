@@ -266,6 +266,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   // Development only (QA_04). Production builds replace DEV with false and drop this call.
   if(import.meta.env.DEV)registerWalk({
     get player(){return player},
+    get yaw(){return actor?.root.rotation.y??0},
     release:clear,
     place(x,z,yaw){
       if(!player)toggleWalk()
@@ -274,7 +275,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       player=createTraversal(estimates.bays,estimates.floor,{x,z})
       rig=followCamera(camera,player.blocks)
       actor!.reset()
-      actor!.root.rotation.y=yaw
+      actor!.pose(0,0,false,reduced.matches,yaw)
       rig.center(yaw)
       changed=true
       advance(0)

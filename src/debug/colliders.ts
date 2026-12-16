@@ -37,9 +37,9 @@ export function colliderEdges(blocks:readonly Block[]){
  * red, props that can be jumped onto are amber. The overlay only reads the
  * blocks and adds nothing to the scene until shown.
  */
-export function colliderOverlay(parent:Object3D,source:()=>readonly Block[]){
+export function colliderOverlay(parent:Object3D,source:()=>readonly Block[] & {readonly debugFloor?:number}){
   let group:Group|undefined
-  let shown:readonly Block[]=[]
+  let shown:readonly Block[]|undefined
   function build(blocks:readonly Block[]){
     const root=new Group()
     root.name='debug-colliders'
@@ -60,10 +60,13 @@ export function colliderOverlay(parent:Object3D,source:()=>readonly Block[]){
   }
   function show(){
     const blocks=source()
-    if(group && blocks===shown)return group
+    // Traversal replaces the contents of the same array at each floor change.
+    const floor=blocks.debugFloor??0
+    if(group && blocks===shown && group.position.y===floor)return group
     hide()
     shown=blocks
     group=build(blocks)
+    group.position.y=floor
     parent.add(group)
     return group
   }
@@ -77,12 +80,12 @@ export function colliderOverlay(parent:Object3D,source:()=>readonly Block[]){
     }
     group.clear()
     group=undefined
-    shown=[]
+    shown=undefined
   }
   return {
     show,hide,
     toggle(on=!group){if(on)show();else hide();return !!group},
     get visible(){return !!group},
-    get count(){return group?shown.length:0},
+    get count(){return shown?.length??0},
   }
 }

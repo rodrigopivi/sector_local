@@ -36,7 +36,7 @@ After each jump, retry or reset, the toolkit checks the Part's spawn with `check
 
 If any check fails, only the progression state changes, and the menu shows the reason. With the current CORE_04 spawns, Parts 1–4 teleport. Part 5 is refused with `below-ground` because the ENV_09 tunnels do not exist yet. All spawns are still `verified: false` and are shown as `provisional`.
 
-A teleport calls the walk hook's `place(x, z, yaw)`. It starts walk mode if needed, releases input, exits pointer lock, creates a fresh traversal at the point, resets the protagonist pose and centres the follow camera on `yaw`.
+A teleport calls the walk hook's `place(x, z, yaw)`. It starts walk mode if needed, releases input, exits pointer lock, creates a fresh traversal at the point, resets the protagonist pose and aligns both character and camera to `yaw`.
 
 ## God mode
 
@@ -65,7 +65,7 @@ Colliders are drawn as `LineSegments` box edges. The live `player.blocks` are us
 - Red marks walls whose `top` is unbounded, drawn 4 m tall.
 - Amber marks props the player can land on, drawn up to their `top`.
 
-The overlay only reads blocks. It is added to the scene when shown, and hiding it removes it and disposes both geometries and materials. Physics never sees it. It casts no shadow and writes no depth.
+Before each render, the overlay checks the live traversal and its active collision floor. It rebuilds when either changes, including on portal stairs. Jump height does not switch floors. It is added to the scene when shown, and hiding it removes it and disposes both geometries and materials. Physics never sees it. It casts no shadow and writes no depth.
 
 ## Test API: `window.__aqpDebug`
 
@@ -74,7 +74,7 @@ The API exists only in development. Every method runs synchronously.
 | Member | Result |
 | --- | --- |
 | `version` | `1` |
-| `state()` | A JSON snapshot with no timing data. Two snapshots of the same state are equal. Fields: `menu.open`; `progression` (`part`, `objective`, `inventory`, `seals`, `mood`, `triggers`, `complete`, `storage: 'memory'`); `location` (`spawn`, `verified`, `note`, `placeable`, `reason`); `player` (`{x,y,z,airborne}` rounded to 0.1 mm, or `null`); `walking`; `paused`; `god`; `colliders` (`{visible, count}`); `perf.visible`; `renderer` (`backend`, `paving`, `reflections`). |
+| `state()` | A JSON snapshot with no timing data. Two snapshots of the same state are equal. Fields: `menu.open`; `progression` (`part`, `objective`, `inventory`, `seals`, `mood`, `triggers`, `complete`, `storage: 'memory'`); `location` (`spawn`, `verified`, `note`, `placeable`, `reason`); `player` (`{x,y,z,yaw,airborne}` rounded to 0.1 mm, or `null`); `walking`; `paused`; `god`; `colliders` (`{visible, count}`); `perf.visible`; `renderer` (`backend`, `paving`, `reflections`). |
 | `perf()` | Frame summary plus `backend`, `drawCalls`, `triangles`, `geometries`, `textures`, `width`, `height`, `pixelRatio`, `measuring`, and `headless` (taken from `navigator.webdriver`). |
 | `open()` / `close()` / `toggle()` | Menu control. `open()` returns `false` while paused. |
 | `jump(part)` | `{part, placed, placement}`. Throws `RangeError` for anything but 1–5. |

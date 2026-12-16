@@ -121,3 +121,9 @@ Regenerate everything with `node tasks/evidence/QA_04/capture.mjs [base-sha]`. S
 - **Touch:** touch devices have no backtick key. There, the menu opens only through `window.__aqpDebug.open()`.
 - **Draw counts:** `drawCalls` and `triangles` come from Three's last render pass, not a full-frame total. GPU time is not measured.
 - **Headless only:** all browser results are headless Chrome on one machine. Safari, Firefox and physical devices were not run.
+
+## Combined review against main 9aed6c8
+
+The [original WebGPU capture](screens/webgpu-menu-part3-nave.png) shows the character facing sideways after the Part 3 jump. In the [combined capture](screens/combined-menu-part3-nave.png) he faces along the camera heading. Both use the same 1280 × 720 nave view and lighting. The new PNG adds 700,485 evidence bytes. Three-second headless WebGPU samples averaged 16.66 ms both with and without the overlay, too short to infer a hardware performance bound.
+
+The toolkit now reads the active floor when traversal changes the contents of its block array. The regression walks up and down through the collision switch at each portal, checks elevation and vertex counts, and checks that previous geometry is removed. Browser tests check the character heading for every Part jump. Tests use the shared portal dimensions introduced since the original branch point.

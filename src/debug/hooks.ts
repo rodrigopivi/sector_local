@@ -5,6 +5,7 @@ import type { createTraversal } from '../traversal'
 export interface WalkHook{
   /** The live traversal while walking, otherwise undefined. */
   readonly player:ReturnType<typeof createTraversal>|undefined
+  readonly yaw:number
   /** Release every held action, the joystick and pending clicks. */
   release():void
   /** Start walking if needed and restart traversal at a validated point. */

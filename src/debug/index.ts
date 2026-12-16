@@ -72,6 +72,7 @@ export interface DebugApi{
   setColliders(on:boolean):boolean
   attachDamageGate(gate:DamageGate):()=>void
   counts():Record<string,number>
+  beforeRender():void
   frame(now:number,cost:number):void
   dispose():void
 }
@@ -80,7 +81,7 @@ export interface DebugState{
   version:number,menu:{open:boolean},
   progression:{part:Part,objective:string,inventory:string[],seals:Record<string,string>,mood:{light:string,tremor:number,ash:number},triggers:string[],complete:boolean,storage:'memory'},
   location:{spawn:{x:number,y:number,z:number,yaw:number},verified:boolean,note:string,placeable:boolean,reason:string|null},
-  player:{x:number,y:number,z:number,airborne:boolean}|null,
+  player:{x:number,y:number,z:number,yaw:number,airborne:boolean}|null,
   walking:boolean,paused:boolean,
   god:{enabled:boolean,protecting:boolean,gates:string[]},
   colliders:{visible:boolean,count:number},
@@ -293,6 +294,7 @@ export function installDebug(context:DebugContext):DebugApi{
 
   /** Called by main.ts once per rendered frame, after rendering. */
   function frame(now:number,cost:number){
+    if(signal.aborted)return
     if(isOpen() && walk.paused)close()
     if(!perfVisible)return
     if(lastFrame!==undefined && now-lastFrame>1000)stats.reset()
@@ -324,7 +326,7 @@ export function installDebug(context:DebugContext):DebugApi{
       progression:{part:s.part,objective:progression.objective,inventory:[...s.inventory],seals:{...s.seals},
         mood:{...progression.mood},triggers:[...s.triggers],complete:s.complete,storage:'memory'},
       location:{spawn:{...spawn},verified,note,placeable:placement.ok,reason:placement.ok?null:placement.reason},
-      player:p?{x:round(p.feet.x),y:round(p.feet.y),z:round(p.feet.z),airborne:p.airborne}:null,
+      player:p?{x:round(p.feet.x),y:round(p.feet.y),z:round(p.feet.z),yaw:round(dev.yaw),airborne:p.airborne}:null,
       walking:!!p,paused:walk.paused,
       god:{enabled:g.enabled,protecting:g.protecting,gates:[...g.gates]},
       colliders:{visible:colliders.visible,count:colliders.count},
@@ -361,6 +363,7 @@ export function installDebug(context:DebugContext):DebugApi{
     setGod,setPerf,setColliders,
     attachDamageGate:(gate:DamageGate)=>{const detach=god.attach(gate);render();return ()=>{detach();render()}},
     counts:()=>({...counts}),
+    beforeRender(){if(colliders.visible)colliders.show()},
     frame,dispose,
   })
   window.__aqpDebug=api
