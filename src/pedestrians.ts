@@ -4,8 +4,9 @@ import {
 } from 'three/webgpu'
 import * as L from './residentLooks'
 import { createGait } from './gait'
+import { lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
-import { cathedral, collisionLayout, type Block } from './traversal'
+import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
 
 // Residents of the plaza (ART_10). Distances in metres, Y up, REF_01 frame.
 // Every resident shares one set of instanced body parts, so the draw count
@@ -23,7 +24,7 @@ export interface Look{
   /** Accessories and features (ART_13). */
   readonly glasses:boolean,readonly moustache:boolean,readonly bag:boolean,readonly bagColor:number
 }
-export interface Route{readonly points:readonly XZ[],readonly loop:boolean,readonly y:number}
+export interface Route{readonly points:readonly XZ[],readonly loop:boolean,readonly y:number,readonly maxSide?:number,readonly ground?:(x:number,z:number)=>number}
 
 // Paths from tasks/evidence/REF_01/plan.json. Routes avoid the stair bays,
 // the vendor bay and pass clear of every pigeon home (tests/pedestrians.test.mjs).
@@ -31,11 +32,16 @@ const flores=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8).gal
 const arcade=(x:number):XZ=>{const p=flores.world(x,-2.6);return [p.x,p.z]}
 export const ROUTES:Readonly<Record<string,Route>>=Object.freeze({
   east:{points:[[13.8,-6],[13.8,14.5],[25.6,13.8],[39.4,.2],[25,-13.6]],loop:false,y:.055},
-  southEast:{points:[[13.8,14.5],[17.6,23.1],[21.4,38]],loop:false,y:.055},
-  westSpoke:{points:[[-25,13.9],[-39.5,19.55]],loop:false,y:.055},
+  southEast:{points:[[39.4,.2],[25.6,13.8],[13.8,14.5],[17.6,23.1],[21.4,38]],loop:false,y:.055},
+  westSpoke:{points:[[-13.7,14.6],[-25,13.9],[-39.5,19.55]],loop:false,y:.055},
   west:{points:[[-13.7,14.6],[-25,13.9],[-38.6,-1.3],[-24.2,-12.9],[-13.4,-13.6]],loop:false,y:.055},
-  northWest:{points:[[-13.4,-13.6],[-17.1,-22.3],[-21,-38.4]],loop:false,y:.055},
-  north:{points:[[-13.4,-13.6],[.2,-13.7],[10,-13.6]],loop:false,y:.055},
+  northWest:{points:[[10,-13.6],[.2,-13.7],[-13.4,-13.6],[-17.1,-22.3],[-21,-38.4]],loop:false,y:.055},
+  north:{points:[[-38.6,-1.3],[-24.2,-12.9],[-13.4,-13.6],[.2,-13.7],[10,-13.6]],loop:false,y:.055},
+  // From the shopfronts on Santa Catalina, round both corners of the
+  // dining lane and continue to the San Francisco shops on the far side.
+  passage:{points:[[-60.75,-76],[-60.75,-116],[-60.5,-118.3],[-59.6,-119.8],
+    [-57.8,-120.7],[67.6,-120.7],[69.4,-119.8],[70.25,-118.3],[70.45,-116],[70.45,-74]],
+    loop:false,y:.035,maxSide:.52,ground:(x,z)=>passageFloor({x,z})??-.01},
   arcade:{points:[arcade(-36),arcade(-12)],loop:false,y:.101},
 })
 
@@ -66,6 +72,11 @@ export const WALKERS=Object.freeze([
   {route:'east',at:.1,dir:1},{route:'east',at:.6,dir:-1},{route:'southEast',at:.4,dir:-1},{route:'westSpoke',at:.2,dir:1},
   {route:'west',at:.6,dir:-1},{route:'northWest',at:.3,dir:1},{route:'north',at:.7,dir:-1},{route:'arcade',at:.5,dir:1},
 ] as const)
+
+const customers=[
+  {route:'passage',at:.087,dir:1},{route:'passage',at:.32,dir:-1},
+  {route:'passage',at:.628,dir:1},{route:'passage',at:.91,dir:-1},
+] as const
 
 export function seeded(seed:number){
   let a=seed>>>0
@@ -138,7 +149,7 @@ export function measure(route:Route){
     const tx=b[0]-a[0],tz=b[1]-a[1],n=Math.hypot(tx,tz)||1
     return {x:a[0]+tx*t,z:a[1]+tz*t,tx:tx/n,tz:tz/n}
   }
-  return {total,at}
+  return {total,at,lengths}
 }
 
 export interface Person{
@@ -147,7 +158,7 @@ export interface Person{
   /** y is the floor under the feet; seat is the seat top for sitters, else 0. */
   x:number,y:number,z:number,yaw:number,seat:number
   /** Route state for walkers. */
-  route?:string,distance:number,dir:number,side:number,speed:number,cruise:number,wait:number,blocked:number,pause:number,gap:number
+  travel:number,route?:string,distance:number,dir:number,side:number,speed:number,cruise:number,wait:number,blocked:number,pause:number,gap:number
   /** Idle animation phases and the head target. */
   phase:number,sway:number,head:number,headTarget:number,headTimer:number
   leaving:boolean,gone:boolean,leave:number,stand:number
@@ -162,13 +173,35 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
   const random=seeded(seed)
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   const routes=Object.fromEntries(Object.entries(ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
-  const all=looks(WALKERS.length+SEATS.length+SHOPS.length)
+  // Continue through a shared junction onto another path when possible.
+  // Exclude immediate backtracking on an overlapping section.
+  function nextRoute(p:Person){
+    const current=routes[p.route!]!,end=current.at(p.distance)
+    const options=[]
+    for(const [key,route] of Object.entries(routes)){
+      if(key===p.route)continue
+      for(const distance of route.lengths){
+        const start=route.at(distance)
+        if(Math.hypot(start.x-end.x,start.z-end.z)>.05)continue
+        for(const dir of [1,-1]){
+          if(dir<0?distance===0:distance===route.total)continue
+          const branch=route.at(distance+dir*.1)
+          if((end.tx*branch.tx+end.tz*branch.tz)*dir*p.dir<-.85)continue
+          options.push({route:key,distance,dir})
+        }
+      }
+    }
+    if(options.length)Object.assign(p,options[Math.floor(random()*options.length)])
+    else p.dir*=-1
+    return options.length>0
+  }
+  const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length)
   const people:Person[]=[]
-  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0):Person=>({role,look,x,y,z,yaw,seat,distance:0,dir:1,side:0,
+  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0):Person=>({role,look,x,y,z,yaw,seat,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+random()*20,phase:random()*TAU,sway:.13+random()*.12,head:0,headTarget:0,headTimer:random()*4,
     leaving:false,gone:false,leave:0,stand:0,gait:createGait()})
   let k=0
-  for(const w of WALKERS){
+  function addWalker(w:{route:string,at:number,dir:number}){
     const r=routes[w.route]!
     const p=base('walk',all[k++]!,0,r.y,0,0)
     p.route=w.route;p.distance=w.at*r.total;p.dir=w.dir;p.cruise=1.05+random()*.4;p.side=(random()<.5?-1:1)*(.25+random()*.35)
@@ -176,22 +209,28 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     p.yaw=facing(q.tx*p.dir,q.tz*p.dir)
     people.push(p)
   }
+  WALKERS.forEach(addWalker)
   for(const s of SEATS){
     // Visitors in the nave are bareheaded.
     const look=all[k++]!
     people.push(base(s.role,s.floor>.3 && look.hairStyle==='hat'?{...look,hairStyle:'short'}:look,s.x,s.floor,s.z,s.yaw,s.seat))
   }
   for(const s of SHOPS)people.push(base('browse',all[k++]!,s.x,s.y,s.z,s.yaw))
+  customers.forEach(addWalker)
   const start=people.map(p=>({...p,gait:p.gait}))
 
   // Walkers keep to the right of their direction of travel, so people heading
   // opposite ways on one path pass on different sides.
   function place(p:Person,limit?:number){
-    const r=routes[p.route!]!,q=r.at(p.distance),side=p.dir*Math.abs(p.side)
-    // The right-hand offset changes abruptly at a corner or U-turn.
-    // Approach the new lane at walking speed instead of snapping across.
-    const goalX=q.x-q.tz*side,goalZ=q.z+q.tx*side
-    if(limit===undefined){p.x=goalX;p.z=goalZ;return q}
+    const r=routes[p.route!]!,q=r.at(p.distance)
+    // Blend the two sides of a corner over 1.2 m instead of flipping
+    // the offset vector in one frame.
+    const a=r.at(p.distance-.6),b=r.at(p.distance+.6)
+    const norm=Math.hypot(b.x-a.x,b.z-a.z)||1
+    const tx=(b.x-a.x)/norm,tz=(b.z-a.z)/norm
+    const side=p.dir*Math.min(r.maxSide??.9,Math.abs(p.side))
+    const goalX=q.x-tz*side,goalZ=q.z+tx*side
+    if(limit===undefined){p.x=goalX;p.z=goalZ;p.y=r.ground?.(p.x,p.z)??r.y;return q}
     const dx=goalX-p.x,dz=goalZ-p.z
     const scale=limit/Math.max(limit,Math.hypot(dx,dz))
     let x=p.x+dx*scale,z=p.z+dz*scale
@@ -211,7 +250,16 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     const r=routes[p.route!]!
     const q=r.at(p.distance)
     const fx=q.tx*p.dir,fz=q.tz*p.dir
-    let target=p.leaving?1.7:p.cruise
+    // Look ahead along the path. Ease into bends and allow a slower
+    // stride before stopping at a destination.
+    const ahead=r.at(p.distance+p.dir*1.2)
+    const turn=1-Math.max(0,q.tx*ahead.tx+q.tz*ahead.tz)
+    const remaining=p.dir>0?r.total-p.distance:p.distance
+    const variation=.046*Math.sin(p.phase*1.39)+.028*Math.sin(p.phase*.65)
+    let target=p.leaving?1.7:p.cruise*(1+variation)*(1-.32*turn)
+    if(!r.loop && !p.leaving)target*=Math.min(1,.18+remaining*.66)
+    p.wait=Math.max(0,p.wait-dt)
+    if(p.wait && !p.leaving)target=0
     // Wait for the player ahead, then turn back if they stay.
     let blocking=false
     if(player){
@@ -224,30 +272,57 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       if(o===p || o.gone || o.role!=='walk')continue
       const dx=o.x-p.x,dz=o.z-p.z,ahead=dx*fx+dz*fz,across=Math.abs(dx*fz-dz*fx)
       if(ahead<=0 || ahead>1.6 || across>.75)continue
-      const oy=-Math.sin(o.yaw),ox=-Math.cos(o.yaw),same=fx*oy+fz*ox
+      const ox=-Math.sin(o.yaw),oz=-Math.cos(o.yaw),same=fx*ox+fz*oz
       if(same>.5)target=Math.min(target,Math.max(0,o.speed-.1))
       else if(same<-.5){p.side=Math.sign(p.side||1)*Math.min(.9,Math.abs(p.side)+dt*.8);if(ahead<.9)target=Math.min(target,.3)}
       else if(o.speed>.05 || ahead<1){target=0;blocking=true}
     }
     p.blocked=blocking?p.blocked+dt:Math.max(0,p.blocked-dt)
     if(p.blocked>2.5){p.dir*=-1;p.blocked=0}
-    // An occasional pause to look around.
+    // A customer stops near a cafe, never in a gate or on a crossing.
+    // Elsewhere pause by the fountain or shop windows, not in mid-turn.
     if(!p.leaving){
       p.pause-=dt
-      if(p.pause<-p.gap){p.pause=1.5+random()*2.5;p.gap=12+random()*22}
+      if(p.pause< -p.gap && turn<.05 && !blocking){
+        const cafe=p.route==='passage' && p.z<lane.rear
+          ?tables.find(t=>Math.abs(t.x-p.x)<.68 && Math.abs(t.z-p.z)<3.4):undefined
+        if(cafe || p.route==='arcade' || Math.hypot(p.x,p.z)<16){
+          const aim=cafe?facing(cafe.x-p.x,cafe.z-p.z):facing(-p.x,-p.z)
+          const glance=reduced()?.18:.92
+          p.headTarget=Math.max(-glance,Math.min(glance,Math.atan2(Math.sin(aim-p.yaw),Math.cos(aim-p.yaw))))
+          p.pause=1.7+random()*2.6
+          p.headTimer=p.pause
+          p.gap=19+random()*26
+        }
+      }
       if(p.pause>0)target=0
     }
     if(still)target=0
     p.speed+=(target-p.speed)*(1-Math.exp(-dt*(target<p.speed?5:2.2)))
     if(p.speed<.02 && target===0)p.speed=0
     p.distance+=p.speed*p.dir*dt
-    if(!r.loop && (p.distance<=0 || p.distance>=r.total)){
+    if(!r.loop && (p.dir<0?p.distance<=0:p.distance>=r.total)){
       if(p.leaving && (p.dir>0?p.distance>=r.total:p.distance<=0))p.gone=true
       p.distance=Math.max(0,Math.min(r.total,p.distance))
-      if(!p.leaving)p.dir*=-1
+      if(!p.leaving){
+        p.wait=nextRoute(p) ? .45+random()*.4 : 1.8+random()*2.4
+        p.speed=p.travel=0
+        return
+      }
     }
-    const n=place(p,dt*2)
-    p.yaw=turnToward(p.yaw,facing(n.tx*p.dir,n.tz*p.dir),dt*3.2)
+    // Align the torso with actual travel, including side steps. Do not
+    // shuffle across the path while waiting or looking at a shop.
+    const x=p.x,z=p.z
+    if(p.speed>0)place(p,Math.min(2,p.speed*1.23)*dt)
+    const dx=p.x-x,dz=p.z-z
+    p.travel=Math.hypot(dx,dz)/dt
+    const look=r.at(p.distance+p.dir*.88)
+    const heading=p.travel>.05?facing(dx/dt+.52*(look.x-p.x),dz/dt+.52*(look.z-p.z)):
+      facing(q.tx*p.dir,q.tz*p.dir)
+    if(p.wait<1.3){
+      const delta=Math.atan2(Math.sin(heading-p.yaw),Math.cos(heading-p.yaw))
+      p.yaw=turnToward(p.yaw,heading,Math.min(dt*(p.travel>.05?2.55:2.85),Math.abs(delta)*(1-Math.exp(-dt*9))))
+    }
   }
   function idle(p:Person,dt:number,player:Player|null){
     const low=reduced()
@@ -306,6 +381,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       }
       if(!still)idle(p,step,nearby)
       if(nearby)yieldTo(p,nearby)
+      if(p.route)p.y=routes[p.route]!.ground?.(p.x,p.z)??p.y
       if(p.leaving){
         p.leave+=step
         if(p.leave>12 || (p.leave>1.5 && visible && !visible(p)))p.gone=true
@@ -367,13 +443,13 @@ type Skeleton={root:Object3D,hips:Object3D,chest:Object3D,head:Object3D,limbs:{s
 function skeleton():Skeleton{
   const root=new Object3D(),hips=new Object3D(),chest=new Object3D(),head=new Object3D()
   // Joint offsets follow the protagonist rig (src/protagonist.ts).
-  root.add(hips);hips.add(chest);chest.position.y=.035;chest.add(head);head.position.set(0,.55,-.018)
+  root.add(hips);hips.add(chest);chest.position.y=.035;chest.add(head);head.position.set(0,.507,-.018)
   const limbs=[-1,1].map(s=>{
     const thigh=new Object3D(),shin=new Object3D(),foot=new Object3D(),arm=new Object3D(),elbow=new Object3D()
     hips.add(thigh);thigh.position.set(s*.081,0,0)
     thigh.add(shin);shin.position.y=-LEG.thigh
     shin.add(foot);foot.position.y=-LEG.shin
-    chest.add(arm);arm.position.set(s*.189,.408,0)
+    chest.add(arm);arm.position.set(s*.17,.408,0)
     arm.add(elbow);elbow.position.y=-.303
     return {s,thigh,shin,foot,arm,elbow}
   })
@@ -394,7 +470,7 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
   const fabric=L.fabricTexture(),skinMap=L.skinTexture(),strands=L.hairTexture()
   const materials={
     cloth:new MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0,vertexColors:true,...(fabric?{map:fabric}:{})}),
-    skin:new MeshStandardMaterial({color:0xffffff,roughness:.62,metalness:0,vertexColors:true,...(skinMap?{map:skinMap}:{})}),
+    skin:new MeshStandardMaterial({color:0xffffff,roughness:.76,metalness:0,vertexColors:true,...(skinMap?{map:skinMap}:{})}),
     hair:new MeshStandardMaterial({color:0xffffff,roughness:.58,metalness:0,vertexColors:true,...(strands?{map:strands}:{})}),
     eyes:new MeshStandardMaterial({color:0xffffff,roughness:.25,metalness:0,vertexColors:true}),
     frames:new MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.45,vertexColors:true}),
@@ -456,15 +532,30 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
     const breath=still?0:Math.sin(p.phase*TAU*.23)*(low?.004:.009)
     const seated=(p.role==='sit' || p.role==='pray')?1-p.stand:0
     const walking=p.role==='walk' || (p.leaving && p.stand>=1)
-    const body=p.gait.update(dt,walking?p.speed/k:0,false,low,0)
+    const speed=p.role==='walk'?p.travel:p.speed
+    const body=p.gait.update(dt,walking?speed/(k*l.build):0,false,low,0)
+    const stride=body.feet[0]!.z-body.feet[1]!.z
+    const transfer=body.feet[0]!.lift-body.feet[1]!.lift
+    const weight=walking && !still?Math.min(1,speed)*(low?.32:1):0
+    const sway=weight*transfer*.27
+    rig.hips.rotation.y=-stride*.083*weight
     const shift=walking || still?0:Math.sin(p.phase*p.sway*TAU)*(low?.008:.02)
     // Standing or walking: the gait drives hips, chest and legs as for the protagonist.
     // Seated hips rest just above the seat top, measured from the floor.
-    const standY=body.height,sitY=(p.seat-p.y+.05)/k
-    rig.hips.position.set(shift*(1-seated),mix(standY,sitY,seated),0)
+    // A relaxed walk uses a straighter support leg. Limit the lift by
+    // the reach of both legs so the planted sole stays on the pavement.
+    let standY=body.height+.033*Math.min(1,speed)
+    for(const foot of body.feet){
+      const reach=Math.sqrt(Math.max(0,.869**2-foot.z**2))
+      standY=Math.min(standY,LEG.ankle+foot.lift+reach)
+    }
+    const sitY=(p.seat-p.y+.05)/k
+    rig.hips.position.set(shift*(1-seated)+sway,mix(standY,sitY,seated),0)
     const bow=p.role==='pray'?.35:0
-    rig.chest.rotation.set(mix(body.lean,-.08-bow*.4,seated)+breath,body.twist*(1-seated),body.roll*(1-seated)+shift*.6)
+    rig.chest.rotation.set(mix(body.lean,-.08-bow*.4,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
     rig.chest.scale.set(1,1+breath*.6,1+breath)
+    // Keep head size independent of shoulder build. Vary jaw width and face length.
+    rig.head.scale.set((1+.065*Math.sin(l.height*113))/l.build,1+.042*Math.cos(l.height*81),1/l.build)
     rig.head.rotation.set(-body.lean*.78+bow*.9*seated,-body.twist*.8+p.head,0)
     for(const [i,{s,thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
       const f=body.feet[i]!
@@ -477,7 +568,7 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
       foot.rotation.set(mix(-hip+bend+f.pitch,-.07,seated),0,0)
       const pray=p.role==='pray'
       // Positive X swings a limb forward. Seated hands rest on the thighs; prayer joins them in front.
-      arm.rotation.set(mix(f.arm,pray?.75:.42,seated),0,s*mix(body.spread+.08,pray?-.12:.06,seated))
+      arm.rotation.set(mix(f.arm*(.85+.14*Math.sin(l.height*41)),pray?.75:.42,seated),0,s*mix(body.spread+.027,pray?-.12:.06,seated))
       elbow.rotation.set(mix(f.elbow,pray?1.45:.95,seated),0,mix(-s*.12,pray?s*.5:0,seated))
     }
     rig.root.updateMatrixWorld(true)
@@ -498,11 +589,23 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
     put(meshes.hat,i,rig.head,l.hairStyle==='hat')
     put(meshes.moustache,i,rig.head,l.moustache)
     put(meshes.glasses,i,rig.head,l.glasses)
-    put(meshes.skirt,i,rig.hips,l.legs==='skirt')
+    // Follow the mean angle of the thighs. Open the hem as they separate.
+    const skirt=l.legs==='skirt'
+    if(skirt && !p.gone){
+      const a=rig.limbs[0]!.thigh.rotation.x,b=rig.limbs[1]!.thigh.rotation.x
+      m.makeRotationX((a+b)/2)
+      m.scale(o.scale.set(1,1,1+.78*Math.abs(a-b)))
+      meshes.skirt.setMatrixAt(i,m.premultiply(rig.hips.matrixWorld))
+    }else meshes.skirt.setMatrixAt(i,hidden)
     for(const [j,{thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
       const index=2*i+j
       put(meshes.upper,index,arm);put(meshes.fore,index,elbow);put(meshes.hand,index,elbow)
-      put(meshes.thigh,index,thigh);put(meshes.shin,index,shin);put(meshes.shoe,index,foot)
+      if(skirt && !p.gone){
+        // Draw only the knee under the cloth, keeping its joint fixed.
+        m.makeScale(.78,.21,.78).setPosition(0,-LEG.thigh*.79,0)
+        meshes.thigh.setMatrixAt(index,m.premultiply(thigh.matrixWorld))
+      }else put(meshes.thigh,index,thigh)
+      put(meshes.shin,index,shin);put(meshes.shoe,index,foot)
     }
     o.position.set(p.x,p.y+.004,p.z)
     o.rotation.set(0,0,0)

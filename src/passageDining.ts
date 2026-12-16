@@ -6,7 +6,7 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { diffuseColor, vec3 } from 'three/tsl'
 import { fixtures } from './fixtureLight'
-import { posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
+import { gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
 
 // A broad slab and a chamfer along the road. Keep the ramp stations identical
 // to the ground solver, including the transition onto the higher lane paving.
@@ -74,6 +74,38 @@ export function passageDining(){
     }
   }
   batch('Bordillos',[{x:0,z:0,angle:0}])
+  // Dark forged iron with pairs of scrolls, spear tips and bronze collars.
+  const forged=0x282725,accent=0xa17839
+  const width=gates[0]!.width
+  for(const y of [.22,.44,1.06,2.52,2.76])
+    part(new BoxGeometry(width,.057,.08),0,y,0,forged)
+  for(let i=0;i<=20;i++){
+    const f=i/20,x=(f-.5)*width,h=2.97+.33*f*f
+    const bar=i%5===0?.057:.029
+    part(new BoxGeometry(bar,h-.14,bar),x,(h+.14)/2,0,forged)
+    disc(h,.012,.055,.17,accent,x)
+    disc(h-.105,.04,.04,.05,accent,x)
+    if(i<20)for(const y of [.33,2.64])
+      part(new TorusGeometry(.081,.013,5,14),x+width/40,y,0,forged)
+    if(i%5===0)disc(1.06,.049,.049,.11,accent,x)
+  }
+  for(const x of [-1.43,-.477,.477,1.43]){
+    part(new TorusGeometry(.35,.019,6,28),x,1.8,0,forged)
+    for(const s of [-1,1]){
+      part(new TorusGeometry(.147,.015,6,16),x+s*.16,1.8,0,accent)
+      part(new TorusGeometry(.168,.019,5,16),x,1.8+s*.524,0,forged)
+    }
+  }
+  for(const y of [.43,1.06,2.66])disc(y,.067,.067,.23,forged,-width/2)
+  batch('Rejas abiertas',gates)
+  part(new BoxGeometry(.25,3.48,.25),0,1.74,0,forged)
+  for(const y of [.155,.49,3.18,3.44])
+    part(new BoxGeometry(.38,y<.2?.31:.115,.38),0,y,0,forged)
+  disc(3.56,.124,.18,.18,accent)
+  part(new IcosahedronGeometry(.147,1),0,3.74,0,forged)
+  disc(3.93,.006,.074,.18,accent)
+  batch('Pilares de las rejas',gates.map(g=>({...g.hinge,angle:0})))
+
   function rod(a:Vector3,b:Vector3,r:number,tint:number,tip=r){
     const tube=new CylinderGeometry(tip,r,a.distanceTo(b),6)
     const mid=a.clone().lerp(b,.5)

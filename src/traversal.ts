@@ -2,7 +2,7 @@ import { stairPlan, frontage } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
-import { posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
+import { gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
 import { exits } from './barriers'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
 
@@ -122,6 +122,10 @@ export function collisionLayout(bays:Counts,floor:number){
   }
   // Side street walls return at the two new northern junctions.
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)
+  for(const g of gates){
+    block(g,g.width,.135,g.angle,3.5)
+    block(g.hinge,.39,.39,0,4.1)
+  }
   for(const spot of posts)block(spot,.44,.44)
   for(const spot of terraceBlocks)block(spot,spot.width,spot.depth,spot.angle,spot.top)
   for(const [l,r,f,n] of rearBlock)rect(l,r,f,n)
@@ -144,6 +148,17 @@ export function collisionLayout(bays:Counts,floor:number){
     else edge.roof()
   }
   return {blocks,galleries,select}
+}
+
+// The same curb and crossing heights support the player and residents.
+export function passageFloor(p:Point){
+  if(p.z>lane.rear && p.z< -72){
+    for(const walk of sidewalks){
+      if(p.z<=walk.end && (p.x-walk.wall)*(p.x-walk.edge)<=.00002)return sidewalkHeight(walk,p.x,p.z)
+    }
+  }
+  if(p.z<=lane.rear+laneRamp && p.z>=lane.shops-laneRamp)return laneHeight(p.z)
+  return undefined
 }
 
 export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
@@ -185,12 +200,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       }
     }
     const {x,z}=cathedral.local(p)
-    if(p.z>lane.rear && p.z< -72){
-      for(const walk of sidewalks){
-        if(p.z<=walk.end && (p.x-walk.wall)*(p.x-walk.edge)<=0)return sidewalkHeight(walk,p.x,p.z)
-      }
-    }
-    if(p.z<=lane.rear+laneRamp && p.z>=lane.shops-laneRamp)return laneHeight(p.z)
+    const street=passageFloor(p)
+    if(street!==undefined)return street
     if(Math.abs(x)<=46.2 && z>=naveRear && z<15.4){
       if(z<=0)return .43
       if(Math.min(Math.abs(x),Math.abs(Math.abs(x)-38))<3.2){

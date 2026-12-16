@@ -114,7 +114,7 @@ test('both lateral Cathedral entrances allow returning through the gates',()=>{
 })
 
 test('diagonal sprints into the four street corners leave a clear return',()=>{
-  for(const [x,z] of [[-57,-74],[66,-72],[-56,57],[66,58]]){
+  for(const [x,z] of [[-61.9,-74],[71.6,-72],[-56,57],[66,58]]){
     const sx=Math.sign(x),sz=Math.sign(z)
     const start={x:x-sx*4,z:z-sz*4}
     const p=player(start)
@@ -272,7 +272,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
       // Outside the old perimeter admit only the flights and three new street strips.
       const point={x:(k%n-center)/10,z:(Math.floor(k/n)-center)/10}
       const {x,z}=point
-      const street=z>=-127 && z<-102 && ((x>=-58 && x<=-50) || (x>=58 && x<=67))
+      const street=z>=-127 && z<-102 && ((x>=-63.6 && x<=-50) || (x>=58 && x<=73.3))
       const passage=z>=-125 && z<=-116.5 && x>=-50 && x<=58
       assert.ok(street || passage || galleries.some(edge=>{
         const {x,z}=edge.local(point),s=edge.stair
