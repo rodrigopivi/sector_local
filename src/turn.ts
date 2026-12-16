@@ -15,6 +15,8 @@ export function createTurn(){
     pose.yaw=pose.lag=pose.lead=pose.bank=pose.drop=0
   }
   function update(dt:number,heading:number|undefined,speed:number,air:boolean,reduced:boolean){
+    // Debug teleports seed both headings on the zero-time pose after reset.
+    if(import.meta.env.DEV && dt===0 && heading!==undefined)target=pose.yaw=heading
     if(dt<=0)return pose
     if(heading!==undefined)target=heading
     const h=Math.min(.15,dt)

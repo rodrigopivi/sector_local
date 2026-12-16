@@ -277,6 +277,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     return -Infinity
   }
   // Keep collider snapshots serializable for debug tooling.
+  // The active collision floor can differ from the character's height on stairs.
+  if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
   return {feet,step,stop,blocks,get airborne(){return !grounded}}
 }

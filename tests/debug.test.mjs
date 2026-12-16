@@ -14,13 +14,12 @@ const {checkPlacement,clearance}=await ssr.ssrLoadModule('/src/debug/placement.t
 const {colliderCorners,colliderEdges,colliderOverlay,WALL_HEIGHT}=await ssr.ssrLoadModule('/src/debug/colliders.ts')
 const {registerWalk,walkHook}=await ssr.ssrLoadModule('/src/debug/hooks.ts')
 const {memoryStorage}=await ssr.ssrLoadModule('/src/debug/storage.ts')
-const {collisionLayout,radius}=await ssr.ssrLoadModule('/src/traversal.ts')
+const {collisionLayout,createTraversal,radius}=await ssr.ssrLoadModule('/src/traversal.ts')
+const {portalDimensions:LAYOUT}=await ssr.ssrLoadModule('/src/portalStairs.ts')
 const P=await ssr.ssrLoadModule('/src/progression/index.ts')
 const {Group,BufferGeometry}=await import('three/webgpu')
 await ssr.close()
 
-// The plaza's disposable estimates (src/plaza.ts). The source check below keeps them in sync.
-const LAYOUT={bays:{Flores:15,Municipal:15,'San Agustín':15},floor:6.8}
 const BLOCKS=collisionLayout(LAYOUT.bays,LAYOUT.floor).blocks
 const PLAYER_KEY='el-fuego-del-apu/progression'
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<=tolerance,a+' vs '+b)
@@ -125,6 +124,30 @@ test('collider overlay reads blocks without changing them and disposes on hide',
   assert.equal(JSON.stringify(BLOCKS),before)
 })
 
+test('overlay follows the live floor in both directions without rebuilding every frame',()=>{
+  for(const edge of collisionLayout(LAYOUT.bays,LAYOUT.floor).galleries){
+    const s=edge.stair
+    const p=createTraversal(LAYOUT.bays,LAYOUT.floor,edge.world(s.x-s.lane,s.middle+.45))
+    const parent=new Group(),overlay=colliderOverlay(parent,()=>p.blocks)
+    let last=overlay.show()
+    for(const direction of [-1,1]){
+      p.stop()
+      for(let i=0;i<30;i++){
+        p.step(1/60,direction*Math.sin(edge.yaw),direction*Math.cos(edge.yaw),true)
+        overlay.show()
+      }
+      const current=overlay.show()
+      assert.equal(current.position.y,direction<0?LAYOUT.floor:0)
+      assert.equal(last.children.length,0)
+      assert.equal(parent.children.length,1)
+      assert.equal(current,overlay.show())
+      assert.equal(current.children.reduce((n,c)=>n+c.geometry.attributes.position.count,0),p.blocks.length*24)
+      last=current
+    }
+    overlay.hide()
+  }
+})
+
 test('debug progression storage is memory only and isolated from the player key',()=>{
   const storage=memoryStorage()
   const session=P.createProgression({storage,config:{storageKey:'el-fuego-del-apu/progression/debug'}})
@@ -147,8 +170,6 @@ test('main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV',()=
   assert.match(walk,/import \{ registerWalk \} from '\.\/debug\/hooks'/)
   assert.equal(walk.match(/registerWalk\(/g)?.length,1)
   assert.match(walk,/if\(import\.meta\.env\.DEV\)registerWalk\(/)
-  // Keep LAYOUT in step with plaza.ts.
-  assert.match(readFileSync(root+'src/plaza.ts','utf8'),/bays: \{ Flores: 15, Municipal: 15, 'San Agustín': 15 \},\s*floor: 6\.8/)
   for(const file of readdirSync(root+'src/debug').filter(f=>f.endsWith('.ts'))){
     const source=readFileSync(root+'src/debug/'+file,'utf8')
     assert.doesNotMatch(source,/localStorage\.|sessionStorage\.|requestAnimationFrame\(|setInterval\(/,file)
@@ -157,7 +178,7 @@ test('main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV',()=
 
 // ---------- Production build ----------
 
-const SENTINELS=['__aqpDebug','aqp-debug','Depuración','installDebug','debug-colliders','registerWalk','progression/debug','Backquote','Modo dios']
+const SENTINELS=['__aqpDebug','aqp-debug','Depuración','installDebug','debug-colliders','debugFloor','registerWalk','progression/debug','Backquote','Modo dios']
 
 test('production bundle and runtime contain no debug toolkit',async t=>{
   const outDir=root+'qa-output/QA_04/test-dist'
@@ -293,6 +314,7 @@ for(const webgl of [false,true]){
         assert.equal(s.progression.part,part)
         assert.equal(s.location.placeable,part<5)
         const spawn=P.DEFAULT_SPAWNS[part<5?part:4]
+        near(s.player.yaw,spawn.yaw,1e-4)
         near(s.player.x,spawn.x,1e-4);near(s.player.z,spawn.z,1e-4);near(s.player.y,spawn.y,1e-4)
       }
       assert.match(await page.locator('.aqp-debug .state').innerText(),/no disponible · Túneles sin construir/)
