@@ -151,3 +151,34 @@ test('continuous knees blend both sides and retain calf attachment through the s
   const bounds=new Box3().setFromObject(actor.root,true)
   near(bounds.min.y,0,.01)
 })
+
+test('clear glasses and sculpted face stay together during movement and reset',()=>{
+  const actor=protagonist()
+  const face=actor.root.getObjectByName('Rostro')
+  const glasses=actor.root.getObjectByName('Montura')
+  const lenses=actor.root.getObjectByName('Cristales')
+  assert.equal(face.parent,glasses.parent)
+  assert.equal(face.parent,lenses.parent)
+  assert.ok(lenses.material.transparent && lenses.material.opacity<.2 && !lenses.material.depthWrite)
+  const p=face.geometry.attributes.position
+  const uv=face.geometry.attributes.uv
+  let nose=0
+  for(let i=0;i<p.count;i++){
+    assert.ok(uv.getX(i)>=0 && uv.getX(i)<=1 && uv.getY(i)>=0 && uv.getY(i)<=1)
+    nose=Math.min(nose,p.getZ(i))
+  }
+  lenses.geometry.computeBoundingBox()
+  const bounds=lenses.geometry.boundingBox
+  assert.ok(nose<bounds.min.z && bounds.min.x<-.058 && bounds.max.x>.058)
+  const relative=()=>{
+    actor.root.updateMatrixWorld(true)
+    return glasses.matrixWorld.clone().invert().multiply(face.matrixWorld)
+  }
+  for(const air of [false,true]){
+    actor.pose(.1,6.4,air,false)
+    const transform=relative()
+    transform.elements.forEach((n,i)=>near(n,i%5===0?1:0))
+  }
+  actor.reset()
+  assert.equal(actor.root.getObjectByName('Montura'),glasses)
+})
