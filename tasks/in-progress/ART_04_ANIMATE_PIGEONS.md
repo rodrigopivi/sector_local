@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: QA_03
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/pigeons.ts, src/main.ts, src/walk.ts, tests/pigeons.test.mjs, tasks/evidence/ART_04
 Blocked by: none
 
