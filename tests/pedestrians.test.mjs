@@ -223,3 +223,24 @@ test('the guided tour settles residents and then holds every frame; a walking pl
   for(let i=0;i<60*13;i++)crowd.update(1/60,null)
   assert.ok(crowd.cleared)
 })
+
+test('walkers take continuous steps through route corners and reversals',()=>{
+  const sim=R.crowdSimulation()
+  const walkers=sim.people.filter(p=>p.role==='walk')
+  for(let i=0;i<60*90;i++){
+    const before=walkers.map(p=>({x:p.x,z:p.z}))
+    sim.update(1/60,null)
+    walkers.forEach((p,j)=>assert.ok(dist(p,before[j])<=2/60+1e-8,p.route+' moved '+dist(p,before[j])))
+  }
+})
+
+test('shop visitors ignore an upstairs player but yield even at exact ground overlap',()=>{
+  const sim=R.crowdSimulation()
+  const b=sim.people.find(p=>p.role==='browse')
+  const start={x:b.x,z:b.z}
+  sim.update(1/60,{x:b.x+.1,y:b.y+6.8,z:b.z})
+  assert.equal(dist(b,start),0)
+  sim.update(1/60,{...start,y:b.y})
+  assert.ok(dist(b,start)>=R.PERSONAL-1e-6)
+  assert.ok(R.clearance(b.x,b.z,blocks)>=.3)
+})

@@ -150,7 +150,7 @@ export interface Person{
   leaving:boolean,gone:boolean,leave:number,stand:number
   gait:ReturnType<typeof createGait>
 }
-export interface Player{readonly x:number,readonly z:number}
+export interface Player{readonly x:number,readonly y?:number,readonly z:number}
 
 /** Minimum distance kept from the player, and the walker look-ahead. */
 export const PERSONAL=.62,AHEAD=2.2
@@ -183,9 +183,25 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
 
   // Walkers keep to the right of their direction of travel, so people heading
   // opposite ways on one path pass on different sides.
-  function place(p:Person){
+  function place(p:Person,limit?:number){
     const r=routes[p.route!]!,q=r.at(p.distance),side=p.dir*Math.abs(p.side)
-    p.x=q.x-q.tz*side;p.z=q.z+q.tx*side
+    // The right-hand offset changes abruptly at a corner or U-turn.
+    // Approach the new lane at walking speed instead of snapping across.
+    const goalX=q.x-q.tz*side,goalZ=q.z+q.tx*side
+    if(limit===undefined){p.x=goalX;p.z=goalZ;return q}
+    const dx=goalX-p.x,dz=goalZ-p.z
+    const scale=limit/Math.max(limit,Math.hypot(dx,dz))
+    let x=p.x+dx*scale,z=p.z+dz*scale
+    // Crossing paths can share a corner. Slide around the other walker
+    // while keeping the same per-frame travel limit.
+    for(const o of people){
+      if(o===p || o.gone || o.role!=='walk')continue
+      const ax=x-o.x,az=z-o.z,d2=ax*ax+az*az
+      if(d2>=.5*.5 || d2===0)continue
+      const k=.5/Math.sqrt(d2)
+      x=o.x+ax*k;z=o.z+az*k
+    }
+    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9){p.x=x;p.z=z}
     return q
   }
   function walk(p:Person,dt:number,player:Player|null,still=false){
@@ -227,7 +243,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       p.distance=Math.max(0,Math.min(r.total,p.distance))
       if(!p.leaving)p.dir*=-1
     }
-    const n=place(p)
+    const n=place(p,dt*2)
     p.yaw=turnToward(p.yaw,facing(n.tx*p.dir,n.tz*p.dir),dt*3.2)
   }
   function idle(p:Person,dt:number,player:Player|null){
@@ -248,11 +264,12 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
   function yieldTo(p:Person,player:Player){
     if(p.role!=='walk' && p.role!=='browse')return
     const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz)
-    if(d>=PERSONAL || d<1e-6)return
+    if(d>=PERSONAL)return
     // Straight back if clear, otherwise sideways along a wall or shop front.
-    const push=PERSONAL-d,ux=dx/d,uz=dz/d
-    for(const [ax,az] of [[ux,uz],[-uz,ux],[uz,-ux]] as const){
-      const k=ax===ux?push:Math.sqrt(Math.max(0,PERSONAL*PERSONAL-d*d))+.01
+    const ux=d>1e-6?dx/d:Math.cos(p.yaw),uz=d>1e-6?dz/d:-Math.sin(p.yaw)
+    const push=d>1e-6?PERSONAL-d:PERSONAL+.01
+    const sideways=Math.sqrt(PERSONAL*PERSONAL-d*d)+.01
+    for(const [ax,az,k] of [[ux,uz,push],[-uz,ux,sideways],[uz,-ux,sideways]] as const){
       const nx=p.x+ax*k,nz=p.z+az*k
       if(clearance(nx,nz,blocks)<.3)continue
       p.x=nx;p.z=nz
@@ -269,8 +286,10 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     if(!step)return false
     for(const p of people){
       if(p.gone)continue
+      // An upstairs player can share a footprint with an arcade visitor.
+      const nearby=player?.y!==undefined && Math.abs(player.y-p.y)>2?null:player
       p.phase+=step
-      if(p.role==='walk')walk(p,step,player,still)
+      if(p.role==='walk')walk(p,step,nearby,still)
       else if(p.leaving){
         // Stand, turn away from the seat or shop, then step off and slip out of view.
         p.stand=Math.min(1,p.stand+step/.9)
@@ -282,8 +301,8 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
           else p.speed=0
         }
       }
-      if(!still)idle(p,step,player)
-      if(player)yieldTo(p,player)
+      if(!still)idle(p,step,nearby)
+      if(nearby)yieldTo(p,nearby)
       if(p.leaving){
         p.leave+=step
         if(p.leave>12 || (p.leave>1.5 && visible && !visible(p)))p.gone=true
