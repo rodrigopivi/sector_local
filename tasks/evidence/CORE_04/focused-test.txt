@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: each Part restores from its checkpoint with spawn, inventory, seals and mood
+ok 1 - each Part restores from its checkpoint with spawn, inventory, seals and mood
+  ---
+  duration_ms: 1.641791
+  type: 'test'
+  ...
+# Subtest: story events complete all five Parts and checkpoint each start
+ok 2 - story events complete all five Parts and checkpoint each start
+  ---
+  duration_ms: 0.9545
+  type: 'test'
+  ...
+# Subtest: Part 5 starts equipped whether or not the shotgun was taken
+ok 3 - Part 5 starts equipped whether or not the shotgun was taken
+  ---
+  duration_ms: 0.105542
+  type: 'test'
+  ...
+# Subtest: invalid transitions are rejected without changing state
+ok 4 - invalid transitions are rejected without changing state
+  ---
+  duration_ms: 0.499
+  type: 'test'
+  ...
+# Subtest: every repeated trigger is a duplicate with no side effects
+ok 5 - every repeated trigger is a duplicate with no side effects
+  ---
+  duration_ms: 0.245417
+  type: 'test'
+  ...
+# Subtest: Part 2 seals follow the dusk rule and Part 5 seals accept all six orders
+ok 6 - Part 2 seals follow the dusk rule and Part 5 seals accept all six orders
+  ---
+  duration_ms: 0.497416
+  type: 'test'
+  ...
+# Subtest: raw input and malformed events are refused
+ok 7 - raw input and malformed events are refused
+  ---
+  duration_ms: 0.142958
+  type: 'test'
+  ...
+# Subtest: corrupt and unsupported checkpoints start a new game without losing the stored value
+ok 8 - corrupt and unsupported checkpoints start a new game without losing the stored value
+  ---
+  duration_ms: 0.400625
+  type: 'test'
+  ...
+# Subtest: denied, failing or missing storage keeps play in memory
+ok 9 - denied, failing or missing storage keeps play in memory
+  ---
+  duration_ms: 0.7285
+  type: 'test'
+  ...
+# Subtest: new game clears the checkpoint and all Part progress
+ok 10 - new game clears the checkpoint and all Part progress
+  ---
+  duration_ms: 0.316792
+  type: 'test'
+  ...
+# Subtest: listeners see changes in order, may send events and cannot break state
+ok 11 - listeners see changes in order, may send events and cannot break state
+  ---
+  duration_ms: 0.641917
+  type: 'test'
+  ...
+# Subtest: pure transitions never mutate input states
+ok 12 - pure transitions never mutate input states
+  ---
+  duration_ms: 0.435041
+  type: 'test'
+  ...
+# Subtest: locations stay configurable and puzzle facts stay unresolved
+ok 13 - locations stay configurable and puzzle facts stay unresolved
+  ---
+  duration_ms: 0.323875
+  type: 'test'
+  ...
+# Subtest: plaza and nave spawns stand on walkable ground clear of colliders
+ok 14 - plaza and nave spawns stand on walkable ground clear of colliders
+  ---
+  duration_ms: 2.155834
+  type: 'test'
+  ...
+# Subtest: the module stays standalone and its evidence matches
+ok 15 - the module stays standalone and its evidence matches
+  ---
+  duration_ms: 0.809916
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.95925
