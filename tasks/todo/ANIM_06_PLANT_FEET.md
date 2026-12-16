@@ -8,7 +8,7 @@ Blocked by: none
 
 ## Outcome
 
-Place each foot against sampled stair and pavement heights.
+Place each foot against sampled stair and pavement heights. Recheck the [garden curb overlap](../evidence/ANIM_02/curb.png) by running the ANIM_02 side sequence with D held for 40 frames before release.
 
 ## Acceptance
 
