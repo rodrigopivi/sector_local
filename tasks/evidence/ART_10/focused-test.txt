@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: every walking route is clear ground, away from pigeons, stairs and the vendor
+ok 1 - every walking route is clear ground, away from pigeons, stairs and the vendor
+  ---
+  duration_ms: 185.6645
+  type: 'test'
+  ...
+# Subtest: seats sit on benches and pews; browsers stand at clear shop fronts
+ok 2 - seats sit on benches and pews; browsers stand at clear shop fronts
+  ---
+  duration_ms: 1.193833
+  type: 'test'
+  ...
+# Subtest: residents look different and walkers never move in step
+ok 3 - residents look different and walkers never move in step
+  ---
+  duration_ms: 52.841
+  type: 'test'
+  ...
+# Subtest: walkers keep to clear ground and never pass through each other
+ok 4 - walkers keep to clear ground and never pass through each other
+  ---
+  duration_ms: 232.435083
+  type: 'test'
+  ...
+# Subtest: walkers wait for a player on their path, then turn back; nobody stays inside the player
+ok 5 - walkers wait for a player on their path, then turn back; nobody stays inside the player
+  ---
+  duration_ms: 5.660125
+  type: 'test'
+  ...
+# Subtest: evacuation clears everyone, out of view when possible, and a new game restores them
+ok 6 - evacuation clears everyone, out of view when possible, and a new game restores them
+  ---
+  duration_ms: 45.361792
+  type: 'test'
+  ...
+# Subtest: reduced motion calms idle glances and breathing
+ok 7 - reduced motion calms idle glances and breathing
+  ---
+  duration_ms: 8.243375
+  type: 'test'
+  ...
+# Subtest: pigeons are untouched by residents
+ok 8 - pigeons are untouched by residents
+  ---
+  duration_ms: 8.277417
+  type: 'test'
+  ...
+# Subtest: thirteen instanced draws, no shadow casting, full disposal
+ok 9 - thirteen instanced draws, no shadow casting, full disposal
+  ---
+  duration_ms: 54.725542
+  type: 'test'
+  ...
+# Subtest: main.ts updates residents with the player and camera and listens for evacuation
+ok 10 - main.ts updates residents with the player and camera and listens for evacuation
+  ---
+  duration_ms: 0.431583
+  type: 'test'
+  ...
+# Subtest: the guided tour settles residents and then holds every frame; a walking player brings them back to life
+ok 11 - the guided tour settles residents and then holds every frame; a walking player brings them back to life
+  ---
+  duration_ms: 60.79525
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 858.791875

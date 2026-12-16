@@ -8,7 +8,7 @@
 // 2. On the development server, frames residents up close with the dev-only
 //    window.__camera and window.__residents and records an evacuation.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { createServer, preview } from 'vite'
 
@@ -23,11 +23,14 @@ function build(dir,out){
 }
 const size=dir=>{let n=0;const walk=d=>{for(const f of readdirSync(d)){const p=d+'/'+f;statSync(p).isDirectory()?walk(p):n+=statSync(p).size}};walk(dir);return n}
 const mainChunk=dir=>{const f=readdirSync(dir+'/assets').find(f=>/^index-.*\.js$/.test(f));return statSync(dir+'/assets/'+f).size}
+const devOnly=process.env.STAGE==='dev'
+if(!devOnly){
 rmSync(scratch,{recursive:true,force:true});mkdirSync(scratch+'base-src',{recursive:true})
 execFileSync('sh',['-c',`git archive ${base} | tar -x -C "${scratch}base-src"`],{cwd:root})
 symlinkSync(root+'node_modules',scratch+'base-src/node_modules')
 build(scratch+'base-src',scratch+'base');build(root,scratch+'branch')
-const result={base,branch:execFileSync('git',['rev-parse','--short','HEAD'],{cwd:root}).toString().trim(),
+}
+const result=devOnly?{runs:[]}:{base,branch:execFileSync('git',['rev-parse','--short','HEAD'],{cwd:root}).toString().trim(),
   headless:true,note:'Headless Chrome with SwiftShader allowed on the development Mac. Not a physical hardware measurement.',
   bytes:{base:{total:size(scratch+'base'),mainJs:mainChunk(scratch+'base')},branch:{total:size(scratch+'branch'),mainJs:mainChunk(scratch+'branch')}},runs:[]}
 
@@ -56,7 +59,7 @@ const p95=v=>v.toSorted((a,b)=>a-b)[Math.ceil(.95*v.length)-1]
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 const configs=[['WebGPU','low',false,false],['WebGPU','high',false,false],['WebGL 2','low',true,false],['WebGL 2','high',true,false],['Touch WebGL 2','low',true,true]]
 try{
-  for(const variant of ['base','branch']){
+  for(const variant of devOnly?[]:['base','branch']){
     const server=await preview({root,logLevel:'silent',build:{outDir:scratch+variant},preview:{host:'127.0.0.1',port:0}})
     const url='http://127.0.0.1:'+server.httpServer.address().port+'/'
     for(const [label,quality,fallback,touch] of configs){
@@ -88,6 +91,20 @@ try{
     await server.close()
   }
   // Close framing on the development server (dev-only camera and residents globals).
+  // vite preview set NODE_ENV=production in this process, so the dev stage runs
+  // in a child process with a clean environment.
+  if(!devOnly){
+    await browser.close()
+    const env={...process.env,STAGE:'dev'};delete env.NODE_ENV
+    execFileSync(process.execPath,[new URL(import.meta.url).pathname],{cwd:root,env,stdio:'inherit'})
+    const dev=JSON.parse(readFileSync(scratch+'dev.json','utf8'))
+    Object.assign(result,{evacuation:dev.evacuation,restored:dev.restored})
+    result.runs.push(...dev.runs)
+    writeFileSync(here+'measure.json',JSON.stringify(result,null,2)+'\n')
+    for(const r of result.runs)console.log(r.variant,r.config,r.quality??'',JSON.stringify(r.phases??{}),r.errors.length)
+    console.log(JSON.stringify({bytes:result.bytes,evacuation:result.evacuation,restored:result.restored}))
+    process.exit(0)
+  }
   const dev=await createServer({root,logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false}})
   await dev.listen()
   for(const [name,fallback] of [['webgpu',false],['webgl2',true]]){
@@ -134,7 +151,5 @@ try{
     await page.close()
   }
   await dev.close()
-}finally{await browser.close()}
-writeFileSync(here+'measure.json',JSON.stringify(result,null,2)+'\n')
-for(const r of result.runs)console.log(r.variant,r.config,r.quality??'',JSON.stringify(r.phases??{}),r.errors.length)
-console.log(JSON.stringify({bytes:result.bytes,evacuation:result.evacuation,restored:result.restored}))
+}finally{await browser.close().catch(()=>{})}
+writeFileSync(scratch+'dev.json',JSON.stringify(result,null,2)+'\n')
