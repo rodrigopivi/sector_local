@@ -1,3 +1,4 @@
+import { createTurn } from './turn'
 import { createGait } from './gait'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
@@ -251,17 +252,20 @@ export function protagonist(){
     return {s,thigh,knee,shin,foot,arm,elbow}
   })
 
-  const gait=createGait()
-  function pose(dt:number,speed:number,air:boolean,reduced:boolean){
-    const settling=gait.active
+  const gait=createGait(),turn=createTurn()
+  function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
+    const settling=gait.active || turn.active
     const body=gait.update(dt,speed,air,reduced)
-    hips.position.y=body.height
-    chest.rotation.set(body.lean,body.twist,body.roll)
-    head.rotation.set(-body.lean*.78,-body.twist*.8,0)
+    const pivot=turn.update(dt,heading,speed,air,reduced)
+    root.rotation.y=pivot.yaw
+    hips.rotation.y=-pivot.lag
+    hips.position.y=body.height-pivot.drop
+    chest.rotation.set(body.lean,body.twist+pivot.lead,body.roll+pivot.bank)
+    head.rotation.set(-body.lean*.78,-body.twist*.8+pivot.lead*.38,-pivot.bank*.48)
     for(const [i,{s,thigh,knee,shin,foot,arm,elbow}] of limbs.entries()){
       const target=body.feet[i]!
       const {z,lift}=target
-      const down=body.height-.099-lift
+      const down=hips.position.y-.099-lift
       const bend=Math.acos(Math.min(1,(down*down+z*z-.438**2-.432**2)/(2*.438*.432)))
       thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),.438+.432*Math.cos(bend))
       thigh.rotation.z=0
@@ -270,15 +274,15 @@ export function protagonist(){
       foot.rotation.y=-s*.075
       foot.rotation.z=0
       foot.rotation.x=-thigh.rotation.x+bend+target.pitch
-      arm.rotation.set(target.arm,0,s*(air ? .54 : .104))
+      arm.rotation.set(target.arm,0,s*(air ? .54 : .104+Math.abs(pivot.bank)-s*pivot.bank*.42))
       elbow.rotation.z=-s*.22
       elbow.rotation.x=target.elbow
     }
-    return settling || gait.active || air
+    return settling || gait.active || turn.active || air
   }
   function reset(){
     gait.reset()
-    root.rotation.y=0
+    turn.reset()
     pose(0,0,false,false)
   }
   reset()
