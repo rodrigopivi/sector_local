@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: frame statistics report rate, percentiles and CPU cost from a fixed ring
+ok 1 - frame statistics report rate, percentiles and CPU cost from a fixed ring
+  ---
+  duration_ms: 0.832666
+  type: 'test'
+  ...
+# Subtest: god mode is only a flag until a damage gate attaches
+ok 2 - god mode is only a flag until a damage gate attaches
+  ---
+  duration_ms: 0.214333
+  type: 'test'
+  ...
+# Subtest: placement accepts built Part spawns and refuses tunnels, colliders and wrong floors
+ok 3 - placement accepts built Part spawns and refuses tunnels, colliders and wrong floors
+  ---
+  duration_ms: 0.93525
+  type: 'test'
+  ...
+# Subtest: collider edges come from traversal blocks and use its exact transform
+ok 4 - collider edges come from traversal blocks and use its exact transform
+  ---
+  duration_ms: 2.800375
+  type: 'test'
+  ...
+# Subtest: collider overlay reads blocks without changing them and disposes on hide
+ok 5 - collider overlay reads blocks without changing them and disposes on hide
+  ---
+  duration_ms: 3.304167
+  type: 'test'
+  ...
+# Subtest: debug progression storage is memory only and isolated from the player key
+ok 6 - debug progression storage is memory only and isolated from the player key
+  ---
+  duration_ms: 0.468833
+  type: 'test'
+  ...
+# Subtest: main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV
+ok 7 - main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV
+  ---
+  duration_ms: 0.557958
+  type: 'test'
+  ...
+# Subtest: production bundle and runtime contain no debug toolkit
+ok 8 - production bundle and runtime contain no debug toolkit
+  ---
+  duration_ms: 3969.888542
+  type: 'test'
+  ...
+# \# backend WebGPU navigator.gpu true
+# Subtest: debug menu, Part jumps, tools and hooks on default renderer
+ok 9 - debug menu, Part jumps, tools and hooks on default renderer
+  ---
+  duration_ms: 16927.498875
+  type: 'test'
+  ...
+# \# backend WebGL 2 navigator.gpu false
+# Subtest: debug menu, Part jumps, tools and hooks on WebGL 2 fallback
+ok 10 - debug menu, Part jumps, tools and hooks on WebGL 2 fallback
+  ---
+  duration_ms: 18697.228625
+  type: 'test'
+  ...
+# Subtest: touch joystick and reduced motion keep working, and the open menu blocks touch input
+ok 11 - touch joystick and reduced motion keep working, and the open menu blocks touch input
+  ---
+  duration_ms: 9636.002792
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49605.822417

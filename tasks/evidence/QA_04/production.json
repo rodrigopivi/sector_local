@@ -1,0 +1,24 @@
+{
+  "base": "e97f485a0f1a28b7f5e63d7618986471ef593588",
+  "branch": "085867c4c6c43369135c0c69fcc8421bd9847aa6",
+  "workingTreeChanges": null,
+  "files": 28,
+  "identical": true,
+  "differing": [],
+  "sentinels": [
+    "__aqpDebug",
+    "aqp-debug",
+    "Depuración",
+    "installDebug",
+    "debug-colliders",
+    "registerWalk",
+    "progression/debug",
+    "Backquote",
+    "Modo dios"
+  ],
+  "sentinelHits": [],
+  "mainChunk": [
+    "assets/index-jq42Kvto.js",
+    "57f6c0ee476e211f3642ca29f8d117d86c5ac076e68d997f4d20fec7d177d220"
+  ]
+}
