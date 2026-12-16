@@ -1,7 +1,7 @@
 # QA_18 — Approve final photography
 
 Milestone: R1
-Depends on: QA_07, QA_03, ART_08
+Depends on: QA_07, QA_03, ART_09
 Priority: required
 Owner: unassigned
 Blocked by: none
