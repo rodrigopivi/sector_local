@@ -154,7 +154,11 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
     if(threat){
       const range=threat.speed>=ALARM.speed?ALARM.run:ALARM.walk
       for(const b of birds){
-        if(b.state==='ground' && Math.hypot(b.x-threat.x,b.z-threat.z)<range)scatterFlock(b.home,threat.x,threat.z)
+        if(b.state!=='ground' && b.state!=='land')continue
+        // The player can return during the glide. Check the landing spot
+        // before the bird touches down, even if it is still high above it.
+        const x=b.state==='land'?b.tx:b.x,z=b.state==='land'?b.tz:b.z
+        if(Math.hypot(x-threat.x,z-threat.z)<range)scatterFlock(b.home,threat.x,threat.z)
       }
     }
     for(const b of birds){

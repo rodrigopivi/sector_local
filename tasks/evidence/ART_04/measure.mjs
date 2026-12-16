@@ -14,6 +14,7 @@ const root=new URL('../../../',import.meta.url).pathname
 const here=new URL('./',import.meta.url).pathname
 const scratch=root+'qa-output/ART_04/evidence/'
 const base=process.argv[2]??'df5a8bb0d1'
+if(!/^[0-9a-f]{7,40}$/i.test(base))throw new Error('Expected a base commit SHA')
 mkdirSync(here+'stills',{recursive:true})
 function build(dir,out){
   const env={...process.env};delete env.NODE_ENV
@@ -22,7 +23,7 @@ function build(dir,out){
 const size=dir=>{let n=0;const walk=d=>{for(const f of readdirSync(d)){const p=d+'/'+f;statSync(p).isDirectory()?walk(p):n+=statSync(p).size}};walk(dir);return n}
 const mainChunk=dir=>{const f=readdirSync(dir+'/assets').find(f=>/^index-.*\.js$/.test(f));return statSync(dir+'/assets/'+f).size}
 rmSync(scratch,{recursive:true,force:true});mkdirSync(scratch+'base-src',{recursive:true})
-execFileSync('sh',['-c',`git archive ${base} | tar -x -C "${scratch}base-src"`],{cwd:root})
+execFileSync('sh',['-c','git archive "$1" | tar -x -C "$2"','sh',base,scratch+'base-src'],{cwd:root})
 symlinkSync(root+'node_modules',scratch+'base-src/node_modules')
 build(scratch+'base-src',scratch+'base');build(root,scratch+'branch')
 const result={base,branch:execFileSync('git',['rev-parse','--short','HEAD'],{cwd:root}).toString().trim(),
