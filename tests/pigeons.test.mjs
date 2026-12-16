@@ -61,9 +61,9 @@ test('grounded birds peck and wander inside their home',()=>{
   assert.ok(sim.birds.some((b,i)=>Math.hypot(b.x-start[i][0],b.z-start[i][1])>.3),'nobody walked')
 })
 
-test('a walking player alarms one flock at 3 m, a runner from 5.5 m',()=>{
+test('a walking player alarms one flock at 3 m, a runner or sprinter from 5.5 m',()=>{
   const home=HOMES[0]
-  for(const [speed,range] of [[2.2,ALARM.walk],[6.4,ALARM.run]]){
+  for(const [speed,range] of [[2.2,ALARM.walk],[6.4,ALARM.run],[8,ALARM.run]]){
     const sim=flockSimulation()
     const flock=sim.birds.filter(b=>b.home===0)
     // Approach along the footway until the first bird reacts.
@@ -110,6 +110,25 @@ test('birds circle while the player lingers, then land back in their home',()=>{
   wary.scatter()
   run(wary,30,()=>({...at,speed:6.4}))
   assert.ok(wary.birds.filter(b=>b.home===0).every(b=>b.state==='away'))
+})
+
+test('a returning player interrupts the glide before touchdown',()=>{
+  for(const reduced of [false,true]){
+    const sim=flockSimulation({homes:[HOMES[0]],reduced:()=>reduced})
+    sim.scatter()
+    for(let i=0;i<60*20 && !sim.birds.some(b=>b.state==='land');i++)sim.update(1/60,null)
+    const bird=sim.birds.find(b=>b.state==='land')
+    assert.ok(bird)
+    const player={x:bird.tx,z:bird.tz,speed:0}
+    sim.update(1/60,player)
+    assert.equal(bird.state,'flee')
+    for(let i=0;i<60*4;i++){
+      sim.update(1/60,player)
+      assert.ok(sim.birds.every(b=>b.state!=='ground'))
+    }
+    run(sim,25)
+    assert.ok(sim.birds.every(b=>b.state==='ground'))
+  }
 })
 
 test('a tremor scatters every flock once and flight stays above the plaza, outside the Cathedral',()=>{
