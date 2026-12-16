@@ -33,14 +33,23 @@ for(const [i,name] of Object.keys(counts).entries()){
     assert.deepEqual(structuredClone(p.blocks),p.blocks)
     const camera=new PerspectiveCamera(),rig=followCamera(camera,p.blocks)
     const near=(v,w)=>assert.ok(Math.abs(v-w)<.033,JSON.stringify({v,w,local:edge.local(p.feet)}))
-    function go(x,z,target){
+    function go(x,z,target,checkSprint=false){
+      let samples=0
       const dest=edge.world(x,z)
       rig.center(Math.atan2(p.feet.x-dest.x,p.feet.z-dest.z))
       for(let frame=0;frame<70*hz;frame++){
         const dx=dest.x-p.feet.x,dz=dest.z-p.feet.z,d=Math.hypot(dx,dz)
         if(d<.015)break
-        const speed=Math.min(hz===60?1.9:6.4,Math.sqrt(24*d),d*hz*.8)
+        const speed=Math.min(!checkSprint && hz===60?1.9:6.4,Math.sqrt(24*d),d*hz*.8)
+        const oldX=p.feet.x,oldZ=p.feet.z
         p.step(1/hz,dx/d*speed/6.4,dz/d*speed/6.4,true)
+        if(checkSprint){
+          const depth=edge.local(p.feet).z
+          if(depth>s.back+1 && depth<s.front-1){
+            near(Math.hypot(p.feet.x-oldX,p.feet.z-oldZ)*hz,2.2)
+            samples++
+          }
+        }
         rig.follow(p.feet,1/hz,false)
         assert.ok(!p.airborne,'unexpected drop')
         const eye=edge.local(camera.position)
@@ -52,6 +61,7 @@ for(const [i,name] of Object.keys(counts).entries()){
           }
         }
       }
+      if(checkSprint)assert.ok(samples>hz, "missing rooftop sprint samples")
       p.stop()
       near(edge.local(p.feet).x,x)
       near(edge.local(p.feet).z,z)
@@ -78,7 +88,7 @@ for(const [i,name] of Object.keys(counts).entries()){
     go(s.x,-2.6,upper)
     go(s.x,landing,upper)
     go(b,landing,upper)
-    go(b,-2.6,roof)
+    go(b,-2.6,roof,true)
     // Reach the rear parapet alongside the opening and try to cut through
     // the side guard. Stay on the roof until approaching from the top.
     go(s.x,-2.6,roof)
@@ -93,7 +103,7 @@ for(const [i,name] of Object.keys(counts).entries()){
     for(let k=0;k<hz*2;k++)p.step(1/hz,Math.sin(edge.yaw),Math.cos(edge.yaw),true,k===6)
     assert.ok(edge.local(p.feet).z<-.6)
     near(p.feet.y,roof)
-    go(b,landing,upper)
+    go(b,landing,upper,true)
     go(a,landing,upper)
     go(a,-2.6,.101)
   })
@@ -153,11 +163,11 @@ for(const run of [false,true])for(const hz of [30,60])for(const dir of [1,-1])te
   assert.ok(Math.abs(cadence-expected)<expected*.15,cadence+' vs '+expected)
 })
 
-test('Shift runs every flight of all three portals and leaves flat and walking speeds unchanged',()=>{
+test('Shift runs the lower flight of all three portals and leaves flat and walking speeds unchanged',()=>{
   const hz=60,dt=1/hz
   for(const [i,name] of Object.keys(counts).entries())for(const run of [false,true]){
     const edge=collisionLayout(counts,floor).galleries[i],s=edge.stair
-    const target=run?stairSpeed.run:stairSpeed.walk,rate=target*s.rise/s.going
+    const target=run?2.2:.78,rate=target*s.rise/s.going
     const origin=edge.world(0,0),inward=edge.world(0,-1)
     const into={x:inward.x-origin.x,z:inward.z-origin.z}
     const p=createTraversal(counts,floor,edge.world(s.x-s.lane,-2.6))
