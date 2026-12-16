@@ -288,13 +288,14 @@ function instrument(fallback){
     if(draws>before)window.qaFrames.push([time,draws-before,performance.now()-start])
   })
   window.qaFeet=()=>{const f=document.querySelector('.walk-toggle')?.dataset.feet;return f?JSON.parse(f):null}
-  // Page-time track of every published feet position, for ground speeds
-  // free of the polling delay between Node and the page.
+  // The game advances on the requestAnimationFrame timestamp. Timestamp
+  // each position on that same timeline. Mutation delivery can lag behind
+  // the simulation by a whole render, particularly during shader compilation.
   window.qaTrack=[]
   new MutationObserver(list=>{
     for(const m of list){
       const f=m.target.dataset.feet
-      if(f)window.qaTrack.push([performance.now()/1000,...JSON.parse(f)])
+      if(f)window.qaTrack.push([document.timeline.currentTime/1000,...JSON.parse(f)])
     }
   }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-feet']})
 }
@@ -427,11 +428,12 @@ async function runLoop(browser,url,spec){
       f=await feet()
       if(jumpAt!==undefined && jumped)peak=Math.max(peak,f.y-ground)
     }
+    // Snapshot this leg before the recursive braking correction resets qaTrack.
+    const track=await page.evaluate(()=>window.qaTrack)
     // Settle, then finish a stop at walking pace so the braking overshoot of
     // a run or sprint does not matter.
     if(stop){await still(500);if(speed!=='walk')await goTo(to,{tol:.35,speed:'walk'});await still(400)}
-    // Ground speed over 0.5 s windows of page time.
-    const track=await page.evaluate(()=>window.qaTrack)
+    // Ground speed over 0.5 s windows of simulation time.
     const speeds=[]
     for(let i=0,j=0;i<track.length;i++){
       while(j<track.length && track[j][0]-track[i][0]<.5)j++
