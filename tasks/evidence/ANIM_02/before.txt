@@ -1,0 +1,10 @@
+{ fps: 30, speed: 0.8, planted: 130, meanMm: 10.999, maxMm: 28.475 }
+{ fps: 30, speed: 1.9, planted: 120, meanMm: 0, maxMm: 0 }
+{ fps: 30, speed: 3.6, planted: 76, meanMm: 0.002, maxMm: 0.136 }
+{ fps: 30, speed: 6.4, planted: 56, meanMm: 3.203, maxMm: 54.947 }
+{ fps: 30, speed: 'ramp', planted: 75, meanMm: 14.119, maxMm: 70.96 }
+{ fps: 60, speed: 0.8, planted: 265, meanMm: 5.668, maxMm: 14.695 }
+{ fps: 60, speed: 1.9, planted: 250, meanMm: 0.051, maxMm: 1.272 }
+{ fps: 60, speed: 3.6, planted: 165, meanMm: 0.005, maxMm: 0.608 }
+{ fps: 60, speed: 6.4, planted: 126, meanMm: 2.241, maxMm: 54.947 }
+{ fps: 60, speed: 'ramp', planted: 166, meanMm: 8.754, maxMm: 48.959 }

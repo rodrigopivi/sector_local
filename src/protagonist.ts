@@ -1,3 +1,4 @@
+import { createGait } from './gait'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
 import { characterTexture } from './characterTexture'
@@ -250,44 +251,33 @@ export function protagonist(){
     return {s,thigh,knee,shin,foot,arm,elbow}
   })
 
-  let phase=0,weight=0
+  const gait=createGait()
   function pose(dt:number,speed:number,air:boolean,reduced:boolean){
-    const settling=weight>0
-    const run=Math.min(1,Math.max(0,(speed-2)/3))
-    const stride=1.52+run*1.48
-    weight+=(Math.min(1,speed/1.3)-weight)*(1-Math.exp(-dt*18))
-    if(!air)phase=(phase+dt*speed/stride)%1
-    if(weight<.001)weight=0
-    const swing=Math.cos(phase*tau)*weight
-    const rest=air?0:1-weight
-    hips.position.y=.96-weight*(.068+.043*run+.021*Math.cos((phase-.02)*2*tau)*(reduced?0:1))
-    chest.rotation.set(-weight*(.08+run*.21),swing*.13+rest*.065,rest*.018)
-    head.rotation.set(-chest.rotation.x*.78,-chest.rotation.y*.8,0)
-    for(const {s,thigh,knee,shin,foot,arm,elbow} of limbs){
-      // Plant the sole for the stance interval, then swing the ankle back
-      // to the next contact. Solve the two leg lengths at the knee.
-      const t=(phase+(s===1 ? .5 : 0))%1,stance=.52-.24*run
-      const u=Math.max(0,(t-stance)/(1-stance))
-      const reach=stride*stance/2
-      const z=air?s*.19:s*rest*.063+weight*reach*(u?Math.cos(Math.PI*u):2*t/stance-1)
-      const lift=air?(s>0 ? .21 : .1):weight*(.13+.17*run)*Math.sin(Math.PI*u)**2
-      const down=hips.position.y-.099-lift
+    const settling=gait.active
+    const body=gait.update(dt,speed,air,reduced)
+    hips.position.y=body.height
+    chest.rotation.set(body.lean,body.twist,body.roll)
+    head.rotation.set(-body.lean*.78,-body.twist*.8,0)
+    for(const [i,{s,thigh,knee,shin,foot,arm,elbow}] of limbs.entries()){
+      const target=body.feet[i]!
+      const {z,lift}=target
+      const down=body.height-.099-lift
       const bend=Math.acos(Math.min(1,(down*down+z*z-.438**2-.432**2)/(2*.438*.432)))
       thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),.438+.432*Math.cos(bend))
-      thigh.rotation.z=s*.045*rest
+      thigh.rotation.z=0
       shin.rotation.x=-bend
       knee.rotation.x=-bend*.5
-      foot.rotation.y=-s*.16*rest
-      foot.rotation.z=-thigh.rotation.z
-      foot.rotation.x=-thigh.rotation.x+bend-lift*1.8
-      arm.rotation.set(air?s*.57:s*swing*(.43+run*.28)-.16,0,s*(air ? .54 : .104))
+      foot.rotation.y=-s*.075
+      foot.rotation.z=0
+      foot.rotation.x=-thigh.rotation.x+bend+target.pitch
+      arm.rotation.set(target.arm,0,s*(air ? .54 : .104))
       elbow.rotation.z=-s*.22
-      elbow.rotation.x=air ? .87 : .31+weight*(.21+run*.78)
+      elbow.rotation.x=target.elbow
     }
-    return settling || weight>0 || air
+    return settling || gait.active || air
   }
   function reset(){
-    phase=weight=0
+    gait.reset()
     root.rotation.y=0
     pose(0,0,false,false)
   }
