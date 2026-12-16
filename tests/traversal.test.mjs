@@ -12,7 +12,9 @@ function go(p,x,z,fps=60){
   for(let i=0;i<30*fps;i++){
     const dx=x-p.feet.x,dz=z-p.feet.z,d=Math.hypot(dx,dz)
     if(d<.001)return
-    p.step(Math.min(d/6.4,1/fps),dx/d,dz/d,true)
+    // Approach waypoints slowly enough to brake before changing heading.
+    const speed=Math.min(6.4,Math.sqrt(2*14*d),d*fps*.8)
+    p.step(1/fps,dx/d*speed/6.4,dz/d*speed/6.4,true)
   }
   assert.fail('Blocked at '+JSON.stringify(p.feet)+' going to '+[x,z])
 }
@@ -39,7 +41,7 @@ test('all eight road barriers stop the capsule including during a sprint jump',(
       const p=player({[axis]:at-s*2,[along]:distance})
       for(let i=0;i<12;i++)p.step(.1,axis==='x'?s:0,axis==='z'?s:0,true,i===0)
       near(p.feet[axis],at-s*(.36+radius))
-      p.step(.1,axis==='x'?-s:0,axis==='z'?-s:0,true)
+      for(let i=0;i<3;i++)p.step(.1,axis==='x'?-s:0,axis==='z'?-s:0,true)
       assert.ok(Math.abs(p.feet[axis]-at)>1)
     }
   }
@@ -47,14 +49,15 @@ test('all eight road barriers stop the capsule including during a sprint jump',(
 test('normalized speed, gravity, no double jump and sliding against the chain',()=>{
   const p=player()
   p.step(.1,1,1)
-  near(Math.hypot(p.feet.x,p.feet.z-35),.19)
+  near(Math.hypot(p.feet.x,p.feet.z-35),.07)
   p.step(.1,0,0,false,true)
   p.step(.1,0,0,false,true)
   near(p.feet.y,.055+4.6*.2-6*.04)
   for(let i=0;i<10;i++)p.step(.1,0,0)
   near(p.feet.y,.055)
   go(p,0,11)
-  for(let i=0;i<10;i++)p.step(.1,1,-1,true)
+  // Include the initial sprint ramp before checking tangential travel.
+  for(let i=0;i<13;i++)p.step(.1,1,-1,true)
   near(p.feet.z,9.83+radius)
   assert.ok(p.feet.x>4)
   go(p,0,15)
@@ -273,4 +276,70 @@ test('no connected gap around the building and barrier perimeter',()=>{
     }
   }
   assert.ok(q.length>1500000,'unexpectedly small reachable area')
+})
+
+test('keyboard and analog travel agree through acceleration, sprint, reversal and braking',()=>{
+  for(const input of [.25,.5,1]){
+    const reference=[]
+    for(const fps of [30,60,120,144]){
+      const p=player()
+      let index=0
+      function move(dz,sprint,seconds){
+        const start=p.feet.z
+        const count=Math.round(seconds*fps)
+        for(let i=0;i<count;i++){
+          p.step(1/fps,0,dz,sprint)
+          if((i+1)%(fps/6)===0){
+            if(fps===30)reference.push(p.feet.z)
+            else near(p.feet.z,reference[index++],1e-7)
+          }
+        }
+        return p.feet.z-start
+      }
+      const walk=input*1.9,run=input*6.4
+      near(move(-input,false,1),-walk+walk**2/(2*14))
+      near(move(-input,true,1),-run+(run-walk)**2/(2*18))
+      near(move(input,true,1),run-1.5*run**2/32-run**2/(2*18))
+      near(move(0,false,.5),run**2/(2*32))
+      near(move(0,false,.5),0)
+      move(input,true,1)
+      near(move(input,false,1),walk+(run-walk)**2/(2*32))
+    }
+  }
+})
+
+test('braking finishes before reversing and focus reset cancels horizontal momentum only',()=>{
+  for(const fps of [30,60]){
+    const p=player()
+    for(let i=0;i<fps;i++)p.step(1/fps,0,-1,true)
+    const z=p.feet.z
+    for(let i=0;i<fps/5;i++)p.step(1/fps,0,1,true)
+    near(z-p.feet.z,.64)
+    p.step(1/fps,0,1,true,true)
+    assert.ok(p.feet.z>z-.64)
+    p.stop()
+    const at=p.feet.z
+    for(let i=0;i<fps;i++)p.step(1/fps,0,0)
+    near(at,p.feet.z,1e-8)
+    near(p.feet.y,.055)
+  }
+})
+
+test('a head-on sprint stores no momentum against the fountain chain',()=>{
+  const p=player({x:0,z:11})
+  for(let i=0;i<120;i++)p.step(1/60,0,-1,true)
+  const z=p.feet.z
+  near(z,9.83+radius)
+  p.step(.1,0,1)
+  near(p.feet.z-z,.07)
+})
+
+test('diagonal and straight sprints have the same cruise speed',()=>{
+  for(const [x,z] of [[0,-1],[1,-1]]){
+    const p=player()
+    for(let i=0;i<30;i++)p.step(1/60,x,z,true)
+    const start={...p.feet}
+    for(let i=0;i<30;i++)p.step(1/60,x,z,true)
+    near(Math.hypot(p.feet.x-start.x,p.feet.z-start.z),3.2)
+  }
 })

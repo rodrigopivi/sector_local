@@ -5,6 +5,8 @@ import { benches, lamps, palms, planters, trees } from './gardenLayout'
 
 export const spawn={x:0,z:35}
 export const radius=.32
+// Metres per second squared, tuned independently of the top speeds.
+const walkAcceleration=14,sprintAcceleration=18,brake=32
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number}
 export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
@@ -111,6 +113,10 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // remain solid during a jump so the player cannot land inside furniture.
   const feet={...start,y:height(start)}
   let velocity=0,grounded=true
+  // Planar velocity in world metres per second. Vertical motion remains
+  // independent so an input reset cannot cancel gravity or a jump.
+  let vx=0,vz=0
+  function stop(){vx=vz=0}
   function slide(dx:number,dz:number){
     const oldX=feet.x,oldZ=feet.z
     feet.x+=dx;feet.z+=dz
@@ -123,24 +129,54 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
         const a=u-clamp(u,-b.w,b.w),h=v-clamp(v,-b.d,b.d)
         const distance=Math.hypot(a,h)
         if(distance>=radius-1e-8)continue
-        if(!distance){feet.x=oldX;feet.z=oldZ;return}
+        if(!distance){feet.x=oldX;feet.z=oldZ;stop();return}
         const k=(radius-distance)/distance
         feet.x+=(b.c*a+b.s*h)*k
         feet.z+=(b.c*h-b.s*a)*k
+        // Remove only the velocity into the wall. Retain motion along it
+        // and never store a blocked sprint for the next change of heading.
+        const nx=(b.c*a+b.s*h)/distance,nz=(b.c*h-b.s*a)/distance
+        const inward=Math.min(0,nx*vx+nz*vz)
+        vx-=nx*inward
+        vz-=nz*inward
+        // Numerical residue at a head-on corner must not build into drift.
+        if(vx*vx+vz*vz<1e-16)stop()
         contact=true
       }
       if(!contact)return
     }
-    feet.x=oldX;feet.z=oldZ
+    feet.x=oldX;feet.z=oldZ;stop()
+  }
+  // Integrate a change in velocity, including any time left at cruise
+  // speed. The whole vector shares one rate, including diagonal input.
+  function ramp(h:number,tx:number,tz:number,rate:number){
+    const dx=tx-vx,dz=tz-vz
+    const duration=Math.hypot(dx,dz)/rate
+    const accelerating=Math.min(duration,h)
+    const nextX=duration<=h ? tx : vx+dx*h/duration
+    const nextZ=duration<=h ? tz : vz+dz*h/duration
+    const moveX=nextX*h+(vx-nextX)*accelerating*.5
+    const moveZ=nextZ*h+(vz-nextZ)*accelerating*.5
+    vx=nextX
+    vz=nextZ
+    if(moveX || moveZ)slide(moveX,moveZ)
   }
   function step(dt:number,x:number,z:number,sprint=false,jump=false){
     if(jump && grounded){velocity=4.6;grounded=false}
     // Integrate at most 6 cm per step, even on slow frames.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*120)
     const speed=(sprint?6.4:1.9)/Math.max(1,Math.hypot(x,z))
+    const tx=x*speed,tz=z*speed
     for(let i=0;i<steps;i++){
       const h=time/steps
-      if(x || z)slide(x*speed*h,z*speed*h)
+      // Split the velocity segment at its slowest point. A full reversal
+      // brakes to zero first. A glancing turn keeps tangential momentum.
+      const dx=tx-vx,dz=tz-vz
+      const lengthSq=dx*dx+dz*dz
+      const fraction=lengthSq ? clamp(-(vx*dx+vz*dz)/lengthSq,0,1) : 0
+      const braking=Math.min(h,fraction*Math.sqrt(lengthSq)/brake)
+      if(braking>0)ramp(braking,vx+fraction*dx,vz+fraction*dz,brake)
+      if(h>braking)ramp(h-braking,tx,tz,sprint?sprintAcceleration:walkAcceleration)
       const ground=height(feet)
       if(grounded && Math.abs(ground-feet.y)<=.25)feet.y=ground
       else{
@@ -151,5 +187,5 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       }
     }
   }
-  return {feet,step,blocks,get airborne(){return !grounded}}
+  return {feet,step,stop,blocks,get airborne(){return !grounded}}
 }

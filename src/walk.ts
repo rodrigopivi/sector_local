@@ -79,6 +79,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     stick.style.removeProperty('--y')
   }
   function clear(){
+    player?.stop()
     actions.clear()
     jump=false
     click=undefined
