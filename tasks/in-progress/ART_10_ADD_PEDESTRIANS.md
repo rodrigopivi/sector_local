@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: QA_03, ART_04
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/pedestrians.ts, src/main.ts, src/walk.ts, tests/pedestrians.test.mjs, tasks/evidence/ART_10
 Blocked by: none
 
