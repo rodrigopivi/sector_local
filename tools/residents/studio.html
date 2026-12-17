@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de residentes · Arequipa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5dfd5;color:#332d27;font:14px system-ui;display:grid;grid-template-columns:340px 1fr;height:100dvh}
+aside{padding:24px;background:#faf7f2;overflow:auto}h1{font:30px Georgia;margin:6px 0 20px}small,h2{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#82512b}
+h2{margin:22px 0 9px}label{display:grid;grid-template-columns:102px 1fr 48px;align-items:center;min-height:31px}
+input,select,button{accent-color:#824626;min-width:0;font:inherit}output{text-align:right;font-variant-numeric:tabular-nums}
+select,button,textarea{background:#fffdf9;color:inherit;border:1px solid #d6cbbd;border-radius:7px;padding:9px}
+select,textarea{width:100%}textarea{resize:none;font:12px/1.5 monospace}button{cursor:pointer}button[aria-pressed=true],#copy{background:#713c26;color:white}
+nav{display:flex;gap:6px;margin-top:10px}main{position:relative;min-width:0;min-height:0}canvas{display:block;width:100%;height:100%}
+footer{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:8px 15px;border-radius:18px;background:#faf7f2;white-space:nowrap}
+@media(max-width:700px){body{display:flex;flex-direction:column-reverse}main{height:44dvh;flex:none}aside{flex:1;padding:16px}footer{bottom:3px;font-size:12px}}
+</style>
+<aside>
+<small>Arequipa · El Fuego del Apu</small>
+<h1>Taller de residentes</h1>
+<select aria-label="Residente"></select>
+<nav><button id="body" aria-pressed="true">Cuerpo</button><button id="face" aria-pressed="false">Rostro</button><button id="reset">Restablecer</button></nav>
+<div id="controls"></div>
+<h2>Configuración · plazaBuilds</h2>
+<textarea rows="4" readonly aria-label="Configuración"></textarea>
+<nav><button id="copy">Copiar configuración</button></nav>
+<p>Vista previa local. Para aplicar el cambio, actualiza la entrada del retrato en <code>src/residentLooks.ts</code>.</p>
+</aside>
+<main><canvas></canvas><footer>Giro <input type="range" aria-label="Giro" min="-180" max="180" value="15"> <output>15°</output></footer></main>
+<script type="module" src="./studio.ts"></script>
+</html>

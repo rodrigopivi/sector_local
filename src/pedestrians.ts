@@ -465,6 +465,7 @@ function tints(look:Look):M.Tints{
 /** Geometry for a look on its own body. */
 export function residentMesh(data:M.Data,look:Look){
   const body=M.bodyPositions(data,look.shape)
+  M.sculptFace(body,look.features,look.shape.weight)
   const rig=rigFor(body)
   const geometry=M.residentGeometry(data,body,{outfit:look.outfit,shoes:look.shoes,hat:look.hat,hair:look.hair},tints(look),M.faceTile(look.face))
   return {rig,geometry}
@@ -486,7 +487,7 @@ export function pedestrians(options:Options={}){
   const root=new Group()
   root.name='Residentes'
   const materials=[
-    new MeshStandardMaterial({color:0xffffff,roughness:.62,metalness:0}),
+    new MeshStandardMaterial({color:0xffffff,roughness:.77,metalness:0}),
     new MeshStandardMaterial({color:0xffffff,roughness:.86,metalness:0,vertexColors:true,side:DoubleSide,alphaTest:.3}),
   ]
   const map=shadowTexture()

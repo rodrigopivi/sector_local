@@ -8,7 +8,7 @@ import type { Shape } from './residents/model'
 // run is identical. Statures follow adult Peruvian means: about 1.65 m for
 // men and 1.53 m for women, a few centimetres less in old age.
 
-export interface FaceInfo{readonly id:string,readonly sex:number,readonly age:number,readonly ancestry:string,readonly tone:readonly number[]}
+export interface FaceInfo{readonly id:string,readonly sex:number,readonly age:number,readonly ancestry:string,readonly tone:readonly number[],readonly features:readonly number[]}
 export const FACES:readonly FaceInfo[]=((manifest as {faces?:FaceInfo[]}).faces??[])
 
 export interface Look{
@@ -20,6 +20,7 @@ export interface Look{
   /** Index into FACES. */
   readonly face:number
   readonly shape:Shape
+  readonly features:readonly number[]
   readonly outfit:string,readonly shoes:string,readonly hat:string|null,readonly hair:string|null
   /** Clothing and hair colours, 0xRRGGBB. */
   readonly top:number,readonly bottom:number,readonly hairColour:number
@@ -74,8 +75,51 @@ const HAIR={
 
 const hex=(rgb:readonly number[])=>(Math.round(rgb[0]!*255)<<16)|(Math.round(rgb[1]!*255)<<8)|Math.round(rgb[2]!*255)
 
+/** Height in metres. The other controls use the fitted MakeHuman ranges.
+ * Facial overrides are signed deviations from the mean, in [-1,1]. */
+export interface Build{
+  height?:number
+  weight?:number
+  muscle?:number
+  proportions?:number
+  jaw?:number
+  nose?:number
+  mouth?:number
+  chin?:number
+  eyeSpacing?:number
+}
+export const limits={
+  height:[1.38,1.94],weight:[0,1],muscle:[.2,.85],proportions:[.3,.85],
+  jaw:[-1,1],nose:[-1,1],mouth:[-1,1],chin:[-1,1],eyeSpacing:[-1,1],
+} as const
+
+// Cast by portrait ID, independent of route ordering and wardrobe draws.
+export const plazaBuilds:Readonly<Record<string,Build>>={
+  '34':{height:1.61,weight:.98,muscle:.31,proportions:.38},
+  '12':{height:1.86,weight:.36,muscle:.78,proportions:.77},
+  '37':{height:1.44,weight:.89,muscle:.35,proportions:.4},
+  '19':{height:1.42,weight:.24,proportions:.36},
+  '00':{height:1.75,weight:1,muscle:.51},
+  '09':{height:1.51,weight:.95,muscle:.32},
+  '30':{height:1.89,weight:.55,muscle:.82},
+  '02':{height:1.56,weight:.92,muscle:.4},
+}
+export function customize(look:Look,build:Build):Look{
+  const value=(key:keyof Build,fallback:number)=>{
+    const [lo,hi]=limits[key],v=build[key]
+    return v===undefined || !Number.isFinite(v)?fallback:Math.min(hi,Math.max(lo,v))
+  }
+  const height=value('height',look.height)
+  const shape={...look.shape,weight:value('weight',look.shape.weight),muscle:value('muscle',look.shape.muscle),
+    proportions:value('proportions',look.shape.proportions),
+    height:Math.min(.7,Math.max(.3,look.shape.height+(height-look.height)*.8))}
+  const features=facialKeys.map((key,i)=>value(key,look.features[i]!))
+  return {...look,height,shape,features}
+}
+export const facialKeys=['jaw','nose','mouth','chin','eyeSpacing'] as const
+
 /** Seeded looks, one face each, cycling through the faces in a shuffled order. */
-export function looks(count:number,seed=10):Look[]{
+export function looks(count:number,seed=10,builds:Readonly<Record<string,Build>>=plazaBuilds):Look[]{
   const r=seeded(seed),pick=<T,>(a:readonly T[])=>a[Math.floor(r()*a.length)]!
   const normal=()=>{let s=0;for(let i=0;i<6;i++)s+=r();return Math.max(-1.8,Math.min(1.8,(s-3)/Math.sqrt(.5)))}
   const order=FACES.map((_,i)=>i)
@@ -83,7 +127,7 @@ export function looks(count:number,seed=10):Look[]{
   const out:Look[]=[]
   for(let n=0;out.length<count;n++){
     const face=order.length?order[n%order.length]!:0
-    const info=FACES[face]??{id:'',sex:n%2,age:40,ancestry:'mestizo',tone:[.7,.5,.4]}
+    const info=FACES[face]??{id:'',sex:n%2,age:40,ancestry:'mestizo',tone:[.7,.5,.4],features:[0,0,0,0,0]}
     const sex=info.sex?1:0,age=info.age,old=age>=60
     const ancestry=ANCESTRY[info.ancestry]??ANCESTRY.mestizo!
     // Build: weight skews heavier with age; muscle a little higher in men.
@@ -104,12 +148,12 @@ export function looks(count:number,seed=10):Look[]{
     const fair=info.ancestry.startsWith('crioll') && r()<.5
     const hairColour=g || (fair?pick(HAIR_FAIR):pick(HAIR_YOUNG))
     const skin=hex(info.tone)
-    const look:Look={height,sex,age,face,shape,outfit,shoes:pick(['shoes01','shoes02','shoes03','shoes04','shoes05','shoes06']),
+    const look:Look={features:info.features,height,sex,age,face,shape,outfit,shoes:pick(['shoes01','shoes02','shoes03','shoes04','shoes05','shoes06']),
       hat:hatted?'fedora01':null,hair,top:pick(TOPS),bottom:pick(BOTTOMS),hairColour,skin}
     // Neighbours share benches and routes: never the same top, and a top
     // close to the skin tone reads as bare skin at a distance.
     if(out.at(-1)?.top===look.top || contrast(look.top,look.skin)<60){n--;continue}
-    out.push(look)
+    out.push(customize(look,builds[info.id]??{}))
   }
   return out
 }

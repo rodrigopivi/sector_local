@@ -3,10 +3,9 @@
 1. Render the mean head from the front with a MakeHuman CC0 skin and find its
    478 MediaPipe landmarks. 2. Find the same landmarks on each photograph.
 3. A smoothed thin-plate spline maps head x, y (metres) to photo pixels.
-4. Every texel of the face tile looks up its point on the head, then the
-   photograph, weighted by how squarely that point faces forward and whether
-   it lies inside the face outline. Elsewhere the tile takes the photo's skin
-   tone. The eyes use the same mapping, so the photo's eyes show between the lids.
+4. Select the outer surface across head and eye triangles sharing a texel.
+   Fade portrait colour into the matched MakeHuman skin on the sides,
+   jaw and neck. Export five normalized landmark ratios per portrait.
 """
 import json, os
 import numpy as np
@@ -16,7 +15,7 @@ from PIL import Image
 OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149,
         150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109]
 CHEEKS = [50, 280, 205, 425, 101, 330]
-ATLAS, COLS, ROWS = 2048, 7, 6
+ATLAS, COLS, ROWS = 3072, 7, 6
 TILE_W, TILE_H = ATLAS // COLS, ATLAS // ROWS
 
 _landmarker = None
@@ -101,10 +100,14 @@ def bilinear(img, x, y):
 def smoothstep(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
-def bake_tile(photo, marks, mh_marks, head, eyes, debug=None):
+def bake_tile(photo, marks, mh_marks, head, debug=None):
     """One face tile (TILE_H x TILE_W RGB) and the photo's skin tone."""
     spline = Spline(mh_marks, marks, smooth=1e-6)
-    s = 2; W, H = TILE_W * s, TILE_H * s
+    W, H = TILE_W * 2, TILE_H * 2
+    # Tabulate the smooth warp at 1 mm intervals instead of solving it
+    # independently for nearly a million closely spaced samples.
+    grid = np.mgrid[1460:1761, -110:111].reshape(2, -1).T[:, ::-1] * .001
+    warp = np.vstack([spline(chunk) for chunk in np.array_split(grid, 20)]).reshape(301, 221, 2)
     # Photo skin tone from cheek patches.
     patches = []
     for i in CHEEKS:
@@ -117,51 +120,67 @@ def bake_tile(photo, marks, mh_marks, head, eyes, debug=None):
     cv2.fillPoly(oval, [marks[OVAL].astype(np.int32)], 255)
     face_w = np.ptp(marks[OVAL][:, 0])
     oval = cv2.erode(oval, np.ones((int(face_w * .07) | 1,) * 2, np.uint8))
-    # Well inside the outline every surface takes the photo whatever its
-    # angle (eyelid rims, nostrils); towards the outline only forward faces do.
+    # Two nested masks preserve detail in the centre and feather the outline.
     core = cv2.erode(oval, np.ones((int(face_w * .2) | 1,) * 2, np.uint8))
     core = cv2.GaussianBlur(core.astype(np.float32) / 255, (0, 0), face_w * .04)
     oval = cv2.GaussianBlur(oval.astype(np.float32) / 255, (0, 0), face_w * .03)
-    tile = np.zeros((H, W, 3)); weight = np.zeros((H, W)); covered = np.zeros((H, W), bool)
-    # Forward-facing skin first, then the eyeballs, then the remaining skin
-    # (lid rims, nostrils), which share uv with them.
-    a, b, c = (head['points'][head['tris'][:, k]] for k in range(3))
-    facing = np.cross(b - a, c - a)[:, 2] < -.35 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
-    order = [dict(head, tris=head['tris'][facing]), eyes, dict(head, tris=head['tris'][~facing])]
-    for part in order:
-        px = np.stack([part['uv'][:, 0] * W, (1 - part['uv'][:, 1]) * H], 1)
-        attrs = np.hstack([part['points'], part['normals']])
-        # Several surfaces share uv (lips and the mouth interior): keep the outermost.
-        radius = np.hypot(part['points'][:, 0], part['points'][:, 2] - part['points'][:, 2].mean())
-        img, cover = raster(px, part['tris'], attrs, W, H, depth=-radius)
-        cover &= ~covered
-        p = img[cover]
-        q = spline(p[:, :2])
+    tile = np.zeros((H, W, 3)); weight = np.zeros((H, W))
+    # The underlying skin wraps the whole cranium. Only the central features
+    # use the full portrait. Fade low-frequency studio lighting sooner than
+    # fine detail, so cheek creases survive without a ring around the jaw.
+    fill = np.broadcast_to(tone, tile.shape).copy()
+    blurred = cv2.GaussianBlur(photo.astype(np.float32), (0, 0), face_w * .065)
+    for cover, p, skin, eyeball in head['samples']:
+        if skin is not None:
+            fill[cover] *= skin
+        q = bilinear(warp, (110 + p[:, 0]*1000).clip(0, 220), (p[:, 1]*1000 - 1460).clip(0, 300))
         qx = np.clip(q[:, 0], 0, photo.shape[1] - 1.001); qy = np.clip(q[:, 1], 0, photo.shape[0] - 1.001)
         colour = bilinear(photo.astype(np.float32), qx, qy)
-        front = smoothstep(.2, .55, -p[:, 5] / np.maximum(1e-6, np.linalg.norm(p[:, 3:6], axis=1)))
         inside = bilinear(oval[..., None], qx, qy)[:, 0]
         centre = bilinear(core[..., None], qx, qy)[:, 0]
-        # The override is for eyelid rims and nostrils, near the middle of the face.
-        centre = centre * (np.abs(p[:, 0]) < .045)
-        w = np.maximum(front, centre) * inside if part is not eyes else np.ones(len(p))
-        tile[cover] = colour; weight[cover] = w; covered |= cover
-        if debug and part is order[0] and os.environ.get('FACEDEBUG'):
-            xy = np.zeros((H, W, 3)); xy[cover, 0] = (p[:, 0] + .1) / .2 * 255; xy[cover, 1] = (p[:, 1] - p[:, 1].min()) / np.ptp(p[:, 1]) * 255
-            Image.fromarray(xy.clip(0, 255).astype(np.uint8)).save(debug.replace('.png', '-xy.png'))
-            dots = photo.copy()
-            for (a, b) in q[::50].astype(int): cv2.circle(dots, (a, b), 2, (0, 255, 0), -1)
-            for (a, b) in marks.astype(int): cv2.circle(dots, (a, b), 2, (255, 0, 0), -1)
-            Image.fromarray(dots).save(debug.replace('.png', '-dots.png'))
-            print('mh marks range', mh_marks.min(0), mh_marks.max(0), 'head x range', p[:, 0].min(), p[:, 0].max(), 'y', p[:, 1].min(), p[:, 1].max())
-    # Skin elsewhere: the photo's tone with fine mottling from its cheeks.
-    rng = np.random.default_rng(int(tone.sum()))
-    noise = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.2)
-    fill = tone[None, None] * (1 + .035 * noise[..., None])
+        lateral = 1 - smoothstep(.039, .074, np.abs(p[:, 0]))
+        front = 1 - smoothstep(-.128, -.077, p[:, 2])
+        w = inside * lateral * front
+        w = w * w * (3 - 2 * w)
+        if eyeball:
+            w[:] = 1
+        # Reduce baked shadows where the game already shades the surface.
+        light = bilinear(blurred, qx, qy)
+        colour += np.clip(tone - light, -45, 45) * (.72 - .43 * centre[:, None])
+        tile[cover] = colour
+        weight[cover] = w * (.42 + .58 * centre) if not eyeball else w
     out = fill * (1 - weight[..., None]) + tile * weight[..., None]
     out = cv2.resize(out.astype(np.float32), (TILE_W, TILE_H), interpolation=cv2.INTER_AREA)
     if debug: Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(debug)
     return np.clip(out, 0, 255).astype(np.uint8), tone
+
+def surface_samples(head, eyes, diffuse):
+    """Rasterise once in cylindrical space. Resolve overlaps by radius.
+    Use original triangle corners for the CC0 skin, including ear seams."""
+    W, H = 2 * TILE_W, 2 * TILE_H
+    # At a shared texel, the real outer surface wins. Splitting by
+    # normal first let the inside of the mouth overwrite the outer cheek.
+    depth = np.full((H, W), np.inf)
+    surfaces = []
+    for part in [head, eyes]:
+        ids = part['tris'].ravel()
+        pts = part['points'][ids]
+        uv = part['uv'][ids]
+        px = np.stack([uv[:, 0] * W, (1 - uv[:, 1]) * H], 1)
+        attrs = np.hstack([pts, part['skin_uv'].reshape(-1, 2)]) if part is head else pts
+        radius = np.hypot(pts[:, 0], pts[:, 2] - head['centre_z'])
+        img, cover = raster(px, np.arange(len(ids)).reshape(-1, 3), attrs, W, H, depth=-radius)
+        surfaces.append((img, cover, raster.zbuf))
+        depth = np.minimum(depth, raster.zbuf)
+    for i, (img, cover, zbuf) in enumerate(surfaces):
+        cover &= zbuf == depth
+        p = img[cover]
+        skin = None
+        if i == 0:
+            h, w = diffuse.shape[:2]
+            skin = bilinear(diffuse.astype(np.float32), p[:, 3].clip(0, 1)*(w-1), (1-p[:, 4]).clip(0, 1)*(h-1))
+            skin = np.clip(skin / np.median(skin, axis=0), .68, 1.18)
+        yield cover, p, skin, i == 1
 
 def tile_rect(i):
     c, r = i % COLS, i // COLS
@@ -174,21 +193,31 @@ def build(faces_dir, model, head, eyes, render, out_path, debug_dir):
     mh_px = landmarks(img, model)
     if mh_px is None: raise RuntimeError('no landmarks on the MakeHuman render')
     mh_marks = from_px(mh_px)
+    head["samples"] = list(surface_samples(head, eyes, render[0][3]))
     meta = json.load(open(os.path.join(faces_dir, 'faces.json')))
+    if not 0 < len(meta) <= COLS * ROWS: raise ValueError('face count outside atlas capacity')
     atlas = np.zeros((ATLAS, ATLAS, 3), np.uint8)
     faces = []
     for key in sorted(meta):
         photo = np.array(Image.open(os.path.join(faces_dir, key + '.png')).convert('RGB'))
         marks = landmarks(photo, model)
         if marks is None:
-            print('no face found in', key); continue
+            raise ValueError('no face found in ' + key)
         i = len(faces)
-        tile, tone = bake_tile(photo, marks, mh_marks, head, eyes,
+        tile, tone = bake_tile(photo, marks, mh_marks, head,
                                os.path.join(debug_dir, f'tile-{key}.png') if debug_dir else None)
         rect, (x, y) = tile_rect(i)
         atlas[y:y + TILE_H, x:x + TILE_W] = tile
         m = meta[key]
-        faces.append(dict(id=key, sex=m['sex'], age=m['age'], ancestry=m['ancestry'], tone=(tone / 255).round(4).tolist(),
+        # Use ratios, independent of the portrait framing and resolution.
+        span = lambda a, b: float(np.linalg.norm(marks[a] - marks[b]))
+        width = span(234, 454)
+        ratios = [span(a, b) / width for a, b in [(172, 397), (98, 327), (61, 291), (2, 152), (33, 263)]]
+        faces.append(dict(ratios=ratios, id=key, sex=m['sex'], age=m['age'], ancestry=m['ancestry'], tone=(tone / 255).round(4).tolist(),
                           tile=rect))
+    ratios = np.array([face.pop("ratios") for face in faces])
+    variations = (ratios - ratios.mean(0)) / np.maximum(.01, ratios.std(0))
+    for face, row in zip(faces, variations):
+        face["features"] = (row.clip(-2, 2) / 2).round(3).tolist()
     Image.fromarray(atlas).save(out_path, 'WEBP', quality=90, method=6)
     return faces

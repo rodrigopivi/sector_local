@@ -1,0 +1,23 @@
+{
+  "backend": "WebGPU",
+  "errors": [],
+  "lane": {
+    "frames": 90,
+    "fps": 59.99600027046308,
+    "meanMs": 16.66777777671814,
+    "p95Ms": 17.700000286102295,
+    "worstMs": 18.40000009536743,
+    "cpuMeanMs": 2.388888888888889,
+    "cpuP95Ms": 3.5999999046325684,
+    "backend": "WebGPU",
+    "drawCalls": 95,
+    "triangles": 1619579,
+    "geometries": 181,
+    "textures": 55,
+    "width": 1280,
+    "height": 720,
+    "pixelRatio": 1,
+    "measuring": true,
+    "headless": true
+  }
+}

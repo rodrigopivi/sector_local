@@ -20,7 +20,7 @@ const sun=new DirectionalLight(0xfff1dd,2.4);sun.position.set(-2,4,-5);scene.add
 scene.add(new AmbientLight(0xffffff,.25))
 const tex=(url:string)=>{const t=new TextureLoader().load(url);t.colorSpace=SRGBColorSpace;t.anisotropy=8;return t}
 const materials=[
-  new MeshStandardMaterial({roughness:.62,map:tex(M.FACES_URL)}),
+  new MeshStandardMaterial({roughness:.77,map:tex(M.FACES_URL)}),
   new MeshStandardMaterial({roughness:.86,vertexColors:true,side:DoubleSide,alphaTest:.3,map:tex(M.CLOTHES_URL)}),
 ]
 const data=M.parse(await (await fetch(M.DATA_URL)).arrayBuffer())
