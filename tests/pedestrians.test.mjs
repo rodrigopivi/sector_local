@@ -398,3 +398,60 @@ test('tablemates take turns gesturing and reduced motion softens the movement',(
   }
   crowd.dispose()
 })
+
+test('portrait-specific builds stay independent of route, clothing and neighbouring residents',()=>{
+  const raw=L.looks(40,10,{}),id=L.FACES[raw[0].face].id
+  const config={[id]:{height:1.42,weight:.99,muscle:.25,proportions:.37,jaw:.6}}
+  const edited=L.looks(40,10,config)
+  assert.deepEqual(edited.slice(1),raw.slice(1))
+  assert.equal(edited[0].outfit,raw[0].outfit)
+  assert.equal(edited[0].height,1.42)
+  assert.equal(edited[0].shape.weight,.99)
+  assert.equal(edited[0].shape.muscle,.25)
+  assert.equal(edited[0].shape.proportions,.37)
+  assert.equal(edited[0].features[0],.6)
+  assert.deepEqual(edited,L.looks(40,10,config))
+  assert.equal(L.looks(40,33,config).find(l=>l.face===raw[0].face).height,1.42)
+  const bounded=L.customize(raw[0],{height:NaN,weight:-1,muscle:2,nose:8})
+  assert.equal(bounded.height,raw[0].height)
+  assert.equal(bounded.shape.weight,0)
+  assert.equal(bounded.shape.muscle,.85)
+  assert.equal(bounded.features[1],1)
+  const cast=R.crowdSimulation().people
+  for(const condition of [l=>l.height<1.47&&l.shape.weight>.85,l=>l.height<1.46&&l.shape.weight<.3,
+    l=>l.height>1.83&&l.shape.muscle>.75,l=>l.shape.weight>.96]){
+    assert.ok(cast.some(p=>p.role==='walk' && condition(p.look)))
+  }
+  assert.ok(cast.some(p=>p.role==='sit'&&p.look.shape.weight>.9))
+})
+
+test('portrait measurements change the mesh while preserving the neck and limbs',()=>{
+  assert.equal(new Set(L.FACES.map(f=>f.features.join())).size,40)
+  for(const f of L.FACES)assert.ok(f.features.length===5 && f.features.every(x=>Math.abs(x)<=1))
+  const original=M.bodyPositions(data,L.looks(1)[0].shape)
+  for(let j=0;j<5;j++){
+    const p=original.slice()
+    M.sculptFace(p,Array.from({length:5},(_,k)=>Number(j===k)),.5)
+    let peak=0
+    for(let i=0;i<p.length;i++){
+      const delta=Math.abs(p[i]-original[i])
+      if(original[3*Math.floor(i/3)+1]<1.48)assert.equal(delta,0)
+      peak=Math.max(peak,delta)
+    }
+    assert.ok(peak>.001 && peak<.011,'feature '+j+' displacement '+peak)
+  }
+})
+
+test('short and tall builds fit finite clothing and both eyes at the supported limits',()=>{
+  for(const base of L.looks(2,10,{}).concat(L.looks(4)[3])){
+    for(const end of [0,1]){
+      const build=Object.fromEntries(Object.entries(L.limits).map(([k,range])=>[k,range[end]]))
+      const {geometry,rig}=R.residentMesh(data,L.customize(base,build))
+      assert.ok(geometry.attributes.position.array.every(Number.isFinite))
+      assert.ok(geometry.attributes.normal.array.every(Number.isFinite))
+      assert.equal(geometry.groups.length,2)
+      assert.ok(rig.leg.thigh>.3 && rig.leg.shin>.3)
+      geometry.dispose()
+    }
+  }
+})

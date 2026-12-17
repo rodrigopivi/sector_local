@@ -82,6 +82,30 @@ export function joint(p:Float32Array,name:keyof Manifest['joints'],v=new Vector3
   return v.multiplyScalar(1/ids.length)
 }
 
+// Shape the neutral mesh before fitting eyes, clothes and hair. All
+// distances are in the 1.75 m rest frame, measured from the eye sockets.
+// Smooth falloffs keep the profile continuous and leave the neck fixed.
+export function sculptFace(body:Float32Array,features:readonly number[],weight:number){
+  const [jaw=0,nose=0,mouth=0,chin=0,spacing=0]=features
+  const eye=joint(body,'eyeL')
+  const bell=(x:number)=>Math.exp(-x*x)
+  for(let i=0;i<body.length;i+=3){
+    const x=body[i]!,y=body[i+1]!-eye.y,z=body[i+2]!-eye.z
+    if(y<-.14 || y>.06 || z>.1)continue
+    const a=Math.abs(x),front=bell(Math.max(0,z)/.055)
+    const cheek=bell((y+.045)/.042)*bell((a-.05)/.027)
+    const lower=bell((y+.078)/.031)
+    const nostril=bell((y+.036)/.014)*bell(a/.023)
+    const lip=bell((y+.062)/.015)*bell(a/.034)
+    const socket=bell(y/.024)*bell((a-.032)/.026)
+    const fullness=(weight-.5)*cheek
+    body[i]!+=front*(x*(jaw*.095*lower+nose*.21*nostril+mouth*.17*lip)+
+      Math.sign(x)*(.003*socket*spacing+.009*fullness))
+    body[i+1]!-=front*chin*.006*bell((y+.094)/.026)
+    body[i+2]!-=front*(.004*fullness+.003*nostril*nose+.002*jaw*lower)
+  }
+}
+
 /** Proxy positions on a body, as MakeHuman fits clothes. */
 export function fitAsset(data:Data,asset:Asset,body:Float32Array){
   const ref=data.view<Uint16Array>(asset.name+'.ref'),w=data.view<Int16Array>(asset.name+'.w'),off=data.view<Int16Array>(asset.name+'.off')
@@ -182,6 +206,15 @@ export function residentGeometry(data:Data,body:Float32Array,outfit:Outfit,tints
   }
   for(const a of [ASSETS.find(a=>a.kind==='eyes')!,...assets]){
     const points=fitAsset(data,a,body),skin=assetSkin(data,a)
+    // Sweep the fringe up off the eyes without lifting the crown or the nape.
+    if(a.name==='short03'){
+      const eye=joint(body,'eyeL')
+      for(let i=0;i<points.length;i+=3){
+        const y=points[i+1]!-eye.y,z=points[i+2]!-eye.z
+        const front=Math.max(0,Math.min(1,(.036-z)/.04))
+        points[i+1]!+=front*.034*Math.exp(-((y/.062)**2))
+      }
+    }
     const region=data.view<Uint8Array>(a.name+'.region')
     const lum=a.lum??[1,1]
     const colour=a.kind==='outfit'?(v:number)=>{

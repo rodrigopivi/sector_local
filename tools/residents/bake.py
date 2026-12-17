@@ -224,7 +224,7 @@ def main(data_dir, sys_dir, faces_dir, out_dir):
         if part == 'head':
             tris, uv = fix_seam(tris, pos, uv)
             pts = mean_v[pos]
-            head_part = dict(points=pts, normals=normals(pts, np.array(tris), np.array(pos)), uv=uv, tris=np.array(tris))
+            head_part = dict(centre_z=centre[2], points=pts, normals=normals(pts, np.array(tris), np.array(pos)), uv=uv, tris=np.array(tris))
         else:
             uv = A.to_atlas(uv, rects['skin'])
             skin_uv = uv
@@ -334,6 +334,8 @@ def main(data_dir, sys_dir, faces_dir, out_dir):
     from PIL import Image
     eye = next(a for a in assets if a['kind'] == 'eyes')
     iris = np.array(Image.open(os.path.join(data_dir, 'eyes/materials/brown_eye.png')).convert('RGB'))
+    # The atlas and the skin share triangles, but the skin has extra UV seams.
+    head_part["skin_uv"] = np.array(cuv)[np.array(ctri)]
     render = [(np.array(corners), np.array(ctri), np.array(cuv), np.array(Image.open(skin_png).convert('RGB'))),
               # The clear cornea shell maps to a corner of the eye texture: leave it out.
               (eye_part['points'], eye['tris'][~((eye['raw_uv'][eye['tris']][..., 0] > .8) & (eye['raw_uv'][eye['tris']][..., 1] < .2)).any(1)],
