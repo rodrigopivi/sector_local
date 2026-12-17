@@ -1,0 +1,42 @@
+{
+  "backend": "WebGPU",
+  "errors": [],
+  "day-lane": {
+    "frames": 90,
+    "fps": 59.98800241095961,
+    "meanMs": 16.669999996821087,
+    "p95Ms": 17.800000190734863,
+    "worstMs": 19.199999809265137,
+    "cpuMeanMs": 2.431111118528578,
+    "cpuP95Ms": 3.1000003814697266,
+    "backend": "WebGPU",
+    "drawCalls": 80,
+    "triangles": 1458098,
+    "geometries": 171,
+    "textures": 56,
+    "width": 1280,
+    "height": 720,
+    "pixelRatio": 1,
+    "measuring": true,
+    "headless": true
+  },
+  "night-lane": {
+    "frames": 90,
+    "fps": 59.98000666444519,
+    "meanMs": 16.67222222222222,
+    "p95Ms": 17.699999809265137,
+    "worstMs": 18,
+    "cpuMeanMs": 3.17777779367235,
+    "cpuP95Ms": 3.6000003814697266,
+    "backend": "WebGPU",
+    "drawCalls": 139,
+    "triangles": 2979768,
+    "geometries": 173,
+    "textures": 60,
+    "width": 1280,
+    "height": 720,
+    "pixelRatio": 1,
+    "measuring": true,
+    "headless": true
+  }
+}
