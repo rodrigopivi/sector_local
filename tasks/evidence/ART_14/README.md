@@ -1,12 +1,20 @@
 # ART_14 — Realistic residents
 
-Base 6bc5ac4 (ART_14 claim on main 03d5fc5). The ART_13 residents were rejected as cartoonish, robotic and too alike. They are replaced by MakeHuman human bodies and 40 photographic faces of fictional people. A seeded generator gives each resident a face and matching sex and age, plus build, stature, clothing, hair and colours. There are now 31 residents (17 walkers, 10 sitters, 1 praying, 3 browsers), so 31 different faces are in town at once.
+Base 6bc5ac4 (ART_14 claim on main 03d5fc5). This change replaces the previous procedural figures with MakeHuman bodies and 40 generated portraits of fictional people. A seeded generator gives each resident a face and matching sex and age, plus build, stature, clothing, hair and colours. There are now 31 residents (17 walkers, 10 sitters, 1 praying, 3 browsers), so 31 different faces are in town at once.
+
+## Integration review · 17 December 2026
+
+The original measurements and stills below are Iris’s handoff. The archived measurement JSON records the same commit for both builds because the changes were in the working tree. The final review uses the committed assets and the updated loader. See the [asset manifest and licensing notes](../../../src/residents/README.md) and [production stream check](stream.mjs).
+
+At the [old](stills/base-webgpu-face-walker.jpg) and [new](stills/branch-webgpu-face-walker.jpg) walker framing, skin texture and distinct facial contours now read at eye level. The new [bench pair](stills/branch-webgpu-bench.jpg) shows more believable shoulders and clothing. The fringe covers an eye on several figures, the hands look rigid and the face-to-neck tone changes abruptly on some heads. Stature and body shape are authored approximations. The MakeHuman sliders provide no dedicated Andean shape. No demographic measurements are implied.
+
+The handoff could render shadows before bodies appeared, and the frozen replay test produced four differing desktop views. The integration change starts both atlases and the model request after page load. Each figure receives its shadow when built. Captures now wait for both maps and all 31 meshes, retaining the original comparison thresholds. The game does not wait for the crowd before accepting input.
 
 ## How residents are made
 
 | Step | What | Where |
 | --- | --- | --- |
-| Faces | 40 frontal ID-style photographs of fictional Arequipa residents: 20 women and 20 men aged 17–82. They cover mestizo, Quechua/Aymara, European-descended, Afro-Peruvian and Japanese-Peruvian people, with beards, moustaches, braids and grey hair. Generated locally with Tongyi-MAI/Z-Image-Turbo (Apache-2.0) via mflux: 768², 9 steps, 8-bit, seeds 100–139. The prompts are in [faces.json](faces.json). FLUX.1-schnell was the approved first choice, but the local Hugging Face token cannot call Inference Providers (403) and the model is gated for it. No real photo or likeness was an input. | `tools/residents/faces.py` |
+| Faces | 40 frontal ID-style photographs of fictional Arequipa residents: 20 women and 20 men aged 17–82. They cover mestizo, Quechua/Aymara, European-descended, Afro-Peruvian and Japanese-Peruvian people, with beards, moustaches, braids and grey hair. Generated locally with Tongyi-MAI/Z-Image-Turbo (Apache-2.0) via mflux: 768², 9 steps, 8-bit, seeds 100–139. The prompts are in [faces.json](faces.json). The planned FLUX.1-schnell model was unavailable. No real photo or likeness was an input. | `tools/residents/faces.py` |
 | Bodies | The MakeHuman 1.1 CC0 base mesh and macro targets reimplement MakeHuman's own weighting for sex, age, muscle, weight, height, proportions and ancestry. 900 random adults are normalised to 1.75 m. Sixteen principal components plus a quadratic map from the eight parameters rebuild any body: mean error 2.1 mm, worst 26 mm. | `tools/residents/mh.py`, `bake.py`, `src/residents/model.ts` |
 | Rig | MakeHuman's CC0 weights are folded into the 14-bone ART_10 skeleton. Each resident's bones sit at its own MakeHuman joints, and the shared gait, IK, sitting and praying poses drive them unchanged. | `src/pedestrians.ts` (`rigFor`) |
 | Clothes and hair | 11 MakeHuman CC0 outfits: T-shirts with jeans or chinos, striped shirts, a jacket, overalls, men's and women's suits, a blouse and skirt, and a sports top. Also 6 pairs of shoes, a fedora and 8 hairstyles. All are fitted through MakeHuman proxy references, so they follow every body shape, and they hide the skin they cover. Clothing and hair are greyscale and tinted per resident. MakeHuman logos are painted out. Heavy clothing and the body are simplified with pyfqmr, keeping seams; hair is left intact. | `bake.py`, `atlas.py`, `simplify.py` |
@@ -40,7 +48,7 @@ Rerun: see the docstrings in `tools/residents/*.py`. Inputs and the venv live in
   - `residents.bin`: 3,837,304 B;
   - `faces.webp`: 404,214 B;
   - `clothes.webp`: 569,630 B.
-- **Loading.** Residents load after the page `load` event and are built one per task, about 11 ms each, so nothing stalls.
+- **Loading.** The original loader requested the body file after page load and started textures immediately. It built one figure per task, about 11 ms each in this sample.
   - Startup budget (`tools/startup-budget.mjs`): 14.92 MB through the first control on all four scenarios, unchanged, and 19.16 MB worst conservative.
   - Time to first control: WebGPU 1929/1912 ms, WebGL 2 3253/3054 ms (desktop/compact).
   - Total page transfer after residents load: 15.00 → 19.82 MB on Low and 19.42 → 24.23 MB on High, still under 30 MB.
