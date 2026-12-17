@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+const {lane,chair,diningSeats,terraceBlocks}=await server.ssrLoadModule('/src/passageLayout.ts')
 const R=await server.ssrLoadModule('/src/pedestrians.ts')
 const {createTraversal,collisionLayout,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {HOMES,flockSimulation}=await server.ssrLoadModule('/src/pigeons.ts')
@@ -47,9 +48,12 @@ test('every walking route is clear ground, away from pigeons, stairs and the ven
 test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
   const sim=R.crowdSimulation()
   const roles=sim.people.reduce((m,p)=>(m[p.role]=(m[p.role]??0)+1,m),{})
-  assert.deepEqual(roles,{walk:17,sit:10,pray:1,browse:3})
+  assert.deepEqual(roles,{walk:17,sit:19,pray:1,browse:3})
   for(const p of sim.people.filter(p=>p.role==='sit'||p.role==='pray')){
-    if(p.y>.3){
+    if(p.dining){
+      assert.equal(p.y,lane.level)
+      assert.equal(p.seat,lane.level+chair.top)
+    }else if(p.y>.3){
       // Pews: inside a pew bank, off the central aisle and crossing.
       const l=cathedral.local(p)
       assert.equal(p.y,.43);assert.equal(p.seat,.98)
@@ -349,4 +353,48 @@ test('customers cross both gates, use the sidewalk grades and pause by the terra
     if(sim.people.some((person,j)=>person.route!==first[j]))connection=true
   }
   assert.ok(east && west && cafe && connection,JSON.stringify({east,west,cafe,connection}))
+})
+
+
+test('terrace guests use unique faces and chairs within existing dining groups',()=>{
+  const sim=R.crowdSimulation(),guests=sim.people.filter(p=>p.dining)
+  assert.equal(guests.length,9)
+  assert.equal(new Set(sim.people.map(p=>p.look.face)).size,sim.people.length)
+  assert.equal(new Set(guests.map(p=>p.dining.table)).size,5)
+  assert.equal(guests.filter(p=>p.dining.solo).length,1)
+  assert.equal(new Set(guests.map(p=>p.x)).size,guests.length)
+  for(const p of guests){
+    const {table,solo}=p.dining
+    assert.ok(table.shade)
+    assert.ok(Math.hypot(p.x-Math.sin(p.yaw)*chair.offset-table.x,p.z-Math.cos(p.yaw)*chair.offset-table.z)<1e-6)
+    const group=terraceBlocks.find(b=>b.x===table.x && b.z===table.z)
+    assert.ok(chair.offset+.3<group.width/2 && group.depth/2>.3)
+    assert.ok(Math.abs(p.z+120.7)>1.9)
+    assert.equal(guests.filter(o=>o.dining.table===table).length,solo?1:2)
+  }
+  sim.evacuate()
+  run(sim,1)
+  for(const p of guests)assert.ok(R.clearance(p.x,p.z,blocks)>=.3,'failed to clear chair '+p.x)
+  run(sim,12)
+  assert.ok(guests.every(p=>p.gone))
+  sim.restore()
+  assert.ok(guests.every((p,i)=>!p.gone && p.stand===0 && p.x===diningSeats[i].x && p.z===diningSeats[i].z))
+})
+
+test('tablemates take turns gesturing and reduced motion softens the movement',()=>{
+  let low=false
+  const crowd=R.pedestrians({data,reduced:()=>low})
+  const pair=crowd.people.flatMap((p,i)=>p.dining?.table.x===-46?[crowd.rigs[i].limbs.find(l=>l.s===p.dining.side).elbow]:[])
+  assert.equal(pair.length,2)
+  for(low of [false,true]){
+    const peaks=[0,0]
+    for(let i=0;i<110;i++){
+      crowd.update(.1,{x:0,z:0})
+      const angles=pair.map(b=>b.rotation.x-1.49)
+      assert.ok(Math.min(...angles)<.001)
+      angles.forEach((a,j)=>peaks[j]=Math.max(peaks[j],a))
+    }
+    assert.ok(peaks.every(a=>low?a>0 && a<.09:a>.4))
+  }
+  crowd.dispose()
 })

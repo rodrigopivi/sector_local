@@ -64,6 +64,20 @@ const wallTables=[-39,-35.5,-32,-19,-15.5,-5,-1.5,15,18.5,22,34,37.5,48,51.5]
 export const tables=[shopTables,wallTables].flatMap((row,side)=>row.map((x,i)=>({
   x,z:side?-118.04:-123.15,shade:i%4!==2,angle:Math.sin(x*5)*.085,
 })))
+// The dining furniture, crockery and resident skeletons share one frame.
+export const chair={offset:.701,top:.4875}
+export const diningSeats=tables.flatMap(t=>{
+  if(!t.shade || ![-46,-19,5.4,27,48].includes(t.x))return []
+  const solo=t.x===27
+  return (solo?[1]:[-1,1]).map(side=>({
+    x:t.x+side*chair.offset*Math.cos(t.angle),
+    z:t.z-side*chair.offset*Math.sin(t.angle),
+    yaw:t.angle+side*Math.PI/2,
+    seat:lane.level+chair.top,floor:lane.level,
+    side,solo,table:t,
+  }))
+})
+export type DiningSeat=typeof diningSeats[number]
 export const plantBeds=[
   ...[-46,-25,-10,10,28,43,55].map(x=>({x,z:-117.86})),
   ...[-34,-15,2,19,35,48].map(x=>({x,z:-123.35})),

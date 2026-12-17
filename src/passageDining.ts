@@ -6,7 +6,7 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { diffuseColor, vec3 } from 'three/tsl'
 import { fixtures } from './fixtureLight'
-import { cornerHeight, corners, panelWidth, gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
+import { chair, diningSeats, cornerHeight, corners, panelWidth, gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
 
 // A broad slab and a chamfer along the road. Keep the ramp stations identical
 // to the ground solver, including the transition onto the higher lane paving.
@@ -188,8 +188,8 @@ export function passageDining(){
   for(let i=-3;i<=3;i++)part(new BoxGeometry(.81,.055,.107),0,.73,i*.112,
     [0xa96536,0xb57641,0xc28751,0xaa6d38][(i+3)%4]!)
   for(const s of [-1,1]){
-    const x=s*.701
-    disc(.455,.218,.206,.065,0xe6cfa2,x)
+    const x=s*chair.offset
+    disc(chair.top-.0325,.218,.206,.065,0xe6cfa2,x)
     disc(.407,.21,.196,.04,iron,x)
     for(const t of [-1,1]){
       const back=s*.937
@@ -204,10 +204,27 @@ export function passageDining(){
   // Small ceramic bud vase and two settings.
   disc(.824,.041,.058,.136,0x637470,.22,.24)
   for(const s of [-1,1]){
-    disc(.771,.109,.09,.02,0xeee4cd,s*.265,-.045)
-    part(new BoxGeometry(.118,.014,.052),s*.25,.767,-.225,0xb6a785)
+    disc(.771,.109,.09,.02,0xeee4cd,s*.265,-s*.045)
+    part(new BoxGeometry(.118,.014,.052),s*.25,.767,-s*.225,0xb6a785)
   }
   batch('Terrazas',tables,false,.48)
+
+  // One batch for all occupied places, including the solo customer's side.
+  // Rotate around the table centre, matching the asymmetric plate offsets.
+  const cream=0xf6e9cd
+  {
+    const x=.25,z=.131
+    disc(.766,.071,.064,.012,cream,x,z)
+    disc(.812,.05,.035,.083,cream,x,z)
+    disc(.855,.043,.043,.003,0x492512,x,z)
+    part(new TorusGeometry(.024,.006,6,16),x+.053,.814,z,cream)
+  }
+  part(new IcosahedronGeometry(1,1).scale(.075,.033,.044),.26,.809,0,0xcd803a)
+  part(new IcosahedronGeometry(.028,1),.273,.806,-.068,0xb7412a)
+  part(new IcosahedronGeometry(.024,1),.222,.803,-.063,0x74933b)
+  batch('Café y desayuno',diningSeats.map(({table,side})=>({
+    x:table.x,z:table.z,angle:table.angle+(side<0?Math.PI:0),
+  })),false,.5)
 
   // Eight cloth gores. Sag between ribs and gather the valance into
   // scallops. Separate seams and spokes remain visible from underneath.
