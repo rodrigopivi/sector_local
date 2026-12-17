@@ -1,29 +1,21 @@
 import {
-  CanvasTexture, CircleGeometry, Color, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
-  Object3D, Vector3, type BufferGeometry, type PerspectiveCamera,
+  Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
+  Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera, type Texture,
 } from 'three/webgpu'
-import * as L from './residentLooks'
+import { looks, seeded, type Look } from './residentLooks'
+import * as M from './residents/model'
 import { createGait } from './gait'
 import { lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
 
-// Residents of the plaza (ART_10). Distances in metres, Y up, REF_01 frame.
+// Residents of the plaza (ART_10, realistic bodies from ART_14). Distances in metres, Y up, REF_01 frame.
 // Every resident shares one set of instanced body parts, so the draw count
 // stays fixed. Walkers reuse the protagonist's gait with their own phase.
 // The simulation is seeded and driven only by the paced frame time.
 
 type XZ=readonly [number,number]
 export type Role='walk'|'sit'|'pray'|'browse'
-export interface Look{
-  readonly height:number,readonly build:number
-  readonly skin:number,readonly hair:number,readonly top:number,readonly bottom:number,readonly shoes:number,readonly hat:number
-  readonly hairStyle:'short'|'long'|'bun'|'hat'
-  readonly sleeves:'long'|'short'
-  readonly legs:'pants'|'shorts'|'skirt'
-  /** Accessories and features (ART_13). */
-  readonly glasses:boolean,readonly moustache:boolean,readonly bag:boolean,readonly bagColor:number
-}
 export interface Route{readonly points:readonly XZ[],readonly loop:boolean,readonly y:number,readonly maxSide?:number,readonly ground?:(x:number,z:number)=>number}
 
 // Paths from tasks/evidence/REF_01/plan.json. Routes avoid the stair bays,
@@ -65,12 +57,16 @@ const shop=(gallery:number,x:number)=>{
 export const SEATS=Object.freeze([
   {...benchSeat(0,-.45),role:'sit' as Role},{...benchSeat(0,.5),role:'sit' as Role},
   {...benchSeat(6,.3),role:'sit' as Role},{...benchSeat(9,-.4),role:'sit' as Role},{...benchSeat(13,.2),role:'sit' as Role},
+  // ART_14: more residents so that at least 30 different faces are in town.
+  {...benchSeat(3,-.3),role:'sit' as Role},{...benchSeat(10,.35),role:'sit' as Role},{...benchSeat(17,0),role:'sit' as Role},
   pew(-9,2.4,'pray'),pew(5,-3.1,'sit'),pew(12,3.2,'sit'),
 ])
 export const SHOPS=Object.freeze([shop(0,-25.3),shop(1,-28.9),shop(2,-21.1)])
 export const WALKERS=Object.freeze([
   {route:'east',at:.1,dir:1},{route:'east',at:.6,dir:-1},{route:'southEast',at:.4,dir:-1},{route:'westSpoke',at:.2,dir:1},
   {route:'west',at:.6,dir:-1},{route:'northWest',at:.3,dir:1},{route:'north',at:.7,dir:-1},{route:'arcade',at:.5,dir:1},
+  {route:'east',at:.85,dir:1},{route:'west',at:.15,dir:1},{route:'north',at:.2,dir:1},{route:'southEast',at:.65,dir:1},
+  {route:'northWest',at:.75,dir:-1},
 ] as const)
 
 const customers=[
@@ -78,48 +74,8 @@ const customers=[
   {route:'passage',at:.628,dir:1},{route:'passage',at:.91,dir:-1},
 ] as const
 
-export function seeded(seed:number){
-  let a=seed>>>0
-  return ()=>{
-    a=(a+0x6D2B79F5)>>>0
-    let t=a
-    t=Math.imul(t^t>>>15,t|1)
-    t^=t+Math.imul(t^t>>>7,t|61)
-    return ((t^t>>>14)>>>0)/4294967296
-  }
-}
-
-// Muted everyday clothing with a few brighter pieces; Arequipa sun hats.
-const SKIN=[0x8d5a3c,0xa56d48,0xb97b52,0x7a4a30,0xc48a62,0x9b6443]
-const HAIR=[0x1b1512,0x2a1d17,0x3b2a20,0x151213,0x5b4a3e,0x8a8580]
-const TOPS=[0x2f4a6d,0x7d2f2f,0xd8d2c4,0x3f5f3a,0x5a5560,0xc79a3c,0x2a2a2e,0x9a6b8f,0x4f7c8c,0xb4573a,0xe3dccb,0x6b4a35]
-const BOTTOMS=[0x2c3446,0x3d3b38,0x1f2227,0x6a5d4d,0x4a5568,0x7a6a58,0x2b2f3a]
-const SHOES=[0x1d1d1f,0x3a2c22,0xe8e6e0,0x4a3b2e,0x2a2f3a]
-const HATS=[0xd9cba6,0xb59b6d,0x2e2b28,0x8a6f4c]
-const BAGS=[0x5a3a26,0x2b2b2e,0x7d5a3c,0x40506a,0x8c3b2f]
-/** Euclidean distance between two colours in 0–255 RGB. */
-export function contrast(a:number,b:number){
-  return Math.hypot((a>>16&255)-(b>>16&255),(a>>8&255)-(b>>8&255),(a&255)-(b&255))
-}
-export function looks(count:number,seed=10):Look[]{
-  const r=seeded(seed),pick=<T,>(a:readonly T[])=>a[Math.floor(r()*a.length)]!
-  const out:Look[]=[],seen=new Set<string>()
-  while(out.length<count){
-    const hairStyle=r()<.28?'hat':r()<.4?'long':r()<.3?'bun':'short'
-    const legs=r()<.18?'skirt':r()<.2?'shorts':'pants'
-    const look:Look={height:1.55+r()*.3,build:.9+r()*.22,skin:pick(SKIN),hair:pick(HAIR),top:pick(TOPS),bottom:pick(BOTTOMS),
-      shoes:pick(SHOES),hat:pick(HATS),hairStyle,sleeves:r()<.65?'long':'short',legs,
-      glasses:r()<.22,moustache:hairStyle!=='long' && hairStyle!=='bun' && legs!=='skirt' && r()<.3,bag:r()<.32,bagColor:pick(BAGS)}
-    // No two residents share the same outfit.
-    const key=[look.top,look.bottom,look.hairStyle,look.legs].join()
-    // Neighbours in the list share benches and routes: never the same top.
-    // A top close to the skin tone reads as bare skin at a distance.
-    if(seen.has(key) || out.at(-1)?.top===look.top || contrast(look.top,look.skin)<60)continue
-    seen.add(key)
-    out.push(look)
-  }
-  return out
-}
+export { seeded, contrast, looks } from './residentLooks'
+export type { Look } from './residentLooks'
 
 const TAU=Math.PI*2
 const facing=(dx:number,dz:number)=>Math.atan2(-dx,-dz)
@@ -213,7 +169,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
   for(const s of SEATS){
     // Visitors in the nave are bareheaded.
     const look=all[k++]!
-    people.push(base(s.role,s.floor>.3 && look.hairStyle==='hat'?{...look,hairStyle:'short'}:look,s.x,s.floor,s.z,s.yaw,s.seat))
+    people.push(base(s.role,s.floor>.3 && look.hat?{...look,hat:null,hair:look.hair??(look.sex?'short02':'bob01')}:look,s.x,s.floor,s.z,s.yaw,s.seat))
   }
   for(const s of SHOPS)people.push(base('browse',all[k++]!,s.x,s.y,s.z,s.yaw))
   customers.forEach(addWalker)
@@ -416,17 +372,52 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
 
 // ---------- Rendering ----------
 
-// Unit body for a 1.75 m adult; each resident scales it uniformly.
-const LEG={thigh:.438,shin:.432,ankle:.099}
-function parts(){
-  return {
-    pelvis:L.pelvisGeometry(),torso:L.torsoGeometry(),belt:L.beltGeometry(),head:L.headGeometry(),eyes:L.eyesGeometry(),
-    short:L.shortHairGeometry(),long:L.longHairGeometry(),bun:L.bunHairGeometry(),hat:L.hatGeometry(),
-    moustache:L.moustacheGeometry(),glasses:L.glassesGeometry(),
-    upper:L.upperArmGeometry(),fore:L.forearmGeometry(),hand:L.handGeometry(),thigh:L.thighGeometry(),shin:L.shinGeometry(),
-    shoe:L.shoeGeometry(),skirt:L.skirtGeometry(),bag:L.bagGeometry(),
-  }
+// Each resident is one skinned mesh with two draw calls: the face atlas
+// (head and eyes) and the clothing atlas (skin, clothes, shoes, hat, hair).
+// The skeleton keeps the ART_10 joints, placed at the MakeHuman joints of
+// that resident's body, so the shared gait and seated poses still drive it.
+// Bodies are built at 1.75 m and scaled to the resident's stature.
+
+type Limb={s:number,thigh:Bone,shin:Bone,foot:Bone,arm:Bone,elbow:Bone}
+interface Rig{root:Bone,hips:Bone,chest:Bone,head:Bone,bones:Bone[],limbs:Limb[],leg:{thigh:number,shin:number,ankle:number}}
+const DOWN=new Vector3(0,-1,0)
+
+/** Bones at the joints of one body, oriented along its rest limbs. */
+export function rigFor(body:Float32Array):Rig{
+  const J=(name:keyof M.Manifest['joints'])=>M.joint(body,name)
+  const byName=Object.fromEntries(M.BONES.map(n=>[n,new Bone()])) as Record<string,Bone>
+  for(const [n,b] of Object.entries(byName))b.name=n
+  const root=byName.root!,hips=byName.hips!,chest=byName.chest!,head=byName.head!
+  const pelvis=J('hipL').add(J('hipR')).multiplyScalar(.5),waist=J('waist'),neck=J('neck')
+  root.add(hips);hips.position.copy(pelvis)
+  hips.add(chest);chest.position.copy(waist).sub(pelvis)
+  chest.add(head);head.position.copy(neck).sub(waist)
+  const along=(a:Vector3,b:Vector3)=>new Quaternion().setFromUnitVectors(DOWN,b.clone().sub(a).normalize())
+  const limbs=(['L','R'] as const).map(side=>{
+    const thigh=byName['thigh'+side]!,shin=byName['shin'+side]!,foot=byName['foot'+side]!,arm=byName['arm'+side]!,elbow=byName['elbow'+side]!
+    const hip=J(`hip${side}`),knee=J(`knee${side}`),ankle=J(`ankle${side}`)
+    const shoulder=J(`shoulder${side}`),elbowAt=J(`elbow${side}`),wrist=J(`wrist${side}`)
+    hips.add(thigh);thigh.position.copy(hip).sub(pelvis)
+    thigh.add(shin);shin.position.set(0,-hip.distanceTo(knee),0)
+    shin.add(foot);foot.position.set(0,-knee.distanceTo(ankle),0)
+    chest.add(arm);arm.position.copy(shoulder).sub(waist)
+    arm.add(elbow);elbow.position.set(0,-shoulder.distanceTo(elbowAt),0)
+    // Rest orientations: each limb's -Y runs along the body's own limb.
+    const qThigh=along(hip,knee),qShin=along(knee,ankle),qArm=along(shoulder,elbowAt),qFore=along(elbowAt,wrist)
+    thigh.quaternion.copy(qThigh)
+    shin.quaternion.copy(qThigh.clone().invert().multiply(qShin))
+    foot.quaternion.copy(qShin.clone().invert())
+    arm.quaternion.copy(qArm)
+    elbow.quaternion.copy(qArm.clone().invert().multiply(qFore))
+    return {s:Math.sign(hip.x-pelvis.x)||(side==='L'?-1:1),thigh,shin,foot,arm,elbow,len:[hip.distanceTo(knee),knee.distanceTo(ankle),ankle.y]}
+  })
+  root.updateMatrixWorld(true)
+  const [thigh,shin,ankle]=limbs[0]!.len.map((v,i)=>(v+limbs[1]!.len[i]!)/2) as [number,number,number]
+  // Limbs in the order the gait reports feet: left foot first, at -X.
+  limbs.sort((a,b)=>a.s-b.s)
+  return {root,hips,chest,head,bones:M.BONES.map(n=>byName[n]!),limbs,leg:{thigh,shin,ankle}}
 }
+
 function shadowTexture(){
   if(typeof document==='undefined')return undefined
   const canvas=document.createElement('canvas'),size=32
@@ -439,82 +430,59 @@ function shadowTexture(){
   g.fillRect(0,0,size,size)
   return new CanvasTexture(canvas)
 }
-type Skeleton={root:Object3D,hips:Object3D,chest:Object3D,head:Object3D,limbs:{s:number,thigh:Object3D,shin:Object3D,foot:Object3D,arm:Object3D,elbow:Object3D}[]}
-function skeleton():Skeleton{
-  const root=new Object3D(),hips=new Object3D(),chest=new Object3D(),head=new Object3D()
-  // Joint offsets follow the protagonist rig (src/protagonist.ts).
-  root.add(hips);hips.add(chest);chest.position.y=.035;chest.add(head);head.position.set(0,.507,-.018)
-  const limbs=[-1,1].map(s=>{
-    const thigh=new Object3D(),shin=new Object3D(),foot=new Object3D(),arm=new Object3D(),elbow=new Object3D()
-    hips.add(thigh);thigh.position.set(s*.081,0,0)
-    thigh.add(shin);shin.position.y=-LEG.thigh
-    shin.add(foot);foot.position.y=-LEG.shin
-    chest.add(arm);arm.position.set(s*.17,.408,0)
-    arm.add(elbow);elbow.position.y=-.303
-    return {s,thigh,shin,foot,arm,elbow}
-  })
-  return {root,hips,chest,head,limbs}
+function atlas(url:string){
+  if(typeof document==='undefined')return undefined
+  const t=new TextureLoader().load(url)
+  t.colorSpace=SRGBColorSpace
+  t.anisotropy=4
+  return t
+}
+const linear=(c:number)=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+const rgb=(hex:number)=>[hex>>16&255,hex>>8&255,hex&255].map(v=>linear(v/255))
+
+/** Vertex tints for a look: colours over the baked mean of each region, in linear light. */
+function tints(look:Look):M.Tints{
+  const skinMean=M.SKIN_COLOUR.map(linear)
+  const skin=rgb(look.skin).map((c,i)=>c/skinMean[i]!)
+  return {top:rgb(look.top),bottom:rgb(look.bottom),hair:rgb(look.hairColour),skin}
 }
 
+/** Geometry for a look on its own body. */
+export function residentMesh(data:M.Data,look:Look){
+  const body=M.bodyPositions(data,look.shape)
+  const rig=rigFor(body)
+  const geometry=M.residentGeometry(data,body,{outfit:look.outfit,shoes:look.shoes,hat:look.hat,hair:look.hair},tints(look),M.faceTile(look.face))
+  return {rig,geometry}
+}
+
+export interface Options{seed?:number,reduced?:()=>boolean,
+  /** Baked body data. Without it the browser fetches residents.bin. */
+  data?:M.Data}
+
 /**
- * Instanced residents: twenty draw calls in total whatever the head count.
- * None cast into the static shadow maps; soft blob shadows ground them.
+ * Residents: two draw calls each (face and clothing atlases), skinned to
+ * the ART_10 skeleton. None cast into the static shadow maps; soft blob
+ * shadows ground them.
  */
-export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
+export function pedestrians(options:Options={}){
   const sim=crowdSimulation(options)
   const n=sim.people.length
   const root=new Group()
   root.name='Residentes'
-  const g=parts()
-  // Clothing, skin with the face atlas, hair strands, eyes and spectacle frames.
-  const fabric=L.fabricTexture(),skinMap=L.skinTexture(),strands=L.hairTexture()
-  const materials={
-    cloth:new MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0,vertexColors:true,...(fabric?{map:fabric}:{})}),
-    skin:new MeshStandardMaterial({color:0xffffff,roughness:.76,metalness:0,vertexColors:true,...(skinMap?{map:skinMap}:{})}),
-    hair:new MeshStandardMaterial({color:0xffffff,roughness:.58,metalness:0,vertexColors:true,...(strands?{map:strands}:{})}),
-    eyes:new MeshStandardMaterial({color:0xffffff,roughness:.25,metalness:0,vertexColors:true}),
-    frames:new MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.45,vertexColors:true}),
-  }
-  const make=(geometry:BufferGeometry,count:number,name:string,material:MeshStandardMaterial=materials.cloth)=>{
-    const mesh=new InstancedMesh(L.withColor(geometry),material,count)
-    mesh.name=name
-    mesh.frustumCulled=false
-    mesh.castShadow=false
-    mesh.receiveShadow=true
-    root.add(mesh)
-    return mesh
-  }
-  const meshes={
-    pelvis:make(g.pelvis,n,'pelvis'),torso:make(g.torso,n,'torso'),belt:make(g.belt,n,'belt'),
-    head:make(g.head,n,'head',materials.skin),eyes:make(g.eyes,n,'eyes',materials.eyes),
-    short:make(g.short,n,'short',materials.hair),long:make(g.long,n,'long',materials.hair),bun:make(g.bun,n,'bun',materials.hair),
-    hat:make(g.hat,n,'hat'),moustache:make(g.moustache,n,'moustache',materials.hair),glasses:make(g.glasses,n,'glasses',materials.frames),
-    upper:make(g.upper,2*n,'upper'),fore:make(g.fore,2*n,'fore'),hand:make(g.hand,2*n,'hand',materials.skin),
-    thigh:make(g.thigh,2*n,'thigh'),shin:make(g.shin,2*n,'shin'),shoe:make(g.shoe,2*n,'shoe'),
-    skirt:make(g.skirt,n,'skirt'),bag:make(g.bag,n,'bag'),
-  }
+  const faces=atlas(M.FACES_URL),clothes=atlas(M.CLOTHES_URL)
+  const materials=[
+    new MeshStandardMaterial({color:0xffffff,roughness:.62,metalness:0,...(faces?{map:faces}:{})}),
+    new MeshStandardMaterial({color:0xffffff,roughness:.86,metalness:0,vertexColors:true,side:DoubleSide,alphaTest:.3,...(clothes?{map:clothes}:{})}),
+  ]
   const map=shadowTexture()
   const shadow=new InstancedMesh(new CircleGeometry(.42,16).rotateX(-Math.PI/2),
     new MeshBasicMaterial({color:0x000000,transparent:true,opacity:map?1:.22,depthWrite:false,...(map?{map}:{})}),n)
+  shadow.name='shadows'
   shadow.frustumCulled=false
   shadow.renderOrder=1
   root.add(shadow)
-  const color=new Color()
-  sim.people.forEach((p,i)=>{
-    const l=p.look
-    const set=(mesh:InstancedMesh,index:number,hex:number)=>mesh.setColorAt(index,color.setHex(hex))
-    set(meshes.pelvis,i,l.bottom);set(meshes.belt,i,l.legs==='skirt'?l.bottom:0x2a211c)
-    set(meshes.torso,i,l.top);set(meshes.head,i,l.skin);set(meshes.eyes,i,0xffffff)
-    for(const hair of [meshes.short,meshes.long,meshes.bun,meshes.moustache])set(hair,i,l.hair)
-    set(meshes.hat,i,l.hat);set(meshes.skirt,i,l.bottom);set(meshes.glasses,i,0x2a2624);set(meshes.bag,i,l.bagColor)
-    for(const j of [2*i,2*i+1]){
-      set(meshes.upper,j,l.top);set(meshes.fore,j,l.sleeves==='long'?l.top:l.skin);set(meshes.hand,j,l.skin)
-      set(meshes.thigh,j,l.legs==='skirt'?l.skin:l.bottom)
-      set(meshes.shin,j,l.legs==='pants'?l.bottom:l.skin);set(meshes.shoe,j,l.shoes)
-    }
-  })
-  for(const mesh of Object.values(meshes))if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true
-  const rigs=sim.people.map(()=>skeleton())
+  const rigs:(Rig|undefined)[]=new Array(n)
+  const meshes:(SkinnedMesh|undefined)[]=new Array(n)
   // Start every walker at a different point of the stride.
   const warm=seeded(31)
   for(const p of sim.people)if(p.role==='walk'){
@@ -524,16 +492,32 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
   const hidden=new Matrix4().makeScale(0,0,0),m=new Matrix4(),o=new Object3D()
   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
   let still=false,settled=0
-  function pose(p:typeof sim.people[number],rig:Skeleton,dt:number){
+  function add(i:number,data:M.Data){
+    const {rig,geometry}=residentMesh(data,sim.people[i]!.look)
+    const mesh=new SkinnedMesh(geometry,materials)
+    mesh.name='resident'
+    mesh.frustumCulled=false
+    mesh.castShadow=false
+    mesh.receiveShadow=true
+    mesh.add(rig.root)
+    mesh.bind(new Skeleton(rig.bones),new Matrix4())
+    rigs[i]=rig;meshes[i]=mesh
+    root.add(mesh)
+    pose(sim.people[i]!,i,0)
+  }
+  function pose(p:typeof sim.people[number],i:number,dt:number){
+    const rig=rigs[i]
     const l=p.look,k=l.height/1.75,low=options.reduced?.()??false
-    rig.root.position.set(p.x,p.y,p.z)
-    rig.root.rotation.set(0,p.yaw,0)
-    rig.root.scale.set(k*l.build,k,k*l.build)
-    const breath=still?0:Math.sin(p.phase*TAU*.23)*(low?.004:.009)
     const seated=(p.role==='sit' || p.role==='pray')?1-p.stand:0
     const walking=p.role==='walk' || (p.leaving && p.stand>=1)
     const speed=p.role==='walk'?p.travel:p.speed
-    const body=p.gait.update(dt,walking?speed/(k*l.build):0,false,low,0)
+    const body=p.gait.update(dt,walking?speed/k:0,false,low,0)
+    if(!rig)return
+    const leg=rig.leg,reachMax=leg.thigh+leg.shin
+    rig.root.position.set(p.x,p.y,p.z)
+    rig.root.rotation.set(0,p.yaw,0)
+    rig.root.scale.setScalar(k)
+    const breath=still?0:Math.sin(p.phase*TAU*.23)*(low?.004:.009)
     const stride=body.feet[0]!.z-body.feet[1]!.z
     const transfer=body.feet[0]!.lift-body.feet[1]!.lift
     const weight=walking && !still?Math.min(1,speed)*(low?.32:1):0
@@ -544,85 +528,75 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
     // Seated hips rest just above the seat top, measured from the floor.
     // A relaxed walk uses a straighter support leg. Limit the lift by
     // the reach of both legs so the planted sole stays on the pavement.
-    let standY=body.height+.033*Math.min(1,speed)
+    let standY=body.height*reachMax/.87+.033*Math.min(1,speed)
     for(const foot of body.feet){
-      const reach=Math.sqrt(Math.max(0,.869**2-foot.z**2))
-      standY=Math.min(standY,LEG.ankle+foot.lift+reach)
+      const reach=Math.sqrt(Math.max(0,(reachMax*.999)**2-foot.z**2))
+      standY=Math.min(standY,leg.ankle+foot.lift+reach)
     }
     const sitY=(p.seat-p.y+.05)/k
     rig.hips.position.set(shift*(1-seated)+sway,mix(standY,sitY,seated),0)
     const bow=p.role==='pray'?.35:0
     rig.chest.rotation.set(mix(body.lean,-.08-bow*.4,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
     rig.chest.scale.set(1,1+breath*.6,1+breath)
-    // Keep head size independent of shoulder build. Vary jaw width and face length.
-    rig.head.scale.set((1+.065*Math.sin(l.height*113))/l.build,1+.042*Math.cos(l.height*81),1/l.build)
     rig.head.rotation.set(-body.lean*.78+bow*.9*seated,-body.twist*.8+p.head,0)
-    for(const [i,{s,thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
-      const f=body.feet[i]!
-      const down=rig.hips.position.y-LEG.ankle-f.lift,z=f.z
-      const bend=Math.acos(Math.max(-1,Math.min(1,(down*down+z*z-LEG.thigh**2-LEG.shin**2)/(2*LEG.thigh*LEG.shin))))
-      const hip=Math.atan2(-z,down)+Math.atan2(LEG.shin*Math.sin(bend),LEG.thigh+LEG.shin*Math.cos(bend))
+    for(const [j,{s,thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
+      const f=body.feet[j]!
+      const down=rig.hips.position.y-leg.ankle-f.lift,z=f.z
+      const bend=Math.acos(Math.max(-1,Math.min(1,(down*down+z*z-leg.thigh**2-leg.shin**2)/(2*leg.thigh*leg.shin))))
+      const hip=Math.atan2(-z,down)+Math.atan2(leg.shin*Math.sin(bend),leg.thigh+leg.shin*Math.cos(bend))
       // Seated: thighs forward, shins down, feet a little apart.
       thigh.rotation.set(mix(hip,Math.PI/2-.05,seated),0,mix(0,s*-.06,seated))
       shin.rotation.set(mix(-bend,-Math.PI/2+.12,seated),0,0)
       foot.rotation.set(mix(-hip+bend+f.pitch,-.07,seated),0,0)
       const pray=p.role==='pray'
       // Positive X swings a limb forward. Seated hands rest on the thighs; prayer joins them in front.
-      arm.rotation.set(mix(f.arm*(.85+.14*Math.sin(l.height*41)),pray?.75:.42,seated),0,s*mix(body.spread+.027,pray?-.12:.06,seated))
+      // Arms hang clear of the hips: wider for heavier builds.
+      const clear=.06+.1*Math.max(0,l.shape.weight-.4)
+      arm.rotation.set(mix(f.arm*(.85+.14*Math.sin(l.height*41)),pray?.75:.42,seated),0,s*mix(body.spread+clear,pray?-.12:.1,seated))
       elbow.rotation.set(mix(f.elbow,pray?1.45:.95,seated),0,mix(-s*.12,pray?s*.5:0,seated))
     }
     rig.root.updateMatrixWorld(true)
   }
-  function write(i:number,rig:Skeleton,p:typeof sim.people[number]){
-    const l=p.look
-    const put=(mesh:InstancedMesh,index:number,node:Object3D,show=true)=>mesh.setMatrixAt(index,show && !p.gone?node.matrixWorld:hidden)
-    put(meshes.pelvis,i,rig.hips)
-    put(meshes.belt,i,rig.hips,l.legs!=='skirt')
-    put(meshes.torso,i,rig.chest)
-    put(meshes.bag,i,rig.chest,l.bag)
-    put(meshes.head,i,rig.head)
-    put(meshes.eyes,i,rig.head)
-    // Hat wearers keep short hair under the brim.
-    put(meshes.short,i,rig.head,l.hairStyle==='short' || l.hairStyle==='hat')
-    put(meshes.long,i,rig.head,l.hairStyle==='long')
-    put(meshes.bun,i,rig.head,l.hairStyle==='bun')
-    put(meshes.hat,i,rig.head,l.hairStyle==='hat')
-    put(meshes.moustache,i,rig.head,l.moustache)
-    put(meshes.glasses,i,rig.head,l.glasses)
-    // Follow the mean angle of the thighs. Open the hem as they separate.
-    const skirt=l.legs==='skirt'
-    if(skirt && !p.gone){
-      const a=rig.limbs[0]!.thigh.rotation.x,b=rig.limbs[1]!.thigh.rotation.x
-      m.makeRotationX((a+b)/2)
-      m.scale(o.scale.set(1,1,1+.78*Math.abs(a-b)))
-      meshes.skirt.setMatrixAt(i,m.premultiply(rig.hips.matrixWorld))
-    }else meshes.skirt.setMatrixAt(i,hidden)
-    for(const [j,{thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
-      const index=2*i+j
-      put(meshes.upper,index,arm);put(meshes.fore,index,elbow);put(meshes.hand,index,elbow)
-      if(skirt && !p.gone){
-        // Draw only the knee under the cloth, keeping its joint fixed.
-        m.makeScale(.78,.21,.78).setPosition(0,-LEG.thigh*.79,0)
-        meshes.thigh.setMatrixAt(index,m.premultiply(thigh.matrixWorld))
-      }else put(meshes.thigh,index,thigh)
-      put(meshes.shin,index,shin);put(meshes.shoe,index,foot)
-    }
+  function write(i:number,p:typeof sim.people[number],visible:(p:Person)=>boolean){
+    const mesh=meshes[i]
+    if(mesh)mesh.visible=!p.gone && visible(p)
     o.position.set(p.x,p.y+.004,p.z)
     o.rotation.set(0,0,0)
-    o.scale.setScalar(p.gone?0:l.height/1.75)
+    o.scale.setScalar(p.gone?0:p.look.height/1.75)
     o.updateMatrix()
-    m.copy(o.matrix)
-    shadow.setMatrixAt(i,m)
+    shadow.setMatrixAt(i,p.gone?hidden:m.copy(o.matrix))
   }
+  let view:(p:Person)=>boolean=()=>true
   function draw(dt:number){
-    sim.people.forEach((p,i)=>{pose(p,rigs[i]!,dt);write(i,rigs[i]!,p)})
-    for(const mesh of [...Object.values(meshes),shadow])mesh.instanceMatrix.needsUpdate=true
+    sim.people.forEach((p,i)=>{pose(p,i,dt);write(i,p,view)})
+    shadow.instanceMatrix.needsUpdate=true
+  }
+  let ready=false
+  // In the browser, build one resident per task (about 15 ms each) so the
+  // page never stalls; tests pass the data and build everyone at once.
+  const loaded=(data:M.Data,sync=false)=>{
+    let i=0
+    const next=()=>{
+      for(const end=sync?n:Math.min(n,i+1);i<end;i++)add(i,data)
+      if(i<n){setTimeout(next,0);return}
+      ready=true;draw(0)
+    }
+    next()
+  }
+  if(options.data)loaded(options.data,true)
+  else if(typeof fetch!=='undefined' && typeof document!=='undefined'){
+    // Fetch after the page has loaded so the first view is not delayed.
+    const start=()=>fetch(M.DATA_URL).then(r=>r.arrayBuffer()).then(b=>loaded(M.parse(b))).catch(e=>console.warn('Residentes:',e))
+    if(document.readyState==='complete')start();else addEventListener('load',start,{once:true})
   }
   draw(0)
-  const frustum=new Frustum(),projection=new Matrix4(),point=new Vector3()
+  const frustum=new Frustum(),projection=new Matrix4(),point=new Vector3(),sphere=new Sphere()
   return {
     root,
     people:sim.people,
+    rigs,
+    meshes,
+    get ready(){return ready},
     evacuate:sim.evacuate,
     restore(){sim.restore();draw(0)},
     get cleared(){return sim.cleared},
@@ -633,24 +607,33 @@ export function pedestrians(options:Parameters<typeof crowdSimulation>[0]={}){
         projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
         frustum.setFromProjectionMatrix(projection)
         visible=(p:Person)=>frustum.containsPoint(point.set(p.x,p.y+1,p.z)) && camera.position.distanceTo(point)<70
+        // Draw residents whose body is in view, out to 90 m.
+        view=(p:Person)=>camera.position.distanceTo(point.set(p.x,p.y+1,p.z))<90 &&
+          frustum.intersectsSphere(sphere.set(point,1.2))
       }
       // Without a walking player (the guided tour) residents settle into a
       // standing or seated pose within 1.5 s and then hold it, so tour views
       // repeat exactly. Evacuation always runs to completion.
       still=!player && !sim.people.some(p=>p.leaving && !p.gone)
       settled=still?settled+Math.max(dt,0):0
-      if(still && settled>1.5)return false
+      if(still && settled>1.5){
+        // Views change during the tour; visibility follows the camera.
+        sim.people.forEach((p,i)=>{const mesh=meshes[i];if(mesh)mesh.visible=!p.gone && view(p)})
+        return false
+      }
       const moving=sim.update(dt,player,visible,still)
       if(moving)draw(Math.min(Math.max(dt,0),.1))
       return moving
     },
     dispose(){
       root.removeFromParent()
-      for(const mesh of [...Object.values(meshes),shadow])mesh.geometry.dispose()
-      for(const m of Object.values(materials))m.dispose()
-      for(const t of [fabric,skinMap,strands,map])t?.dispose()
+      for(const mesh of meshes)mesh?.geometry.dispose()
+      shadow.geometry.dispose()
+      for(const mat of materials)mat.dispose()
+      for(const t of [faces,clothes,map] as (Texture|undefined)[])t?.dispose()
       ;(shadow.material as MeshBasicMaterial).dispose()
-      for(const mesh of [...Object.values(meshes),shadow])mesh.dispose()
+      shadow.dispose()
+      for(const mesh of meshes)mesh?.skeleton.dispose()
     },
   }
 }
