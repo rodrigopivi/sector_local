@@ -184,6 +184,19 @@ test('pigeons are untouched by residents',()=>{
   assert.ok(flocks.birds.every(b=>b.state==='ground'))
 })
 
+test('pending residents cast no orphan shadows and readiness follows construction',()=>{
+  const pending=R.pedestrians()
+  assert.equal(pending.ready,false)
+  const shadow=pending.root.getObjectByName('shadows')
+  for(let i=0;i<COUNT;i++)assert.equal(shadow.instanceMatrix.array[i*16],0)
+  pending.dispose()
+  const states=[]
+  const loaded=R.pedestrians({data,onLoad:s=>states.push(s)})
+  assert.deepEqual(states,['ready'])
+  assert.ok(loaded.ready && loaded.meshes.every(Boolean))
+  loaded.dispose()
+})
+
 test('two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal',()=>{
   const crowd=R.pedestrians({data})
   assert.ok(crowd.ready)

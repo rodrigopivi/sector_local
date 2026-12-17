@@ -87,7 +87,11 @@ async function start() {
   // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
   // their distance from the player. An 'evacuate' event on the canvas clears
   // the plaza before the disaster and 'residents-return' restores them.
-  const residents=pedestrians({reduced:()=>reducedMotion.matches})
+  renderer.domElement.dataset.residents='loading'
+  const residents=pedestrians({
+    reduced:()=>reducedMotion.matches,
+    onLoad:status=>{renderer.domElement.dataset.residents=status},
+  })
   scene.add(residents.root)
   if(import.meta.env.DEV)Object.assign(window,{__residents:residents,__camera:camera})
   renderer.domElement.addEventListener('evacuate',()=>residents.evacuate())

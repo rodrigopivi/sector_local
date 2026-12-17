@@ -1,6 +1,6 @@
 import {
   Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
-  Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera, type Texture,
+  Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
 } from 'three/webgpu'
 import { looks, seeded, type Look } from './residentLooks'
 import * as M from './residents/model'
@@ -430,13 +430,6 @@ function shadowTexture(){
   g.fillRect(0,0,size,size)
   return new CanvasTexture(canvas)
 }
-function atlas(url:string){
-  if(typeof document==='undefined')return undefined
-  const t=new TextureLoader().load(url)
-  t.colorSpace=SRGBColorSpace
-  t.anisotropy=4
-  return t
-}
 const linear=(c:number)=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4
 const rgb=(hex:number)=>[hex>>16&255,hex>>8&255,hex&255].map(v=>linear(v/255))
 
@@ -457,7 +450,8 @@ export function residentMesh(data:M.Data,look:Look){
 
 export interface Options{seed?:number,reduced?:()=>boolean,
   /** Baked body data. Without it the browser fetches residents.bin. */
-  data?:M.Data}
+  data?:M.Data
+  onLoad?:(status:'ready'|'failed')=>void}
 
 /**
  * Residents: two draw calls each (face and clothing atlases), skinned to
@@ -469,10 +463,9 @@ export function pedestrians(options:Options={}){
   const n=sim.people.length
   const root=new Group()
   root.name='Residentes'
-  const faces=atlas(M.FACES_URL),clothes=atlas(M.CLOTHES_URL)
   const materials=[
-    new MeshStandardMaterial({color:0xffffff,roughness:.62,metalness:0,...(faces?{map:faces}:{})}),
-    new MeshStandardMaterial({color:0xffffff,roughness:.86,metalness:0,vertexColors:true,side:DoubleSide,alphaTest:.3,...(clothes?{map:clothes}:{})}),
+    new MeshStandardMaterial({color:0xffffff,roughness:.62,metalness:0}),
+    new MeshStandardMaterial({color:0xffffff,roughness:.86,metalness:0,vertexColors:true,side:DoubleSide,alphaTest:.3}),
   ]
   const map=shadowTexture()
   const shadow=new InstancedMesh(new CircleGeometry(.42,16).rotateX(-Math.PI/2),
@@ -564,7 +557,7 @@ export function pedestrians(options:Options={}){
     o.rotation.set(0,0,0)
     o.scale.setScalar(p.gone?0:p.look.height/1.75)
     o.updateMatrix()
-    shadow.setMatrixAt(i,p.gone?hidden:m.copy(o.matrix))
+    shadow.setMatrixAt(i,!mesh || p.gone?hidden:m.copy(o.matrix))
   }
   let view:(p:Person)=>boolean=()=>true
   function draw(dt:number){
@@ -572,22 +565,51 @@ export function pedestrians(options:Options={}){
     shadow.instanceMatrix.needsUpdate=true
   }
   let ready=false
-  // In the browser, build one resident per task (about 15 ms each) so the
-  // page never stalls; tests pass the data and build everyone at once.
-  const loaded=(data:M.Data,sync=false)=>{
-    let i=0
-    const next=()=>{
-      for(const end=sync?n:Math.min(n,i+1);i<end;i++)add(i,data)
-      if(i<n){setTimeout(next,0);return}
-      ready=true;draw(0)
-    }
-    next()
+  const controller=new AbortController()
+  const {signal}=controller
+  function complete(){
+    draw(0)
+    ready=true
+    options.onLoad?.('ready')
   }
-  if(options.data)loaded(options.data,true)
-  else if(typeof fetch!=='undefined' && typeof document!=='undefined'){
-    // Fetch after the page has loaded so the first view is not delayed.
-    const start=()=>fetch(M.DATA_URL).then(r=>r.arrayBuffer()).then(b=>loaded(M.parse(b))).catch(e=>console.warn('Residentes:',e))
-    if(document.readyState==='complete')start();else addEventListener('load',start,{once:true})
+  async function loadAtlas(url:string,material:MeshStandardMaterial){
+    const t=await new TextureLoader().loadAsync(url)
+    if(signal.aborted){t.dispose();return}
+    t.colorSpace=SRGBColorSpace
+    t.anisotropy=4
+    material.map=t
+  }
+  async function start(){
+    try{
+      // No mesh should enter a capture with a missing face or clothing map.
+      const [data]=await Promise.all([
+        fetch(M.DATA_URL,{signal}).then(async response=>{
+          if(!response.ok)throw new Error('residents.bin HTTP '+response.status)
+          return M.parse(await response.arrayBuffer())
+        }),
+        loadAtlas(M.FACES_URL,materials[0]!),
+        loadAtlas(M.CLOTHES_URL,materials[1]!),
+      ])
+      for(let i=0;i<n;i++){
+        if(i)await new Promise(resolve=>setTimeout(resolve,0))
+        if(signal.aborted)return
+        add(i,data)
+        write(i,sim.people[i]!,view)
+        shadow.instanceMatrix.needsUpdate=true
+      }
+      complete()
+    }catch(error){
+      if(signal.aborted)return
+      options.onLoad?.('failed')
+      console.warn('Residentes:',error)
+    }
+  }
+  if(options.data){
+    for(let i=0;i<n;i++)add(i,options.data)
+    complete()
+  }else if(typeof document!=='undefined'){
+    if(document.readyState==='complete')void start()
+    else addEventListener('load',start,{once:true,signal})
   }
   draw(0)
   const frustum=new Frustum(),projection=new Matrix4(),point=new Vector3(),sphere=new Sphere()
@@ -626,11 +648,12 @@ export function pedestrians(options:Options={}){
       return moving
     },
     dispose(){
+      controller.abort()
       root.removeFromParent()
       for(const mesh of meshes)mesh?.geometry.dispose()
       shadow.geometry.dispose()
-      for(const mat of materials)mat.dispose()
-      for(const t of [faces,clothes,map] as (Texture|undefined)[])t?.dispose()
+      for(const mat of materials){mat.map?.dispose();mat.dispose()}
+      map?.dispose()
       ;(shadow.material as MeshBasicMaterial).dispose()
       shadow.dispose()
       for(const mesh of meshes)mesh?.skeleton.dispose()

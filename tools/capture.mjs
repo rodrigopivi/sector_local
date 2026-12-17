@@ -196,6 +196,12 @@ async function main() {
         for (const [query, poses] of routes) {
           if (query !== 'lighting') await page.goto(url + query)
           await page.waitForSelector('canvas[data-backend]')
+          // The first playable frame can precede the streamed crowd. Keep
+          // the scene clock frozen until all resident meshes and atlases exist.
+          if(!query){
+            await page.waitForSelector('canvas[data-residents="ready"],canvas[data-residents="failed"]')
+            assert.equal(await page.locator('canvas').getAttribute('data-residents'),'ready','Resident stream failed')
+          }
           // Let the first water update and resize observer finish before the tour.
           await page.evaluate(async () => { await window.nextPaint(); await window.nextPaint() })
           await page.addStyleTag({ content: 'body > :not(canvas){visibility:hidden!important}' })

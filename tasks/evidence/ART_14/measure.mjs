@@ -1,5 +1,5 @@
 // ART_14 cost and visual evidence (adapted from ART_13). From the repository root:
-//   node tasks/evidence/ART_13/measure.mjs [base-sha]
+//   node tasks/evidence/ART_14/measure.mjs [base-sha]
 // 1. Builds the base and this branch (qa-output/ART_14/evidence) and compares
 //    matched headless production runs: WebGPU and WebGL 2 at Low and High,
 //    plus emulated touch with reduced motion. 1280×720 (touch 844×390),
@@ -71,9 +71,7 @@ try{
       await page.addInitScript(instrument,fallback)
       await page.goto(url+'?play&walkAudit&quality='+quality)
       await page.waitForSelector('canvas[data-paving="high"],canvas[data-paving="low"]',{timeout:120000})
-      // ART_14 residents load after the page; wait until they are drawn.
-      // ART_14 residents load after the page (the base build has none to wait for).
-      await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>/residents[^/]*\.bin/.test(e.name)),null,{timeout:15000}).catch(()=>{})
+      if(variant==='branch')await page.waitForSelector('canvas[data-residents="ready"]',{timeout:90000})
       await page.waitForTimeout(2500)
       const run={variant,config:label,renderer:await page.locator('canvas').getAttribute('data-backend'),quality,touch,phases:{}}
       for(const phase of ['standing','walking']){
