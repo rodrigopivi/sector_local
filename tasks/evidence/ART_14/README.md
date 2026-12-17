@@ -10,6 +10,12 @@ At the [old](stills/base-webgpu-face-walker.jpg) and [new](stills/branch-webgpu-
 
 The handoff could render shadows before bodies appeared, and the frozen replay test produced four differing desktop views. The integration change starts both atlases and the model request after page load. Each figure receives its shadow when built. Captures now wait for both maps and all 31 meshes, retaining the original comparison thresholds. The game does not wait for the crowd before accepting input.
 
+The [serial production suite](integration/tests.txt) passed 293/293 including all ten fresh-page comparisons. The [browser simulation](integration/runs.json) withheld the face atlas until the player moved a metre on [desktop](integration/desktop.jpg) and [emulated touch](integration/touch.jpg). Both finished loading. A deliberate 404 on the body file produced a failed crowd status while movement remained available. Reproduce with `npm run build` and `node tasks/evidence/ART_14/stream.mjs`.
+
+The [final startup check](integration/startup-budget.json) recorded 14,920,366 bytes received at first control in all four profiles and a 19,162,493 byte conservative maximum, including unfinished requests. The final entry is 1,046,153 bytes. Measurements used headless Chrome. The original measurements below describe the worker build.
+
+The additional garden sitters changed the seat numbering. The original mislabeled pew images are preserved as `branch-*-garden-bench.jpg`. The updated script selects the last seated visitor inside the nave. Reproduce the [WebGPU](stills/branch-webgpu-nave-pews.jpg) and [WebGL 2](stills/branch-webgl2-nave-pews.jpg) views with `STAGE=pews node tasks/evidence/ART_14/measure.mjs`.
+
 ## How residents are made
 
 | Step | What | Where |
