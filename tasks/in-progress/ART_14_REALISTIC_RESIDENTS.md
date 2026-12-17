@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ART_13
 Priority: required
 Owner: iris
-Writes: src/pedestrians.ts, src/residentLooks.ts, src/residents, tools/residents, tests/pedestrians.test.mjs, tests/residents.test.mjs, tasks/evidence/ART_14
+Writes: src/main.ts, tools/capture.mjs, src/pedestrians.ts, src/residentLooks.ts, src/residents, tools/residents, tests/pedestrians.test.mjs, tests/residents.test.mjs, tasks/evidence/ART_14
 Blocked by: none
 
 ## Outcome
