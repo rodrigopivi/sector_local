@@ -1,0 +1,293 @@
+{
+  "base": "6bc5ac4",
+  "branch": "6bc5ac4",
+  "headless": true,
+  "note": "Headless Chrome with SwiftShader allowed on the development Mac. Not a physical hardware measurement.",
+  "bytes": {
+    "base": {
+      "total": 21659149,
+      "mainJs": 1029268
+    },
+    "branch": {
+      "total": 26486822,
+      "mainJs": 1045793
+    }
+  },
+  "runs": [
+    {
+      "variant": "base",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 168,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 481,
+          "cpuMedianMs": 7.1,
+          "cpuP95Ms": 7.6,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "transfer": 15004686,
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 168,
+          "cpuMedianMs": 2.7,
+          "cpuP95Ms": 3.2,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 481,
+          "cpuMedianMs": 7.1,
+          "cpuP95Ms": 7.6,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "transfer": 19415811,
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 168,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 481,
+          "cpuMedianMs": 6.2,
+          "cpuP95Ms": 7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "transfer": 15004686,
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 168,
+          "cpuMedianMs": 2.3,
+          "cpuP95Ms": 2.6,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 481,
+          "cpuMedianMs": 6.1,
+          "cpuP95Ms": 7.2,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "transfer": 19415811,
+      "errors": []
+    },
+    {
+      "variant": "base",
+      "config": "Touch WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": true,
+      "phases": {
+        "standing": {
+          "draws": 171,
+          "cpuMedianMs": 3,
+          "cpuP95Ms": 3.7,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        },
+        "walking": {
+          "draws": 486,
+          "cpuMedianMs": 7.6,
+          "cpuP95Ms": 8.6,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        }
+      },
+      "transfer": 15004686,
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 185,
+          "cpuMedianMs": 3.1,
+          "cpuP95Ms": 3.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 496,
+          "cpuMedianMs": 7.3,
+          "cpuP95Ms": 7.7,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "transfer": 19821521,
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGPU",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 185,
+          "cpuMedianMs": 3.1,
+          "cpuP95Ms": 3.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 496,
+          "cpuMedianMs": 7.4,
+          "cpuP95Ms": 7.9,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "transfer": 24232645,
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 185,
+          "cpuMedianMs": 2.6,
+          "cpuP95Ms": 3.2,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        },
+        "walking": {
+          "draws": 496,
+          "cpuMedianMs": 6.6,
+          "cpuP95Ms": 7.4,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.7
+        }
+      },
+      "transfer": 19821521,
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "high",
+      "touch": false,
+      "phases": {
+        "standing": {
+          "draws": 185,
+          "cpuMedianMs": 2.6,
+          "cpuP95Ms": 3,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        },
+        "walking": {
+          "draws": 496,
+          "cpuMedianMs": 6.4,
+          "cpuP95Ms": 7.5,
+          "frameMedianMs": 16.7,
+          "frameP95Ms": 16.8
+        }
+      },
+      "transfer": 24232645,
+      "errors": []
+    },
+    {
+      "variant": "branch",
+      "config": "Touch WebGL 2",
+      "renderer": "WebGL 2",
+      "quality": "low",
+      "touch": true,
+      "phases": {
+        "standing": {
+          "draws": 188,
+          "cpuMedianMs": 3.4,
+          "cpuP95Ms": 4,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        },
+        "walking": {
+          "draws": 502,
+          "cpuMedianMs": 7.8,
+          "cpuP95Ms": 8.9,
+          "frameMedianMs": 33.3,
+          "frameP95Ms": 33.4
+        }
+      },
+      "transfer": 19821521,
+      "errors": []
+    },
+    {
+      "variant": "dev-stills",
+      "config": "base-webgpu",
+      "errors": []
+    },
+    {
+      "variant": "dev-stills",
+      "config": "base-webgl2",
+      "errors": []
+    },
+    {
+      "variant": "dev-stills",
+      "config": "branch-webgpu",
+      "errors": []
+    },
+    {
+      "variant": "dev-stills",
+      "config": "branch-webgl2",
+      "errors": []
+    }
+  ],
+  "evacuation": {
+    "cleared": true,
+    "present": 0
+  },
+  "restored": 31
+}
