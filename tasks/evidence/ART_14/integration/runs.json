@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "desktop",
+    "backend": "WebGPU",
+    "status": "ready",
+    "requests": [
+      {
+        "file": "residents-bUzzO93D.bin",
+        "msAfterLoad": 1906
+      },
+      {
+        "file": "clothes-B88PoTq1.webp",
+        "msAfterLoad": 1948.7000002861023
+      },
+      {
+        "file": "faces-qXzKakpD.webp",
+        "msAfterLoad": 1948.7000002861023
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mode": "touch",
+    "backend": "WebGL 2",
+    "status": "ready",
+    "requests": [
+      {
+        "file": "residents-bUzzO93D.bin",
+        "msAfterLoad": 3208.199999809265
+      },
+      {
+        "file": "clothes-B88PoTq1.webp",
+        "msAfterLoad": 3250.199999809265
+      },
+      {
+        "file": "faces-qXzKakpD.webp",
+        "msAfterLoad": 3250.199999809265
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mode": "missing",
+    "backend": "WebGPU",
+    "status": "failed",
+    "requests": [
+      {
+        "file": "residents-bUzzO93D.bin",
+        "msAfterLoad": 1907
+      },
+      {
+        "file": "faces-qXzKakpD.webp",
+        "msAfterLoad": 1950.1000003814697
+      },
+      {
+        "file": "clothes-B88PoTq1.webp",
+        "msAfterLoad": 1950.2000002861023
+      }
+    ],
+    "errors": []
+  }
+]

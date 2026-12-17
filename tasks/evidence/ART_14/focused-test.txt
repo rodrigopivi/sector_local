@@ -1,0 +1,19 @@
+ok 1 - every walking route is clear ground, away from pigeons, stairs and the vendor
+ok 2 - seats sit on benches and pews; browsers stand at clear shop fronts
+ok 3 - residents look different and walkers never move in step
+ok 4 - walkers keep to clear ground and never pass through each other
+ok 5 - walkers wait for a player on their path, then turn back; nobody stays inside the player
+ok 6 - evacuation clears everyone, out of view when possible, and a new game restores them
+ok 7 - reduced motion calms idle glances and breathing
+ok 8 - pigeons are untouched by residents
+ok 9 - two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal
+ok 10 - bodies follow sex, age, build and stature; clothes cover them; a triangle budget
+ok 11 - looks follow their rules
+ok 12 - main.ts updates residents with the player and camera and listens for evacuation
+ok 13 - the guided tour settles residents and then holds every frame; a walking player brings them back to life
+ok 14 - walkers take continuous steps through route corners and reversals
+ok 15 - shop visitors ignore an upstairs player but yield even at exact ground overlap
+ok 16 - customers cross both gates, use the sidewalk grades and pause by the terraces
+# tests 16
+# pass 16
+# fail 0
