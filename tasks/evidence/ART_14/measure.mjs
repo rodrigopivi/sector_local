@@ -24,7 +24,10 @@ function build(dir,out){
 }
 const size=dir=>{let n=0;const walk=d=>{for(const f of readdirSync(d)){const p=d+'/'+f;statSync(p).isDirectory()?walk(p):n+=statSync(p).size}};walk(dir);return n}
 const mainChunk=dir=>{const f=readdirSync(dir+'/assets').find(f=>/^index-.*\.js$/.test(f));return statSync(dir+'/assets/'+f).size}
-const devOnly=process.env.STAGE==='dev'
+// STAGE=pews retakes just the two current pew views without touching the base.
+const pews=process.env.STAGE==='pews'
+const devOnly=pews || process.env.STAGE==='dev'
+if(pews)mkdirSync(scratch,{recursive:true})
 if(!devOnly){
 rmSync(scratch,{recursive:true,force:true});mkdirSync(scratch+'base-src',{recursive:true})
 execFileSync('sh',['-c','git archive "$1" | tar -x -C "$2"','sh',base,scratch+'base-src'],{cwd:root})
@@ -109,6 +112,7 @@ try{
     process.exit(0)
   }
   for(const [variant,devRoot] of [['base',scratch+'base-src/'],['branch',root]]){
+  if(pews && variant!=='branch')continue
   const dev=await createServer({root:devRoot,configFile:devRoot+'vite.config.js',logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false}})
   await dev.listen()
   for(const [label0,fallback] of [['webgpu',false],['webgl2',true]]){
@@ -124,16 +128,24 @@ try{
     await page.waitForTimeout(3000)
     // The ART_10 framings, for direct before and after comparison, plus face close-ups.
     const shots=[['bench','sit',0,3.4,1.25,.35],['walker','walk',1,6,1.5,.7],['walker-side','walk',3,6,1.1,Math.PI/2],
-      ['browser','browse',1,3.6,1.5,2.6],['nave','pray',0,3.2,1.65,.45],['nave-pews','sit',6,6,2.2,.9],
+      ['browser','browse',1,3.6,1.5,2.6],['nave','pray',0,3.2,1.65,.45],['nave-pews','sit',-1,6,2.2,.9],
       ['face-hat','sit',4,1.7,1.25,.25],['face-long','sit',0,1.6,1.25,.15],['face-walker','walk',3,2.4,1.6,.25],['back-bun','walk',4,2.2,1.9,3.3]]
     for(const [label,role,nth,dist,h,ang] of shots){
+      if(pews && label!=='nave-pews')continue
       await page.evaluate(([role,nth,dist,h,ang])=>{
-        const p=window.__residents.people.filter(p=>p.role===role)[nth],c=window.__camera,a=p.yaw+ang
+        const people=window.__residents.people.filter(p=>p.role===role)
+        const p=nth===-1?people.filter(p=>p.y>.3).at(-1):people[nth]
+        const c=window.__camera,a=p.yaw+ang
         const t=dist<=2.5?(p.role==='sit'||p.role==='pray'?1.2:1.5):1
         c.position.set(p.x-Math.sin(a)*dist,p.y+h,p.z-Math.cos(a)*dist);c.lookAt(p.x,p.y+t,p.z);c.fov=dist<=2.5?26:40;c.updateProjectionMatrix()
       },[role,nth,dist,h,ang])
       await page.waitForTimeout(600)
       await page.screenshot({path:here+'stills/'+name+'-'+label+'.jpg',type:'jpeg',quality:86})
+    }
+    if(pews){
+      await page.close()
+      if(errors.length)throw new Error(errors.join('\n'))
+      continue
     }
     // A wide view of the plaza, then the evacuation from the same view.
     await page.evaluate(()=>{const c=window.__camera;c.position.set(26,7,30);c.lookAt(0,1,0);c.fov=55;c.updateProjectionMatrix()})
@@ -161,4 +173,4 @@ try{
   await dev.close()
   }
 }finally{await browser.close().catch(()=>{})}
-writeFileSync(scratch+'dev.json',JSON.stringify(result,null,2)+'\n')
+if(!pews)writeFileSync(scratch+'dev.json',JSON.stringify(result,null,2)+'\n')
