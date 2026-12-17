@@ -5,7 +5,7 @@ import {
 import { looks, seeded, type Look } from './residentLooks'
 import * as M from './residents/model'
 import { createGait } from './gait'
-import { lane, tables } from './passageLayout'
+import { diningSeats, type DiningSeat, lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
 
@@ -109,6 +109,7 @@ export function measure(route:Route){
 }
 
 export interface Person{
+  dining?:DiningSeat
   role:Role
   look:Look
   /** y is the floor under the feet; seat is the seat top for sitters, else 0. */
@@ -151,7 +152,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     else p.dir*=-1
     return options.length>0
   }
-  const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length)
+  const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length+diningSeats.length)
   const people:Person[]=[]
   const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0):Person=>({role,look,x,y,z,yaw,seat,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+random()*20,phase:random()*TAU,sway:.13+random()*.12,head:0,headTarget:0,headTimer:random()*4,
@@ -173,6 +174,13 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
   }
   for(const s of SHOPS)people.push(base('browse',all[k++]!,s.x,s.y,s.z,s.yaw))
   customers.forEach(addWalker)
+  for(const seat of diningSeats){
+    const p=base('sit',all[k++]!,seat.x,seat.floor,seat.z,seat.yaw,seat.seat)
+    p.dining=seat
+    // A common clock for each pair, with a different offset per table.
+    p.phase=Math.abs(seat.table.x)*.71+seat.side*.85
+    people.push(p)
+  }
   const start=people.map(p=>({...p,gait:p.gait}))
 
   // Walkers keep to the right of their direction of travel, so people heading
@@ -284,8 +292,13 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     const low=reduced()
     p.headTimer-=dt
     if(p.headTimer<=0){
-      p.headTimer=3+random()*5
-      p.headTarget=(random()-.5)*(low?.4:1.1)
+      if(p.dining){
+        p.headTimer=3+1.3*Math.sin(p.phase*.72)
+        p.headTarget=Math.sin(p.phase*.81)*(p.dining.solo ? .46 : .16)*(low?.2:1)
+      }else{
+        p.headTimer=3+random()*5
+        p.headTarget=(random()-.5)*(low?.4:1.1)
+      }
     }
     // Glance at a player who comes close.
     if(player && Math.hypot(player.x-p.x,player.z-p.z)<3){
@@ -327,6 +340,15 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       else if(p.leaving){
         // Stand, turn away from the seat or shop, then step off and slip out of view.
         p.stand=Math.min(1,p.stand+step/.9)
+        if(p.dining && p.leave<.9){
+          // Pivot out of the chair toward the aisle, clearing the table's
+          // grouped collider before resuming ordinary ground movement.
+          const seat=p.dining,sign=Math.sign((lane.shops+lane.rear)/2-seat.z)
+          const ease=p.stand*p.stand*(3-2*p.stand)
+          p.yaw=seat.yaw+sign*seat.side*Math.PI/2*ease
+          p.x=seat.x+Math.sin(seat.table.angle)*sign*.94*ease
+          p.z=seat.z+Math.cos(seat.table.angle)*sign*.94*ease
+        }
         if(p.stand>=1){
           p.speed+=(1.3-p.speed)*(1-Math.exp(-step*3))
           const nx=p.x-Math.sin(p.yaw)*p.speed*step,nz=p.z-Math.cos(p.yaw)*p.speed*step
@@ -528,10 +550,18 @@ export function pedestrians(options:Options={}){
     }
     const sitY=(p.seat-p.y+.05)/k
     rig.hips.position.set(shift*(1-seated)+sway,mix(standY,sitY,seated),0)
+    // Alternate a small hand gesture with a listening nod. The solo guest
+    // looks down at breakfast and back up the lane. Keep tour poses static.
+    const diner=p.dining
+    const activity=diner && !still && !p.leaving?(low?.16:1):0
+    const beat=diner?(p.phase-diner.side*.85)*(.72+.06*Math.sin(diner.table.x)):0
+    const turn=diner?Math.sin(beat)*diner.side:0
+    const gesture=activity*Math.max(0,turn)**3
+    const nod=activity*Math.max(0,-turn)**2*(diner?.solo ? .29 : .09*(1+Math.sin(4*beat)))
     const bow=p.role==='pray'?.35:0
-    rig.chest.rotation.set(mix(body.lean,-.08-bow*.4,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
+    rig.chest.rotation.set(mix(body.lean,(diner ? .075 : -.08)-bow*.4+gesture*.042,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
     rig.chest.scale.set(1,1+breath*.6,1+breath)
-    rig.head.rotation.set(-body.lean*.78+bow*.9*seated,-body.twist*.8+p.head,0)
+    rig.head.rotation.set(-body.lean*.78+bow*.9*seated-nod,-body.twist*.8+p.head,0)
     for(const [j,{s,thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
       const f=body.feet[j]!
       const down=rig.hips.position.y-leg.ankle-f.lift,z=f.z
@@ -545,6 +575,13 @@ export function pedestrians(options:Options={}){
       // Positive X swings a limb forward. Seated hands rest on the thighs; prayer joins them in front.
       // Arms hang clear of the hips: wider for heavier builds.
       const clear=.06+.1*Math.max(0,l.shape.weight-.4)
+      if(diner && s===diner.side){
+        // Forearm resting just above the near edge of the table.
+        const lift=gesture
+        arm.rotation.set(mix(f.arm,.25+.09*lift,seated),0,s*mix(body.spread+clear,.12,seated))
+        elbow.rotation.set(mix(f.elbow,1.49+.48*lift,seated),0,-s*(.16+.1*lift))
+        continue
+      }
       arm.rotation.set(mix(f.arm*(.85+.14*Math.sin(l.height*41)),pray?.75:.42,seated),0,s*mix(body.spread+clear,pray?-.12:.1,seated))
       elbow.rotation.set(mix(f.elbow,pray?1.45:.95,seated),0,mix(-s*.12,pray?s*.5:0,seated))
     }
