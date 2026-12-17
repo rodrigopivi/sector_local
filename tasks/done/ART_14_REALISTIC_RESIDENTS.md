@@ -13,9 +13,9 @@ Replace the stylized ART_13 residents with realistic, varied people. The user re
 
 ## Acceptance
 
-- [ ] Show at least 30 distinct faces and a contact sheet of generated residents covering sex, age, build and height. Compare close and play-distance views with ART_13 on both renderers, walking and seated.
-- [ ] Record draw calls, triangles, bytes, startup transfer and frame cost on Low, High and touch. Confirm tour stillness, pedestrian behaviour and all existing tests.
+- [x] Show at least 30 distinct faces and a contact sheet of generated residents covering sex, age, build and height. Compare close and play-distance views with ART_13 on both renderers, walking and seated.
+- [x] Record draw calls, triangles, bytes, startup transfer and frame cost on Low, High and touch. Confirm tour stillness, pedestrian behaviour and all existing tests.
 
 ## Evidence and handoff
 
-Pending
+17 December 2026 • Iris abbd3f4, integrated ff9b0d9. [Lineups, matched views and integration checks](../evidence/ART_14/README.md). 31 residents with 40 synthetic portraits aged 17–82. The local generator used Z-Image-Turbo because FLUX was unavailable. MakeHuman bodies, clothes and hair. Iris measured 15–17 extra draws and unchanged headless frame pacing. Corrected streaming, early shadows, capture readiness and pew targeting. Production build and serial suite passed 293/293, including 17 pedestrian checks. Worst conservative startup 19.16 MB. Delayed texture and missing body checks passed. Scope and board clean. Fixed expressions, stiff hands, hair occlusion and physical phone performance remain open.
