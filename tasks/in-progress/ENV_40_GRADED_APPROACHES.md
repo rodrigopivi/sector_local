@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_36
 Priority: required
 Owner: codex
-Writes: src/elevations.ts, src/terraces.ts, src/plaza.ts, src/passageLayout.ts, src/passageDining.ts, src/streets.ts, src/traversal.ts, src/pedestrians.ts, src/progression/config.ts, src/progression/README.md, src/sanFrancisco/contracts.ts, src/sanFrancisco/route.ts, src/sanFrancisco/church.ts, src/sanFrancisco/layout.ts, tests/elevations.test.mjs, tests/footPlant.test.mjs, tests/sanFranciscoChurch.test.mjs, tests/sanFranciscoRoute.test.mjs, tests/pedestrians.test.mjs, tests/passage.test.mjs, tests/progression.test.mjs, tests/traversal.test.mjs, tasks/evidence/ENV_40
+Writes: src/barriers.ts, src/follow.ts, src/elevations.ts, src/terraces.ts, src/plaza.ts, src/passageLayout.ts, src/passageDining.ts, src/streets.ts, src/traversal.ts, src/pedestrians.ts, src/progression/config.ts, src/progression/README.md, src/sanFrancisco/contracts.ts, src/sanFrancisco/route.ts, src/sanFrancisco/church.ts, src/sanFrancisco/layout.ts, tests/elevations.test.mjs, tests/footPlant.test.mjs, tests/sanFranciscoChurch.test.mjs, tests/sanFranciscoRoute.test.mjs, tests/pedestrians.test.mjs, tests/passage.test.mjs, tests/progression.test.mjs, tests/traversal.test.mjs, tasks/evidence/ENV_40
 Blocked by: none
 
 ## Outcome
