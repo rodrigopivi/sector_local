@@ -15,7 +15,9 @@ export function cathedralBlock(batch:StreetBatch){
     if(l<gate && r>gate){
       for(const [a,b] of [[l,gate-half],[gate+half,r]] as const)
         box((a+b)/2,height/2-.02,(far+near)/2,b-a,height+.04,near-far)
-      box(mid,(height+4.5)/2,(far+near)/2,span,height-4.5,near-far)
+      // Span the actual opening only. The full-height flanks already
+      // cover the rest of this course on both sides of the block.
+      box(gate,(height+4.5)/2,(far+near)/2,2*half,height-4.5,near-far)
       box(gate,2.24,rear+.55,2*half,4.52,.21,0x30231f)
       box(gate,2.24,rear+1.3,2*half,4.52,1,0x403432)
     }else{

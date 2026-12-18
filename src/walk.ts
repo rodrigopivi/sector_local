@@ -152,7 +152,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     scene.add(actor.root)
     rig=followCamera(camera,player.blocks)
     changed=true
-    camera.near=.07
+    // Preserve depth precision across the square. With a 24-bit depth
+    // buffer at 100 m, one step drops from ~8.5 mm to ~3.3 mm.
+    camera.near=.18
     camera.fov=65
     camera.updateProjectionMatrix()
     advance(0)
