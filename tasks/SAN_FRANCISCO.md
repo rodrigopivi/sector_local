@@ -35,7 +35,7 @@ The 18 user-supplied December 17 screenshots are indexed by attachment order and
 
 ## Delivery and ownership
 
-1. [REF_06](done/REF_06_MAP_SAN_FRANCISCO.md) establishes evidence. [ENV_32](in-progress/ENV_32_DEFINE_SAN_FRANCISCO_LAYOUT.md) publishes the layout and camera anchors. [ENV_33](todo/ENV_33_OPEN_SAN_FRANCISCO.md) delivers a continuous playable route with simple building masses, church silhouette and park area before detailed work.
+1. [REF_06](done/REF_06_MAP_SAN_FRANCISCO.md) establishes evidence. [ENV_32](done/ENV_32_DEFINE_SAN_FRANCISCO_LAYOUT.md) publishes the layout and camera anchors. [ENV_33](todo/ENV_33_OPEN_SAN_FRANCISCO.md) delivers a continuous playable route with simple building masses, church silhouette and park area before detailed work.
 2. [ENV_34](todo/ENV_34_BUILD_SAN_FRANCISCO_FRONTAGES.md) (buildings), [ENV_35](todo/ENV_35_DRESS_SAN_FRANCISCO.md) (street furniture), [ENV_36](todo/ENV_36_MODEL_SAN_FRANCISCO_CHURCH.md) (church) and [ENV_37](todo/ENV_37_BUILD_SAN_FRANCISCO_PARK.md) (park) can proceed independently once ENV_33 lands. Each supplies a local builder and tests. Use a temporary preview under the card’s ignored QA folder. Never edit another builder or the shared scene to preview it.
 3. [ENV_38](todo/ENV_38_INTEGRATE_SAN_FRANCISCO.md) owns the combined scene, removing placeholders, reconciling collision and lighting the route. [ART_18](todo/ART_18_ROUTE_SAN_FRANCISCO_RESIDENTS.md) adds pedestrians. [ART_19](todo/ART_19_ADD_MORAL_CROSS_TRAFFIC.md) adds the Moral crossing using those paths. [QA_20](todo/QA_20_VERIFY_SAN_FRANCISCO.md) verifies the production round trip and feeds [QA_05](todo/QA_05_ACCEPT_PHASE_A.md). Prioritize this expansion ahead of story, sound and cinematics.
 

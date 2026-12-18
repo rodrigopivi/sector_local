@@ -24,12 +24,12 @@ Use [REF_06](../evidence/REF_06/README.md) and its [frozen coordinates](../evide
 
 ## Acceptance
 
-- [ ] Publish typed stations, cross sections, heights, property boundaries, safe paths, furniture and crossing zones, camera targets and closure IDs. Document units, orientation and provisional parameters.
-- [ ] Test ordered intersections and both directions of travel. Check continuity at the passage, widths at corners and clear church sightlines against REF_06. Vary one width and confirm dependent positions move together.
-- [ ] Inventory world limits, background geometry, camera range, rain coverage and QA_19 assumptions that ENV_33 must change.
+- [x] Publish typed stations, cross sections, heights, property boundaries, safe paths, furniture and crossing zones, camera targets and closure IDs. Document units, orientation and provisional parameters.
+- [x] Test ordered intersections and both directions of travel. Check continuity at the passage, widths at corners and clear church sightlines against REF_06. Vary one width and confirm dependent positions move together.
+- [x] Inventory world limits, background geometry, camera range, rain coverage and QA_19 assumptions that ENV_33 must change.
 
 ## Evidence and handoff
 
-Pending
+17 December 2026 • Reviewed f2ed5bb and 104bef1, merged at 1183ff3. [Evidence and integration inventory](../evidence/ENV_32/README.md). The route now passes through the fence to the portal with a connected park path. Zela spans a provisional 8.6 m. All 12 corner scans passed at 5 mm spacing. The reported height difference is below 1 µm. Narrowest new corner clearance is 1.51 m. The provisional tower clears the roof by 0.11 m. Verify visually in ENV_33.
 
-Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_32/README.md`.
+Scope and board checks passed. Layout tests passed 13/13. The first npm test run passed 328/329 with a browser transfer timing failure. Both startup tests passed separately and the full rerun passed 329/329. All 31 dist files matched the prior build by SHA-256. No playable route or device measurements yet.

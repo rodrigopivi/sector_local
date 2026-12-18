@@ -4,12 +4,12 @@ Milestone: A3
 Depends on: ENV_34, ENV_35, ENV_36, ENV_37
 Priority: required
 Owner: unassigned
-Writes: src/sanFrancisco/route.ts, src/plaza.ts, src/streets.ts, src/traversal.ts, src/follow.ts, src/lighting.ts, src/rain.ts, src/rainVisibility.ts, tests/sanFranciscoIntegration.test.mjs, tasks/evidence/ENV_38
+Writes: src/sanFrancisco/route.ts, src/plaza.ts, src/streets.ts, src/traversal.ts, src/follow.ts, src/lighting.ts, src/fixtureLight.ts, src/rain.ts, src/rainVisibility.ts, tests/sanFranciscoIntegration.test.mjs, tasks/evidence/ENV_38
 Blocked by: none
 
 ## Outcome
 
-Replace temporary masses with the four completed builders. Join paving, collision, camera, lights, wet surfaces and visibility across the entire walk. Publish the final path and seat inventory for ART_18.
+Replace temporary masses with the four completed builders. Extend warm fixture lighting along the route and into the park. Join paving, collision, camera, lights, wet surfaces and visibility across the entire walk. Publish the final path and seat inventory for ART_18.
 
 Follow the [route plan, reference ledger and review protocol](../SAN_FRANCISCO.md).
 
