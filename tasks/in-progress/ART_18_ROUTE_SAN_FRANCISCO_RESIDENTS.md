@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_38, ART_17
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/pedestrians.ts, src/sanFrancisco/walkers.ts, tests/pedestrians.test.mjs, tests/sanFranciscoWalkers.test.mjs, tasks/evidence/ART_18
 Blocked by: none
 
