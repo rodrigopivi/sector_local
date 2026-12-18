@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
-import {MeshStandardMaterial,PerspectiveCamera,Raycaster,Vector3} from 'three/webgpu'
+import {MeshStandardMaterial,PerspectiveCamera,Raycaster,Texture,Vector3} from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
@@ -70,7 +70,8 @@ test('follow boom retracts on both sidewalks, including the narrow approach',()=
 })
 
 test('preview keeps the portal visible and sampled sidewalks match the ground solver',()=>{
-  const preview=routePreview({layout:l,stone:new MeshStandardMaterial()})
+  const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
+  const preview=routePreview({layout:l,stone})
   preview.group.updateMatrixWorld()
   const g=routeWalks(),v=g.getAttribute('position')
   for(let i=0;i<v.count;i++){

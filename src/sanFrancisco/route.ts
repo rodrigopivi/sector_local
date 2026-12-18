@@ -1,7 +1,8 @@
+import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade'
 import {BoxGeometry, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute,
-  Group, IcosahedronGeometry, Mesh, MeshStandardMaterial, SphereGeometry, type Material} from 'three/webgpu'
+  Group, Mesh, MeshStandardMaterial, SphereGeometry, type Material} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {district, districtFloor, precinct, walls, props, rails, groves, marker, type DistrictBuilder} from './contracts'
+import {district, districtFloor, precinct, frontageCount, walls, props, rails, groves, marker, type DistrictBuilder} from './contracts'
 import {streetLevel} from '../passageLayout'
 
 // Indexed strips follow the moving curbs. Subdivide at every ramp and
@@ -63,7 +64,7 @@ export function routeWalks(){
 
 // Replace these study masses with the four detailed builders in ENV_38.
 // Batch masonry and accents separately, using metre-scale stone UVs.
-export const routePreview:DistrictBuilder=({layout,stone})=>{
+export const routePreview:DistrictBuilder=({layout,stone,plantTrees})=>{
   const group=new Group()
   group.name='Calle San Francisco'
   const ashlar:BufferGeometry[]=[],details:BufferGeometry[]=[]
@@ -81,29 +82,44 @@ export const routePreview:DistrictBuilder=({layout,stone})=>{
   function box(x:number,y:number,z:number,w:number,h:number,d:number,color:number,yaw=0,masonry=false){
     add(new BoxGeometry(w,h,d).rotateY(yaw).translate(x,y,z),color,masonry)
   }
-  for(const b of walls){
+  for(const b of walls.slice(frontageCount)){
     if(b.top<2)continue
     const {x,z,width:w,depth:d,yaw,top:h}=b
     box(x,h/2-.02,z,w,h+.04,d,lime,yaw,true)
     box(x,h,z,w+.24,.24,d+.12,0xcdbaa1,yaw)
     box(x,.23,z,w+.07,.5,d+.035,0x69605a,yaw)
   }
-  // Vary sill and lintel heights by leg. Door axes follow the frontage normal.
-  for(const [i,f] of layout.frontages.entries()){
-    const sign=f.side==='left'?1:-1
-    for(let j=0;j<f.line.length-1;j++){
-      const a=f.line[j]!,b=f.line[j+1]!
-      if(a.z-b.z<2.7)continue
-      const yaw=Math.atan2(a.x-b.x,a.z-b.z)
-      function face(y:number,w:number,h:number,offset:number,color:number){
-        box((a.x+b.x)/2+sign*offset*Math.cos(yaw),y,(a.z+b.z)/2-sign*offset*Math.sin(yaw),.075,h,w,color,yaw)
+  // The layout samples the wall every few metres. Combine consecutive
+  // collinear samples into houses, retaining bends and short final returns.
+  const source=stone.clone()
+  source.vertexColors=true
+  const wall=coursedStone(source),glass=windowGlass()
+  for(const leg of new Set(layout.frontages.map(f=>f.leg))){
+    const masonry=streetBatch(true),panes=streetBatch(false,true)
+    const front=facadeWriter(masonry,panes,true)
+    for(const [i,f] of layout.frontages.entries()){
+      if(f.leg!==leg)continue
+      const sign=f.side==='left'?1:-1
+      const line=f.line
+      for(let j=0;j<line.length-1;){
+        const a=line[j]!
+        let k=j+1
+        while(k<line.length-1){
+          const b=line[k]!,c=line[k+1]!
+          const deviation=Math.abs(b.x-a.x-(c.x-a.x)*(b.z-a.z)/(c.z-a.z))
+          if(c.z<b.z-2 && (deviation>.005 || a.z-b.z>=10+5*((i+j)%3)))break
+          k++
+        }
+        const b=line[k]!,length=Math.hypot(a.x-b.x,a.z-b.z)
+        const nx=sign*(a.z-b.z)/length,nz=-sign*(a.x-b.x)/length
+        front((a.x+b.x)/2,(a.z+b.z)/2,nx,nz,length,f.roof-.12,i*17+j,true)
+        j=k
       }
-      const door=(i+j)%3===0,w=door?2.15:1.48
-      face(door?1.8:2.13,w,door?3.5:2.46,.047,door?wood:0x403d38)
-      face(3.65,w+.35,.18,.09,0xd3bfa4)
-      if(!door)face(.89,w+.2,.16,.09,0xb9aa92)
-      if(f.roof>=7.5)face(5.8,1.36,1.96,.04,0x454142)
     }
+    const block=masonry.mesh(wall)
+    block.name=leg
+    block.castShadow=block.receiveShadow=true
+    group.add(block,panes.mesh(glass))
   }
   // Close the return from the passage shop to the first new frontage.
   box(57.6,3.4,-126,.8,6.84,2,lime,0,true)
@@ -150,12 +166,8 @@ export const routePreview:DistrictBuilder=({layout,stone})=>{
     for(let k=a;k<=b;k+=.22)box(k,.825,south,.038,1.65,.038,iron)
   }
   // Garden massing and unobstructed central promenade.
-  for(const p of groves){
-    box(p.x,2,p.z,.55,4,.55,wood)
-    box(p.x,.008,p.z,8,.035,9,0x60744a)
-    for(let i=0;i<3;i++)add(new IcosahedronGeometry(3.5,1).scale(1,.85,1)
-      .translate(p.x+Math.cos(i*2)*1.9,5.2+i*.69,p.z+Math.sin(i*2)*2),[0x355135,0x537444,0x6c8348][i]!)
-  }
+  for(const p of groves)box(p.x,.008,p.z,8,.035,9,0x60744a)
+  plantTrees?.(group,groves.map(({x,z},i)=>({x,y:.0255,z,yaw:i*2.4,size:.95+.05*(i%3)})))
   box(marker.x,1,marker.z,1.8,2,1.8,0x64554c)
   add(new CylinderGeometry(.33,.55,2,10).translate(marker.x,3,marker.z),0x4a4537)
   function batch(parts:BufferGeometry[],material:Material){

@@ -1,3 +1,4 @@
+import {broadleaf,tintedPart} from './broadleaf'
 import { turf, vegetation } from './vegetation'
 import { slabPaving, slabSpan } from './stone'
 import {
@@ -5,7 +6,7 @@ import {
   Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, LatheGeometry,
   Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, RepeatWrapping, Shape,
   ShapeGeometry, SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry,
-  Vector2, Vector3,
+  Vector2,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import plan from '../tasks/evidence/REF_01/plan.json'
@@ -76,12 +77,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
   type Surface=MeshStandardMaterial|typeof foliage
   const batches=new Map<Surface,BufferGeometry[]>()
   function part(source:BufferGeometry,x:number,y:number,z:number,tint:number,m:Surface=matte){
-    const g=source.index?source.toNonIndexed():source
-    g.translate(x,y,z)
-    const rgb=new Float32Array(g.getAttribute('position').count*3)
-    const color=new Color(tint)
-    for(let i=0;i<rgb.length;i+=3)color.toArray(rgb,i)
-    g.setAttribute('color',new Float32BufferAttribute(rgb,3))
+    const g=tintedPart(source,x,y,z,tint)
     if(!batches.has(m))batches.set(m,[])
     batches.get(m)!.push(g)
   }
@@ -99,7 +95,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
           pose.rotation.y=yaw
           const phase=Math.sin(x*2.27+z*3.73)
           const plant=mat===trunk||mat===leaves||mat===foliage
-          const crown=layer.startsWith('Palm')||layer==='Broadleaf'
+          const crown=layer.startsWith('Palm')
           const [width,depth]=layer.startsWith('Palm')?palmSpread(x,z):[1,1]
           pose.scale.set(size*width,crown?size*(1+.115*phase):size,size*depth)
           if(plant)mesh.setColorAt(i,new Color().setRGB(.94+.13*phase,.95+.08*phase,.91-.08*phase))
@@ -241,27 +237,8 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     repeat(palms.filter((_,i)=>i%2===variant),.23,'Palm '+variant)
   }
 
-  // Branches and irregular leafy clusters in the wider planting beds.
-  part(new CylinderGeometry(.14,.28,4.5,10),0,2.25,0,0x806553,trunk)
-  for(let i=0;i<13;i++){
-    const a=i*2.4,r=1.88-.106*i+.44*Math.sin(i*17),y=4.71+.21*i+.38*Math.cos(i*3)
-    const end=new Vector3(r*Math.cos(a),y-2.4,r*Math.sin(a))
-    const limb=new CylinderGeometry(.05,.13,end.length(),7)
-    const pose=new Object3D()
-    pose.quaternion.setFromUnitVectors(new Vector3(0,1,0),end.clone().normalize())
-    part(limb.applyQuaternion(pose.quaternion),end.x*.5,2.4+end.y*.5,end.z*.5,0x674831)
-    for(let j=0;j<5;j++){
-      const theta=j*2.4+i
-      const sheet=new PlaneGeometry(2.81+.46*Math.sin(i+j),3.16+.55*Math.cos(i-j),3,3)
-      const vertices=sheet.getAttribute('position')
-      for(let k=0;k<vertices.count;k++)vertices.setZ(k,.33*Math.sin(k*8+i))
-      sheet.computeVertexNormals()
-      sheet.rotateX((j-2)*.58).rotateY(theta)
-      part(sheet,end.x+.34*Math.cos(theta),y+.24*Math.sin(i*7+j),end.z+.34*Math.sin(theta),
-        i>7?0x9fac5e:0x778b46,leaves)
-    }
-  }
-  repeat(trees,.23,'Broadleaf')
+  const plantTrees=broadleaf(trunk,leaves,matte)
+  plantTrees(root,trees.map(([x,z,yaw=0,size=1])=>({x,y:.23,z,yaw,size})))
   const shrubs:Spot[]=[]
   for(const points of Object.values(plan.lawns)){
     for(let i=1;i<points.length;i++){
@@ -325,5 +302,5 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     }
     document.querySelector('canvas')!.dataset.garden=JSON.stringify(layers)
   }
-  return root
+  return {root,plantTrees}
 }

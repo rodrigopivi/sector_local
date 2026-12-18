@@ -1,10 +1,11 @@
+import type {Broadleaf} from '../broadleaf'
 import type { Group, MeshStandardMaterial } from 'three/webgpu'
 import { sanFranciscoLayout, type SanFranciscoLayout, type XZ } from './layout'
 
 // Shared by rendering, movement, weather and the four district builders.
 // Full dimensions in metres, yaw in radians around +Y. Grounded boxes.
 export type Solid=XZ & {width:number,depth:number,yaw:number,top:number}
-export type BuilderInput={layout:SanFranciscoLayout,stone:MeshStandardMaterial}
+export type BuilderInput={layout:SanFranciscoLayout,stone:MeshStandardMaterial,plantTrees?:Broadleaf}
 export type BuilderOutput={
   group:Group,solids:Solid[],cameraBlockers?:Solid[],
   height?:(x:number,z:number)=>number|undefined,
@@ -52,6 +53,7 @@ for(const f of district.frontages){
       .9,Math.hypot(a.x-b.x,a.z-b.z)+.035,f.roof,yaw)
   }
 }
+export const frontageCount=walls.length
 for(const c of crossings){
   for(const k of c.corners){
     if(c===zela&&!k.near)continue

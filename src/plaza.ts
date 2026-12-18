@@ -68,7 +68,8 @@ export async function plazaScene(detailed:boolean) {
   street.position.y=streetLevel
   street.receiveShadow=true
   scene.add(street)
-  scene.add(streets(sillar),roadBarriers(),routePreview({layout:district,stone:sillar}).group)
+  const garden=await gardens(slabs)
+  scene.add(streets(sillar),roadBarriers(),routePreview({layout:district,stone:sillar,plantTrees:garden.plantTrees}).group)
   pavedSurface(routeWalks())
   const left=approaches[0].outer,right=approaches[1].outer
   const pavingStrip=new PlaneGeometry(right-left,1,1,3).rotateX(-Math.PI/2)
@@ -81,7 +82,7 @@ export async function plazaScene(detailed:boolean) {
   pavedSurface(pavingStrip)
   pavedSurface(sidewalkPaving())
   scene.add(passageDining())
-  scene.add(await gardens(slabs))
+  scene.add(garden.root)
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
   for (const points of Object.values(plan.lawns)) {
