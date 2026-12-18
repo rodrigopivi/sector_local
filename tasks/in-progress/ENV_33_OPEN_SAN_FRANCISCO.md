@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_32
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/sanFrancisco/route.ts, src/sanFrancisco/contracts.ts, src/barriers.ts, src/passageLayout.ts, src/passageDining.ts, src/plaza.ts, src/streets.ts, src/traversal.ts, src/walk.ts, src/rain.ts, src/lighting.ts, src/follow.ts, tests/streets.test.mjs, tests/rain.test.mjs, tests/follow.test.mjs, tests/lighting.test.mjs, tools/cathedralLoop.mjs, tests/cathedralLoop.test.mjs, tests/barriers.test.mjs, tests/passage.test.mjs, tests/traversal.test.mjs, tests/sanFranciscoRoute.test.mjs, tasks/evidence/ENV_33
 Blocked by: none
 
