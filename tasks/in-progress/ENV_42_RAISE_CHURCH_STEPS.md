@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_41
 Priority: required
 Owner: iris
-Writes: src/elevations.ts, src/terraces.ts, src/traversal.ts, src/progression/config.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/church.ts, src/sanFrancisco/park.ts, src/sanFrancisco/walkers.ts, tests/elevations.test.mjs, tests/traversal.test.mjs, tests/pedestrians.test.mjs, tests/progression.test.mjs, tests/footPlant.test.mjs, tests/streets.test.mjs, tests/passage.test.mjs, tests/streetJoins.test.mjs, tests/sanFranciscoWalkers.test.mjs, tests/sanFranciscoChurch.test.mjs, tests/sanFranciscoPark.test.mjs, tests/sanFranciscoIntegration.test.mjs, tests/nave.test.mjs, tests/facades.test.mjs, tests/architecture.test.mjs, tasks/evidence/ENV_42
+Writes: src/elevations.ts, src/terraces.ts, src/traversal.ts, src/progression/config.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/church.ts, src/sanFrancisco/park.ts, src/sanFrancisco/walkers.ts, src/pedestrians.ts, src/progression/README.md, tests/sanFranciscoRoute.test.mjs, tests/elevations.test.mjs, tests/traversal.test.mjs, tests/pedestrians.test.mjs, tests/progression.test.mjs, tests/footPlant.test.mjs, tests/streets.test.mjs, tests/passage.test.mjs, tests/streetJoins.test.mjs, tests/sanFranciscoWalkers.test.mjs, tests/sanFranciscoChurch.test.mjs, tests/sanFranciscoPark.test.mjs, tests/sanFranciscoIntegration.test.mjs, tests/nave.test.mjs, tests/facades.test.mjs, tests/architecture.test.mjs, tasks/evidence/ENV_42
 Blocked by: none
 
 ## Outcome
