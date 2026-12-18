@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ANIM_03
 Priority: required
-Owner: unassigned
+Owner: iris
+Writes: src/protagonist.ts, src/idle.ts, tests/idle.test.mjs, tasks/evidence/ANIM_05
 Blocked by: none
 
 ## Outcome
