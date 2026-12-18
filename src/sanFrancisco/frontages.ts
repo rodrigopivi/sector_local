@@ -180,10 +180,14 @@ function writer(m:StreetBatch,g:StreetBatch,w:Wall,base:number,shift=0){
       const p=at(u,v)
       m.box(p.x,y+lift,p.z,along.x*dir,along.z*dir,width,height,0,tint)
     },
+    /** World position of a point on this wall, for tooling. */
+    world(u:number,y:number,v:number){const p=at(u,v);return {x:p.x,y:y+lift,z:p.z,nx:n.x,nz:n.z}},
     length:w.length,
   }
 }
 type Writer=ReturnType<typeof writer>
+// Doorways at street level, collected while a district builds (for tests).
+let doorways:ReturnType<Writer['world']>[]|undefined
 
 type Kind='door'|'window'|'shop'|'french'|'blind'
 type Opening={u:number,w:number,bottom:number,top:number,kind:Kind,head?:'flat'|'arch'|'point',grille?:'flush'|'cage'|'ornate'|'lattice'|'gate'|undefined,
@@ -431,9 +435,18 @@ function cornice(W:Writer,h:number,tint:number,kind:'flat'|'moulded'|'balustrade
   }
 }
 
-function plinth(W:Writer,height:number,color:number,ends:Ends){
+// The base course stops at each doorway and shop front that reaches it,
+// so no door opens onto a wall.
+function plinth(W:Writer,height:number,color:number,ends:Ends,openings:readonly Opening[]=[]){
   const [a,b]=extent(W.length,ends,.18)
-  W.piece((a+b)/2,height/2,.09,b-a,height,.18,color,'plinth')
+  const cuts=openings.filter(o=>o.bottom<=.01).map(o=>[o.u-o.w/2-.03,o.u+o.w/2+.03] as const).sort((p,q)=>p[0]-q[0])
+  for(const [l,r] of cuts)doorways?.push(W.world((l+r)/2,0,0))
+  let from=a
+  for(const [l,r] of [...cuts,[b,b] as const]){
+    const to=Math.min(l,b)
+    if(to-from>.02)W.piece((from+to)/2,height/2,.09,to-from,height,.18,color,'plinth')
+    from=Math.max(from,r)
+  }
 }
 
 // Fit openings evenly along a band, leaving end piers and a doorway.
@@ -470,7 +483,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
         return {u,w,bottom:0,top:3.0,kind:'shop',grille:k===2?undefined:'gate',lit:k===0,surround:'plain'}
       })
       elevation(W,[{y0:0,y1:H,openings}],tint,false,ends,r)
-      plinth(W,.42+(v%3)*.08,0x8f877c,ends)
+      plinth(W,.42+(v%3)*.08,0x8f877c,ends,openings)
       cornice(W,H,tint,v%2?'moulded':'flat',ends)
       if(!onReturn)for(const u of [ends.start==='return'?ends.inset+.3:.3,L-.3])W.piece(u,H/2,.12,.08,H,.08,0x8f8a84)
       break
@@ -491,7 +504,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
       if(storeys===1)bands.push({y0:groundTop,y1:H,openings:[]})
       if(storeys===2)bands.push({y0:groundTop,y1:H,openings:bays.filter((_,i)=>(i+v)%2===0||v>4).map(u=>({u,w:1.1,bottom:groundTop+.7,top:H-.95,kind:'window',grille:'flush',surround:'moulded'}))})
       elevation(W,bands,tint,true,ends,r)
-      plinth(W,.6+(v%3)*.12,v%2?basalt:0x8b8378,ends)
+      plinth(W,.6+(v%3)*.12,v%2?basalt:0x8b8378,ends,ground)
       if(storeys===2)band(W,ends,groundTop,.1,.16,.2,tint)
       cornice(W,H,tint,'moulded',ends)
       // A flagpole on the larger civic front (10) and lanterns by doors.
@@ -515,7 +528,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
         :{u,w:1.4,bottom:base+.5,top:5.6,kind:'window',head:'point',grille:'ornate',surround:'moulded'})
       const upper:Opening[]=bays.map(u=>({u,w:1.1,bottom:6.6,top:H-.9,kind:'window',head:'point',surround:'moulded'}))
       elevation(W,[{y0:0,y1:6.3,openings:ground},{y0:6.3,y1:H,openings:upper}],tint,false,ends,r)
-      plinth(W,base,basalt,ends)
+      plinth(W,base,basalt,ends,ground)
       band(W,ends,6.3,.1,.2,.2,0xc78f78)
       cornice(W,H,tint,'crenel',ends)
       break
@@ -539,7 +552,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
         const a=bays[0]!-1,b=bays.at(-1)!+1
         balcony(W,(a+b)/2,split+.35,b-a-.7,kind,trim)
       }
-      plinth(W,.55+(v%2)*.25,v===1?0x4b4b4b:0x9a9286,ends)
+      plinth(W,.55+(v%2)*.25,v===1?0x4b4b4b:0x9a9286,ends,ground)
       band(W,ends,split,.1,.18,.2,trim)
       // White pilasters on the ochre house.
       if(v===1)for(const u of [...bays.slice(0,-1).map((b,i)=>(b+bays[i+1]!)/2),(ends.start==='return'?ends.inset:0)+.3,L-.3])
@@ -557,7 +570,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
       const first:Opening[]=bays.map(u=>({u,w:1.2,bottom:f1+.5,top:f2-.5,kind:'french',head:'arch',surround:'moulded',balcony:'stone'}))
       const second:Opening[]=bays.map(u=>({u,w:1.1,bottom:f2+.7,top:H-.9,kind:'window',head:'arch',surround:'moulded'}))
       elevation(W,[{y0:0,y1:f1,openings:ground},{y0:f1,y1:f2,openings:first},{y0:f2,y1:H,openings:second}],tint,false,ends,r)
-      plinth(W,.7,0x9b9284,ends)
+      plinth(W,.7,0x9b9284,ends,ground)
       for(const y of [f1,f2])band(W,ends,y,.12,.22,.24,trim)
       cornice(W,H,tint,'balustrade',ends)
       break
@@ -587,7 +600,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
         const u=bays[entry]!
         for(let k=0;k<2;k++)W.piece(u,.08+k*.16,-.05-k*.25,2.2,.16,.5,0x8e877d)
       }
-      plinth(W,.25,0x8c857a,ends)
+      plinth(W,.25,0x8c857a,ends,main)
       break
     }
     case 'terrace':{
@@ -598,7 +611,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
         ?{u,w:1.7,bottom:0,top:3.1,kind:'door',surround:'carved'}
         :{u,w:1.2,bottom:1.1,top:3.0,kind:'window',grille:i%2?'ornate':'cage',surround:'moulded'})
       elevation(W,[{y0:0,y1:H,openings:ground}],tint,true,ends,r)
-      plinth(W,.7,0x9d9488,ends)
+      plinth(W,.7,0x9d9488,ends,ground)
       cornice(W,H,tint,'flat',ends)
       const s0=(ends.start==='return'?ends.inset:0)+.4,s1=L-(ends.end==='return'?ends.inset:0)-.4
       for(let x=s0;x<=s1+.01;x+=(s1-s0)/Math.max(1,Math.round((s1-s0)/3))){
@@ -617,7 +630,8 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
 }
 
 /** Builder for ENV_38: grouped geometry per block and solid footprints. */
-export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:Parcel[]}{
+export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:Parcel[],doorways:ReturnType<Writer['world']>[]}{
+  const doors:ReturnType<Writer['world']>[]=doorways=[]
   const group=new Group()
   group.name='San Francisco frontages'
   const list=parcels(layout)
@@ -668,7 +682,8 @@ export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:
     lights.name=leg+' glass'
     group.add(block,lights)
   }
-  return {group,solids,cameraBlockers:solids,parcels:list}
+  doorways=undefined
+  return {group,solids,cameraBlockers:solids,parcels:list,doorways:doors}
 }
 
 // Split a straight parcel wall into facets along the layout's wall curve

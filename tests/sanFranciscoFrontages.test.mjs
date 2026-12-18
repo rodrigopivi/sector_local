@@ -192,6 +192,21 @@ test('every front is closed from plinth to cornice and trim turns each corner',(
   assert.deepEqual(gaps,[])
 })
 
+test('no base course crosses a doorway or shop front',()=>{
+  // A ray into each doorway, above the modern entrance step and below the
+  // tallest base, passes the wall face first: the plinth stops at the jambs.
+  assert.ok(built.doorways.length>60,'doorways '+built.doorways.length)
+  const blocked=[]
+  for(const d of built.doorways){
+    for(const y of [.35,.6,1.1]){
+      const o=[d.x+d.nx*3,d.y+y,d.z+d.nz*3]
+      const hit=cast(o,[-d.nx,0,-d.nz],6)[0]
+      if(hit && hit.t<3.02)blocked.push([d.x,d.z,y].map(v=>+v.toFixed(2)))
+    }
+  }
+  assert.deepEqual(blocked,[])
+})
+
 test('solids line every facade and stay behind the wall face',()=>{
   const {solids,cameraBlockers}=built
   // At least one solid per parcel and return; bending parcels add facets.

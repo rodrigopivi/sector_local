@@ -7,11 +7,39 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { diffuseColor, vec3 } from 'three/tsl'
 import { fixtures } from './fixtureLight'
-import { chair, diningSeats, cornerHeight, corners, panelWidth, gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, tables } from './passageLayout'
+import { chair, diningSeats, cornerHeight, corners, cornerWrap, cornerWraps, panelWidth, gates, posts, brackets, shades, curb, lane, laneRamp, plantBeds, sidewalks, sidewalkHeight, streetLevel, tables } from './passageLayout'
 
+// Drop triangles lying flat on the cobbles. They would share the road's face
+// and flicker where a sidewalk ramps flush with the street (ENV_43).
+function trimFlush(g:PlaneGeometry){
+  const pos=g.getAttribute('position'),index=g.getIndex()!,keep:number[]=[]
+  const flush=(i:number)=>Math.abs(pos.getY(i)-streetLevel-westGrade(pos.getX(i),pos.getZ(i)))<1e-5
+  for(let t=0;t<index.count;t+=3){
+    const tri=[index.getX(t),index.getX(t+1),index.getX(t+2)]
+    if(!tri.every(flush))keep.push(...tri)
+  }
+  g.setIndex(keep)
+  return g
+}
 // A broad slab and a chamfer along the road. Keep the ramp stations identical
 // to the ground solver, including the transition onto the higher lane paving.
 export function sidewalkPaving(){
+  // Outer walks turn each plaza corner with a rounded curb (ENV_43).
+  const wraps=cornerWraps.map(w=>{
+    const back=Math.abs(w.exit-w.x),step=.1
+    const us=Math.ceil((back+w.width+.1)/step),vs=Math.ceil((w.width+.1)/step)
+    const g=new PlaneGeometry(1,1,us,vs)
+    const pos=g.getAttribute('position')
+    for(let j=0;j<=vs;j++)for(let i=0;i<=us;i++){
+      // Keep X increasing along each row so every face points up.
+      const k=w.side>0?i:us-i
+      const u=-back+k*(back+w.width+.1)/us,v=j*(w.width+.1)/vs
+      const x=w.x+u*w.side,z=w.z+v
+      pos.setXYZ(j*(us+1)+i,x,cornerWrap(x,z)??streetLevel+westGrade(x,z),z)
+    }
+    g.computeVertexNormals()
+    return trimFlush(g)
+  })
   const returns=corners.map(({inner,join,start,end})=>{
     const g=new PlaneGeometry(1,1,1,2)
     const xs=[inner,join].sort((a,b)=>a-b)
@@ -31,8 +59,8 @@ export function sidewalkPaving(){
     const pos=g.getAttribute('position')
     zs.forEach((z,j)=>xs.forEach((x,i)=>pos.setXYZ(j*xs.length+i,x,sidewalkHeight(walk,x,z),z)))
     g.computeVertexNormals()
-    return g
-  }).concat(returns))
+    return walk.start<lane.rear?trimFlush(g):g
+  }).concat(returns,wraps))
 }
 
 type Spot={x:number,z:number,angle:number,size?:number}

@@ -11,8 +11,8 @@ const {cathedral:frame,groundSampler,passageFloor}=await load('traversal')
 const {cathedral}=await load('cathedral')
 const {cobbles,cathedralPaving,passagePaving}=await load('terraces')
 const {sidewalkPaving}=await load('passageDining')
-const {lane,sidewalks,streetLevel,mouthEnd}=await load('passageLayout')
-const {cathedralLift,basilicaSteps,passageOffset}=await load('elevations')
+const {lane,sidewalks,streetLevel,mouthEnd,cornerWraps,cornerWrap}=await load('passageLayout')
+const {cathedralLift,basilicaSteps,passageOffset,westGrade}=await load('elevations')
 const {routePreview}=await load('sanFrancisco/route')
 const {district}=await load('sanFrancisco/contracts')
 await server.close()
@@ -89,4 +89,47 @@ test('the San Francisco seam stays inside the passage corner',()=>{
   // 2 cm behind the passage building's end wall at X 58 and below its roof.
   assert.ok(box.max.x<=lane.east-.015)
   assert.ok(box.max.y<=6.8)
+})
+
+test('the passage-mouth sidewalks never lie flat on the cobbles',()=>{
+  // ENV_43: flush paving shared the road's face and flickered.
+  const g=sidewalkPaving(),pos=g.getAttribute('position'),index=g.getIndex()
+  let flat=0
+  for(let t=0;t<index.count;t+=3){
+    const ys=[0,1,2].map(k=>index.getX(t+k)).map(i=>[pos.getX(i),pos.getY(i),pos.getZ(i)])
+    if(ys.every(([x,y,z])=>x>lane.east-.01 && z<lane.rear && Math.abs(y-streetLevel)<1e-5))flat++
+  }
+  assert.equal(flat,0)
+})
+
+test('both plaza corners carry a continuous sidewalk around the corner building',()=>{
+  // ENV_43: the outer walks used to ramp into the cobbles at the plaza.
+  for(const w of cornerWraps){
+    const at=(u,v)=>({x:w.x+u*w.side,z:w.z+v})
+    // Height above the cobbles, which slope down the west street.
+    const rise=p=>ground(p)-streetLevel-westGrade(p.x,p.z)
+    // Raised along the street face, round the corner and along the plaza face.
+    for(const [u,v] of [[1,-1],[1,.3],[.9,.9],[.3,1],[-1,1],[-Math.abs(w.exit-w.x)+.3,1]]){
+      const p=at(u,v)
+      assert.ok(Math.abs(rise(p)-.095)<.012,`not raised at ${u},${v}: ${rise(p)}`)
+    }
+    // Rounded: the curb follows a quarter circle about the building corner.
+    for(const a of [.2,.6,1,1.4]){
+      const out=at((w.width+.3)*Math.cos(a),(w.width+.3)*Math.sin(a)),inn=at((w.width-.3)*Math.cos(a),(w.width-.3)*Math.sin(a))
+      assert.ok(Math.abs(rise(out))<.003 && rise(inn)>.09,'corner '+a)
+    }
+    // Paving and floor agree; no riser anywhere across the corner.
+    const mesh=new Mesh(sidewalkPaving())
+    for(let u=-Math.abs(w.exit-w.x)+.05;u<w.width+.3;u+=.173)for(let v=-1.5;v<w.width+.3;v+=.161){
+      const p=at(u,v),y=down([lanes[0],mesh],p.x,p.z)
+      if(y===undefined)continue
+      assert.ok(Math.abs(y-ground(p))<.015,`paving ${y} vs floor ${ground(p)} at ${u.toFixed(2)},${v.toFixed(2)}`)
+    }
+    let last
+    for(let a=0;a<=Math.PI/2+1e-9;a+=.02){
+      const y=rise(at(w.width*.5*Math.cos(a),w.width*.5*Math.sin(a)))
+      if(last!==undefined)assert.ok(Math.abs(y-last)<.001)
+      last=y
+    }
+  }
 })

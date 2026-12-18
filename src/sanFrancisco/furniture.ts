@@ -82,10 +82,14 @@ export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
       paint.push({x:edge,y:layout.height(edge,z)!+.005,z,yaw,pitch})
     }
   }
+  // Each crossing runs across the cross street at a corner, in line with a
+  // San Francisco sidewalk from curb to curb. Wider walks carry two bands.
   for(const c of layout.crossings){
     for(let z=c.road.z0+.45;z<c.road.z1-.15;z+=.76){
-      for(const s of sides){
-        stripes.push({x:layout.section(z).axis+s*2.65,y:layout.section(z).street+.008,z})
+      const [a,b,e,f]=layout.section(z).edges,y=layout.section(z).street+.008
+      for(const [from,to] of [[a,b],[e,f]] as const){
+        const bands=Math.max(1,Math.round((to-from)/1.9))
+        for(let k=0;k<bands;k++)stripes.push({x:from+(to-from)*(k+.5)/bands,y,z})
       }
     }
   }

@@ -89,3 +89,31 @@ test('real movement crosses markings and passes furniture in both directions',()
     }
   }
 })
+
+test('crossings run across each cross street at the corners, in line with both sidewalks',()=>{
+  // ENV_43: the user reported zebras in the middle of the intersections.
+  const m=new Matrix4(),p=new Vector3()
+  const marks=[]
+  group.traverse(o=>{
+    if(o.name!=='Cruces')return
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);marks.push(p.setFromMatrixPosition(m).clone())}
+  })
+  assert.ok(marks.length>40)
+  const lanes={left:0,right:0}
+  for(const q of marks){
+    const c=layout.crossings.find(c=>q.z>=c.road.z0 && q.z<=c.road.z1)
+    assert.ok(c,'mark outside a carriageway at '+q.z)
+    const [a,b,e,f]=layout.section(q.z).edges
+    const left=q.x>a+.6 && q.x<b-.6,right=q.x>e+.6 && q.x<f-.6
+    assert.ok(left||right,'mark off the sidewalk lines at '+[q.x,q.z])
+    lanes[left?'left':'right']++
+  }
+  // Both corners of all three crossings, curb to curb.
+  for(const c of layout.crossings)for(const [lo,hi] of [[0,1],[2,3]]){
+    const zs=marks.filter(q=>q.z>=c.road.z0 && q.z<=c.road.z1).filter(q=>{
+      const e=layout.section(q.z).edges;return q.x>e[lo] && q.x<e[hi]})
+    assert.ok(zs.length>=6,c.id+' corner '+lo)
+    assert.ok(Math.min(...zs.map(q=>q.z))<c.road.z0+.6 && Math.max(...zs.map(q=>q.z))>c.road.z1-1)
+  }
+  assert.ok(lanes.left>10 && lanes.right>10)
+})
