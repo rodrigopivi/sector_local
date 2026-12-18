@@ -22,12 +22,10 @@ Stair heights are outside this card (ENV_42).
 
 ## Acceptance
 
-- [ ] Every San Francisco front is closed from its plinth to its cornice, and returns continue cornices, bands and eaves around each corner. No dark slab ends face the street.
-- [ ] No coplanar duplicate faces remain at the Cathedral front, its end arches or the passage corner. The end-arch footings reach the ground beneath them.
-- [ ] The street, curbs and both sidewalks continue through the passage mouth on the rendered paving, the player floor, rain and resident routes. Matched before and after views on both renderers, plus `npm test`.
+- [x] Every San Francisco front is closed from its plinth to its cornice, and returns continue cornices, bands and eaves around each corner. No dark slab ends face the street.
+- [x] No coplanar duplicate faces remain at the Cathedral front, its end arches or the passage corner. The end-arch footings reach the ground beneath them.
+- [x] The street, curbs and both sidewalks continue through the passage mouth on the rendered paving, the player floor, rain and resident routes. Matched before and after views on both renderers, plus `npm test`.
 
 ## Evidence and handoff
 
-Pending
-
-Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_41/README.md`.
+18 December 2026 • 24c25a5. Single-storey sillar fronts reach their cornice. Slab ends are capped and return trim, eaves and the modern roof slab turn every corner. Cathedral end-arch footings reach the plaza, and the model floor no longer shares the top riser. The passage seam sits behind the end wall. A live-scene coplanar scan is clean at all three. Calle San Francisco keeps its cobbles, curbs and both sidewalks through the passage mouth on paving, floor and resident routes. New street-join and façade-closure tests fail on the previous main. npm test 394/394 run serially. In the parallel run, the intermittent Caminar browser startup timed out, as unmodified main did the same afternoon. Entry bundle +706 B. Headless only. Merged at the user's request while the coordinator was away. Step heights follow in ENV_42. [Evidence and limits](../evidence/ENV_41/README.md).

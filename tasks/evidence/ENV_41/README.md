@@ -1,6 +1,6 @@
 # Floating trim, flicker and the passage crossing
 
-[Card](../../in-progress/ENV_41_REPAIR_STREET_JOINS.md) · [Frontages](../../../src/sanFrancisco/frontages.ts) · [Passage layout](../../../src/passageLayout.ts) · [Cathedral](../../../src/cathedral.ts) · [Tests](../../../tests/streetJoins.test.mjs)
+[Card](../../done/ENV_41_REPAIR_STREET_JOINS.md) · [Frontages](../../../src/sanFrancisco/frontages.ts) · [Passage layout](../../../src/passageLayout.ts) · [Cathedral](../../../src/cathedral.ts) · [Tests](../../../tests/streetJoins.test.mjs)
 
 The user reported nine screenshots on 18 December 2026. They are kept outside the repository. Each defect below was reproduced in the game at a matched pose, traced to its source and fixed. A scan of the live scene for coplanar faces confirmed the two flickers.
 
