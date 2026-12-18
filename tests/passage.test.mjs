@@ -21,10 +21,10 @@ function clear(x,z,dx,dz,length){
   return !ray.intersectObject(scene,true).length
 }
 
-test('the two rear rails meet the returns and the paving rises smoothly at sprint speed',()=>{
+test('only the west rail remains and the paving rises smoothly at sprint speed',()=>{
   for(const {outer,inner} of approaches){
     const rail=exits.find(r=>r.axis==='z' && r.lo===Math.min(outer,inner) && r.hi===Math.max(outer,inner))
-    assert.ok(rail && rail.at<lane.shops)
+    assert.equal(Boolean(rail),outer<0)
     const p=player((outer+inner)/2,-113)
     let highest=p.feet.y
     for(let frame=0;frame<80;frame++){
@@ -35,7 +35,8 @@ test('the two rear rails meet the returns and the paving rises smoothly at sprin
     }
     assert.equal(highest,lane.level)
     assert.equal(p.feet.y,-.01)
-    assert.ok(Math.abs(p.feet.z-rail.at-.68)<.001)
+    if(rail)assert.ok(Math.abs(p.feet.z-rail.at-.68)<.001)
+    else assert.ok(p.feet.z< -130)
   }
 })
 

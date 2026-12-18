@@ -5,6 +5,7 @@ import { createServer } from 'vite'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral,radius,collisionLayout,groundSpeed,stairSpeed,RUN_DELAY}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
+const {districtFloor}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
 const player=start=>createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8,start)
 function near(a,b,tolerance=.001){assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)}
@@ -34,9 +35,9 @@ test('walk around the fountain, climb the central steps and return from the orga
     near(p.feet.y,.055)
   }
 })
-test('all eight road barriers stop the capsule including during a sprint jump',()=>{
+test('all thirteen road barriers stop the capsule including during a sprint jump',()=>{
   for(const {axis,at,lo,hi} of exits){
-    const along=axis==='x'?'z':'x',s=Math.sign(at)
+    const along=axis==='x'?'z':'x',s=axis==='x' && hi<-150?Math.sign(at-65):Math.sign(at)
     for(const distance of [lo+1,(lo+hi)/2,hi-1]){
       const p=player({[axis]:at-s*2,[along]:distance})
       for(let i=0;i<12;i++)p.step(.1,axis==='x'?s:0,axis==='z'?s:0,true,i===0)
@@ -253,28 +254,28 @@ test('no connected gap around the building and barrier perimeter',()=>{
   const {blocks,galleries}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   // Flood the capsule configuration space at 10 cm, shrinking blockers to
   // allow for the worst-case distance between a point and its nearest sample.
-  const n=2800,center=1400,grid=new Uint8Array(n*n)
+  const n=2800,center=1400,row=5100,grid=new Uint8Array(n*(row+1400))
   for(const {x,z,c,s,w,d} of blocks){
    const sx=Math.abs(c)*w+Math.abs(s)*d+1,sz=Math.abs(c)*d+Math.abs(s)*w+1
    for(let i=Math.floor((x-sx)*10);i<=(x+sx)*10;i++)for(let j=Math.floor((z-sz)*10);j<=(z+sz)*10;j++){
     const a=i/10-x,b=j/10-z
     const u=Math.max(0,Math.abs(a*c-b*s)-w),v=Math.max(0,Math.abs(a*s+b*c)-d)
-    if(u*u+v*v<(radius-.071)**2)grid[(j+center)*n+i+center]=1
+    if(u*u+v*v<(radius-.071)**2)grid[(j+row)*n+i+center]=1
    }
   }
-  const root=(350+center)*n+center
+  const root=(350+row)*n+center
   const q=[root]
   grid[root]=2
 
   for(let i=0;i<q.length;i++){
     const k=q[i]
-    if(k%n<center-800||k%n>center+800||k<(center-1020)*n||k>(center+700)*n){
+    if(k%n<center-800||k%n>center+800||k<(row-1020)*n||k>(row+700)*n){
       // Outside the old perimeter admit only the flights and three new street strips.
-      const point={x:(k%n-center)/10,z:(Math.floor(k/n)-center)/10}
+      const point={x:(k%n-center)/10,z:(Math.floor(k/n)-row)/10}
       const {x,z}=point
       const street=z>=-127 && z<-102 && ((x>=-63.6 && x<=-50) || (x>=58 && x<=73.3))
       const passage=z>=-125 && z<=-116.5 && x>=-50 && x<=58
-      assert.ok(street || passage || galleries.some(edge=>{
+      assert.ok((z<-127 && x>-2 && x<96 && z>-484 && districtFloor(x,z)!==undefined) || street || passage || galleries.some(edge=>{
         const {x,z}=edge.local(point),s=edge.stair
         return z>=s.end && z<=s.front && Math.abs(x-s.x+s.lane)<s.lane/2
       }),'reachable outside the plaza perimeter '+JSON.stringify(point))

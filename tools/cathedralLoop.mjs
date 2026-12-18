@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url'
 export const SPAWN=[0,35]
 export const START=[-54,-66]
 export const WEST_X=-54,EAST_X=62.4,LANE_Z=-120.6,FRONT_Z=-66
-// Rear rails at Z −127 between the street walls (src/barriers.ts). The capsule
+// West rail at Z −127 between the street walls (src/barriers.ts). The capsule
 // stops 0.68 m short of the rail axis: half the weighted feet plus the radius.
 export const RAIL_Z=-127,RAIL_STOP=RAIL_Z+.68
 export const STREETS={west:{outer:-63.6,inner:-50},east:{outer:73.3,inner:58}}
@@ -74,6 +74,7 @@ const push=(label,keys,from,bound)=>({op:'push',label,keys,from,bound})
 
 // Turn at a rear junction and test both ends of its rail, head on and into the corner.
 function rails(side){
+  if(side==='east')return [go(EAST_X,-135,{stop:true}),explore('Calle San Francisco'),go(EAST_X,LANE_Z,{stop:true})]
   const {outer,inner}=STREETS[side]
   const out=Math.sign(outer)>0?'d':'a',inn=out==='d'?'a':'d'
   // Approach from the roadway outside the inward-folded leaves. Aim the

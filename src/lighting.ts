@@ -170,6 +170,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   weather.onclick=()=>void toggleRain(weather.getAttribute('aria-pressed')!=='true')
   document.body.append(weather)
   const other=new Color()
+  let localFar=fog.far
   function apply(){
     const phase=dayPhase
     const i=Math.floor(phase),f=phase-i
@@ -186,7 +187,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     tint(fill.groundColor,a.ground,b.ground,n.ground)
     fill.intensity=blend(a.fill,b.fill,n.fill)
     tint(fog.color,a.fog,b.fog,n.fog)
-    fog.far=blend(a.far,b.far,n.far)
+    localFar=blend(a.far,b.far,n.far)
     scene.environmentIntensity=blend(a.env,b.env,n.env)
     const power=blend(a.lamp,b.lamp,n.lamp)
     fixtures.value=Math.max(0,(power-.65)/3.95)
@@ -212,6 +213,10 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     apply()
   }
   function render(cameraChanged=false){
+    // Blend the longer vista in along the east approach only.
+    const {x,z}=camera.position
+    const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(x-40)/17))
+    fog.far=localFar+(640-localFar)*corridor
     if(cameraChanged)camera.updateMatrixWorld()
     if(cameraChanged && cascades.camera){
       cascades.updateFrustums()

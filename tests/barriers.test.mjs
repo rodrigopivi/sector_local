@@ -1,13 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Vector3, Raycaster } from 'three/webgpu'
-import { barrierLimit, exits, roadBarriers } from '../src/barriers.ts'
+import {createServer} from 'vite'
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+const {barrierLimit,exits,roadBarriers}=await server.ssrLoadModule('/src/barriers.ts')
+await server.close()
 
-test('eight street closures match their visible rails and stop fast steps in either direction',()=>{
+test('thirteen street closures match their visible rails and stop fast steps in either direction',()=>{
   const group=roadBarriers()
   group.updateMatrixWorld()
-  assert.equal(group.children.length,8)
-  assert.equal(exits.length,8)
+  assert.equal(group.children.length,13)
+  assert.equal(exits.length,13)
   for(const {axis,at,lo,hi} of exits){
     const along=axis==='x'?'z':'x'
     for(const direction of [-1,1]){
