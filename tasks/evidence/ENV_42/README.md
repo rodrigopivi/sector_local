@@ -65,6 +65,7 @@ New assertions:
 Results:
 - **Perimeter flood:** clean again after the east return fix.
 - **`npm test`:** passes 398/398 file by file ([serial log](npm-test-serial.txt)). The default parallel run passed 397/398 ([parallel log](npm-test-parallel.txt)). The failure is the intermittent "Caminar" browser check (blank location label), which ENV_38 recorded; it passed twice in isolation and in the serial run.
+- **Combined with ART_19:** after merging `main` with ART_19 (806eeab), the full suite passes 404/404 file by file ([combined log](npm-test-combined.txt)).
 - **Board and scope checks:** pass, with the scope extended on `main` (4ddae6f) for the resident glances, the spawn table and the route test.
 
 ## Cost
