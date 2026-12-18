@@ -1,6 +1,7 @@
 import { stairSampler } from './portalStairs'
 import { createTurn } from './turn'
 import { createGait } from './gait'
+import { createIdle } from './idle'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
 import { characterTexture } from './characterTexture'
@@ -15,7 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 type Ring=[number,number,number,number?]
 type XYZ=[number,number,number]
 const blue=0x3082df,fold=0x194b93,denim=0x57584f,boot=0x353940,sole=0x25252a
-const skin=0xd58d63,hair=0x241916,canvas=0x254949,leather=0x81482b,brass=0xd0a365
+const skin=0xd58d63,hair=0x241916,leather=0x81482b,brass=0xd0a365
 const tau=Math.PI*2
 
 export function protagonist(){
@@ -32,7 +33,7 @@ export function protagonist(){
   function add(geometry:BufferGeometry,tint:number){
     const g=geometry.index ? geometry.toNonIndexed() : geometry
     const p=g.getAttribute('position'),colors=[],color=new Color(tint)
-    const fabric=tint===blue||tint===denim||tint===canvas||tint===fold
+    const fabric=tint===blue||tint===denim||tint===fold
     const uv=g.getAttribute('uv')
     for(let i=0;i<p.count;i++){
       const y=p.getY(i),x=p.getX(i),z=p.getZ(i)
@@ -125,27 +126,6 @@ export function protagonist(){
     cord(0xdcd4c1,.003,[s*.034,.48,-.105],[s*.049,.392,-.125],[s*.036,h,-.125])
     cord(brass,.0036,[s*.036,h,-.125],[s*.035,h-.016,-.124])
   }
-  // Waxed canvas pack with a leather base, rolled flap, straps and brass tabs.
-  form(canvas,0,[[.028,.113,.062,.169],[.067,.149,.093,.175],[.313,.152,.089,.171],
-    [.369,.137,.082,.169],[.405,.102,.054,.166]],.59)
-  form(leather,0,[[.026,.117,.065,.171],[.049,.143,.087,.175],[.094,.153,.096,.175]],.59)
-  form(0x325657,0,[[.242,.136,.077,.201],[.265,.15,.086,.19],[.35,.15,.084,.18],[.389,.12,.071,.173]],.59)
-  form(0x1e3839,0,[[.12,.097,.028,.268],[.133,.115,.037,.266],[.213,.114,.038,.264],[.23,.1,.03,.264]],.54)
-  cord(0xb68457,.003,[-.1,.2,.298],[0,.2,.305],[.097,.2,.298])
-  cord(boot,.009,[-.057,.375,.166],[0,.423,.166],[.057,.375,.166])
-  for(const s of [-1,1]){
-    cord(0x233737,.023,[s*.135,.355,.168],[s*.139,.48,.069],[s*.144,.48,-.068],
-      [s*.131,.332,-.098],[s*.142,.171,-.054],[s*.15,.092,.046],[s*.123,.11,.154])
-    cord(leather,.013,[s*.086,.357,.249],[s*.086,.269,.274],[s*.086,.233,.271])
-    oval(brass,s*.086,.255,.281,.017,.012,.004)
-    cord(0x62807a,.002,[s*.112,.138,.29],[s*.114,.212,.29],[s*.1,.227,.284],[0,.23,.293])
-    cord(0xb47851,.002,[s*.145,.083,.239],[s*.12,.083,.257],[0,.083,.272])
-    cord(brass,.0025,[s*.071,.249,.282],[s*.071,.267,.282],[s*.101,.267,.282],[s*.101,.249,.282],[s*.071,.249,.282])
-  }
-  // Embroidered ridge patch and a small zipper pull.
-  oval(0xd39855,0,.311,.277,.039,.03,.005)
-  cord(0xffedcf,.004,[-.029,.305,.282],[-.01,.323,.282],[.002,.31,.282],[.013,.318,.282],[.028,.304,.282])
-  cord(brass,.004,[.071,.2,.305],[.066,.179,.309],[.073,.175,.309])
   finish(chest)
 
   const head=joint(chest,0,.55,-.018)
@@ -253,7 +233,7 @@ export function protagonist(){
     return {s,thigh,knee,shin,foot,arm,elbow}
   })
 
-  const gait=createGait(),turn=createTurn()
+  const gait=createGait(),turn=createTurn(),idle=createIdle()
   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
   const smooth=(n:number)=>{
     const t=Math.min(1,Math.max(0,n))
@@ -270,8 +250,12 @@ export function protagonist(){
     previousY=y
     const body=gait.update(dt,speed,air,reduced,vertical)
     const pivot=turn.update(dt,heading,speed,air,reduced)
+    // Idle motion only moves bones below the root, never the root or camera.
+    const rest=idle.update(dt,speed,air,reduced)
     root.rotation.y=pivot.yaw
     hips.rotation.y=-pivot.lag
+    hips.rotation.z=rest.roll
+    hips.position.x=rest.shift
     const flight=air?undefined:sampleStairs(root.position)
     const blend=flight?smooth(1+Math.min(flight.depth,flight.stairs.front-flight.stairs.back-flight.depth)/.55):0
     const facing=flight?Math.cos(pivot.yaw-flight.yaw):0
@@ -285,8 +269,8 @@ export function protagonist(){
     // instead of hoisting the whole skeleton on each new contact.
     hips.position.y=mix(body.height,.838-.025*striding,blend)-pivot.drop
     const lean=mix(body.lean,-.06-(.084+.11*striding)*facing*stepping,blend)
-    chest.rotation.set(lean,body.twist+pivot.lead,body.roll+pivot.bank)
-    head.rotation.set(-lean*.78,-body.twist*.8+pivot.lead*.38,-pivot.bank*.48)
+    chest.rotation.set(lean+rest.chest[0],body.twist+pivot.lead+rest.chest[1],body.roll+pivot.bank+rest.chest[2])
+    head.rotation.set(-lean*.78+rest.head[0],-body.twist*.8+pivot.lead*.38+rest.head[1],-pivot.bank*.48+rest.head[2])
     for(const [i,{s,thigh,knee,shin,foot,arm,elbow}] of limbs.entries()){
       const target=body.feet[i]!
       let {z,lift,pitch,arm:swing}=target
@@ -315,24 +299,36 @@ export function protagonist(){
         swing=mix(swing,mix(one.swing,two.swing,striding),blend)
         elbowX=mix(elbowX,1.5,striding*blend)
       }
-      const down=hips.position.y-.099-lift
-      const bend=Math.acos(Math.min(1,(down*down+z*z-.438**2-.432**2)/(2*.438*.432)))
-      thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),.438+.432*Math.cos(bend))
-      thigh.rotation.z=0
+      let down=hips.position.y-.099-lift,side=0
+      if(rest.amount){
+        // A shifted, rolled pelvis keeps each sole where it stood. Express
+        // the ankle target in the rolled hip frame and solve in 3D.
+        const r=rest.roll,c=Math.cos(r),n=Math.sin(r)
+        const dx=s*.081*(1-c)-rest.shift,dy=-down-s*.081*n
+        side=c*dx+n*dy
+        down=-(c*dy-n*dx)
+      }
+      const bend=Math.acos(Math.min(1,(down*down+z*z+side*side-.438**2-.432**2)/(2*.438*.432)))
+      const reach=.438+.432*Math.cos(bend),splay=side?Math.asin(Math.max(-1,Math.min(1,side/reach))):0
+      thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),reach*Math.cos(splay))
+      thigh.rotation.z=splay
       shin.rotation.x=-bend
       knee.rotation.x=-bend*.5
       foot.rotation.y=-s*.075
-      foot.rotation.z=0
+      foot.rotation.z=-splay-rest.roll
       foot.rotation.x=-thigh.rotation.x+bend+pitch
-      arm.rotation.set(swing,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42))
+      const loose=rest.arms[i]!
+      arm.position.y=.408+rest.shoulder
+      arm.rotation.set(swing+loose.swing,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42+loose.spread))
       elbow.rotation.z=-s*.22
-      elbow.rotation.x=elbowX
+      elbow.rotation.x=elbowX+loose.elbow
     }
-    return settling || gait.active || turn.active || air
+    return settling || gait.active || turn.active || air || rest.changed
   }
   function reset(){
     gait.reset()
     turn.reset()
+    idle.reset()
     pose(0,0,false,false)
     stepping=0
     striding=0
