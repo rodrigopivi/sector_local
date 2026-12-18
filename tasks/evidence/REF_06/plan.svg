@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 1050" font-family="Arial,sans-serif" fill="#18324a"><rect width="100%" height="100%" fill="#faf8f1"/>
+<text x="30" y="36" font-size="24" fill="#18324a">SAN FRANCISCO    /    Plaza to park</text>
+<text x="30" y="62" font-size="15" fill="#18324a">X →     −Z ↑     •     metres from the fountain     •     orange links provisional</text>
+<polyline points="138.40,112.20 138.60,145.20 139.20,214.80" stroke="#b6bcb9" stroke-width="5" fill="none"/>
+<polyline points="138.40,112.20 203.60,112.60 205.80,215.80" stroke="#b6bcb9" stroke-width="5" fill="none"/>
+<polyline points="257.20,838.60 19.00,838.80" stroke="#b6bcb9" stroke-width="5" fill="none"/>
+<polyline points="505.00,709.00 494.00,709.00 321.40,709.40 272.80,709.40 262.00,709.40 251.00,709.60 189.40,710.20 158.20,710.40 30.80,709.40 18.60,709.60 7.40,709.60 -209.00,703.60 -223.80,703.00" stroke="#b6bcb9" stroke-width="5" fill="none"/>
+<polyline points="17.80,462.60 114.20,463.60 245.60,463.80 264.20,464.40 509.80,465.00" stroke="#b6bcb9" stroke-width="5" fill="none"/>
+<polyline points="515.60,219.00 267.60,216.60 205.80,215.80 139.20,214.80 15.60,217.20" stroke="#b6bcb9" stroke-width="5" fill="none"/>
+<polyline points="155.00,116.80 155.80,200.80 209.60,200.00 208.80,116.00 155.00,116.80" stroke="#18324a" stroke-width="1" fill="#b8dbc1"/>
+<polyline points="255.00,172.60 281.00,172.80 281.80,100.00 255.80,100.60 255.20,154.20 241.80,154.00 241.60,167.40 255.00,167.60 255.00,172.60" stroke="#18324a" stroke-width="1" fill="#ebc2a9"/>
+<polyline points="251.60,980.40 252.80,949.60 256.40,859.40 257.20,838.60 261.80,723.80 262.00,720.60 262.00,709.40 262.20,696.60 264.20,464.40 266.40,325.60 266.80,289.80 267.40,227.20 267.60,216.60" stroke="#00766b" stroke-width="5" fill="none"/>
+<polyline points="267.60,216.60 268.00,208.00 268.00,172.70" stroke="#b54826" stroke-width="2" fill="none"/>
+<polyline points="268.00,208.00 205.60,200.00" stroke="#b54826" stroke-width="2" fill="none"/>
+<polyline points="155.00,116.80 131.00,107.00" stroke="#b54826" stroke-width="1" fill="none"/>
+<text x="36" y="112" font-size="14" fill="#b54826">Park</text>
+<polyline points="227.20,186.80 131.00,160.00" stroke="#b54826" stroke-width="1" fill="none"/>
+<text x="36" y="165" font-size="14" fill="#b54826">Statue</text>
+<polyline points="268.00,172.70 359.00,125.00" stroke="#b54826" stroke-width="1" fill="none"/>
+<text x="365" y="130" font-size="14" fill="#b54826">Church portal ≈ (69, −453.65)</text>
+<polyline points="268.00,208.00 359.00,159.00" stroke="#b54826" stroke-width="1" fill="none"/>
+<text x="365" y="164" font-size="14" fill="#b54826">Gate ≈ (69, −436)</text>
+<polyline points="205.60,200.00 120.00,202.00" stroke="#b54826" stroke-width="1" fill="none"/>
+<text x="25" y="207" font-size="14" fill="#b54826">Park access ≈</text>
+<polyline points="246.00,838.50 160.00,800.00" stroke="#b54826" stroke-width="1" fill="none"/>
+<text x="65" y="805" font-size="14" fill="#b54826">Game gate</text>
+<text x="335" y="828.6" font-size="17" fill="#18324a">passage     (63.6, -120.7)</text>
+<text x="335" y="699.4" font-size="17" fill="#18324a">Moral   ←   one way     (66, -185.3)</text>
+<text x="335" y="454.4" font-size="17" fill="#18324a">Ugarte     (67.1, -307.8)</text>
+<text x="335" y="206.60000000000002" font-size="17" fill="#18324a">Zela     (68.8, -431.7)</text>
+<text x="305" y="773.9554333296294" font-size="17" fill="#00766b">64.6 m</text>
+<text x="305" y="586.8950613240429" font-size="17" fill="#00766b">122.5 m</text>
+<text x="305" y="340.4883379176924" font-size="17" fill="#00766b">123.9 m</text>
+<text x="305" y="965" font-size="16" fill="#00766b">Existing approach</text>
+<polyline points="560.00,958.00 660.00,958.00" stroke="#18324a" stroke-width="5" fill="none"/>
+<text x="590" y="945" font-size="15" fill="#18324a">50 m</text>
+<text x="30" y="1025" font-size="13" fill="#18324a">© OpenStreetMap contributors  •  ODbL 1.0  •  17 Dec 2026  •  REF_01 projection</text>
+</svg>
