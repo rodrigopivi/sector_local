@@ -1,0 +1,129 @@
+{
+ "backend": "WebGL 2",
+ "poses": {
+  "westCorner": [
+   -45,
+   1.7,
+   -54,
+   -39,
+   1.6,
+   -66,
+   60
+  ],
+  "westFront": [
+   -33,
+   1.6,
+   -53,
+   -42,
+   1.4,
+   -57,
+   60
+  ],
+  "westSouth": [
+   -40,
+   1.4,
+   -50,
+   -40,
+   1.6,
+   -57,
+   60
+  ],
+  "eastCorner": [
+   46,
+   1.6,
+   -53,
+   54,
+   1.4,
+   -58,
+   60
+  ]
+ },
+ "0-westCorner": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.9,
+  "drawsMedian": 84,
+  "drawsMax": 84,
+  "cpuMedianMs": 2.2,
+  "cpuP95Ms": 4.3
+ },
+ "0-westFront": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.6,
+  "drawsMedian": 53,
+  "drawsMax": 53,
+  "cpuMedianMs": 3,
+  "cpuP95Ms": 3.8
+ },
+ "0-westSouth": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5.7,
+  "drawsMedian": 82,
+  "drawsMax": 82,
+  "cpuMedianMs": 2.5,
+  "cpuP95Ms": 4.3
+ },
+ "0-eastCorner": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.8,
+  "drawsMedian": 63,
+  "drawsMax": 63,
+  "cpuMedianMs": 3.1,
+  "cpuP95Ms": 4.3
+ },
+ "4-westCorner": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.6,
+  "drawsMedian": 84,
+  "drawsMax": 84,
+  "cpuMedianMs": 2.3,
+  "cpuP95Ms": 4.1
+ },
+ "4-westFront": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.1,
+  "drawsMedian": 53,
+  "drawsMax": 53,
+  "cpuMedianMs": 2.9,
+  "cpuP95Ms": 3.9
+ },
+ "4-westSouth": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4,
+  "drawsMedian": 82,
+  "drawsMax": 82,
+  "cpuMedianMs": 2.4,
+  "cpuP95Ms": 3.5
+ },
+ "4-eastCorner": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.6,
+  "drawsMedian": 63,
+  "drawsMax": 63,
+  "cpuMedianMs": 3.2,
+  "cpuP95Ms": 4.2
+ }
+}

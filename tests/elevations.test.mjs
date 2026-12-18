@@ -10,7 +10,7 @@ const {district,precinct,districtFloor}=await load('sanFrancisco/contracts')
 const {portalDimensions}=await load('portalStairs')
 const {cobbles,cathedralPaving,passagePaving,parkPaving}=await load('terraces')
 const {routeWalks}=await load('sanFrancisco/route')
-const {apron,atrium,atriumLift,cathedralDeck,cathedralLift,eastHeight}=await load('elevations')
+const {apron,atrium,atriumLift,cathedralDeck,cathedralLift,eastHeight,cornerPedestal,basilicaSteps,pedestalWrap}=await load('elevations')
 const {sidewalkPaving}=await load('passageDining')
 await server.close()
 const ground=groundSampler()
@@ -106,5 +106,23 @@ test('the garden flight, the atrium and the Zela flight admit a grounded round t
       assert.ok(!player.airborne&&Math.abs(y-player.feet.y)<=atrium.rise+1e-9,JSON.stringify([y,player.feet]))
       if(i===499)assert.fail('blocked '+JSON.stringify(player.feet))
     }
+  }
+})
+
+// ENV_46: each front corner pedestal reaches the plaza past every tread, and
+// the player cannot stand inside it.
+test('Cathedral corner pedestals stand on the plaza inside the lowest treads',()=>{
+  const blocks=createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8).blocks
+  const low=basilicaSteps.at(-1)
+  for(const side of [-1,1]){
+    const p=cornerPedestal(cathedral.length,side)
+    near(Math.abs(p.x)+p.w/2,low.right,'outer face meets the lowest side tread')
+    near(p.z+p.d/2,basilicaSteps.at(-1-pedestalWrap).front,'the lowest treads wrap its front')
+    assert.ok(p.z-p.d/2<apron.front,'it reaches back onto the platform')
+    const w=cathedral.world(p.x,p.z)
+    assert.ok(blocks.some(b=>{
+      const dx=w.x-b.x,dz=w.z-b.z,u=b.c*dx-b.s*dz,v=b.s*dx+b.c*dz
+      return Math.abs(u)<=b.w && Math.abs(v)<=b.d && b.w*2>=p.w-.01 && b.d*2>=p.d-.01
+    }),'collider covers the pedestal')
   }
 })

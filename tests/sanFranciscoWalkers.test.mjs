@@ -332,3 +332,27 @@ test('a visiting walker lowers onto the bench without sinking or snapping on con
     assert.ok(finished && p.sitting===0 && p.seat===0)
   }finally{crowd.dispose()}
 })
+
+// ENV_46: a sidewalk pause faces an open shop window, never a closed door or
+// a blank wall.
+test('sidewalk pauses face only open shop windows',()=>{
+  const shops=districtNavigation().displays
+  assert.ok(shops.length>=10,'open shop fronts '+shops.length)
+  let looks=0,quiet=0
+  for(const [id,r] of Object.entries(ROUTES)){
+    if(!/^sf-(left|right)-\d$/.test(id) || !r.look)continue
+    for(let i=1;i<r.points.length;i++){
+      const [ax,az]=r.points[i-1],[bx,bz]=r.points[i]
+      for(let t=0;t<1;t+=.1){
+        const x=ax+(bx-ax)*t,z=az+(bz-az)*t,yaw=r.look(x,z)
+        if(yaw===undefined){quiet++;continue}
+        looks++
+        const facing={x:-Math.sin(yaw),z:-Math.cos(yaw)}
+        const shop=shops.find(d=>Math.abs(d.z-z)<d.w/2 && Math.abs(d.x-x)<4)
+        assert.ok(shop,`${id} pauses at ${x.toFixed(1)},${z.toFixed(1)} with no shop window`)
+        assert.ok(facing.x*(shop.x-x)+facing.z*(shop.z-z)>0,'faces the glass')
+      }
+    }
+  }
+  assert.ok(looks>0 && quiet>looks,`${looks} window stops, ${quiet} without`)
+})

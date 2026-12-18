@@ -1,4 +1,4 @@
-import {cathedralLift} from './elevations'
+import {cathedralLift,cornerPedestal} from './elevations'
 import { towerPools } from './fixtureLight'
 import { cutBlock, weathered } from './stone'
 import { buildNave } from './nave'
@@ -402,6 +402,17 @@ export function cathedral(length:number, spacing:number,stone:MeshStandardMateri
     for(let j=-6;j<=6;j++)box(j*.31,16.91,1,.16,.31,.26,white,fine)
   }
   turn=pivotX=pivotZ=0
+  // ENV_46: the front corner pedestals stand on the plaza. Each carries its
+  // arch footing forward and outward past the lowest tread, so the flights
+  // stop against its faces instead of running under a block that rests on
+  // the second step. Base course, die and moulded cap.
+  for(const s of sides){
+    const {x,z,w,d}=cornerPedestal(length,s),top=.685
+    box(x,(top-drop)/2,z,w,top+drop,d,grey)
+    box(x,-drop+.14,z,w+.12,.28,d+.12,grey)
+    box(x,top-.07,z,w+.1,.14,d+.1,limestone)
+    box(x,top-.17,z,w+.04,.08,d+.04,limestone)
+  }
   // Floor under the platform paving, kept 1 cm below its tread and 10 cm
   // short of the top riser, so the two never share a face.
   box(0,.005,7.65,length,.17,15.3,grey)

@@ -12,7 +12,9 @@ export type BuilderInput={layout:SanFranciscoLayout,stone:MeshStandardMaterial,p
 export type BuilderOutput={
   group:Group,solids:Solid[],cameraBlockers?:Solid[],
   height?:(x:number,z:number)=>number|undefined,
-  seats?:(XZ & {y:number,yaw:number})[],lights?:(XZ & {y:number})[]
+  seats?:(XZ & {y:number,yaw:number})[],lights?:(XZ & {y:number})[],
+  /** Open shop windows at street level, outward normal and width (ENV_46). */
+  displays?:(XZ & {nx:number,nz:number,w:number})[]
 }
 export type DistrictBuilder=(input:BuilderInput)=>BuilderOutput
 export const district=sanFranciscoLayout({

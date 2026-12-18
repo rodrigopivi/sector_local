@@ -3,7 +3,7 @@
 import type { Scene, WebGPURenderer } from 'three/webgpu'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
 import { createProgression, PARTS, SEALS, type Part } from '../progression'
-import { collisionLayout } from '../traversal'
+import { collisionLayout, createTraversal } from '../traversal'
 import { estimates } from '../plaza'
 import type { setupWalk } from '../walk'
 import { walkHook } from './hooks'
@@ -52,6 +52,18 @@ const STYLE=`
 
 const round=(v:number)=>Math.round(v*1e4)/1e4
 
+/** Fixed jump targets outside the story spawns (ENV_46), plaza metres. */
+export const PLACES=Object.freeze({
+  pasaje:Object.freeze({label:'Pasaje de la Catedral',x:0,z:-120.75,yaw:-Math.PI/2,
+    note:'Centre of the lane behind the Cathedral, facing Calle San Francisco.'}),
+  calle:Object.freeze({label:'Calle San Francisco',x:67.7,z:-200,yaw:0,
+    note:'Pedestrian cobbles between Moral and Ugarte, facing the church.'}),
+  plaza:Object.freeze({label:'Plaza San Francisco',x:44,z:-440,yaw:-1.07,
+    note:'Garden aisle by the Zela entry, facing the church portal.'}),
+} as const)
+export type Place=keyof typeof PLACES
+export interface PlaceResult{readonly place:Place,readonly placed:boolean,readonly placement:Placement}
+
 export interface JumpResult{readonly part:Part,readonly placed:boolean,readonly placement:Placement}
 export interface DebugApi{
   readonly version:number
@@ -65,6 +77,8 @@ export interface DebugApi{
   jump(part:Part):JumpResult
   retry():JumpResult
   reset():JumpResult
+  /** Move the player to a fixed place without changing progression. */
+  go(place:Place):PlaceResult
   defaults():DebugState
   dispatch(event:unknown):{status:string,reason?:string|null,part?:Part,input?:unknown}
   setGod(on:boolean):ReturnType<ReturnType<typeof godMode>['status']>
@@ -123,6 +137,9 @@ export function installDebug(context:DebugContext):DebugApi{
       ${PARTS.map(p=>`<button data-part="${p}" aria-pressed="false">${p}</button>`).join('')}
       <button data-act="retry">Reintentar</button><button data-act="reset">Nueva partida</button>
       <small>Sesión aislada en memoria. No toca la partida guardada.</small>
+    </fieldset>
+    <fieldset><legend>Lugares</legend>
+      ${Object.entries(PLACES).map(([k,p])=>`<button data-place="${k}">${p.label}</button>`).join('')}
     </fieldset>
     <fieldset><legend>Estado</legend><dl class="state"></dl></fieldset>
     <fieldset><legend>Herramientas</legend>
@@ -192,6 +209,24 @@ export function installDebug(context:DebugContext):DebugApi{
     say(`Parte ${progression.part}: trasladado a (${spawn.x}, ${spawn.z}) · ubicación provisional.`)
     return true
   }
+  // A place uses the same live check as a Part spawn, at the floor traversal computes.
+  function go(place:Place){
+    const target=PLACES[place]
+    if(!target)throw new RangeError('Unknown place '+String(place))
+    const y=createTraversal(estimates.bays,estimates.floor,{x:target.x,z:target.z}).feet.y
+    const placement=checkPlacement({x:target.x,y,z:target.z},estimates)
+    lastPlacement=placement
+    let placed=false
+    if(!placement.ok)say(`${target.label}: `+PLACEMENT_REASONS[placement.reason])
+    else{
+      dev.place(target.x,target.z,target.yaw)
+      counts.teleports++
+      placed=true
+      say(`${target.label}: trasladado a (${target.x}, ${target.z}).`)
+    }
+    render()
+    return {place,placed,placement}
+  }
   function jump(part:Part){
     if(!PARTS.includes(part))throw new RangeError('Unknown Part '+String(part))
     progression.jumpTo(part)
@@ -257,6 +292,7 @@ export function installDebug(context:DebugContext):DebugApi{
     if(target.dataset.part)jump(Number(target.dataset.part) as Part)
     else if(target.dataset.act==='retry')retry()
     else if(target.dataset.act==='reset')reset()
+    else if(target.dataset.place)go(target.dataset.place as Place)
   },{signal})
   panel.addEventListener('change',e=>{
     const input=e.target as HTMLInputElement
@@ -357,7 +393,7 @@ export function installDebug(context:DebugContext):DebugApi{
     version:API_VERSION,
     state,perf,
     open,close,toggle,
-    jump,retry,reset,defaults,
+    jump,retry,reset,go,defaults,
     /** Send a validated CORE_04 story event to the debug session. */
     dispatch:(event:unknown)=>{const r=progression.dispatch(event);render();return r.status==='queued'?r:{status:r.status,reason:'reason' in r?r.reason:null,part:progression.part}},
     setGod,setPerf,setColliders,

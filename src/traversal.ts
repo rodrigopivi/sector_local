@@ -1,4 +1,4 @@
-import {cathedralLift, outsideCathedral, passageOffset, westGrade} from './elevations'
+import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
 import { walkingSurface as districtFloor, districtNavigation } from './sanFrancisco/route'
 import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
@@ -97,7 +97,9 @@ export function collisionLayout(bays:Counts,floor:number){
     block(cathedral.world(sign*(cathedral.length/2-.6),7.65),.15,8.7,cathedral.yaw,2.75)
     church(sign*45.7,-12,1.6,25)
     church(sign*45.6,1.6,4.2,4.2)
-    church(sign*45.6,14.3,4.2,4.6)
+    // ENV_46: the corner pedestal reaches the plaza past the lowest treads.
+    const p=cornerPedestal(cathedral.length,sign)
+    church(p.x,p.z,p.w,p.d)
     church(sign*19.1,15,31.4,.78)
     church(sign*43.45,15,4.5,.78)
     church(sign*19.2,0,33.8,2.9)

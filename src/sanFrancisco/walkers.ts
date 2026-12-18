@@ -36,9 +36,16 @@ const far=(c:typeof moral)=>c.road.z0-.6
 const at=(lane:Lane,z:number):XZ=>[laneX(lane,z),z]
 const zone=(z:number)=>crossings.some(c=>z<=c.zone.z1+6 && z>=c.zone.z0-6)
 
-// Look at the shop windows on a sidewalk. Never pause at a corner.
-const windows=(lane:Lane)=>lane==='centre'?undefined:(_x:number,z:number)=>
-  zone(z) || z>north-4 ? undefined : facing(lane==='left'?-1:1,0)
+// Look into an open shop window on a sidewalk, never at a closed door or a
+// blank wall (ENV_46), and never at a corner. Stop only abreast of the glass.
+const displays=districtNavigation().displays??[]
+const windows=(lane:Lane)=>lane==='centre'?undefined:(x:number,z:number)=>{
+  if(zone(z) || z>north-4)return
+  const side=lane==='left'?-1:1
+  const shop=displays.find(d=>Math.sign(d.x-x)===side && Math.abs(d.nz)<.3 &&
+    Math.abs(d.z-z)<d.w/2-.1 && Math.abs(d.x-x)<4)
+  return shop?facing(-shop.nx,-shop.nz):undefined
+}
 const portal=church.portal
 const toPortal=(x:number,z:number)=>facing(portal.x-x,portal.z-z)
 const beds=[15,34].flatMap(x=>[-449,-462,-475].map(z=>[x,z] as const))

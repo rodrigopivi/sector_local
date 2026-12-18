@@ -318,6 +318,22 @@ for(const webgl of [false,true]){
         near(s.player.x,spawn.x,1e-4);near(s.player.z,spawn.z,1e-4);near(s.player.y,spawn.y,1e-4)
       }
       assert.match(await page.locator('.aqp-debug .state').innerText(),/no disponible · Túneles sin construir/)
+      // ENV_46: place buttons move the player onto the walkable floor without
+      // touching progression, as the Part buttons do.
+      const places=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.aqp-debug [data-place]')].map(b=>[b.dataset.place,b.textContent])))
+      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco'})
+      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440]}
+      for(const [key,[x,z]] of Object.entries(targets)){
+        await page.click(`.aqp-debug [data-place="${key}"]`)
+        const after=await api('state')
+        assert.equal(after.progression.part,5)
+        near(after.player.x,x,1e-4);near(after.player.z,z,1e-4)
+        assert.ok(after.player.y>-.05 && after.player.y<3,key+' floor '+after.player.y)
+        assert.match(await page.locator('.aqp-debug output').innerText(),/trasladado/)
+        const r=await api('go',key)
+        assert.equal(r.placed,true,JSON.stringify(r))
+        near(r.placement.y,after.player.y,.01)
+      }
       await page.click('.aqp-debug [data-act="retry"]')
       assert.equal((await api('state')).progression.part,5)
       await page.click('.aqp-debug [data-act="reset"]')

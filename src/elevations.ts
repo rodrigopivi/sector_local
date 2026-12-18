@@ -36,6 +36,19 @@ export function cathedralSteps(){
   }))
 }
 export const basilicaSteps=cathedralSteps()
+/** Front treads that wrap around the corner pedestals and carry the corner walk. */
+export const pedestalWrap=2
+/**
+ * Corner pedestal footprint in Cathedral coordinates (ENV_46): from the arch
+ * footing's inner face to the outer edge of the lowest side tread, and from
+ * its back face to the front of the third-lowest front tread. The two lowest
+ * treads wrap around it and keep the corner walk to the side street open.
+ */
+export function cornerPedestal(length:number,side:number){
+  const inner=length/2-.6-2.38,outer=apron.half+(apron.count-1)*apron.going
+  const back=7.65+6.05-1.84,front=apron.front+(apron.count-1-pedestalWrap)*apron.going
+  return {x:side*(inner+outer)/2,z:(back+front)/2,w:outer-inner,d:front-back}
+}
 // Shorter approach below the long white flight, aligned with the main gate.
 export const lowerSteps=[
   {left:-3.4,right:3.4,back:17.35,front:18.95,top:.204},

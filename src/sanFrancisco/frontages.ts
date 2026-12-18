@@ -188,6 +188,9 @@ function writer(m:StreetBatch,g:StreetBatch,w:Wall,base:number,shift=0){
 type Writer=ReturnType<typeof writer>
 // Doorways at street level, collected while a district builds (for tests).
 let doorways:ReturnType<Writer['world']>[]|undefined
+/** An open, glazed shop front at street level: residents may stop to look in. */
+export type Display=ReturnType<Writer['world']> & {w:number}
+let displays:Display[]|undefined
 
 type Kind='door'|'window'|'shop'|'french'|'blind'
 type Opening={u:number,w:number,bottom:number,top:number,kind:Kind,head?:'flat'|'arch'|'point',grille?:'flush'|'cage'|'ornate'|'lattice'|'gate'|undefined,
@@ -233,6 +236,8 @@ function elevation(W:Writer,bands:Band[],tint:number,stone:boolean,ends:Ends,r:(
 // Fill an opening: recessed joinery, glass, grilles, surrounds and balconies.
 function opening(W:Writer,o:Opening,tint:number,stone:boolean,r:()=>number){
   const {u,w,bottom,top}=o,h=top-bottom,mid=(bottom+top)/2
+  // ENV_46: only a lit, unshuttered shop window is worth a pause.
+  if(o.kind==='shop' && !o.shutter && bottom<1.2)displays?.push({...W.world(u,0,0),w})
   const wood=[oak,walnut,teal,slate][Math.floor(r()*4)]!
   // Arched and pointed heads: stepped blocks narrow the opening toward the crown.
   let spring=top
@@ -630,8 +635,9 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
 }
 
 /** Builder for ENV_38: grouped geometry per block and solid footprints. */
-export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:Parcel[],doorways:ReturnType<Writer['world']>[]}{
+export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:Parcel[],doorways:ReturnType<Writer['world']>[],displays:Display[]}{
   const doors:ReturnType<Writer['world']>[]=doorways=[]
+  const shops:Display[]=displays=[]
   const group=new Group()
   group.name='San Francisco frontages'
   const list=parcels(layout)
@@ -682,8 +688,8 @@ export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:
     lights.name=leg+' glass'
     group.add(block,lights)
   }
-  doorways=undefined
-  return {group,solids,cameraBlockers:solids,parcels:list,doorways:doors}
+  doorways=displays=undefined
+  return {group,solids,cameraBlockers:solids,parcels:list,doorways:doors,displays:shops}
 }
 
 // Split a straight parcel wall into facets along the layout's wall curve
