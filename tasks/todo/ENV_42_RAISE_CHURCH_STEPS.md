@@ -1,0 +1,30 @@
+# ENV_42 — Raise the Cathedral and San Francisco steps
+
+Milestone: A3
+Depends on: ENV_41
+Priority: required
+Owner: unassigned
+Writes: unplanned
+Blocked by: none
+
+## Outcome
+
+Match the user's reference photographs of 18 December 2026 (Plaza San Francisco from the garden):
+
+- The Cathedral front steps on Plaza de Armas rise higher than the current six 12 cm treads.
+- The San Francisco atrium sits on a taller flight of about seven steps that wraps every exposed side, including the long garden side, with the fence on top.
+- At the user's direction, there is no ramp onto the San Francisco atrium. Strollers no longer reach the church landing.
+
+Update the dependent terrain, collision, follow camera, rain, park paths, resident routes and nave or pew heights together. Plan the write scope at claim time.
+
+## Acceptance
+
+- [ ] Compare both flights against the reference photographs at player height. Keep every tread and riser consistent between rendering, the player floor and the shoes.
+- [ ] Keep the closed church doors, the nave interior, the arcade connections and the resident and stroller routes valid. Remove step-free claims that no longer hold.
+- [ ] Matched before and after views on both renderers, frame and byte cost, and `npm test`.
+
+## Evidence and handoff
+
+Pending
+
+Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_42/README.md`.
