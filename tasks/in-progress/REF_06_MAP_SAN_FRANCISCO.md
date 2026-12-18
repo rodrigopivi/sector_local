@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: REF_05, ENV_31
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: references/san-francisco, tasks/evidence/REF_06
 Blocked by: none
 
