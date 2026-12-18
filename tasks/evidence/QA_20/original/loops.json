@@ -1,0 +1,24 @@
+{
+  "headless": true,
+  "hardware": {
+    "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+    "webgpu": null
+  },
+  "runs": [
+    {
+      "spec": "keyboard:webgpu:high:west:sprint",
+      "input": "keyboard",
+      "renderer": "WebGPU",
+      "quality": "high",
+      "direction": "west",
+      "pace": "sprint",
+      "reducedMotion": false,
+      "seconds": 154.59,
+      "topSpeed": 8,
+      "cruise": 8,
+      "paceOk": true,
+      "errors": [],
+      "failures": 0
+    }
+  ]
+}
