@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ENV_34, ENV_35, ENV_36, ENV_37
 Priority: required
-Owner: unassigned
-Writes: src/sanFrancisco/route.ts, src/plaza.ts, src/streets.ts, src/traversal.ts, src/follow.ts, src/lighting.ts, src/fixtureLight.ts, src/rain.ts, src/rainVisibility.ts, tests/sanFranciscoIntegration.test.mjs, tasks/evidence/ENV_38
+Owner: codex
+Writes: src/sanFrancisco/route.ts, src/sanFrancisco/frontages.ts, src/plaza.ts, src/streets.ts, src/traversal.ts, src/follow.ts, src/lighting.ts, src/fixtureLight.ts, src/rain.ts, src/rainVisibility.ts, tests/sanFranciscoIntegration.test.mjs, tasks/evidence/ENV_38
 Blocked by: none
 
 ## Outcome
