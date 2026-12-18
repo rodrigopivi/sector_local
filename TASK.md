@@ -76,7 +76,7 @@ before fixing the stone location or lock combination.
   fountain water, ambient city sound, Cathedral bells.
 
 ## 4. Gameplay — keep it simple
-Play as one visible protagonist throughout the game. He has a slim build, long hair, glasses, a blue hoodie, shorts, a backpack and a dragon tattoo on one calf. Follow behind the character, allow free camera orbit and keep the camera clear of walls. Walk, sprint, turn and jump with the same character.
+Play as one visible protagonist throughout the game. He has a slim build, long hair, glasses, a blue hoodie, shorts and a dragon tattoo on one calf. Follow behind the character, allow free camera orbit and keep the camera clear of walls. Walk, sprint, turn and jump with the same character.
 
 Controls (desktop): WASD move relative to camera, mouse orbit, Shift sprint, Space jump, E interact, LMB
 shoot, RMB aim, R reload, F flashlight, H hint. Mobile: virtual joystick + touch-look +
