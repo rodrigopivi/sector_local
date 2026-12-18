@@ -1,6 +1,7 @@
 import { stairSampler } from './portalStairs'
 import { createTurn } from './turn'
 import { createGait } from './gait'
+import { createIdle } from './idle'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
 import { characterTexture } from './characterTexture'
@@ -253,7 +254,7 @@ export function protagonist(){
     return {s,thigh,knee,shin,foot,arm,elbow}
   })
 
-  const gait=createGait(),turn=createTurn()
+  const gait=createGait(),turn=createTurn(),idle=createIdle()
   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
   const smooth=(n:number)=>{
     const t=Math.min(1,Math.max(0,n))
@@ -270,8 +271,12 @@ export function protagonist(){
     previousY=y
     const body=gait.update(dt,speed,air,reduced,vertical)
     const pivot=turn.update(dt,heading,speed,air,reduced)
+    // Idle motion only moves bones below the root, never the root or camera.
+    const rest=idle.update(dt,speed,air,reduced)
     root.rotation.y=pivot.yaw
     hips.rotation.y=-pivot.lag
+    hips.rotation.z=rest.roll
+    hips.position.x=rest.shift
     const flight=air?undefined:sampleStairs(root.position)
     const blend=flight?smooth(1+Math.min(flight.depth,flight.stairs.front-flight.stairs.back-flight.depth)/.55):0
     const facing=flight?Math.cos(pivot.yaw-flight.yaw):0
@@ -285,8 +290,8 @@ export function protagonist(){
     // instead of hoisting the whole skeleton on each new contact.
     hips.position.y=mix(body.height,.838-.025*striding,blend)-pivot.drop
     const lean=mix(body.lean,-.06-(.084+.11*striding)*facing*stepping,blend)
-    chest.rotation.set(lean,body.twist+pivot.lead,body.roll+pivot.bank)
-    head.rotation.set(-lean*.78,-body.twist*.8+pivot.lead*.38,-pivot.bank*.48)
+    chest.rotation.set(lean+rest.chest[0],body.twist+pivot.lead+rest.chest[1],body.roll+pivot.bank+rest.chest[2])
+    head.rotation.set(-lean*.78+rest.head[0],-body.twist*.8+pivot.lead*.38+rest.head[1],-pivot.bank*.48+rest.head[2])
     for(const [i,{s,thigh,knee,shin,foot,arm,elbow}] of limbs.entries()){
       const target=body.feet[i]!
       let {z,lift,pitch,arm:swing}=target
@@ -315,24 +320,36 @@ export function protagonist(){
         swing=mix(swing,mix(one.swing,two.swing,striding),blend)
         elbowX=mix(elbowX,1.5,striding*blend)
       }
-      const down=hips.position.y-.099-lift
-      const bend=Math.acos(Math.min(1,(down*down+z*z-.438**2-.432**2)/(2*.438*.432)))
-      thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),.438+.432*Math.cos(bend))
-      thigh.rotation.z=0
+      let down=hips.position.y-.099-lift,side=0
+      if(rest.amount){
+        // A shifted, rolled pelvis keeps each sole where it stood. Express
+        // the ankle target in the rolled hip frame and solve in 3D.
+        const r=rest.roll,c=Math.cos(r),n=Math.sin(r)
+        const dx=s*.081*(1-c)-rest.shift,dy=-down-s*.081*n
+        side=c*dx+n*dy
+        down=-(c*dy-n*dx)
+      }
+      const bend=Math.acos(Math.min(1,(down*down+z*z+side*side-.438**2-.432**2)/(2*.438*.432)))
+      const reach=.438+.432*Math.cos(bend),splay=side?Math.asin(Math.max(-1,Math.min(1,side/reach))):0
+      thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),reach*Math.cos(splay))
+      thigh.rotation.z=splay
       shin.rotation.x=-bend
       knee.rotation.x=-bend*.5
       foot.rotation.y=-s*.075
-      foot.rotation.z=0
+      foot.rotation.z=-splay-rest.roll
       foot.rotation.x=-thigh.rotation.x+bend+pitch
-      arm.rotation.set(swing,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42))
+      const loose=rest.arms[i]!
+      arm.position.y=.408+rest.shoulder
+      arm.rotation.set(swing+loose.swing,0,s*(body.spread+Math.abs(pivot.bank)-s*pivot.bank*.42+loose.spread))
       elbow.rotation.z=-s*.22
-      elbow.rotation.x=elbowX
+      elbow.rotation.x=elbowX+loose.elbow
     }
-    return settling || gait.active || turn.active || air
+    return settling || gait.active || turn.active || air || rest.changed
   }
   function reset(){
     gait.reset()
     turn.reset()
+    idle.reset()
     pose(0,0,false,false)
     stepping=0
     striding=0

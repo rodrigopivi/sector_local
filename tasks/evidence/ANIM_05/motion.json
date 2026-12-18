@@ -1,0 +1,44 @@
+{
+ "base-webgpu": {
+  "backend": "WebGPU",
+  "facadeUnchanged": true,
+  "rear": {
+   "distinctFeet": 1,
+   "meanDiff": 0.633,
+   "maxDiff": 0.714
+  },
+  "front": {
+   "distinctFeet": 1,
+   "meanDiff": 0.0,
+   "maxDiff": 0.0
+  }
+ },
+ "branch-webgpu": {
+  "backend": "WebGPU",
+  "facadeUnchanged": true,
+  "rear": {
+   "distinctFeet": 1,
+   "meanDiff": 3.892,
+   "maxDiff": 5.755
+  },
+  "front": {
+   "distinctFeet": 1,
+   "meanDiff": 3.625,
+   "maxDiff": 4.799
+  }
+ },
+ "branch-webgl2": {
+  "backend": "WebGL 2",
+  "facadeUnchanged": true,
+  "rear": {
+   "distinctFeet": 1,
+   "meanDiff": 3.885,
+   "maxDiff": 5.743
+  },
+  "front": {
+   "distinctFeet": 1,
+   "meanDiff": 3.674,
+   "maxDiff": 4.759
+  }
+ }
+}

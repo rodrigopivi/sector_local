@@ -1,0 +1,231 @@
+{
+ "browser": "159.0.8154.110",
+ "bundles": {
+  "base": {
+   "bytes": 1062318,
+   "gzip": 326251
+  },
+  "branch": {
+   "bytes": 1066462,
+   "gzip": 328107
+  }
+ },
+ "runs": [
+  {
+   "label": "WebGPU",
+   "build": "base",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 16.9,
+    "callbackMedianMs": 3.1,
+    "callbackP95Ms": 3.6,
+    "draws": 200
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 17.3,
+    "callbackMedianMs": 7.4,
+    "callbackP95Ms": 7.7,
+    "draws": 512
+   }
+  },
+  {
+   "label": "WebGPU",
+   "build": "branch",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 16.8,
+    "callbackMedianMs": 3.3,
+    "callbackP95Ms": 3.7,
+    "draws": 200
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 17.1,
+    "callbackMedianMs": 7.6,
+    "callbackP95Ms": 8,
+    "draws": 512
+   }
+  },
+  {
+   "label": "WebGPU",
+   "build": "branch",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 16.8,
+    "callbackMedianMs": 3.5,
+    "callbackP95Ms": 3.8,
+    "draws": 198
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 16.8,
+    "callbackMedianMs": 7.7,
+    "callbackP95Ms": 8.1,
+    "draws": 511
+   }
+  },
+  {
+   "label": "WebGPU",
+   "build": "base",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 16.8,
+    "callbackMedianMs": 3.2,
+    "callbackP95Ms": 3.6,
+    "draws": 200
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 17.1,
+    "callbackMedianMs": 7.8,
+    "callbackP95Ms": 8.3,
+    "draws": 512
+   }
+  },
+  {
+   "label": "WebGL2",
+   "build": "base",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 17.5,
+    "callbackMedianMs": 2.9,
+    "callbackP95Ms": 3.2,
+    "draws": 198
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 17.3,
+    "callbackMedianMs": 7.2,
+    "callbackP95Ms": 7.9,
+    "draws": 511
+   }
+  },
+  {
+   "label": "WebGL2",
+   "build": "branch",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 17.2,
+    "callbackMedianMs": 2.9,
+    "callbackP95Ms": 3.3,
+    "draws": 198
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 16.9,
+    "callbackMedianMs": 7.5,
+    "callbackP95Ms": 8.4,
+    "draws": 511
+   }
+  },
+  {
+   "label": "WebGL2",
+   "build": "branch",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 16.8,
+    "callbackMedianMs": 3,
+    "callbackP95Ms": 3.5,
+    "draws": 198
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 16.9,
+    "callbackMedianMs": 7.1,
+    "callbackP95Ms": 8,
+    "draws": 512
+   }
+  },
+  {
+   "label": "WebGL2",
+   "build": "base",
+   "standing": {
+    "fps": 60,
+    "intervalP95Ms": 17.6,
+    "callbackMedianMs": 3,
+    "callbackP95Ms": 3.4,
+    "draws": 198
+   },
+   "walking": {
+    "fps": 60,
+    "intervalP95Ms": 17.2,
+    "callbackMedianMs": 7.4,
+    "callbackP95Ms": 8.2,
+    "draws": 511
+   }
+  },
+  {
+   "label": "Touch",
+   "build": "base",
+   "standing": {
+    "fps": 30,
+    "intervalP95Ms": 34.3,
+    "callbackMedianMs": 3.6,
+    "callbackP95Ms": 5.6,
+    "draws": 123
+   },
+   "walking": {
+    "fps": 30,
+    "intervalP95Ms": 33.7,
+    "callbackMedianMs": 7.4,
+    "callbackP95Ms": 8.2,
+    "draws": 417
+   }
+  },
+  {
+   "label": "Touch",
+   "build": "branch",
+   "standing": {
+    "fps": 30,
+    "intervalP95Ms": 33.8,
+    "callbackMedianMs": 3.2,
+    "callbackP95Ms": 10.1,
+    "draws": 123
+   },
+   "walking": {
+    "fps": 30,
+    "intervalP95Ms": 34,
+    "callbackMedianMs": 7.3,
+    "callbackP95Ms": 7.7,
+    "draws": 417
+   }
+  },
+  {
+   "label": "Touch",
+   "build": "branch",
+   "standing": {
+    "fps": 30,
+    "intervalP95Ms": 33.9,
+    "callbackMedianMs": 3.3,
+    "callbackP95Ms": 9.1,
+    "draws": 123
+   },
+   "walking": {
+    "fps": 30,
+    "intervalP95Ms": 33.5,
+    "callbackMedianMs": 7.7,
+    "callbackP95Ms": 8.2,
+    "draws": 417
+   }
+  },
+  {
+   "label": "Touch",
+   "build": "base",
+   "standing": {
+    "fps": 30,
+    "intervalP95Ms": 34,
+    "callbackMedianMs": 3.4,
+    "callbackP95Ms": 6.5,
+    "draws": 123
+   },
+   "walking": {
+    "fps": 30,
+    "intervalP95Ms": 34.2,
+    "callbackMedianMs": 7.3,
+    "callbackP95Ms": 7.9,
+    "draws": 417
+   }
+  }
+ ]
+}
