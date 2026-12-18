@@ -2,7 +2,7 @@ import { framePacer } from './framePacing'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
 import { lightPlaza } from './lighting'
 import './style.css'
-import { createRenderer, displayScene, cullArcades } from './renderer'
+import { createRenderer, displayScene, shareInstancePrograms, cullArcades } from './renderer'
 import { calibrationScene } from './calibration'
 import { plazaScene } from './plaza'
 import { setupWalk } from './walk'
@@ -44,6 +44,10 @@ async function start() {
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
   })
+  if (renderer.coordinateSystem !== WebGPUCoordinateSystem) {
+    const bytes = shareInstancePrograms(scene)
+    if (new URLSearchParams(location.search).has('walkAudit')) renderer.domElement.dataset.instanceBytes = String(bytes)
+  }
   cullArcades(renderer,camera,arcadeBounds)
   const lighting=lightPlaza(renderer,scene,camera,reflections,setRain)
   if(new URLSearchParams(location.search).has('rainAudit')){

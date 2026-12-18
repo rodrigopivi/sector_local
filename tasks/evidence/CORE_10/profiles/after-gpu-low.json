@@ -1,0 +1,120 @@
+{
+  "mode": "gpu",
+  "quality": "low",
+  "tour": "tour",
+  "control": 2782,
+  "ready": 3659,
+  "errors": [],
+  "phases": [
+    {
+      "label": "start",
+      "frames": 136,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 2049.9,
+      "cpuMaxMs": 291.2,
+      "drawsMedian": 194,
+      "drawsMax": 420,
+      "cpuMedianMs": 2.8,
+      "cpuP95Ms": 4.3,
+      "slow": [
+        {
+          "t": 482,
+          "ms": 291,
+          "feet": null
+        },
+        {
+          "t": 2632,
+          "ms": 124,
+          "feet": null
+        }
+      ],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 316.7,
+      "cpuMaxMs": 324.7,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 5.4,
+      "slow": [
+        {
+          "t": 4982,
+          "ms": 325,
+          "feet": null
+        }
+      ],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Apertura",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 8.5,
+      "drawsMedian": 194,
+      "drawsMax": 466,
+      "cpuMedianMs": 2.9,
+      "cpuP95Ms": 3.6,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 7,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 5.3,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Nave",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 20.8,
+      "drawsMedian": 127,
+      "drawsMax": 361,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 2.6,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Flores",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 24.2,
+      "drawsMedian": 203,
+      "drawsMax": 494,
+      "cpuMedianMs": 3,
+      "cpuP95Ms": 3.3,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    }
+  ],
+  "extraMatrixBytes": 0,
+  "backend": "WebGPU",
+  "bytes": 20413148
+}

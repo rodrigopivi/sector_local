@@ -1,0 +1,857 @@
+{
+  "mode": "gl",
+  "quality": "low",
+  "tour": "tour",
+  "control": 10515,
+  "ready": 11691,
+  "errors": [],
+  "phases": [
+    {
+      "label": "start",
+      "frames": 134,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 9333,
+      "cpuMaxMs": 1198.2,
+      "drawsMedian": 194,
+      "drawsMax": 420,
+      "cpuMedianMs": 2.8,
+      "cpuP95Ms": 4.8,
+      "slow": [
+        {
+          "t": 482,
+          "ms": 1198,
+          "feet": null
+        },
+        {
+          "t": 9865,
+          "ms": 626,
+          "feet": null
+        },
+        {
+          "t": 10581,
+          "ms": 251,
+          "feet": null
+        },
+        {
+          "t": 10848,
+          "ms": 102,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 1022,
+          "sizes": [
+            [
+              1696
+            ],
+            [
+              3425
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 88,
+          "time": 1061,
+          "sizes": [
+            [
+              1537
+            ],
+            [
+              9227
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 63,
+          "time": 1190,
+          "sizes": [
+            [
+              2459
+            ],
+            [
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 1267,
+          "sizes": [
+            [
+              2353
+            ],
+            [
+              1092
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 56,
+          "time": 1315,
+          "sizes": [
+            [
+              2459
+            ],
+            [
+              1241
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 185,
+          "time": 1450,
+          "sizes": [
+            [
+              2993
+            ],
+            [
+              52104
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 241,
+          "time": 1650,
+          "sizes": [
+            [
+              2890
+            ],
+            [
+              49465
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 270,
+          "time": 1915,
+          "sizes": [
+            [
+              2993
+            ],
+            [
+              59070
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 248,
+          "time": 2226,
+          "sizes": [
+            [
+              1878
+            ],
+            [
+              48927
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 232,
+          "time": 2491,
+          "sizes": [
+            [
+              1880
+            ],
+            [
+              53299
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 245,
+          "time": 2737,
+          "sizes": [
+            [
+              1883
+            ],
+            [
+              51261
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 224,
+          "time": 3009,
+          "sizes": [
+            [
+              1878
+            ],
+            [
+              50203
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 215,
+          "time": 3246,
+          "sizes": [
+            [
+              2821
+            ],
+            [
+              48562
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 232,
+          "time": 3476,
+          "sizes": [
+            [
+              2996
+            ],
+            [
+              48463
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 175,
+          "time": 3771,
+          "sizes": [
+            [
+              2810
+            ],
+            [
+              48558
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 224,
+          "time": 3960,
+          "sizes": [
+            [
+              2918
+            ],
+            [
+              48643
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 157,
+          "time": 4348,
+          "sizes": [
+            [
+              2918
+            ],
+            [
+              48642
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 214,
+          "time": 4518,
+          "sizes": [
+            [
+              2918
+            ],
+            [
+              48616
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 176,
+          "time": 4796,
+          "sizes": [
+            [
+              2918
+            ],
+            [
+              48701
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 55,
+          "time": 4994,
+          "sizes": [
+            [
+              1780
+            ],
+            [
+              28339
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 5065,
+          "sizes": [
+            [
+              2996
+            ],
+            [
+              48821
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 221,
+          "time": 5249,
+          "sizes": [
+            [
+              2918
+            ],
+            [
+              48601
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 185,
+          "time": 5538,
+          "sizes": [
+            [
+              1883
+            ],
+            [
+              51432
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 180,
+          "time": 5825,
+          "sizes": [
+            [
+              1964
+            ],
+            [
+              51980
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 248,
+          "time": 6019,
+          "sizes": [
+            [
+              1883
+            ],
+            [
+              51213
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 208,
+          "time": 6293,
+          "sizes": [
+            [
+              2918
+            ],
+            [
+              48132
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 29,
+          "time": 6551,
+          "sizes": [
+            [
+              2221
+            ],
+            [
+              29279
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 161,
+          "time": 6608,
+          "sizes": [
+            [
+              2890
+            ],
+            [
+              49465
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 249,
+          "time": 6786,
+          "sizes": [
+            [
+              2993
+            ],
+            [
+              56556
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 177,
+          "time": 7200,
+          "sizes": [
+            [
+              2993
+            ],
+            [
+              52060
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 208,
+          "time": 7406,
+          "sizes": [
+            [
+              1900
+            ],
+            [
+              48545
+            ]
+          ]
+        },
+        {
+          "name": "bufferData",
+          "ms": 58,
+          "time": 7629,
+          "sizes": []
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 179,
+          "time": 7687,
+          "sizes": [
+            [
+              1884
+            ],
+            [
+              52755
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 66,
+          "time": 7868,
+          "sizes": [
+            [
+              1796
+            ],
+            [
+              3705
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 189,
+          "time": 7992,
+          "sizes": [
+            [
+              2316
+            ],
+            [
+              57951
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 252,
+          "time": 8201,
+          "sizes": [
+            [
+              1880
+            ],
+            [
+              53108
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 67,
+          "time": 8455,
+          "sizes": [
+            [
+              1702
+            ],
+            [
+              3355
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 51,
+          "time": 8528,
+          "sizes": [
+            [
+              3012,
+              "mat4 buffer300936[116]"
+            ],
+            [
+              3517
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 160,
+          "time": 8681,
+          "sizes": [
+            [
+              2890
+            ],
+            [
+              49465
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 208,
+          "time": 8898,
+          "sizes": [
+            [
+              2993
+            ],
+            [
+              56513
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 158,
+          "time": 9230,
+          "sizes": [
+            [
+              3224,
+              "mat4 buffer352709[30]"
+            ],
+            [
+              48551
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 221,
+          "time": 9401,
+          "sizes": [
+            [
+              3224,
+              "mat4 buffer356076[60]"
+            ],
+            [
+              48609
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 84,
+          "time": 9666,
+          "sizes": [
+            [
+              3011,
+              "mat4 buffer369661[30]"
+            ],
+            [
+              3517
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 62,
+          "time": 9751,
+          "sizes": [
+            [
+              3011,
+              "mat4 buffer370093[73]"
+            ],
+            [
+              3517
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 13,
+          "time": 9817,
+          "sizes": [
+            [
+              1445
+            ],
+            [
+              10860
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 175,
+          "time": 10007,
+          "sizes": [
+            [
+              2821,
+              "mat4 buffer371584[14]"
+            ],
+            [
+              48720
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 169,
+          "time": 10329,
+          "sizes": [
+            [
+              2918,
+              "mat4 buffer375010[14]"
+            ],
+            [
+              48910
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 56,
+          "time": 10602,
+          "sizes": [
+            [
+              3115,
+              "mat4 buffer378371[4]"
+            ],
+            [
+              26746
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 10670,
+          "sizes": [
+            [
+              1900
+            ],
+            [
+              48603
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 89,
+          "time": 10866,
+          "sizes": [
+            [
+              3115,
+              "mat4 buffer384159[4]"
+            ],
+            [
+              26746
+            ]
+          ]
+        }
+      ],
+      "links": 66
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 783.4,
+      "cpuMaxMs": 798.3,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.4,
+      "cpuP95Ms": 5.6,
+      "slow": [
+        {
+          "t": 13014,
+          "ms": 798,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 52,
+          "time": 13252,
+          "sizes": [
+            [
+              3115,
+              "mat4 buffer442130[4]"
+            ],
+            [
+              26746
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 177,
+          "time": 13344,
+          "sizes": [
+            [
+              1980
+            ],
+            [
+              51302
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 71,
+          "time": 13529,
+          "sizes": [
+            [
+              1704
+            ],
+            [
+              26645
+            ]
+          ]
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 158,
+          "time": 13656,
+          "sizes": [
+            [
+              1900
+            ],
+            [
+              48579
+            ]
+          ]
+        }
+      ],
+      "links": 5
+    },
+    {
+      "label": "Apertura",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 7.9,
+      "drawsMedian": 194,
+      "drawsMax": 466,
+      "cpuMedianMs": 2.9,
+      "cpuP95Ms": 4.9,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 6.4,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.5,
+      "cpuP95Ms": 5.2,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    },
+    {
+      "label": "Nave",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 183.3,
+      "cpuMaxMs": 196.7,
+      "drawsMedian": 127,
+      "drawsMax": 361,
+      "cpuMedianMs": 2.4,
+      "cpuP95Ms": 5.3,
+      "slow": [
+        {
+          "t": 17031,
+          "ms": 197,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 175,
+          "time": 17053,
+          "sizes": [
+            [
+              2890
+            ],
+            [
+              48761
+            ]
+          ]
+        }
+      ],
+      "links": 1
+    },
+    {
+      "label": "Flores",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 23.9,
+      "drawsMedian": 203,
+      "drawsMax": 494,
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 3.9,
+      "slow": [],
+      "glCalls": [],
+      "links": 0
+    }
+  ],
+  "extraMatrixBytes": 6917952,
+  "backend": "WebGL 2",
+  "bytes": 20413148
+}

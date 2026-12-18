@@ -50,6 +50,18 @@ function cloudMap(){
   return map
 }
 
+// Three r180 creates a new cascade uniform array on every setup. Its node
+// ID appears in GLSL, defeating program reuse even for identical materials.
+// This sun has one camera and a fixed split count and fade mode. Reuse the
+// TSL expression, whose references still read the live splits each render.
+export class PlazaShadows extends CSMShadowNode {
+  private expression: unknown
+
+  override setup(builder: Parameters<CSMShadowNode['setup']>[0]) {
+    return this.expression ??= super.setup(builder)
+  }
+}
+
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
                            reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean)=>Promise<void>){
   const sun=new DirectionalLight(),fill=new HemisphereLight()
@@ -60,7 +72,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   sun.shadow.camera.far=530
   sun.shadow.normalBias=.056
   sun.shadow.bias=-.00013
-  const cascades=new CSMShadowNode(sun,{cascades:3,maxFar:185,lightMargin:170})
+  const cascades:CSMShadowNode=new PlazaShadows(sun,{cascades:3,maxFar:185,lightMargin:170})
   cascades.fade=true
   Object.assign(sun.shadow,{shadowNode:cascades})
   scene.add(sun,fill)
