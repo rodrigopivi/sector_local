@@ -19,9 +19,11 @@ After Iris handed off 10d1e8d, the coordinator reserved traversal.ts for the com
 
 ## Acceptance
 
-- [ ] Review both feet ascending and descending central and lateral Cathedral steps.
-- [ ] Check knee limits, flat-ground regression and landing on a step.
+- [x] Review both feet ascending and descending central and lateral Cathedral steps.
+- [x] Check knee limits, flat-ground regression and landing on a step.
 
 ## Evidence and handoff
 
-Pending
+17 December 2026 • Iris 10d1e8d, integration eeb685d, merged b5c9ea5. [Contact data and views](../evidence/ANIM_06/README.md). Reviewed central and lateral steps in both directions, jump and curb. Walking penetration fell to 1.2 mm or less. Downward walking still has up to 19.5 mm of hover on 1.5% of frames. Headless only. The integrated entry grew 1,414 gzip bytes relative to 311e908.
+
+Resolved the 95 mm mismatch at X 71.8, Z −130 using shared district and plaza heights. Foot tests 13/13, contact measurements identical to Iris’s branch. Worker npm test 352/354 with two browser timing failures, followed by 16/16 on the affected files. Combined npm run build and node --test --test-concurrency=2 tests/*.test.mjs passed 354/354. Scope and board checks passed.

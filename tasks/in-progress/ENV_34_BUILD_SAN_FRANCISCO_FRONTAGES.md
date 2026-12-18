@@ -3,13 +3,13 @@
 Milestone: A3
 Depends on: ENV_33, ENV_39
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/sanFrancisco/frontages.ts, tests/sanFranciscoFrontages.test.mjs, tasks/evidence/ENV_34
 Blocked by: none
 
 ## Outcome
 
-Reuse the existing street materials and construction patterns. Build deterministic modular exteriors for both sides of each block, excluding the church and park parcels. Return grouped geometry and solid footprints to ENV_38.
+Use the [shared plaza components](../evidence/ENV_39/README.md#builder-handoff) for stone, joinery and glazing. Replace the repeated preview façades with the specific building families in the reference ledger. Build deterministic modular exteriors for both sides of each block, excluding the church and park parcels. Return grouped geometry and solid footprints to ENV_38.
 
 Follow the [route plan, reference ledger and review protocol](../SAN_FRANCISCO.md).
 
