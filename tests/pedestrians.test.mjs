@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
-const {laneOffset}=await server.ssrLoadModule('/src/elevations.ts')
+const {laneOffset,cathedralLift}=await server.ssrLoadModule('/src/elevations.ts')
 const {lane,chair,diningSeats,terraceBlocks}=await server.ssrLoadModule('/src/passageLayout.ts')
 const R=await server.ssrLoadModule('/src/pedestrians.ts')
 const {createTraversal,collisionLayout,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
@@ -58,7 +58,7 @@ test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
     }else if(p.y>.3){
       // Pews: inside a pew bank, off the central aisle and crossing.
       const l=cathedral.local(p)
-      assert.equal(p.y,1.15);assert.equal(p.seat,1.7)
+      assert.equal(p.y,.43+cathedralLift);assert.equal(p.seat,.98+cathedralLift)
       assert.ok(Math.abs(l.x)>2 && Math.abs(l.x)<27.5,'pew row '+l.x)
       const across=Math.abs(l.z+12)
       assert.ok(across>1.4 && across<4.2,'pew bank '+across)

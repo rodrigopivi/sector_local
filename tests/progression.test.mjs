@@ -25,8 +25,8 @@ const seals=s=>({fountain:s,arcades:s,cathedral:s})
 const EXPECTED={
   1:{spawn:{x:0,y:.055,z:35,yaw:-.06},inventory:[],seals:seals('hidden'),mood:{light:'sunrise',tremor:0,ash:0},objective:'find-vendor'},
   2:{spawn:{x:7.1,y:.101,z:59.15,yaw:.12},inventory:['manuscript'],seals:seals('hidden'),mood:{light:'morning',tremor:.1,ash:0},objective:'find-seals'},
-  3:{spawn:{x:-19.68,y:1.15,z:-84.97,yaw:-2.03},inventory:['manuscript'],seals:seals('held'),mood:{light:'eruption',tremor:1,ash:.6},objective:'escape-cathedral'},
-  4:{spawn:{x:5.84,y:.83,z:-66.3,yaw:3.05},inventory:['manuscript'],seals:seals('held'),mood:{light:'eruption',tremor:.3,ash:1},objective:'take-revolver'},
+  3:{spawn:{x:-19.68,y:1.45,z:-84.97,yaw:-2.03},inventory:['manuscript'],seals:seals('held'),mood:{light:'eruption',tremor:1,ash:.6},objective:'escape-cathedral'},
+  4:{spawn:{x:5.84,y:1.13,z:-66.3,yaw:3.05},inventory:['manuscript'],seals:seals('held'),mood:{light:'eruption',tremor:.3,ash:1},objective:'take-revolver'},
   5:{spawn:{x:6,y:-8,z:-100,yaw:0},inventory:['manuscript','revolver','shotgun','flashlight'],seals:seals('held'),mood:{light:'tunnel',tremor:.5,ash:0},objective:'clear-corridors'},
 }
 const ROUTE={
@@ -430,7 +430,7 @@ test('the module stays standalone and its evidence matches',()=>{
     for(const [,from] of source.matchAll(/from '([^']+)'/g))assert.match(from,/^\.\/[a-z]+$/,file+' imports '+from)
     assert.doesNotMatch(source,/\b(window|document|addEventListener|KeyboardEvent|PointerEvent)\b/,file)
   }
-  const fixtures=JSON.parse(readFileSync(new URL('../tasks/evidence/ENV_40/fixtures.json',import.meta.url),'utf8'))
+  const fixtures=JSON.parse(readFileSync(new URL('../tasks/evidence/ENV_42/fixtures.json',import.meta.url),'utf8'))
   assert.deepEqual(fixtures.parts.map(f=>f.part),[1,2,3,4,5])
   for(const f of fixtures.parts){
     assert.deepEqual(f.checkpoint,JSON.parse(P.encodeCheckpoint(f.part)))

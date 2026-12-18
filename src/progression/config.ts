@@ -21,9 +21,10 @@ export const DEFAULT_SPAWNS:Readonly<Record<Part,Location>>=Object.freeze({
     note:'CORE_03 spawn on southern footway 967346769, facing the main door. STORY_01 sets the opening shot.'}),
   2:Object.freeze({x:7.1,y:.101,z:59.15,yaw:.12,verified:false,
     note:'Vendor placeholder under the Municipal portal at gallery local (0, −2.5), facing the fountain. STORY_01 places the vendor.'}),
-  3:Object.freeze({x:-19.68,y:1.15,z:-84.97,yaw:-2.03,verified:false,
+  // ENV_42 raised the Cathedral platform to 1.02 m: nave floor 1.45, atrium 1.13.
+  3:Object.freeze({x:-19.68,y:1.45,z:-84.97,yaw:-2.03,verified:false,
     note:'Nave aisle at Cathedral local (−26, −12) near the organ, facing the main door. STORY_05 places the seal mark.'}),
-  4:Object.freeze({x:5.84,y:.83,z:-66.3,yaw:3.05,verified:false,
+  4:Object.freeze({x:5.84,y:1.13,z:-66.3,yaw:3.05,verified:false,
     note:'Cathedral atrium at local (0, 6) outside the main door, facing the fountain. PLAY_04 sets the revolver pickup.'}),
   5:Object.freeze({x:6,y:-8,z:-100,yaw:0,verified:false,
     note:'Fictional tunnel placeholder below the Cathedral. Replace when ENV_09 builds the tunnels.'}),

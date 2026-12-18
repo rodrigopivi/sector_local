@@ -67,10 +67,12 @@ test('district routes are clear ground on the shared floor; step-free routes hav
     for(const id of ids)if(!seen.has(id) && ROUTES[id].points.some(p=>points.has(key(p)))){seen.add(id);queue.push(id)}
   }
   assert.equal(seen.size,ids.length,'disconnected routes')
-  // Strollers: the cobble lane and both of its crossings, the park and the apron.
+  // Strollers: the cobble lane and both of its crossings, and the park.
   const free=ids.filter(id=>ROUTES[id].stepFree)
-  for(const id of ['sf-centre-1','sf-centre-moral','sf-centre-2','sf-centre-ugarte','sf-centre-3','sf-apron','sf-ramp','park-aisle-1'])assert.ok(free.includes(id),id)
+  for(const id of ['sf-centre-1','sf-centre-moral','sf-centre-2','sf-centre-ugarte','sf-centre-3','sf-ramp','park-aisle-1'])assert.ok(free.includes(id),id)
   for(const id of ['sf-fence','sf-door','sf-park-link','sf-left-1','sf-across-north'])assert.ok(!free.includes(id),id)
+  // ENV_42: no ramp onto the atrium. No step-free route joins it to the park.
+  assert.equal(ROUTES['sf-apron'],undefined)
 })
 
 test('residents start on clear ground, look distinct within the district and leave the plaza crowd unchanged',()=>{

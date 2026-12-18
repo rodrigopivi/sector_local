@@ -10,6 +10,7 @@ const {district,precinct,districtFloor}=await load('sanFrancisco/contracts')
 const {portalDimensions}=await load('portalStairs')
 const {cobbles,cathedralPaving,passagePaving,parkPaving}=await load('terraces')
 const {routeWalks}=await load('sanFrancisco/route')
+const {apron,atrium,atriumLift,cathedralDeck,cathedralLift,eastHeight}=await load('elevations')
 const {sidewalkPaving}=await load('passageDining')
 await server.close()
 const ground=groundSampler()
@@ -35,10 +36,11 @@ test('level Cathedral and unequal lateral flights meet the graded east landing',
     // Include the last west drop to the street at the outer edge.
     if(previous-ground(cathedral.world(sign*48.22,7.6))>.06)drops++
     assert.equal(drops,sign<0?6:3)
-    near(ground(cathedral.world(sign*47.5,7.6)),sign<0?.35:.46475,'side')
+    // Fourth tread down on the west; the graded east landing on the east.
+    near(ground(cathedral.world(sign*47.5,7.6)),sign<0?cathedralDeck-4*apron.rise:eastHeight(47.5,7.6),'side')
   }
   for(let z=14.8;z<19.82;z+=.071)check([stairs],0,z,cathedral.world(0,z))
-  for(const x of [-34,0,26])near(ground(cathedral.world(x,-12)),1.15,'nave')
+  for(const x of [-34,0,26])near(ground(cathedral.world(x,-12)),.43+cathedralLift,'nave')
 })
 test('passage cobbles stay under the six treads and the smooth bypass',()=>{
   for(const z of [-120.75,-122.45,-118.9]){
@@ -53,39 +55,55 @@ test('passage cobbles stay under the six treads and the smooth bypass',()=>{
   }
   for(let z=-126.5;z< -75;z+=.23)check(lane,-55,z)
 })
-test('Zela, the wrapping courses and the garden incline agree with the walking surface',()=>{
+test('Zela, the wrapping courses and the garden flight agree with the walking surface',()=>{
+  // On the San Francisco crossing (X 69) the floor's 4 mm blend toward the
+  // garden level is unpaved cobbles, as before ENV_42; check the flight.
   for(const x of [55.03,59,69,75,80,82.5])
-    for(let z=-437;z< -431;z+=.077)check(park,x,z)
+    for(let z=-439;z<(x===69?-436:-431);z+=.077)check(park,x,z)
+  // Offset so no sample falls exactly on a riser of the garden flight.
   for(const z of [-437.5,-442,-448,-451])
-    for(let x=43;x<58;x+=.107)check(park,x,z)
+    for(let x=43.03;x<58;x+=.107)check(park,x,z)
   for(const z of [-142,-212,-321,-417]){
     const {axis}=district.section(z)
     check(park,axis,z)
   }
+  // ENV_42: seven courses climb from the Zela sidewalk inside the old fence
+  // line. Zela's rising walk buries the lowest ones toward the east.
   const drops=x=>{
-    let count=0,last=districtFloor(x,-436.01)
-    for(let z=-435.99;z< -434.5;z+=.03){
+    let count=0,last=districtFloor(x,-438.5)
+    for(let z=-438.47;z< -434.5;z+=.03){
       const y=districtFloor(x,z)
       if(last-y>.05)count++
       last=y
     }
     return count
   }
-  assert.equal(drops(69),5)
+  assert.equal(drops(69),atrium.count)
   assert.ok(drops(82)<drops(69))
-  const x=precinct.divide-.22
-  assert.ok(districtFloor(x,-448)>districtFloor(x,-437))
+  // The garden flight keeps every course along the whole side: no ramp.
+  for(let z=-440;z>precinct.front;z-=.5){
+    let count=0,last=districtFloor(precinct.divide+.05,z)
+    for(let x=precinct.divide-.02;x>precinct.divide-2.4;x-=.03){
+      const y=districtFloor(x,z)
+      if(last-y>.05)count++
+      last=y
+    }
+    assert.equal(count,atrium.count,'garden flight at '+z)
+  }
+  near(districtFloor(precinct.divide+.5,-445),districtFloor(precinct.divide-3,-445)+atriumLift,'atrium height')
 })
-test('the park ramp and gate admit a grounded round trip',()=>{
+test('the garden flight, the atrium and the Zela flight admit a grounded round trip',()=>{
+  // ENV_42: no ramp. Up the garden flight through the rail's opening at the
+  // corner, across the atrium, down to Zela through the fence and back.
   const {bays,floor}=portalDimensions
-  const player=createTraversal(bays,floor,{x:44,z:-448})
-  for(const [x,z] of [[57,-448],[57,-437.5],[69,-437.5],[69,-431],[69,-438],[57,-438],[57,-448],[44,-448]]){
+  const player=createTraversal(bays,floor,{x:44,z:-440})
+  for(const [x,z] of [[57,-440],[69,-440],[69,-431],[69,-440],[57,-440],[44,-440]]){
     for(let i=0;i<500;i++){
       const dx=x-player.feet.x,dz=z-player.feet.z,d=Math.hypot(dx,dz)
       if(d<.1)break
       const y=player.feet.y
       player.step(1/60,dx/d,dz/d,true)
-      assert.ok(!player.airborne&&Math.abs(y-player.feet.y)<.125,JSON.stringify([y,player.feet]))
+      assert.ok(!player.airborne&&Math.abs(y-player.feet.y)<=atrium.rise+1e-9,JSON.stringify([y,player.feet]))
       if(i===499)assert.fail('blocked '+JSON.stringify(player.feet))
     }
   }

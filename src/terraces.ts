@@ -87,7 +87,8 @@ export function parkPaving(){
   parts.push(grid([east-13,east],[south-atriumInset,south],x=>base+zelaRise(east-x,0)))
   // Seven courses wrap the atrium along Zela and the whole garden side.
   const edge=south-atriumInset
-  for(let i=0;i<atrium.count;i++){
+  // The last course is the paving at the foot of the flight.
+  for(let i=0;i<=atrium.count;i++){
     const run=i*atrium.going
     parts.push(slab(divide-run,east,front,edge+run,base+atriumLift-atrium.rise*i,atrium.rise+.012))
   }

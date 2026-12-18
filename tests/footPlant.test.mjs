@@ -9,6 +9,7 @@ const {createTraversal,cathedral,spawn}=await server.ssrLoadModule('/src/travers
 const {groundSampler,footSupport}=await server.ssrLoadModule('/src/footPlant.ts')
 const {estimates}=await server.ssrLoadModule('/src/plaza.ts')
 const {district,districtFloor}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
+const {cathedralLift}=await server.ssrLoadModule('/src/elevations.ts')
 await server.close()
 const ground=groundSampler()
 const {bays,floor}=estimates
@@ -92,7 +93,8 @@ test(`both feet ${dir} the ${name} Cathedral steps stay on the treads`,()=>{
   // A partly pushed stick keeps walking instead of breaking into the auto-run.
   const {log}=drive(cathedral.world(lx,a),{toward:cathedral.world(lx,b),seconds:7,amount:.85})
   const ys=new Set(log.map(l=>l.y.toFixed(3)))
-  for(const y of ['0.830','0.918','1.033','1.148'])assert.ok(ys.has(y),'never stood at '+y)
+  // The deck and three door treads, on the platform cathedralLift above the plaza.
+  for(const y of [.11,.198,.313,.428].map(h=>(h+cathedralLift).toFixed(3)))assert.ok(ys.has(y),'never stood at '+y)
   let worst=0,sink=0,pelvis=0,hover=0
   for(const [k,l] of log.entries()){
     if(k<20)continue

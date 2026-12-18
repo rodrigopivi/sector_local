@@ -10,7 +10,7 @@ import {atriumEdge,precinct,gardenRail,type DistrictBuilder,type Solid} from './
 // measured from the portal at pavement level, positive Z towards Zela.
 export const buildChurch:DistrictBuilder=({layout,stone})=>{
   const {portal,tower,fence}=layout.church
-  const {east,north,divide}=precinct
+  const {east,north,divide,south}=precinct
   const X=portal.x,Z=portal.z,Y=layout.section(fence.z).street+.004+atriumLift
   // The fence stands at the top of the Zela flight (ENV_42).
   const left=divide-X,right=east-X,gate=atriumEdge-Z
@@ -97,7 +97,8 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   }
 
   // Seal both returns. Keep the entire park edge south of the tower open.
-  for(const [u,start,end,h] of [[left+.5,north-Z,0,8],[right+.5,0,gate,8]] as const){
+  // The east return still reaches Zela's building line beside the flight.
+  for(const [u,start,end,h] of [[left+.5,north-Z,0,8],[right+.5,0,south-Z,8]] as const){
     block(u,h/2,(start+end)/2,1,h,end-start)
     solid(u,(start+end)/2,1,end-start,h)
   }

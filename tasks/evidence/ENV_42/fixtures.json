@@ -1,0 +1,279 @@
+{
+  "schema": "el-fuego-del-apu/progression",
+  "version": 1,
+  "storageKey": "el-fuego-del-apu/progression",
+  "units": "world metres, Y up, fountain at origin, −Z toward the Cathedral; yaw = root.rotation.y",
+  "parts": [
+    {
+      "part": 1,
+      "spawn": {
+        "x": 0,
+        "y": 0.055,
+        "z": 35,
+        "yaw": -0.06,
+        "verified": false,
+        "note": "CORE_03 spawn on southern footway 967346769, facing the main door. STORY_01 sets the opening shot."
+      },
+      "inventory": [],
+      "seals": {
+        "fountain": "hidden",
+        "arcades": "hidden",
+        "cathedral": "hidden"
+      },
+      "mood": {
+        "light": "sunrise",
+        "tremor": 0,
+        "ash": 0
+      },
+      "objective": "find-vendor",
+      "checkpoint": {
+        "schema": "el-fuego-del-apu/progression",
+        "version": 1,
+        "part": 1,
+        "inventory": [],
+        "seals": {
+          "fountain": "hidden",
+          "arcades": "hidden",
+          "cathedral": "hidden"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "spawn": {
+        "x": 7.1,
+        "y": 0.101,
+        "z": 59.15,
+        "yaw": 0.12,
+        "verified": false,
+        "note": "Vendor placeholder under the Municipal portal at gallery local (0, −2.5), facing the fountain. STORY_01 places the vendor."
+      },
+      "inventory": [
+        "manuscript"
+      ],
+      "seals": {
+        "fountain": "hidden",
+        "arcades": "hidden",
+        "cathedral": "hidden"
+      },
+      "mood": {
+        "light": "morning",
+        "tremor": 0.1,
+        "ash": 0
+      },
+      "objective": "find-seals",
+      "checkpoint": {
+        "schema": "el-fuego-del-apu/progression",
+        "version": 1,
+        "part": 2,
+        "inventory": [
+          "manuscript"
+        ],
+        "seals": {
+          "fountain": "hidden",
+          "arcades": "hidden",
+          "cathedral": "hidden"
+        }
+      }
+    },
+    {
+      "part": 3,
+      "spawn": {
+        "x": -19.68,
+        "y": 1.45,
+        "z": -84.97,
+        "yaw": -2.03,
+        "verified": false,
+        "note": "Nave aisle at Cathedral local (−26, −12) near the organ, facing the main door. STORY_05 places the seal mark."
+      },
+      "inventory": [
+        "manuscript"
+      ],
+      "seals": {
+        "fountain": "held",
+        "arcades": "held",
+        "cathedral": "held"
+      },
+      "mood": {
+        "light": "eruption",
+        "tremor": 1,
+        "ash": 0.6
+      },
+      "objective": "escape-cathedral",
+      "checkpoint": {
+        "schema": "el-fuego-del-apu/progression",
+        "version": 1,
+        "part": 3,
+        "inventory": [
+          "manuscript"
+        ],
+        "seals": {
+          "fountain": "held",
+          "arcades": "held",
+          "cathedral": "held"
+        }
+      }
+    },
+    {
+      "part": 4,
+      "spawn": {
+        "x": 5.84,
+        "y": 1.13,
+        "z": -66.3,
+        "yaw": 3.05,
+        "verified": false,
+        "note": "Cathedral atrium at local (0, 6) outside the main door, facing the fountain. PLAY_04 sets the revolver pickup."
+      },
+      "inventory": [
+        "manuscript"
+      ],
+      "seals": {
+        "fountain": "held",
+        "arcades": "held",
+        "cathedral": "held"
+      },
+      "mood": {
+        "light": "eruption",
+        "tremor": 0.3,
+        "ash": 1
+      },
+      "objective": "take-revolver",
+      "checkpoint": {
+        "schema": "el-fuego-del-apu/progression",
+        "version": 1,
+        "part": 4,
+        "inventory": [
+          "manuscript"
+        ],
+        "seals": {
+          "fountain": "held",
+          "arcades": "held",
+          "cathedral": "held"
+        }
+      }
+    },
+    {
+      "part": 5,
+      "spawn": {
+        "x": 6,
+        "y": -8,
+        "z": -100,
+        "yaw": 0,
+        "verified": false,
+        "note": "Fictional tunnel placeholder below the Cathedral. Replace when ENV_09 builds the tunnels."
+      },
+      "inventory": [
+        "manuscript",
+        "revolver",
+        "shotgun",
+        "flashlight"
+      ],
+      "seals": {
+        "fountain": "held",
+        "arcades": "held",
+        "cathedral": "held"
+      },
+      "mood": {
+        "light": "tunnel",
+        "tremor": 0.5,
+        "ash": 0
+      },
+      "objective": "clear-corridors",
+      "checkpoint": {
+        "schema": "el-fuego-del-apu/progression",
+        "version": 1,
+        "part": 5,
+        "inventory": [
+          "manuscript",
+          "revolver",
+          "shotgun",
+          "flashlight"
+        ],
+        "seals": {
+          "fountain": "held",
+          "arcades": "held",
+          "cathedral": "held"
+        }
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": 1,
+      "to": 2,
+      "on": "manuscript-received"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "on": "seal-taken"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "on": "cathedral-exited"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "on": "crack-entered"
+    }
+  ],
+  "eventParts": {
+    "vendor-found": 1,
+    "manuscript-received": 1,
+    "seal-taken": 2,
+    "cathedral-exited": 3,
+    "item-taken": 4,
+    "wave-cleared": 4,
+    "crack-entered": 4,
+    "corridor-cleared": 5,
+    "chamber-entered": 5,
+    "chamber-seal-broken": 5,
+    "boss-defeated": 5,
+    "surface-reached": 5
+  },
+  "part2Moods": [
+    {
+      "light": "morning",
+      "tremor": 0.1,
+      "ash": 0
+    },
+    {
+      "light": "afternoon",
+      "tremor": 0.2,
+      "ash": 0
+    },
+    {
+      "light": "dusk",
+      "tremor": 0.35,
+      "ash": 0
+    }
+  ],
+  "ending": {
+    "light": "dawn",
+    "tremor": 0,
+    "ash": 0.2
+  },
+  "sealPrerequisites": {
+    "fountain": [],
+    "arcades": [],
+    "cathedral": [
+      "fountain",
+      "arcades"
+    ]
+  },
+  "corridors": 3,
+  "pendingFacts": {
+    "trumpetBearing": {
+      "value": null,
+      "unit": "degrees true",
+      "source": "REF_02"
+    },
+    "arcadeCount": {
+      "value": null,
+      "unit": "ground-floor openings facing the plaza",
+      "source": "REF_03"
+    }
+  }
+}

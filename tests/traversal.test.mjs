@@ -28,7 +28,8 @@ test('walk around the fountain, climb the central steps and return from the orga
     })]
     const organ=cathedral.world(-37,-12)
     for(const [x,z] of path)go(p,x,z,fps)
-    near(p.feet.y,1.15)
+    // Nave floor: .43 m above the Cathedral platform (ENV_42: 1.02 m).
+    near(p.feet.y,1.45)
     go(p,organ.x,organ.z,fps)
     for(const [x,z] of path.reverse())go(p,x,z,fps)
     go(p,0,35,fps)

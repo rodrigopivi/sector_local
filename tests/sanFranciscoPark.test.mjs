@@ -8,9 +8,9 @@ const {district,districtFloor,gardenLevel,churchLevel,precinct,walls}=await serv
 await server.close()
 let trees
 const {group,solids,seats,lights}=buildPark({layout:district,plantTrees:(_,t)=>trees=t})
-test('circuit, Zela entry and both terrace links clear the stroller both ways',()=>{
+test('circuit and Zela entry clear the stroller both ways; the atrium is reached by steps only',()=>{
   const entry=[[40,-431],[40,-440],[38,-440]]
-  for(const path of [parkCircuit,entry,[[40,-440],[40,-448],[57,-448],[57,-437.5],[40,-437.5]]]){
+  for(const path of [parkCircuit,entry]){
     for(let i=1;i<path.length;i++){
       const [a,b]=path[i-1],[u,v]=path[i]
       let h=districtFloor(a,b)
@@ -24,6 +24,14 @@ test('circuit, Zela entry and both terrace links clear the stroller both ways',(
   }
   assert.equal(districtFloor(57,-448),churchLevel)
   assert.equal(districtFloor(40,-448),gardenLevel)
+  // ENV_42: no ramp. Seven 15 cm risers separate the garden from the atrium.
+  let rises=0,last=districtFloor(40,-448)
+  for(let x=40;x<=57;x+=.01){
+    const y=districtFloor(x,-448)
+    if(y-last>1e-6){assert.ok(Math.abs(y-last-.15)<1e-6,'riser '+(y-last));rises++}
+    last=y
+  }
+  assert.equal(rises,7)
 })
 test('seat anchors land on boards and tree trunks stay inside the planted beds',()=>{
   assert.equal(seats.length,6)

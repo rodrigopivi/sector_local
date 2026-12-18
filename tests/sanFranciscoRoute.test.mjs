@@ -5,7 +5,8 @@ import {MeshStandardMaterial,PerspectiveCamera,Raycaster,Texture,Vector3} from '
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
-const {district:l,precinct,districtName,districtFloor,routeBase}=await load('sanFrancisco/contracts')
+const {district:l,precinct,districtName,districtFloor,routeBase,atriumEdge}=await load('sanFrancisco/contracts')
+const {atrium}=await load('elevations')
 const {routePreview,routeWalks}=await load('sanFrancisco/route')
 const {createTraversal}=await load('traversal')
 const {portalDimensions}=await load('portalStairs')
@@ -42,7 +43,8 @@ for(const id of ['left-walk','centre','right-walk'])for(const sprint of [false,t
         const amount=sprint?Math.min(1,Math.sqrt(d*.6)):.86
         const y=p.feet.y
         p.step(dt,amount*dx/d,amount*dz/d,sprint)
-        assert.ok(Math.abs(p.feet.y-y)<(p.feet.z< -434?.125:.08),JSON.stringify([p.feet,y,goal]))
+        // ENV_42: the church flights rise 15 cm a course.
+        assert.ok(Math.abs(p.feet.y-y)<(p.feet.z< -434?atrium.rise+.001:.08),JSON.stringify([p.feet,y,goal]))
         assert.equal(p.airborne,false)
         if(i===1799)assert.fail('blocked '+JSON.stringify([p.feet,goal]))
       }
@@ -88,7 +90,8 @@ test('preview keeps the portal visible and sampled sidewalks match the ground so
 
 test('park perimeter, church door, railing and west annex stop sprint jumps',()=>{
   const {west,east,north,south,divide,front}=precinct
-  for(const [x,z,dx,dz,bound] of [[69,front+3,0,-1,front],[60,south+3,0,-1,south],
+  // The Zela rail stands at the top of the flight (ENV_42).
+  for(const [x,z,dx,dz,bound] of [[69,front+3,0,-1,front],[60,south+3,0,-1,atriumEdge],
     [west+3,-463,-1,0,west],[25,north+3,0,-1,north],[divide-3,-469,1,0,divide],
     [east-3,-445,1,0,east]]){
     const p=player({x,z})

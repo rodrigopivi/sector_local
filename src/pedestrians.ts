@@ -396,7 +396,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?
         const from=crossing.traffic?facing(-crossing.traffic.direction.x,-crossing.traffic.direction.z):
           facing(rnd(p)<.5?-1:1,0)
         p.wait=Math.max(p.wait,.6+rnd(p)*1.1)
-        p.headTarget=Math.max(-.92,Math.min(.92,Math.atan2(Math.sin(from-p.yaw),Math.cos(from-p.yaw))))
+        const glance=reduced()?.18:.92
+        p.headTarget=Math.max(-glance,Math.min(glance,Math.atan2(Math.sin(from-p.yaw),Math.cos(from-p.yaw))))
         p.headTimer=p.wait+.3
         target=0
       }
@@ -457,7 +458,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?
         // A dead end on the church landing: look at the doors first.
         const view=!moved && p.district?r.look?.(p.x,p.z):undefined
         if(view!==undefined){
-          p.headTarget=Math.max(-.92,Math.min(.92,Math.atan2(Math.sin(view-p.yaw),Math.cos(view-p.yaw))))
+          const glance=reduced()?.18:.92
+          p.headTarget=Math.max(-glance,Math.min(glance,Math.atan2(Math.sin(view-p.yaw),Math.cos(view-p.yaw))))
           p.headTimer=p.wait
         }
         p.speed=p.travel=0
