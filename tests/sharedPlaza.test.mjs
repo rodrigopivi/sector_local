@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 import {Group,MeshStandardMaterial,Texture,Raycaster,Vector3,Matrix4} from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-const {district,groves}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
+const {district,groves,gardenLevel}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 const {routePreview}=await server.ssrLoadModule('/src/sanFrancisco/route.ts')
 const {broadleaf}=await server.ssrLoadModule('/src/broadleaf.ts')
 await server.close()
@@ -51,7 +51,7 @@ test('park shares plaza tree resources with independent transforms and ground he
     for(const [j,{x,z}] of groves.entries()){
       const transform=new Matrix4()
       m.getMatrixAt(j,transform)
-      assert.ok(new Vector3().setFromMatrixPosition(transform).distanceTo(new Vector3(x,.0255,z))<1e-6)
+      assert.ok(new Vector3().setFromMatrixPosition(transform).distanceTo(new Vector3(x,gardenLevel+.0215,z))<1e-6)
     }
   }
 })

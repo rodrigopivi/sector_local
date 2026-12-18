@@ -2,7 +2,7 @@ import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade
 import {BoxGeometry, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute,
   Group, Mesh, MeshStandardMaterial, SphereGeometry, type Material} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {district, districtFloor, precinct, frontageCount, walls, props, rails, groves, marker, type DistrictBuilder} from './contracts'
+import {district, routeBase, churchLevel, gardenLevel, precinct, frontageCount, walls, props, gardenRail, rails, groves, marker, type DistrictBuilder} from './contracts'
 import {streetLevel} from '../passageLayout'
 
 // Indexed strips follow the moving curbs. Subdivide at every ramp and
@@ -17,17 +17,17 @@ export function routeWalks(){
       const xs=columns(z)
       for(const [i,x] of xs.entries()){
         const b=pos.length/3,a=b-xs.length
-        pos.push(x,districtFloor(x,z)??streetLevel,z)
+        pos.push(x,routeBase(x,z)??streetLevel,z)
         if(!i||!j)continue
         for(const tri of [[a-1,a,b],[a-1,b,b-1]]){
-          if(tri.some(k=>pos[k*3+1]!>streetLevel+.00001))indices.push(...tri)
+          if(tri.some(k=>pos[k*3+1]!>section(pos[k*3+2]!).street+.00001))indices.push(...tri)
         }
       }
     }
   }
   const start=profile.blendStart,end=precinct.south
-  const cuts=[start,start-profile.ramp,start-profile.blendLength,...crossings.flatMap(c=>
-    [c.zone.z1+2,c.zone.z1,c.zone.z0,c.zone.z0-2])].filter(z=>z>=end).sort((a,b)=>b-a)
+  const cuts=[end+profile.cross.Zela.walk-profile.curbRun,end+profile.cross.Zela.walk,start,start-profile.ramp,start-profile.blendLength,...crossings.flatMap(c=>
+    [c.zone.z1+2,c.zone.z1,c.z,c.zone.z0+.8,c.zone.z0,c.zone.z0-2])].filter(z=>z>=end).sort((a,b)=>b-a)
   for(let i=1;i<cuts.length;i++){
     const near=cuts[i-1]!,far=cuts[i]!,mid=(near+far)/2
     const junction=crossings.find(c=>mid<=c.zone.z1&&mid>=c.zone.z0)
@@ -45,14 +45,6 @@ export function routeWalks(){
         return left?xs.reverse():xs
       })
     }
-  }
-  // Tile the shared forecourt and garden. Above the continuous road by
-  // 4 mm, far enough to avoid flicker at a grazing angle near the gate.
-  const {west,east,north,south,divide,front}=precinct
-  for(const [a,b,z] of [[west,divide,north],[divide,east,front]] as const){
-    const i=pos.length/3,y=districtFloor(a,south-.01)!
-    pos.push(a,y,south,b,y,south,b,y,z,a,y,z)
-    indices.push(i,i+1,i+2,i,i+2,i+3)
   }
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(pos,3))
@@ -83,7 +75,7 @@ export const routePreview:DistrictBuilder=({layout,stone,plantTrees})=>{
     add(new BoxGeometry(w,h,d).rotateY(yaw).translate(x,y,z),color,masonry)
   }
   for(const b of walls.slice(frontageCount)){
-    if(b.top<2)continue
+    if(b.depth===.15||b===gardenRail)continue
     const {x,z,width:w,depth:d,yaw,top:h}=b
     box(x,h/2-.02,z,w,h+.04,d,lime,yaw,true)
     box(x,h,z,w+.24,.24,d+.12,0xcdbaa1,yaw)
@@ -119,7 +111,12 @@ export const routePreview:DistrictBuilder=({layout,stone,plantTrees})=>{
     const block=masonry.mesh(wall)
     block.name=leg
     block.castShadow=block.receiveShadow=true
-    group.add(block,panes.mesh(glass))
+    const windows=panes.mesh(glass)
+    for(const mesh of [block,windows]){
+      const p=mesh.geometry.getAttribute('position')
+      for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+layout.section(p.getZ(i)).street-streetLevel)
+      group.add(mesh)
+    }
   }
   // Close the return from the passage shop to the first new frontage.
   box(57.6,3.4,-126,.8,6.84,2,lime,0,true)
@@ -128,6 +125,7 @@ export const routePreview:DistrictBuilder=({layout,stone,plantTrees})=>{
     box(end.at+s*6,4,c.z,1,8.1,16,lime,0,true)
   }
   const {east,south,divide,front}=precinct
+  const startChurch=[ashlar.length,details.length]
   const {tower,portal}=layout.church
   const x=portal.x,z=front
   // A single west bell tower, recessed arch, oculus and warm central portal.
@@ -165,11 +163,15 @@ export const routePreview:DistrictBuilder=({layout,stone,plantTrees})=>{
     for(const h of [.28,1.4])box((a+b)/2,h,south,b-a,.07,.08,iron)
     for(let k=a;k<=b;k+=.22)box(k,.825,south,.038,1.65,.038,iron)
   }
+  for(const y of [.28,1.4])box(divide,y,gardenRail.z,.08,.07,gardenRail.depth,iron)
+  for(let i=0;i<=35;i++)box(divide,.825,gardenRail.z-3.5+i*.2,.038,1.65,.038,iron)
+  for(const [i,batch] of [ashlar,details].entries())
+    for(const g of batch.slice(startChurch[i]))g.translate(0,churchLevel,0)
   // Garden massing and unobstructed central promenade.
-  for(const p of groves)box(p.x,.008,p.z,8,.035,9,0x60744a)
-  plantTrees?.(group,groves.map(({x,z},i)=>({x,y:.0255,z,yaw:i*2.4,size:.95+.05*(i%3)})))
-  box(marker.x,1,marker.z,1.8,2,1.8,0x64554c)
-  add(new CylinderGeometry(.33,.55,2,10).translate(marker.x,3,marker.z),0x4a4537)
+  for(const p of groves)box(p.x,gardenLevel+.004,p.z,8,.035,9,0x60744a)
+  plantTrees?.(group,groves.map(({x,z},i)=>({x,y:gardenLevel+.0215,z,yaw:i*2.4,size:.95+.05*(i%3)})))
+  box(marker.x,gardenLevel+1,marker.z,1.8,2,1.8,0x64554c)
+  add(new CylinderGeometry(.33,.55,2,10).translate(marker.x,gardenLevel+3,marker.z),0x4a4537)
   function batch(parts:BufferGeometry[],material:Material){
     const mesh=new Mesh(mergeGeometries(parts),material)
     mesh.receiveShadow=mesh.castShadow=true

@@ -21,12 +21,12 @@ group.updateMatrixWorld()
 test('tower crown, opening, bell and single west shaft',()=>{
   assert.equal(stone.vertexColors,false)
   assert.equal(group.children.length,3)
-  assert.ok(Math.abs(new Box3().setFromObject(group).max.y-t.height)<.001)
+  assert.ok(Math.abs(new Box3().setFromObject(group).max.y-pavement-t.height)<.001)
   assert.ok(t.x<p.x)
-  assert.equal(ray(t.x+1.14,16,f.z,0,0,-1),undefined)
-  assert.ok(ray(t.x,16,f.z,0,0,-1).point.z>t.z)
-  assert.equal(ray(p.x,17,f.z,0,0,-1),undefined)
-  assert.ok(ray(t.x,t.height-.5,f.z,0,0,-1))
+  assert.equal(ray(t.x+1.14,pavement+16,f.z,0,0,-1),undefined)
+  assert.ok(ray(t.x,pavement+16,f.z,0,0,-1).point.z>t.z)
+  assert.equal(ray(p.x,pavement+17,f.z,0,0,-1),undefined)
+  assert.ok(ray(t.x,pavement+t.height-.5,f.z,0,0,-1))
 })
 
 test('four rises and the east ramp agree with downward mesh intersections',()=>{
@@ -37,7 +37,7 @@ test('four rises and the east ramp agree with downward mesh intersections',()=>{
       assert.ok(!blocked(x,z))
       assert.ok(h>=previous-1e-8 && h-previous<=(offset>5?.00401:.12001))
       if(h-previous>.1)rises++
-      if(h>pavement)assert.ok(Math.abs(ray(x,2,z,0,-1,0).point.y-h)<.0001)
+      if(h>pavement)assert.ok(Math.abs(ray(x,pavement+2,z,0,-1,0).point.y-h)<.0001)
       previous=h
     }
     assert.equal(rises,offset>5?0:4)
@@ -48,10 +48,10 @@ test('four rises and the east ramp agree with downward mesh intersections',()=>{
 test('both closed leaves stop the camera boom and player',()=>{
   for(const u of [-1.3,-.4,.4,1.3]){
     const x=p.x+u
-    const distance=clearance({x,y:2,z:p.z+2},0,-1,3.5,1.2,blocks)
+    const distance=clearance({x,y:pavement+2,z:p.z+2},0,-1,3.5,1.2,blocks)
     assert.ok(distance>1 && distance<2)
     assert.ok(blocked(x,p.z+.2))
-    const door=ray(x,2,p.z+2,0,0,-1)
+    const door=ray(x,pavement+2,p.z+2,0,0,-1)
     assert.ok(door.point.z<p.z && door.point.z>p.z-.42)
     assert.ok(door.distance>distance)
   }

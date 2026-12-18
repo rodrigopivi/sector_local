@@ -5,6 +5,7 @@ import {PerspectiveCamera,Raycaster,Vector3,MeshStandardMaterial,Texture} from '
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
+const {passageOffset,westGrade,passageDrop}=await server.ssrLoadModule('/src/elevations.ts')
 const {lane,cornerHeight,gates,wing,corners,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
@@ -33,8 +34,8 @@ test('only the west rail remains and the paving rises smoothly at sprint speed',
       highest=Math.max(highest,p.feet.y)
       assert.ok(Math.abs(y-p.feet.y)<.021)
     }
-    assert.equal(highest,lane.level)
-    assert.equal(p.feet.y,-.01)
+    assert.equal(highest,Math.max(player((outer+inner)/2,-113).feet.y,lane.level-(rail?passageDrop:0)))
+    assert.equal(p.feet.y,-.01-(rail?passageDrop:-.003*(-127-p.feet.z)))
     if(rail)assert.ok(Math.abs(p.feet.z-rail.at-.68)<.001)
     else assert.ok(p.feet.z< -130)
   }
@@ -70,7 +71,7 @@ for(const [pace,amount,hz] of [['walk',.85,30],['run',1,60],['sprint',1,30],['sp
         const old=p.feet.y
         p.step(dt,amount*a/length,amount*b/length,pace==='sprint',pace==='sprint' && i===hz)
         rig.follow(p.feet,dt,hz===30)
-        if(pace!=='sprint')assert.ok(Math.abs(p.feet.y-old)<.05 && !p.airborne)
+        if(pace!=='sprint')assert.ok(Math.abs(p.feet.y-old)<(p.feet.x>-29&&p.feet.x< -20?.101:.05) && !p.airborne)
         if(i%hz===0){
           const dx=camera.position.x-p.feet.x,dz=camera.position.z-p.feet.z
           assert.ok(clear(p.feet.x,p.feet.z,dx,dz,Math.hypot(dx,dz)),'camera crossed a wall')
@@ -88,7 +89,7 @@ test('rear gate is closed and the lane never inherits nave labels or floor heigh
   const p=player(lane.gate,-121)
   for(let x=-49;x<=57;x++){
     const pos=player(x,-121).feet,local=cathedral.local(pos)
-    assert.equal(pos.y,lane.level)
+    assert.equal(pos.y,lane.level+passageOffset(x,-121))
     assert.equal(insideNave(local.x,local.z),false)
     assert.equal(passageName(x,-121),'Pasaje de la Catedral')
   }
@@ -117,9 +118,9 @@ test('both sidewalks on both streets match visual heights and ramp into each cro
       for(let i=0;i<300;i++){
         const prev=p.feet.y
         p.step(1/30,0,dir,true)
-        assert.ok(Math.abs(prev-p.feet.y)<.023)
+        assert.ok(Math.abs(prev-p.feet.y)<.023,JSON.stringify([x,prev,p.feet]))
         assert.ok(Math.abs(p.feet.x-x)<.001)
-        if(p.feet.z<end-2 && p.feet.z>lane.rear+2)assert.ok(Math.abs(p.feet.y-.085)<1e-6)
+        if(p.feet.z<end-2 && p.feet.z>lane.rear+2)assert.ok(Math.abs(p.feet.y-.085-westGrade(x,p.feet.z))<1e-6)
         if(dir>0?p.feet.z>end+.5:p.feet.z<lane.rear-.5)break
       }
       assert.ok(dir>0?p.feet.z>end+.5:p.feet.z<lane.rear-.5)
@@ -193,7 +194,7 @@ test('both widened streets reach the walls and the two pairs of iron leaves stay
     // Shoot through the middle rail along the normal and approach from the lane.
     const s=Math.sin(g.angle),c=Math.cos(g.angle),sign=Math.sign((lane.rear+lane.shops)/2-g.z)*Math.sign(c)
     const x=g.x+sign*s,z=g.z+sign*c
-    const ray=new Raycaster(new Vector3(x,lane.level+1.06,z),new Vector3(-sign*s,0,-sign*c),0,1.1)
+    const ray=new Raycaster(new Vector3(x,lane.level+westGrade(x,z)+1.06,z),new Vector3(-sign*s,0,-sign*c),0,1.1)
     assert.ok(ray.intersectObject(leaves).length)
     const p=player(x,z)
     for(let i=0;i<35;i++)p.step(1/60,-sign*s,-sign*c,true,i===0)
@@ -215,7 +216,7 @@ test('both side arches stop a sprint jump from either face and both corners meet
     const p=player(inner+side,-54.12)
     for(let i=0;i<150 && (p.feet.x-join)*side>0;i++){
       p.step(1/60,-side,0,true)
-      assert.ok(p.feet.y>=cornerHeight(end,p.feet.z)-.001 && p.feet.y>.05 && p.feet.y<=.12,JSON.stringify(p.feet))
+      assert.ok(p.feet.y>=cornerHeight(end,p.feet.z)-.001 && p.feet.y>.05 && p.feet.y<=.83,JSON.stringify(p.feet))
     }
     assert.ok((p.feet.x-join)*side<=0,JSON.stringify(p.feet))
   }

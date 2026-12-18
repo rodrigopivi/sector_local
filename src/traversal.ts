@@ -1,3 +1,4 @@
+import {cathedralLift, outsideCathedral, passageOffset, westGrade} from './elevations'
 import { districtFloor, walls, props } from './sanFrancisco/contracts'
 import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
@@ -131,7 +132,7 @@ export function collisionLayout(bays:Counts,floor:number){
     block(g.hinge,.39,.39,0,4.1)
   }
   for(const spot of posts)block(spot,.44,.44)
-  for(const spot of terraceBlocks)block(spot,spot.width,spot.depth,spot.angle,spot.top)
+  for(const spot of terraceBlocks)block(spot,spot.width,spot.depth,spot.angle,spot.top+westGrade(spot.x,spot.z))
   for(const [l,r,f,n] of rearBlock)rect(l,r,f,n)
   rect(lane.west,lane.east,-130,lane.shops+.23)
   for(const {x,z,outer} of approaches){
@@ -162,7 +163,8 @@ export function passageFloor(p:Point){
       if(p.z<=walk.end && (p.x-walk.wall)*(p.x-walk.edge)<=.00002)return sidewalkHeight(walk,p.x,p.z)
     }
   }
-  if(p.z<=lane.rear+laneRamp && p.z>=lane.shops-laneRamp)return laneHeight(p.z)
+  if(p.z<=lane.rear+laneRamp && p.z>=lane.shops-laneRamp)return laneHeight(p.z)+passageOffset(p.x,p.z)
+  if(p.z<=-74 && p.z>=-127 && p.x<-49)return -.01+westGrade(p.x,p.z)
   return undefined
 }
 
@@ -175,14 +177,16 @@ function plazaHeight(p:Point,galleries:ReturnType<typeof frontage>[]){
   const street=passageFloor(p)
   if(street!==undefined)return street
   if(Math.abs(x)<=46.2 && z>=naveRear && z<15.4){
-    if(z<=0)return .43
+    if(z<=0)return .43+cathedralLift
     if(Math.min(Math.abs(x),Math.abs(Math.abs(x)-38))<3.2){
-      if(z<=1.355)return .428
-      if(z<=1.835)return .313
-      if(z<=2.315)return .198
+      if(z<=1.355)return .428+cathedralLift
+      if(z<=1.835)return .313+cathedralLift
+      if(z<=2.315)return .198+cathedralLift
     }
-    return .11
+    return .11+cathedralLift
   }
+  const apron=outsideCathedral(x,z)
+  if(apron!==undefined)return apron
   for(const edge of galleries){
     const q=edge.local(p)
     if(Math.abs(q.x)<=edge.length/2+.4 && q.z>=-5.8 && q.z<1.82)return .101
@@ -369,6 +373,12 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The camera may be several metres uphill behind a descending player.
   // Sample the continuous incline above the noses to avoid camera bob.
   function stairClearance(x:number,z:number){
+    if(z< -127)return districtFloor(x,z)??-Infinity
+    if(z< -49){
+      const local=cathedral.local({x,z})
+      const stair=outsideCathedral(local.x,local.z)??passageFloor({x,z})
+      if(stair!==undefined)return stair
+    }
     for(const edge of galleries){
       if(building && building!==edge)continue
       const q=edge.local({x,z}),s=edge.stair

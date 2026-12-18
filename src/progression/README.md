@@ -16,8 +16,8 @@ Every Part starts from a fixed state. A checkpoint restores exactly that state.
 | --- | --- | --- | --- | --- | --- |
 | 1 | 0, 0.055, 35, −0.06 | none | all hidden | sunrise | `find-vendor` |
 | 2 | 7.1, 0.101, 59.15, 0.12 | manuscript | all hidden | morning, then afternoon and dusk | `find-seals` |
-| 3 | −19.68, 0.43, −84.97, −2.03 | manuscript | all held | eruption, tremor 1 | `escape-cathedral` |
-| 4 | 5.84, 0.11, −66.3, 3.05 | manuscript | all held | eruption, ash 1 | `take-revolver` |
+| 3 | −19.68, 1.15, −84.97, −2.03 | manuscript | all held | eruption, tremor 1 | `escape-cathedral` |
+| 4 | 5.84, 0.83, −66.3, 3.05 | manuscript | all held | eruption, ash 1 | `take-revolver` |
 | 5 | 6, −8, −100, 0 | manuscript, revolver, shotgun, flashlight | all held | tunnel | `clear-corridors` |
 
 All five spawns are provisional, `verified: false`, with a note naming the card that places them. Parts 1–4 stand clear of the CORE_03 colliders at the traversal floor height. Part 5 is a placeholder until ENV_09 builds the tunnels. Override any of them with `createProgression({config:{spawns:{2:{…}}}})`.

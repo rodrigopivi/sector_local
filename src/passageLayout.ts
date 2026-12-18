@@ -1,3 +1,4 @@
+import {laneOffset,westGrade} from './elevations'
 // REF_05, X/Z metres. Straightened building lines and a provisional gate axis.
 // The lane runs between the Cathedral block and the restaurant frontage.
 export const lane={west:-50,east:58,rear:-116.5,shops:-125,gate:6,level:.035}
@@ -52,17 +53,17 @@ export type Sidewalk=typeof sidewalks[number]
 export const curb=.22
 export function sidewalkHeight({wall,edge,end}:Sidewalk,x:number,z:number){
   const across=Math.min(1,Math.max(0,(x-edge)*Math.sign(wall-edge)/curb))
-  const base=laneHeight(z)
+  const base=laneHeight(z)+westGrade(x,z)
   const rise=Math.min(1,(end-z)/1.25,(z-lane.rear)/1.2)
   return base+across*Math.max(0,rise)*.095
 }
 
 // Pairs of chairs face along the lane. Shop-side groups align with the
 // masonry between doors. The two long gaps leave the gate and turns open.
-const shopTables=[-46,-42,-38,-30.2,-26.4,-18.8,-11.6,-8.2,-1.4,5.4,8.8,15.6,23,27,31,38.25,44.75,51.33,54.67]
+const shopTables=[-46,-42,-38,-30.2,-18.8,-11.6,-8.2,-1.4,5.4,8.8,15.6,23,27,31,38.25,44.75,51.33,54.67]
 const wallTables=[-39,-35.5,-32,-19,-15.5,-5,-1.5,15,18.5,22,34,37.5,48,51.5]
 export const tables=[shopTables,wallTables].flatMap((row,side)=>row.map((x,i)=>({
-  x,z:side?-118.04:-123.15,shade:i%4!==2,angle:Math.sin(x*5)*.085,
+  x,z:side?-118.04:-123.15,shade:(i+(!side&&x> -29?1:0))%4!==2,angle:Math.sin(x*5)*.085,
 })))
 // The dining furniture, crockery and resident skeletons share one frame.
 export const chair={offset:.701,top:.4875}
@@ -73,13 +74,13 @@ export const diningSeats=tables.flatMap(t=>{
     x:t.x+side*chair.offset*Math.cos(t.angle),
     z:t.z-side*chair.offset*Math.sin(t.angle),
     yaw:t.angle+side*Math.PI/2,
-    seat:lane.level+chair.top,floor:lane.level,
+    seat:lane.level+laneOffset(t.x)+chair.top,floor:lane.level+laneOffset(t.x),
     side,solo,table:t,
   }))
 })
 export type DiningSeat=typeof diningSeats[number]
 export const plantBeds=[
-  ...[-46,-25,-10,10,28,43,55].map(x=>({x,z:-117.86})),
+  ...[-46,-30.5,-10,10,28,43,55].map(x=>({x,z:-117.86})),
   ...[-34,-15,2,19,35,48].map(x=>({x,z:-123.35})),
 ]
 export const terraceBlocks=[

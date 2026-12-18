@@ -1,3 +1,4 @@
+import {laneOffset,westGrade} from './elevations'
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute,
   Group, IcosahedronGeometry, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardNodeMaterial, Object3D,
@@ -23,7 +24,7 @@ export function sidewalkPaving(){
   return mergeGeometries(sidewalks.map(walk=>{
     const {edge,wall,end}=walk
     const xs=[edge,edge+Math.sign(wall-edge)*curb,wall].sort((a,b)=>a-b)
-    const zs=[lane.rear,lane.rear+laneRamp,lane.rear+1.2,end-1.25,end]
+    const zs=[lane.rear,lane.rear+laneRamp,lane.rear+1.2,...(-74<end-1.25?[-74]:[]),end-1.25,end]
     const g=new PlaneGeometry(1,1,xs.length-1,zs.length-1)
     const pos=g.getAttribute('position')
     zs.forEach((z,j)=>xs.forEach((x,i)=>pos.setXYZ(j*xs.length+i,x,sidewalkHeight(walk,x,z),z)))
@@ -59,7 +60,7 @@ export function passageDining(){
     const mesh=new InstancedMesh(mergeGeometries(parts),material,spots.length)
     mesh.name=name
     spots.forEach(({x,z,angle,size=1},i)=>{
-      pose.position.set(x,lane.level,z)
+      pose.position.set(x,lane.level+westGrade(x,z),z)
       pose.rotation.set(0,angle,0)
       pose.scale.setScalar(size)
       pose.updateMatrix()
@@ -79,7 +80,7 @@ export function passageDining(){
     for(let i=0;i<count;i++){
       const z=end-1.25-(i+.5)*length/count
       part(new BoxGeometry(.195,.031,length/count-.009),
-        edge+side*(curb+.094),.074-lane.level,z,[0xc3b6a3,0xafa597,0xbdb1a1][i%3]!)
+        edge+side*(curb+.094),.074-lane.level+westGrade(edge,z),z,[0xc3b6a3,0xafa597,0xbdb1a1][i%3]!)
     }
   }
   batch('Bordillos',[{x:0,z:0,angle:0}])
@@ -292,11 +293,11 @@ function contactShadows(){
   const positions:number[]=[],colors:number[]=[],indices:number[]=[]
   function patch(x:number,z:number,w:number,d:number,opacity:number){
     const start=positions.length/3
-    positions.push(x,lane.level+.006,z)
+    positions.push(x,lane.level+laneOffset(x)+.006,z)
     colors.push(0,0,0,opacity)
     for(let i=0;i<16;i++){
       const a=i*tau/16
-      positions.push(x+w*Math.sin(a),lane.level+.006,z+d*Math.cos(a))
+      positions.push(x+w*Math.sin(a),lane.level+laneOffset(x)+.006,z+d*Math.cos(a))
       colors.push(0,0,0,0)
       indices.push(start,start+i+1,start+(i+1)%16+1)
     }

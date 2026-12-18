@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+const {laneOffset}=await server.ssrLoadModule('/src/elevations.ts')
 const {lane,chair,diningSeats,terraceBlocks}=await server.ssrLoadModule('/src/passageLayout.ts')
 const R=await server.ssrLoadModule('/src/pedestrians.ts')
 const {createTraversal,collisionLayout,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
@@ -51,12 +52,12 @@ test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
   assert.deepEqual(roles,{walk:19,sit:19,pray:1,browse:3})
   for(const p of sim.people.filter(p=>p.role==='sit'||p.role==='pray')){
     if(p.dining){
-      assert.equal(p.y,lane.level)
-      assert.equal(p.seat,lane.level+chair.top)
+      assert.equal(p.y,lane.level+laneOffset(p.x))
+      assert.equal(p.seat,p.y+chair.top)
     }else if(p.y>.3){
       // Pews: inside a pew bank, off the central aisle and crossing.
       const l=cathedral.local(p)
-      assert.equal(p.y,.43);assert.equal(p.seat,.98)
+      assert.equal(p.y,1.15);assert.equal(p.seat,1.7)
       assert.ok(Math.abs(l.x)>2 && Math.abs(l.x)<27.5,'pew row '+l.x)
       const across=Math.abs(l.z+12)
       assert.ok(across>1.4 && across<4.2,'pew bank '+across)

@@ -1,3 +1,4 @@
+import {atriumGrade,atriumLift,zelaRise} from '../elevations'
 import type {Broadleaf} from '../broadleaf'
 import type { Group, MeshStandardMaterial } from 'three/webgpu'
 import { sanFranciscoLayout, type SanFranciscoLayout, type XZ } from './layout'
@@ -12,7 +13,9 @@ export type BuilderOutput={
   seats?:(XZ & {y:number,yaw:number})[],lights?:(XZ & {y:number})[]
 }
 export type DistrictBuilder=(input:BuilderInput)=>BuilderOutput
-export const district=sanFranciscoLayout()
+export const district=sanFranciscoLayout({
+  grade:{'passage-moral':.003,'moral-ugarte':.0035,'ugarte-zela':.004},
+})
 const {church,park,profile,crossings}=district
 const zela=crossings[2]!
 export const precinct={
@@ -27,16 +30,24 @@ export function districtName(x:number,z:number){
   return crossings.find(c=>z>=c.zone.z0&&z<=c.zone.z1)?.name??'Calle San Francisco'
 }
 
-// The temporary forecourt and garden meet at grade. Keep the civic space
-// open behind the gate so the player can turn west onto the park link.
-export function districtFloor(x:number,z:number){
+export const gardenLevel=district.section(south).street+.004
+export const churchLevel=gardenLevel+atriumLift
+// Render the underlying Zela walk separately, including the parts buried
+// under the steps. The player and footwear select the highest surface.
+export function routeBase(x:number,z:number){
   if(z>profile.blendStart)return
-  if(z<south && x>=west && x<=east && z>=(x<divide?north:front))return district.section(south).street+.004
+  if(z<south && x>=west && x<=east && z>=(x<divide?north:front))return gardenLevel
   const h=district.height(x,z)
-  // Drop the back of Zela’s sidewalk flush with the open garden apron.
   if(h===undefined || z>=south+.8)return h
-  const base=district.section(south).street+.004
-  return base+(h-base)*(z-south)/.8
+  return gardenLevel+(h-gardenLevel)*(z-south)/.8
+}
+export function districtFloor(x:number,z:number){
+  const h=routeBase(x,z)
+  if(h===undefined||x<west||z<north||z>south+4.4)return h
+  const walk=z>=south&&x>=east-13?Math.max(h,gardenLevel+zelaRise(east-x,z-south)):h
+  if(x>east)return walk
+  const rise=atriumGrade(divide-x,south-z)
+  return rise>0?Math.max(walk,gardenLevel+rise):walk
 }
 export const walls:Solid[]=[]
 function box(x:number,z:number,width:number,depth:number,top:number,yaw=0){
@@ -50,7 +61,7 @@ for(const f of district.frontages){
     const a=f.line[i-1]!,b=f.line[i]!
     const yaw=Math.atan2(a.x-b.x,a.z-b.z)
     box((a.x+b.x)/2+side*.45*Math.cos(yaw),(a.z+b.z)/2-side*.45*Math.sin(yaw),
-      .9,Math.hypot(a.x-b.x,a.z-b.z)+.035,f.roof,yaw)
+      .9,Math.hypot(a.x-b.x,a.z-b.z)+.035,f.roof+district.section((a.z+b.z)/2).street+.01,yaw)
   }
 }
 export const frontageCount=walls.length
@@ -74,9 +85,12 @@ box(east+.5,(front+south)/2,1,south-front,8)
 box(divide+.5,(north+front)/2,1,front-north,8)
 export const rails=[ [divide,church.fence.x-church.fence.width/2],
   [church.fence.x+church.fence.width/2,east] ] as const
-for(const [a,b] of rails)box((a+b)/2,south,b-a,.15,1.65)
+for(const [a,b] of rails)box((a+b)/2,south,b-a,.15,1.65+churchLevel)
 
+// Leave the park link and the upper end of the garden ramp open.
+export const gardenRail={x:divide,z:south-6.5,width:.15,depth:7,top:churchLevel+1.65,yaw:0}
+walls.push(gardenRail)
 export const groves=[14,33].flatMap(x=>[-449,-462,-475].map(z=>({x,z})))
 export const marker=park.memorial
-export const props:Solid[]=[...groves.map(p=>({...p,width:.6,depth:.6,top:5,yaw:0})),
-  {...marker,width:1.8,depth:1.8,top:4,yaw:0}]
+export const props:Solid[]=[...groves.map(p=>({...p,width:.6,depth:.6,top:5+gardenLevel,yaw:0})),
+  {...marker,width:1.8,depth:1.8,top:4+gardenLevel,yaw:0}]

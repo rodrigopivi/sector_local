@@ -1,3 +1,4 @@
+import {westGrade} from './elevations'
 import { district, precinct } from './sanFrancisco/contracts'
 import {
   BufferGeometry, DataTexture, LinearFilter, RedFormat, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
@@ -87,9 +88,10 @@ function shower(clock:ReturnType<typeof elapsed>){
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
+    const offset=z< -127?district.section(z).street+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
-      params.push(speed,tip*length,tip)
+      params.push(speed,tip*length,tip,offset)
     }
   }
   // Preserve the original seeded shower and sample the extension separately.
@@ -115,15 +117,15 @@ function shower(clock:ReturnType<typeof elapsed>){
   }
   const geo=new BufferGeometry()
   geo.setAttribute('position',new Float32BufferAttribute(positions,3))
-  geo.setAttribute('drop',new Float32BufferAttribute(params,3))
+  geo.setAttribute('drop',new Float32BufferAttribute(params,4))
   const mat=new LineBasicNodeMaterial({transparent:true,depthWrite:false})
-  const d=attribute('drop','vec3'),p=positionGeometry
+  const d=attribute('drop','vec4'),p=positionGeometry
   const h=p.y.sub(clock.mul(d.x).div(16)).fract().mul(16).add(d.y)
-  mat.positionNode=vec3(p.x.sub(h.mul(.06)),h,p.z.add(h.mul(.016)))
+  mat.positionNode=vec3(p.x.sub(h.mul(.06)),h.add(d.w),p.z.add(h.mul(.016)))
   const distance=positionWorld.distance(cameraPosition)
   const fade=distance.smoothstep(1,3).mul(distance.smoothstep(10,30).oneMinus())
   mat.colorNode=vec3(.54,.72,1)
-  mat.opacityNode=fade.mul(d.z.mul(-.115).add(.139)).mul(positionWorld.y.smoothstep(.12,.34))
+  mat.opacityNode=fade.mul(d.z.mul(-.115).add(.139)).mul(positionWorld.y.sub(d.w).smoothstep(.12,.34))
   const drops=new LineSegments(geo,mat)
   drops.name='Lluvia'
   drops.frustumCulled=false

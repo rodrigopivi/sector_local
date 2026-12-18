@@ -1,3 +1,4 @@
+import {cathedralLift} from './elevations'
 import {
   Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
   Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
@@ -48,7 +49,7 @@ const benchSeat=(i:number,offset:number)=>{
 }
 const pew=(row:number,z:number,role:Role)=>{
   const p=cathedral.world(row*1.14+.05,z-12)
-  return {x:p.x,z:p.z,yaw:cathedral.yaw-Math.PI/2,floor:.43,seat:.98,role}
+  return {x:p.x,z:p.z,yaw:cathedral.yaw-Math.PI/2,floor:.43+cathedralLift,seat:.98+cathedralLift,role}
 }
 const shop=(gallery:number,x:number)=>{
   const g=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8).galleries[gallery]!
