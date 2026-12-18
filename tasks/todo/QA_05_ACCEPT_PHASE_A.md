@@ -1,7 +1,7 @@
 # QA_05 — Accept phase a
 
 Milestone: A3
-Depends on: QA_04, CORE_05, ANIM_07, ENV_23, CORE_08, CORE_09, ART_04, ART_10, ART_11, ART_12, ART_13, ART_14, QA_19, ENV_28, ENV_29, ART_15, ART_16, ART_17, ENV_30, ENV_31
+Depends on: QA_04, CORE_05, ANIM_07, ENV_23, CORE_08, CORE_09, ART_04, ART_10, ART_11, ART_12, ART_13, ART_14, QA_19, ENV_28, ENV_29, ART_15, ART_16, ART_17, ENV_30, ENV_31, QA_20
 Priority: required
 Owner: unassigned
 Blocked by: none
@@ -12,6 +12,7 @@ Run the phase protocol for Parts 1–3 including all three real solutions, wrong
 
 ## Acceptance
 
+- [ ] Verify QA_20 evidence for the three pedestrian blocks, Moral crossing, San Francisco church exterior and park on the combined build.
 - [ ] Attach visual comparisons, collider sweep, bilingual desktop and touch runs, performance data and clean logs.
 - [ ] Resolve failures and rerun. Record rain as tested or deferred. Block Phase B until this passes.
 
