@@ -1,0 +1,160 @@
+{
+ "backend": "WebGL 2",
+ "poses": {
+  "aisle": [
+   49,
+   1.7,
+   -437,
+   62,
+   6,
+   -468,
+   62
+  ],
+  "chapel": [
+   44,
+   1.7,
+   -472,
+   63,
+   5,
+   -474,
+   62
+  ],
+  "flight": [
+   52.5,
+   1.7,
+   -452,
+   55,
+   2.5,
+   -478,
+   58
+  ],
+  "north": [
+   50,
+   1.7,
+   -482,
+   58,
+   4,
+   -458,
+   62
+  ],
+  "overview": [
+   28,
+   22,
+   -452,
+   60,
+   3,
+   -470,
+   56
+  ]
+ },
+ "0-aisle": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5,
+  "drawsMedian": 49,
+  "drawsMax": 49,
+  "cpuMedianMs": 3.6,
+  "cpuP95Ms": 4.3
+ },
+ "0-chapel": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.4,
+  "drawsMedian": 41,
+  "drawsMax": 41,
+  "cpuMedianMs": 4,
+  "cpuP95Ms": 4.8
+ },
+ "0-flight": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.4,
+  "drawsMedian": 39,
+  "drawsMax": 39,
+  "cpuMedianMs": 3.4,
+  "cpuP95Ms": 4.1
+ },
+ "0-north": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 7.6,
+  "drawsMedian": 219,
+  "drawsMax": 219,
+  "cpuMedianMs": 4.6,
+  "cpuP95Ms": 5.7
+ },
+ "0-overview": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5.3,
+  "drawsMedian": 59,
+  "drawsMax": 59,
+  "cpuMedianMs": 3.8,
+  "cpuP95Ms": 4.5
+ },
+ "4-aisle": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5.1,
+  "drawsMedian": 49,
+  "drawsMax": 49,
+  "cpuMedianMs": 3.5,
+  "cpuP95Ms": 4.4
+ },
+ "4-chapel": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.6,
+  "drawsMedian": 41,
+  "drawsMax": 41,
+  "cpuMedianMs": 3.5,
+  "cpuP95Ms": 4.1
+ },
+ "4-flight": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.1,
+  "drawsMedian": 39,
+  "drawsMax": 39,
+  "cpuMedianMs": 3.2,
+  "cpuP95Ms": 3.7
+ },
+ "4-north": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.1,
+  "drawsMedian": 219,
+  "drawsMax": 219,
+  "cpuMedianMs": 4,
+  "cpuP95Ms": 4.3
+ },
+ "4-overview": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5.4,
+  "drawsMedian": 59,
+  "drawsMax": 59,
+  "cpuMedianMs": 3.9,
+  "cpuP95Ms": 4.6
+ }
+}

@@ -74,22 +74,7 @@ function perimeter({stone,layout}:BuilderInput){
       front(vertical?west:b.x+u,vertical?b.z+u:b.z+.5,vertical?1:0,vertical?0:1,w,b.top+.3*(seed%3),seed++,true)
     }
   }
-  // Park-facing return of the church enclosure. Recessed panels, a
-  // timber gate and stone courses on the existing solid western wall.
-  const length=precinct.front-north,mid=(precinct.front+north)/2
-  function sideBay(z:number,h:number,width:number,height:number,offset:number,tint:number){
-    masonry.box(divide-offset,h,z,-1,0,width,height,.055,tint)
-  }
-  for(const h of [.64,6.96,7.18])sideBay(mid,h,length,.16,.04,0xbca98f)
-  for(let i=0;i<5;i++){
-    const z=north+(i+.5)*length/5,gate=i===2
-    const w=gate?2.7:1.58,h=gate?4.8:2.75,bottom=gate?0:1.98
-    sideBay(z,bottom+h/2,w+.38,h+.4,.044,0xcbbca7)
-    sideBay(z,bottom+h/2,w,h,.10,gate?0x563e30:0x423832)
-    sideBay(z,bottom+h+.22,w+.69,.18,.108,0xa18e76)
-    for(let k=-4;k<=4;k++)sideBay(z+w*k/10,bottom+h/2,.037,h,.16,0x292929)
-    for(const t of [.2,.72])sideBay(z,bottom+t*h,w,.052,.19,0x292929)
-  }
+  // The garden side of the church is the nave itself (church.ts, ENV_45).
   const source=stone.clone()
   source.vertexColors=true
   const wall=masonry.mesh(coursedStone(source)),glass=panes.mesh(windowGlass())

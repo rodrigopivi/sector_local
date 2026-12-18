@@ -5,7 +5,7 @@ import {Box3,MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
-const {district:layout,precinct,districtFloor,atriumEdge}=await load('sanFrancisco/contracts')
+const {district:layout,precinct,districtFloor,atriumEdge,naveX,naveStart,chapelZ,churchLevel,gardenLevel,gardenRails}=await load('sanFrancisco/contracts')
 const {buildChurch}=await load('sanFrancisco/church')
 const {clearance}=await load('follow')
 await server.close()
@@ -71,4 +71,34 @@ test('one clear gate, level turn to the park and bounded floor ownership',()=>{
   assert.equal(height(precinct.divide-.01,fz-1),undefined)
   assert.equal(height(p.x,fz+.1),undefined)
   assert.equal(height(p.x,p.z-.1),undefined)
+})
+
+// ENV_45: the garden side is the nave on the mapped line, standing on a
+// platform that the flight and rail carry to the north wall.
+test('the nave stands on the garden-side platform and nothing floats',()=>{
+  const {north,divide,front}=precinct
+  for(const z of [-468,-472,-478,-482]){
+    // No wall at the old garden edge; the platform is walkable to the nave.
+    for(const x of [divide+.5,divide+3,naveX-1])assert.ok(!blocked(x,z,.2),`open platform at ${x},${z}`)
+    assert.ok(Math.abs(districtFloor(divide+3,z)-churchLevel)<1e-6)
+    assert.ok(Math.abs(districtFloor(divide-2.2,z)-gardenLevel)<1e-6,'flight foot meets the garden')
+    assert.ok(blocked(naveX+.5,z,.2),'nave wall blocks')
+    // The wall meets the platform: a ray down its face lands on stone at
+    // platform height or lower, never on a gap above the garden.
+    const hit=ray(naveX-.03,churchLevel+5,z,0,-1,0)
+    if(hit)assert.ok(hit.point.y<=churchLevel+.7,`grounded at ${z}`)
+  }
+  const rails=gardenRails.reduce((a,r)=>a+r.depth,0)
+  assert.ok(rails>(front-north)-8,'rail runs the whole side')
+  assert.ok(!blocked(divide,chapelZ,.4),'gate before the chapel')
+  assert.ok(naveStart<front)
+})
+
+test('the side chapel stair rises to its door',()=>{
+  const face=naveX-.42,levels=[.9,.6,.3,.05].map(d=>height(face-d,chapelZ)-churchLevel)
+  for(let i=1;i<levels.length;i++)assert.ok(levels[i]>levels[i-1]-1e-6)
+  assert.ok(Math.abs(levels.at(-1)-.45)<.02)
+  assert.ok(levels.every(h=>h<=.451))
+  assert.equal(height(face-.5,chapelZ+3),undefined)
+  assert.ok(blocked(naveX-.25,chapelZ,.1),'closed door')
 })
