@@ -24,7 +24,9 @@ export function sidewalkPaving(){
   return mergeGeometries(sidewalks.map(walk=>{
     const {edge,wall,end}=walk
     const xs=[edge,edge+Math.sign(wall-edge)*curb,wall].sort((a,b)=>a-b)
-    const zs=[lane.rear,lane.rear+laneRamp,lane.rear+1.2,...(-74<end-1.25?[-74]:[]),end-1.25,end]
+    // San Francisco's sidewalks continue through the passage mouth (ENV_41).
+    const mouth=walk.start<lane.rear?[walk.start,walk.start+1.25,lane.shops-laneRamp,lane.shops]:[]
+    const zs=[...new Set([...mouth,lane.rear,lane.rear+laneRamp,lane.rear+1.2,...(-74<end-1.25?[-74]:[]),end-1.25,end])].sort((a,b)=>a-b)
     const g=new PlaneGeometry(1,1,xs.length-1,zs.length-1)
     const pos=g.getAttribute('position')
     zs.forEach((z,j)=>xs.forEach((x,i)=>pos.setXYZ(j*xs.length+i,x,sidewalkHeight(walk,x,z),z)))
@@ -74,9 +76,10 @@ export function passageDining(){
     parts.length=0
   }
   // Individual coping stones along the pitched curb with narrow mortar joints.
-  for(const {edge,wall,end} of sidewalks){
+  for(const {edge,wall,end,start,through} of sidewalks){
     const side=Math.sign(wall-edge)
-    const length=end-1.25-(lane.rear+1.2),count=Math.round(length/.8)
+    const low=through?start+1.25:lane.rear+1.2
+    const length=end-1.25-low,count=Math.round(length/.8)
     for(let i=0;i<count;i++){
       const z=end-1.25-(i+.5)*length/count
       part(new BoxGeometry(.195,.031,length/count-.009),

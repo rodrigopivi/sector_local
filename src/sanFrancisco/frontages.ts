@@ -207,6 +207,10 @@ function elevation(W:Writer,bands:Band[],tint:number,stone:boolean,ends:Ends,r:(
   for(const band of bands){
     const {y0,y1}=band,mid=(y0+y1)/2,h=y1-y0
     W.piece((s0+s1)/2,mid,-.79,s1-s0,h,.82,tint===lime?0xd8d2c6:soot)
+    // The dark slab reads as a hole where its end shows at a corner or
+    // above a lower neighbour. Close both ends in the wall colour, just
+    // outside the slab so the two faces never share a plane.
+    for(const u of [s0-.005,s1+.005])W.piece(u,mid,-.79,.008,h,.81,tint)
     let prev=s0
     const list=band.openings.filter(o=>o.u-o.w/2>=s0-1e-6 && o.u+o.w/2<=s1+1e-6).sort((p,q)=>p.u-q.u)
     for(const [i,o] of list.entries()){
@@ -376,19 +380,22 @@ function balcony(W:Writer,u:number,y:number,w:number,kind:NonNullable<Opening['b
 // Extent of a horizontal course. Corner ends run past the edge by the
 // projection and returns start after it. Flush ends stop 12 mm short so the
 // course's end face never shares a plane with the parcel's end pier.
-function extent(L:number,ends:Ends,proj:number){
-  const a=ends.start==='corner'?-proj:ends.start==='return'?ends.inset+proj:ends.start==='joint'?-.01:.012
-  const b=ends.end==='corner'?L+proj:ends.end==='return'?L-ends.inset-proj:ends.end==='joint'?L+.01:L-.012
+// A corner end wraps by the projection. A return starts where the front's
+// matching run ends behind its wall face, so trim turns the corner unbroken.
+function extent(L:number,ends:Ends,proj:number,back=0){
+  const r=Math.max(0,back)+.002
+  const a=ends.start==='corner'?-proj:ends.start==='return'?r:ends.start==='joint'?-.01:.012
+  const b=ends.end==='corner'?L+proj:ends.end==='return'?L-r:ends.end==='joint'?L+.01:L-.012
   return [a,b] as const
 }
 function band(W:Writer,ends:Ends,y:number,v:number,height:number,depth:number,tint:number){
-  const [a,b]=extent(W.length,ends,v+depth/2)
+  const [a,b]=extent(W.length,ends,v+depth/2,depth/2-v)
   W.piece((a+b)/2,y,v,b-a,height,depth,tint)
 }
 function cornice(W:Writer,h:number,tint:number,kind:'flat'|'moulded'|'balustrade'|'eaves'|'crenel',ends:Ends){
-  const ext=(proj:number)=>extent(W.length,ends,proj)
+  const ext=(proj:number,back=0)=>extent(W.length,ends,proj,back)
   const run=(y:number,v:number,height:number,depth:number,color:number)=>{
-    const [a,b]=ext(v+depth/2)
+    const [a,b]=ext(v+depth/2,depth/2-v)
     W.piece((a+b)/2,y,v,b-a,height,depth,color)
   }
   if(kind==='flat'){run(h+.09,.02,.18,.5,tint);return}
@@ -479,6 +486,9 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
         ?{u,w:1.9+(v%3)*.2,bottom:0,top:Math.min(groundTop-.5,3.3+(v%2)*.3),kind:'door',surround:v%3===1?'pediment':'carved',lit:v%4===0}
         :{u,w:1.3+(v%2)*.2,bottom:.95,top:Math.min(groundTop-.45,3.1),kind:'window',grille:v%3===0?'cage':'ornate',surround:'moulded',lit:(i+v)%5===0})
       const bands:Band[]=[{y0:0,y1:groundTop,openings:ground}]
+      // A single storey carries plain coursed wall from its openings up to
+      // the cornice instead of stopping short of it.
+      if(storeys===1)bands.push({y0:groundTop,y1:H,openings:[]})
       if(storeys===2)bands.push({y0:groundTop,y1:H,openings:bays.filter((_,i)=>(i+v)%2===0||v>4).map(u=>({u,w:1.1,bottom:groundTop+.7,top:H-.95,kind:'window',grille:'flush',surround:'moulded'}))})
       elevation(W,bands,tint,true,ends,r)
       plinth(W,.6+(v%3)*.12,v%2?basalt:0x8b8378,ends)
@@ -570,7 +580,9 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
       W.piece((s0+s1)/2,top+1.4,-.9,s1-s0,2.3,.4,0x2c3236)
       for(let x=s0+.6;x<s1-.4;x+=1.6)W.pane(x+.8,top+1.4,-.68,1.5,2.1,(Math.round(x)+v)%4===0)
       for(let x=s0+.6;x<=s1-.4;x+=1.6)W.piece(x,top+1.4,-.66,.08,2.3,.06,0x1f2326)
-      W.piece((s0+s1)/2,H-.05,-.2,s1-s0+.1,.12,1.6,0xbdb6aa)
+      // The roof slab wraps the corner like the other families' cornices.
+      const [r0,r1]=extent(L,ends,.6,1)
+      W.piece((r0+r1)/2,H-.05,-.2,r1-r0,.12,1.6,0xbdb6aa)
       if(entry>=0){
         const u=bays[entry]!
         for(let k=0;k<2;k++)W.piece(u,.08+k*.16,-.05-k*.25,2.2,.16,.5,0x8e877d)

@@ -4,7 +4,7 @@ import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
-import { cornerHeight, corners, panelWidth, gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, naveRear, rearBlock, setback } from './passageLayout'
+import { cornerHeight, corners, panelWidth, gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, mouthCobbles, mouthEnd, naveRear, rearBlock, setback } from './passageLayout'
 import { exits } from './barriers'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
 
@@ -158,11 +158,13 @@ export function collisionLayout(bays:Counts,floor:number){
 
 // The same curb and crossing heights support the player and residents.
 export function passageFloor(p:Point){
-  if(p.z>lane.rear && p.z< -53){
+  if(p.z>mouthEnd && p.z< -53){
     for(const walk of sidewalks){
-      if(p.z<=walk.end && (p.x-walk.wall)*(p.x-walk.edge)<=.00002)return sidewalkHeight(walk,p.x,p.z)
+      if(p.z<=walk.end && p.z>walk.start && (p.x-walk.wall)*(p.x-walk.edge)<=.00002)return sidewalkHeight(walk,p.x,p.z)
     }
   }
+  const cobbles=mouthCobbles(p.x,p.z)
+  if(cobbles!==undefined)return cobbles
   if(p.z<=lane.rear+laneRamp && p.z>=lane.shops-laneRamp)return laneHeight(p.z)+passageOffset(p.x,p.z)
   if(p.z<=-74 && p.z>=-127 && p.x<-49)return -.01+westGrade(p.x,p.z)
   return undefined

@@ -27,14 +27,18 @@ test('only the west rail remains and the paving rises smoothly at sprint speed',
     const rail=exits.find(r=>r.axis==='z' && r.lo===Math.min(outer,inner) && r.hi===Math.max(outer,inner))
     assert.equal(Boolean(rail),outer<0)
     const p=player((outer+inner)/2,-113)
-    let highest=p.feet.y
+    let highest=p.feet.y,mouth=-Infinity
     for(let frame=0;frame<80;frame++){
       const y=p.feet.y
       p.step(1/30,0,-1,true,false)
       highest=Math.max(highest,p.feet.y)
+      if(p.feet.z>-127)mouth=Math.max(mouth,p.feet.y)
       assert.ok(Math.abs(y-p.feet.y)<.021)
     }
-    assert.equal(highest,Math.max(player((outer+inner)/2,-113).feet.y,lane.level-(rail?passageDrop:0)))
+    // Santa Catalina crosses the passage paving. Calle San Francisco keeps
+    // its cobbles through the mouth (ENV_41) and climbs only with its grade.
+    if(rail)assert.equal(highest,Math.max(player((outer+inner)/2,-113).feet.y,lane.level-passageDrop))
+    else{assert.equal(mouth,-.01);assert.equal(highest,p.feet.y)}
     assert.equal(p.feet.y,-.01-(rail?passageDrop:-.003*(-127-p.feet.z)))
     if(rail)assert.ok(Math.abs(p.feet.z-rail.at-.68)<.001)
     else assert.ok(p.feet.z< -130)

@@ -157,6 +157,41 @@ test('no coplanar duplicate faces at trim joints',()=>{
   assert.equal(fights,0,`${fights} of ${rays} rays hit two coplanar faces`)
 })
 
+test('every front is closed from plinth to cornice and trim turns each corner',()=>{
+  // Horizontal rays from the street must stop within the 0.82 m backing
+  // slab at every height below the cornice. A gap reaches the house mass.
+  let rays=0
+  const open=[]
+  for(const p of built.parcels){
+    for(const w of [p.front,...p.returns]){
+      const along={x:w.n.z,z:-w.n.x},street=district.section((w.a.z+w.b.z)/2).street
+      for(let u=.6;u<w.length-.6;u+=1.1)for(let y=.6;y<p.height-.35;y+=.7){
+        const at=[w.a.x+along.x*u,street+y,w.a.z+along.z*u]
+        const o=[at[0]+w.n.x*6,at[1],at[2]+w.n.z*6]
+        const hit=cast(o,[-w.n.x,0,-w.n.z],9)[0]
+        rays++
+        if(!hit || hit.t>6.85)open.push(`${p.id} ${u.toFixed(1)} ${y.toFixed(1)}`)
+      }
+    }
+  }
+  assert.ok(rays>3000)
+  assert.deepEqual(open.slice(0,8),[],`${open.length} of ${rays} rays pass the wall`)
+  // Just outside each return face, the cornice, eaves or roof slab covers
+  // the first two metres from the corner: no gap above the street.
+  const gaps=[]
+  for(const p of built.parcels)for(const r of p.returns){
+    const along={x:r.n.z,z:-r.n.x},start=r.corner==='a'?0:r.length
+    for(const d of [.3,.8,1.4,2]){
+      const u=r.corner==='a'?start+d:start-d
+      const x=r.a.x+along.x*u+r.n.x*.1,z=r.a.z+along.z*u+r.n.z*.1
+      const top=district.section(z).street+p.height
+      const hit=cast([x,top+3,z],[0,-1,0],6)[0]
+      if(!hit || top+3-hit.t<top-.5)gaps.push(`${p.id} ${d}`)
+    }
+  }
+  assert.deepEqual(gaps,[])
+})
+
 test('solids line every facade and stay behind the wall face',()=>{
   const {solids,cameraBlockers}=built
   // At least one solid per parcel and return; bending parcels add facets.

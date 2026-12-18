@@ -28,7 +28,9 @@ export function cathedralPaving(){
 
 export function passagePaving(){
   const {start,end,centre,half}=passageGrade
-  const xs=[approaches[0].outer,start,end,approaches[1].outer]
+  // East of the passage gate, Calle San Francisco keeps its own street and
+  // sidewalks through the mouth (ENV_41).
+  const xs=[approaches[0].outer,start,end,lane.east]
   const low=centre-half,high=centre+half
   const flank=(x:number,z:number)=>laneHeight(z)+laneOffset(x)
   const parts:BufferGeometry[]=[

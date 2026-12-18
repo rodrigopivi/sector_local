@@ -42,20 +42,36 @@ export const corners=approaches.map(({inner,z},i)=>({
 export function cornerHeight(end:number,z:number){
   return streetLevel+.095*Math.min(1,Math.max(0,(end-z)/1.25))
 }
+// Calle San Francisco keeps its street and both sidewalks through the
+// passage mouth (ENV_41). Its far sidewalk stays raised and drops flush at
+// the district's first section. The near one carries the passage threshold
+// to a low curb. Santa Catalina keeps the paved crossing.
+export const mouthEnd=-127
 export const sidewalks=approaches.flatMap(({x,z,outer,inner},i)=>{
-  const side=Math.sign(x)
+  const side=Math.sign(x),through=i===1
   return [
-    {wall:outer,edge:x-side*2.1,end:z},
-    {wall:inner,edge:inner+side*2.1,end:corners[i]!.end},
+    {wall:outer,edge:x-side*2.1,end:z,start:through?mouthEnd:lane.rear,through,mouth:false},
+    {wall:inner,edge:inner+side*2.1,end:corners[i]!.end,start:through?mouthEnd:lane.rear,through:false,mouth:through},
   ]
 })
 export type Sidewalk=typeof sidewalks[number]
 export const curb=.22
-export function sidewalkHeight({wall,edge,end}:Sidewalk,x:number,z:number){
+export function sidewalkHeight({wall,edge,end,through,mouth}:Sidewalk,x:number,z:number){
   const across=Math.min(1,Math.max(0,(x-edge)*Math.sign(wall-edge)/curb))
-  const base=laneHeight(z)+westGrade(x,z)
+  if(through){
+    const rise=Math.min(1,(end-z)/1.25,(z-mouthEnd)/1.25)
+    return streetLevel+westGrade(x,z)+across*Math.max(0,rise)*.095
+  }
   const rise=Math.min(1,(end-z)/1.25,(z-lane.rear)/1.2)
-  return base+across*Math.max(0,rise)*.095
+  // The threshold side meets the cobbles at a curb instead of across them.
+  if(mouth)return streetLevel+westGrade(x,z)+across*(laneHeight(z)-streetLevel+Math.max(0,rise)*.095)
+  return laneHeight(z)+westGrade(x,z)+across*Math.max(0,rise)*.095
+}
+/** Cobbles of Calle San Francisco between its curbs in the passage mouth. */
+export function mouthCobbles(x:number,z:number){
+  const [far,near]=[sidewalks[2]!,sidewalks[3]!]
+  if(z<mouthEnd || z>lane.rear+laneRamp || x<=near.edge || x>=far.edge)return undefined
+  return streetLevel+westGrade(x,z)
 }
 
 // Pairs of chairs face along the lane. Shop-side groups align with the

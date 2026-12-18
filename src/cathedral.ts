@@ -1,3 +1,4 @@
+import {cathedralLift} from './elevations'
 import { towerPools } from './fixtureLight'
 import { cutBlock, weathered } from './stone'
 import { buildNave } from './nave'
@@ -9,6 +10,8 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // X runs along the measured front, +Z toward the square. Heights are visual estimates.
+// The model stands on the platform, cathedralLift above the plaza.
+const drop=cathedralLift+.05
 export function cathedral(length:number, spacing:number,stone:MeshStandardMaterial) {
   const root=new Group()
   root.name='Basílica Catedral de Arequipa'
@@ -346,7 +349,9 @@ export function cathedral(length:number, spacing:number,stone:MeshStandardMateri
       // A common stone footing carries both columns on each face.
       // The shaft's square base ends 0.445 m below the cylinder.
       const footing=8.23-14.2/2-.445
-      box(a*6.05,footing/2,0,3.68,footing,4.76,grey)
+      // The footing projects past the top platform. Carry it down to the
+      // plaza so it stands on the flights and ramp instead of above them.
+      box(a*6.05,(footing-drop)/2,0,3.68,footing+drop,4.76,grey)
       for(const c of sides){
         // One continuous pad instead of two intersecting square bases.
         box(a*6.05,footing+.115,c*1.36,1.64+2.85*.7,.23,2.85*.7)
@@ -397,7 +402,9 @@ export function cathedral(length:number, spacing:number,stone:MeshStandardMateri
     for(let j=-6;j<=6;j++)box(j*.31,16.91,1,.16,.31,.26,white,fine)
   }
   turn=pivotX=pivotZ=0
-  box(0,.015,7.7,length,.17,15.4,grey)
+  // Floor under the platform paving, kept 1 cm below its tread and 10 cm
+  // short of the top riser, so the two never share a face.
+  box(0,.005,7.65,length,.17,15.3,grey)
   for(const s of sides) {
     for(let j=0;j<2;j++){
       const a=j===0?3.8:41.6,b=j===0?34.4:45.3

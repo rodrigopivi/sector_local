@@ -98,8 +98,9 @@ function perimeter({stone,layout}:BuilderInput){
   const group=new Group()
   group.add(wall,glass)
   // The passage shop ends one metre short of the first street parcel.
-  const seam=new Mesh(new BoxGeometry(.8,6.84,2),stone)
-  seam.position.set(57.6,3.4,-126)
+  // Stop 2 cm behind its end wall and below its roof so no face is shared.
+  const seam=new Mesh(new BoxGeometry(.78,6.8,2),stone)
+  seam.position.set(57.59,3.38,-126)
   group.add(seam)
   for(const c of layout.crossings)for(const end of c.closures){
     const backdrop=new Mesh(new BoxGeometry(1,8.1,16),stone)
