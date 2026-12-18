@@ -1,6 +1,6 @@
 # Hair and drawcords follow body motion
 
-[Card](../../in-progress/ANIM_07_FOLLOW_BODY_MOTION.md) · [Secondary motion](../../../src/secondaryMotion.ts) · [Protagonist](../../../src/protagonist.ts) · [Tests](../../../tests/secondaryMotion.test.mjs)
+[Card](../../done/ANIM_07_FOLLOW_BODY_MOTION.md) · [Secondary motion](../../../src/secondaryMotion.ts) · [Protagonist](../../../src/protagonist.ts) · [Tests](../../../tests/secondaryMotion.test.mjs)
 
 ## What changed
 
