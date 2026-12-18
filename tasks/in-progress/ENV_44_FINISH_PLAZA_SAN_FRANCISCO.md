@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_42
 Priority: required
 Owner: iris
-Writes: src/gardens.ts, src/plaza.ts, src/sanFrancisco/park.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/walkers.ts, tests/sanFranciscoPark.test.mjs, tests/gardens.test.mjs, tests/sanFranciscoWalkers.test.mjs, tests/pedestrians.test.mjs, tasks/evidence/ENV_44
+Writes: src/gardens.ts, src/plaza.ts, src/sanFrancisco/park.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/walkers.ts, tests/sanFranciscoPark.test.mjs, tests/gardens.test.mjs, tests/sanFranciscoWalkers.test.mjs, tests/pedestrians.test.mjs, tests/sanFranciscoIntegration.test.mjs, tests/sharedPlaza.test.mjs, tasks/evidence/ENV_44
 Blocked by: none
 
 ## Outcome
