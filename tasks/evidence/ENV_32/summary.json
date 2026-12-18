@@ -1,0 +1,538 @@
+{
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+ "profile": {
+  "start": [
+   58,
+   60.1,
+   69.5,
+   73.3
+  ],
+  "target": [
+   58,
+   60.7,
+   70.1,
+   73.9
+  ],
+  "blendStart": -127,
+  "blendLength": 30,
+  "curbHeight": 0.095,
+  "curbRun": 0.22,
+  "ramp": 1.25,
+  "grade": {
+   "passage-moral": 0,
+   "moral-ugarte": 0,
+   "ugarte-zela": 0
+  },
+  "cross": {
+   "Moral": {
+    "width": 9,
+    "walk": 1.5,
+    "radius": 2.5,
+    "reach": 14
+   },
+   "Ugarte": {
+    "width": 9,
+    "walk": 1.5,
+    "radius": 2.5,
+    "reach": 14
+   },
+   "Zela": {
+    "width": 8.6,
+    "walk": 1.6,
+    "radius": 3,
+    "reach": 14
+   }
+  },
+  "planters": {
+   "offset": 0.45,
+   "width": 1.2,
+   "gap": 4
+  },
+  "depth": 12,
+  "roofs": {
+   "passage-moral": {
+    "left": 5.5,
+    "right": 7
+   },
+   "moral-ugarte": {
+    "left": 8,
+    "right": 8
+   },
+   "ugarte-zela": {
+    "left": 7,
+    "right": 10
+   }
+  },
+  "tower": 24,
+  "portalHeight": 4.5,
+  "fenceWidth": 4,
+  "spacing": 5
+ },
+ "stations": [
+  {
+   "id": "plaza-approach",
+   "name": "Calle San Francisco",
+   "kind": "join",
+   "x": 64.8,
+   "z": -72,
+   "distance": -48.75
+  },
+  {
+   "id": "passage",
+   "name": "Pasaje de la Catedral",
+   "kind": "gate",
+   "x": 64.8,
+   "z": -120.75,
+   "distance": 0
+  },
+  {
+   "id": "rail",
+   "name": "Calle San Francisco",
+   "kind": "blend",
+   "x": 64.8,
+   "z": -127,
+   "distance": 6.25
+  },
+  {
+   "id": "blend-end",
+   "name": "Calle San Francisco",
+   "kind": "blend",
+   "x": 66.6,
+   "z": -157,
+   "distance": 36.32
+  },
+  {
+   "id": "moral",
+   "name": "Calle Moral",
+   "kind": "crossing",
+   "x": 67.55,
+   "z": -185.3,
+   "distance": 64.63
+  },
+  {
+   "id": "ugarte",
+   "name": "Calle Ugarte",
+   "kind": "crossing",
+   "x": 68.65,
+   "z": -307.8,
+   "distance": 187.14
+  },
+  {
+   "id": "zela",
+   "name": "Calle Francisco de Zela",
+   "kind": "crossing",
+   "x": 70.35,
+   "z": -431.7,
+   "distance": 311.05
+  },
+  {
+   "id": "fence",
+   "name": "Templo de San Francisco",
+   "kind": "forecourt",
+   "x": 69,
+   "z": -436,
+   "distance": 315.56
+  },
+  {
+   "id": "portal",
+   "name": "Templo de San Francisco",
+   "kind": "portal",
+   "x": 69,
+   "z": -453.65,
+   "distance": 333.21
+  }
+ ],
+ "sections": {
+  "-127": {
+   "edges": [
+    58,
+    60.1,
+    69.5,
+    73.3
+   ],
+   "widths": {
+    "left": 2.1,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  },
+  "-157": {
+   "edges": [
+    59.2,
+    61.9,
+    71.3,
+    75.1
+   ],
+   "widths": {
+    "left": 2.7,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  },
+  "-185.3": {
+   "edges": [
+    60.15,
+    62.85,
+    72.25,
+    76.05
+   ],
+   "widths": {
+    "left": 2.7,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  },
+  "-250": {
+   "edges": [
+    60.75,
+    63.45,
+    72.85,
+    76.65
+   ],
+   "widths": {
+    "left": 2.7,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  },
+  "-307.8": {
+   "edges": [
+    61.25,
+    63.95,
+    73.35,
+    77.15
+   ],
+   "widths": {
+    "left": 2.7,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  },
+  "-400": {
+   "edges": [
+    62.59,
+    65.29,
+    74.69,
+    78.49
+   ],
+   "widths": {
+    "left": 2.7,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  },
+  "-426.7": {
+   "edges": [
+    62.85,
+    65.55,
+    74.95,
+    78.75
+   ],
+   "widths": {
+    "left": 2.7,
+    "cobbles": 9.4,
+    "right": 3.8
+   }
+  }
+ },
+ "crossings": [
+  {
+   "id": "moral",
+   "name": "Calle Moral",
+   "z": -185.3,
+   "zone": {
+    "x0": 60.14756097560976,
+    "x1": 76.11787347560977,
+    "z0": -189.8,
+    "z1": -180.8
+   },
+   "traffic": {
+    "oneway": true,
+    "direction": {
+     "x": -1,
+     "z": 0
+    }
+   },
+   "corners": [
+    {
+     "id": "moral-left-near",
+     "clearance": 1.51
+    },
+    {
+     "id": "moral-right-near",
+     "clearance": 1.98
+    },
+    {
+     "id": "moral-left-far",
+     "clearance": 1.51
+    },
+    {
+     "id": "moral-right-far",
+     "clearance": 1.98
+    }
+   ],
+   "closures": [
+    {
+     "id": "moral-west",
+     "axis": "x",
+     "at": 46.15,
+     "lo": -189.8,
+     "hi": -180.8
+    },
+    {
+     "id": "moral-east",
+     "axis": "x",
+     "at": 90.12,
+     "lo": -189.8,
+     "hi": -180.8
+    }
+   ]
+  },
+  {
+   "id": "ugarte",
+   "name": "Calle Ugarte",
+   "z": -307.8,
+   "zone": {
+    "x0": 61.208801285687265,
+    "x1": 77.21888662402475,
+    "z0": -312.3,
+    "z1": -303.3
+   },
+   "traffic": null,
+   "corners": [
+    {
+     "id": "ugarte-left-near",
+     "clearance": 1.51
+    },
+    {
+     "id": "ugarte-right-near",
+     "clearance": 1.98
+    },
+    {
+     "id": "ugarte-left-far",
+     "clearance": 1.51
+    },
+    {
+     "id": "ugarte-right-far",
+     "clearance": 1.98
+    }
+   ],
+   "closures": [
+    {
+     "id": "ugarte-west",
+     "axis": "x",
+     "at": 47.21,
+     "lo": -312.3,
+     "hi": -303.3
+    },
+    {
+     "id": "ugarte-east",
+     "axis": "x",
+     "at": 91.22,
+     "lo": -312.3,
+     "hi": -303.3
+    }
+   ]
+  },
+  {
+   "id": "zela",
+   "name": "Calle Francisco de Zela",
+   "z": -431.7,
+   "zone": {
+    "x0": 62.866428900138054,
+    "x1": 78.84756097560975,
+    "z0": -436,
+    "z1": -427.4
+   },
+   "traffic": null,
+   "corners": [
+    {
+     "id": "zela-left-near",
+     "clearance": 1.57
+    },
+    {
+     "id": "zela-right-near",
+     "clearance": 1.79
+    },
+    {
+     "id": "zela-left-far",
+     "clearance": 1.57
+    },
+    {
+     "id": "zela-right-far",
+     "clearance": 1.79
+    }
+   ],
+   "closures": [
+    {
+     "id": "zela-west",
+     "axis": "x",
+     "at": -1.4,
+     "lo": -436,
+     "hi": -427.4
+    },
+    {
+     "id": "zela-east",
+     "axis": "x",
+     "at": 92.85,
+     "lo": -436,
+     "hi": -427.4
+    }
+   ]
+  }
+ ],
+ "narrowest": {
+  "left-walk": 2.1,
+  "right-walk": 3.8,
+  "centre": 6.1,
+  "forecourt": 4,
+  "park-link": 2.5
+ },
+ "narrowestBeyondBlend": 2.7,
+ "route": [
+  {
+   "x": 64.8,
+   "z": -72,
+   "distance": -48.75
+  },
+  {
+   "x": 64.8,
+   "z": -120.75,
+   "distance": 0
+  },
+  {
+   "x": 64.8,
+   "z": -127,
+   "distance": 6.25
+  },
+  {
+   "x": 66.6,
+   "z": -157,
+   "distance": 36.32
+  },
+  {
+   "x": 67.55,
+   "z": -185.3,
+   "distance": 64.63
+  },
+  {
+   "x": 68.65,
+   "z": -307.8,
+   "distance": 187.14
+  },
+  {
+   "x": 70.26,
+   "z": -427,
+   "distance": 306.35
+  },
+  {
+   "x": 70.35,
+   "z": -431.7,
+   "distance": 311.05
+  },
+  {
+   "x": 69,
+   "z": -436,
+   "distance": 315.56
+  },
+  {
+   "x": 69,
+   "z": -453.65,
+   "distance": 333.21
+  }
+ ],
+ "cornerContinuity": {
+  "moral-left-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.51
+  },
+  "moral-right-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.98
+  },
+  "moral-left-far": {
+   "maxStepMm": 2.165,
+   "clearance": 1.51
+  },
+  "moral-right-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.98
+  },
+  "ugarte-left-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.51
+  },
+  "ugarte-right-near": {
+   "maxStepMm": 2.161,
+   "clearance": 1.98
+  },
+  "ugarte-left-far": {
+   "maxStepMm": 2.164,
+   "clearance": 1.51
+  },
+  "ugarte-right-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.98
+  },
+  "zela-left-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.57
+  },
+  "zela-right-near": {
+   "maxStepMm": 2.164,
+   "clearance": 1.79
+  },
+  "zela-left-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.57
+  },
+  "zela-right-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.79
+  }
+ },
+ "sightlines": {
+  "gate-portal": {
+   "clear": true,
+   "margin": "none",
+   "blockedSamples": 0
+  },
+  "moral-corner": {
+   "clear": true,
+   "margin": "none",
+   "blockedSamples": 0
+  },
+  "ugarte-corner": {
+   "clear": true,
+   "margin": "none",
+   "blockedSamples": 0
+  },
+  "forecourt-back": {
+   "clear": true,
+   "margin": 1.658503937007874,
+   "at": {
+    "x": 68.97354330708662,
+    "z": -436.0015748031496
+   },
+   "blockedSamples": 0
+  },
+  "park-entry": {
+   "clear": true,
+   "margin": 1.6132075471698113,
+   "at": {
+    "x": 39.970754716981126,
+    "z": -440.22264150943397
+   },
+   "blockedSamples": 0
+  },
+  "gate-tower": {
+   "clear": true,
+   "margin": 0.11106194690265525,
+   "at": {
+    "x": 60.47964601769912,
+    "z": -218.7066371681416
+   },
+   "blockedSamples": 0
+  }
+ }
+}
