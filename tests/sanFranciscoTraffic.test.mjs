@@ -1,0 +1,135 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+import {Raycaster,Vector3} from 'three/webgpu'
+
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+const {moralFlow,moralTraffic}=await server.ssrLoadModule('/src/sanFrancisco/traffic.ts')
+const {crowdSimulation}=await server.ssrLoadModule('/src/pedestrians.ts')
+const {roadBarriers}=await server.ssrLoadModule('/src/barriers.ts')
+const {createTraversal}=await server.ssrLoadModule('/src/traversal.ts')
+await server.close()
+const clear={x:65,z:-177}
+function setup(){
+  const sim=crowdSimulation()
+  const flow=moralFlow(sim)
+  const {road,conflict}=sim.crossings.list.find(c=>c.id==='moral')
+  const step=(n,player=clear)=>{for(let i=0;i<n;i++)flow.update(.05,player)}
+  return {sim,flow,road,conflict,step}
+}
+
+test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no parked cars',()=>{
+  assert.equal(moralFlow(crowdSimulation({district:false})),undefined)
+  function trace(){
+    const {flow,step,road,sim}=setup()
+    const arrivals=[]
+    let last
+    for(let i=0;i<3000;i++){
+      step(1)
+      const car=flow.vehicle
+      if(car){
+        if(last===undefined){assert.ok(car.x-car.w>road.x1+6);arrivals.push(i)}
+        else assert.ok(car.x<last)
+        assert.equal(car.z,flow.z)
+        assert.ok(car.z-car.d>road.z0 && car.z+car.d<road.z1)
+      }else if(last!==undefined)assert.ok(last+2.14<road.x0-5.5)
+      last=car?.x
+      for(const id of ['ugarte','zela'])assert.equal(sim.crossings.state(id).held,false)
+    }
+    assert.ok(arrivals.length>=4)
+    assert.notEqual(arrivals[1]-arrivals[0],arrivals[2]-arrivals[1])
+    return arrivals
+  }
+  assert.deepEqual(trace(),trace())
+})
+
+test('pause freezes a pass, tour and restart release holds, reduced motion suppresses new passes',()=>{
+  const {flow,sim,step}=setup()
+  step(160)
+  const x=flow.vehicle.x
+  assert.ok(sim.crossings.state('moral').held)
+  flow.update(0,clear)
+  assert.equal(flow.vehicle.x,x)
+  step(1,null)
+  assert.equal(flow.vehicle,undefined)
+  assert.ok(!sim.crossings.state('moral').held)
+  for(let i=0;i<600;i++)flow.update(.1,clear,true)
+  assert.equal(flow.vehicle,undefined)
+  step(160)
+  assert.equal(flow.vehicle.x,x)
+  for(let i=0;i<600;i++)flow.update(.1,clear,true)
+  assert.equal(flow.vehicle,undefined)
+  assert.ok(!sim.crossings.state('moral').held)
+})
+
+test('player or crossing stroller keeps the car behind the sidewalk, then smooth restart',()=>{
+  const {flow,sim,step,conflict}=setup()
+  const stroller=sim.people.find(p=>p.pushchair && p.district)
+  Object.assign(stroller,{x:68,z:flow.z})
+  step(300)
+  assert.ok(flow.vehicle.x-flow.vehicle.w>conflict.x1)
+  assert.equal(flow.speed,0)
+  assert.ok(sim.crossings.state('moral').held)
+  stroller.z=-175
+  step(80,{x:66,z:flow.z})
+  assert.equal(flow.speed,0)
+  assert.ok(!sim.crossings.state('moral').held)
+  step(1)
+  assert.ok(flow.speed>0 && flow.speed<.2)
+  step(230)
+  assert.equal(flow.vehicle,undefined)
+  assert.ok(!sim.crossings.state('moral').held)
+})
+
+test('live crowd clears multiple passes, including stroller nose and children',()=>{
+  const {sim,flow,conflict}=setup()
+  let passes=0,inside=false
+  for(let i=0;i<3000;i++){
+    sim.update(.05,clear)
+    flow.update(.05,clear)
+    const b=flow.vehicle
+    if(!b)continue
+    const crossing=b.x-b.w<conflict.x1 && b.x+b.w>conflict.x0
+    if(crossing && !inside)passes++
+    inside=crossing
+    if(crossing)assert.ok(sim.crossings.state('moral').held)
+    for(const p of sim.people){
+      if(p.gone || !p.district || Math.abs(p.x-b.x)>b.w+.4)continue
+      assert.ok(Math.abs(p.z-b.z)>b.d+(p.pushchair?1.15:.3),p.route)
+    }
+  }
+  assert.ok(passes>=3)
+})
+
+test('sprint from curb and side arm cannot penetrate a moving or stopped vehicle',()=>{
+  for(const side of [true,false]){
+    const {flow,step}=setup()
+    step(169)
+    const {x,z}=flow.vehicle
+    const player=createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8,{x:x-(side?3:6),z:z+(side?3:0)})
+    let closest=Infinity
+    for(let i=0;i<50;i++){
+      const b=flow.vehicle
+      player.blocks.push(b)
+      player.step(.05,side?0:1,side?-1:0,true)
+      player.blocks.pop()
+      flow.update(.05,player.feet)
+      const gap=Math.hypot(Math.max(0,Math.abs(b.x-player.feet.x)-b.w),Math.max(0,Math.abs(z-player.feet.z)-b.d))
+      closest=Math.min(closest,gap)
+      assert.ok(gap>.319)
+    }
+    assert.ok(closest<1)
+  }
+})
+
+test('visible rail banks leave the full body clear, including both mirrors',()=>{
+  const sim=crowdSimulation(),traffic=moralTraffic(sim)
+  const rails=roadBarriers()
+  rails.updateMatrixWorld()
+  for(let i=0;i<95;i++)traffic.update(.05,clear,false)
+  const b=traffic.vehicle
+  for(const dz of [-b.d,0,b.d]){
+    const ray=new Raycaster(new Vector3(100,.94,b.z+dz),new Vector3(-1,0,0),0,60)
+    assert.equal(ray.intersectObject(rails,true).length,0)
+  }
+})
