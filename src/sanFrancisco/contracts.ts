@@ -34,11 +34,19 @@ export function districtName(x:number,z:number){
 
 export const gardenLevel=district.section(south).street+.004
 export const churchLevel=gardenLevel+atriumLift
+/**
+ * West face of the nave on the garden side (ENV_45): the mapped footprint
+ * runs from X 62.6 at the tower to 62.9 at its north end. The platform and
+ * flight continue between the garden edge (divide) and this wall.
+ */
+export const naveX=62.7
+/** North face of the tower and front block, where the nave wall begins. */
+export const naveStart=-466.07
 // Render the underlying Zela walk separately, including the parts buried
 // under the steps. The player and footwear select the highest surface.
 export function routeBase(x:number,z:number){
   if(z>profile.blendStart)return
-  if(z<south && x>=west && x<=east && z>=(x<divide?north:front))return gardenLevel
+  if(z<south && x>=west && x<=east && z>=(x<naveX?north:front))return gardenLevel
   const h=district.height(x,z)
   if(h===undefined || z>=south+.8)return h
   return gardenLevel+(h-gardenLevel)*(z-south)/.8
@@ -82,22 +90,27 @@ function across(a:number,b:number,z:number,h:number){
 }
 across(left!.at,west,south-.5,6)
 across(east,right!.at,south-.5,6)
-across(west-1,divide+1,north-.5,7)
+across(west-1,naveX+1,north-.5,7)
 across(divide,east,front-.5,14)
 box(west-.5,(north+south)/2,1,south-north,6)
 box(east+.5,(front+south)/2,1,south-front,8)
-box(divide+.5,(north+front)/2,1,front-north,8)
+// The nave's west wall stands on the platform beside the garden (ENV_45).
+box(naveX+.5,(north+naveStart)/2,1,naveStart-north,12)
 /** The atrium's edge along Zela, at the top of the flight (ENV_42). */
 export const atriumEdge=south-atriumInset
 export const rails=[ [divide,church.fence.x-church.fence.width/2],
   [church.fence.x+church.fence.width/2,east] ] as const
 for(const [a,b] of rails)box((a+b)/2,atriumEdge,b-a,.15,1.65+churchLevel)
 
-// The rail runs the top of the garden flight to the church, leaving the
-// park link open at the Zela corner.
+// The rail runs the top of the garden flight the whole side (ENV_45),
+// leaving the park link open at the Zela corner and a gate opposite the
+// side chapel's portal.
 const railStart=atriumEdge-3.5
-export const gardenRail={x:divide,z:(railStart+front)/2,width:.15,depth:railStart-front,top:churchLevel+1.65,yaw:0}
-walls.push(gardenRail)
+export const chapelZ=-474.6
+const rail=(a:number,b:number)=>({x:divide,z:(a+b)/2,width:.15,depth:a-b,top:churchLevel+1.65,yaw:0})
+export const gardenRails=[rail(railStart,chapelZ+1.8),rail(chapelZ-1.8,north+.1)]
+export const gardenRail=gardenRails[0]!
+walls.push(...gardenRails)
 export const groves=[14,33].flatMap(x=>[-449,-462,-475].map(z=>({x,z})))
 export const marker=park.memorial
 export const props:Solid[]=[...groves.map(p=>({...p,width:.6,depth:.6,top:5+gardenLevel,yaw:0})),

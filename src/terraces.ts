@@ -2,7 +2,7 @@ import {BoxGeometry,BufferGeometry,Float32BufferAttribute,PlaneGeometry} from 't
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
 import {approaches,lane,laneHeight,laneRamp,streetLevel} from './passageLayout'
-import {district,precinct} from './sanFrancisco/contracts'
+import {district,precinct,naveX} from './sanFrancisco/contracts'
 
 // World-space slab UVs are assigned by plaza.pavedSurface after assembly.
 function grid(xs:number[],zs:number[],height:(x:number,z:number)=>number){
@@ -91,6 +91,8 @@ export function parkPaving(){
   for(let i=0;i<=atrium.count;i++){
     const run=i*atrium.going
     parts.push(slab(divide-run,east,front,edge+run,base+atriumLift-atrium.rise*i,atrium.rise+.012))
+    // The platform and flight continue along the nave to the north wall (ENV_45).
+    parts.push(slab(divide-run,naveX+.4,north-.5,front,base+atriumLift-atrium.rise*i,atrium.rise+.012))
   }
   return mergeGeometries(parts)
 }

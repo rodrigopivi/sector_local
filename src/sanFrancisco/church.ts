@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart} from '../broadleaf'
 import {coursedStone,streetBatch} from '../streetFacade'
 import {atriumLift} from '../elevations'
-import {atriumEdge,precinct,gardenRail,type DistrictBuilder,type Solid} from './contracts'
+import {atriumEdge,precinct,gardenRails,naveX,naveStart,chapelZ,type DistrictBuilder,type Solid} from './contracts'
 
 // Provisional relief dimensions from the street photographs. Local offsets are
 // measured from the portal at pavement level, positive Z towards Zela.
@@ -61,6 +61,10 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   part(ramp,(outer+split)/2,rise/2,landing+run/2,shadow)
   function height(x:number,z:number){
     const u=x-X,v=z-Z
+    // The side chapel's three steps rise from the garden-side platform.
+    const out=chapel.face-u
+    if(out>=0 && out<chapel.flight && Math.abs(v-chapel.v)<=chapel.width/2)
+      return Y+chapel.step*(3-Math.floor(out/chapel.going))
     if(u<left||u>right||v<0||v>=gate)return
     if(Math.abs(u)>outer)return Y
     if(v<=landing)return Y+rise
@@ -87,18 +91,100 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
     }
   }
 
-  const sideZ=gardenRail.z-Z
-  solid(left,sideZ,gardenRail.width,gardenRail.depth,1.7)
-  for(const h of [.23,1.28,1.42])block(left,h,sideZ,.075,.048,gardenRail.depth,iron)
-  for(let i=0;i<=35;i++){
-    const v=sideZ-gardenRail.depth/2+i*gardenRail.depth/35
-    block(left,.77,v,.04,1.54,.04,iron)
-    part(new CylinderGeometry(.006,.055,.16,4),left,1.62,v,iron,metal)
+  // The garden rail runs the whole side, with a gate before the chapel.
+  for(const rail of gardenRails){
+    const sideZ=rail.z-Z
+    solid(left,sideZ,rail.width,rail.depth,1.7)
+    for(const h of [.23,1.28,1.42])block(left,h,sideZ,.075,.048,rail.depth,iron)
+    const n=Math.ceil(rail.depth/.5)
+    for(let i=0;i<=n;i++){
+      const v=sideZ-rail.depth/2+i*rail.depth/n,end=i===0||i===n
+      block(left,end?.85:.77,v,end?.1:.04,end?1.7:1.54,end?.1:.04,iron)
+      part(new CylinderGeometry(.006,.055,.16,4),left,1.62,v,iron,metal)
+    }
+  }
+
+  // The nave's west elevation on the garden side (ENV_45): ashlar on a
+  // plinth, two stepped buttresses, small deep windows high in the wall
+  // and the side chapel's frontispiece with its own short stair.
+  const naveU=naveX-X,top=12.4,back=7.2
+  const vN=precinct.north-1-Z,vS=naveStart-Z+.2,nave=(vN+vS)/2,length=vS-vN
+  block((naveU+back)/2,(top-.3)/2,nave,back-naveU,top+.3,length)
+  solid((naveU+back)/2,nave,back-naveU,length,top)
+  block(naveU-.1,.29,nave,.2,.58,length,shadow)
+  block(naveU-.12,top-.42,nave,.24,.16,length,shadow)
+  block(naveU-.2,top-.2,nave,.4,.28,length)
+  for(const v of [-16.1,-25.9]){
+    for(const [w,d,h] of [[1.9,1.25,9.6],[1.7,.8,top+.5]] as const)block(naveU-d/2,h/2,v,d,h,w)
+    part(new BoxGeometry(1.3,.24,1.95).rotateZ(.62),naveU-.62,9.7,v,shadow)
+    solid(naveU-.62,v,1.25,1.9,top)
+  }
+  function sidePart(shape:Shape,v:number,y:number,u:number,d:number,c:number){
+    part(new ExtrudeGeometry(shape,{depth:d,bevelEnabled:false,curveSegments:14}).rotateY(-pi/2),u,y,v,c)
+  }
+  function sideArch(v:number,y:number,u:number,r:number,w:number,d:number,c:number){
+    const a=new Shape()
+    a.absarc(0,0,r+w,0,pi,false)
+    a.absarc(0,0,r,pi,0,true)
+    sidePart(a,v,y,u,d,c)
+  }
+  function sideWindow(v:number,y:number,w:number,h:number){
+    block(naveU-.02,y,v,.06,h,w,0x2a2522)
+    block(naveU-.09,y,v,.12,h+.36,w+.36,shadow)
+    block(naveU-.02,y,v,.1,h-.12,w-.12,0x2a2522)
+    for(let i=-1;i<=1;i++)block(naveU-.16,y,v+i*w/4,.03,h,.03,iron)
+    block(naveU-.18,y-h/2-.2,v,.3,.14,w+.5)
+  }
+  for(const v of [-14.2,-28.4])sideWindow(v,9.2,1.05,1.2)
+  // The tower base's own garden face: plinth and one deep window.
+  block(left-.1,.29,-6.42,.2,.58,12)
+  block(left-.12,13.18,-6.42,.24,.16,12,shadow)
+  block(left+.02,9.6,-7.4,.06,1.3,1.1,0x2a2522)
+  block(left-.07,9.6,-7.4,.12,1.66,1.46,shadow)
+  for(let i=-1;i<=1;i++)block(left-.14,9.6,-7.4+i*.27,.03,1.3,.03,iron)
+  block(left-.16,8.75,-7.4,.3,.14,1.6)
+  const chapel={v:chapelZ-Z,face:naveU-.42,width:3.3,step:.15,going:.32,flight:.96}
+  const cv=chapel.v,sill=3*chapel.step
+  sideWindow(cv,10.1,.95,1.05)
+  // Frontispiece: a shallow slab with paired pilasters, entablature,
+  // a niche with its figure, and a coped gable.
+  block(naveU-.21,3.9,cv,.42,7.8,5.3)
+  const cr=1.08,lintel=sill+3.1
+  const door=new Shape()
+  door.moveTo(-cr,0)
+  door.lineTo(cr,0)
+  door.absarc(0,lintel-sill,cr,0,pi,false)
+  door.closePath()
+  sidePart(door,cv,sill,naveU-.36,.08,0x6e4526)
+  for(const k of [-1,1]){
+    block(naveU-.43,sill+(lintel-sill)/2,cv+k*cr/2,.05,lintel-sill-.1,cr-.08,0x7b4f2a)
+    for(let j=0;j<4;j++)block(naveU-.47,sill+.5+j*.8,cv+k*cr/2,.04,.06,cr-.25,iron)
+    for(const p of [1.55,2.05])block(naveU-.5,sill+(lintel-sill)/2,cv+k*p,.34,lintel-sill,.32,lime)
+    block(naveU-.52,lintel+.05,cv+k*1.8,.4,.18,.75,lime)
+  }
+  sideArch(cv,lintel,naveU-.42,cr,.28,.12,lime)
+  block(naveU-.5,lintel+1.5,cv,.4,.2,4.6,lime)
+  block(naveU-.56,lintel+1.7,cv,.48,.14,4.8,shadow)
+  block(naveU-.47,lintel+2.5,cv,.12,1.25,.8,0x8f8576)
+  sideArch(cv,lintel+3.1,naveU-.47,.4,.12,.16,lime)
+  for(const k of [-1,1])block(naveU-.5,lintel+2.5,cv+k*.48,.22,1.3,.16,lime)
+  part(new CylinderGeometry(.13,.18,.95,8),naveU-.62,lintel+2.48,cv,0xcfc7b8)
+  part(new SphereGeometry(.12,8,6),naveU-.62,lintel+3.07,cv,0xcfc7b8)
+  for(const k of [-1,1])part(new BoxGeometry(.22,.16,2.7).rotateX(k*.42),naveU-.42,7.85+.52,cv+k*1.2,shadow)
+  solid(naveU-.25,cv,.5,5.3,7.8)
+  // Three steps, lowest the longest, held between low parapets.
+  for(let k=1;k<=3;k++){
+    const out=chapel.flight-(k-1)*chapel.going
+    block(chapel.face-out/2,k*chapel.step/2,cv,out,k*chapel.step,chapel.width,0xbdb2a2)
+  }
+  for(const k of [-1,1]){
+    block(chapel.face-chapel.flight/2,.33,cv+k*(chapel.width/2+.13),chapel.flight,.66,.26,shadow)
+    solid(chapel.face-chapel.flight/2,cv+k*(chapel.width/2+.13),chapel.flight,.26,.66)
   }
 
   // Seal both returns. Keep the entire park edge south of the tower open.
   // The east return still reaches Zela's building line beside the flight.
-  for(const [u,start,end,h] of [[left+.5,north-Z,0,8],[right+.5,0,south-Z,8]] as const){
+  for(const [u,start,end,h] of [[right+.5,0,south-Z,8]] as const){
     block(u,h/2,(start+end)/2,1,h,end-start)
     solid(u,(start+end)/2,1,end-start,h)
   }
