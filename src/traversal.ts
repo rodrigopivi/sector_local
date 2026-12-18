@@ -1,3 +1,4 @@
+import { districtFloor, walls, props } from './sanFrancisco/contracts'
 import { stairPlan, frontage } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
@@ -143,6 +144,7 @@ export function collisionLayout(bays:Counts,floor:number){
     block({x:x+Math.sign(x)*10,z:z+Math.sign(z)*10},20.4,20.4)
 
   // Keep the same array for the follow camera and collider overlays.
+  for(const b of [...walls,...props])block(b,b.width,b.depth,b.yaw,b.top)
   const groundBlocks=blocks.slice()
   function select(edge:typeof galleries[number],level:number){
     blocks.length=0
@@ -171,6 +173,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
     stairPace=0
+    const routeY=districtFloor(p.x,p.z)
+    if(routeY!==undefined)return routeY
     // Switch the horizontal collision set halfway up each enclosed run.
     // The two sets have identical side clearances there. Airborne height
     // never selects a floor, so jumping cannot bypass a wall or railing.

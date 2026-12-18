@@ -1,3 +1,5 @@
+import { district } from './sanFrancisco/contracts'
+import { routePreview, routeWalks } from './sanFrancisco/route'
 import { passageDining, sidewalkPaving } from './passageDining'
 import { portalDimensions } from './portalStairs'
 import { lane, approaches, laneHeight, laneRamp, streetLevel } from './passageLayout'
@@ -58,15 +60,16 @@ export async function plazaScene(detailed:boolean) {
     surface('sillar/','.png'),streetPreview(),skyline()
   ])
   scene.add(horizon)
-  const road=new PlaneGeometry(300,300).rotateX(-Math.PI/2)
+  const road=new PlaneGeometry(300,700).rotateX(-Math.PI/2).translate(0,0,-200)
   const uv=road.getAttribute('uv')
-  for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*150,uv.getY(i)*150)
+  for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*150,uv.getY(i)*350)
   const street=new Mesh(road,weathered(paving,true))
   street.material.emissiveNode=passagePools()
   street.position.y=streetLevel
   street.receiveShadow=true
   scene.add(street)
-  scene.add(streets(sillar),roadBarriers())
+  scene.add(streets(sillar),roadBarriers(),routePreview({layout:district,stone:sillar}).group)
+  pavedSurface(routeWalks())
   const left=approaches[0].outer,right=approaches[1].outer
   const pavingStrip=new PlaneGeometry(right-left,1,1,3).rotateX(-Math.PI/2)
   const vertices=pavingStrip.getAttribute('position')

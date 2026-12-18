@@ -418,7 +418,7 @@ export function streets(source:MeshStandardMaterial){
       // Turn the outer building line back at the setback. Keep both
       // junctions clear all the way to the northern street closures.
       front(outer,setback-8, -sx,0,16,10.6,i*2+29,true)
-      front(outer,setback-24,-sx,0,16,8.5+i,i+1,true)
+      front(outer,setback-(sx>0?21:24),-sx,0,sx>0?10:16,8.5+i,i+1,true)
       flush(wall)
       return
     }
@@ -457,7 +457,8 @@ export function streets(source:MeshStandardMaterial){
     for(let i=-5;i<=5;i++){
       const seed=i+5+(sign+1)*4
       const depth=130,h=6.9+seed*7%5
-      terrace(i*24,sign*depth,0,-sign,h,seed)
+      // Open the north backdrop only where Calle San Francisco continues.
+      if(sign>0 || i!==2 && i!==3)terrace(i*24,sign*depth,0,-sign,h,seed)
       terrace(sign*depth,i*24,-sign,0,h,seed+3)
     }
   }

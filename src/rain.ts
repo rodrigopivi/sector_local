@@ -1,3 +1,4 @@
+import { district, precinct } from './sanFrancisco/contracts'
 import {
   BufferGeometry, DataTexture, LinearFilter, RedFormat, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
   MeshStandardNodeMaterial, type Scene, type Matrix4, type PerspectiveCamera,
@@ -27,12 +28,22 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // The two side corridors overlap the lane at its ends. No opening through
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
-  if(z> -67 || z< -127)return -1
+  if(z<district.profile.blendStart){
+    if(z<precinct.south){
+      const {west,east,north,divide,front}=precinct
+      return Math.min(x-west,east-x,Math.max(Math.min(divide-x,z-north),z-front))-.45
+    }
+    const {edges}=district.section(z)
+    let d=Math.min(x-edges[0],edges[3]-x)
+    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0,c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
+    return d-.45
+  }
+  if(z> -67)return -1
   let open=Math.min(z-lane.shops-.32,lane.rear-z-.32,x-lane.west+.7,lane.east+.7)
   for(const a of approaches){
     const side=Math.sign(a.inner)
     const outer=z<setback?a.outer:a.x+(z<a.z-15?.8*side:0)
-    open=Math.max(open,Math.min((x-a.inner)*side-.36,(outer-x)*side-.42,z+127,-67-z))
+    open=Math.max(open,Math.min((x-a.inner)*side-.36,(outer-x)*side-.42,side<0?z+127:1,-67-z))
   }
   if(open>0 && z<lane.rear){
     for(const t of shades){
@@ -49,6 +60,7 @@ function passageMask(){
   const w=1440,h=640,data=new Uint8Array(w*h)
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
     const d=passageClearance((i+.5)/10-67,(j+.5)/10-129)
+    if(j<2)continue
     data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
   }
   const map=new DataTexture(data,w,h,RedFormat)
@@ -95,6 +107,12 @@ function shower(clock:ReturnType<typeof elapsed>){
     }
     if(clear)drop(x,z)
   }
+  for(let i=0;i<20000;i++){
+    const z=-127-random()*357
+    const x=z<precinct.south?random()*84:district.section(z).axis+(random()-.5)*21
+    // The farthest point of the slanted streak is just over one metre away.
+    if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+  }
   const geo=new BufferGeometry()
   geo.setAttribute('position',new Float32BufferAttribute(positions,3))
   geo.setAttribute('drop',new Float32BufferAttribute(params,3))
@@ -127,7 +145,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const p=positionWorld.xz
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
   const coverage=texture(passageMask(),p.add(vec2(67,129)).div(vec2(144,64))).r
-  const exposed=distance.smoothstep(0,.92).max(coverage)
+  const exposed=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){
     const mat=new MeshStandardNodeMaterial({map:source.map,normalMap:source.normalMap,
