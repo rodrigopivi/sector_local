@@ -78,3 +78,24 @@ The base body is a statue. On the branch, the frames show the head turning and t
 - **Arrival timing:** idle starts at the same delay after every stop.
 - **Looking at things:** gaze does not look at nearby residents or landmarks.
 - **Phones:** not tested on a physical phone.
+
+## Backpack removal (separate commit)
+
+On request, the protagonist no longer carries a backpack. The removed parts are the canvas pack, its leather base, rolled flap, front pocket, top handle and webbing, both shoulder straps, the leather tabs, brass buckles and loops, the cross stitching, the embroidered patch and the zipper pull. These were 21 lines in `src/protagonist.ts` and the unused `canvas` colour. The blue hoodie, hood, rolled edges, both drawcords and their aglets, the hair, the face and all animation code are unchanged. The pedestrians' own `pack` style is untouched.
+
+Captures use [idle.mjs](idle.mjs) at the same settings as above, on the build with the pack removed.
+
+| View | WebGPU | WebGL 2 |
+| --- | --- | --- |
+| Idle, rear | [webp](stills/nopack-webgpu-rear.webp) · [sheet](stills/nopack-webgpu-rear-sheet.jpg) | [webp](stills/nopack-webgl2-rear.webp) |
+| Idle, front | [webp](stills/nopack-webgpu-front.webp) | [webp](stills/nopack-webgl2-front.webp) |
+| First step and stop | [webp](stills/nopack-webgpu-start.webp) · [sheet](stills/nopack-webgpu-start-sheet.jpg) | [webp](stills/nopack-webgl2-start.webp) |
+
+[nopack-back-zoom.jpg](stills/nopack-back-zoom.jpg) shows the back at 3× zoom: with the pack, then without it on WebGPU, then without it on WebGL 2.
+
+- **Back of the hoodie:** the fabric is closed and continuous from the hood to the dark hem band, with the same fold shading as the sides. It has no holes, floating strap ends or leftover buckles. The hood now reads as a soft roll across the shoulders.
+- **Arms:** the arms keep the clearance they had around the pack, so they hang slightly away from the torso. That looks natural on the hoodie, and changing it would affect walking, so it stays.
+- **Movement and camera:** feet and root stay fixed while idle (1 distinct position on both backends), and the upper facade patch is unchanged.
+- **Size:** 63,948 → 60,096 triangles (−3,852). There are still 16 meshes, because the pack was merged into the chest mesh, so draws are unchanged. Main JS goes from 1,066,462 to 1,065,186 B (gzip 328,107 → 327,575).
+- **Tests:** the focused idle, gait, jump, turn, follow, portal stair and pedestrian tests pass 88/88 ([focused-test-nopack.txt](focused-test-nopack.txt)). `npm test` passes 313/313 ([npm-test-nopack.txt](npm-test-nopack.txt)).
+- **Out-of-scope comment:** a comment in `src/gait.ts` (line 91) still says the elbows clear "the pack and hoodie". That file is outside the ANIM_05 scope, so it is left for its owner.

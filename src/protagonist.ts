@@ -16,7 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 type Ring=[number,number,number,number?]
 type XYZ=[number,number,number]
 const blue=0x3082df,fold=0x194b93,denim=0x57584f,boot=0x353940,sole=0x25252a
-const skin=0xd58d63,hair=0x241916,canvas=0x254949,leather=0x81482b,brass=0xd0a365
+const skin=0xd58d63,hair=0x241916,leather=0x81482b,brass=0xd0a365
 const tau=Math.PI*2
 
 export function protagonist(){
@@ -33,7 +33,7 @@ export function protagonist(){
   function add(geometry:BufferGeometry,tint:number){
     const g=geometry.index ? geometry.toNonIndexed() : geometry
     const p=g.getAttribute('position'),colors=[],color=new Color(tint)
-    const fabric=tint===blue||tint===denim||tint===canvas||tint===fold
+    const fabric=tint===blue||tint===denim||tint===fold
     const uv=g.getAttribute('uv')
     for(let i=0;i<p.count;i++){
       const y=p.getY(i),x=p.getX(i),z=p.getZ(i)
@@ -126,27 +126,6 @@ export function protagonist(){
     cord(0xdcd4c1,.003,[s*.034,.48,-.105],[s*.049,.392,-.125],[s*.036,h,-.125])
     cord(brass,.0036,[s*.036,h,-.125],[s*.035,h-.016,-.124])
   }
-  // Waxed canvas pack with a leather base, rolled flap, straps and brass tabs.
-  form(canvas,0,[[.028,.113,.062,.169],[.067,.149,.093,.175],[.313,.152,.089,.171],
-    [.369,.137,.082,.169],[.405,.102,.054,.166]],.59)
-  form(leather,0,[[.026,.117,.065,.171],[.049,.143,.087,.175],[.094,.153,.096,.175]],.59)
-  form(0x325657,0,[[.242,.136,.077,.201],[.265,.15,.086,.19],[.35,.15,.084,.18],[.389,.12,.071,.173]],.59)
-  form(0x1e3839,0,[[.12,.097,.028,.268],[.133,.115,.037,.266],[.213,.114,.038,.264],[.23,.1,.03,.264]],.54)
-  cord(0xb68457,.003,[-.1,.2,.298],[0,.2,.305],[.097,.2,.298])
-  cord(boot,.009,[-.057,.375,.166],[0,.423,.166],[.057,.375,.166])
-  for(const s of [-1,1]){
-    cord(0x233737,.023,[s*.135,.355,.168],[s*.139,.48,.069],[s*.144,.48,-.068],
-      [s*.131,.332,-.098],[s*.142,.171,-.054],[s*.15,.092,.046],[s*.123,.11,.154])
-    cord(leather,.013,[s*.086,.357,.249],[s*.086,.269,.274],[s*.086,.233,.271])
-    oval(brass,s*.086,.255,.281,.017,.012,.004)
-    cord(0x62807a,.002,[s*.112,.138,.29],[s*.114,.212,.29],[s*.1,.227,.284],[0,.23,.293])
-    cord(0xb47851,.002,[s*.145,.083,.239],[s*.12,.083,.257],[0,.083,.272])
-    cord(brass,.0025,[s*.071,.249,.282],[s*.071,.267,.282],[s*.101,.267,.282],[s*.101,.249,.282],[s*.071,.249,.282])
-  }
-  // Embroidered ridge patch and a small zipper pull.
-  oval(0xd39855,0,.311,.277,.039,.03,.005)
-  cord(0xffedcf,.004,[-.029,.305,.282],[-.01,.323,.282],[.002,.31,.282],[.013,.318,.282],[.028,.304,.282])
-  cord(brass,.004,[.071,.2,.305],[.066,.179,.309],[.073,.175,.309])
   finish(chest)
 
   const head=joint(chest,0,.55,-.018)
