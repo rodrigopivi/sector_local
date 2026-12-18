@@ -72,3 +72,5 @@ Full numbers are in [before](views/before.json), [after](views/after.json), [bef
 - The earlier run's intermittent "Caminar" check also passed twice in isolation.
 - Both match the cold-start WebGL stalls recorded in ENV_38, now tracked by CORE_10.
 - The park builds somewhat more garden geometry at startup, so CORE_10 should include it in its first-view profiling.
+
+After merging `main` with CORE_10's first-view fixes, the file-by-file suite passes 433/433, including both WebGL 2 startup checks ([combined log](npm-test-combined.txt)).
