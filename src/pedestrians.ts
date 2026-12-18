@@ -521,8 +521,12 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?
   function accompany(p:Person,dt:number,still:boolean){
     const a=p.guardian!
     p.gone=a.gone
-    // Children in San Francisco stand on their own step or curb.
-    p.y=p.district?ground(p.x,p.z):a.y
+    // Children in San Francisco stand on their own step or curb, easing
+    // over each riser like the adults.
+    if(p.district){
+      const y=ground(p.x,p.z)
+      p.y=Math.abs(y-p.y)<.3?p.y+(y-p.y)*(1-Math.exp(-dt/.09)):y
+    }else p.y=a.y
     if(still || p.gone){p.speed=p.travel=0;return}
     // Prefer the outside of the path. Fall in behind on tight bends.
     const c=Math.cos(a.yaw),s=Math.sin(a.yaw)
