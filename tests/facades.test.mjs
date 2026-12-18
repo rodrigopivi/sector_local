@@ -9,6 +9,7 @@ const {portales}=await server.ssrLoadModule('/src/portales.ts')
 const {frontage,stairPlan}=await server.ssrLoadModule('/src/portalStairs.ts')
 const {lane,approaches}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {bayLayout}=await server.ssrLoadModule('/src/bays.ts')
+const {cathedral}=await server.ssrLoadModule('/src/cathedral.ts')
 await server.close()
 const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
 const street=streets(stone)
@@ -73,4 +74,52 @@ test('arcade door linings and side windows have a single exposed reveal',()=>{
 test('the rear gate lintel does not duplicate the two flanking walls',()=>{
   for(const x of [lane.gate-7.25,lane.gate+.34,lane.gate+6.42])
     single(depths(street,[x,8.81,lane.rear-3],[0,0,1]),3)
+})
+
+test('the six arcade corners have one front cap and a separate stone return',()=>{
+  for(const name of ['Flores','Municipal','San Agustín']){
+    const {length}=frontage(name)
+    const group=portales(name,length,15,6.8,stone)
+    group.updateMatrixWorld()
+    for(const sign of [-1,1])for(const y of [2.17,8.93]){
+      const x=sign*(length/2-.031)
+      const hits=depths(group,[x,y,-4],[0,0,-1])
+      single(hits,1.75)
+      assert.ok(hits[0]<1.71)
+      single(depths(group,[sign*(length/2+1),y,-5.972],[-sign,0,0]),1)
+    }
+    const sidePitch=name==='Flores'?3.6:name==='Municipal'?3.75:4
+    for(const sign of [-1,1]){
+      const z=-5.75-sidePitch*(sign===1?1.5:name==='Flores'?3.5:2.5)
+      single(depths(group,[sign*(length/2+.031),.62,z],[0,0,-1]),2.19/2)
+      single(depths(group,[sign*(length/2-.032),3,z],[0,1,0]),1.43)
+    }
+    const {pitch}=bayLayout(length,15,6.8)
+    // Centre bay, variant (7+1)%3 = 2.
+    const half=Math.min(2.48,pitch*.39)/2
+    for(const sign of [-1,1])
+      single(depths(group,[sign*3,3.837,-5.052],[-sign,0,0]),3-half-.26)
+  }
+})
+
+test('street plinths, restaurant ends and rear doorway have unique exterior faces',()=>{
+  for(const [x,z,sign] of [[lane.west,-74,-1],[lane.east,-72,1]]){
+    single(depths(street,[x-sign*.083,.317,z+1],[0,0,-1]),1)
+    single(depths(street,[x+sign*2,3.14,lane.shops-.8],[-sign,0,0]),2)
+    single(depths(street,[lane.gate,2.17,lane.rear+.143],[sign,0,0]),1.55)
+  }
+})
+
+test('both Cathedral side arches support every projecting column down to pavement',()=>{
+  const length=frontage('Cathedral').length
+  const {root}=cathedral(length,52,stone)
+  root.updateMatrixWorld()
+  for(const s of [-1,1])for(const a of [-1,1])for(const b of [-1,1])for(const c of [-1,1]){
+    const z=7.65-s*(a*6.05+b*.82)
+    const x=s*(length/2-.6+c*3)
+    for(const y of [.19,.61,.78]){
+      const hit=depths(root,[x,y,z],[-s*c,0,0])[0]
+      assert.ok(hit<.68,'missing footing at '+[x,y,z]+' distance '+hit)
+    }
+  }
 })

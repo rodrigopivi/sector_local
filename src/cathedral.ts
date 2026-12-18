@@ -44,13 +44,13 @@ export function cathedral(length:number, spacing:number,stone:MeshStandardMateri
   function box(x:number,y:number,z:number,w:number,h:number,d:number,color=limestone,mat=stone,angle=0) {
     add(new BoxGeometry(w,h,d).rotateZ(angle),color,x,y,z,mat)
   }
-  function shaft(x:number,y:number,z:number,r:number,h:number,color=white,segments=16) {
+  function shaft(x:number,y:number,z:number,r:number,h:number,color=white,segments=16,sharedBase=false) {
     add(new CylinderGeometry(.89*r,r,h,segments),color,x,y,z)
     for(const sign of sides) {
       const end=y+sign*h/2
       for(const [offset,scale] of [[0,1.21],[.14,1.36]] as const)
         add(new CylinderGeometry(r*scale,r*scale,.15,segments),color,x,end+sign*offset,z)
-      box(x,end+sign*.33,z,2.85*r,.23,2.85*r)
+      if(sign>0 || !sharedBase)box(x,end+sign*.33,z,2.85*r,.23,2.85*r)
     }
   }
   // Carved leaves flare out from a dark neck ring below the abacus.
@@ -343,8 +343,15 @@ export function cathedral(length:number, spacing:number,stone:MeshStandardMateri
     for(let j=0;j<42;j++)box(s*(8+j*.57),18.06,.84,.24,.32,.24,white,fine)
     for(const a of sides){
       box(a*6.05,8.5,0,3.45,17,2.64)
-      for(const b of sides) for(const c of sides)
-        shaft(a*6.05+b*.82,8.23,c*1.36,.7,14.2)
+      // A common stone footing carries both columns on each face.
+      // The shaft's square base ends 0.445 m below the cylinder.
+      const footing=8.23-14.2/2-.445
+      box(a*6.05,footing/2,0,3.68,footing,4.76,grey)
+      for(const c of sides){
+        // One continuous pad instead of two intersecting square bases.
+        box(a*6.05,footing+.115,c*1.36,1.64+2.85*.7,.23,2.85*.7)
+        for(const b of sides)shaft(a*6.05+b*.82,8.23,c*1.36,.7,14.2,white,16,true)
+      }
     }
     // Low closed double gates beneath the tall transverse arches.
     // The three openings in the long plaza fence stay clear.

@@ -5,8 +5,6 @@ main { top: 4%; color: #172c38; }
 h1 { margin: 0; font: normal clamp(2rem, 5vmin, 4rem) Georgia, serif; letter-spacing: -.045em; }
 p, footer { font: 600 .7rem system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
 footer { bottom: 5%; color: #172c38; background: #fff4dfed; width: fit-content; margin: auto; padding: .55rem 1rem; }
-.credit { display:none }
-.plaza .credit { display:block;position:fixed;right:0;bottom:0;background:#fff9;color:#182334;font:11px system-ui;padding:2px 5px }
 .plaza canvas { touch-action:none;cursor:grab }
 .plaza main { top:20px;left:24px;right:auto;text-align:left }
 .plaza h1 { font-size:clamp(22px,4vw,38px) }
@@ -23,7 +21,6 @@ input { accent-color:#ffd297;width:min(30vw,220px) }
 nav button {background:none;border:0;color:#fff2da;cursor:pointer;font:inherit;padding:6px}
 nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
 @media(max-width:870px){.switch{bottom:94px} nav:has(button){gap:0;max-width:94vw;overflow-x:auto;padding:7px;font-size:12px}}
-.credit a { color: inherit }
 .lighting {position:fixed;left:50%;transform:translateX(-50%);bottom:102px;background:#14232def;border-radius:24px;padding:4px;display:flex}
 .lighting button {color:#fff2da;background:none;border:0;padding:8px 13px;border-radius:20px;cursor:pointer;font:13px system-ui}
 .lighting button[aria-pressed=true]{background:#ffda9e;color:#172c38}
@@ -63,6 +60,7 @@ nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
 .walk-hud .pad.sprinting {border:2px solid #ffda9e;box-shadow:0 0 0 6px #ffda9e50}
 .walk-hud .explore {bottom:90px;background:#14232def;color:#fff2da;border:1px solid #fff6}
 .walk-pause {max-width:min(440px,80vw);box-sizing:border-box;background:#132532f5;color:#fff2da;border:1px solid #ffe4bc44;border-radius:18px;padding:30px;text-align:center}
+.walk-pause .sources {margin-top:12px;font:11px system-ui;color:#e4dacf}
 .walk-pause::backdrop {background:#07182182}
 .walk-pause small {font:600 11px system-ui;letter-spacing:.16em;color:#ffda9e}
 .walk-pause h2 {font:normal 36px Georgia,serif;margin:12px 0}

@@ -25,7 +25,9 @@ export function cathedralBlock(batch:StreetBatch){
       // Return the base and projecting crown along the side streets.
       const wall=l===west?l:r
       for(const [y,w,h] of [[.32,.32,.69],[9.85,.37,.27],[10.63,.7,.24]] as const)
-        box(wall,y,(far+near)/2,w,h,near-far,y<1?grey:trim)
+        // Stop the side courses at the masonry instead of casting
+        // a second cap across its front and rear faces.
+        box(wall+(l===west?-1:1)*w/4,y,(far+near)/2,w/2,h,near-far,y<1?grey:trim)
       for(let i=0;i<6;i++){
         const z=near-2.4-i*7.1
         box(wall,4.86,z,.45,9.77,1.08)
@@ -59,7 +61,8 @@ export function cathedralBlock(batch:StreetBatch){
   // Paired leaves, iron straps, stone jambs, mouldings and a simple cross.
   for(const sign of [-1,1]){
     const x=gate+sign*1.84
-    box(x,2.25,rear,.58,4.5,.45,trim)
+    // The wall itself forms the inner reveal behind this facing.
+    box(x,2.25,rear-.1125,.58,4.5,.225,trim)
     box(x,.47,rear,.76,.94,.61,grey)
     for(const y of [1,4.22,4.43])box(x,y,rear,.83,.14,.65,trim)
     for(const y of [.75,2.15,3.57]){
@@ -74,5 +77,8 @@ export function cathedralBlock(batch:StreetBatch){
   box(gate,6.48,rear-.23,.19,1.75,.22,trim)
   box(gate,6.82,rear-.21,1.08,.18,.19,trim)
   // Solid end returns between the new shop row and the background terrace.
-  for(const x of [west+.34,east-.34])box(x,3.6,shops-3.55,.68,7.3,6.5)
+  // Begin behind the 1.364 m shop backing, keeping the same far edge.
+  const end=shops-6.8,start=shops-1.364
+  for(const [x,h] of [[west+.34,6.1],[east-.34,7.4]] as const)
+    box(x,(h-.05)/2,(start+end)/2,.68,h+.05,start-end)
 }
