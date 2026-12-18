@@ -1,0 +1,136 @@
+{
+  "backend": "WebGPU",
+  "1-street": {
+    "pose": [
+      68,
+      1.65,
+      -404,
+      69,
+      5,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.8,
+    "drawsMedian": 33,
+    "drawsMax": 33,
+    "cpuMedianMs": 2.3,
+    "cpuP95Ms": 3.9
+  },
+  "1-gate": {
+    "pose": [
+      61,
+      1.65,
+      -120.75,
+      69,
+      6,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.4,
+    "drawsMedian": 62,
+    "drawsMax": 62,
+    "cpuMedianMs": 2.6,
+    "cpuP95Ms": 4.2
+  },
+  "1-moral": {
+    "pose": [
+      68,
+      1.65,
+      -185,
+      69,
+      5,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.5,
+    "drawsMedian": 39,
+    "drawsMax": 39,
+    "cpuMedianMs": 2.3,
+    "cpuP95Ms": 4.7
+  },
+  "1-ugarte": {
+    "pose": [
+      69,
+      1.65,
+      -308,
+      69,
+      5,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.6,
+    "drawsMedian": 34,
+    "drawsMax": 34,
+    "cpuMedianMs": 3.5,
+    "cpuP95Ms": 4.9
+  },
+  "1-zela": {
+    "pose": [
+      69,
+      1.65,
+      -428,
+      67,
+      9,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.7,
+    "drawsMedian": 32,
+    "drawsMax": 32,
+    "cpuMedianMs": 3,
+    "cpuP95Ms": 4.5
+  },
+  "1-door": {
+    "pose": [
+      69,
+      1.65,
+      -443,
+      69,
+      4,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.5,
+    "drawsMedian": 28,
+    "drawsMax": 28,
+    "cpuMedianMs": 3.3,
+    "cpuP95Ms": 4.5
+  },
+  "4-street": {
+    "pose": [
+      68,
+      1.65,
+      -404,
+      69,
+      5,
+      -454
+    ],
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.2,
+    "drawsMedian": 53,
+    "drawsMax": 53,
+    "cpuMedianMs": 2.7,
+    "cpuP95Ms": 3.9
+  }
+}
