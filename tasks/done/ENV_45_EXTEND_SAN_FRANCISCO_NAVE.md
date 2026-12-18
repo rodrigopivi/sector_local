@@ -20,11 +20,11 @@ Remove the false wall. Keep the main front, tower, Zela flight and park layout u
 
 ## Acceptance
 
-- [ ] No part of the church floats. Every wall stands on the platform or the ground, from both directions and at every grade.
-- [ ] Platform, flight, rail and nave wall agree between rendering, collision, the player floor and resident routes. Matched views against the user's images on both renderers in daylight and at night, with draws, bytes and `npm test`.
+- [x] No part of the church floats. Every wall stands on the platform or the ground, from both directions and at every grade.
+- [x] Platform, flight, rail and nave wall agree between rendering, collision, the player floor and resident routes. Matched views against the user's images on both renderers in daylight and at night, with draws, bytes and `npm test`.
 
 ## Evidence and handoff
 
-Pending
+Done by Iris on 7513c1b: false wall removed; nave grounded on its mapped line with buttresses, high windows and side chapel portal and stair; flight, platform and rail run to the north wall. Draws unchanged on both renderers, day and night; bundle +3.3 KB; npm test 438/438 serial. Rain clearance over the new platform is left to CORE_11. See [evidence](../evidence/ENV_45/README.md).
 
 Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_45/README.md`.
