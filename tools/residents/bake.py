@@ -344,6 +344,14 @@ def main(data_dir, sys_dir, faces_dir, out_dir):
     manifest['faces'] = facemap.build(faces_dir, os.path.join(os.path.dirname(faces_dir.rstrip('/')), 'face_landmarker.task'),
                                       head_part, eye_part, render, os.path.join(out_dir, 'faces.webp'), debug)
     print('faces', len(manifest['faces']))
+    # The PCA fit is adult only. Keep two school-age bodies from the
+    # MakeHuman child targets, with the identical joint and proxy indices.
+    for sex in (0, 1):
+        child = mh.body(data, dict(gender=sex, age=.1875, muscle=.4, weight=.48, height=.5,
+                                   proportions=.5, asian=.55, caucasian=.45, african=0))
+        y = child[body_verts, 1]
+        child = our((child - [0, y.min(), 0]) * (STATURE / np.ptp(y) * 10))
+        out.add('child' + str(sex), np.round(child[used] * 16000), np.int16)
     manifest['sections'] = out.sections
     open(os.path.join(out_dir, 'residents.bin'), 'wb').write(out.buf)
     json.dump(manifest, open(os.path.join(out_dir, 'residents.json'), 'w'), separators=(',', ':'))

@@ -62,7 +62,7 @@ function draw(){
   const w=canvas.clientWidth,h=canvas.clientHeight
   renderer.setDrawingBufferSize(w,h,Math.min(2,devicePixelRatio))
   camera.aspect=w/h
-  const y=close?l.height*.927:.90
+  const y=close?l.height*(l.age<13?.91:.927):.90
   camera.position.set(0,y,-Math.max(close?1.02:4.65,(close?.7:1.95)/camera.aspect))
   camera.lookAt(0,y,0)
   camera.updateProjectionMatrix()
@@ -79,7 +79,15 @@ function refresh(){
 function controls(){
   const i=menu.selectedIndex,l=customize(cast[i]!,edits[i]!)
   el('controls').replaceChildren()
-  for(const k of Object.keys(limits) as (keyof Build)[]){
+  const clothes=document.createElement('select')
+  clothes.setAttribute('aria-label','Vestuario')
+  for(const [key,name] of Object.entries({plain:'Conjunto básico',bands:'Franjas',diamonds:'Rombos',scarf:'Bufanda',pack:'Mochila'}))
+    clothes.add(new Option(name,key))
+  clothes.value=l.style
+  clothes.onchange=()=>{edits[i]!.style=clothes.value as typeof l.style;refresh()}
+  el('controls').append(clothes)
+  for(const k of Object.keys(limits) as (keyof typeof limits)[]){
+    if(l.age<13 && ['weight','muscle','proportions'].includes(k))continue
     if(k==='height'||k==='jaw'){
       const h=document.createElement('h2')
       h.textContent=k==='height'?'Complexión':'Rasgos'
@@ -88,6 +96,7 @@ function controls(){
     const row=document.createElement('label'),input=document.createElement('input'),out=document.createElement('output')
     const v=k==='height'?l.height:k==='weight'||k==='muscle'||k==='proportions'?l.shape[k]:l.features[facialKeys.indexOf(k)]!
     input.type='range';input.name=k;input.min=String(limits[k][0]);input.max=String(limits[k][1]);input.step='.01'
+    if(l.age<13 && k==='height'){input.min='1.20';input.max='1.50'}
     input.value=v.toFixed(2)
     const display=()=>{out.value=Number(input.value).toFixed(2)+(k==='height'?' m':'')}
     display()

@@ -2,6 +2,8 @@ import {
   Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
   Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
 } from 'three/webgpu'
+import { stroller, grip } from './residents/stroller'
+import { layer } from './residents/layers'
 import { looks, seeded, type Look } from './residentLooks'
 import * as M from './residents/model'
 import { createGait } from './gait'
@@ -10,8 +12,7 @@ import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
 
 // Residents of the plaza (ART_10, realistic bodies from ART_14). Distances in metres, Y up, REF_01 frame.
-// Every resident shares one set of instanced body parts, so the draw count
-// stays fixed. Walkers reuse the protagonist's gait with their own phase.
+// Walkers reuse the protagonist's gait with their own phase.
 // The simulation is seeded and driven only by the paced frame time.
 
 type XZ=readonly [number,number]
@@ -110,6 +111,9 @@ export function measure(route:Route){
 
 export interface Person{
   dining?:DiningSeat
+  guardian?:Person
+  pushchair?:number
+  roll:number
   role:Role
   look:Look
   /** y is the floor under the feet; seat is the seat top for sitters, else 0. */
@@ -122,6 +126,13 @@ export interface Person{
   gait:ReturnType<typeof createGait>
 }
 export interface Player{readonly x:number,readonly y?:number,readonly z:number}
+
+// Distance to the centre line between the back and front wheels.
+export function cartDistance(p:Person,x:number,z:number){
+  const dx=x-p.x,dz=z-p.z,s=Math.sin(p.yaw),c=Math.cos(p.yaw)
+  const t=Math.min(1.22,Math.max(.6,-s*dx-c*dz))
+  return Math.hypot(dx+t*s,dz+t*c)
+}
 
 /** Minimum distance kept from the player, and the walker look-ahead. */
 export const PERSONAL=.62,AHEAD=2.2
@@ -152,9 +163,9 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     else p.dir*=-1
     return options.length>0
   }
-  const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length+diningSeats.length)
+  const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length+diningSeats.length+2)
   const people:Person[]=[]
-  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0):Person=>({role,look,x,y,z,yaw,seat,travel:0,distance:0,dir:1,side:0,
+  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0):Person=>({role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+random()*20,phase:random()*TAU,sway:.13+random()*.12,head:0,headTarget:0,headTimer:random()*4,
     leaving:false,gone:false,leave:0,stand:0,gait:createGait()})
   let k=0
@@ -180,6 +191,34 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     // A common clock for each pair, with a different offset per table.
     p.phase=Math.abs(seat.table.x)*.71+seat.side*.85
     people.push(p)
+  }
+  for(const [i,colour] of [[8,0x366978],[9,0x8a3844]] as const){
+    const p=people[i]!
+    p.pushchair=colour
+    p.cruise*=.81
+  }
+  // Both companions remain in the simulation for avoidance and evacuation.
+  const companions=new Map<Person,Person>()
+  for(const i of [2,4]){
+    const adult=people[i]!
+    adult.cruise*=.85
+    const child=base('walk',all[k++]!,adult.x+.72*Math.cos(adult.yaw),adult.y,
+      adult.z-.72*Math.sin(adult.yaw),adult.yaw)
+    child.guardian=adult
+    child.cruise=adult.cruise+.26
+    companions.set(adult,child)
+    people.push(child)
+  }
+  const carts=people.filter(p=>p.pushchair)
+  function freeOfCarts(p:Person,x:number,z:number){
+    return carts.every(cart=>cart===p || cart.gone || cartDistance(cart,x,z)>=.51)
+  }
+  function spaceAhead(cart:Person){
+    for(const d of [.6,.92,1.22]){
+      const x=cart.x-Math.sin(cart.yaw)*d,z=cart.z-Math.cos(cart.yaw)*d
+      if(clearance(x,z,blocks)<.36 || !freeOfCarts(cart,x,z))return false
+    }
+    return !people.some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
   }
   const start=people.map(p=>({...p,gait:p.gait}))
 
@@ -207,7 +246,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       const k=.5/Math.sqrt(d2)
       x=o.x+ax*k;z=o.z+az*k
     }
-    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9){p.x=x;p.z=z}
+    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z)){p.x=x;p.z=z}
     return q
   }
   function walk(p:Person,dt:number,player:Player|null,still=false){
@@ -221,6 +260,11 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     const remaining=p.dir>0?r.total-p.distance:p.distance
     const variation=.046*Math.sin(p.phase*1.39)+.028*Math.sin(p.phase*.65)
     let target=p.leaving?1.7:p.cruise*(1+variation)*(1-.32*turn)
+    // Leave room to swing the wheels before reversing at a path end.
+    if(p.pushchair && !p.leaving && remaining<1.45 && !r.loop){
+      p.dir*=-1;p.wait=1.35;p.speed=p.travel=0
+      return
+    }
     if(!r.loop && !p.leaving)target*=Math.min(1,.18+remaining*.66)
     p.wait=Math.max(0,p.wait-dt)
     if(p.wait && !p.leaving)target=0
@@ -233,13 +277,30 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     // Other walkers: follow someone going our way, step right for someone
     // coming the other way, and wait for anyone crossing in front.
     for(const o of people){
-      if(o===p || o.gone || o.role!=='walk')continue
+      if(o===p || o.guardian===p || o.gone || o.role!=='walk')continue
       const dx=o.x-p.x,dz=o.z-p.z,ahead=dx*fx+dz*fz,across=Math.abs(dx*fz-dz*fx)
       if(ahead<=0 || ahead>1.6 || across>.75)continue
       const ox=-Math.sin(o.yaw),oz=-Math.cos(o.yaw),same=fx*ox+fz*oz
       if(same>.5)target=Math.min(target,Math.max(0,o.speed-.1))
       else if(same<-.5){p.side=Math.sign(p.side||1)*Math.min(.9,Math.abs(p.side)+dt*.8);if(ahead<.9)target=Math.min(target,.3)}
       else if(o.speed>.05 || ahead<1){target=0;blocking=true}
+    }
+    if(!p.pushchair && !freeOfCarts(p,p.x+fx*.5,p.z+fz*.5)){
+      target=0;blocking=true
+    }
+    const child=companions.get(p)
+    if(child && Math.hypot(p.x-child.x,p.z-child.z)>1.16)target=0
+    if(p.pushchair){
+      // Reserve braking space for the hood and front wheels.
+      if(player && Math.hypot(p.x+fx*1.15-player.x,p.z+fz*1.15-player.z)<1.5)target=0
+      for(const o of people){
+        if(o===p || o.gone || o.role!=='walk')continue
+        const dx=o.x-p.x,dz=o.z-p.z,d=dx*fx+dz*fz
+        if(d>0 && d<2.05 && Math.abs(dx*fz-dz*fx)<.59){
+          target=0;blocking=true
+          p.side=Math.sign(p.side||1)*Math.min(.9,Math.abs(p.side)+dt*.7)
+        }
+      }
     }
     p.blocked=blocking?p.blocked+dt:Math.max(0,p.blocked-dt)
     if(p.blocked>2.5){p.dir*=-1;p.blocked=0}
@@ -280,6 +341,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     if(p.speed>0)place(p,Math.min(2,p.speed*1.23)*dt)
     const dx=p.x-x,dz=p.z-z
     p.travel=Math.hypot(dx,dz)/dt
+    const oldYaw=p.yaw
     const look=r.at(p.distance+p.dir*.88)
     const heading=p.travel>.05?facing(dx/dt+.52*(look.x-p.x),dz/dt+.52*(look.z-p.z)):
       facing(q.tx*p.dir,q.tz*p.dir)
@@ -287,6 +349,39 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       const delta=Math.atan2(Math.sin(heading-p.yaw),Math.cos(heading-p.yaw))
       p.yaw=turnToward(p.yaw,heading,Math.min(dt*(p.travel>.05?2.55:2.85),Math.abs(delta)*(1-Math.exp(-dt*9))))
     }
+    if(p.pushchair && !spaceAhead(p)){
+      p.x=x;p.z=z;p.travel=0
+      if(!spaceAhead(p))p.yaw=oldYaw
+      p.distance-=p.speed*p.dir*dt
+      p.speed=0
+    }
+    if(p.pushchair)p.roll+=p.travel*dt
+  }
+  function accompany(p:Person,dt:number,still:boolean){
+    const a=p.guardian!
+    p.gone=a.gone
+    p.y=a.y
+    if(still || p.gone){p.speed=p.travel=0;return}
+    // Prefer the outside of the path. Fall in behind on tight bends.
+    const c=Math.cos(a.yaw),s=Math.sin(a.yaw)
+    let best=Infinity,x=p.x,z=p.z
+    for(const [side,behind] of [[.72,.06],[.55,.45],[.18,.74],[-.55,.45],[-.72,.06]] as const){
+      const u=a.x+c*side+s*behind,v=a.z-s*side+c*behind
+      const score=Math.hypot(u-p.x,v-p.z)+(.72-side)*.38
+      if(score>=best || clearance(u,v,blocks)<.32)continue
+      if(people.some(o=>o!==p && o!==a && !o.gone && Math.hypot(u-o.x,v-o.z)<.54))continue
+      best=score;x=u;z=v
+    }
+    const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
+    const step=Math.min(d,dt*Math.min(2,a.travel+d*3))
+    p.travel=p.speed=0
+    if(step>.00001){
+      const u=p.x+dx*step/d,v=p.z+dz*step/d
+      if(clearance(u,v,blocks)>=.3 && freeOfCarts(p,u,v) && !people.some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
+        p.x=u;p.z=v;p.travel=p.speed=step/dt
+      }
+    }
+    p.yaw=turnToward(p.yaw,p.travel>.1?facing(dx,dz):a.yaw,dt*3.5)
   }
   function idle(p:Person,dt:number,player:Player|null){
     const low=reduced()
@@ -319,7 +414,10 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     for(const [ax,az,k] of [[ux,uz,push],[-uz,ux,sideways],[uz,-ux,sideways]] as const){
       const nx=p.x+ax*k,nz=p.z+az*k
       if(clearance(nx,nz,blocks)<.3)continue
+      if(!freeOfCarts(p,nx,nz))continue
+      const x=p.x,z=p.z
       p.x=nx;p.z=nz
+      if(p.pushchair && !spaceAhead(p)){p.x=x;p.z=z;continue}
       break
     }
     if(p.route)p.side=Math.max(-.9,Math.min(.9,p.side))
@@ -336,7 +434,8 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       // An upstairs player can share a footprint with an arcade visitor.
       const nearby=player?.y!==undefined && Math.abs(player.y-p.y)>2?null:player
       p.phase+=step
-      if(p.role==='walk')walk(p,step,nearby,still)
+      if(p.guardian)accompany(p,step,still)
+      else if(p.role==='walk')walk(p,step,nearby,still)
       else if(p.leaving){
         // Stand, turn away from the seat or shop, then step off and slip out of view.
         p.stand=Math.min(1,p.stand+step/.9)
@@ -358,9 +457,13 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
         }
       }
       if(!still)idle(p,step,nearby)
-      if(nearby)yieldTo(p,nearby)
+      if(nearby){
+        yieldTo(p,nearby)
+        if(p.pushchair)for(const d of [.63,.94,1.23])
+          yieldTo(p,{x:nearby.x+Math.sin(p.yaw)*d,z:nearby.z+Math.cos(p.yaw)*d})
+      }
       if(p.route)p.y=routes[p.route]!.ground?.(p.x,p.z)??p.y
-      if(p.leaving){
+      if(p.leaving && !p.guardian){
         p.leave+=step
         if(p.leave>12 || (p.leave>1.5 && visible && !visible(p)))p.gone=true
       }
@@ -373,6 +476,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     for(const p of people){
       if(p.gone || p.leaving)continue
       p.leaving=true;p.leave=0;n++
+      if(p.guardian)continue
       if(p.role==='walk'){
         // Head for the route end farther from the fountain.
         const r=routes[p.route!]!,a=r.at(0),b=r.at(r.total)
@@ -400,7 +504,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
 // that resident's body, so the shared gait and seated poses still drive it.
 // Bodies are built at 1.75 m and scaled to the resident's stature.
 
-type Limb={s:number,thigh:Bone,shin:Bone,foot:Bone,arm:Bone,elbow:Bone}
+type Limb={s:number,thigh:Bone,shin:Bone,foot:Bone,arm:Bone,elbow:Bone,forearm:number}
 interface Rig{root:Bone,hips:Bone,chest:Bone,head:Bone,bones:Bone[],limbs:Limb[],leg:{thigh:number,shin:number,ankle:number}}
 const DOWN=new Vector3(0,-1,0)
 
@@ -431,7 +535,7 @@ export function rigFor(body:Float32Array):Rig{
     foot.quaternion.copy(qShin.clone().invert())
     arm.quaternion.copy(qArm)
     elbow.quaternion.copy(qArm.clone().invert().multiply(qFore))
-    return {s:Math.sign(hip.x-pelvis.x)||(side==='L'?-1:1),thigh,shin,foot,arm,elbow,len:[hip.distanceTo(knee),knee.distanceTo(ankle),ankle.y]}
+    return {s:Math.sign(hip.x-pelvis.x)||(side==='L'?-1:1),thigh,shin,foot,arm,elbow,forearm:elbowAt.distanceTo(wrist)+.064,len:[hip.distanceTo(knee),knee.distanceTo(ankle),ankle.y]}
   })
   root.updateMatrixWorld(true)
   const [thigh,shin,ankle]=limbs[0]!.len.map((v,i)=>(v+limbs[1]!.len[i]!)/2) as [number,number,number]
@@ -467,7 +571,13 @@ export function residentMesh(data:M.Data,look:Look){
   const body=M.bodyPositions(data,look.shape)
   M.sculptFace(body,look.features,look.shape.weight)
   const rig=rigFor(body)
-  const geometry=M.residentGeometry(data,body,{outfit:look.outfit,shoes:look.shoes,hat:look.hat,hair:look.hair},tints(look),M.faceTile(look.face))
+  const geometry=M.residentGeometry(data,body,{style:look.style,outfit:look.outfit,shoes:look.shoes,hat:look.hat,hair:look.hair},tints(look),M.faceTile(look.face))
+  const extra=layer(look)
+  if(extra){
+    extra.position.copy(rig.head.position)
+    rig.chest.add(extra)
+    geometry.addEventListener('dispose',()=>{extra.geometry.dispose();extra.material.dispose()})
+  }
   return {rig,geometry}
 }
 
@@ -498,6 +608,7 @@ export function pedestrians(options:Options={}){
   shadow.renderOrder=1
   root.add(shadow)
   const rigs:(Rig|undefined)[]=new Array(n)
+  const carts=new Map<number,ReturnType<typeof stroller>>()
   const meshes:(SkinnedMesh|undefined)[]=new Array(n)
   // Start every walker at a different point of the stride.
   const warm=seeded(31)
@@ -517,6 +628,12 @@ export function pedestrians(options:Options={}){
     mesh.receiveShadow=true
     mesh.add(rig.root)
     mesh.bind(new Skeleton(rig.bones),new Matrix4())
+    const p=sim.people[i]!
+    if(p.pushchair){
+      const cart=stroller(p.look.height,p.pushchair)
+      carts.set(i,cart)
+      mesh.add(cart.frame)
+    }
     rigs[i]=rig;meshes[i]=mesh
     root.add(mesh)
     pose(sim.people[i]!,i,0)
@@ -563,7 +680,14 @@ export function pedestrians(options:Options={}){
     rig.chest.rotation.set(mix(body.lean,(diner ? .075 : -.08)-bow*.4+gesture*.042,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
     rig.chest.scale.set(1,1+breath*.6,1+breath)
     rig.head.rotation.set(-body.lean*.78+bow*.9*seated-nod,-body.twist*.8+p.head,0)
-    for(const [j,{s,thigh,shin,foot,arm,elbow}] of rig.limbs.entries()){
+    const cart=carts.get(i)
+    if(cart){
+      cart.update(p)
+      rig.hips.rotation.y=0
+      rig.chest.rotation.set(.045,0,0)
+      rig.chest.updateWorldMatrix(true,false)
+    }
+    for(const [j,{s,thigh,shin,foot,arm,elbow,forearm}] of rig.limbs.entries()){
       const f=body.feet[j]!
       const down=rig.hips.position.y-leg.ankle-f.lift,z=f.z
       const bend=Math.acos(Math.max(-1,Math.min(1,(down*down+z*z-leg.thigh**2-leg.shin**2)/(2*leg.thigh*leg.shin))))
@@ -576,6 +700,17 @@ export function pedestrians(options:Options={}){
       // Positive X swings a limb forward. Seated hands rest on the thighs; prayer joins them in front.
       // Arms hang clear of the hips: wider for heavier builds.
       const clear=.06+.1*Math.max(0,l.shape.weight-.4)
+      if(cart){
+        // Two-link reach in chest space so the wrists stay on the handle.
+        const hand=new Vector3(arm.position.x,1.75*.635,-grip/k)
+        hand.applyMatrix4(rig.root.matrixWorld)
+        rig.chest.worldToLocal(hand).sub(arm.position)
+        const upper=-elbow.position.y
+        const bend=Math.acos(Math.max(-1,Math.min(1,(hand.y**2+hand.z**2-upper**2-forearm**2)/(2*upper*forearm))))
+        arm.rotation.set(Math.atan2(-hand.z,-hand.y)-Math.atan2(forearm*Math.sin(bend),upper+forearm*Math.cos(bend)),0,0)
+        elbow.rotation.set(bend,0,0)
+        continue
+      }
       if(diner && s===diner.side){
         // Forearm resting just above the near edge of the table.
         const lift=gesture
@@ -689,6 +824,7 @@ export function pedestrians(options:Options={}){
       controller.abort()
       root.removeFromParent()
       for(const mesh of meshes)mesh?.geometry.dispose()
+      for(const cart of carts.values())cart.dispose()
       shadow.geometry.dispose()
       for(const mat of materials){mat.map?.dispose();mat.dispose()}
       map?.dispose()

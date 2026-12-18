@@ -1,0 +1,23 @@
+{
+  "backend": "WebGL 2",
+  "errors": [],
+  "live": {
+    "frames": 90,
+    "fps": 30.003000301937732,
+    "meanMs": 33.329999997880726,
+    "p95Ms": 34,
+    "worstMs": 35.69999980926514,
+    "cpuMeanMs": 2.1133333577050104,
+    "cpuP95Ms": 2.700000286102295,
+    "backend": "WebGL 2",
+    "drawCalls": 68,
+    "triangles": 681404,
+    "geometries": 173,
+    "textures": 55,
+    "width": 844,
+    "height": 390,
+    "pixelRatio": 1,
+    "measuring": true,
+    "headless": true
+  }
+}

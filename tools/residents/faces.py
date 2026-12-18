@@ -65,6 +65,8 @@ PEOPLE = [
     (0, 58, 'afro', '58-year-old Afro-Peruvian woman with a round face', 'short grey curly hair', 'dark brown skin'),
     (1, 33, 'nikkei', '33-year-old Japanese-Peruvian man', 'short black hair', 'light skin'),
     (0, 75, 'andean', '75-year-old Aymara grandmother with a deeply lined sun-darkened face', 'grey hair in braids', 'very weathered skin'),
+    (1, 10, 'mestizo', '10-year-old Peruvian schoolboy in a blue collared school shirt', 'short dark hair', 'warm brown skin'),
+    (0, 9, 'andean', '9-year-old Peruvian schoolgirl from Arequipa in a red sweater', 'black hair tied back', 'rosy brown cheeks'),
 ]
 
 def prompt(person):

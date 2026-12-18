@@ -75,6 +75,14 @@ def build(sys_dir, assets, rects, skin_png, out_path, debug_dir=None):
     x, y, w, h = rects['skin']
     skin = np.array(Image.open(skin_png).convert('RGB'))
     atlas[y:y + h, x:x + w, :3] = cv2.resize(skin, (w, h), interpolation=cv2.INTER_AREA)
+    # Two free quarters in the last shoe slot. Project in rest space on
+    # the selected garments so the pattern stretches with the skeleton.
+    assert rects['shoes06'] == [1792, 1536, 256, 256]
+    y, x = np.mgrid[:256, :256]
+    for start, pattern in [(1536, ((y % 34 < 5) | (y % 34 == 9))),
+                           (1792, (np.abs(x % 20 - 10) + np.abs(y % 20 - 10) < 7))]:
+        weave = np.where(pattern, 232, 118) + 7*((x+y)%2)
+        atlas[1792:, start:start+256, :3] = weave[..., None]
     return atlas
 
 def normalise(atlas, rect, uv, target=.55):
