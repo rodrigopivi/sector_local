@@ -1,0 +1,538 @@
+TAP version 13
+# Subtest: orbit is independent, returns to the same view and centers the protagonist
+ok 1 - orbit is independent, returns to the same view and centers the protagonist
+  ---
+  duration_ms: 2.275209
+  type: 'test'
+  ...
+# Subtest: camera clears walls, including parallel rays and rotated piers, then recovers
+ok 2 - camera clears walls, including parallel rays and rotated piers, then recovers
+  ---
+  duration_ms: 0.140375
+  type: 'test'
+  ...
+# Subtest: the nave crossing allows a full orbit without entering the pew banks
+ok 3 - the nave crossing allows a full orbit without entering the pew banks
+  ---
+  duration_ms: 2.361459
+  type: 'test'
+  ...
+# Subtest: one articulated body animates, stops, jumps and resets without accumulating geometry
+ok 4 - one articulated body animates, stops, jumps and resets without accumulating geometry
+  ---
+  duration_ms: 81.16625
+  type: 'test'
+  ...
+# Subtest: zoom eases to bounded distances, clears obstacles and recenters behind the actor
+ok 5 - zoom eases to bounded distances, clears obstacles and recenters behind the actor
+  ---
+  duration_ms: 0.215959
+  type: 'test'
+  ...
+# Subtest: continuous knees blend both sides and retain calf attachment through the sprint cycle
+ok 6 - continuous knees blend both sides and retain calf attachment through the sprint cycle
+  ---
+  duration_ms: 49.137417
+  type: 'test'
+  ...
+# Subtest: clear glasses and sculpted face stay together during movement and reset
+ok 7 - clear glasses and sculpted face stay together during movement and reset
+  ---
+  duration_ms: 28.114542
+  type: 'test'
+  ...
+# Subtest: flat-ground shoe contact and speed transitions at 30 Hz
+ok 8 - flat-ground shoe contact and speed transitions at 30 Hz
+  ---
+  duration_ms: 81.3285
+  type: 'test'
+  ...
+# Subtest: flat-ground shoe contact and speed transitions at 60 Hz
+ok 9 - flat-ground shoe contact and speed transitions at 60 Hz
+  ---
+  duration_ms: 52.811458
+  type: 'test'
+  ...
+# Subtest: walk, jog and sprint increase lift and elbow flex without changing phase on reset
+ok 10 - walk, jog and sprint increase lift and elbow flex without changing phase on reset
+  ---
+  duration_ms: 0.916542
+  type: 'test'
+  ...
+# Subtest: a blocked sprint settles both feet even with input held
+ok 11 - a blocked sprint settles both feet even with input held
+  ---
+  duration_ms: 17.333584
+  type: 'test'
+  ...
+# Subtest: a standing jump returns both shoes to ground without an extra recovery step
+ok 12 - a standing jump returns both shoes to ground without an extra recovery step
+  ---
+  duration_ms: 0.451458
+  type: 'test'
+  ...
+# Subtest: walking has one smooth weight transfer per step at 30 Hz
+ok 13 - walking has one smooth weight transfer per step at 30 Hz
+  ---
+  duration_ms: 1.167875
+  type: 'test'
+  ...
+# Subtest: walking has one smooth weight transfer per step at 60 Hz
+ok 14 - walking has one smooth weight transfer per step at 60 Hz
+  ---
+  duration_ms: 2.213208
+  type: 'test'
+  ...
+# Subtest: walking has one smooth weight transfer per step at 120 Hz
+ok 15 - walking has one smooth weight transfer per step at 120 Hz
+  ---
+  duration_ms: 3.649375
+  type: 'test'
+  ...
+# Subtest: two minutes of idle keep the root, both soles and the head bounded at 30 Hz
+ok 16 - two minutes of idle keep the root, both soles and the head bounded at 30 Hz
+  ---
+  duration_ms: 110.548125
+  type: 'test'
+  ...
+# Subtest: two minutes of idle keep the root, both soles and the head bounded at 60 Hz
+ok 17 - two minutes of idle keep the root, both soles and the head bounded at 60 Hz
+  ---
+  duration_ms: 71.121416
+  type: 'test'
+  ...
+# Subtest: two minutes of idle keep the root, both soles and the head bounded at 120 Hz
+ok 18 - two minutes of idle keep the root, both soles and the head bounded at 120 Hz
+  ---
+  duration_ms: 64.100625
+  type: 'test'
+  ...
+# Subtest: the same frames always give the same pose and zero time freezes it
+ok 19 - the same frames always give the same pose and zero time freezes it
+  ---
+  duration_ms: 54.485708
+  type: 'test'
+  ...
+# Subtest: reduced motion stands perfectly still and fades out an idle already under way
+ok 20 - reduced motion stands perfectly still and fades out an idle already under way
+  ---
+  duration_ms: 27.157834
+  type: 'test'
+  ...
+# Subtest: the first step leaves idle at once and walking matches a body that never idled
+ok 21 - the first step leaves idle at once and walking matches a body that never idled
+  ---
+  duration_ms: 52.058791
+  type: 'test'
+  ...
+# Subtest: breathing, gaze and weight shifts vary instead of looping
+ok 22 - breathing, gaze and weight shifts vary instead of looping
+  ---
+  duration_ms: 17.360542
+  type: 'test'
+  ...
+# Subtest: breathing quickens after a sprint and recovers at rest
+ok 23 - breathing quickens after a sprint and recovers at rest
+  ---
+  duration_ms: 3.196709
+  type: 'test'
+  ...
+# Subtest: standing jump tucks, extends, absorbs contact and settles at 30 Hz
+ok 24 - standing jump tucks, extends, absorbs contact and settles at 30 Hz
+  ---
+  duration_ms: 9.291667
+  type: 'test'
+  ...
+# Subtest: walking, sprinting, interrupted input and stairs at 30 Hz
+ok 25 - walking, sprinting, interrupted input and stairs at 30 Hz
+  ---
+  duration_ms: 14.807167
+  type: 'test'
+  ...
+# Subtest: standing jump tucks, extends, absorbs contact and settles at 60 Hz
+ok 26 - standing jump tucks, extends, absorbs contact and settles at 60 Hz
+  ---
+  duration_ms: 5.243875
+  type: 'test'
+  ...
+# Subtest: walking, sprinting, interrupted input and stairs at 60 Hz
+ok 27 - walking, sprinting, interrupted input and stairs at 60 Hz
+  ---
+  duration_ms: 9.910584
+  type: 'test'
+  ...
+# Subtest: standing jump tucks, extends, absorbs contact and settles at 120 Hz
+ok 28 - standing jump tucks, extends, absorbs contact and settles at 120 Hz
+  ---
+  duration_ms: 4.723666
+  type: 'test'
+  ...
+# Subtest: walking, sprinting, interrupted input and stairs at 120 Hz
+ok 29 - walking, sprinting, interrupted input and stairs at 120 Hz
+  ---
+  duration_ms: 11.929792
+  type: 'test'
+  ...
+# Subtest: rig reset during a jump clears the airborne pose and height history
+ok 30 - rig reset during a jump clears the airborne pose and height history
+  ---
+  duration_ms: 64.226458
+  type: 'test'
+  ...
+# Subtest: every walking route is clear ground, away from pigeons, stairs and the vendor
+ok 31 - every walking route is clear ground, away from pigeons, stairs and the vendor
+  ---
+  duration_ms: 491.847709
+  type: 'test'
+  ...
+# Subtest: seats sit on benches and pews; browsers stand at clear shop fronts
+ok 32 - seats sit on benches and pews; browsers stand at clear shop fronts
+  ---
+  duration_ms: 1.480916
+  type: 'test'
+  ...
+# Subtest: residents look different and walkers never move in step
+ok 33 - residents look different and walkers never move in step
+  ---
+  duration_ms: 855.557459
+  type: 'test'
+  ...
+# Subtest: walkers keep to clear ground and never pass through each other
+ok 34 - walkers keep to clear ground and never pass through each other
+  ---
+  duration_ms: 1439.970041
+  type: 'test'
+  ...
+# Subtest: walkers wait for a player on their path, then turn back; nobody stays inside the player
+ok 35 - walkers wait for a player on their path, then turn back; nobody stays inside the player
+  ---
+  duration_ms: 52.08125
+  type: 'test'
+  ...
+# Subtest: evacuation clears everyone, out of view when possible, and a new game restores them
+ok 36 - evacuation clears everyone, out of view when possible, and a new game restores them
+  ---
+  duration_ms: 239.932875
+  type: 'test'
+  ...
+# Subtest: reduced motion calms idle glances and breathing
+ok 37 - reduced motion calms idle glances and breathing
+  ---
+  duration_ms: 325.036083
+  type: 'test'
+  ...
+# Subtest: pigeons are untouched by residents
+ok 38 - pigeons are untouched by residents
+  ---
+  duration_ms: 332.054417
+  type: 'test'
+  ...
+# Subtest: pending residents cast no orphan shadows and readiness follows construction
+ok 39 - pending residents cast no orphan shadows and readiness follows construction
+  ---
+  duration_ms: 452.073667
+  type: 'test'
+  ...
+# Subtest: two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal
+ok 40 - two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal
+  ---
+  duration_ms: 639.420334
+  type: 'test'
+  ...
+# Subtest: bodies follow sex, age, build and stature; clothes cover them; a triangle budget
+ok 41 - bodies follow sex, age, build and stature; clothes cover them; a triangle budget
+  ---
+  duration_ms: 456.014958
+  type: 'test'
+  ...
+# Subtest: looks follow their rules
+ok 42 - looks follow their rules
+  ---
+  duration_ms: 0.756125
+  type: 'test'
+  ...
+# Subtest: main.ts updates residents with the player and camera and listens for evacuation
+ok 43 - main.ts updates residents with the player and camera and listens for evacuation
+  ---
+  duration_ms: 0.222625
+  type: 'test'
+  ...
+# Subtest: the guided tour settles residents and then holds every frame; a walking player brings them back to life
+ok 44 - the guided tour settles residents and then holds every frame; a walking player brings them back to life
+  ---
+  duration_ms: 717.319625
+  type: 'test'
+  ...
+# Subtest: walkers take continuous steps through route corners and reversals
+ok 45 - walkers take continuous steps through route corners and reversals
+  ---
+  duration_ms: 537.831417
+  type: 'test'
+  ...
+# Subtest: shop visitors ignore an upstairs player but yield even at exact ground overlap
+ok 46 - shop visitors ignore an upstairs player but yield even at exact ground overlap
+  ---
+  duration_ms: 0.680875
+  type: 'test'
+  ...
+# Subtest: customers cross both gates, use the sidewalk grades and pause by the terraces
+ok 47 - customers cross both gates, use the sidewalk grades and pause by the terraces
+  ---
+  duration_ms: 1019.679333
+  type: 'test'
+  ...
+# Subtest: terrace guests use unique faces and chairs within existing dining groups
+ok 48 - terrace guests use unique faces and chairs within existing dining groups
+  ---
+  duration_ms: 117.930416
+  type: 'test'
+  ...
+# Subtest: tablemates take turns gesturing and reduced motion softens the movement
+ok 49 - tablemates take turns gesturing and reduced motion softens the movement
+  ---
+  duration_ms: 498.048375
+  type: 'test'
+  ...
+# Subtest: portrait-specific builds stay independent of route, clothing and neighbouring residents
+ok 50 - portrait-specific builds stay independent of route, clothing and neighbouring residents
+  ---
+  duration_ms: 1.03975
+  type: 'test'
+  ...
+# Subtest: portrait measurements change the mesh while preserving the neck and limbs
+ok 51 - portrait measurements change the mesh while preserving the neck and limbs
+  ---
+  duration_ms: 10.684125
+  type: 'test'
+  ...
+# Subtest: short and tall builds fit finite clothing and both eyes at the supported limits
+ok 52 - short and tall builds fit finite clothing and both eyes at the supported limits
+  ---
+  duration_ms: 63.3215
+  type: 'test'
+  ...
+# Subtest: schoolchildren stay with adults and strollers clear passing pedestrians and scenery
+ok 53 - schoolchildren stay with adults and strollers clear passing pedestrians and scenery
+  ---
+  duration_ms: 1849.733625
+  type: 'test'
+  ...
+# Subtest: wardrobe choices preserve identity and leave the shared mesh buffers untouched
+ok 54 - wardrobe choices preserve identity and leave the shared mesh buffers untouched
+  ---
+  duration_ms: 25.340875
+  type: 'test'
+  ...
+# Subtest: cart wheels roll with travel, hands reach the grip and the guided tour holds still
+ok 55 - cart wheels roll with travel, hands reach the grip and the guided tour holds still
+  ---
+  duration_ms: 480.506625
+  type: 'test'
+  ...
+# Subtest: Flores tread surfaces and headroom agree with both runs
+ok 56 - Flores tread surfaces and headroom agree with both runs
+  ---
+  duration_ms: 118.577042
+  type: 'test'
+  ...
+# Subtest: Flores round trip, 15 bays at 60 Hz
+ok 57 - Flores round trip, 15 bays at 60 Hz
+  ---
+  duration_ms: 38.15525
+  type: 'test'
+  ...
+# Subtest: Flores round trip, 14 bays at 30 Hz
+ok 58 - Flores round trip, 14 bays at 30 Hz
+  ---
+  duration_ms: 16.490666
+  type: 'test'
+  ...
+# Subtest: Flores round trip, 17 bays at 30 Hz
+ok 59 - Flores round trip, 17 bays at 30 Hz
+  ---
+  duration_ms: 8.736
+  type: 'test'
+  ...
+# Subtest: Municipal tread surfaces and headroom agree with both runs
+ok 60 - Municipal tread surfaces and headroom agree with both runs
+  ---
+  duration_ms: 58.869458
+  type: 'test'
+  ...
+# Subtest: Municipal round trip, 15 bays at 60 Hz
+ok 61 - Municipal round trip, 15 bays at 60 Hz
+  ---
+  duration_ms: 34.795209
+  type: 'test'
+  ...
+# Subtest: Municipal round trip, 14 bays at 30 Hz
+ok 62 - Municipal round trip, 14 bays at 30 Hz
+  ---
+  duration_ms: 7.738
+  type: 'test'
+  ...
+# Subtest: Municipal round trip, 17 bays at 30 Hz
+ok 63 - Municipal round trip, 17 bays at 30 Hz
+  ---
+  duration_ms: 8.0795
+  type: 'test'
+  ...
+# Subtest: San Agustín tread surfaces and headroom agree with both runs
+ok 64 - San Agustín tread surfaces and headroom agree with both runs
+  ---
+  duration_ms: 52.06825
+  type: 'test'
+  ...
+# Subtest: San Agustín round trip, 15 bays at 60 Hz
+ok 65 - San Agustín round trip, 15 bays at 60 Hz
+  ---
+  duration_ms: 31.653084
+  type: 'test'
+  ...
+# Subtest: San Agustín round trip, 14 bays at 30 Hz
+ok 66 - San Agustín round trip, 14 bays at 30 Hz
+  ---
+  duration_ms: 6.950333
+  type: 'test'
+  ...
+# Subtest: San Agustín round trip, 17 bays at 30 Hz
+ok 67 - San Agustín round trip, 17 bays at 30 Hz
+  ---
+  duration_ms: 8.308667
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 30 Hz, direction 1
+ok 68 - continuous stair walk and alternating sole contacts 30 Hz, direction 1
+  ---
+  duration_ms: 58.918208
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 30 Hz, direction -1
+ok 69 - continuous stair walk and alternating sole contacts 30 Hz, direction -1
+  ---
+  duration_ms: 35.344709
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 60 Hz, direction 1
+ok 70 - continuous stair walk and alternating sole contacts 60 Hz, direction 1
+  ---
+  duration_ms: 33.49875
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 60 Hz, direction -1
+ok 71 - continuous stair walk and alternating sole contacts 60 Hz, direction -1
+  ---
+  duration_ms: 31.825209
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 30 Hz, direction 1
+ok 72 - continuous stair run and alternating sole contacts 30 Hz, direction 1
+  ---
+  duration_ms: 29.790834
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 30 Hz, direction -1
+ok 73 - continuous stair run and alternating sole contacts 30 Hz, direction -1
+  ---
+  duration_ms: 27.803458
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 60 Hz, direction 1
+ok 74 - continuous stair run and alternating sole contacts 60 Hz, direction 1
+  ---
+  duration_ms: 29.500375
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 60 Hz, direction -1
+ok 75 - continuous stair run and alternating sole contacts 60 Hz, direction -1
+  ---
+  duration_ms: 30.703125
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 30 Hz, direction 1
+ok 76 - continuous stair sprint and alternating sole contacts 30 Hz, direction 1
+  ---
+  duration_ms: 45.554167
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 30 Hz, direction -1
+ok 77 - continuous stair sprint and alternating sole contacts 30 Hz, direction -1
+  ---
+  duration_ms: 26.885
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 60 Hz, direction 1
+ok 78 - continuous stair sprint and alternating sole contacts 60 Hz, direction 1
+  ---
+  duration_ms: 26.940167
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 60 Hz, direction -1
+ok 79 - continuous stair sprint and alternating sole contacts 60 Hz, direction -1
+  ---
+  duration_ms: 26.6975
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 30 Hz
+ok 80 - all three paces on every lower portal flight at 30 Hz
+  ---
+  duration_ms: 35.418625
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 60 Hz
+ok 81 - all three paces on every lower portal flight at 60 Hz
+  ---
+  duration_ms: 36.5625
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 120 Hz
+ok 82 - all three paces on every lower portal flight at 120 Hz
+  ---
+  duration_ms: 39.455042
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 144 Hz
+ok 83 - all three paces on every lower portal flight at 144 Hz
+  ---
+  duration_ms: 42.1125
+  type: 'test'
+  ...
+# Subtest: orbit and blocked input cannot steer idle feet, slides follow travel, braking anticipates a reversal
+ok 84 - orbit and blocked input cannot steer idle feet, slides follow travel, braking anticipates a reversal
+  ---
+  duration_ms: 0.4315
+  type: 'test'
+  ...
+# Subtest: bounded reversal, reduced lean and idle settle at 30 Hz
+ok 85 - bounded reversal, reduced lean and idle settle at 30 Hz
+  ---
+  duration_ms: 0.292542
+  type: 'test'
+  ...
+# Subtest: bounded reversal, reduced lean and idle settle at 60 Hz
+ok 86 - bounded reversal, reduced lean and idle settle at 60 Hz
+  ---
+  duration_ms: 0.076916
+  type: 'test'
+  ...
+# Subtest: bounded reversal, reduced lean and idle settle at 120 Hz
+ok 87 - bounded reversal, reduced lean and idle settle at 120 Hz
+  ---
+  duration_ms: 0.10175
+  type: 'test'
+  ...
+# Subtest: two sides mirror, zero time freezes and reset removes residual twist
+ok 88 - two sides mirror, zero time freezes and reset removes residual twist
+  ---
+  duration_ms: 66.677583
+  type: 'test'
+  ...
+1..88
+# tests 88
+# suites 0
+# pass 88
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10940.896541
