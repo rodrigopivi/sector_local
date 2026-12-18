@@ -2,6 +2,7 @@ import { stairSampler } from './portalStairs'
 import { createTurn } from './turn'
 import { createGait } from './gait'
 import { createIdle } from './idle'
+import { createSway } from './secondaryMotion'
 import { footSupport, groundSampler } from './footPlant'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
@@ -92,9 +93,12 @@ export function protagonist(){
     }
     add(g,tint)
   }
-  // Merge rigid clothing and accessories once per bone.
-  function finish(parent:Bone){
-    const mesh=new Mesh(mergeGeometries(parts),material)
+  // Merge rigid clothing and accessories once per bone. Parts built in the
+  // parent's frame are shifted to a pivot placed at offset (ANIM_07).
+  function finish(parent:Bone,offset?:Vector3){
+    const merged=mergeGeometries(parts)
+    if(offset)merged.translate(-offset.x,-offset.y,-offset.z)
+    const mesh=new Mesh(merged,material)
     mesh.castShadow=mesh.receiveShadow=true
     parent.add(mesh)
     parts.length=0
@@ -124,12 +128,19 @@ export function protagonist(){
   for(const s of [-1,1]){
     cord(fold,.005,[s*.125,.05,-.108],[s*.099,.091,-.116],[s*.072,.136,-.108])
     cord(0x437fc9,.012,[0,.471,-.102],[s*.09,.524,-.048],[s*.123,.498,.072],[s*.097,.449,.16],[0,.432,.178])
-    const h=.293+s*.023
     oval(sole,s*.034,.48,-.101,.009,.009,.005)
-    cord(0xdcd4c1,.003,[s*.034,.48,-.105],[s*.049,.392,-.125],[s*.036,h,-.125])
-    cord(brass,.0036,[s*.036,h,-.125],[s*.035,h-.016,-.124])
   }
   finish(chest)
+  // Drawcords hang from their eyelets and swing with the body (ANIM_07).
+  const cords=[-1,1].map(s=>{
+    const at=new Vector3(s*.034,.48,-.105),eyelet=joint(chest,at.x,at.y,at.z)
+    eyelet.name=s<0?'Cordón izquierdo':'Cordón derecho'
+    const h=.293+s*.023
+    cord(0xdcd4c1,.003,[s*.034,.48,-.105],[s*.049,.392,-.125],[s*.036,h,-.125])
+    cord(brass,.0036,[s*.036,h,-.125],[s*.035,h-.016,-.124])
+    finish(eyelet,at)
+    return eyelet
+  })
 
   const head=joint(chest,0,.55,-.018)
   fitFace(head)
@@ -150,6 +161,23 @@ export function protagonist(){
     g.computeVertexNormals()
     add(g,tint)
   }
+  // Sweep a short fringe across the temples, breaking up the hairline.
+  for(let i=0;i<6;i++){
+    const f=i*.004
+    lock(i%2?hair:0x30201c,.01,[-.037,.218,-.076],[.002,.2+f,-.101+f*.4],
+      [.05,.17+f,-.091],[.069+f,.131+f,-.076],[.075+f,.089,-.063])
+  }
+  // Fine stray hairs break up the smooth outline where the fringe meets skin.
+  for(let i=0;i<14;i++){
+    const s=i%2?1:-1,f=Math.sin(i*17),h=.003*f
+    lock(i%3?0x291b16:0x392721,.00065+.00017*f,
+      [s*.013,.19+h,-.097],[s*.038,.177+2*h,-.093],
+      [s*.058,.157+3*h,-.082],[s*(.063+h),.115+4*h,-.073])
+  }
+  finish(head)
+  // Long locks hang from a crown pivot and lag behind the head (ANIM_07).
+  const crownAt=new Vector3(0,.235,-.03),crown=joint(head,crownAt.x,crownAt.y,crownAt.z)
+  crown.name='Melena'
   for(let i=0;i<43;i++){
     const a=(i/42-.5)*4.38,x=Math.sin(a),z=Math.cos(a),k=Math.sin(13*i),h=.023*Math.cos(i*3)
     const tone=[0x241815,0x30211c,0x211817,0x38251d,0x2d1e18][i%5]!
@@ -166,20 +194,7 @@ export function protagonist(){
         [s*(.086+f),-.035-f,-.054],[s*(.084+f),-.084-2*f,-.1])
     }
   }
-  // Sweep a short fringe across the temples, breaking up the hairline.
-  for(let i=0;i<6;i++){
-    const f=i*.004
-    lock(i%2?hair:0x30201c,.01,[-.037,.218,-.076],[.002,.2+f,-.101+f*.4],
-      [.05,.17+f,-.091],[.069+f,.131+f,-.076],[.075+f,.089,-.063])
-  }
-  // Fine stray hairs break up the smooth outline where the fringe meets skin.
-  for(let i=0;i<14;i++){
-    const s=i%2?1:-1,f=Math.sin(i*17),h=.003*f
-    lock(i%3?0x291b16:0x392721,.00065+.00017*f,
-      [s*.013,.19+h,-.097],[s*.038,.177+2*h,-.093],
-      [s*.058,.157+3*h,-.082],[s*(.063+h),.115+4*h,-.073])
-  }
-  finish(head)
+  finish(crown,crownAt)
 
   const limbs=[-1,1].map(s=>{
     const thigh=joint(hips,s*.081,0,0)
@@ -236,7 +251,7 @@ export function protagonist(){
     return {s,thigh,knee,shin,foot,arm,elbow}
   })
 
-  const gait=createGait(),turn=createTurn(),idle=createIdle()
+  const gait=createGait(),turn=createTurn(),idle=createIdle(),sway=createSway()
   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
   const smooth=(n:number)=>{
     const t=Math.min(1,Math.max(0,n))
@@ -263,6 +278,10 @@ export function protagonist(){
     // Idle motion only moves bones below the root, never the root or camera.
     const rest=idle.update(dt,speed,air,reduced)
     root.rotation.y=pivot.yaw
+    // Hair and drawcords follow the body's acceleration and turn.
+    const motion=sway.update(dt,root.position,pivot.yaw,reduced,air)
+    crown.rotation.set(motion.hair.pitch,0,motion.hair.roll)
+    for(const [i,c] of cords.entries())c.rotation.set(motion.cord.pitch,0,motion.cord.roll*(i?1:.85))
     hips.rotation.y=-pivot.lag
     hips.rotation.z=rest.roll
     hips.position.x=rest.shift
@@ -420,9 +439,10 @@ export function protagonist(){
       elbow.rotation.z=-s*.22
       elbow.rotation.x=elbowX+loose.elbow
     }
-    return settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0
+    return settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0 || sway.active
   }
   function reset(){
+    sway.reset()
     gait.reset()
     turn.reset()
     idle.reset()
@@ -443,5 +463,7 @@ export function protagonist(){
     turn.reset(yaw)
     root.rotation.y=yaw
   }
-  return {root,pose,reset:import.meta.env.DEV?resetFacing:reset}
+  return {root,pose,reset:import.meta.env.DEV?resetFacing:reset,
+    /** Pivots for tooling: the crown carrying the long hair and both drawcords. */
+    sway:{crown,cords}}
 }
