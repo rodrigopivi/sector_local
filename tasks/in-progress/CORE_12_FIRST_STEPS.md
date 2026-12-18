@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_11
 Priority: required
 Owner: codex
-Writes: src/portales.ts, src/main.ts, src/renderer.ts, src/plaza.ts, src/lighting.ts, tests/scenery.test.mjs, tasks/evidence/CORE_12
+Writes: src/sanFrancisco/traffic.ts, src/portales.ts, src/main.ts, src/renderer.ts, src/plaza.ts, src/lighting.ts, tests/scenery.test.mjs, tasks/evidence/CORE_12
 Blocked by: none
 
 ## Outcome
