@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: QA_03
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: codex
+Writes: src/vegetation.ts, src/main.ts, tests/vegetationWind.test.mjs, tasks/evidence/ART_11
 Blocked by: none
 
 ## Outcome
