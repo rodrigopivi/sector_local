@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ART_18
 Priority: required
 Owner: codex
-Writes: src/sanFrancisco/traffic.ts, src/main.ts, tests/sanFranciscoTraffic.test.mjs, tasks/evidence/ART_19
+Writes: src/barriers.ts, src/walk.ts, src/sanFrancisco/traffic.ts, src/main.ts, tests/sanFranciscoTraffic.test.mjs, tasks/evidence/ART_19
 Blocked by: none
 
 ## Outcome
