@@ -1,0 +1,670 @@
+TAP version 13
+# Subtest: thirteen street closures match their visible rails and stop fast steps in either direction
+ok 1 - thirteen street closures match their visible rails and stop fast steps in either direction
+  ---
+  duration_ms: 90.810375
+  type: 'test'
+  ...
+# Subtest: the plaza routes, Cathedral approach and covered walkways remain open
+ok 2 - the plaza routes, Cathedral approach and covered walkways remain open
+  ---
+  duration_ms: 0.12125
+  type: 'test'
+  ...
+# Subtest: the door axes and rail stops agree with the Cathedral frame and the barricades
+ok 3 - the door axes and rail stops agree with the Cathedral frame and the barricades
+  ---
+  duration_ms: 0.654709
+  type: 'test'
+  ...
+# Subtest: the REF_05 review cameras match the published table
+ok 4 - the REF_05 review cameras match the published table
+  ---
+  duration_ms: 1.664375
+  type: 'test'
+  ...
+# Subtest: keyboard and joystick commands produce the intended paces
+ok 5 - keyboard and joystick commands produce the intended paces
+  ---
+  duration_ms: 0.798667
+  type: 'test'
+  ...
+# Subtest: keyboard walk loop via Santa Catalina first at 60 Hz
+ok 6 - keyboard walk loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 380.348333
+  type: 'test'
+  ...
+# Subtest: keyboard walk loop via the Cathedral front first at 60 Hz
+ok 7 - keyboard walk loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 306.436208
+  type: 'test'
+  ...
+# Subtest: keyboard run loop via Santa Catalina first at 60 Hz
+ok 8 - keyboard run loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 141.09175
+  type: 'test'
+  ...
+# Subtest: keyboard run loop via the Cathedral front first at 60 Hz
+ok 9 - keyboard run loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 144.347125
+  type: 'test'
+  ...
+# Subtest: keyboard sprint loop via Santa Catalina first at 120 Hz
+ok 10 - keyboard sprint loop via Santa Catalina first at 120 Hz
+  ---
+  duration_ms: 118.255167
+  type: 'test'
+  ...
+# Subtest: keyboard sprint loop via the Cathedral front first at 120 Hz
+ok 11 - keyboard sprint loop via the Cathedral front first at 120 Hz
+  ---
+  duration_ms: 123.495417
+  type: 'test'
+  ...
+# Subtest: touch walk loop via Santa Catalina first at 60 Hz
+ok 12 - touch walk loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 347.133292
+  type: 'test'
+  ...
+# Subtest: touch walk loop via the Cathedral front first at 60 Hz
+ok 13 - touch walk loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 407.412
+  type: 'test'
+  ...
+# Subtest: touch run loop via Santa Catalina first at 60 Hz
+ok 14 - touch run loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 161.151209
+  type: 'test'
+  ...
+# Subtest: touch run loop via the Cathedral front first at 60 Hz
+ok 15 - touch run loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 155.018917
+  type: 'test'
+  ...
+# Subtest: touch sprint loop via Santa Catalina first at 30 Hz
+ok 16 - touch sprint loop via Santa Catalina first at 30 Hz
+  ---
+  duration_ms: 119.62175
+  type: 'test'
+  ...
+# Subtest: touch sprint loop via the Cathedral front first at 30 Hz
+ok 17 - touch sprint loop via the Cathedral front first at 30 Hz
+  ---
+  duration_ms: 127.510459
+  type: 'test'
+  ...
+# Subtest: every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+ok 18 - every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+  ---
+  duration_ms: 405.120875
+  type: 'test'
+  ...
+# Subtest: level Cathedral and unequal lateral flights meet the graded east landing
+ok 19 - level Cathedral and unequal lateral flights meet the graded east landing
+  ---
+  duration_ms: 17.383291
+  type: 'test'
+  ...
+# Subtest: passage cobbles stay under the six treads and the smooth bypass
+ok 20 - passage cobbles stay under the six treads and the smooth bypass
+  ---
+  duration_ms: 326.644833
+  type: 'test'
+  ...
+# Subtest: Zela, the wrapping courses and the garden flight agree with the walking surface
+ok 21 - Zela, the wrapping courses and the garden flight agree with the walking surface
+  ---
+  duration_ms: 1546.407375
+  type: 'test'
+  ...
+# Subtest: the garden flight, the atrium and the Zela flight admit a grounded round trip
+ok 22 - the garden flight, the atrium and the Zela flight admit a grounded round trip
+  ---
+  duration_ms: 9.611208
+  type: 'test'
+  ...
+# Subtest: nave finish preserves the walk, empty seal mount and four material batches
+ok 23 - nave finish preserves the walk, empty seal mount and four material batches
+  ---
+  duration_ms: 1049.1415
+  type: 'test'
+  ...
+# Subtest: rain stays clear of every portal and restores dry surfaces without reinitialization
+ok 24 - rain stays clear of every portal and restores dry surfaces without reinitialization
+  ---
+  duration_ms: 1170.067
+  type: 'test'
+  ...
+# Subtest: the mirror stays active through each doorway and drops out behind solid walls
+ok 25 - the mirror stays active through each doorway and drops out behind solid walls
+  ---
+  duration_ms: 49.5405
+  type: 'test'
+  ...
+# Subtest: rain reaches the restaurant lane and four footways without entering the sheltered footprints
+ok 26 - rain reaches the restaurant lane and four footways without entering the sheltered footprints
+  ---
+  duration_ms: 804.724125
+  type: 'test'
+  ...
+# Subtest: lantern posts have solid bases and the brackets leave both sidewalks clear
+ok 27 - lantern posts have solid bases and the brackets leave both sidewalks clear
+  ---
+  duration_ms: 300.901084
+  type: 'test'
+  ...
+# Subtest: tower crown, opening, bell and single west shaft
+ok 28 - tower crown, opening, bell and single west shaft
+  ---
+  duration_ms: 15.82225
+  type: 'test'
+  ...
+# Subtest: four rises and the east ramp agree with downward mesh intersections
+ok 29 - four rises and the east ramp agree with downward mesh intersections
+  ---
+  duration_ms: 465.41
+  type: 'test'
+  ...
+# Subtest: both closed leaves stop the camera boom and player
+ok 30 - both closed leaves stop the camera boom and player
+  ---
+  duration_ms: 4.600458
+  type: 'test'
+  ...
+# Subtest: one clear gate, level turn to the park and bounded floor ownership
+ok 31 - one clear gate, level turn to the park and bounded floor ownership
+  ---
+  duration_ms: 0.335583
+  type: 'test'
+  ...
+# Subtest: one masonry and one glass draw per block, named for ENV_38
+ok 32 - one masonry and one glass draw per block, named for ENV_38
+  ---
+  duration_ms: 0.667667
+  type: 'test'
+  ...
+# Subtest: parcels cover every face without gaps and turn ten corners
+ok 33 - parcels cover every face without gaps and turn ten corners
+  ---
+  duration_ms: 0.438125
+  type: 'test'
+  ...
+# Subtest: at least four families, varied parcels and no identical neighbours
+ok 34 - at least four families, varied parcels and no identical neighbours
+  ---
+  duration_ms: 0.1755
+  type: 'test'
+  ...
+# Subtest: nothing at walking height reaches into the sidewalk
+ok 35 - nothing at walking height reaches into the sidewalk
+  ---
+  duration_ms: 21.940291
+  type: 'test'
+  ...
+# Subtest: no coplanar duplicate faces at trim joints
+ok 36 - no coplanar duplicate faces at trim joints
+  ---
+  duration_ms: 2184.907791
+  type: 'test'
+  ...
+# Subtest: every front is closed from plinth to cornice and trim turns each corner
+ok 37 - every front is closed from plinth to cornice and trim turns each corner
+  ---
+  duration_ms: 667.243458
+  type: 'test'
+  ...
+# Subtest: no base course crosses a doorway or shop front
+ok 38 - no base course crosses a doorway or shop front
+  ---
+  duration_ms: 20.335542
+  type: 'test'
+  ...
+# Subtest: solids line every facade and stay behind the wall face
+ok 39 - solids line every facade and stay behind the wall face
+  ---
+  duration_ms: 0.48625
+  type: 'test'
+  ...
+# Subtest: the build is deterministic
+ok 40 - the build is deterministic
+  ---
+  duration_ms: 76.6215
+  type: 'test'
+  ...
+# Subtest: red boxes stay in the planter strips beyond crossing gaps and clear of the gate
+ok 41 - red boxes stay in the planter strips beyond crossing gaps and clear of the gate
+  ---
+  duration_ms: 0.971375
+  type: 'test'
+  ...
+# Subtest: player and stroller envelopes clear both walks, the centre and lines of sight
+ok 42 - player and stroller envelopes clear both walks, the centre and lines of sight
+  ---
+  duration_ms: 157.915875
+  type: 'test'
+  ...
+# Subtest: instanced geometry follows graded cobbles, keeping markings and drains passable
+ok 43 - instanced geometry follows graded cobbles, keeping markings and drains passable
+  ---
+  duration_ms: 47.098792
+  type: 'test'
+  ...
+# Subtest: one lantern at the gate and one light per pole, only ground obstacles collide
+ok 44 - one lantern at the gate and one light per pole, only ground obstacles collide
+  ---
+  duration_ms: 0.125708
+  type: 'test'
+  ...
+# Subtest: real movement crosses markings and passes furniture in both directions
+ok 45 - real movement crosses markings and passes furniture in both directions
+  ---
+  duration_ms: 1064.856625
+  type: 'test'
+  ...
+# Subtest: crossings run across each cross street at the corners, in line with both sidewalks
+ok 46 - crossings run across each cross street at the corners, in line with both sidewalks
+  ---
+  duration_ms: 0.684459
+  type: 'test'
+  ...
+# Subtest: the same assembled footprints reach movement and camera, including all 62 planted boxes
+ok 47 - the same assembled footprints reach movement and camera, including all 62 planted boxes
+  ---
+  duration_ms: 4.234625
+  type: 'test'
+  ...
+# Subtest: apron steps and guarded ramp support player, shoes and follow camera at the visible heights
+ok 48 - apron steps and guarded ramp support player, shoes and follow camera at the visible heights
+  ---
+  duration_ms: 351.417917
+  type: 'test'
+  ...
+# Subtest: walk the published garden circuit in both directions through the integrated geometry
+ok 49 - walk the published garden circuit in both directions through the integrated geometry
+  ---
+  duration_ms: 55.492583
+  type: 'test'
+  ...
+# Subtest: all façade solids back a visible wall and all park seats remain reachable
+ok 50 - all façade solids back a visible wall and all park seats remain reachable
+  ---
+  duration_ms: 78.035292
+  type: 'test'
+  ...
+# Subtest: stations run in order from the plaza to the portal and match the mapped legs
+ok 51 - stations run in order from the plaza to the portal and match the mapped legs
+  ---
+  duration_ms: 0.855958
+  type: 'test'
+  ...
+# Subtest: the existing approach is untouched up to the rail and the section then follows the map
+ok 52 - the existing approach is untouched up to the rail and the section then follows the map
+  ---
+  duration_ms: 1.891875
+  type: 'test'
+  ...
+# Subtest: ground stays continuous in both directions, flat
+ok 53 - ground stays continuous in both directions, flat
+  ---
+  duration_ms: 239.980042
+  type: 'test'
+  ...
+# Subtest: ground stays continuous in both directions, graded
+ok 54 - ground stays continuous in both directions, graded
+  ---
+  duration_ms: 223.381291
+  type: 'test'
+  ...
+# Subtest: rounded corners keep a clear walk and closures seal every cross-street arm
+ok 55 - rounded corners keep a clear walk and closures seal every cross-street arm
+  ---
+  duration_ms: 0.292416
+  type: 'test'
+  ...
+# Subtest: only Moral carries traffic, one way toward decreasing X
+ok 56 - only Moral carries traffic, one way toward decreasing X
+  ---
+  duration_ms: 0.071208
+  type: 'test'
+  ...
+# Subtest: frontages, planters and clear paths leave the narrowest strip documented
+ok 57 - frontages, planters and clear paths leave the narrowest strip documented
+  ---
+  duration_ms: 0.327792
+  type: 'test'
+  ...
+# Subtest: church, park and memorial come from the frozen map
+ok 58 - church, park and memorial come from the frozen map
+  ---
+  duration_ms: 0.074917
+  type: 'test'
+  ...
+# Subtest: sightlines from the gate reach the portal and the tower above the low roofs
+ok 59 - sightlines from the gate reach the portal and the tower above the low roofs
+  ---
+  duration_ms: 5.345208
+  type: 'test'
+  ...
+# Subtest: widening one walk moves its wall, frontage, corners and closure together
+ok 60 - widening one walk moves its wall, frontage, corners and closure together
+  ---
+  duration_ms: 0.712083
+  type: 'test'
+  ...
+# Subtest: the factory is pure and leaves the default profile alone
+ok 61 - the factory is pure and leaves the default profile alone
+  ---
+  duration_ms: 0.480708
+  type: 'test'
+  ...
+# Subtest: one continuous route carries every station distance through the forecourt to the portal
+ok 62 - one continuous route carries every station distance through the forecourt to the portal
+  ---
+  duration_ms: 0.431125
+  type: 'test'
+  ...
+# Subtest: all twelve rounded corners keep the ground continuous to the millimetre
+ok 63 - all twelve rounded corners keep the ground continuous to the millimetre
+  ---
+  duration_ms: 12224.23275
+  type: 'test'
+  ...
+# Subtest: keyboard walk round trip via Flores
+ok 64 - keyboard walk round trip via Flores
+  ---
+  duration_ms: 490.733583
+  type: 'test'
+  ...
+# Subtest: keyboard run round trip via Flores
+ok 65 - keyboard run round trip via Flores
+  ---
+  duration_ms: 242.591291
+  type: 'test'
+  ...
+# Subtest: keyboard sprint round trip via Flores
+ok 66 - keyboard sprint round trip via Flores
+  ---
+  duration_ms: 172.236291
+  type: 'test'
+  ...
+# Subtest: touch walk round trip via Flores
+ok 67 - touch walk round trip via Flores
+  ---
+  duration_ms: 751.111875
+  type: 'test'
+  ...
+# Subtest: touch run round trip via Flores
+ok 68 - touch run round trip via Flores
+  ---
+  duration_ms: 324.442
+  type: 'test'
+  ...
+# Subtest: touch sprint round trip via Flores
+ok 69 - touch sprint round trip via Flores
+  ---
+  duration_ms: 195.696958
+  type: 'test'
+  ...
+# Subtest: keyboard walk round trip via Santa Catalina
+ok 70 - keyboard walk round trip via Santa Catalina
+  ---
+  duration_ms: 620.720625
+  type: 'test'
+  ...
+# Subtest: keyboard run round trip via Santa Catalina
+ok 71 - keyboard run round trip via Santa Catalina
+  ---
+  duration_ms: 312.798792
+  type: 'test'
+  ...
+# Subtest: keyboard sprint round trip via Santa Catalina
+ok 72 - keyboard sprint round trip via Santa Catalina
+  ---
+  duration_ms: 242.142167
+  type: 'test'
+  ...
+# Subtest: touch walk round trip via Santa Catalina
+ok 73 - touch walk round trip via Santa Catalina
+  ---
+  duration_ms: 979.148541
+  type: 'test'
+  ...
+# Subtest: touch run round trip via Santa Catalina
+ok 74 - touch run round trip via Santa Catalina
+  ---
+  duration_ms: 380.516709
+  type: 'test'
+  ...
+# Subtest: touch sprint round trip via Santa Catalina
+ok 75 - touch sprint round trip via Santa Catalina
+  ---
+  duration_ms: 251.470916
+  type: 'test'
+  ...
+# Subtest: moral-west holds a sprint jump and permits retreat across all lanes
+ok 76 - moral-west holds a sprint jump and permits retreat across all lanes
+  ---
+  duration_ms: 23.008833
+  type: 'test'
+  ...
+# Subtest: moral-east holds a sprint jump and permits retreat across all lanes
+ok 77 - moral-east holds a sprint jump and permits retreat across all lanes
+  ---
+  duration_ms: 12.152417
+  type: 'test'
+  ...
+# Subtest: ugarte-west holds a sprint jump and permits retreat across all lanes
+ok 78 - ugarte-west holds a sprint jump and permits retreat across all lanes
+  ---
+  duration_ms: 11.702958
+  type: 'test'
+  ...
+# Subtest: ugarte-east holds a sprint jump and permits retreat across all lanes
+ok 79 - ugarte-east holds a sprint jump and permits retreat across all lanes
+  ---
+  duration_ms: 11.8775
+  type: 'test'
+  ...
+# Subtest: zela-west holds a sprint jump and permits retreat across all lanes
+ok 80 - zela-west holds a sprint jump and permits retreat across all lanes
+  ---
+  duration_ms: 12.878208
+  type: 'test'
+  ...
+# Subtest: zela-east holds a sprint jump and permits retreat across all lanes
+ok 81 - zela-east holds a sprint jump and permits retreat across all lanes
+  ---
+  duration_ms: 11.484208
+  type: 'test'
+  ...
+# Subtest: garden fence, Zela fence and closed church hold from the new treads
+ok 82 - garden fence, Zela fence and closed church hold from the new treads
+  ---
+  duration_ms: 9.38425
+  type: 'test'
+  ...
+# Subtest: circuit and Zela entry clear the stroller both ways; the atrium is reached by steps only
+ok 83 - circuit and Zela entry clear the stroller both ways; the atrium is reached by steps only
+  ---
+  duration_ms: 6.947458
+  type: 'test'
+  ...
+# Subtest: seat anchors land on boards and tree trunks stay inside the planted beds
+ok 84 - seat anchors land on boards and tree trunks stay inside the planted beds
+  ---
+  duration_ms: 17.164792
+  type: 'test'
+  ...
+# Subtest: west and north garden walks terminate at solid walls, tower ray clears the monument
+ok 85 - west and north garden walks terminate at solid walls, tower ray clears the monument
+  ---
+  duration_ms: 0.62425
+  type: 'test'
+  ...
+# Subtest: the long route stays outside the nave and the park branches from the gate
+ok 86 - the long route stays outside the nave and the park branches from the gate
+  ---
+  duration_ms: 1.083042
+  type: 'test'
+  ...
+# Subtest: left-walk round trip at walk pace
+ok 87 - left-walk round trip at walk pace
+  ---
+  duration_ms: 392.660375
+  type: 'test'
+  ...
+# Subtest: left-walk round trip at sprint pace
+ok 88 - left-walk round trip at sprint pace
+  ---
+  duration_ms: 147.539792
+  type: 'test'
+  ...
+# Subtest: centre round trip at walk pace
+ok 89 - centre round trip at walk pace
+  ---
+  duration_ms: 367.470375
+  type: 'test'
+  ...
+# Subtest: centre round trip at sprint pace
+ok 90 - centre round trip at sprint pace
+  ---
+  duration_ms: 113.31275
+  type: 'test'
+  ...
+# Subtest: right-walk round trip at walk pace
+ok 91 - right-walk round trip at walk pace
+  ---
+  duration_ms: 458.536667
+  type: 'test'
+  ...
+# Subtest: right-walk round trip at sprint pace
+ok 92 - right-walk round trip at sprint pace
+  ---
+  duration_ms: 128.303083
+  type: 'test'
+  ...
+# Subtest: follow boom retracts on both sidewalks, including the narrow approach
+ok 93 - follow boom retracts on both sidewalks, including the narrow approach
+  ---
+  duration_ms: 76.094667
+  type: 'test'
+  ...
+# Subtest: preview keeps the portal visible and sampled sidewalks match the ground solver
+ok 94 - preview keeps the portal visible and sampled sidewalks match the ground solver
+  ---
+  duration_ms: 179.164458
+  type: 'test'
+  ...
+# Subtest: park perimeter, church door, railing and west annex stop sprint jumps
+ok 95 - park perimeter, church door, railing and west annex stop sprint jumps
+  ---
+  duration_ms: 25.07075
+  type: 'test'
+  ...
+# Subtest: Moral only, decreasing X, hidden ends, repeatable variable gaps and no parked cars
+ok 96 - Moral only, decreasing X, hidden ends, repeatable variable gaps and no parked cars
+  ---
+  duration_ms: 75.193875
+  type: 'test'
+  ...
+# Subtest: pause freezes a pass, tour and restart release holds, reduced motion suppresses new passes
+ok 97 - pause freezes a pass, tour and restart release holds, reduced motion suppresses new passes
+  ---
+  duration_ms: 1.918166
+  type: 'test'
+  ...
+# Subtest: player or crossing stroller keeps the car behind the sidewalk, then smooth restart
+ok 98 - player or crossing stroller keeps the car behind the sidewalk, then smooth restart
+  ---
+  duration_ms: 6.297792
+  type: 'test'
+  ...
+# Subtest: live crowd clears multiple passes, including stroller nose and children
+ok 99 - live crowd clears multiple passes, including stroller nose and children
+  ---
+  duration_ms: 3280.974584
+  type: 'test'
+  ...
+# Subtest: sprint from curb and side arm cannot penetrate a moving or stopped vehicle
+ok 100 - sprint from curb and side arm cannot penetrate a moving or stopped vehicle
+  ---
+  duration_ms: 42.782583
+  type: 'test'
+  ...
+# Subtest: visible rail banks leave the full body clear, including both mirrors
+ok 101 - visible rail banks leave the full body clear, including both mirrors
+  ---
+  duration_ms: 12.265667
+  type: 'test'
+  ...
+# Subtest: district routes are clear ground on the shared floor; step-free routes have no riser; the church stays closed
+ok 102 - district routes are clear ground on the shared floor; step-free routes have no riser; the church stays closed
+  ---
+  duration_ms: 557.02125
+  type: 'test'
+  ...
+# Subtest: residents start on clear ground, look distinct within the district and leave the plaza crowd unchanged
+ok 103 - residents start on clear ground, look distinct within the district and leave the plaza crowd unchanged
+  ---
+  duration_ms: 5812.831958
+  type: 'test'
+  ...
+# Subtest: both directions on every street lane, passage to Moral, shop to shop across blocks and Zela to a park bench
+ok 104 - both directions on every street lane, passage to Moral, shop to shop across blocks and Zela to a park bench
+  ---
+  duration_ms: 16487.8095
+  type: 'test'
+  ...
+# Subtest: residents keep clear of scenery, each other and the church; steps are continuous; no one stalls
+ok 105 - residents keep clear of scenery, each other and the church; steps are continuous; no one stalls
+  ---
+  duration_ms: 10480.10525
+  type: 'test'
+  ...
+# Subtest: children stay beside their adults; strollers keep to step-free routes and clear everyone
+ok 106 - children stay beside their adults; strollers keep to step-free routes and clear everyone
+  ---
+  duration_ms: 4935.077292
+  type: 'test'
+  ...
+# Subtest: residents wait at the Moral curb, hold for ART_19 and report occupancy
+ok 107 - residents wait at the Moral curb, hold for ART_19 and report occupancy
+  ---
+  duration_ms: 11037.106458
+  type: 'test'
+  ...
+# Subtest: a player on a sidewalk is waited for and passed; evacuation, return and the tour still work
+ok 108 - a player on a sidewalk is waited for and passed; evacuation, return and the tour still work
+  ---
+  duration_ms: 1253.889125
+  type: 'test'
+  ...
+# Subtest: rendered residents: feet on the steps, seated on benches, distinct strides, held tour frames
+ok 109 - rendered residents: feet on the steps, seated on benches, distinct strides, held tour frames
+  ---
+  duration_ms: 1047.978875
+  type: 'test'
+  ...
+# Subtest: the six park seats and the shared navigation stay as ENV_38 published them
+ok 110 - the six park seats and the shared navigation stay as ENV_38 published them
+  ---
+  duration_ms: 0.263459
+  type: 'test'
+  ...
+1..110
+# tests 110
+# suites 0
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52592.699625

@@ -1,0 +1,386 @@
+{
+  "backend": "WebGPU",
+  "errors": [],
+  "views": {
+    "gpu-detail-0-02-statue": {
+      "pose": [
+        36,
+        2.74,
+        -440,
+        50,
+        4.8,
+        -448
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 149.9,
+      "frameMaxMs": 149.9,
+      "cpuMaxMs": 152.8,
+      "drawsMedian": 41,
+      "drawsMax": 102,
+      "cpuMedianMs": 1.6,
+      "cpuP95Ms": 152.8
+    },
+    "gpu-detail-0-04-centre": {
+      "pose": [
+        70.2,
+        2.63,
+        -414,
+        69,
+        8,
+        -454
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 100,
+      "frameMaxMs": 100,
+      "cpuMaxMs": 108,
+      "drawsMedian": 62,
+      "drawsMax": 124,
+      "cpuMedianMs": 1.7,
+      "cpuP95Ms": 108
+    },
+    "gpu-detail-0-12-reverse": {
+      "pose": [
+        69,
+        1.86,
+        -189,
+        65,
+        5,
+        -154
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 300,
+      "frameMaxMs": 300,
+      "cpuMaxMs": 315.5,
+      "drawsMedian": 202,
+      "drawsMax": 394,
+      "cpuMedianMs": 2.9,
+      "cpuP95Ms": 315.5
+    },
+    "gpu-detail-0-17-shops": {
+      "pose": [
+        66,
+        1.65,
+        -115,
+        56,
+        4,
+        -96
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 12.6,
+      "drawsMedian": 172,
+      "drawsMax": 422,
+      "cpuMedianMs": 2.6,
+      "cpuP95Ms": 12.6
+    },
+    "gpu-detail-0-nave-eye": {
+      "pose": [
+        6,
+        3.1,
+        -80,
+        6,
+        5,
+        -100
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 9.7,
+      "drawsMedian": 117,
+      "drawsMax": 326,
+      "cpuMedianMs": 2.1,
+      "cpuP95Ms": 9.7
+    },
+    "gpu-detail-0-pan0": {
+      "pose": [
+        61.6,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.6,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 8.2,
+      "drawsMedian": 79,
+      "drawsMax": 168,
+      "cpuMedianMs": 1.7,
+      "cpuP95Ms": 8.2
+    },
+    "gpu-detail-0-pan1": {
+      "pose": [
+        61.65,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 3.6,
+      "drawsMedian": 79,
+      "drawsMax": 168,
+      "cpuMedianMs": 1.7,
+      "cpuP95Ms": 3.6
+    },
+    "gpu-detail-0-pan2": {
+      "pose": [
+        61.7,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.6,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 3.5,
+      "drawsMedian": 79,
+      "drawsMax": 168,
+      "cpuMedianMs": 1.6,
+      "cpuP95Ms": 3.5
+    },
+    "gpu-detail-0-pan3": {
+      "pose": [
+        61.75,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 3.4,
+      "drawsMedian": 79,
+      "drawsMax": 169,
+      "cpuMedianMs": 1.6,
+      "cpuP95Ms": 3.4
+    },
+    "gpu-detail-0-pan4": {
+      "pose": [
+        61.800000000000004,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 8,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 3.4,
+      "drawsMedian": 79,
+      "drawsMax": 169,
+      "cpuMedianMs": 1.6,
+      "cpuP95Ms": 3.4
+    },
+    "gpu-detail-4-02-statue": {
+      "pose": [
+        36,
+        2.74,
+        -440,
+        50,
+        4.8,
+        -448
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 583.3,
+      "frameMaxMs": 583.3,
+      "cpuMaxMs": 3.3,
+      "drawsMedian": 68,
+      "drawsMax": 129,
+      "cpuMedianMs": 1.9,
+      "cpuP95Ms": 3.3
+    },
+    "gpu-detail-4-04-centre": {
+      "pose": [
+        70.2,
+        2.63,
+        -414,
+        69,
+        8,
+        -454
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 24.9,
+      "drawsMedian": 112,
+      "drawsMax": 174,
+      "cpuMedianMs": 2.1,
+      "cpuP95Ms": 24.9
+    },
+    "gpu-detail-4-12-reverse": {
+      "pose": [
+        69,
+        1.86,
+        -189,
+        65,
+        5,
+        -154
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 1350,
+      "frameMaxMs": 1350,
+      "cpuMaxMs": 1361,
+      "drawsMedian": 386,
+      "drawsMax": 578,
+      "cpuMedianMs": 5.1,
+      "cpuP95Ms": 1361
+    },
+    "gpu-detail-4-17-shops": {
+      "pose": [
+        66,
+        1.65,
+        -115,
+        56,
+        4,
+        -96
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 10.5,
+      "drawsMedian": 326,
+      "drawsMax": 576,
+      "cpuMedianMs": 4.2,
+      "cpuP95Ms": 10.5
+    },
+    "gpu-detail-4-nave-eye": {
+      "pose": [
+        6,
+        3.1,
+        -80,
+        6,
+        5,
+        -100
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 6.5,
+      "drawsMedian": 118,
+      "drawsMax": 327,
+      "cpuMedianMs": 2,
+      "cpuP95Ms": 6.5
+    },
+    "gpu-detail-4-pan0": {
+      "pose": [
+        61.6,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 4.5,
+      "drawsMedian": 146,
+      "drawsMax": 235,
+      "cpuMedianMs": 2.4,
+      "cpuP95Ms": 4.5
+    },
+    "gpu-detail-4-pan1": {
+      "pose": [
+        61.65,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 4.3,
+      "drawsMedian": 146,
+      "drawsMax": 235,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 4.3
+    },
+    "gpu-detail-4-pan2": {
+      "pose": [
+        61.7,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 4.2,
+      "drawsMedian": 146,
+      "drawsMax": 235,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 4.2
+    },
+    "gpu-detail-4-pan3": {
+      "pose": [
+        61.75,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 4.2,
+      "drawsMedian": 146,
+      "drawsMax": 236,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 4.2
+    },
+    "gpu-detail-4-pan4": {
+      "pose": [
+        61.800000000000004,
+        1.85,
+        -176.5,
+        72,
+        2,
+        -190
+      ],
+      "frames": 9,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 4.4,
+      "drawsMedian": 146,
+      "drawsMax": 236,
+      "cpuMedianMs": 2.4,
+      "cpuP95Ms": 4.4
+    }
+  }
+}
