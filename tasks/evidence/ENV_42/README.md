@@ -1,6 +1,6 @@
 # Raised Cathedral and San Francisco flights
 
-[Card](../../in-progress/ENV_42_RAISE_CHURCH_STEPS.md) · [Elevations](../../../src/elevations.ts) · [Contracts](../../../src/sanFrancisco/contracts.ts) · [Paving](../../../src/terraces.ts)
+[Card](../../done/ENV_42_RAISE_CHURCH_STEPS.md) · [Elevations](../../../src/elevations.ts) · [Contracts](../../../src/sanFrancisco/contracts.ts) · [Paving](../../../src/terraces.ts)
 
 The user reported that both flights should be taller and that the San Francisco steps should run all around, with no ramp (18 December 2026, first and second reports, kept outside the repository). The heights are estimates from photographs, not survey measurements.
 

@@ -20,12 +20,10 @@ Update the dependent terrain, collision, follow camera, rain, park paths, reside
 
 ## Acceptance
 
-- [ ] Compare both flights against the reference photographs at player height. Keep every tread and riser consistent between rendering, the player floor and the shoes.
-- [ ] Keep the closed church doors, the nave interior, the arcade connections and the resident and stroller routes valid. Remove step-free claims that no longer hold.
-- [ ] Matched before and after views on both renderers, frame and byte cost, and `npm test`.
+- [x] Compare both flights against the reference photographs at player height. Keep every tread and riser consistent between rendering, the player floor and the shoes.
+- [x] Keep the closed church doors, the nave interior, the arcade connections and the resident and stroller routes valid. Remove step-free claims that no longer hold.
+- [x] Matched before and after views on both renderers, frame and byte cost, and `npm test`.
 
 ## Evidence and handoff
 
-Pending
-
-Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_42/README.md`.
+18 December 2026 • 2dc3364, merged with ART_19 as 5c67c36. The Cathedral has six 17 cm risers, lifting the platform, nave and spawns to 1.02 m. San Francisco has seven 15 cm courses inside Zela's old fence line, leaving the sidewalk at their foot, and along the whole garden side with no ramp. The fence stands at the top of the flight and the east wall still meets Zela. Resident routes, spawns and tests follow the new heights; resident glances respect reduced motion. npm test 398/398 serial before the merge and 404/404 combined with ART_19. One intermittent Caminar browser check failed in the parallel run, as recorded in ENV_38. Entry bundle −87 B. Heights are photo estimates. Headless only. Merged at the user's request while the coordinator was away. [Evidence and limits](../evidence/ENV_42/README.md).
