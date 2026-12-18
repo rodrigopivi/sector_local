@@ -20,12 +20,10 @@ The church's side steps and their sidewalk belong to ENV_42.
 
 ## Acceptance
 
-- [ ] Each crossing runs across the cross street in line with a sidewalk, curb to curb, on Moral, Ugarte and Zela.
-- [ ] No base course or plinth crosses a door or shop opening on any San Francisco front or return.
-- [ ] The passage-mouth sidewalks share no face with the street. Both plaza corners carry continuous sidewalks with a rounded curb, matching the player floor. Matched before and after views on both renderers, plus `npm test`.
+- [x] Each crossing runs across the cross street in line with a sidewalk, curb to curb, on Moral, Ugarte and Zela.
+- [x] No base course or plinth crosses a door or shop opening on any San Francisco front or return.
+- [x] The passage-mouth sidewalks share no face with the street. Both plaza corners carry continuous sidewalks with a rounded curb, matching the player floor. Matched before and after views on both renderers, plus `npm test`.
 
 ## Evidence and handoff
 
-Pending
-
-Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_43/README.md`.
+18 December 2026 • 0348847. Crossings run curb to curb in line with both sidewalks on Moral, Ugarte and Zela. Base courses stop at every door and shop jamb. Passage-mouth paving no longer lies flat on the cobbles, and the threshold eases to the district walk. Both plaza corners carry a sidewalk round the corner building on a rounded curb, with the buildings unchanged. New furniture, doorway and corner tests fail on the previous main. Coplanar scan clean. npm test 398/398 parallel and serial. Entry bundle +1,643 B. Headless only. Merged at the user's request while the coordinator was away. Side steps and their sidewalk follow in ENV_42. [Evidence and limits](../evidence/ENV_43/README.md).

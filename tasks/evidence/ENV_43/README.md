@@ -1,6 +1,6 @@
 # Crossings, door bases, passage flicker and plaza corners
 
-[Card](../../in-progress/ENV_43_ALIGN_CROSSINGS_AND_CORNERS.md) · [Furniture](../../../src/sanFrancisco/furniture.ts) · [Frontages](../../../src/sanFrancisco/frontages.ts) · [Passage layout](../../../src/passageLayout.ts) · [Tests](../../../tests/streetJoins.test.mjs)
+[Card](../../done/ENV_43_ALIGN_CROSSINGS_AND_CORNERS.md) · [Furniture](../../../src/sanFrancisco/furniture.ts) · [Frontages](../../../src/sanFrancisco/frontages.ts) · [Passage layout](../../../src/passageLayout.ts) · [Tests](../../../tests/streetJoins.test.mjs)
 
 These are the user's second report on 18 December 2026. The screenshots are kept outside the repository. The church's side steps and their sidewalk belong to ENV_42.
 
