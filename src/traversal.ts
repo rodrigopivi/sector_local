@@ -1,5 +1,5 @@
 import { districtFloor, walls, props } from './sanFrancisco/contracts'
-import { stairPlan, frontage } from './portalStairs'
+import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
@@ -166,9 +166,63 @@ export function passageFloor(p:Point){
   return undefined
 }
 
+const lawns=Object.values(plan.lawns)
+
+// Ground outside the district and stacked stair flights. Both the capsule
+// and the shoes use these same thresholds, lawns and Cathedral treads.
+function plazaHeight(p:Point,galleries:ReturnType<typeof frontage>[]){
+  const {x,z}=cathedral.local(p)
+  const street=passageFloor(p)
+  if(street!==undefined)return street
+  if(Math.abs(x)<=46.2 && z>=naveRear && z<15.4){
+    if(z<=0)return .43
+    if(Math.min(Math.abs(x),Math.abs(Math.abs(x)-38))<3.2){
+      if(z<=1.355)return .428
+      if(z<=1.835)return .313
+      if(z<=2.315)return .198
+    }
+    return .11
+  }
+  for(const edge of galleries){
+    const q=edge.local(p)
+    if(Math.abs(q.x)<=edge.length/2+.4 && q.z>=-5.8 && q.z<1.82)return .101
+  }
+  if(inside(p,plan.forecourt[391465238]))return .12
+  for(const {inner,join,start,end} of corners){
+    if(p.z>=start && p.z<=end && (p.x-inner)*(p.x-join)<=0)
+      return cornerHeight(end,p.z)
+  }
+  if(!inside(p,plan.plaza[23811932]))return -.01
+  for(const ring of lawns)if(inside(p,ring))return .23
+  return .055
+}
+
+// A shoe query cannot select a gallery floor or change stair braking.
+export function groundSampler({bays,floor}=portalDimensions){
+  const galleries=Object.entries(bays).map(([name,count])=>{
+    const edge=frontage(name as keyof typeof bays)
+    const {centers,pitch}=bayLayout(edge.length,count,floor)
+    return {...edge,stair:stairPlan(centers,pitch,floor)}
+  })
+  return function ground(p:Point):number|undefined{
+    const routeY=districtFloor(p.x,p.z)
+    if(routeY!==undefined)return routeY
+    for(const edge of galleries){
+      const q=edge.local(p),s=edge.stair,offset=q.x-s.x
+      const lower=Math.abs(offset+s.lane)<s.lane/2
+      const upper=Math.abs(offset-s.lane)<s.lane/2
+      if((lower || upper) && q.z<=s.front+STAIR_BRAKE && q.z>=s.back-STAIR_BRAKE){
+        const depth=upper?q.z-s.back:s.front-q.z
+        if(Math.min(depth,s.front-s.back-depth)>=-.5*s.going)return undefined
+      }
+      if(lower && q.z<shopFront+.4)return .08+clamp((q.z-shopFront+.4)/.8,0,1)*.021
+    }
+    return plazaHeight(p,galleries)
+  }
+}
+
 export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   const {blocks,galleries,select}=collisionLayout(bays,floor)
-  const lawns=Object.values(plan.lawns)
   let stairPace=0
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
@@ -206,30 +260,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
         return level*floor+.08+threshold*(level===2?-.07:.021)
       }
     }
-    const {x,z}=cathedral.local(p)
-    const street=passageFloor(p)
-    if(street!==undefined)return street
-    if(Math.abs(x)<=46.2 && z>=naveRear && z<15.4){
-      if(z<=0)return .43
-      if(Math.min(Math.abs(x),Math.abs(Math.abs(x)-38))<3.2){
-        if(z<=1.355)return .428
-        if(z<=1.835)return .313
-        if(z<=2.315)return .198
-      }
-      return .11
-    }
-    for(const edge of galleries){
-      const q=edge.local(p)
-      if(Math.abs(q.x)<=edge.length/2+.4 && q.z>=-5.8 && q.z<1.82)return .101
-    }
-    if(inside(p,plan.forecourt[391465238]))return .12
-    for(const {inner,join,start,end} of corners){
-      if(p.z>=start && p.z<=end && (p.x-inner)*(p.x-join)<=0)
-        return cornerHeight(end,p.z)
-    }
-    if(!inside(p,plan.plaza[23811932]))return -.01
-    for(const ring of lawns)if(inside(p,ring))return .23
-    return .055
+    return plazaHeight(p,galleries)
   }
 
   // Upright capsule against vertical prisms. Horizontal contact is a

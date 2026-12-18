@@ -8,6 +8,7 @@ const {protagonist}=await server.ssrLoadModule('/src/protagonist.ts')
 const {createTraversal,cathedral,spawn}=await server.ssrLoadModule('/src/traversal.ts')
 const {groundSampler,footSupport}=await server.ssrLoadModule('/src/footPlant.ts')
 const {estimates}=await server.ssrLoadModule('/src/plaza.ts')
+const {district,districtFloor}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
 const ground=groundSampler()
 const {bays,floor}=estimates
@@ -65,6 +66,23 @@ test('the foot sampler matches traversal heights at street level',()=>{
   // Dense lines across every Cathedral door step, both sides of each riser.
   for(const lx of [0,-38,38])for(let lz=-1;lz<4;lz+=.035)check(cathedral.world(lx+.3,lz))
   assert.ok(n>6000)
+})
+
+test('shoes and movement agree from the former rail to the church and park',()=>{
+  const check=(x,z)=>{
+    const p={x,z},expected=districtFloor(x,z)
+    assert.ok(Number.isFinite(expected))
+    assert.equal(ground(p),expected)
+    assert.equal(createTraversal(bays,floor,p).feet.y,expected)
+  }
+  check(71.8,-130)
+  assert.ok(Math.abs(ground({x:71.8,z:-130})-.085)<1e-8)
+  for(const z of [-128,-150,-170,-245,-390,...district.crossings.map(c=>c.z)]){
+    const [west,left,right,east]=district.section(z).edges
+    for(const x of [west+1,left-.06,(left+right)/2,right+.06,east-1])check(x,z)
+  }
+  check(69,-450)
+  check(24,-462)
 })
 
 for(const [name,lx] of [['central',0],['lateral left',-38],['lateral right',38]])

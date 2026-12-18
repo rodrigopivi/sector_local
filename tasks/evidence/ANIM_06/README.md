@@ -2,7 +2,13 @@
 
 Base e334c1a. Each shoe now rests on the step, curb or paving under it instead of on the movement capsule's height. The pose call, movement root, camera and collision behaviour are unchanged.
 
-## How it works
+## Integration with Calle San Francisco
+
+Iris tested 10d1e8d on e334c1a. The captures, costs and original logs below describe that branch. After ENV_33 landed, its first sampler returned −0.01 m at X 71.8, Z −130 where movement returned 0.085 m. The coordinator reproduced this with the original grid test on 311e908 and moved the read-only sampler to [traversal.ts](../../../src/traversal.ts). Placement and movement now share districtFloor and plazaHeight. The sampler still excludes portal flights and never selects a collision floor.
+
+The [combined tests](../../../tests/footPlant.test.mjs) add 43 samples across the former rail, street, sidewalks, crossings, church apron and park. The contact.mjs output on the integrated code matched contact-branch.json byte for byte. See the [card](../../done/ANIM_06_PLANT_FEET.md) for combined suite results.
+
+## Original branch implementation
 
 - **[`src/footPlant.ts`](../../../src/footPlant.ts): read-only ground.** It repeats the street-level part of `createTraversal`'s height rules from the same exported layout data (passage floor, Cathedral nave and door steps, galleries, forecourt, corners, lawns, plaza). It doesn't select floors or touch collision. A test compares it with `createTraversal` at 6,288 points, including dense lines over every door riser, and requires exact agreement. Portal stair flights return `undefined`, so the existing CORE_08 stair solver keeps them.
 - **Only on known ground.** Placement runs only while the ground under the root equals the root's own height, which means the character really stands on ground this sampler knows. Upper arcade floors, synthetic test poses and ground added later (for example ENV_33's San Francisco) fall back to the previous flat-ground legs exactly.
