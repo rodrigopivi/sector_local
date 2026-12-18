@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>ART_11 · Arequipa</title>
+<style>body{max-width:1050px;background:#151a1a;color:#faf5e9;margin:3% auto;padding:0 3%;font:16px system-ui}img{width:100%;display:block;margin:16px 0}button,select{padding:9px;background:#f4ebda;border:0;color:#161c1a;margin-right:6px;font-size:16px;border-radius:4px}h1{font:32px Georgia}</style>
+<h1>Arequipa · Viento en las plazas</h1>
+<select id=scene><option value=plaza>Plaza de Armas</option><option value=park>Plaza San Francisco</option></select>
+<select id=light><option value=0>Amanecer</option><option value=4>Noche</option></select>
+<select id=mode><option value=gpu>WebGPU</option><option value=gl>WebGL 2</option></select>
+<button id=stopper>Pausar</button><button id=still>Sin movimiento</button>
+<img id=view alt="Vegetación de Arequipa"><label>Tiempo de simulación <output id=stamp></output></label>
+<script>
+let i=0,step=1,playing=true
+function draw(){
+view.src=[mode.value,light.value,scene.value,i].join('-')+'.webp'
+stamp.value=i==='rest'?'—':(1+i*.2).toFixed(1)+' s · 0.5×'
+stopper.textContent=playing?'Pausar':'Reproducir'
+}
+stopper.onclick=()=>{if(i==='rest')i=0;playing=!playing;draw()}
+still.onclick=()=>{playing=false;i='rest';draw()}
+for(const s of [scene,mode,light])s.onchange=draw
+draw()
+setInterval(()=>{if(playing){if(i===6)step=-1;if(i===0)step=1;i+=step;draw()}},400)
+</script>

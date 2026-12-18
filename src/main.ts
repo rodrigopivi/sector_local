@@ -1,3 +1,4 @@
+import { advanceWind } from './vegetation'
 import { framePacer } from './framePacing'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
 import { lightPlaza } from './lighting'
@@ -154,6 +155,7 @@ async function start() {
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
       traffic?.update(dt,walk.feet??null,reducedMotion.matches)
+      advanceWind(dt,reducedMotion.matches)
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       lighting.render(moved)

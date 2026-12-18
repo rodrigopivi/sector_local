@@ -1,0 +1,166 @@
+{
+  "backend": "WebGPU",
+  "errors": [],
+  "poses": {
+    "park": [
+      42,
+      2.6,
+      -437,
+      24,
+      6,
+      -458
+    ],
+    "plaza": [
+      -9,
+      6,
+      39,
+      -8,
+      10,
+      29
+    ]
+  },
+  "gpu-0-park": {
+    "live": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 6,
+      "drawsMedian": 62,
+      "drawsMax": 62,
+      "cpuMedianMs": 2.2,
+      "cpuP95Ms": 4.1
+    },
+    "reduced": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 5.7,
+      "drawsMedian": 62,
+      "drawsMax": 62,
+      "cpuMedianMs": 2.4,
+      "cpuP95Ms": 4.2
+    },
+    "rest": "7e959b243a05c4841bb212137e43f5569524eb99684eef2643c9b91fa5737a4d",
+    "reducedRepeat": "7e959b243a05c4841bb212137e43f5569524eb99684eef2643c9b91fa5737a4d",
+    "sequence": [
+      "53a3be66f1e65b2852a0826c83b3214ad699bcf8b4e4a9695ec762f943d6b43a",
+      "014fe1719d0d7b3bf645a9de18725bc2a8fc86d16f08679ae702dc4126478c6b",
+      "2d12df129cbdd396dd685b7e3105696a196e835c43c6f0a6e7d03aabab128ffd",
+      "adf45fad9655e8dfc6fd8305cda68659efbfbbb2f7a5d7215d3be61f927c6b5e",
+      "57f34ecb4e8a07bcba09097b6c37cc23d87a77eaad9e9b5601cf8d9a97536e8f",
+      "6db1696d59792c78e44ab2d144b38c819cd793bf4542d5a336e6401eca95a1d7",
+      "6766820fce781b7d71190453afd4b106ae359c4217a6e268a366a765a8602d25"
+    ],
+    "paused": "6766820fce781b7d71190453afd4b106ae359c4217a6e268a366a765a8602d25"
+  },
+  "gpu-0-plaza": {
+    "live": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 3.7,
+      "drawsMedian": 178,
+      "drawsMax": 178,
+      "cpuMedianMs": 3.1,
+      "cpuP95Ms": 3.4
+    },
+    "reduced": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 3.4,
+      "drawsMedian": 178,
+      "drawsMax": 178,
+      "cpuMedianMs": 3,
+      "cpuP95Ms": 3.4
+    },
+    "rest": "2cbe1eb1462a97f6d54482950421c6cc515356c849aef6f1eebbd90b3854273c",
+    "reducedRepeat": "2cbe1eb1462a97f6d54482950421c6cc515356c849aef6f1eebbd90b3854273c",
+    "sequence": [
+      "e905ceafab99daf8c5d40bf579b63f982f9126df7827ab97ca65802203743fc7",
+      "5f497716f2d08b01e511587d862c4704597c1934afafa50e7a5e7f72b430a1f2",
+      "9ac1df708efeea6432dfdd1daf91272dbac88e7504ff42b6fad232dba6bbd79a",
+      "01db4f42785b1d0e6a378d3d00ebece7d27a7e5608948d796623c3e47a3e6631",
+      "6cca4e9129c059fb5bde27f3f416c145efe1446381dfbdd2e3670032cae6e60a",
+      "494190ebef3e484f610d0b01298aafc3d01c31956edc3d4f7a6a13fba20bddc8",
+      "869e6235fd87322159e1505de72fa55740e6cd7f2fa6995e1af191a81c85c148"
+    ],
+    "paused": "869e6235fd87322159e1505de72fa55740e6cd7f2fa6995e1af191a81c85c148"
+  },
+  "gpu-4-park": {
+    "live": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 5.9,
+      "drawsMedian": 62,
+      "drawsMax": 62,
+      "cpuMedianMs": 2.5,
+      "cpuP95Ms": 4.3
+    },
+    "reduced": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 5.6,
+      "drawsMedian": 62,
+      "drawsMax": 62,
+      "cpuMedianMs": 2.9,
+      "cpuP95Ms": 4.7
+    },
+    "rest": "d5b69b8ba1ae44c6179d4953ea380ae0fa418c88dc4713e5cfc6784203c7db9d",
+    "reducedRepeat": "d5b69b8ba1ae44c6179d4953ea380ae0fa418c88dc4713e5cfc6784203c7db9d",
+    "sequence": [
+      "e1ffbbc1dee0ec46d92394eebb653c2c9de19f8e5facf5c0ccfce62f31086a87",
+      "b118b5880020452d83c55b004cac8f3ce0b5c366fa60dac5d8b30f095fa3fbfb",
+      "daf7dde50b95298cca54f8f86de5b7c470a6522cfee310a912d0745f6a7f6bf0",
+      "d36faeed3d5ae63198c464475c8ca9b8ca696fe4896c014f9271c5c0bfcad99b",
+      "50bd12357724a88eb60a4eb887e24071495b430c613d85f0f7e410363b9ddf7c",
+      "84b8b30219cdc459cb97e12901687c81ebe29b333405b654b38c72a46e6a83d6",
+      "1ab87b210638adc376fef160e2edb60571f186299e2f48010b3036d628a0ea4a"
+    ],
+    "paused": "1ab87b210638adc376fef160e2edb60571f186299e2f48010b3036d628a0ea4a"
+  },
+  "gpu-4-plaza": {
+    "live": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 3.8,
+      "drawsMedian": 178,
+      "drawsMax": 178,
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 3.5
+    },
+    "reduced": {
+      "frames": 80,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 3.4,
+      "drawsMedian": 178,
+      "drawsMax": 178,
+      "cpuMedianMs": 3,
+      "cpuP95Ms": 3.3
+    },
+    "rest": "5852a0c79891a32fc9e5225d0120b157d4f9861bd67bdd5f266b8460d5ce80c3",
+    "reducedRepeat": "5852a0c79891a32fc9e5225d0120b157d4f9861bd67bdd5f266b8460d5ce80c3",
+    "sequence": [
+      "1d9cb534edf3f384572797776cee1c59dfaf6baa65fe430d534bf2ed7d3e7673",
+      "2716b4b9f53a3bda4e31745676c8f079ebad42aa140e3d568427272ce64eef09",
+      "20a5f6e3166c1e47cc189f79c94d07ac9db3c9c3da19061812aa6a58f3f9f9a5",
+      "3d5c0681123d711f772ebe19bdb71e8d1b83419e2292782d611ed8b57a28de62",
+      "df7076ab55b4d6672734c369380ddc37a8e03941b7bdd00deae0ee7c7ba3b364",
+      "43c524eea4097c3ae1b2627f9117d087569b0b6dc0e0230bbecfcfca0bcb58d2",
+      "f3d8ebde4a088747176329dc1fd8f87f14148b9c77f82b448f498409ac3a9c36"
+    ],
+    "paused": "f3d8ebde4a088747176329dc1fd8f87f14148b9c77f82b448f498409ac3a9c36"
+  }
+}
