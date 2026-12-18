@@ -1,3 +1,4 @@
+import {westGrade} from './elevations'
 import { approaches, lane, setback } from './passageLayout'
 import { cathedralBlock } from './passage'
 import {Group, type Material, type MeshStandardMaterial} from 'three/webgpu'
@@ -87,5 +88,13 @@ export function streets(source:MeshStandardMaterial){
   }
   flush(weathered(stone))
   root.add(glazing.mesh(windowGlass()))
+  // Extend the buried courses below the descending west end. Keep
+  // lintels and the upper storeys level.
+  for(const child of root.children){
+    if(!('geometry' in child))continue
+    const pos=(child as import('three/webgpu').Mesh).geometry.getAttribute('position')
+    for(let i=0;i<pos.count;i++)if(pos.getY(i)<.14)
+      pos.setY(i,pos.getY(i)+westGrade(pos.getX(i),pos.getZ(i)))
+  }
   return root
 }

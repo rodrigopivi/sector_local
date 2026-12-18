@@ -3,14 +3,15 @@ import {BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Group, L
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart} from '../broadleaf'
 import {coursedStone,streetBatch} from '../streetFacade'
-import {precinct,type DistrictBuilder,type Solid} from './contracts'
+import {atriumLift} from '../elevations'
+import {precinct,gardenRail,type DistrictBuilder,type Solid} from './contracts'
 
 // Provisional relief dimensions from the street photographs. Local offsets are
 // measured from the portal at pavement level, positive Z towards Zela.
 export const buildChurch:DistrictBuilder=({layout,stone})=>{
   const {portal,tower,fence}=layout.church
   const {east,north,divide}=precinct
-  const X=portal.x,Z=portal.z,Y=layout.section(fence.z).street+.004
+  const X=portal.x,Z=portal.z,Y=layout.section(fence.z).street+.004+atriumLift
   const left=divide-X,right=east-X,gate=fence.z-Z
   const group=new Group(),solids:Solid[]=[],batch=streetBatch(true)
   const trim:BufferGeometry[]=[],metal:BufferGeometry[]=[]
@@ -83,6 +84,15 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
       block(u,.77,gate,w,1.54,w,iron)
       part(new CylinderGeometry(.006,.055,.16,4),u,1.62,gate,iron,metal)
     }
+  }
+
+  const sideZ=gardenRail.z-Z
+  solid(left,sideZ,gardenRail.width,gardenRail.depth,1.7)
+  for(const h of [.23,1.28,1.42])block(left,h,sideZ,.075,.048,gardenRail.depth,iron)
+  for(let i=0;i<=35;i++){
+    const v=sideZ-gardenRail.depth/2+i*gardenRail.depth/35
+    block(left,.77,v,.04,1.54,.04,iron)
+    part(new CylinderGeometry(.006,.055,.16,4),left,1.62,v,iron,metal)
   }
 
   // Seal both returns. Keep the entire park edge south of the tower open.
@@ -186,7 +196,7 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
 
   // Belfry with a clear opening through both faces, a suspended bronze
   // bell and a shallow cap. Preserve the mapped height at the cross tip.
-  const tx=tower.x-X,tz=tower.z-Z,cap=tower.height-Y-4.45
+  const tx=tower.x-X,tz=tower.z-Z,cap=tower.height-4.45
   const deck=13.76,base=cap-2.56
   block(tx,deck/2,(tz-3.34)/2,6.68,deck,3.34-tz)
   for(const y of [10.54,deck]){

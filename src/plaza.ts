@@ -2,7 +2,8 @@ import { district } from './sanFrancisco/contracts'
 import { routePreview, routeWalks } from './sanFrancisco/route'
 import { passageDining, sidewalkPaving } from './passageDining'
 import { portalDimensions } from './portalStairs'
-import { lane, approaches, laneHeight, laneRamp, streetLevel } from './passageLayout'
+import { cathedralLift } from './elevations'
+import {cobbles,cathedralPaving,passagePaving,parkPaving} from './terraces'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
 import { passagePools, pathPools } from './fixtureLight'
@@ -15,7 +16,7 @@ import { portales } from './portales'
 import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
 import {
-  Mesh, PlaneGeometry, BoxGeometry, Color, ExtrudeGeometry,
+  Mesh, BoxGeometry, Color, ExtrudeGeometry,
   InstancedMesh, Matrix4, MeshStandardMaterial, Object3D,
   PerspectiveCamera, Scene, Shape, Vector2, type BufferGeometry, type Box3,
 } from 'three/webgpu'
@@ -60,26 +61,16 @@ export async function plazaScene(detailed:boolean) {
     surface('sillar/','.png'),streetPreview(),skyline()
   ])
   scene.add(horizon)
-  const road=new PlaneGeometry(300,700).rotateX(-Math.PI/2).translate(0,0,-200)
-  const uv=road.getAttribute('uv')
-  for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*150,uv.getY(i)*350)
+  const road=cobbles()
   const street=new Mesh(road,weathered(paving,true))
   street.material.emissiveNode=passagePools()
-  street.position.y=streetLevel
   street.receiveShadow=true
   scene.add(street)
   const garden=await gardens(slabs)
   scene.add(streets(sillar),roadBarriers(),routePreview({layout:district,stone:sillar,plantTrees:garden.plantTrees}).group)
   pavedSurface(routeWalks())
-  const left=approaches[0].outer,right=approaches[1].outer
-  const pavingStrip=new PlaneGeometry(right-left,1,1,3).rotateX(-Math.PI/2)
-  const vertices=pavingStrip.getAttribute('position')
-  for(const [i,z] of [lane.shops-laneRamp,lane.shops,lane.rear,lane.rear+laneRamp].entries()){
-    vertices.setXYZ(i*2,left,laneHeight(z),z)
-    vertices.setXYZ(i*2+1,right,laneHeight(z),z)
-  }
-  pavingStrip.computeVertexNormals()
-  pavedSurface(pavingStrip)
+  pavedSurface(parkPaving())
+  pavedSurface(passagePaving())
   pavedSurface(sidewalkPaving())
   scene.add(passageDining())
   scene.add(garden.root)
@@ -110,11 +101,10 @@ export async function plazaScene(detailed:boolean) {
     const length=Math.hypot(u-x,v-z)
     if(name==='Cathedral') {
       const basilica=cathedral(length,estimates.towerSpacing,sillar.clone())
-      cathedralFrame.copy(origin.matrix)
+      cathedralFrame.copy(origin.matrix).setPosition(origin.position.x,cathedralLift,origin.position.z)
       basilica.root.applyMatrix4(cathedralFrame)
       scene.add(basilica.root)
-      pavedSurface(new PlaneGeometry(length,15.4).rotateX(-Math.PI/2)
-        .translate(0,.11,7.7).applyMatrix4(cathedralFrame))
+      pavedSurface(cathedralPaving().applyMatrix4(origin.matrix))
       details.push(basilica.updateDetail)
     }
     else {

@@ -404,7 +404,7 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
   function roofAt(x:number,z:number){
     if(z<zela)return 0
     const leg=legAt(z),s=section(z)
-    return profile.roofs[leg][x<s.axis?'left':'right']
+    return profile.roofs[leg][x<s.axis?'left':'right']+s.street-streetLevel
   }
   /**
    * Geometric sightline from an eye position to a target. Walk the segment and

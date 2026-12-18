@@ -76,7 +76,7 @@ test('shoes and movement agree from the former rail to the church and park',()=>
     assert.equal(createTraversal(bays,floor,p).feet.y,expected)
   }
   check(71.8,-130)
-  assert.ok(Math.abs(ground({x:71.8,z:-130})-.085)<1e-8)
+  assert.ok(Math.abs(ground({x:71.8,z:-130})-.094)<1e-8)
   for(const z of [-128,-150,-170,-245,-390,...district.crossings.map(c=>c.z)]){
     const [west,left,right,east]=district.section(z).edges
     for(const x of [west+1,left-.06,(left+right)/2,right+.06,east-1])check(x,z)
@@ -92,7 +92,7 @@ test(`both feet ${dir} the ${name} Cathedral steps stay on the treads`,()=>{
   // A partly pushed stick keeps walking instead of breaking into the auto-run.
   const {log}=drive(cathedral.world(lx,a),{toward:cathedral.world(lx,b),seconds:7,amount:.85})
   const ys=new Set(log.map(l=>l.y.toFixed(3)))
-  for(const y of ['0.110','0.198','0.313','0.428'])assert.ok(ys.has(y),'never stood at '+y)
+  for(const y of ['0.830','0.918','1.033','1.148'])assert.ok(ys.has(y),'never stood at '+y)
   let worst=0,sink=0,pelvis=0,hover=0
   for(const [k,l] of log.entries()){
     if(k<20)continue

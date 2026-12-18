@@ -4,6 +4,8 @@ import { Vector3, Raycaster } from 'three/webgpu'
 import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {barrierLimit,exits,roadBarriers}=await server.ssrLoadModule('/src/barriers.ts')
+const {district}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
+const {westGrade}=await server.ssrLoadModule('/src/elevations.ts')
 await server.close()
 
 test('thirteen street closures match their visible rails and stop fast steps in either direction',()=>{
@@ -18,6 +20,9 @@ test('thirteen street closures match their visible rails and stop fast steps in 
       a[axis]=at-direction*8
       b[axis]=at+direction*12
       a[along]=b[along]=(lo+hi)/2+.2
+      const z=axis==='z'?at:a.z
+      const y=z< -127?district.section(z).street+.01:westGrade(a.x,z)
+      a.y=b.y=.94+y
       const ray=new Raycaster(a,b.clone().sub(a).normalize(),0,9)
       assert.ok(ray.intersectObject(group,true).length)
       for(const lane of [lo+.05,(lo+hi)/2,hi-.05]){

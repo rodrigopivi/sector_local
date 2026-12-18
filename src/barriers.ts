@@ -1,3 +1,4 @@
+import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
@@ -75,7 +76,8 @@ export function roadBarriers(){
       const mid=lo+(i+.5)*pitch
       const matrix=new Matrix4().makeRotationY(axis==='x'?Math.PI/2:0)
       matrix.scale(new Vector3(pitch/2,1,1))
-      matrix.setPosition(axis==='x'?at:mid,0,axis==='x'?mid:at)
+      const x=axis==='x'?at:mid,z=axis==='x'?mid:at
+      matrix.setPosition(x,z< -127?district.section(z).street+.01:westGrade(x,z),z)
       run.setMatrixAt(i,matrix)
     }
     run.receiveShadow=run.castShadow=true

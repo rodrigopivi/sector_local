@@ -1,3 +1,4 @@
+import {cathedralLift} from './elevations'
 import { barrierLimit } from './barriers'
 import { MathUtils, Vector3, type Matrix4, type PerspectiveCamera } from 'three/webgpu'
 import plan from '../tasks/evidence/REF_01/plan.json'
@@ -20,7 +21,7 @@ const studies:Record<string,[number,number,number,number,number,number]>={
   'Bóvedas':[-58.2,1.75,18,-58.67,5.08,-26],
   'Fachada':[63,1.65,-24,10,21,-72],
   'Campanario':[-16,1.65,-44,32,16,-72],
-  'Pórtico':[7,1.65,-60,6,5.4,-72],
+  'Pórtico':[7,1.65+cathedralLift,-60,6,5.4,-72],
   'Soportales':[-45,1.65,-31,-56,6,-11],
   'Torre y pileta':[1.85,1.65,14.8,-.66,4.64,0],
   'Vista alta':[61,7.5,9,8,15,-72],
@@ -192,7 +193,7 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
       const [[x,z],[u,v]]=plan.fronts[name as keyof typeof plan.fronts] as [[number,number],[number,number]]
       const sign=x*v-z*u>0?1:-1,length=Math.hypot(u-x,v-z)
       const nx=(z-v)*sign/length,nz=(u-x)*sign/length
-      const h=1.65+(name==='Cathedral'?.43*(1-MathUtils.smoothstep(distance,.08,2.35)):.12)
+      const h=1.65+(name==='Cathedral'?cathedralLift+.43*(1-MathUtils.smoothstep(distance,.08,2.35)):.12)
       camera.position.set((x+u)/2+offset*nz+nx*distance,h,(z+v)/2-offset*nx+nz*distance)
       camera.lookAt(camera.position.clone().add(new Vector3(nx,-.25,nz)))
       draw()

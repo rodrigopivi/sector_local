@@ -28,7 +28,7 @@ test('walk around the fountain, climb the central steps and return from the orga
     })]
     const organ=cathedral.world(-37,-12)
     for(const [x,z] of path)go(p,x,z,fps)
-    near(p.feet.y,.43)
+    near(p.feet.y,1.15)
     go(p,organ.x,organ.z,fps)
     for(const [x,z] of path.reverse())go(p,x,z,fps)
     go(p,0,35,fps)
