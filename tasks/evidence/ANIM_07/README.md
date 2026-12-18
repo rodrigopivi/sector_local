@@ -69,7 +69,7 @@ After a stop, the hair swings forward to its limit and settles within about a se
 
 Other checks:
 - **Existing character tests:** the idle, gait, turn, jump, foot-placement, follow and stair tests pass unchanged (76/76).
-- **`npm test`:** passes 410/410 file by file ([log](npm-test-serial.txt)).
+- **`npm test`:** passes 410/410 file by file ([log](npm-test-serial.txt)). After merging `main` with QA_20 (0008424), it passes 429/429 ([combined log](npm-test-combined.txt)).
 
 ## Cost
 
