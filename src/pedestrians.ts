@@ -11,6 +11,8 @@ import { createGait } from './gait'
 import { diningSeats, type DiningSeat, lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
+import { footSupport, groundSampler } from './footPlant'
+import { BENCH_SITTERS, BENCH_SPOTS, CROSSINGS, DISTRICT_ROUTES, DISTRICT_STANDING, DISTRICT_WALKERS, crossingState, ground, inside } from './sanFrancisco/walkers'
 
 // Residents of the plaza (ART_10, realistic bodies from ART_14). Distances in metres, Y up, REF_01 frame.
 // Walkers reuse the protagonist's gait with their own phase.
@@ -18,7 +20,10 @@ import { cathedral, collisionLayout, passageFloor, type Block } from './traversa
 
 type XZ=readonly [number,number]
 export type Role='walk'|'sit'|'pray'|'browse'
-export interface Route{readonly points:readonly XZ[],readonly loop:boolean,readonly y:number,readonly maxSide?:number,readonly ground?:(x:number,z:number)=>number}
+export interface Route{readonly points:readonly XZ[],readonly loop:boolean,readonly y:number,readonly maxSide?:number,readonly ground?:(x:number,z:number)=>number
+  /** San Francisco routes (src/sanFrancisco/walkers.ts) join only each other. */
+  readonly district?:boolean,readonly stepFree?:boolean,readonly pram?:boolean,readonly crossing?:string,readonly seat?:number,readonly weight?:number
+  readonly look?:(x:number,z:number)=>number|undefined}
 
 // Paths from tasks/evidence/REF_01/plan.json. Routes avoid the stair bays,
 // the vendor bay and pass clear of every pigeon home (tests/pedestrians.test.mjs).
@@ -71,6 +76,9 @@ export const WALKERS=Object.freeze([
   {route:'northWest',at:.75,dir:-1},
 ] as const)
 
+// Looks reserved for San Francisco: 40 adults, then the two schoolchildren.
+const DISTRICT_LOOKS=42
+
 const customers=[
   {route:'passage',at:.087,dir:1},{route:'passage',at:.32,dir:-1},
   {route:'passage',at:.628,dir:1},{route:'passage',at:.91,dir:-1},
@@ -113,6 +121,16 @@ export function measure(route:Route){
 export interface Person{
   dining?:DiningSeat
   guardian?:Person
+  /** A San Francisco resident, driven by its own random stream. */
+  district?:boolean
+  /** A walker sitting down on, resting on or rising from a park bench. */
+  rest?:{spot:number,phase:number,t:number,until:number,x:number,z:number}|undefined
+  /** 0 standing, 1 seated, for walkers using a bench. */
+  sitting:number
+  /** The crossing whose curb wait this walker has already made. */
+  curb?:string|undefined
+  /** Seconds without progress on a narrow San Francisco walk. */
+  stall:number
   pushchair?:number
   roll:number
   role:Role
@@ -138,54 +156,81 @@ export function cartDistance(p:Person,x:number,z:number){
 /** Minimum distance kept from the player, and the walker look-ahead. */
 export const PERSONAL=.62,AHEAD=2.2
 
-export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduced?:()=>boolean}={}){
-  const random=seeded(seed)
+export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?:number,reduced?:()=>boolean,
+  /** Include the San Francisco residents. The plaza crowd behaves identically either way. */
+  district?:boolean}={}){
+  const random=seeded(seed),local=seeded(seed+101)
+  const rnd=(p:Person)=>p.district?local():random()
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
-  const routes=Object.fromEntries(Object.entries(ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const held=new Set<string>()
+  const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
+    (o.route!==undefined && routes[o.route]!.seat===spot && o.dir>0) || (o.role==='sit' && o.district &&
+    Math.hypot(o.x-BENCH_SPOTS[spot]!.x,o.z-BENCH_SPOTS[spot]!.z)<.2)))
   // Continue through a shared junction onto another path when possible.
   // Exclude immediate backtracking on an overlapping section.
-  function nextRoute(p:Person){
-    const current=routes[p.route!]!,end=current.at(p.distance)
-    const options=[]
+  function junction(p:Person){
+    const current=routes[p.route!]!,end=current.at(p.dir>0?current.total:0)
+    const options:{route:string,distance:number,dir:number,weight:number}[]=[]
     for(const [key,route] of Object.entries(routes)){
-      if(key===p.route)continue
+      if(key===p.route || !route.district!==!p.district)continue
+      // Strollers keep to step-free routes. A bench must be free.
+      if(p.pushchair && route.district && (!route.stepFree || route.pram===false))continue
+      if(route.seat!==undefined && (p.leaving || p.pushchair || companions.has(p) || seatTaken(route.seat)))continue
+      // Two abreast need more than a narrow sidewalk.
+      if(route.district && companions.has(p) && (route.maxSide??.9)<.45)continue
       for(const distance of route.lengths){
         const start=route.at(distance)
         if(Math.hypot(start.x-end.x,start.z-end.z)>.05)continue
         for(const dir of [1,-1]){
           if(dir<0?distance===0:distance===route.total)continue
           const branch=route.at(distance+dir*.1)
-          if((end.tx*branch.tx+end.tz*branch.tz)*dir*p.dir<-.85)continue
-          options.push({route:key,distance,dir})
+          const ahead=(end.tx*branch.tx+end.tz*branch.tz)*dir*p.dir
+          if(ahead<-.85)continue
+          // Most San Francisco walkers carry straight on through a junction.
+          options.push({route:key,distance,dir,weight:p.district?(route.weight??1)*(1+1.6*Math.max(0,ahead)):1})
         }
       }
     }
-    if(options.length)Object.assign(p,options[Math.floor(random()*options.length)])
+    return options
+  }
+  function nextRoute(p:Person){
+    const options=junction(p)
+    if(!p.district){
+      if(options.length)Object.assign(p,options[Math.floor(random()*options.length)])
+      else p.dir*=-1
+      return options.length>0
+    }
+    let pick=local()*options.reduce((s,o)=>s+o.weight,0)
+    const choice=options.find(o=>(pick-=o.weight)<0)??options.at(-1)
+    if(choice){p.route=choice.route;p.distance=choice.distance;p.dir=choice.dir;p.curb=undefined}
     else p.dir*=-1
-    return options.length>0
+    return choice!==undefined
   }
   const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length+diningSeats.length+2)
   const people:Person[]=[]
-  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0):Person=>({role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
-    speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+random()*20,phase:random()*TAU,sway:.13+random()*.12,head:0,headTarget:0,headTimer:random()*4,
-    leaving:false,gone:false,leave:0,stand:0,gait:createGait()})
+  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0,r=random):Person=>({role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
+    speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+r()*20,phase:r()*TAU,sway:.13+r()*.12,head:0,headTarget:0,headTimer:r()*4,
+    leaving:false,gone:false,leave:0,stand:0,sitting:0,stall:0,gait:createGait()})
   let k=0
-  function addWalker(w:{route:string,at:number,dir:number}){
-    const r=routes[w.route]!
-    const p=base('walk',all[k++]!,0,r.y,0,0)
-    p.route=w.route;p.distance=w.at*r.total;p.dir=w.dir;p.cruise=1.05+random()*.4;p.side=(random()<.5?-1:1)*(.25+random()*.35)
+  function addWalker(w:{route:string,at:number,dir:number},look=all[k++]!,r=random){
+    const route=routes[w.route]!
+    const p=base('walk',look,0,route.y,0,0,0,r)
+    if(r===local)p.district=true
+    p.route=w.route;p.distance=w.at*route.total;p.dir=w.dir;p.cruise=1.05+r()*.4;p.side=(r()<.5?-1:1)*(.25+r()*.35)
     const q=place(p)
     p.yaw=facing(q.tx*p.dir,q.tz*p.dir)
     people.push(p)
+    return p
   }
-  WALKERS.forEach(addWalker)
+  WALKERS.forEach(w=>addWalker(w))
   for(const s of SEATS){
     // Visitors in the nave are bareheaded.
     const look=all[k++]!
     people.push(base(s.role,s.floor>.3 && look.hat?{...look,hat:null,hair:look.hair??(look.sex?'short02':'bob01')}:look,s.x,s.floor,s.z,s.yaw,s.seat))
   }
   for(const s of SHOPS)people.push(base('browse',all[k++]!,s.x,s.y,s.z,s.yaw))
-  customers.forEach(addWalker)
+  customers.forEach(w=>addWalker(w))
   for(const seat of diningSeats){
     const p=base('sit',all[k++]!,seat.x,seat.floor,seat.z,seat.yaw,seat.seat)
     p.dining=seat
@@ -200,6 +245,49 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
   }
   // Both companions remain in the simulation for avoidance and evacuation.
   const companions=new Map<Person,Person>()
+  // San Francisco residents follow everyone above, so plaza indices and
+  // looks are unchanged. Their own looks continue the same sequence.
+  function addDistrict(){
+    const pool=looks(all.length+DISTRICT_LOOKS).slice(all.length)
+    const take=(want:(l:Look)=>boolean)=>{
+      const i=pool.findIndex(want)
+      return pool.splice(i<0?0:i,1)[0]!
+    }
+    const adult=(l:Look)=>l.age>=18
+    const walkers=DISTRICT_WALKERS.map(w=>{
+      const look=take(w.pushchair?l=>adult(l) && l.sex===0 && l.age<50:w.child?l=>l.age>=25 && l.age<60:adult)
+      const p=addWalker(w,look,local)
+      if(w.pushchair){p.pushchair=w.pushchair;p.cruise*=.81}
+      if(w.child || w.partner)p.cruise*=.85
+      return p
+    })
+    for(const s of BENCH_SITTERS.map(i=>BENCH_SPOTS[i]!)){
+      const p=base('sit',take(l=>l.age>=45),s.x,s.floor,s.z,s.yaw,s.seat,local)
+      p.district=true
+      people.push(p)
+    }
+    for(const s of DISTRICT_STANDING){
+      const p=base('browse',take(adult),s.x,ground(s.x,s.z),s.z,s.yaw,0,local)
+      p.district=true
+      people.push(p)
+    }
+    DISTRICT_WALKERS.forEach((w,i)=>{
+      if(!w.child && !w.partner)return
+      const lead=walkers[i]!,c0=Math.cos(lead.yaw),s0=Math.sin(lead.yaw)
+      // Beside the adult on whichever side is clear, else just behind.
+      const [u,v]=([[.72,.06],[-.72,.06],[0,.74]] as const).map(([a,b])=>[lead.x+c0*a+s0*b,lead.z-s0*a+c0*b] as const)
+        .find(([x,z])=>clearance(x,z,blocks)>=.4)??[lead.x+s0*.74,lead.z+c0*.74]
+      const c=base('walk',take(w.child?l=>l.age<13:adult),u,ground(u,v),v,lead.yaw,0,local)
+      c.district=true
+      c.guardian=lead
+      c.cruise=lead.cruise+.26
+      companions.set(lead,c)
+      people.push(c)
+    })
+    // Keep every walking pace distinct from the plaza and from each other.
+    for(const p of people)if(p.district && p.role==='walk')
+      while(people.some(o=>o!==p && o.role==='walk' && Math.abs(o.cruise-p.cruise)<.0012))p.cruise+=.0013
+  }
   for(const i of [2,4]){
     const adult=people[i]!
     adult.cruise*=.85
@@ -210,6 +298,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     companions.set(adult,child)
     people.push(child)
   }
+  if(district)addDistrict()
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){
     return carts.every(cart=>cart===p || cart.gone || cartDistance(cart,x,z)>=.51)
@@ -247,7 +336,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       const k=.5/Math.sqrt(d2)
       x=o.x+ax*k;z=o.z+az*k
     }
-    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z)){p.x=x;p.z=z}
+    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z) && (!p.district || clearance(x,z,blocks)>=.3)){p.x=x;p.z=z}
     return q
   }
   function walk(p:Person,dt:number,player:Player|null,still=false){
@@ -262,7 +351,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     const variation=.046*Math.sin(p.phase*1.39)+.028*Math.sin(p.phase*.65)
     let target=p.leaving?1.7:p.cruise*(1+variation)*(1-.32*turn)
     // Leave room to swing the wheels before reversing at a path end.
-    if(p.pushchair && !p.leaving && remaining<1.45 && !r.loop){
+    if(p.pushchair && !p.leaving && remaining<1.45 && !r.loop && !(p.district && junction(p).length)){
       p.dir*=-1;p.wait=1.35;p.speed=p.travel=0
       return
     }
@@ -282,12 +371,35 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       const dx=o.x-p.x,dz=o.z-p.z,ahead=dx*fx+dz*fz,across=Math.abs(dx*fz-dz*fx)
       if(ahead<=0 || ahead>1.6 || across>.75)continue
       const ox=-Math.sin(o.yaw),oz=-Math.cos(o.yaw),same=fx*ox+fz*oz
-      if(same>.5)target=Math.min(target,Math.max(0,o.speed-.1))
+      if(same>.5){
+        target=Math.min(target,Math.max(0,o.speed-.1))
+        // In San Francisco, give up on someone standing still on a narrow
+        // walk (a family regrouping, a window shopper) and turn back.
+        if(p.district && o.speed<.05 && ahead<1.3)blocking=true
+      }
       else if(same<-.5){p.side=Math.sign(p.side||1)*Math.min(.9,Math.abs(p.side)+dt*.8);if(ahead<.9)target=Math.min(target,.3)}
       else if(o.speed>.05 || ahead<1){target=0;blocking=true}
     }
     if(!p.pushchair && !freeOfCarts(p,p.x+fx*.5,p.z+fz*.5)){
       target=0;blocking=true
+    }
+    // San Francisco crossings: stop at the curb while ART_19 holds the
+    // crossing. Residents already on the carriageway keep going.
+    const crossing=r.crossing!==undefined?CROSSINGS.find(c=>c.id===r.crossing):undefined
+    let holding=false
+    if(crossing && !inside(crossing.conflict,p)){
+      const into=inside(crossing.conflict,{x:p.x+fx*.75,z:p.z+fz*.75})
+      if(into && held.has(crossing.id)){target=0;holding=true}
+      // Look along the traffic before stepping off, once per crossing.
+      if(into && p.curb!==crossing.id && !p.leaving && !still){
+        p.curb=crossing.id
+        const from=crossing.traffic?facing(-crossing.traffic.direction.x,-crossing.traffic.direction.z):
+          facing(rnd(p)<.5?-1:1,0)
+        p.wait=Math.max(p.wait,.6+rnd(p)*1.1)
+        p.headTarget=Math.max(-.92,Math.min(.92,Math.atan2(Math.sin(from-p.yaw),Math.cos(from-p.yaw))))
+        p.headTimer=p.wait+.3
+        target=0
+      }
     }
     const child=companions.get(p)
     if(child && Math.hypot(p.x-child.x,p.z-child.z)>1.16)target=0
@@ -312,13 +424,14 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       if(p.pause< -p.gap && turn<.05 && !blocking){
         const cafe=p.route==='passage' && p.z<lane.rear
           ?tables.find(t=>Math.abs(t.x-p.x)<.68 && Math.abs(t.z-p.z)<3.4):undefined
-        if(cafe || p.route==='arcade' || Math.hypot(p.x,p.z)<16){
-          const aim=cafe?facing(cafe.x-p.x,cafe.z-p.z):facing(-p.x,-p.z)
+        const view=p.district?r.look?.(p.x,p.z):undefined
+        if(cafe || view!==undefined || p.route==='arcade' || (!p.district && Math.hypot(p.x,p.z)<16)){
+          const aim=cafe?facing(cafe.x-p.x,cafe.z-p.z):view??facing(-p.x,-p.z)
           const glance=reduced()?.18:.92
           p.headTarget=Math.max(-glance,Math.min(glance,Math.atan2(Math.sin(aim-p.yaw),Math.cos(aim-p.yaw))))
-          p.pause=1.7+random()*2.6
+          p.pause=1.7+rnd(p)*2.6
           p.headTimer=p.pause
-          p.gap=19+random()*26
+          p.gap=19+rnd(p)*26
         }
       }
       if(p.pause>0)target=0
@@ -328,10 +441,25 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     if(p.speed<.02 && target===0)p.speed=0
     p.distance+=p.speed*p.dir*dt
     if(!r.loop && (p.dir<0?p.distance<=0:p.distance>=r.total)){
-      if(p.leaving && (p.dir>0?p.distance>=r.total:p.distance<=0))p.gone=true
+      // San Francisco residents keep walking while they leave and slip
+      // away once out of view, never at a visible path end.
+      if(p.leaving && !p.district && (p.dir>0?p.distance>=r.total:p.distance<=0))p.gone=true
       p.distance=Math.max(0,Math.min(r.total,p.distance))
-      if(!p.leaving){
-        p.wait=nextRoute(p) ? .45+random()*.4 : 1.8+random()*2.4
+      if(p.leaving && p.district)nextRoute(p)
+      else if(!p.leaving){
+        if(r.seat!==undefined && p.dir>0 && !companions.has(p)){
+          p.rest={spot:r.seat,phase:0,t:0,until:0,x:p.x,z:p.z}
+          p.speed=p.travel=0
+          return
+        }
+        const moved=nextRoute(p)
+        p.wait=moved ? .45+rnd(p)*.4 : 1.8+rnd(p)*2.4
+        // A dead end on the church landing: look at the doors first.
+        const view=!moved && p.district?r.look?.(p.x,p.z):undefined
+        if(view!==undefined){
+          p.headTarget=Math.max(-.92,Math.min(.92,Math.atan2(Math.sin(view-p.yaw),Math.cos(view-p.yaw))))
+          p.headTimer=p.wait
+        }
         p.speed=p.travel=0
         return
       }
@@ -357,11 +485,44 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       p.speed=0
     }
     if(p.pushchair)p.roll+=p.travel*dt
+    // Two groups meeting head-on on a narrow sidewalk can each wait for
+    // the other. Whoever has made no progress for a few seconds turns back.
+    if(p.district){
+      p.stall=p.travel<.05 && !p.wait && p.pause<=0 && !still && !holding?p.stall+dt:0
+      if(p.stall>2.6+p.sway*6){p.dir*=-1;p.stall=0;p.side=Math.sign(p.side||1)*.25}
+    }
+  }
+  // Turn at the bench, sit, rest, then rise and walk back to the aisle.
+  // The root slides 0.75 m from the approach to the seat while seating.
+  function rest(p:Person,dt:number,still:boolean){
+    const s=p.rest!,spot=BENCH_SPOTS[s.spot]!
+    p.speed=p.travel=0
+    if(still)return
+    const ease=(t:number)=>t*t*(3-2*t)
+    if(s.phase===0){
+      const turn=Math.atan2(Math.sin(spot.yaw-p.yaw),Math.cos(spot.yaw-p.yaw))
+      p.yaw=turnToward(p.yaw,spot.yaw,dt*2.4)
+      if(Math.abs(turn)<.02){p.yaw=spot.yaw;s.phase=1;s.t=0}
+    }else if(s.phase===1 || s.phase===3){
+      s.t=Math.min(1,s.t+dt/(s.phase===1?1.6:1.4))
+      const down=s.phase===1?s.t:1-s.t
+      p.sitting=ease(Math.max(0,Math.min(1,(down-.2)/.8)))
+      const move=ease(Math.min(1,down*1.25))
+      p.x=s.x+(spot.x-s.x)*move;p.z=s.z+(spot.z-s.z)*move
+      if(s.t>=1){
+        if(s.phase===1){s.phase=2;s.t=0;s.until=p.leaving?0:24+rnd(p)*46;p.seat=spot.seat}
+        else{p.rest=undefined;p.sitting=0;p.seat=0;p.dir=-1;p.wait=.4}
+      }
+    }else{
+      s.t+=dt
+      if(s.t>=s.until || p.leaving){s.phase=3;s.t=0}
+    }
   }
   function accompany(p:Person,dt:number,still:boolean){
     const a=p.guardian!
     p.gone=a.gone
-    p.y=a.y
+    // Children in San Francisco stand on their own step or curb.
+    p.y=p.district?ground(p.x,p.z):a.y
     if(still || p.gone){p.speed=p.travel=0;return}
     // Prefer the outside of the path. Fall in behind on tight bends.
     const c=Math.cos(a.yaw),s=Math.sin(a.yaw)
@@ -392,8 +553,8 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
         p.headTimer=3+1.3*Math.sin(p.phase*.72)
         p.headTarget=Math.sin(p.phase*.81)*(p.dining.solo ? .46 : .16)*(low?.2:1)
       }else{
-        p.headTimer=3+random()*5
-        p.headTarget=(random()-.5)*(low?.4:1.1)
+        p.headTimer=3+rnd(p)*5
+        p.headTarget=(rnd(p)-.5)*(low?.4:1.1)
       }
     }
     // Glance at a player who comes close.
@@ -405,7 +566,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
   }
   // Keep a personal distance by stepping away, only onto clear ground.
   function yieldTo(p:Person,player:Player){
-    if(p.role!=='walk' && p.role!=='browse')return
+    if(p.role!=='walk' && p.role!=='browse' || p.rest)return
     const dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz)
     if(d>=PERSONAL)return
     // Straight back if clear, otherwise sideways along a wall or shop front.
@@ -436,6 +597,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
       const nearby=player?.y!==undefined && Math.abs(player.y-p.y)>2?null:player
       p.phase+=step
       if(p.guardian)accompany(p,step,still)
+      else if(p.rest)rest(p,step,still)
       else if(p.role==='walk')walk(p,step,nearby,still)
       else if(p.leaving){
         // Stand, turn away from the seat or shop, then step off and slip out of view.
@@ -463,7 +625,12 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
         if(p.pushchair)for(const d of [.63,.94,1.23])
           yieldTo(p,{x:nearby.x+Math.sin(p.yaw)*d,z:nearby.z+Math.cos(p.yaw)*d})
       }
-      if(p.route)p.y=routes[p.route]!.ground?.(p.x,p.z)??p.y
+      if(p.route){
+        const y=routes[p.route]!.ground?.(p.x,p.z)??p.y
+        // Ease the pelvis over San Francisco steps and kerbs. The shoes take
+        // each tread (pose), so the body never jumps a riser in one frame.
+        p.y=p.district && Math.abs(y-p.y)<.3?p.y+(y-p.y)*(1-Math.exp(-step/.09)):y
+      }
       if(p.leaving && !p.guardian){
         p.leave+=step
         if(p.leave>12 || (p.leave>1.5 && visible && !visible(p)))p.gone=true
@@ -484,6 +651,7 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
         p.dir=Math.hypot(b.x,b.z)>Math.hypot(a.x,a.z)?1:-1
         p.pause=0
       }else if(p.role==='browse')p.yaw+=Math.PI
+      if(p.rest && p.rest.phase<3){p.rest.phase=3;p.rest.t=1-p.sitting}
     }
     return n
   }
@@ -492,9 +660,29 @@ export function crowdSimulation({seed=11,reduced=()=>false}:{seed?:number,reduce
     people.forEach((p,i)=>{
       const s=start[i]!
       Object.assign(p,{...s,gait:createGait()})
+      p.rest=undefined;p.curb=undefined
     })
   }
-  return {people,update,evacuate,restore,get cleared(){return people.every(p=>p.gone)},routes,blocks}
+  /**
+   * Crossing interface for ART_19 vehicles. crossing(id) reports who is on
+   * the carriageway and who waits at a curb. hold(id,true) keeps residents
+   * at the curb approaches; anyone already crossing finishes. Approach
+   * points and the conflict area are in CROSSINGS (src/sanFrancisco/walkers.ts).
+   */
+  const crossings={
+    list:district?CROSSINGS:[],
+    state(id:string){
+      const c=CROSSINGS.find(c=>c.id===id)
+      if(!c || !district)return undefined
+      return crossingState(c,people,held.has(id))
+    },
+    hold(id:string,on:boolean){
+      if(!CROSSINGS.some(c=>c.id===id))return
+      if(on)held.add(id)
+      else held.delete(id)
+    },
+  }
+  return {people,update,evacuate,restore,get cleared(){return people.every(p=>p.gone)},routes,blocks,crossings}
 }
 
 // ---------- Rendering ----------
@@ -618,6 +806,12 @@ export function pedestrians(options:Options={}){
     for(let i=0;i<steps;i++)p.gait.update(1/60,p.cruise/k,false,false,0)
   }
   const hidden=new Matrix4().makeScale(0,0,0),m=new Matrix4(),o=new Object3D()
+  // Off-screen residents keep their stride clock but skip the skeleton.
+  // A tour view that reveals one poses it before it is drawn.
+  const stale:boolean[]=new Array(n).fill(false)
+  // Shoes in San Francisco take each tread, kerb and ramp within 40 m.
+  const surface=groundSampler(),eye=new Vector3(),spot=new Vector3(),lifts=[0,0],pitches=[0,0]
+  let watched=false
   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
   let still=false,settled=0
   function add(i:number,data:M.Data){
@@ -639,14 +833,25 @@ export function pedestrians(options:Options={}){
     root.add(mesh)
     pose(sim.people[i]!,i,0)
   }
-  function pose(p:typeof sim.people[number],i:number,dt:number){
+  function pose(p:typeof sim.people[number],i:number,dt:number,skip=false){
     const rig=rigs[i]
     const l=p.look,k=l.height/1.75,low=options.reduced?.()??false
-    const seated=(p.role==='sit' || p.role==='pray')?1-p.stand:0
+    const seated=(p.role==='sit' || p.role==='pray')?1-p.stand:p.sitting
     const walking=p.role==='walk' || (p.leaving && p.stand>=1)
     const speed=p.role==='walk'?p.travel:p.speed
     const body=p.gait.update(dt,walking?speed/k:0,false,low,0)
     if(!rig)return
+    if(skip){stale[i]=true;return}
+    stale[i]=false
+    lifts[0]=lifts[1]=pitches[0]=pitches[1]=0
+    if(p.district && seated<1 && !p.pushchair && (!watched || eye.distanceToSquared(spot.set(p.x,p.y,p.z))<1600)){
+      const cy=Math.cos(p.yaw),sy=Math.sin(p.yaw)
+      rig.limbs.forEach(({s},j)=>{
+        const z=body.feet[j]!.z*k
+        const here=footSupport(surface,p.x+s*.081*k*cy+z*sy,p.z-s*.081*k*sy+z*cy,-sy,-cy,p.y)
+        lifts[j]=here.offset/k*(1-seated);pitches[j]=here.pitch*(1-seated)
+      })
+    }
     const leg=rig.leg,reachMax=leg.thigh+leg.shin
     rig.root.position.set(p.x,p.y,p.z)
     rig.root.rotation.set(0,p.yaw,0)
@@ -663,10 +868,10 @@ export function pedestrians(options:Options={}){
     // A relaxed walk uses a straighter support leg. Limit the lift by
     // the reach of both legs so the planted sole stays on the pavement.
     let standY=body.height*reachMax/.87+.033*Math.min(1,speed)
-    for(const foot of body.feet){
+    body.feet.forEach((foot,j)=>{
       const reach=Math.sqrt(Math.max(0,(reachMax*.999)**2-foot.z**2))
-      standY=Math.min(standY,leg.ankle+foot.lift+reach)
-    }
+      standY=Math.min(standY,leg.ankle+foot.lift+lifts[j]!+reach)
+    })
     const sitY=(p.seat-p.y+.05)/k
     rig.hips.position.set(shift*(1-seated)+sway,mix(standY,sitY,seated),0)
     // Alternate a small hand gesture with a listening nod. The solo guest
@@ -690,13 +895,13 @@ export function pedestrians(options:Options={}){
     }
     for(const [j,{s,thigh,shin,foot,arm,elbow,forearm}] of rig.limbs.entries()){
       const f=body.feet[j]!
-      const down=rig.hips.position.y-leg.ankle-f.lift,z=f.z
+      const down=rig.hips.position.y-leg.ankle-f.lift-lifts[j]!,z=f.z
       const bend=Math.acos(Math.max(-1,Math.min(1,(down*down+z*z-leg.thigh**2-leg.shin**2)/(2*leg.thigh*leg.shin))))
       const hip=Math.atan2(-z,down)+Math.atan2(leg.shin*Math.sin(bend),leg.thigh+leg.shin*Math.cos(bend))
       // Seated: thighs forward, shins down, feet a little apart.
       thigh.rotation.set(mix(hip,Math.PI/2-.05,seated),0,mix(0,s*-.06,seated))
       shin.rotation.set(mix(-bend,-Math.PI/2+.12,seated),0,0)
-      foot.rotation.set(mix(-hip+bend+f.pitch,-.07,seated),0,0)
+      foot.rotation.set(mix(-hip+bend+f.pitch+pitches[j]!,-.07,seated),0,0)
       const pray=p.role==='pray'
       // Positive X swings a limb forward. Seated hands rest on the thighs; prayer joins them in front.
       // Arms hang clear of the hips: wider for heavier builds.
@@ -726,16 +931,18 @@ export function pedestrians(options:Options={}){
   }
   function write(i:number,p:typeof sim.people[number],visible:(p:Person)=>boolean){
     const mesh=meshes[i]
-    if(mesh)mesh.visible=!p.gone && visible(p)
+    const shown=!p.gone && visible(p)
+    if(mesh)mesh.visible=shown
     o.position.set(p.x,p.y+.004,p.z)
     o.rotation.set(0,0,0)
     o.scale.setScalar(p.gone?0:p.look.height/1.75)
     o.updateMatrix()
     shadow.setMatrixAt(i,!mesh || p.gone?hidden:m.copy(o.matrix))
+    return shown
   }
   let view:(p:Person)=>boolean=()=>true
   function draw(dt:number){
-    sim.people.forEach((p,i)=>{pose(p,i,dt);write(i,p,view)})
+    sim.people.forEach((p,i)=>pose(p,i,dt,!write(i,p,view)))
     shadow.instanceMatrix.needsUpdate=true
   }
   let ready=false
@@ -794,6 +1001,8 @@ export function pedestrians(options:Options={}){
     meshes,
     get ready(){return ready},
     evacuate:sim.evacuate,
+    /** San Francisco crossing occupancy and holds for ART_19 (see crowdSimulation). */
+    crossings:sim.crossings,
     restore(){sim.restore();draw(0)},
     get cleared(){return sim.cleared},
     /** Advance and redraw. The camera hides leaving residents only once out of view. */
@@ -803,9 +1012,11 @@ export function pedestrians(options:Options={}){
         projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
         frustum.setFromProjectionMatrix(projection)
         visible=(p:Person)=>frustum.containsPoint(point.set(p.x,p.y+1,p.z)) && camera.position.distanceTo(point)<70
-        // Draw residents whose body is in view, out to 90 m.
-        view=(p:Person)=>camera.position.distanceTo(point.set(p.x,p.y+1,p.z))<90 &&
+        // Draw residents whose body is in view, out to 90 m. The straight
+        // San Francisco blocks keep people in sight to 110 m.
+        view=(p:Person)=>camera.position.distanceTo(point.set(p.x,p.y+1,p.z))<(p.district?110:90) &&
           frustum.intersectsSphere(sphere.set(point,1.2))
+        eye.copy(camera.position);watched=true
       }
       // Without a walking player (the guided tour) residents settle into a
       // standing or seated pose within 1.5 s and then hold it, so tour views
@@ -814,7 +1025,12 @@ export function pedestrians(options:Options={}){
       settled=still?settled+Math.max(dt,0):0
       if(still && settled>1.5){
         // Views change during the tour; visibility follows the camera.
-        sim.people.forEach((p,i)=>{const mesh=meshes[i];if(mesh)mesh.visible=!p.gone && view(p)})
+        sim.people.forEach((p,i)=>{
+          const mesh=meshes[i]
+          if(!mesh)return
+          mesh.visible=!p.gone && view(p)
+          if(mesh.visible && stale[i])pose(p,i,0)
+        })
         return false
       }
       const moving=sim.update(dt,player,visible,still)

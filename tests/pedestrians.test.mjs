@@ -47,7 +47,8 @@ test('every walking route is clear ground, away from pigeons, stairs and the ven
 })
 
 test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
-  const sim=R.crowdSimulation()
+  // The plaza crowd alone. San Francisco residents: tests/sanFranciscoWalkers.test.mjs.
+  const sim=R.crowdSimulation({district:false})
   const roles=sim.people.reduce((m,p)=>(m[p.role]=(m[p.role]??0)+1,m),{})
   assert.deepEqual(roles,{walk:19,sit:19,pray:1,browse:3})
   for(const p of sim.people.filter(p=>p.role==='sit'||p.role==='pray')){
@@ -82,7 +83,7 @@ test('residents look different and walkers never move in step',()=>{
   assert.equal(new Set(all.map(l=>l.face)).size,Math.min(COUNT,L.FACES.length))
   for(let i=1;i<all.length;i++)assert.notEqual(all[i].top,all[i-1].top)
   for(const l of all)assert.ok(R.contrast(l.top,l.skin)>=60,'top too close to skin')
-  assert.ok(R.crowdSimulation().people.filter(p=>p.y>.3).every(p=>!p.look.hat),'hat worn in the nave')
+  assert.ok(R.crowdSimulation().people.filter(p=>p.y>.3 && !p.district).every(p=>!p.look.hat),'hat worn in the nave')
   const heights=all.map(l=>l.height)
   assert.ok(Math.max(...heights)-Math.min(...heights)>.2)
   const crowd=R.pedestrians({data})
@@ -90,15 +91,16 @@ test('residents look different and walkers never move in step',()=>{
   for(let i=0;i<60*6;i++)crowd.update(1/60,distant)
   const walkers=crowd.people.filter(p=>p.role==='walk')
   assert.equal(new Set(walkers.map(p=>p.cruise.toFixed(3))).size,walkers.length)
-  // Left thigh angle per walker, read from the skeletons.
-  const index=crowd.people.map((p,i)=>i).filter(i=>crowd.people[i].role==='walk')
+  // Left thigh angle per plaza walker, read from the skeletons. San Francisco
+  // walkers may stand at a curb at this moment (sanFranciscoWalkers.test.mjs).
+  const index=crowd.people.map((p,i)=>i).filter(i=>crowd.people[i].role==='walk' && !crowd.people[i].district)
   const angles=index.map(()=>[])
   for(let frame=0;frame<30;frame++){
     crowd.update(1/60,distant)
     index.forEach((i,j)=>angles[j].push(crowd.rigs[i].limbs[0].thigh.rotation.x.toFixed(2)))
   }
   assert.ok(angles.every(series=>new Set(series).size>3),'a walker never stepped')
-  assert.equal(new Set(angles.map(series=>series.join())).size,walkers.length,'matching stride sequences')
+  assert.equal(new Set(angles.map(series=>series.join())).size,index.length,'matching stride sequences')
   // Determinism.
   const a=R.crowdSimulation(),b=R.crowdSimulation()
   run(a,20,t=>t>5&&t<9?{x:13.8,z:5-t}:null);run(b,20,t=>t>5&&t<9?{x:13.8,z:5-t}:null)
@@ -110,7 +112,8 @@ test('walkers keep to clear ground and never pass through each other',()=>{
   let closest=Infinity
   for(let i=0;i<60*120;i++){
     sim.update(1/60,null)
-    const w=sim.people.filter(p=>p.role==='walk')
+    // A walker resting on a park bench sits against it like any sitter.
+    const w=sim.people.filter(p=>p.role==='walk' && !p.rest)
     for(const p of w){
       assert.ok(R.clearance(p.x,p.z,blocks)>=.3,'walker in a collider')
       for(const o of w)if(o!==p)closest=Math.min(closest,dist(p,o))
@@ -228,7 +231,8 @@ test('two draws per resident on shared atlases, no shadow casting, hidden when g
   BufferGeometry.prototype.dispose=function(){disposed++;return g.call(this)}
   try{crowd.dispose()}finally{BufferGeometry.prototype.dispose=g}
   const accessories=crowd.people.filter(p=>['pack','scarf'].includes(p.look.style)).length
-  assert.equal(disposed,COUNT+1+accessories+4) // two frames and two wheel meshes
+  const carts=crowd.people.filter(p=>p.pushchair).length
+  assert.equal(disposed,COUNT+1+accessories+2*carts) // a frame and a wheel mesh per stroller
 })
 
 test('bodies follow sex, age, build and stature; clothes cover them; a triangle budget',()=>{
@@ -361,7 +365,8 @@ test('customers cross both gates, use the sidewalk grades and pause by the terra
 test('terrace guests use unique faces and chairs within existing dining groups',()=>{
   const sim=R.crowdSimulation(),guests=sim.people.filter(p=>p.dining)
   assert.equal(guests.length,9)
-  assert.equal(new Set(sim.people.map(p=>p.look.face)).size,sim.people.length)
+  const plaza=sim.people.filter(p=>!p.district)
+  assert.equal(new Set(plaza.map(p=>p.look.face)).size,plaza.length)
   assert.equal(new Set(guests.map(p=>p.dining.table)).size,5)
   assert.equal(guests.filter(p=>p.dining.solo).length,1)
   assert.equal(new Set(guests.map(p=>p.x)).size,guests.length)
@@ -460,7 +465,7 @@ test('short and tall builds fit finite clothing and both eyes at the supported l
 
 test('schoolchildren stay with adults and strollers clear passing pedestrians and scenery',()=>{
   for(const hz of [30,60]){
-    const sim=R.crowdSimulation()
+    const sim=R.crowdSimulation({district:false})
     const children=sim.people.filter(p=>p.look.age<13),carts=sim.people.filter(p=>p.pushchair)
     assert.equal(children.length,2)
     assert.equal(carts.length,2)

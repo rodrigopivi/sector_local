@@ -1,0 +1,277 @@
+{
+  "backend": "WebGPU",
+  "residents": 73,
+  "1-first": {
+    "pose": [
+      64.2,
+      1.65,
+      -129,
+      66.5,
+      2,
+      -185
+    ],
+    "shown": 8,
+    "heapBytes": 421860371,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 3.6,
+    "drawsMedian": 95,
+    "drawsMax": 95,
+    "cpuMedianMs": 2.7,
+    "cpuP95Ms": 3.1
+  },
+  "1-moral": {
+    "pose": [
+      61.6,
+      1.65,
+      -176.5,
+      72,
+      1.2,
+      -190
+    ],
+    "shown": 7,
+    "heapBytes": 423966785,
+    "frames": 121,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 3.6,
+    "drawsMedian": 78,
+    "drawsMax": 78,
+    "cpuMedianMs": 2.8,
+    "cpuP95Ms": 3.3
+  },
+  "1-second": {
+    "pose": [
+      74.4,
+      1.65,
+      -196,
+      68,
+      2,
+      -300
+    ],
+    "shown": 7,
+    "heapBytes": 433399540,
+    "frames": 121,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5,
+    "drawsMedian": 74,
+    "drawsMax": 74,
+    "cpuMedianMs": 2.9,
+    "cpuP95Ms": 3.9
+  },
+  "1-third": {
+    "pose": [
+      68.6,
+      1.65,
+      -318,
+      70,
+      2.6,
+      -428
+    ],
+    "shown": 7,
+    "heapBytes": 435827385,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.8,
+    "drawsMedian": 65,
+    "drawsMax": 65,
+    "cpuMedianMs": 2.6,
+    "cpuP95Ms": 3.7
+  },
+  "1-back": {
+    "pose": [
+      66.2,
+      1.65,
+      -300,
+      64.5,
+      4,
+      -130
+    ],
+    "shown": 7,
+    "heapBytes": 440093010,
+    "frames": 121,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.4,
+    "drawsMedian": 200,
+    "drawsMax": 200,
+    "cpuMedianMs": 3.5,
+    "cpuP95Ms": 3.9
+  },
+  "1-church": {
+    "pose": [
+      69.5,
+      1.65,
+      -427,
+      69,
+      3.5,
+      -454
+    ],
+    "shown": 2,
+    "heapBytes": 448251417,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.9,
+    "drawsMedian": 41,
+    "drawsMax": 41,
+    "cpuMedianMs": 2.6,
+    "cpuP95Ms": 4
+  },
+  "1-park": {
+    "pose": [
+      38.5,
+      1.65,
+      -441.5,
+      24,
+      1.2,
+      -468
+    ],
+    "shown": 6,
+    "heapBytes": 454515129,
+    "frames": 121,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.7,
+    "drawsMedian": 46,
+    "drawsMax": 46,
+    "cpuMedianMs": 2.7,
+    "cpuP95Ms": 3.7
+  },
+  "1-bench": {
+    "pose": [
+      26.6,
+      1.65,
+      -454,
+      19.5,
+      0.9,
+      -462
+    ],
+    "shown": 4,
+    "heapBytes": 452663377,
+    "frames": 121,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.8,
+    "drawsMedian": 37,
+    "drawsMax": 37,
+    "cpuMedianMs": 2.6,
+    "cpuP95Ms": 3.8
+  },
+  "1-plaza": {
+    "pose": [
+      0,
+      1.65,
+      23,
+      4,
+      10,
+      -72
+    ],
+    "shown": 12,
+    "heapBytes": 436810417,
+    "frames": 121,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.2,
+    "drawsMedian": 163,
+    "drawsMax": 163,
+    "cpuMedianMs": 3.3,
+    "cpuP95Ms": 3.6
+  },
+  "4-first": {
+    "pose": [
+      64.2,
+      1.65,
+      -129,
+      66.5,
+      2,
+      -185
+    ],
+    "shown": 10,
+    "heapBytes": 483897198,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.3,
+    "drawsMedian": 184,
+    "drawsMax": 184,
+    "cpuMedianMs": 3.5,
+    "cpuP95Ms": 3.8
+  },
+  "4-third": {
+    "pose": [
+      68.6,
+      1.65,
+      -318,
+      70,
+      2.6,
+      -428
+    ],
+    "shown": 6,
+    "heapBytes": 502016730,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.1,
+    "drawsMedian": 111,
+    "drawsMax": 113,
+    "cpuMedianMs": 3.2,
+    "cpuP95Ms": 3.7
+  },
+  "4-church": {
+    "pose": [
+      69.5,
+      1.65,
+      -427,
+      69,
+      3.5,
+      -454
+    ],
+    "shown": 3,
+    "heapBytes": 509812562,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 3.9,
+    "drawsMedian": 80,
+    "drawsMax": 80,
+    "cpuMedianMs": 3,
+    "cpuP95Ms": 3.6
+  },
+  "4-park": {
+    "pose": [
+      38.5,
+      1.65,
+      -441.5,
+      24,
+      1.2,
+      -468
+    ],
+    "shown": 5,
+    "heapBytes": 489588750,
+    "frames": 120,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 6.5,
+    "drawsMedian": 73,
+    "drawsMax": 73,
+    "cpuMedianMs": 2.8,
+    "cpuP95Ms": 5
+  }
+}
