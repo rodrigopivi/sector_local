@@ -39,6 +39,7 @@ const text=(x,y,s,size=13,color=ink,anchor='start')=>`<text x="${x.toFixed(1)}" 
   for(const w of L.park.walks)body.push(line(w.filter(p=>p.z>=-495),P,grey,3))
   const pathColour={'centre':teal,'forecourt':teal,'park-link':teal}
   for(const p of L.paths)if(pathColour[p.id])body.push(line(p.samples,P,teal,1.5,'stroke-dasharray="6 4"'))
+  body.push(line(L.route.filter(v=>v.z<=-127),P,teal,1))
   for(const st of L.stations){
     const [x,y]=P(st)
     body.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${teal}"/>`,text(x-120,y+4,`${st.id}  ${f(st.distance)} m`,11,teal))
@@ -88,6 +89,19 @@ const summary={
   crossings:L.crossings.map(c=>({id:c.id,name:c.name,z:c.z,zone:c.zone,traffic:c.traffic,corners:c.corners.map(k=>({id:k.id,clearance:f(k.clearance)})),closures:c.closures.map(k=>({...k,at:f(k.at)}))})),
   narrowest:Object.fromEntries(L.paths.map(p=>[p.id,f(Math.min(...p.samples.map(s=>s.width)))])),
   narrowestBeyondBlend:f(Math.min(...L.paths[0].samples.filter(s=>s.z<=-157).map(s=>s.width))),
+  route:L.route.filter((v,i)=>i<3 || v.z<=-426 || L.stations.some(st=>st.z===v.z)).map(v=>({x:f(v.x),z:f(v.z),distance:f(v.distance)})),
+  // Largest ground change between neighbours 5 mm apart around each corner.
+  cornerContinuity:Object.fromEntries(L.crossings.flatMap(c=>c.corners.map(k=>{
+    const P=L.profile,h=.005,sx=k.side==='left'?-1:1,sz=k.near?1:-1
+    const [x0,x1]=[k.building.x+sx*.5,k.centre.x-sx*(k.radius+1)].sort((a,b)=>a-b)
+    const [z0,z1]=[k.building.z-sz*(P.cross[c.cross].walk+.5),k.centre.z+sz*(k.radius+.5)].sort((a,b)=>a-b)
+    let worst=0
+    for(let z=z0;z<z1;z+=h)for(let x=x0;x<x1;x+=h){
+      const a=L.height(x,z);if(a===undefined)continue
+      for(const [u,v] of [[x+h,z],[x,z+h]]){const b=L.height(u,v);if(b!==undefined)worst=Math.max(worst,Math.abs(a-b))}
+    }
+    return [k.id,{maxStepMm:+(worst*1000).toFixed(3),clearance:f(k.clearance)}]
+  }))),
   sightlines:{
     ...Object.fromEntries(L.cameras.map(c=>[c.id,L.sightline(c.position,c.target)])),
     'gate-tower':L.sightline(gate.position,[t.x,t.height,t.z]),

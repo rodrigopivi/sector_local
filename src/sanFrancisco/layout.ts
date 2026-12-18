@@ -78,7 +78,8 @@ export const defaultProfile:Profile={
   cross:{
     Moral:{width:9,walk:1.5,radius:2.5,reach:14},
     Ugarte:{width:9,walk:1.5,radius:2.5,reach:14},
-    Zela:{width:10,walk:1.6,radius:3,reach:14},
+    // The far wall is the church enclosure: 4.3 m each side of the mapped axis.
+    Zela:{width:8.6,walk:1.6,radius:3,reach:14},
   },
   planters:{offset:.45,width:1.2,gap:4},
   depth:12,
@@ -163,6 +164,9 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
   }
   const gateZ=ref.gameGate[1]!
   const zela=crossZ.Zela-profile.cross.Zela.width/2
+  const portal=point(ref.provisional.portal),fence=point(ref.provisional.fenceOpening)
+  // The forecourt begins at the fence. Zela cannot extend into it.
+  if(zela<fence.z-1e-9)throw new RangeError(`Zela far wall ${zela} passes the church fence at ${fence.z}`)
   const legs:[Leg,number,number][]=[['passage-moral',blendStart,crossZ.Moral],['moral-ugarte',crossZ.Moral,crossZ.Ugarte],['ugarte-zela',crossZ.Ugarte,crossZ.Zela]]
   function legAt(z:number):Leg{
     for(const [leg,,end] of legs)if(z>=end)return leg
@@ -181,20 +185,6 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
     const e=edges(z)
     return {z,edges:e,axis:(e[1]+e[2])/2,widths:{left:e[1]-e[0],cobbles:e[2]-e[1],right:e[3]-e[2]},street:street(z)}
   }
-  // Arc length along the cobble axis from the gate.
-  function distance(z:number){
-    let d=0,step=.5,prev=section(gateZ)
-    const dir=Math.sign(gateZ-z)
-    for(let s=gateZ;dir*(s-z)>0;){
-      const next=dir>0?Math.max(z,s-step):Math.min(z,s+step)
-      const n=section(next)
-      d+=Math.hypot(n.axis-prev.axis,next-s)
-      prev=n
-      s=next
-    }
-    return d*dir
-  }
-
   const crossings:Crossing[]=(Object.keys(crossZ) as CrossName[]).map(cross=>{
     const c=profile.cross[cross],z=crossZ[cross]
     const near=section(z+c.width/2),far=section(z-c.width/2)
@@ -255,11 +245,15 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
       const p=profile.cross[c.cross]
       for(const k of c.corners){
         const sx=k.side==='left'?-1:1,sz=k.near?1:-1
-        const curbX=k.centre.x-sx*k.radius,curbZ=k.centre.z-sz*k.radius
+        // Keep the arc tangent to the curb line at this Z. The curb drifts
+        // with the mapped axis, so the published centre (taken at the cross
+        // wall) would leave a sliver between the two curb lines.
+        const curbX=k.side==='left'?s.edges[1]:s.edges[2],curbZ=k.centre.z-sz*k.radius
+        const cx=curbX+sx*k.radius
         // Rounded corner: between the arc centre and both curbs, outside the arc is road.
-        const inside=(x-k.centre.x)*sx<=0 && (z-k.centre.z)*sz<=0 && (x-curbX)*sx>=0 && (z-curbZ)*sz>=0
+        const inside=(x-cx)*sx<=0 && (z-k.centre.z)*sz<=0 && (x-curbX)*sx>=0 && (z-curbZ)*sz>=0
         if(inside){
-          const d=Math.hypot(x-k.centre.x,z-k.centre.z)
+          const d=Math.hypot(x-cx,z-k.centre.z)
           if(d>k.radius)return {road:true}
           edge=Math.min(edge,k.radius-d)
         }
@@ -290,30 +284,44 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
     return g.road?base:base+profile.curbHeight*clamp(g.edge/profile.curbRun)*g.rise
   }
 
-  // Stations in route order, both directions use the same list reversed.
-  const station=(id:string,name:string,kind:Station['kind'],x:number,z:number):Station=>({id,name,kind,x,z,distance:distance(z)})
-  const portal=point(ref.provisional.portal),fence=point(ref.provisional.fenceOpening)
-  const stations:Station[]=[
-    station('plaza-approach','Calle San Francisco','join',section(eastApproach.z).axis,eastApproach.z),
-    station('passage','Pasaje de la Catedral','gate',section(gateZ).axis,gateZ),
-    station('rail','Calle San Francisco','blend',section(blendStart).axis,blendStart),
-    station('blend-end','Calle San Francisco','blend',section(blendStart-blendLength).axis,blendStart-blendLength),
-    ...crossings.map(c=>station(c.id,c.name,'crossing',section(c.z).axis,c.z)),
-    station('fence','Templo de San Francisco','forecourt',fence.x,fence.z),
-    station('portal','Templo de San Francisco','portal',portal.x,portal.z),
+  // Stations in route order. Walking back uses the same list reversed.
+  const defs:Omit<Station,'distance'>[]=[
+    {id:'plaza-approach',name:'Calle San Francisco',kind:'join',x:section(eastApproach.z).axis,z:eastApproach.z},
+    {id:'passage',name:'Pasaje de la Catedral',kind:'gate',x:section(gateZ).axis,z:gateZ},
+    {id:'rail',name:'Calle San Francisco',kind:'blend',x:section(blendStart).axis,z:blendStart},
+    {id:'blend-end',name:'Calle San Francisco',kind:'blend',x:section(blendStart-blendLength).axis,z:blendStart-blendLength},
+    ...crossings.map(c=>({id:c.id,name:c.name,kind:'crossing' as const,x:section(c.z).axis,z:c.z})),
+    {id:'fence',name:'Templo de San Francisco',kind:'forecourt',x:fence.x,z:fence.z},
+    {id:'portal',name:'Templo de San Francisco',kind:'portal',x:portal.x,z:portal.z},
   ]
-  for(const s of stations.slice(-2)){
-    // Beyond Zela the stations continue in a straight line from the last section.
-    const last=section(zela)
-    s.distance=distance(zela)+Math.hypot(s.x-last.axis,s.z-zela)
-  }
 
   // Published samples every profile.spacing metres plus each station.
   const sampleZ=new Set<number>()
   for(let z=blendStart;z>zela;z-=profile.spacing)sampleZ.add(+z.toFixed(3))
-  for(const s of stations)if(s.z<=blendStart && s.z>=zela)sampleZ.add(s.z)
+  for(const s of defs)if(s.z<=blendStart && s.z>=zela)sampleZ.add(s.z)
   sampleZ.add(zela)
   const sections=[...sampleZ].sort((a,b)=>b-a).map(section)
+
+  // One route polyline from the plaza approach along the cobble axis to the
+  // centre of Zela, then through the fence opening to the portal. Z decreases
+  // at every vertex, and all distances are measured along it from the gate.
+  const vertices:XZ[]=[defs[0]!,defs[1]!,...sections.filter(q=>q.z>=crossZ.Zela).map(q=>({x:q.axis,z:q.z})),fence,portal]
+  const route:(XZ & {distance:number})[]=[]
+  for(const [i,v] of vertices.entries()){
+    const prev=route[i-1]
+    route.push({x:v.x,z:v.z,distance:prev?prev.distance+Math.hypot(v.x-prev.x,v.z-prev.z):0})
+  }
+  const zero=route[1]!.distance
+  for(const v of route)v.distance-=zero
+  /** Distance along the route from the gate to the point at depth z. Negative toward the plaza. */
+  function distance(z:number){
+    const n=route.length
+    let i=1
+    while(i<n-1 && route[i]!.z>z)i++
+    const a=route[i-1]!,b=route[i]!
+    return mix(a.distance,b.distance,(a.z-z)/(a.z-b.z))
+  }
+  const stations:Station[]=defs.map(d=>({...d,distance:route.find(v=>v.z===d.z)!.distance}))
 
   // Frontages between crossings on both sides, walls facing the street.
   const frontages:Frontage[]=[]
@@ -365,10 +373,12 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
     pathOf('left-walk','Acera izquierda',s=>[s.edges[0],s.edges[1]]),
     pathOf('right-walk','Acera derecha',s=>[s.edges[2],s.edges[3]]),
     pathOf('centre','Calzada peatonal',s=>[s.edges[1]+reserve,s.edges[2]-reserve]),
-    {id:'forecourt',label:'Atrio',samples:[{x:section(zela).axis,z:zela,width:profile.fenceWidth},
-      {x:fence.x,z:fence.z,width:profile.fenceWidth},{x:portal.x,z:portal.z+1,width:profile.fenceWidth}]},
-    {id:'park-link',label:'Parque',samples:[{x:fence.x-profile.fenceWidth,z:fence.z-1,width:2.5},
-      {x:park.memorial.x,z:fence.z-1,width:2.5},{x:park.access.x,z:park.access.z,width:2.5}]},
+    // The forecourt leaves the centre path at the Zela station and follows the route.
+    {id:'forecourt',label:'Atrio',samples:route.filter(v=>v.z<=crossZ.Zela).map(v=>({x:v.x,z:v.z,width:profile.fenceWidth}))},
+    // The park link branches from the forecourt at the fence opening, passes
+    // north of the memorial and enters the garden at its mapped access.
+    {id:'park-link',label:'Parque',samples:[{x:fence.x,z:fence.z,width:2.5},
+      {x:park.memorial.x,z:fence.z-1.5,width:2.5},{x:park.access.x,z:park.access.z,width:2.5}]},
   ]
 
   // Provisional review cameras at 1.65 m eye height.
@@ -416,7 +426,7 @@ export function sanFranciscoLayout(overrides:Partial<Profile>={}){
     return {clear:blocked===0,margin,at,blockedSamples:blocked}
   }
 
-  return {profile,stations,sections,section,height,distance,crossings,frontages,planters,paths,church,park,cameras,sightline,
+  return {profile,stations,route,sections,section,height,distance,crossings,frontages,planters,paths,church,park,cameras,sightline,
     closures:crossings.flatMap(c=>c.closures),
     /** The leg containing a given Z, for tooling. */
     legAt,

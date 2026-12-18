@@ -37,7 +37,7 @@
     "reach": 14
    },
    "Zela": {
-    "width": 10,
+    "width": 8.6,
     "walk": 1.6,
     "radius": 3,
     "reach": 14
@@ -107,7 +107,7 @@
    "kind": "crossing",
    "x": 67.55,
    "z": -185.3,
-   "distance": 64.64
+   "distance": 64.63
   },
   {
    "id": "ugarte",
@@ -131,7 +131,7 @@
    "kind": "forecourt",
    "x": 69,
    "z": -436,
-   "distance": 317.57
+   "distance": 315.56
   },
   {
    "id": "portal",
@@ -139,7 +139,7 @@
    "kind": "portal",
    "x": 69,
    "z": -453.65,
-   "distance": 333.06
+   "distance": 333.21
   }
  ],
  "sections": {
@@ -339,10 +339,10 @@
    "name": "Calle Francisco de Zela",
    "z": -431.7,
    "zone": {
-    "x0": 62.853221352968255,
+    "x0": 62.866428900138054,
     "x1": 78.84756097560975,
-    "z0": -436.7,
-    "z1": -426.7
+    "z0": -436,
+    "z1": -427.4
    },
    "traffic": null,
    "corners": [
@@ -368,15 +368,15 @@
      "id": "zela-west",
      "axis": "x",
      "at": -1.4,
-     "lo": -436.7,
-     "hi": -426.7
+     "lo": -436,
+     "hi": -427.4
     },
     {
      "id": "zela-east",
      "axis": "x",
      "at": 92.85,
-     "lo": -436.7,
-     "hi": -426.7
+     "lo": -436,
+     "hi": -427.4
     }
    ]
   }
@@ -389,6 +389,108 @@
   "park-link": 2.5
  },
  "narrowestBeyondBlend": 2.7,
+ "route": [
+  {
+   "x": 64.8,
+   "z": -72,
+   "distance": -48.75
+  },
+  {
+   "x": 64.8,
+   "z": -120.75,
+   "distance": 0
+  },
+  {
+   "x": 64.8,
+   "z": -127,
+   "distance": 6.25
+  },
+  {
+   "x": 66.6,
+   "z": -157,
+   "distance": 36.32
+  },
+  {
+   "x": 67.55,
+   "z": -185.3,
+   "distance": 64.63
+  },
+  {
+   "x": 68.65,
+   "z": -307.8,
+   "distance": 187.14
+  },
+  {
+   "x": 70.26,
+   "z": -427,
+   "distance": 306.35
+  },
+  {
+   "x": 70.35,
+   "z": -431.7,
+   "distance": 311.05
+  },
+  {
+   "x": 69,
+   "z": -436,
+   "distance": 315.56
+  },
+  {
+   "x": 69,
+   "z": -453.65,
+   "distance": 333.21
+  }
+ ],
+ "cornerContinuity": {
+  "moral-left-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.51
+  },
+  "moral-right-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.98
+  },
+  "moral-left-far": {
+   "maxStepMm": 2.165,
+   "clearance": 1.51
+  },
+  "moral-right-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.98
+  },
+  "ugarte-left-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.51
+  },
+  "ugarte-right-near": {
+   "maxStepMm": 2.161,
+   "clearance": 1.98
+  },
+  "ugarte-left-far": {
+   "maxStepMm": 2.164,
+   "clearance": 1.51
+  },
+  "ugarte-right-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.98
+  },
+  "zela-left-near": {
+   "maxStepMm": 2.159,
+   "clearance": 1.57
+  },
+  "zela-right-near": {
+   "maxStepMm": 2.164,
+   "clearance": 1.79
+  },
+  "zela-left-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.57
+  },
+  "zela-right-far": {
+   "maxStepMm": 2.159,
+   "clearance": 1.79
+  }
+ },
  "sightlines": {
   "gate-portal": {
    "clear": true,
@@ -407,7 +509,11 @@
   },
   "forecourt-back": {
    "clear": true,
-   "margin": "none",
+   "margin": 1.658503937007874,
+   "at": {
+    "x": 68.97354330708662,
+    "z": -436.0015748031496
+   },
    "blockedSamples": 0
   },
   "park-entry": {

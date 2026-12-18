@@ -199,3 +199,66 @@ test('the factory is pure and leaves the default profile alone',()=>{
   assert.equal(JSON.stringify(defaultProfile),before)
   assert.notDeepEqual(a.section(-140).edges,layout.section(-140).edges)
 })
+
+test('one continuous route carries every station distance through the forecourt to the portal',()=>{
+  const {route,stations,paths}=layout
+  for(let i=1;i<route.length;i++){
+    assert.ok(route[i].z<route[i-1].z,'route turns back at '+i)
+    near(route[i].distance-route[i-1].distance,Math.hypot(route[i].x-route[i-1].x,route[i].z-route[i-1].z),1e-9)
+  }
+  for(const s of stations){
+    const v=route.find(r=>r.z===s.z)
+    assert.ok(v,'station '+s.id+' is a route vertex')
+    assert.deepEqual([v.x,v.z,v.distance],[s.x,s.z,s.distance])
+    near(layout.distance(s.z),s.distance,1e-9,s.id)
+  }
+  // The forecourt leaves the centre path at Zela and ends at the portal.
+  const path=id=>paths.find(p=>p.id===id).samples
+  const forecourt=path('forecourt'),centre=path('centre'),link=path('park-link')
+  const zela=stations.find(s=>s.id==='zela'),fence=stations.find(s=>s.id==='fence'),portal=stations.find(s=>s.id==='portal')
+  assert.deepEqual([forecourt[0].x,forecourt[0].z],[zela.x,zela.z])
+  assert.ok(centre.some(c=>c.z===zela.z && Math.abs(c.x-zela.x)<1e-9))
+  assert.deepEqual([forecourt.at(-1).x,forecourt.at(-1).z],[portal.x,portal.z])
+  for(let i=1;i<forecourt.length;i++)assert.ok(forecourt[i].z<forecourt[i-1].z)
+  // The park link branches from the forecourt at the fence opening.
+  assert.deepEqual([link[0].x,link[0].z],[fence.x,fence.z])
+  assert.ok(forecourt.some(f=>f.x===link[0].x && f.z===link[0].z))
+  assert.deepEqual([link.at(-1).x,link.at(-1).z],[layout.park.access.x,layout.park.access.z])
+  // Zela's far wall is the fence line and cannot pass it.
+  near(layout.crossings[2].zone.z0,fence.z,1e-9)
+  assert.throws(()=>sanFranciscoLayout({cross:{...defaultProfile.cross,Zela:{...defaultProfile.cross.Zela,width:10}}}),RangeError)
+})
+
+test('all twelve rounded corners keep the ground continuous to the millimetre',()=>{
+  const P=layout.profile,h=.005
+  // Steepest legitimate change over one step: the curb run plus the kerb ramp.
+  const bound=(P.curbHeight/P.curbRun+P.curbHeight/P.ramp)*h+1e-9
+  // The pair reported in review sits on the Zela right near corner.
+  near(layout.height(74.95322035,-425.3),layout.height(74.95322235,-425.3),1e-6,'review pair')
+  let corners=0
+  for(const c of layout.crossings)for(const k of c.corners){
+    const sx=k.side==='left'?-1:1,sz=k.near?1:-1
+    const [x0,x1]=[k.building.x+sx*.5,k.centre.x-sx*(k.radius+1)].sort((a,b)=>a-b)
+    const [z0,z1]=[k.building.z-sz*(P.cross[c.cross].walk+.5),k.centre.z+sz*(k.radius+.5)].sort((a,b)=>a-b)
+    let worst=0,at
+    for(let z=z0;z<z1;z+=h)for(let x=x0;x<x1;x+=h){
+      const a=layout.height(x,z)
+      if(a===undefined)continue
+      for(const [u,v] of [[x+h,z],[x,z+h]]){
+        const b=layout.height(u,v)
+        if(b!==undefined && Math.abs(a-b)>worst){worst=Math.abs(a-b);at=[x,z]}
+      }
+    }
+    assert.ok(worst<=bound,`${k.id} jumps ${(worst*1000).toFixed(2)} mm near ${at}`)
+    // The arc meets the San Francisco curb without a sliver, along its whole length.
+    for(let z=Math.min(k.centre.z,k.centre.z-sz*k.radius);z<=Math.max(k.centre.z,k.centre.z-sz*k.radius);z+=.01){
+      const curb=layout.section(z).edges[k.side==='left'?1:2]
+      for(const e of [1e-6,1e-4,.01]){
+        const a=layout.height(curb+sx*e,z),b=layout.height(curb+sx*(e+1e-6),z)
+        if(a!==undefined && b!==undefined)assert.ok(Math.abs(a-b)<1e-5,`${k.id} sliver at ${z}`)
+      }
+    }
+    corners++
+  }
+  assert.equal(corners,12)
+})

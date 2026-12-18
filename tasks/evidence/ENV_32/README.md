@@ -1,6 +1,6 @@
 # ENV_32 • San Francisco layout in plaza coordinates
 
-Base 594f373. [`src/sanFrancisco/layout.ts`](../../../src/sanFrancisco/layout.ts) holds a pure, typed layout factory for Calle San Francisco, from the Cathedral passage to Zela, the church forecourt and the park. It renders nothing, creates no colliders and touches no scene state. Nothing imports it yet, so the production build is byte-identical to the base: all 31 files of `dist` hash the same.
+Base 594f373. First published at f2ed5bb; the review corrections are described [below](#review-corrections). [`src/sanFrancisco/layout.ts`](../../../src/sanFrancisco/layout.ts) holds a pure, typed layout factory for Calle San Francisco, from the Cathedral passage to Zela, the church forecourt and the park. It renders nothing, creates no colliders and touches no scene state. Nothing imports it yet, so the production build is byte-identical to the base: all 31 files of `dist` hash the same.
 
 Map data: © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright), from the REF_06 frozen extract retrieved 2026-12-17 ([layout.json](../REF_06/layout.json)). The factory reads that file directly and repeats the attribution in its `attribution` field.
 
@@ -14,6 +14,7 @@ The drawing shows the following.
 | Buildable frontages | Pale blocks, 12 m deep |
 | Planter zones | Red |
 | Clear centre, forecourt and park link | Teal dashes |
+| Route polyline | Thin teal line |
 | Stations | Teal dots, labelled with the distance from the gate |
 | Review cameras | Orange dots |
 | End closures | Orange bars |
@@ -47,19 +48,20 @@ Curb and wall lines drift at most 9.2 cm per metre of travel, about 5°. That ha
 | `sanFranciscoLayout(overrides?)` | Builds the whole layout from `defaultProfile` with any overrides. Pure, and the same input gives the same output. | ENV_33 route and builder contract, ENV_34–38, ART_18, ART_19, QA_20 |
 | `defaultProfile`, `Profile`, `CrossProfile` | The single configurable profile. Every provisional value lives here. | ENV_33 tuning, tests |
 | `mappedAxis(z)` | OSM centreline X at Z, from the frozen ways 532762161, 557992128, 1186024101 and 391465236. | Debug overlays |
-| `.stations` | Ordered ids with X, Z, Spanish name, kind and signed distance from the gate (negative toward the plaza): `plaza-approach`, `passage`, `rail`, `blend-end`, `moral`, `ugarte`, `zela`, `fence`, `portal`. | ENV_33 route, QA_20, captures |
+| `.stations` | Ordered ids with X, Z, Spanish name, kind and signed distance from the gate (negative toward the plaza): `plaza-approach`, `passage`, `rail`, `blend-end`, `moral`, `ugarte`, `zela`, `fence`, `portal`. Every station is a vertex of `.route`, and its distance is read from it. | ENV_33 route, QA_20, captures |
+| `.route` | One polyline with cumulative distance. It runs from the plaza approach along the cobble axis to the centre of Zela, then through the fence opening to the portal. Z decreases at every vertex, so walking back is the same list reversed. | ENV_33 route, ART_18, QA_20 |
 | `.section(z)`, `.sections` | Edges, cobble axis, widths and cobble height at any Z. `.sections` has samples every 5 m plus every station. | ENV_33 paving and walls, ENV_35 furniture |
 | `.height(x, z)` | Ground Y on the corridor, or `undefined` outside it. Covers cobbles, sidewalks with the 22 cm curb run, kerb ramps, rounded corners and cross-street stubs. | ENV_33 traversal, ART_18 residents |
 | `.crossings` | Per cross street: name, Z, crossing zone, carriageway, four rounded corners with clearance, two end closures, and `traffic`. Moral's traffic is `{oneway, direction: −X}`; the others have none. | ENV_33 closures, ART_19 traffic, ENV_35 crossings |
 | `.closures` | `moral-west`, `moral-east`, `ugarte-west`, `ugarte-east`, `zela-west`, `zela-east`. The Zela west closure sits past the park footway, so the park stays reachable. | ENV_33 barriers, QA_19 replacement |
 | `.frontages` | Six blocks (`<leg>-<side>`) with the wall line every 5 m, a buildable footprint ring and a provisional roof height. | ENV_34 buildings, ENV_33 placeholder masses and camera blockers |
 | `.planters` | Zones on the cobbles 0.45–1.65 m from each curb. They stop 4 m short of the rail and of each crossing. | ENV_35 planters and timber boxes |
-| `.paths` | Clear strips with width samples: `left-walk`, `right-walk`, `centre` (between planter zones), `forecourt`, `park-link`. | ART_18 residents, QA_20 walking routes |
+| `.paths` | Clear strips with width samples: `left-walk`, `right-walk`, `centre` (between planter zones), `forecourt`, `park-link`. The forecourt leaves the centre path at the Zela station and follows the route to the portal. The park link starts on the forecourt at the fence opening, passes north of the memorial and ends at the park access. | ART_18 residents, QA_20 walking routes |
 | `.church` | OSM footprint 402179849 and enclosure 328276997. Portal (69, −453.65) facing +Z, fence opening (69, −436), left bell tower at (59.2, −459.6) from the west annex. | ENV_36 church, ENV_33 silhouette |
 | `.park` | Garden 97799651, access (37.8, −440), memorial (48.6, −446.6), footways 568365755 and 110817424. | ENV_37 park |
 | `.cameras` | Five review cameras at 1.65 m eye height, 65° field of view: `gate-portal`, `moral-corner`, `ugarte-corner`, `forecourt-back`, `park-entry`. | Visual cards, QA_20 |
 | `.sightline(from, to)` | 2D-sampled geometric check of a ray against provisional roofs where the ground is built up. | Visual cards, before in-game checks |
-| `.legAt(z)`, `.distance(z)`, `.attribution` | Helpers and the licence string. | Tooling |
+| `.legAt(z)`, `.distance(z)`, `.attribution` | Leg lookup; distance along `.route` from the gate at depth Z; the licence string. | Tooling |
 
 ## Provisional dimensions
 
@@ -72,7 +74,7 @@ None of these is a survey. All are in `defaultProfile` and covered by tests that
 | Kerb ramp length | 1.25 m | Same as the existing corner ramps |
 | Grades per leg | 0 | Unknown. Adjustable per leg, continuous at the joins (tested at +1.2%, −0.8%, +2%) |
 | Moral and Ugarte, wall to wall | 9 m: 1.5 m walks and a 6 m carriageway | Estimate from views 07–09 |
-| Zela, wall to wall | 10 m: 1.6 m walks | Estimate from views 02–03 |
+| Zela, wall to wall | 8.6 m: 1.6 m walks | The far wall is the church fence line at Z −436, 4.3 m from the mapped axis. A wider Zela throws a `RangeError`. |
 | Corner curb radius | 2.5 m at Moral and Ugarte, 3 m at Zela | Rounded curbs in view 12 |
 | Closure reach | 14 m beyond the San Francisco walls. Zela west 6 m past the park footway | Keeps cross-street stubs short |
 | Planter zone | 0.45 m from the curb, 1.2 m wide, 4 m gaps | Views 10 and 12 |
@@ -95,7 +97,9 @@ Numbers come from [summary.json](summary.json). Rebuild them with `node tasks/ev
 | Gate to Moral | 64.6 m | 64.6 m |
 | Moral to Ugarte | 122.5 m | 122.5 m |
 | Ugarte to Zela | 123.9 m | 123.9 m |
-| Zela to the portal | 22.0 m | about 22 m |
+| Zela to the fence opening | 4.5 m | |
+| Fence opening to the portal | 17.65 m | |
+| Zela to the portal | 22.2 m | about 22 m |
 
 **Narrowest clear strips:**
 - **Existing left walk up to the rail:** 2.1 m. This is unchanged from the current game.
@@ -105,6 +109,7 @@ Numbers come from [summary.json](summary.json). Rebuild them with `node tasks/ev
 - **Around the rounded corners:** the narrowest new strip is 1.51 m, at the left corners of Moral and Ugarte. The building corner is 1.51 m from the curb arc there. The right corners give 1.98 m, and Zela gives 1.57 and 1.79 m.
 
 **Continuity:**
+- Around each of the 12 rounded corners, on a 5 mm grid in both directions, the largest change between neighbours is 2.159–2.165 mm. That's the curb slope. The allowed bound is 2.54 mm, which is the curb plus the kerb ramp. `cornerContinuity` in [summary.json](summary.json) has the figure for each corner.
 - On a 5 cm grid from the rail to Zela, the largest height change between neighbouring points is 2.16 cm. That equals the curb slope, so the ground has no steps.
 - The passage join and every crossing sit at cobble level.
 - Both directions of travel give identical heights.
@@ -131,7 +136,7 @@ The tower result is the main design risk. ENV_33 and ENV_34 should keep the left
 
 ## Tests
 
-- **Layout tests:** [`tests/sanFranciscoLayout.test.mjs`](../../../tests/sanFranciscoLayout.test.mjs) passes 11/11 ([layout-test.txt](layout-test.txt)). It covers:
+- **Layout tests:** [`tests/sanFranciscoLayout.test.mjs`](../../../tests/sanFranciscoLayout.test.mjs) passes 13/13 ([layout-test.txt](layout-test.txt)). It covers:
   - station order and the mapped legs;
   - the untouched approach and how the section follows the map;
   - ground continuity in both directions, flat and graded;
@@ -141,7 +146,9 @@ The tower result is the main design risk. ENV_33 and ENV_34 should keep the left
   - church and park anchors;
   - sightlines, including the taller-roof case;
   - the width change;
-  - purity.
+  - purity;
+  - one continuous route: station distances, the forecourt joining the centre path, the park link joining the forecourt, and Zela rejected past the fence;
+  - all 12 corners scanned at 5 mm, plus the pair reported in review, plus the arc-to-curb join along each arc.
 - **Mutation checks:** each change below was made temporarily and the file restored afterwards.
 
   | Change | Tests failed |
@@ -149,9 +156,23 @@ The tower result is the main design risk. ENV_33 and ENV_34 should keep the left
   | Remove the corner arcs | 1 |
   | Reverse Moral's direction | 1 |
   | Start the blend 3 m early | 3 |
+  | Restore the f2ed5bb corner arc, centred on the curb at the cross wall | 1 (moral-left-far jumps 6.75 mm) |
 
   An earlier mutation that removed only the arc's road test was equivalent to the original, because the arc distance clamps to road anyway.
-- **Full suite:** `npm test` passes 327/327 ([npm-test.txt](npm-test.txt)). The `# failed 1 WebGL 2` line in it is a scenario label from the renderer fallback test, not a failure.
+- **Full suite:** `npm test` passes 329/329 ([npm-test.txt](npm-test.txt)). The `# failed 1 WebGL 2` line in it is a scenario label from the renderer fallback test, not a failure.
+
+## Review corrections
+
+The review of f2ed5bb found two problems. Both are fixed in the follow-up commit on this branch.
+
+1. **The forecourt doubled back.** Zela was 10 m wide, so its far wall sat at Z −436.7, past the fence at −436. The forecourt path started at −436.7, went back to the fence and then on to the portal. The station distances also used a separate straight-line rule, and the park link started at a point that wasn't on the forecourt.
+   - Zela is now 8.6 m wide, so its far wall is the fence line, and a wider Zela is rejected.
+   - A single `.route` polyline now gives every station distance and `.distance(z)`.
+   - The forecourt follows that route from the Zela station to the portal.
+   - The park link starts at the fence opening on the forecourt.
+2. **The ground jumped at the corners.** Each arc took its curb X from the section at the cross wall. A point a metre or so along the street has drifted with the mapped axis, so a strip up to about 2 cm wide sat between the two curb lines. The ground jumped there: 7.02 mm at the reported point (Z −425.3, X 74.9532). Seven of the 12 corners had jumps of 2.9–7.0 mm.
+   - Each arc now stays tangent to the curb line at the point's own Z.
+   - All 12 corners are continuous, and the regression test scans every one of them.
 
 ## ENV_33 inventory
 
