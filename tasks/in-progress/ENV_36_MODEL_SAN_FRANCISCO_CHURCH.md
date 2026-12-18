@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_33, ENV_39
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/sanFrancisco/church.ts, tests/sanFranciscoChurch.test.mjs, tasks/evidence/ENV_36
 Blocked by: none
 
