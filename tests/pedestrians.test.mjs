@@ -48,7 +48,7 @@ test('every walking route is clear ground, away from pigeons, stairs and the ven
 test('seats sit on benches and pews; browsers stand at clear shop fronts',()=>{
   const sim=R.crowdSimulation()
   const roles=sim.people.reduce((m,p)=>(m[p.role]=(m[p.role]??0)+1,m),{})
-  assert.deepEqual(roles,{walk:17,sit:19,pray:1,browse:3})
+  assert.deepEqual(roles,{walk:19,sit:19,pray:1,browse:3})
   for(const p of sim.people.filter(p=>p.role==='sit'||p.role==='pray')){
     if(p.dining){
       assert.equal(p.y,lane.level)
@@ -226,7 +226,8 @@ test('two draws per resident on shared atlases, no shadow casting, hidden when g
   const g=BufferGeometry.prototype.dispose
   BufferGeometry.prototype.dispose=function(){disposed++;return g.call(this)}
   try{crowd.dispose()}finally{BufferGeometry.prototype.dispose=g}
-  assert.equal(disposed,COUNT+1)
+  const accessories=crowd.people.filter(p=>['pack','scarf'].includes(p.look.style)).length
+  assert.equal(disposed,COUNT+1+accessories+4) // two frames and two wheel meshes
 })
 
 test('bodies follow sex, age, build and stature; clothes cover them; a triangle budget',()=>{
@@ -274,7 +275,7 @@ test('looks follow their rules',()=>{
     if(l.outfit==='female_sportsuit01')assert.ok(l.age<=35)
     if(l.hat && l.sex)assert.equal(l.hair,null)
     if(l.age>=70)assert.ok(R.contrast(l.hairColour,0xc9c6c0)<1,'white hair')
-    assert.ok(l.height>1.35 && l.height<1.95,l.height)
+    assert.ok(l.age<13?l.height>=1.2 && l.height<=1.5:l.height>1.35 && l.height<1.95,l.height)
     assert.ok(l.shape.weight>=0 && l.shape.weight<=1)
   }
   for(const k of ['hat','hair'])assert.ok(all.some(l=>l[k]) && all.some(l=>!l[k]),k)
@@ -426,7 +427,7 @@ test('portrait-specific builds stay independent of route, clothing and neighbour
 })
 
 test('portrait measurements change the mesh while preserving the neck and limbs',()=>{
-  assert.equal(new Set(L.FACES.map(f=>f.features.join())).size,40)
+  assert.equal(new Set(L.FACES.map(f=>f.features.join())).size,42)
   for(const f of L.FACES)assert.ok(f.features.length===5 && f.features.every(x=>Math.abs(x)<=1))
   const original=M.bodyPositions(data,L.looks(1)[0].shape)
   for(let j=0;j<5;j++){
@@ -454,4 +455,77 @@ test('short and tall builds fit finite clothing and both eyes at the supported l
       geometry.dispose()
     }
   }
+})
+
+test('schoolchildren stay with adults and strollers clear passing pedestrians and scenery',()=>{
+  for(const hz of [30,60]){
+    const sim=R.crowdSimulation()
+    const children=sim.people.filter(p=>p.look.age<13),carts=sim.people.filter(p=>p.pushchair)
+    assert.equal(children.length,2)
+    assert.equal(carts.length,2)
+    for(const p of children){
+      assert.ok(p.guardian.look.age>=18)
+      assert.equal(p.look.style,'pack')
+      const b=M.bodyPositions(data,p.look.shape)
+      assert.ok(Math.abs(Math.max(...b)-1.75)<.01)
+      assert.ok(M.joint(b,'eyeL').y<1.63,'child head proportions')
+    }
+    for(const p of carts)assert.equal(p.look.sex,0)
+    for(let i=0;i<180*hz;i++){
+      sim.update(1/hz,null)
+      for(const p of children)assert.ok(dist(p,p.guardian)<1.4)
+      for(const p of carts){
+        for(const o of sim.people)if(o!==p)assert.ok(R.cartDistance(p,o.x,o.z)>=.5)
+        if(i%5===0)for(const d of [.6,.92,1.22]){
+          assert.ok(R.clearance(p.x-Math.sin(p.yaw)*d,p.z-Math.cos(p.yaw)*d,blocks)>=.35)
+        }
+      }
+    }
+    assert.ok(carts.every(p=>p.roll>90),'a stroller got stuck')
+    sim.evacuate()
+    for(let i=0;i<13*hz;i++){
+      sim.update(1/hz,null,p=>p.look.age<13)
+      for(const p of children)assert.equal(p.gone,p.guardian.gone)
+    }
+    assert.ok(sim.cleared)
+    sim.restore()
+    assert.ok(carts.every(p=>!p.gone&&p.roll===0))
+    assert.ok(children.every(p=>!p.gone && dist(p,p.guardian)<.8))
+  }
+})
+
+test('wardrobe choices preserve identity and leave the shared mesh buffers untouched',()=>{
+  const looks=R.looks(COUNT)
+  assert.equal(new Set(looks.map(l=>l.style)).size,5)
+  const l=looks.find(l=>l.style==='diamonds')
+  const plain=R.residentMesh(data,L.customize(l,{style:'plain'})).geometry
+  const patterned=R.residentMesh(data,l).geometry
+  const again=R.residentMesh(data,L.customize(l,{style:'plain'})).geometry
+  assert.notDeepEqual(patterned.attributes.uv.array,plain.attributes.uv.array)
+  assert.deepEqual(again.attributes.uv.array,plain.attributes.uv.array)
+  assert.deepEqual(patterned.attributes.position.array,plain.attributes.position.array)
+  for(const g of [plain,patterned,again])g.dispose()
+})
+
+test('cart wheels roll with travel, hands reach the grip and the guided tour holds still',()=>{
+  const crowd=R.pedestrians({data})
+  try{
+    for(let i=0;i<100;i++)crowd.update(1/60,{x:500,z:500})
+    const indices=crowd.people.flatMap((p,i)=>p.pushchair?[i]:[])
+    for(const i of indices){
+      const cart=crowd.meshes[i].getObjectByName('Cochecito'),rig=crowd.rigs[i]
+      assert.equal(cart.children[0].count,4)
+      assert.ok(crowd.people[i].roll>1)
+      cart.updateWorldMatrix(true,true)
+      for(const arm of rig.limbs){
+        const palm=arm.elbow.localToWorld(arm.elbow.position.clone().set(0,-arm.forearm,0))
+        cart.worldToLocal(palm)
+        assert.ok(Math.abs(palm.x)<.24 && Math.abs(palm.z+.34)<.035 && Math.abs(palm.y-crowd.people[i].look.height*.635)<.035,palm.toArray().join())
+      }
+    }
+    for(let i=0;i<100;i++)crowd.update(1/60,null)
+    const positions=indices.map(i=>crowd.people[i].roll)
+    for(let i=0;i<60;i++)crowd.update(1/60,null)
+    assert.deepEqual(indices.map(i=>crowd.people[i].roll),positions)
+  }finally{crowd.dispose()}
 })

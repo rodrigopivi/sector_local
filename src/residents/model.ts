@@ -59,6 +59,10 @@ export function features(s:Shape){
 }
 /** Positions of every baked base-mesh vertex for a shape. */
 export function bodyPositions(data:Data,shape:Shape){
+  if(shape.age===.1875){
+    const child=data.view<Int16Array>('child'+Math.round(shape.gender))
+    return Float32Array.from(child,v=>v/16000)
+  }
   const mean=data.view<Float32Array>('mean'),basis=data.view<Int16Array>('basis'),scale=data.view<Float32Array>('basisScale')
   const map=data.view<Float32Array>('map'),K=manifest.k,n=mean.length
   const f=features(shape),out=Float32Array.from(mean)
@@ -147,7 +151,7 @@ function writeTop(acc:Float32Array,index:Uint8Array,weight:Uint8Array,i:number){
 }
 
 export interface Tints{top:number[],bottom:number[],hair:number[],skin:number[]}
-export interface Outfit{outfit:string,shoes:string,hat:string|null,hair:string|null}
+export interface Outfit{style:string,outfit:string,shoes:string,hat:string|null,hair:string|null}
 /** Atlas rectangle of a face tile, as uv offset and scale (v up). */
 export interface Tile{u:number,v:number,w:number,h:number}
 
@@ -217,11 +221,24 @@ export function residentGeometry(data:Data,body:Float32Array,outfit:Outfit,tints
     }
     const region=data.view<Uint8Array>(a.name+'.region')
     const lum=a.lum??[1,1]
+    const garment=data.view<Uint16Array>(a.name+'.pos')
     const colour=a.kind==='outfit'?(v:number)=>{
       const r=region[v]!,t=r?tints.bottom:tints.top,l=lum[r]!
       return t.map(x=>Math.min(3,x/l))
     }:a.kind==='hair'?()=>tints.hair.map(x=>Math.min(3,x/lum[0]!)):white
-    part(points,data.view<Uint16Array>(a.name+'.pos'),data.view<Uint16Array>(a.name+'.uv'),data.view<Uint16Array>(a.name+'.tri'),
+    let coords=data.view<Uint16Array>(a.name+'.uv')
+    if(a.kind==='outfit' && (outfit.style==='bands'||outfit.style==='diamonds')){
+      coords=coords.slice()
+      const offset=outfit.style==='bands'?1536:1792
+      for(let v=0;v<garment.length;v++)if(!region[v]){
+        const i=garment[v]!*3
+        const px=Math.max(6,Math.min(250,128+points[i]!*300))
+        const py=Math.max(6,Math.min(250,128+(points[i+1]!-1.2)*310))
+        coords[2*v]=(offset+px)*65535/2048
+        coords[2*v+1]=py*65535/2048
+      }
+    }
+    part(points,garment,coords,data.view<Uint16Array>(a.name+'.tri'),
       a.kind==='eyes'?0:1,colour,(p,out)=>{
         for(let j=0;j<4;j++)out.push(skin.index[4*p+j]!)
         for(let j=0;j<4;j++)out.push(skin.weight[4*p+j]!/255)

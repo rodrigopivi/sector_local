@@ -1,0 +1,28 @@
+{
+  "40": {
+    "sex": 1,
+    "age": 10,
+    "ancestry": "mestizo",
+    "prompt": "Frontal ID passport photograph of a fictional 10-year-old Peruvian schoolboy in a blue collared school shirt. Face perfectly centered, level and symmetric, looking straight into the camera, neutral relaxed expression, mouth closed, both ears visible, short dark hair. Flat soft even studio lighting from the front with no shadows and no specular highlights, plain light grey background. Natural realistic skin texture with pores, warm brown skin, no glasses, no jewellery, no hat. Head and top of the neck fill the frame.",
+    "seed": 140,
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "licence": "Apache-2.0",
+    "steps": 9,
+    "size": 768,
+    "quantize": 8,
+    "runner": "mflux"
+  },
+  "41": {
+    "sex": 0,
+    "age": 9,
+    "ancestry": "andean",
+    "prompt": "Frontal ID passport photograph of a fictional 9-year-old Peruvian schoolgirl from Arequipa in a red sweater. Face perfectly centered, level and symmetric, looking straight into the camera, neutral relaxed expression, mouth closed, both ears visible, black hair tied back. Flat soft even studio lighting from the front with no shadows and no specular highlights, plain light grey background. Natural realistic skin texture with pores, rosy brown cheeks, no glasses, no jewellery, no hat. Head and top of the neck fill the frame.",
+    "seed": 141,
+    "model": "Tongyi-MAI/Z-Image-Turbo",
+    "licence": "Apache-2.0",
+    "steps": 9,
+    "size": 768,
+    "quantize": 8,
+    "runner": "mflux"
+  }
+}

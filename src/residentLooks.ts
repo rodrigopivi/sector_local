@@ -21,6 +21,7 @@ export interface Look{
   readonly face:number
   readonly shape:Shape
   readonly features:readonly number[]
+  readonly style:Style
   readonly outfit:string,readonly shoes:string,readonly hat:string|null,readonly hair:string|null
   /** Clothing and hair colours, 0xRRGGBB. */
   readonly top:number,readonly bottom:number,readonly hairColour:number
@@ -77,7 +78,9 @@ const hex=(rgb:readonly number[])=>(Math.round(rgb[0]!*255)<<16)|(Math.round(rgb
 
 /** Height in metres. The other controls use the fitted MakeHuman ranges.
  * Facial overrides are signed deviations from the mean, in [-1,1]. */
+export type Style='plain'|'diamonds'|'bands'|'scarf'|'pack'
 export interface Build{
+  style?:Style
   height?:number
   weight?:number
   muscle?:number
@@ -95,18 +98,28 @@ export const limits={
 
 // Cast by portrait ID, independent of route ordering and wardrobe draws.
 export const plazaBuilds:Readonly<Record<string,Build>>={
+  '40':{height:1.36,style:'pack'},
+  '41':{height:1.29,style:'pack'},
+  '17':{style:'diamonds'},
+  '25':{style:'scarf'},
+  '21':{style:'scarf'},
+  '37':{height:1.44,weight:.89,muscle:.35,proportions:.4,style:'scarf'},
+  '19':{height:1.42,weight:.24,proportions:.36,style:'bands'},
+  '13':{style:'scarf'},
+  '23':{style:'scarf'},
+  '14':{style:'diamonds'},
+  '30':{height:1.89,weight:.55,muscle:.82,style:'pack'},
+  '03':{style:'scarf'},
+  '16':{style:'bands'},
   '34':{height:1.61,weight:.98,muscle:.31,proportions:.38},
   '12':{height:1.86,weight:.36,muscle:.78,proportions:.77},
-  '37':{height:1.44,weight:.89,muscle:.35,proportions:.4},
-  '19':{height:1.42,weight:.24,proportions:.36},
   '00':{height:1.75,weight:1,muscle:.51},
   '09':{height:1.51,weight:.95,muscle:.32},
-  '30':{height:1.89,weight:.55,muscle:.82},
   '02':{height:1.56,weight:.92,muscle:.4},
 }
 export function customize(look:Look,build:Build):Look{
-  const value=(key:keyof Build,fallback:number)=>{
-    const [lo,hi]=limits[key],v=build[key]
+  const value=(key:keyof typeof limits,fallback:number)=>{
+    const [lo,hi]=key==='height' && look.age<13?[1.2,1.5] as const:limits[key],v=build[key]
     return v===undefined || !Number.isFinite(v)?fallback:Math.min(hi,Math.max(lo,v))
   }
   const height=value('height',look.height)
@@ -114,7 +127,7 @@ export function customize(look:Look,build:Build):Look{
     proportions:value('proportions',look.shape.proportions),
     height:Math.min(.7,Math.max(.3,look.shape.height+(height-look.height)*.8))}
   const features=facialKeys.map((key,i)=>value(key,look.features[i]!))
-  return {...look,height,shape,features}
+  return {...look,style:build.style??look.style,height,shape,features}
 }
 export const facialKeys=['jaw','nose','mouth','chin','eyeSpacing'] as const
 
@@ -122,8 +135,10 @@ export const facialKeys=['jaw','nose','mouth','chin','eyeSpacing'] as const
 export function looks(count:number,seed=10,builds:Readonly<Record<string,Build>>=plazaBuilds):Look[]{
   const r=seeded(seed),pick=<T,>(a:readonly T[])=>a[Math.floor(r()*a.length)]!
   const normal=()=>{let s=0;for(let i=0;i<6;i++)s+=r();return Math.max(-1.8,Math.min(1.8,(s-3)/Math.sqrt(.5)))}
-  const order=FACES.map((_,i)=>i)
+  const order=FACES.map((_,i)=>i).filter(i=>FACES[i]!.age>=13)
   for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j]!,order[i]!]}
+  // Append schoolchildren so reserving new portraits never reshuffles adults.
+  FACES.forEach((face,i)=>{if(face.age<13)order.push(i)})
   const out:Look[]=[]
   for(let n=0;out.length<count;n++){
     const face=order.length?order[n%order.length]!:0
@@ -148,12 +163,32 @@ export function looks(count:number,seed=10,builds:Readonly<Record<string,Build>>
     const fair=info.ancestry.startsWith('crioll') && r()<.5
     const hairColour=g || (fair?pick(HAIR_FAIR):pick(HAIR_YOUNG))
     const skin=hex(info.tone)
-    const look:Look={features:info.features,height,sex,age,face,shape,outfit,shoes:pick(['shoes01','shoes02','shoes03','shoes04','shoes05','shoes06']),
+    const look:Look={style:'plain',features:info.features,height,sex,age,face,shape,outfit,shoes:pick(['shoes01','shoes02','shoes03','shoes04','shoes05','shoes06']),
       hat:hatted?'fedora01':null,hair,top:pick(TOPS),bottom:pick(BOTTOMS),hairColour,skin}
     // Neighbours share benches and routes: never the same top, and a top
     // close to the skin tone reads as bare skin at a distance.
     if(out.at(-1)?.top===look.top || contrast(look.top,look.skin)<60){n--;continue}
-    out.push(customize(look,builds[info.id]??{}))
+    const dressed=wardrobe(look,info.id)
+    out.push(customize(dressed,builds[info.id]??{}))
   }
   return out
+}
+
+// Keep the random sequence independent of wardrobe choices.
+function wardrobe(l:Look,id:string):Look{
+  if(l.age<13)return {...l,hat:null,hair:l.sex?'short02':'ponytail01',
+    height:l.sex?1.36:1.29,top:l.sex?0x176c89:0xb33154,bottom:0x263952,
+    outfit:l.sex?'male_casualsuit04':'female_casualsuit01',shoes:'shoes02',
+    shape:{...l.shape,age:.1875,muscle:.4,weight:.48,proportions:.5,height:.5}}
+  switch(id){
+    case '17':return {...l,outfit:'female_casualsuit01',top:0x175b63,bottom:0x31465c}
+    case '25':return {...l,top:0x394b65,bottom:0x54333d}
+    case '12':return {...l,outfit:'male_casualsuit06',top:0x277061,bottom:0x27324d}
+    case '38':return {...l,outfit:'male_casualsuit05',top:0x544538,bottom:0x303536}
+    case '19':return {...l,top:0xa43248,bottom:0x30384e}
+    case '07':return {...l,outfit:'female_casualsuit02',top:0x467078}
+    case '35':return {...l,outfit:'female_casualsuit02',top:0x785487}
+    case '32':return {...l,outfit:'male_casualsuit03',top:0x485f84}
+    default:return l
+  }
 }

@@ -216,7 +216,8 @@ def build(faces_dir, model, head, eyes, render, out_path, debug_dir):
         faces.append(dict(ratios=ratios, id=key, sex=m['sex'], age=m['age'], ancestry=m['ancestry'], tone=(tone / 255).round(4).tolist(),
                           tile=rect))
     ratios = np.array([face.pop("ratios") for face in faces])
-    variations = (ratios - ratios.mean(0)) / np.maximum(.01, ratios.std(0))
+    reference = ratios[:40]  # Preserve the ART_16 reference population.
+    variations = (ratios - reference.mean(0)) / np.maximum(.01, reference.std(0))
     for face, row in zip(faces, variations):
         face["features"] = (row.clip(-2, 2) / 2).round(3).tolist()
     Image.fromarray(atlas).save(out_path, 'WEBP', quality=90, method=6)
