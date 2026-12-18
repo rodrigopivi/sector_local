@@ -67,6 +67,8 @@ Full numbers are in [before](views/before.json), [after](views/after.json), [bef
 - `tests/sanFranciscoPark.test.mjs` and `tests/sanFranciscoIntegration.test.mjs`: seats at `SEAT` (0.51 m).
 - `tests/sharedPlaza.test.mjs`: trunks on the turf inside the kerb (+0.24).
 
-**`npm test`:** the file-by-file run passed 427/429 ([log](npm-test-serial.txt)).
-- The shared-plaza tree-height assertion failed there because it expected the old bed height. After the update it passes.
-- The intermittent "Caminar" browser check (blank location label) failed there too. It passed twice in isolation.
+**`npm test`:** after the updates, the file-by-file run passes 428/429 ([log](npm-test-serial.txt)).
+- The one failure is the WebGL 2 "plaza viewpoints" startup check: a 30 s timeout waiting for the canvas. It passed twice in isolation.
+- The earlier run's intermittent "Caminar" check also passed twice in isolation.
+- Both match the cold-start WebGL stalls recorded in ENV_38, now tracked by CORE_10.
+- The park builds somewhat more garden geometry at startup, so CORE_10 should include it in its first-view profiling.
