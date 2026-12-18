@@ -1,12 +1,14 @@
 import {atriumGrade,atriumInset,atriumLift,zelaRise} from '../elevations'
 import type {Broadleaf} from '../broadleaf'
+import type {GardenKit} from '../gardens'
 import type { Group, MeshStandardMaterial } from 'three/webgpu'
 import { sanFranciscoLayout, type SanFranciscoLayout, type XZ } from './layout'
 
 // Shared by rendering, movement, weather and the four district builders.
 // Full dimensions in metres, yaw in radians around +Y. Grounded boxes.
 export type Solid=XZ & {width:number,depth:number,yaw:number,top:number}
-export type BuilderInput={layout:SanFranciscoLayout,stone:MeshStandardMaterial,plantTrees?:Broadleaf}
+// garden: the main plaza's textured garden kit (ENV_44). Absent in geometry-only tools.
+export type BuilderInput={layout:SanFranciscoLayout,stone:MeshStandardMaterial,plantTrees?:Broadleaf,garden?:GardenKit}
 export type BuilderOutput={
   group:Group,solids:Solid[],cameraBlockers?:Solid[],
   height?:(x:number,z:number)=>number|undefined,

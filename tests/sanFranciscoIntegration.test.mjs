@@ -7,6 +7,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,ws:false
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 const {buildDistrict,walkingSurface,districtPaths}=await load('sanFrancisco/route')
 const {district}=await load('sanFrancisco/contracts')
+const {SEAT}=await load('sanFrancisco/park')
 const {createTraversal,groundSampler}=await load('traversal')
 const {portalDimensions:{bays,floor}}=await load('portalStairs')
 await server.close()
@@ -75,6 +76,7 @@ test('all façade solids back a visible wall and all park seats remain reachable
     const p=player(seat.x+1.4*facing,seat.z)
     for(let i=0;i<90;i++)p.step(1/60,-facing,0,false)
     assert.ok(Math.abs(Math.abs(p.feet.x-seat.x)-.64)<.01)
-    assert.ok(Math.abs(seat.y-p.feet.y-.46)<.001)
+    // ENV_44: the main plaza's iron bench, seat top 0.51 m above the paving.
+    assert.ok(Math.abs(seat.y-p.feet.y-SEAT)<.001)
   }
 })

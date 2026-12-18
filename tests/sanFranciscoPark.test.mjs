@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 import {Raycaster,Vector3} from 'three/webgpu'
 const server=await createServer({server:{middlewareMode:true,watch:null,ws:false},optimizeDeps:{noDiscovery:true}})
-const {buildPark,parkCircuit}=await server.ssrLoadModule('/src/sanFrancisco/park.ts')
+const {buildPark,parkCircuit,SEAT}=await server.ssrLoadModule('/src/sanFrancisco/park.ts')
 const {district,districtFloor,gardenLevel,churchLevel,precinct,walls}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
 let trees
@@ -44,7 +44,7 @@ test('seat anchors land on boards and tree trunks stay inside the planted beds',
   for(const {x,y,z} of seats){
     const hit=new Raycaster(new Vector3(x,y+1,z),new Vector3(0,-1,0)).intersectObject(group)[0]
     assert.ok(Math.abs(hit.point.y-y)<.001)
-    assert.ok(Math.abs(y-districtFloor(x,z)-.46)<1e-6)
+    assert.ok(Math.abs(y-districtFloor(x,z)-SEAT)<1e-6)
   }
 })
 test('west and north garden walks terminate at solid walls, tower ray clears the monument',()=>{

@@ -65,7 +65,7 @@ export async function plazaScene(detailed:boolean) {
   street.receiveShadow=true
   scene.add(street)
   const garden=await gardens(slabs)
-  const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees})
+  const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   const pools=districtPools(avenue.lights)
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)

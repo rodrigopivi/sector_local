@@ -54,7 +54,8 @@ test('park shares plaza tree resources with independent transforms and ground he
       const transform=new Matrix4()
       m.getMatrixAt(j,transform)
       const {x,y,z}=new Vector3().setFromMatrixPosition(transform)
-      assert.ok(Math.abs(y-gardenLevel-.17)<1e-6)
+      // ENV_44: trunks stand on the turf inside the 28 cm sillar kerb.
+      assert.ok(Math.abs(y-gardenLevel-.24)<1e-6)
       assert.ok([15,34].some(a=>Math.abs(x-a)<1))
       assert.ok([-449,-462,-475].some(b=>Math.abs(z-b)<2))
       const trunk=new Matrix4()

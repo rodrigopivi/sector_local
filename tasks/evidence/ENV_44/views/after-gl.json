@@ -1,0 +1,191 @@
+{
+ "backend": "WebGL 2",
+ "poses": {
+  "garden": [
+   42,
+   2.6,
+   -437,
+   24,
+   1.4,
+   -458,
+   62
+  ],
+  "bed": [
+   22,
+   1.9,
+   -455,
+   15,
+   1.2,
+   -449,
+   62
+  ],
+  "aisle": [
+   24,
+   1.7,
+   -444,
+   24,
+   1.4,
+   -478,
+   62
+  ],
+  "basin": [
+   30,
+   2,
+   -457,
+   27,
+   1,
+   -462,
+   60
+  ],
+  "statue": [
+   40,
+   1.8,
+   -438,
+   48.6,
+   4.5,
+   -446.6,
+   50
+  ],
+  "plazaGarden": [
+   -14,
+   1.7,
+   22,
+   0,
+   1.2,
+   5,
+   62
+  ]
+ },
+ "0-garden": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.9,
+  "drawsMedian": 62,
+  "drawsMax": 62,
+  "cpuMedianMs": 3.5,
+  "cpuP95Ms": 4.5
+ },
+ "0-bed": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 33.3,
+  "cpuMaxMs": 4.2,
+  "drawsMedian": 141,
+  "drawsMax": 141,
+  "cpuMedianMs": 2.8,
+  "cpuP95Ms": 3
+ },
+ "0-aisle": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.6,
+  "drawsMedian": 59,
+  "drawsMax": 59,
+  "cpuMedianMs": 3.9,
+  "cpuP95Ms": 4.5
+ },
+ "0-basin": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.6,
+  "drawsMedian": 50,
+  "drawsMax": 50,
+  "cpuMedianMs": 3.5,
+  "cpuP95Ms": 4.1
+ },
+ "0-statue": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5,
+  "drawsMedian": 44,
+  "drawsMax": 44,
+  "cpuMedianMs": 3.4,
+  "cpuP95Ms": 4.1
+ },
+ "0-plazaGarden": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.1,
+  "drawsMedian": 155,
+  "drawsMax": 155,
+  "cpuMedianMs": 2.6,
+  "cpuP95Ms": 2.9
+ },
+ "4-garden": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.4,
+  "drawsMedian": 62,
+  "drawsMax": 62,
+  "cpuMedianMs": 3.8,
+  "cpuP95Ms": 4.3
+ },
+ "4-bed": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 3.9,
+  "drawsMedian": 141,
+  "drawsMax": 141,
+  "cpuMedianMs": 2.7,
+  "cpuP95Ms": 2.9
+ },
+ "4-aisle": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4.9,
+  "drawsMedian": 59,
+  "drawsMax": 59,
+  "cpuMedianMs": 3.8,
+  "cpuP95Ms": 4.3
+ },
+ "4-basin": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.1,
+  "drawsMedian": 50,
+  "drawsMax": 50,
+  "cpuMedianMs": 3.6,
+  "cpuP95Ms": 4
+ },
+ "4-statue": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4,
+  "drawsMedian": 44,
+  "drawsMax": 44,
+  "cpuMedianMs": 3.4,
+  "cpuP95Ms": 3.8
+ },
+ "4-plazaGarden": {
+  "frames": 91,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 3.7,
+  "drawsMedian": 155,
+  "drawsMax": 155,
+  "cpuMedianMs": 2.6,
+  "cpuP95Ms": 2.8
+ }
+}

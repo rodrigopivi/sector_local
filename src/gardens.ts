@@ -13,7 +13,8 @@ import plan from '../tasks/evidence/REF_01/plan.json'
 import barkFile from '../assets/runtime/bark.jpg'
 import grassFile from '../assets/runtime/grass.jpg'
 import { leafTexture } from './leafTexture'
-import { palms,trees,benches,lamps,planters,posts,chains,links,roses,palmBend,palmSpread,grassEdge,type Spot } from './gardenLayout'
+import { palms,trees,benches,lamps,planters,posts,chains,links,roses as roseSpots,palmBend,palmSpread,grassEdge,type Spot } from './gardenLayout'
+export type { Spot } from './gardenLayout'
 
 const tau=Math.PI*2
 const iron=0x29403c, wood=0x985831, granite=0x877f70
@@ -81,7 +82,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     if(!batches.has(m))batches.set(m,[])
     batches.get(m)!.push(g)
   }
-  function repeat(spots:Spot[],base=.055,layer="Furniture"){
+  function repeat(spots:Spot[],base=.055,layer="Furniture",target:Group=root){
     const pose=new Object3D()
     for(const [mat,parts] of batches){
       mat.vertexColors=true
@@ -104,7 +105,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
         })
         mesh.castShadow=mat!==glass
         mesh.receiveShadow=true
-        root.add(mesh)
+        target.add(mesh)
       }
     }
     batches.clear()
@@ -115,6 +116,9 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
   function lathe(profile:number[][],color:number){
     part(new LatheGeometry(profile.map(([r,y])=>new Vector2(r,y)),16),0,0,0,color)
   }
+  // Each prop is a function so Plaza San Francisco can reuse the same models
+  // (ENV_44). The plaza calls them in the original order.
+  function bench(spots:Spot[],base=.055,target:Group=root){
   for(let i=0;i<5;i++){
     const tone=[wood,0x904d2c,0xad643a,0x874623,0x9c5429][i]!
     box(0,.48,-.22+i*.107,2.08,.062,.094,tone)
@@ -134,8 +138,11 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     part(new BoxGeometry(.06,.68,.063).rotateX(-.16),x,.756,-.34,iron)
   }
   box(0,.317,-.18,1.73,.067,.061,iron)
-  repeat(benches)
+  repeat(spots,base,'Furniture',target)
+  }
+  bench(benches)
 
+  function lamp(spots:Spot[],base=.055,target:Group=root){
   lathe([[0,0],[.32,0],[.32,.19],[.24,.25],[.2,.72],[.12,.89],[.105,1.16],
     [.072,3.52],[.17,3.6],[.14,3.72],[.06,4.02]],iron)
   const patina=0x436459
@@ -163,7 +170,9 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
         x+.202*Math.sin(a),y,.202*Math.cos(a),iron)
     }
   }
-  repeat(lamps)
+  repeat(spots,base,'Furniture',target)
+  }
+  lamp(lamps)
   lathe([[0,0],[.23,0],[.23,.06],[.213,.085],[.171,.13],[.21,.21],[.215,.31],
     [.193,.405],[.143,.5],[.1,.59],[.105,.63],[.18,.66],[.18,.71],[.136,.75],[0,.76]],0x726c62)
   part(new CylinderGeometry(.18,.195,.038,16),0,.704,0,iron)
@@ -187,7 +196,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
 
   // Two crown forms with independent lean, leaf angle, old petiole scars
   // and dead fronds. The bent trunk and fronds share a local attachment point.
-  for(const variant of [0,1]){
+  function palm(variant:number,spots:Spot[],base=.23,target:Group=root){
     const height=variant?9.3:10.4
     const bend=(y:number)=>palmBend(y,height,variant?-.59:.38)
     const stemRadius=(y:number)=>.305+.069*Math.exp(-y*2)+.022*Math.sin(y*1.84)
@@ -234,8 +243,9 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
         part(blade,bend(baseY),0,0,rank>.8+.075*Math.cos(i*3)?(i%2?0x85643e:0xa68b54):tint,foliage)
       }
     }
-    repeat(palms.filter((_,i)=>i%2===variant),.23,'Palm '+variant)
+    repeat(spots,base,'Palm '+variant,target)
   }
+  for(const variant of [0,1])palm(variant,palms.filter((_,i)=>i%2===variant))
 
   const plantTrees=broadleaf(trunk,leaves,matte)
   plantTrees(root,trees.map(([x,z,yaw=0,size=1])=>({x,y:.23,z,yaw,size})))
@@ -263,6 +273,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
       }
     }
   }
+  function hedge(spots:Spot[],base=.23,target:Group=root){
   for(let i=0;i<6;i++){
     const a=i*2.4
     const sheet=new PlaneGeometry(1.12,.89).rotateX(i%2?-.86:.36).rotateY(a)
@@ -275,7 +286,10 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     part(new PlaneGeometry(.085,.21).rotateX(.33).rotateY(a),r*Math.cos(a),.089,r*Math.sin(a),
       i%2?0x97a44c:0x65742e,leaves)
   }
-  repeat(shrubs,.23,'Hedge')
+  repeat(spots,base,'Hedge',target)
+  }
+  hedge(shrubs)
+  function roses(spots:Spot[],base=.093,target:Group=root){
   for(let i=0;i<13;i++){
     const a=i*2.4,r=.205
     const x=r*Math.cos(a),z=r*Math.sin(a)
@@ -287,7 +301,9 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
       part(new IcosahedronGeometry(.041,1),1.48*x,h,1.48*z,i%2?0xf0be3e:0xf2db85)
     }
   }
-  repeat(roses,.093,'Roses')
+  repeat(spots,base,'Roses',target)
+  }
+  roses(roseSpots)
   // Optional inventory for the material route. Count the actual merged
   // geometry once per instance, independent of camera or shadow passes.
   if(new URLSearchParams(location.search).has('gardenAudit')){
@@ -302,5 +318,8 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     }
     document.querySelector('canvas')!.dataset.garden=JSON.stringify(layers)
   }
-  return {root,plantTrees}
+  // The main plaza's garden kit, reused by Plaza San Francisco (ENV_44).
+  const kit={lawn,leaves,foliage,trunk,bark,bench,lamp,palm,hedge,roses}
+  return {root,plantTrees,kit}
 }
+export type GardenKit=Awaited<ReturnType<typeof gardens>>['kit']
