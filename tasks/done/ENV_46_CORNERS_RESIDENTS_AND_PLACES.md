@@ -17,13 +17,13 @@ The user reported three problems on 18 December 2026. Screenshots are in `~/Desk
 
 ## Acceptance
 
-- [ ] No Cathedral plinth or base overhangs a lower tread or the plaza. Checked from both front corners.
-- [ ] Residents on the San Francisco sidewalks pause only in front of an open shop window. They never stop facing a closed door or a blank wall.
-- [ ] The Depuración menu has three place buttons. Each one passes the same placement check as the Parte buttons and puts the player on the walkable floor. They are also exposed through the debug API.
-- [ ] Matched views on both renderers, draws, and `npm test`.
+- [x] No Cathedral plinth or base overhangs a lower tread or the plaza. Checked from both front corners.
+- [x] Residents on the San Francisco sidewalks pause only in front of an open shop window. They never stop facing a closed door or a blank wall.
+- [x] The Depuración menu has three place buttons. Each one passes the same placement check as the Parte buttons and puts the player on the walkable floor. They are also exposed through the debug API.
+- [x] Matched views on both renderers, draws, and `npm test`.
 
 ## Evidence and handoff
 
-Pending
+Done by Iris on 090c6e3. Corner pedestals now reach the plaza; the two lowest front treads wrap them and keep the corner walk. Sidewalk residents pause only at the 31 open shop windows. Depuración gains a Lugares group and `go()`. Draws are unchanged on both renderers, day and night. npm test: 440/441 serial; the failure is the known Caminar startup timeout, which also failed on main before the change. See [evidence](../evidence/ENV_46/README.md).
 
 Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_46/README.md`.
