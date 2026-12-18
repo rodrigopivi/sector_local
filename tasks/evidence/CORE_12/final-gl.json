@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "control": 3198,
+  "backend": "WebGL 2",
+  "start": {
+    "frames": 77,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 83.3,
+    "frameMaxMs": 2633.3,
+    "cpuMaxMs": 429.3,
+    "drawsMedian": 205,
+    "drawsMax": 534,
+    "cpuMedianMs": 3,
+    "cpuP95Ms": 57.7,
+    "gaps": [
+      [
+        152,
+        100,
+        null
+      ],
+      [
+        302,
+        117,
+        null
+      ],
+      [
+        3102,
+        2633,
+        "[0,0.055,35]"
+      ],
+      [
+        3468,
+        300,
+        "[0,0.055,35]"
+      ],
+      [
+        3668,
+        100,
+        "[0,0.055,35]"
+      ],
+      [
+        3768,
+        83,
+        "[0,0.055,35]"
+      ]
+    ]
+  },
+  "east": {
+    "frames": 642,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 18.5,
+    "drawsMedian": 538,
+    "drawsMax": 603,
+    "cpuMedianMs": 7.8,
+    "cpuP95Ms": 9.1,
+    "gaps": []
+  },
+  "walkLinks": []
+}

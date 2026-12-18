@@ -73,12 +73,29 @@ export async function plazaScene(detailed:boolean) {
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
+  const stairPlaques:InstancedMesh[]=[]
   let preparing=false
   scene.onBeforeRender=()=>{
     const {x,y,z}=camera.position
     avenue.group.visible=preparing || x>48 || z< -54 || y>8
   }
-  async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>){
+  async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
+    // The recessed stair signs enter the frustum just after spawn. Compile
+    // them before distant draws without relaxing normal arcade culling.
+    for(const mesh of stairPlaques){
+      await new Promise(requestAnimationFrame)
+      await compile([mesh])
+    }
+    // Traffic can start while the player is still in the square. Restore
+    // its simulation-controlled visibility as soon as each draw is submitted.
+    if(car)for(const mesh of car.children){
+      await new Promise(requestAnimationFrame)
+      const visible=car.visible
+      let work
+      try{car.visible=true;work=compile([mesh])}
+      finally{car.visible=visible}
+      await work
+    }
     const pending:Object3D[]=[]
     avenue.group.traverse(o=>{if(o instanceof Mesh)pending.push(o)})
     for(const object of pending){
@@ -134,6 +151,7 @@ export async function plazaScene(detailed:boolean) {
       const portal=name as keyof typeof estimates.bays
       const run=portales(portal,length,estimates.bays[portal],estimates.floor,sillar)
       details.push(run.updateFloorDetail)
+      stairPlaques.push(...run.stairPlaques)
       // Each static batch spans a long, shallow row. Keep its bounds local
       // so the test follows the surveyed orientation of each frontage.
       for(const batch of run.children){

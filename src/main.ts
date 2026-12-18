@@ -166,7 +166,7 @@ async function start() {
     requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
-  void prepareStreet(compile)
+  void prepareStreet(compile,traffic?.carModel)
     .catch(error=>console.warn('Preparación de San Francisco',error))
 }
 start().catch(error => {

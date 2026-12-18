@@ -89,6 +89,8 @@ test('distant arcades retain all tile tops, arches and detail near either end',a
   const eye=new PerspectiveCamera(56,1,.25,500)
   for(const [name,bays] of [['Flores',15],['San Agustín',16],['Municipal',14]]){
     const group=portales(name,100,bays,6.8,stone)
+    assert.equal(group.stairPlaques.length,1)
+    assert.equal(group.stairPlaques[0].parent,group)
     group.position.set(5,0,9)
     group.rotation.y=Math.PI/2
     group.updateMatrixWorld()

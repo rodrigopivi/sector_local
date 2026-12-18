@@ -1,0 +1,66 @@
+{
+  "errors": [],
+  "control": 2741,
+  "backend": "WebGPU",
+  "start": {
+    "frames": 77,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 50,
+    "frameMaxMs": 2016.6,
+    "cpuMaxMs": 313.7,
+    "drawsMedian": 205,
+    "drawsMax": 540,
+    "cpuMedianMs": 3.1,
+    "cpuP95Ms": 16.4,
+    "gaps": [
+      [
+        86,
+        50,
+        null
+      ],
+      [
+        152,
+        50,
+        null
+      ],
+      [
+        302,
+        117,
+        null
+      ],
+      [
+        2485,
+        2017,
+        "[0,0.055,35]"
+      ],
+      [
+        2552,
+        67,
+        "[0,0.055,35]"
+      ],
+      [
+        2719,
+        133,
+        "[0,0.055,35]"
+      ],
+      [
+        2769,
+        50,
+        "[0,0.055,35]"
+      ]
+    ]
+  },
+  "east": {
+    "frames": 642,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 19.6,
+    "drawsMedian": 538,
+    "drawsMax": 603,
+    "cpuMedianMs": 8.1,
+    "cpuP95Ms": 9.3,
+    "gaps": []
+  },
+  "walkLinks": []
+}

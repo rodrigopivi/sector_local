@@ -46,6 +46,7 @@ const signs=new MeshStandardMaterial({map:stairSigns(),roughness:.68})
 export function portales(name:Portal,length:number,count:number,floor:number,sillar:MeshStandardMaterial) {
   const {pitch,pier,radius,spring,columns,centers}=bayLayout(length,count,floor)
   const group=new Group()
+  const stairPlaques:InstancedMesh[]=[]
   group.name=name
   const municipal=name==='Municipal', flores=name==='Flores'
   const tint=municipal?0xdedbd3:flores?0xe8e3dc:0xd3c8b9
@@ -138,6 +139,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
       })
       mesh.castShadow=mat!==lamp
       mesh.receiveShadow=true
+      if(mat===signs)stairPlaques.push(mesh)
       group.add(mesh)
     }
     parts.clear()
@@ -555,5 +557,5 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
     const far=eye.y<floor/2 && distance*Math.tan(camera.getEffectiveFOV()*Math.PI/360)>24
     floorBatch.setDrawRange(0,far?farCount:Infinity)
   }
-  return Object.assign(group,{updateFloorDetail})
+  return Object.assign(group,{updateFloorDetail,stairPlaques})
 }

@@ -211,5 +211,5 @@ export function moralTraffic(crowd:Crowd){
     car.paint.material.color.setHex(flow.paint)
     car.front.rotation.z=car.back.rotation.z=-b.x/.322
   }
-  return {root,update,get vehicle(){return flow.vehicle}}
+  return {root,update,carModel:car.root,get vehicle(){return flow.vehicle}}
 }
