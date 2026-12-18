@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ART_19, QA_19, ENV_41, ENV_42, ENV_43
 Priority: required
-Owner: unassigned
-Writes: tools/sanFranciscoLoop.mjs, tests/sanFranciscoLoop.test.mjs, tasks/evidence/QA_20
+Owner: codex
+Writes: tools/sanFranciscoLoop.mjs, tools/cathedralLoop.mjs, tests/sanFranciscoLoop.test.mjs, tasks/evidence/QA_20
 Blocked by: none
 
 ## Outcome
