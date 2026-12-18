@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_45
 Priority: required
 Owner: iris
-Writes: src/cathedral.ts, src/debug/index.ts, src/debug/README.md, tests/debug.test.mjs, src/sanFrancisco/frontages.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/route.ts, src/sanFrancisco/walkers.ts, tests/sanFranciscoWalkers.test.mjs, tests/sanFranciscoFrontages.test.mjs, tests/cathedralLoop.test.mjs, tests/streetJoins.test.mjs, tasks/evidence/ENV_46
+Writes: src/cathedral.ts, src/elevations.ts, src/traversal.ts, tests/traversal.test.mjs, tests/elevations.test.mjs, tests/architecture.test.mjs, tests/facades.test.mjs, src/debug/index.ts, src/debug/README.md, tests/debug.test.mjs, src/sanFrancisco/frontages.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/route.ts, src/sanFrancisco/walkers.ts, tests/sanFranciscoWalkers.test.mjs, tests/sanFranciscoFrontages.test.mjs, tests/cathedralLoop.test.mjs, tests/streetJoins.test.mjs, tasks/evidence/ENV_46
 Blocked by: none
 
 ## Outcome
