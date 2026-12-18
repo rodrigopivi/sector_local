@@ -261,8 +261,8 @@ export function simulate(player,plan,{input='keyboard',pace='run',hz=60,tick=.04
 const root=fileURLToPath(new URL('../',import.meta.url))
 const OUT=root+(process.env.OUT??'qa-output/QA_19')+'/'
 const BASE=process.env.BASE??'3860d43'
-// Builds stay in qa-output/QA_19 so a separate OUT can reuse them.
-const BUILDS=root+'qa-output/QA_19/'
+// Keep builds separate from OUT. SF_QA uses its own snapshots for QA_20.
+const BUILDS=root+(process.env.SF_QA==='1'?'qa-output/QA_20/':'qa-output/QA_19/')
 // input:renderer:quality:direction:pace. Touch runs emulated on WebGL 2 at
 // 844 × 390 with reduced motion, as in ENV_24 and ENV_27.
 export const DEFAULT_LOOPS=[
@@ -319,6 +319,7 @@ async function hardware(page){
       webgpu:adapter?{vendor:adapter.info?.vendor,architecture:adapter.info?.architecture,description:adapter.info?.description,fallback:adapter.info?.isFallbackAdapter??adapter.isFallbackAdapter}:null}
   })
 }
+export {launch,serve,openPage,instrument}
 async function launch(){
   const {chromium}=await import('playwright-core')
   return chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -363,7 +364,7 @@ function bytes(dir){
 }
 
 // Real input on the production build. Keyboard runs keep the camera yaw at 0.
-async function runLoop(browser,url,spec){
+export async function runLoop(browser,url,spec,route,output=OUT){
   const [input,renderer,quality,direction,pace]=spec.split(':')
   const touch=input==='touch',errors=[],events=[],samples=[]
   const page=await openPage(browser,{touch,fallback:renderer==='webgl2',url:url+'?play&walkAudit&quality='+quality,errors})
@@ -520,7 +521,7 @@ async function runLoop(browser,url,spec){
     const turned=await forward()
     await drag(-150)
     const after=await forward()
-    const shot=OUT+'loops/'+spec.replaceAll(':','-')+'-orbit.jpg'
+    const shot=output+'loops/'+spec.replaceAll(':','-')+'-orbit.jpg'
     return {before:round(before),turned:round(turned),after:round(after),expectedTurn:.75,pointerLocked:await page.evaluate(()=>!!document.pointerLockElement),shot}
   }
   const frames=async label=>{const f=await page.evaluate(()=>{const v=window.qaFrames;window.qaFrames=[];return v});events.push({op:'frames',label,...frameStats(f)})}
@@ -528,7 +529,7 @@ async function runLoop(browser,url,spec){
     await page.evaluate(()=>document.activeElement?.blur())
     await page.evaluate(()=>{window.qaFrames=[]})
     events.push({op:'start',feet:await feet()})
-    const plan=[...ACCESS,...loop(direction)]
+    const plan=route??[...ACCESS,...loop(direction)]
     let segment=0
     for(const step of plan){
       if(step.op==='go'){
@@ -549,7 +550,7 @@ async function runLoop(browser,url,spec){
       }
     }
     await frames('route')
-    await page.screenshot({path:OUT+'loops/'+spec.replaceAll(':','-')+'-end.jpg',type:'jpeg',quality:80})
+    await page.screenshot({path:output+'loops/'+spec.replaceAll(':','-')+'-end.jpg',type:'jpeg',quality:80})
     // Recovery: a lost window focus releases held input, then leaving and
     // re-entering Caminar restarts at the spawn.
     await apply(touch?{stick:[0,STICK.sprint]}:keysCommand('s','sprint'))
@@ -566,7 +567,7 @@ async function runLoop(browser,url,spec){
     events.push({op:'respawn',feet:{x:round(spawn.x),z:round(spawn.z)},ok:Math.hypot(spawn.x-SPAWN[0],spawn.z-SPAWN[1])<.5})
   }catch(error){
     events.push({op:'error',message:String(error.message??error)})
-    await page.screenshot({path:OUT+'loops/'+spec.replaceAll(':','-')+'-failure.jpg',type:'jpeg',quality:80}).catch(()=>{})
+    await page.screenshot({path:output+'loops/'+spec.replaceAll(':','-')+'-failure.jpg',type:'jpeg',quality:80}).catch(()=>{})
   }finally{
     await page.close()
   }
