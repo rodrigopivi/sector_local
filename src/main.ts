@@ -1,9 +1,9 @@
 import { advanceWind } from './vegetation'
 import { framePacer } from './framePacing'
-import { WebGPUCoordinateSystem } from 'three/webgpu'
+import { WebGPUCoordinateSystem, type Object3D } from 'three/webgpu'
 import { lightPlaza } from './lighting'
 import './style.css'
-import { createRenderer, displayScene, shareInstancePrograms, cullArcades } from './renderer'
+import { createRenderer, prepareDraws, displayScene, shareInstancePrograms, cullArcades } from './renderer'
 import { calibrationScene } from './calibration'
 import { plazaScene } from './plaza'
 import { setupWalk } from './walk'
@@ -40,7 +40,7 @@ async function start() {
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     new URLSearchParams(location.search).get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
+  const {prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
     console.error(error)
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
@@ -50,7 +50,10 @@ async function start() {
     if (new URLSearchParams(location.search).has('walkAudit')) renderer.domElement.dataset.instanceBytes = String(bytes)
   }
   cullArcades(renderer,camera,arcadeBounds)
-  const lighting=lightPlaza(renderer,scene,camera,reflections,setRain)
+  function compile(objects:Object3D[]):Promise<void>{
+    return prepareDraws(renderer,scene,camera,lighting.target,objects)
+  }
+  const lighting=lightPlaza(renderer,scene,camera,reflections,(active,gradual)=>setRain(active,gradual,compile))
   if(new URLSearchParams(location.search).has('rainAudit')){
     renderer.domElement.addEventListener('sample',()=>lighting.render())
   }
@@ -163,6 +166,8 @@ async function start() {
     requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
+  void prepareStreet(compile)
+    .catch(error=>console.warn('Preparación de San Francisco',error))
 }
 start().catch(error => {
   console.warn(error)

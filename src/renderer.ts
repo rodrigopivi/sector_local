@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, ColorManagement, Frustum, StaticDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, Box3, type Object3D, PCFShadowMap, SRGBColorSpace,
+  ACESFilmicToneMapping, ColorManagement, Frustum, StaticDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, Box3, type Camera, type Object3D, PCFShadowMap, SRGBColorSpace,
   WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
 } from 'three/webgpu'
 
@@ -51,6 +51,28 @@ export function displayScene(renderer: WebGPURenderer, scene: Scene, camera: Per
   return backend
 }
 
+const mirrorBatches=new WeakMap<Camera,(object:Object3D)=>boolean>()
+
+// During compilation the reflection is still invisible. Submit new mirror
+// draws in small batches so its first view cannot monopolize one frame.
+export function stageMirror(camera:Camera){
+  const seen=new WeakSet<Object3D>()
+  let count=0,more=false,deadline=0
+  mirrorBatches.set(camera,object=>{
+    if(seen.has(object))return false
+    if(count && (count>=6 || performance.now()>deadline)){more=true;return false}
+    if(!count)deadline=performance.now()+5
+    count++
+    seen.add(object)
+    return true
+  })
+  return {
+    begin(){count=0;more=false},
+    pending(){return more},
+    finish(){mirrorBatches.delete(camera)}
+  }
+}
+
 // Three has already rejected distant spheres here. The sphere around an entire
 // arcade can still reach well behind the player. Test its box in local space.
 // Never hide the object globally, since a shadow or reflection can need it.
@@ -71,6 +93,8 @@ export function cullArcades(renderer:WebGPURenderer,eye:PerspectiveCamera,bounds
   }
   renderer.setRenderObjectFunction((...args)=>{
     const [object,,camera]=args
+    const batch=mirrorBatches.get(camera)
+    if(batch && !batch(object))return
     const box=camera===eye && bounds.get(object)
     if(box){
       clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(object.matrixWorld)
@@ -108,4 +132,25 @@ export function shareInstancePrograms(scene: Object3D) {
     mesh.instanceMatrix = new InstancedBufferAttribute(data, 16).setUsage(source.usage)
   })
   return extraBytes
+}
+
+// Compile a small set of draws against the real pass, lights and camera.
+// Three r180 submits pipeline creation synchronously, then waits for the
+// driver. Restore the live layers and target before yielding to the next frame.
+export function prepareDraws(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
+  target:ReturnType<WebGPURenderer['getRenderTarget']>,objects:Object3D[]){
+  const previous=renderer.getRenderTarget(),mask=camera.layers.mask
+  const lights:Object3D[]=[]
+  scene.traverseVisible(o=>{if('isLight' in o && o.layers.test(camera.layers))lights.push(o)})
+  const restore=[...lights,...objects].map(o=>({o,mask:o.layers.mask,cull:o.frustumCulled}))
+  try{
+    camera.layers.set(31)
+    for(const {o} of restore){o.layers.enable(31);o.frustumCulled=false}
+    renderer.setRenderTarget(target)
+    return renderer.compileAsync(scene,camera)
+  }finally{
+    renderer.setRenderTarget(previous)
+    camera.layers.mask=mask
+    for(const {o,mask,cull} of restore){o.layers.mask=mask;o.frustumCulled=cull}
+  }
 }

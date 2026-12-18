@@ -305,3 +305,30 @@ test('the six park seats and the shared navigation stay as ENV_38 published them
   const visits=Object.values(ROUTES).filter(r=>r.seat!==undefined).map(r=>r.seat)
   for(const v of visits)assert.ok(!W.BENCH_SITTERS.includes(v))
 })
+
+test('a visiting walker lowers onto the bench without sinking or snapping on contact',()=>{
+  const crowd=R.pedestrians({data})
+  try{
+    const p=crowd.people.find(p=>p.district && p.role==='walk' && !p.guardian && !p.pushchair &&
+      !crowd.people.some(o=>o.guardian===p))
+    const seat=W.BENCH_SPOTS[0],rig=crowd.rigs[crowd.people.indexOf(p)]
+    Object.assign(p,{route:'park-bench-0',distance:R.measure(W.DISTRICT_ROUTES['park-bench-0']).total,
+      x:seat.approach[0],z:seat.approach[1],y:seat.floor,yaw:seat.yaw,dir:1,wait:0,pause:0,speed:.5})
+    const player={x:1e4,z:1e4}
+    let previous,finished=false,rested=false
+    for(let i=0;i<300;i++){
+      crowd.update(1/60,player)
+      const hips=rig.hips.getWorldPosition(rig.hips.position.clone()).y
+      assert.ok(hips>=seat.seat-.01,'hips sunk to '+hips)
+      if(previous!==undefined)assert.ok(Math.abs(hips-previous)<.04,'hip jump '+(hips-previous))
+      previous=hips
+      if(p.rest?.phase===2){
+        assert.ok(Math.abs(hips-seat.seat)<.12)
+        rested=true
+        p.rest.until=0
+      }
+      if(rested && !p.rest){finished=true;break}
+    }
+    assert.ok(finished && p.sitting===0 && p.seat===0)
+  }finally{crowd.dispose()}
+})

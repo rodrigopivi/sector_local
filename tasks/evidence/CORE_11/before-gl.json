@@ -1,0 +1,118 @@
+{
+  "errors": [],
+  "control": 5240,
+  "backend": "WebGL 2",
+  "start": {
+    "frames": 57,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 250,
+    "frameMaxMs": 4166.5,
+    "cpuMaxMs": 1821.7,
+    "drawsMedian": 205,
+    "drawsMax": 540,
+    "cpuMedianMs": 3.3,
+    "cpuP95Ms": 243.8,
+    "gaps": [
+      [
+        153,
+        117,
+        null
+      ],
+      [
+        303,
+        117,
+        null
+      ],
+      [
+        4653,
+        4167,
+        "[0,0.055,35]"
+      ],
+      [
+        4853,
+        183,
+        "[0,0.055,35]"
+      ],
+      [
+        5220,
+        350,
+        "[0,0.055,35]"
+      ],
+      [
+        5570,
+        250,
+        "[0,0.055,35]"
+      ],
+      [
+        5686,
+        100,
+        "[0,0.055,35]"
+      ]
+    ]
+  },
+  "east": {
+    "frames": 625,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 433.4,
+    "cpuMaxMs": 440.8,
+    "drawsMedian": 538,
+    "drawsMax": 602,
+    "cpuMedianMs": 8.3,
+    "cpuP95Ms": 9.3,
+    "gaps": [
+      [
+        7103,
+        167,
+        "[0,0.055,36.00040285714294]"
+      ],
+      [
+        16669,
+        433,
+        "[48.00911226145098,-0.01,40.56674959479305]"
+      ]
+    ]
+  },
+  "night": {
+    "frames": 363,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 8,
+    "drawsMedian": 191,
+    "drawsMax": 592,
+    "cpuMedianMs": 3.2,
+    "cpuP95Ms": 4.7,
+    "gaps": []
+  },
+  "rain": {
+    "frames": 251,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 816.6,
+    "cpuMaxMs": 793.2,
+    "drawsMedian": 192,
+    "drawsMax": 192,
+    "cpuMedianMs": 3.2,
+    "cpuP95Ms": 4.2,
+    "gaps": [
+      [
+        24336,
+        817,
+        null
+      ]
+    ]
+  },
+  "dry": {
+    "frames": 200,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.2,
+    "drawsMedian": 191,
+    "drawsMax": 192,
+    "cpuMedianMs": 3.2,
+    "cpuP95Ms": 3.8,
+    "gaps": []
+  }
+}

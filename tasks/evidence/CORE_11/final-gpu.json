@@ -1,0 +1,97 @@
+{
+  "errors": [],
+  "control": 2736,
+  "backend": "WebGPU",
+  "start": {
+    "frames": 81,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 33.3,
+    "frameMaxMs": 2116.5,
+    "cpuMaxMs": 325.2,
+    "drawsMedian": 205,
+    "drawsMax": 540,
+    "cpuMedianMs": 3.3,
+    "cpuP95Ms": 12,
+    "gaps": [
+      [
+        102,
+        50,
+        null
+      ],
+      [
+        168,
+        50,
+        null
+      ],
+      [
+        318,
+        117,
+        null
+      ],
+      [
+        2601,
+        2117,
+        "[0,0.055,35]"
+      ],
+      [
+        2685,
+        83,
+        "[0,0.055,35]"
+      ],
+      [
+        2851,
+        133,
+        "[0,0.055,35]"
+      ]
+    ]
+  },
+  "east": {
+    "frames": 642,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 21,
+    "drawsMedian": 538,
+    "drawsMax": 603,
+    "cpuMedianMs": 8.7,
+    "cpuP95Ms": 9.6,
+    "gaps": []
+  },
+  "night": {
+    "frames": 363,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 9.5,
+    "drawsMedian": 191,
+    "drawsMax": 592,
+    "cpuMedianMs": 3,
+    "cpuP95Ms": 3.5,
+    "gaps": []
+  },
+  "rainStart": 215,
+  "rain": {
+    "frames": 641,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 33.4,
+    "cpuMaxMs": 35.2,
+    "drawsMedian": 372,
+    "drawsMax": 372,
+    "cpuMedianMs": 4.4,
+    "cpuP95Ms": 4.7,
+    "gaps": []
+  },
+  "dry": {
+    "frames": 200,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 5.3,
+    "drawsMedian": 372,
+    "drawsMax": 372,
+    "cpuMedianMs": 4.7,
+    "cpuP95Ms": 5,
+    "gaps": []
+  }
+}

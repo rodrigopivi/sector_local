@@ -449,6 +449,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?
       if(p.leaving && p.district)nextRoute(p)
       else if(!p.leaving){
         if(r.seat!==undefined && p.dir>0 && !companions.has(p)){
+          // The pose interpolates toward this world height from the first bent knee.
+          p.seat=BENCH_SPOTS[r.seat]!.seat
           p.rest={spot:r.seat,phase:0,t:0,until:0,x:p.x,z:p.z}
           p.speed=p.travel=0
           return
@@ -512,7 +514,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?
       const move=ease(Math.min(1,down*1.25))
       p.x=s.x+(spot.x-s.x)*move;p.z=s.z+(spot.z-s.z)*move
       if(s.t>=1){
-        if(s.phase===1){s.phase=2;s.t=0;s.until=p.leaving?0:24+rnd(p)*46;p.seat=spot.seat}
+        if(s.phase===1){s.phase=2;s.t=0;s.until=p.leaving?0:24+rnd(p)*46}
         else{p.rest=undefined;p.sitting=0;p.seat=0;p.dir=-1;p.wait=.4}
       }
     }else{

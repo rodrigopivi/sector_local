@@ -1,9 +1,10 @@
+import {stageMirror} from './renderer'
 import {walkingSurface} from './sanFrancisco/route'
 import {westGrade} from './elevations'
-import { district, precinct } from './sanFrancisco/contracts'
+import { district, naveX, precinct } from './sanFrancisco/contracts'
 import {
   BufferGeometry, DataTexture, LinearFilter, RedFormat, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
-  MeshStandardNodeMaterial, type Scene, type Matrix4, type PerspectiveCamera,
+  MeshStandardNodeMaterial, type Camera, type Scene, type Matrix4, type PerspectiveCamera,
 } from 'three/webgpu'
 import {
   attribute, cameraPosition, float, materialColor, materialRoughness, mix,
@@ -32,8 +33,8 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 export function passageClearance(x:number,z:number){
   if(z<district.profile.blendStart){
     if(z<precinct.south){
-      const {west,east,north,divide,front}=precinct
-      return Math.min(x-west,east-x,Math.max(Math.min(divide-x,z-north),z-front))-.45
+      const {west,east,north,front}=precinct
+      return Math.min(x-west,east-x,Math.max(Math.min(naveX-x,z-north),z-front))-.45
     }
     const {edges}=district.section(z)
     let d=Math.min(x-edges[0],edges[3]-x)
@@ -58,12 +59,14 @@ export function passageClearance(x:number,z:number){
 
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
-function passageMask(){
+function* passageMask(){
   const w=1440,h=640,data=new Uint8Array(w*h)
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-    const d=passageClearance((i+.5)/10-67,(j+.5)/10-129)
-    if(j<2)continue
-    data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
+  for(let j=2;j<h;j++){
+    yield
+    for(let i=0;i<w;i++){
+      const d=passageClearance((i+.5)/10-67,(j+.5)/10-129)
+      data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
+    }
   }
   const map=new DataTexture(data,w,h,RedFormat)
   map.minFilter=map.magFilter=LinearFilter
@@ -83,7 +86,7 @@ export function clearance(x:number,z:number){
 
 // Seed each pair of endpoints once. Both move at the same terminal velocity,
 // so recycling a drop cannot stretch it across the scene.
-function shower(clock:ReturnType<typeof elapsed>){
+function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof elapsed>){
   let seed=417
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
   const positions:number[]=[],params:number[]=[]
@@ -97,10 +100,12 @@ function shower(clock:ReturnType<typeof elapsed>){
   }
   // Preserve the original seeded shower and sample the extension separately.
   for(let i=0;i<42000;i++){
+    if(i%256===0)yield
     const x=random()*125-58,z=random()*134-74
     if(plazaClearance(x,z)>=1.2)drop(x,z)
   }
   for(let i=0;i<30000;i++){
+    if(i%256===0)yield
     const x=random()*138-64,z=random()*60-127
     let clear=true
     // Check the whole wind-slanted streak with spare clearance between samples.
@@ -111,6 +116,7 @@ function shower(clock:ReturnType<typeof elapsed>){
     if(clear)drop(x,z)
   }
   for(let i=0;i<20000;i++){
+    if(i%256===0)yield
     const z=-127-random()*357
     const x=z<precinct.south?random()*84:district.section(z).axis+(random()-.5)*21
     // The farthest point of the slanted streak is just over one metre away.
@@ -126,7 +132,7 @@ function shower(clock:ReturnType<typeof elapsed>){
   const distance=positionWorld.distance(cameraPosition)
   const fade=distance.smoothstep(1,3).mul(distance.smoothstep(10,30).oneMinus())
   mat.colorNode=vec3(.54,.72,1)
-  mat.opacityNode=fade.mul(d.z.mul(-.115).add(.139)).mul(positionWorld.y.sub(d.w).smoothstep(.12,.34))
+  mat.opacityNode=strength.mul(fade).mul(d.z.mul(-.115).add(.139)).mul(positionWorld.y.sub(d.w).smoothstep(.12,.34))
   const drops=new LineSegments(geo,mat)
   drops.name='Lluvia'
   drops.frustumCulled=false
@@ -136,19 +142,44 @@ function shower(clock:ReturnType<typeof elapsed>){
 
 function elapsed(){return uniform(0)}
 
+function* resources(){
+  const clock=elapsed(),strength=elapsed()
+  const drops=yield* shower(clock,strength)
+  const mask=yield* passageMask()
+  return {clock,strength,drops,mask}
+}
+
+// Keep the deterministic sampling sequence but yield between small batches.
+export async function prepareRain(){
+  const source=resources()
+  let deadline=performance.now()+4
+  for(let step=source.next();;step=source.next()){
+    if(step.done)return step.value
+    if(performance.now()>=deadline){
+      await new Promise(requestAnimationFrame)
+      deadline=performance.now()+4
+    }
+  }
+}
+function immediateResources(){
+  const source=resources()
+  for(let step=source.next();;step=source.next())if(step.done)return step.value
+}
+
 export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mesh,detailed:boolean,
-  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4}){
-  const clock=elapsed()
+  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4},prepared=immediateResources()){
+  const {clock,strength,drops,mask}=prepared
+  const wetness=elapsed()
   const surfaces:Mesh[]=[]
   scene.traverse(obj=>{if(obj instanceof Mesh&&obj.material===slabs)surfaces.push(obj)})
   let dryRoad=street.material as MeshStandardNodeMaterial
-  const drops=shower(clock)
   drops.visible=false
   scene.add(drops)
   const p=positionWorld.xz
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
-  const coverage=texture(passageMask(),p.add(vec2(67,129)).div(vec2(144,64))).r
-  const exposed=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
+  const coverage=texture(mask,p.add(vec2(67,129)).div(vec2(144,64))).r
+  const exposure=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
+  const exposed=exposure.mul(wetness)
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){
     const mat=new MeshStandardNodeMaterial({map:source.map,normalMap:source.normalMap,
@@ -166,10 +197,10 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   }).reduce((a,b)=>a.min(b))
   const image=p.add(ray.xz.mul(float(3.89).sub(positionWorld.y).div(ray.y.negate().max(.2))))
   const lantern=passageFalloff(image,true).add(.68).reciprocal().mul(coverage)
-  const warm=vec3(1,.59,.27).mul(fixtures).mul(exposed).mul(streaks.add(1.8).reciprocal().add(lantern))
+  const warm=vec3(1,.59,.27).mul(fixtures).mul(exposure).mul(streaks.add(1.8).reciprocal().add(lantern))
   function makeWetRoad(){
     const wetRoad=rainStone(dryRoad)
-    wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6)).add(dryRoad.emissiveNode??passagePools())
+    wetRoad.emissiveNode=warm.mul(wetness).mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6)).add(dryRoad.emissiveNode??passagePools())
     wetRoad.colorNode=vec3(dryRoad.colorNode??materialColor).mul(exposed.mul(-.32).add(1))
     wetRoad.roughnessNode=mix(dryRoad.roughnessNode??materialRoughness,float(.39),exposed)
     return wetRoad
@@ -180,16 +211,17 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     dryRoad.dispose()
     dryRoad=next
     wetRoad=makeWetRoad()
-    street.material=drops.visible?wetRoad:dryRoad
+    street.material=drops.visible && !preparing?wetRoad:dryRoad
   }
   const wet=rainStone(slabs)
   const arm=texture(slabs.roughnessMap!,uv())
   const lip=arm.r.smoothstep(.66,.98)
   const patches=mx_noise_float(p.mul(.45)).mul(.25).add(.76)
   const puddle=patches.mul(.68).add(arm.g.mul(.32)).smoothstep(.69,.805).oneMinus()
-  const film=lip.mul(exposed).mul(puddle.mul(.84).add(.16))
+  const pool=lip.mul(exposure).mul(puddle.mul(.84).add(.16))
+  const film=pool.mul(wetness)
   wet.colorNode=vec3(slabs.colorNode??materialColor).mul(exposed.mul(-.39).add(1))
-  wet.roughnessNode=mix(slabs.roughnessNode??materialRoughness,float(.165),film.sqrt())
+  wet.roughnessNode=mix(slabs.roughnessNode??materialRoughness,float(.165),pool.sqrt().mul(wetness))
 
   // A staggered field of small impact rings with independent phases. Each
   // dies out before its radius reaches the edge of its cell.
@@ -205,22 +237,25 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const glancing=displacement.dot(ray.xz.normalize()).abs().div(radius.max(.01))
   const glimmer=glancing.mul(.74).add(.26).mul(hash.smoothstep(.16,.62))
   const near=positionWorld.distance(cameraPosition).smoothstep(3,13).oneMinus()
-  const ripple=crest.mul(age.oneMinus()).mul(near).mul(film).mul(glimmer)
+  const ripple=strength.mul(crest).mul(age.oneMinus()).mul(near).mul(film).mul(glimmer)
   const glint=vec3(.082,.123,.17).mul(ripple)
   wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(warm.mul(film))
+  let mirrorEye:Camera|undefined
   if(detailed){
     const mirror=reflector({resolutionScale:.36,bounces:false})
+    if(view)mirrorEye=mirror.reflector.getVirtualCamera(view.camera)
     mirror.target.rotation.x=-Math.PI/2
     mirror.target.position.y=.072
     scene.add(mirror.target)
     const slope=texture(slabs.normalMap!,uv()).xy.sub(.5)
     const jitter=slope.mul(vec2(.16,.47)).add(vec2(0,ripple.mul(.04)))
     mirror.uvNode=screenUV.flipX().add(jitter).clamp(.001,.999)
-    const view=cameraPosition.sub(positionWorld).normalize()
-    const edge=view.dot(normalWorld).abs().oneMinus().pow(3)
+    const sight=cameraPosition.sub(positionWorld).normalize()
+    const edge=sight.dot(normalWorld).abs().oneMinus().pow(3)
     const weight=edge.mul(.67).add(.1).mul(film)
     wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(mirror.rgb.mul(weight))
   }
+  let preparing=false
   if(detailed && view){
     const visible=pavingVisibility(view.cathedralFrame)
     const previous=scene.onBeforeRender
@@ -228,15 +263,60 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     // and mirror cameras alone, including nested renders of the same scene.
     scene.onBeforeRender=function(...args){
       previous.apply(this,args)
-      if(!drops.visible || args[2]!==view.camera)return
+      if(preparing || !drops.visible || args[2]!==view.camera)return
       const material=visible(view.camera)?wet:slabs
       for(const surface of surfaces)surface.material=material
     }
   }
-  function enable(active:boolean){
+  function bind(active:boolean){
     drops.visible=active
+    if(preparing)return
     for(const surface of surfaces)surface.material=active?wet:slabs
     street.material=active?wetRoad:dryRoad
   }
-  return {enable,replaceRoad,animate(seconds:number){clock.value=seconds}}
+  // Drops can fall while the hidden reflection is prepared. Do not bind
+  // wet ground until the complete reflected scene is available.
+  async function prepare(compile:(objects:(Mesh|LineSegments)[])=>Promise<void>){
+    preparing=true
+    const batch=mirrorEye && stageMirror(mirrorEye)
+    try{
+      for(const mesh of [drops,street,...surfaces]){
+        do{
+          await new Promise(requestAnimationFrame)
+          batch?.begin()
+          const previous=mesh.material,visible=mesh.visible
+          let work
+          try{
+            mesh.visible=true
+            if(mesh!==drops)mesh.material=mesh===street?wetRoad:wet
+            work=compile([mesh])
+          }finally{
+            mesh.visible=visible
+            mesh.material=previous
+          }
+          await work
+        }while(batch?.pending())
+      }
+    }finally{
+      batch?.finish()
+      preparing=false
+      bind(drops.visible)
+    }
+  }
+  let target=0
+  function enable(active:boolean,gradual=false){
+    target=active?1:0
+    if(!gradual)strength.value=wetness.value=target
+    bind(active || wetness.value>0 || strength.value>0)
+  }
+  function animate(seconds:number){
+    const dt=Math.min(.1,Math.max(0,seconds-clock.value))
+    clock.value=seconds
+    if(!drops.visible)return
+    const approach=(v:number,duration:number)=>v+Math.sign(target-v)*Math.min(Math.abs(target-v),dt/duration)
+    strength.value=approach(strength.value,1.2)
+    if(!preparing)wetness.value=approach(wetness.value,3)
+    if(!target && !wetness.value && !strength.value)bind(false)
+  }
+  return {prepare,enable,replaceRoad,animate,get amounts(){return [strength.value,wetness.value]}}
 }

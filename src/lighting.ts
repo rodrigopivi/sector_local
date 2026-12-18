@@ -63,7 +63,7 @@ export class PlazaShadows extends CSMShadowNode {
 }
 
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
-                           reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean)=>Promise<void>){
+                           reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean,gradual?:boolean)=>Promise<void>){
   const sun=new DirectionalLight(),fill=new HemisphereLight()
   sun.position.set(86,55,56)
   leafSun.value.copy(sun.position).normalize()
@@ -157,26 +157,23 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   weather.hidden=true
   // A return to dawn cancels an in-flight first load, even if another
   // lighting preset is selected before the dynamic import resolves.
-  let rainWanted=false
+  let request=0
   async function toggleRain(active:boolean){
-    rainWanted=active
-    if(!active&&weather.getAttribute('aria-pressed')==='false')return
+    const id=++request
     weather.disabled=true
     try{
-      await setRain(active)
-      if(active&&!rainWanted){
-        await setRain(false)
-        return
-      }
+      await setRain(active, !weather.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      if(id!==request)return
       weather.setAttribute('aria-pressed',String(active))
       render()
     }catch(error){
+      if(id!==request)return
       await setRain(false)
       weather.setAttribute('aria-pressed','false')
       weather.title='No se pudo cargar la lluvia'
       console.warn(error)
     }finally{
-      weather.disabled=false
+      if(id===request)weather.disabled=false
     }
   }
   weather.onclick=()=>void toggleRain(weather.getAttribute('aria-pressed')!=='true')
@@ -245,5 +242,5 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
-  return {render,advance}
+  return {render,advance,target:world.renderTarget}
 }

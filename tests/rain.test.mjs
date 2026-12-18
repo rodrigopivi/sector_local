@@ -10,6 +10,9 @@ test('rain stays clear of every portal and restores dry surfaces without reiniti
   const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
   t.after(()=>server.close())
   const {createRain,clearance}=await server.ssrLoadModule('/src/rain.ts')
+  const {naveX,precinct}=await server.ssrLoadModule("/src/sanFrancisco/contracts.ts")
+  assert.ok(clearance((precinct.divide+naveX)/2,-474)>0,"open garden platform")
+  assert.ok(clearance(naveX+.2,-474)<0,"inside nave")
   for(const [name,[[x,z],[u,v]]] of Object.entries(fronts)){
     const L=Math.hypot(u-x,v-z)
     const sign=x*v-z*u>0?1:-1
@@ -36,6 +39,25 @@ test('rain stays clear of every portal and restores dry surfaces without reiniti
     assert.ok(clearance(x,z)>0)
     assert.ok(clearance(x-.06*16.2,z+.016*16.2)>0)
   }
+  // First drops lead the wet film. Reversing midway must not snap to dry.
+  weather.enable(true,true)
+  assert.deepEqual(weather.amounts,[0,0])
+  for(let i=1;i<=60;i++)weather.animate(i/60)
+  const [fall,film]=weather.amounts
+  assert.ok(fall>.8 && fall<1 && film>.3 && film<.35)
+  weather.enable(false,true)
+  assert.deepEqual(weather.amounts,[fall,film])
+  weather.animate(1.05)
+  assert.ok(weather.amounts[0]<fall && weather.amounts[1]<film && drops.visible)
+  weather.enable(true,true)
+  for(let i=64;i<=255;i++)weather.animate(i/60)
+  assert.deepEqual(weather.amounts,[1,1])
+  weather.enable(false,true)
+  for(let i=256;i<=450;i++)weather.animate(i/60)
+  assert.deepEqual(weather.amounts,[0,0])
+  assert.equal(paving.material,dry)
+  assert.equal(street.material,road)
+  assert.equal(drops.visible,false)
   const count=scene.children.length
   for(let i=0;i<3;i++){
     weather.enable(true)

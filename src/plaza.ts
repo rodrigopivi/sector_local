@@ -73,9 +73,23 @@ export async function plazaScene(detailed:boolean) {
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
+  let preparing=false
   scene.onBeforeRender=()=>{
     const {x,y,z}=camera.position
-    avenue.group.visible=x>48 || z< -54 || y>8
+    avenue.group.visible=preparing || x>48 || z< -54 || y>8
+  }
+  async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>){
+    const pending:Object3D[]=[]
+    avenue.group.traverse(o=>{if(o instanceof Mesh)pending.push(o)})
+    for(const object of pending){
+      await new Promise(requestAnimationFrame)
+      if(avenue.group.visible)return
+      preparing=true
+      let work
+      try{work=compile([object])}
+      finally{preparing=false;avenue.group.visible=false}
+      await work
+    }
   }
   pavedSurface(routeWalks())
   pavedSurface(parkPaving())
@@ -159,19 +173,29 @@ export async function plazaScene(detailed:boolean) {
     paving.dispose()
     source.dispose()
   }
+  let ready:Promise<void>|undefined,loading:Promise<void>|undefined
+  let revision=0
   let seconds=0
-  async function setRain(active:boolean){
+  async function setRain(active:boolean,gradual=false,compile?:(objects:Object3D[])=>Promise<void>){
+    const id=++revision
     if(active&&!rain){
-      const {createRain}=await import('./rain')
-      rain=createRain(scene,slabs,street,detailed,{camera,cathedralFrame})
-      rain.animate(seconds)
+      loading??=loadRain(compile).finally(()=>{loading=undefined})
+      await loading
     }
-    rain?.enable(active)
+    if(active && !gradual)await ready
+    if(id===revision)rain?.enable(active,gradual)
+  }
+  async function loadRain(compile?:(objects:Object3D[])=>Promise<void>){
+    const {createRain,prepareRain}=await import('./rain')
+    const prepared=await prepareRain()
+    rain=createRain(scene,slabs,street,detailed,{camera,cathedralFrame},prepared)
+    rain.animate(seconds)
+    if(compile)ready=rain.prepare(compile).catch(error=>console.warn('Preparación de lluvia',error))
   }
   function animate(time:number){
     seconds=time
     pileta.animate(time)
     rain?.animate(time)
   }
-  return {scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
+  return {prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
 }
