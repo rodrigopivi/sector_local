@@ -1,7 +1,7 @@
 # ENV_35 — Dress the pedestrian street and passage entrance
 
 Milestone: A3
-Depends on: ENV_33
+Depends on: ENV_33, ENV_39
 Priority: required
 Owner: unassigned
 Writes: src/sanFrancisco/furniture.ts, tests/sanFranciscoFurniture.test.mjs, tasks/evidence/ENV_35

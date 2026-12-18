@@ -1,7 +1,7 @@
 # ENV_37 — Build the walkable park beside the church
 
 Milestone: A3
-Depends on: ENV_33
+Depends on: ENV_33, ENV_39
 Priority: required
 Owner: unassigned
 Writes: src/sanFrancisco/park.ts, tests/sanFranciscoPark.test.mjs, tasks/evidence/ENV_37

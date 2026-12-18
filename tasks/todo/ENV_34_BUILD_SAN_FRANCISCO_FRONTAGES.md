@@ -1,7 +1,7 @@
 # ENV_34 — Build reusable street frontages
 
 Milestone: A3
-Depends on: ENV_33
+Depends on: ENV_33, ENV_39
 Priority: required
 Owner: unassigned
 Writes: src/sanFrancisco/frontages.ts, tests/sanFranciscoFrontages.test.mjs, tasks/evidence/ENV_34

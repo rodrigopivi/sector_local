@@ -1,7 +1,7 @@
 # ENV_36 — Model Iglesia de San Francisco from the street
 
 Milestone: A3
-Depends on: ENV_33
+Depends on: ENV_33, ENV_39
 Priority: required
 Owner: unassigned
 Writes: src/sanFrancisco/church.ts, tests/sanFranciscoChurch.test.mjs, tasks/evidence/ENV_36
