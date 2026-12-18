@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ENV_41
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: iris
+Writes: src/elevations.ts, src/terraces.ts, src/traversal.ts, src/progression/config.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/church.ts, src/sanFrancisco/park.ts, src/sanFrancisco/walkers.ts, tests/elevations.test.mjs, tests/traversal.test.mjs, tests/pedestrians.test.mjs, tests/progression.test.mjs, tests/footPlant.test.mjs, tests/streets.test.mjs, tests/passage.test.mjs, tests/streetJoins.test.mjs, tests/sanFranciscoWalkers.test.mjs, tests/sanFranciscoChurch.test.mjs, tests/sanFranciscoPark.test.mjs, tests/sanFranciscoIntegration.test.mjs, tests/nave.test.mjs, tests/facades.test.mjs, tests/architecture.test.mjs, tasks/evidence/ENV_42
 Blocked by: none
 
 ## Outcome
@@ -16,7 +16,7 @@ Match the user's reference photographs of 18 December 2026 (Plaza San Francisco 
 - At the user's direction, there is no ramp onto the San Francisco atrium. Strollers no longer reach the church landing.
 - The user's second report (screenshots 9 and 10 in `~/Desktop/more_issues`, with the garden-side photographs) adds two details. The side steps must run the whole garden side instead of ending part way. The sidewalk at the foot of the steps must follow the flight.
 
-Update the dependent terrain, collision, follow camera, rain, park paths, resident routes and nave or pew heights together. Plan the write scope at claim time.
+Update the dependent terrain, collision, follow camera, rain, park paths, resident routes and nave or pew heights together. The write scope was planned at claim time.
 
 ## Acceptance
 
