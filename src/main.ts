@@ -8,6 +8,7 @@ import { plazaScene } from './plaza'
 import { setupWalk } from './walk'
 import { setupTour } from './tour'
 import { pigeons, type Threat } from './pigeons'
+import { moralTraffic } from './sanFrancisco/traffic'
 import { pedestrians } from './pedestrians'
 
 const status = document.querySelector('footer')!
@@ -62,7 +63,7 @@ async function start() {
       // Time each rendered frame from walk.advance to the end of lighting.render without touching tick().
       const advance=walk.advance,render=lighting.render
       let begin:number|undefined
-      walk.advance=dt=>{begin=performance.now();return advance(dt)}
+      walk.advance=(dt,vehicle)=>{begin=performance.now();return advance(dt,vehicle)}
       lighting.render=changed=>{
         debug.beforeRender()
         render(changed)
@@ -93,7 +94,10 @@ async function start() {
     onLoad:status=>{renderer.domElement.dataset.residents=status},
   })
   scene.add(residents.root)
+  const traffic=moralTraffic(residents)
+  if(traffic)scene.add(traffic.root)
   if(import.meta.env.DEV)Object.assign(window,{__residents:residents,__camera:camera})
+  if(import.meta.env.DEV)Object.assign(window,{__traffic:traffic})
   renderer.domElement.addEventListener('evacuate',()=>residents.evacuate())
   renderer.domElement.addEventListener('residents-return',()=>residents.restore())
   function threat(dt:number):Threat|null{
@@ -141,10 +145,11 @@ async function start() {
     }
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
-      const moved=walk.advance(dt)
+      const moved=walk.advance(dt,traffic?.vehicle)
       flocks.update(dt,threat(dt))
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
+      traffic?.update(dt,walk.feet??null,reducedMotion.matches)
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       lighting.render(moved)

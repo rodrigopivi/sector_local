@@ -69,11 +69,20 @@ export function roadBarriers(){
   const finish=new MeshStandardMaterial({vertexColors:true,roughness:.62})
   const root=new Group()
   root.name='Barreras'
-  for(const {axis,at,lo,hi} of exits){
-    const count=Math.ceil((hi-lo)/2.25),pitch=(hi-lo)/count
+  for(const exit of exits){
+    const {axis,at,lo,hi}=exit
+    // Keep the map boundary for walkers. Leave the westbound lane open
+    // between the two banks of panels at each end of Moral.
+    const moral='id' in exit && exit.id.startsWith('moral-')?district.crossings.find(c=>c.id==='moral'):undefined
+    const spans=moral?[[lo,moral.road.z0+.5],[moral.road.z0+3.1,hi]] as const:[[lo,hi]] as const
+    const panels=spans.flatMap(([start,end])=>{
+      const n=Math.ceil((end-start)/2.25),pitch=(end-start)/n
+      return Array.from({length:n},(_,i)=>({mid:start+(i+.5)*pitch,pitch}))
+    })
+    const count=panels.length
     const run=new InstancedMesh(panel,finish,count)
     for(let i=0;i<count;i++){
-      const mid=lo+(i+.5)*pitch
+      const {mid,pitch}=panels[i]!
       const matrix=new Matrix4().makeRotationY(axis==='x'?Math.PI/2:0)
       matrix.scale(new Vector3(pitch/2,1,1))
       const x=axis==='x'?at:mid,z=axis==='x'?mid:at

@@ -3,7 +3,7 @@ import { insideNave, passageName } from './passageLayout'
 import { travelHeading } from './turn'
 import { type Scene, type PerspectiveCamera } from 'three/webgpu'
 import { actionState, bindings, type Action } from './input'
-import { cathedral, createTraversal } from './traversal'
+import { cathedral, createTraversal, type Block } from './traversal'
 import { protagonist } from './protagonist'
 import { followCamera } from './follow'
 import { estimates } from './plaza'
@@ -243,7 +243,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   stick.onpointermove=steer
   stick.onlostpointercapture=e=>{if(pointer===e.pointerId)release()}
   const down=(action:Action)=>Number(actions.down(action))
-  function advance(dt:number){
+  function advance(dt:number,vehicle?:Block){
     if(!player || !actor || !rig)return false
     if(noticeTime>0){
       noticeTime-=dt
@@ -254,7 +254,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
     const wishX=side*c-forward*s,wishZ=-side*s-forward*c
+    if(vehicle)player.blocks.push(vehicle)
     player.step(dt,wishX,wishZ,actions.down('sprint'),jump)
+    if(vehicle && player.blocks.at(-1)===vehicle)player.blocks.pop()
     jump=false
     const {x,y,z}=player.feet
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
