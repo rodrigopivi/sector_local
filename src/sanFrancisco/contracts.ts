@@ -1,4 +1,4 @@
-import {atriumGrade,atriumLift,zelaRise} from '../elevations'
+import {atriumGrade,atriumInset,atriumLift,zelaRise} from '../elevations'
 import type {Broadleaf} from '../broadleaf'
 import type { Group, MeshStandardMaterial } from 'three/webgpu'
 import { sanFranciscoLayout, type SanFranciscoLayout, type XZ } from './layout'
@@ -47,7 +47,9 @@ export function districtFloor(x:number,z:number){
   const walk=z>=south&&x>=east-13?Math.max(h,gardenLevel+zelaRise(east-x,z-south)):h
   if(x>east)return walk
   const rise=atriumGrade(divide-x,south-z)
-  return rise>0?Math.max(walk,gardenLevel+rise):walk
+  // Zela's rising walk buries the lowest courses toward the east end.
+  const buried=z<south && z>=south-atriumInset && x>=east-13?gardenLevel+zelaRise(east-x,0):-Infinity
+  return Math.max(walk,buried,rise>0?gardenLevel+rise:-Infinity)
 }
 export const walls:Solid[]=[]
 function box(x:number,z:number,width:number,depth:number,top:number,yaw=0){
@@ -83,12 +85,16 @@ across(divide,east,front-.5,14)
 box(west-.5,(north+south)/2,1,south-north,6)
 box(east+.5,(front+south)/2,1,south-front,8)
 box(divide+.5,(north+front)/2,1,front-north,8)
+/** The atrium's edge along Zela, at the top of the flight (ENV_42). */
+export const atriumEdge=south-atriumInset
 export const rails=[ [divide,church.fence.x-church.fence.width/2],
   [church.fence.x+church.fence.width/2,east] ] as const
-for(const [a,b] of rails)box((a+b)/2,south,b-a,.15,1.65+churchLevel)
+for(const [a,b] of rails)box((a+b)/2,atriumEdge,b-a,.15,1.65+churchLevel)
 
-// Leave the park link and the upper end of the garden ramp open.
-export const gardenRail={x:divide,z:south-6.5,width:.15,depth:7,top:churchLevel+1.65,yaw:0}
+// The rail runs the top of the garden flight to the church, leaving the
+// park link open at the Zela corner.
+const railStart=atriumEdge-3.5
+export const gardenRail={x:divide,z:(railStart+front)/2,width:.15,depth:railStart-front,top:churchLevel+1.65,yaw:0}
 walls.push(gardenRail)
 export const groves=[14,33].flatMap(x=>[-449,-462,-475].map(z=>({x,z})))
 export const marker=park.memorial

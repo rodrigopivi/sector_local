@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart} from '../broadleaf'
 import {coursedStone,streetBatch} from '../streetFacade'
 import {atriumLift} from '../elevations'
-import {precinct,gardenRail,type DistrictBuilder,type Solid} from './contracts'
+import {atriumEdge,precinct,gardenRail,type DistrictBuilder,type Solid} from './contracts'
 
 // Provisional relief dimensions from the street photographs. Local offsets are
 // measured from the portal at pavement level, positive Z towards Zela.
@@ -12,7 +12,8 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   const {portal,tower,fence}=layout.church
   const {east,north,divide}=precinct
   const X=portal.x,Z=portal.z,Y=layout.section(fence.z).street+.004+atriumLift
-  const left=divide-X,right=east-X,gate=fence.z-Z
+  // The fence stands at the top of the Zela flight (ENV_42).
+  const left=divide-X,right=east-X,gate=atriumEdge-Z
   const group=new Group(),solids:Solid[]=[],batch=streetBatch(true)
   const trim:BufferGeometry[]=[],metal:BufferGeometry[]=[]
   const lime=0xeee6d8,shadow=0xb7a993,brick=0xab7056,edge=0xd39772,iron=0x292929

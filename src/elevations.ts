@@ -1,6 +1,8 @@
 // Estimated from the owner's uneven_floor photographs, in plaza metres.
 // Keep thresholds level. Change the surrounding paving and exposed risers.
-export const cathedralLift=.72
+// ENV_42: six 17 cm risers, as in the Commons view of the long flight with
+// people seated on it (references/12.jpg). Was six of 12 cm.
+export const cathedralLift=1.02
 export const cathedralDeck=.11+cathedralLift
 export const apron={half:46.2,front:15.4,rise:cathedralLift/6,going:.39,count:6}
 export const passageGrade={start:-29,end:-20.5,rise:.10,centre:-120.75,half:1.38,going:.52}
@@ -41,7 +43,8 @@ export const lowerSteps=[
   {left:-3.9,right:3.9,back:19.39,front:19.83,top:.066},
 ]
 export function eastHeight(x:number,z:number){
-  return .085+.392*Math.min(clamp01((50.6-x)/3.2),clamp01(z/3),clamp01((15-z)/3))
+  // The landing keeps burying the same three lower treads at the new rise.
+  return .085+.392*cathedralLift/.72*Math.min(clamp01((50.6-x)/3.2),clamp01(z/3),clamp01((15-z)/3))
 }
 export function outsideCathedral(x:number,z:number){
   if(z< -2||z>20||x< -49||x>50.6)return
@@ -51,18 +54,19 @@ export function outsideCathedral(x:number,z:number){
   return Math.max(tread?.top??0,ramp)||undefined
 }
 
-// Five courses wrap the Zela corner. The garden path rises beside the
-// steps, meeting the terrace at the north end without crossing a riser.
-export const atrium={rise:.12,count:5,going:.30,ramp:10,run:11}
+// ENV_42: seven 15 cm courses on every open side, as in the user's garden
+// photographs. Along Zela the flight sits inside the old fence line so the
+// sidewalk stays clear at its foot. Along the garden it runs the whole side.
+// There is no ramp onto the atrium.
+export const atrium={rise:.15,count:7,going:.30}
 export const atriumLift=atrium.rise*atrium.count
-export function parkRise(west:number,north:number){
-  return atriumLift*Math.min(clamp01((atrium.ramp-west)/atrium.ramp),clamp01(north/atrium.run))
-}
+/** Depth of the Zela flight inside the building line. */
+export const atriumInset=atrium.count*atrium.going
 export function zelaRise(fromEast:number,fromFence:number){
   return .44*clamp01(Math.min((13-fromEast)/13,(4.4-fromFence)/3))
 }
+/** Height above the garden: west of the divide and north (inside) of the Zela line, metres. */
 export function atriumGrade(west:number,north:number){
-  const distance=Math.max(0,west,-north)
-  const step=atriumLift-Math.min(atrium.count,Math.ceil(distance/atrium.going))*atrium.rise
-  return Math.max(step,parkRise(west,north))
+  const distance=Math.max(0,west,atriumInset-north)
+  return atriumLift-Math.min(atrium.count,Math.ceil(distance/atrium.going-1e-9))*atrium.rise
 }

@@ -1,6 +1,6 @@
 import type {Route} from '../pedestrians'
 import {groundSampler} from '../traversal'
-import {district,gardenLevel} from './contracts'
+import {atriumEdge,district,gardenLevel} from './contracts'
 import type {CrossName,Rect} from './layout'
 import {districtNavigation} from './route'
 
@@ -112,8 +112,9 @@ add('sf-passage',[[40,-120.7],[57.4,-120.7],[59.6,-122],[59.6,-126.2],at('left',
 
 // Across Zela: the centre lane climbs the fence steps into the forecourt.
 // The left sidewalk crosses toward the garden over the low Zela kerb.
-const gate:XZ=[church.fence.x,-437.6],apron:XZ=[church.fence.x,-444.6],park:XZ=[40,-440]
-add('sf-fence',[at('centre',near(zela)),[church.fence.x,-433.4],gate],{maxSide:.5,crossing:zela.id})
+// ENV_42: seven courses climb from the Zela sidewalk to the atrium edge.
+const gate:XZ=[church.fence.x,atriumEdge-1.5],apron:XZ=[church.fence.x,-444.6],park:XZ=[40,-440]
+add('sf-fence',[at('centre',near(zela)),[church.fence.x,-433.4],[church.fence.x,-435.3],gate],{maxSide:.5,crossing:zela.id})
 add('sf-zela-park',[at('left',near(zela)),[55,-433.6],[49,-435.3],[44,-438.2],park],{maxSide:.5,crossing:zela.id})
 add('sf-atrium',[gate,apron],{maxSide:.6,look:toPortal})
 // The door flight is for pedestrians. Stop on the landing outside the closed doors.
@@ -121,8 +122,9 @@ add('sf-door',[apron,[portal.x,-452.2]],{maxSide:.5,look:toPortal})
 // Step-free: the ramp at X 75 to the landing, and the west ramp at Z −449 down to the garden.
 // The landing is too shallow to turn a stroller around, so strollers stay on the apron.
 add('sf-ramp',[apron,[73.4,-443.7],[75.2,-443.9],[75.2,-452.2],[72.5,-452.2]],{stepFree:true,pram:false,maxSide:.35,look:toPortal})
-add('sf-apron',[apron,[60.3,-446.3],[56.5,-448.6],[46,-449.2],[40,-449]],{stepFree:true,maxSide:.5})
-add('sf-park-link',[gate,[56.6,-437.6],[53.4,-437.6],[46,-438.4],park],{maxSide:.45})
+// No ramp onto the atrium (ENV_42). The park link takes the garden flight
+// through the rail's opening at the Zela corner.
+add('sf-park-link',[gate,[56.6,gate[1]],[52.4,gate[1]],[46,-439],park],{maxSide:.45})
 
 // Park: the perimeter, a central aisle and two cross walks between the beds.
 const parkPaths:[string,XZ[]][]=[]

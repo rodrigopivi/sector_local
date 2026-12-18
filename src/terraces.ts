@@ -1,6 +1,6 @@
 import {BoxGeometry,BufferGeometry,Float32BufferAttribute,PlaneGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {apron,atrium,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,parkRise,passageGrade,passageOffset,westGrade} from './elevations'
+import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
 import {approaches,lane,laneHeight,laneRamp,streetLevel} from './passageLayout'
 import {district,precinct} from './sanFrancisco/contracts'
 
@@ -74,13 +74,8 @@ export function parkPaving(){
   const {west,north,divide,south,east,front}=precinct
   const base=district.section(south).street+.004
   const parts:BufferGeometry[]=[]
-  const ramp=grid([west,divide-atrium.ramp,divide],[north,south-atrium.run,south],
-    (x,z)=>base+parkRise(divide-x,south-z))
-  // The diagonal from upper landing to the foot of the slope divides
-  // two planes, one descending west and one south.
-  ramp.setIndex([0,3,1,3,4,1,1,4,2,4,5,2,3,6,4,6,7,4,4,7,5,7,8,5])
-  ramp.computeVertexNormals()
-  parts.push(ramp)
+  // The garden is level up to the foot of the flight (ENV_42: no ramp).
+  parts.push(grid([west,divide],[north,south],()=>base))
   // Zela climbs to the east. Its high end buries the lower courses.
   const eastEnd=district.crossings[2]!.closures[1]!.at
   const zela=grid([east-13,east,eastEnd],[south,south+1.4,south+4.4],
@@ -88,9 +83,13 @@ export function parkPaving(){
   zela.setIndex([0,3,1,3,4,1,1,4,2,4,5,2,3,6,4,6,7,4,4,7,5,7,8,5])
   zela.computeVertexNormals()
   parts.push(zela)
+  // Below its high end, Zela's walk continues level over the lowest courses.
+  parts.push(grid([east-13,east],[south-atriumInset,south],x=>base+zelaRise(east-x,0)))
+  // Seven courses wrap the atrium along Zela and the whole garden side.
+  const edge=south-atriumInset
   for(let i=0;i<atrium.count;i++){
     const run=i*atrium.going
-    parts.push(slab(divide-run,east,front,south+run,base+atriumLift-atrium.rise*i,atrium.rise+.012))
+    parts.push(slab(divide-run,east,front,edge+run,base+atriumLift-atrium.rise*i,atrium.rise+.012))
   }
   return mergeGeometries(parts)
 }
