@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_33, ENV_39
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/sanFrancisco/furniture.ts, tests/sanFranciscoFurniture.test.mjs, tasks/evidence/ENV_35
 Blocked by: none
 
