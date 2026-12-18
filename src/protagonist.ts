@@ -2,6 +2,7 @@ import { stairSampler } from './portalStairs'
 import { createTurn } from './turn'
 import { createGait } from './gait'
 import { createIdle } from './idle'
+import { footSupport, groundSampler } from './footPlant'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
 import { characterTexture } from './characterTexture'
@@ -18,6 +19,8 @@ type XYZ=[number,number,number]
 const blue=0x3082df,fold=0x194b93,denim=0x57584f,boot=0x353940,sole=0x25252a
 const skin=0xd58d63,hair=0x241916,leather=0x81482b,brass=0xd0a365
 const tau=Math.PI*2
+// Deepest knee fold allowed for a swinging leg on steps, radians (135°).
+const KNEE_LIMIT=2.35
 
 export function protagonist(){
   const root=new Group()
@@ -242,11 +245,18 @@ export function protagonist(){
   const sampleStairs=stairSampler()
   let stepping=0,striding=0
   let previousY:number|undefined
+  // Foot placement (ANIM_06). Ground heights are read-only. Each foot keeps
+  // its support height in world Y so a root snap onto a step does not move
+  // a planted shoe. settle carries the pelvis smoothly over such a snap.
+  const ground=groundSampler()
+  const planted=[NaN,NaN],liftoff=[0,0],landing=[NaN,NaN],swung=[NaN,NaN]
+  let settle=0,crouch=0,mapped=false
   function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
     const settling=gait.active || turn.active
     // Walk sets the root from the resolved capsule before posing.
     const y=root.position.y
     const vertical=dt>0 && previousY!==undefined?(y-previousY)/Math.min(dt,.15):0
+    const snap=previousY===undefined?0:y-previousY
     previousY=y
     const body=gait.update(dt,speed,air,reduced,vertical)
     const pivot=turn.update(dt,heading,speed,air,reduced)
@@ -268,6 +278,84 @@ export function protagonist(){
     // Keep the pelvis moving along the incline. Bend the uphill knee
     // instead of hoisting the whole skeleton on each new contact.
     hips.position.y=mix(body.height,.838-.025*striding,blend)-pivot.drop
+    // Traversal lifts the root a whole riser or curb in one frame. Hold the
+    // pelvis where it was and let it catch up over about a tenth of a second.
+    // Place feet only while the root stands on ground this sampler knows,
+    // exactly as traversal resolved it. Elsewhere (upper floors, synthetic
+    // test poses, ground added later) the legs keep the flat-ground solve.
+    if(!air){
+      const under=ground(root.position)
+      mapped=under!==undefined && Math.abs(under-y)<1e-9
+    }
+    if(!mapped){settle=0;planted.fill(NaN);landing.fill(NaN);swung.fill(NaN)}
+    if(mapped && !air && !flight && Math.abs(snap)>.02 && Math.abs(snap)<.3)settle-=snap
+    // A runner crosses a step in a fraction of a second, so the pelvis
+    // catches up faster at pace: 110 ms walking, about 30 ms sprinting.
+    if(dt>0)settle*=Math.exp(-dt/(.11*Math.min(1,2.2/Math.max(speed,.01))))
+    if(Math.abs(settle)<1e-4)settle=0
+    const yaw=pivot.yaw,cy=Math.cos(yaw),sy=Math.sin(yaw)
+    const support=limbs.map(({s},i)=>{
+      const f=body.feet[i]!,place=mapped?1-blend:0
+      if(!place){planted[i]=NaN;return {lift:0,pitch:0,floor:-Infinity,swinging:false,settling:false}}
+      const at=(z:number)=>footSupport(ground,root.position.x+s*.081*cy+z*sy,root.position.z-s*.081*sy+z*cy,-sy,-cy,y)
+      const here=at(f.z)
+      let lift:number,pitch=0,settling=false
+      if(air){
+        // Only keep an airborne shoe out of a step it passes over.
+        lift=Math.max(0,here.offset-f.lift)
+        planted[i]=NaN
+      }else if(f.swing>0 && f.swing<1){
+        // Carry the swing from the lift-off height to the landing height,
+        // never below the surface under the shoe. The predicted landing
+        // slides with the body and can cross a riser mid-swing, so ease it.
+        const land=at(f.land-f.ahead).offset
+        landing[i]=Number.isNaN(landing[i]!)?liftoff[i]!:mix(landing[i]!,land,1-Math.exp(-dt/.02))
+        lift=Math.max(here.offset,mix(liftoff[i]!,landing[i]!,smooth(f.swing)))
+        // Past a nosing the shoe lowers toward the next tread at up to 3 m/s
+        // instead of dropping a riser in one frame. Rising is immediate.
+        if(!Number.isNaN(swung[i]!) && dt>0)lift=Math.max(lift,swung[i]!-3*dt)
+        swung[i]=lift
+        planted[i]=NaN
+      }else{
+        // A planted shoe eases onto its support in world height, then holds.
+        const target=y+here.offset
+        // Touch down from the swing height, not from wherever the target is.
+        if(Number.isNaN(planted[i]!) && !Number.isNaN(swung[i]!))planted[i]=y+swung[i]!
+        planted[i]=Number.isNaN(planted[i]!)||!(dt>0)?target:mix(planted[i]!,target,1-Math.exp(-dt/.035))
+        lift=planted[i]!-y
+        settling=Math.abs(target-planted[i]!)>.002
+        pitch=here.pitch
+        liftoff[i]=lift
+        landing[i]=NaN
+        swung[i]=NaN
+      }
+      return {lift:lift*place,pitch:pitch*place,floor:here.offset*place,swinging:!air && f.swing>0 && f.swing<1,settling}
+    })
+    hips.position.y+=settle*(1-blend)
+    // Each leg must still reach its shoe, as in the gait solver. A planted
+    // shoe ahead on a lower step holds the pelvis down over the stance knee,
+    // as when stepping down. The pelvis eases toward a swinging shoe, which
+    // carries no weight and may touch down a moment later. A trailing shoe
+    // left on a lower step crouches at most 8 cm, then rises onto its toe.
+    const reaches=body.feet.map((f,i)=>.099+f.lift+support[i]!.lift+Math.sqrt(Math.max(0,.869**2-f.z**2)))
+    let ahead=0,behind=0,reaching=0
+    for(const [i,r] of reaches.entries()){
+      const need=hips.position.y-r
+      if(support[i]!.swinging || support[i]!.settling)reaching=Math.max(reaching,need)
+      else if(body.feet[i]!.z<=0)ahead=Math.max(ahead,need)
+      else behind=Math.max(behind,need)
+    }
+    const trail=Math.max(Math.min(behind,.08),Math.min(reaching,.14))
+    crouch=!mapped || !(dt>0)?trail:mix(crouch,trail,1-Math.exp(-dt/.05))
+    if(crouch<1e-5)crouch=0
+    hips.position.y-=Math.max(ahead,crouch)
+    for(const [i,r] of reaches.entries()){
+      const short=hips.position.y-r
+      if(short>0){
+        support[i]!.lift+=short
+        if(body.feet[i]!.z>0)support[i]!.pitch-=Math.asin(Math.min(1,short/.17))
+      }
+    }
     const lean=mix(body.lean,-.06-(.084+.11*striding)*facing*stepping,blend)
     chest.rotation.set(lean+rest.chest[0],body.twist+pivot.lead+rest.chest[1],body.roll+pivot.bank+rest.chest[2])
     head.rotation.set(-lean*.78+rest.head[0],-body.twist*.8+pivot.lead*.38+rest.head[1],-pivot.bank*.48+rest.head[2])
@@ -299,6 +387,15 @@ export function protagonist(){
         swing=mix(swing,mix(one.swing,two.swing,striding),blend)
         elbowX=mix(elbowX,1.5,striding*blend)
       }
+      lift+=support[i]!.lift
+      pitch+=support[i]!.pitch
+      // A swinging shoe lifted onto a higher step can fold the knee past a
+      // sprinter's range. Lower it toward the step, never into it.
+      if(support[i]!.swinging){
+        const fold=.438**2+.432**2+2*.438*.432*Math.cos(KNEE_LIMIT)-z*z
+        const low=hips.position.y-.099-Math.sqrt(Math.max(0,fold))
+        if(lift>low)lift=Math.max(low,support[i]!.floor)
+      }
       let down=hips.position.y-.099-lift,side=0
       if(rest.amount){
         // A shifted, rolled pelvis keeps each sole where it stood. Express
@@ -323,12 +420,18 @@ export function protagonist(){
       elbow.rotation.z=-s*.22
       elbow.rotation.x=elbowX+loose.elbow
     }
-    return settling || gait.active || turn.active || air || rest.changed
+    return settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0
   }
   function reset(){
     gait.reset()
     turn.reset()
     idle.reset()
+    settle=crouch=0
+    planted.fill(NaN)
+    landing.fill(NaN)
+    swung.fill(NaN)
+    liftoff.fill(0)
+    previousY=undefined
     pose(0,0,false,false)
     stepping=0
     striding=0

@@ -22,8 +22,12 @@ function cycle(keys:number[],phase:number){
   return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
 }
 
+// land, ahead and swing describe the step for foot placement (ANIM_06):
+// the body Z where a moving foot will touch down, the metres the body still
+// travels before that contact, and progress through the swing from 0 at
+// lift-off to 1 at contact. A planted foot reports swing and ahead 0.
 function foot(side:number){
-  return {side,z:side*.063,lift:0,pitch:0,contact:side<0,release:.7,from:side*.063,stopZ:0,stopLift:0,delay:0,arm:-.16,elbow:.31}
+  return {side,z:side*.063,lift:0,pitch:0,contact:side<0,release:.7,from:side*.063,stopZ:0,stopLift:0,delay:0,arm:-.16,elbow:.31,land:side*.063,ahead:0,swing:0}
 }
 
 export function createGait(){
@@ -98,6 +102,9 @@ export function createGait(){
         f.z=s*.063+offset*(1-smooth(u))
         f.lift=u===1 ? 0 : f.stopLift*(1-smooth(u))+Math.min(.052,Math.abs(offset)*.22)*Math.sin(Math.PI*u)
         f.pitch=-.7*f.lift
+        f.land=s*.063
+        f.ahead=0
+        f.swing=u>0 && u<1 && (offset || f.stopLift) ? u : 0
       }else{
         if(t<step){
           f.contact=true
@@ -111,8 +118,10 @@ export function createGait(){
           f.release=Math.max(0,t-excess/stride)
           f.from=f.z-excess
         }
+        f.land=-reach
         if(f.contact){
           f.lift=f.pitch=0
+          f.swing=f.ahead=0
         }else{
           // Swing from the actual toe-off point. Match ground velocity
           // at both ends instead of re-scaling a planted leg every frame.
@@ -122,6 +131,8 @@ export function createGait(){
           f.z=mix(f.from,-reach,smooth(u))+tangent/(1+5*arc)
           f.lift=effort*(.105+.128*jog+.081*run)*arc**1.5*(1+.32*Math.cos(Math.PI*u))
           f.pitch=f.lift*(1.2-4.4*(1-u))
+          f.swing=u
+          f.ahead=(1-u)*(1-f.release)*stride
         }
       }
     }

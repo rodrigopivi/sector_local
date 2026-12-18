@@ -1,0 +1,100 @@
+{
+ "central up walk": {
+  "sinkMm": -1.2,
+  "worstHoverMm": 1.1,
+  "hoverFramesPct": 0,
+  "pelvisStepMm": 19.1,
+  "kneeMaxRad": 1.821
+ },
+ "central up run": {
+  "sinkMm": -0.1,
+  "worstHoverMm": 174.2,
+  "hoverFramesPct": 14.3,
+  "pelvisStepMm": 59.6,
+  "kneeMaxRad": 2.35
+ },
+ "central down walk": {
+  "sinkMm": -1,
+  "worstHoverMm": 19.5,
+  "hoverFramesPct": 1.5,
+  "pelvisStepMm": 24.5,
+  "kneeMaxRad": 1.519
+ },
+ "central down run": {
+  "sinkMm": -0.1,
+  "worstHoverMm": 95,
+  "hoverFramesPct": 11.4,
+  "pelvisStepMm": 54.2,
+  "kneeMaxRad": 2.35
+ },
+ "lateral-left up walk": {
+  "sinkMm": -1.2,
+  "worstHoverMm": 1.1,
+  "hoverFramesPct": 0,
+  "pelvisStepMm": 19.1,
+  "kneeMaxRad": 1.821
+ },
+ "lateral-left up run": {
+  "sinkMm": -0.1,
+  "worstHoverMm": 174.2,
+  "hoverFramesPct": 14.3,
+  "pelvisStepMm": 59.6,
+  "kneeMaxRad": 2.35
+ },
+ "lateral-left down walk": {
+  "sinkMm": -1,
+  "worstHoverMm": 19.5,
+  "hoverFramesPct": 1.5,
+  "pelvisStepMm": 24.5,
+  "kneeMaxRad": 1.519
+ },
+ "lateral-left down run": {
+  "sinkMm": -0.1,
+  "worstHoverMm": 95,
+  "hoverFramesPct": 11.4,
+  "pelvisStepMm": 54.2,
+  "kneeMaxRad": 2.35
+ },
+ "lateral-right up walk": {
+  "sinkMm": -1.2,
+  "worstHoverMm": 1.1,
+  "hoverFramesPct": 0,
+  "pelvisStepMm": 19.1,
+  "kneeMaxRad": 1.821
+ },
+ "lateral-right up run": {
+  "sinkMm": -0.1,
+  "worstHoverMm": 174.2,
+  "hoverFramesPct": 14.3,
+  "pelvisStepMm": 59.6,
+  "kneeMaxRad": 2.35
+ },
+ "lateral-right down walk": {
+  "sinkMm": -1,
+  "worstHoverMm": 19.5,
+  "hoverFramesPct": 1.5,
+  "pelvisStepMm": 24.5,
+  "kneeMaxRad": 1.519
+ },
+ "lateral-right down run": {
+  "sinkMm": -0.1,
+  "worstHoverMm": 95,
+  "hoverFramesPct": 11.4,
+  "pelvisStepMm": 54.2,
+  "kneeMaxRad": 2.35
+ },
+ "ANIM_02 side, D 40 frames": {
+  "sinkMm": 0,
+  "worstHoverMm": 188.3,
+  "hoverFramesPct": 19.7,
+  "pelvisStepMm": 89.9,
+  "kneeMaxRad": 2.35
+ },
+ "flat plaza walk and run": {
+  "sinkMm": 0,
+  "worstHoverMm": 82.6,
+  "hoverFramesPct": 30.3,
+  "pelvisStepMm": 15.4,
+  "kneeMaxRad": 2.21
+ }
+}
