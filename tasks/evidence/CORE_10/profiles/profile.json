@@ -1,0 +1,1139 @@
+{
+  "mode": "gl",
+  "quality": "high",
+  "tour": "tour",
+  "control": 10315,
+  "ready": 11657,
+  "errors": [],
+  "phases": [
+    {
+      "label": "start",
+      "frames": 138,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 9199.7,
+      "cpuMaxMs": 5779.3,
+      "drawsMedian": 194,
+      "drawsMax": 420,
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 5,
+      "slow": [
+        {
+          "t": 484,
+          "ms": 5779,
+          "feet": null
+        },
+        {
+          "t": 9734,
+          "ms": 553,
+          "feet": null
+        },
+        {
+          "t": 10400,
+          "ms": 242,
+          "feet": null
+        },
+        {
+          "t": 10650,
+          "ms": 65,
+          "feet": null
+        },
+        {
+          "t": 10717,
+          "ms": 200,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 1006
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 21,
+          "time": 1534
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1571
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 18,
+          "time": 1608
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 18,
+          "time": 1646
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 19,
+          "time": 1683
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 20,
+          "time": 1718
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1752
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1781
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1809
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 1837
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1866
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1894
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1921
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1950
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 1978
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2005
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2033
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2060
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2087
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2114
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2141
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2168
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2195
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2222
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2249
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2277
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2303
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2330
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2357
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2384
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2411
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2439
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2467
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2494
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2520
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2547
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2575
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 18,
+          "time": 2622
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2652
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2680
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2707
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2735
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 20,
+          "time": 2780
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2813
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 2840
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2867
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2895
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2921
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2948
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 2975
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3003
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3032
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 3062
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3088
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3116
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3144
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3172
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 3219
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 3246
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3279
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3312
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3347
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 16,
+          "time": 3378
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 3407
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 3437
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3465
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3493
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3526
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3560
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3591
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3624
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3654
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 14,
+          "time": 3682
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3713
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3771
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 17,
+          "time": 3803
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 15,
+          "time": 3839
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 74,
+          "time": 3947
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4021
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4069
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 4115
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 4163
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 4209
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4255
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 4302
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4348
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 4395
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4440
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4487
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 4534
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4581
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4628
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4674
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 4721
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4768
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 4815
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 4863
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 50,
+          "time": 4910
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 4961
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5008
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5055
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 5103
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5149
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 5196
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 50,
+          "time": 5242
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 48,
+          "time": 5293
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5341
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 45,
+          "time": 5388
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5434
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 5481
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 5528
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5576
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5622
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5669
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 5717
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 5764
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 5812
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 5858
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 197,
+          "time": 5921
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 178,
+          "time": 6131
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 174,
+          "time": 6322
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 176,
+          "time": 6511
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 174,
+          "time": 6699
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 203,
+          "time": 6891
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 208,
+          "time": 7112
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 208,
+          "time": 7337
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 209,
+          "time": 7562
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 213,
+          "time": 7789
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 210,
+          "time": 8019
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 178,
+          "time": 8242
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 178,
+          "time": 8433
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 175,
+          "time": 8623
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 174,
+          "time": 8811
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 173,
+          "time": 8997
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 189,
+          "time": 9189
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 167,
+          "time": 9391
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 67,
+          "time": 9560
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 53,
+          "time": 9629
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 9865
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 167,
+          "time": 10127
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 58,
+          "time": 10414
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 159,
+          "time": 10485
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 52,
+          "time": 10668
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 181,
+          "time": 10742
+        }
+      ]
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 5416.4,
+      "cpuMaxMs": 5429.5,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.8,
+      "cpuP95Ms": 3.3,
+      "slow": [
+        {
+          "t": 12983,
+          "ms": 5429,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 12993
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13040
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13088
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 49,
+          "time": 13136
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 49,
+          "time": 13186
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13235
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13283
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 50,
+          "time": 13331
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13382
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13429
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 48,
+          "time": 13477
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13525
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13575
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13622
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 13670
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13717
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13765
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 13812
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 13859
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13906
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 13953
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 14001
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 50,
+          "time": 14049
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 14100
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 47,
+          "time": 14148
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 14195
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 46,
+          "time": 14242
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 154,
+          "time": 14301
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 14468
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 14650
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 175,
+          "time": 14833
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 15021
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 170,
+          "time": 15205
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 173,
+          "time": 15387
+        },
+        {
+          "name": "bufferData",
+          "ms": 16,
+          "time": 15563
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 164,
+          "time": 15594
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 183,
+          "time": 15771
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 172,
+          "time": 15966
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 173,
+          "time": 16150
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 174,
+          "time": 16336
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 171,
+          "time": 16523
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 181,
+          "time": 16707
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 181,
+          "time": 16900
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 134,
+          "time": 17090
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 65,
+          "time": 17232
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 186,
+          "time": 17322
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 178,
+          "time": 17522
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 111,
+          "time": 17708
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 184,
+          "time": 17835
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 186,
+          "time": 18044
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 169,
+          "time": 18244
+        }
+      ]
+    },
+    {
+      "label": "Apertura",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 11.3,
+      "drawsMedian": 194,
+      "drawsMax": 466,
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 3.5,
+      "slow": [],
+      "glCalls": []
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 7.2,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.7,
+      "cpuP95Ms": 5,
+      "slow": [],
+      "glCalls": []
+    },
+    {
+      "label": "Nave",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 183.4,
+      "cpuMaxMs": 197.3,
+      "drawsMedian": 127,
+      "drawsMax": 361,
+      "cpuMedianMs": 2.8,
+      "cpuP95Ms": 4.4,
+      "slow": [
+        {
+          "t": 21616,
+          "ms": 197,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 170,
+          "time": 21644
+        }
+      ]
+    },
+    {
+      "label": "Flores",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 233.3,
+      "cpuMaxMs": 247.9,
+      "drawsMedian": 203,
+      "drawsMax": 494,
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 3.7,
+      "slow": [
+        {
+          "t": 22866,
+          "ms": 248,
+          "feet": null
+        }
+      ],
+      "glCalls": [
+        {
+          "name": "getProgramParameter",
+          "ms": 58,
+          "time": 22870
+        },
+        {
+          "name": "getProgramParameter",
+          "ms": 166,
+          "time": 22948
+        }
+      ]
+    }
+  ],
+  "backend": "WebGL 2",
+  "bytes": 24824066
+}

@@ -1,0 +1,113 @@
+{
+  "mode": "gpu",
+  "quality": "low",
+  "tour": "tour",
+  "control": 2550,
+  "ready": 3559,
+  "errors": [],
+  "phases": [
+    {
+      "label": "start",
+      "frames": 134,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 1999.9,
+      "cpuMaxMs": 285.1,
+      "drawsMedian": 194,
+      "drawsMax": 420,
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 3.8,
+      "slow": [
+        {
+          "t": 468,
+          "ms": 285,
+          "feet": null
+        },
+        {
+          "t": 2551,
+          "ms": 121,
+          "feet": null
+        }
+      ],
+      "glCalls": []
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 300.1,
+      "cpuMaxMs": 312.7,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.5,
+      "cpuP95Ms": 3.8,
+      "slow": [
+        {
+          "t": 4884,
+          "ms": 313,
+          "feet": null
+        }
+      ],
+      "glCalls": []
+    },
+    {
+      "label": "Apertura",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 10.6,
+      "drawsMedian": 194,
+      "drawsMax": 466,
+      "cpuMedianMs": 3.3,
+      "cpuP95Ms": 3.5,
+      "slow": [],
+      "glCalls": []
+    },
+    {
+      "label": "Ingreso",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 16.7,
+      "cpuMaxMs": 8.1,
+      "drawsMedian": 138,
+      "drawsMax": 366,
+      "cpuMedianMs": 2.5,
+      "cpuP95Ms": 4.5,
+      "slow": [],
+      "glCalls": []
+    },
+    {
+      "label": "Nave",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 27.3,
+      "drawsMedian": 127,
+      "drawsMax": 361,
+      "cpuMedianMs": 2.6,
+      "cpuP95Ms": 4,
+      "slow": [],
+      "glCalls": []
+    },
+    {
+      "label": "Flores",
+      "frames": 65,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 16.8,
+      "cpuMaxMs": 31.7,
+      "drawsMedian": 203,
+      "drawsMax": 494,
+      "cpuMedianMs": 3.4,
+      "cpuP95Ms": 3.6,
+      "slow": [],
+      "glCalls": []
+    }
+  ],
+  "backend": "WebGPU",
+  "bytes": 20412941
+}
