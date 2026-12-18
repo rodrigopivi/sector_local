@@ -295,15 +295,18 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
   repeat([0],weathered(stone))
 
   // A continuous floor and a strip of curb along each run.
+  // End the slabs at the building and curb. All three tops sit at
+  // 0.08 m, so even a narrow overlap flashes at the stair entrance.
+  const curbStart=.525
   for(const h of [0,floor]){
-    box(0,h-.125,-2.65,length+.84,.41,6.35)
+    box(0,h-.125,(frontage+curbStart)/2,length+.84,.41,curbStart-frontage)
     for(const [dy,d,w] of [[-.47,.39,.16],[-.22,.61,.27],[0,.83,.15]] as const)
       box(0,h+floor+dy,.45,length+.8,w,d,plaster)
     box(0,h+floor-.68,.61,length,.09,.19,0xbcb4a5)
     box(0,h+floor-.59,.66,length,.07,.28,plaster)
   }
   box(0,2*floor-.13,-2.65,length+.8,.28,6.55)
-  box(0,.015,.97,length+.8,.13,1.7)
+  box(0,.015,(curbStart+1.82)/2,length+.8,.13,1.82-curbStart)
   repeat([0])
 
   for(const y of [0,floor]) {
@@ -454,14 +457,16 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         box(sign*windowX,y+.455,frontage-.21,pane,.91,.42,plaster)
         box(sign*windowX,y+3.595,frontage-.21,pane,.37,.42,plaster)
         box(sign*(width/4+pitch/4+.025),y+.43,frontage+.044,(pitch-width)/2-.05,.86,.1,0x988c80)
-        box(sign*(width/2+.09),y+1.94,frontage-depth/2,.18,3.74,depth,plaster)
+        // The front 42 cm is already the opening in the masonry.
+        // Start the shop lining at its back, including the lintel.
+        box(sign*(width/2+.09),y+1.925,frontage-(depth+.42)/2,.18,3.68,depth-.42,plaster)
         box(sign*(width/2-.045),y+1.94,face+.13,.09,3.74,.16,frame,plain)
       }
-      box(0,y+3.85,frontage-depth/2,width,.17,depth,plaster)
+      box(0,y+3.85,frontage-(depth+.42)/2,width,.17,depth-.42,plaster)
       box(0,y+.13,frontage-depth/2,width,.09,depth,0xbab0a4)
       // Reveal walls and a sill return to the shop face. Stay behind the bench line.
       for(const sign of sides){
-        box(sign*(width/2+.13),y+2,-5.33,.26,3.88,.86,plaster)
+        box(sign*(width/2+.13),y+2,-5.325,.26,3.88,.85,plaster)
         box(sign*(width/2+.27),y+2,-4.96,.11,3.83,.16,tint)
         for(const h of [.39,3.68])box(sign*(width/2+.14),y+h,-4.93,.41,.14,.26,plaster)
       }
@@ -487,7 +492,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
             const cx=s*width/4,cy=.61+j
             for(const t of sides){
               box(cx+t*(width/4-.13),cy,face+.155,.044,.755,.042,frame,plain)
-              box(cx,cy+t*.355,face+.155,width/2-.24,.045,.042,frame,plain)
+              box(cx,cy+t*.355,face+.155,width/2-.304,.045,.042,frame,plain)
             }
           }
         }
@@ -495,7 +500,7 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         box(sx,y+2.16,frontage-.52,pane+.03,2.56,.22,glass,plain)
         box(sx,y+.902,frontage-.08,pane,.092,.92,tint)
         box(sx,y+2.2,frontage-.37,.055,2.44,.09,frame,plain)
-        box(sx,y+2.64,frontage-.37,pane,.066,.09,frame,plain)
+        box(sx,y+2.64,frontage-.345,pane,.066,.09,frame,plain)
         for(let k=-3;k<=3;k++)box(sx+k*pane*.13,y+2.16,-5.28,.031,2.5,.035,iron,plain)
         for(const h of [1.56,2.76])for(const t of [-1,0,1])
           put(new RingGeometry(pane*.127-.014,pane*.127+.014,14),sx+t*pane*.26,y+h,-5.266,iron,plain)

@@ -1,0 +1,53 @@
+{
+  "backend": "WebGL 2",
+  "errors": [],
+  "corner": {
+    "changes": 4400,
+    "peak": 474,
+    "near": 0.07
+  },
+  "live": {
+    "frames": 90,
+    "fps": 59.928086307860944,
+    "meanMs": 16.686666663487753,
+    "p95Ms": 18.299999713897705,
+    "worstMs": 19.40000009536743,
+    "cpuMeanMs": 2.7188889026641845,
+    "cpuP95Ms": 3.5999999046325684,
+    "backend": "WebGL 2",
+    "drawCalls": 35,
+    "triangles": 123997,
+    "geometries": 182,
+    "textures": 54,
+    "width": 1280,
+    "height": 720,
+    "pixelRatio": 1,
+    "measuring": true,
+    "headless": true
+  },
+  "jamb": {
+    "changes": 3286,
+    "peak": 655,
+    "near": 0.07
+  },
+  "arcade": {
+    "changes": 1629,
+    "peak": 172,
+    "near": 0.07
+  },
+  "end": {
+    "changes": 1402,
+    "peak": 154,
+    "near": 0.07
+  },
+  "window": {
+    "changes": 2710,
+    "peak": 396,
+    "near": 0.07
+  },
+  "far": {
+    "changes": 11449,
+    "peak": 1177,
+    "near": 0.07
+  }
+}

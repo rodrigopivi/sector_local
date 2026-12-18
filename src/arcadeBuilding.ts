@@ -74,17 +74,19 @@ export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,flo
         wall(z,y+(floor+top)/2,-.29,pitch,floor-top,.58,tint)
         for(const a of sides){
           wall(z+a*(width+side)/2,center,-.29,side,h,.58,tint)
-          wall(z+a*(width+.2)/2,center,.045,.20,h,.16,trim)
+          // Start at the masonry face. Avoid a second inner jamb in the reveal.
+          wall(z+a*(width+.2)/2,center,.0625,.20,h,.125,trim)
         }
         if(!entry && !y)wall(z,.46,.02,pitch,.75,.13,base)
         else if(entry)for(const a of sides)wall(z+a*(width+side)/2,.46,.02,side,.75,.13,base)
-        wall(z,y+sill,.09,width+.52,.17,.37,trim)
+        const balcony=y && i>0 && i<count-1 && (name!=='Flores'||i%2===1)
+        if(!balcony)wall(z,y+sill,.09,width+.52,.17,.37,trim)
         wall(z,y+top+.12,.06,width+.49,.24,.24,trim)
         wall(z,y+top+.28,.11,width+.73,.11,.41,trim)
         wall(z,center,-.62,width+.06,h+.11,.13,entry?frame:0x243035,true)
         for(const a of sides)wall(z+a*width*.461,center,-.51,.12,h,.14,frame,true)
         wall(z,center,-.51,.09,h,.14,frame,true)
-        wall(z,y+top-.67,-.5,width,.105,.13,frame,true)
+        wall(z,y+top-.67,-.47,width,.105,.13,frame,true)
         if(entry){
           for(const a of sides)for(let j=0;j<3;j++)
             wall(z+a*width*.25,.79+j*1.07,-.51,width*.39,.92,.08,0x50392b,true)
@@ -96,7 +98,7 @@ export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,flo
           wall(z,y+top+.49,.05,.32,.42,.32,trim)
           wall(z,y+top+.72,.11,.44,.09,.4,trim)
         }
-        if(y && i>0 && i<count-1 && (name!=='Flores'||i%2===1)){
+        if(balcony){
           wall(z,y+sill,.37,width+.76,.2,.97,trim)
           for(const a of sides){
             wall(z+a*.78,y+sill-.24,.23,.22,.33,.55,tint)

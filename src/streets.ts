@@ -269,18 +269,30 @@ export function streets(source:MeshStandardMaterial){
     mesh.castShadow=mesh.receiveShadow=true
     root.add(mesh)
   }
-  function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean){
+  function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
+    }
+    // The two elevations meet at the first corner. Run one moulding
+    // through and butt the other against its rear edge. Their horizontal
+    // faces formerly occupied the same patch on both sides of the turn.
+    function course(y:number,v:number,span:number,height:number,d:number,color:number,infill?:Infill){
+      if(!corner)return piece(0,y,v,span,height,d,color,infill)
+      const overhang=(span-width)/2
+      const joint=nx===0?v+d/2:v-d/2
+      const change=joint-overhang
+      piece(corner*change/2,y,v,span+change,height,d,color,infill)
     }
     const tint=!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!
     const count=Math.round(width/(near?3.65:4.65)), span=width/count
     const floors=h<6?1:h>11?3:2, rise=h/floors
-    piece(0,h/2,-.85,width,h,1.028,tint)
+    // Keep the bevels seated on the backing and extend the reveals
+    // to meet it. The old solid core was only 7 mm behind the joinery.
+    piece(0,h/2,-.87,width,h,.988,tint)
     // Plain stone parapets alternate with projecting two-course cornices.
-    const plain=seed%3===0 || floors===1
-    if(!plain)piece(0,h-.32,.04,width+.21,.27,.54,trim)
-    piece(0,h,.03,width+.32,plain ? .22 : .12,.78,plain?0xb7aa96:trim)
+    const plain=(corner && nx ? seed-2 : seed)%3===0 || floors===1
+    if(!plain)course(h-.32,.04,width+.21,.27,.54,trim)
+    course(h,.03,width+.32,plain ? .22 : .12,.78,plain?0xb7aa96:trim)
     if(!near && !plain && seed%2){
       for(const side of [-1,1]){
         const end=side*(width/2-.27)
@@ -292,35 +304,37 @@ export function streets(source:MeshStandardMaterial){
     const plinthColor=[0xb6a999,0x9d9287,0xafa394][seed%3]!
     for(let level=0;level<floors;level++){
       const base=level*rise
-      if(level)piece(0,base,.05,width,.17,.34,trim)
+      if(level)course(base,.05,width,.17,.34,trim)
       const sill=level ? .68:.12, head=rise-.78
       const middle=base+(head+sill)/2
       const standardWidth=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
       const sideEntry=level===0 && count>1 ? (seed+2)%count : -1
-      piece(0,base+head+.39,-.16,width,.78,.36,tint,'head')
-      piece(0,base+sill/2,-.16,width,sill,.36,tint,'sill')
+      course(base+head+.39,-.18,width,.78,.4,tint,'head')
+      course(base+sill/2,-.18,width,sill,.4,tint,'sill')
       // Span the masonry between actual jambs so the smaller entry stays
       // centered under its window without leaving gaps at either end.
       const transom=base+head-.53
       const illuminated=(i:number)=>i>=0 && i<count && (seed+level*3+i*7)%5===0
-      let previousRight=-width/2
+      // Match the pier ends to the same joint as the head and sill.
+      const joint=nx===0?.02:-.38
+      let previousRight=-width/2-(corner<0?joint:0)
       for(let i=0;i<=count;i++){
         const c=(i+.5)*span-width/2
         const narrow=i===sideEntry
         const w=narrow?1.32:standardWidth
-        const left=i===count ? width/2 : c-w/2
+        const left=i===count ? width/2+(corner>0?joint:0) : c-w/2
         const axis=(previousRight+left)/2, pier=left-previousRight
         const lit=illuminated(i)
         const edges=(i>0?1:0)|(i<count?2:0)
         const spillSides=level ? 0 : (illuminated(i-1)?4:0)|(lit?8:0)
-        piece(axis,middle,-.16,pier,head-sill,.36,tint,'pier',edges|spillSides,transom)
+        piece(axis,middle,-.18,pier,head-sill,.4,tint,'pier',edges|spillSides,transom)
         // Keep the low threshold visible across each opening. Distant
         // terraces need only the front face, close corners expose the ends.
         if(!level){
           // A small return past the trim avoids coincident side faces.
           const lip=near ? .025 : 0
-          const start=previousRight-(i>0 ? lip : 0)
-          const end=left+(i<count ? lip : 0)
+          const start=i===0 ? -width/2-(corner<0 && nx===0?.18:0) : previousRight-lip
+          const end=i===count ? width/2+(corner>0 && nx===0?.18:0) : left+lip
           piece((start+end)/2,plinthHeight/2,near ? .09 : .07,end-start,
             plinthHeight,near ? .18 : 0,plinthColor,'plinth')
         }
@@ -334,13 +348,13 @@ export function streets(source:MeshStandardMaterial){
         // the opaque backing below the fanlight and the far doors simple.
         if(lit || !level)piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,undefined,0,lightY)
         if(lit || level || near){
-          const depth=!lit && level ? -.329 : -.318
+          const depth=-.30
           const inset=lit || !level
           glazing.windowPane(x+nz*c+nx*depth,level?middle:transom+.265,z-nx*c+nz*depth,nx,nz,
             inset?w-.13:w,level?head-sill-(lit ? .12 : 0):.48,lit)
         }
-        piece(c,middle,-.28,.093,head-sill,0,frame,undefined,0,lightY)
-        piece(c,transom,-.27,w,.105,0,frame,undefined,0,lightY)
+        piece(c,middle,-.274,.093,head-sill,0,frame,undefined,0,lightY)
+        piece(c,transom,-.255,w,.105,0,frame,undefined,0,lightY)
         const balcony=near && level===1 && (seed+i)%3!==1
         if(!level){
           function fitting(u:number,y:number,v:number,width:number,height:number,tint:number){
@@ -353,19 +367,21 @@ export function streets(source:MeshStandardMaterial){
           fitting(c,base+1.03,-.26,w,.115,iron)
         }else{
           if(!balcony)piece(c,base+sill-.045,.115,w+.35,.135,near ? .37 : 0,trim)
-          if((seed+i)%3===1)piece(c,middle,-.25,w,.074,0,frame)
+          if((seed+i)%3===1)piece(c,middle,-.23,w,.074,0,frame)
         }
         if(!near){
           piece(c,base+head+.09,.06,w+.43,.18,0,trim)
           if(level && !plain && seed%2===1){
             piece(c,base+sill+.79,.13,w+.14,.085,0,iron)
-            for(let k=-3;k<=3;k++)piece(c+k*w/6,base+sill+.395,.13,.055,.79,0,iron)
+            for(let k=-3;k<=3;k++)piece(c+k*w/6,base+sill+.395,.105,.055,.79,0,iron)
           }
           for(const sign of [-1,1])piece(c+sign*(w+.12)/2,middle,.045,.12,head-sill,0,trim)
           continue
         }
+        // Uprights start on the +.02 m wall face. Continuing them
+        // behind that plane duplicated 55 mm of the stone reveal.
         piece(c,base+head+.1,.08,w+.52,.2,.27,trim,'surround')
-        for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.05,.16,head-sill,.17,trim,'surround')
+        for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.0775,.16,head-sill,.115,trim,'surround')
         if(balcony){
           const y=base+sill
           piece(c,y,.32,w+.57,.17,.89,0xb0a698)
@@ -392,10 +408,10 @@ export function streets(source:MeshStandardMaterial){
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
-      front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true)
+      front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
       if(z<0 && offset===27)continue
       const width=z<0 && offset===15?z-15-setback:span
-      front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true)
+      front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true,offset===0?-sx*sz:0)
     }
     if(z<0){
       const {outer}=approaches[i]!
