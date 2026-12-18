@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: QA_20
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: codex
+Writes: src/renderer.ts, src/main.ts, src/lighting.ts, tools/firstView.mjs, tests/firstView.test.mjs, tasks/evidence/CORE_10
 Blocked by: none
 
 ## Outcome
