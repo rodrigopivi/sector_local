@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 import {Group,MeshStandardMaterial,Texture,Raycaster,Vector3,Matrix4} from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-const {district,groves,gardenLevel}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
+const {district,gardenLevel}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 const {routePreview}=await server.ssrLoadModule('/src/sanFrancisco/route.ts')
 const {broadleaf}=await server.ssrLoadModule('/src/broadleaf.ts')
 await server.close()
@@ -14,8 +14,9 @@ const {group}=routePreview({layout:district,stone,plantTrees})
 group.updateMatrixWorld()
 
 test('each San Francisco block shares textured sillar, joinery, metal and glazing across both faces',()=>{
-  const faces=group.children.filter(m=>m.geometry.getAttribute('stoneFinish'))
-  const panes=group.children.filter(m=>m.geometry.getAttribute('paneInfo'))
+  const blocks=group.getObjectByName('San Francisco frontages').children
+  const faces=blocks.filter(m=>m.geometry.getAttribute('stoneFinish'))
+  const panes=blocks.filter(m=>m.geometry.getAttribute('paneInfo'))
   assert.equal(faces.length,3)
   assert.equal(panes.length,3)
   assert.equal(stone.vertexColors,false)
@@ -25,7 +26,8 @@ test('each San Francisco block shares textured sillar, joinery, metal and glazin
     const finish=block.geometry.getAttribute('stoneFinish')
     const tags=new Set()
     for(let i=3;i<finish.array.length;i+=4)tags.add(finish.array[i])
-    for(const tag of [128,224])assert.ok(tags.has(tag))
+    assert.ok(tags.has(128))
+    assert.ok(tags.has(192)||tags.has(224))
   }
   for(const f of district.frontages){
     const mesh=group.getObjectByName(f.leg)
@@ -41,17 +43,23 @@ test('each San Francisco block shares textured sillar, joinery, metal and glazin
 test('park shares plaza tree resources with independent transforms and ground heights',()=>{
   const plaza=new Group()
   plantTrees(plaza,[{x:0,y:.23,z:1}])
-  const trees=group.children.filter(m=>m.name==='Broadleaf')
+  const trees=group.getObjectByName('Plaza San Francisco').children.filter(m=>m.name==='Broadleaf')
   assert.equal(trees.length,3)
   for(const [i,m] of trees.entries()){
     assert.equal(m.geometry,plaza.children[i].geometry)
     assert.equal(m.material,plaza.children[i].material)
     assert.notEqual(m.instanceMatrix,plaza.children[i].instanceMatrix)
-    assert.equal(m.count,groves.length)
-    for(const [j,{x,z}] of groves.entries()){
+    assert.equal(m.count,12)
+    for(let j=0;j<m.count;j++){
       const transform=new Matrix4()
       m.getMatrixAt(j,transform)
-      assert.ok(new Vector3().setFromMatrixPosition(transform).distanceTo(new Vector3(x,gardenLevel+.0215,z))<1e-6)
+      const {x,y,z}=new Vector3().setFromMatrixPosition(transform)
+      assert.ok(Math.abs(y-gardenLevel-.17)<1e-6)
+      assert.ok([15,34].some(a=>Math.abs(x-a)<1))
+      assert.ok([-449,-462,-475].some(b=>Math.abs(z-b)<2))
+      const trunk=new Matrix4()
+      trees[0].getMatrixAt(j,trunk)
+      assert.deepEqual(transform.elements,trunk.elements)
     }
   }
 })

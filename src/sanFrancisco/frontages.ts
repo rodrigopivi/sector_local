@@ -156,11 +156,11 @@ export function parcels(layout:BuilderInput['layout']):Parcel[]{
 // Local writer for one wall. u along the wall from a, v out into the street.
 // Alternate facets of one wall sit 3 mm out and 2 mm up, so members that
 // meet at a slight angle never share a plane in the wedge where they cross.
-function writer(m:StreetBatch,g:StreetBatch,w:Wall,shift=0){
+function writer(m:StreetBatch,g:StreetBatch,w:Wall,base:number,shift=0){
   const {a,n}=w
   const along={x:n.z,z:-n.x}
   const at=(u:number,v:number)=>({x:a.x+along.x*u+n.x*(v+.003*shift),z:a.z+along.z*u+n.z*(v+.003*shift)})
-  const lift=.002*shift
+  const lift=base+.002*shift
   return {
     piece(u:number,y:number,v:number,width:number,height:number,depth:number,tint:number,infill?:'ashlar'|'pier'|'head'|'sill'|'plinth'|'surround',jambs=0,light=0){
       if(width<=.002 || height<=.002)return
@@ -625,25 +625,28 @@ export function frontages({layout,stone}:BuilderInput):BuilderOutput & {parcels:
       }
       // Follow the bending wall line in facets. The facet holding the
       // parcel's midpoint carries its doors; the others continue the house.
+      // Seat the whole parcel on its downhill cobbles. The 95 mm curb
+      // covers the foundation joint, including at the uphill door jambs.
+      const base=Math.min(layout.section(p.front.a.z).street,layout.section(p.front.b.z).street)+.01
       const parts=facets(p.front,p.side,layout)
       const main=parts.findIndex(f=>f.mid)
       for(const [i,w] of parts.entries()){
         const e:Ends={start:i?'joint':ends.start,end:i<parts.length-1?'joint':ends.end,inset:1.2}
         // The facet meeting a corner keeps its place against the return.
         const shift=(ends.end==='corner'?parts.length-1-i:i)%2
-        build(writer(masonry,panes,w,shift),p,e,i!==main)
+        build(writer(masonry,panes,w,base,shift),p,e,i!==main)
         // At a corner the mass stops behind the return's slab, out of sight.
-        body(masonry,w,p.height-.03,8,e.start==='corner'?1.3:0,e.end==='corner'?1.3:0)
-        solids.push(solid(w,p.height))
+        body(masonry,w,base+p.height-.03,8,e.start==='corner'?1.3:0,e.end==='corner'?1.3:0)
+        solids.push(solid(w,base+p.height))
       }
       for(const r of p.returns){
         // Start the return behind the front slab so the two elevations
         // never share a face, and its mass behind the front's mass.
         const atA=r.corner==='a'
         const rEnds:Ends={start:atA?'return':'flush',end:atA?'flush':'return',inset:1.2}
-        build(writer(masonry,panes,r),p,rEnds,true)
-        body(masonry,r,p.height-.06,6,atA?9.2:0,atA?0:9.2)
-        solids.push(solid(r,p.height))
+        build(writer(masonry,panes,r,base-.003),p,rEnds,true)
+        body(masonry,r,base+p.height-.06,6,atA?9.2:0,atA?0:9.2)
+        solids.push(solid(r,base+p.height))
       }
     }
     const block=masonry.mesh(wallMaterial)

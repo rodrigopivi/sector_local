@@ -1,0 +1,96 @@
+{
+  "backend": "WebGL 2",
+  "1-plaza": {
+    "pose": [
+      0,
+      1.65,
+      23,
+      4,
+      10,
+      -72
+    ],
+    "arrival": {
+      "frames": 39,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 133.4,
+      "cpuMaxMs": 100.2,
+      "drawsMedian": 151,
+      "drawsMax": 411,
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 2.9
+    },
+    "heapBytes": 370386937,
+    "frames": 90,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 3.6,
+    "drawsMedian": 151,
+    "drawsMax": 151,
+    "cpuMedianMs": 2.3,
+    "cpuP95Ms": 2.8
+  },
+  "1-gate": {
+    "pose": [
+      61,
+      1.65,
+      -120.75,
+      69,
+      3,
+      -453.65
+    ],
+    "arrival": {
+      "frames": 1,
+      "frameMedianMs": null,
+      "frameP95Ms": null,
+      "frameMaxMs": null,
+      "cpuMaxMs": 6349.2,
+      "drawsMedian": 211,
+      "drawsMax": 211,
+      "cpuMedianMs": 6349.2,
+      "cpuP95Ms": 6349.2
+    },
+    "heapBytes": 384320033,
+    "frames": 89,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 33.3,
+    "cpuMaxMs": 5.8,
+    "drawsMedian": 84,
+    "drawsMax": 84,
+    "cpuMedianMs": 2.6,
+    "cpuP95Ms": 4.2
+  },
+  "1-street": {
+    "pose": [
+      68,
+      2.65,
+      -404,
+      69,
+      5,
+      -454
+    ],
+    "arrival": {
+      "frames": 14,
+      "frameMedianMs": 16.7,
+      "frameP95Ms": 533.2,
+      "frameMaxMs": 533.2,
+      "cpuMaxMs": 537.9,
+      "drawsMedian": 46,
+      "drawsMax": 109,
+      "cpuMedianMs": 1.2,
+      "cpuP95Ms": 537.9
+    },
+    "heapBytes": 389531784,
+    "frames": 91,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "cpuMaxMs": 4.3,
+    "drawsMedian": 46,
+    "drawsMax": 46,
+    "cpuMedianMs": 1.9,
+    "cpuP95Ms": 4.1
+  }
+}

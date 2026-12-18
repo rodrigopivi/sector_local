@@ -1,4 +1,5 @@
-import { cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionLocal, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
+import {DataTexture,LinearFilter,RedFormat} from 'three/webgpu'
+import { texture,vec2,cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionLocal, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
 import { brackets, postXs, postZ, sideStations } from './passageLayout'
 import { lamps } from './gardenLayout'
 
@@ -43,6 +44,27 @@ export function passageFalloff(p:typeof positionWorld.xz,reflection=false){
   const row=p.y.sub(postZ).abs()
   const split=reflection ? .59 : 0
   return dx.pow(2).add(row.sub(split).mul(row.sub(split))).min(side.pow(2).add(dz.sub(split).mul(dz.sub(split))))
+}
+
+// Bake the fixture footprints once at half-metre resolution. This avoids
+// evaluating every lamp per pixel and keeps wet and dry pools registered.
+export function districtPools(lights:readonly {x:number,z:number}[]){
+  const width=208,height=784,data=new Uint8Array(width*height)
+  for(const light of lights){
+    const u=(light.x+6)*2,v=(-light.z-104)*2
+    for(let j=Math.max(0,Math.floor(v-20));j<Math.min(height,v+20);j++)
+      for(let i=Math.max(0,Math.floor(u-20));i<Math.min(width,u+20);i++){
+        const r2=((i+.5-u)**2+(j+.5-v)**2)/4
+        const gain=14/(14+r2)*Math.min(1,Math.max(0,(96-r2)/60))
+        const k=j*width+i
+        data[k]=Math.max(data[k]!,Math.round(255*gain))
+      }
+  }
+  const map=new DataTexture(data,width,height,RedFormat)
+  map.magFilter=map.minFilter=LinearFilter
+  map.needsUpdate=true
+  const coord=positionWorld.xz.sub(vec2(-6,-104)).div(vec2(width/2,-height/2))
+  return diffuseColor.rgb.mul(warm).mul(fixtures).mul(texture(map,coord).r).mul(1.45)
 }
 
 export function passagePools(){

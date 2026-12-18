@@ -1,3 +1,4 @@
+import {walkingSurface} from './sanFrancisco/route'
 import {westGrade} from './elevations'
 import { district, precinct } from './sanFrancisco/contracts'
 import {
@@ -88,7 +89,7 @@ function shower(clock:ReturnType<typeof elapsed>){
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const offset=z< -127?district.section(z).street+.01:westGrade(x,z)
+    const offset=z< -127?(walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip,offset)
@@ -168,7 +169,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const warm=vec3(1,.59,.27).mul(fixtures).mul(exposed).mul(streaks.add(1.8).reciprocal().add(lantern))
   function makeWetRoad(){
     const wetRoad=rainStone(dryRoad)
-    wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6)).add(passagePools())
+    wetRoad.emissiveNode=warm.mul(texture(dryRoad.roughnessMap!,uv()).g.oneMinus().mul(1.6)).add(dryRoad.emissiveNode??passagePools())
     wetRoad.colorNode=vec3(dryRoad.colorNode??materialColor).mul(exposed.mul(-.32).add(1))
     wetRoad.roughnessNode=mix(dryRoad.roughnessNode??materialRoughness,float(.39),exposed)
     return wetRoad
@@ -206,7 +207,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const near=positionWorld.distance(cameraPosition).smoothstep(3,13).oneMinus()
   const ripple=crest.mul(age.oneMinus()).mul(near).mul(film).mul(glimmer)
   const glint=vec3(.082,.123,.17).mul(ripple)
-  wet.emissiveNode=pathPools().add(glint).add(warm.mul(film))
+  wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(warm.mul(film))
   if(detailed){
     const mirror=reflector({resolutionScale:.36,bounces:false})
     mirror.target.rotation.x=-Math.PI/2
@@ -218,7 +219,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     const view=cameraPosition.sub(positionWorld).normalize()
     const edge=view.dot(normalWorld).abs().oneMinus().pow(3)
     const weight=edge.mul(.67).add(.1).mul(film)
-    wet.emissiveNode=pathPools().add(glint).add(mirror.rgb.mul(weight))
+    wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(mirror.rgb.mul(weight))
   }
   if(detailed && view){
     const visible=pavingVisibility(view.cathedralFrame)

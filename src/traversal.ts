@@ -1,5 +1,5 @@
 import {cathedralLift, outsideCathedral, passageOffset, westGrade} from './elevations'
-import { districtFloor, walls, props } from './sanFrancisco/contracts'
+import { walkingSurface as districtFloor, districtNavigation } from './sanFrancisco/route'
 import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
@@ -145,7 +145,7 @@ export function collisionLayout(bays:Counts,floor:number){
     block({x:x+Math.sign(x)*10,z:z+Math.sign(z)*10},20.4,20.4)
 
   // Keep the same array for the follow camera and collider overlays.
-  for(const b of [...walls,...props])block(b,b.width,b.depth,b.yaw,b.top)
+  for(const b of districtNavigation().solids)block(b,b.width,b.depth,b.yaw,b.top)
   const groundBlocks=blocks.slice()
   function select(edge:typeof galleries[number],level:number){
     blocks.length=0

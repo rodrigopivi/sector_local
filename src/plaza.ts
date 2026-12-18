@@ -1,12 +1,12 @@
 import { district } from './sanFrancisco/contracts'
-import { routePreview, routeWalks } from './sanFrancisco/route'
+import { buildDistrict, routeWalks } from './sanFrancisco/route'
 import { passageDining, sidewalkPaving } from './passageDining'
 import { portalDimensions } from './portalStairs'
 import { cathedralLift } from './elevations'
 import {cobbles,cathedralPaving,passagePaving,parkPaving} from './terraces'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
-import { passagePools, pathPools } from './fixtureLight'
+import { districtPools, passagePools, pathPools } from './fixtureLight'
 import { municipalFlag } from './municipalFlag'
 import { slabPaving, slabSpan, weathered } from './stone'
 import { skyline } from './skyline'
@@ -44,7 +44,6 @@ export async function plazaScene(detailed:boolean) {
     batches.get(shape)!.push({matrix:local.matrix.clone().premultiply(origin.matrix),color:new Color(tint)})
   }
   const slabs=slabPaving()
-  slabs.emissiveNode=pathPools()
   function pavedSurface(g:BufferGeometry){
     const p=g.getAttribute('position'),uv=g.getAttribute('uv')
     const normal=g.getAttribute('normal')
@@ -63,11 +62,21 @@ export async function plazaScene(detailed:boolean) {
   scene.add(horizon)
   const road=cobbles()
   const street=new Mesh(road,weathered(paving,true))
-  street.material.emissiveNode=passagePools()
   street.receiveShadow=true
   scene.add(street)
   const garden=await gardens(slabs)
-  scene.add(streets(sillar),roadBarriers(),routePreview({layout:district,stone:sillar,plantTrees:garden.plantTrees}).group)
+  const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees})
+  const pools=districtPools(avenue.lights)
+  slabs.emissiveNode=pathPools().add(pools)
+  street.material.emissiveNode=passagePools().add(pools)
+  scene.add(streets(sillar),roadBarriers(),avenue.group)
+  // At pedestrian height the Cathedral and the eastern arcade hide the
+  // entire district from the square. Keep the Flores axis, approach and
+  // elevated study cameras open. Use the main eye for mirror passes too.
+  scene.onBeforeRender=()=>{
+    const {x,y,z}=camera.position
+    avenue.group.visible=x>48 || z< -54 || y>8
+  }
   pavedSurface(routeWalks())
   pavedSurface(parkPaving())
   pavedSurface(passagePaving())
@@ -140,7 +149,7 @@ export async function plazaScene(detailed:boolean) {
   // must keep using the wet shader, including its new roughness sampler.
   function replacePaving(source:MeshStandardMaterial){
     const next=weathered(source,true)
-    next.emissiveNode=passagePools()
+    next.emissiveNode=passagePools().add(pools)
     if(rain)rain.replaceRoad(next)
     else{
       street.material.dispose()

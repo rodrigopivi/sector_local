@@ -1,0 +1,203 @@
+{
+  "build": {
+    "dist": "dist",
+    "builtByTool": false,
+    "manifest": false
+  },
+  "budget": {
+    "limit": 30000000,
+    "pass": true,
+    "worst": 18985272,
+    "worstUncompressed": 21182857
+  },
+  "runs": [
+    {
+      "name": "WebGPU desktop",
+      "backend": "WebGPU",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "control": {
+        "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+        "ms": 5291,
+        "views": 35,
+        "buttons": [
+          "Amanecer",
+          "Tarde",
+          "Ocaso",
+          "Erupción",
+          "Noche"
+        ],
+        "verified": {
+          "clicked": "Tarde",
+          "responseMs": 1153
+        },
+        "status": [
+          {
+            "ms": 19,
+            "text": "Preparando escena…"
+          },
+          {
+            "ms": 353,
+            "text": "Cargando la plaza…"
+          },
+          {
+            "ms": 5291,
+            "text": "Maqueta · WebGPU"
+          }
+        ]
+      },
+      "warmControlMs": 5972,
+      "budget": {
+        "limit": 30000000,
+        "throughControl": 14951914,
+        "conservative": 18985272,
+        "uncompressed": 21182857,
+        "pass": true
+      },
+      "errors": []
+    },
+    {
+      "name": "WebGPU compact",
+      "backend": "WebGPU",
+      "viewport": {
+        "width": 800,
+        "height": 450
+      },
+      "control": {
+        "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+        "ms": 6494,
+        "views": 35,
+        "buttons": [
+          "Amanecer",
+          "Tarde",
+          "Ocaso",
+          "Erupción",
+          "Noche"
+        ],
+        "verified": {
+          "clicked": "Tarde",
+          "responseMs": 943
+        },
+        "status": [
+          {
+            "ms": 19,
+            "text": "Preparando escena…"
+          },
+          {
+            "ms": 513,
+            "text": "Cargando la plaza…"
+          },
+          {
+            "ms": 6494,
+            "text": "Maqueta · WebGPU"
+          }
+        ]
+      },
+      "warmControlMs": 4227,
+      "budget": {
+        "limit": 30000000,
+        "throughControl": 14951914,
+        "conservative": 18985272,
+        "uncompressed": 21182857,
+        "pass": true
+      },
+      "errors": []
+    },
+    {
+      "name": "WebGL 2 desktop",
+      "backend": "WebGL 2",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "control": {
+        "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+        "ms": 7707,
+        "views": 35,
+        "buttons": [
+          "Amanecer",
+          "Tarde",
+          "Ocaso",
+          "Erupción",
+          "Noche"
+        ],
+        "verified": {
+          "clicked": "Tarde",
+          "responseMs": 2255
+        },
+        "status": [
+          {
+            "ms": 16,
+            "text": "Preparando escena…"
+          },
+          {
+            "ms": 541,
+            "text": "Cargando la plaza…"
+          },
+          {
+            "ms": 7707,
+            "text": "Maqueta · WebGL 2"
+          }
+        ]
+      },
+      "warmControlMs": 4034,
+      "budget": {
+        "limit": 30000000,
+        "throughControl": 14951914,
+        "conservative": 18985272,
+        "uncompressed": 21182857,
+        "pass": true
+      },
+      "errors": []
+    },
+    {
+      "name": "WebGL 2 compact",
+      "backend": "WebGL 2",
+      "viewport": {
+        "width": 800,
+        "height": 450
+      },
+      "control": {
+        "definition": "First usable control: the first moment at which the canvas carries data-backend (set right after the first frame is drawn), the Vista select has options and is enabled, and every Iluminación button is present, enabled and visible. The tool then clicks Tarde and requires aria-pressed=\"true\" to confirm the controls respond.",
+        "ms": 3319,
+        "views": 35,
+        "buttons": [
+          "Amanecer",
+          "Tarde",
+          "Ocaso",
+          "Erupción",
+          "Noche"
+        ],
+        "verified": {
+          "clicked": "Tarde",
+          "responseMs": 329
+        },
+        "status": [
+          {
+            "ms": 4,
+            "text": "Preparando escena…"
+          },
+          {
+            "ms": 149,
+            "text": "Cargando la plaza…"
+          },
+          {
+            "ms": 3319,
+            "text": "Maqueta · WebGL 2"
+          }
+        ]
+      },
+      "warmControlMs": 3367,
+      "budget": {
+        "limit": 30000000,
+        "throughControl": 14951914,
+        "conservative": 18985272,
+        "uncompressed": 21182857,
+        "pass": true
+      },
+      "errors": []
+    }
+  ]
+}

@@ -69,8 +69,8 @@ test('the foot sampler matches traversal heights at street level',()=>{
 })
 
 test('shoes and movement agree from the former rail to the church and park',()=>{
-  const check=(x,z)=>{
-    const p={x,z},expected=districtFloor(x,z)
+  const check=(x,z,apron=0)=>{
+    const p={x,z},expected=districtFloor(x,z)+apron
     assert.ok(Number.isFinite(expected))
     assert.equal(ground(p),expected)
     assert.equal(createTraversal(bays,floor,p).feet.y,expected)
@@ -81,7 +81,7 @@ test('shoes and movement agree from the former rail to the church and park',()=>
     const [west,left,right,east]=district.section(z).edges
     for(const x of [west+1,left-.06,(left+right)/2,right+.06,east-1])check(x,z)
   }
-  check(69,-450)
+  check(69,-450,.24) // second visible tread above the shared terrace
   check(24,-462)
 })
 

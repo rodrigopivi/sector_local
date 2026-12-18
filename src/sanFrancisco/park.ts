@@ -11,7 +11,7 @@ export const parkCircuit=[
 ] as const
 export const buildPark:DistrictBuilder=({layout,plantTrees})=>{
   const group=new Group(),solids:Solid[]=[],parts:BufferGeometry[]=[],trees:Planting[]=[]
-  const seats=[],lights=[]
+  const seats=[],lights=[],glass:BufferGeometry[]=[]
   const iron=0x213931,stone=0xa49781,bronze=0x35483f
   group.name='Plaza San Francisco'
   function piece(g:BufferGeometry,x:number,h:number,z:number,color:number){
@@ -66,7 +66,7 @@ export const buildPark:DistrictBuilder=({layout,plantTrees})=>{
       for(const s of [-1,0,1]){
         const h=s?3.5:3.88,b=lz+s*.56
         post(lx,h-.24,b,.13,.057,.18,iron)
-        post(lx,h,b,.204,.124,.36,0xffdb93,6)
+        glass.push(new CylinderGeometry(.204,.124,.36,6).translate(lx,y+h,b))
         post(lx,h+.25,b,.028,.25,.15,iron,6)
         post(lx,h+.36,b,.006,.041,.12,iron)
       }
@@ -96,6 +96,9 @@ export const buildPark:DistrictBuilder=({layout,plantTrees})=>{
   }
   const mesh=new Mesh(mergeGeometries(parts),new MeshStandardMaterial({vertexColors:true,roughness:.85}))
   mesh.castShadow=mesh.receiveShadow=true
-  group.add(mesh)
-  return {group,solids,seats,lights,height:districtFloor}
+  const bulbs=new Mesh(mergeGeometries(glass),new MeshStandardMaterial({emissive:0xffcb78,color:0xdec497}))
+  group.add(mesh,bulbs)
+  // Extend camera clearance up through the trunks inside each bed.
+  const cameraBlockers=solids.map(b=>b.width===6?{...b,top:y+5}:b)
+  return {group,solids,cameraBlockers,seats,lights,height:districtFloor}
 }

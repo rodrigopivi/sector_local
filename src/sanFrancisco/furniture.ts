@@ -11,7 +11,7 @@ const sides=[-1,1]
 const box=(w:number,h:number,d:number)=>new BoxGeometry(w,h,d)
 
 export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
-  const group=new Group(),solids:Solid[]=[],lights:Spot[]=[],trees:Spot[]=[],boxes:Spot[]=[],poles:Spot[]=[]
+  const group=new Group(),solids:Solid[]=[],cameraBlockers:Solid[]=[],lights:Spot[]=[],trees:Spot[]=[],boxes:Spot[]=[],poles:Spot[]=[]
   group.name='Mobiliario de San Francisco'
   const matte=new MeshStandardMaterial({vertexColors:true,roughness:.83})
   const parts:BufferGeometry[]=[]
@@ -61,6 +61,7 @@ export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
       const low=Math.abs(x-viewX(z))<1.02
       const shrub=low || n%4===2
       const size=low ? .096+.00024*(eyeZ-z) : shrub ? .18 : .265+.065*Math.sin(3.8*n)
+      cameraBlockers.push({x,z,width,depth,yaw,top:y+.6+size*9})
       trees.push({x,y:y+.6,z,size,yaw:n*2.4})
       if(shrub)for(const s of sides)trees.push({x,y:y+.6,z:z+s*.37,size:low ? .086 : .134,yaw:n+s})
     }
@@ -68,7 +69,9 @@ export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
       const x=curb(z)-curbRun-.21,y=layout.height(x,z)!
       if(Math.abs(x-viewX(z))<.22)continue
       poles.push({x,y,z})
-      solids.push({x,z,width:.28,depth:.28,top:y+5.7,yaw:0})
+      const pole={x,z,width:.28,depth:.28,top:y+5.7,yaw:0}
+      solids.push(pole)
+      cameraBlockers.push(pole)
       lights.push({x:x+1.62,y:y+5.56,z})
     }
     for(let z=zone.from+1;z>zone.to-1;z-=1){
@@ -128,5 +131,5 @@ export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
   repeat('Sardinel',paint)
   for(let i=0;i<12;i++)part(box(.135,.005,.31+.05*Math.sin(i)),i*.14-.77,0,0,i%4?0xe1ded1:0xaaa899)
   repeat('Cruces',stripes)
-  return {group,solids,lights}
+  return {group,solids,lights,cameraBlockers}
 }
