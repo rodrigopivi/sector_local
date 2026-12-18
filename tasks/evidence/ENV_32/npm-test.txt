@@ -1,0 +1,2039 @@
+
+> el-fuego-del-apu@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> el-fuego-del-apu@0.1.0 build
+> npm run typecheck && vite build
+
+
+> el-fuego-del-apu@0.1.0 typecheck
+> tsc --noEmit
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 104 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.61 kB │ gzip:   0.38 kB
+dist/assets/basis-license-BARBN1ZB.txt         11.52 kB │ gzip:   4.03 kB
+dist/assets/leaf-cluster-DeAgAD5g.png          46.79 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.53 kB
+dist/assets/face-BE5IxC6Z.jpg                  93.66 kB
+dist/assets/arm-Bv9vA1f3.jpg                  114.64 kB
+dist/assets/diff-B_G3GE7C.jpg                 139.53 kB
+dist/assets/nor_gl-DwEpMCgW.jpg               143.04 kB
+dist/assets/bark-C8ANRV_t.jpg                 274.97 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip: 247.62 kB
+dist/assets/grass-DYMd8c8u.jpg                578.11 kB
+dist/assets/clothes-DrmM-s9Q.webp             589.88 kB
+dist/assets/ridges-Tz9dkjxu.png               623.69 kB
+dist/assets/arm-Biz9Tqp6.png                  807.84 kB
+dist/assets/faces-DyUmQILr.webp               832.39 kB
+dist/assets/diff-CYIYowSD.png                 866.76 kB
+dist/assets/arm-CAD1jDOp.ktx2               1,238.85 kB
+dist/assets/nor_gl-DThQqQ0j.ktx2            1,265.63 kB
+dist/assets/diff-BBZpmQ5A.png               1,315.02 kB
+dist/assets/diff-C0NcPeN-.ktx2              1,337.96 kB
+dist/assets/nor_gl-DWZMrlqP.png             1,362.94 kB
+dist/assets/arm-HGwC1jIV.png                1,629.12 kB
+dist/assets/nor_gl-BxGD78Bv.png             1,961.92 kB
+dist/assets/residents-BMI9jiqD.bin          4,033.07 kB
+dist/assets/kiara_1_dawn_2k-UCgBu0ch.hdr    6,149.55 kB
+dist/assets/index-BQntNgIS.css                  5.90 kB │ gzip:   1.85 kB
+dist/assets/rain-DTuTzCaJ.js                    5.62 kB │ gzip:   2.84 kB
+dist/assets/sunrise-AlGmb62e.js                 9.07 kB │ gzip:   4.33 kB
+dist/assets/textureLoader-D3Lxn9ml.js          60.02 kB │ gzip:  24.39 kB
+dist/assets/index-PDJG4SPK.js               1,065.56 kB │ gzip: 328.52 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 893ms
+TAP version 13
+# Subtest: arcade finish preserves lanterns and foot clearance with alternate bay counts
+ok 1 - arcade finish preserves lanterns and foot clearance with alternate bay counts
+  ---
+  duration_ms: 570.325125
+  type: 'test'
+  ...
+# Subtest: all arcade ends have deep openings, roof and back walls behind both walks
+ok 2 - all arcade ends have deep openings, roof and back walls behind both walks
+  ---
+  duration_ms: 622.710375
+  type: 'test'
+  ...
+# Subtest: closed side gates leave the high arches, three front thresholds and galleries open
+ok 3 - closed side gates leave the high arches, three front thresholds and galleries open
+  ---
+  duration_ms: 5374.235208
+  type: 'test'
+  ...
+# Subtest: eight street closures match their visible rails and stop fast steps in either direction
+ok 4 - eight street closures match their visible rails and stop fast steps in either direction
+  ---
+  duration_ms: 14.174
+  type: 'test'
+  ...
+# Subtest: the plaza routes, Cathedral approach and covered walkways remain open
+ok 5 - the plaza routes, Cathedral approach and covered walkways remain open
+  ---
+  duration_ms: 0.262417
+  type: 'test'
+  ...
+# Subtest: Flores keeps its measured endpoints and clear openings
+ok 6 - Flores keeps its measured endpoints and clear openings
+  ---
+  duration_ms: 0.595833
+  type: 'test'
+  ...
+# Subtest: Municipal keeps its measured endpoints and clear openings
+ok 7 - Municipal keeps its measured endpoints and clear openings
+  ---
+  duration_ms: 0.130916
+  type: 'test'
+  ...
+# Subtest: San Agustín keeps its measured endpoints and clear openings
+ok 8 - San Agustín keeps its measured endpoints and clear openings
+  ---
+  duration_ms: 0.067209
+  type: 'test'
+  ...
+# Subtest: pixel comparison reproduces the recorded ART_02 Municipalidad drift
+ok 9 - pixel comparison reproduces the recorded ART_02 Municipalidad drift
+  ---
+  duration_ms: 255.754958
+  type: 'test'
+  ...
+# Subtest: stationary renders settle only on consecutive identical captures
+ok 10 - stationary renders settle only on consecutive identical captures
+  ---
+  duration_ms: 0.268083
+  type: 'test'
+  ...
+# Subtest: replayed drift poses match across fresh pages with a frozen clock
+ok 11 - replayed drift poses match across fresh pages with a frozen clock
+  ---
+  duration_ms: 24399.013542
+  type: 'test'
+  ...
+# Subtest: the error sentinel still fails the capture
+ok 12 - the error sentinel still fails the capture
+  ---
+  duration_ms: 4033.989542
+  type: 'test'
+  ...
+# Subtest: a persistent difference between pages fails with a pixel report
+ok 13 - a persistent difference between pages fails with a pixel report
+  ---
+  duration_ms: 15859.511791
+  type: 'test'
+  ...
+# Subtest: a transient frame is redrawn, recorded and kept out of the comparison
+ok 14 - a transient frame is redrawn, recorded and kept out of the comparison
+  ---
+  duration_ms: 16211.219084
+  type: 'test'
+  ...
+# Subtest: invalid replay settings fail instead of skipping comparisons
+ok 15 - invalid replay settings fail instead of skipping comparisons
+  ---
+  duration_ms: 1625.69425
+  type: 'test'
+  ...
+# Subtest: the door axes and rail stops agree with the Cathedral frame and the barricades
+ok 16 - the door axes and rail stops agree with the Cathedral frame and the barricades
+  ---
+  duration_ms: 0.647791
+  type: 'test'
+  ...
+# Subtest: the REF_05 review cameras match the published table
+ok 17 - the REF_05 review cameras match the published table
+  ---
+  duration_ms: 0.5225
+  type: 'test'
+  ...
+# Subtest: keyboard and joystick commands produce the intended paces
+ok 18 - keyboard and joystick commands produce the intended paces
+  ---
+  duration_ms: 0.226417
+  type: 'test'
+  ...
+# Subtest: keyboard walk loop via Santa Catalina first at 60 Hz
+ok 19 - keyboard walk loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 165.744625
+  type: 'test'
+  ...
+# Subtest: keyboard walk loop via the Cathedral front first at 60 Hz
+ok 20 - keyboard walk loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 293.251125
+  type: 'test'
+  ...
+# Subtest: keyboard run loop via Santa Catalina first at 60 Hz
+ok 21 - keyboard run loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 108.454875
+  type: 'test'
+  ...
+# Subtest: keyboard run loop via the Cathedral front first at 60 Hz
+ok 22 - keyboard run loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 153.6885
+  type: 'test'
+  ...
+# Subtest: keyboard sprint loop via Santa Catalina first at 120 Hz
+ok 23 - keyboard sprint loop via Santa Catalina first at 120 Hz
+  ---
+  duration_ms: 119.777208
+  type: 'test'
+  ...
+# Subtest: keyboard sprint loop via the Cathedral front first at 120 Hz
+ok 24 - keyboard sprint loop via the Cathedral front first at 120 Hz
+  ---
+  duration_ms: 220.905541
+  type: 'test'
+  ...
+# Subtest: touch walk loop via Santa Catalina first at 60 Hz
+ok 25 - touch walk loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 377.322833
+  type: 'test'
+  ...
+# Subtest: touch walk loop via the Cathedral front first at 60 Hz
+ok 26 - touch walk loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 556.021125
+  type: 'test'
+  ...
+# Subtest: touch run loop via Santa Catalina first at 60 Hz
+ok 27 - touch run loop via Santa Catalina first at 60 Hz
+  ---
+  duration_ms: 173.617708
+  type: 'test'
+  ...
+# Subtest: touch run loop via the Cathedral front first at 60 Hz
+ok 28 - touch run loop via the Cathedral front first at 60 Hz
+  ---
+  duration_ms: 133.243166
+  type: 'test'
+  ...
+# Subtest: touch sprint loop via Santa Catalina first at 30 Hz
+ok 29 - touch sprint loop via Santa Catalina first at 30 Hz
+  ---
+  duration_ms: 180.764708
+  type: 'test'
+  ...
+# Subtest: touch sprint loop via the Cathedral front first at 30 Hz
+ok 30 - touch sprint loop via the Cathedral front first at 30 Hz
+  ---
+  duration_ms: 147.395959
+  type: 'test'
+  ...
+# Subtest: every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+ok 31 - every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+  ---
+  duration_ms: 260.855209
+  type: 'test'
+  ...
+# Subtest: frame statistics report rate, percentiles and CPU cost from a fixed ring
+ok 32 - frame statistics report rate, percentiles and CPU cost from a fixed ring
+  ---
+  duration_ms: 0.996542
+  type: 'test'
+  ...
+# Subtest: god mode is only a flag until a damage gate attaches
+ok 33 - god mode is only a flag until a damage gate attaches
+  ---
+  duration_ms: 0.238959
+  type: 'test'
+  ...
+# Subtest: placement accepts built Part spawns and refuses tunnels, colliders and wrong floors
+ok 34 - placement accepts built Part spawns and refuses tunnels, colliders and wrong floors
+  ---
+  duration_ms: 1.275334
+  type: 'test'
+  ...
+# Subtest: collider edges come from traversal blocks and use its exact transform
+ok 35 - collider edges come from traversal blocks and use its exact transform
+  ---
+  duration_ms: 7.981584
+  type: 'test'
+  ...
+# Subtest: collider overlay reads blocks without changing them and disposes on hide
+ok 36 - collider overlay reads blocks without changing them and disposes on hide
+  ---
+  duration_ms: 8.975125
+  type: 'test'
+  ...
+# Subtest: overlay follows the live floor in both directions without rebuilding every frame
+ok 37 - overlay follows the live floor in both directions without rebuilding every frame
+  ---
+  duration_ms: 7.533667
+  type: 'test'
+  ...
+# Subtest: debug progression storage is memory only and isolated from the player key
+ok 38 - debug progression storage is memory only and isolated from the player key
+  ---
+  duration_ms: 0.562167
+  type: 'test'
+  ...
+# Subtest: main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV
+ok 39 - main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV
+  ---
+  duration_ms: 0.569167
+  type: 'test'
+  ...
+# Subtest: production bundle and runtime contain no debug toolkit
+ok 40 - production bundle and runtime contain no debug toolkit
+  ---
+  duration_ms: 7289.658541
+  type: 'test'
+  ...
+# \# backend WebGPU navigator.gpu true
+# Subtest: debug menu, Part jumps, tools and hooks on default renderer
+ok 41 - debug menu, Part jumps, tools and hooks on default renderer
+  ---
+  duration_ms: 17937.866666
+  type: 'test'
+  ...
+# \# backend WebGL 2 navigator.gpu false
+# Subtest: debug menu, Part jumps, tools and hooks on WebGL 2 fallback
+ok 42 - debug menu, Part jumps, tools and hooks on WebGL 2 fallback
+  ---
+  duration_ms: 20004.836791
+  type: 'test'
+  ...
+# Subtest: touch joystick and reduced motion keep working, and the open menu blocks touch input
+ok 43 - touch joystick and reduced motion keep working, and the open menu blocks touch input
+  ---
+  duration_ms: 10136.904
+  type: 'test'
+  ...
+# Subtest: street door and window returns meet their surrounds without coincident faces
+ok 44 - street door and window returns meet their surrounds without coincident faces
+  ---
+  duration_ms: 32.365417
+  type: 'test'
+  ...
+# Subtest: all four corner ledges have one underside and cover the projecting corner
+ok 45 - all four corner ledges have one underside and cover the projecting corner
+  ---
+  duration_ms: 10.656625
+  type: 'test'
+  ...
+# Subtest: arcade door linings and side windows have a single exposed reveal
+ok 46 - arcade door linings and side windows have a single exposed reveal
+  ---
+  duration_ms: 633.338959
+  type: 'test'
+  ...
+# Subtest: the rear gate lintel does not duplicate the two flanking walls
+ok 47 - the rear gate lintel does not duplicate the two flanking walls
+  ---
+  duration_ms: 13.670083
+  type: 'test'
+  ...
+# Subtest: the six arcade corners have one front cap and a separate stone return
+ok 48 - the six arcade corners have one front cap and a separate stone return
+  ---
+  duration_ms: 703.984125
+  type: 'test'
+  ...
+# Subtest: street plinths, restaurant ends and rear doorway have unique exterior faces
+ok 49 - street plinths, restaurant ends and rear doorway have unique exterior faces
+  ---
+  duration_ms: 14.655458
+  type: 'test'
+  ...
+# Subtest: both Cathedral side arches support every projecting column down to pavement
+ok 50 - both Cathedral side arches support every projecting column down to pavement
+  ---
+  duration_ms: 4250.363209
+  type: 'test'
+  ...
+# Subtest: orbit is independent, returns to the same view and centers the protagonist
+ok 51 - orbit is independent, returns to the same view and centers the protagonist
+  ---
+  duration_ms: 2.2185
+  type: 'test'
+  ...
+# Subtest: camera clears walls, including parallel rays and rotated piers, then recovers
+ok 52 - camera clears walls, including parallel rays and rotated piers, then recovers
+  ---
+  duration_ms: 0.141125
+  type: 'test'
+  ...
+# Subtest: the nave crossing allows a full orbit without entering the pew banks
+ok 53 - the nave crossing allows a full orbit without entering the pew banks
+  ---
+  duration_ms: 2.389833
+  type: 'test'
+  ...
+# Subtest: one articulated body animates, stops, jumps and resets without accumulating geometry
+ok 54 - one articulated body animates, stops, jumps and resets without accumulating geometry
+  ---
+  duration_ms: 122.66575
+  type: 'test'
+  ...
+# Subtest: zoom eases to bounded distances, clears obstacles and recenters behind the actor
+ok 55 - zoom eases to bounded distances, clears obstacles and recenters behind the actor
+  ---
+  duration_ms: 0.218917
+  type: 'test'
+  ...
+# Subtest: continuous knees blend both sides and retain calf attachment through the sprint cycle
+ok 56 - continuous knees blend both sides and retain calf attachment through the sprint cycle
+  ---
+  duration_ms: 75.216333
+  type: 'test'
+  ...
+# Subtest: clear glasses and sculpted face stay together during movement and reset
+ok 57 - clear glasses and sculpted face stay together during movement and reset
+  ---
+  duration_ms: 43.258375
+  type: 'test'
+  ...
+# Subtest: a stable page has one run and no divergent capture
+ok 58 - a stable page has one run and no divergent capture
+  ---
+  duration_ms: 0.680333
+  type: 'test'
+  ...
+# Subtest: a single changed capture that returns is a transient
+ok 59 - a single changed capture that returns is a transient
+  ---
+  duration_ms: 0.116667
+  type: 'test'
+  ...
+# Subtest: a different first capture and a persistent change are not transients
+ok 60 - a different first capture and a persistent change are not transients
+  ---
+  duration_ms: 0.124375
+  type: 'test'
+  ...
+# Subtest: summaries pick the reference seen on most pages and count transients
+ok 61 - summaries pick the reference seen on most pages and count transients
+  ---
+  duration_ms: 4.14625
+  type: 'test'
+  ...
+# Subtest: archived drift reports are scanned without recomputation
+ok 62 - archived drift reports are scanned without recomputation
+  ---
+  duration_ms: 0.276875
+  type: 'test'
+  ...
+# Subtest: the archive holds five in-page rainy Pileta changes and matching images
+ok 63 - the archive holds five in-page rainy Pileta changes and matching images
+  ---
+  duration_ms: 226.766959
+  type: 'test'
+  ...
+# Subtest: a deliberate one-value change in an archived frame is detected
+ok 64 - a deliberate one-value change in an archived frame is detected
+  ---
+  duration_ms: 55.270125
+  type: 'test'
+  ...
+# Subtest: settings default to the documented matrix and reject invalid factors
+ok 65 - settings default to the documented matrix and reject invalid factors
+  ---
+  duration_ms: 0.400459
+  type: 'test'
+  ...
+# Subtest: every variant substitution matches the pinned source exactly once
+ok 66 - every variant substitution matches the pinned source exactly once
+  ---
+  duration_ms: 0.828583
+  type: 'test'
+  ...
+# Subtest: the ripple order variant changes one value and nothing else
+ok 67 - the ripple order variant changes one value and nothing else
+  ---
+  duration_ms: 0.364667
+  type: 'test'
+  ...
+# Subtest: layer variants remove exactly one water layer from the group
+ok 68 - layer variants remove exactly one water layer from the group
+  ---
+  duration_ms: 0.134458
+  type: 'test'
+  ...
+# Subtest: unexpected source fails instead of building silently
+ok 69 - unexpected source fails instead of building silently
+  ---
+  duration_ms: 0.180084
+  type: 'test'
+  ...
+# Subtest: file maps compare exactly
+ok 70 - file maps compare exactly
+  ---
+  duration_ms: 0.162417
+  type: 'test'
+  ...
+# Subtest: events count captures off the variant reference, with launch clustering
+ok 71 - events count captures off the variant reference, with launch clustering
+  ---
+  duration_ms: 0.279291
+  type: 'test'
+  ...
+# Subtest: a whole launch on another image is counted, not hidden
+ok 72 - a whole launch on another image is counted, not hidden
+  ---
+  duration_ms: 0.129375
+  type: 'test'
+  ...
+# Subtest: batches pool by variant and keep exits and errors
+ok 73 - batches pool by variant and keep exits and errors
+  ---
+  duration_ms: 0.416208
+  type: 'test'
+  ...
+# Subtest: Fisher exact test matches known values
+ok 74 - Fisher exact test matches known values
+  ---
+  duration_ms: 0.427875
+  type: 'test'
+  ...
+# Subtest: attribution finds which layer covers the changed pixels
+ok 75 - attribution finds which layer covers the changed pixels
+  ---
+  duration_ms: 0.467958
+  type: 'test'
+  ...
+# Subtest: archived QA_14 frames: the water alternative lies on the veil only
+ok 76 - archived QA_14 frames: the water alternative lies on the veil only
+  ---
+  duration_ms: 764.787375
+  type: 'test'
+  ...
+# Subtest: GL constants are the WebGL 2 values
+ok 77 - GL constants are the WebGL 2 values
+  ---
+  duration_ms: 0.666458
+  type: 'test'
+  ...
+# Subtest: target selection: only the 64×256 texture whose level-0 upload has the veil hash
+ok 78 - target selection: only the 64×256 texture whose level-0 upload has the veil hash
+  ---
+  duration_ms: 6.519333
+  type: 'test'
+  ...
+# Subtest: every arm writes the same two parameters after generation, with its own values
+ok 79 - every arm writes the same two parameters after generation, with its own values
+  ---
+  duration_ms: 0.740958
+  type: 'test'
+  ...
+# Subtest: draw-time checks: sampled veil draws pass, bound-but-unsampled draws are counted apart
+ok 80 - draw-time checks: sampled veil draws pass, bound-but-unsampled draws are counted apart
+  ---
+  duration_ms: 1.224625
+  type: 'test'
+  ...
+# Subtest: draw-time checks catch a reset limit, a sampler object and a draw before the override
+ok 81 - draw-time checks catch a reset limit, a sampler object and a draw before the override
+  ---
+  duration_ms: 0.776667
+  type: 'test'
+  ...
+# Subtest: injected tag goes first in <head> and strips back to production
+ok 82 - injected tag goes first in <head> and strips back to production
+  ---
+  duration_ms: 0.704167
+  type: 'test'
+  ...
+# Subtest: build checks: production equals dist and arms differ in index.html only
+ok 83 - build checks: production equals dist and arms differ in index.html only
+  ---
+  duration_ms: 0.21775
+  type: 'test'
+  ...
+# Subtest: bilinear at texel centres of level 0 returns the texels
+ok 84 - bilinear at texel centres of level 0 returns the texels
+  ---
+  duration_ms: 0.095834
+  type: 'test'
+  ...
+# Subtest: probeLevel names the level a textureLod probe sampled
+ok 85 - probeLevel names the level a textureLod probe sampled
+  ---
+  duration_ms: 94.648959
+  type: 'test'
+  ...
+# Subtest: expected levels per arm
+ok 86 - expected levels per arm
+  ---
+  duration_ms: 0.335459
+  type: 'test'
+  ...
+# Subtest: verifyArm accepts effective arms and flags an ineffective limit
+ok 87 - verifyArm accepts effective arms and flags an ineffective limit
+  ---
+  duration_ms: 527.905167
+  type: 'test'
+  ...
+# Subtest: instrumentation per launch from replay marks
+ok 88 - instrumentation per launch from replay marks
+  ---
+  duration_ms: 0.4485
+  type: 'test'
+  ...
+# Subtest: design: rotation balances positions over 18 batches
+ok 89 - design: rotation balances positions over 18 batches
+  ---
+  duration_ms: 0.125959
+  type: 'test'
+  ...
+# Subtest: plan: sparse-control threshold, decision categories and screening
+ok 90 - plan: sparse-control threshold, decision categories and screening
+  ---
+  duration_ms: 8.715333
+  type: 'test'
+  ...
+# Subtest: water change relative to the veil signal
+ok 91 - water change relative to the veil signal
+  ---
+  duration_ms: 0.642458
+  type: 'test'
+  ...
+# Subtest: PNG crops round-trip through decodePng
+ok 92 - PNG crops round-trip through decodePng
+  ---
+  duration_ms: 0.794958
+  type: 'test'
+  ...
+# Subtest: archived inspection: every arm effective, identical chains
+ok 93 - archived inspection: every arm effective, identical chains
+  ---
+  duration_ms: 9.798833
+  type: 'test'
+  ...
+# Subtest: every substitution matches the pinned source exactly once
+ok 94 - every substitution matches the pinned source exactly once
+  ---
+  duration_ms: 0.610084
+  type: 'test'
+  ...
+# Subtest: three filter constants are written by value
+ok 95 - three filter constants are written by value
+  ---
+  duration_ms: 0.282666
+  type: 'test'
+  ...
+# Subtest: each arm changes only the veil texture lines
+ok 96 - each arm changes only the veil texture lines
+  ---
+  duration_ms: 0.718208
+  type: 'test'
+  ...
+# Subtest: unexpected source fails instead of building
+ok 97 - unexpected source fails instead of building
+  ---
+  duration_ms: 0.197875
+  type: 'test'
+  ...
+# Subtest: build guards are shared with QA_15
+ok 98 - build guards are shared with QA_15
+  ---
+  duration_ms: 0.233666
+  type: 'test'
+  ...
+# Subtest: CPU chain runs 64 × 256 down to 1 × 1 with level 0 untouched
+ok 99 - CPU chain runs 64 × 256 down to 1 × 1 with level 0 untouched
+  ---
+  duration_ms: 14.318083
+  type: 'test'
+  ...
+# Subtest: CPU chain box filter and rounding, including one-texel widths
+ok 100 - CPU chain box filter and rounding, including one-texel widths
+  ---
+  duration_ms: 0.210125
+  type: 'test'
+  ...
+# Subtest: the injected chain source behaves like the tested function
+ok 101 - the injected chain source behaves like the tested function
+  ---
+  duration_ms: 0.528959
+  type: 'test'
+  ...
+# Subtest: level comparison counts texels, maximum and mean
+ok 102 - level comparison counts texels, maximum and mean
+  ---
+  duration_ms: 0.287542
+  type: 'test'
+  ...
+# Subtest: effective texture state is checked against each arm
+ok 103 - effective texture state is checked against each arm
+  ---
+  duration_ms: 0.511
+  type: 'test'
+  ...
+# Subtest: steady image is the most captured hash
+ok 104 - steady image is the most captured hash
+  ---
+  duration_ms: 0.097125
+  type: 'test'
+  ...
+# Subtest: contention, contrasts and retained failures
+ok 105 - contention, contrasts and retained failures
+  ---
+  duration_ms: 1.01775
+  type: 'test'
+  ...
+# Subtest: archived inspection: arms effective, level 0 shared, GPU levels within 2 of the CPU chain
+ok 106 - archived inspection: arms effective, level 0 shared, GPU levels within 2 of the CPU chain
+  ---
+  duration_ms: 13.705917
+  type: 'test'
+  ...
+# Subtest: other agents' Chrome is detected by executable, not by command text
+ok 107 - other agents' Chrome is detected by executable, not by command text
+  ---
+  duration_ms: 0.419
+  type: 'test'
+  ...
+# Subtest: rounding rules and the archived chain report are reproducible
+ok 108 - rounding rules and the archived chain report are reproducible
+  ---
+  duration_ms: 23.035416
+  type: 'test'
+  ...
+# Subtest: every veil substitution matches the pinned source exactly once
+ok 109 - every veil substitution matches the pinned source exactly once
+  ---
+  duration_ms: 0.439625
+  type: 'test'
+  ...
+# Subtest: each arm changes one veil property and nothing else
+ok 110 - each arm changes one veil property and nothing else
+  ---
+  duration_ms: 0.82875
+  type: 'test'
+  ...
+# Subtest: front-side writes three FrontSide by value
+ok 111 - front-side writes three FrontSide by value
+  ---
+  duration_ms: 0.049166
+  type: 'test'
+  ...
+# Subtest: unexpected source fails instead of building
+ok 112 - unexpected source fails instead of building
+  ---
+  duration_ms: 0.194875
+  type: 'test'
+  ...
+# Subtest: matched builds: control equals dist, variants differ only in JS
+ok 113 - matched builds: control equals dist, variants differ only in JS
+  ---
+  duration_ms: 0.363792
+  type: 'test'
+  ...
+# Subtest: rotation is a Latin square, then reversed
+ok 114 - rotation is a Latin square, then reversed
+  ---
+  duration_ms: 0.16475
+  type: 'test'
+  ...
+# Subtest: failed runs are retained and fail the campaign
+ok 115 - failed runs are retained and fail the campaign
+  ---
+  duration_ms: 0.351458
+  type: 'test'
+  ...
+# Subtest: event accounting per batch and launch
+ok 116 - event accounting per batch and launch
+  ---
+  duration_ms: 0.116292
+  type: 'test'
+  ...
+# Subtest: water and non-water events are told apart by the veil mask
+ok 117 - water and non-water events are told apart by the veil mask
+  ---
+  duration_ms: 0.433084
+  type: 'test'
+  ...
+# Subtest: water effect counts changed, hidden and off-water pixels
+ok 118 - water effect counts changed, hidden and off-water pixels
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  ...
+# Subtest: foreign headless browsers exclude this process tree
+ok 119 - foreign headless browsers exclude this process tree
+  ---
+  duration_ms: 0.185666
+  type: 'test'
+  ...
+# Subtest: each stream clears its rim and lands in the next basin
+ok 120 - each stream clears its rim and lands in the next basin
+  ---
+  duration_ms: 0.630083
+  type: 'test'
+  ...
+# Subtest: projected horn axis follows positive Three.js rotation about Y
+ok 121 - projected horn axis follows positive Three.js rotation about Y
+  ---
+  duration_ms: 0.310833
+  type: 'test'
+  ...
+# Subtest: all jets, ripples and splash arcs stay inside their receiving lips
+ok 122 - all jets, ripples and splash arcs stay inside their receiving lips
+  ---
+  duration_ms: 15.504208
+  type: 'test'
+  ...
+# Subtest: both edges of the water sheets follow each drop into the receiving bowl
+ok 123 - both edges of the water sheets follow each drop into the receiving bowl
+  ---
+  duration_ms: 2.712417
+  type: 'test'
+  ...
+# Subtest: 30 fps uses the available refresh slots without rounding drift
+ok 124 - 30 fps uses the available refresh slots without rounding drift
+  ---
+  duration_ms: 5.606375
+  type: 'test'
+  ...
+# Subtest: 60 fps uses the available refresh slots without rounding drift
+ok 125 - 60 fps uses the available refresh slots without rounding drift
+  ---
+  duration_ms: 3.812167
+  type: 'test'
+  ...
+# Subtest: no duplicate submissions with a frozen clock or burst after a stall
+ok 126 - no duplicate submissions with a frozen clock or burst after a stall
+  ---
+  duration_ms: 0.150125
+  type: 'test'
+  ...
+# Subtest: small refresh-rate offsets do not alternate short and long touch frames
+ok 127 - small refresh-rate offsets do not alternate short and long touch frames
+  ---
+  duration_ms: 0.600833
+  type: 'test'
+  ...
+# Subtest: flat-ground shoe contact and speed transitions at 30 Hz
+ok 128 - flat-ground shoe contact and speed transitions at 30 Hz
+  ---
+  duration_ms: 119.660917
+  type: 'test'
+  ...
+# Subtest: flat-ground shoe contact and speed transitions at 60 Hz
+ok 129 - flat-ground shoe contact and speed transitions at 60 Hz
+  ---
+  duration_ms: 87.67175
+  type: 'test'
+  ...
+# Subtest: walk, jog and sprint increase lift and elbow flex without changing phase on reset
+ok 130 - walk, jog and sprint increase lift and elbow flex without changing phase on reset
+  ---
+  duration_ms: 0.876416
+  type: 'test'
+  ...
+# Subtest: a blocked sprint settles both feet even with input held
+ok 131 - a blocked sprint settles both feet even with input held
+  ---
+  duration_ms: 27.269583
+  type: 'test'
+  ...
+# Subtest: a standing jump returns both shoes to ground without an extra recovery step
+ok 132 - a standing jump returns both shoes to ground without an extra recovery step
+  ---
+  duration_ms: 0.3555
+  type: 'test'
+  ...
+# Subtest: walking has one smooth weight transfer per step at 30 Hz
+ok 133 - walking has one smooth weight transfer per step at 30 Hz
+  ---
+  duration_ms: 1.162666
+  type: 'test'
+  ...
+# Subtest: walking has one smooth weight transfer per step at 60 Hz
+ok 134 - walking has one smooth weight transfer per step at 60 Hz
+  ---
+  duration_ms: 1.956916
+  type: 'test'
+  ...
+# Subtest: walking has one smooth weight transfer per step at 120 Hz
+ok 135 - walking has one smooth weight transfer per step at 120 Hz
+  ---
+  duration_ms: 4.717333
+  type: 'test'
+  ...
+# Subtest: garden trunks sit in lawns and furniture sits on pavement
+ok 136 - garden trunks sit in lawns and furniture sits on pavement
+  ---
+  duration_ms: 3.780292
+  type: 'test'
+  ...
+# Subtest: mapped paths keep at least 0.9 m clearance from fixed props
+ok 137 - mapped paths keep at least 0.9 m clearance from fixed props
+  ---
+  duration_ms: 3.794125
+  type: 'test'
+  ...
+# Subtest: palm rings keep a finite centered base and lean toward the crown
+ok 138 - palm rings keep a finite centered base and lean toward the crown
+  ---
+  duration_ms: 0.243042
+  type: 'test'
+  ...
+# Subtest: hanging runs connect neighboring collars and stay over turf
+ok 139 - hanging runs connect neighboring collars and stay over turf
+  ---
+  duration_ms: 0.335083
+  type: 'test'
+  ...
+# Subtest: palm footprints vary by location within the existing trunk allowance
+ok 140 - palm footprints vary by location within the existing trunk allowance
+  ---
+  duration_ms: 0.483333
+  type: 'test'
+  ...
+# Subtest: turf joins the paving inside the chains without covering the links
+ok 141 - turf joins the paving inside the chains without covering the links
+  ---
+  duration_ms: 2.676584
+  type: 'test'
+  ...
+# Subtest: two minutes of idle keep the root, both soles and the head bounded at 30 Hz
+ok 142 - two minutes of idle keep the root, both soles and the head bounded at 30 Hz
+  ---
+  duration_ms: 153.618166
+  type: 'test'
+  ...
+# Subtest: two minutes of idle keep the root, both soles and the head bounded at 60 Hz
+ok 143 - two minutes of idle keep the root, both soles and the head bounded at 60 Hz
+  ---
+  duration_ms: 168.846833
+  type: 'test'
+  ...
+# Subtest: two minutes of idle keep the root, both soles and the head bounded at 120 Hz
+ok 144 - two minutes of idle keep the root, both soles and the head bounded at 120 Hz
+  ---
+  duration_ms: 152.927291
+  type: 'test'
+  ...
+# Subtest: the same frames always give the same pose and zero time freezes it
+ok 145 - the same frames always give the same pose and zero time freezes it
+  ---
+  duration_ms: 69.275375
+  type: 'test'
+  ...
+# Subtest: reduced motion stands perfectly still and fades out an idle already under way
+ok 146 - reduced motion stands perfectly still and fades out an idle already under way
+  ---
+  duration_ms: 129.015916
+  type: 'test'
+  ...
+# Subtest: the first step leaves idle at once and walking matches a body that never idled
+ok 147 - the first step leaves idle at once and walking matches a body that never idled
+  ---
+  duration_ms: 108.542917
+  type: 'test'
+  ...
+# Subtest: breathing, gaze and weight shifts vary instead of looping
+ok 148 - breathing, gaze and weight shifts vary instead of looping
+  ---
+  duration_ms: 22.076
+  type: 'test'
+  ...
+# Subtest: breathing quickens after a sprint and recovers at rest
+ok 149 - breathing quickens after a sprint and recovers at rest
+  ---
+  duration_ms: 2.934458
+  type: 'test'
+  ...
+# Subtest: each device binding emits a single press and release, including future actions
+ok 150 - each device binding emits a single press and release, including future actions
+  ---
+  duration_ms: 0.966625
+  type: 'test'
+  ...
+# Subtest: lifting a thumb does not release a held keyboard action
+ok 151 - lifting a thumb does not release a held keyboard action
+  ---
+  duration_ms: 0.074125
+  type: 'test'
+  ...
+# Subtest: standing jump tucks, extends, absorbs contact and settles at 30 Hz
+ok 152 - standing jump tucks, extends, absorbs contact and settles at 30 Hz
+  ---
+  duration_ms: 11.73525
+  type: 'test'
+  ...
+# Subtest: walking, sprinting, interrupted input and stairs at 30 Hz
+ok 153 - walking, sprinting, interrupted input and stairs at 30 Hz
+  ---
+  duration_ms: 19.468583
+  type: 'test'
+  ...
+# Subtest: standing jump tucks, extends, absorbs contact and settles at 60 Hz
+ok 154 - standing jump tucks, extends, absorbs contact and settles at 60 Hz
+  ---
+  duration_ms: 8.907334
+  type: 'test'
+  ...
+# Subtest: walking, sprinting, interrupted input and stairs at 60 Hz
+ok 155 - walking, sprinting, interrupted input and stairs at 60 Hz
+  ---
+  duration_ms: 15.429041
+  type: 'test'
+  ...
+# Subtest: standing jump tucks, extends, absorbs contact and settles at 120 Hz
+ok 156 - standing jump tucks, extends, absorbs contact and settles at 120 Hz
+  ---
+  duration_ms: 14.007041
+  type: 'test'
+  ...
+# Subtest: walking, sprinting, interrupted input and stairs at 120 Hz
+ok 157 - walking, sprinting, interrupted input and stairs at 120 Hz
+  ---
+  duration_ms: 12.462333
+  type: 'test'
+  ...
+# Subtest: rig reset during a jump clears the airborne pose and height history
+ok 158 - rig reset during a jump clears the airborne pose and height history
+  ---
+  duration_ms: 67.47225
+  type: 'test'
+  ...
+# Subtest: the shipped leaf PNG is the QA_12 leaf A raster, byte for byte
+ok 159 - the shipped leaf PNG is the QA_12 leaf A raster, byte for byte
+  ---
+  duration_ms: 98.838916
+  type: 'test'
+  ...
+# Subtest: A and B rasters keep their archived differences and coverage
+ok 160 - A and B rasters keep their archived differences and coverage
+  ---
+  duration_ms: 32.873458
+  type: 'test'
+  ...
+# Subtest: one changed value in any channel is reported
+ok 161 - one changed value in any channel is reported
+  ---
+  duration_ms: 3.067458
+  type: 'test'
+  ...
+# Subtest: alpha crossing the cutout threshold counts as a coverage change
+ok 162 - alpha crossing the cutout threshold counts as a coverage change
+  ---
+  duration_ms: 3.075291
+  type: 'test'
+  ...
+# Subtest: orientation and size changes are detected
+ok 163 - orientation and size changes are detected
+  ---
+  duration_ms: 4.86875
+  type: 'test'
+  ...
+# Subtest: verifyAsset fails on a deliberately altered runtime copy
+ok 164 - verifyAsset fails on a deliberately altered runtime copy
+  ---
+  duration_ms: 25.679834
+  type: 'test'
+  ...
+# Subtest: runtime loads the PNG, not a canvas or archived evidence
+ok 165 - runtime loads the PNG, not a canvas or archived evidence
+  ---
+  duration_ms: 0.371333
+  type: 'test'
+  ...
+# Subtest: the build ships the leaf PNG unchanged
+ok 166 - the build ships the leaf PNG unchanged
+  ---
+  duration_ms: 0.210917
+  type: 'test'
+  ...
+# Subtest: nave finish preserves the walk, empty seal mount and four material batches
+ok 167 - nave finish preserves the walk, empty seal mount and four material batches
+  ---
+  duration_ms: 1186.734083
+  type: 'test'
+  ...
+# Subtest: the two rear rails meet the returns and the paving rises smoothly at sprint speed
+ok 168 - the two rear rails meet the returns and the paving rises smoothly at sprint speed
+  ---
+  duration_ms: 21.549667
+  type: 'test'
+  ...
+# Subtest: both approaches and the entire lane have open sightlines and solid returns
+ok 169 - both approaches and the entire lane have open sightlines and solid returns
+  ---
+  duration_ms: 2732.411875
+  type: 'test'
+  ...
+# Subtest: walk at 30 Hz from Santa Catalina
+ok 170 - walk at 30 Hz from Santa Catalina
+  ---
+  duration_ms: 444.83775
+  type: 'test'
+  ...
+# Subtest: walk at 30 Hz from San Francisco
+ok 171 - walk at 30 Hz from San Francisco
+  ---
+  duration_ms: 466.392042
+  type: 'test'
+  ...
+# Subtest: run at 60 Hz from Santa Catalina
+ok 172 - run at 60 Hz from Santa Catalina
+  ---
+  duration_ms: 84.161083
+  type: 'test'
+  ...
+# Subtest: run at 60 Hz from San Francisco
+ok 173 - run at 60 Hz from San Francisco
+  ---
+  duration_ms: 107.757125
+  type: 'test'
+  ...
+# Subtest: sprint at 30 Hz from Santa Catalina
+ok 174 - sprint at 30 Hz from Santa Catalina
+  ---
+  duration_ms: 84.584833
+  type: 'test'
+  ...
+# Subtest: sprint at 30 Hz from San Francisco
+ok 175 - sprint at 30 Hz from San Francisco
+  ---
+  duration_ms: 60.237041
+  type: 'test'
+  ...
+# Subtest: sprint at 120 Hz from Santa Catalina
+ok 176 - sprint at 120 Hz from Santa Catalina
+  ---
+  duration_ms: 65.721125
+  type: 'test'
+  ...
+# Subtest: sprint at 120 Hz from San Francisco
+ok 177 - sprint at 120 Hz from San Francisco
+  ---
+  duration_ms: 63.306042
+  type: 'test'
+  ...
+# Subtest: rear gate is closed and the lane never inherits nave labels or floor height
+ok 178 - rear gate is closed and the lane never inherits nave labels or floor height
+  ---
+  duration_ms: 5.700083
+  type: 'test'
+  ...
+# Subtest: both sidewalks on both streets match visual heights and ramp into each crossing
+ok 179 - both sidewalks on both streets match visual heights and ramp into each crossing
+  ---
+  duration_ms: 24.187209
+  type: 'test'
+  ...
+# Subtest: a 2.4 m clear route and the shop door axes remain accessible
+ok 180 - a 2.4 m clear route and the shop door axes remain accessible
+  ---
+  duration_ms: 26.973042
+  type: 'test'
+  ...
+# Subtest: tables and planters block sprint jumps, and orbiting stays below nearby canvas
+ok 181 - tables and planters block sprint jumps, and orbiting stays below nearby canvas
+  ---
+  duration_ms: 66.88525
+  type: 'test'
+  ...
+# Subtest: both widened streets reach the walls and the two pairs of iron leaves stay open
+ok 182 - both widened streets reach the walls and the two pairs of iron leaves stay open
+  ---
+  duration_ms: 59.13475
+  type: 'test'
+  ...
+# Subtest: both side arches stop a sprint jump from either face and both corners meet the forecourt
+ok 183 - both side arches stop a sprint jump from either face and both corners meet the forecourt
+  ---
+  duration_ms: 10.212792
+  type: 'test'
+  ...
+# Subtest: every walking route is clear ground, away from pigeons, stairs and the vendor
+ok 184 - every walking route is clear ground, away from pigeons, stairs and the vendor
+  ---
+  duration_ms: 1690.75975
+  type: 'test'
+  ...
+# Subtest: seats sit on benches and pews; browsers stand at clear shop fronts
+ok 185 - seats sit on benches and pews; browsers stand at clear shop fronts
+  ---
+  duration_ms: 18.775917
+  type: 'test'
+  ...
+# Subtest: residents look different and walkers never move in step
+ok 186 - residents look different and walkers never move in step
+  ---
+  duration_ms: 1917.29875
+  type: 'test'
+  ...
+# Subtest: walkers keep to clear ground and never pass through each other
+ok 187 - walkers keep to clear ground and never pass through each other
+  ---
+  duration_ms: 1769.747666
+  type: 'test'
+  ...
+# Subtest: walkers wait for a player on their path, then turn back; nobody stays inside the player
+ok 188 - walkers wait for a player on their path, then turn back; nobody stays inside the player
+  ---
+  duration_ms: 51.189125
+  type: 'test'
+  ...
+# Subtest: evacuation clears everyone, out of view when possible, and a new game restores them
+ok 189 - evacuation clears everyone, out of view when possible, and a new game restores them
+  ---
+  duration_ms: 256.220209
+  type: 'test'
+  ...
+# Subtest: reduced motion calms idle glances and breathing
+ok 190 - reduced motion calms idle glances and breathing
+  ---
+  duration_ms: 338.562583
+  type: 'test'
+  ...
+# Subtest: pigeons are untouched by residents
+ok 191 - pigeons are untouched by residents
+  ---
+  duration_ms: 353.770084
+  type: 'test'
+  ...
+# Subtest: pending residents cast no orphan shadows and readiness follows construction
+ok 192 - pending residents cast no orphan shadows and readiness follows construction
+  ---
+  duration_ms: 571.369875
+  type: 'test'
+  ...
+# Subtest: two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal
+ok 193 - two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal
+  ---
+  duration_ms: 773.130916
+  type: 'test'
+  ...
+# Subtest: bodies follow sex, age, build and stature; clothes cover them; a triangle budget
+ok 194 - bodies follow sex, age, build and stature; clothes cover them; a triangle budget
+  ---
+  duration_ms: 492.664834
+  type: 'test'
+  ...
+# Subtest: looks follow their rules
+ok 195 - looks follow their rules
+  ---
+  duration_ms: 0.67775
+  type: 'test'
+  ...
+# Subtest: main.ts updates residents with the player and camera and listens for evacuation
+ok 196 - main.ts updates residents with the player and camera and listens for evacuation
+  ---
+  duration_ms: 0.236333
+  type: 'test'
+  ...
+# Subtest: the guided tour settles residents and then holds every frame; a walking player brings them back to life
+ok 197 - the guided tour settles residents and then holds every frame; a walking player brings them back to life
+  ---
+  duration_ms: 776.868209
+  type: 'test'
+  ...
+# Subtest: walkers take continuous steps through route corners and reversals
+ok 198 - walkers take continuous steps through route corners and reversals
+  ---
+  duration_ms: 584.523958
+  type: 'test'
+  ...
+# Subtest: shop visitors ignore an upstairs player but yield even at exact ground overlap
+ok 199 - shop visitors ignore an upstairs player but yield even at exact ground overlap
+  ---
+  duration_ms: 0.69875
+  type: 'test'
+  ...
+# Subtest: customers cross both gates, use the sidewalk grades and pause by the terraces
+ok 200 - customers cross both gates, use the sidewalk grades and pause by the terraces
+  ---
+  duration_ms: 1095.688291
+  type: 'test'
+  ...
+# Subtest: terrace guests use unique faces and chairs within existing dining groups
+ok 201 - terrace guests use unique faces and chairs within existing dining groups
+  ---
+  duration_ms: 119.891792
+  type: 'test'
+  ...
+# Subtest: tablemates take turns gesturing and reduced motion softens the movement
+ok 202 - tablemates take turns gesturing and reduced motion softens the movement
+  ---
+  duration_ms: 508.656458
+  type: 'test'
+  ...
+# Subtest: portrait-specific builds stay independent of route, clothing and neighbouring residents
+ok 203 - portrait-specific builds stay independent of route, clothing and neighbouring residents
+  ---
+  duration_ms: 1.07125
+  type: 'test'
+  ...
+# Subtest: portrait measurements change the mesh while preserving the neck and limbs
+ok 204 - portrait measurements change the mesh while preserving the neck and limbs
+  ---
+  duration_ms: 10.690209
+  type: 'test'
+  ...
+# Subtest: short and tall builds fit finite clothing and both eyes at the supported limits
+ok 205 - short and tall builds fit finite clothing and both eyes at the supported limits
+  ---
+  duration_ms: 73.181584
+  type: 'test'
+  ...
+# Subtest: schoolchildren stay with adults and strollers clear passing pedestrians and scenery
+ok 206 - schoolchildren stay with adults and strollers clear passing pedestrians and scenery
+  ---
+  duration_ms: 1931.776
+  type: 'test'
+  ...
+# Subtest: wardrobe choices preserve identity and leave the shared mesh buffers untouched
+ok 207 - wardrobe choices preserve identity and leave the shared mesh buffers untouched
+  ---
+  duration_ms: 27.965
+  type: 'test'
+  ...
+# Subtest: cart wheels roll with travel, hands reach the grip and the guided tour holds still
+ok 208 - cart wheels roll with travel, hands reach the grip and the guided tour holds still
+  ---
+  duration_ms: 516.543583
+  type: 'test'
+  ...
+# Subtest: every flock home is open paving, clear of colliders and away from the nave
+ok 209 - every flock home is open paving, clear of colliders and away from the nave
+  ---
+  duration_ms: 36.291167
+  type: 'test'
+  ...
+# Subtest: the simulation is seeded and repeatable
+ok 210 - the simulation is seeded and repeatable
+  ---
+  duration_ms: 19.508208
+  type: 'test'
+  ...
+# Subtest: grounded birds peck and wander inside their home
+ok 211 - grounded birds peck and wander inside their home
+  ---
+  duration_ms: 10.055625
+  type: 'test'
+  ...
+# Subtest: a walking player alarms one flock at 3 m, a runner or sprinter from 5.5 m
+ok 212 - a walking player alarms one flock at 3 m, a runner or sprinter from 5.5 m
+  ---
+  duration_ms: 0.899208
+  type: 'test'
+  ...
+# Subtest: birds circle while the player lingers, then land back in their home
+ok 213 - birds circle while the player lingers, then land back in their home
+  ---
+  duration_ms: 32.981042
+  type: 'test'
+  ...
+# Subtest: a returning player interrupts the glide before touchdown
+ok 214 - a returning player interrupts the glide before touchdown
+  ---
+  duration_ms: 11.380917
+  type: 'test'
+  ...
+# Subtest: a tremor scatters every flock once and flight stays above the plaza, outside the Cathedral
+ok 215 - a tremor scatters every flock once and flight stays above the plaza, outside the Cathedral
+  ---
+  duration_ms: 27.111875
+  type: 'test'
+  ...
+# Subtest: reduced motion keeps escapes low, short and calm
+ok 216 - reduced motion keeps escapes low, short and calm
+  ---
+  duration_ms: 5.730333
+  type: 'test'
+  ...
+# Subtest: rendering uses three instanced draws without casting into static shadow maps and disposes them
+ok 217 - rendering uses three instanced draws without casting into static shadow maps and disposes them
+  ---
+  duration_ms: 25.562041
+  type: 'test'
+  ...
+# Subtest: main.ts feeds the walking player and tremor events, never the tour camera
+ok 218 - main.ts feeds the walking player and tremor events, never the tour camera
+  ---
+  duration_ms: 0.481792
+  type: 'test'
+  ...
+# Subtest: plaza viewpoints and approaches
+ok 219 - plaza viewpoints and approaches
+  ---
+  duration_ms: 22991.675833
+  type: 'test'
+  ...
+# Subtest: Flores tread surfaces and headroom agree with both runs
+ok 220 - Flores tread surfaces and headroom agree with both runs
+  ---
+  duration_ms: 199.324125
+  type: 'test'
+  ...
+# Subtest: Flores round trip, 15 bays at 60 Hz
+ok 221 - Flores round trip, 15 bays at 60 Hz
+  ---
+  duration_ms: 69.17925
+  type: 'test'
+  ...
+# Subtest: Flores round trip, 14 bays at 30 Hz
+ok 222 - Flores round trip, 14 bays at 30 Hz
+  ---
+  duration_ms: 27.972708
+  type: 'test'
+  ...
+# Subtest: Flores round trip, 17 bays at 30 Hz
+ok 223 - Flores round trip, 17 bays at 30 Hz
+  ---
+  duration_ms: 52.432666
+  type: 'test'
+  ...
+# Subtest: Municipal tread surfaces and headroom agree with both runs
+ok 224 - Municipal tread surfaces and headroom agree with both runs
+  ---
+  duration_ms: 85.462834
+  type: 'test'
+  ...
+# Subtest: Municipal round trip, 15 bays at 60 Hz
+ok 225 - Municipal round trip, 15 bays at 60 Hz
+  ---
+  duration_ms: 151.375417
+  type: 'test'
+  ...
+# Subtest: Municipal round trip, 14 bays at 30 Hz
+ok 226 - Municipal round trip, 14 bays at 30 Hz
+  ---
+  duration_ms: 41.426791
+  type: 'test'
+  ...
+# Subtest: Municipal round trip, 17 bays at 30 Hz
+ok 227 - Municipal round trip, 17 bays at 30 Hz
+  ---
+  duration_ms: 29.99775
+  type: 'test'
+  ...
+# Subtest: San Agustín tread surfaces and headroom agree with both runs
+ok 228 - San Agustín tread surfaces and headroom agree with both runs
+  ---
+  duration_ms: 231.41725
+  type: 'test'
+  ...
+# Subtest: San Agustín round trip, 15 bays at 60 Hz
+ok 229 - San Agustín round trip, 15 bays at 60 Hz
+  ---
+  duration_ms: 73.168083
+  type: 'test'
+  ...
+# Subtest: San Agustín round trip, 14 bays at 30 Hz
+ok 230 - San Agustín round trip, 14 bays at 30 Hz
+  ---
+  duration_ms: 11.192416
+  type: 'test'
+  ...
+# Subtest: San Agustín round trip, 17 bays at 30 Hz
+ok 231 - San Agustín round trip, 17 bays at 30 Hz
+  ---
+  duration_ms: 15.013834
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 30 Hz, direction 1
+ok 232 - continuous stair walk and alternating sole contacts 30 Hz, direction 1
+  ---
+  duration_ms: 85.251084
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 30 Hz, direction -1
+ok 233 - continuous stair walk and alternating sole contacts 30 Hz, direction -1
+  ---
+  duration_ms: 61.84125
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 60 Hz, direction 1
+ok 234 - continuous stair walk and alternating sole contacts 60 Hz, direction 1
+  ---
+  duration_ms: 122.042709
+  type: 'test'
+  ...
+# Subtest: continuous stair walk and alternating sole contacts 60 Hz, direction -1
+ok 235 - continuous stair walk and alternating sole contacts 60 Hz, direction -1
+  ---
+  duration_ms: 96.884541
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 30 Hz, direction 1
+ok 236 - continuous stair run and alternating sole contacts 30 Hz, direction 1
+  ---
+  duration_ms: 88.38025
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 30 Hz, direction -1
+ok 237 - continuous stair run and alternating sole contacts 30 Hz, direction -1
+  ---
+  duration_ms: 70.055541
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 60 Hz, direction 1
+ok 238 - continuous stair run and alternating sole contacts 60 Hz, direction 1
+  ---
+  duration_ms: 106.286625
+  type: 'test'
+  ...
+# Subtest: continuous stair run and alternating sole contacts 60 Hz, direction -1
+ok 239 - continuous stair run and alternating sole contacts 60 Hz, direction -1
+  ---
+  duration_ms: 95.8465
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 30 Hz, direction 1
+ok 240 - continuous stair sprint and alternating sole contacts 30 Hz, direction 1
+  ---
+  duration_ms: 106.431875
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 30 Hz, direction -1
+ok 241 - continuous stair sprint and alternating sole contacts 30 Hz, direction -1
+  ---
+  duration_ms: 49.07575
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 60 Hz, direction 1
+ok 242 - continuous stair sprint and alternating sole contacts 60 Hz, direction 1
+  ---
+  duration_ms: 63.961792
+  type: 'test'
+  ...
+# Subtest: continuous stair sprint and alternating sole contacts 60 Hz, direction -1
+ok 243 - continuous stair sprint and alternating sole contacts 60 Hz, direction -1
+  ---
+  duration_ms: 62.447041
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 30 Hz
+ok 244 - all three paces on every lower portal flight at 30 Hz
+  ---
+  duration_ms: 58.31875
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 60 Hz
+ok 245 - all three paces on every lower portal flight at 60 Hz
+  ---
+  duration_ms: 54.887083
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 120 Hz
+ok 246 - all three paces on every lower portal flight at 120 Hz
+  ---
+  duration_ms: 51.300583
+  type: 'test'
+  ...
+# Subtest: all three paces on every lower portal flight at 144 Hz
+ok 247 - all three paces on every lower portal flight at 144 Hz
+  ---
+  duration_ms: 80.235166
+  type: 'test'
+  ...
+# Subtest: each Part restores from its checkpoint with spawn, inventory, seals and mood
+ok 248 - each Part restores from its checkpoint with spawn, inventory, seals and mood
+  ---
+  duration_ms: 1.833875
+  type: 'test'
+  ...
+# Subtest: story events complete all five Parts and checkpoint each start
+ok 249 - story events complete all five Parts and checkpoint each start
+  ---
+  duration_ms: 0.973542
+  type: 'test'
+  ...
+# Subtest: Part 5 starts equipped whether or not the shotgun was taken
+ok 250 - Part 5 starts equipped whether or not the shotgun was taken
+  ---
+  duration_ms: 0.113583
+  type: 'test'
+  ...
+# Subtest: invalid transitions are rejected without changing state
+ok 251 - invalid transitions are rejected without changing state
+  ---
+  duration_ms: 0.542333
+  type: 'test'
+  ...
+# Subtest: every repeated trigger is a duplicate with no side effects
+ok 252 - every repeated trigger is a duplicate with no side effects
+  ---
+  duration_ms: 0.262791
+  type: 'test'
+  ...
+# Subtest: Part 2 seals follow the dusk rule and Part 5 seals accept all six orders
+ok 253 - Part 2 seals follow the dusk rule and Part 5 seals accept all six orders
+  ---
+  duration_ms: 0.556708
+  type: 'test'
+  ...
+# Subtest: raw input and malformed events are refused
+ok 254 - raw input and malformed events are refused
+  ---
+  duration_ms: 0.15775
+  type: 'test'
+  ...
+# Subtest: corrupt and unsupported checkpoints start a new game without losing the stored value
+ok 255 - corrupt and unsupported checkpoints start a new game without losing the stored value
+  ---
+  duration_ms: 0.39725
+  type: 'test'
+  ...
+# Subtest: denied, failing or missing storage keeps play in memory
+ok 256 - denied, failing or missing storage keeps play in memory
+  ---
+  duration_ms: 0.770667
+  type: 'test'
+  ...
+# Subtest: new game clears the checkpoint and all Part progress
+ok 257 - new game clears the checkpoint and all Part progress
+  ---
+  duration_ms: 0.365042
+  type: 'test'
+  ...
+# Subtest: listeners see changes in order, may send events and cannot break state
+ok 258 - listeners see changes in order, may send events and cannot break state
+  ---
+  duration_ms: 0.341916
+  type: 'test'
+  ...
+# Subtest: pure transitions never mutate input states
+ok 259 - pure transitions never mutate input states
+  ---
+  duration_ms: 69.551625
+  type: 'test'
+  ...
+# Subtest: locations stay configurable and puzzle facts stay unresolved
+ok 260 - locations stay configurable and puzzle facts stay unresolved
+  ---
+  duration_ms: 0.816417
+  type: 'test'
+  ...
+# Subtest: plaza and nave spawns stand on walkable ground clear of colliders
+ok 261 - plaza and nave spawns stand on walkable ground clear of colliders
+  ---
+  duration_ms: 11.799875
+  type: 'test'
+  ...
+# Subtest: the module stays standalone and its evidence matches
+ok 262 - the module stays standalone and its evidence matches
+  ---
+  duration_ms: 1.188208
+  type: 'test'
+  ...
+# Subtest: rain stays clear of every portal and restores dry surfaces without reinitialization
+ok 263 - rain stays clear of every portal and restores dry surfaces without reinitialization
+  ---
+  duration_ms: 479.291667
+  type: 'test'
+  ...
+# Subtest: the mirror stays active through each doorway and drops out behind solid walls
+ok 264 - the mirror stays active through each doorway and drops out behind solid walls
+  ---
+  duration_ms: 67.891875
+  type: 'test'
+  ...
+# Subtest: rain reaches the restaurant lane and four footways without entering the sheltered footprints
+ok 265 - rain reaches the restaurant lane and four footways without entering the sheltered footprints
+  ---
+  duration_ms: 736.335291
+  type: 'test'
+  ...
+# Subtest: lantern posts have solid bases and the brackets leave both sidewalks clear
+ok 266 - lantern posts have solid bases and the brackets leave both sidewalks clear
+  ---
+  duration_ms: 176.878458
+  type: 'test'
+  ...
+# Subtest: stations run in order from the plaza to the portal and match the mapped legs
+ok 267 - stations run in order from the plaza to the portal and match the mapped legs
+  ---
+  duration_ms: 0.735542
+  type: 'test'
+  ...
+# Subtest: the existing approach is untouched up to the rail and the section then follows the map
+ok 268 - the existing approach is untouched up to the rail and the section then follows the map
+  ---
+  duration_ms: 0.911167
+  type: 'test'
+  ...
+# Subtest: ground stays continuous in both directions, flat
+ok 269 - ground stays continuous in both directions, flat
+  ---
+  duration_ms: 237.841125
+  type: 'test'
+  ...
+# Subtest: ground stays continuous in both directions, graded
+ok 270 - ground stays continuous in both directions, graded
+  ---
+  duration_ms: 295.737208
+  type: 'test'
+  ...
+# Subtest: rounded corners keep a clear walk and closures seal every cross-street arm
+ok 271 - rounded corners keep a clear walk and closures seal every cross-street arm
+  ---
+  duration_ms: 0.294084
+  type: 'test'
+  ...
+# Subtest: only Moral carries traffic, one way toward decreasing X
+ok 272 - only Moral carries traffic, one way toward decreasing X
+  ---
+  duration_ms: 0.0705
+  type: 'test'
+  ...
+# Subtest: frontages, planters and clear paths leave the narrowest strip documented
+ok 273 - frontages, planters and clear paths leave the narrowest strip documented
+  ---
+  duration_ms: 0.298875
+  type: 'test'
+  ...
+# Subtest: church, park and memorial come from the frozen map
+ok 274 - church, park and memorial come from the frozen map
+  ---
+  duration_ms: 0.072375
+  type: 'test'
+  ...
+# Subtest: sightlines from the gate reach the portal and the tower above the low roofs
+ok 275 - sightlines from the gate reach the portal and the tower above the low roofs
+  ---
+  duration_ms: 7.758583
+  type: 'test'
+  ...
+# Subtest: widening one walk moves its wall, frontage, corners and closure together
+ok 276 - widening one walk moves its wall, frontage, corners and closure together
+  ---
+  duration_ms: 1.031125
+  type: 'test'
+  ...
+# Subtest: the factory is pure and leaves the default profile alone
+ok 277 - the factory is pure and leaves the default profile alone
+  ---
+  duration_ms: 2.344833
+  type: 'test'
+  ...
+# Subtest: street KTX2 maps have aligned mip chains and color transfer functions
+ok 278 - street KTX2 maps have aligned mip chains and color transfer functions
+  ---
+  duration_ms: 1.439167
+  type: 'test'
+  ...
+# Subtest: detail arriving in rain replaces both road materials without clearing the weather
+ok 279 - detail arriving in rain replaces both road materials without clearing the weather
+  ---
+  duration_ms: 304.941791
+  type: 'test'
+  ...
+# Subtest: arcade bounds follow rotated rows and only cull the player view
+ok 280 - arcade bounds follow rotated rows and only cull the player view
+  ---
+  duration_ms: 69.354084
+  type: 'test'
+  ...
+# Subtest: distant arcades retain all tile tops, arches and detail near either end
+ok 281 - distant arcades retain all tile tops, arches and detail near either end
+  ---
+  duration_ms: 466.65775
+  type: 'test'
+  ...
+# Subtest: arcade batches reuse vertices without invalid indices or missing surface attributes
+ok 282 - arcade batches reuse vertices without invalid indices or missing surface attributes
+  ---
+  duration_ms: 270.347625
+  type: 'test'
+  ...
+# Subtest: All three portals’ gallery seats leave an open frame and a clear aisle on both sides
+ok 283 - All three portals’ gallery seats leave an open frame and a clear aisle on both sides
+  ---
+  duration_ms: 1059.878875
+  type: 'test'
+  ...
+# Subtest: arcade ring profiles track each storey and Flores lanterns sit on their brackets
+ok 284 - arcade ring profiles track each storey and Flores lanterns sit on their brackets
+  ---
+  duration_ms: 385.422458
+  type: 'test'
+  ...
+# Subtest: arcade tiles have a continuous recessed edge and no buried bottom faces
+ok 285 - arcade tiles have a continuous recessed edge and no buried bottom faces
+  ---
+  duration_ms: 72.984208
+  type: 'test'
+  ...
+# Subtest: arcade draws trim only trailing hidden bays and restore the full shadow row
+ok 286 - arcade draws trim only trailing hidden bays and restore the full shadow row
+  ---
+  duration_ms: 49.327292
+  type: 'test'
+  ...
+# auto 1 WebGPU
+# 121,105,90,218,198,168,85,31,8
+# auto 2 WebGPU
+# 119,104,89,217,197,167,82,29,7
+# missing 1 WebGL 2
+# 121,105,90,218,198,168,85,31,8
+# missing 2 WebGL 2
+# 119,104,89,217,197,167,82,29,7
+# failed 1 WebGL 2
+# 121,105,90,218,198,168,85,31,8
+# Subtest: nested production renderer and fallback
+ok 287 - nested production renderer and fallback
+  ---
+  duration_ms: 3219.2235
+  type: 'test'
+  ...
+# Subtest: aggregation separates completed, in-flight, late and repeated requests
+ok 288 - aggregation separates completed, in-flight, late and repeated requests
+  ---
+  duration_ms: 2.369917
+  type: 'test'
+  ...
+# Subtest: browser measurement counts repeated, in-flight, late and on-demand requests
+ok 289 - browser measurement counts repeated, in-flight, late and on-demand requests
+  ---
+  duration_ms: 11007.859208
+  type: 'test'
+  ...
+# Subtest: chamfers preserve the masonry envelope and threshold height
+ok 290 - chamfers preserve the masonry envelope and threshold height
+  ---
+  duration_ms: 1.62275
+  type: 'test'
+  ...
+# Subtest: paving has staggered recessed joints, linear roughness and matching mipmaps
+ok 291 - paving has staggered recessed joints, linear roughness and matching mipmaps
+  ---
+  duration_ms: 173.535583
+  type: 'test'
+  ...
+# Subtest: street corners keep the crossings clear and step back to a visible far block
+ok 292 - street corners keep the crossings clear and step back to a visible far block
+  ---
+  duration_ms: 434.03375
+  type: 'test'
+  ...
+# Subtest: side street door panels stay opaque below inset fanlights within the street budget
+ok 293 - side street door panels stay opaque below inset fanlights within the street budget
+  ---
+  duration_ms: 331.963958
+  type: 'test'
+  ...
+# Subtest: terrace returns close setbacks and balcony rails face along the street
+ok 294 - terrace returns close setbacks and balcony rails face along the street
+  ---
+  duration_ms: 293.984708
+  type: 'test'
+  ...
+# Subtest: near street courses stop at joinery and contact follows actual trim edges
+ok 295 - near street courses stop at joinery and contact follows actual trim edges
+  ---
+  duration_ms: 249.094291
+  type: 'test'
+  ...
+# Subtest: wood panels and straps have sloping returns and separate surface finishes
+ok 296 - wood panels and straps have sloping returns and separate surface finishes
+  ---
+  duration_ms: 129.877709
+  type: 'test'
+  ...
+# 159.0.8154.110 {"backend":"WebGPU","exposure":0.86,"drawCalls":106,"triangles":1073096,"times":[1.3762560000000001,1.048576,0.98304,0.917504,0.917504,1.048576,1.3762560000000001,1.048576,0.917504,0.917504]}
+# Subtest: sunrise material study
+ok 297 - sunrise material study
+  ---
+  duration_ms: 3338.885084
+  type: 'test'
+  ...
+# Subtest: horizon closes at both elevations and wraps exactly once
+ok 298 - horizon closes at both elevations and wraps exactly once
+  ---
+  duration_ms: 0.553375
+  type: 'test'
+  ...
+# Subtest: fixed skyline vertices and eruption anchor match the surveyed bearings
+ok 299 - fixed skyline vertices and eruption anchor match the surveyed bearings
+  ---
+  duration_ms: 2.058125
+  type: 'test'
+  ...
+# Subtest: walk around the fountain, climb the central steps and return from the organ
+ok 300 - walk around the fountain, climb the central steps and return from the organ
+  ---
+  duration_ms: 381.979083
+  type: 'test'
+  ...
+# Subtest: all eight road barriers stop the capsule including during a sprint jump
+ok 301 - all eight road barriers stop the capsule including during a sprint jump
+  ---
+  duration_ms: 75.500208
+  type: 'test'
+  ...
+# Subtest: normalized speed, gravity, no double jump and sliding against the chain
+ok 302 - normalized speed, gravity, no double jump and sliding against the chain
+  ---
+  duration_ms: 10.058083
+  type: 'test'
+  ...
+# Subtest: benches, pews and altar block movement and leave room to reverse
+ok 303 - benches, pews and altar block movement and leave room to reverse
+  ---
+  duration_ms: 9.234292
+  type: 'test'
+  ...
+# Subtest: each arcade allows a full covered walk and stops at its piers
+ok 304 - each arcade allows a full covered walk and stops at its piers
+  ---
+  duration_ms: 49.901667
+  type: 'test'
+  ...
+# Subtest: both lateral Cathedral entrances allow returning through the gates
+ok 305 - both lateral Cathedral entrances allow returning through the gates
+  ---
+  duration_ms: 7.996083
+  type: 'test'
+  ...
+# Subtest: diagonal sprints into the four street corners leave a clear return
+ok 306 - diagonal sprints into the four street corners leave a clear return
+  ---
+  duration_ms: 32.878417
+  type: 'test'
+  ...
+# Subtest: Caminar accepts keyboard and touch, releases input and restores the guided tour
+ok 307 - Caminar accepts keyboard and touch, releases input and restores the guided tour
+  ---
+  duration_ms: 13437.787958
+  type: 'test'
+  ...
+# Subtest: no connected gap around the building and barrier perimeter
+ok 308 - no connected gap around the building and barrier perimeter
+  ---
+  duration_ms: 87.94675
+  type: 'test'
+  ...
+# Subtest: keyboard and analog travel agree through acceleration, sprint, reversal and braking
+ok 309 - keyboard and analog travel agree through acceleration, sprint, reversal and braking
+  ---
+  duration_ms: 77.67425
+  type: 'test'
+  ...
+# Subtest: braking finishes before reversing and focus reset cancels horizontal momentum only
+ok 310 - braking finishes before reversing and focus reset cancels horizontal momentum only
+  ---
+  duration_ms: 4.498167
+  type: 'test'
+  ...
+# Subtest: a head-on sprint stores no momentum against the fountain chain
+ok 311 - a head-on sprint stores no momentum against the fountain chain
+  ---
+  duration_ms: 3.056416
+  type: 'test'
+  ...
+# Subtest: diagonal and straight sprints have the same cruise speed
+ok 312 - diagonal and straight sprints have the same cruise speed
+  ---
+  duration_ms: 2.232708
+  type: 'test'
+  ...
+# Subtest: full input walks for two seconds, then runs; Shift sprints faster
+ok 313 - full input walks for two seconds, then runs; Shift sprints faster
+  ---
+  duration_ms: 31.761083
+  type: 'test'
+  ...
+# Subtest: releasing, easing off, reversing, stopping or hitting a wall restarts the walk
+ok 314 - releasing, easing off, reversing, stopping or hitting a wall restarts the walk
+  ---
+  duration_ms: 29.511041
+  type: 'test'
+  ...
+# Subtest: orbit and blocked input cannot steer idle feet, slides follow travel, braking anticipates a reversal
+ok 315 - orbit and blocked input cannot steer idle feet, slides follow travel, braking anticipates a reversal
+  ---
+  duration_ms: 0.428916
+  type: 'test'
+  ...
+# Subtest: bounded reversal, reduced lean and idle settle at 30 Hz
+ok 316 - bounded reversal, reduced lean and idle settle at 30 Hz
+  ---
+  duration_ms: 0.277291
+  type: 'test'
+  ...
+# Subtest: bounded reversal, reduced lean and idle settle at 60 Hz
+ok 317 - bounded reversal, reduced lean and idle settle at 60 Hz
+  ---
+  duration_ms: 0.07925
+  type: 'test'
+  ...
+# Subtest: bounded reversal, reduced lean and idle settle at 120 Hz
+ok 318 - bounded reversal, reduced lean and idle settle at 120 Hz
+  ---
+  duration_ms: 0.097834
+  type: 'test'
+  ...
+# Subtest: two sides mirror, zero time freezes and reset removes residual twist
+ok 319 - two sides mirror, zero time freezes and reset removes residual twist
+  ---
+  duration_ms: 316.613625
+  type: 'test'
+  ...
+# Subtest: identical images hash and compare as equal
+ok 320 - identical images hash and compare as equal
+  ---
+  duration_ms: 12.836958
+  type: 'test'
+  ...
+# Subtest: a one-step change in one channel of one pixel is caught exactly
+ok 321 - a one-step change in one channel of one pixel is caught exactly
+  ---
+  duration_ms: 6.02125
+  type: 'test'
+  ...
+# Subtest: several changes report channels, maxima, bounds and regions
+ok 322 - several changes report channels, maxima, bounds and regions
+  ---
+  duration_ms: 2.095417
+  type: 'test'
+  ...
+# Subtest: different sizes never compare as equal
+ok 323 - different sizes never compare as equal
+  ---
+  duration_ms: 0.1745
+  type: 'test'
+  ...
+# Subtest: variants and reproducibility group frames by exact hash
+ok 324 - variants and reproducibility group frames by exact hash
+  ---
+  duration_ms: 1.315458
+  type: 'test'
+  ...
+# Subtest: a deliberate change in an archived frame is found and located
+ok 325 - a deliberate change in an archived frame is found and located
+  ---
+  duration_ms: 99.949
+  type: 'test'
+  ...
+# Subtest: settings reject runs that cannot compare anything
+ok 326 - settings reject runs that cannot compare anything
+  ---
+  duration_ms: 2.036792
+  type: 'test'
+  ...
+# Subtest: the FX_05 archive matches its JSON and shows two WebGL 2 patterns
+ok 327 - the FX_05 archive matches its JSON and shows two WebGL 2 patterns
+  ---
+  duration_ms: 4563.104417
+  type: 'test'
+  ...
+1..327
+# tests 327
+# suites 0
+# pass 327
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62747.253834
+EXIT 0

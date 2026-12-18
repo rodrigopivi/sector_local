@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: stations run in order from the plaza to the portal and match the mapped legs
+ok 1 - stations run in order from the plaza to the portal and match the mapped legs
+  ---
+  duration_ms: 0.672917
+  type: 'test'
+  ...
+# Subtest: the existing approach is untouched up to the rail and the section then follows the map
+ok 2 - the existing approach is untouched up to the rail and the section then follows the map
+  ---
+  duration_ms: 0.798542
+  type: 'test'
+  ...
+# Subtest: ground stays continuous in both directions, flat
+ok 3 - ground stays continuous in both directions, flat
+  ---
+  duration_ms: 98.931167
+  type: 'test'
+  ...
+# Subtest: ground stays continuous in both directions, graded
+ok 4 - ground stays continuous in both directions, graded
+  ---
+  duration_ms: 92.867875
+  type: 'test'
+  ...
+# Subtest: rounded corners keep a clear walk and closures seal every cross-street arm
+ok 5 - rounded corners keep a clear walk and closures seal every cross-street arm
+  ---
+  duration_ms: 0.276375
+  type: 'test'
+  ...
+# Subtest: only Moral carries traffic, one way toward decreasing X
+ok 6 - only Moral carries traffic, one way toward decreasing X
+  ---
+  duration_ms: 0.061042
+  type: 'test'
+  ...
+# Subtest: frontages, planters and clear paths leave the narrowest strip documented
+ok 7 - frontages, planters and clear paths leave the narrowest strip documented
+  ---
+  duration_ms: 0.289417
+  type: 'test'
+  ...
+# Subtest: church, park and memorial come from the frozen map
+ok 8 - church, park and memorial come from the frozen map
+  ---
+  duration_ms: 0.067042
+  type: 'test'
+  ...
+# Subtest: sightlines from the gate reach the portal and the tower above the low roofs
+ok 9 - sightlines from the gate reach the portal and the tower above the low roofs
+  ---
+  duration_ms: 2.10225
+  type: 'test'
+  ...
+# Subtest: widening one walk moves its wall, frontage, corners and closure together
+ok 10 - widening one walk moves its wall, frontage, corners and closure together
+  ---
+  duration_ms: 0.83125
+  type: 'test'
+  ...
+# Subtest: the factory is pure and leaves the default profile alone
+ok 11 - the factory is pure and leaves the default profile alone
+  ---
+  duration_ms: 1.264916
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.083458
