@@ -14,6 +14,7 @@ Match the user's reference photographs of 18 December 2026 (Plaza San Francisco 
 - The Cathedral front steps on Plaza de Armas rise higher than the current six 12 cm treads.
 - The San Francisco atrium sits on a taller flight of about seven steps that wraps every exposed side, including the long garden side, with the fence on top.
 - At the user's direction, there is no ramp onto the San Francisco atrium. Strollers no longer reach the church landing.
+- The user's second report (screenshots 9 and 10 in `~/Desktop/more_issues`, with the garden-side photographs) adds two details. The side steps must run the whole garden side instead of ending part way. The sidewalk at the foot of the steps must follow the flight.
 
 Update the dependent terrain, collision, follow camera, rain, park paths, resident routes and nave or pew heights together. Plan the write scope at claim time.
 
