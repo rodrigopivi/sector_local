@@ -1,6 +1,6 @@
 # Plaza San Francisco brought to the main plaza's finish
 
-[Card](../../in-progress/ENV_44_FINISH_PLAZA_SAN_FRANCISCO.md) · [Park](../../../src/sanFrancisco/park.ts) · [Garden kit](../../../src/gardens.ts)
+[Card](../../done/ENV_44_FINISH_PLAZA_SAN_FRANCISCO.md) · [Park](../../../src/sanFrancisco/park.ts) · [Garden kit](../../../src/gardens.ts)
 
 The user and reviewers found the park far less photorealistic than the main plaza (18 December 2026).
 - **Before:** the park was built from flat-coloured boxes: green box beds with sphere "shrubs", slat-box benches, simple lamps, a plain cylinder basin with a cone, and a primitive statue.

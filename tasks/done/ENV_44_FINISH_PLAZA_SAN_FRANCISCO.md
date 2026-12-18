@@ -22,11 +22,9 @@ Keep the park paths, seats, lights, colliders and resident routes valid.
 
 ## Acceptance
 
-- [ ] Matched views of the park, basin and monument against the main plaza and the user's photographs, on both renderers in daylight and at night, show comparable materials and detail.
-- [ ] Seats, lamps, colliders, paths, residents and the stroller circuit stay valid. Draws, triangles, bytes and frame cost are recorded.
+- [x] Matched views of the park, basin and monument against the main plaza and the user's photographs, on both renderers in daylight and at night, show comparable materials and detail.
+- [x] Seats, lamps, colliders, paths, residents and the stroller circuit stay valid. Draws, triangles, bytes and frame cost are recorded.
 
 ## Evidence and handoff
 
-Pending
-
-Record the tested commit, checks, comparisons, remaining estimates and handoff in `tasks/evidence/ENV_44/README.md`.
+18 December 2026 • f0ab405. The park reuses the main plaza's garden kit: turf beds on grey sillar kerbs with clipped hedges, roses and iron hoops; the iron benches (seat 0.51 m) and three-lantern lamps; larger trees and palms. A moulded stone basin with water and a bronze San Francisco on a moulded pedestal replace the primitives. Views by day and night on both renderers against the main plaza: draws +6 to +11, frames 16.7 ms median, main plaza unchanged, entry +3.4 KB, no new assets. npm test 428/429 serial; the one failure, a WebGL 2 startup timeout, passed in isolation and belongs to CORE_10. The statue is a procedural approximation. Headless only. Merged locally at the user's request while the coordinator was away. [Evidence and limits](../evidence/ENV_44/README.md).
