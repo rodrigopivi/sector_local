@@ -508,7 +508,9 @@ export function portales(name:Portal,length:number,count:number,floor:number,sil
         for(const h of [1.33,2.99])box(sx,y+h,-5.28,pane,.052,.058,iron,plain)
         for(const h of [.94,3.39])box(sx,y+h,-5.35,pane+.17,.15,.87,plaster)
       }
-      box(0,y+3.89,-5, width+.52,.21,.36,frame,plain)
+      // Tenon the wood header into the stone instead of exposing
+      // its end grain on the face of the return.
+      box(0,y+3.89,-5,width+.36,.21,.36,frame,plain)
       if(y || variant===1) {
         box(0,y+1.98,face+.081,width-.07,3.55,.06,glass,plain)
         for(let k=-4;k<=4;k++)box(k*width/10,y+1.97,face+.14,.035,3.49,.045,iron,plain)

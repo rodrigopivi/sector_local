@@ -30,7 +30,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     E explorar · H pista · C centrar · P continuar</p>
     <p class="touch-help">Mueve un poco el círculo para caminar. Mantenlo en el borde 2 s para correr o arrástralo más allá para esprintar.
     Desliza otro dedo sobre la plaza para mirar alrededor.</p>
-    <button>Continuar</button>`
+    <button>Continuar</button>
+    <div class="sources">© OpenStreetMap contributors (ODbL) · Copernicus DEM</div>`
   document.body.append(toggle,hud,pause)
   const stick=hud.querySelector<HTMLButtonElement>('.pad')!
   const notice=hud.querySelector('output')!

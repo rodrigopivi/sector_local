@@ -54,7 +54,9 @@ export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,flo
       const z=frontage-i*pitch
       const end=i===0||i===count
       const axis=z+(i===0?-.36:i===count ? .36:0)
-      wall(axis,floor,.04,end ? .72:.38,roof,.18,trim)
+      // Project the leading pilaster past the storefront. Its end cap
+      // previously occupied the same plane as the front of the last bay.
+      wall(axis+(i===0?.035:0),floor,.04,i===0?.79:end?.72:.38,roof,.18,trim)
       wall(axis,.53,.11,end ? .85:.57,.88,.28,base)
       for(const y of [floor,roof]){
         wall(axis,y-.61,.12,end ? .86:.58,.24,.32,trim)
@@ -70,18 +72,22 @@ export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,flo
         const width=entry?2.19:y?1.61:1.42
         const h=top-sill,center=y+(sill+top)/2
         const side=(pitch-width)/2
-        wall(z,y+sill/2,-.29,pitch,sill,.58,tint)
-        wall(z,y+(floor+top)/2,-.29,pitch,floor-top,.58,tint)
+        // The shop wall already fills the first 42 cm. Shorten only
+        // the leading return so the window centres stay on their axes.
+        const inset=i===0?.42:0
+        wall(z-inset/2,y+sill/2,-.29,pitch-inset,sill,.58,tint)
+        wall(z-inset/2,y+(floor+top)/2,-.29,pitch-inset,floor-top,.58,tint)
         for(const a of sides){
-          wall(z+a*(width+side)/2,center,-.29,side,h,.58,tint)
+          const span=side-(a>0?inset:0)
+          wall(z+a*(width+span)/2,center,-.29,span,h,.58,tint)
           // Start at the masonry face. Avoid a second inner jamb in the reveal.
           wall(z+a*(width+.2)/2,center,.0625,.20,h,.125,trim)
         }
         if(!entry && !y)wall(z,.46,.02,pitch,.75,.13,base)
-        else if(entry)for(const a of sides)wall(z+a*(width+side)/2,.46,.02,side,.75,.13,base)
+        else if(entry)for(const a of sides)wall(z+a*(width+side+.2)/2,.46,.0425,side-.2,.75,.085,base)
         const balcony=y && i>0 && i<count-1 && (name!=='Flores'||i%2===1)
         if(!balcony)wall(z,y+sill,.09,width+.52,.17,.37,trim)
-        wall(z,y+top+.12,.06,width+.49,.24,.24,trim)
+        wall(z,y+top+.12,.09,width+.49,.24,.18,trim)
         wall(z,y+top+.28,.11,width+.73,.11,.41,trim)
         wall(z,center,-.62,width+.06,h+.11,.13,entry?frame:0x243035,true)
         for(const a of sides)wall(z+a*width*.461,center,-.51,.12,h,.14,frame,true)
