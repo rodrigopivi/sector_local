@@ -13,10 +13,10 @@ Use the owner's uneven_floor photos to model sloping streets and level church te
 
 ## Acceptance
 
-- [ ] Cathedral front, unequal side flights and level nave agree with player and resident heights.
-- [ ] Grade the passage with two short flights, landing and sloped bypass. Keep street joins and dining grounded.
-- [ ] Carry the grade to Zela and provide wrapping stairs and an accessible approach at the shared park edge. Check movement and matched views.
+- [x] Cathedral front, unequal side flights and level nave agree with player and resident heights.
+- [x] Grade the passage with two short flights, landing and sloped bypass. Keep street joins and dining grounded.
+- [x] Carry the grade to Zela and provide wrapping stairs and an accessible approach at the shared park edge. Check movement and matched views.
 
 ## Evidence and handoff
 
-Pending
+18 December 2026 • 34fd2d2 integrated at 184c3a4. npm test 367/367. Production build matched the worker byte for byte. Combined route and movement checks 95/95 including the final counts for the exposed flights. Scope and board passed. Headless WebGPU and WebGL 2. [Photo interpretation, matched views, provisional heights and integration notes](../evidence/ENV_40/README.md).
