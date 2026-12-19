@@ -12,9 +12,10 @@ Extend the playable route and keep the terminal view open beyond a credible boun
 
 ## Acceptance
 
-- [ ] Remove the temporary closure and check all crossings, side returns and gallery thresholds.
+- [ ] Remove the temporary closure and check all crossings, side returns and potential gallery entrances.
 - [ ] Respect the separate cycle axis. Agree routing with the bicycle owner and verify clearance.
 - [ ] Check distant ground, weather, camera, collision and names from both directions.
+- [ ] Keep the terminal closure before the Colón road axis. Count three south-side corridor locations and leave unverified access closed.
 
 ## Evidence and handoff
 

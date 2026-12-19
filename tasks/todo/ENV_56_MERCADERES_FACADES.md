@@ -15,6 +15,7 @@ Replace provisional lots with block-specific shopfronts and landmarks using shar
 - [ ] Inspect each side against the catalogue and record unresolved placements.
 - [ ] Verify actor-scale doors, recessed thresholds, balcony returns and level stepped bases.
 - [ ] Compare day and night close-ups and long views. Check overlaps, draw calls and bytes.
+- [ ] Verify bank and clock locations and record block-four coverage gaps before locking details. Keep unsupported placements adjustable.
 
 ## Evidence and handoff
 

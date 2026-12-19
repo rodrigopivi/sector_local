@@ -70,4 +70,4 @@ See the [Santa Catalina west walk](SANTA_CATALINA.md) for REF_07 and ENV_47.
 
 ## Mercaderes • east walk
 
-[Route, photos and review contract](MERCADERES.md) · REF_08 → ENV_53 layout → ENV_54 first block → ENV_55 crossings → ENV_56 façades → ENV_57 street life → QA_22. Keep the layout independent of bicycles. Check live reservations before opening the plaza rail.
+[Route, photos and review contract](MERCADERES.md) · REF_08 → [REF_09 review](evidence/REF_09/README.md) → ENV_53 layout → ENV_54 first block → ENV_55 crossings → ENV_56 façades → ENV_57 street life → QA_22. Keep the layout independent of bicycles. Check live reservations before opening the plaza rail.

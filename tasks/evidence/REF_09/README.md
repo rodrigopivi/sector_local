@@ -28,3 +28,5 @@ The north sidewalk ends at the rail. Removing just the barrier would expose a 95
 ## Baseline
 
 31/31 passed with localhost enabled, including keyboard and touch traversal. Reproduce with `node --test tests/barriers.test.mjs tests/streetJoins.test.mjs tests/streets.test.mjs tests/traversal.test.mjs tests/rain.test.mjs`. This covers the existing world only. The combined route, visual fit, frame cost and device checks remain future acceptance work.
+
+After ART_20 merged, repeated the height probes at 1ac4a71 and checked the 13 parked bicycle footprints in src/vehicles/parking.ts. No overlap with the northeast opening. The same command with tests/bicycleModel.test.mjs and tests/bicycle.test.mjs added passed 55/55. Live riding controls remain a separate integration check.
