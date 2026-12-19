@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ANIM_09
 Priority: required
-Owner: unassigned
-Writes: src/walk.ts, src/input.ts, src/follow.ts, src/main.ts, src/debug/index.ts, src/debug/README.md, tests/debug.test.mjs, tests/riding.integration.test.mjs, tasks/evidence/CORE_13
+Owner: iris
+Writes: src/walk.ts, src/input.ts, src/follow.ts, src/main.ts, src/rideControl.ts, src/style.css, src/debug/index.ts, src/debug/hooks.ts, src/debug/README.md, tests/debug.test.mjs, tests/follow.test.mjs, tests/riding.integration.test.mjs, tasks/evidence/CORE_13
 Blocked by: none
 
 ## Outcome
