@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: VEH_01
 Priority: required
 Owner: iris
-Writes: src/vehicles/bicycleModel.ts, src/vehicles/parking.ts, src/plaza.ts, src/sanFrancisco/park.ts, src/traversal.ts, tests/bicycleModel.test.mjs, tests/bicycle.test.mjs, tests/traversal.test.mjs, tasks/evidence/ART_20
+Writes: src/vehicles/bicycleModel.ts, src/vehicles/parking.ts, src/vehicles/README.md, src/plaza.ts, src/sanFrancisco/park.ts, src/traversal.ts, tests/bicycleModel.test.mjs, tests/bicycle.test.mjs, tests/traversal.test.mjs, tasks/evidence/ART_20
 Blocked by: none
 
 ## Outcome
