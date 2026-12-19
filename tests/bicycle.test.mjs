@@ -8,6 +8,12 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 const {createBicycle,BICYCLE}=await server.ssrLoadModule('/src/vehicles/bicycle.ts')
 const {groundSampler,collisionLayout}=await server.ssrLoadModule('/src/traversal.ts')
 const {district}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
+const {createTraversal}=await server.ssrLoadModule('/src/traversal.ts')
+const {estimates}=await server.ssrLoadModule('/src/plaza.ts')
+const {parkedBicycles}=await server.ssrLoadModule('/src/vehicles/parking.ts')
+const {parkedBicyclesMesh}=await server.ssrLoadModule('/src/vehicles/bicycleModel.ts')
+const {createRideControl}=await server.ssrLoadModule('/src/rideControl.ts')
+const {Scene}=await server.ssrLoadModule('three/webgpu')
 await server.close()
 
 const g=9.81
@@ -236,4 +242,78 @@ test('vehicle modules stay free of the renderer',()=>{
     const text=readFileSync(new URL('../src/vehicles/'+file,import.meta.url),'utf8')
     assert.ok(!/from ['"]three/.test(text),file)
   }
+})
+
+test('a contact that starts inside a collider is pushed out through the nearest face (VEH_02)',()=>{
+  // A post 1 m square; the bicycle starts with its rear contact disc centred
+  // inside the post's east half (0.35 east, 0.1 south of the centre), as a
+  // bicycle leaning on a lamp does. The disc sits a wheelbase half plus a
+  // tyre radius less its own radius behind the midpoint.
+  const post={x:0,z:0,top:Infinity,c:1,s:0,w:.5,d:.5}
+  const reach=BICYCLE.wheelbase/2+BICYCLE.wheelRadius-BICYCLE.halfWidth
+  const bike=createBicycle({ground:flat,blocks:[post],start:{x:.35,z:.1-reach,yaw:0},walkways:false,surface:()=>'paving'})
+  // Out through the east face: the contact disc clears the box by its radius.
+  assert.ok(Math.abs(bike.state.x-(.5+BICYCLE.halfWidth))<1e-3,'stepped east to '+bike.state.x)
+  assert.ok(Math.abs(bike.state.z-(.1-reach))<1e-9,'only sideways')
+  ride(bike,2,pedal)
+  assert.ok(bike.state.speed>1 && !bike.state.stopped,'rides away '+bike.state.speed)
+})
+
+test('every parked bicycle can be ridden at least 2 m from its spot (VEH_02)',()=>{
+  const all=createTraversal(estimates.bays,estimates.floor).blocks
+  const plans=[[pedal],[{...pedal,steer:1}],[{...pedal,steer:-1}],
+    [{drive:0,brake:1,steer:0},{...pedal,steer:1}],[{drive:0,brake:1,steer:0},{...pedal,steer:-1}]]
+  for(const p of parkedBicycles){
+    // The ridden bicycle's own parked collider leaves with it.
+    const blocks=all.filter(k=>!(Math.abs(k.x-p.x)<1e-6 && Math.abs(k.z-p.z)<1e-6))
+    let best=0
+    for(const plan of plans){
+      const bike=createBicycle({ground,blocks,start:{x:p.x,z:p.z,yaw:p.yaw},walkways:false})
+      for(const [i,c] of plan.entries())ride(bike,i<plan.length-1?1.5:4,c)
+      best=Math.max(best,Math.hypot(bike.state.x-p.x,bike.state.z-p.z))
+    }
+    assert.ok(best>=2,`${p.id}: at most ${best.toFixed(2)} m from its spot`)
+  }
+})
+
+test('getting on hides the parked copy and rolls a lamp bicycle clear without a jump (VEH_02)',()=>{
+  const scene=new Scene()
+  const main=parkedBicycles.filter(b=>b.plaza==='main')
+  const mesh=parkedBicyclesMesh(main,()=>.055)
+  scene.add(mesh)
+  const ride=createRideControl(scene)
+  const blocks=createTraversal(estimates.bays,estimates.floor).blocks
+  ride.attach(blocks)
+  const lamp=main.find(b=>b.stand==='lamp')
+  const [start,n]=mesh.userData.ranges.get(lamp.id)
+  const position=mesh.geometry.getAttribute('position')
+  const spread=()=>{
+    let lo=Infinity,hi=-Infinity
+    for(let i=start;i<start+n;i++){lo=Math.min(lo,position.getX(i));hi=Math.max(hi,position.getX(i))}
+    return hi-lo
+  }
+  assert.ok(spread()>.3,'parked copy drawn')
+  // Stand on the open side of the bicycle, away from the post.
+  const side=lamp.lean>0?-1:1,r={x:Math.cos(lamp.yaw),z:-Math.sin(lamp.yaw)}
+  const feet={x:lamp.x+r.x*side*.75,y:.055,z:lamp.z+r.z*side*.75}
+  const root={position:{x:0,y:0,z:0,set(x,y,z){Object.assign(this,{x,y,z})}},rotation:{y:0}}
+  const actor={root,reset(){},ride(){},pose(){}}
+  assert.equal(ride.mount(feet,actor),true)
+  assert.equal(spread(),0,'parked copy hidden while ridden')
+  // The vehicle starts clear of the post; the model and rider roll there
+  // through the mount clip, a frame at a time.
+  const model=scene.getObjectByName('Bicicleta '+lamp.id)
+  let last={x:lamp.x,z:lamp.z},biggest=0
+  const none={drive:0,brake:0,steer:0}
+  for(let i=0;i<60;i++){
+    ride.step(1/60,none,actor,false)
+    const at=model.position
+    biggest=Math.max(biggest,Math.hypot(at.x-last.x,at.z-last.z))
+    last={x:at.x,z:at.z}
+  }
+  const freed=Math.hypot(ride.state.x-lamp.x,ride.state.z-lamp.z)
+  assert.ok(freed>.3,'stepped clear of the post '+freed)
+  assert.ok(Math.abs(model.position.x-ride.state.x)<1e-9 && Math.abs(model.position.z-ride.state.z)<1e-9,'model at the vehicle after the clip')
+  assert.ok(biggest<.03,'no jump: largest step '+biggest.toFixed(3)+' m')
+  ride.forceOff()
 })

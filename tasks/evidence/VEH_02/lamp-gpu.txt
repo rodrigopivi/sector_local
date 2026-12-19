@@ -1,0 +1,5 @@
+gpu plaza-north-lamp freed 0.41 m; rode to 3.38 m from the spot at 2.63 m/s
+gpu plaza-west-lamp freed 0.41 m; rode to 3.60 m from the spot at 2.73 m/s
+gpu plaza-south-lamp freed 0.41 m; rode to 3.61 m from the spot at 2.73 m/s
+gpu sf-aisle-lamp freed 0.11 m; rode to 3.87 m from the spot at 2.71 m/s
+errors none
