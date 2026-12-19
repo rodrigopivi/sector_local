@@ -1,14 +1,14 @@
 # UI_01 — Localize settings
 
 Milestone: A3
-Depends on: INPUT_01
+Depends on: UI_02
 Priority: required
 Owner: unassigned
 Blocked by: none
 
 ## Outcome
 
-Build Spanish-first menus and English toggle, sensitivity, volume, quality, difficulty and readable prompts.
+Build Spanish-first menus and English toggle, volume, difficulty and readable prompts. Include the UI_02 camera and resolution controls in both languages.
 
 ## Acceptance
 
