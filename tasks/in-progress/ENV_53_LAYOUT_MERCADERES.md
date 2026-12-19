@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: REF_09
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/mercaderes/layout.ts, tests/mercaderesLayout.test.mjs, tasks/evidence/ENV_53
 Blocked by: none
 
