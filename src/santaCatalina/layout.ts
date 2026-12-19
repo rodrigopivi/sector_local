@@ -21,8 +21,13 @@ export const sides=[-1,1].map(sign=>{
   }))
   return {x,sign,runs,gaps,limit:x+sign*arm}
 })
+// REF_07 moral.jpg. The diagonal entrance faces southwest across Moral.
+export const chamfer={x:east,z:sides[1]!.runs[1]!.south,cut:2.6}
+export function cornerRise(u:number,v:number){
+  return district.profile.curbHeight*clamp01(u/1.8+v/1.6)+.01*clamp01(v/1.6)
+}
 export const closures=[
-  ...sides.flatMap(s=>s.gaps.map(({z})=>({axis:'x' as const,at:s.limit,lo:z-half,hi:z+half}))),
+  ...sides.filter(s=>s.sign<0).flatMap(s=>s.gaps.map(({z},i)=>({id:i===0?'moral-catalina':'outer',axis:'x' as const,at:s.limit,lo:z-half,hi:z+half}))),
   {axis:'z' as const,at:end,lo:west,hi:east},
 ]
 export const planters=Array.from({length:6},(_,i)=>({x:west+3.8,z:-135-i*7.6}))
@@ -34,6 +39,8 @@ export function clearance(x:number,z:number){
   let d=Math.min(x-west,east-x)
   for(const s of sides)for(const c of s.gaps)
     d=Math.max(d,Math.min((s.limit-x)*s.sign,(x-s.x)*s.sign+east-west,half-Math.abs(z-c.z)))
+  const u=x-chamfer.x,v=chamfer.z-z
+  d=Math.max(d,Math.min(half*2+v,u+east-west,(chamfer.cut-u-v)*Math.SQRT1_2))
   return Math.min(d,z-end)
 }
 export function catalinaName(x:number,z:number){
@@ -49,6 +56,8 @@ export function rise(distance:number,along:number){
 export function catalinaFloor(x:number,z:number){
   if(x> -20||z>start||clearance(x,z)<0)return
   const y=roadY(z)
+  if(x>=chamfer.x && z<=chamfer.z && x-chamfer.x+chamfer.z-z<=chamfer.cut)
+    return y+cornerRise(x-chamfer.x,chamfer.z-z)
   for(const s of sides){
     const d=(s.x-x)*s.sign
     if(d>=0&&d<curb)for(const r of s.runs)

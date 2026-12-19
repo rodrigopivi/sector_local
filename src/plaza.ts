@@ -1,3 +1,5 @@
+import {crossWalks,crossBuildings} from './crossStreets/build'
+import {links} from './crossStreets/layout'
 import {buildCatalina,catalinaWalks} from './santaCatalina/build'
 import { district } from './sanFrancisco/contracts'
 import { buildDistrict, routeWalks } from './sanFrancisco/route'
@@ -68,10 +70,11 @@ export async function plazaScene(detailed:boolean) {
   const garden=await gardens(slabs)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   const west=buildCatalina(sillar,garden.plantTrees)
-  const pools=districtPools([...avenue.lights,...west.lights])
+  const cross=crossBuildings(sillar)
+  const pools=districtPools([...avenue.lights,...west.lights,...cross.lights])
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
-  scene.add(streets(sillar),roadBarriers(),avenue.group,west.group)
+  scene.add(streets(sillar),roadBarriers(),avenue.group,west.group,cross.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
@@ -79,7 +82,8 @@ export async function plazaScene(detailed:boolean) {
   let preparing=false
   scene.onBeforeRender=()=>{
     const {x,y,z}=camera.position
-    const shared=preparing || y>8 || (z< -54 && z> -129)
+    cross.group.visible=preparing || y>8 || z< -112
+    const shared=preparing || links.some(l=>Math.abs(z-l.z)<13) || y>8 || (z< -54 && z> -129)
     avenue.group.visible=shared || x>48 || (z<=-129 && x> -20)
     west.group.visible=shared || x< -48 || (z<=-129 && x<=-20)
   }
@@ -101,7 +105,7 @@ export async function plazaScene(detailed:boolean) {
       await work
     }
     const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [avenue.group,west.group])
+    for(const group of [avenue.group,west.group,cross.group])
       group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
     for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
@@ -115,6 +119,7 @@ export async function plazaScene(detailed:boolean) {
   }
   pavedSurface(routeWalks())
   pavedSurface(catalinaWalks())
+  pavedSurface(crossWalks())
   pavedSurface(parkPaving())
   pavedSurface(passagePaving())
   pavedSurface(sidewalkPaving())

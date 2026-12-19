@@ -1,3 +1,4 @@
+import {linkAt,links,linkFloor} from './crossStreets/layout'
 import {catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
 import {stageMirror} from './renderer'
 import {walkingSurface} from './sanFrancisco/route'
@@ -33,6 +34,8 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
   if(z<district.profile.blendStart){
+    const link=linkAt(x,z)
+    if(link)return link.clearance(x,z)-.45
     if(x< -20)return westClearance(x,z)-.45
     if(z<precinct.south){
       const {west,east,north,front}=precinct
@@ -40,7 +43,7 @@ export function passageClearance(x:number,z:number){
     }
     const {edges}=district.section(z)
     let d=Math.min(x-edges[0],edges[3]-x)
-    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0,c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
+    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
     return d-.45
   }
   if(z> -67)return -1
@@ -94,7 +97,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const offset=z< -127?(catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
+    const offset=z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip,offset)
@@ -127,6 +130,11 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   for(let i=0;i<17000;i++){
     if(i%256===0)yield
     const z=-127+random()*(westEnd+127),x=-79+random()*45
+    if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+  }
+  for(const l of links)for(let i=0;i<(l.right-l.left)*18;i++){
+    if(i%256===0)yield
+    const x=l.left+random()*(l.right-l.left),z=l.z+random()*11-5.5
     if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
   }
   const geo=new BufferGeometry()

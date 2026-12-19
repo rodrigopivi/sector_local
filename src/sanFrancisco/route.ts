@@ -88,8 +88,9 @@ function perimeter({stone,layout}:BuilderInput){
   seam.position.set(57.59,3.38,-126)
   group.add(seam)
   for(const c of layout.crossings)for(const end of c.closures){
+    if(end.at<c.zone.x0)continue
     const backdrop=new Mesh(new BoxGeometry(1,8.1,16),stone)
-    backdrop.position.set(end.at+(end.at<c.zone.x0?-6:6),4,c.z)
+    backdrop.position.set(end.at+6,4,c.z)
     group.add(backdrop)
   }
   return {group,solids:solids.map(b=>({...b,top:b.top+gardenLevel+.5}))}

@@ -24,7 +24,7 @@ test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no par
     const {flow,step,road,sim}=setup()
     const arrivals=[]
     let last
-    for(let i=0;i<3000;i++){
+    for(let i=0;i<5400;i++){
       step(1)
       const car=flow.vehicle
       if(car){
@@ -32,7 +32,7 @@ test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no par
         else assert.ok(car.x<last)
         assert.equal(car.z,flow.z)
         assert.ok(car.z-car.d>road.z0 && car.z+car.d<road.z1)
-      }else if(last!==undefined)assert.ok(last+2.14<road.x0-5.5)
+      }else if(last!==undefined)assert.ok(last+2.14< -83)
       last=car?.x
       for(const id of ['ugarte','zela'])assert.equal(sim.crossings.state(id).held,false)
     }
@@ -53,11 +53,11 @@ test('pause freezes a pass, tour and restart release holds, reduced motion suppr
   step(1,null)
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
-  for(let i=0;i<600;i++)flow.update(.1,clear,true)
+  for(let i=0;i<900;i++)flow.update(.1,clear,true)
   assert.equal(flow.vehicle,undefined)
   step(160)
   assert.equal(flow.vehicle.x,x)
-  for(let i=0;i<600;i++)flow.update(.1,clear,true)
+  for(let i=0;i<900;i++)flow.update(.1,clear,true)
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
 })
@@ -77,6 +77,8 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
   step(1)
   assert.ok(flow.speed>0 && flow.speed<.2)
   step(230)
+  assert.ok(flow.vehicle.x<46 && flow.vehicle.x> -56)
+  step(550)
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
 })
@@ -84,7 +86,7 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
 test('live crowd clears multiple passes, including stroller nose and children',()=>{
   const {sim,flow,conflict}=setup()
   let passes=0,inside=false
-  for(let i=0;i<3000;i++){
+  for(let i=0;i<5400;i++){
     sim.update(.05,clear)
     flow.update(.05,clear)
     const b=flow.vehicle
@@ -129,7 +131,7 @@ test('visible rail banks leave the full body clear, including both mirrors',()=>
   for(let i=0;i<95;i++)traffic.update(.05,clear,false)
   const b=traffic.vehicle
   for(const dz of [-b.d,0,b.d]){
-    const ray=new Raycaster(new Vector3(100,.94,b.z+dz),new Vector3(-1,0,0),0,60)
+    const ray=new Raycaster(new Vector3(100,.94,b.z+dz),new Vector3(-1,0,0),0,185)
     assert.equal(ray.intersectObject(rails,true).length,0)
   }
 })

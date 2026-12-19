@@ -27,12 +27,13 @@ test('walk past the monastery to west Zela and back without a height jump',()=>{
   assert.equal(catalinaName(-62,portal),'Monasterio de Santa Catalina')
   assert.equal(catalinaName(65,portal),undefined)
 })
-test('each staggered junction leads to its own rail with rain overhead',()=>{
+test('only the outer arms end at rails with rain overhead',()=>{
   assert.deepEqual(sides.map(s=>s.gaps.map(g=>g.z)),[[-185.2,-288.4,-489.6],[-185.2,-308.7,-431.4]])
   for(const {sign,gaps,limit} of sides)for(const {z} of gaps){
     const p=player(-56,z)
     for(let i=0;i<200;i++)p.step(1/30,sign,0,true)
-    assert.ok(Math.abs(p.feet.x-limit+sign*.68)<.001)
+    if(sign>0)assert.ok(p.feet.x>limit+2)
+    else assert.ok(Math.abs(p.feet.x-limit+sign*.68)<.001)
     assert.ok(passageClearance(p.feet.x,z)>0)
     assert.equal(catalinaFloor(limit+sign,z),undefined)
     assert.ok(passageClearance(limit-sign*4,z+7)<0)

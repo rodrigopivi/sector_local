@@ -15,6 +15,7 @@ export type StreetBatch=ReturnType<typeof streetBatch>
 type Infill='ashlar'|'pier'|'head'|'sill'|'plinth'|'surround'
 // The fourth finish byte stores a ledge distance (0–39 or 255) on
 // masonry. Reserve the middle range for joinery in the same draw.
+const lantern=54
 const reveal=64, timber=128, crossGrain=160, forged=192, strap=224
 const joinery=[0x563e30,0x36504b,0x67402c,0x40494c]
 
@@ -67,7 +68,9 @@ export function streetBatch(detailed=false,glazing=false){
           else if(infill==='pier')shade=Y<1 ? .60+.26*exposure : .84+.16*exposure
           else if(infill==='sill' && Y>y)shade=.66+.24*exposure
         }
-        if(detailed && (wood || metal)){
+        if(detailed && tint===0xffdda2){
+          finish.push(255,255,0,lantern)
+        }else if(detailed && (wood || metal)){
           finish.push(255,255,spill(Y,lightY),metal ? forged : w>h && tint!==0x30231f ? crossGrain : timber)
         }else if(detailed && infill==='pier' && a && (jambs & (a<0 ? 4 : 8))){
           // Side faces see only the adjacent opening. Reuse the two
@@ -199,7 +202,7 @@ export function coursedStone(source:MeshStandardMaterial){
   // Use geometric normals here so the metal branch never samples the stone normal map.
   const edge=normalWorldGeometry.y.max(0).mul(.28).add(.045)
   const bounce=diffuseColor.rgb.mul(pool.add(fitted.select(.065,0)))
-  wall.emissiveNode=bounce.add(metal.select(edge.mul(.16),0)).mul(vec3(1,.57,.26)).mul(fixtures)
+  wall.emissiveNode=bounce.add(metal.select(edge.mul(.16),0)).add(tag.sub(lantern).abs().lessThan(.5).select(3,0)).mul(vec3(1,.57,.26)).mul(fixtures)
   return wall
 }
 
@@ -286,17 +289,50 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         piece(end,h+.45,-.13,.65,.12,.72,trim)
       }
     }
+    // REF_07. Deep window guards alternate with recessed double doors.
+    const historic=wash!==undefined
+    const gallery=historic && floors>1 && (wash===0xe89573 || seed%4===1)
+    if(historic){
+      if(seed%3!==1)for(let j=0;j<=count;j++){
+        const u=(j-count/2)*span+(j===0?.23:j===count?-.23:0)
+        piece(u,h/2,.087,.29,h,.18,trim,'surround')
+        for(const y of [.35,rise-.48,h-.42]){
+          piece(u,y,.135,.43,.19,.26,trim,'ashlar')
+          piece(u,y+.13,.16,.5,.07,.31,trim)
+        }
+      }
+      if(seed%2===0){
+        piece(0,h-.58,.11,width,.12,.34,trim)
+        const n=Math.floor(width/.38)
+        for(let i=0;i<n;i++)piece((i+.5-n/2)*width/n,h-.22,.24,.16,.22,.18,trim)
+      }
+      if(gallery){
+        const deck=rise+.68
+        piece(0,deck,.51,width,.19,1.05,0x563e30)
+        piece(0,deck+1,.98,width,.09,.1,0x563e30)
+        piece(0,deck+.19,.98,width,.06,.08,iron)
+        piece(0,h+.19,.56,width,.15,1.26,0x30231f)
+        for(let j=0;j<=count;j++){
+          const u=(j-count/2)*(width-.2)/count
+          piece(u,(h+deck)/2,.98,.095,h-deck,.095,0x563e30)
+          piece(u,deck-.26,.43,.13,.34,.78,0x563e30)
+        }
+        const n=Math.floor(width/.155)
+        for(let i=0;i<n;i++)piece((i+.5-n/2)*width/n,deck+.57,.98,.038,.86,.043,iron)
+      }
+    }
     const plinthHeight=.49+.065*(seed%4)
     const plinthColor=[0xb6a999,0x9d9287,0xafa394][seed%3]!
     for(let level=0;level<floors;level++){
       const base=level*rise
+      const finish=level&&wash===0xe89573?0xfff2da:tint
       if(level)course(base,.05,width,.17,.34,trim)
       const sill=level ? .68:.12, head=rise-.78
       const middle=base+(head+sill)/2
       const standardWidth=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
       const sideEntry=level===0 && count>1 ? (seed+2)%count : -1
-      course(base+head+.39,-.18,width,.78,.4,tint,'head')
-      course(base+sill/2,-.18,width,sill,.4,tint,'sill')
+      course(base+head+.39,-.18,width,.78,.4,finish,'head')
+      course(base+sill/2,-.18,width,sill,.4,finish,'sill')
       // Span the masonry between actual jambs so the smaller entry stays
       // centered under its window without leaving gaps at either end.
       const transom=base+head-.53
@@ -313,7 +349,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         const lit=illuminated(i)
         const edges=(i>0?1:0)|(i<count?2:0)
         const spillSides=level ? 0 : (illuminated(i-1)?4:0)|(lit?8:0)
-        piece(axis,middle,-.18,pier,head-sill,.4,tint,'pier',edges|spillSides,transom)
+        piece(axis,middle,-.18,pier,head-sill,.4,finish,'pier',edges|spillSides,transom)
         // Keep the low threshold visible across each opening. Distant
         // terraces need only the front face, close corners expose the ends.
         if(!level){
@@ -341,8 +377,14 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         }
         piece(c,middle,-.274,.093,head-sill,0,frame,undefined,0,lightY)
         piece(c,transom,-.255,w,.105,0,frame,undefined,0,lightY)
-        const balcony=near && level===1 && (seed+i)%3!==1
-        if(!level){
+        const balcony=near && !gallery && level===1 && (seed+i)%3!==1
+        if(historic && !level && i!==sideEntry && i!==Math.floor(count/2)){
+          piece(c,.39,-.05,w,.78,.32,0xa18e77,'plinth')
+          piece(c,.82,.06,w+.3,.14,.44,trim,'ashlar')
+          glazing.windowPane(x+nz*c-nx*.2,middle+.1,z-nx*c-nz*.2,nx,nz,w-.04,transom-.9,lit)
+          for(let j=-4;j<=4;j++)piece(c+j*w/9,(head+.86)/2,.16,.034,head-.86,.045,iron)
+          for(const y of [1.03,1.73,head-.2])piece(c,y,.17,w+.05,.049,.059,iron)
+        }else if(!level){
           function fitting(u:number,y:number,v:number,width:number,height:number,tint:number){
             if(near)masonry.raised(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,width,height,tint,lightY)
             else piece(u,y,v,width,height,0,tint)
@@ -351,6 +393,13 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
             fitting(c+sign*w*.25,(base+sill+transom)/2,-.295,w*.425,transom-base-sill-.24,frame)
           }
           fitting(c,base+1.03,-.26,w,.115,iron)
+          if(historic)for(const sign of [-1,1]){
+            for(const t of [.24,.74]){
+              const dy=transom-base-sill
+              fitting(c+sign*w*.25,base+sill+t*dy,-.248,w*.31,dy*.31,frame)
+            }
+            piece(c+sign*.13,1.18,-.208,.06,.23,.08,0xbb9665)
+          }
         }else{
           if(!balcony)piece(c,base+sill-.045,.115,w+.35,.135,near ? .37 : 0,trim)
           if((seed+i)%3===1)piece(c,middle,-.23,w,.074,0,frame)

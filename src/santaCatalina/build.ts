@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart,type Broadleaf} from '../broadleaf'
 import {district} from '../sanFrancisco/contracts'
 import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade'
-import {sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
+import {chamfer,cornerRise,sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
 
 // Triangulate each curb diagonally along the intersection of its two slopes.
 export function catalinaWalks(){
@@ -24,6 +24,12 @@ export function catalinaWalks(){
       }
     }
   }
+  // Break the apron at the two ramp creases used by cornerRise.
+  const {x,z,cut}=chamfer
+  const start=pos.length/3
+  for(const [u,v] of [[0,0],[1.8,0],[cut,0],[cut-1.6,1.6],[0,1.6],[0,cut]] as const)
+    pos.push(x+u,roadY(z-v)+cornerRise(u,v),z-v)
+  for(const i of [0,1,4,1,2,3,1,3,4,4,3,5])indices.push(start+i)
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(pos,3))
   g.setAttribute('uv',new Float32BufferAttribute(new Float32Array(pos.length/3*2),2))
@@ -57,18 +63,43 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
     if(!convent)for(let j=0;j<count;j++){
       const z=south-(j+.5)*width,seed=i*11+j*5+4+s.sign
       const moral=i===1&&j===0,ugarte=i===1&&j===count-1,reyna=i===3&&!j&&s.sign>0
-      const tint=moral?0xe89573:ugarte?0xe4ae4c:reyna?0xffecce:undefined
+      const tint=moral&&s.sign>0?0xe89573:ugarte?0xe4ae4c:reyna?0xffecce:undefined
       const h=moral?9.1:ugarte?5.6:reyna?10.2:heights[seed%heights.length]!
-      front(s.x,z,-s.sign,0,width,h,seed,true,0,tint)
+      const cut=moral&&s.sign>0?chamfer.cut:0
+      front(s.x,z-cut/2,-s.sign,0,width-cut,h,seed,true,0,tint??[0xe7dac5,0xf7eada,0xd3bda6,0xead9ba][seed%4])
       // A recessed backing closes differences in neighbouring roof heights.
-      m.box(s.x+s.sign*5,h/2-.1,z,-s.sign,0,width,h,8,tint??0xdecdb7,'ashlar')
+      m.box(s.x+s.sign*5,h/2-.1,z-cut/2,-s.sign,0,width-cut,h,8,tint??0xdecdb7,'ashlar')
       levels.push(roadY(z))
     }
     for(const dir of [-1,1]){
       const edge=dir===1?south:north
       if((dir===1&&!i)||(dir===-1&&north===end))continue
       if(convent)m.box(s.x-arm/2,3,edge-dir*.46,0,dir,arm,6.2,.92,0xc2ac8a,'ashlar')
-      else front(s.x+s.sign*arm/2,edge,0,dir,arm,6.7,21+i+dir,true,-s.sign*dir)
+      else{
+        const gallery=i===1&&dir===1&&s.sign>0
+        const cut=gallery?chamfer.cut:0
+        front(s.x+s.sign*(arm+cut)/2,edge,0,dir,arm-cut,gallery?9.1:6.7,21+i+dir,true,gallery?0:-s.sign*dir,
+          gallery?0xe89573:0xe2d0b5)
+        if(gallery){
+          const x=s.x+cut/2,z=edge-cut/2,n=Math.SQRT1_2
+          front(x,z,-n,n,cut*Math.SQRT2,9.1,18,true,0,0xe89573)
+          // Fanlight grille and arched moulding above the diagonal doorway.
+          for(let i=-5;i<=5;i++){
+            const u=i*.17,h=Math.sqrt(1-u*u)
+            m.box(x+n*(u-.14),3.12+h/2,z+n*(u+.14),-n,n,.038,h,.05,0x292929)
+          }
+          part(new TorusGeometry(1.04,.11,8,32,Math.PI).rotateY(-Math.PI/4),
+            x-.14,3.22,z+.14,0xffedd4)
+          // The deck and canopy extend into both end mitres.
+          for(const sign of [-1,1]){
+            const a=x+sign*n*cut*n,b=z+sign*n*cut*n
+            for(const [y,depth,h] of [[5.23,1,.19],[9.29,1.15,.15]] as const){
+              const d=depth*.4
+              m.box(a-n*d,y,b+n*d,-n,n,depth*.85,h,depth*.85,0x563e30)
+            }
+          }
+        }
+      }
     }
     if(convent){
       const returns=m.mesh(wall),p=returns.geometry.getAttribute('position')
@@ -87,7 +118,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
     }
   }
   const m=streetBatch(true),box=m.box
-  const stoneTint=0xc6b295,cap=0xe1cdb0,iron=0x292929
+  const stoneTint=0xb8aa97,cap=0xdbcbb3,iron=0x292929
   for(const s of sides)for(const r of s.runs){
     const length=r.south-r.north-2*ramp
     box(s.x-s.sign*(curb-bevel-.055),.107,(r.south+r.north)/2,1,0,length,.007,.11,0xd3a045)
@@ -98,8 +129,31 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
   for(const [a,b,h] of [[enc.south,-315.8,6.4],[-315.8,-355.2,12.7],[-355.2,-374,11.2],
     [-374,-398,7.4],[-398,-439,6.6],[-439,enc.north,5.9]] as const){
     const z=(a+b)/2,w=a-b
-    box(x-.63,h/2,z,1,0,w,h,1.26,stoneTint,'ashlar')
-    box(x-.64,.48,z,1,0,w,.96,1.34,0x9d886c,'plinth')
+    // Cut through the visitor bay. The exterior grille remains the play limit.
+    const visitor=a===enc.south
+    const spans=visitor?[[a,portal+1.8],[portal-1.8,b]]:[[a,b]]
+    for(const [hi,lo] of spans as [number,number][]){
+      const length=hi-lo,mid=(hi+lo)/2
+      box(x-.63,h/2,mid,1,0,length,h,1.26,stoneTint,'ashlar')
+      box(x-.64,.48,mid,1,0,length,.96,1.34,0x827969,'plinth')
+      // Individually tinted, staggered courses at pedestrian height.
+      for(let row=0;row<6;row++){
+        const y=.96+(row+.5)*.405
+        for(let j=0;j*.87<length+.435;j++){
+          const first=j*.87-(row%2)*.435,last=Math.min(length,first+.87)
+          const start=Math.max(0,first),width=last-start
+          if(width<.025)continue
+          const tone=[0xb4a693,0xb8ac99,0xbdae9c,0xb2a18b,0xafa08c][(row*17+j*13+row*j)%5]!
+          box(x+.003,y,hi-start-width/2,1,0,width-.011,.397,.018,tone)
+        }
+      }
+    }
+    if(visitor){
+      for(let j=0;j<42;j++){
+        const u=3.6*((j+.5)/42-.5),head=2.7+Math.sqrt(3.24-u*u)
+        box(x-.63,(head+h)/2,portal+u,1,0,3.6/42,h-head,1.26,stoneTint,'ashlar')
+      }
+    }
     box(x-.55,h-.15,z,1,0,w+.02,.3,1.5,cap,'ashlar')
     if(h<9)box(x+.07,h-1.37,z,1,0,w,.14,.22,0xac9578,'ashlar')
     if(h>9)box(x-6,h/2,z,1,0,w,h-.25,10,stoneTint,'ashlar')
@@ -123,19 +177,40 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
       box(v+.085,y,z+d*(r+.11),1,0,.48,.18,.46,cap,'ashlar')
     }
   }
-  arch(portal,2.7,1.8,0,true)
+  // Double archivolt, projecting keystone and recessed vermilion vestibule.
+  for(const [r,t] of [[1.88,.125],[2.06,.056],[2.17,.04]] as const)
+    part(new TorusGeometry(r,t,8,44,Math.PI).rotateY(Math.PI/2),x+.11,2.79,portal,cap)
+  for(const sign of [-1,1]){
+    box(x+.08,1.4,portal+sign*1.9,1,0,.28,2.8,.29,cap,'ashlar')
+    for(const h of [.31,2.64,2.78])box(x+.11,h,portal+sign*1.92,1,0,.52,.125,.39,cap,'ashlar')
+    box(x-3,2.72,portal+sign*1.92,1,0,.27,5.6,5.4,0x963e30)
+    box(x-5.42,1.56,portal+sign*1.14,1,0,.21,3.14,.24,0x963e30)
+    box(x-5.36,3.12,portal+sign*1.14,1,0,.42,.15,.32,cap)
+  }
+  box(x-3,.031,portal,1,0,3.62,.14,6,0x827462)
+  box(x-5.76,2.8,portal,1,0,4,5.8,.28,0x963e30)
+  box(x-5.55,1.58,portal,1,0,2.16,3.16,.11,0x30231f)
+  for(let i=-10;i<=10;i++){
+    const u=i*.17,h=2.68+Math.sqrt(3.24-u*u)
+    box(x-.08,h/2,portal+u,1,0,.034,h,.04,iron)
+  }
+  for(const h of [.27,1.17,2.68])box(x-.05,h,portal,1,0,3.62,.056,.048,iron)
+  for(let i=0;i<5;i++)box(x+.18,4.76+i*.135,portal,1,0,.24+i*.1,.132,.33,cap,'ashlar')
   arch(-337,3.7,1.39,0,true)
   arch(-337,9.1,.72,7.5,false)
   for(const z of [portal,-337]){
     box(x+.1,5.5,z,1,0,5.3,.23,.5,cap,'ashlar')
     box(x+.1,5.78,z,1,0,5,.28,.36,stoneTint,'ashlar')
   }
-  arch(portal,6.16,.48,5.88,false)
+  arch(portal,6.8,.47,5.94,false)
+  box(x+.25,5.94,portal,1,0,1.29,.16,.52,cap)
+  box(x+.23,6.64,portal,1,0,.077,.93,.095,0xc6a46e)
+  box(x+.23,6.81,portal,1,0,.57,.075,.095,0xc6a46e)
   part(new TorusGeometry(2.48,.17,8,36,Math.PI).rotateY(Math.PI/2),x+.14,5.69,portal,stoneTint)
   // Fill the curved crest to the underside of its moulding.
   for(let j=0;j<32;j++){
     const u=5*((j+.5)/32-.5),h=Math.sqrt(6.25-u*u)
-    box(x-.52,5.7+h/2,portal+u,1,0,5/32,h,1.04,stoneTint,'ashlar')
+    box(x-.53,5.7+h/2,portal+u,1,0,5/32,h,1.04,stoneTint,'ashlar')
   }
   for(const dz of [-1,1]){
     for(const [z,r,h] of [[portal,2.25,5.4],[-337,2.05,5.35]] as const){
@@ -143,7 +218,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
       for(const y of [.36,h-.18])box(x+.16,y,z+dz*r,1,0,.5,.35,.43,cap,'ashlar')
     }
   }
-  for(const z of [portal,-337]){
+  for(const z of [-337]){
     box(x+.123,1.35,z,1,0,.045,2.7,.03,iron)
     for(const dz of [-.19,.19])box(x+.153,1.42,z+dz,1,0,.078,.21,.06,iron)
   }
@@ -166,7 +241,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
     box(cx,h+r*.74+1,cz,1,0,.94,.09,.09,iron)
   }
   // Recessed end elevations beyond the safety rails.
-  for(const s of sides)for(const c of s.gaps)
+  for(const s of sides)if(s.sign<0)for(const c of s.gaps)
     box(s.limit+s.sign*5,4,c.z,1,0,2*half+12,8,2,0xddceb8,'ashlar')
   box(-57,4,end-12,0,1,46,8,2,stoneTint,'ashlar')
   for(const p of planters){

@@ -1,3 +1,4 @@
+import {westExit,base,grade} from '../crossStreets/layout'
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute,
   Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry,
@@ -18,7 +19,7 @@ export function moralFlow({crossings,people}:Crowd){
   const c=crossings.list.find(c=>c.id==='moral')
   if(!c || c.traffic?.direction.x!==-1 || c.traffic.direction.z!==0)return
   const {road,conflict}=c
-  const z=road.z0+1.8,start=road.x1+9,end=road.x0-9
+  const z=road.z0+1.8,start=road.x1+9,end=westExit-9
   const box:Block={x:start,z,w:half,d:width,c:1,s:0,top:district.section(z).street+1.55}
   let active=false,held=false,delay=3,index=0,speed=0
   function hold(on:boolean){
@@ -63,6 +64,7 @@ export function moralFlow({crossings,people}:Crowd){
     const target=Math.min(cruise,Math.sqrt(2*3*Math.max(0,room-.05)))
     speed=Math.max(0,Math.min(speed+2.3*t,Math.max(speed-4*t,target),room/t))
     box.x-=speed*t
+    box.top=base(box.x,z)+1.55
     if(box.x<=end){
       hold(false);active=false;speed=0
       delay=[17,26,13,22][index%4]!
@@ -184,11 +186,10 @@ export function moralTraffic(crowd:Crowd){
   root.name='Calle Moral'
   car.root.visible=false
   root.add(car.root)
-  const y=district.section(z).street
   // Recesses behind the playable rails mask arrivals at the map backdrops.
   const ends=batch()
   for(const s of [-1,1]){
-    const x=s===1?road.x1:road.x0
+    const x=s===1?road.x1:westExit,y=base(x,z)
     ends.box(x+s*3,y-.09,z,6,.17,4,0x48464a)
     for(const k of [-1,1])ends.box(x+s*3,y+1.4,z+k*1.85,6,2.8,.45,0xbcb0a2)
     ends.box(x+s*3,y+3.55,z,6,1.6,4.2,0xd7ccba)
@@ -207,7 +208,8 @@ export function moralTraffic(crowd:Crowd){
     const b=flow.vehicle
     car.root.visible=!!b
     if(!b)return
-    car.root.position.set(b.x,y,z)
+    car.root.position.set(b.x,base(b.x,z),z)
+    car.root.rotation.z=Math.atan2(grade(b.x+1.35)-grade(b.x-1.35),2.7)
     car.paint.material.color.setHex(flow.paint)
     car.front.rotation.z=car.back.rotation.z=-b.x/.322
   }

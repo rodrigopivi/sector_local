@@ -14,7 +14,7 @@ export const exits=[
   {axis:'x',at:74,lo:-72,hi:-56.2},
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   {axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66},
-  ...district.closures,...westClosures,
+  ...district.closures.filter(e=>e.id.endsWith('-east')),...westClosures,
 ] as const
 const footDepth=.72
 

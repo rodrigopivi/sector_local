@@ -8,11 +8,11 @@ const {district}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 const {westGrade}=await server.ssrLoadModule('/src/elevations.ts')
 await server.close()
 
-test('nineteen street closures match their visible rails and stop fast steps in either direction',()=>{
+test('thirteen street closures match their visible rails and stop fast steps in either direction',()=>{
   const group=roadBarriers()
   group.updateMatrixWorld()
-  assert.equal(group.children.length,19)
-  assert.equal(exits.length,19)
+  assert.equal(group.children.length,13)
+  assert.equal(exits.length,13)
   for(const {axis,at,lo,hi} of exits){
     const along=axis==='x'?'z':'x'
     for(const direction of [-1,1]){

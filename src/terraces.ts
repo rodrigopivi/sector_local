@@ -1,3 +1,4 @@
+import {grade,gradeStart,gradeEnd} from './crossStreets/layout'
 import {BoxGeometry,BufferGeometry,Float32BufferAttribute,PlaneGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
@@ -61,10 +62,10 @@ export function passagePaving(){
 export function cobbles(){
   // Bury the underlying road below both stepped runs. The flank
   // slabs tie back into the cobbles at the shop and rear wall lines.
-  const xs=[-150,passageGrade.start-1,passageGrade.start,passageGrade.end,passageGrade.end+1,150]
-  const zs=[-550,...district.crossings.map(c=>c.z).reverse(),district.profile.blendStart,lane.shops,-123,-118,lane.rear,lane.rear+1.2,-74,150]
+  const xs=[-150,gradeStart,passageGrade.start-1,passageGrade.start,passageGrade.end,passageGrade.end+1,gradeEnd,150]
+  const zs=[-550,...district.crossings.map(c=>c.z).reverse(),-160,district.profile.blendStart,lane.shops,-123,-118,lane.rear,lane.rear+1.2,-74,150]
   const road=grid(xs,zs,(x,z)=>z<=district.profile.blendStart
-    ?district.section(z).street+laneOffset(x):streetLevel+westGrade(x,z)-(z>=-123&&z<=-118&&x>=passageGrade.start&&x<=passageGrade.end?.21:0))
+    ?district.section(z).street+(z<district.profile.blendStart?grade(x):laneOffset(x)):streetLevel+westGrade(x,z)-(z>=-123&&z<=-118&&x>=passageGrade.start&&x<=passageGrade.end?.21:0))
   const p=road.getAttribute('position'),uv=road.getAttribute('uv')
   for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+150)/2,(150-p.getZ(i))/2)
   return road
