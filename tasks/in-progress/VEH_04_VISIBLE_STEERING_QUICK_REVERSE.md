@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: VEH_03
 Priority: required
 Owner: iris
-Writes: src/vehicles/bicycle.ts, src/vehicles/types.ts, src/riding.ts, src/rideControl.ts, tests/bicycle.test.mjs, tests/riding.test.mjs, tasks/evidence/VEH_04
+Writes: src/vehicles/bicycle.ts, src/vehicles/types.ts, src/riding.ts, src/rideControl.ts, src/walk.ts, src/debug/hooks.ts, tests/bicycle.test.mjs, tests/riding.test.mjs, tasks/evidence/VEH_04
 Blocked by: none
 
 ## Outcome
