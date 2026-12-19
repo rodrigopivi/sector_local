@@ -22,10 +22,19 @@ Not in scope: where ART_20 parks the bicycles, or the lamp colliders.
 
 ## Acceptance
 
-- [ ] Every parked bicycle can be ridden at least 2 m clear of its spot.
-- [ ] Contacts that start inside a box are pushed out along its shallowest face.
-- [ ] The rider and the bicycle move to the freed spot without a jump.
+- [x] Every parked bicycle can be ridden at least 2 m clear of its spot.
+- [x] Contacts that start inside a box are pushed out along its shallowest face.
+- [x] The rider and the bicycle move to the freed spot without a jump.
 
 ## Evidence and handoff
 
-Pending
+Done by Iris on 2026-12-19; merged in 0131774. See `tasks/evidence/VEH_02/README.md`.
+
+- **Physics:** `push()` pushes a contact whose centre is inside a box out through the shallowest face, and `place()` steps the bicycle clear: 0.41 m for the main-plaza lamps, 0.105 m in San Francisco.
+- **Mount:** `rideControl` rolls the bicycle and the rider there through the mount clip, under 3 cm per frame.
+- **Also fixed:** since CORE_13, the parked copy of a ridden bicycle stayed drawn. `parkedMesh()` indexed a `Map` like an object.
+- **Tests:** 3 new in `tests/bicycle.test.mjs`. ART_20's "stays put when mounted" now lets lamp bicycles step clear, away from the post.
+- **Browser:** each lamp bicycle rides 3.4–3.9 m off on WebGPU and WebGL 2 (headless).
+- **Full suite:** 523/524. One headless WebGPU perf-frame timeout in `debug.test.mjs`, unrelated, passed alone.
+
+Next: QA_21 resumes.
