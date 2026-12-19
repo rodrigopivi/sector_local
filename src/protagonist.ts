@@ -7,9 +7,10 @@ import { footSupport, groundSampler } from './footPlant'
 import { fitFace } from './face'
 import { bindLeg } from './legSkin'
 import { characterTexture } from './characterTexture'
+import { BODY, type HandTarget, type Pair, type RiderPose } from './riding'
 import {
-  Bone, BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial,
-  SphereGeometry, Vector3, CatmullRomCurve3, TubeGeometry,
+  Bone, BufferGeometry, Color, Euler, Float32BufferAttribute, Group, Matrix4, Mesh, MeshStandardMaterial,
+  Quaternion, SphereGeometry, Vector3, CatmullRomCurve3, TubeGeometry,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -23,9 +24,36 @@ const tau=Math.PI*2
 // Deepest knee fold allowed for a swinging leg on steps, radians (135°).
 const KNEE_LIMIT=2.35
 
+const _x=new Vector3(),_y=new Vector3(),_z=new Vector3(),_d=new Vector3(),_p=new Vector3(),_basis=new Matrix4()
+/**
+ * Two-bone IK (ANIM_09). d runs from the upper joint to the end target and
+ * pole points where the middle joint should go, both in the upper bone's
+ * parent frame. The bones hang along -Y and the middle joint bends about its
+ * local X by sign * bend: -1 for a knee, which folds the shin back, and +1
+ * for an elbow, which folds the forearm forward. Writes the upper bone's
+ * rotation to q and returns the bend.
+ */
+export function twoBone(d:Vector3,l1:number,l2:number,pole:Vector3,sign:1|-1,q:Quaternion){
+  const L=Math.min(l1+l2-1e-6,Math.max(Math.abs(l1-l2)+1e-4,d.length()))
+  const dh=_d.copy(d).normalize()
+  _p.copy(pole).addScaledVector(dh,-pole.dot(dh))
+  if(_p.lengthSq()<1e-12)_p.set(0,0,-sign)
+  _p.normalize()
+  const bend=Math.acos(Math.min(1,Math.max(-1,(L*L-l1*l1-l2*l2)/(2*l1*l2))))
+  const a=Math.acos(Math.min(1,Math.max(-1,(l1*l1+L*L-l2*l2)/(2*l1*L))))
+  // Upper bone direction, and the normal toward the pole within the plane.
+  _y.copy(dh).multiplyScalar(-Math.cos(a)).addScaledVector(_p,-Math.sin(a))
+  _z.copy(dh).multiplyScalar(-Math.sin(a)).addScaledVector(_p,Math.cos(a)).multiplyScalar(sign)
+  _x.crossVectors(_y,_z)
+  q.setFromRotationMatrix(_basis.makeBasis(_x,_y,_z))
+  return bend
+}
+
 export function protagonist(){
   const root=new Group()
   root.name='Caminante'
+  // Yaw, then the bicycle's pitch and roll while riding (ANIM_09).
+  root.rotation.order='YXZ'
   const material=new MeshStandardMaterial({vertexColors:true,roughness:.79,map:characterTexture()})
   const parts:BufferGeometry[]=[]
   function joint(parent:Group | Bone,x:number,y:number,z:number){
@@ -265,8 +293,23 @@ export function protagonist(){
   // a planted shoe. settle carries the pelvis smoothly over such a snap.
   const ground=groundSampler()
   const planted=[NaN,NaN],liftoff=[0,0],landing=[NaN,NaN],swung=[NaN,NaN]
-  let settle=0,crouch=0,mapped=false
-  function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
+  let settle=0,crouch=0,mapped=false,riding=false
+  function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number,hold?:Pair<HandTarget>){
+    if(riding){
+      // Back on foot: forget the ride's lean and the walk's old contacts.
+      riding=false
+      root.rotation.x=root.rotation.z=0
+      hips.position.z=0
+      hips.rotation.x=0
+      gait.reset()
+      idle.reset()
+      settle=crouch=0
+      planted.fill(NaN)
+      landing.fill(NaN)
+      swung.fill(NaN)
+      liftoff.fill(0)
+      previousY=undefined
+    }
     const settling=gait.active || turn.active
     // Walk sets the root from the resolved capsule before posing.
     const y=root.position.y
@@ -427,6 +470,7 @@ export function protagonist(){
       const bend=Math.acos(Math.min(1,(down*down+z*z+side*side-.438**2-.432**2)/(2*.438*.432)))
       const reach=.438+.432*Math.cos(bend),splay=side?Math.asin(Math.max(-1,Math.min(1,side/reach))):0
       thigh.rotation.x=Math.atan2(-z,down)+Math.atan2(.432*Math.sin(bend),reach*Math.cos(splay))
+      thigh.rotation.y=0
       thigh.rotation.z=splay
       shin.rotation.x=-bend
       knee.rotation.x=-bend*.5
@@ -439,7 +483,70 @@ export function protagonist(){
       elbow.rotation.z=-s*.22
       elbow.rotation.x=elbowX+loose.elbow
     }
+    // Pushing the bicycle: hands on the grip and saddle over the walk.
+    if(hold)for(const [i,h] of hold.entries())reachFor(i,h)
     return settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0 || sway.active
+  }
+  const _target=new Vector3(),_pole=new Vector3(),_inverse=new Matrix4(),_q=new Quaternion(),_r=new Quaternion()
+  const _qLoose=new Quaternion(),_e=new Euler()
+  /** Put hand i (left first) on a target in the root frame, by weight. */
+  function reachFor(i:number,h:HandTarget){
+    if(!(h.weight>0))return
+    const {arm,elbow}=limbs[i]!
+    hips.updateMatrix()
+    chest.updateMatrix()
+    _inverse.multiplyMatrices(hips.matrix,chest.matrix).invert()
+    _target.set(...h.at).applyMatrix4(_inverse).sub(arm.position)
+    _r.multiplyQuaternions(hips.quaternion,chest.quaternion).invert()
+    _pole.set(...h.pole).applyQuaternion(_r)
+    const bend=twoBone(_target,BODY.upperArm,BODY.forearm,_pole,1,_q)
+    _qLoose.copy(arm.quaternion)
+    arm.quaternion.slerpQuaternions(_qLoose,_q,h.weight)
+    const x=elbow.rotation.x,z=elbow.rotation.z
+    elbow.rotation.set(x+(bend-x)*h.weight,0,z*(1-h.weight))
+  }
+  /**
+   * Ride pose (ANIM_09). The caller puts the root on the bicycle's ground
+   * point with its yaw; the rider supplies pitch, roll and every joint, so
+   * feet stay on the pedals and hands on the grips while the bicycle leans.
+   */
+  function ride(dt:number,r:RiderPose,reduced:boolean){
+    riding=true
+    const yaw=root.rotation.y
+    root.rotation.set(r.pitch,yaw,-r.roll)
+    // Keep the turn state facing the bicycle, so walking resumes facing it.
+    turn.update(dt,yaw,0,false,reduced)
+    // Hair and drawcords follow the ride's speed and turns (ANIM_07).
+    const motion=sway.update(dt,root.position,yaw,reduced,false)
+    crown.rotation.set(motion.hair.pitch,0,motion.hair.roll)
+    for(const [i,c] of cords.entries())c.rotation.set(motion.cord.pitch,0,motion.cord.roll*(i?1:.85))
+    hips.position.set(...r.hips)
+    hips.rotation.set(r.hipsPitch,0,r.hipsRoll)
+    chest.rotation.set(...r.chest)
+    head.rotation.set(...r.head)
+    hips.updateMatrix()
+    _inverse.copy(hips.matrix).invert()
+    _r.copy(hips.quaternion).invert()
+    for(const [i,{s,thigh,knee,shin,foot}] of limbs.entries()){
+      const f=r.feet[i]!
+      _target.set(...f.ankle).applyMatrix4(_inverse)
+      _target.x-=thigh.position.x
+      _pole.set(...f.pole).applyQuaternion(_r)
+      const bend=twoBone(_target,BODY.thigh,BODY.shin,_pole,-1,thigh.quaternion)
+      shin.rotation.set(-bend,0,0)
+      knee.rotation.set(-bend*.5,0,0)
+      // Foot pitch is given in the root frame: undo the chain above it.
+      _q.setFromEuler(_e.set(f.pitch,-s*.06,0))
+      foot.quaternion.copy(hips.quaternion).multiply(thigh.quaternion).multiply(shin.quaternion).invert().multiply(_q)
+    }
+    // Arms start from a relaxed hang, then reach for the grips.
+    for(const [i,{s,arm,elbow}] of limbs.entries()){
+      arm.position.y=.408
+      arm.rotation.set(.05,0,s*.07)
+      elbow.rotation.set(.25,0,-s*.22)
+      reachFor(i,r.hands[i]!)
+    }
+    return true
   }
   function reset(){
     sway.reset()
@@ -463,7 +570,9 @@ export function protagonist(){
     turn.reset(yaw)
     root.rotation.y=yaw
   }
-  return {root,pose,reset:import.meta.env.DEV?resetFacing:reset,
+  return {root,pose,ride,reset:import.meta.env.DEV?resetFacing:reset,
+    /** Joints for tooling and tests (ANIM_09): pelvis, chest, head and limbs, left first. */
+    joints:{hips,chest,head,limbs},
     /** Pivots for tooling: the crown carrying the long hair and both drawcords. */
     sway:{crown,cords}}
 }
