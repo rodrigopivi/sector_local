@@ -1,3 +1,6 @@
+import { ambience } from './ambience'
+import { cathedral } from './traversal'
+import { insideNave } from './passageLayout'
 import { advanceWind } from './vegetation'
 import { framePacer } from './framePacing'
 import { WebGPUCoordinateSystem, type Object3D } from 'three/webgpu'
@@ -40,7 +43,7 @@ async function start() {
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     new URLSearchParams(location.search).get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
+  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
     console.error(error)
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
@@ -61,7 +64,8 @@ async function start() {
     updateDetail(camera)
     lighting.render(true)
   },(dx,dy)=>walk.orbit(dx,dy))
-  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>resize())
+  const audio=ambience(cathedral.world(-23,0))
+  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>resize(),audio.pause)
   let resize=()=>{}
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
     scale:()=>walk.scale,bind:fn=>{resize=fn},
@@ -165,6 +169,10 @@ async function start() {
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       lighting.render(moved)
+      const {x,z}=walk.feet??camera.position
+      const local=cathedral.local({x,z}),axes=camera.matrixWorld.elements
+      audio.update({x,z,rightX:axes[0],rightZ:axes[2],inside:insideNave(local.x,local.z),
+        rain:rainLevel(x,z)},flocks.birds,walk.volume)
     }
     requestAnimationFrame(tick)
   }

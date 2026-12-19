@@ -10,7 +10,7 @@ import { followCamera } from './follow'
 import { estimates } from './plaza'
 import { registerWalk } from './debug/hooks'
 
-export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void){
+export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void){
   const toggle=document.createElement('button')
   toggle.className='walk-toggle'
   toggle.textContent='Caminar'
@@ -176,6 +176,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       pause.querySelector('button')!.before(panel)
       pause.showModal()
     }
+    onPause(pause.open)
   }
   const pauseButton=hud.querySelector<HTMLButtonElement>('.pause')!
   pauseButton.onclick=()=>{
@@ -298,5 +299,5 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     },
   })
   // Read-only feet position while walking, for ambient reactions such as pigeons (ART_04).
-  return {advance,orbit,toggleWalk,get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
+  return {advance,orbit,toggleWalk,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

@@ -318,5 +318,8 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     if(!preparing)wetness.value=approach(wetness.value,3)
     if(!target && !wetness.value && !strength.value)bind(false)
   }
-  return {prepare,enable,replaceRoad,animate,get amounts(){return [strength.value,wetness.value]}}
+  function audible(x:number,z:number){
+    return strength.value*(.18+.82*Math.max(0,Math.min(1,clearance(x,z)+.3)))
+  }
+  return {prepare,enable,replaceRoad,animate,audible,get amounts(){return [strength.value,wetness.value]}}
 }

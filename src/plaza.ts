@@ -215,5 +215,6 @@ export async function plazaScene(detailed:boolean) {
     pileta.animate(time)
     rain?.animate(time)
   }
-  return {prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
+  const rainLevel=(x:number,z:number)=>rain?.audible(x,z)??0
+  return {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections:pileta.reflections,setRain,replacePaving}
 }
