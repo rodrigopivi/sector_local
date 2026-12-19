@@ -13,10 +13,10 @@ Follow the west approach from the Cathedral passage to the far end of the conven
 
 ## Acceptance
 
-- [ ] Download and inspect credited reference photographs for the street and monastery.
-- [ ] Record map sources, coordinates, uncertainties and approach constraints.
-- [ ] Plan the build, seams, reusable assets and acceptance checks.
+- [x] Download and inspect credited reference photographs for the street and monastery.
+- [x] Record map sources, coordinates, uncertainties and approach constraints.
+- [x] Plan the build, seams, reusable assets and acceptance checks.
 
 ## Evidence and handoff
 
-Pending
+2026-12-18 • [Route and credits](../SANTA_CATALINA.md) • 15 inspected photographs, OSM extract and station plan. Dimensions provisional.

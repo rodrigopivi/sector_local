@@ -65,3 +65,5 @@ Record build identity, date, browser, OS, CPU/GPU, device, resolution, pixel rat
 - **Collision.** Inventory every collider and test approach, sliding, corners, jumping and boundaries in intact and damaged states. Include falling props, door thresholds, spawn points and later tunnel transitions. Confirm safe traversal and the Cathedral restriction.
 - **Performance.** Log Low and High separately on the same timed route after warmup. Record average fps, 95th-percentile frame time and worst scene. Test automatic High to Medium adjustment separately. Verify sustained 60 fps on a mid-range integrated-graphics laptop and 30 fps on a recent mid-range phone on Low. Label headless results separately from hardware measurements.
 - **Delivery.** Measure cold-cache transferred bytes up to first control, under 30 MB. Check loading progress, streamed transitions, failed requests and local-only runtime assets. Verify WebGL2 fallback and WebGPU where available. Repeat on the final production build if packaging changes runtime behavior.
+
+See the [Santa Catalina west walk](SANTA_CATALINA.md) for REF_07 and ENV_47.
