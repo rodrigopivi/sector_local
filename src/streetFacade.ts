@@ -1,3 +1,4 @@
+import type {shopSigns} from './santaCatalina/shops'
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Mesh, PlaneGeometry,
   MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, Uint16BufferAttribute, type Material,
@@ -139,6 +140,25 @@ export function streetBatch(detailed=false,glazing=false){
       indices.push(a+4,b+4,b,a+4,b,a)
     }
   }
+  // A folded lozenge in the wall plane. Use the same batch for carved
+  // rosettes and for leaves so small details don't cost extra draws.
+  function petal(x:number,y:number,z:number,nx:number,nz:number,angle:number,
+    length:number,width:number,depth:number,tint:number){
+    const start=xyz.length/3,cos=Math.cos(angle),sin=Math.sin(angle)
+    color.setHex(tint)
+    for(const [u,v,d] of [[0,0,0],[.46,-1,0],[1,0,0],[.46,1,0],[.46,0,1]] as const){
+      const along=length*u,side=width*v
+      const dx=cos*along-sin*side,dy=sin*along+cos*side
+      xyz.push(x+nz*dx+nx*d*depth,y+dy,z-nx*dx+nz*d*depth)
+      const tilt=v*.65,front=Math.sqrt(1-tilt*tilt)
+      normals.push(nx*front-nz*sin*tilt,cos*tilt,nz*front+nx*sin*tilt)
+      const shade=.51+.31*u+.32*d
+      rgba.push(...[color.r,color.g,color.b].map(v=>Math.min(255,Math.round(255*v*shade))),255)
+      uv.push(dx/3+x*.23,(y+dy)/3+z*.13)
+      finish.push(255,255,0,255)
+    }
+    for(let j=0;j<4;j++)indices.push(start+j,start+(j+1)%4,start+4)
+  }
   function mesh(material:Material){
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(xyz,3))
@@ -149,7 +169,7 @@ export function streetBatch(detailed=false,glazing=false){
     g.setIndex(indices)
     return new Mesh(g,material)
   }
-  return {box,raised,windowPane,mesh}
+  return {box,raised,windowPane,petal,mesh}
 }
 
 // Keep courses continuous across separate piers, lintels and corner returns.
@@ -265,10 +285,28 @@ export function entryWidth(span:number,height:number,secondary:boolean){
   return Math.min(span-1.06,Math.max(secondary?1.85:2.08,Math.min(2.56,height*(secondary?.59:.68))))
 }
 
-export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false){
+export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false,signs?:ReturnType<typeof shopSigns>){
   return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
+    }
+    function blossom(u:number,y:number,v:number,size:number,color:number,count:number,angle:number){
+      for(let j=0;j<count;j++){
+        const a=angle+j*2*Math.PI/count
+        masonry.petal(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,a,size,size*.33,size*.24,color)
+      }
+    }
+    function windowBox(c:number,y:number,v:number,id:number){
+      piece(c,y,v,1.18,.23,.23,0x92482e)
+      piece(c,y+.102,v,1.22,.062,.27,0xb9643e)
+      for(const side of [-1,1])piece(c+side*.38,y-.08,v-.1,.048,.1,.44,iron)
+      for(let j=0;j<9;j++){
+        const u=c+(j-4)*.135,a=id*1.7+j*2.4
+        const top=y+.12+.062*Math.sin(a)
+        blossom(u,top,v+.15,.22+.04*Math.sin(a),j%2?0x52692e:0x344f25,7,a)
+        if(j%3===1)blossom(u,top-.16,v+.16,.16,0x3b632c,6,a)
+        blossom(u+.055*Math.cos(a),top+.078,v+.21,.088,id%2?0xd43051:0xea5e41,6,a)
+      }
     }
     // The two elevations meet at the first corner. Run one moulding
     // through and butt the other against its rear edge. Their horizontal
@@ -286,7 +324,12 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
     const floors=h<6?1:h>11?3:2, rise=h/floors
     // Keep the bevels seated on the backing and extend the reveals
     // to meet it. The old solid core was only 7 mm behind the joinery.
-    piece(0,h/2,-.87,width,h,.988,tint)
+    const deep=wash!==undefined
+    piece(0,h/2,deep?-1.16:-.87,width,h,deep?.39:.988,tint)
+    if(deep){
+      for(const sign of [-1,1])piece(sign*(width/2-.03),h/2,-.67,.06,h,.59,tint)
+      piece(0,h-.1,-.67,width,.15,.59,tint)
+    }
     // Plain stone parapets alternate with projecting two-course cornices.
     const plain=(corner && nx ? seed-2 : seed)%3===0 || floors===1
     if(!plain)course(h-.32,.04,width+.21,.27,.54,trim)
@@ -381,45 +424,61 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         // the fanlight only, leaving the paired door panels opaque.
         // Replace unlit upper infill in place. At street level keep
         // the opaque backing below the fanlight and the far doors simple.
-        if(lit || !level)piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,undefined,0,lightY)
-        if(lit || level || near){
+        if(!shop && (lit || !level))piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,undefined,0,lightY)
+        if(!shop && (lit || level || near)){
           const depth=-.30
           const inset=lit || !level
           glazing.windowPane(x+nz*c+nx*depth,level?middle:transom+.265,z-nx*c+nz*depth,nx,nz,
             inset?w-.13:w,level?head-sill-(lit ? .12 : 0):.48,lit)
         }
-        piece(c,middle,-.274,.093,head-sill,0,frame,undefined,0,lightY)
-        piece(c,transom,-.255,w,.105,0,frame,undefined,0,lightY)
+        if(!shop)piece(c,middle,-.274,.093,head-sill,0,frame,undefined,0,lightY)
+        if(!shop)piece(c,transom,-.255,w,.105,0,frame,undefined,0,lightY)
         const balcony=near && !gallery && level===1 && (seed+i)%3!==1
         if(shop){
-          // Recessed book and textile displays. The striped canvas falls toward the kerb.
-          const fabric=[0x844434,0x335c58,0xb38346][(seed+i)%3]!
-          const top=Math.min(3.18,head+.12)
-          const awning=w+.42
-          for(let k=0;k<11;k++){
-            const u=c+(k-5)*awning/11,col=k%2?0xe8d6b6:fabric
-            masonry.box(x+nz*u+nx*.61,top,z-nx*u+nz*.61,nx,nz,awning/11,.043,1.18,col,undefined,0,0,-.38)
-            piece(u,top-.302,1.19,awning/11,.16,.034,col)
+          // A fabric valance carries the shop name. Vary stock, spacing and
+          // silhouette by trade. Keep every display behind the wall plane.
+          const index=Math.abs(Math.round(x+z*3+c*5)+seed)%6,trade=index%3
+          const top=Math.min(3.36,head+.37),awning=w+.4
+          const fabric=signs?.add(x+nz*c+nx*1.225,top-.37,z-nx*c+nz*1.225,nx,nz,awning,index)??frame
+          const stripes=trade===2?1:trade===0?13:9
+          for(let k=0;k<stripes;k++){
+            const u=c+((k+.5)/stripes-.5)*awning,col=k%2?0xe8d6b6:fabric
+            masonry.box(x+nz*u+nx*.61,top,z-nx*u+nz*.61,nx,nz,awning/stripes,.043,1.18,col,undefined,0,0,-.38)
           }
-          piece(c,.31,-.06,w,.62,.3,frame)
-          piece(c,.63,.01,w+.19,.087,.39,trim)
+          piece(c,top-.37,1.19,awning,.36,.06,fabric)
+          piece(c,middle,-.93,w,head-sill,.05,0x30231f)
+          piece(c,.35,-.3,w,.7,.69,frame)
+          piece(c,.7,-.36,w+.13,.087,.92,trim)
+          piece(c,head-.06,-.5,w,.12,.96,frame)
+          piece(c,head-.16,-.44,w*.79,.054,.16,0xffdda2)
           for(const sign of [-1,1]){
-            piece(c+sign*(w/2-.06),1.54,-.06,.12,1.98,.18,frame)
-            piece(c+sign*w*.43,top-.37,.64,.032,.04,1.12,iron)
+            piece(c+sign*(w/2-.05),middle,-.45,.10,head-sill,.91,frame)
+            piece(c+sign*w*.42,top-.32,.64,.035,.05,1.12,iron)
           }
           const colors=[0x944d35,0xc49a5e,0x46706b,0xcfbc94,0x483c43,0xb87542]
-          for(let row=0;row<3;row++){
-            const y=.71+row*.48
-            piece(c,y,-.12,w-.18,.07,.32,frame)
-            const n=row===1?6:11
+          const rows=head>3.55?4:3
+          for(let row=0;row<rows;row++){
+            const y=.76+row*.50,v=row?-.56:-.22
+            piece(c,y,v,w-.18,.044,.41,frame)
+            const n=[18,5,8][trade]!
             for(let k=0;k<n;k++){
-              const pitch=(w-.3)/n,height=.21+.046*((k*7+seed+row)%4)
-              const u=c+(k+.5-n/2)*pitch
-              piece(u,y+.035+height/2,-.137,pitch-.014,height,.17,colors[(k*5+row+seed)%6]!)
-              if(row===1)piece(u,y+.128,-.044,pitch-.018,.033,.022,trim)
+              const pitch=(w-.24)/n,height=.22+.04*((k*7+seed+row)%5)
+              const u=c+(k+.5-n/2)*pitch,tone=colors[(k*5+row+seed)%6]!
+              if(trade===0){
+                piece(u,y+.02+height/2,v,pitch-.009,height,.24,tone)
+                piece(u,y+.096,v+.122,pitch-.024,.018,.012,trim)
+              }else if(trade===1){
+                for(let t=0;t<3;t++){
+                  piece(u,y+.08+t*.112,v,pitch-.046,.104,.30,colors[(k+row+2*t)%6]!)
+                  piece(u,y+.08+t*.112,v+.154,pitch-.052,.021,.012,trim)
+                }
+              }else{
+                piece(u,y+.028+height*.34,v,.15,height*.68,.15,tone)
+                piece(u,y+.028+height*.34,v+.076,.132,.095,.012,trim)
+                piece(u,y+.028+height*.8,v,.068,height*.27,.07,0x563e30)
+              }
             }
           }
-          piece(c,2.22,-.04,w,.12,.17,frame)
         }else if(historic && !level && !entrance){
           piece(c,.39,-.05,w,.78,.32,0xa18e77,'plinth')
           piece(c,.82,.06,w+.3,.14,.44,trim,'ashlar')
@@ -471,6 +530,8 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         // behind that plane duplicated 55 mm of the stone reveal.
         piece(c,base+head+.1,.08,w+.52,.2,.27,trim,'surround')
         for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.0775,.16,head-sill,.115,trim,'surround')
+        if(historic && level===1 && (gallery || balcony) && (seed+i)%3!==2)
+          windowBox(c,base+sill+.87,gallery?1.14:.91,seed+i)
         if(balcony){
           const y=base+sill
           piece(c,y,.32,w+.57,.17,.89,0xb0a698)

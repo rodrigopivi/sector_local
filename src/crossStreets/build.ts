@@ -1,3 +1,4 @@
+import {shopSigns} from '../santaCatalina/shops'
 import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial} from 'three/webgpu'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {district} from '../sanFrancisco/contracts'
@@ -39,6 +40,7 @@ export function crossWalks(){
 const washes=[0xe6dac8,0xd69a6e,0xe9dfd0,0xfff9eb,0xb8c4b7,0xeac57d,0xeadaca]
 const heights=[5.3,9.6,5.7,8.2,5.45,10.25,5.1]
 export function crossBuildings(source:MeshStandardMaterial){
+  const signs=shopSigns()
   const group=new Group(),lights:{x:number,z:number}[]=[]
   group.name='Moral · Ugarte · Zela'
   const stone=source.clone()
@@ -46,7 +48,7 @@ export function crossBuildings(source:MeshStandardMaterial){
   const wall=coursedStone(stone),glass=windowGlass()
   for(const [index,l] of links.entries()){
     const masonry=streetBatch(true),panes=streetBatch(false,true)
-    const front=facadeWriter(masonry,panes,true)
+    const front=facadeWriter(masonry,panes,true,signs)
     for(const f of l.faces){
       const {nx,nz}=f
       const count=Math.round(f.length/13)
@@ -88,5 +90,7 @@ export function crossBuildings(source:MeshStandardMaterial){
       group.add(mesh)
     }
   }
+  const lettering=signs.build((x,z)=>base(x,z)+.064)
+  if(lettering)group.add(lettering)
   return {group,lights}
 }

@@ -105,6 +105,7 @@ async function start() {
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
   const residents=pedestrians({
+    west:true,
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{renderer.domElement.dataset.residents=status},
   })

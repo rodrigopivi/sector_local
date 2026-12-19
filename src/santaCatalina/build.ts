@@ -1,3 +1,4 @@
+import {shopSigns} from '../santaCatalina/shops'
 import {BoxGeometry,BufferGeometry,CylinderGeometry,Float32BufferAttribute,Group,Mesh,
   MeshStandardMaterial,SphereGeometry,TorusGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -47,6 +48,7 @@ export function catalinaWalks(){
 }
 
 export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
+  const signs=shopSigns()
   const group=new Group(),stone=source.clone()
   group.name='Calle Santa Catalina'
   stone.vertexColors=true
@@ -62,7 +64,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
   // Keep each property level above the threshold. Split draws at junctions.
   for(const s of sides)for(const [i,{north,south}] of s.runs.entries()){
     const m=streetBatch(true),windows=streetBatch(false,true)
-    const front=facadeWriter(m,windows,true)
+    const front=facadeWriter(m,windows,true,signs)
     const convent=s.sign<0&&i===2
     const count=Math.max(1,Math.round((south-north)/15))
     const width=(south-north)/count
@@ -353,5 +355,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
   for(let i=0;i<pos.count;i++)pos.setY(i,pos.getY(i)+roadY(pos.getZ(i)))
   add(mesh)
   add(new Mesh(mergeGeometries(parts),new MeshStandardMaterial({vertexColors:true})))
+  const lettering=signs.build((_,z)=>roadY(z)+.09)
+  if(lettering)group.add(lettering)
   return {group,lights:[...courtLights,...lamps.map(l=>({x:l.x-l.sign*1.2,z:l.z}))]}
 }

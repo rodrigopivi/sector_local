@@ -1,3 +1,4 @@
+import {westRoutes,westWalkers} from './santaCatalina/walkers'
 import {cathedralLift} from './elevations'
 import {
   Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
@@ -156,13 +157,13 @@ export function cartDistance(p:Person,x:number,z:number){
 /** Minimum distance kept from the player, and the walker look-ahead. */
 export const PERSONAL=.62,AHEAD=2.2
 
-export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?:number,reduced?:()=>boolean,
+export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=false}:{west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Include the San Francisco residents. The plaza crowd behaves identically either way. */
   district?:boolean}={}){
   const random=seeded(seed),local=seeded(seed+101)
   const rnd=(p:Person)=>p.district?local():random()
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
-  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   const held=new Set<string>()
   const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
     (o.route!==undefined && routes[o.route]!.seat===spot && o.dir>0) || (o.role==='sit' && o.district &&
@@ -299,6 +300,11 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true}:{seed?
     people.push(child)
   }
   if(district)addDistrict()
+  if(district && west){
+    // Append after the original cast so plaza and San Francisco keep their looks.
+    const adults=looks(westWalkers.length*2,seed+503).filter(l=>l.age>=18)
+    westWalkers.forEach((w,i)=>addWalker(w,adults[i]!,local))
+  }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){
     return carts.every(cart=>cart===p || cart.gone || cartDistance(cart,x,z)>=.51)
@@ -778,7 +784,7 @@ export function residentMesh(data:M.Data,look:Look){
   return {rig,geometry}
 }
 
-export interface Options{seed?:number,reduced?:()=>boolean,
+export interface Options{west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Baked body data. Without it the browser fetches residents.bin. */
   data?:M.Data
   onLoad?:(status:'ready'|'failed')=>void}
