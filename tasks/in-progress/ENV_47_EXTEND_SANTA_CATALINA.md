@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: REF_07
 Priority: required
 Owner: codex
-Writes: src/santaCatalina, src/main.ts, src/plaza.ts, src/traversal.ts, src/streets.ts, src/barriers.ts, src/lighting.ts, src/rain.ts, src/walk.ts, src/terraces.ts, src/tour.ts, src/fixtureLight.ts, src/streetFacade.ts, tests/santaCatalina.test.mjs, tests/passage.test.mjs, tests/barriers.test.mjs, tests/streets.test.mjs, tests/traversal.test.mjs, tests/cathedralLoop.test.mjs, tests/streetJoins.test.mjs, tests/rain.test.mjs, tools/cathedralLoop.mjs, tasks/evidence/ENV_47
+Writes: src/santaCatalina, src/debug, tests/debug.test.mjs, src/main.ts, src/plaza.ts, src/traversal.ts, src/streets.ts, src/barriers.ts, src/lighting.ts, src/rain.ts, src/walk.ts, src/terraces.ts, src/tour.ts, src/fixtureLight.ts, src/streetFacade.ts, tests/santaCatalina.test.mjs, tests/passage.test.mjs, tests/barriers.test.mjs, tests/streets.test.mjs, tests/traversal.test.mjs, tests/cathedralLoop.test.mjs, tests/streetJoins.test.mjs, tests/rain.test.mjs, tools/cathedralLoop.mjs, tasks/evidence/ENV_47
 Blocked by: none
 
 ## Outcome
