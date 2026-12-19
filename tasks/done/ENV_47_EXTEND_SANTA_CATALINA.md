@@ -13,10 +13,10 @@ Build the outdoor [Santa Catalina route](../SANTA_CATALINA.md).
 
 ## Acceptance
 
-- [ ] Walk from the passage past both Zela arms and back with graded ground and closed boundaries.
-- [ ] Build distinct street fronts, visitor gate, church, tower, dome and perimeter using the local kit.
-- [ ] Verify rain, movement, matched views and build cost alongside San Francisco.
+- [x] Walk from the passage past both Zela arms and back with graded ground and closed boundaries.
+- [x] Build distinct street fronts, visitor gate, church, tower, dome and perimeter using the local kit.
+- [x] Verify rain, movement, matched views and build cost alongside San Francisco.
 
 ## Evidence and handoff
 
-Pending
+2026-12-18 • 68ec956 • [Review and captures](../evidence/ENV_47/README.md). Added 374 m from the west passage, graded sidewalks, staggered arms, monastery exterior, rain, lighting and two development shortcuts. npm test 447/447. Headless Chrome WebGPU and WebGL 2. No phone measurements or new traffic routes.
