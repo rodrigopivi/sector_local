@@ -1,7 +1,7 @@
 # ENV_53 — Map the Mercaderes walking surface
 
 Milestone: A3
-Depends on: REF_08
+Depends on: REF_09
 Priority: required
 Owner: unassigned
 Writes: src/mercaderes/layout.ts, tests/mercaderesLayout.test.mjs, tasks/evidence/ENV_53
