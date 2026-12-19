@@ -13,10 +13,10 @@ Connect the three shared roads and refine the streetscape using REF_07 and REF_0
 
 ## Acceptance
 
-- [ ] Walk both ways through Moral, Ugarte and Zela with continuous paving and solid buildings.
-- [ ] Carry traffic along Moral and integrate lighting, names, rain and camera visibility.
-- [ ] Improve building variety, depth and detailing and compare matched views.
+- [x] Walk both ways through Moral, Ugarte and Zela with continuous paving and solid buildings.
+- [x] Carry traffic along Moral and integrate lighting, names, rain and camera visibility.
+- [x] Improve building variety, depth and detailing and compare matched views.
 
 ## Evidence and handoff
 
-Pending
+2026-12-18 • bd70979 • [Review](../evidence/ENV_48/README.md). All three streets connected, westbound Moral traffic, graded sidewalks, detailed frontages and monastery threshold. 454/454 tests passed. Headless WebGL 2 and WebGPU. No phone measurement.
