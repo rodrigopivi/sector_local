@@ -4,7 +4,7 @@ import { PerspectiveCamera, Vector3, Box3 } from 'three/webgpu'
 import { createServer } from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-const {clearance,followCamera}=await server.ssrLoadModule('/src/follow.ts')
+const {clearance,followCamera,RIDE}=await server.ssrLoadModule('/src/follow.ts')
 const {protagonist}=await server.ssrLoadModule('/src/protagonist.ts')
 const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 await server.close()
@@ -181,4 +181,45 @@ test('clear glasses and sculpted face stay together during movement and reset',(
   }
   actor.reset()
   assert.equal(actor.root.getObjectByName('Montura'),glasses)
+})
+
+test('riding frames the bicycle: longer boom, lower camera, trailing yaw and a wider view at speed (CORE_13)',()=>{
+  const camera=new PerspectiveCamera(65,16/9,.07,42000)
+  const rig=followCamera(camera,[])
+  const at={x:0,y:.055,z:0}
+  rig.follow(at,0,false)
+  const boom=()=>Math.hypot(camera.position.x-at.x,camera.position.z-at.z)
+  const walking=boom()
+  // Riding west (heading π/2) at cruise.
+  rig.ride({speed:4.8,heading:Math.PI/2})
+  for(let i=0;i<180;i++)rig.follow(at,1/60,false)
+  assert.ok(boom()>walking+.6,'longer boom '+boom()+' vs '+walking)
+  // Lower: a flatter look over the bars than the walking default.
+  assert.ok(camera.rotation.x>-.12,'flatter pitch '+camera.rotation.x)
+  near(rig.yaw,Math.PI/2,.02)
+  // Behind the rider: the camera sits east of a westbound bicycle.
+  assert.ok(camera.position.x>at.x+3,'behind '+camera.position.x)
+  assert.ok(camera.fov>RIDE.fov+3 && camera.fov<=RIDE.fov+RIDE.fovGain,'wider '+camera.fov)
+  // A manual look round holds for a moment before the trail resumes.
+  rig.orbit(-200,0)
+  const looked=rig.yaw
+  for(let i=0;i<30;i++)rig.follow(at,1/60,false)
+  near(rig.yaw,looked,1e-9)
+  for(let i=0;i<300;i++)rig.follow(at,1/60,false)
+  near(rig.yaw,Math.PI/2,.02)
+  // Off the bicycle the frame and the field of view return.
+  rig.ride(undefined)
+  for(let i=0;i<240;i++)rig.follow(at,1/60,false)
+  // The boom length returns; the flatter riding pitch is kept until the player looks round.
+  near(boom(),walking,.05)
+  near(camera.fov,RIDE.fov,1e-9)
+})
+test('reduced motion keeps the riding field of view fixed; walking never changes it',()=>{
+  const camera=new PerspectiveCamera(50,16/9,.07,42000)
+  const rig=followCamera(camera,[])
+  for(let i=0;i<60;i++)rig.follow({x:0,y:0,z:0},1/60,false)
+  assert.equal(camera.fov,50)
+  rig.ride({speed:7,heading:0})
+  for(let i=0;i<120;i++)rig.follow({x:0,y:0,z:0},1/60,true)
+  assert.equal(camera.fov,RIDE.fov)
 })

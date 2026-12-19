@@ -6,7 +6,7 @@ import { createProgression, PARTS, SEALS, type Part } from '../progression'
 import { collisionLayout, createTraversal } from '../traversal'
 import { estimates } from '../plaza'
 import type { setupWalk } from '../walk'
-import { walkHook } from './hooks'
+import { walkHook, type BikeState } from './hooks'
 import { colliderOverlay } from './colliders'
 import { godMode, type DamageGate } from './god'
 import { checkPlacement, type Placement } from './placement'
@@ -64,6 +64,8 @@ export const PLACES=Object.freeze({
     note:'Facing the visitor entrance from the Ugarte junction.'}),
   plaza:Object.freeze({label:'Plaza San Francisco',x:44,z:-440,yaw:-1.07,
     note:'Garden aisle by the Zela entry, facing the church portal.'}),
+  bici:Object.freeze({label:'Bici',x:-26.45,z:-37.9,yaw:0,
+    note:'Plaza de Armas, north walk: between two parked bicycles, both within reach (E to ride).'}),
 } as const)
 export type Place=keyof typeof PLACES
 export interface PlaceResult{readonly place:Place,readonly placed:boolean,readonly placement:Placement}
@@ -83,6 +85,12 @@ export interface DebugApi{
   reset():JumpResult
   /** Move the player to a fixed place without changing progression. */
   go(place:Place):PlaceResult
+  /** Get on the parked bicycle within reach (CORE_13). */
+  mount():boolean
+  /** Ask to get off: 'ok', 'moving' or 'none'. */
+  dismount():'ok'|'moving'|'none'
+  /** The ridden bicycle, or null on foot. */
+  bikeState():BikeState|null
   defaults():DebugState
   dispatch(event:unknown):{status:string,reason?:string|null,part?:Part,input?:unknown}
   setGod(on:boolean):ReturnType<ReturnType<typeof godMode>['status']>
@@ -166,6 +174,11 @@ export function installDebug(context:DebugContext):DebugApi{
   let previousFocus:Element|null=null
 
   function say(text:string){output.textContent=text}
+  function bikeText(){
+    const b=dev.ride.state
+    if(!b)return dev.ride.near?'a mano: '+dev.ride.near+' (E subir)':'a pie'
+    return `${b.bike} · ${(b.speed*3.6).toFixed(1)} km/h · ${Math.round(b.cadence)} rpm · ${b.surface}`+(b.phase==='riding'?'':' · '+b.phase)
+  }
   function location(){
     const spawn=progression.spawn
     const placement=checkPlacement(spawn,estimates)
@@ -186,6 +199,7 @@ export function installDebug(context:DebugContext):DebugApi{
       ['Sellos',SEALS.map(k=>SEAL_LABELS[k]+' '+SEAL_STATES[s.seals[k]]).join(' · ')],
       ['Ambiente',LIGHTS[mood.light]+` · temblor ${mood.tremor} · ceniza ${mood.ash}`],
       ['Ubicación',where+(placement.ok?'':' · '+PLACEMENT_REASONS[placement.reason])],
+      ['Bicicleta',bikeText()],
     ]
     stateList.replaceChildren(...rows.flatMap(([k,v])=>{
       const dt=document.createElement('dt'),dd=document.createElement('dd')
@@ -348,7 +362,7 @@ export function installDebug(context:DebugContext):DebugApi{
       `CPU ${s.cpuMeanMs.toFixed(2)} ms · p95 ${s.cpuP95Ms.toFixed(2)}\n`+
       `llamadas ${r.drawCalls} · triángulos ${r.triangles}\n`+
       `geometrías ${m.geometries} · texturas ${m.textures}\n`+
-      `${quality()}`
+      `${quality()}`+(dev.ride.state?'\nbici '+bikeText():'')
   }
   function quality(){
     const c=renderer.domElement
@@ -398,6 +412,9 @@ export function installDebug(context:DebugContext):DebugApi{
     state,perf,
     open,close,toggle,
     jump,retry,reset,go,defaults,
+    mount:()=>{const ok=dev.ride.mount();render();return ok},
+    dismount:()=>dev.ride.dismount(),
+    bikeState:()=>dev.ride.state,
     /** Send a validated CORE_04 story event to the debug session. */
     dispatch:(event:unknown)=>{const r=progression.dispatch(event);render();return r.status==='queued'?r:{status:r.status,reason:'reason' in r?r.reason:null,part:progression.part}},
     setGod,setPerf,setColliders,

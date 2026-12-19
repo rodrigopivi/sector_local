@@ -12,6 +12,7 @@ import { protagonist } from './protagonist'
 import { followCamera } from './follow'
 import { estimates } from './plaza'
 import { registerWalk } from './debug/hooks'
+import { createRideControl } from './rideControl'
 
 export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void){
   const toggle=document.createElement('button')
@@ -25,6 +26,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     <button class="pad" aria-label="Moverse">✥</button>
     <button class="jump">Saltar</button>
     <button class="explore">Explorar</button>
+    <button class="brake" aria-label="Frenar">Frenar</button>
     <button class="pause" aria-label="Pausa" title="Pausa (P)">Ⅱ</button>
     <output aria-live="polite"></output>`
   const pause=document.createElement('dialog')
@@ -48,8 +50,38 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     notice.textContent=text
     noticeTime=4
   }
+  // Bicycles (CORE_13): E gets on near a parked one and off once stopped.
+  const ride=createRideControl(scene)
+  const RIDE_HINT='W pedalear · S frenar · A D girar · Mayús esprintar · E bajarse (parado) · P pausa<br>Arrastra o haz clic para mirar · C centrar'
+  let prompting=false
+  const explore=hud.querySelector<HTMLButtonElement>('.explore')!
+  function setRiding(on:boolean){
+    if(prompting){prompting=false;notice.textContent='';noticeTime=0}
+    document.body.classList.toggle('riding',on)
+    hint.innerHTML=hintText()
+    explore.textContent=on?'Bajarse':'Explorar'
+    if(!on)rig?.ride(undefined)
+  }
+  /** Get on the nearest parked bicycle in reach, if any. */
+  function getOn(){
+    if(!player || !actor || !ride.nearest(player.feet) || !ride.mount(player.feet,actor))return false
+    player.stop()
+    setRiding(true)
+    return true
+  }
   const actions=actionState((action,pressed)=>{
     if(!player)return
+    if(pressed && action==='interact' && actor){
+      if(ride.riding){
+        if(ride.dismount()==='moving')announce('Frena del todo para bajarte.')
+        canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
+        return
+      }
+      if(getOn()){
+        canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
+        return
+      }
+    }
     if(pressed){
       if(action==='jump')jump=true
       if(action==='center' && rig && actor){
@@ -105,6 +137,10 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const hint=hud.querySelector('span')!
   const unlocked=hint.innerHTML
   const locked=()=>document.pointerLockElement===canvas
+  function hintText(){
+    const text=ride.riding?RIDE_HINT:unlocked
+    return locked()?text.replace('Arrastra o haz clic para mirar','Esc liberar ratón'):text
+  }
   let click:{id:number,x:number,y:number}|undefined
   canvas.addEventListener('pointerdown',e=>{
     if(player && !pause.open && !locked() && e.pointerType==='mouse' && e.button===0){
@@ -124,7 +160,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   document.addEventListener('pointerlockchange',()=>{
     if(locked() && (!player || pause.open)){document.exitPointerLock();return}
     if(!locked())clear()
-    hint.innerHTML=locked()?unlocked.replace('Arrastra o haz clic para mirar','Esc liberar ratón'):unlocked
+    hint.innerHTML=hintText()
   })
   document.addEventListener('mousemove',e=>{
     if(locked())orbit(e.movementX,e.movementY)
@@ -146,6 +182,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     toggle.blur()
     if(player){
       if(locked())document.exitPointerLock()
+      ride.forceOff()
+      setRiding(false)
       player=undefined
       rig=undefined
       actor!.root.removeFromParent()
@@ -156,6 +194,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       return
     }
     player=createTraversal(estimates.bays,estimates.floor)
+    ride.attach(player.blocks)
     actor??=protagonist()
     scene.add(actor.root)
     rig=followCamera(camera,player.blocks)
@@ -230,6 +269,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   bindButton('.jump','jump')
   bindButton('.explore','interact')
+  bindButton('.brake','back')
   function steer(e:PointerEvent){
     if(e.pointerId!==pointer)return
     const r=stick.getBoundingClientRect()
@@ -261,6 +301,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     }
     const side=down('right')-down('left')+stickX
     const forward=down('forward')-down('back')-stickY
+    if(ride.riding)return pedal(dt,side,vehicle)
+    // Offer the nearest parked bicycle.
+    const near=!!ride.nearest(player.feet)
+    if(near && !prompting){announce('E · Subir a la bicicleta');noticeTime=Infinity;prompting=true;explore.textContent='Subir'}
+    else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent='Explorar'}
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
     const wishX=side*c-forward*s,wishZ=-side*s-forward*c
@@ -282,6 +327,33 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     detail()
     return true
   }
+  // Riding: the stick and keys drive the bicycle, not the walker.
+  function pedal(dt:number,side:number,vehicle?:Block){
+    if(!player || !actor || !rig)return false
+    const clamp=(v:number)=>Math.min(1,Math.max(0,v))
+    const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
+      steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
+    const result=ride.step(dt,controls,actor,reduced.matches,vehicle)
+    jump=false
+    if(result?.feet){
+      Object.assign(player.feet,result.feet)
+      const s=ride.state!
+      rig.ride({speed:s.speed,heading:s.yaw})
+    }else if(result?.off){
+      // Off the bicycle: stand where the dismount clip ended.
+      const {x,y,z}=result.off
+      Object.assign(player.feet,{x,y,z})
+      player.stop()
+      actor.root.position.set(player.feet.x,player.feet.y,player.feet.z)
+      actor.pose(dt,0,false,reduced.matches)
+      setRiding(false)
+    }
+    rig.follow(player.feet,dt,reduced.matches)
+    if(audit)toggle.dataset.feet=JSON.stringify([player.feet.x,player.feet.y,player.feet.z])
+    changed=false
+    detail()
+    return true
+  }
   // Development only (QA_04). Production builds replace DEV with false and drop this call.
   if(import.meta.env.DEV)registerWalk({
     get player(){return player},
@@ -291,7 +363,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(!player)toggleWalk()
       clear()
       if(locked())document.exitPointerLock()
+      // A teleport leaves any bicycle parked where it was.
+      ride.forceOff()
+      setRiding(false)
       player=createTraversal(estimates.bays,estimates.floor,{x,z})
+      ride.attach(player.blocks)
       rig=followCamera(camera,player.blocks)
       actor!.reset(yaw)
       rig.center(yaw)
@@ -299,6 +375,17 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       advance(0)
       refresh()
       return player.feet
+    },
+    ride:{
+      mount:getOn,
+      dismount:()=>ride.dismount(),
+      get state(){
+        const s=ride.state
+        return s?{bike:ride.bike!,phase:ride.phase,x:s.x,y:s.y,z:s.z,yaw:s.yaw,speed:s.speed,steer:s.steer,lean:s.lean,
+          cadence:s.cadence,standing:s.standing,footDown:s.footDown,surface:s.surface,stopped:s.stopped}:null
+      },
+      get near(){return player?ride.nearest(player.feet)?.spec.id??null:null},
+      get moved(){return ride.moved},
     },
   })
   // Read-only feet position while walking, for ambient reactions such as pigeons (ART_04).

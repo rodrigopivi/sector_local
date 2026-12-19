@@ -321,8 +321,8 @@ for(const webgl of [false,true]){
       // ENV_46: place buttons move the player onto the walkable floor without
       // touching progression, as the Part buttons do.
       const places=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.aqp-debug [data-place]')].map(b=>[b.dataset.place,b.textContent])))
-      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco',catalina:'Calle Santa Catalina',monasterio:'Monasterio de Santa Catalina'})
-      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440],catalina:[-56,-131],monasterio:[-54,-299]}
+      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco',catalina:'Calle Santa Catalina',monasterio:'Monasterio de Santa Catalina',bici:'Bici'})
+      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440],catalina:[-56,-131],monasterio:[-54,-299],bici:[-26.45,-37.9]}
       for(const [key,[x,z]] of Object.entries(targets)){
         await page.click(`.aqp-debug [data-place="${key}"]`)
         const after=await api('state')
