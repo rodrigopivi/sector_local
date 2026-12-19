@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" font-family="Helvetica,Arial,sans-serif" fill="#173635">
+<rect width="1200" height="490" fill="#faf7ef"/>
+<text x="42" y="49" font-size="29" font-weight="bold">Calle Mercaderes   /   Arequipa</text>
+<text x="42" y="78" font-size="16">Plaza de Armas  →  Colón · Pizarro     /     493 m     /     +X east along the game grid</text>
+<text x="1156" y="48" text-anchor="end" font-size="16">REF_08    •    19 DEC 2026</text>
+<clipPath id="map"><rect x="40" y="147" width="1120" height="184"/></clipPath>
+<g clip-path="url(#map)"><g transform="translate(-16,366) scale(2)">
+<polygon points="-50.4,-116.3 -48.7,-67.7 -48.8,-63.7 -49.9,-61.4 -49.0,-58.8 -46.6,-57.7 -44.0,-58.7 -42.9,-61.0 -44.2,-64.4 -43.8,-73.7 -40.2,-73.5 -39.4,-90.9 -46.5,-91.1 -46.0,-103.7 45.6,-100.2 44.9,-93.3 46.3,-92.4 52.5,-92.4 56.3,-89.4 56.2,-80.9 54.5,-79.0 47.1,-78.8 47.3,-73.8 52.2,-74.0 52.3,-71.1 52.4,-67.1 51.0,-62.1 52.3,-58.7 55.5,-57.9 60.1,-60.1 57.6,-65.5 58.4,-116.7 -50.4,-116.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="271.8,-51.5 248.0,-49.8 247.8,-27.9 242.7,-27.4 242.5,0.7 270.7,0.4 271.1,-5.6 300.3,-5.9 300.7,-15.5 272.1,-16.1 271.8,-51.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="193.9,-99.4 193.5,-72.0 219.1,-71.8 219.5,-99.2 193.9,-99.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="360.8,-59.9 360.6,-45.6 360.5,-36.3 362.9,-36.1 372.1,-35.5 372.5,-45.5 373.1,-59.7 360.8,-59.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="267.0,-103.6 266.3,-68.4 291.3,-68.0 291.5,-103.1 267.0,-103.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="225.2,-106.9 226.5,-79.3 246.4,-80.3 245.1,-107.9 225.2,-106.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="70.5,51.4 65.5,48.3 66.0,-56.2 71.4,-59.9 71.0,-9.7 70.8,38.5 70.5,51.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="71.9,-12.6 103.9,-12.1 104.9,-45.2 102.0,-45.3 102.4,-58.1 94.9,-58.3 94.4,-40.5 81.4,-40.7 81.4,-43.6 72.7,-43.6 71.9,-12.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="104.5,-5.4 106.9,-58.9 123.0,-58.3 120.5,-2.5 114.7,-2.8 114.8,-5.0 104.5,-5.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="71.5,-74.9 71.4,-70.4 78.2,-70.3 78.3,-90.2 69.5,-90.2 69.2,-75.0 71.5,-74.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="100.8,-78.0 100.6,-68.5 107.3,-68.3 107.5,-81.4 101.8,-81.5 101.8,-78.0 100.8,-78.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="86.8,-80.8 86.6,-69.4 90.6,-69.4 90.8,-80.7 86.8,-80.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="109.3,-94.4 109.2,-81.8 114.3,-81.8 114.4,-94.4 109.3,-94.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="125.3,-93.7 124.9,-68.7 133.3,-68.6 133.6,-93.6 125.3,-93.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="134.3,-93.9 138.7,-93.9 138.3,-68.8 133.9,-68.9 134.3,-93.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="142.4,-93.7 149.4,-93.6 149.3,-87.7 148.1,-87.7 147.9,-68.5 142.0,-68.5 142.4,-93.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="154.0,-58.0 180.6,-57.7 180.0,-38.9 166.1,-39.2 166.0,-41.6 153.8,-41.8 154.0,-58.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="188.6,-44.8 189.1,-57.4 218.2,-57.0 218.1,-53.5 214.4,-51.0 214.1,-45.5 188.6,-44.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="78.6,-80.5 86.2,-80.6 86.1,-70.6 78.3,-70.7 78.6,-80.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="-40.2,-73.5 -39.4,-90.9 -46.5,-91.1 -46.0,-103.7 45.6,-100.2 44.9,-93.3 46.3,-92.4 52.5,-92.4 56.3,-89.4 56.2,-80.9 54.5,-79.0 47.1,-78.8 47.3,-73.8 52.2,-74.0 52.3,-71.1 -40.2,-73.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="136.1,-57.5 136.0,-42.3 147.5,-42.3 147.6,-57.5 136.1,-57.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="377.7,-86.1 382.0,-86.2 382.0,-72.0 393.0,-72.0 393.7,-86.1 404.0,-86.7 404.0,-83.8 404.1,-79.9 404.2,-68.1 404.2,-66.6 377.3,-66.8 377.6,-84.2 377.7,-86.1" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="402.1,-58.9 418.5,-58.8 418.6,-45.2 412.6,-45.5 412.5,-43.3 401.5,-43.5 401.4,-45.0 402.1,-58.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="465.1,-58.0 464.7,-2.2 471.3,-0.2 472.4,-3.8 474.3,-4.2 475.2,-0.3 478.6,-0.3 479.0,-57.9 465.1,-58.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="434.9,-57.0 435.0,-37.2 449.7,-37.2 449.7,-44.4 448.1,-44.4 448.1,-57.1 434.9,-57.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="483.4,-57.1 482.7,-38.2 491.3,-37.9 492.0,-56.8 483.4,-57.1" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="521.1,-51.3 518.9,-19.6 533.3,-18.6 535.5,-50.4 521.1,-51.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="537.1,-54.7 547.0,-54.7 547.0,-35.8 537.1,-35.7 537.1,-54.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="495.6,-51.7 518.0,-51.1 517.7,-41.8 515.2,-41.8 514.5,-20.9 494.6,-21.5 495.6,-51.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="216.0,-50.6 215.2,-35.0 230.5,-34.6 230.6,-27.3 237.4,-27.1 236.8,-34.3 241.2,-33.9 241.4,-52.0 233.0,-52.3 233.0,-47.7 230.2,-47.7 230.2,-50.5 216.0,-50.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="228.1,-75.9 228.0,-72.3 244.6,-72.3 244.5,-68.7 264.4,-68.6 264.8,-117.7 249.5,-117.7 249.1,-75.8 228.1,-75.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="313.8,-59.5 314.0,-46.8 316.5,-46.7 335.9,-45.9 336.1,-44.2 339.6,-43.7 340.9,-59.7 313.8,-59.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="316.5,-46.7 316.3,-26.4 338.5,-26.3 339.2,-37.8 339.6,-43.7 336.1,-44.2 335.9,-45.9 316.5,-46.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="295.5,-71.5 304.0,-71.5 304.4,-99.8 296.3,-99.9 295.5,-71.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="272.9,-58.1 273.0,-28.4 301.9,-28.4 301.8,-57.7 272.9,-58.1" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="345.0,-86.8 345.8,-69.7 345.9,-67.5 377.3,-66.8 377.6,-84.2 359.2,-85.1 359.0,-86.9 353.0,-87.0 345.0,-86.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="404.0,-86.7 404.0,-83.8 411.5,-84.2 411.6,-79.4 404.1,-79.9 404.2,-68.1 426.9,-68.3 426.9,-94.1 423.2,-94.0 423.4,-87.5 416.1,-87.2 405.8,-86.8 404.0,-86.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="373.1,-59.7 402.1,-58.9 401.4,-45.0 381.9,-45.2 372.5,-45.5 373.1,-59.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="360.8,-59.9 360.6,-45.6 355.9,-45.6 355.0,-36.8 349.2,-37.4 344.7,-37.6 345.2,-50.1 349.4,-49.9 349.6,-59.8 360.8,-59.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="463.1,-81.5 476.5,-82.0 476.9,-69.3 463.5,-68.8 463.1,-81.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="437.8,-88.7 438.8,-71.2 442.1,-71.1 442.9,-69.4 460.7,-69.5 460.6,-90.0 437.8,-88.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="418.5,-58.8 418.6,-45.2 418.5,-32.2 418.5,-25.0 427.7,-25.0 429.0,-55.9 425.3,-58.6 418.5,-58.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="72.3,-60.0 71.8,-46.4 81.4,-45.4 81.9,-50.5 94.3,-49.3 94.7,-58.3 72.3,-60.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="480.5,-91.8 479.3,-70.0 494.0,-69.2 495.2,-91.0 480.5,-91.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="519.7,-89.2 519.7,-82.0 528.2,-82.1 528.1,-89.3 519.7,-89.2" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="538.1,-77.4 538.0,-69.7 546.4,-69.6 546.6,-78.9 543.4,-78.9 543.4,-77.4 538.1,-77.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="534.7,-88.3 534.9,-81.7 543.8,-82.1 543.5,-88.6 534.7,-88.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="412.5,-43.3 401.5,-43.5 401.3,-34.0 401.4,-32.7 418.5,-32.2 418.6,-45.2 412.6,-45.5 412.5,-43.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="452.8,-57.4 452.8,-44.7 464.1,-44.7 464.1,-57.5 452.8,-57.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="494.8,-69.2 511.2,-68.5 511.4,-72.4 498.9,-73.0 499.3,-80.4 511.9,-79.9 512.2,-86.6 500.5,-87.1 501.2,-100.8 496.4,-101.0 494.8,-69.2" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="514.1,-86.8 518.8,-86.6 518.1,-72.3 513.5,-72.5 514.1,-86.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="381.8,-34.9 389.9,-34.5 401.3,-34.0 401.5,-43.5 401.4,-45.0 381.9,-45.2 381.8,-34.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="162.7,-93.2 180.8,-93.0 180.5,-69.2 162.4,-69.4 162.7,-93.2" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="107.5,-73.5 107.4,-68.5 114.9,-68.4 115.0,-73.3 112.5,-73.3 112.6,-79.7 109.2,-79.7 109.1,-73.5 107.5,-73.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="115.3,-73.9 115.1,-68.3 119.9,-68.2 120.2,-82.1 119.5,-82.1 119.8,-94.2 114.6,-94.3 114.4,-86.6 115.0,-86.6 114.7,-73.9 115.3,-73.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="120.3,-83.3 120.1,-68.6 124.5,-68.6 124.7,-81.9 123.6,-81.9 123.6,-83.2 120.3,-83.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="97.4,-95.0 97.2,-82.6 108.4,-82.4 108.7,-94.9 97.4,-95.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="91.1,-79.4 90.9,-69.4 94.9,-69.3 95.1,-79.4 91.1,-79.4" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="95.4,-77.9 95.3,-69.3 100.2,-69.3 100.3,-77.9 95.4,-77.9" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="138.8,-93.7 142.1,-93.6 141.7,-68.6 138.4,-68.6 138.8,-93.7" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="153.7,-69.0 148.0,-69.1 148.4,-87.2 149.6,-87.1 149.8,-93.5 154.3,-93.4 153.7,-69.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="148.3,-57.3 148.1,-38.0 153.2,-38.0 153.3,-57.3 148.3,-57.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="102.4,-45.6 102.7,-58.1 106.6,-57.8 106.0,-45.4 102.4,-45.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="135.1,-31.5 122.4,-31.9 123.4,-57.9 136.0,-57.5 135.1,-31.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="87.3,-81.8 87.5,-95.4 92.3,-95.3 92.1,-81.8 87.3,-81.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="92.2,-80.0 92.4,-95.6 96.7,-95.6 96.6,-80.0 92.2,-80.0" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="101.4,-78.3 95.5,-78.4 95.5,-79.5 96.9,-79.5 96.9,-82.3 101.5,-82.2 101.4,-78.3" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="119.8,-83.8 120.0,-94.0 124.8,-94.0 124.6,-83.7 119.8,-83.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="161.7,-69.1 154.4,-69.2 154.8,-93.3 162.2,-93.2 161.7,-69.1" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="78.9,-88.1 81.2,-88.1 86.7,-88.1 86.6,-81.0 78.7,-81.0 78.9,-88.1" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="355.9,-45.6 355.0,-36.8 360.5,-36.3 360.6,-45.6 355.9,-45.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="372.5,-45.5 381.9,-45.2 381.8,-34.9 372.1,-35.5 372.5,-45.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="344.7,-37.6 345.2,-50.1 345.6,-59.8 340.9,-59.7 339.6,-43.7 339.2,-37.8 344.7,-37.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="345.6,-59.8 349.6,-59.8 349.4,-49.9 345.2,-50.1 345.6,-59.8" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="316.3,-86.5 327.5,-86.6 326.9,-67.7 316.0,-67.8 316.3,-86.5" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polygon points="327.5,-86.6 345.0,-86.8 345.9,-67.5 326.9,-67.7 327.5,-86.6" fill="#e1d6c4" stroke="#bfb09c" stroke-width=".5"/>
+<polyline points="61.4,-65.2 185.1,-64.5 186.8,-64.5 238.6,-64.6 260.1,-64.2 308.4,-63.3 432.0,-63.1 481.1,-62.9 554.3,-62.3" stroke="#08756b" stroke-width="4" fill="none"/>
+<path d="M74 -72V-56.2" stroke="#c44b29" stroke-width="2.4"/></g></g>
+<g text-anchor="middle" font-size="16"><text x="106.8" y="132">San Francisco</text><text x="106.8" y="357">Plaza</text><text x="106.8" y="383" font-weight="bold">0.0 m</text><circle cx="106.8" cy="235.6" r="7" fill="#08756b" stroke="white" stroke-width="3"/></g>
+<g text-anchor="middle" font-size="16"><text x="354.2" y="132">Jerusalén</text><text x="354.2" y="357">San Juan de Dios</text><text x="354.2" y="383" font-weight="bold">123.7 m</text><circle cx="354.2" cy="237.0" r="7" fill="#08756b" stroke="white" stroke-width="3"/></g>
+<text x="230.5" y="218" text-anchor="middle" font-weight="bold" font-size="15">01   /   123.7 m</text>
+<g text-anchor="middle" font-size="16"><text x="600.8" y="132">Rivero</text><text x="600.8" y="357">N. de Piérola</text><text x="600.8" y="383" font-weight="bold">247.0 m</text><circle cx="600.8" cy="239.4" r="7" fill="#08756b" stroke="white" stroke-width="3"/></g>
+<text x="477.5" y="218" text-anchor="middle" font-weight="bold" font-size="15">02   /   123.3 m</text>
+<g text-anchor="middle" font-size="16"><text x="848.0" y="132">Peral</text><text x="848.0" y="357">Perú</text><text x="848.0" y="383" font-weight="bold">370.6 m</text><circle cx="848.0" cy="239.8" r="7" fill="#08756b" stroke="white" stroke-width="3"/></g>
+<text x="724.4" y="218" text-anchor="middle" font-weight="bold" font-size="15">03   /   123.6 m</text>
+<g text-anchor="middle" font-size="16"><text x="1092.6" y="132">Colón</text><text x="1092.6" y="357">Pizarro</text><text x="1092.6" y="383" font-weight="bold">492.9 m</text><circle cx="1092.6" cy="241.4" r="7" fill="#08756b" stroke="white" stroke-width="3"/></g>
+<text x="970.3" y="218" text-anchor="middle" font-weight="bold" font-size="15">04   /   122.3 m</text>
+<path stroke="#c44b29" stroke-width="5" d="M44 428h26"/><text x="82" y="433" font-size="15">Existing rail at X 74</text><text x="320" y="433" font-size="15">Selected building outlines · route stroke does not encode width</text>
+<path stroke="#173635" stroke-width="3" d="M1030 421v9h100v-9"/><text x="1080" y="417" text-anchor="middle">50 m</text>
+<text x="42" y="468" font-size="14">© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright · way 110815337 · provisional game coordinates</text></svg>
