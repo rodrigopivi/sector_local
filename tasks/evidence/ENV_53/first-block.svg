@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="630" viewBox="0 0 1160 630" font-family="Helvetica,Arial,sans-serif" fill="#173635"><rect width="1160" height="630" fill="#faf7ef"/>
+<text x="44" y="48" font-size="29" font-weight="700">Mercaderes   /   First block</text>
+<text x="965" y="45" font-size="16" font-weight="700">ENV_53     •     01</text>
+<text x="44" y="80" font-size="17" font-weight="400">Game metres   ·   north up   ·   plan at uniform scale   ·   estimated widths</text>
+<polyline points="55.00,162.00 438.40,162.00 708.40,191.54 1012.60,193.26" fill="none" stroke="#193739" stroke-width="4"/>
+<polyline points="55.00,304.20 438.40,304.20 708.40,263.54 1012.60,265.26" fill="none" stroke="#193739" stroke-width="4"/>
+<polyline points="55.00,181.80 438.40,181.80 708.40,211.34 1012.60,213.06" fill="none" stroke="#93b8b4" stroke-width="2"/>
+<polyline points="55.00,284.40 438.40,284.40 708.40,243.74 1012.60,245.46" fill="none" stroke="#93b8b4" stroke-width="2"/>
+<polyline points="55.00,223.84 438.40,226.01 708.40,227.54 1012.60,229.26" fill="none" stroke="#08756b" stroke-width="2"/>
+<path d="M55 162 L55 304.2" stroke="#bf4a2d" stroke-width="3"/>
+<path d="M438.4 162 L438.4 304.2" stroke="#998963" stroke-width="3"/>
+<path d="M708.4 191.53920776071138 L708.4 263.5392077607114" stroke="#998963" stroke-width="3"/>
+<path d="M739 191.71236863379139 L739 263.71236863379136" stroke="#998963" stroke-width="3"/>
+<path d="M1012.6 193.26063055780114 L1012.6 265.26063055780116" stroke="#bf4a2d" stroke-width="3"/>
+<text x="44" y="139" font-size="15" font-weight="700">X 74   /   join</text>
+<text x="380" y="139" font-size="16" font-weight="400">116.6   /   taper starts</text>
+<text x="670" y="139" font-size="16" font-weight="400">146.6   /   8 m field</text>
+<text x="945" y="139" font-size="15" font-weight="700">180.4   /   stop</text>
+<text x="65" y="182" font-size="14" font-weight="400">2.2 m</text>
+<text x="65" y="290" font-size="14" font-weight="400">2.2 m</text>
+<text x="44" y="340" font-size="16" font-weight="400">15.8 m at rail</text>
+<text x="705" y="312" font-size="16" font-weight="400">X 150   /   end of old paving</text>
+<text x="931" y="312" font-size="16" font-weight="400">Jerusalén →</text>
+<path d="M44 370 L1114 370" stroke="#cdc4b4" stroke-width="1"/>
+<text x="44" y="412" font-size="20" font-weight="700">North return   /   Z −71</text>
+<text x="44" y="443" font-size="16" font-weight="400">Height above cobbles, exaggerated vertically</text>
+<path d="M60 564 L490 564" stroke="#173635" stroke-width="1"/>
+<polyline points="60.00,464.00 63.58,464.02 67.17,464.08 70.75,464.18 74.33,464.33 77.92,464.51 81.50,464.73 85.08,464.98 88.67,465.27 92.25,465.60 95.83,465.97 99.42,466.37 103.00,466.80 106.58,467.27 110.17,467.77 113.75,468.30 117.33,468.86 120.92,469.45 124.50,470.08 128.08,470.73 131.67,471.41 135.25,472.12 138.83,472.85 142.42,473.61 146.00,474.40 149.58,475.21 153.17,476.05 156.75,476.91 160.33,477.79 163.92,478.70 167.50,479.63 171.08,480.57 174.67,481.54 178.25,482.53 181.83,483.53 185.42,484.56 189.00,485.60 192.58,486.66 196.17,487.73 199.75,488.82 203.33,489.93 206.92,491.04 210.50,492.17 214.08,493.32 217.67,494.47 221.25,495.64 224.83,496.82 228.42,498.00 232.00,499.20 235.58,500.40 239.17,501.62 242.75,502.83 246.33,504.06 249.92,505.29 253.50,506.52 257.08,507.76 260.67,509.01 264.25,510.25 267.83,511.50 271.42,512.75 275.00,514.00 278.58,515.25 282.17,516.50 285.75,517.75 289.33,518.99 292.92,520.24 296.50,521.48 300.08,522.71 303.67,523.94 307.25,525.17 310.83,526.38 314.42,527.60 318.00,528.80 321.58,530.00 325.17,531.18 328.75,532.36 332.33,533.53 335.92,534.68 339.50,535.83 343.08,536.96 346.67,538.07 350.25,539.18 353.83,540.27 357.42,541.34 361.00,542.40 364.58,543.44 368.17,544.47 371.75,545.47 375.33,546.46 378.92,547.43 382.50,548.38 386.08,549.30 389.67,550.21 393.25,551.09 396.83,551.95 400.42,552.79 404.00,553.60 407.58,554.39 411.17,555.15 414.75,555.88 418.33,556.59 421.92,557.27 425.50,557.92 429.08,558.55 432.67,559.14 436.25,559.70 439.83,560.23 443.42,560.73 447.00,561.20 450.58,561.63 454.17,562.03 457.75,562.40 461.33,562.73 464.92,563.02 468.50,563.27 472.08,563.49 475.67,563.67 479.25,563.82 482.83,563.92 486.42,563.98 490.00,564.00" fill="none" stroke="#08756b" stroke-width="3"/>
+<text x="60" y="487" font-size="14" font-weight="400">95 mm</text>
+<text x="58" y="586" font-size="14" font-weight="400">X 74</text>
+<text x="451" y="586" font-size="14" font-weight="400">X 77</text>
+<text x="620" y="412" font-size="20" font-weight="700">Jerusalén   /   shared crossing</text>
+<text x="620" y="443" font-size="16" font-weight="400">Cycle band inside the junction, clear of both returns</text>
+<path d="M639.4000000000005 466 L639.4000000000005 554" stroke="#173635" stroke-width="2"/>
+<path d="M1090.5999999999995 466 L1090.5999999999995 554" stroke="#173635" stroke-width="2"/>
+<path d="M745 466 L745 554" stroke="#173635" stroke-width="2"/>
+<path d="M985 466 L985 554" stroke="#173635" stroke-width="2"/>
+<path d="M865 466 L865 554" stroke="#998963" stroke-width="2"/>
+<path d="M946.6000000000008 466 L946.6000000000008 554" stroke="#93b8b4" stroke-width="72"/>
+<text x="667" y="515" font-size="16" font-weight="400">2.2 m</text>
+<text x="925" y="515" font-size="14" font-weight="700">1.5 m</text>
+<text x="1017" y="515" font-size="16" font-weight="400">2.2 m</text>
+<text x="640" y="583" font-size="16" font-weight="400">180.4</text>
+<text x="823" y="583" font-size="16" font-weight="400">185.1</text>
+<text x="931" y="583" font-size="16" font-weight="400">186.8</text>
+<text x="1050" y="583" font-size="16" font-weight="400">189.8</text>
+<text x="44" y="616" font-size="13" font-weight="400">© OpenStreetMap contributors   ·   ODbL 1.0   ·   openstreetmap.org/copyright   ·   provisional design</text>
+</svg>
