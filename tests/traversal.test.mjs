@@ -4,6 +4,7 @@ import { createServer } from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral,radius,collisionLayout,groundSpeed,stairSpeed,RUN_DELAY}=await server.ssrLoadModule('/src/traversal.ts')
+const {marketFloor}=await server.ssrLoadModule('/src/mercaderes/route.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
 const {linkFloor}=await server.ssrLoadModule('/src/crossStreets/layout.ts')
 const {catalinaFloor}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
@@ -269,7 +270,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
   const {blocks,galleries}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   // Flood the capsule configuration space at 10 cm, shrinking blockers to
   // allow for the worst-case distance between a point and its nearest sample.
-  const n=2800,center=1400,row=5100,grid=new Uint8Array(n*(row+1400))
+  const n=3400,center=1400,row=5100,grid=new Uint8Array(n*(row+1400))
   for(const {x,z,c,s,w,d} of blocks){
    const sx=Math.abs(c)*w+Math.abs(s)*d+1,sz=Math.abs(c)*d+Math.abs(s)*w+1
    for(let i=Math.floor((x-sx)*10);i<=(x+sx)*10;i++)for(let j=Math.floor((z-sz)*10);j<=(z+sz)*10;j++){
@@ -290,7 +291,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
       const {x,z}=point
       const street=z>=-127 && z<-102 && ((x>=-63.6 && x<=-50) || (x>=58 && x<=73.3))
       const passage=z>=-125 && z<=-116.5 && x>=-50 && x<=58
-      assert.ok(linkFloor(x,z)!==undefined || catalinaFloor(x,z)!==undefined || (z<-127 && x>-2 && x<96 && z>-484 && districtFloor(x,z)!==undefined) || street || passage || galleries.some(edge=>{
+      assert.ok(marketFloor(x,z)!==undefined || linkFloor(x,z)!==undefined || catalinaFloor(x,z)!==undefined || (z<-127 && x>-2 && x<96 && z>-484 && districtFloor(x,z)!==undefined) || street || passage || galleries.some(edge=>{
         const {x,z}=edge.local(point),s=edge.stair
         return z>=s.end && z<=s.front && Math.abs(x-s.x+s.lane)<s.lane/2
       }),'reachable outside the plaza perimeter '+JSON.stringify(point))

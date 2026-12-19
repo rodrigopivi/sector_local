@@ -1,3 +1,4 @@
+import {marketFloor} from '../mercaderes/route'
 // Riding surface by position (VEH_01). Roads around the main plaza and the
 // centre of Calle San Francisco are cobbles; walks, sidewalks, the passage
 // and both plazas are paving. Raised lawns are grass, though their kerbs
@@ -29,6 +30,7 @@ export const SURFACES:Readonly<Record<Surface,{rolling:number,roughness:number}>
  * separates the main plaza's road (below 0) from its raised walks.
  */
 export function surfaceAt(p:Point,ground:number):Surface{
+  if(marketFloor(p.x,p.z)!==undefined)return 'paving'
   if(p.z<district.profile.blendStart){
     if(p.z<precinct.south)return 'paving'
     const e=district.section(p.z).edges

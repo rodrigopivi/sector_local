@@ -1,3 +1,4 @@
+import {marketFloor,runs} from './mercaderes/route'
 import {links,linkFloor} from './crossStreets/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -44,7 +45,7 @@ function inside(p:Point,ring:number[][]){
   return hit
 }
 
-const districtFloor=(x:number,z:number)=>linkFloor(x,z)??catalinaFloor(x,z)??eastFloor(x,z)
+const districtFloor=(x:number,z:number)=>marketFloor(x,z)??linkFloor(x,z)??catalinaFloor(x,z)??eastFloor(x,z)
 
 export function collisionLayout(bays:Counts,floor:number){
   const blocks:Block[]=[]
@@ -136,6 +137,11 @@ export function collisionLayout(bays:Counts,floor:number){
     const mid=(lo+hi)/2
     if(axis==='x')block({x:at,z:mid},.72,hi-lo)
     else block({x:mid,z:at},hi-lo,.72)
+  }
+  for(const {a,b,nx,nz,length,yaw} of runs){
+    // Allow 20 cm for projecting stone and ironwork. Overlap ends inside
+    // the backing to seal each change of angle.
+    block({x:(a.x+b.x)/2-.8*nx,z:(a.z+b.z)/2-.8*nz},length+.12,2,yaw)
   }
   // Side street walls return at the two new northern junctions.
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)
@@ -413,6 +419,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The camera may be several metres uphill behind a descending player.
   // Sample the continuous incline above the noses to avoid camera bob.
   function stairClearance(x:number,z:number){
+    const market=marketFloor(x,z)
+    if(market!==undefined)return market
     if(z< -127)return districtFloor(x,z)??-Infinity
     if(z< -49){
       const local=cathedral.local({x,z})

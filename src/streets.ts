@@ -30,7 +30,7 @@ export function streets(source:MeshStandardMaterial){
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
-      front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
+      if(i!==1 || offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
       if(z<0 && offset===27)continue
       const width=z<0 && offset===15?z-15-setback:span
       front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true,offset===0?-sx*sz:0)
@@ -83,7 +83,8 @@ export function streets(source:MeshStandardMaterial){
       const depth=130,h=6.9+seed*7%5
       // Open the north backdrop for both northbound streets.
       if(sign>0 || Math.abs(i)!==2 && Math.abs(i)!==3)terrace(i*24,sign*depth,0,-sign,h,seed)
-      terrace(sign*depth,i*24,-sign,0,h,seed+3)
+      // Move only the two east backdrop bays behind the new sightline.
+      terrace(sign>0 && (i===-3 || i===-2)?230:sign*depth,i*24,-sign,0,h,seed+3)
     }
   }
   flush(weathered(stone))

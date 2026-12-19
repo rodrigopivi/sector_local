@@ -1,3 +1,4 @@
+import {marketPaving,marketBuildings} from './mercaderes/build'
 import {crossWalks,crossBuildings} from './crossStreets/build'
 import {links} from './crossStreets/layout'
 import {buildCatalina,catalinaWalks} from './santaCatalina/build'
@@ -74,17 +75,20 @@ export async function plazaScene(detailed:boolean) {
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   const west=buildCatalina(sillar,garden.plantTrees)
   const cross=crossBuildings(sillar)
-  const pools=districtPools([...avenue.lights,...west.lights,...cross.lights])
+  const market=marketBuildings(sillar)
+  const pools=districtPools([...market.lights,...avenue.lights,...west.lights,...cross.lights])
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
-  scene.add(streets(sillar),roadBarriers(),avenue.group,west.group,cross.group)
+  scene.add(market.group,streets(sillar),roadBarriers(),avenue.group,west.group,cross.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
   const stairPlaques:InstancedMesh[]=[]
+  const municipalBays:InstancedMesh[]=[]
   let preparing=false
   scene.onBeforeRender=()=>{
     const {x,y,z}=camera.position
+    market.group.visible=preparing || y>8 || (z< -45 && z> -100) || x>64
     cross.group.visible=preparing || y>8 || z< -112
     const shared=preparing || links.some(l=>Math.abs(z-l.z)<13) || y>8 || (z< -54 && z> -129)
     avenue.group.visible=shared || x>48 || (z<=-129 && x> -20)
@@ -107,8 +111,20 @@ export async function plazaScene(detailed:boolean) {
       finally{car.visible=visible}
       await work
     }
+    // The return from Mercaderes exposes the entire Municipal row in
+    // one frame. Prepare each bay separately. The live camera faces away
+    // at spawn, so bypass the arcade box test during compile submission.
+    for(const bay of municipalBays){
+      await new Promise(requestAnimationFrame)
+      const box=arcadeBounds.get(bay)!
+      arcadeBounds.delete(bay)
+      let work
+      try{work=compile([bay])}
+      finally{arcadeBounds.set(bay,box)}
+      await work
+    }
     const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [avenue.group,west.group,cross.group])
+    for(const group of [avenue.group,west.group,cross.group,market.group])
       group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
     for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
@@ -120,6 +136,7 @@ export async function plazaScene(detailed:boolean) {
       await work
     }
   }
+  pavedSurface(marketPaving())
   pavedSurface(routeWalks())
   pavedSurface(catalinaWalks())
   pavedSurface(crossWalks())
@@ -173,6 +190,7 @@ export async function plazaScene(detailed:boolean) {
       // so the test follows the surveyed orientation of each frontage.
       for(const batch of run.children){
         if(!(batch instanceof InstancedMesh))continue
+        if(portal==='Municipal')municipalBays.push(batch)
         batch.computeBoundingBox()
         arcadeBounds.set(batch,batch.boundingBox!.clone().expandByScalar(.01))
       }

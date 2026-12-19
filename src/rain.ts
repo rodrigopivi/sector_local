@@ -1,3 +1,5 @@
+import {market,marketFloor,firstBlock} from './mercaderes/route'
+import {seam} from './mercaderes/layout'
 import {linkAt,links,linkFloor} from './crossStreets/layout'
 import {courtClearance,catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
 import {stageMirror} from './renderer'
@@ -33,6 +35,10 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // The two side corridors overlap the lane at its ends. No opening through
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
+  if(x>=65 && x<=firstBlock.face && z>=seam.north && z<=seam.south){
+    const {north,south}=x<=market.taperStart?seam:market.section(x)
+    return Math.min(z-north,south-z)-1.25
+  }
   if(z<district.profile.blendStart){
     const link=linkAt(x,z)
     if(link)return link.clearance(x,z)-.45
@@ -65,7 +71,7 @@ export function passageClearance(x:number,z:number){
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
 function* passageMask(){
-  const w=1440,h=640,data=new Uint8Array(w*h)
+  const w=2500,h=740,data=new Uint8Array(w*h)
   for(let j=2;j<h;j++){
     yield
     for(let i=0;i<w;i++){
@@ -97,7 +103,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const offset=z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
+    const offset=x>=seam.x && z>=seam.north?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip,offset)
@@ -136,6 +142,11 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     if(i%256===0)yield
     const x=l.left+random()*(l.right-l.left),z=l.z+random()*11-5.5
     if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+  }
+  for(let i=0;i<5300;i++){
+    if(i%256===0)yield
+    const x=67+random()*(firstBlock.face-67),z=seam.north+random()*(seam.south-seam.north)
+    if((x>=74 || z> -67) && passageClearance(x,z)>.42 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
   }
   const geo=new BufferGeometry()
   geo.setAttribute('position',new Float32BufferAttribute(positions,3))
@@ -192,7 +203,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   scene.add(drops)
   const p=positionWorld.xz
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
-  const coverage=texture(mask,p.add(vec2(67,129)).div(vec2(144,64))).r
+  const coverage=texture(mask,p.add(vec2(67,129)).div(vec2(250,74))).r
   const exposure=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
   const exposed=exposure.mul(wetness)
   // In r180 a node material clone omits the standard material texture slots.
