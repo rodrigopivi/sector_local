@@ -286,7 +286,7 @@ export function entryWidth(span:number,height:number,secondary:boolean){
 }
 
 export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false,signs?:ReturnType<typeof shopSigns>){
-  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number){
+  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number,original?:{z:number,width:number}){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
     }
@@ -320,7 +320,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       piece(corner*change/2,y,v,span+change,height,d,color,infill)
     }
     const tint=wash??(!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!)
-    const count=Math.round(width/(near?3.65:4.65)), span=width/count
+    const count=Math.round((original?.width??width)/(near?3.65:4.65)), span=width/count
     const floors=h<6?1:h>11?3:2, rise=h/floors
     // Keep the bevels seated on the backing and extend the reveals
     // to meet it. The old solid core was only 7 mm behind the joinery.
@@ -437,7 +437,9 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         if(shop){
           // A fabric valance carries the shop name. Vary stock, spacing and
           // silhouette by trade. Keep every display behind the wall plane.
-          const index=Math.abs(Math.round(x+z*3+c*5)+seed)%6,trade=index%3
+          // Preserve the business assigned to a bay when its wall moves back.
+          const bay=original?c*original.width/width:c
+          const index=Math.abs(Math.round(x+(original?.z??z)*3+bay*5)+seed)%6,trade=index%3
           const top=Math.min(3.36,head+.37),awning=w+.4
           const fabric=signs?.add(x+nz*c+nx*1.225,top-.37,z-nx*c+nz*1.225,nx,nz,awning,index)??frame
           const stripes=trade===2?1:trade===0?13:9

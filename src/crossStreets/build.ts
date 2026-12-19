@@ -8,16 +8,16 @@ import {links,gradeEnd,base} from './layout'
 // ramp and kerb breakpoints as the feet, even on the tapered Zela approach.
 export function crossWalks(){
   const pos:number[]=[],indices:number[]=[]
-  for(const link of links)for(const {side} of link.faces){
-    const {start,left,right,walk}=link
-    const cuts=[start,start+1.8,left,gradeEnd,right].sort((a,b)=>a-b)
-    const rows=[0,.2,.4,.6,.8,walk-district.profile.curbRun,walk]
-    const n=rows.length
+  for(const link of links)for(const {side,cuts:lots} of link.sides){
+    const {start}=link
+    const cuts=[start,start+1.8,...lots,gradeEnd].sort((a,b)=>a-b)
+    const fixed=[0,.2,.4,.6,.8],n=fixed.length+2
     for(let i=1;i<cuts.length;i++){
       const a=cuts[i-1]!,b=cuts[i]!,steps=Math.ceil((b-a)/(i===1?.1:.5))
       for(let j=0;j<=steps;j++){
         const x=a+(b-a)*j/steps
-        for(const d of rows){
+        const walk=link.widthAt(x,side)
+        for(const d of [...fixed,walk-district.profile.curbRun,walk]){
           const z=link.edge(x,side)-side*d,k=pos.length/3
           pos.push(x,link.height(x,z),z)
           if(!j||!d)continue
@@ -50,34 +50,25 @@ export function crossBuildings(source:MeshStandardMaterial){
     const masonry=streetBatch(true),panes=streetBatch(false,true)
     const front=facadeWriter(masonry,panes,true,signs)
     for(const f of l.faces){
-      const {nx,nz}=f
-      const count=Math.round(f.length/13)
-      const weights=Array.from({length:count},(_,i)=>11+((i*5+index+f.side+1)%7))
-      const scale=f.length/weights.reduce((a,b)=>a+b)
-      let u=-f.length/2
-      for(const [j,weight] of weights.entries()){
-        const w=weight*scale,mid=u+w/2
-        const x=f.x+nz*mid,z=f.z-nx*mid
-        const seed=index*19+j*3+f.side*5+11
-        const h=heights[seed%heights.length]!,tint=washes[(seed+index)%washes.length]!
-        front(x,z,nx,nz,w,h,seed,true,0,tint)
-        masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w,h,6,tint,'ashlar')
-        // Projecting iron brackets, a tapered shade and a glazed lantern.
-        if(j%2===index%2){
-          const px=x+nz*(w/2-.6),pz=z-nx*(w/2-.6)
-          const fixture=(v:number,y:number,width:number,height:number,depth:number,c=0x292929)=>
-            masonry.box(px+nx*v,y,pz+nz*v,nx,nz,width,height,depth,c)
-          fixture(.15,3.78,.12,.52,.21)
-          fixture(.58,3.96,.058,.055,1)
-          fixture(1,3.79,.045,.32,.045)
-          fixture(1,3.58,.44,.105,.44)
-          fixture(1,3.65,.29,.08,.29)
-          fixture(1,3.31,.28,.45,.28,0xffdda2)
-          fixture(1,3.06,.36,.08,.36)
-          for(const side of [-1,1])masonry.box(px+nx+nz*side*.15,3.3,pz+nz-nx*side*.15,nx,nz,.033,.44,.33,0x292929)
-          lights.push({x:px+nx,z:pz+nz})
-        }
-        u+=w
+      const {nx,nz,x,z,length:w,lot:j}=f
+      const seed=index*19+j*3+f.side*5+11
+      const h=heights[seed%heights.length]!,tint=washes[(seed+index)%washes.length]!
+      front(x,z,nx,nz,w,h,seed,true,0,tint,f.frontage)
+      masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w,h,6,tint,'ashlar')
+      // Projecting iron brackets, a tapered shade and a glazed lantern.
+      if(j%2===index%2){
+        const px=x+nz*(w/2-.6),pz=z-nx*(w/2-.6)
+        const fixture=(v:number,y:number,width:number,height:number,depth:number,c=0x292929)=>
+          masonry.box(px+nx*v,y,pz+nz*v,nx,nz,width,height,depth,c)
+        fixture(.15,3.78,.12,.52,.21)
+        fixture(.58,3.96,.058,.055,1)
+        fixture(1,3.79,.045,.32,.045)
+        fixture(1,3.58,.44,.105,.44)
+        fixture(1,3.65,.29,.08,.29)
+        fixture(1,3.31,.28,.45,.28,0xffdda2)
+        fixture(1,3.06,.36,.08,.36)
+        for(const side of [-1,1])masonry.box(px+nx+nz*side*.15,3.3,pz+nz-nx*side*.15,nx,nz,.033,.44,.33,0x292929)
+        lights.push({x:px+nx,z:pz+nz})
       }
     }
     for(const mesh of [masonry.mesh(wall),panes.mesh(glass)]){

@@ -16,8 +16,9 @@ function path(route:string,points:Point[],starts:number[],look?:Route['look']){
 // pedestrian signal, so nobody steps into the car's path.
 for(const [i,l] of links.entries()){
   const side=i===0?-1:1
-  const points=[east,l.start,l.left,(l.left+l.right)/2,l.right-3].map(x=>
-    [x,l.edge(x,side)-side*1.04] as const)
+  const lots=l.sides.find(s=>s.side===side)!
+  const points=[east,l.start,...lots.cuts.slice(0,-1),l.right-3].map(x=>
+    [x,l.edge(x,side)-side*(1.04+(l.widthAt(x,side)-l.walk)/2)] as const)
   path('link-'+l.id,points,[.16,.67],()=>side>0?Math.PI:0)
 }
 const eastStops=links.map(l=>routes['link-'+l.id]!.points[0]!)

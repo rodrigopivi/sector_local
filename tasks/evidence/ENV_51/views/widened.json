@@ -1,0 +1,65 @@
+{
+ "backend": "WebGL 2",
+ "poses": {
+  "moral": [
+   -23,
+   1.46,
+   -188.9,
+   -4,
+   1.42,
+   -188,
+   70
+  ],
+  "ugarte": [
+   18,
+   1.75,
+   -305.2,
+   -2,
+   1.57,
+   -305,
+   70
+  ],
+  "zela": [
+   -23,
+   2.1,
+   -427.55,
+   -6,
+   2,
+   -428,
+   70
+  ]
+ },
+ "0-moral": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 5,
+  "drawsMedian": 109,
+  "drawsMax": 109,
+  "cpuMedianMs": 3.6,
+  "cpuP95Ms": 4.2
+ },
+ "0-ugarte": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 4,
+  "drawsMedian": 71,
+  "drawsMax": 71,
+  "cpuMedianMs": 2.6,
+  "cpuP95Ms": 3.5
+ },
+ "0-zela": {
+  "frames": 90,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "cpuMaxMs": 6.6,
+  "drawsMedian": 101,
+  "drawsMax": 101,
+  "cpuMedianMs": 3.6,
+  "cpuP95Ms": 4.2
+ }
+}

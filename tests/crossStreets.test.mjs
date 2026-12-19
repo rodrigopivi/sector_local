@@ -17,6 +17,29 @@ const player=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor
 const ground=groundSampler()
 const paving=[new Mesh(cobbles()),new Mesh(crossWalks())]
 for(const l of links){
+  test(l.name+' gains 40 cm on each side without shifting either curb',()=>{
+    for(const side of [-1,1]){
+      const a=l.edge(l.left,side),b=l.edge(l.right,side)
+      for(let i=0;i<=20;i++){
+        const x=l.left+(l.right-l.left)*i/20
+        const original=a+(b-a)*i/20
+        const width=l.widthAt(x,side)
+        const wall=l.edge(x,side)
+        assert.ok(Math.abs(wall-side*width-(original-side*l.walk))<1e-8)
+        assert.ok(width>=l.walk && width<=l.walk+.4)
+        if(i===0||i===20)assert.ok(Math.abs(width-l.walk)<1e-8)
+        if(i===10){
+          assert.ok(Math.abs(width-l.walk-.4)<1e-8)
+          const z=original+side*.04
+          const p=player(x,z)
+          p.step(1/30,0,0,false)
+          assert.ok(Math.abs(p.feet.z-z)<.001)
+          const hit=new Raycaster(new Vector3(x,4,z),new Vector3(0,-1,0)).intersectObject(paving[1])[0]
+          assert.ok(hit && Math.abs(hit.point.y-ground({x,z}))<.003)
+        }
+      }
+    }
+  })
   test(l.name+' crosses both former barriers in either direction',()=>{
     for(const sign of [1,-1]){
       const x=sign===1?-56:68,z=l.z
