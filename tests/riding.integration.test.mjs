@@ -89,11 +89,15 @@ for(const webgl of [false,true]){
     // Pedal off: swerve out round the parked bicycle ahead, then west along
     // the north walk inside the benches.
     await page.keyboard.down('KeyW')
-    // VEH_03: the quicker pickup turns the bicycle faster, so the swerve is
-    // a short left and a longer right back onto the walk.
-    await page.keyboard.down('KeyA');await page.waitForTimeout(650);await page.keyboard.up('KeyA')
+    // Steer by heading, not by key-hold time: a fixed hold turns the faster
+    // bicycle (VEH_03) a different amount with every frame pace (VEH_04).
+    const heading=(above,limit)=>page.waitForFunction(([above,limit])=>{
+      const yaw=window.__aqpDebug.bikeState().yaw
+      return above?yaw>limit:yaw<limit
+    },[above,limit],{timeout:5000,polling:'raf'})
+    await page.keyboard.down('KeyA');await heading(true,2.6);await page.keyboard.up('KeyA')
     assert.ok((await bike()).yaw-Math.PI/2>.4,'turned left '+(await bike()).yaw)
-    await page.keyboard.down('KeyD');await page.waitForTimeout(1150);await page.keyboard.up('KeyD')
+    await page.keyboard.down('KeyD');await heading(false,1.85);await page.keyboard.up('KeyD')
     // Frame cost over the last stretch of the ride.
     await api('setPerf',false);await api('setPerf',true)
     await page.waitForTimeout(2200)

@@ -381,7 +381,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       dismount:()=>ride.dismount(),
       get state(){
         const s=ride.state
-        return s?{bike:ride.bike!,phase:ride.phase,x:s.x,y:s.y,z:s.z,yaw:s.yaw,speed:s.speed,steer:s.steer,lean:s.lean,
+        return s?{bike:ride.bike!,phase:ride.phase,x:s.x,y:s.y,z:s.z,yaw:s.yaw,speed:s.speed,steer:s.steer,bars:s.bars,lean:s.lean,
           cadence:s.cadence,standing:s.standing,footDown:s.footDown,surface:s.surface,stopped:s.stopped}:null
       },
       get near(){return player?ride.nearest(player.feet)?.spec.id??null:null},

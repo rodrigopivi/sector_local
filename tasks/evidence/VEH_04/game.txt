@@ -1,0 +1,6 @@
+gpu: at 0.0 m/s holding A: bars -34.4°, physical steer -34.4°
+gpu: at 7.8 m/s holding D: bars 14.9°, physical steer 5.6°, lean 26.1°
+gpu: S from cruise rolls back after 1.50 s (stop and walk back), back at -0.60 m/s; W then moves forward after 0.08 s, 1.8 m/s 0.6 s later; page errors 0
+gl: at 0.0 m/s holding A: bars -34.4°, physical steer -34.4°
+gl: at 7.8 m/s holding D: bars 14.9°, physical steer 5.6°, lean 26.1°
+gl: S from cruise rolls back after 1.50 s (stop and walk back), back at -0.60 m/s; W then moves forward after 0.08 s, 1.8 m/s 0.6 s later; page errors 0
