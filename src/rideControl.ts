@@ -106,7 +106,10 @@ export function createRideControl(scene:Scene){
     // The layout built its own copy of the parked collider: match by place.
     const i=blocks.findIndex(k=>sameBlock(k,bike.block))
     if(i>=0)blocks.splice(i,1)
-    const vehicle=createBicycle({ground,blocks,start:{x:bike.x,z:bike.z,yaw:bike.yaw}})
+    // The player rides at the VEH_01 cruise and sprint targets. The walkway
+    // limit is for a bicycle among pedestrians, and the plaza paving is
+    // almost all walkway: applied everywhere, it capped sprinting at 13 km/h.
+    const vehicle=createBicycle({ground,blocks,start:{x:bike.x,z:bike.z,yaw:bike.yaw},walkways:false})
     const r=right(bike.yaw)
     const side=(feet.x-bike.x)*r.x+(feet.z-bike.z)*r.z>=0?1:-1
     const rider=createRider()

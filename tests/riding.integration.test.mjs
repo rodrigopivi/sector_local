@@ -117,7 +117,9 @@ for(const webgl of [false,true]){
     const ride=await samples()
     assert.ok(ride.length>200,'frames recorded '+ride.length)
     const top=Math.max(...ride.map(s=>s.speed))
-    assert.ok(top>3 && top<4,'walkway pace on the plaza paving '+top)
+    // ANIM_10: no walkway cap for the player (it held 3.6 m/s on all paving);
+    // the cruise target is 4.8 m/s, reached after the walk runs out.
+    assert.ok(top>3.9 && top<5,'cruise pace on the plaza paving '+top)
     assert.deepEqual(checkRide(ride,[home(id)]),[])
     // Standing on the floor beside the bicycle, outside every collider.
     const floor=ground(after)

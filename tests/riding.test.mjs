@@ -8,7 +8,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 const {protagonist,twoBone}=await server.ssrLoadModule('/src/protagonist.ts')
 const riding=await server.ssrLoadModule('/src/riding.ts')
 const {createBicycle}=await server.ssrLoadModule('/src/vehicles/bicycle.ts')
-const {RIG}=await server.ssrLoadModule('/src/vehicles/bicycleModel.ts')
+const {RIG,poseMatrices}=await server.ssrLoadModule('/src/vehicles/bicycleModel.ts')
 const three=await server.ssrLoadModule('three/webgpu')
 await server.close()
 const {createRider,pedal,grip,BODY,SEAT,mountPose,besideOffset,pushHold,TIMING}=riding
@@ -52,6 +52,22 @@ test('two-bone IK reaches any target inside the limb and bends toward the pole',
   }
 })
 
+test('the rider pedals the way the model turns the cranks, at every angle (ANIM_10)',()=>{
+  // The model draws the pedals: compare with its matrices, not with pedal().
+  for(let k=0;k<72;k++){
+    const crank=k*Math.PI/36,m=poseMatrices({lean:0,steer:0,crank,wheel:0})
+    for(const [side,key] of [[-1,'pedalLeft'],[1,'pedalRight']]){
+      const at=new three.Vector3().setFromMatrixPosition(m[key]),p=pedal(side,crank)
+      assert.ok(at.distanceTo(V(p))<1e-9,`${key} at crank ${crank.toFixed(2)}: ${at.toArray()} vs ${p}`)
+    }
+  }
+  // Turning the crank forward moves the top pedal forward (-Z) and the
+  // bottom one back, as a rider pedalling forward does.
+  const top=pedal(-1,0),next=pedal(-1,.1)
+  assert.ok(next[2]<top[2],'top pedal moves forward')
+  const bottom=pedal(1,0),after=pedal(1,.1)
+  assert.ok(after[2]>bottom[2],'bottom pedal moves back')
+})
 test('feet stay on the pedals within 1 cm at every cadence, at 30 and 60 Hz',()=>{
   for(const hz of [30,60]){
     const {bike,rider,actor,frame}=session()
@@ -65,8 +81,9 @@ test('feet stay on the pedals within 1 cm at every cadence, at 30 and 60 Hz',()=
         frame(1/hz,controls)
         if(rider.phase!=='riding' || rider.seated<1)continue
         const s=bike.state
+        const m=poseMatrices({lean:0,steer:s.steer,crank:s.crank,wheel:0})
         for(const [i,side] of [[0,-1],[1,1]]){
-          const p=pedal(side,s.crank)
+          const p=new three.Vector3().setFromMatrixPosition(m[i?'pedalRight':'pedalLeft']).toArray()
           worst=Math.max(worst,ballOf(actor,i).distanceTo(V([p[0],p[1]+.011,p[2]])))
           hands=Math.max(hands,handOf(actor,i).distanceTo(V(grip(side,s.steer))))
         }
@@ -259,12 +276,14 @@ test('standing on the pedals for a sprint lifts the rider off the saddle and for
   const {bike,rider,actor,frame}=session()
   rider.mount(1)
   for(let i=0;i<60*6;i++)frame(1/60,{drive:1,brake:0,steer:0})
-  const seated=actor.joints.hips.position.clone(),lean=actor.joints.chest.rotation.x
+  // Torso lean is shared between the hips and the chest.
+  const torso=()=>actor.joints.hips.rotation.x+actor.joints.chest.rotation.x
+  const seated=actor.joints.hips.position.clone(),lean=torso()
   for(let i=0;i<60*2;i++)frame(1/60,{drive:1,brake:0,steer:0,sprint:true})
   assert.ok(bike.state.standing && rider.standing===1)
   const hips=actor.joints.hips.position
   assert.ok(hips.z<seated.z-.2,'forward '+hips.z)
-  assert.ok(actor.joints.chest.rotation.x<lean,'leans further')
+  assert.ok(torso()<lean,'leans further '+torso()+' vs '+lean)
 })
 
 test('the head looks into turns and the torso leans with the bicycle',()=>{
@@ -281,6 +300,35 @@ test('the head looks into turns and the torso leans with the bicycle',()=>{
   assert.ok(tilt>0 && tilt<bike.state.lean,`head tilts into the turn (${tilt.toFixed(3)}) but less than the bicycle (${bike.state.lean.toFixed(3)})`)
 })
 
+test('the body moves with the pedalling and with speeding up and braking (ANIM_10)',()=>{
+  const {bike,rider,frame}=session()
+  rider.mount(-1)
+  let pose
+  // Speeding up from a stop leans the rider in.
+  for(let i=0;i<60*1.5;i++)pose=frame(1/60,{drive:1,brake:0,steer:0})
+  const pulling=pose.hipsPitch+pose.chest[0]
+  for(let i=0;i<60*10;i++)pose=frame(1/60,{drive:1,brake:0,steer:0})
+  const cruising=pose.hipsPitch+pose.chest[0]
+  assert.ok(pulling<cruising-.02,'leans in to speed up '+pulling+' vs '+cruising)
+  // Seated pedalling rolls the pelvis toward the leg pushing down, and the
+  // chest counters it; the head stays level with the bicycle.
+  const strokes=[]
+  for(let i=0;i<60*2;i++){
+    pose=frame(1/60,{drive:1,brake:0,steer:0})
+    strokes.push({crank:bike.state.crank,roll:pose.hipsRoll,chest:pose.chest[2],head:pose.head[2],yaw:pose.chest[1]})
+  }
+  const amp=Math.max(...strokes.map(f=>Math.abs(f.roll)))
+  assert.ok(amp>.02 && amp<.06,'pelvis roll '+amp)
+  for(const f of strokes){
+    if(Math.abs(Math.sin(f.crank))>.5)assert.equal(Math.sign(f.roll),Math.sign(Math.sin(f.crank)),'toward the left leg on its downstroke')
+    assert.ok(Math.abs(f.roll+f.chest+f.head)<1e-9,'head level')
+    assert.ok(Math.abs(f.yaw)<.05,'shoulders turn a little '+f.yaw)
+  }
+  // Braking sits the rider up.
+  for(let i=0;i<20;i++)pose=frame(1/60,{drive:0,brake:1,steer:0})
+  assert.ok(pose.hipsPitch+pose.chest[0]>cruising+.02,'sits up to brake '+(pose.hipsPitch+pose.chest[0]))
+})
+
 test('reduced motion keeps the mechanics and drops bobbing, rocking, vibration and the look',()=>{
   const run=reduced=>{
     const {bike,rider,actor,frame}=session({reduced})
@@ -295,6 +343,8 @@ test('reduced motion keeps the mechanics and drops bobbing, rocking, vibration a
     if(f.rider.phase!=='riding')continue
     assert.equal(f.rider.bump,0)
     assert.ok(Math.abs(f.pose.head[1])<1e-9,'look '+f.pose.head[1])
+    assert.ok(Math.abs(f.pose.hipsRoll)<1e-9,'pelvis roll '+f.pose.hipsRoll)
+    assert.ok(Math.abs(f.pose.chest[1])<1e-9,'shoulder turn '+f.pose.chest[1])
   }
   // Seated and standing rolls equal the bicycle's lean, with no rocking.
   for(const f of calm.out.slice(120))assert.ok(Math.abs(f.pose.roll-f.state.lean)<1e-9 || f.state.footDown,'rock')
