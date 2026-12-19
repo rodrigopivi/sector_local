@@ -19,24 +19,28 @@ export const BICYCLE={
   // Rider 70 kg, bicycle 15 kg.
   mass:85,
   halfWidth:.3,
-  /** Speed the rider settles at on smooth paving, metres per second (17 and 26 km/h). */
-  target:{cruise:4.8,sprint:7.2},
+  /**
+   * Speed the rider settles at on smooth paving, metres per second (29 and
+   * 40 km/h). A brisk game pace rather than a commuter's: the walker runs at
+   * 6.4 and sprints at 8, and the bicycle must clearly outpace both (VEH_03).
+   */
+  target:{cruise:8,sprint:11},
   /** Peak power while getting up to speed, watts, and the largest force at the tyre. */
-  power:{cruise:230,sprint:480},
-  force:{cruise:100,sprint:170},
+  power:{cruise:1100,sprint:2000},
+  force:{cruise:260,sprint:380},
   /** Riders slow on cobbles for comfort; grass is hard going. */
   comfort:{paving:1,cobbles:.85,grass:.5},
   /** Air drag area Cd·A, square metres, upright city rider. */
   dragArea:.55,
   air:1.2,
   /** Hand brakes: deceleration at full lever, metres per second squared. */
-  brake:4,
+  brake:6,
   /** Largest steering angle at walking pace, and its rate, radians per second. */
   steerMax:.6,steerRate:2.4,
   /** Largest lean, radians, and the time constant for the rider to follow the turn. */
   leanMax:Math.PI/6,leanLag:.22,
-  /** Gear: wheel turns per crank turn, a 44/17 city gear. */
-  gear:44/17,
+  /** Gear: wheel turns per crank turn, a tall 52/14, so cruise spins about 60 rpm and a sprint about 85. */
+  gear:52/14,
   /** Paving speed limit near pedestrians, metres per second (about 13 km/h). */
   walkway:3.6,
   /** Pushing the bicycle on foot, metres per second. */
@@ -70,6 +74,9 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   const state:VehicleState={x:start.x,y:0,z:start.z,yaw:start.yaw??0,speed:0,steer:0,lean:0,pitch:0,
     wheel:0,crank:0,cadence:0,standing:false,footDown:true,surface:'paving',bump:0,stopped:null,impact:0}
   let travelled=0,shock=0,holding=0
+  // Out of the saddle while sprinting up to speed; sits again near the
+  // target, with hysteresis so the rider does not bob in and out (VEH_03).
+  let rising=false
   const half=spec.wheelbase/2
   // Collision discs sit so their fronts meet the tyres' leading edges.
   const reach=half+spec.wheelRadius-spec.halfWidth
@@ -207,6 +214,8 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     const hold=Math.max(0,resist-slope)
     let force=drive>0 && v>=0?(v<aim-.15?peak:v<aim?hold+(peak-hold)*(aim-v)/.15:Math.min(hold,peak)*Math.max(0,1-(v-aim)*4)):0
     force=Math.min(force,peak)
+    const sprinting=!!c.sprint && drive>0 && v>0
+    rising=sprinting && (rising?v<aim-.6:v<aim-1.5)
     let a=(force+slope)/spec.mass
     // Stopped, brake held on for a moment and no pedalling: the rider
     // walks the bicycle backwards with a foot down, lever released.
@@ -251,12 +260,14 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     settle()
 
     state.wheel+=state.speed/spec.wheelRadius*h
-    // Freewheel: the cranks turn only while pedalling forward.
-    const pedalling=force>0 && state.speed>0
+    // Freewheel: the cranks turn while the rider pedals forward. Holding the
+    // pedal, the legs keep spinning at the wheel's pace even where little or
+    // no force is needed, so cadence does not flicker at the target speed.
+    const pedalling=c.drive>0 && state.speed>0
     const crankRate=pedalling?state.speed/spec.wheelRadius/spec.gear:0
     state.crank+=crankRate*h
     state.cadence=crankRate*60/(2*Math.PI)
-    state.standing=!!c.sprint && pedalling || pedalling && state.pitch>.06
+    state.standing=pedalling && (rising || state.pitch>.06)
     state.footDown=Math.abs(state.speed)<spec.footDown
     // Surface texture: a smooth deterministic ripple on distance travelled,
     // plus decaying kerb shocks.
@@ -272,7 +283,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   }
   function place(x:number,z:number,yaw:number){
     Object.assign(state,{x,z,yaw,speed:0,steer:0,lean:0,cadence:0,standing:false,footDown:true,bump:0,stopped:null,impact:0})
-    shock=0;holding=0
+    shock=0;holding=0;rising=false
     // Never start inside a wall: step out along the contact normal.
     for(let i=0;i<8;i++){
       const hit=push(state.x,state.z)

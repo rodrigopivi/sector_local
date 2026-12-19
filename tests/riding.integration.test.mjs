@@ -89,13 +89,16 @@ for(const webgl of [false,true]){
     // Pedal off: swerve out round the parked bicycle ahead, then west along
     // the north walk inside the benches.
     await page.keyboard.down('KeyW')
-    await page.keyboard.down('KeyA');await page.waitForTimeout(1100);await page.keyboard.up('KeyA')
+    // VEH_03: the quicker pickup turns the bicycle faster, so the swerve is
+    // a short left and a longer right back onto the walk.
+    await page.keyboard.down('KeyA');await page.waitForTimeout(650);await page.keyboard.up('KeyA')
     assert.ok((await bike()).yaw-Math.PI/2>.4,'turned left '+(await bike()).yaw)
-    await page.keyboard.down('KeyD');await page.waitForTimeout(900);await page.keyboard.up('KeyD')
+    await page.keyboard.down('KeyD');await page.waitForTimeout(1150);await page.keyboard.up('KeyD')
     // Frame cost over the last stretch of the ride.
     await api('setPerf',false);await api('setPerf',true)
     await page.waitForTimeout(2200)
     const riding=await api('perf')
+    b=await bike()
     b=await bike()
     assert.ok(b.speed>2.5,'speed '+b.speed)
     assert.ok(b.cadence>20,'cadence '+b.cadence)
@@ -117,9 +120,10 @@ for(const webgl of [false,true]){
     const ride=await samples()
     assert.ok(ride.length>200,'frames recorded '+ride.length)
     const top=Math.max(...ride.map(s=>s.speed))
-    // ANIM_10: no walkway cap for the player (it held 3.6 m/s on all paving);
-    // the cruise target is 4.8 m/s, reached after the walk runs out.
-    assert.ok(top>3.9 && top<5,'cruise pace on the plaza paving '+top)
+    // ANIM_10: no walkway cap for the player (it held 3.6 m/s on all paving).
+    // VEH_03: the cruise target is 8 m/s (29 km/h), well above the walker's
+    // run, and is reached along the north walk.
+    assert.ok(top>7 && top<8.4,'cruise pace on the plaza paving '+top)
     assert.deepEqual(checkRide(ride,[home(id)]),[])
     // Standing on the floor beside the bicycle, outside every collider.
     const floor=ground(after)
