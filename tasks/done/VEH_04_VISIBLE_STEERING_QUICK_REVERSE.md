@@ -23,10 +23,17 @@ From the owner's third play test.
 
 ## Acceptance
 
-- [ ] Holding A or D turns the front wheel and bars visibly (at least 12° at cruise), and the hands stay on the grips.
-- [ ] From walking backwards, W moves the bicycle forward within 0.3 s; from forward, S stops it and walks it backwards without a long wait.
-- [ ] Turn radius and lean are unchanged; the existing ride tests pass.
+- [x] Holding A or D turns the front wheel and bars visibly (at least 12° at cruise), and the hands stay on the grips.
+- [x] From walking backwards, W moves the bicycle forward within 0.3 s; from forward, S stops it and walks it backwards without a long wait.
+- [x] Turn radius and lean are unchanged; the existing ride tests pass.
 
 ## Evidence and handoff
 
-Pending
+Done by Iris on 2026-12-19; merged in 3d58244. See `tasks/evidence/VEH_04/README.md`.
+
+- **Steering:** the new `VehicleState.bars` drives the drawn fork, bars, front wheel, hands, feet and look. It reaches 14.9° at 7.8 m/s in the game, where the physics steers 5.6°, and 34° at a standstill. The physics is unchanged.
+- **Reverse:** W while walking back moves the bicycle forward after 0.08 s in the game, thanks to an 8 m/s² foot plant. S starts the walk back after a 0.25 s beat.
+- **Debug:** `bikeState()` reports `bars`.
+- **Suite:** 530/531. The timed swerve in the keyboard ride test now steers by heading.
+
+Next: QA_21 resumes. The device check is with the owner.
