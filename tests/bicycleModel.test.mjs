@@ -137,7 +137,15 @@ test('each parked bicycle exposes a free mount point to the physics',()=>{
     assert.ok(spot,b.id)
     // Mounting from the kickstand side, or away from the post.
     if(b.stand==='lamp')assert.equal(spot.side,-Math.sign(b.lean),b.id)
-    assert.ok(Math.hypot(bike.state.x-b.x,bike.state.z-b.z)<.2,b.id+' stays put when mounted')
+    // A bicycle leaning on a lamp starts with a tyre inside the post's
+    // collider; the physics steps it clear, away from the post (VEH_02).
+    // The rest stay put.
+    const moved=Math.hypot(bike.state.x-b.x,bike.state.z-b.z)
+    if(b.stand==='lamp'){
+      assert.ok(moved<.45,b.id+' steps clear, not far: '+moved)
+      const post=blocks.filter(o=>o!==own).reduce((n,o)=>Math.hypot(o.x-b.x,o.z-b.z)<Math.hypot(n.x-b.x,n.z-b.z)?o:n)
+      assert.ok(Math.hypot(bike.state.x-post.x,bike.state.z-post.z)>Math.hypot(b.x-post.x,b.z-post.z),b.id+' away from the post')
+    }else assert.ok(moved<.2,b.id+' stays put when mounted')
   }
 })
 
