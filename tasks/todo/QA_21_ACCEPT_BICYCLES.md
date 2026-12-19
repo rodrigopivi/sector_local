@@ -1,7 +1,7 @@
 # QA_21 — Bicycle acceptance
 
 Milestone: A3
-Depends on: CORE_13
+Depends on: CORE_13, ANIM_10
 Priority: required
 Owner: unassigned
 Writes: tasks/evidence/QA_21
