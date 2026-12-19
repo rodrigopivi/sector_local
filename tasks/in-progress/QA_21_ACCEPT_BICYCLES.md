@@ -1,7 +1,7 @@
 # QA_21 — Bicycle acceptance
 
 Milestone: A3
-Depends on: CORE_13, ANIM_10, VEH_02
+Depends on: CORE_13, ANIM_10, VEH_02, VEH_03
 Priority: required
 Owner: iris
 Writes: tasks/evidence/QA_21
@@ -24,3 +24,5 @@ Record speed traces against the VEH_01 targets, frame and draw numbers, and stil
 ## Evidence and handoff
 
 Pending
+
+Iris rode all three routes on both renderers on 2026-12-19 (branch `agent/qa_21-iris`, `tasks/evidence/QA_21` there). They passed at the VEH_01 speeds and are being rerun after VEH_03 raised them. The device check is requested from the owner.

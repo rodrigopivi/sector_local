@@ -1,0 +1,2 @@
+gpu: top 10.31 m/s (37.1 km/h); 5 m/s at 1.84 s, 8 m/s at 2.72 s, 10.4 m/s at undefined s; stops kerb; standing changed 2 times, cadence started/stopped 2 times over 336 frames; page errors 0
+gl: top 10.31 m/s (37.1 km/h); 5 m/s at 1.82 s, 8 m/s at 2.72 s, 10.4 m/s at undefined s; stops kerb; standing changed 2 times, cadence started/stopped 2 times over 335 frames; page errors 0

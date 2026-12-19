@@ -279,11 +279,21 @@ test('standing on the pedals for a sprint lifts the rider off the saddle and for
   // Torso lean is shared between the hips and the chest.
   const torso=()=>actor.joints.hips.rotation.x+actor.joints.chest.rotation.x
   const seated=actor.joints.hips.position.clone(),lean=torso()
-  for(let i=0;i<60*2;i++)frame(1/60,{drive:1,brake:0,steer:0,sprint:true})
+  // Getting up to sprint speed out of the saddle (VEH_03 stands only then).
+  for(let i=0;i<60*.8;i++)frame(1/60,{drive:1,brake:0,steer:0,sprint:true})
   assert.ok(bike.state.standing && rider.standing===1)
   const hips=actor.joints.hips.position
   assert.ok(hips.z<seated.z-.2,'forward '+hips.z)
   assert.ok(torso()<lean,'leans further '+torso()+' vs '+lean)
+  // At sprint speed the rider sits again, easing down without a jump.
+  let biggest=0,last=hips.y
+  for(let i=0;i<60*4;i++){
+    frame(1/60,{drive:1,brake:0,steer:0,sprint:true})
+    biggest=Math.max(biggest,Math.abs(actor.joints.hips.position.y-last));last=actor.joints.hips.position.y
+  }
+  assert.ok(!bike.state.standing && rider.standing===0,'sits at speed')
+  assert.ok(Math.abs(actor.joints.hips.position.z-seated.z)<.01,'back on the saddle')
+  assert.ok(biggest<.012,'pelvis moves at most '+biggest.toFixed(4)+' m a frame')
 })
 
 test('the head looks into turns and the torso leans with the bicycle',()=>{
@@ -305,7 +315,11 @@ test('the body moves with the pedalling and with speeding up and braking (ANIM_1
   rider.mount(-1)
   let pose
   // Speeding up from a stop leans the rider in.
-  for(let i=0;i<60*1.5;i++)pose=frame(1/60,{drive:1,brake:0,steer:0})
+  let pullRoll=0
+  for(let i=0;i<60*1.5;i++){
+    pose=frame(1/60,{drive:1,brake:0,steer:0})
+    if(rider.phase==='riding')pullRoll=Math.max(pullRoll,Math.abs(pose.hipsRoll))
+  }
   const pulling=pose.hipsPitch+pose.chest[0]
   for(let i=0;i<60*10;i++)pose=frame(1/60,{drive:1,brake:0,steer:0})
   const cruising=pose.hipsPitch+pose.chest[0]
@@ -318,7 +332,9 @@ test('the body moves with the pedalling and with speeding up and braking (ANIM_1
     strokes.push({crank:bike.state.crank,roll:pose.hipsRoll,chest:pose.chest[2],head:pose.head[2],yaw:pose.chest[1]})
   }
   const amp=Math.max(...strokes.map(f=>Math.abs(f.roll)))
-  assert.ok(amp>.02 && amp<.06,'pelvis roll '+amp)
+  // Speeding up rocks the pelvis more than holding a steady cruise.
+  assert.ok(amp>.003 && amp<.015,'steady pelvis roll '+amp)
+  assert.ok(pullRoll>amp*1.5 && pullRoll<.035,'pulling away '+pullRoll+' vs '+amp)
   for(const f of strokes){
     if(Math.abs(Math.sin(f.crank))>.5)assert.equal(Math.sign(f.roll),Math.sign(Math.sin(f.crank)),'toward the left leg on its downstroke')
     assert.ok(Math.abs(f.roll+f.chest+f.head)<1e-9,'head level')
