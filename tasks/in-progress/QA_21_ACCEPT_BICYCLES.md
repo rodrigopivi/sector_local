@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_13, ANIM_10
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: tasks/evidence/QA_21
 Blocked by: none
 
