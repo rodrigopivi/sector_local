@@ -12,6 +12,7 @@ import {
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const {createTraversal,cathedral,radius}=await server.ssrLoadModule('/src/traversal.ts')
+const {market}=await server.ssrLoadModule('/src/mercaderes/route.ts')
 const {exits,barrierLimit}=await server.ssrLoadModule('/src/barriers.ts')
 const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
 const {insideNave,passageName,lane}=await server.ssrLoadModule('/src/passageLayout.ts')
@@ -115,9 +116,11 @@ for(const input of ['keyboard','touch'])for(const pace of PACES)for(const direct
 test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away',()=>{
   for(const {axis,at,lo,hi} of exits)for(const end of [lo,hi])for(const hz of [30,120]){
     const along=axis==='x'?'z':'x'
-    // Approach from the walkable side, which is the side nearer the plaza.
+    // Both arms of Mercaderes are north of the plaza. Approach from
+    // the street centre, including at the south end of each crossing.
+    const arm=axis==='z' && market.crossings.find(j=>j.x0===lo && j.x1===hi)
     const center=at< -20?-56.8:65
-    const side=axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1
+    const side=arm?Math.sign(arm.z-at):axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1
     const inward=end===lo?1:-1
     for(const slant of [0,-1]){
       const start={[axis]:at+side*2.2,[along]:end+inward*(slant===0?.7:2.3)}

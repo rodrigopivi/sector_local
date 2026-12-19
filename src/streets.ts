@@ -83,8 +83,8 @@ export function streets(source:MeshStandardMaterial){
       const depth=130,h=6.9+seed*7%5
       // Open the north backdrop for both northbound streets.
       if(sign>0 || Math.abs(i)!==2 && Math.abs(i)!==3)terrace(i*24,sign*depth,0,-sign,h,seed)
-      // Move only the two east backdrop bays behind the new sightline.
-      terrace(sign>0 && (i===-3 || i===-2)?230:sign*depth,i*24,-sign,0,h,seed+3)
+      // Frame the continuation beyond Colón, clear of all four blocks.
+      terrace(sign>0 && (i===-3 || i===-2)?634:sign*depth,i*24,-sign,0,h,seed+3)
     }
   }
   flush(weathered(stone))

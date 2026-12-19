@@ -1,4 +1,4 @@
-import {marketFloor,runs} from './mercaderes/route'
+import {marketFloor,runs,marketRoute,market} from './mercaderes/route'
 import {links,linkFloor} from './crossStreets/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -142,6 +142,10 @@ export function collisionLayout(bays:Counts,floor:number){
     // Allow 20 cm for projecting stone and ironwork. Overlap ends inside
     // the backing to seal each change of angle.
     block({x:(a.x+b.x)/2-.8*nx,z:(a.z+b.z)/2-.8*nz},length+.12,2,yaw)
+  }
+  for(const {x,from,to} of marketRoute.returnWalls){
+    const inward=market.crossings.some(j=>j.x0===x)?1:-1
+    block({x:x-.8*inward,z:(from+to)/2},2,Math.abs(to-from)+.12)
   }
   // Side street walls return at the two new northern junctions.
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)

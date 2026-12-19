@@ -1,4 +1,4 @@
-import {firstBlock} from './mercaderes/route'
+import {marketRoute} from './mercaderes/route'
 import {closures as westClosures} from './santaCatalina/layout'
 import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
@@ -12,7 +12,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 // the axis normal to the rail, its coordinate and the two ends along the rail.
 export const exits=[
   {axis:'x',at:-65,lo:-74,hi:-55.8},
-  ...firstBlock.closures,
+  ...marketRoute.closures,
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   {axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66},
   ...district.closures.filter(e=>e.id.endsWith('-east')),...westClosures,

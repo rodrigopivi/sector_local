@@ -49,7 +49,7 @@ export function passageFalloff(p:typeof positionWorld.xz,reflection=false){
 // Bake the fixture footprints once at half-metre resolution. This avoids
 // evaluating every lamp per pixel and keeps wet and dry pools registered.
 export function districtPools(lights:readonly {x:number,z:number}[]){
-  const width=552,height=956,data=new Uint8Array(width*height)
+  const width=1300,height=956,data=new Uint8Array(width*height)
   for(const light of lights){
     const u=(light.x+82)*2,v=(-light.z-36)*2
     for(let j=Math.max(0,Math.floor(v-20));j<Math.min(height,v+20);j++)

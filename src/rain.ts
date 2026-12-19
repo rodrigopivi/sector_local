@@ -1,4 +1,4 @@
-import {market,marketFloor,firstBlock} from './mercaderes/route'
+import {market,marketFloor,marketRoute} from './mercaderes/route'
 import {seam} from './mercaderes/layout'
 import {linkAt,links,linkFloor} from './crossStreets/layout'
 import {courtClearance,catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
@@ -35,9 +35,9 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // The two side corridors overlap the lane at its ends. No opening through
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
-  if(x>=65 && x<=firstBlock.face && z>=seam.north && z<=seam.south){
-    const {north,south}=x<=market.taperStart?seam:market.section(x)
-    return Math.min(z-north,south-z)-1.25
+  if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
+    if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-1.25
+    return marketClearance(market.section(x),z)
   }
   if(z<district.profile.blendStart){
     const link=linkAt(x,z)
@@ -68,14 +68,27 @@ export function passageClearance(x:number,z:number){
   return open
 }
 
+function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
+  const lane=Math.min(z-north,south-z)
+  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,z-j.z0,j.z1-z):-Infinity)-1.25
+}
+
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
 function* passageMask(){
-  const w=2500,h=740,data=new Uint8Array(w*h)
+  // Pack the extension at four columns per metre after X 173. Keep
+  // the plaza's original precision within a 4096-wide texture.
+  const w=3920,h=860,data=new Uint8Array(w*h)
+  const east=Array.from({length:w-2400},(_,i)=>{
+    const x=173+(i+.5)/4
+    return x<=marketRoute.face?market.section(x):undefined
+  })
   for(let j=2;j<h;j++){
     yield
     for(let i=0;i<w;i++){
-      const d=passageClearance((i+.5)/10-67,(j+.5)/10-129)
+      const z=(j+.5)/10-129
+      const section=east[i-2400]
+      const d=i<2400?passageClearance((i+.5)/10-67,z):section?marketClearance(section,z):-1
       data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
     }
   }
@@ -103,7 +116,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const offset=x>=seam.x && z>=seam.north?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
+    const offset=x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip,offset)
@@ -143,10 +156,17 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     const x=l.left+random()*(l.right-l.left),z=l.z+random()*11-5.5
     if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
   }
-  for(let i=0;i<5300;i++){
+  for(let i=0;i<22000;i++){
     if(i%256===0)yield
-    const x=67+random()*(firstBlock.face-67),z=seam.north+random()*(seam.south-seam.north)
+    const x=67+random()*(marketRoute.face-67),z=seam.north+random()*(seam.south-seam.north)
     if((x>=74 || z> -67) && passageClearance(x,z)>.42 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+  }
+  for(const j of market.crossings.slice(0,3)){
+    for(let i=0;i<850;i++){
+      if(i%256===0)yield
+      const x=j.x0+random()*(j.x1-j.x0),z=j.z0+random()*(j.z1-j.z0)
+      if(Math.abs(z-j.z)>4 && passageClearance(x,z)>.42 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+    }
   }
   const geo=new BufferGeometry()
   geo.setAttribute('position',new Float32BufferAttribute(positions,3))
@@ -203,7 +223,8 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   scene.add(drops)
   const p=positionWorld.xz
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
-  const coverage=texture(mask,p.add(vec2(67,129)).div(vec2(250,74))).r
+  const column=p.x.min(173).add(67).mul(10).add(p.x.sub(173).max(0).mul(4))
+  const coverage=texture(mask,vec2(column.div(3920),p.y.add(129).div(86))).r
   const exposure=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
   const exposed=exposure.mul(wetness)
   // In r180 a node material clone omits the standard material texture slots.

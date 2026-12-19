@@ -1,4 +1,4 @@
-import {marketFloor} from './mercaderes/route'
+import {marketName} from './mercaderes/route'
 import {linkAt} from './crossStreets/layout'
 import {catalinaName} from './santaCatalina/layout'
 import { pauseSettings } from './settings'
@@ -91,7 +91,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(action==='interact'){
         const {x,z}=player.feet
         const local=cathedral.local(player.feet)
-        const street=marketFloor(x,z)!==undefined?'Calle Mercaderes':linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
+        const street=marketName(x,z)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
         if(insideNave(local.x,local.z))announce('Catedral de Arequipa · Nave')
         else if(street)announce(street)
         else if(Math.max(Math.abs(x),Math.abs(z))<14)announce('Pileta · El Tuturutu corona la fuente')
