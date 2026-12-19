@@ -31,7 +31,7 @@ export function streetBatch(detailed=false,glazing=false){
   const finish:number[]=[]
   const xyz:number[]=[], rgba:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
   const color=new Color()
-  function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill,jambs=0,lightY=0){
+  function box(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,d:number,tint:number,infill?:Infill,jambs=0,lightY=0,slope=0){
     let start=xyz.length/3
     color.setHex(tint)
     const metal=tint===iron
@@ -51,10 +51,11 @@ export function streetBatch(detailed=false,glazing=false){
       if(ny<0 && (infill==='sill' || infill==='plinth'))continue
       for(let i=face;i<face+4;i++){
         const u=position!.getX(i)*w, v=position!.getZ(i)*d
-        const a=normal!.getX(i), b=normal!.getZ(i)
-        const X=x+u*nz+v*nx,Y=y+position!.getY(i)*h,Z=z-u*nx+v*nz
+        const a=normal!.getX(i), b=normal!.getZ(i)-ny*slope
+        const X=x+u*nz+v*nx,Y=y+position!.getY(i)*h+slope*v,Z=z-u*nx+v*nz
         xyz.push(X,Y,Z)
-        normals.push(a*nz+b*nx,normal!.getY(i),-a*nx+b*nz)
+        const length=slope?Math.hypot(a,b,ny):1
+        normals.push((a*nz+b*nx)/length,ny/length,(-a*nx+b*nz)/length)
         // Dim the inside of each reveal and the strip just below a cornice.
         let shade=1
         if(infill && infill!=='surround' && infill!=='ashlar'){
@@ -170,8 +171,11 @@ export function coursedStone(source:MeshStandardMaterial){
   const seam=horizontal.min(vertical).add(irregular).smoothstep(.001,.012).oneMinus()
   const fade=across.fwidth().max(p.y.fwidth()).smoothstep(.009,.055).oneMinus()
   const tone=texture(arcadeGrain,vec2(upright.select(0,column.floor()),row.floor()).add(.5).div(256)).level(float(0)).r
-  const wear=tone.mul(.12).add(.94).sub(seam.mul(.42)).sub(grain.smoothstep(.72,.91).mul(.13))
-  const stone=wear.sub(1).mul(fade).mul(finish.z).add(1)
+  // Retain coarse block variation past the distance at which joints alias.
+  const stain=texture(arcadeGrain,vec2(across.mul(.079),p.y.mul(.023))).r
+  const splash=p.y.smoothstep(.12,1.65).oneMinus().mul(stain.smoothstep(.34,.74))
+  const wear=tone.mul(.26).add(.87).sub(seam.mul(.49)).sub(grain.smoothstep(.68,.9).mul(.19))
+  const stone=wear.sub(1).mul(fade).mul(finish.z).add(1).sub(splash.mul(.24))
   const tag=finish.w.mul(255)
   const inside=tag.sub(reveal).abs().lessThan(1)
   const jamb=inside.select(0,finish.x.min(finish.y).mul(5.1).smoothstep(.16,.31).oneMinus())
@@ -256,6 +260,11 @@ export function windowGlass(){
 
 // Centre of the wall at grade, unit normal facing out into the street.
 // Flush ends let consecutive parcels share a roof line without overlapping caps.
+// Leave room for the projecting pilasters and both jambs even on a short return.
+export function entryWidth(span:number,height:number,secondary:boolean){
+  return Math.min(span-1.06,Math.max(secondary?1.85:2.08,Math.min(2.56,height*(secondary?.59:.68))))
+}
+
 export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false){
   return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
@@ -343,7 +352,11 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       for(let i=0;i<=count;i++){
         const c=(i+.5)*span-width/2
         const narrow=i===sideEntry
-        const w=narrow?1.32:standardWidth
+        const entrance=narrow||i===Math.floor(count/2)
+        const shop=historic && !level && !entrance && seed%3!==0 && (i+seed)%2===0
+        const w=historic&&!level
+          ? entrance?entryWidth(span,head,narrow):Math.min(span-1.06,shop?2.55:standardWidth)
+          : narrow?1.32:standardWidth
         const left=i===count ? width/2+(corner>0?joint:0) : c-w/2
         const axis=(previousRight+left)/2, pier=left-previousRight
         const lit=illuminated(i)
@@ -378,7 +391,36 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         piece(c,middle,-.274,.093,head-sill,0,frame,undefined,0,lightY)
         piece(c,transom,-.255,w,.105,0,frame,undefined,0,lightY)
         const balcony=near && !gallery && level===1 && (seed+i)%3!==1
-        if(historic && !level && i!==sideEntry && i!==Math.floor(count/2)){
+        if(shop){
+          // Recessed book and textile displays. The striped canvas falls toward the kerb.
+          const fabric=[0x844434,0x335c58,0xb38346][(seed+i)%3]!
+          const top=Math.min(3.18,head+.12)
+          const awning=w+.42
+          for(let k=0;k<11;k++){
+            const u=c+(k-5)*awning/11,col=k%2?0xe8d6b6:fabric
+            masonry.box(x+nz*u+nx*.61,top,z-nx*u+nz*.61,nx,nz,awning/11,.043,1.18,col,undefined,0,0,-.38)
+            piece(u,top-.302,1.19,awning/11,.16,.034,col)
+          }
+          piece(c,.31,-.06,w,.62,.3,frame)
+          piece(c,.63,.01,w+.19,.087,.39,trim)
+          for(const sign of [-1,1]){
+            piece(c+sign*(w/2-.06),1.54,-.06,.12,1.98,.18,frame)
+            piece(c+sign*w*.43,top-.37,.64,.032,.04,1.12,iron)
+          }
+          const colors=[0x944d35,0xc49a5e,0x46706b,0xcfbc94,0x483c43,0xb87542]
+          for(let row=0;row<3;row++){
+            const y=.71+row*.48
+            piece(c,y,-.12,w-.18,.07,.32,frame)
+            const n=row===1?6:11
+            for(let k=0;k<n;k++){
+              const pitch=(w-.3)/n,height=.21+.046*((k*7+seed+row)%4)
+              const u=c+(k+.5-n/2)*pitch
+              piece(u,y+.035+height/2,-.137,pitch-.014,height,.17,colors[(k*5+row+seed)%6]!)
+              if(row===1)piece(u,y+.128,-.044,pitch-.018,.033,.022,trim)
+            }
+          }
+          piece(c,2.22,-.04,w,.12,.17,frame)
+        }else if(historic && !level && !entrance){
           piece(c,.39,-.05,w,.78,.32,0xa18e77,'plinth')
           piece(c,.82,.06,w+.3,.14,.44,trim,'ashlar')
           glazing.windowPane(x+nz*c-nx*.2,middle+.1,z-nx*c-nz*.2,nx,nz,w-.04,transom-.9,lit)
@@ -393,6 +435,18 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
             fitting(c+sign*w*.25,(base+sill+transom)/2,-.295,w*.425,transom-base-sill-.24,frame)
           }
           fitting(c,base+1.03,-.26,w,.115,iron)
+          if(historic){
+            piece(c,head+.233,.135,w+.72,.075,.36,trim)
+            piece(c,head+.108,.198,.3,.29,.14,0xd3b995,'ashlar')
+            for(let j=-2;j<=2;j++)piece(c+j*w*.16,transom+.27,-.214,.032,.46,.038,iron)
+            for(const sign of [-1,1]){
+              const u=c+sign*(w/2+.08)
+              piece(u,head-.1,.11,.32,.18,.25,trim)
+              piece(u,.365,.122,.29,.73,.28,0xaa9681,'plinth')
+              for(const y of [.94,1.62,2.30])if(y<head-.28)
+                piece(u,y,.14,.19,.065,.09,0xd2bfa4)
+            }
+          }
           if(historic)for(const sign of [-1,1]){
             for(const t of [.24,.74]){
               const dy=transom-base-sill

@@ -6,6 +6,19 @@ import {approaches} from '../passageLayout'
 export const start=district.profile.blendStart,end=-501,half=5.5,arm=14
 export const portal=-304.9
 const {outer:west,inner:east}=approaches[0]
+// Provisional visitor court behind the existing portal. The passage is roofed.
+export const court={mouth:west,near:west-6,far:west-21,half:7.5,throat:1.76}
+export const flowerbed={x:west-13,z:portal+2.7,width:3.4,depth:2.4}
+
+function sidesForSeats(){
+  return [-153,-207,-244,-282,-351,-407,-467].map((z,i)=>{
+    const sign=i%2?1:-1
+    return {x:sign>0?east-2.11:west+2.11,z,sign}
+  })
+}
+export function courtClearance(x:number,z:number){
+  return Math.min(x-court.far,court.near-x,court.half-Math.abs(z-portal))
+}
 export const crossings=[
   {name:'Calle Moral',z:-185.2,side:0},
   {name:'Calle Ugarte',z:-288.4,side:-1},
@@ -35,6 +48,7 @@ export const lamps=sides.flatMap(s=>s.runs.flatMap(({north,south})=>{
   const count=Math.ceil((south-north)/31)
   return Array.from({length:count},(_,i)=>({x:s.x-s.sign*2.12,z:south-(i+.5)*(south-north)/count,sign:s.sign}))
 }))
+export const seats=sidesForSeats().map(s=>lamps.some(l=>Math.abs(s.z-l.z)<2&&s.sign===l.sign)?{...s,z:s.z-3}:s)
 export function clearance(x:number,z:number){
   let d=Math.min(x-west,east-x)
   for(const s of sides)for(const c of s.gaps)
@@ -45,7 +59,7 @@ export function clearance(x:number,z:number){
 }
 export function catalinaName(x:number,z:number){
   if(x> -20||z>start)return
-  if(Math.abs(z-portal)<7&&x< -58)return 'Monasterio de Santa Catalina'
+  if((x<=west&&courtClearance(x,z)>=0)||(Math.abs(z-portal)<7&&x< -58))return 'Monasterio de Santa Catalina'
   return crossings.find(c=>Math.abs(z-c.z)<=half)?.name??'Calle Santa Catalina'
 }
 export const roadY=(z:number)=>district.section(z).street+laneOffset(west)
@@ -54,6 +68,8 @@ export function rise(distance:number,along:number){
   return .105*Math.min(clamp01((curb-distance)/bevel),clamp01(along/ramp))
 }
 export function catalinaFloor(x:number,z:number){
+  if(courtClearance(x,z)>=0 || (x>=court.near&&x<=west&&Math.abs(z-portal)<=court.throat))
+    return roadY(z)+.105
   if(x> -20||z>start||clearance(x,z)<0)return
   const y=roadY(z)
   if(x>=chamfer.x && z<=chamfer.z && x-chamfer.x+chamfer.z-z<=chamfer.cut)

@@ -547,7 +547,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
       const bays=rhythm(L,3.2+(v%3)*.4,ends,1.2)
       const door=onReturn?-1:(v+1)%bays.length
       const ground:Opening[]=bays.map((u,i)=>i===door
-        ?{u,w:1.6,bottom:0,top:split-.55,kind:'door',surround:'moulded',head:v%4===2?'arch':'flat',lit:v%3===0}
+        ?{u,w:1.98,bottom:0,top:split-.55,kind:'door',surround:'moulded',head:v%4===2?'arch':'flat',lit:v%3===0}
         :{u,w:1.5,bottom:v%2?.0:.8,top:split-.6,kind:v%2?'shop':'window',grille:v%2?'gate':'ornate',surround:'plain',lit:(i+v)%4===1})
       const upper:Opening[]=bays.map((u,i)=>({u,w:1.25,bottom:split+.35,top:H-.85,kind:'french',head:v===6 || v===2?'arch':'flat',
         surround:'moulded',shutter:v%4===1,balcony:onReturn && i%2 || kind==='timber' || kind==='ornate'?undefined:kind}))
@@ -613,7 +613,7 @@ function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
       // terrace behind a rail under a timber pergola.
       const bays=rhythm(L,5.6,ends,2)
       const ground:Opening[]=bays.map((u,i)=>i%3===1 && !onReturn
-        ?{u,w:1.7,bottom:0,top:3.1,kind:'door',surround:'carved'}
+        ?{u,w:1.94,bottom:0,top:3.1,kind:'door',surround:'carved'}
         :{u,w:1.2,bottom:1.1,top:3.0,kind:'window',grille:i%2?'ornate':'cage',surround:'moulded'})
       elevation(W,[{y0:0,y1:H,openings:ground}],tint,true,ends,r)
       plinth(W,.7,0x9d9488,ends,ground)

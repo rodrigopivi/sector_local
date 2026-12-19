@@ -1,5 +1,5 @@
 import {links,linkFloor} from './crossStreets/layout'
-import {chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
+import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
 import { walkingSurface as eastFloor, districtNavigation } from './sanFrancisco/route'
 import { stairPlan, frontage, portalDimensions } from './portalStairs'
@@ -159,8 +159,17 @@ export function collisionLayout(bays:Counts,floor:number){
       rect(x+cut,s.limit,z-cut,z)
       const offset=cut/2+.5*Math.SQRT1_2
       block({x:x+offset,z:z-offset},cut*Math.SQRT2+.03,1,-Math.PI/4)
+    }else if(s.sign<0 && r.north<portal && r.south>portal){
+      const {far,near,half,throat}=court
+      rect(far-1,far,portal-half,portal+half)
+      rect(far-1,s.x,r.north,portal-half)
+      rect(far-1,s.x,portal+half,r.south)
+      rect(near,s.x,portal-half,portal-throat)
+      rect(near,s.x,portal+throat,portal+half)
+      block(flowerbed,flowerbed.width,flowerbed.depth,0,catalinaFloor(flowerbed.x,flowerbed.z)!+.53)
     }else rect(Math.min(s.limit,s.x),Math.max(s.limit,s.x),r.north,r.south)
   }
+  for(const p of seats)block(p,.6,1.94,0,catalinaFloor(p.x,p.z)!+.92)
   for(const p of westPlanters)block(p,1.1,1.55,0,catalinaFloor(p.x,p.z)!+.68)
   for(const p of westLamps)block(p,.22,.22,0,catalinaFloor(p.x,p.z)!+5)
   for(const link of links)for(const f of link.faces)

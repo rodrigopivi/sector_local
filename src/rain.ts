@@ -1,5 +1,5 @@
 import {linkAt,links,linkFloor} from './crossStreets/layout'
-import {catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
+import {courtClearance,catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
 import {stageMirror} from './renderer'
 import {walkingSurface} from './sanFrancisco/route'
 import {westGrade} from './elevations'
@@ -36,7 +36,7 @@ export function passageClearance(x:number,z:number){
   if(z<district.profile.blendStart){
     const link=linkAt(x,z)
     if(link)return link.clearance(x,z)-.45
-    if(x< -20)return westClearance(x,z)-.45
+    if(x< -20)return Math.max(westClearance(x,z),courtClearance(x,z))-.45
     if(z<precinct.south){
       const {west,east,north,front}=precinct
       return Math.min(x-west,east-x,Math.max(Math.min(naveX-x,z-north),z-front))-.45
@@ -129,7 +129,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   }
   for(let i=0;i<17000;i++){
     if(i%256===0)yield
-    const z=-127+random()*(westEnd+127),x=-79+random()*45
+    const z=-127+random()*(westEnd+127),x=-86+random()*52
     if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
   }
   for(const l of links)for(let i=0;i<(l.right-l.left)*18;i++){

@@ -4,7 +4,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart,type Broadleaf} from '../broadleaf'
 import {district} from '../sanFrancisco/contracts'
 import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade'
-import {chamfer,cornerRise,sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
+import {court,seats,flowerbed,chamfer,cornerRise,sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
 
 // Triangulate each curb diagonally along the intersection of its two slopes.
 export function catalinaWalks(){
@@ -30,6 +30,14 @@ export function catalinaWalks(){
   for(const [u,v] of [[0,0],[1.8,0],[cut,0],[cut-1.6,1.6],[0,1.6],[0,cut]] as const)
     pos.push(x+u,roadY(z-v)+cornerRise(u,v),z-v)
   for(const i of [0,1,4,1,2,3,1,3,4,4,3,5])indices.push(start+i)
+  for(const [a,b,w] of [[court.far,court.near,court.half],[court.near,court.mouth,1.8]] as const){
+    const cuts=district.crossings.map(c=>c.z).filter(z=>Math.abs(z-portal)<w)
+    for(const z of [portal-w,...cuts.sort((a,b)=>a-b),portal+w]){
+      const i=pos.length/3
+      for(const u of [a,b])pos.push(u,roadY(z)+.105,z)
+      if(z>portal-w)indices.push(i-2,i,i-1,i-1,i,i+1)
+    }
+  }
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(pos,3))
   g.setAttribute('uv',new Float32BufferAttribute(new Float32Array(pos.length/3*2),2))
@@ -129,7 +137,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
   for(const [a,b,h] of [[enc.south,-315.8,6.4],[-315.8,-355.2,12.7],[-355.2,-374,11.2],
     [-374,-398,7.4],[-398,-439,6.6],[-439,enc.north,5.9]] as const){
     const z=(a+b)/2,w=a-b
-    // Cut through the visitor bay. The exterior grille remains the play limit.
+    // Cut through the visitor bay. Leave clear headroom through the covered passage.
     const visitor=a===enc.south
     const spans=visitor?[[a,portal+1.8],[portal-1.8,b]]:[[a,b]]
     for(const [hi,lo] of spans as [number,number][]){
@@ -184,17 +192,103 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
     box(x+.08,1.4,portal+sign*1.9,1,0,.28,2.8,.29,cap,'ashlar')
     for(const h of [.31,2.64,2.78])box(x+.11,h,portal+sign*1.92,1,0,.52,.125,.39,cap,'ashlar')
     box(x-3,2.72,portal+sign*1.92,1,0,.27,5.6,5.4,0x963e30)
-    box(x-5.42,1.56,portal+sign*1.14,1,0,.21,3.14,.24,0x963e30)
-    box(x-5.36,3.12,portal+sign*1.14,1,0,.42,.15,.32,cap)
   }
-  box(x-3,.031,portal,1,0,3.62,.14,6,0x827462)
-  box(x-5.76,2.8,portal,1,0,4,5.8,.28,0x963e30)
-  box(x-5.55,1.58,portal,1,0,2.16,3.16,.11,0x30231f)
-  for(let i=-10;i<=10;i++){
-    const u=i*.17,h=2.68+Math.sqrt(3.24-u*u)
-    box(x-.08,h/2,portal+u,1,0,.034,h,.04,iron)
+  box(x-3,4.68,portal,1,0,3.65,.4,6,0xad523d)
+  // Open iron leaves against the walls of the vestibule.
+  for(const sign of [-1,1]){
+    for(let j=0;j<11;j++)box(x-.2-j*.16,1.48,portal+sign*1.74,0,1,.034,2.92,.04,iron)
+    for(const y of [.32,1.25,2.86])box(x-1,y,portal+sign*1.74,0,1,1.72,.052,.064,iron)
   }
-  for(const h of [.27,1.17,2.68])box(x-.05,h,portal,1,0,3.62,.056,.048,iron)
+  // Patio del Silencio study. A pitched profile over the far wall, recessed
+  // timber doors and battered red plaster surround an open planted court.
+  const {near,far,half:radius}=court
+  const clay=0xb85939,ochre=0xcf8051
+  for(const sign of [-1,1]){
+    const z=portal+sign*(radius+.35)
+    box((near+far)/2,3.24,z,0,1,near-far+1.4,6.6,.7,sign<0?ochre:clay,'ashlar')
+    box((near+far)/2,6.48,z,0,1,near-far+1.6,.21,.93,cap)
+    box(near+.35,3.2,portal+sign*(radius+1.77)/2,1,0,radius-1.77,6.5,.7,clay)
+    for(const d of [3,8,12]){
+      box(far+d,3.65,z-sign*.36,0,-sign,1.08,1.36,.09,0x30231f)
+      box(far+d,2.95,z-sign*.43,0,-sign,1.28,.11,.28,cap)
+      for(let j=-3;j<=3;j++)box(far+d+j*.132,3.65,z-sign*.47,0,-sign,.036,1.36,.05,iron)
+    }
+  }
+  box(far-.49,3,portal,1,0,2*radius,6.2,.72,clay,'ashlar')
+  for(let i=-37;i<=37;i++){
+    const u=i*.2,h=2.3*Math.sqrt(1-(u/radius)**2)
+    box(far-.49,6.1+h/2,portal+u,1,0,.2,h,.72,clay)
+    box(far-.49,6.16+h,portal+u,1,0,.21,.14,.87,cap)
+  }
+  for(const sign of [-1,1]){
+    const z=portal+sign*4.55
+    for(let j=-15;j<=15;j++){
+      const u=j*.08,h=2.62+Math.sqrt(1.24**2-u*u)
+      box(far-.11,h/2,z+u,1,0,.078,h,.05,0x30231f)
+      box(far-.05,(h+6)/2,z+u,1,0,.08,6-h,.16,ochre)
+    }
+    for(const h of [.45,1.7,2.41])box(far-.07,h,z,1,0,2.44,.086,.056,iron)
+    for(const side of [-1,1])box(far-.05,3,z+side*1.57,1,0,.66,6,.16,ochre)
+    part(new TorusGeometry(1.29,.073,8,32,Math.PI).rotateY(Math.PI/2),far+.04,2.62,z,cap)
+  }
+  box(far+.01,4.72,portal,1,0,1.1,1.35,.3,0x563e30)
+  box(far+.11,4,portal,1,0,1.32,.14,.34,cap)
+  // Splayed piers, a low stone course and shielded wall lanterns.
+  const courtLights=[{x:near+2,z:portal}]
+  for(const sign of [-1,1]){
+    const z=portal+sign*radius
+    for(let i=0;i<18;i++){
+      const px=far+(i+.5)*(near-far)/18
+      box(px,.32,z-sign*.028,0,-sign,(near-far)/18-.012,.49,.09,i%3?0xab937f:0xb59c84,'plinth')
+    }
+    for(const d of [5.5,10]){
+      const px=far+d
+      box(px,3.2,z+sign*.21,0,-sign,.72,6.34,.55,sign<0?0xbf7446:0xa94d31,'ashlar',0,0,-.32)
+      box(px,6.43,z-sign*.05,0,-sign,.86,.13,.83,cap)
+      const pz=z-sign*.59
+      box(px,3.13,z-sign*.31,0,-sign,.06,.058,.61,iron)
+      box(px,2.8,pz,0,-sign,.235,.39,.235,0xffdda2)
+      for(const h of [2.58,3.03])box(px,h,pz,0,-sign,.33,.065,.33,iron)
+      for(const u of [-1,1])for(const v of [-1,1])
+        box(px+u*.12,2.8,pz+v*.12,0,-sign,.022,.42,.022,iron)
+      courtLights.push({x:px,z:pz})
+    }
+    const door=portal+sign*4.55
+    for(const side of [-1,1]){
+      for(const y of [.45,1.7,2.41])for(let j=0;j<4;j++)
+        box(far-.032,y,door+side*(.14+j*.29),1,0,.047,.047,.034,0xb79762)
+      part(new TorusGeometry(.083,.017,6,16).rotateY(Math.PI/2),far+.01,1.35,door+side*.16,0xb79762)
+    }
+    for(let j=0;j<10;j++)box(far+.021,.3,portal+sign*(.15+j*.27),1,0,.26,.42,.33,0xc5aa8c,'plinth')
+  }
+  box(near+2,3.93,portal,1,0,.32,.49,.32,0xffdda2)
+  for(const y of [3.66,4.2])box(near+2,y,portal,1,0,.42,.085,.42,iron)
+  box(near+2,4.36,portal,1,0,.035,.29,.035,iron)
+  const bed=flowerbed
+  box(bed.x,.29,bed.z,1,0,bed.depth,.48,bed.width,stoneTint,'ashlar')
+  box(bed.x,.54,bed.z,1,0,bed.depth-.14,.05,bed.width-.14,0x403325)
+  for(const side of [-1,1]){
+    box(bed.x,.54,bed.z+side*1.15,0,1,3.49,.125,.19,cap)
+    box(bed.x+side*1.64,.54,bed.z,1,0,2.11,.125,.19,cap)
+  }
+  for(let i=0;i<64;i++){
+    const a=i*2.4,r=Math.sqrt((i+1)/64)
+    const px=bed.x+1.42*r*Math.sin(a),pz=bed.z+.95*r*Math.cos(a)
+    part(new SphereGeometry(.24,6,4),px,.63,pz,i%2?0x43602c:0x304927)
+    part(new SphereGeometry(.083,6,4),px,.85,pz,i%3?0xbb3021:0xe66451)
+  }
+  for(const p of seats){
+    const slat=(v:number,y:number,w:number,h:number,d:number,color:number,z=0)=>
+      box(p.x+p.sign*v,y+.105,p.z+z,-p.sign,0,w,h,d,color)
+    for(let j=-2;j<=2;j++)slat(j*.103,.45,1.92,.052,.092,0x67402c)
+    for(let j=0;j<3;j++)slat(-.24,.61+j*.13,1.92,.104,.06,0x563e30)
+    for(const z of [-.73,.73]){
+      slat(0,.39,.067,.062,.57,iron,z)
+      slat(-.24,.46,.067,.92,.065,iron,z)
+      slat(.21,.31,.067,.62,.067,iron,z)
+      slat(0,.62,.076,.055,.54,iron,z)
+    }
+  }
   for(let i=0;i<5;i++)box(x+.18,4.76+i*.135,portal,1,0,.24+i*.1,.132,.33,cap,'ashlar')
   arch(-337,3.7,1.39,0,true)
   arch(-337,9.1,.72,7.5,false)
@@ -248,7 +342,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
     for(let j=0;j<6;j++)box(p.x,.056+j*.11,p.z,1,0,1.55,.098,1.1,0x853e2b)
     box(p.x,.66,p.z,1,0,1.45,.04,1,0x30231f)
   }
-  plantTrees(group,planters.map(({x,z},i)=>({x,z,y:roadY(z)+.67,size:.32+i%3*.035,yaw:i*2})))
+  plantTrees(group,[{x:bed.x,z:bed.z,y:roadY(bed.z)+.56,size:.56,yaw:1},...planters.map(({x,z},i)=>({x,z,y:roadY(z)+.67,size:.32+i%3*.035,yaw:i*2}))])
   for(const {x,z,sign} of lamps){
     part(new CylinderGeometry(.05,.083,5.1,8),x,2.61,z,0x54575a)
     part(new BoxGeometry(1.16,.078,.078),x-sign*.55,5.14,z,0x54575a)
@@ -259,5 +353,5 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
   for(let i=0;i<pos.count;i++)pos.setY(i,pos.getY(i)+roadY(pos.getZ(i)))
   add(mesh)
   add(new Mesh(mergeGeometries(parts),new MeshStandardMaterial({vertexColors:true})))
-  return {group,lights:lamps.map(l=>({x:l.x-l.sign*1.2,z:l.z}))}
+  return {group,lights:[...courtLights,...lamps.map(l=>({x:l.x-l.sign*1.2,z:l.z}))]}
 }
