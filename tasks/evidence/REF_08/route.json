@@ -83,7 +83,8 @@
       184.7,
       59.0
      ],
-     "order": "ends"
+     "order": "ends",
+     "width": "1.5"
     },
     {
      "way": "1171478799",
@@ -94,7 +95,8 @@
       189.4,
       -185.5
      ],
-     "order": "starts"
+     "order": "starts",
+     "width": "1.5"
     }
    ]
   },
@@ -115,7 +117,8 @@
       238.5,
       -26.5
      ],
-     "order": "ends"
+     "order": "ends",
+     "layer": "-1"
     }
    ]
   },
