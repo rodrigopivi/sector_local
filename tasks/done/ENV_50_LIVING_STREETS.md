@@ -13,10 +13,10 @@ Make Santa Catalina and the three links recognizable and inhabited from the walk
 
 ## Acceptance
 
-- [ ] Add west foot traffic using existing resident rigs and safe routes.
-- [ ] Distinguish shopfronts and add local architectural details.
-- [ ] Compare matched views, test pedestrian clearance and record cost.
+- [x] Add west foot traffic using existing resident rigs and safe routes.
+- [x] Distinguish shopfronts and add local architectural details.
+- [x] Compare matched views, test pedestrian clearance and record cost.
 
 ## Evidence and handoff
 
-Pending
+2026-12-19 • b952ad5 • [Review](../evidence/ENV_50/README.md). 21 residents across 10 west routes, recessed shops, local signs and balcony planters. 459 tests passed. Matched WebGL 2 and WebGPU headless walks.
