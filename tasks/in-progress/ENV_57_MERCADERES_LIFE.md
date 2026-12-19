@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ENV_56
 Priority: required
-Owner: unassigned
+Owner: codex
+Writes: src/mercaderes/route.ts, src/mercaderes/life.ts, src/mercaderes/furniture.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/main.ts, tests/mercaderesLife.test.mjs, tasks/evidence/ENV_57
 Blocked by: none
 
 ## Outcome
