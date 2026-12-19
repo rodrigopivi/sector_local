@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ENV_55
 Priority: required
-Owner: unassigned
+Owner: codex
+Writes: src/mercaderes/build.ts, src/mercaderes/frontages.ts, tests/mercaderesFrontages.test.mjs, tasks/evidence/ENV_56
 Blocked by: none
 
 ## Outcome
