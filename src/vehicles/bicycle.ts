@@ -110,7 +110,15 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
         const a=u-clamp(u,-b.w,b.w),h=v-clamp(v,-b.d,b.d)
         const d=Math.hypot(a,h)
         if(d>=r)continue
-        if(!d)return {nx:0,nz:0,depth:Infinity}
+        if(!d){
+          // The contact's centre is inside the box, as for a bicycle parked
+          // against a lamp post (VEH_02): out through the shallowest face.
+          const pu=b.w+r-Math.abs(u),pv=b.d+r-Math.abs(v)
+          const su=Math.sign(u)||1,sv=Math.sign(v)||1
+          if(pu<=pv){if(pu>depth){depth=pu;nx=b.c*su;nz=-b.s*su}}
+          else if(pv>depth){depth=pv;nx=b.s*sv;nz=b.c*sv}
+          continue
+        }
         if(r-d>depth){depth=r-d;nx=(b.c*a+b.s*h)/d;nz=(b.c*h-b.s*a)/d}
       }
     }
@@ -268,7 +276,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     // Never start inside a wall: step out along the contact normal.
     for(let i=0;i<8;i++){
       const hit=push(state.x,state.z)
-      if(!(hit.depth>0) || hit.depth===Infinity)break
+      if(!(hit.depth>0))break
       state.x+=hit.nx*(hit.depth+1e-4);state.z+=hit.nz*(hit.depth+1e-4)
     }
     settle()

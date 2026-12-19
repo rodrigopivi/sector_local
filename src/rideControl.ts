@@ -46,11 +46,12 @@ export function createRideControl(scene:Scene){
   })
   for(const b of bikes)b.y=ground(b)??.055
   let blocks:Block[]=[]
-  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,clock:number}|undefined
+  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,shift:{x:number,z:number},clock:number}|undefined
 
   function parkedMesh(id:string){
     let found:Object3D|undefined
-    scene.traverse(o=>{if(!found && (o.userData as {ranges?:Record<string,unknown>}).ranges?.[id])found=o})
+    // The plaza mesh keeps its ranges in a Map (parkedBicyclesMesh).
+    scene.traverse(o=>{if(!found && (o.userData as {ranges?:Map<string,unknown>}).ranges?.has?.(id))found=o})
     return found
   }
   function setHomeVisible(bike:Bike,visible:boolean){
@@ -118,7 +119,11 @@ export function createRideControl(scene:Scene){
     // wherever the player stood.
     const off=besideOffset()
     const at={x:bike.x+r.x*side*off,z:bike.z+r.z*side*off}
-    active={bike,vehicle,rider,from:{x:feet.x-at.x,y:feet.y-vehicle.state.y,z:feet.z-at.z},clock:0}
+    // A bicycle parked against a lamp starts with a tyre inside the post's
+    // collider; the vehicle steps it clear (VEH_02). Roll the bicycle and the
+    // rider out to there through the mount clip instead of jumping.
+    const shift={x:bike.x-vehicle.state.x,z:bike.z-vehicle.state.z}
+    active={bike,vehicle,rider,from:{x:feet.x-at.x,y:feet.y-vehicle.state.y,z:feet.z-at.z},shift,clock:0}
     if(!bike.moved)setHomeVisible(bike,false)
     ensureModel(bike)
     actor.reset()
@@ -188,8 +193,10 @@ export function createRideControl(scene:Scene){
     const pose=rider.update(dt,{state:s,reduced})
     if(!pose)return {off:park()}
     active.clock+=dt
-    place(bike,s,pose)
-    actor.root.position.set(s.x,s.y,s.z)
+    const out=rider.phase==='mounting'?1-smooth(rider.progress):0
+    const sx=active.shift.x*out,sz=active.shift.z*out
+    place(bike,s,pose,sx,sz)
+    actor.root.position.set(s.x+sx,s.y,s.z+sz)
     actor.root.rotation.y=s.yaw
     // Ease from where the player stood to the mount point over 0.25 s.
     const ease=rider.phase==='mounting'?Math.max(0,1-active.clock/.25):0
@@ -202,9 +209,10 @@ export function createRideControl(scene:Scene){
     actor.ride(dt,pose,reduced)
     return {feet:{x:s.x,y:s.y,z:s.z}}
   }
-  function place(bike:Bike,s:Readonly<VehicleState>,pose:RiderPose){
+  const smooth=(t:number)=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
+  function place(bike:Bike,s:Readonly<VehicleState>,pose:RiderPose,sx=0,sz=0){
     const m=ensureModel(bike)
-    m.root.position.set(s.x,s.y,s.z)
+    m.root.position.set(s.x+sx,s.y,s.z+sz)
     m.root.rotation.set(0,s.yaw,0)
     m.pose({lean:pose.roll,steer:s.steer,crank:s.crank,wheel:s.wheel,stand:false})
     // The folded stand is hidden under the chain stay: skip its draws.
