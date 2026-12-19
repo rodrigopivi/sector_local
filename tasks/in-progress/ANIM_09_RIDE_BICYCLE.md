@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: VEH_01, ART_20
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/riding.ts, src/protagonist.ts, tests/riding.test.mjs, tasks/evidence/ANIM_09
 Blocked by: none
 
