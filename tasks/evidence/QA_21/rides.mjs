@@ -97,7 +97,17 @@ try{
         const last=A.wp===path.length-1
         if(last && Math.hypot(w.x-s.x,w.z-s.z)<1.5){A.done=true;A.end=t}
         const fx=-Math.sin(s.yaw),fz=-Math.cos(s.yaw),rx=Math.cos(s.yaw),rz=-Math.sin(s.yaw)
-        const dx=w.x-s.x,dz=w.z-s.z
+        // Pure pursuit on the path itself, not at the waypoint: waypoints are
+        // up to 20 m apart and chasing them cuts the corners at speed.
+        const a0=path[A.wp-1]||s,sx=w.x-a0.x,sz=w.z-a0.z,sl=Math.hypot(sx,sz)||1
+        let u=Math.max(0,Math.min(1,((s.x-a0.x)*sx+(s.z-a0.z)*sz)/(sl*sl)))
+        let left=3+.4*Math.max(0,s.speed),k=A.wp,px=a0.x+sx*u,pz=a0.z+sz*u
+        for(;;){
+          const q=path[k],d=Math.hypot(q.x-px,q.z-pz)
+          if(d>=left||k===path.length-1){const f=d>left?left/d:1;px+=(q.x-px)*f;pz+=(q.z-pz)*f;break}
+          left-=d;px=q.x;pz=q.z;k++
+        }
+        const dx=px-s.x,dz=pz-s.z
         const err=Math.atan2(dx*rx+dz*rz,dx*fx+dz*fz)
         // Stuck against something: walk the bicycle back with the brake, then go on.
         if(backing>0){
@@ -112,17 +122,31 @@ try{
         if(s.stopped && Math.abs(s.speed)<.05){stuckFor++}else stuckFor=0
         if(stuckFor>45){A.recoveries++;stuckFor=0;backing=70;A.stuck++}
         // Pace: slow for kerbs and sharp turns ahead, sprint on the street's straights.
-        const nearKerb=path.slice(A.wp,A.wp+4).some(p=>p.kerb && Math.hypot(p.x-s.x,p.z-s.z)<7)
+        // VEH_03 speeds: cruise 8 m/s with W held, sprint 11 on the street.
+        // Look ahead a braking distance (at about 4 m/s², gentler than the
+        // brakes) for corners, kerbs and the end of the route.
         const turn=Math.abs(err)
-        let target=plan.sprint?7.4:5
+        let target=plan.sprint?11:9
+        const reach=Math.max(7,s.speed*s.speed/8+4)
+        let along=Math.hypot(path[A.wp].x-s.x,path[A.wp].z-s.z),prev=s
+        for(let k=A.wp;k<path.length && along<reach;k++){
+          const p=path[k],q=path[k+1]
+          if(p.kerb)target=Math.min(target,1.9+Math.sqrt(Math.max(0,along-2)*8))
+          if(q){
+            const a1=Math.atan2(p.x-prev.x,p.z-prev.z),a2=Math.atan2(q.x-p.x,q.z-p.z)
+            const bend=Math.abs(Math.atan2(Math.sin(a2-a1),Math.cos(a2-a1)))
+            const safe=bend>1.2?2.5:bend>.6?3.5:bend>.3?5.5:Infinity
+            target=Math.min(target,safe+Math.sqrt(along*8))
+            along+=Math.hypot(q.x-p.x,q.z-p.z)
+          }else target=Math.min(target,Math.sqrt(Math.max(0,along-3)*8)+.5)
+          prev=p
+        }
         if(turn>.35)target=Math.min(target,3.2)
         if(turn>.8)target=1.6
-        if(nearKerb)target=Math.min(target,1.9)
-        if(last && Math.hypot(w.x-s.x,w.z-s.z)<8)target=Math.min(target,2)
-        const sprint=plan.sprint && target>5 && turn<.15
+        const sprint=plan.sprint && target>8.5 && turn<.15
         key('ShiftLeft',sprint)
         key('KeyW',s.speed<target)
-        key('KeyS',s.speed>target+.4)
+        key('KeyS',s.speed>target+.6)
         // Steering by pulse width.
         const want=Math.max(-1,Math.min(1,err*2.2))
         pwm+=Math.abs(want)
@@ -143,7 +167,7 @@ try{
     while(Date.now()<limit){
       await page.waitForTimeout(250)
       const a=await page.evaluate(()=>{const s=window.__aqpDebug.bikeState();return {done:window.__auto.done,speed:s?.speed??0,lean:s?.lean??0,t:window.__auto.trace.length}})
-      if(!shotSpeed && a.speed>(PLAN[name].sprint?5.8:4.4)){shotSpeed=true;await page.screenshot({path:`${dir}${backend}-${name}-speed.jpg`,quality:82});perfMid=await page.evaluate(()=>window.__aqpDebug.perf())}
+      if(!shotSpeed && a.speed>(PLAN[name].sprint?9:7)){shotSpeed=true;await page.screenshot({path:`${dir}${backend}-${name}-speed.jpg`,quality:82});perfMid=await page.evaluate(()=>window.__aqpDebug.perf())}
       if(!shotLean && Math.abs(a.lean)>.18){shotLean=true;await page.screenshot({path:`${dir}${backend}-${name}-lean.jpg`,quality:82})}
       if(a.done)break
     }

@@ -4,33 +4,31 @@
  "backend": "WebGL 2",
  "bike": "plaza-north-lamp",
  "finished": true,
- "seconds": 73.6785,
- "distance": 429.1,
+ "seconds": 50.63159999990463,
+ "distance": 428.7,
  "planned": 431,
- "topSpeed": 6.33,
- "topKmh": 22.8,
- "deepestLean": -0.481,
- "stops": {
-  "stairs": 1
- },
+ "topSpeed": 9.35,
+ "topKmh": 33.7,
+ "deepestLean": -0.487,
+ "stops": {},
  "recoveries": 0,
  "offFloorContacts": 0,
  "contactsInColliders": 0,
- "frames": 4510,
- "frameMeanMs": 16.69,
+ "frames": 3130,
+ "frameMeanMs": 16.68,
  "perf": {
   "atSpeed": {
-   "meanMs": 16.66,
-   "p95Ms": 17.9,
-   "cpuMeanMs": 8.58,
-   "drawCalls": 443,
-   "triangles": 7268066
+   "meanMs": 16.76,
+   "p95Ms": 19.4,
+   "cpuMeanMs": 8.07,
+   "drawCalls": 451,
+   "triangles": 7306161
   },
   "end": {
    "meanMs": 16.67,
-   "p95Ms": 18,
-   "cpuMeanMs": 6.46,
-   "drawCalls": 295
+   "p95Ms": 18.3,
+   "cpuMeanMs": 5.96,
+   "drawCalls": 288
   }
  },
  "dismount": "ok",

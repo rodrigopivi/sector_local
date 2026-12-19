@@ -4,31 +4,31 @@
  "backend": "WebGL 2",
  "bike": "sf-zela-a",
  "finished": true,
- "seconds": 32.48290000009537,
- "distance": 128.8,
- "planned": 130.4,
- "topSpeed": 4.8,
- "topKmh": 17.3,
- "deepestLean": -0.505,
+ "seconds": 21.547,
+ "distance": 126.2,
+ "planned": 130.5,
+ "topSpeed": 8,
+ "topKmh": 28.8,
+ "deepestLean": -0.518,
  "stops": {},
  "recoveries": 0,
  "offFloorContacts": 0,
  "contactsInColliders": 0,
- "frames": 2060,
- "frameMeanMs": 16.72,
+ "frames": 1379,
+ "frameMeanMs": 16.77,
  "perf": {
   "atSpeed": {
-   "meanMs": 16.66,
-   "p95Ms": 18.2,
-   "cpuMeanMs": 6.07,
-   "drawCalls": 268,
-   "triangles": 2612969
+   "meanMs": 17.01,
+   "p95Ms": 18.3,
+   "cpuMeanMs": 6.65,
+   "drawCalls": 273,
+   "triangles": 2677894
   },
   "end": {
    "meanMs": 16.67,
-   "p95Ms": 17.5,
-   "cpuMeanMs": 6.19,
-   "drawCalls": 329
+   "p95Ms": 17.8,
+   "cpuMeanMs": 6.46,
+   "drawCalls": 311
   }
  },
  "dismount": "ok",

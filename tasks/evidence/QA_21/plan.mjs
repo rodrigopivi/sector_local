@@ -90,6 +90,8 @@ function thin(path){
       const x=a.x+(b.x-a.x)*k/n,z=a.z+(b.z-a.z)*k/n
       const y=floor(Math.round(x/CELL),Math.round(z/CELL))
       if(y===undefined || Math.abs(y-(floor(Math.round(a.x/CELL),Math.round(a.z/CELL))??y))>STEP)return false
+      // Each sample itself, not only its cell, keeps the full clearance.
+      if(blocked(x,z,y))return false
     }
     return true
   }
@@ -117,6 +119,9 @@ function plan(points,ridden){
     catch{CLEAR=.55;memo=new Map();kerbs=new Map();leg=astar(points[k-1],points[k]);console.log('narrow leg',JSON.stringify(points[k]))}
     all=all.concat(k>1?leg.slice(1):leg)
   }
+  // Shortcuts keep the wide clearance even after a narrow last leg; where
+  // the path itself is narrow, thinning keeps every cell of it.
+  CLEAR=.85;memo=new Map();kerbs=new Map()
   return thin(all).map(p=>({x:+p.x.toFixed(2),z:+p.z.toFixed(2),...(p.kerb?{kerb:true}:{})}))
 }
 const bike=id=>parkedBicycles.find(b=>b.id===id)
