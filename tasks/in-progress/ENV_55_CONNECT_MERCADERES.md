@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_54
 Priority: required
 Owner: codex
-Writes: src/mercaderes/route.ts, src/mercaderes/build.ts, src/barriers.ts, src/rain.ts, src/traversal.ts, src/walk.ts, src/fixtureLight.ts, tests/traversal.test.mjs, tests/barriers.test.mjs, tests/mercaderes.test.mjs, tasks/evidence/ENV_55, src/streets.ts
+Writes: src/mercaderes/route.ts, src/mercaderes/build.ts, src/barriers.ts, src/rain.ts, src/traversal.ts, src/walk.ts, src/fixtureLight.ts, tests/traversal.test.mjs, tests/barriers.test.mjs, tests/mercaderes.test.mjs, tasks/evidence/ENV_55, src/streets.ts, tests/cathedralLoop.test.mjs
 Blocked by: none
 
 ## Outcome
