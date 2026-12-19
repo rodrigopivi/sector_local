@@ -11,8 +11,8 @@ Press the **backtick** key (`` ` ``, `Backquote`) to open or close the menu. **E
 | Section | Controls |
 | --- | --- |
 | Parte | Jump to Parts 1–5, **Reintentar** (retry the Part), **Nueva partida** (new game). |
-| Lugares | Move to **Pasaje de la Catedral**, **Calle Santa Catalina**, **Monasterio de Santa Catalina**, **Calle San Francisco** or **Plaza San Francisco** after the same placement check. Progression is unchanged. |
-| Estado | Part, objective, inventory, seals, mood and location. The location reads `provisional`, `verificada` or `no disponible` with a reason. |
+| Lugares | Move to **Pasaje de la Catedral**, **Calle Santa Catalina**, **Monasterio de Santa Catalina**, **Calle San Francisco**, **Plaza San Francisco** or **Bici** (between the two parked bicycles on the Plaza de Armas north walk, both in reach of **E**) after the same placement check. Progression is unchanged. A teleport while riding parks the bicycle where it stands and puts the protagonist on foot first. |
+| Estado | Part, objective, inventory, seals, mood and location. While riding, a **Bicicleta** row shows the phase, speed in km/h, cadence in rpm and the surface. The location reads `provisional`, `verificada` or `no disponible` with a reason. |
 | Herramientas | **Modo dios**, **Rendimiento (FPS)** and **Colisionadores**. |
 
 While the menu is open:
@@ -57,6 +57,7 @@ Without changing `tick()`, the DEV block in `main.ts` wraps `walk.advance` and `
 - The data lives in fixed 240-sample ring buffers. Recording a frame never allocates.
 - The HUD text refreshes every 500 ms. It shows fps, mean, p95 and worst frame time, CPU mean and p95, plus `renderer.info` draw calls, triangles, geometries and textures. It also shows drawing-buffer size, pixel ratio, paving quality and reflections mode.
 - A gap of more than 1 s, such as a pause or a hidden tab, resets the history.
+- While riding, a `bici` line adds speed, cadence and surface.
 - The draw-call and triangle counts are what Three's `renderer.info.render` reports for its most recent pass. They are not a full-frame total.
 
 ## Collider overlay
@@ -79,7 +80,10 @@ The API exists only in development. Every method runs synchronously.
 | `perf()` | Frame summary plus `backend`, `drawCalls`, `triangles`, `geometries`, `textures`, `width`, `height`, `pixelRatio`, `measuring`, and `headless` (taken from `navigator.webdriver`). |
 | `open()` / `close()` / `toggle()` | Menu control. `open()` returns `false` while paused. |
 | `jump(part)` | `{part, placed, placement}`. Throws `RangeError` for anything but 1–5. |
-| `go(place)` | `{place, placed, placement}` for `'pasaje'`, `'catalina'`, `'monasterio'`, `'calle'` or `'plaza'` (`PLACES`). Throws `RangeError` for anything else. |
+| `go(place)` | `{place, placed, placement}` for `'pasaje'`, `'catalina'`, `'monasterio'`, `'calle'`, `'plaza'` or `'bici'` (`PLACES`). Riding stops first. Throws `RangeError` for anything else. |
+| `mount()` | Starts getting on the nearest parked bicycle in reach, as **E** does. Returns `true` if the mount began. |
+| `dismount()` | `'ok'` (getting off), `'moving'` (brake first: under 0.6 m/s, off the saddle with a foot down), or `'none'` (not riding). |
+| `bikeState()` | `null` on foot, otherwise `{bike, phase, x, y, z, yaw, speed, steer, lean, cadence, standing, footDown, surface, stopped}`; `phase` is `mounting`, `riding` or `dismounting`, `speed` is m/s and `cadence` rpm. |
 | `retry()` / `reset()` | Restart the current Part, or start a new game in Part 1. Each places the player when it can. |
 | `dispatch(event)` | Sends a validated CORE_04 story event to the debug session. Returns `{status, reason, part}`. |
 | `setGod(on)` / `setPerf(on)` / `setColliders(on)` | Turn a tool on or off. |

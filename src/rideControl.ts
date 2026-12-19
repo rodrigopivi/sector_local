@@ -1,0 +1,232 @@
+// Bicycle riding in play (CORE_13). Finds a parked bicycle near the player,
+// mounts it with the rider clip (ANIM_09), steps the vehicle (VEH_01) from
+// the player's controls and leaves it parked where the rider gets off. The
+// ridden bicycle is a separate model; its parked copy is hidden and its
+// collider moves with it. Nothing here is saved: a new walk starts with
+// every bicycle back in its stand, except those moved in this session.
+import type { Object3D, Scene } from 'three/webgpu'
+import { createBicycle } from './vehicles/bicycle'
+import { bicycleMaterial, bicycleModel, showParked } from './vehicles/bicycleModel'
+import { KICKSTAND_LEAN, parkedBicycles, parkedBlock, type ParkedBicycle } from './vehicles/parking'
+import type { RideControls, Vehicle, VehicleState } from './vehicles/types'
+import { groundSampler, type Block } from './traversal'
+import { besideOffset, createRider, type RiderPose } from './riding'
+import type { protagonist } from './protagonist'
+
+type Actor=ReturnType<typeof protagonist>
+type Feet={x:number,y:number,z:number}
+
+/** How close the player's feet must be to a bicycle's centre to get on. */
+export const REACH=1.6
+/**
+ * Below this speed, astride with a foot down, the rider may get off: it
+ * covers walking the bicycle backwards with the brake held.
+ */
+const STOPPED=.6
+
+interface Bike{
+  spec:ParkedBicycle
+  /** Where it stands now, and the collider there. */
+  x:number,y:number,z:number,yaw:number,block:Block
+  /** The original collider, which the layout still holds until moved. */
+  home:Block
+  model?:ReturnType<typeof bicycleModel>
+  moved:boolean
+}
+
+const right=(yaw:number)=>({x:Math.cos(yaw),z:-Math.sin(yaw)})
+const sameBlock=(a:Block,b:Block)=>Math.abs(a.x-b.x)<1e-6 && Math.abs(a.z-b.z)<1e-6 && Math.abs(a.c-b.c)<1e-6 && Math.abs(a.s-b.s)<1e-6
+
+export function createRideControl(scene:Scene){
+  const ground=groundSampler()
+  const material=bicycleMaterial()
+  const bikes:Bike[]=parkedBicycles.map(spec=>{
+    const home=parkedBlock(spec)
+    return {spec,x:spec.x,y:0,z:spec.z,yaw:spec.yaw,block:home,home,moved:false}
+  })
+  for(const b of bikes)b.y=ground(b)??.055
+  let blocks:Block[]=[]
+  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,clock:number}|undefined
+
+  function parkedMesh(id:string){
+    let found:Object3D|undefined
+    scene.traverse(o=>{if(!found && (o.userData as {ranges?:Record<string,unknown>}).ranges?.[id])found=o})
+    return found
+  }
+  function setHomeVisible(bike:Bike,visible:boolean){
+    const mesh=parkedMesh(bike.spec.id)
+    if(mesh)showParked(mesh as never,bike.spec.id,visible)
+  }
+  function ensureModel(bike:Bike){
+    if(!bike.model){
+      bike.model=bicycleModel({frame:bike.spec.frame,paint:bike.spec.paint,basket:bike.spec.basket},material)
+      bike.model.root.name='Bicicleta '+bike.spec.id
+    }
+    if(!bike.model.root.parent)scene.add(bike.model.root)
+    return bike.model
+  }
+  /** Show a moved bicycle on its kickstand where it was left. */
+  function standModel(bike:Bike,lean=KICKSTAND_LEAN){
+    const m=ensureModel(bike)
+    m.root.position.set(bike.x,bike.y,bike.z)
+    m.root.rotation.set(0,bike.yaw,0)
+    m.pose({lean,steer:bike.spec.steer,crank:bike.spec.crank,wheel:0,stand:true})
+    m.parts.stand.visible=true
+  }
+
+  /**
+   * Bind to a new walk's collider list. The layout holds every bicycle at
+   * home; move the ones ridden this session, and drop the one being ridden.
+   */
+  function attach(list:Block[]){
+    blocks=list
+    for(const b of bikes){
+      if(!b.moved && b!==active?.bike)continue
+      const i=list.findIndex(k=>sameBlock(k,b.home))
+      if(i>=0)list.splice(i,1)
+      if(b!==active?.bike)list.push(b.block)
+    }
+  }
+
+  function nearest(feet:Feet){
+    let best:Bike|undefined,distance=REACH
+    for(const b of bikes){
+      if(b===active?.bike || Math.abs(b.y-feet.y)>.6)continue
+      const d=Math.hypot(feet.x-b.x,feet.z-b.z)
+      if(d<distance){distance=d;best=b}
+    }
+    return best
+  }
+
+  /** Get on the nearest bicycle, from the side the player stands on. */
+  function mount(feet:Feet,actor:Actor){
+    if(active)return false
+    const bike=nearest(feet)
+    if(!bike)return false
+    // The layout built its own copy of the parked collider: match by place.
+    const i=blocks.findIndex(k=>sameBlock(k,bike.block))
+    if(i>=0)blocks.splice(i,1)
+    const vehicle=createBicycle({ground,blocks,start:{x:bike.x,z:bike.z,yaw:bike.yaw}})
+    const r=right(bike.yaw)
+    const side=(feet.x-bike.x)*r.x+(feet.z-bike.z)*r.z>=0?1:-1
+    const rider=createRider()
+    rider.mount(side)
+    // The clip starts standing at the mount point; ease the body there from
+    // wherever the player stood.
+    const off=besideOffset()
+    const at={x:bike.x+r.x*side*off,z:bike.z+r.z*side*off}
+    active={bike,vehicle,rider,from:{x:feet.x-at.x,y:feet.y-vehicle.state.y,z:feet.z-at.z},clock:0}
+    if(!bike.moved)setHomeVisible(bike,false)
+    ensureModel(bike)
+    actor.reset()
+    return true
+  }
+
+  /** Ask to get off. Refused while moving; the rider must stop astride first. */
+  function dismount(){
+    if(!active || active.rider.phase!=='riding')return 'none'
+    const {vehicle,rider}=active,s=vehicle.state
+    if(Math.abs(s.speed)>STOPPED || rider.seated>0)return 'moving'
+    if(!rider.dismount())return 'moving'
+    // Hold the bicycle still for the clip.
+    vehicle.place(s.x,s.z,s.yaw)
+    return 'ok'
+  }
+
+  /** Leave the bicycle where it is, on its kickstand. Returns where the walker stands. */
+  function park(){
+    const {bike,vehicle,rider}=active!
+    const s=vehicle.state
+    bike.x=s.x;bike.y=s.y;bike.z=s.z;bike.yaw=s.yaw
+    bike.block=vehicle.footprint()
+    bike.moved=true
+    blocks.push(bike.block)
+    standModel(bike)
+    const side=rider.side,r=right(s.yaw),off=besideOffset()
+    const spot={x:s.x+r.x*side*off,z:s.z+r.z*side*off}
+    // Prefer the dismount side; fall back to wherever beside() finds room.
+    const free=vehicle.beside()
+    // Step off where the clip ends if a walker can stand there (a kerb up to
+    // the walker's own step height is fine); otherwise wherever beside() finds room.
+    const level=ground(spot)
+    const clear=level!==undefined && Math.abs(level-s.y)<=.25 && blocks.every(b=>{
+      const dx=spot.x-b.x,dz=spot.z-b.z,u=dx*b.c-dz*b.s,v=dx*b.s+dz*b.c
+      return Math.abs(u)>b.w+.3 || Math.abs(v)>b.d+.3 || s.y>=b.top
+    })
+    active=undefined
+    const at=clear?spot:free??spot
+    return {x:at.x,y:ground(at)??s.y,z:at.z,yaw:s.yaw}
+  }
+
+  /**
+   * Get off at once, wherever the clip is: for teleports, leaving play and
+   * anything else that cannot wait. The bicycle stops and is parked.
+   */
+  function forceOff(){
+    if(!active)return undefined
+    active.rider.cancel()
+    return park()
+  }
+
+  /**
+   * One frame of riding. Positions the bicycle model and the rider and
+   * returns the feet for the camera and the world. When the dismount clip
+   * ends it returns where the walker should stand instead.
+   */
+  function step(dt:number,controls:RideControls,actor:Actor,reduced:boolean,extra?:Block){
+    if(!active)return undefined
+    const {bike,vehicle,rider}=active
+    // During the clips the bars straighten and the bicycle stays put.
+    const input=rider.phase==='riding'?controls:{drive:0,brake:0,steer:0}
+    if(extra)blocks.push(extra)
+    vehicle.step(dt,input)
+    if(extra && blocks.at(-1)===extra)blocks.pop()
+    const s=vehicle.state
+    const pose=rider.update(dt,{state:s,reduced})
+    if(!pose)return {off:park()}
+    active.clock+=dt
+    place(bike,s,pose)
+    actor.root.position.set(s.x,s.y,s.z)
+    actor.root.rotation.y=s.yaw
+    // Ease from where the player stood to the mount point over 0.25 s.
+    const ease=rider.phase==='mounting'?Math.max(0,1-active.clock/.25):0
+    if(ease>0){
+      const k=ease*ease*(3-2*ease)
+      actor.root.position.x+=active.from.x*k
+      actor.root.position.y+=active.from.y*k
+      actor.root.position.z+=active.from.z*k
+    }
+    actor.ride(dt,pose,reduced)
+    return {feet:{x:s.x,y:s.y,z:s.z}}
+  }
+  function place(bike:Bike,s:Readonly<VehicleState>,pose:RiderPose){
+    const m=ensureModel(bike)
+    m.root.position.set(s.x,s.y,s.z)
+    m.root.rotation.set(0,s.yaw,0)
+    m.pose({lean:pose.roll,steer:s.steer,crank:s.crank,wheel:s.wheel,stand:false})
+    // The folded stand is hidden under the chain stay: skip its draws.
+    m.parts.stand.visible=false
+  }
+
+  /** Put every bicycle back in its stand, as on a fresh load. */
+  function reset(){
+    forceOff()
+    for(const b of bikes){
+      if(!b.moved)continue
+      b.model?.root.removeFromParent()
+      setHomeVisible(b,true)
+      Object.assign(b,{x:b.spec.x,z:b.spec.z,yaw:b.spec.yaw,block:b.home,moved:false})
+      b.y=ground(b)??.055
+    }
+  }
+
+  return {attach,nearest,mount,dismount,forceOff,step,reset,
+    get riding(){return !!active},
+    get phase(){return active?.rider.phase??'off'},
+    get state():Readonly<VehicleState>|undefined{return active?.vehicle.state},
+    get bike(){return active?.bike.spec.id},
+    /** Bicycles away from their stands this session, for tooling. */
+    get moved(){return bikes.filter(b=>b.moved).map(b=>({id:b.spec.id,x:b.x,z:b.z,yaw:b.yaw}))},
+  }
+}
+export type RideControl=ReturnType<typeof createRideControl>

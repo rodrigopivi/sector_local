@@ -59,6 +59,9 @@ nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
 .walk-hud output:not(:empty) {position:fixed;top:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:80vw;background:#14232def;padding:12px 18px;border-radius:12px;font:500 14px system-ui;pointer-events:none}
 .walk-hud .pad.sprinting {border:2px solid #ffda9e;box-shadow:0 0 0 6px #ffda9e50}
 .walk-hud .explore {bottom:90px;background:#14232def;color:#fff2da;border:1px solid #fff6}
+/* Riding (CORE_13): the brake takes the jump button's place on touch screens. */
+.walk-hud .brake {background:#8c3426ef;color:#fff2da;border:1px solid #fff6}
+body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
 .walk-pause {max-width:min(440px,80vw);box-sizing:border-box;background:#132532f5;color:#fff2da;border:1px solid #ffe4bc44;border-radius:18px;padding:30px;text-align:center}
 .walk-pause .sources {margin-top:12px;font:11px system-ui;color:#e4dacf}
 .walk-pause::backdrop {background:#07182182}
@@ -71,7 +74,7 @@ nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
 @media(pointer:coarse),(max-width:870px){
   .walk-hud .pause{right:186px;top:12px}
   .walk-hud output:not(:empty){top:116px}
-  .walk-hud .explore,.walk-hud .jump{right:18px;min-height:48px;min-width:94px}
+  .walk-hud .explore,.walk-hud .jump,.walk-hud .brake{right:18px;min-height:48px;min-width:94px}
   .walk-pause .keys{display:none}
   .walk-pause .touch-help{display:block}
 }
