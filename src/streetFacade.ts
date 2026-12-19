@@ -285,7 +285,7 @@ export function entryWidth(span:number,height:number,secondary:boolean){
   return Math.min(span-1.06,Math.max(secondary?1.85:2.08,Math.min(2.56,height*(secondary?.59:.68))))
 }
 
-export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false,signs?:ReturnType<typeof shopSigns>){
+export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false,signs?:ReturnType<typeof shopSigns>,surfaceLintels=false){
   return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number,original?:{z:number,width:number}){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
@@ -530,7 +530,10 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         }
         // Uprights start on the +.02 m wall face. Continuing them
         // behind that plane duplicated 55 mm of the stone reveal.
-        piece(c,base+head+.1,.08,w+.52,.2,.27,trim,'surround')
+        // Surface-mounted trim starts at the +.02 face of the head.
+        // A buried lintel otherwise duplicates the underside of the reveal.
+        if(surfaceLintels)piece(c,base+head+.1,.1175,w+.52,.2,.195,trim,'surround')
+        else piece(c,base+head+.1,.08,w+.52,.2,.27,trim,'surround')
         for(const sign of [-1,1])piece(c+sign*(w+.16)/2,middle,.0775,.16,head-sill,.115,trim,'surround')
         if(historic && level===1 && (gallery || balcony) && (seed+i)%3!==2)
           windowBox(c,base+sill+.87,gallery?1.14:.91,seed+i)
