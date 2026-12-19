@@ -13,10 +13,10 @@ Improve pedestrian scale across the district and open a provisional visitor cour
 
 ## Acceptance
 
-- [ ] Widen narrow entries and vary shopfronts, carved trim, weathering and furniture.
-- [ ] Walk through the visitor arch to a bounded courtyard and back.
-- [ ] Verify collision, compare street views and record cost.
+- [x] Widen narrow entries and vary shopfronts, carved trim, weathering and furniture.
+- [x] Walk through the visitor arch to a bounded courtyard and back.
+- [x] Verify collision, compare street views and record cost.
 
 ## Evidence and handoff
 
-Pending
+2026-12-19 • a804aad • [Matched views](../evidence/ENV_49/README.md). Wider entrances, shops, weathering, benches and walkable visitor court. 457 tests passed. WebGL 2 and WebGPU headless.

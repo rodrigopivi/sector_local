@@ -24,8 +24,12 @@ The [map extract](https://api.openstreetmap.org/api/0.6/map?bbox=-71.5393,-16.39
 2. Reuse the local sillar, glass, doors, iron, paving and lighting. Use planters near the passage, a salmon Moral corner, ochre Ugarte, cream La Reyna and a long largely bare west wall. Distinguish the visitor arch from the church door. Ways 405340991 and 405340992 inform the church massing near Z −316 to −374. Use the skyline, belfry, church, dome and coping photos for silhouette and detailing.
 3. Integrate collision, Spanish locations, rain and prewarming. Walk both ways, probe every arm, test nearby San Francisco, and compare the passage before and after. Inspect the gate, wall and skyline in daylight and after dark. Record build size and headless frame costs separately from device results.
 
-Widths, heights, colours, slopes, furniture and individual property boundaries are estimates. The visitor threshold is the interior limit. A later courtyard pass needs a separate interior plan, access rules and licensed cloister references.
+Widths, heights, colours, slopes, furniture and individual property boundaries are estimates. The visitor threshold was the interior limit in ENV_47.
 
 ## ENV_48 • connected streets
 
 Moral, Ugarte and Zela now continue east to San Francisco. Moral carries westbound traffic. Ugarte and Zela remain pedestrian links. See the [comparison views and measurements](evidence/ENV_48/README.md).
+
+## ENV_49 • visitor court and street detail
+
+The visitor arch opens through a covered passage onto one provisional courtyard. Its walls and adjoining doors form the new walkable limit. See the [references, dimensions and visual comparisons](evidence/ENV_49/README.md).
