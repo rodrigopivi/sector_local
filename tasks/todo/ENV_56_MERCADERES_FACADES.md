@@ -1,0 +1,21 @@
+# ENV_56 — Build distinct Mercaderes façades
+
+Milestone: A3
+Depends on: ENV_55
+Priority: required
+Owner: unassigned
+Blocked by: none
+
+## Outcome
+
+Replace provisional lots with block-specific shopfronts and landmarks using shared materials. Follow the [Mercaderes plan](../MERCADERES.md).
+
+## Acceptance
+
+- [ ] Inspect each side against the catalogue and record unresolved placements.
+- [ ] Verify actor-scale doors, recessed thresholds, balcony returns and level stepped bases.
+- [ ] Compare day and night close-ups and long views. Check overlaps, draw calls and bytes.
+
+## Evidence and handoff
+
+Pending

@@ -67,3 +67,7 @@ Record build identity, date, browser, OS, CPU/GPU, device, resolution, pixel rat
 - **Delivery.** Measure cold-cache transferred bytes up to first control, under 30 MB. Check loading progress, streamed transitions, failed requests and local-only runtime assets. Verify WebGL2 fallback and WebGPU where available. Repeat on the final production build if packaging changes runtime behavior.
 
 See the [Santa Catalina west walk](SANTA_CATALINA.md) for REF_07 and ENV_47.
+
+## Mercaderes • east walk
+
+[Route, photos and review contract](MERCADERES.md) · REF_08 → ENV_53 layout → ENV_54 first block → ENV_55 crossings → ENV_56 façades → ENV_57 street life → QA_22. Keep the layout independent of bicycles. Check live reservations before opening the plaza rail.
