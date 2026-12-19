@@ -61,8 +61,11 @@ async function start() {
     updateDetail(camera)
     lighting.render(true)
   },(dx,dy)=>walk.orbit(dx,dy))
-  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true))
-  status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true))
+  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>resize())
+  let resize=()=>{}
+  status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
+    scale:()=>walk.scale,bind:fn=>{resize=fn},
+  })
   // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
   if(import.meta.env.DEV){
     try{

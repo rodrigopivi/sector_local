@@ -32,19 +32,21 @@ function configure(renderer: WebGPURenderer) {
   return renderer
 }
 
-export function displayScene(renderer: WebGPURenderer, scene: Scene, camera: PerspectiveCamera, frame?: (aspect: number) => void, draw:()=>void=()=>renderer.render(scene,camera)) {
+export function displayScene(renderer: WebGPURenderer, scene: Scene, camera: PerspectiveCamera, frame?: (aspect: number) => void, draw:()=>void=()=>renderer.render(scene,camera),
+  options?:{scale:()=>number,bind:(resize:()=>void)=>void}) {
   const canvas = renderer.domElement
   const backend = renderer.coordinateSystem === WebGPUCoordinateSystem ? 'WebGPU' : 'WebGL 2'
   const resize = () => {
     const {clientWidth: w, clientHeight: h} = canvas
     if (!w || !h) return
-    renderer.setDrawingBufferSize(w, h, Math.min(devicePixelRatio, 2))
+    renderer.setDrawingBufferSize(w, h, Math.min(devicePixelRatio, 2)*(options?.scale()??1))
     camera.aspect = w / h
     frame?.(camera.aspect)
     camera.updateProjectionMatrix()
     draw()
     canvas.dataset.backend = backend
   }
+  options?.bind(resize)
   new ResizeObserver(resize).observe(canvas)
   window.addEventListener('resize', resize)
   resize()

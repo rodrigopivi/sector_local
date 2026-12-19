@@ -1,3 +1,4 @@
+import { pauseSettings } from './settings'
 import { districtName } from './sanFrancisco/contracts'
 import { insideNave, passageName } from './passageLayout'
 import { travelHeading } from './turn'
@@ -9,7 +10,7 @@ import { followCamera } from './follow'
 import { estimates } from './plaza'
 import { registerWalk } from './debug/hooks'
 
-export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void){
+export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void){
   const toggle=document.createElement('button')
   toggle.className='walk-toggle'
   toggle.textContent='Caminar'
@@ -31,8 +32,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     E explorar · H pista · C centrar · P continuar</p>
     <p class="touch-help">Mueve un poco el círculo para caminar. Mantenlo en el borde 2 s para correr o arrástralo más allá para esprintar.
     Desliza otro dedo sobre la plaza para mirar alrededor.</p>
-    <button>Continuar</button>
+    <button autofocus>Continuar</button>
     <div class="sources">© OpenStreetMap contributors (ODbL) · Copernicus DEM</div>`
+  const {values:settings,panel}=pauseSettings(resize)
   document.body.append(toggle,hud,pause)
   const stick=hud.querySelector<HTMLButtonElement>('.pad')!
   const notice=hud.querySelector('output')!
@@ -72,7 +74,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   function orbit(dx:number,dy:number){
     if(!rig)return false
     if(pause.open)return true
-    rig.orbit(dx,dy)
+    const speed=settings.sensitivity/100
+    rig.orbit(dx*speed,dy*speed)
     changed=true
     return true
   }
@@ -165,9 +168,12 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   toggle.onclick=toggleWalk
   function togglePause(){
     clear()
-    if(pause.open)pause.close()
-    else {
+    if(pause.open){
+      pause.close()
+      panel.remove()
+    }else{
       if(locked())document.exitPointerLock()
+      pause.querySelector('button')!.before(panel)
       pause.showModal()
     }
   }
@@ -292,5 +298,5 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     },
   })
   // Read-only feet position while walking, for ambient reactions such as pigeons (ART_04).
-  return {advance,orbit,toggleWalk,get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
+  return {advance,orbit,toggleWalk,get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }
