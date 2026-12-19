@@ -8,6 +8,7 @@ const {exits}=await server.ssrLoadModule('/src/barriers.ts')
 const {linkFloor}=await server.ssrLoadModule('/src/crossStreets/layout.ts')
 const {catalinaFloor}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {districtFloor}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
+const {parkedBicycles}=await server.ssrLoadModule('/src/vehicles/parking.ts')
 await server.close()
 const player=start=>createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8,start)
 function near(a,b,tolerance=.001){assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)}
@@ -81,6 +82,17 @@ test('benches, pews and altar block movement and leave room to reverse',()=>{
   const q=player(cathedral.world(27,-12))
   for(let i=0;i<20;i++)q.step(.1,1,0)
   near(cathedral.local(q.feet).x,30.3-radius)
+})
+
+test('parked bicycles block the player like other furniture, and can be walked round',()=>{
+  // ART_20: the bicycle on the east row stands at X 40.7, Z 11, along the row.
+  const bike=parkedBicycles.find(b=>b.id==='plaza-east')
+  const p=player({x:39.3,z:bike.z})
+  for(let i=0;i<15;i++)p.step(.1,1,0)
+  near(p.feet.x,bike.x-.3-radius)
+  go(p,39.3,bike.z+1.4)
+  go(p,42.2,bike.z+1.4)
+  go(p,42.2,bike.z)
 })
 
 test('each arcade allows a full covered walk and stops at its piers',async()=>{
