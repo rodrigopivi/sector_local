@@ -224,7 +224,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   function render(cameraChanged=false){
     // Blend the longer vista in along the east approach only.
     const {x,z}=camera.position
-    const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(x-40)/17))
+    const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(Math.abs(x)-40)/17))
     fog.far=localFar+(640-localFar)*corridor
     if(cameraChanged)camera.updateMatrixWorld()
     if(cameraChanged && cascades.camera){

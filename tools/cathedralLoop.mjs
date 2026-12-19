@@ -31,9 +31,7 @@ import { fileURLToPath } from 'node:url'
 export const SPAWN=[0,35]
 export const START=[-54,-66]
 export const WEST_X=-54,EAST_X=62.4,LANE_Z=-120.6,FRONT_Z=-66
-// West rail at Z −127 between the street walls (src/barriers.ts). The capsule
-// stops 0.68 m short of the rail axis: half the weighted feet plus the radius.
-export const RAIL_Z=-127,RAIL_STOP=RAIL_Z+.68
+export const RAIL_Z=-501,RAIL_STOP=RAIL_Z+.68
 export const STREETS={west:{outer:-63.6,inner:-50},east:{outer:73.3,inner:58}}
 // Cathedral door axes (local X −38, 0 and 38) 6 m outside and 6 m inside the
 // façade, from the Cathedral frontage transform. The test checks them.
@@ -72,22 +70,10 @@ const explore=expect=>({op:'explore',expect})
 // Push into a rail end or the gate with sprint and a jump, then come back.
 const push=(label,keys,from,bound)=>({op:'push',label,keys,from,bound})
 
-// Turn at a rear junction and test both ends of its rail, head on and into the corner.
+// Walk through both former closures before returning to the passage.
 function rails(side){
-  if(side==='east')return [go(EAST_X,-135,{stop:true}),explore('Calle San Francisco'),go(EAST_X,LANE_Z,{stop:true})]
-  const {outer,inner}=STREETS[side]
-  const out=Math.sign(outer)>0?'d':'a',inn=out==='d'?'a':'d'
-  // Approach from the roadway outside the inward-folded leaves. Aim the
-  // diagonal at the actual rail end, clear of the shop wall at z = -125.
-  const z=-123.4,sign=Math.sign(outer),axis=side==='west'?WEST_X:EAST_X
-  const ox=outer-sign*.85,ix=inner+sign*.85
-  return [
-    push(side+'-outer','w',[ox,z],{zMin:RAIL_STOP}),
-    push(side+'-outer-corner','w'+out,[outer-sign*3.8,z],{zMin:RAIL_STOP}),
-    push(side+'-inner','w',[ix,z],{zMin:RAIL_STOP}),
-    push(side+'-inner-corner','w'+inn,[inner+sign*3.8,z],{zMin:RAIL_STOP}),
-    go(axis,LANE_Z,{stop:true}),
-  ]
+  const x=side==='east'?EAST_X:WEST_X
+  return [go(x,-135,{stop:true}),explore(side==='east'?'Calle San Francisco':'Calle Santa Catalina'),go(x,LANE_Z,{stop:true})]
 }
 function doors(order){
   // Both transverse arches are gated. Turn around each front pier on

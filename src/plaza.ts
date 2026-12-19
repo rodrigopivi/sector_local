@@ -1,3 +1,4 @@
+import {buildCatalina,catalinaWalks} from './santaCatalina/build'
 import { district } from './sanFrancisco/contracts'
 import { buildDistrict, routeWalks } from './sanFrancisco/route'
 import { passageDining, sidewalkPaving } from './passageDining'
@@ -66,10 +67,11 @@ export async function plazaScene(detailed:boolean) {
   scene.add(street)
   const garden=await gardens(slabs)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
-  const pools=districtPools(avenue.lights)
+  const west=buildCatalina(sillar,garden.plantTrees)
+  const pools=districtPools([...avenue.lights,...west.lights])
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
-  scene.add(streets(sillar),roadBarriers(),avenue.group)
+  scene.add(streets(sillar),roadBarriers(),avenue.group,west.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
@@ -77,7 +79,9 @@ export async function plazaScene(detailed:boolean) {
   let preparing=false
   scene.onBeforeRender=()=>{
     const {x,y,z}=camera.position
-    avenue.group.visible=preparing || x>48 || z< -54 || y>8
+    const shared=preparing || y>8 || (z< -54 && z> -129)
+    avenue.group.visible=shared || x>48 || (z<=-129 && x> -20)
+    west.group.visible=shared || x< -48 || (z<=-129 && x<=-20)
   }
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
@@ -96,19 +100,21 @@ export async function plazaScene(detailed:boolean) {
       finally{car.visible=visible}
       await work
     }
-    const pending:Object3D[]=[]
-    avenue.group.traverse(o=>{if(o instanceof Mesh)pending.push(o)})
-    for(const object of pending){
+    const pending:{object:Mesh,group:Object3D}[]=[]
+    for(const group of [avenue.group,west.group])
+      group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
+    for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
-      if(avenue.group.visible)return
+      if(group.visible)continue
       preparing=true
       let work
       try{work=compile([object])}
-      finally{preparing=false;avenue.group.visible=false}
+      finally{preparing=false;group.visible=false}
       await work
     }
   }
   pavedSurface(routeWalks())
+  pavedSurface(catalinaWalks())
   pavedSurface(parkPaving())
   pavedSurface(passagePaving())
   pavedSurface(sidewalkPaving())

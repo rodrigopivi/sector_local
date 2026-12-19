@@ -11,7 +11,7 @@ Press the **backtick** key (`` ` ``, `Backquote`) to open or close the menu. **E
 | Section | Controls |
 | --- | --- |
 | Parte | Jump to Parts 1–5, **Reintentar** (retry the Part), **Nueva partida** (new game). |
-| Lugares | Move to **Pasaje de la Catedral**, **Calle San Francisco** or **Plaza San Francisco** after the same placement check. Progression is unchanged. |
+| Lugares | Move to **Pasaje de la Catedral**, **Calle Santa Catalina**, **Monasterio de Santa Catalina**, **Calle San Francisco** or **Plaza San Francisco** after the same placement check. Progression is unchanged. |
 | Estado | Part, objective, inventory, seals, mood and location. The location reads `provisional`, `verificada` or `no disponible` with a reason. |
 | Herramientas | **Modo dios**, **Rendimiento (FPS)** and **Colisionadores**. |
 
@@ -79,7 +79,7 @@ The API exists only in development. Every method runs synchronously.
 | `perf()` | Frame summary plus `backend`, `drawCalls`, `triangles`, `geometries`, `textures`, `width`, `height`, `pixelRatio`, `measuring`, and `headless` (taken from `navigator.webdriver`). |
 | `open()` / `close()` / `toggle()` | Menu control. `open()` returns `false` while paused. |
 | `jump(part)` | `{part, placed, placement}`. Throws `RangeError` for anything but 1–5. |
-| `go(place)` | `{place, placed, placement}` for `'pasaje'`, `'calle'` or `'plaza'` (`PLACES`). Throws `RangeError` for anything else. |
+| `go(place)` | `{place, placed, placement}` for `'pasaje'`, `'catalina'`, `'monasterio'`, `'calle'` or `'plaza'` (`PLACES`). Throws `RangeError` for anything else. |
 | `retry()` / `reset()` | Restart the current Part, or start a new game in Part 1. Each places the player when it can. |
 | `dispatch(event)` | Sends a validated CORE_04 story event to the debug session. Returns `{status, reason, part}`. |
 | `setGod(on)` / `setPerf(on)` / `setColliders(on)` | Turn a tool on or off. |

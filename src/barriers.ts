@@ -1,3 +1,4 @@
+import {closures as westClosures} from './santaCatalina/layout'
 import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
 import {
@@ -9,11 +10,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 // Street mouths behind the four corners, in plaza metres. Each row describes
 // the axis normal to the rail, its coordinate and the two ends along the rail.
 export const exits=[
-  {axis:'x',at:-65,lo:-74,hi:-55.8},{axis:'z',at:-127,lo:-63.6,hi:-50},
+  {axis:'x',at:-65,lo:-74,hi:-55.8},
   {axis:'x',at:74,lo:-72,hi:-56.2},
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   {axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66},
-  ...district.closures,
+  ...district.closures,...westClosures,
 ] as const
 const footDepth=.72
 
@@ -86,7 +87,7 @@ export function roadBarriers(){
       const matrix=new Matrix4().makeRotationY(axis==='x'?Math.PI/2:0)
       matrix.scale(new Vector3(pitch/2,1,1))
       const x=axis==='x'?at:mid,z=axis==='x'?mid:at
-      matrix.setPosition(x,z< -127?district.section(z).street+.01:westGrade(x,z),z)
+      matrix.setPosition(x,z< -127?district.section(z).street+.01+westGrade(x,z):westGrade(x,z),z)
       run.setMatrixAt(i,matrix)
     }
     run.receiveShadow=run.castShadow=true

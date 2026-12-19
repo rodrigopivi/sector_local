@@ -147,6 +147,7 @@ async function start() {
   touch.addEventListener('change',()=>{pacer=makePacer()})
   document.addEventListener('visibilitychange',()=>pacer.reset())
   let pauseStart:number|undefined,pausedMs=0
+  let streetsStarted=false
   function tick(ms:number) {
     if(walk.paused){
       pauseStart??=ms
@@ -169,6 +170,13 @@ async function start() {
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       lighting.render(moved)
+      // Tour presets can jump directly into a draw whose WebGPU pipeline is
+      // still being compiled. Warm both streets from the walking spawn only.
+      if(walk.feet&&!streetsStarted){
+        streetsStarted=true
+        void prepareStreet(objects=>walk.feet?compile(objects):Promise.resolve(),traffic?.carModel)
+          .catch(error=>console.warn('Preparación de las calles',error))
+      }
       const {x,z}=walk.feet??camera.position
       const local=cathedral.local({x,z}),axes=camera.matrixWorld.elements
       audio.update({x,z,rightX:axes[0],rightZ:axes[2],inside:insideNave(local.x,local.z),
@@ -177,8 +185,6 @@ async function start() {
     requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
-  void prepareStreet(compile,traffic?.carModel)
-    .catch(error=>console.warn('Preparación de San Francisco',error))
 }
 start().catch(error => {
   console.warn(error)

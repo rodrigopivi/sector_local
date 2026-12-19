@@ -15,6 +15,7 @@ const {createTraversal,cathedral,radius}=await server.ssrLoadModule('/src/traver
 const {exits,barrierLimit}=await server.ssrLoadModule('/src/barriers.ts')
 const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
 const {insideNave,passageName,lane}=await server.ssrLoadModule('/src/passageLayout.ts')
+const {catalinaName}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {districtName}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
 const player=([x,z])=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
@@ -23,7 +24,7 @@ const player=([x,z])=>createTraversal(portalDimensions.bays,portalDimensions.flo
 function announce({x,z}){
   const local=cathedral.local({x,z})
   if(insideNave(local.x,local.z))return 'Catedral de Arequipa · Nave'
-  const street=districtName(x,z)??passageName(x,z)
+  const street=catalinaName(x,z)??districtName(x,z)??passageName(x,z)
   if(street)return street
   if(Math.max(Math.abs(x),Math.abs(z))<14)return 'Pileta'
   return 'Plaza de Armas'
@@ -42,7 +43,7 @@ test('the door axes and rail stops agree with the Cathedral frame and the barric
     const rail=rear.find(e=>e.lo===Math.min(outer,inner) && e.hi===Math.max(outer,inner))
     assert.ok(rail,'rail between '+outer+' and '+inner)
     // A step straight at the rail stops exactly at RAIL_STOP.
-    const from={x:(outer+inner)/2,z:-124},to={x:from.x,z:-130}
+    const from={x:(outer+inner)/2,z:-494},to={x:from.x,z:-505}
     const f=barrierLimit(from,to,radius)
     assert.ok(Math.abs(from.z+(to.z-from.z)*f-RAIL_STOP)<.001)
   }
@@ -92,7 +93,7 @@ for(const input of ['keyboard','touch'])for(const pace of PACES)for(const direct
     for(const e of goes.filter(e=>e.jump!==undefined))assert.ok(e.jump>.6,'jump '+e.jump)
     for(const e of log.filter(e=>e.op==='explore'))assert.ok(e.text.includes(e.expect),e.expect+' at '+JSON.stringify(e.feet)+': '+e.text)
     const pushes=log.filter(e=>e.op==='push')
-    assert.equal(pushes.length,5)
+    assert.equal(pushes.length,1)
     for(const e of pushes){
       if(e.bound.zMin!==undefined)assert.ok(e.worst.z>=e.bound.zMin-1e-6,e.label+' crossed to '+e.worst.z)
       if(e.bound.zMax!==undefined)assert.ok(e.worst.z<=e.bound.zMax+1e-6,e.label+' entered '+e.worst.z)
@@ -115,7 +116,8 @@ test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets 
   for(const {axis,at,lo,hi} of exits)for(const end of [lo,hi])for(const hz of [30,120]){
     const along=axis==='x'?'z':'x'
     // Approach from the walkable side, which is the side nearer the plaza.
-    const side=axis==='x' && hi<-150?(at<65?1:-1):at<0?1:-1
+    const center=at< -20?-56.8:65
+    const side=axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1
     const inward=end===lo?1:-1
     for(const slant of [0,-1]){
       const start={[axis]:at+side*2.2,[along]:end+inward*(slant===0?.7:2.3)}

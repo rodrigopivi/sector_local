@@ -58,6 +58,10 @@ export const PLACES=Object.freeze({
     note:'Centre of the lane behind the Cathedral, facing Calle San Francisco.'}),
   calle:Object.freeze({label:'Calle San Francisco',x:67.7,z:-200,yaw:0,
     note:'Pedestrian cobbles between Moral and Ugarte, facing the church.'}),
+  catalina:Object.freeze({label:'Calle Santa Catalina',x:-56,z:-131,yaw:0,
+    note:'Just beyond the west passage, facing Moral.'}),
+  monasterio:Object.freeze({label:'Monasterio de Santa Catalina',x:-54,z:-299,yaw:1.02,
+    note:'Facing the visitor entrance from the Ugarte junction.'}),
   plaza:Object.freeze({label:'Plaza San Francisco',x:44,z:-440,yaw:-1.07,
     note:'Garden aisle by the Zela entry, facing the church portal.'}),
 } as const)

@@ -18,7 +18,7 @@ test('street corners keep the crossings clear and step back to a visible far blo
   for(const sign of [-1,1]){
     for(const z of [-66,-62,51,54])assert.ok(depth(0,z,sign,0)>120)
     if(sign<0){
-      for(const center of [-54])for(const delta of [-1,0,1])assert.ok(depth(center+delta,0,0,sign)>127)
+      for(const x of [-55,-54,-53])assert.equal(new Raycaster(new Vector3(x,1.65,-126),new Vector3(0,0,-1)).intersectObject(root,true).length,0)
       assert.equal(new Raycaster(new Vector3(65,1.65,-126),new Vector3(0,0,-1)).intersectObject(root,true).length,0)
       for(const x of [-45,55])assert.ok(depth(x,0,0,sign)>70 && depth(x,0,0,sign)<75)
       continue

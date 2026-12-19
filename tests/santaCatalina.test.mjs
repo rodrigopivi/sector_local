@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+import {Mesh,Raycaster,Vector3} from 'three/webgpu'
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
+const {sides,end,catalinaFloor,catalinaName,roadY,portal}=await load('santaCatalina/layout')
+const {catalinaWalks}=await load('santaCatalina/build')
+const {createTraversal}=await load('traversal')
+const {portalDimensions}=await load('portalStairs')
+const {passageClearance}=await load('rain')
+await server.close()
+const player=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
+
+test('walk past the monastery to west Zela and back without a height jump',()=>{
+  const p=player(-56,-120)
+  for(const dir of [-1,1]){
+    for(let i=0;i<4000;i++){
+      const y=p.feet.y
+      p.step(1/30,0,dir,true)
+      assert.ok(Math.abs(y-p.feet.y)<.022)
+      if(dir>0&&p.feet.z>=-120)break
+    }
+    if(dir<0)assert.ok(Math.abs(p.feet.z-end-.68)<.001)
+    else assert.ok(p.feet.z>=-120)
+  }
+  assert.equal(catalinaName(-62,portal),'Monasterio de Santa Catalina')
+  assert.equal(catalinaName(65,portal),undefined)
+})
+test('each staggered junction leads to its own rail with rain overhead',()=>{
+  assert.deepEqual(sides.map(s=>s.gaps.map(g=>g.z)),[[-185.2,-288.4,-489.6],[-185.2,-308.7,-431.4]])
+  for(const {sign,gaps,limit} of sides)for(const {z} of gaps){
+    const p=player(-56,z)
+    for(let i=0;i<200;i++)p.step(1/30,sign,0,true)
+    assert.ok(Math.abs(p.feet.x-limit+sign*.68)<.001)
+    assert.ok(passageClearance(p.feet.x,z)>0)
+    assert.equal(catalinaFloor(limit+sign,z),undefined)
+    assert.ok(passageClearance(limit-sign*4,z+7)<0)
+  }
+})
+test('slab mesh and shoe sampler agree along both curbs and kerb ramps',()=>{
+  const slabs=new Mesh(catalinaWalks())
+  for(const s of sides)for(const r of s.runs)
+    for(const z of [r.north+.38,r.north+1.4,(r.north+r.south)/2,r.south-.6])
+      for(const d of [.31,2.42,2.58]){
+        const x=s.x-s.sign*d
+        const hit=new Raycaster(new Vector3(x,4,z),new Vector3(0,-1,0)).intersectObject(slabs)[0]
+        assert.ok(hit&&Math.abs(hit.point.y-catalinaFloor(x,z))<.0001,[x,z])
+        assert.ok(hit.point.y>roadY(z))
+      }
+})

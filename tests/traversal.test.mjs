@@ -5,6 +5,7 @@ import { createServer } from 'vite'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {createTraversal,cathedral,radius,collisionLayout,groundSpeed,stairSpeed,RUN_DELAY}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
+const {catalinaFloor}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {districtFloor}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
 const player=start=>createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8,start)
@@ -276,7 +277,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
       const {x,z}=point
       const street=z>=-127 && z<-102 && ((x>=-63.6 && x<=-50) || (x>=58 && x<=73.3))
       const passage=z>=-125 && z<=-116.5 && x>=-50 && x<=58
-      assert.ok((z<-127 && x>-2 && x<96 && z>-484 && districtFloor(x,z)!==undefined) || street || passage || galleries.some(edge=>{
+      assert.ok(catalinaFloor(x,z)!==undefined || (z<-127 && x>-2 && x<96 && z>-484 && districtFloor(x,z)!==undefined) || street || passage || galleries.some(edge=>{
         const {x,z}=edge.local(point),s=edge.stair
         return z>=s.end && z<=s.front && Math.abs(x-s.x+s.lane)<s.lane/2
       }),'reachable outside the plaza perimeter '+JSON.stringify(point))

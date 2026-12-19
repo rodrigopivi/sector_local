@@ -1,3 +1,4 @@
+import {catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
 import {stageMirror} from './renderer'
 import {walkingSurface} from './sanFrancisco/route'
 import {westGrade} from './elevations'
@@ -32,6 +33,7 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
   if(z<district.profile.blendStart){
+    if(x< -20)return westClearance(x,z)-.45
     if(z<precinct.south){
       const {west,east,north,front}=precinct
       return Math.min(x-west,east-x,Math.max(Math.min(naveX-x,z-north),z-front))-.45
@@ -46,7 +48,7 @@ export function passageClearance(x:number,z:number){
   for(const a of approaches){
     const side=Math.sign(a.inner)
     const outer=z<setback?a.outer:a.x+(z<a.z-15?.8*side:0)
-    open=Math.max(open,Math.min((x-a.inner)*side-.36,(outer-x)*side-.42,side<0?z+127:1,-67-z))
+    open=Math.max(open,Math.min((x-a.inner)*side-.36,(outer-x)*side-.42,1,-67-z))
   }
   if(open>0 && z<lane.rear){
     for(const t of shades){
@@ -92,7 +94,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const offset=z< -127?(walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
+    const offset=z< -127?(catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip,offset)
@@ -120,6 +122,11 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     const z=-127-random()*357
     const x=z<precinct.south?random()*84:district.section(z).axis+(random()-.5)*21
     // The farthest point of the slanted streak is just over one metre away.
+    if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+  }
+  for(let i=0;i<17000;i++){
+    if(i%256===0)yield
+    const z=-127+random()*(westEnd+127),x=-79+random()*45
     if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
   }
   const geo=new BufferGeometry()

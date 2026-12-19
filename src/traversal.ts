@@ -1,5 +1,6 @@
+import {catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
-import { walkingSurface as districtFloor, districtNavigation } from './sanFrancisco/route'
+import { walkingSurface as eastFloor, districtNavigation } from './sanFrancisco/route'
 import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
@@ -40,6 +41,8 @@ function inside(p:Point,ring:number[][]){
   }
   return hit
 }
+
+const districtFloor=(x:number,z:number)=>catalinaFloor(x,z)??eastFloor(x,z)
 
 export function collisionLayout(bays:Counts,floor:number){
   const blocks:Block[]=[]
@@ -148,6 +151,10 @@ export function collisionLayout(bays:Counts,floor:number){
 
   // Keep the same array for the follow camera and collider overlays.
   for(const b of districtNavigation().solids)block(b,b.width,b.depth,b.yaw,b.top)
+  for(const s of sides)for(const r of s.runs)
+    rect(Math.min(s.limit,s.x),Math.max(s.limit,s.x),r.north,r.south)
+  for(const p of westPlanters)block(p,1.1,1.55,0,catalinaFloor(p.x,p.z)!+.68)
+  for(const p of westLamps)block(p,.22,.22,0,catalinaFloor(p.x,p.z)!+5)
   const groundBlocks=blocks.slice()
   function select(edge:typeof galleries[number],level:number){
     blocks.length=0

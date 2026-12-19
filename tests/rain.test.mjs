@@ -141,11 +141,11 @@ test('rain reaches the restaurant lane and four footways without entering the sh
   scene.add(dining,floor)
   const weather=createRain(scene,mat,road,false)
   const pos=scene.getObjectByName('Lluvia').geometry.getAttribute('position')
-  const counts=[0,0,0,0,0]
+  const counts=[0,0,0,0,0,0]
   for(let i=0;i<pos.count;i+=2){
     const x=pos.getX(i),z=pos.getZ(i)
     if(z>=-74)continue
-    counts[z<-436?4:z<-127?3:z<lane.rear?0:x<0?1:2]++
+    counts[z<-127&&x< -20?5:z<-436?4:z<-127?3:z<lane.rear?0:x<0?1:2]++
     for(let j=0;j<=32;j++){
       const h=16.2*j/32
       assert.ok(passageClearance(x-h*.06,z+h*.016)>0,'sheltered streak at '+[x,z,h])

@@ -254,7 +254,7 @@ export function windowGlass(){
 // Centre of the wall at grade, unit normal facing out into the street.
 // Flush ends let consecutive parcels share a roof line without overlapping caps.
 export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false){
-  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0){
+  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
     }
@@ -269,7 +269,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       const change=joint-overhang
       piece(corner*change/2,y,v,span+change,height,d,color,infill)
     }
-    const tint=!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!
+    const tint=wash??(!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!)
     const count=Math.round(width/(near?3.65:4.65)), span=width/count
     const floors=h<6?1:h>11?3:2, rise=h/floors
     // Keep the bevels seated on the backing and extend the reveals

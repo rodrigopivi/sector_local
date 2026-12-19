@@ -321,14 +321,16 @@ for(const webgl of [false,true]){
       // ENV_46: place buttons move the player onto the walkable floor without
       // touching progression, as the Part buttons do.
       const places=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.aqp-debug [data-place]')].map(b=>[b.dataset.place,b.textContent])))
-      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco'})
-      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440]}
+      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco',catalina:'Calle Santa Catalina',monasterio:'Monasterio de Santa Catalina'})
+      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440],catalina:[-56,-131],monasterio:[-54,-299]}
       for(const [key,[x,z]] of Object.entries(targets)){
         await page.click(`.aqp-debug [data-place="${key}"]`)
         const after=await api('state')
         assert.equal(after.progression.part,5)
         near(after.player.x,x,1e-4);near(after.player.z,z,1e-4)
-        assert.ok(after.player.y>-.05 && after.player.y<3,key+' floor '+after.player.y)
+        if(key==='catalina')near(after.player.y,-.598,.002)
+        else if(key==='monasterio')near(after.player.y,-.037,.01)
+        else assert.ok(after.player.y>-.05 && after.player.y<3,key+' floor '+after.player.y)
         assert.match(await page.locator('.aqp-debug output').innerText(),/trasladado/)
         const r=await api('go',key)
         assert.equal(r.placed,true,JSON.stringify(r))
