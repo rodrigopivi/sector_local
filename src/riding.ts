@@ -393,7 +393,7 @@ export function createRider(){
     standing=toward(standing,state.standing && seated===1?1:0,dt/TIMING.stand)
     const sit=smooth(seated),up=smooth(standing)
     // Head looks into turns, with the steering.
-    const lookTarget=reduced?0:clamp(state.steer*1.1+state.lean*.4,-.5,.5)
+    const lookTarget=reduced?0:clamp(state.bars*1.1+state.lean*.4,-.5,.5)
     look=reduced?0:look+(lookTarget-look)*(1-Math.exp(-dt*6))
     // Rocking the bicycle under a standing rider follows the strokes.
     const rock=reduced?0:.045*up*Math.sin(state.crank)
@@ -402,7 +402,7 @@ export function createRider(){
     const rise=smooth(sit*2),back=smooth(sit*2-1)
     let hips:V3=[0,mix(STRADDLE[1],SEAT[1],rise)+.02*Math.sin(Math.PI*back),mix(STRADDLE[2],SEAT[2],back)]
     const feet=([-1,1] as const).map(s=>{
-      const onPedal=straddlePedalFoot(s,state.crank,state.steer,1-sit)
+      const onPedal=straddlePedalFoot(s,state.crank,state.bars,1-sit)
       if(s!==down)return onPedal
       return blendFoot(standingFoot(down*FOOT_OUT,.02,roll,down),onPedal,sit)
     }) as Pair<FootTarget>
@@ -412,7 +412,7 @@ export function createRider(){
       // the lower pedal instead bobbed the pelvis every stroke (VEH_03).
       let y=Infinity
       for(let k=0;k<12;k++)for(const s of [-1,1] as const){
-        const f=straddlePedalFoot(s,state.crank+k*Math.PI/6,state.steer,1-sit)
+        const f=straddlePedalFoot(s,state.crank+k*Math.PI/6,state.bars,1-sit)
         const dx=f.ankle[0]-s*BODY.hipX,dz=f.ankle[2]-STANDING_Z
         y=Math.min(y,f.ankle[1]+Math.sqrt((.95*LEG)**2-dx*dx-dz*dz))
       }
@@ -453,19 +453,19 @@ export function createRider(){
     const chestRoll=-pelvis*.75-rock*.6
     // The body leans with the bicycle; the head stays a little more level.
     return {roll,pitch:state.pitch,hips,hipsPitch:lean*HINGE,hipsRoll:pelvis,
-      chest:[lean*(1-HINGE),look*.15+twist,chestRoll],head:[-lean*.8,look-twist*.8,roll*.35-pelvis-chestRoll],feet,hands:gripHands(state.steer)}
+      chest:[lean*(1-HINGE),look*.15+twist,chestRoll],head:[-lean*.8,look-twist*.8,roll*.35-pelvis-chestRoll],feet,hands:gripHands(state.bars)}
   }
   function update(dt:number,{state,reduced}:RiderInput):RiderPose|null{
     if(phase==='off')return null
     if(phase==='mounting'){
       clip=Math.min(1,clip+dt/TIMING.mount)
-      const pose=mountPose(clip,side,state,offset)
+      const pose=mountPose(clip,side,{...state,steer:state.bars},offset)
       if(clip>=1){phase='riding';seated=0;down=side}
       return pose
     }
     if(phase==='dismounting'){
       clip=Math.max(0,clip-dt/TIMING.dismount)
-      const pose=mountPose(clip,side,state,offset)
+      const pose=mountPose(clip,side,{...state,steer:state.bars},offset)
       if(clip<=0)phase='off'
       return pose
     }

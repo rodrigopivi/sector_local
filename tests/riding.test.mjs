@@ -81,11 +81,11 @@ test('feet stay on the pedals within 1 cm at every cadence, at 30 and 60 Hz',()=
         frame(1/hz,controls)
         if(rider.phase!=='riding' || rider.seated<1)continue
         const s=bike.state
-        const m=poseMatrices({lean:0,steer:s.steer,crank:s.crank,wheel:0})
+        const m=poseMatrices({lean:0,steer:s.bars,crank:s.crank,wheel:0})
         for(const [i,side] of [[0,-1],[1,1]]){
           const p=new three.Vector3().setFromMatrixPosition(m[i?'pedalRight':'pedalLeft']).toArray()
           worst=Math.max(worst,ballOf(actor,i).distanceTo(V([p[0],p[1]+.011,p[2]])))
-          hands=Math.max(hands,handOf(actor,i).distanceTo(V(grip(side,s.steer))))
+          hands=Math.max(hands,handOf(actor,i).distanceTo(V(grip(side,s.bars))))
         }
         cadences.add(Math.round(s.cadence/10))
         samples++

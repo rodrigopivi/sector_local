@@ -31,6 +31,13 @@ export interface VehicleState{
   speed:number
   /** Front wheel steering angle and roll angle, radians. Positive is right. */
   steer:number,lean:number
+  /**
+   * Handlebar angle as drawn and held, radians, positive right. At speed a
+   * real bicycle turns by leaning and steers only a few degrees, invisible
+   * from the chase camera, so the bars follow the rider's input further
+   * than the physics needs (VEH_04). Equal to steer at walking pace.
+   */
+  bars:number
   /** Nose-up pitch from the two wheel contacts, radians. */
   pitch:number
   /** Wheel rotation and crank angle, radians, unwrapped. */

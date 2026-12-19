@@ -35,6 +35,8 @@ export const BICYCLE={
   air:1.2,
   /** Hand brakes: deceleration at full lever, metres per second squared. */
   brake:6,
+  /** A planted foot stopping a backward roll before pedalling, metres per second squared (VEH_04). */
+  plant:8,
   /** Largest steering angle at walking pace, and its rate, radians per second. */
   steerMax:.6,steerRate:2.4,
   /** Largest lean, radians, and the time constant for the rider to follow the turn. */
@@ -53,6 +55,8 @@ export const BICYCLE={
   footDown:.7,
   /** With a foot down: walking the bicycle backwards, and turning it on the spot. */
   backward:.6,pivot:1.1,
+  /** Smallest handlebar angle drawn for full input at speed, radians (VEH_04). */
+  barsMin:.26,
   /** Speed into a wall or person above which the bicycle stops dead. */
   crash:2.2,
 } as const satisfies VehicleSpec & Record<string,unknown>
@@ -71,7 +75,7 @@ export interface BicycleOptions{
 
 export function createBicycle({ground,blocks,start,people,walkways=true,surface=surfaceAt}:BicycleOptions):Vehicle{
   const spec=BICYCLE
-  const state:VehicleState={x:start.x,y:0,z:start.z,yaw:start.yaw??0,speed:0,steer:0,lean:0,pitch:0,
+  const state:VehicleState={x:start.x,y:0,z:start.z,yaw:start.yaw??0,speed:0,steer:0,bars:0,lean:0,pitch:0,
     wheel:0,crank:0,cadence:0,standing:false,footDown:true,surface:'paving',bump:0,stopped:null,impact:0}
   let travelled=0,shock=0,holding=0
   // Out of the saddle while sprinting up to speed; sits again near the
@@ -220,13 +224,16 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     // Stopped, brake held on for a moment and no pedalling: the rider
     // walks the bicycle backwards with a foot down, lever released.
     holding=drive===0 && brake>.5 && (speed<.05 || holding>0 && speed<spec.footDown)?holding+h:0
-    const walking=holding>=.6
-    const decel=resist/spec.mass+(walking?0:brake*spec.brake)+(speed>limit?Math.min(1.5,(speed-limit)*2):0)
+    const walking=holding>=.25
+    // Pedalling while rolling backwards: the rider plants a foot and stops
+    // the bicycle at once, then pedals off (VEH_04).
+    const plant=drive>0 && v<0?spec.plant:0
+    const decel=resist/spec.mass+(walking?0:brake*spec.brake)+plant+(speed>limit?Math.min(1.5,(speed-limit)*2):0)
     // Resistance and brakes never reverse the bicycle.
     if(v>0)state.speed=Math.max(0,v+(a-decel)*h)
     else state.speed=Math.min(0,v+(a+decel)*h)
     if(state.speed===0 && a>decel)state.speed=(a-decel)*h
-    if(walking)state.speed=Math.max(-spec.backward,Math.min(0,state.speed)-2*h)
+    if(walking)state.speed=Math.max(-spec.backward,Math.min(0,state.speed)-4*h)
 
     // Steering: the largest angle the rider uses falls with speed so the
     // lateral acceleration stays within the largest lean.
@@ -234,6 +241,9 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     const reach=Math.min(spec.steerMax,Math.atan(spec.wheelbase*g*Math.tan(spec.leanMax)/(u*u)))
     const target=steer*reach
     state.steer+=clamp(target-state.steer,-spec.steerRate*h,spec.steerRate*h)
+    // Drawn bars: the input over at least barsMin, easing like the steering.
+    const bars=steer*Math.max(reach,spec.barsMin)
+    state.bars+=clamp(bars-state.bars,-spec.steerRate*1.5*h,spec.steerRate*1.5*h)
     // A stationary bicycle can still turn its bars, but does not turn.
     let yawRate=state.speed*Math.tan(state.steer)/spec.wheelbase
     // Foot down, the rider walks the bicycle round: the turn no longer
@@ -282,7 +292,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     for(let i=0;i<steps;i++)substep(time/steps,controls)
   }
   function place(x:number,z:number,yaw:number){
-    Object.assign(state,{x,z,yaw,speed:0,steer:0,lean:0,cadence:0,standing:false,footDown:true,bump:0,stopped:null,impact:0})
+    Object.assign(state,{x,z,yaw,speed:0,steer:0,bars:0,lean:0,cadence:0,standing:false,footDown:true,bump:0,stopped:null,impact:0})
     shock=0;holding=0;rising=false
     // Never start inside a wall: step out along the contact normal.
     for(let i=0;i<8;i++){

@@ -17,7 +17,7 @@ export interface WalkHook{
 /** Live riding state, JSON-serialisable. */
 export interface BikeState{
   bike:string,phase:'off'|'mounting'|'riding'|'dismounting',
-  x:number,y:number,z:number,yaw:number,speed:number,steer:number,lean:number,cadence:number,
+  x:number,y:number,z:number,yaw:number,speed:number,steer:number,bars:number,lean:number,cadence:number,
   standing:boolean,footDown:boolean,surface:string,stopped:string|null
 }
 export interface RideHook{

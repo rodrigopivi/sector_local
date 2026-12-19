@@ -81,10 +81,11 @@ test('full braking from 5 m/s stops within a realistic distance and never revers
   // v²/2a with the brakes plus drag, about 3 m from 5 m/s.
   assert.ok(Math.abs(distance-v*v/(2*BICYCLE.brake))<.6,'distance '+distance)
   assert.ok(bike.state.footDown)
-  // Holding the brake at a standstill walks the bicycle back, never at once.
-  ride(bike,.5,{drive:0,brake:1,steer:0})
+  // Holding the brake at a standstill walks the bicycle back, after a
+  // short beat rather than at once (VEH_04: 0.25 s, was 0.6 s).
+  ride(bike,.2,{drive:0,brake:1,steer:0})
   assert.equal(bike.state.speed,0)
-  ride(bike,1,{drive:0,brake:1,steer:0})
+  ride(bike,.4,{drive:0,brake:1,steer:0})
   assert.ok(bike.state.speed<0 && bike.state.speed>=-BICYCLE.backward)
 })
 
@@ -283,7 +284,11 @@ test('every parked bicycle can be ridden at least 2 m from its spot (VEH_02)',()
   // hard into it; at full pace a steered bicycle circles back, so the test
   // keeps the farthest point reached.
   const plans=[{drive:.2,brake:0,steer:0},pedal].flatMap(go=>[[go],[{...go,steer:1}],[{...go,steer:-1}],
-    [{drive:0,brake:1,steer:0},{...go,steer:1}],[{drive:0,brake:1,steer:0},{...go,steer:-1}]])
+    [{drive:0,brake:1,steer:0},{...go,steer:1}],[{drive:0,brake:1,steer:0},{...go,steer:-1}],
+    // Back out turning with the brake held, then ride off (VEH_04: pedalling
+    // stops a backward roll at once, so backing out is its own step).
+    [{drive:0,brake:1,steer:1},{drive:0,brake:1,steer:1},go],
+    [{drive:0,brake:1,steer:-1},{drive:0,brake:1,steer:-1},go]])
   for(const p of parkedBicycles){
     // The ridden bicycle's own parked collider leaves with it.
     const blocks=all.filter(k=>!(Math.abs(k.x-p.x)<1e-6 && Math.abs(k.z-p.z)<1e-6))
@@ -339,4 +344,37 @@ test('getting on hides the parked copy and rolls a lamp bicycle clear without a 
   assert.ok(Math.abs(model.position.x-ride.state.x)<1e-9 && Math.abs(model.position.z-ride.state.z)<1e-9,'model at the vehicle after the clip')
   assert.ok(biggest<.03,'no jump: largest step '+biggest.toFixed(3)+' m')
   ride.forceOff()
+})
+
+test('the drawn bars follow the input visibly at speed; turning is unchanged (VEH_04)',()=>{
+  const bike=open()
+  ride(bike,10,pedal)
+  ride(bike,.6,{...pedal,steer:1})
+  const {steer,bars,speed}=bike.state
+  assert.ok(speed>7,'at cruise '+speed)
+  // The physics steers a few degrees at speed; the bars show at least 12°.
+  assert.ok(steer<.12,'physical steer '+steer)
+  assert.ok(bars>=12*Math.PI/180,'bars '+(bars*180/Math.PI).toFixed(1)+'°')
+  ride(bike,.8,{...pedal,steer:0})
+  assert.ok(Math.abs(bike.state.bars)<.02,'bars return straight '+bike.state.bars)
+  // At walking pace the bars are the physical steering.
+  const slow=open()
+  ride(slow,1,{drive:.15,brake:0,steer:0})
+  ride(slow,1,{drive:.15,brake:0,steer:-1})
+  assert.ok(Math.abs(slow.state.bars-slow.state.steer)<.03,'walking pace '+slow.state.bars+' vs '+slow.state.steer)
+})
+
+test('pedalling stops a backward roll at once; braking walks back after a short beat (VEH_04)',()=>{
+  const bike=open()
+  ride(bike,2,{drive:0,brake:1,steer:0})
+  assert.ok(bike.state.speed<=-.5,'walking back '+bike.state.speed)
+  let t=0
+  while(bike.state.speed<=0 && t<2){bike.step(1/60,pedal);t+=1/60}
+  assert.ok(t<.3,'moving forward after '+t.toFixed(2)+' s')
+  ride(bike,1,pedal)
+  assert.ok(bike.state.speed>2,'pedalling off '+bike.state.speed)
+  // Forward to backward: brake to a stop, then the walk back starts quickly.
+  t=0
+  while(bike.state.speed>=0 && t<4){bike.step(1/60,{drive:0,brake:1,steer:0});t+=1/60}
+  assert.ok(t<1.2,'rolling back after '+t.toFixed(2)+' s')
 })

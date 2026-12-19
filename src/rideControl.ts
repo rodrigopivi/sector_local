@@ -214,7 +214,7 @@ export function createRideControl(scene:Scene){
     const m=ensureModel(bike)
     m.root.position.set(s.x+sx,s.y,s.z+sz)
     m.root.rotation.set(0,s.yaw,0)
-    m.pose({lean:pose.roll,steer:s.steer,crank:s.crank,wheel:s.wheel,stand:false})
+    m.pose({lean:pose.roll,steer:s.bars,crank:s.crank,wheel:s.wheel,stand:false})
     // The folded stand is hidden under the chain stay: skip its draws.
     m.parts.stand.visible=false
   }
