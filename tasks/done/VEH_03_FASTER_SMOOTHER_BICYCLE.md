@@ -23,10 +23,21 @@ From the owner's second play test:
 
 ## Acceptance
 
-- [ ] On paving the bicycle cruises at 8 m/s and sprints at 11 m/s, and reaches cruise within 4 s.
-- [ ] Holding W + Shift never flickers the standing flag or the cadence: each changes at most once per acceleration.
-- [ ] Feet stay on the pedals, nothing clips, and reduced motion stays calm.
+- [x] On paving the bicycle cruises at 8 m/s and sprints at 11 m/s, and reaches cruise within 4 s.
+- [x] Holding W + Shift never flickers the standing flag or the cadence: each changes at most once per acceleration.
+- [x] Feet stay on the pedals, nothing clips, and reduced motion stays calm.
 
 ## Evidence and handoff
 
-Pending
+Done by Iris on 2026-12-19; merged in f4870d3. See `tasks/evidence/VEH_03/README.md`.
+
+- **Pace:** cruise 8 m/s and sprint 11 m/s on paving; 6.8 and 9.35 m/s on cobbles.
+- **Smoothness:** the rider stands once and sits once on a held sprint, and the cadence never flickers. The standing pelvis holds one height. Pelvis motion fell from 10.8 to 0.2 mm a frame typical, and its height range from 14.4 to 0.4 cm.
+- **In-game, headless, both renderers:**
+  - 8 m/s at 2.7 s;
+  - 37 km/h on the north walk, after which the plaza runs out;
+  - standing and cadence each changed twice;
+  - no page errors.
+- **Suite:** 527/529. The two keyboard-ride integration tests needed a new swerve for the new pace, and passed after the update.
+
+Next: QA_21 resumes, and its rides are rerun at the new speeds. The device check is with the owner.
