@@ -1,13 +1,15 @@
 # Vehicles
 
-Headless ride physics for the bicycle, and later the motorbike. Nothing here imports
-`three`; the renderer, rider animation and controls read `Vehicle.state`.
+Headless ride physics for the bicycle, and later the motorbike. Only `bicycleModel.ts`
+imports `three`; the renderer, rider animation and controls read `Vehicle.state`.
 
 | File | Role |
 | --- | --- |
 | `types.ts` | `Vehicle`, `VehicleSpec`, `VehicleState`, `RideControls`, `Stop`, `Surface`. |
 | `surface.ts` | `surfaceAt(point, ground)`: paving, cobbles (Calle San Francisco roadway, plaza roads) or grass (main plaza lawns), with rolling and roughness coefficients. |
 | `bicycle.ts` | `BICYCLE` spec and `createBicycle({ground, blocks, start, people?, walkways?, surface?})`. |
+| `parking.ts` | `parkedBicycles` (ART_20): id, plaza, position, yaw, stand (`kickstand` or `lamp`), lean, steer, crank and wheel angles, frame, paint, basket. `parkedBlock(bike)` is its collider. `BIKE` repeats the physics size without imports, because the colliders load it early. |
+| `bicycleModel.ts` | The procedural city bicycle (renderer side, imports `three`): `parkedBicyclesMesh(list, height)`, one draw per plaza; `bicycleModel(style)` with moving parts and `pose()`; `RIG` points for the rider. |
 
 ## Using a vehicle
 
@@ -46,3 +48,14 @@ bike.place(x,z,yaw) // park at rest
   `cadence` rpm (44/17 gear), `standing`, `footDown`, `bump` (surface ripple and kerb shock).
 
 Speed traces and per-frame cost: `tasks/evidence/VEH_01/`.
+
+## Parked bicycles
+
+- `collisionLayout(...).bicycles` maps each parked bicycle's id to its block in `blocks`. To ride
+  one, remove that block, hide it with `showParked(plazaMesh, id, false)`, create the physics
+  bicycle at the spot and mount at `beside()`; where it is left again it needs a new block.
+- `bicycleModel(style).pose({lean, steer, crank, wheel, stand})` takes VEH_01's state directly
+  (lean and steer positive to the right). Pedals stay level; the kickstand folds when `stand` is false.
+- `RIG` (local metres, forward −z): axles, bottom bracket, crank length, pedal offset, saddle top,
+  grip centres, steering axis, basket box and kickstand foot.
+- Frame paints are in `PAINTS`; frames are diamond or step-through; baskets wicker, wire or none.

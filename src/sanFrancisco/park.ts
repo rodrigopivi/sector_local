@@ -4,6 +4,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart,type Planting} from '../broadleaf'
 import type {Spot} from '../gardens'
 import {districtFloor,gardenLevel as y,type DistrictBuilder,type Solid} from './contracts'
+import {parkedBicycles} from '../vehicles/parking'
+import {parkedBicyclesMesh} from '../vehicles/bicycleModel'
 
 // Estimated centre lines on the existing terrace. Leave the mapped east
 // access, the ramp behind the monument and both ends of the beds open.
@@ -197,6 +199,8 @@ export const buildPark:DistrictBuilder=({layout,plantTrees,garden,stone:sillar})
   }else{
     group.add(new Mesh(mergeGeometries(glass),new MeshStandardMaterial({emissive:0xffcb78,color:0xdec497})))
   }
+  // ART_20: bicycles by the aisle benches and the Zela entry, one draw.
+  group.add(parkedBicyclesMesh(parkedBicycles.filter(b=>b.plaza==='sanFrancisco'),()=>y))
   // Extend camera clearance up through the trunks inside each bed.
   const cameraBlockers=solids.map(b=>b.width===6?{...b,top:y+5}:b)
   return {group,solids,cameraBlockers,seats,lights,height:districtFloor}

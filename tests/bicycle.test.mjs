@@ -231,7 +231,8 @@ test('the rider mounts and dismounts beside the frame, on the free side',()=>{
 })
 
 test('vehicle modules stay free of the renderer',()=>{
-  for(const file of readdirSync(new URL('../src/vehicles/',import.meta.url)).filter(f=>f.endsWith('.ts'))){
+  // The models (ART_20) are the renderer side; physics and parking data are not.
+  for(const file of readdirSync(new URL('../src/vehicles/',import.meta.url)).filter(f=>f.endsWith('.ts') && !f.endsWith('Model.ts'))){
     const text=readFileSync(new URL('../src/vehicles/'+file,import.meta.url),'utf8')
     assert.ok(!/from ['"]three/.test(text),file)
   }

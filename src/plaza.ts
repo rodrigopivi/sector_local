@@ -18,6 +18,9 @@ import { fountain } from './fountain'
 import { portales } from './portales'
 import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
+import { groundSampler } from './traversal'
+import { parkedBicycles } from './vehicles/parking'
+import { parkedBicyclesMesh } from './vehicles/bicycleModel'
 import {
   Mesh, BoxGeometry, Color, ExtrudeGeometry,
   InstancedMesh, Matrix4, MeshStandardMaterial, Object3D,
@@ -125,6 +128,9 @@ export async function plazaScene(detailed:boolean) {
   pavedSurface(sidewalkPaving())
   scene.add(passageDining())
   scene.add(garden.root)
+  // ART_20: bicycles on the kerbside furniture rows, one draw.
+  const floor=groundSampler()
+  scene.add(parkedBicyclesMesh(parkedBicycles.filter(b=>b.plaza==='main'),(x,z)=>floor({x,z})??.055))
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
   for (const points of Object.values(plan.lawns)) {

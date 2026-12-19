@@ -8,6 +8,7 @@ import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
 import { cornerHeight, corners, panelWidth, gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, cornerWrap, mouthCobbles, mouthEnd, naveRear, rearBlock, setback } from './passageLayout'
 import { exits } from './barriers'
+import { parkedBicycles, parkedBlock } from './vehicles/parking'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
 
 export const spawn={x:0,z:35}
@@ -122,6 +123,13 @@ export function collisionLayout(bays:Counts,floor:number){
   for(const [x,z,yaw] of benches)block({x,z},2.14,.88,yaw,1.18)
   for(const [x,z] of [...lamps,...palms,...trees])block({x,z},.98,.98)
   for(const [x,z] of planters)block({x,z},1.16,1.16,0,1.05)
+  // Parked bicycles (ART_20), by id so the riding code can take one away.
+  const bicycles=new Map<string,Block>()
+  for(const bike of parkedBicycles){
+    const b=parkedBlock(bike)
+    bicycles.set(bike.id,b)
+    blocks.push(b)
+  }
   // The chains enclose the basin and flower beds.
   block({x:0,z:0},19.66,19.66,0,1.04)
   for(const {axis,at,lo,hi} of exits){
@@ -181,7 +189,7 @@ export function collisionLayout(bays:Counts,floor:number){
     else if(level===1)edge.gallery()
     else edge.roof()
   }
-  return {blocks,galleries,select}
+  return {blocks,galleries,select,bicycles}
 }
 
 // The same curb and crossing heights support the player and residents.
