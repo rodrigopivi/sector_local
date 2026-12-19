@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ENV_53, ART_20
 Priority: required
-Owner: unassigned
+Owner: codex
+Writes: src/mercaderes, src/streets.ts, src/terraces.ts, src/plaza.ts, src/traversal.ts, src/barriers.ts, src/rain.ts, src/walk.ts, src/fixtureLight.ts, src/lighting.ts, src/vehicles/surface.ts, tests/mercaderes.test.mjs, tests/barriers.test.mjs, tests/traversal.test.mjs, tests/streets.test.mjs, tests/rain.test.mjs, tasks/evidence/ENV_54
 Blocked by: none
 
 ## Outcome
