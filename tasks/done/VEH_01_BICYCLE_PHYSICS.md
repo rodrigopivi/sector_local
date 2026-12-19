@@ -19,10 +19,10 @@ Build a deterministic bicycle with a single-track (bicycle-geometry) model:
 
 ## Acceptance
 
-- [ ] The speed curve, coast-down and braking distances, turning radius against speed, and lean are covered by fixed-step tests.
-- [ ] Stairs block and kerbs follow their speed rule. The bike stays on the walkable floor along both plazas and Calle San Francisco.
-- [ ] The bike modules import nothing from the renderer, so headless tools and tests can run them.
+- [x] The speed curve, coast-down and braking distances, turning radius against speed, and lean are covered by fixed-step tests.
+- [x] Stairs block and kerbs follow their speed rule. The bike stays on the walkable floor along both plazas and Calle San Francisco.
+- [x] The bike modules import nothing from the renderer, so headless tools and tests can run them.
 
 ## Evidence and handoff
 
-Pending
+Done by Iris on 0f43a20. Headless bicycle on the live floor and colliders: cruise 4.8 m/s and sprint 7.2 m/s on smooth paving, 4.1 m/s on the Calle San Francisco cobbles, 3.6 m/s on plaza paving near pedestrians. Full braking from 4.8 m/s stops in 2.8 m. Lean follows v²/(gR) to a 30° cap. The Cathedral treads stop it with `stairs`, the 9.5 cm Calle San Francisco kerb stops it above 2.5 m/s with `kerb` and is climbed slower, walls slide or stop it. 30 and 60 Hz frames match exactly. One step costs about 0.09 ms. npm test serial: 476/476. Headless only; nothing is in the scene until ART_20, ANIM_09 and CORE_13. See [evidence](../evidence/VEH_01/README.md).
