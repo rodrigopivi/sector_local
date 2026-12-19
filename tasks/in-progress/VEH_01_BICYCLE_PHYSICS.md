@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_46
 Priority: required
 Owner: iris
-Writes: src/vehicles/types.ts, src/vehicles/bicycle.ts, src/vehicles/README.md, tests/bicycle.test.mjs, tasks/evidence/VEH_01
+Writes: src/vehicles/types.ts, src/vehicles/surface.ts, src/vehicles/bicycle.ts, src/vehicles/README.md, tests/bicycle.test.mjs, tasks/evidence/VEH_01
 Blocked by: none
 
 ## Outcome
