@@ -40,8 +40,8 @@ export const BODY={
 export const TIMING={mount:.8,dismount:.8,
   /** Straddling to seated, or back, as the bicycle starts or stops. */
   settle:.35,
-  /** Standing on the pedals, in and out. */
-  stand:.25}
+  /** Standing on the pedals, in and out: slow enough to read as a shift of weight, not a hop. */
+  stand:.5}
 
 export interface FootTarget{
   /** Ankle joint, in the bicycle frame. */
@@ -362,7 +362,7 @@ export function createRider(){
   // Seated weight: 0 straddling with a foot down, 1 on the saddle.
   let seated=0,standing=0,look=0,lastBump=0
   // Body response to speeding up and braking, and to pedalling effort.
-  let surge=0,effort=0,lastSpeed=NaN
+  let surge=0,effort=0,lastSpeed=NaN,soak=0
   /** Side of the foot on the ground while straddling. */
   let down:-1|1=-1
   function mount(from:-1|1,clearance?:number){
@@ -370,7 +370,7 @@ export function createRider(){
     clip=0
     side=down=from
     offset=besideOffset(clearance)
-    seated=standing=look=surge=effort=0
+    seated=standing=look=surge=effort=soak=0
     lastSpeed=NaN
   }
   /** Start the dismount toward the side of the foot on the ground. Only from a stop. */
@@ -381,7 +381,7 @@ export function createRider(){
     side=down
     return true
   }
-  function cancel(){phase='off';clip=0;seated=standing=look=surge=effort=0;lastSpeed=NaN}
+  function cancel(){phase='off';clip=0;seated=standing=look=surge=effort=soak=0;lastSpeed=NaN}
   function ride(dt:number,state:Readonly<VehicleState>,reduced:boolean):RiderPose{
     // Sit once moving off, or pedalling; put a foot down when stopping, and
     // while walking the bicycle backwards with the brake held.
@@ -396,7 +396,7 @@ export function createRider(){
     const lookTarget=reduced?0:clamp(state.steer*1.1+state.lean*.4,-.5,.5)
     look=reduced?0:look+(lookTarget-look)*(1-Math.exp(-dt*6))
     // Rocking the bicycle under a standing rider follows the strokes.
-    const rock=reduced?0:.07*up*Math.sin(state.crank)
+    const rock=reduced?0:.045*up*Math.sin(state.crank)
     const roll=state.lean+down*STOP_TILT*(1-sit)+rock
     // Pelvis: rise from the straddle, slide back onto the saddle.
     const rise=smooth(sit*2),back=smooth(sit*2-1)
@@ -407,13 +407,17 @@ export function createRider(){
       return blendFoot(standingFoot(down*FOOT_OUT,.02,roll,down),onPedal,sit)
     }) as Pair<FootTarget>
     if(up){
-      // Out of the saddle: over the cranks, the weighted leg nearly straight.
-      const y=Math.min(...feet.map((f,i)=>{
-        const s=i?1:-1,dx=f.ankle[0]-s*BODY.hipX,dz=f.ankle[2]-STANDING_Z
-        return f.ankle[1]+Math.sqrt((.95*LEG)**2-dx*dx-dz*dz)
-      }))
+      // Out of the saddle: over the cranks, at one steady height that lets
+      // either leg reach the bottom of the stroke nearly straight. Following
+      // the lower pedal instead bobbed the pelvis every stroke (VEH_03).
+      let y=Infinity
+      for(let k=0;k<12;k++)for(const s of [-1,1] as const){
+        const f=straddlePedalFoot(s,state.crank+k*Math.PI/6,state.steer,1-sit)
+        const dx=f.ankle[0]-s*BODY.hipX,dz=f.ankle[2]-STANDING_Z
+        y=Math.min(y,f.ankle[1]+Math.sqrt((.95*LEG)**2-dx*dx-dz*dz))
+      }
       // The pelvis drifts toward the weighted pedal.
-      const sway=reduced?0:-.025*Math.sin(state.crank)
+      const sway=reduced?0:-.015*Math.sin(state.crank)
       hips=mixV(hips,[sway,Math.max(y,SADDLE_TOP+.08),STANDING_Z],up)
     }
     const bump=reduced?0:state.bump*sit*(1-up)
@@ -422,23 +426,30 @@ export function createRider(){
     const a=dt>0 && Number.isFinite(lastSpeed)?(state.speed-lastSpeed)/dt:0
     lastSpeed=state.speed
     const ease=1-Math.exp(-dt*4)
-    effort+=((reduced?0:clamp(state.cadence/85,0,1)*sit)-effort)*ease
+    // Effort is what the rider puts in: little to hold a speed, most while
+    // speeding up. A fast steady spin alone does not rock the body.
+    const push=clamp(.3*state.cadence/85+.7*clamp(a/2,0,1)*clamp(state.cadence/25,0,1),0,1)
+    effort+=((reduced?0:push*sit)-effort)*ease
     surge+=((reduced?0:clamp(a/1.5,-1,1)*sit*(1-up))-surge)*ease
     // Braking sits the rider up against the bars. The pelvis stays put: it
     // is already at the back of the saddle.
     const brace=Math.max(0,-surge)
-    hips=[hips[0],hips[1]+bump*.6,hips[2]]
-    lastBump=bump
+    // The saddle and the rider's legs soak up the fine texture: the pelvis
+    // follows the surface ripple through a low-pass, so fast riding on
+    // cobbles does not jitter (VEH_03).
+    soak+=(bump-soak)*(1-Math.exp(-dt*10))
+    hips=[hips[0],hips[1]+soak*.5,hips[2]]
+    lastBump=soak
     // Out of the saddle the rider folds over the bars, elbows bent.
-    const lean=mix(mix(STRADDLE_PITCH,SEATED_PITCH,sit),torsoPitch(hips,.84),up)
+    const lean=mix(mix(STRADDLE_PITCH,SEATED_PITCH,sit),Math.min(torsoPitch(hips,.84),SEATED_PITCH-.08),up)
       -.08*Math.max(0,surge)+.1*brace-.03*effort*(1-up)
     // Seated pedalling: the pelvis rolls a little toward the leg pushing
     // down (the left on the first half-turn), the chest counters it to keep
     // the shoulders level, and the shoulders turn with the pull on the bars.
     // Out of the saddle the shoulders swing further over the rocking bicycle.
     const stroke=Math.sin(state.crank)
-    const pelvis=.045*effort*(1-up)*stroke
-    const twist=(.035*effort*(1-up)+(reduced?0:.09*up))*stroke
+    const pelvis=.03*effort*(1-up)*stroke
+    const twist=(.03*effort*(1-up)+(reduced?0:.06*up))*stroke
     const chestRoll=-pelvis*.75-rock*.6
     // The body leans with the bicycle; the head stays a little more level.
     return {roll,pitch:state.pitch,hips,hipsPitch:lean*HINGE,hipsRoll:pelvis,

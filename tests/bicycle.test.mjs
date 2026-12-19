@@ -25,19 +25,37 @@ const ground=groundSampler()
 const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
 const map=(start,o={})=>createBicycle({ground,blocks,start,...o})
 
-test('pedalling reaches a city cruise and a sprint, and accelerates like a rider',()=>{
+test('pedalling reaches a brisk cruise and a sprint well above the walker\'s run (VEH_03)',()=>{
   const bike=open()
   ride(bike,1,pedal)
   const first=bike.state.speed
-  assert.ok(first>.7 && first<1.5,'first second '+first)
-  ride(bike,59,pedal)
+  assert.ok(first>2.3 && first<3.6,'first second '+first)
+  ride(bike,3,pedal)
+  assert.ok(bike.state.speed>7.6,'cruise within 4 s '+bike.state.speed)
+  ride(bike,56,pedal)
   const cruise=bike.state.speed
-  assert.ok(cruise>4.3 && cruise<5.4,'cruise '+cruise)
+  assert.ok(cruise>7.6 && cruise<8.4,'cruise '+cruise)
   assert.ok(Math.abs(bike.state.cadence-cruise/BICYCLE.wheelRadius/BICYCLE.gear*60/(2*Math.PI))<1e-9)
   assert.ok(bike.state.cadence>45 && bike.state.cadence<70,'cadence '+bike.state.cadence)
-  ride(bike,60,sprint)
-  assert.ok(bike.state.speed>6.6 && bike.state.speed<7.6,'sprint '+bike.state.speed)
-  assert.ok(bike.state.standing)
+  // Out of the saddle to get up to speed, then sitting to spin at it.
+  ride(bike,.5,sprint)
+  assert.ok(bike.state.standing,'stands to sprint')
+  ride(bike,59.5,sprint)
+  assert.ok(bike.state.speed>10.5 && bike.state.speed<11.4,'sprint '+bike.state.speed)
+  assert.ok(!bike.state.standing,'sits at sprint speed')
+})
+
+test('holding the sprint stands once and sits once; cadence never flickers (VEH_03)',()=>{
+  const bike=open()
+  let stand=0,spin=0,lastStand=false,lastSpin=false
+  for(const [sec,c] of [[6,pedal],[10,sprint],[5,pedal]])for(let i=0;i<sec*60;i++){
+    bike.step(1/60,c)
+    if(bike.state.standing!==lastStand){stand++;lastStand=bike.state.standing}
+    const on=bike.state.cadence>0
+    if(on!==lastSpin){spin++;lastSpin=on}
+  }
+  assert.equal(stand,2,'stand up, then sit')
+  assert.equal(spin,1,'legs start once and keep turning')
 })
 
 test('coasting loses speed to rolling and air drag; cranks freewheel',()=>{
@@ -71,7 +89,7 @@ test('full braking from 5 m/s stops within a realistic distance and never revers
 })
 
 test('turn radius widens with speed and the lean matches tan(lean) = v²/(gR)',()=>{
-  for(const [target,controls] of [[2,{drive:.35,brake:0,steer:1}],[4.5,{drive:1,brake:0,steer:1}]]){
+  for(const [target,controls] of [[3.5,{drive:.35,brake:0,steer:1}],[8,{drive:1,brake:0,steer:1}]]){
     const bike=open()
     ride(bike,60,{...controls,steer:0})
     const v=bike.state.speed
@@ -127,7 +145,7 @@ test('paving near pedestrians holds a walkway pace; cobbles add drag',()=>{
   assert.ok(cobbles.length>600)
   const cruise=cobbles.at(-1)
   // Cobbles and the street's 0.3–0.4 % climb towards the church.
-  assert.ok(cruise>3.1 && cruise<4.2,'cobble cruise '+cruise)
+  assert.ok(cruise>6.2 && cruise<7.2,'cobble cruise '+cruise)
 })
 
 test('flights of steps stop the bicycle at the foot, never on a riser',()=>{
@@ -261,16 +279,21 @@ test('a contact that starts inside a collider is pushed out through the nearest 
 
 test('every parked bicycle can be ridden at least 2 m from its spot (VEH_02)',()=>{
   const all=createTraversal(estimates.bays,estimates.floor).blocks
-  const plans=[[pedal],[{...pedal,steer:1}],[{...pedal,steer:-1}],
-    [{drive:0,brake:1,steer:0},{...pedal,steer:1}],[{drive:0,brake:1,steer:0},{...pedal,steer:-1}]]
+  // A rider eases out of a tight spot at walking pace rather than pedalling
+  // hard into it; at full pace a steered bicycle circles back, so the test
+  // keeps the farthest point reached.
+  const plans=[{drive:.2,brake:0,steer:0},pedal].flatMap(go=>[[go],[{...go,steer:1}],[{...go,steer:-1}],
+    [{drive:0,brake:1,steer:0},{...go,steer:1}],[{drive:0,brake:1,steer:0},{...go,steer:-1}]])
   for(const p of parkedBicycles){
     // The ridden bicycle's own parked collider leaves with it.
     const blocks=all.filter(k=>!(Math.abs(k.x-p.x)<1e-6 && Math.abs(k.z-p.z)<1e-6))
     let best=0
     for(const plan of plans){
       const bike=createBicycle({ground,blocks,start:{x:p.x,z:p.z,yaw:p.yaw},walkways:false})
-      for(const [i,c] of plan.entries())ride(bike,i<plan.length-1?1.5:4,c)
-      best=Math.max(best,Math.hypot(bike.state.x-p.x,bike.state.z-p.z))
+      for(const [i,c] of plan.entries())for(let f=0;f<(i<plan.length-1?1.5:4)*60;f++){
+        bike.step(1/60,c)
+        best=Math.max(best,Math.hypot(bike.state.x-p.x,bike.state.z-p.z))
+      }
     }
     assert.ok(best>=2,`${p.id}: at most ${best.toFixed(2)} m from its spot`)
   }

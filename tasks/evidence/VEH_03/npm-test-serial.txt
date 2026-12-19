@@ -1,0 +1,573 @@
+# failed 1 WebGL 2
+# tests 529
+# pass 527
+# fail 2
+ok 1 - turning reverses source direction while distance alone sets level
+ok 2 - rain sound follows the active shower and the shelter mask
+ok 3 - arcade finish preserves lanterns and foot clearance with alternate bay counts
+ok 4 - all arcade ends have deep openings, roof and back walls behind both walks
+ok 5 - closed side gates leave the high arches, three front thresholds and galleries open
+ok 6 - all street closures match their visible rails and stop fast steps in either direction
+ok 7 - the plaza routes, Cathedral approach and covered walkways remain open
+ok 8 - Flores keeps its measured endpoints and clear openings
+ok 9 - Municipal keeps its measured endpoints and clear openings
+ok 10 - San Agustín keeps its measured endpoints and clear openings
+ok 11 - pedalling reaches a brisk cruise and a sprint well above the walker's run (VEH_03)
+ok 12 - holding the sprint stands once and sits once; cadence never flickers (VEH_03)
+ok 13 - coasting loses speed to rolling and air drag; cranks freewheel
+ok 14 - full braking from 5 m/s stops within a realistic distance and never reverses
+ok 15 - turn radius widens with speed and the lean matches tan(lean) = v²/(gR)
+ok 16 - lean lags the steering input, and a stationary bicycle pivots with a foot down
+ok 17 - 30 and 60 Hz frames ride the same path
+ok 18 - paving near pedestrians holds a walkway pace; cobbles add drag
+ok 19 - flights of steps stop the bicycle at the foot, never on a riser
+ok 20 - a sidewalk kerb is climbed slowly and stops a fast bicycle
+ok 21 - a head-on wall stops the bicycle; a glancing one lets it slide
+ok 22 - people ahead stop the bicycle
+ok 23 - the bicycle stays on the walkable floor along Calle San Francisco and both plazas
+ok 24 - the rider mounts and dismounts beside the frame, on the free side
+ok 25 - vehicle modules stay free of the renderer
+ok 26 - a contact that starts inside a collider is pushed out through the nearest face (VEH_02)
+ok 27 - every parked bicycle can be ridden at least 2 m from its spot (VEH_02)
+ok 28 - getting on hides the parked copy and rolls a lamp bicycle clear without a jump (VEH_02)
+ok 29 - parking and the model use the physics bicycle size
+ok 30 - six to eight bicycles in the main plaza and four to six in Plaza San Francisco, all different
+ok 31 - each bicycle stands level on paving, clear of other furniture and of the other bicycles
+ok 32 - bicycles stand on the furniture lines, never on a path or the plaza crossings
+ok 33 - parked bicycles collide and the riding code can take one away
+ok 34 - each parked bicycle exposes a free mount point to the physics
+ok 35 - the model stands on its tyres, with the rig points on the parts
+ok 36 - the kickstand foot meets the paving at the kickstand lean, and a leaning saddle meets its post
+ok 37 - each plaza is one mesh, one material, within a vertex budget
+ok 38 - pixel comparison reproduces the recorded ART_02 Municipalidad drift
+ok 39 - stationary renders settle only on consecutive identical captures
+ok 40 - replayed drift poses match across fresh pages with a frozen clock
+ok 41 - the error sentinel still fails the capture
+ok 42 - a persistent difference between pages fails with a pixel report
+ok 43 - a transient frame is redrawn, recorded and kept out of the comparison
+ok 44 - invalid replay settings fail instead of skipping comparisons
+ok 45 - the door axes and rail stops agree with the Cathedral frame and the barricades
+ok 46 - the REF_05 review cameras match the published table
+ok 47 - keyboard and joystick commands produce the intended paces
+ok 48 - keyboard walk loop via Santa Catalina first at 60 Hz
+ok 49 - keyboard walk loop via the Cathedral front first at 60 Hz
+ok 50 - keyboard run loop via Santa Catalina first at 60 Hz
+ok 51 - keyboard run loop via the Cathedral front first at 60 Hz
+ok 52 - keyboard sprint loop via Santa Catalina first at 120 Hz
+ok 53 - keyboard sprint loop via the Cathedral front first at 120 Hz
+ok 54 - touch walk loop via Santa Catalina first at 60 Hz
+ok 55 - touch walk loop via the Cathedral front first at 60 Hz
+ok 56 - touch run loop via Santa Catalina first at 60 Hz
+ok 57 - touch run loop via the Cathedral front first at 60 Hz
+ok 58 - touch sprint loop via Santa Catalina first at 30 Hz
+ok 59 - touch sprint loop via the Cathedral front first at 30 Hz
+ok 60 - every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away
+ok 61 - Calle Moral gains 70 cm on each side without shifting either curb
+ok 62 - Calle Moral crosses both former barriers in either direction
+ok 63 - Calle Moral matches the visual grade, curb ramps and both seams
+ok 64 - Calle Moral buildings stop sprint jumps along both walls
+ok 65 - Calle Ugarte gains 70 cm on each side without shifting either curb
+ok 66 - Calle Ugarte crosses both former barriers in either direction
+ok 67 - Calle Ugarte matches the visual grade, curb ramps and both seams
+ok 68 - Calle Ugarte buildings stop sprint jumps along both walls
+ok 69 - Calle Francisco de Zela gains 70 cm on each side without shifting either curb
+ok 70 - Calle Francisco de Zela crosses both former barriers in either direction
+ok 71 - Calle Francisco de Zela matches the visual grade, curb ramps and both seams
+ok 72 - Calle Francisco de Zela buildings stop sprint jumps along both walls
+ok 73 - the diagonal Moral entrance follows the apron and stops the capsule at the door
+ok 74 - frame statistics report rate, percentiles and CPU cost from a fixed ring
+ok 75 - god mode is only a flag until a damage gate attaches
+ok 76 - placement accepts built Part spawns and refuses tunnels, colliders and wrong floors
+ok 77 - collider edges come from traversal blocks and use its exact transform
+ok 78 - collider overlay reads blocks without changing them and disposes on hide
+ok 79 - overlay follows the live floor in both directions without rebuilding every frame
+ok 80 - debug progression storage is memory only and isolated from the player key
+ok 81 - main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV
+ok 82 - production bundle and runtime contain no debug toolkit
+ok 83 - debug menu, Part jumps, tools and hooks on default renderer
+ok 84 - debug menu, Part jumps, tools and hooks on WebGL 2 fallback
+ok 85 - touch joystick and reduced motion keep working, and the open menu blocks touch input
+ok 86 - level Cathedral and unequal lateral flights meet the graded east landing
+ok 87 - passage cobbles stay under the six treads and the smooth bypass
+ok 88 - Zela, the wrapping courses and the garden flight agree with the walking surface
+ok 89 - the garden flight, the atrium and the Zela flight admit a grounded round trip
+ok 90 - Cathedral corner pedestals stand on the plaza inside the lowest treads
+ok 91 - street door and window returns meet their surrounds without coincident faces
+ok 92 - all four corner ledges have one underside and cover the projecting corner
+ok 93 - arcade door linings and side windows have a single exposed reveal
+ok 94 - the rear gate lintel does not duplicate the two flanking walls
+ok 95 - the six arcade corners have one front cap and a separate stone return
+ok 96 - street plinths, restaurant ends and rear doorway have unique exterior faces
+ok 97 - both Cathedral side arches support every projecting column down to pavement
+ok 98 - WebGL batch capacity changes neither live instances nor bounds or colors
+ok 99 - dynamic, empty and already attribute-backed batches keep their storage
+ok 100 - one shadow graph per sun with live camera splits on 2000
+ok 101 - one shadow graph per sun with live camera splits on 2001
+ok 102 - orbit is independent, returns to the same view and centers the protagonist
+ok 103 - camera clears walls, including parallel rays and rotated piers, then recovers
+ok 104 - the nave crossing allows a full orbit without entering the pew banks
+ok 105 - one articulated body animates, stops, jumps and resets without accumulating geometry
+ok 106 - zoom eases to bounded distances, clears obstacles and recenters behind the actor
+ok 107 - continuous knees blend both sides and retain calf attachment through the sprint cycle
+ok 108 - clear glasses and sculpted face stay together during movement and reset
+ok 109 - riding frames the bicycle: longer boom, lower camera, trailing yaw and a wider view at speed (CORE_13)
+ok 110 - reduced motion keeps the riding field of view fixed; walking never changes it
+ok 111 - the foot sampler matches traversal heights at street level
+ok 112 - shoes and movement agree from the former rail to the church and park
+ok 113 - both feet ascending the central Cathedral steps stay on the treads
+ok 114 - both feet descending the central Cathedral steps stay on the treads
+ok 115 - both feet ascending the lateral left Cathedral steps stay on the treads
+ok 116 - both feet descending the lateral left Cathedral steps stay on the treads
+ok 117 - both feet ascending the lateral right Cathedral steps stay on the treads
+ok 118 - both feet descending the lateral right Cathedral steps stay on the treads
+ok 119 - running up and down the central steps never sinks a shoe and keeps the knee within 135°
+ok 120 - a jump lands both feet on the steps
+ok 121 - flat paving keeps the previous pose exactly
+ok 122 - the ANIM_02 side run with D held for 40 frames keeps both shoes out of the garden curb
+ok 123 - the support helper follows slopes and steps and ignores other floors
+ok 124 - a stable page has one run and no divergent capture
+ok 125 - a single changed capture that returns is a transient
+ok 126 - a different first capture and a persistent change are not transients
+ok 127 - summaries pick the reference seen on most pages and count transients
+ok 128 - archived drift reports are scanned without recomputation
+ok 129 - the archive holds five in-page rainy Pileta changes and matching images
+ok 130 - a deliberate one-value change in an archived frame is detected
+ok 131 - settings default to the documented matrix and reject invalid factors
+ok 132 - every variant substitution matches the pinned source exactly once
+ok 133 - the ripple order variant changes one value and nothing else
+ok 134 - layer variants remove exactly one water layer from the group
+ok 135 - unexpected source fails instead of building silently
+ok 136 - file maps compare exactly
+ok 137 - events count captures off the variant reference, with launch clustering
+ok 138 - a whole launch on another image is counted, not hidden
+ok 139 - batches pool by variant and keep exits and errors
+ok 140 - Fisher exact test matches known values
+ok 141 - attribution finds which layer covers the changed pixels
+ok 142 - archived QA_14 frames: the water alternative lies on the veil only
+ok 143 - GL constants are the WebGL 2 values
+ok 144 - target selection: only the 64×256 texture whose level-0 upload has the veil hash
+ok 145 - every arm writes the same two parameters after generation, with its own values
+ok 146 - draw-time checks: sampled veil draws pass, bound-but-unsampled draws are counted apart
+ok 147 - draw-time checks catch a reset limit, a sampler object and a draw before the override
+ok 148 - injected tag goes first in <head> and strips back to production
+ok 149 - build checks: production equals dist and arms differ in index.html only
+ok 150 - bilinear at texel centres of level 0 returns the texels
+ok 151 - probeLevel names the level a textureLod probe sampled
+ok 152 - expected levels per arm
+ok 153 - verifyArm accepts effective arms and flags an ineffective limit
+ok 154 - instrumentation per launch from replay marks
+ok 155 - design: rotation balances positions over 18 batches
+ok 156 - plan: sparse-control threshold, decision categories and screening
+ok 157 - water change relative to the veil signal
+ok 158 - PNG crops round-trip through decodePng
+ok 159 - archived inspection: every arm effective, identical chains
+ok 160 - every substitution matches the pinned source exactly once
+ok 161 - three filter constants are written by value
+ok 162 - each arm changes only the veil texture lines
+ok 163 - unexpected source fails instead of building
+ok 164 - build guards are shared with QA_15
+ok 165 - CPU chain runs 64 × 256 down to 1 × 1 with level 0 untouched
+ok 166 - CPU chain box filter and rounding, including one-texel widths
+ok 167 - the injected chain source behaves like the tested function
+ok 168 - level comparison counts texels, maximum and mean
+ok 169 - effective texture state is checked against each arm
+ok 170 - steady image is the most captured hash
+ok 171 - contention, contrasts and retained failures
+ok 172 - archived inspection: arms effective, level 0 shared, GPU levels within 2 of the CPU chain
+ok 173 - other agents' Chrome is detected by executable, not by command text
+ok 174 - rounding rules and the archived chain report are reproducible
+ok 175 - every veil substitution matches the pinned source exactly once
+ok 176 - each arm changes one veil property and nothing else
+ok 177 - front-side writes three FrontSide by value
+ok 178 - unexpected source fails instead of building
+ok 179 - matched builds: control equals dist, variants differ only in JS
+ok 180 - rotation is a Latin square, then reversed
+ok 181 - failed runs are retained and fail the campaign
+ok 182 - event accounting per batch and launch
+ok 183 - water and non-water events are told apart by the veil mask
+ok 184 - water effect counts changed, hidden and off-water pixels
+ok 185 - foreign headless browsers exclude this process tree
+ok 186 - each stream clears its rim and lands in the next basin
+ok 187 - projected horn axis follows positive Three.js rotation about Y
+ok 188 - all jets, ripples and splash arcs stay inside their receiving lips
+ok 189 - both edges of the water sheets follow each drop into the receiving bowl
+ok 190 - 30 fps uses the available refresh slots without rounding drift
+ok 191 - 60 fps uses the available refresh slots without rounding drift
+ok 192 - no duplicate submissions with a frozen clock or burst after a stall
+ok 193 - small refresh-rate offsets do not alternate short and long touch frames
+ok 194 - flat-ground shoe contact and speed transitions at 30 Hz
+ok 195 - flat-ground shoe contact and speed transitions at 60 Hz
+ok 196 - walk, jog and sprint increase lift and elbow flex without changing phase on reset
+ok 197 - a blocked sprint settles both feet even with input held
+ok 198 - a standing jump returns both shoes to ground without an extra recovery step
+ok 199 - walking has one smooth weight transfer per step at 30 Hz
+ok 200 - walking has one smooth weight transfer per step at 60 Hz
+ok 201 - walking has one smooth weight transfer per step at 120 Hz
+ok 202 - garden trunks sit in lawns and furniture sits on pavement
+ok 203 - mapped paths keep at least 0.9 m clearance from fixed props
+ok 204 - palm rings keep a finite centered base and lean toward the crown
+ok 205 - hanging runs connect neighboring collars and stay over turf
+ok 206 - palm footprints vary by location within the existing trunk allowance
+ok 207 - turf joins the paving inside the chains without covering the links
+ok 208 - two minutes of idle keep the root, both soles and the head bounded at 30 Hz
+ok 209 - two minutes of idle keep the root, both soles and the head bounded at 60 Hz
+ok 210 - two minutes of idle keep the root, both soles and the head bounded at 120 Hz
+ok 211 - the same frames always give the same pose and zero time freezes it
+ok 212 - reduced motion stands perfectly still and fades out an idle already under way
+ok 213 - the first step leaves idle at once and walking matches a body that never idled
+ok 214 - breathing, gaze and weight shifts vary instead of looping
+ok 215 - breathing quickens after a sprint and recovers at rest
+ok 216 - each device binding emits a single press and release, including future actions
+ok 217 - lifting a thumb does not release a held keyboard action
+ok 218 - standing jump tucks, extends, absorbs contact and settles at 30 Hz
+ok 219 - walking, sprinting, interrupted input and stairs at 30 Hz
+ok 220 - standing jump tucks, extends, absorbs contact and settles at 60 Hz
+ok 221 - walking, sprinting, interrupted input and stairs at 60 Hz
+ok 222 - standing jump tucks, extends, absorbs contact and settles at 120 Hz
+ok 223 - walking, sprinting, interrupted input and stairs at 120 Hz
+ok 224 - rig reset during a jump clears the airborne pose and height history
+ok 225 - the shipped leaf PNG is the QA_12 leaf A raster, byte for byte
+ok 226 - A and B rasters keep their archived differences and coverage
+ok 227 - one changed value in any channel is reported
+ok 228 - alpha crossing the cutout threshold counts as a coverage change
+ok 229 - orientation and size changes are detected
+ok 230 - verifyAsset fails on a deliberately altered runtime copy
+ok 231 - runtime loads the PNG, not a canvas or archived evidence
+ok 232 - the build ships the leaf PNG unchanged
+ok 233 - west routes clear the walls, benches and moving traffic on both sides
+ok 234 - west residents walk, stay grounded and participate in evacuation and reset
+ok 235 - visible paving and ground agree across the old rail, return and old ground boundary
+ok 236 - sprint out and walk back on centre and both side strips without airborne frames
+ok 237 - diagonal jumps stop inside the Colón rail and camera orbits stay in the street
+ok 238 - rain reaches open paving and stays away from the shops
+ok 239 - the full scenery builds and lights every block without querying beyond Colón
+ok 240 - all six arms have wet paving, named returns, side walls and a retreat from each barrier
+ok 241 - the existing bicycle can cross on the separate Jerusalén alignment in both directions
+ok 242 - all eight faces meet the layout and the three galleries stay on parcel seams
+ok 243 - both materials stay batched per block and trim does not flicker from across the lane
+ok 244 - doorways have standing clearance and shop doors sit behind level thresholds
+ok 245 - Piérola balcony turns through the chamfer and clears the ground-floor opening
+ok 246 - All nine controls and intermediate points use cumulative distance, reversible in both directions
+ok 247 - The complete asymmetric plaza return survives the join and fades out over three metres
+ok 248 - Three through junctions, a terminal and one shared cycle crossing
+ok 249 - All gallery markers remain closed on the south side, with only the first tagged below grade
+ok 250 - All eight lots match the paving, including a wider third block and its returns
+ok 251 - Synthetic rises stay continuous through bends, road edges and changes of grade
+ok 252 - first stage stops before the crossing and exports reachable paired cameras
+ok 253 - full stage stops before the crossing and exports reachable paired cameras
+ok 254 - nave finish preserves the walk, empty seal mount and four material batches
+ok 255 - both streets open and the paving rises smoothly at sprint speed
+ok 256 - both approaches and the entire lane have open sightlines and solid returns
+ok 257 - walk at 30 Hz from Santa Catalina
+ok 258 - walk at 30 Hz from San Francisco
+ok 259 - run at 60 Hz from Santa Catalina
+ok 260 - run at 60 Hz from San Francisco
+ok 261 - sprint at 30 Hz from Santa Catalina
+ok 262 - sprint at 30 Hz from San Francisco
+ok 263 - sprint at 120 Hz from Santa Catalina
+ok 264 - sprint at 120 Hz from San Francisco
+ok 265 - rear gate is closed and the lane never inherits nave labels or floor height
+ok 266 - both sidewalks on both streets match visual heights and ramp into each crossing
+ok 267 - a 2.4 m clear route and the shop door axes remain accessible
+ok 268 - tables and planters block sprint jumps, and orbiting stays below nearby canvas
+ok 269 - both widened streets reach the walls and the two pairs of iron leaves stay open
+ok 270 - both side arches stop a sprint jump from either face and both corners meet the forecourt
+ok 271 - every walking route is clear ground, away from pigeons, stairs and the vendor
+ok 272 - seats sit on benches and pews; browsers stand at clear shop fronts
+ok 273 - residents look different and walkers never move in step
+ok 274 - walkers keep to clear ground and never pass through each other
+ok 275 - walkers wait for a player on their path, then turn back; nobody stays inside the player
+ok 276 - evacuation clears everyone, out of view when possible, and a new game restores them
+ok 277 - reduced motion calms idle glances and breathing
+ok 278 - pigeons are untouched by residents
+ok 279 - pending residents cast no orphan shadows and readiness follows construction
+ok 280 - two draws per resident on shared atlases, no shadow casting, hidden when gone, full disposal
+ok 281 - bodies follow sex, age, build and stature; clothes cover them; a triangle budget
+ok 282 - looks follow their rules
+ok 283 - main.ts updates residents with the player and camera and listens for evacuation
+ok 284 - the guided tour settles residents and then holds every frame; a walking player brings them back to life
+ok 285 - walkers take continuous steps through route corners and reversals
+ok 286 - shop visitors ignore an upstairs player but yield even at exact ground overlap
+ok 287 - customers cross both gates, use the sidewalk grades and pause by the terraces
+ok 288 - terrace guests use unique faces and chairs within existing dining groups
+ok 289 - tablemates take turns gesturing and reduced motion softens the movement
+ok 290 - portrait-specific builds stay independent of route, clothing and neighbouring residents
+ok 291 - portrait measurements change the mesh while preserving the neck and limbs
+ok 292 - short and tall builds fit finite clothing and both eyes at the supported limits
+ok 293 - schoolchildren stay with adults and strollers clear passing pedestrians and scenery
+ok 294 - wardrobe choices preserve identity and leave the shared mesh buffers untouched
+ok 295 - cart wheels roll with travel, hands reach the grip and the guided tour holds still
+ok 296 - every flock home is open paving, clear of colliders and away from the nave
+ok 297 - the simulation is seeded and repeatable
+ok 298 - grounded birds peck and wander inside their home
+ok 299 - a walking player alarms one flock at 3 m, a runner or sprinter from 5.5 m
+ok 300 - birds circle while the player lingers, then land back in their home
+ok 301 - a returning player interrupts the glide before touchdown
+ok 302 - a tremor scatters every flock once and flight stays above the plaza, outside the Cathedral
+ok 303 - reduced motion keeps escapes low, short and calm
+ok 304 - rendering uses three instanced draws without casting into static shadow maps and disposes them
+ok 305 - main.ts feeds the walking player and tremor events, never the tour camera
+ok 306 - plaza viewpoints and approaches
+ok 307 - Flores tread surfaces and headroom agree with both runs
+ok 308 - Flores round trip, 15 bays at 60 Hz
+ok 309 - Flores round trip, 14 bays at 30 Hz
+ok 310 - Flores round trip, 17 bays at 30 Hz
+ok 311 - Municipal tread surfaces and headroom agree with both runs
+ok 312 - Municipal round trip, 15 bays at 60 Hz
+ok 313 - Municipal round trip, 14 bays at 30 Hz
+ok 314 - Municipal round trip, 17 bays at 30 Hz
+ok 315 - San Agustín tread surfaces and headroom agree with both runs
+ok 316 - San Agustín round trip, 15 bays at 60 Hz
+ok 317 - San Agustín round trip, 14 bays at 30 Hz
+ok 318 - San Agustín round trip, 17 bays at 30 Hz
+ok 319 - continuous stair walk and alternating sole contacts 30 Hz, direction 1
+ok 320 - continuous stair walk and alternating sole contacts 30 Hz, direction -1
+ok 321 - continuous stair walk and alternating sole contacts 60 Hz, direction 1
+ok 322 - continuous stair walk and alternating sole contacts 60 Hz, direction -1
+ok 323 - continuous stair run and alternating sole contacts 30 Hz, direction 1
+ok 324 - continuous stair run and alternating sole contacts 30 Hz, direction -1
+ok 325 - continuous stair run and alternating sole contacts 60 Hz, direction 1
+ok 326 - continuous stair run and alternating sole contacts 60 Hz, direction -1
+ok 327 - continuous stair sprint and alternating sole contacts 30 Hz, direction 1
+ok 328 - continuous stair sprint and alternating sole contacts 30 Hz, direction -1
+ok 329 - continuous stair sprint and alternating sole contacts 60 Hz, direction 1
+ok 330 - continuous stair sprint and alternating sole contacts 60 Hz, direction -1
+ok 331 - all three paces on every lower portal flight at 30 Hz
+ok 332 - all three paces on every lower portal flight at 60 Hz
+ok 333 - all three paces on every lower portal flight at 120 Hz
+ok 334 - all three paces on every lower portal flight at 144 Hz
+ok 335 - each Part restores from its checkpoint with spawn, inventory, seals and mood
+ok 336 - story events complete all five Parts and checkpoint each start
+ok 337 - Part 5 starts equipped whether or not the shotgun was taken
+ok 338 - invalid transitions are rejected without changing state
+ok 339 - every repeated trigger is a duplicate with no side effects
+ok 340 - Part 2 seals follow the dusk rule and Part 5 seals accept all six orders
+ok 341 - raw input and malformed events are refused
+ok 342 - corrupt and unsupported checkpoints start a new game without losing the stored value
+ok 343 - denied, failing or missing storage keeps play in memory
+ok 344 - new game clears the checkpoint and all Part progress
+ok 345 - listeners see changes in order, may send events and cannot break state
+ok 346 - pure transitions never mutate input states
+ok 347 - locations stay configurable and puzzle facts stay unresolved
+ok 348 - plaza and nave spawns stand on walkable ground clear of colliders
+ok 349 - the module stays standalone and its evidence matches
+ok 350 - rain stays clear of every portal and restores dry surfaces without reinitialization
+ok 351 - the mirror stays active through each doorway and drops out behind solid walls
+ok 352 - rain reaches the restaurant lane and four footways without entering the sheltered footprints
+ok 353 - lantern posts have solid bases and the brackets leave both sidewalks clear
+not ok 354 - ride a parked bicycle with the keyboard on the default renderer
+not ok 355 - ride a parked bicycle with the keyboard on WebGL 2
+ok 356 - ride with touch and reduced motion: stick, brake button, Subir and Bajarse; pause freezes the ride; leaving Caminar parks the bicycle
+ok 357 - two-bone IK reaches any target inside the limb and bends toward the pole
+ok 358 - the rider pedals the way the model turns the cranks, at every angle (ANIM_10)
+ok 359 - feet stay on the pedals within 1 cm at every cadence, at 30 and 60 Hz
+ok 360 - seated rider: sits on the saddle, leg nearly straight at the bottom, reaching the bars
+ok 361 - no body part clips the frame, saddle or handlebar while riding, mounting or dismounting
+ok 362 - mounting and dismounting take 0.8 s, start and end standing beside the bicycle
+ok 363 - cadence follows wheel speed and gearing; coasting freezes the legs
+ok 364 - standing on the pedals for a sprint lifts the rider off the saddle and forward
+ok 365 - the head looks into turns and the torso leans with the bicycle
+ok 366 - the body moves with the pedalling and with speeding up and braking (ANIM_10)
+ok 367 - reduced motion keeps the mechanics and drops bobbing, rocking, vibration and the look
+ok 368 - hair and drawcords sway with the riding speed (ANIM_07), less with reduced motion
+ok 369 - pushing the bicycle: the walker keeps to the side, a hand on the grip and one on the saddle
+ok 370 - the ride pose is fully specified: it never reads walking state
+ok 371 - the mount and dismount clear the bicycle whatever the crank angle; straddling clears it with the bars turned
+ok 372 - tower crown, opening, bell and single west shaft
+ok 373 - four rises and the east ramp agree with downward mesh intersections
+ok 374 - both closed leaves stop the camera boom and player
+ok 375 - one clear gate, level turn to the park and bounded floor ownership
+ok 376 - the nave stands on the garden-side platform and nothing floats
+ok 377 - the side chapel stair rises to its door
+ok 378 - one masonry and one glass draw per block, named for ENV_38
+ok 379 - parcels cover every face without gaps and turn ten corners
+ok 380 - at least four families, varied parcels and no identical neighbours
+ok 381 - nothing at walking height reaches into the sidewalk
+ok 382 - no coplanar duplicate faces at trim joints
+ok 383 - every front is closed from plinth to cornice and trim turns each corner
+ok 384 - no base course crosses a doorway or shop front
+ok 385 - solids line every facade and stay behind the wall face
+ok 386 - the build is deterministic
+ok 387 - red boxes stay in the planter strips beyond crossing gaps and clear of the gate
+ok 388 - player and stroller envelopes clear both walks, the centre and lines of sight
+ok 389 - instanced geometry follows graded cobbles, keeping markings and drains passable
+ok 390 - one lantern at the gate and one light per pole, only ground obstacles collide
+ok 391 - real movement crosses markings and passes furniture in both directions
+ok 392 - crossings run across each cross street at the corners, in line with both sidewalks
+ok 393 - the same assembled footprints reach movement and camera, including all 62 planted boxes
+ok 394 - apron steps and guarded ramp support player, shoes and follow camera at the visible heights
+ok 395 - walk the published garden circuit in both directions through the integrated geometry
+ok 396 - all façade solids back a visible wall and all park seats remain reachable
+ok 397 - stations run in order from the plaza to the portal and match the mapped legs
+ok 398 - the existing approach is untouched up to the rail and the section then follows the map
+ok 399 - ground stays continuous in both directions, flat
+ok 400 - ground stays continuous in both directions, graded
+ok 401 - rounded corners keep a clear walk and closures seal every cross-street arm
+ok 402 - only Moral carries traffic, one way toward decreasing X
+ok 403 - frontages, planters and clear paths leave the narrowest strip documented
+ok 404 - church, park and memorial come from the frozen map
+ok 405 - sightlines from the gate reach the portal and the tower above the low roofs
+ok 406 - widening one walk moves its wall, frontage, corners and closure together
+ok 407 - the factory is pure and leaves the default profile alone
+ok 408 - one continuous route carries every station distance through the forecourt to the portal
+ok 409 - all twelve rounded corners keep the ground continuous to the millimetre
+ok 410 - keyboard walk round trip via Flores
+ok 411 - keyboard run round trip via Flores
+ok 412 - keyboard sprint round trip via Flores
+ok 413 - touch walk round trip via Flores
+ok 414 - touch run round trip via Flores
+ok 415 - touch sprint round trip via Flores
+ok 416 - keyboard walk round trip via Santa Catalina
+ok 417 - keyboard run round trip via Santa Catalina
+ok 418 - keyboard sprint round trip via Santa Catalina
+ok 419 - touch walk round trip via Santa Catalina
+ok 420 - touch run round trip via Santa Catalina
+ok 421 - touch sprint round trip via Santa Catalina
+ok 422 - moral-east holds a sprint jump and permits retreat across all lanes
+ok 423 - ugarte-east holds a sprint jump and permits retreat across all lanes
+ok 424 - zela-east holds a sprint jump and permits retreat across all lanes
+ok 425 - garden fence, Zela fence and closed church hold from the new treads
+ok 426 - circuit and Zela entry clear the stroller both ways; the atrium is reached by steps only
+ok 427 - seat anchors land on boards and tree trunks stay inside the planted beds
+ok 428 - west and north garden walks terminate at solid walls, tower ray clears the monument
+ok 429 - the long route stays outside the nave and the park branches from the gate
+ok 430 - left-walk round trip at walk pace
+ok 431 - left-walk round trip at sprint pace
+ok 432 - centre round trip at walk pace
+ok 433 - centre round trip at sprint pace
+ok 434 - right-walk round trip at walk pace
+ok 435 - right-walk round trip at sprint pace
+ok 436 - follow boom retracts on both sidewalks, including the narrow approach
+ok 437 - preview keeps the portal visible and sampled sidewalks match the ground solver
+ok 438 - park perimeter, church door, railing and west annex stop sprint jumps
+ok 439 - Moral only, decreasing X, hidden ends, repeatable variable gaps and no parked cars
+ok 440 - pause freezes a pass, tour and restart release holds, reduced motion suppresses new passes
+ok 441 - player or crossing stroller keeps the car behind the sidewalk, then smooth restart
+ok 442 - live crowd clears multiple passes, including stroller nose and children
+ok 443 - sprint from curb and side arm cannot penetrate a moving or stopped vehicle
+ok 444 - visible rail banks leave the full body clear, including both mirrors
+ok 445 - district routes are clear ground on the shared floor; step-free routes have no riser; the church stays closed
+ok 446 - residents start on clear ground, look distinct within the district and leave the plaza crowd unchanged
+ok 447 - both directions on every street lane, passage to Moral, shop to shop across blocks and Zela to a park bench
+ok 448 - residents keep clear of scenery, each other and the church; steps are continuous; no one stalls
+ok 449 - children stay beside their adults; strollers keep to step-free routes and clear everyone
+ok 450 - residents wait at the Moral curb, hold for ART_19 and report occupancy
+ok 451 - a player on a sidewalk is waited for and passed; evacuation, return and the tour still work
+ok 452 - rendered residents: feet on the steps, seated on benches, distinct strides, held tour frames
+ok 453 - the six park seats and the shared navigation stay as ENV_38 published them
+ok 454 - a visiting walker lowers onto the bench without sinking or snapping on contact
+ok 455 - sidewalk pauses face only open shop windows
+ok 456 - walk past the monastery to west Zela and back without a height jump
+ok 457 - only the outer arms end at rails with rain overhead
+ok 458 - slab mesh and shoe sampler agree along both curbs and kerb ramps
+ok 459 - street KTX2 maps have aligned mip chains and color transfer functions
+ok 460 - detail arriving in rain replaces both road materials without clearing the weather
+ok 461 - arcade bounds follow rotated rows and only cull the player view
+ok 462 - distant arcades retain all tile tops, arches and detail near either end
+ok 463 - arcade batches reuse vertices without invalid indices or missing surface attributes
+ok 464 - All three portals’ gallery seats leave an open frame and a clear aisle on both sides
+ok 465 - arcade ring profiles track each storey and Flores lanterns sit on their brackets
+ok 466 - arcade tiles have a continuous recessed edge and no buried bottom faces
+ok 467 - arcade draws trim only trailing hidden bays and restore the full shadow row
+ok 468 - hair trails a start, swings forward on braking and settles at a steady pace
+ok 469 - turns swing hair and cords outward; landings drop the hair and lift the cords
+ok 470 - angles stay inside their limits at every frame rate and agree across rates
+ok 471 - reduced motion calms the sway; a teleport or reset never kicks it
+ok 472 - the protagonist carries long hair and drawcords on their own pivots and keeps animating while they settle
+ok 473 - at every limit the hair adds no clipping into the hood and the cords stay in front of the chest
+ok 474 - walk preferences tolerate unavailable storage and validate fields separately
+ok 475 - each San Francisco block shares textured sillar, joinery, metal and glazing across both faces
+ok 476 - park shares plaza tree resources with independent transforms and ground heights
+ok 477 - nested production renderer and fallback
+ok 478 - aggregation separates completed, in-flight, late and repeated requests
+ok 479 - browser measurement counts repeated, in-flight, late and on-demand requests
+ok 480 - chamfers preserve the masonry envelope and threshold height
+ok 481 - paving has staggered recessed joints, linear roughness and matching mipmaps
+ok 482 - historic entrances scale with height and keep both jambs clear
+ok 483 - visitor route crosses the covered threshold, reaches the court and returns
+ok 484 - courtyard walls, planted bed, benches and gate jambs block passage
+ok 485 - Calle San Francisco keeps its cobbles, curbs and sidewalks through the passage mouth
+ok 486 - the Cathedral floor stays under the platform and its end footings reach the plaza
+ok 487 - the San Francisco seam stays inside the passage corner
+ok 488 - the passage-mouth sidewalks never lie flat on the cobbles
+ok 489 - both plaza corners carry a continuous sidewalk around the corner building
+ok 490 - street corners keep the crossings clear and step back to a visible far block
+ok 491 - side street door panels stay opaque below inset fanlights within the street budget
+ok 492 - terrace returns close setbacks and balcony rails face along the street
+ok 493 - near street courses stop at joinery and contact follows actual trim edges
+ok 494 - wood panels and straps have sloping returns and separate surface finishes
+ok 495 - sunrise material study
+ok 496 - horizon closes at both elevations and wraps exactly once
+ok 497 - fixed skyline vertices and eruption anchor match the surveyed bearings
+ok 498 - walk around the fountain, climb the central steps and return from the organ
+ok 499 - all thirteen road barriers stop the capsule including during a sprint jump
+ok 500 - normalized speed, gravity, no double jump and sliding against the chain
+ok 501 - benches, pews and altar block movement and leave room to reverse
+ok 502 - parked bicycles block the player like other furniture, and can be walked round
+ok 503 - each arcade allows a full covered walk and stops at its piers
+ok 504 - both lateral Cathedral entrances allow returning through the gates
+ok 505 - diagonal sprints into the four street corners leave a clear return
+ok 506 - Caminar accepts keyboard and touch, releases input and restores the guided tour
+ok 507 - no connected gap around the building and barrier perimeter
+ok 508 - keyboard and analog travel agree through acceleration, sprint, reversal and braking
+ok 509 - braking finishes before reversing and focus reset cancels horizontal momentum only
+ok 510 - a head-on sprint stores no momentum against the fountain chain
+ok 511 - diagonal and straight sprints have the same cruise speed
+ok 512 - full input walks for two seconds, then runs; Shift sprints faster
+ok 513 - releasing, easing off, reversing, stopping or hitting a wall restarts the walk
+ok 514 - orbit and blocked input cannot steer idle feet, slides follow travel, braking anticipates a reversal
+ok 515 - bounded reversal, reduced lean and idle settle at 30 Hz
+ok 516 - bounded reversal, reduced lean and idle settle at 60 Hz
+ok 517 - bounded reversal, reduced lean and idle settle at 120 Hz
+ok 518 - two sides mirror, zero time freezes and reset removes residual twist
+ok 519 - wind ramps at the same rate at 30 and 60 Hz and holds through pause
+ok 520 - reduced motion restores the rest pose and long gaps cannot skip a gust
+ok 521 - only leaf and palm surfaces bend and leaf cutouts keep their original map
+ok 522 - identical images hash and compare as equal
+ok 523 - a one-step change in one channel of one pixel is caught exactly
+ok 524 - several changes report channels, maxima, bounds and regions
+ok 525 - different sizes never compare as equal
+ok 526 - variants and reproducibility group frames by exact hash
+ok 527 - a deliberate change in an archived frame is found and located
+ok 528 - settings reject runs that cannot compare anything
+ok 529 - the FX_05 archive matches its JSON and shows two WebGL 2 patterns
+# after updating the scripted swerve and pace in tests/riding.integration.test.mjs, rerun alone:
+ok 1 - pedalling reaches a brisk cruise and a sprint well above the walker's run (VEH_03)
+ok 2 - holding the sprint stands once and sits once; cadence never flickers (VEH_03)
+ok 3 - coasting loses speed to rolling and air drag; cranks freewheel
+ok 4 - full braking from 5 m/s stops within a realistic distance and never reverses
+ok 5 - turn radius widens with speed and the lean matches tan(lean) = v²/(gR)
+ok 6 - lean lags the steering input, and a stationary bicycle pivots with a foot down
+ok 7 - 30 and 60 Hz frames ride the same path
+ok 8 - paving near pedestrians holds a walkway pace; cobbles add drag
+ok 9 - flights of steps stop the bicycle at the foot, never on a riser
+ok 10 - a sidewalk kerb is climbed slowly and stops a fast bicycle
+ok 11 - a head-on wall stops the bicycle; a glancing one lets it slide
+ok 12 - people ahead stop the bicycle
+ok 13 - the bicycle stays on the walkable floor along Calle San Francisco and both plazas
+ok 14 - the rider mounts and dismounts beside the frame, on the free side
+ok 15 - vehicle modules stay free of the renderer
+ok 16 - a contact that starts inside a collider is pushed out through the nearest face (VEH_02)
+ok 17 - every parked bicycle can be ridden at least 2 m from its spot (VEH_02)
+ok 18 - getting on hides the parked copy and rolls a lamp bicycle clear without a jump (VEH_02)
+ok 19 - ride a parked bicycle with the keyboard on the default renderer
+ok 20 - ride a parked bicycle with the keyboard on WebGL 2
+ok 21 - ride with touch and reduced motion: stick, brake button, Subir and Bajarse; pause freezes the ride; leaving Caminar parks the bicycle
+ok 22 - two-bone IK reaches any target inside the limb and bends toward the pole
+ok 23 - the rider pedals the way the model turns the cranks, at every angle (ANIM_10)
+ok 24 - feet stay on the pedals within 1 cm at every cadence, at 30 and 60 Hz
+ok 25 - seated rider: sits on the saddle, leg nearly straight at the bottom, reaching the bars
+ok 26 - no body part clips the frame, saddle or handlebar while riding, mounting or dismounting
+ok 27 - mounting and dismounting take 0.8 s, start and end standing beside the bicycle
+ok 28 - cadence follows wheel speed and gearing; coasting freezes the legs
+ok 29 - standing on the pedals for a sprint lifts the rider off the saddle and forward
+ok 30 - the head looks into turns and the torso leans with the bicycle
+ok 31 - the body moves with the pedalling and with speeding up and braking (ANIM_10)
+ok 32 - reduced motion keeps the mechanics and drops bobbing, rocking, vibration and the look
+ok 33 - hair and drawcords sway with the riding speed (ANIM_07), less with reduced motion
+ok 34 - pushing the bicycle: the walker keeps to the side, a hand on the grip and one on the saddle
+ok 35 - the ride pose is fully specified: it never reads walking state
+ok 36 - the mount and dismount clear the bicycle whatever the crank angle; straddling clears it with the bars turned
+# tests 36
+# pass 36
+# fail 0
