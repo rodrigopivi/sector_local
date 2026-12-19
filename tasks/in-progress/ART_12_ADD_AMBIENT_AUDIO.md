@@ -1,10 +1,10 @@
 # ART_12 — Add ambient audio
 
 Milestone: A3
-Depends on: UI_01
+Depends on: UI_02
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: codex
+Writes: src/ambience.ts, src/main.ts, src/settings.ts, src/walk.ts, src/plaza.ts, src/rain.ts, src/style.css, tests/settings.test.mjs, tests/ambience.test.mjs, tasks/evidence/ART_12
 Blocked by: none
 
 ## Outcome

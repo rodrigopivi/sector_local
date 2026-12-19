@@ -8,7 +8,7 @@ Blocked by: none
 
 ## Outcome
 
-Build Spanish-first menus and English toggle, volume, difficulty and readable prompts. Include the UI_02 camera and resolution controls in both languages.
+Build Spanish-first menus and English toggle, difficulty and readable prompts. Include the UI_02 camera, resolution and ART_12 volume controls in both languages.
 
 ## Acceptance
 
