@@ -13,7 +13,7 @@ export function grade(x:number){
 export const base=(x:number,z:number)=>district.section(z).street+grade(x)
 // Set the middle properties back into their lots. The first and last
 // properties turn slightly to meet the unchanged corner buildings.
-export const sidewalkGain=.4
+export const sidewalkGain=.7
 export const links=district.crossings.map((c,index)=>{
   const mouth=catalina.gaps.find(g=>g.name.endsWith(c.cross))!
   const start=catalina.x,left=catalina.limit,right=c.closures[0]!.at
