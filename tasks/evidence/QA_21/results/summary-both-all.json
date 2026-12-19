@@ -1,0 +1,210 @@
+[
+ {
+  "route": "plaza",
+  "label": "Around the main plaza",
+  "backend": "WebGPU",
+  "bike": "plaza-north-b",
+  "finished": true,
+  "seconds": 67.44680000019073,
+  "distance": 290,
+  "planned": 293.8,
+  "topSpeed": 4.8,
+  "topKmh": 17.3,
+  "deepestLean": -0.459,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 4164,
+  "frameMeanMs": 16.67,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.67,
+    "p95Ms": 17.9,
+    "cpuMeanMs": 9.06,
+    "drawCalls": 471,
+    "triangles": 6825968
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.6,
+    "cpuMeanMs": 9.02,
+    "drawCalls": 474
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "street",
+  "label": "Down Calle San Francisco",
+  "backend": "WebGPU",
+  "bike": "plaza-north-lamp",
+  "finished": true,
+  "seconds": 73.5932000002861,
+  "distance": 429.1,
+  "planned": 431,
+  "topSpeed": 6.33,
+  "topKmh": 22.8,
+  "deepestLean": -0.492,
+  "stops": {
+   "stairs": 1
+  },
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 4509,
+  "frameMeanMs": 16.67,
+  "perf": {
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.4,
+    "cpuMeanMs": 6.49,
+    "drawCalls": 291
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "garden",
+  "label": "Into the San Francisco garden",
+  "backend": "WebGPU",
+  "bike": "sf-zela-a",
+  "finished": true,
+  "seconds": 32.46660000038147,
+  "distance": 128.8,
+  "planned": 130.4,
+  "topSpeed": 4.8,
+  "topKmh": 17.3,
+  "deepestLean": -0.505,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 2062,
+  "frameMeanMs": 16.7,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.74,
+    "p95Ms": 18.8,
+    "cpuMeanMs": 6.74,
+    "drawCalls": 268,
+    "triangles": 2612969
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 18.3,
+    "cpuMeanMs": 6.46,
+    "drawCalls": 327
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "plaza",
+  "label": "Around the main plaza",
+  "backend": "WebGL 2",
+  "bike": "plaza-north-b",
+  "finished": true,
+  "seconds": 70.78040000009537,
+  "distance": 290.5,
+  "planned": 293.8,
+  "topSpeed": 4.8,
+  "topKmh": 17.3,
+  "deepestLean": -0.457,
+  "stops": {
+   "wall": 1
+  },
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 4364,
+  "frameMeanMs": 16.67,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.74,
+    "p95Ms": 17.9,
+    "cpuMeanMs": 8.62,
+    "drawCalls": 471,
+    "triangles": 6825968
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 18.7,
+    "cpuMeanMs": 8.31,
+    "drawCalls": 472
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "street",
+  "label": "Down Calle San Francisco",
+  "backend": "WebGL 2",
+  "bike": "plaza-north-lamp",
+  "finished": true,
+  "seconds": 73.6605,
+  "distance": 429.2,
+  "planned": 431,
+  "topSpeed": 6.33,
+  "topKmh": 22.8,
+  "deepestLean": -0.491,
+  "stops": {
+   "stairs": 1
+  },
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 4512,
+  "frameMeanMs": 16.68,
+  "perf": {
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.2,
+    "cpuMeanMs": 6.02,
+    "drawCalls": 288
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "garden",
+  "label": "Into the San Francisco garden",
+  "backend": "WebGL 2",
+  "bike": "sf-zela-a",
+  "finished": true,
+  "seconds": 32.48290000009537,
+  "distance": 128.8,
+  "planned": 130.4,
+  "topSpeed": 4.8,
+  "topKmh": 17.3,
+  "deepestLean": -0.505,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 2060,
+  "frameMeanMs": 16.72,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.66,
+    "p95Ms": 18.2,
+    "cpuMeanMs": 6.07,
+    "drawCalls": 268,
+    "triangles": 2612969
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.5,
+    "cpuMeanMs": 6.19,
+    "drawCalls": 329
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ }
+]
