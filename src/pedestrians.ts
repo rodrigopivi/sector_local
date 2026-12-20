@@ -1,3 +1,4 @@
+import {marketRoutes,marketWalkers,marketSeats,shoppers} from './mercaderes/life'
 import {westRoutes,westWalkers} from './santaCatalina/walkers'
 import {cathedralLift} from './elevations'
 import {
@@ -98,7 +99,12 @@ export function clearance(x:number,z:number,blocks:readonly Block[]){
   let best=Infinity
   for(const b of blocks){
     const dx=x-b.x,dz=z-b.z,u=b.c*dx-b.s*dz,v=b.s*dx+b.c*dz
-    best=Math.min(best,Math.hypot(Math.max(0,Math.abs(u)-b.w),Math.max(0,Math.abs(v)-b.d)))
+    // Each axis is a lower bound on distance to the rotated rectangle.
+    // Avoid a hypot for every distant planter, wall and bench on every step.
+    const du=Math.abs(u)-b.w,dv=Math.abs(v)-b.d
+    if(du>=best || dv>=best)continue
+    if(du<=0 && dv<=0)return 0
+    best=Math.min(best,Math.hypot(Math.max(0,du),Math.max(0,dv)))
   }
   return best
 }
@@ -124,6 +130,7 @@ export interface Person{
   guardian?:Person
   /** A San Francisco resident, driven by its own random stream. */
   district?:boolean
+  market?:boolean
   /** A walker sitting down on, resting on or rising from a park bench. */
   rest?:{spot:number,phase:number,t:number,until:number,x:number,z:number}|undefined
   /** 0 standing, 1 seated, for walkers using a bench. */
@@ -157,17 +164,18 @@ export function cartDistance(p:Person,x:number,z:number){
 /** Minimum distance kept from the player, and the walker look-ahead. */
 export const PERSONAL=.62,AHEAD=2.2
 
-export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=false}:{west?:boolean,seed?:number,reduced?:()=>boolean,
+export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=false,market=false}:{market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Include the San Francisco residents. The plaza crowd behaves identically either way. */
   district?:boolean}={}){
   const random=seeded(seed),local=seeded(seed+101)
   const rnd=(p:Person)=>p.district?local():random()
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
-  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   const held=new Set<string>()
+  const spots=market?[...BENCH_SPOTS,...marketSeats]:BENCH_SPOTS
   const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
     (o.route!==undefined && routes[o.route]!.seat===spot && o.dir>0) || (o.role==='sit' && o.district &&
-    Math.hypot(o.x-BENCH_SPOTS[spot]!.x,o.z-BENCH_SPOTS[spot]!.z)<.2)))
+    Math.hypot(o.x-spots[spot]!.x,o.z-spots[spot]!.z)<.2)))
   // Continue through a shared junction onto another path when possible.
   // Exclude immediate backtracking on an overlapping section.
   function junction(p:Person){
@@ -262,7 +270,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       if(w.child || w.partner)p.cruise*=.85
       return p
     })
-    for(const s of BENCH_SITTERS.map(i=>BENCH_SPOTS[i]!)){
+    for(const s of BENCH_SITTERS.map(i=>spots[i]!)){
       const p=base('sit',take(l=>l.age>=45),s.x,s.floor,s.z,s.yaw,s.seat,local)
       p.district=true
       people.push(p)
@@ -304,6 +312,28 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     // Append after the original cast so plaza and San Francisco keep their looks.
     const adults=looks(westWalkers.length*2,seed+503).filter(l=>l.age>=18)
     westWalkers.forEach((w,i)=>addWalker(w,adults[i]!,local))
+  }
+  if(district && market){
+    const startIndex=people.length
+    const pool=looks(96,seed+907).filter(l=>l.age>=18)
+    for(const w of marketWalkers){
+      const lead=addWalker(w,pool.pop()!,local)
+      if(!w.pair)continue
+      lead.cruise*=.85
+      const x=lead.x+.72*Math.cos(lead.yaw),z=lead.z-.72*Math.sin(lead.yaw)
+      const friend=base('walk',pool.pop()!,x,ground(x,z),z,lead.yaw,0,local)
+      friend.district=true
+      friend.guardian=lead
+      friend.cruise=lead.cruise+.26
+      companions.set(lead,friend)
+      people.push(friend)
+    }
+    for(const {x,z,yaw} of shoppers){
+      const p=base('browse',pool.pop()!,x,ground(x,z),z,yaw,0,local)
+      p.district=true
+      people.push(p)
+    }
+    for(const p of people.slice(startIndex))p.market=true
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){
@@ -456,7 +486,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       else if(!p.leaving){
         if(r.seat!==undefined && p.dir>0 && !companions.has(p)){
           // The pose interpolates toward this world height from the first bent knee.
-          p.seat=BENCH_SPOTS[r.seat]!.seat
+          p.seat=spots[r.seat]!.seat
           p.rest={spot:r.seat,phase:0,t:0,until:0,x:p.x,z:p.z}
           p.speed=p.travel=0
           return
@@ -505,7 +535,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   // Turn at the bench, sit, rest, then rise and walk back to the aisle.
   // The root slides 0.75 m from the approach to the seat while seating.
   function rest(p:Person,dt:number,still:boolean){
-    const s=p.rest!,spot=BENCH_SPOTS[s.spot]!
+    const s=p.rest!,spot=spots[s.spot]!
     p.speed=p.travel=0
     if(still)return
     const ease=(t:number)=>t*t*(3-2*t)
@@ -784,7 +814,7 @@ export function residentMesh(data:M.Data,look:Look){
   return {rig,geometry}
 }
 
-export interface Options{west?:boolean,seed?:number,reduced?:()=>boolean,
+export interface Options{market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Baked body data. Without it the browser fetches residents.bin. */
   data?:M.Data
   onLoad?:(status:'ready'|'failed')=>void}

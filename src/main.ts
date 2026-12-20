@@ -105,7 +105,7 @@ async function start() {
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
   const residents=pedestrians({
-    west:true,
+    west:true,market:true,
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{renderer.domElement.dataset.residents=status},
   })
@@ -148,6 +148,21 @@ async function start() {
   touch.addEventListener('change',()=>{pacer=makePacer()})
   document.addEventListener('visibilitychange',()=>pacer.reset())
   let pauseStart:number|undefined,pausedMs=0
+  // Unlike the street meshes, each offscreen resident is independently
+  // hidden. Submit one skin per frame and restore visibility synchronously.
+  async function prepareMarketResidents(){
+    for(const [i,p] of residents.people.entries()){
+      if(!p.market)continue
+      await new Promise(requestAnimationFrame)
+      const mesh=residents.meshes[i]
+      if(!mesh || mesh.visible || !walk.feet)continue
+      let work
+      try{mesh.visible=true;work=compile([mesh])}
+      finally{mesh.visible=false}
+      await work
+    }
+  }
+  let marketStarted=false
   let streetsStarted=false
   function tick(ms:number) {
     if(walk.paused){
@@ -177,6 +192,12 @@ async function start() {
         streetsStarted=true
         void prepareStreet(objects=>walk.feet?compile(objects):Promise.resolve(),traffic?.carModel)
           .catch(error=>console.warn('Preparación de las calles',error))
+      }
+      // Begin on the east approach. Preparing every skin at plaza spawn
+      // extends background GPU allocations into otherwise stationary views.
+      if(walk.feet && walk.feet.x>32 && walk.feet.z< -35 && residents.ready && !marketStarted){
+        marketStarted=true
+        void prepareMarketResidents().catch(error=>console.warn('Preparación de Mercaderes',error))
       }
       const {x,z}=walk.feet??camera.position
       const local=cathedral.local({x,z}),axes=camera.matrixWorld.elements

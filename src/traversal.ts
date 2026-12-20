@@ -1,4 +1,4 @@
-import {marketFloor,runs,marketRoute,market} from './mercaderes/route'
+import {furnishings,marketFloor,runs,marketRoute,market} from './mercaderes/route'
 import {links,linkFloor} from './crossStreets/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -138,6 +138,7 @@ export function collisionLayout(bays:Counts,floor:number){
     if(axis==='x')block({x:at,z:mid},.72,hi-lo)
     else block({x:mid,z:at},hi-lo,.72)
   }
+  for(const p of furnishings)block(p,p.width,p.depth,p.yaw,p.top)
   for(const {a,b,nx,nz,length,yaw} of runs){
     // Allow 20 cm for projecting stone and ironwork. Overlap ends inside
     // the backing to seal each change of angle.

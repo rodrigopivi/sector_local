@@ -1,3 +1,5 @@
+import {furnish} from './mercaderes/furniture'
+import {lamps as marketLamps} from './mercaderes/route'
 import {marketPaving,marketBuildings} from './mercaderes/build'
 import {crossWalks,crossBuildings} from './crossStreets/build'
 import {links} from './crossStreets/layout'
@@ -76,7 +78,8 @@ export async function plazaScene(detailed:boolean) {
   const west=buildCatalina(sillar,garden.plantTrees)
   const cross=crossBuildings(sillar)
   const market=marketBuildings(sillar)
-  const pools=districtPools([...market.lights,...avenue.lights,...west.lights,...cross.lights])
+  furnish(market.group,garden.kit,garden.plantTrees)
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights])
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
   scene.add(market.group,streets(sillar),roadBarriers(),avenue.group,west.group,cross.group)
@@ -124,7 +127,7 @@ export async function plazaScene(detailed:boolean) {
       await work
     }
     const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [avenue.group,west.group,cross.group,market.group])
+    for(const group of [market.group,avenue.group,west.group,cross.group])
       group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
     for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
