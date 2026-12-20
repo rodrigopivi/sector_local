@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_13, ANIM_10, VEH_02, VEH_03, VEH_04
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: tasks/evidence/QA_21
 Blocked by: none
 
