@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_15
 Priority: required
 Owner: codex
-Writes: src/main.ts, src/walk.ts, src/protagonist.ts, src/renderer.ts, tests/walkStart.test.mjs, tasks/evidence/CORE_16
+Writes: src/main.ts, src/lighting.ts, src/walk.ts, src/protagonist.ts, src/renderer.ts, tests/walkStart.test.mjs, tasks/evidence/CORE_16
 Blocked by: none
 
 ## Outcome
