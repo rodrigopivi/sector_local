@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_57, QA_21
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: tasks/evidence/QA_22
 Blocked by: none
 
