@@ -1,0 +1,40 @@
+{
+ "route": "plaza",
+ "label": "Around the main plaza",
+ "backend": "WebGL 2",
+ "bike": "plaza-north-b",
+ "finished": true,
+ "seconds": 49.79019999980927,
+ "distance": 299.2,
+ "planned": 294.2,
+ "topSpeed": 8.03,
+ "topKmh": 28.9,
+ "deepestLean": -0.513,
+ "stops": {
+  "kerb": 1,
+  "wall": 2,
+  "stairs": 1
+ },
+ "recoveries": 0,
+ "offFloorContacts": 0,
+ "contactsInColliders": 0,
+ "frames": 2998,
+ "frameMeanMs": 16.67,
+ "perf": {
+  "atSpeed": {
+   "meanMs": 16.74,
+   "p95Ms": 18.8,
+   "cpuMeanMs": 8.47,
+   "drawCalls": 479,
+   "triangles": 6953994
+  },
+  "end": {
+   "meanMs": 16.67,
+   "p95Ms": 18.2,
+   "cpuMeanMs": 8.29,
+   "drawCalls": 452
+  }
+ },
+ "dismount": "ok",
+ "errors": []
+}

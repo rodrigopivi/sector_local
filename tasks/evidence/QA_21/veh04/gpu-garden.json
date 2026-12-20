@@ -1,0 +1,36 @@
+{
+ "route": "garden",
+ "label": "Into the San Francisco garden",
+ "backend": "WebGPU",
+ "bike": "sf-zela-a",
+ "finished": true,
+ "seconds": 21.481,
+ "distance": 126.3,
+ "planned": 130.5,
+ "topSpeed": 8,
+ "topKmh": 28.8,
+ "deepestLean": -0.519,
+ "stops": {},
+ "recoveries": 0,
+ "offFloorContacts": 0,
+ "contactsInColliders": 0,
+ "frames": 1297,
+ "frameMeanMs": 16.7,
+ "perf": {
+  "atSpeed": {
+   "meanMs": 16.73,
+   "p95Ms": 17.6,
+   "cpuMeanMs": 6.76,
+   "drawCalls": 273,
+   "triangles": 2678470
+  },
+  "end": {
+   "meanMs": 16.67,
+   "p95Ms": 17.4,
+   "cpuMeanMs": 6.51,
+   "drawCalls": 318
+  }
+ },
+ "dismount": "ok",
+ "errors": []
+}

@@ -1,0 +1,36 @@
+{
+ "route": "street",
+ "label": "Down Calle San Francisco",
+ "backend": "WebGPU",
+ "bike": "plaza-north-lamp",
+ "finished": true,
+ "seconds": 50.64430000019073,
+ "distance": 428.7,
+ "planned": 431,
+ "topSpeed": 9.35,
+ "topKmh": 33.7,
+ "deepestLean": -0.478,
+ "stops": {},
+ "recoveries": 0,
+ "offFloorContacts": 0,
+ "contactsInColliders": 0,
+ "frames": 3048,
+ "frameMeanMs": 16.67,
+ "perf": {
+  "atSpeed": {
+   "meanMs": 16.83,
+   "p95Ms": 21,
+   "cpuMeanMs": 8.79,
+   "drawCalls": 465,
+   "triangles": 7468685
+  },
+  "end": {
+   "meanMs": 16.67,
+   "p95Ms": 17.6,
+   "cpuMeanMs": 6.64,
+   "drawCalls": 306
+  }
+ },
+ "dismount": "ok",
+ "errors": []
+}

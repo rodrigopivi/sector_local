@@ -1,0 +1,225 @@
+[
+ {
+  "route": "plaza",
+  "label": "Around the main plaza",
+  "backend": "WebGPU",
+  "bike": "plaza-north-b",
+  "finished": true,
+  "seconds": 51.21709999990463,
+  "distance": 299.6,
+  "planned": 294.2,
+  "topSpeed": 8.03,
+  "topKmh": 28.9,
+  "deepestLean": -0.511,
+  "stops": {
+   "kerb": 1,
+   "wall": 3
+  },
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 3088,
+  "frameMeanMs": 16.67,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.74,
+    "p95Ms": 18.4,
+    "cpuMeanMs": 8.93,
+    "drawCalls": 476,
+    "triangles": 6953270
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.5,
+    "cpuMeanMs": 8.52,
+    "drawCalls": 452
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "street",
+  "label": "Down Calle San Francisco",
+  "backend": "WebGPU",
+  "bike": "plaza-north-lamp",
+  "finished": true,
+  "seconds": 50.64430000019073,
+  "distance": 428.7,
+  "planned": 431,
+  "topSpeed": 9.35,
+  "topKmh": 33.7,
+  "deepestLean": -0.478,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 3048,
+  "frameMeanMs": 16.67,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.83,
+    "p95Ms": 21,
+    "cpuMeanMs": 8.79,
+    "drawCalls": 465,
+    "triangles": 7468685
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.6,
+    "cpuMeanMs": 6.64,
+    "drawCalls": 306
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "garden",
+  "label": "Into the San Francisco garden",
+  "backend": "WebGPU",
+  "bike": "sf-zela-a",
+  "finished": true,
+  "seconds": 21.481,
+  "distance": 126.3,
+  "planned": 130.5,
+  "topSpeed": 8,
+  "topKmh": 28.8,
+  "deepestLean": -0.519,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 1297,
+  "frameMeanMs": 16.7,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.73,
+    "p95Ms": 17.6,
+    "cpuMeanMs": 6.76,
+    "drawCalls": 273,
+    "triangles": 2678470
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.4,
+    "cpuMeanMs": 6.51,
+    "drawCalls": 318
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "plaza",
+  "label": "Around the main plaza",
+  "backend": "WebGL 2",
+  "bike": "plaza-north-b",
+  "finished": true,
+  "seconds": 49.79019999980927,
+  "distance": 299.2,
+  "planned": 294.2,
+  "topSpeed": 8.03,
+  "topKmh": 28.9,
+  "deepestLean": -0.513,
+  "stops": {
+   "kerb": 1,
+   "wall": 2,
+   "stairs": 1
+  },
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 2998,
+  "frameMeanMs": 16.67,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.74,
+    "p95Ms": 18.8,
+    "cpuMeanMs": 8.47,
+    "drawCalls": 479,
+    "triangles": 6953994
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 18.2,
+    "cpuMeanMs": 8.29,
+    "drawCalls": 452
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "street",
+  "label": "Down Calle San Francisco",
+  "backend": "WebGL 2",
+  "bike": "plaza-north-lamp",
+  "finished": true,
+  "seconds": 50.57240000009537,
+  "distance": 428.6,
+  "planned": 431,
+  "topSpeed": 9.35,
+  "topKmh": 33.7,
+  "deepestLean": -0.487,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 3039,
+  "frameMeanMs": 16.69,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 16.69,
+    "p95Ms": 18.3,
+    "cpuMeanMs": 8.62,
+    "drawCalls": 465,
+    "triangles": 7467773
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.6,
+    "cpuMeanMs": 6.28,
+    "drawCalls": 306
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ },
+ {
+  "route": "garden",
+  "label": "Into the San Francisco garden",
+  "backend": "WebGL 2",
+  "bike": "sf-zela-a",
+  "finished": true,
+  "seconds": 21.431,
+  "distance": 126.2,
+  "planned": 130.5,
+  "topSpeed": 8,
+  "topKmh": 28.8,
+  "deepestLean": -0.519,
+  "stops": {},
+  "recoveries": 0,
+  "offFloorContacts": 0,
+  "contactsInColliders": 0,
+  "frames": 1290,
+  "frameMeanMs": 16.76,
+  "perf": {
+   "atSpeed": {
+    "meanMs": 17,
+    "p95Ms": 18.3,
+    "cpuMeanMs": 6.74,
+    "drawCalls": 299,
+    "triangles": 3000136
+   },
+   "end": {
+    "meanMs": 16.67,
+    "p95Ms": 17.6,
+    "cpuMeanMs": 6.36,
+    "drawCalls": 318
+   }
+  },
+  "dismount": "ok",
+  "errors": []
+ }
+]

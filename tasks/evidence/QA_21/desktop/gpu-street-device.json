@@ -1,0 +1,21 @@
+{
+  "chrome": "159.0.8154.110",
+  "renderer": "WebGPU",
+  "driver": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "fallback": false
+  },
+  "dpr": 1,
+  "paving": "high",
+  "viewport": [
+    1280,
+    720
+  ],
+  "drawingBuffer": [
+    1280,
+    720
+  ],
+  "visible": "visible"
+}
