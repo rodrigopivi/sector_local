@@ -87,6 +87,7 @@ export async function plazaScene(detailed:boolean) {
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
   const stairPlaques:InstancedMesh[]=[]
+  const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]
   let preparing=false
   scene.onBeforeRender=()=>{
@@ -112,6 +113,18 @@ export async function plazaScene(detailed:boolean) {
       let work
       try{car.visible=true;work=compile([mesh])}
       finally{car.visible=visible}
+      await work
+    }
+    // The flag and the Cathedral's fine ironwork first share a view on
+    // the turn back from Colón. Submit separately, including faded detail.
+    for(const mesh of returnDraws){
+      await new Promise(requestAnimationFrame)
+      const material=mesh.material
+      if(Array.isArray(material))continue
+      const visible=material.visible
+      let work
+      try{material.visible=true;work=compile([mesh])}
+      finally{material.visible=visible}
       await work
     }
     // The return from Mercaderes exposes the entire Municipal row in
@@ -181,6 +194,9 @@ export async function plazaScene(detailed:boolean) {
       cathedralFrame.copy(origin.matrix).setPosition(origin.position.x,cathedralLift,origin.position.z)
       basilica.root.applyMatrix4(cathedralFrame)
       scene.add(basilica.root)
+      for(const mesh of basilica.root.children){
+        if(mesh instanceof Mesh && mesh.material.transparent)returnDraws.push(mesh)
+      }
       pavedSurface(cathedralPaving().applyMatrix4(origin.matrix))
       details.push(basilica.updateDetail)
     }
@@ -197,7 +213,11 @@ export async function plazaScene(detailed:boolean) {
         batch.computeBoundingBox()
         arcadeBounds.set(batch,batch.boundingBox!.clone().expandByScalar(.01))
       }
-      if(portal==='Municipal')run.add(municipalFlag())
+      if(portal==='Municipal'){
+        const flag=municipalFlag()
+        run.add(flag)
+        returnDraws.push(flag)
+      }
       run.applyMatrix4(origin.matrix)
       scene.add(run)
     }

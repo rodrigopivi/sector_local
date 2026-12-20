@@ -185,17 +185,27 @@ export function soundscape(ctx:BaseAudioContext,tower:Point){
 
 export function ambience(tower:Point){
   let ctx:AudioContext|undefined,mix:ReturnType<typeof soundscape>|undefined
-  let paused=false
+  // Device discovery can block the first keypress for over 100 ms.
+  // Prepare only the silent context during loading. Even browsers that
+  // allow autoplay must wait for a trusted gesture before building a mix.
+  let paused=false,activated=false
+  if(window.AudioContext && !document.hidden){
+    try{
+      ctx=new AudioContext()
+      if(ctx.state==='running')void ctx.suspend().catch(()=>{})
+    }catch{/* Gesture-only devices get another chance in unlock. */}
+  }
   function sync(){
-    if(!ctx)return
+    if(!ctx || !activated)return
     const work=paused || document.hidden?ctx.suspend():ctx.resume()
     void work.catch(()=>{/* A later gesture can resume an interrupted device. */})
   }
   function unlock(event:Event){
     if(!event.isTrusted || !window.AudioContext || document.hidden)return
-    if(ctx?.state==='running')return
+    if(activated && ctx?.state==='running')return
     try{
       ctx??=new AudioContext()
+      activated=true
       sync()
     }catch{/* Silent play remains available without an audio device. */}
   }
@@ -209,7 +219,7 @@ export function ambience(tower:Point){
       sync()
     },
     update(ear:Ear,birds:readonly Pigeon[],volume:number){
-      if(!ctx || ctx.state!=='running' || paused || document.hidden)return
+      if(!activated || !ctx || ctx.state!=='running' || paused || document.hidden)return
       mix??=soundscape(ctx,tower)
       mix.update(ear,birds,volume)
     }
