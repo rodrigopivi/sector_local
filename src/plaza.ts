@@ -82,7 +82,8 @@ export async function plazaScene(detailed:boolean) {
   const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights])
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
-  scene.add(market.group,streets(sillar),roadBarriers(),avenue.group,west.group,cross.group)
+  const barriers=roadBarriers()
+  scene.add(market.group,streets(sillar),barriers,avenue.group,west.group,cross.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
@@ -126,6 +127,12 @@ export async function plazaScene(detailed:boolean) {
       try{material.visible=true;work=compile([mesh])}
       finally{material.visible=visible}
       await work
+    }
+    // Each closure has its own instance buffer. Entering Mercaderes
+    // reveals several at once, including off-camera shadow casters.
+    for(const rail of barriers.children){
+      await new Promise(requestAnimationFrame)
+      await compile([rail])
     }
     // The return from Mercaderes exposes the entire Municipal row in
     // one frame. Prepare each bay separately. The live camera faces away

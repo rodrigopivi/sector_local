@@ -1,0 +1,2088 @@
+{
+ "backend": "WebGPU",
+ "spawn": {
+  "frames": 329,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 100,
+  "cpuMaxMs": 60.4,
+  "drawsMedian": 214,
+  "drawsMax": 554,
+  "cpuMedianMs": 3.8,
+  "cpuP95Ms": 9.7
+ },
+ "cold": {
+  "entry": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 71,
+      "ms": 32.00000047683716
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 28.69999933242798
+     }
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 9,
+      "ms": 3.700000762939453
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 18,
+      "ms": 2.6999998092651367
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 22,
+      "ms": 2.3000006675720215
+     }
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/",
+     {
+      "n": 6,
+      "ms": 2.000000476837158
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 26,
+      "ms": 1.299999713897705
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 1.299999713897705
+     }
+    ],
+    [
+     "Cruces/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 2,
+      "ms": 1.1999998092651367
+     }
+    ],
+    [
+     "Sardinel/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 4,
+      "ms": 1.0999994277954102
+     }
+    ],
+    [
+     "Mesh/Flores/",
+     {
+      "n": 43,
+      "ms": 0.9000000953674316
+     }
+    ],
+    [
+     "Jardineras/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 3,
+      "ms": 0.8999996185302734
+     }
+    ]
+   ],
+   "programs": [
+    [
+     "Mesh/Calle Mercaderes/Scene",
+     964,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Postes/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     312,
+     "ShadowMaterial"
+    ],
+    [
+     "Farol del pasaje/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     348,
+     "ShadowMaterial"
+    ],
+    [
+     "Furniture/Calle Mercaderes/Scene",
+     8160,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Furniture/Calle Mercaderes/Scene",
+     3972,
+     "ShadowMaterial"
+    ],
+    [
+     "Jardineras/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     2772,
+     "ShadowMaterial"
+    ],
+    [
+     "Jardineras de Mercaderes/Calle Mercaderes/Scene",
+     900,
+     "ShadowMaterial"
+    ],
+    [
+     "Drenaje/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     612,
+     "ShadowMaterial"
+    ],
+    [
+     "Difusores/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     36,
+     "ShadowMaterial"
+    ],
+    [
+     "Sardinel/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     180,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Postes/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     312,
+     "ShadowMaterial"
+    ],
+    [
+     "Farol del pasaje/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     348,
+     "ShadowMaterial"
+    ],
+    [
+     "Furniture/Calle Mercaderes/Scene",
+     8160,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Furniture/Calle Mercaderes/Scene",
+     3972,
+     "ShadowMaterial"
+    ],
+    [
+     "Jardineras/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     2772,
+     "ShadowMaterial"
+    ],
+    [
+     "Jardineras de Mercaderes/Calle Mercaderes/Scene",
+     900,
+     "ShadowMaterial"
+    ],
+    [
+     "Drenaje/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     612,
+     "ShadowMaterial"
+    ],
+    [
+     "Difusores/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     36,
+     "ShadowMaterial"
+    ],
+    [
+     "Cruces/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     432,
+     "ShadowMaterial"
+    ],
+    [
+     "Sardinel/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     180,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Postes/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     312,
+     "ShadowMaterial"
+    ],
+    [
+     "Farol del pasaje/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     348,
+     "ShadowMaterial"
+    ],
+    [
+     "Furniture/Calle Mercaderes/Scene",
+     8160,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/Scene",
+     120,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Furniture/Calle Mercaderes/Scene",
+     3972,
+     "ShadowMaterial"
+    ],
+    [
+     "Jardineras/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     2772,
+     "ShadowMaterial"
+    ],
+    [
+     "Jardineras de Mercaderes/Calle Mercaderes/Scene",
+     900,
+     "ShadowMaterial"
+    ],
+    [
+     "Drenaje/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     612,
+     "ShadowMaterial"
+    ],
+    [
+     "Difusores/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     36,
+     "ShadowMaterial"
+    ],
+    [
+     "Cruces/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     432,
+     "ShadowMaterial"
+    ],
+    [
+     "Sardinel/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     180,
+     "ShadowMaterial"
+    ],
+    [
+     "Sardinel/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     180,
+     "ShadowMaterial"
+    ]
+   ],
+   "frames": 40,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.8,
+   "frameMaxMs": 33.3,
+   "cpuMaxMs": 33,
+   "drawsMedian": 89,
+   "drawsMax": 416,
+   "cpuMedianMs": 3.1,
+   "cpuP95Ms": 3.8,
+   "intervals": [
+    16.7,
+    33.3,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.5,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7
+   ]
+  },
+  "rivero": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 62,
+      "ms": 10.90000057220459
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 6.800000190734863
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 19,
+      "ms": 2.8000001907348633
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 30,
+      "ms": 0.4999995231628418
+     }
+    ],
+    [
+     "scarf/chest/hips",
+     {
+      "n": 3,
+      "ms": 0.40000009536743164
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 16,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Postes/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 2,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Jardineras/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 2,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Background.mesh//",
+     {
+      "n": 1,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Mesh/Cordón derecho/",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 6,
+      "ms": 0.19999980926513672
+     }
+    ]
+   ],
+   "programs": [
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ]
+   ],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.8,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 11.2,
+   "drawsMedian": 81,
+   "drawsMax": 213,
+   "cpuMedianMs": 3.3,
+   "cpuP95Ms": 4,
+   "intervals": [
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.6
+   ]
+  },
+  "peral": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 61,
+      "ms": 7.5
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 4.599999904632568
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 13,
+      "ms": 1.6999998092651367
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 22,
+      "ms": 0.6000003814697266
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.4999995231628418
+     }
+    ],
+    [
+     "Rostro//",
+     {
+      "n": 4,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 16,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Mesh/Cordón derecho/",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "scarf/chest/hips",
+     {
+      "n": 1,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Mesh/Melena/",
+     {
+      "n": 4,
+      "ms": 0.10000038146972656
+     }
+    ],
+    [
+     "Background.mesh//",
+     {
+      "n": 1,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Mesh/Cordón izquierdo/",
+     {
+      "n": 4,
+      "ms": 0.09999990463256836
+     }
+    ]
+   ],
+   "programs": [
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ]
+   ],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 8.3,
+   "drawsMedian": 74,
+   "drawsMax": 174,
+   "cpuMedianMs": 3.2,
+   "cpuP95Ms": 3.7,
+   "intervals": [
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7
+   ]
+  },
+  "colon": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 61,
+      "ms": 7.500000476837158
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 6,
+      "ms": 5.500000953674316
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "SkinnedMesh//",
+     {
+      "n": 8,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Rostro//",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Mesh/Cordón derecho/",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 14,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 6,
+      "ms": 0.10000038146972656
+     }
+    ],
+    [
+     "Mesh/Cordón izquierdo/",
+     {
+      "n": 4,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "shadows/Residentes/",
+     {
+      "n": 1,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Background.mesh//",
+     {
+      "n": 1,
+      "ms": 0
+     }
+    ],
+    [
+     "Mesh/Melena/",
+     {
+      "n": 4,
+      "ms": 0
+     }
+    ]
+   ],
+   "programs": [
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ]
+   ],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.7,
+   "cpuMaxMs": 7.5,
+   "drawsMedian": 46,
+   "drawsMax": 135,
+   "cpuMedianMs": 3.2,
+   "cpuP95Ms": 4,
+   "intervals": [
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7
+   ]
+  },
+  "reverse": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 78,
+      "ms": 13.600000381469727
+     }
+    ],
+    [
+     "Mesh/Melena/",
+     {
+      "n": 4,
+      "ms": 4.699999809265137
+     }
+    ],
+    [
+     "Mesh/Flores/",
+     {
+      "n": 30,
+      "ms": 0.6999993324279785
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 0.6000008583068848
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 26,
+      "ms": 0.5
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.5
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 32,
+      "ms": 0.40000009536743164
+     }
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 9,
+      "ms": 0.40000009536743164
+     }
+    ],
+    [
+     "Hedge/Jardines/",
+     {
+      "n": 7,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Mesh/Jardines/",
+     {
+      "n": 16,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Mesh/Calle Santa Catalina/",
+     {
+      "n": 17,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Rostro//",
+     {
+      "n": 4,
+      "ms": 0.20000028610229492
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.8,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 13.3,
+   "drawsMedian": 305,
+   "drawsMax": 462,
+   "cpuMedianMs": 4.7,
+   "cpuP95Ms": 5.1,
+   "intervals": [
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6
+   ]
+  },
+  "west": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 84,
+      "ms": 21.30000066757202
+     }
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/",
+     {
+      "n": 9,
+      "ms": 1.5999999046325684
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 27,
+      "ms": 0.7000002861022949
+     }
+    ],
+    [
+     "Mesh/Flores/",
+     {
+      "n": 44,
+      "ms": 0.6999998092651367
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 24,
+      "ms": 0.6000003814697266
+     }
+    ],
+    [
+     "Mesh/Calle Santa Catalina/",
+     {
+      "n": 36,
+      "ms": 0.5999999046325684
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.40000009536743164
+     }
+    ],
+    [
+     "Cruces/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 4,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "Furniture/Jardines/",
+     {
+      "n": 17,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "Mesh/Municipal/",
+     {
+      "n": 30,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "Mesh/San Agustín/",
+     {
+      "n": 27,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Palm 0/Jardines/",
+     {
+      "n": 6,
+      "ms": 0.2999997138977051
+     }
+    ]
+   ],
+   "programs": [
+    [
+     "Mesh/Barreras/Scene",
+     360,
+     "ShadowMaterial"
+    ],
+    [
+     "Cruces/Mobiliario de San Francisco/Calle San Francisco/Scene",
+     432,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     3510,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     1092,
+     "ShadowMaterial"
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/Scene",
+     120,
+     "ShadowMaterial"
+    ]
+   ],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 13.3,
+   "drawsMedian": 255,
+   "drawsMax": 594,
+   "cpuMedianMs": 4.3,
+   "cpuP95Ms": 4.9,
+   "intervals": [
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7
+   ]
+  }
+ },
+ "warm": {
+  "entry": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 71,
+      "ms": 9
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 6.799999713897705
+     }
+    ],
+    [
+     "Mesh/Flores/",
+     {
+      "n": 43,
+      "ms": 0.8000006675720215
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.40000057220458984
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 22,
+      "ms": 0.40000057220458984
+     }
+    ],
+    [
+     "Broadleaf/Calle Santa Catalina/",
+     {
+      "n": 6,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 26,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Mesh/San Agustín/",
+     {
+      "n": 13,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Mesh//Calle Moral",
+     {
+      "n": 8,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "SkinnedMesh//",
+     {
+      "n": 8,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Macetas//",
+     {
+      "n": 3,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Drenaje/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 3,
+      "ms": 0.19999980926513672
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.7,
+   "cpuMaxMs": 9.3,
+   "drawsMedian": 89,
+   "drawsMax": 416,
+   "cpuMedianMs": 3.4,
+   "cpuP95Ms": 4.2,
+   "intervals": [
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7
+   ]
+  },
+  "rivero": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 62,
+      "ms": 6.999999046325684
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 4.200000286102295
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 30,
+      "ms": 0.5999999046325684
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.40000009536743164
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 19,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 16,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Rostro//",
+     {
+      "n": 4,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "SkinnedMesh//",
+     {
+      "n": 8,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Mesh/Cordón izquierdo/",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 6,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Jardineras/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 2,
+      "ms": 0.10000038146972656
+     }
+    ],
+    [
+     "Mesh/pigeons/",
+     {
+      "n": 3,
+      "ms": 0.10000038146972656
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 7.6,
+   "drawsMedian": 81,
+   "drawsMax": 213,
+   "cpuMedianMs": 3.5,
+   "cpuP95Ms": 4.2,
+   "intervals": [
+    16.6,
+    16.8,
+    16.5,
+    16.8,
+    16.7,
+    16.5,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6
+   ]
+  },
+  "peral": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 61,
+      "ms": 6.799999237060547
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 3.900001049041748
+     }
+    ],
+    [
+     "Rostro//",
+     {
+      "n": 4,
+      "ms": 0.5
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 13,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 16,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 22,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Mesh/Cordón derecho/",
+     {
+      "n": 4,
+      "ms": 0.10000038146972656
+     }
+    ],
+    [
+     "Montura//",
+     {
+      "n": 1,
+      "ms": 0.10000038146972656
+     }
+    ],
+    [
+     "Background.mesh//",
+     {
+      "n": 1,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "SkinnedMesh//",
+     {
+      "n": 8,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Jardineras de Mercaderes/Calle Mercaderes/",
+     {
+      "n": 4,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Mesh/Melena/",
+     {
+      "n": 4,
+      "ms": 0
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.8,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 7.2,
+   "drawsMedian": 74,
+   "drawsMax": 174,
+   "cpuMedianMs": 3.2,
+   "cpuP95Ms": 4,
+   "intervals": [
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.5,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7
+   ]
+  },
+  "colon": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 61,
+      "ms": 4.500000953674316
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 2,
+      "ms": 2.3999996185302734
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 14,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Rostro//",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 6,
+      "ms": 0.10000038146972656
+     }
+    ],
+    [
+     "SkinnedMesh//",
+     {
+      "n": 8,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 6,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Arequipa • Copernicus GLO-30//",
+     {
+      "n": 1,
+      "ms": 0.09999990463256836
+     }
+    ],
+    [
+     "Background.mesh//",
+     {
+      "n": 1,
+      "ms": 0
+     }
+    ],
+    [
+     "Mesh/Cordón derecho/",
+     {
+      "n": 4,
+      "ms": 0
+     }
+    ],
+    [
+     "Mesh/Melena/",
+     {
+      "n": 4,
+      "ms": 0
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 5,
+   "drawsMedian": 48,
+   "drawsMax": 137,
+   "cpuMedianMs": 2.7,
+   "cpuP95Ms": 3,
+   "intervals": [
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7
+   ]
+  },
+  "reverse": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 78,
+      "ms": 13.5
+     }
+    ],
+    [
+     "Mesh/Melena/",
+     {
+      "n": 4,
+      "ms": 5.699999809265137
+     }
+    ],
+    [
+     "Mesh/Flores/",
+     {
+      "n": 30,
+      "ms": 0.8000001907348633
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 26,
+      "ms": 0.7999997138977051
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 32,
+      "ms": 0.7000002861022949
+     }
+    ],
+    [
+     "Broadleaf/Calle Mercaderes/",
+     {
+      "n": 12,
+      "ms": 0.40000057220458984
+     }
+    ],
+    [
+     "Mesh/San Agustín/",
+     {
+      "n": 15,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Mesh/Jardines/",
+     {
+      "n": 16,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Mesh/Municipal/",
+     {
+      "n": 16,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "resident/Residentes/",
+     {
+      "n": 18,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Broadleaf/Jardines/",
+     {
+      "n": 6,
+      "ms": 0.2999997138977051
+     }
+    ],
+    [
+     "Furniture/Jardines/",
+     {
+      "n": 11,
+      "ms": 0.2999997138977051
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 13.7,
+   "drawsMedian": 305,
+   "drawsMax": 462,
+   "cpuMedianMs": 4.6,
+   "cpuP95Ms": 5.6,
+   "intervals": [
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6
+   ]
+  },
+  "west": {
+   "first": [
+    [
+     "Mesh//",
+     {
+      "n": 84,
+      "ms": 17.5
+     }
+    ],
+    [
+     "Mesh/Flores/",
+     {
+      "n": 44,
+      "ms": 0.5
+     }
+    ],
+    [
+     "Mesh/San Agustín/",
+     {
+      "n": 27,
+      "ms": 0.40000057220458984
+     }
+    ],
+    [
+     "Mesh/Municipal/",
+     {
+      "n": 30,
+      "ms": 0.40000009536743164
+     }
+    ],
+    [
+     "Mesh/Calle Santa Catalina/",
+     {
+      "n": 36,
+      "ms": 0.39999961853027344
+     }
+    ],
+    [
+     "Broadleaf/Mobiliario de San Francisco/Calle San Francisco",
+     {
+      "n": 12,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Mesh/Barreras/",
+     {
+      "n": 27,
+      "ms": 0.3000001907348633
+     }
+    ],
+    [
+     "Furniture/Jardines/",
+     {
+      "n": 17,
+      "ms": 0.20000076293945312
+     }
+    ],
+    [
+     "Furniture/Calle Mercaderes/",
+     {
+      "n": 9,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Palm 1/Jardines/",
+     {
+      "n": 9,
+      "ms": 0.20000028610229492
+     }
+    ],
+    [
+     "Mesh/Calle Mercaderes/",
+     {
+      "n": 24,
+      "ms": 0.19999980926513672
+     }
+    ],
+    [
+     "Faroles • bases//",
+     {
+      "n": 4,
+      "ms": 0.19999980926513672
+     }
+    ]
+   ],
+   "programs": [],
+   "frames": 41,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.8,
+   "frameMaxMs": 16.8,
+   "cpuMaxMs": 10.8,
+   "drawsMedian": 255,
+   "drawsMax": 594,
+   "cpuMedianMs": 4.3,
+   "cpuP95Ms": 4.8,
+   "intervals": [
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.8,
+    16.6,
+    16.6,
+    16.8,
+    16.7,
+    16.5,
+    16.8,
+    16.6,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7
+   ]
+  }
+ },
+ "errors": []
+}
