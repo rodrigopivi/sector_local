@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "packBytes": 11650,
+ "packGzipBytes": 8374,
+ "manifestBytes": 8653,
+ "manifestGzipBytes": 1719,
+ "clips": {
+  "greet.bow": {
+   "angularDegrees": 0.1497,
+   "endpointMillimetres": 1.2637,
+   "markerMilliseconds": 0,
+   "limitBreaks": 0,
+   "bodies": {
+    "short": {
+     "rawSlipMillimetres": 0.0012,
+     "slipMillimetres": 0.9171,
+     "contactDriftMillimetres": 0.9159,
+     "sinkMillimetres": 0.266
+    },
+    "reference": {
+     "rawSlipMillimetres": 0.0013,
+     "slipMillimetres": 1.0221,
+     "contactDriftMillimetres": 1.0208,
+     "sinkMillimetres": 0.2888
+    },
+    "tall": {
+     "rawSlipMillimetres": 0.0015,
+     "slipMillimetres": 1.17,
+     "contactDriftMillimetres": 1.1685,
+     "sinkMillimetres": 0.32
+    }
+   },
+   "bytes": 1582,
+   "rawBytes": 13420,
+   "bytesShareOfRaw": 0.1179
+  },
+  "greet.wave": {
+   "angularDegrees": 0.1493,
+   "endpointMillimetres": 1.3519,
+   "markerMilliseconds": 0,
+   "limitBreaks": 0,
+   "bodies": {
+    "short": {
+     "rawSlipMillimetres": 0.1461,
+     "slipMillimetres": 0.6463,
+     "contactDriftMillimetres": 0.5002,
+     "sinkMillimetres": 0.153
+    },
+    "reference": {
+     "rawSlipMillimetres": 0.0003,
+     "slipMillimetres": 0.7491,
+     "contactDriftMillimetres": 0.7488,
+     "sinkMillimetres": 0.1697
+    },
+    "tall": {
+     "rawSlipMillimetres": 0.2564,
+     "slipMillimetres": 0.9618,
+     "contactDriftMillimetres": 0.7054,
+     "sinkMillimetres": 0.1938
+    }
+   },
+   "bytes": 2086,
+   "rawBytes": 21340,
+   "bytesShareOfRaw": 0.0978
+  },
+  "move.turn.left": {
+   "angularDegrees": 0.1513,
+   "endpointMillimetres": 1.9659,
+   "markerMilliseconds": 0,
+   "limitBreaks": 0,
+   "bodies": {
+    "short": {
+     "rawSlipMillimetres": 3.5821,
+     "slipMillimetres": 3.6893,
+     "contactDriftMillimetres": 0.1072,
+     "sinkMillimetres": 0.1595
+    },
+    "reference": {
+     "rawSlipMillimetres": 0.598,
+     "slipMillimetres": 1.0296,
+     "contactDriftMillimetres": 0.4316,
+     "sinkMillimetres": 0.1774
+    },
+    "tall": {
+     "rawSlipMillimetres": 6.8748,
+     "slipMillimetres": 6.7914,
+     "contactDriftMillimetres": 0.0834,
+     "sinkMillimetres": 0.2031
+    }
+   },
+   "bytes": 2822,
+   "rawBytes": 15008,
+   "bytesShareOfRaw": 0.188
+  },
+  "move.walk": {
+   "angularDegrees": 0.1427,
+   "endpointMillimetres": 0.9211,
+   "markerMilliseconds": 0,
+   "limitBreaks": 0,
+   "bodies": {
+    "short": {
+     "rawSlipMillimetres": 9.9225,
+     "slipMillimetres": 9.876,
+     "contactDriftMillimetres": 0.0464,
+     "sinkMillimetres": 0.0343
+    },
+    "reference": {
+     "rawSlipMillimetres": 10.9887,
+     "slipMillimetres": 10.937,
+     "contactDriftMillimetres": 0.0517,
+     "sinkMillimetres": 0.0382
+    },
+    "tall": {
+     "rawSlipMillimetres": 12.5421,
+     "slipMillimetres": 12.483,
+     "contactDriftMillimetres": 0.0591,
+     "sinkMillimetres": 0.0438
+    }
+   },
+   "loopDegrees": 0,
+   "loopMillimetres": 0,
+   "seamSpeedChangeDegrees": 8.5127,
+   "largestSpeedChangeInsideDegrees": 16.5929,
+   "bytes": 2108,
+   "rawBytes": 6380,
+   "bytesShareOfRaw": 0.3304
+  },
+  "rest.sit": {
+   "angularDegrees": 0.1507,
+   "endpointMillimetres": 1.3148,
+   "markerMilliseconds": 0,
+   "limitBreaks": 0,
+   "bodies": {
+    "short": {
+     "rawSlipMillimetres": 0.0002,
+     "slipMillimetres": 0.9254,
+     "contactDriftMillimetres": 0.9252,
+     "sinkMillimetres": 0.3416
+    },
+    "reference": {
+     "rawSlipMillimetres": 0.0002,
+     "slipMillimetres": 1.0302,
+     "contactDriftMillimetres": 1.0299,
+     "sinkMillimetres": 0.3712
+    },
+    "tall": {
+     "rawSlipMillimetres": 0.0003,
+     "slipMillimetres": 1.1772,
+     "contactDriftMillimetres": 1.177,
+     "sinkMillimetres": 0.4116
+    }
+   },
+   "bytes": 3052,
+   "rawBytes": 22660,
+   "bytesShareOfRaw": 0.1347
+  }
+ }
+}
