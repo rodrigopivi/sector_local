@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_58, CORE_17
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: tools/generative/baseline.mjs, tests/gen_02.test.mjs, tasks/evidence/GEN_02
 Blocked by: none
 

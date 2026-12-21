@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_17, QA_22, CORE_04
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: content/schema, content/fixtures/gen01, src/generative/contracts.ts, tests/gen_01.test.mjs, tasks/evidence/GEN_01
 Blocked by: none
 
