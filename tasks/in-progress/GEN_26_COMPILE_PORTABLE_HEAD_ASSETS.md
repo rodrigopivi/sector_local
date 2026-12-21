@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_25
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/generative/heads, tests/gen_26.test.mjs, tasks/evidence/GEN_26
 Blocked by: none
 
