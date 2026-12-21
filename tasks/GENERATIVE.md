@@ -91,7 +91,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_09](done/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07, GEN_31 | Codex |
 | [GEN_10](done/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Codex |
 | [GEN_11](done/GEN_11_INTERPRET_THE_PILOT_OBJECTIVE.md) | 8. Missions and scenes | Interpret the pilot objective | GEN_03, GEN_04, CORE_04 | Codex |
-| [GEN_12](todo/GEN_12_INTEGRATE_THE_PLAYABLE_PILOT.md) | 8. Missions and scenes | Integrate the playable pilot | GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11 | Codex |
+| [GEN_12](in-progress/GEN_12_INTEGRATE_THE_PLAYABLE_PILOT.md) | 8. Missions and scenes | Integrate the playable pilot | GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11 | Codex |
 | [QA_28](todo/QA_28_DECIDE_PILOT_ADOPTION.md) | 8. Missions and scenes | Decide pilot adoption | GEN_12, CORE_21 | Review |
 
 ### After QA_28 • GEN_20 required, other extensions optional

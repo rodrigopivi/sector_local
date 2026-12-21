@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/pilot.ts, src/generative/pilotCity.ts, src/main.ts, src/plaza.ts, src/traversal.ts, src/walk.ts, src/input.ts, src/pedestrians.ts, src/ambience.ts, src/style.css, content/pilot/index.json, content/pilot/catalog.json, content/pilot/variants, tools/generative/packagePilot.mjs, tests/gen_12.test.mjs, tasks/evidence/GEN_12
 Blocked by: none
 
