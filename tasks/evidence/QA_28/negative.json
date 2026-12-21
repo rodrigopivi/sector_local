@@ -1,0 +1,130 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:49:08.440Z",
+ "base": "http://127.0.0.1:4281",
+ "cases": {
+  "futureSchema": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible · /schemaVersion Error: Expected 1",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "warning: Mercaderes Ce: Expected 1\n    at E (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:16555)\n    at qe (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:17346)\n    at qe (http://127.0.0.1:4281/assets/p"
+   ]
+  },
+  "truncated": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible ·  Error: SyntaxError: Unterminated string in JSON at position 300 (line 1 column 301)",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "warning: Mercaderes Ce: SyntaxError: Unterminated string in JSON at position 300 (line 1 column 301)\n    at E (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:16555)\n    at qn (http://127.0.0.1:4281/assets/pi"
+   ]
+  },
+  "htmlBody": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible ·  Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "warning: Mercaderes Ce: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON\n    at E (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:16555)\n    at qn (http://127.0.0.1:4281/assets/pilot-DMi-"
+   ]
+  },
+  "notFound": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible ·  Error: Paquete mercaderes HTTP 404",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "warning: Mercaderes Error: Paquete mercaderes HTTP 404\n    at Object.ko [as pilot] (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:27:2334)\n    at async yq (http://127.0.0.1:4281/assets/index-CAmA2bp1.js:455:1"
+   ]
+  },
+  "otherCity": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible · /cityId Error: Expected arequipa",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "warning: Mercaderes Ce: Expected arequipa\n    at E (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:16555)\n    at Ln (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:22418)\n    at Nn (http://127.0.0.1:4281/a"
+   ]
+  },
+  "unregisteredOutfit": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible · /records/1/outfit Error: Unknown ID",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "warning: Mercaderes Ce: Unknown ID\n    at E (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:16555)\n    at o (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:19163)\n    at http://127.0.0.1:4281/assets/pilot-"
+   ]
+  },
+  "movedCounter": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible · /anchors/shop.pilot.counter Error: Placement differs from the measured pilot",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "warning: Mercaderes Ce: Placement differs from the measured pilot\n    at fe (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:33351)\n    at Be (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:1:33737)\n    at Wt"
+   ]
+  },
+  "redirect": {
+   "walking": false,
+   "feet": null,
+   "plazaSpawn": null,
+   "sceneReady": "loading",
+   "note": "Encuentro no disponible ·  TypeError: Failed to fetch",
+   "pilotSaves": [],
+   "seedsUntouched": true,
+   "prompt": "Explorar",
+   "pageErrors": [],
+   "warnings": [
+    "error: Failed to load resource: net::ERR_FAILED",
+    "warning: Mercaderes TypeError: Failed to fetch\n    at Object.ko [as pilot] (http://127.0.0.1:4281/assets/pilot-DMi-vmQo.js:27:2234)\n    at yq (http://127.0.0.1:4281/assets/index-CAmA2bp1.js:455:101165)"
+   ]
+  }
+ },
+ "control": {
+  "feet": [
+   0,
+   0.055,
+   35
+  ]
+ }
+}

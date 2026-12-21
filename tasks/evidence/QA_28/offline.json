@@ -1,0 +1,334 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:06:36.285Z",
+ "checks": {
+  "synthetic": {
+   "validate": {
+    "ok": true,
+    "records": 6
+   },
+   "resolve": {
+    "ok": true,
+    "anchors": [
+     [
+      "calle.norte.lote4",
+      -40,
+      15
+     ],
+     [
+      "tienda.b.mostrador",
+      -38.8,
+      14
+     ],
+     [
+      "tienda.b.poste",
+      -42.5,
+      12.5
+     ],
+     [
+      "tienda.b.puerta",
+      -40,
+      13
+     ],
+     [
+      "vendedora.gaze",
+      -38.8,
+      14
+     ]
+    ]
+   },
+   "adapters": {
+    "frontage": {
+     "ok": false,
+     "code": "frontage",
+     "at": "/packId",
+     "detail": "Expected the Arequipa Mercaderes pilot"
+    },
+    "resident": {
+     "ok": true,
+     "worn": "poncho.gris",
+     "portrait": "28"
+    },
+    "bicycle": {
+     "ok": false,
+     "code": "frontage",
+     "at": "/packId",
+     "detail": "Expected the Arequipa Mercaderes pilot"
+    },
+    "camera": {
+     "ok": false,
+     "returned": "null"
+    },
+    "mission": {
+     "ok": true,
+     "state": {
+      "step": "fin",
+      "zone": "tienda.b.puerta",
+      "actor": "vendedora",
+      "inside": false,
+      "objective": "INTERACT",
+      "weather": null,
+      "reward": "prueba.saludo",
+      "keys": [
+       "sector-zone/pilot/v1/ciudad.prueba/prueba.esquina/1/mision.b"
+      ]
+     }
+    },
+    "dialogue": {
+     "ok": true,
+     "shown": [
+      "Buenas. ¿Busca algo?",
+      "Solo miro."
+     ]
+    },
+    "hostPlan": {
+     "ok": false,
+     "code": "city",
+     "at": "/cityId",
+     "detail": "Expected arequipa"
+    }
+   },
+   "hostSelection": {
+    "ok": false,
+    "detail": "Unknown pilot"
+   },
+   "cityModules": {
+    "validate": [],
+    "resolve": [],
+    "identity": [],
+    "session": [],
+    "resources": [],
+    "mission/pilot": [],
+    "dialogue/pilot": [],
+    "camera/pilot": [
+     "src/follow.ts"
+    ],
+    "adapters/resident": [],
+    "adapters/frontage": [
+     "src/mercaderes/displays.ts",
+     "src/mercaderes/frontages.ts",
+     "src/mercaderes/layout.ts",
+     "src/mercaderes/route.ts"
+    ],
+    "adapters/bicycle": [
+     "src/mercaderes/displays.ts",
+     "src/mercaderes/frontages.ts",
+     "src/mercaderes/layout.ts",
+     "src/mercaderes/route.ts",
+     "src/vehicles/bicycleModel.ts",
+     "src/vehicles/parking.ts"
+    ],
+    "pilot": [
+     "src/follow.ts",
+     "src/generative/pilotCity.ts",
+     "src/mercaderes/displays.ts",
+     "src/mercaderes/frontages.ts",
+     "src/mercaderes/layout.ts",
+     "src/mercaderes/life.ts",
+     "src/mercaderes/route.ts",
+     "src/sanFrancisco/walkers.ts",
+     "src/santaCatalina/walkers.ts",
+     "src/traversal.ts",
+     "src/vehicles/bicycleModel.ts",
+     "src/vehicles/parking.ts"
+    ],
+    "pilotCity": []
+   }
+  },
+  "restore": {
+   "before": {
+    "mercaderes": "761092e6729f1bcb737e70f88a368eebb0661bab8869ba79f900d83fd03359c9",
+    "night": "1eea7bd6d24c4f1a6900030c73ba79f69c13e264318d32d20fb83c26ba05ec13",
+    "portales": "bf890e28bd8325d8a08e8bf618ac46667ccb10fb17f2876f0527f30171281f0f"
+   },
+   "after": {
+    "mercaderes": "761092e6729f1bcb737e70f88a368eebb0661bab8869ba79f900d83fd03359c9",
+    "night": "1eea7bd6d24c4f1a6900030c73ba79f69c13e264318d32d20fb83c26ba05ec13",
+    "portales": "bf890e28bd8325d8a08e8bf618ac46667ccb10fb17f2876f0527f30171281f0f"
+   },
+   "same": true,
+   "policyUnchanged": true
+  },
+  "negatives": {
+   "truncated": {
+    "ok": false,
+    "code": "json",
+    "at": "",
+    "detail": "SyntaxError: Expected ',' or '}' after property value in JSON at position 400 (line 1 column 401)"
+   },
+   "htmlBody": {
+    "ok": false,
+    "code": "json",
+    "at": "",
+    "detail": "SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+   },
+   "empty": {
+    "ok": false,
+    "code": "json",
+    "at": "",
+    "detail": "SyntaxError: Unexpected end of JSON input"
+   },
+   "duplicateKey": {
+    "ok": false,
+    "code": "duplicate",
+    "at": "/seed",
+    "detail": "Duplicate JSON member"
+   },
+   "futureSchema": {
+    "ok": false,
+    "code": "schema",
+    "at": "/schemaVersion",
+    "detail": "Expected 1"
+   },
+   "otherCity": {
+    "ok": false,
+    "code": "city",
+    "at": "/cityId",
+    "detail": "Expected arequipa"
+   },
+   "unknownCapability": {
+    "ok": false,
+    "code": "schema",
+    "at": "/requiredCapabilities/0",
+    "detail": "Expected one of INTERACT"
+   },
+   "unregisteredOutfit": {
+    "ok": false,
+    "code": "missing",
+    "at": "/records/1/outfit",
+    "detail": "Unknown ID"
+   },
+   "uninstalledResource": {
+    "ok": false,
+    "code": "asset",
+    "at": "/catalog/resources/4/source/key",
+    "detail": "Check installed source, kind, version, variant, license and consent"
+   },
+   "remoteAsset": {
+    "ok": false,
+    "code": "schema",
+    "at": "/catalog/resources/4/source/path",
+    "detail": "Invalid text, ID or path"
+   },
+   "uppercasePaint": {
+    "ok": false,
+    "code": "format",
+    "at": "/records/0/paint",
+    "detail": "paint does not match #[0-9a-f]{6}"
+   },
+   "fovOutOfRange": {
+    "ok": false,
+    "code": "schema",
+    "at": "/records/4/fovDegrees",
+    "detail": "Expected number in 25..90"
+   },
+   "renamedShot": {
+    "ok": false,
+    "code": "Error",
+    "at": null,
+    "detail": "Invalid pilot bindings at /records"
+   },
+   "movedCounter": {
+    "ok": false,
+    "code": "frontage",
+    "at": "/anchors/shop.pilot.counter",
+    "detail": "Placement differs from the measured pilot"
+   },
+   "missingReplyTarget": {
+    "ok": false,
+    "code": "missing",
+    "at": "/records/2/steps/2/target",
+    "detail": "Unknown ID"
+   },
+   "weatherOverride": {
+    "ok": false,
+    "code": "unsupported",
+    "at": "/records/2/weatherOverride",
+    "detail": "Unsupported pilot behavior"
+   },
+   "rewardNotInstalled": {
+    "ok": false,
+    "code": "city",
+    "at": "/catalog/flags/0",
+    "detail": "Not installed in this city"
+   },
+   "extraRecord": {
+    "ok": false,
+    "code": "Error",
+    "at": null,
+    "detail": "Invalid pilot bindings at /records"
+   },
+   "longLine": {
+    "ok": false,
+    "code": "schema",
+    "at": "/records/5/lines/0/text/es",
+    "detail": "Invalid text, ID or path"
+   },
+   "oversized": {
+    "ok": false,
+    "code": "limit",
+    "at": "",
+    "detail": "Pack exceeds 1 MiB"
+   },
+   "unknownField": {
+    "ok": false,
+    "code": "schema",
+    "at": "/records/1/script",
+    "detail": "Unknown field"
+   },
+   "gestureOnPlayer": {
+    "ok": true
+   },
+   "heightlessGaze": {
+    "ok": false,
+    "code": "frontage",
+    "at": "/anchors/keeper.pilot.gaze",
+    "detail": "Placement differs from the measured pilot"
+   }
+  },
+  "variantPlan": {
+   "ok": true,
+   "contentVersion": 4,
+   "stock": 1540,
+   "outfit": "keeper.market"
+  },
+  "ledgerKeys": {
+   "mercaderes": {
+    "keys": [
+     "sector-zone-arequipa/progression",
+     "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
+    ],
+    "progressionUntouched": true,
+    "reward": "pilot.greeted"
+   },
+   "night": {
+    "keys": [
+     "sector-zone-arequipa/progression",
+     "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
+    ],
+    "progressionUntouched": true,
+    "reward": "pilot.greeted"
+   },
+   "portales": {
+    "keys": [
+     "sector-zone-arequipa/progression",
+     "sector-zone/pilot/v1/arequipa/pilot.mercaderes/3/mission.greeting"
+    ],
+    "progressionUntouched": true,
+    "reward": "pilot.greeted"
+   }
+  },
+  "hostCoupling": {
+   "lineGestureForwarded": false,
+   "hardCodedLabels": [
+    "Tú",
+    "Comerciante"
+   ],
+   "selectableSlots": "['','mercaderes','portales']",
+   "scenarioOverridesUsed": false,
+   "compilerCliCity": true
+  }
+ }
+}

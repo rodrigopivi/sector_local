@@ -1,0 +1,392 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:12:25.930Z",
+ "base": "http://127.0.0.1:5281",
+ "mode": "gl",
+ "mounted": {
+  "names": [
+   "Resident keeper.pilot",
+   "keeper.pilot",
+   "keeper.pilot.gaze",
+   "bike.pilot"
+  ],
+  "lights": 1,
+  "crowdBlocks": 631,
+  "walkBlocks": 631,
+  "geometries": 336,
+  "textures": 60,
+  "drawCalls": 173,
+  "conversation": false
+ },
+ "handoffs": [
+  {
+   "how": "Salir",
+   "shotFov": 57,
+   "blend": {
+    "move": 2.92496,
+    "turn": 0.59846,
+    "fov": 8
+   },
+   "restoredVsBefore": {
+    "move": 0,
+    "turn": 0,
+    "fov": 0
+   },
+   "settledVsBefore": {
+    "move": 0,
+    "turn": 0,
+    "fov": 0
+   },
+   "fill": 1,
+   "conversationClass": true,
+   "inputBlocked": true,
+   "movedAfter": 0.74
+  },
+  {
+   "how": "Escape",
+   "shotFov": 57,
+   "blend": {
+    "move": 2.91673,
+    "turn": 0.58803,
+    "fov": 8
+   },
+   "restoredVsBefore": {
+    "move": 0,
+    "turn": 0,
+    "fov": 0
+   },
+   "settledVsBefore": {
+    "move": 0,
+    "turn": 0,
+    "fov": 0
+   },
+   "fill": 1,
+   "conversationClass": true,
+   "inputBlocked": true,
+   "movedAfter": 0.76
+  },
+  {
+   "how": "Terminar",
+   "shotFov": 57,
+   "blend": {
+    "move": 2.92251,
+    "turn": 0.5957,
+    "fov": 8
+   },
+   "restoredVsBefore": {
+    "move": 0,
+    "turn": 0,
+    "fov": 0
+   },
+   "settledVsBefore": {
+    "move": 0,
+    "turn": 0,
+    "fov": 0
+   },
+   "fill": 1,
+   "conversationClass": true,
+   "inputBlocked": true,
+   "movedAfter": 0.76
+  }
+ ],
+ "afterRoute": {
+  "names": [
+   "Resident keeper.pilot",
+   "keeper.pilot",
+   "keeper.pilot.gaze",
+   "bike.pilot"
+  ],
+  "lights": 1,
+  "crowdBlocks": 631,
+  "walkBlocks": 631,
+  "geometries": 344,
+  "textures": 60,
+  "drawCalls": 484,
+  "conversation": false
+ },
+ "afterTeardown": {
+  "names": [],
+  "lights": 0,
+  "crowdBlocks": 629,
+  "walkBlocks": 629,
+  "geometries": 341,
+  "textures": 60,
+  "drawCalls": 477,
+  "conversation": false,
+  "camera": {
+   "p": [
+    121.81886,
+    1.73303,
+    -64.74732
+   ],
+   "q": [
+    -0.07493,
+    0,
+    0,
+    0.99719
+   ],
+   "fov": 65,
+   "zoom": 1
+  }
+ },
+ "errors": [],
+ "warnings": [],
+ "visits": [
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 314,
+   "textures": 60,
+   "drawCalls": 483,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 315,
+   "textures": 60,
+   "drawCalls": 487,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 317,
+   "textures": 60,
+   "drawCalls": 486,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 317,
+   "textures": 60,
+   "drawCalls": 484,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 318,
+   "textures": 60,
+   "drawCalls": 484,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 319,
+   "textures": 60,
+   "drawCalls": 475,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 319,
+   "textures": 60,
+   "drawCalls": 477,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 320,
+   "textures": 60,
+   "drawCalls": 472,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 320,
+   "textures": 60,
+   "drawCalls": 468,
+   "conversation": false
+  },
+  {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 320,
+   "textures": 60,
+   "drawCalls": 466,
+   "conversation": false
+  }
+ ],
+ "visitsErrors": [],
+ "controlVisits": [
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 338,
+   "textures": 60,
+   "drawCalls": 476,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 340,
+   "textures": 60,
+   "drawCalls": 480,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 342,
+   "textures": 60,
+   "drawCalls": 478,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 342,
+   "textures": 60,
+   "drawCalls": 477,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 343,
+   "textures": 60,
+   "drawCalls": 474,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 343,
+   "textures": 60,
+   "drawCalls": 468,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 344,
+   "textures": 60,
+   "drawCalls": 470,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 344,
+   "textures": 60,
+   "drawCalls": 465,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 344,
+   "textures": 60,
+   "drawCalls": 459,
+   "conversation": false
+  },
+  {
+   "names": [],
+   "lights": 0,
+   "crowdBlocks": 629,
+   "walkBlocks": 629,
+   "geometries": 344,
+   "textures": 60,
+   "drawCalls": 459,
+   "conversation": false
+  }
+ ],
+ "controlVisitsErrors": []
+}

@@ -1,0 +1,81 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:44:57.789Z",
+ "base": "http://127.0.0.1:5281",
+ "mode": "gpu",
+ "display": {
+  "near": null,
+  "prompt": "Inspeccionar",
+  "mount": false
+ },
+ "ride": {
+  "mounted": true,
+  "speed": 7.65,
+  "worstGap": 266.7,
+  "frames": {
+   "p95": 16.7,
+   "median": 16.7,
+   "worst": 16.8
+  },
+  "blocksWhileRiding": {
+   "n": 630,
+   "body": 1,
+   "bike": 1
+  },
+  "blocksAfter": {
+   "n": 631,
+   "body": 1,
+   "bike": 1
+  },
+  "back": {
+   "state": {
+    "names": [
+     "Resident keeper.pilot",
+     "keeper.pilot",
+     "keeper.pilot.gaze",
+     "bike.pilot"
+    ],
+    "lights": 1,
+    "crowdBlocks": 631,
+    "walkBlocks": 631,
+    "geometries": 342,
+    "textures": 60,
+    "drawCalls": 175,
+    "conversation": false
+   },
+   "blocks": {
+    "n": 631,
+    "body": 1,
+    "bike": 1
+   },
+   "prompt": "Explorar",
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  }
+ },
+ "errors": [],
+ "control": {
+  "mounted": true,
+  "speed": 7.66,
+  "worstGap": 16.8,
+  "frames": {
+   "p95": 16.8,
+   "median": 16.7,
+   "worst": 16.8
+  },
+  "blocksWhileRiding": {
+   "n": 628,
+   "body": 0,
+   "bike": 0
+  },
+  "blocksAfter": {
+   "n": 629,
+   "body": 0,
+   "bike": 0
+  }
+ },
+ "controlErrors": []
+}

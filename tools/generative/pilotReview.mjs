@@ -11,7 +11,7 @@
 //   node tools/generative/pilotReview.mjs probe <devURL> <gpu|gl> <out.json>
 //   node tools/generative/pilotReview.mjs jumps <devURL> <gpu|gl> <out.json>
 //   node tools/generative/pilotReview.mjs ride <devURL> <gpu|gl> <out.json>
-//   node tools/generative/pilotReview.mjs cold <preURL> <previewURL> <gpu|gl> <out.json>
+//   node tools/generative/pilotReview.mjs cold <preURL> <previewURL> <gpu|gl> <out.json> [forward|reverse]
 //   node tools/generative/pilotReview.mjs matched <preDevURL> <devURL> <gpu|gl> <out.json> [shotsDir]
 //
 // offline and variant use Node only. The browser commands use the installed
@@ -341,7 +341,7 @@ const allSaves=page=>page.evaluate(()=>Object.fromEntries(Object.entries(localSt
 async function gapDuring(page,fn,ms=1200){
   await page.evaluate(()=>{
     window.__qaGaps=[];let last=performance.now()
-    const loop=t=>{window.__qaGaps.push(t-last);last=t;if(window.__qaGaps)requestAnimationFrame(loop)}
+    const loop=t=>{if(!window.__qaGaps)return;window.__qaGaps.push(t-last);last=t;requestAnimationFrame(loop)}
     requestAnimationFrame(loop)
   })
   await fn()
@@ -448,8 +448,7 @@ async function storage(base,out,shots){
         if(shots){await page.waitForTimeout(1500);await page.screenshot({path:shots+'/storage-'+q.replace(/[=&]/g,'-')+'.jpg',quality:80})}
         const lines=[]
         for(;;){
-          lines.push(await page.locator('dialog p').evaluate(e=>e.textContent).catch(()=>
-            page.evaluate(()=>document.querySelector('div')?.shadowRoot?.querySelector('p')?.textContent)))
+          lines.push(await page.locator('dialog[open] p').first().textContent())
           const last=await page.getByRole('button',{name:'Terminar',exact:true}).count()
           if(last){await press(page,'gpu','Terminar');break}
           await press(page,'gpu','Siguiente');await page.waitForTimeout(350)
@@ -495,12 +494,18 @@ async function negative(base,out){
       const {page,ctx,errors,warnings}=await open(browser,'gpu',{storage:SEED_SAVES})
       await page.route('**/pilot/mercaderes/pack.json',r=>r.fulfill({status:c.status??200,headers:c.headers,
         contentType:c.type??'application/json',body:c.body??''}))
-      await page.goto(base+'/?quality=low&walkAudit&pilot=mercaderes');await walkReady(page)
-      await page.waitForTimeout(800)
+      // The documented URL has no play parameter: a failed pack leaves the tour, not walking.
+      await page.goto(base+'/?quality=low&walkAudit&pilot=mercaderes')
+      await page.waitForFunction(()=>[...document.querySelectorAll('output')].some(o=>o.textContent.includes('Encuentro no disponible'))||
+        document.querySelector('.walking .walk-toggle'),null,{timeout:90000}).catch(()=>{})
+      await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.residents,null,{timeout:90000}).catch(()=>{})
+      await page.waitForTimeout(1500)
+      const walking=await page.evaluate(()=>!!document.querySelector('.walking .walk-toggle'))
       const note=await page.evaluate(()=>[...document.querySelectorAll('output')].map(o=>o.textContent).find(t=>t.includes('Encuentro no disponible'))??null)
       const saves=await allSaves(page)
-      const f=await feet(page)
-      report.cases[name]={feet:f,plazaSpawn:JSON.stringify(f)===JSON.stringify(report.control.feet),note,
+      const f=walking?await feet(page):null
+      report.cases[name]={walking,feet:f,plazaSpawn:f?JSON.stringify(f)===JSON.stringify(report.control.feet):null,
+        sceneReady:await page.evaluate(()=>document.querySelector('canvas')?.dataset.residents??null),note,
         pilotSaves:Object.keys(saves).filter(k=>k.startsWith('sector-zone/pilot/')),
         seedsUntouched:Object.keys(SEED_SAVES).every(k=>saves[k]===SEED_SAVES[k]),
         prompt:await prompt(page),pageErrors:errors,warnings:warnings.filter(w=>!/GPU stall|WebGPU/.test(w)).slice(0,3)}
@@ -722,9 +727,11 @@ async function ride(base,mode,out){
 
 // ──────────────────────────── Timing studies ────────────────────────────
 
-async function cold(pre,base,mode,out){
-  const report={...stamp(),pre,base,mode,samples:[]}
+async function cold(pre,base,mode,out,order='forward'){
+  const report={...stamp(),pre,base,mode,order,samples:[]}
   const selections=[['pre-ordinary',pre,'play'],['ordinary',base,'play'],['mercaderes',base,'pilot=mercaderes'],['portales',base,'pilot=portales']]
+  // The system keeps compiled shaders between browser processes: reverse to counterbalance.
+  if(order==='reverse')selections.reverse()
   for(let run=0;run<3;run++)for(const [name,url,q] of selections){
     // A new browser process per sample: empty HTTP, shader and pipeline caches.
     const browser=await launch()

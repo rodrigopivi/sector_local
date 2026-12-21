@@ -1,0 +1,255 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:36:52.734Z",
+ "pre": "http://127.0.0.1:5282",
+ "base": "http://127.0.0.1:5281",
+ "mode": "gl",
+ "pairs": [
+  {
+   "run": 0,
+   "pre": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 169,
+    "triangles": 1750942,
+    "geometries": 330,
+    "textures": 60,
+    "errors": []
+   },
+   "off": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 169,
+    "triangles": 1750942,
+    "geometries": 330,
+    "textures": 60,
+    "errors": []
+   },
+   "on": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 173,
+    "triangles": 1779623,
+    "geometries": 307,
+    "textures": 60,
+    "errors": []
+   },
+   "sameCamera": true,
+   "p95Change": 0,
+   "parityDraws": true
+  },
+  {
+   "run": 1,
+   "pre": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 169,
+    "triangles": 1750942,
+    "geometries": 330,
+    "textures": 60,
+    "errors": []
+   },
+   "off": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 169,
+    "triangles": 1750942,
+    "geometries": 330,
+    "textures": 60,
+    "errors": []
+   },
+   "on": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 173,
+    "triangles": 1779623,
+    "geometries": 305,
+    "textures": 60,
+    "errors": []
+   },
+   "sameCamera": true,
+   "p95Change": 0,
+   "parityDraws": true
+  },
+  {
+   "run": 2,
+   "pre": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 169,
+    "triangles": 1750942,
+    "geometries": 330,
+    "textures": 60,
+    "errors": []
+   },
+   "off": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 169,
+    "triangles": 1750942,
+    "geometries": 330,
+    "textures": 60,
+    "errors": []
+   },
+   "on": {
+    "camera": {
+     "p": [
+      121.8189,
+      1.73303,
+      -63.1435
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    },
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8,
+    "drawCalls": 173,
+    "triangles": 1779623,
+    "geometries": 305,
+    "textures": 60,
+    "errors": []
+   },
+   "sameCamera": true,
+   "p95Change": 0,
+   "parityDraws": true
+  }
+ ],
+ "medianP95Change": 0
+}
