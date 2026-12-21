@@ -109,3 +109,17 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_23](todo/GEN_23_BUILD_AUTHORING_CHECKS_AND_PREVIEWS.md) | 11. Authoring and review | Build authoring checks and previews | QA_28 | Iris |
 | [GEN_24](todo/GEN_24_EDIT_A_SCENE_VISUALLY.md) | 11. Authoring and review | Edit a scene visually | GEN_23, GEN_21 | Iris |
 | [QA_29](todo/QA_29_ACCEPT_THE_AUTHORING_WORKFLOW.md) | 11. Authoring and review | Accept the authoring workflow | GEN_22, GEN_24 | Review |
+
+## Facial identity and animation
+
+Start GEN_25 as independent research alongside the framework kickoff. Keep GEN_07 on existing residents. The offline [GNM Shape](https://github.com/google/GNM/tree/main/gnm/shape) experiment must add zero startup bytes and no browser dependencies. Use fictional faces. Retain existing rigs, shared atlas and deterministic identities as controls. A research pass permits a compiler experiment only. Gate runtime adoption on QA_30 and scope integration files before claiming. Keep the campaign playable without optional head assets.
+
+| Card | Requires | Deliverable |
+|---|---|---|
+| GEN_25 | ART_14 | Evaluate GNM Head offline |
+| GEN_26 | GEN_25 | Compile portable head assets |
+| GEN_27 | GEN_26, GEN_14 | Fit heads to resident rigs |
+| GEN_28 | GEN_27 | Measure and compress face variants |
+| GEN_29 | GEN_28 | Animate expressions and gaze |
+| GEN_30 | GEN_29, GEN_19 | Synchronize dialogue and lips |
+| QA_30 | GEN_30 | Decide facial system adoption |

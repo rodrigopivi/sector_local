@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-Start [GEN_01](GENERATIVE.md#kickoff) first. GEN_02 can now capture the integrated ENV_58 reference in parallel. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue.
+Start [GEN_01](GENERATIVE.md#kickoff) first. GEN_02 can now capture the integrated ENV_58 reference in parallel. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. Run [GEN_25 facial research](GENERATIVE.md#facial-identity-and-animation) independently. GEN_26–30 and QA_30 are optional and do not block the campaign.
 
 ## Start a session
 

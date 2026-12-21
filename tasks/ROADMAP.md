@@ -2,7 +2,7 @@
 
 [Board and workflow](README.md) · [Requirements](../TASK.md) · [Agent assignments](PARALLEL.md) · [Ideas](IDEAS.md)
 
-**Current priority** — [Sector Zone engine and campaign](SECTOR_ZONE.md) · [Product plan](../GAME_DESIGN_PLAN.md) · [Generative framework](GENERATIVE.md). Keep the city recognizable and the ordinary tour usable during migration. The release target is one 31-mission Arequipa instance with three acts and postgame.
+**Current priority** — [Sector Zone engine and campaign](SECTOR_ZONE.md) · [Product plan](../GAME_DESIGN_PLAN.md) · [Generative framework](GENERATIVE.md). Keep the city recognizable and the ordinary tour usable during migration. The release target is one 31-mission Arequipa instance with three acts and postgame. Run [GEN_25 facial research](GENERATIVE.md#facial-identity-and-animation) independently. GEN_26–30 and QA_30 are optional and do not block the campaign.
 
 | Milestone | Deliverable | Review |
 |---|---|---|
