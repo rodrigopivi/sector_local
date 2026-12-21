@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "cityId": "harbor",
+  "revision": 1,
+  "frame": "quay",
+  "spawn": "start",
+  "anchors": [
+    {"id":"start","x":8,"z":-4},
+    {"id":"pier","x":10,"z":-3}
+  ],
+  "parcels": ["dock"],
+  "climates": ["overcast"],
+  "factions": ["dockworkers"],
+  "capabilities": ["INTERACT"],
+  "resources": ["stone"],
+  "variants": [{"id":"intro","pack":"arrival","revision":1}]
+}

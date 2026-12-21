@@ -1,8 +1,10 @@
+import manifest from '../../content/cities/arequipa/manifest.json' with {type:'json'}
+import {installCity} from './city/manifest.ts'
 import type {CityPolicy} from './validate'
 import type {Family} from './resolve'
 
 // Installed host capabilities. A pack cannot grant itself a resource.
-export const city:CityPolicy={
+const permissions:CityPolicy={
   "cityId": "arequipa",
   "capabilities": [
     "INTERACT"
@@ -58,6 +60,12 @@ export const city:CityPolicy={
     }
   ]
 }
+
+export function installArequipa(text:string){
+  return installCity(text,{frame:'plaza',revision:1,policy:permissions})
+}
+export const installed=installArequipa(JSON.stringify(manifest))
+export const city=installed.policy
 
 export const families:Family[]=[
   {"kind":"frontage","family":"display","version":1,"generator":1,

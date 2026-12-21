@@ -7,7 +7,7 @@ import {keeperLight} from './keeperLight'
 import {SceneSession} from './session'
 import {validatePack} from './validate'
 import {resolvePack} from './resolve'
-import {city,families} from './pilotCity'
+import {city,families,installed} from './pilotCity'
 import {bindFrontage} from './adapters/frontage'
 import {bindResident} from './adapters/resident'
 import {pilotBicycle} from './adapters/bicycle'
@@ -23,8 +23,9 @@ type Host={
 }
 type Data=Parameters<NonNullable<Options['onShared']>>[0]
 
-export function plan(text:string){
+export function plan(text:string,variant?:string){
   const pack=validatePack(text,city)
+  installed.checkPack(pack,variant)
   const resolved=resolvePack(pack,{families,ground:marketFloor})
   const shop=bindFrontage(resolved)
   const keeper=bindResident(pack,resolved,'keeper.pilot',casting,{gaze:true})
@@ -40,11 +41,12 @@ export function plan(text:string){
 }
 
 export async function pilot(name:string,atNight:boolean){
-  if(!['','mercaderes','portales'].includes(name))throw Error('Unknown pilot')
-  const key=name==='portales'?'portales':atNight?'night':'mercaderes'
+  // Resolve aliases before lookup. Only a validated manifest ID can reach fetch.
+  const requested=!name||name==='mercaderes'?(atNight?'night':'mercaderes'):name
+  const key=installed.variant(requested).id
   const response=await fetch('./pilot/'+key+'/pack.json',{redirect:'error',signal:AbortSignal.timeout(15000)})
   if(!response.ok)throw Error('Paquete '+key+' HTTP '+response.status)
-  const {pack,resolved,shop,keeper}=plan(await response.text())
+  const {pack,resolved,shop,keeper}=plan(await response.text(),key)
   const bicycle=pilotBicycle(resolved)
   const session=new SceneSession<Group>()
   let onShared!:(data:Data)=>void
@@ -158,7 +160,7 @@ export async function pilot(name:string,atNight:boolean){
     if(!ticket.activate())throw Error('Pilot cancelled')
     try{
       activate()
-      if(atNight)lighting.setNight()
+      if(atNight||key==='night')lighting.setNight()
     }catch(error){await session.dispose();throw error}
     function hide(e:PageTransitionEvent){if(!e.persisted)void dispose()}
     function dispose(){

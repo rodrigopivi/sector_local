@@ -13,7 +13,7 @@ const pilot=load('mercaderes')
 const city=cities[0]
 mkdirSync('qa-output/GEN_03',{recursive:true})
 const tmp=mkdtempSync('qa-output/GEN_03/run-')
-const run=(tool,...args)=>spawnSync(process.execPath,['tools/generative/'+tool+'.mjs',...args],{encoding:'utf8'})
+const run=(tool,...args)=>spawnSync(process.execPath,['tools/generative/'+tool+'.mjs','--fixtures',...args],{encoding:'utf8'})
 function write(name,data) {
   const path=tmp+'/'+name
   writeFileSync(path,typeof data==='string'?data:JSON.stringify(data))

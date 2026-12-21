@@ -3,7 +3,7 @@ import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import {PackError,validatePack,binding,maxPackBytes} from '../../src/generative/validate.ts'
-import cities from '../../content/fixtures/gen03/cities.json' with {type:'json'}
+import {installArequipa} from '../../src/generative/pilotCity.ts'
 
 const encode = value => JSON.stringify(value)+'\n'
 
@@ -24,11 +24,12 @@ function asset(root,path,remaining,expected,at) {
   } catch (e) { throw new PackError('asset',at,e.message) }
 }
 
-export function prepare(input,city) {
+export function prepare(input,city,installation) {
   const stat=lstatSync(input)
   if (!stat.isFile() || stat.size>maxPackBytes) throw new PackError('limit','','Expected regular file up to 1 MiB')
   const text=new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(input))
   const pack=validatePack(text,city)
+  installation?.checkPack(pack)
   const files=new Map()
   const approved=new Map()
   let total=0
@@ -57,8 +58,8 @@ export function prepare(input,city) {
   return {manifest,files}
 }
 
-export function compile(input,city,output) {
-  const {manifest,files}=prepare(input,city)
+export function compile(input,city,output,installation) {
+  const {manifest,files}=prepare(input,city,installation)
   const target=resolve(output)
   if (lstatSync(target,{throwIfNoEntry:false})) throw Error('Choose an unused output directory')
   const stage=mkdtempSync(join(dirname(target),'.gen03-'))
@@ -76,13 +77,25 @@ export function compile(input,city,output) {
   return manifest
 }
 
+// Check original bytes before JSON module normalization can hide duplicate keys.
+export function installedCity(){
+  const file=new URL('../../content/cities/arequipa/manifest.json',import.meta.url)
+  return installArequipa(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(file)))
+}
+
 export function cli(checkOnly) {
-  const [id,input,output]=process.argv.slice(2)
+  const fixture=process.argv[2]==='--fixtures'
+  const args=process.argv.slice(fixture?3:2)
+  const [id,input,output]=args
   try {
-    if (process.argv.length!==(checkOnly?4:5)) throw Error('Expected CITY INPUT'+(checkOnly?'':' NEW_DIRECTORY'))
-    const city=cities.find(c=>c.cityId===id)
+    if (args.length!==(checkOnly?2:3)) throw Error('Expected [--fixtures] CITY INPUT'+(checkOnly?'':' NEW_DIRECTORY'))
+    const installation=fixture?undefined:installedCity()
+    const inventory=fixture
+      ? JSON.parse(readFileSync(new URL('../../content/fixtures/gen03/cities.json',import.meta.url),'utf8'))
+      : [installation.policy]
+    const city=inventory.find(c=>c.cityId===id)
     if (!city) throw new PackError('city','/cityId','Unknown host city')
-    const manifest=checkOnly?prepare(input,city).manifest:compile(input,city,output)
+    const manifest=checkOnly?prepare(input,city,installation).manifest:compile(input,city,output,installation)
     process.stdout.write(encode(manifest))
   } catch (e) {
     const at=e.at??''

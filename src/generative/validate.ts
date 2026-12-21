@@ -37,7 +37,7 @@ const field = (path:string,key:string) => path+'/'+key.replaceAll('~','~0').repl
 
 // JSON.parse checks grammar but discards duplicate members. Walk the original
 // tokens once after successful parsing so escaped aliases cannot shadow fields.
-function parse(text:string):unknown {
+export function parseDocument(text:string):unknown {
   if (text.length>maxPackBytes || new TextEncoder().encode(text).length>maxPackBytes)
     fail('limit','','Pack exceeds 1 MiB')
   let value:unknown
@@ -296,7 +296,7 @@ function canonical(v:unknown):unknown {
 
 /** Host must still verify local bytes and prepare adapters before activation. */
 export function validatePack(text:string,city:CityPolicy):Pack {
-  const raw=parse(text)
+  const raw=parseDocument(text)
   shape(schema,raw)
   const pack=raw as Pack
   references(pack)
