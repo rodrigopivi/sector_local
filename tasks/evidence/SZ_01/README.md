@@ -17,7 +17,7 @@ Use `node tools/generative/compile.mjs arequipa INPUT NEW_DIRECTORY` for product
 
 ## Publishing and rollback
 
-- V1 accepts registered keys only. The trusted host owns rights, resource types, player, follow and flags. An installation can narrow capabilities, parcels, resources, climates and factions. A 64 KiB UTF-8 limit and duplicate key checks apply to the original manifest in the CLI and packager. Check these before building since the browser bundles the parsed JSON.
+- V1 accepts registered keys only. The trusted host owns rights, resource types, player, follow and flags. An installation can narrow capabilities, parcels, resources, climates and factions. The CLI, packager and browser now apply the 64 KiB limit, strict UTF-8 decoding and duplicate key checks to the original manifest bytes. See phase 6.
 - Add a safe lowercase selection ID, pack ID and minimum revision to the manifest, add a complete pack under `content/pilot/variants/<id>.json`, run `node tools/generative/packagePilot.mjs`, review output and rebuild for new selections. Mercaderes comes from the assembled index. Night remains a preset applied to that index until GEN_37. Existing links and `&night` remain valid.
 - For an installed ID a compatible newer pack can replace the published data without rebuilding JS. Restore the previous verified directory to roll back, respecting the revision floor. Day and Night share a header, so header checks alone cannot detect swapping their payloads. Test the actual assembled bytes. Do not share cached payloads by header alone.
 - Unknown selections fail before fetch. Unregistered resources, unknown pack IDs and stale revisions fail before actor preparation. The tests exercise all three published packs, Portales revision 4 from QA_28 and invalid inputs. No changes to ordinary launch or save format.
@@ -192,3 +192,43 @@ node --test --test-concurrency=1 tests/riding.integration.test.mjs
 ```
 
 Focused tests passed 16/16. The full run passed 689 of 691 with one optional GNM_INPUT skip and one WebGPU riding timing failure (18.88 ms vs 16.65 ms walking). The first isolated retry exceeded the five-second mount wait. The subsequent serial riding file passed 3/3 with 16.78 ms riding vs 16.67 ms walking on WebGPU. Timing sensitivity is unresolved. The riding tests use ordinary play.
+
+## Phase 6 • Original bytes, load failures and cancellation
+
+### Manifest parity
+
+Reproduced on f44e235 with a duplicate cityId and a manifest padded to 65,537 bytes. Importing JSON then serializing it produced the same valid object in both cases. The raw installer rejected the first at /cityId and the second at the document root.
+
+The [browser entry](../../../src/cities/arequipa/browserCity.ts) embeds the manifest bytes in the lazy pilot chunk using Vite’s inline asset support. Native Node and SSR review read the source file. Both use the [same registration](../../../src/cities/arequipa/registration.ts). The independent library build test executes the emitted browser module in Node and checks it contains no Node filesystem dependency. It also runs the CLI and imports the packager on the same scratch inputs.
+
+| Manifest case | Expected in all three |
+| --- | --- |
+| Shadowed cityId with escaped spelling | duplicate at /cityId |
+| 65,537 bytes with trailing spaces | limit at root |
+| Invalid UTF-8 | json at root |
+| Truncated JSON | json at root |
+| Valid 65,536-byte source | Accepted |
+
+Assembly also checks the original keeper and night preset before picking fields. Both reject duplicate keys and malformed UTF-8. Reassembling the two valid inputs reproduces the published day and night data.
+
+### Resource ownership
+
+- The [pack reader](../../../src/generative/city/document.ts) checks the decoded response stream against 1 MiB before JSON parsing. It does not depend on Content-Length. It cancels over-limit and aborted reads, releases the reader lock, and rejects invalid UTF-8. An HTTP failure retains its status for GEN_34.
+- The boundary case splits a multibyte character across chunks. A second case adds one byte beyond the budget despite a declared length of one. Corrupt text, truncation, an empty 204 response and a 404 leave the active market intact.
+- Fifty consecutive unfinished streams are superseded in one session. The active city remains available until the replacement ticket activates. Only the original and final bicycle are built and each is released once.
+- The encounter waits up to 15 seconds from mount for crowd assets, matching the existing pack request timeout. Expiry follows the missing-assets failure path. The test fires the deadline with a controlled timer and delivers a late callback. This does not cancel the independent crowd loader or impose a timeout on scene compilation. GEN_34 owns the recovery notice and walking fallback.
+
+### Reproduction and cost
+
+```sh
+node --test tests/sz_01.test.mjs tests/gen_03.test.mjs tests/gen_12.test.mjs
+node tasks/evidence/SZ_01/opening.mjs
+node tasks/evidence/SZ_01/imports.mjs
+npm test
+node --test --test-concurrency=1 --test-name-pattern='default renderer' tests/debug.test.mjs tests/riding.integration.test.mjs
+node tasks/evidence/SZ_01/launch.mjs
+```
+
+Type check and build passed. Production output totalled 27,422,059 bytes, up 1,324 vs f44e235. The original manifest encoded as base64 occurred in the pilot chunk alone. The six shared city modules reached zero selected city markers. All 23 focused tests passed. The full run passed 690/693 with optional GNM_INPUT skipped. The WebGPU debug overlay exceeded 30 seconds waiting for 20 frames. The WebGPU bicycle frame interval was 18.44 ms riding vs 16.66 ms walking.
+
+Both failures passed serially. The full run remains timing-sensitive. All eight headless Chrome 159.0.8154.113 launches passed across WebGPU and WebGL 2. Ordinary play requested no pilot files. Each encounter requested its lazy chunk and the selected JSON pack. No physical-device or new frame-cost measurement.

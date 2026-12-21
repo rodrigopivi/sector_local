@@ -1,7 +1,7 @@
 import type {CityLoader} from '../../generative/city/session'
 import {groundSampler} from '../../traversal'
 import type {pilotBicycle} from '../../generative/adapters/bicycle'
-import {installed} from './pilotCity'
+import {installed} from './browserCity'
 
 /** Detached market slice for city swaps. The caller owns presentation. */
 export function marketLoader<Plan extends object>(

@@ -1,3 +1,4 @@
+import {readPack} from '../../generative/city/document'
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {createResident,sharedFrom} from '../../residents/pilot'
 import {keeperLight} from '../../generative/keeperLight'
@@ -5,7 +6,7 @@ import {prepareEncounter} from '../../generative/city/encounter'
 import {clearance as defaultClearance} from '../../generative/city/clearance'
 import {validatePack} from '../../generative/validate'
 import {resolvePack} from '../../generative/resolve'
-import {city,families,installed} from './pilotCity'
+import {city,families,installed} from './browserCity'
 import {bindFrontage,marketSite} from '../../generative/adapters/frontage'
 import {bindResident,residentAppearance} from '../../generative/adapters/resident'
 import {pilotBicycle,marketParking} from '../../generative/adapters/bicycle'
@@ -39,8 +40,11 @@ export function createMarket({
 
   async function load(key:string,signal:AbortSignal){
     const response=await fetch('./pilot/'+key+'/pack.json',{redirect:'error',signal})
-    if(!response.ok)throw Error('Paquete '+key+' HTTP '+response.status)
-    return plan(await response.text(),key)
+    if(!response.ok){
+      void response.body?.cancel().catch(()=>{})
+      throw Error('Paquete '+key+' HTTP '+response.status)
+    }
+    return plan(await readPack(response,signal),key)
   }
 
   const stage=marketLoader(load,plan=>bicycleFactory(plan.resolved,undefined,site,parking),ground)

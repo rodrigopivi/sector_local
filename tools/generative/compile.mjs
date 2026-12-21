@@ -3,7 +3,9 @@ import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 import {PackError,validatePack,binding,maxPackBytes} from '../../src/generative/validate.ts'
-import {installArequipa} from '../../src/generative/pilotCity.ts'
+import {installArequipa} from '../../src/cities/arequipa/registration.ts'
+import {readManifest} from '../../src/cities/arequipa/nodeManifest.mjs'
+import {decodeDocument} from '../../src/generative/city/document.ts'
 
 const encode = value => JSON.stringify(value)+'\n'
 
@@ -27,7 +29,7 @@ function asset(root,path,remaining,expected,at) {
 export function prepare(input,city,installation) {
   const stat=lstatSync(input)
   if (!stat.isFile() || stat.size>maxPackBytes) throw new PackError('limit','','Expected regular file up to 1 MiB')
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(input))
+  const text=decodeDocument(readFileSync(input))
   const pack=validatePack(text,city)
   installation?.checkPack(pack)
   const files=new Map()
@@ -79,8 +81,7 @@ export function compile(input,city,output,installation) {
 
 // Check original bytes before JSON module normalization can hide duplicate keys.
 export function installedCity(){
-  const file=new URL('../../content/cities/arequipa/manifest.json',import.meta.url)
-  return installArequipa(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(file)))
+  return installArequipa(readManifest())
 }
 
 export function cli(checkOnly) {

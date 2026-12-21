@@ -77,7 +77,9 @@ export function prepareEncounter<Stock>(binding:Binding<Stock>){
     let activate=()=>{}
     const ticket=await session.prepare(root,[async(group,scope)=>{
       scope.defer(()=>group.removeFromParent())
-      const data=await shared
+      // The crowd loads independently. A silent fetch must not stall walking forever.
+      const deadline=setTimeout(()=>onShared(undefined),15000)
+      const data=await shared.finally(()=>clearTimeout(deadline))
       scope.signal.throwIfAborted()
       const {actor,light}=binding.createActor(crowd,data,reduced,scope)
       group.add(actor.root,bicycle.mesh)

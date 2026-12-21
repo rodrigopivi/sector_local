@@ -1,13 +1,13 @@
 import test from 'node:test'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {readFileSync,mkdirSync,mkdtempSync,writeFileSync,existsSync} from 'node:fs'
+import {cpSync,readFileSync,mkdirSync,mkdtempSync,writeFileSync,existsSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {createServer} from 'vite'
 import {installCity,manifestBytes} from '../src/generative/city/manifest.ts'
 import {SceneSession} from '../src/generative/session.ts'
 import {ResourceRegistry} from '../src/generative/resources.ts'
-import {validatePack} from '../src/generative/validate.ts'
+import {maxPackBytes,validatePack} from '../src/generative/validate.ts'
 
 const read=file=>readFileSync(file,'utf8')
 const source=read('content/fixtures/cities/harbor.json')
@@ -292,12 +292,25 @@ test('production pilot resolves city ground before fetch and releases a cancelle
     bike.mesh.material.addEventListener('dispose',()=>materials++)
     return bike
   }})
-  for(const mode of ['unmounted','waiting','pagehide']){
+  for(const mode of ['unmounted','waiting','pagehide','timeout']){
     const pilot=await market.pilot('',false)
     const baseline=geometries
-    const pending=mode==='unmounted'?null:assert.rejects(pilot.mount({}),{name:'AbortError'})
+    let expire
+    if(mode==='timeout'){
+      t.mock.method(globalThis,'setTimeout',(callback,ms)=>{
+        assert.equal(ms,15000)
+        expire=callback
+        return undefined
+      })
+    }
+    const pending=mode==='unmounted'?null:assert.rejects(pilot.mount({}),
+      mode==='timeout'?/No se pudo cargar el comerciante/:{name:'AbortError'})
     await Promise.resolve()
-    if(mode==='pagehide')window.dispatchEvent(new Event('pagehide'))
+    if(mode==='timeout'){
+      assert.ok(expire)
+      expire()
+      pilot.onShared({late:true})
+    }else if(mode==='pagehide')window.dispatchEvent(new Event('pagehide'))
     else await pilot.dispose()
     await pending
     await pilot.dispose()
@@ -370,4 +383,127 @@ test('a late market response after cancellation cannot build a bicycle or replac
   assert.deepEqual(retired,[0])
   await session.dispose()
   assert.deepEqual(retired,[0,1])
+})
+
+test('the CLI, packager and built browser entry validate the same original city bytes',async()=>{
+  const {build}=await import('vite')
+  mkdirSync('qa-output/SZ_01',{recursive:true})
+  const root=mkdtempSync('qa-output/SZ_01/bytes-')
+  const file='content/cities/arequipa/manifest.json'
+  for(const path of ['src/cities/arequipa','src/generative','content/schema','tools/generative/compile.mjs',
+    'tools/generative/packagePilot.mjs','tools/generative/check.mjs','content/pilot',file])
+    cpSync(path,root+'/'+path,{recursive:true})
+  const raw=read(file)
+  const malformed=Buffer.from(raw)
+  malformed[raw.indexOf('arequipa')]=255
+  const alias=raw.replace('{','{"city\\u0049d":"shadow",')
+  const large=raw.padEnd(manifestBytes+1)
+  assert.deepEqual(JSON.parse(alias),JSON.parse(raw))
+  assert.deepEqual(JSON.parse(large),JSON.parse(raw))
+  for(const [i,[input,code,path]] of [
+    [alias,'duplicate','/cityId'],[large,'limit',''],[malformed,'json',''],
+    [raw.slice(0,-3),'json',''],[raw.padEnd(manifestBytes),null,null]
+  ].entries()){
+    writeFileSync(root+'/'+file,input)
+    const result=spawnSync(process.execPath,[root+'/tools/generative/check.mjs','arequipa',
+      'public/pilot/mercaderes/pack.json'],{encoding:'utf8'})
+    if(code){
+      assert.equal(result.status,1,result.stderr)
+      const failure=JSON.parse(result.stderr)
+      assert.deepEqual([failure.code,failure.at],[code,path])
+    }else assert.equal(result.status,0,result.stderr)
+    const output=await build({configFile:false,logLevel:'error',publicDir:false,
+      build:{write:false,lib:{entry:root+'/src/cities/arequipa/browserCity.ts',formats:['es']}}})
+    const chunk=[output].flat()[0].output.find(c=>c.isEntry)
+    assert.doesNotMatch(chunk.code,/node:fs|nodeManifest/)
+    const browser=root+'/browser-'+i+'.mjs'
+    writeFileSync(browser,chunk.code)
+    for(const entry of [browser,root+'/tools/generative/packagePilot.mjs']){
+      const load=import(pathToFileURL(entry).href+'?case='+i)
+      if(code)await assert.rejects(load,e=>e.code===code&&e.at===path)
+      else await load
+    }
+  }
+  const {assemble,evening}=await import(pathToFileURL(root+'/tools/generative/packagePilot.mjs').href)
+  const day=assemble()
+  assert.deepEqual(day,JSON.parse(published('mercaderes')))
+  assert.deepEqual(evening(day),JSON.parse(published('night')))
+  for(const [name,field,run] of [['keeper','record',assemble],['variants/night','outfit',()=>evening(day)]]){
+    const path=root+'/content/pilot/'+name+'.json'
+    writeFileSync(path,read(path).replace('{','{"'+field+'":null,'))
+    assert.throws(run,e=>e.code==='duplicate'&&e.at==='/'+field)
+    writeFileSync(path,Buffer.from([255]))
+    assert.throws(run,e=>e.code==='json')
+  }
+})
+
+test('market streaming rejects corrupt, missing and oversized bodies without replacing a live city', {timeout:15000},async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
+    optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/SZ_01/streaming',logLevel:'error'})
+  t.after(()=>server.close())
+  const {createMarket}=await server.ssrLoadModule('/src/cities/arequipa/market.ts')
+  const {citySession}=await import('../src/generative/city/session.ts')
+  const created=[],freed=[]
+  const {stage}=createMarket({bicycleFactory:()=>{
+    const id=created.length
+    created.push(id)
+    return {dispose:()=>freed.push(id)}
+  }})
+  const session=citySession(new Map([['arequipa',stage]]))
+  const prepare=()=>session.prepare('arequipa','mercaderes')
+  const valid=Buffer.from(published('mercaderes'))
+  let response
+  t.mock.method(globalThis,'fetch',async()=>response)
+  const padded=Buffer.alloc(maxPackBytes,32)
+  valid.copy(padded)
+  const split=valid.findIndex(b=>b>=192)+1
+  assert.ok(split>0)
+  response=new Response(new ReadableStream({start(c){
+    c.enqueue(padded.subarray(0,split))
+    c.enqueue(padded.subarray(split))
+    c.close()
+  }}))
+  assert.ok((await prepare()).activate())
+  const live=session.current
+  const corrupt=Buffer.from(valid)
+  corrupt[split-1]=255
+  let cancelled=0
+  const unfinished=chunks=>new ReadableStream({
+    start(c){for(const chunk of chunks)c.enqueue(chunk)},
+    cancel(){cancelled++}
+  })
+  for(const [body,check] of [
+    [new Response(corrupt),e=>e.code==='json'],
+    [new Response(valid.subarray(0,99)),e=>e.code==='json'],
+    [new Response(null,{status:204}),e=>e.code==='json'],
+    [new Response(unfinished([]),{status:404}),/HTTP 404/],
+    [new Response(unfinished([padded,Uint8Array.of(32)]),{headers:{'Content-Length':'1'}}),e=>e.code==='limit']
+  ]){
+    response=body
+    await assert.rejects(prepare(),check)
+    assert.equal(session.current,live)
+    assert.equal(body.body?.locked??false,false)
+  }
+  assert.equal(cancelled,2)
+  const aborted=[]
+  for(let i=0;i<50;i++){
+    const started=Promise.withResolvers()
+    response=new Response(new ReadableStream({
+      pull(){started.resolve()},
+      cancel(){cancelled++}
+    },{highWaterMark:0}))
+    aborted.push(assert.rejects(prepare(),{name:'AbortError'}))
+    await started.promise
+    assert.equal(session.current,live)
+  }
+  response=new Response(valid)
+  const next=await prepare()
+  await Promise.all(aborted)
+  assert.equal(cancelled,52)
+  assert.deepEqual(created,[0,1])
+  assert.deepEqual(freed,[])
+  assert.ok(next.activate())
+  await session.dispose()
+  assert.deepEqual(freed,[0,1])
+  assert.equal(session.current,undefined)
 })

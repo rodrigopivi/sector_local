@@ -2,13 +2,14 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {prepare,installedCity} from './compile.mjs'
-import {validatePack} from '../../src/generative/validate.ts'
+import {decodeDocument} from '../../src/generative/city/document.ts'
+import {parseDocument,validatePack} from '../../src/generative/validate.ts'
 const installed=installedCity()
 const city=installed.policy
 const file=name=>new URL('../../content/pilot/'+name+'.json',import.meta.url)
-const read=name=>readFileSync(file(name),'utf8')
+const read=name=>decodeDocument(readFileSync(file(name)))
 export function assemble(){
-  const keeper=JSON.parse(read('keeper'))
+  const keeper=parseDocument(read('keeper'))
   const header={schemaVersion:1,generatorVersion:1,contentVersion:2,cityId:'arequipa',
     id:'pilot.mercaderes',seed:33,requiredCapabilities:['INTERACT']}
   const records=[read('shop'),JSON.stringify(keeper.record),...['bicycle','camera','dialogue','mission'].map(read)]
@@ -16,7 +17,7 @@ export function assemble(){
   return validatePack(text,city)
 }
 export function evening(day){
-  const preset=JSON.parse(read('variants/night'))
+  const preset=parseDocument(read('variants/night'))
   const pack=structuredClone(day)
   pack.records.find(r=>r.kind==='resident').outfit=preset.outfit
   pack.records.find(r=>r.kind==='dialogue').lines[0].text=preset.greeting
