@@ -150,13 +150,13 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 **First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
 
-**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 and GEN_39 are complete. GEN_40 is next for the motion pipeline and can run independently. GEN_41 can compile a hand-keyed clip even if all external generators are held. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
+**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38, GEN_39 and GEN_40 are complete. GEN_41 is next for the motion pipeline. It can compile a hand-keyed clip even if all external generators are held. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|
 | [GEN_38](done/GEN_38_COMPARE_ANNY_WITH_RESIDENT_BODIES.md) | ART_14, GEN_07 | Compare Anny with resident bodies |
 | [GEN_39](done/GEN_39_DEFINE_THE_RESIDENT_RETARGETING_CONTRACT.md) | ART_14, GEN_07, ANIM_06 | Define the resident retargeting contract |
-| [GEN_40](todo/GEN_40_EVALUATE_MOTION_GENERATION_SOURCES.md) | GEN_01, QA_28 | Evaluate motion generation sources |
+| [GEN_40](done/GEN_40_EVALUATE_MOTION_GENERATION_SOURCES.md) | GEN_01, QA_28 | Evaluate motion generation sources |
 | [GEN_41](todo/GEN_41_COMPILE_SHARED_MOTION_CLIPS.md) | GEN_39, GEN_40 | Compile shared motion clips |
 | [GEN_42](todo/GEN_42_RESOLVE_SEMANTIC_CHARACTER_ACTIONS.md) | GEN_41, SZ_01, GEN_07 | Resolve semantic character actions |
 | [GEN_43](todo/GEN_43_CORRECT_RESIDENT_FOOT_CONTACT.md) | GEN_42, ANIM_06, ART_18 | Correct resident foot contact |
