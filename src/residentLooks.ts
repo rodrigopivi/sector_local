@@ -192,3 +192,79 @@ function wardrobe(l:Look,id:string):Look{
     default:return l
   }
 }
+
+// ---------- Authored residents (GEN_07) ----------
+// A cast resident keeps one portrait, one body and an authored outfit,
+// whatever else lives in the street. The body draws come from the caller's
+// per-ID stream (src/generative/identity.ts), never from crowd order, so the
+// same record always produces the same person. Generated crowds above are
+// unchanged: they never call these functions.
+
+/** An outfit configuration: garments from the shared atlas and their tints. */
+export interface Dress{
+  readonly outfit:string,readonly shoes:string,readonly hat:string|null,readonly hair:string|null
+  readonly style:Style
+  /** Clothing tints, 0xRRGGBB. hairColour defaults to the portrait's age and ancestry. */
+  readonly top:number,readonly bottom:number,readonly hairColour?:number
+}
+/** A cast member: a portrait ID and optional build overrides within limits. */
+export interface Cast{readonly portrait:string,readonly build?:Build}
+export interface Misfit{readonly field:'portrait'|keyof Dress,readonly reason:string}
+
+// Built on first use so the crowd's bundle carries none of this.
+let assetKinds:Map<string,string>|undefined
+const kindOf=(name:string)=>(assetKinds??=new Map(((manifest as {assets?:{name:string,kind:string}[]}).assets??[]).map(a=>[a.name,a.kind]))).get(name)
+const STYLES:readonly Style[]=['plain','diamonds','bands','scarf','pack']
+// Hair a portrait may wear, following looks(): braids for women, afro for afro portraits.
+function hairFor(face:FaceInfo){
+  const own=face.sex?HAIR.male:[...HAIR.female,'braid01']
+  return new Set([...own,...face.ancestry==='afro'?['afro01','short04']:[]])
+}
+
+/** Every reason a dress does not suit a portrait's body; empty when it fits. */
+export function misfits(face:FaceInfo|undefined,dress:Dress):Misfit[]{
+  const out:Misfit[]=[]
+  const kind=(name:string|null,want:string)=>name===null || kindOf(name)===want
+  if(!face)return [{field:'portrait',reason:'Unknown portrait'}]
+  if(face.age<13)out.push({field:'portrait',reason:'Adult residents need an adult portrait'})
+  if(!kind(dress.outfit,'outfit'))out.push({field:'outfit',reason:`${dress.outfit} is not an outfit`})
+  else if(!OUTFITS[face.sex?'male':'female'].includes(dress.outfit))
+    out.push({field:'outfit',reason:`${dress.outfit} is cut for the other body`})
+  else if(face.age>(YOUNG_ONLY[dress.outfit]??200))out.push({field:'outfit',reason:`${dress.outfit} is for residents up to ${YOUNG_ONLY[dress.outfit]}`})
+  if(!kind(dress.shoes,'shoes') || dress.shoes===null)out.push({field:'shoes',reason:`${dress.shoes} is not a pair of shoes`})
+  if(!kind(dress.hat,'hat'))out.push({field:'hat',reason:`${dress.hat} is not a hat`})
+  if(!kind(dress.hair,'hair'))out.push({field:'hair',reason:`${dress.hair} is not a hairstyle`})
+  else if(dress.hair && !hairFor(face).has(dress.hair))out.push({field:'hair',reason:`${dress.hair} is not fitted to this portrait`})
+  // The fedora is fitted to bare male heads: hair would pierce the crown.
+  if(dress.hat && (dress.hair || !face.sex))out.push({field:'hat',reason:'Hats sit on bare male heads only'})
+  if(!STYLES.includes(dress.style))out.push({field:'style',reason:`Unknown style ${String(dress.style)}`})
+  for(const field of ['top','bottom','hairColour'] as const){
+    const v=dress[field]
+    if(v!==undefined && !(Number.isInteger(v) && v>=0 && v<=0xffffff))out.push({field,reason:'Expected a 0xRRGGBB colour'})
+  }
+  // A top close to the skin tone reads as bare skin at a distance.
+  if(Number.isInteger(dress.top) && contrast(dress.top,hex(face.tone))<60)out.push({field:'top',reason:'Too close to the skin tone'})
+  return out
+}
+
+/**
+ * The look of one cast resident. random is the resident's own body stream;
+ * height (metres) is the authored stature. Throws when the dress does not fit.
+ */
+export function castLook(cast:Cast,dress:Dress,random:()=>number,height?:number):Look{
+  const face=FACES.findIndex(f=>f.id===cast.portrait),info=FACES[face]
+  const problems=misfits(info,dress)
+  if(problems.length || !info)throw new Error(problems.map(p=>p.field+': '+p.reason).join('; '))
+  const normal=()=>{let s=0;for(let i=0;i<6;i++)s+=random();return Math.max(-1.8,Math.min(1.8,(s-3)/Math.sqrt(.5)))}
+  const sex=info.sex?1:0,age=info.age,ancestry=ANCESTRY[info.ancestry]??ANCESTRY.mestizo!
+  const shape:Shape={gender:sex?.98:.02,age:ageValue(age),muscle:Math.min(.85,Math.max(.2,.45+.1*normal()+(sex?.06:0))),
+    weight:Math.min(1,Math.max(0,.45+.2*normal()+(age>40?.1:0))),height:.5+.06*normal(),proportions:.5+.12*random(),
+    asian:ancestry.asian,african:ancestry.african}
+  const natural=(sex?1.65:1.53)+(sex?.07:.06)*normal()-(age>65?.03:0)-(info.ancestry==='andean'?.03:0)
+  const fair=info.ancestry.startsWith('crioll') && random()<.5
+  const drawn=greyed(age) || (fair?HAIR_FAIR:HAIR_YOUNG)[Math.floor(random()*(fair?HAIR_FAIR:HAIR_YOUNG).length)]!
+  const look:Look={style:dress.style,features:info.features,height:natural,sex,age,face,shape,
+    outfit:dress.outfit,shoes:dress.shoes,hat:dress.hat,hair:dress.hair,
+    top:dress.top,bottom:dress.bottom,hairColour:dress.hairColour??drawn,skin:hex(info.tone)}
+  return customize(look,{...cast.build,...height===undefined?{}:{height}})
+}

@@ -1,0 +1,166 @@
+{
+ "backend": "gl",
+ "revision": "a16952480bdce1c7b189250b21be170632d64ec6",
+ "dirty": false,
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "errors": [],
+ "runs": {
+  "dawn": {
+   "before": {
+    "textures": 57,
+    "geometries": 267,
+    "drawCalls": 143
+   },
+   "visits": [
+    {
+     "outfit": "keeper.standard",
+     "buildMs": 9.4,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.market",
+     "buildMs": 9.8,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.standard",
+     "buildMs": 8.9,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.market",
+     "buildMs": 8.4,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.standard",
+     "buildMs": 9.3,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.market",
+     "buildMs": 9,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.standard",
+     "buildMs": 9.7,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.market",
+     "buildMs": 9.8,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.standard",
+     "buildMs": 9.8,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 267,
+      "drawCalls": 143
+     }
+    },
+    {
+     "outfit": "keeper.market",
+     "buildMs": 8.6,
+     "shown": {
+      "textures": 57,
+      "geometries": 269,
+      "drawCalls": 146
+     },
+     "released": {
+      "textures": 57,
+      "geometries": 268,
+      "drawCalls": 145
+     }
+    }
+   ],
+   "after": {
+    "textures": 57,
+    "geometries": 268,
+    "drawCalls": 145
+   }
+  }
+ },
+ "backendName": "WebGL 2"
+}
