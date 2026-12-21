@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-Review the [playable Mercaderes greeting](evidence/GEN_12/README.md) through [QA_28](in-progress/QA_28_DECIDE_PILOT_ADOPTION.md) before further City Immersion implementation. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
+After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separation and GEN_34 launch recovery over optional City Immersion work. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
 
 ## Start a session
 

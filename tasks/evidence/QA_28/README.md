@@ -397,7 +397,7 @@ These measurements are from the debug-jump tools only. No runtime was changed.
 
 ## Phase 2: GEN_33 lighting fix (197266f)
 
-**Result: PASS.** `compare` scores 27 of 27 checks as pass with no missing evidence ([verdict](regression/fix-197266f/verdict.json)).
+**Result: PASS.** `compare` scores 25 of 25 checks as pass with no missing evidence ([verdict](regression/fix-197266f/verdict.json)).
 
 **Fix:** GEN_33 (197266f; a18a321 adds evidence only and has the same runtime) removes the pilot's `PointLight`. The greeting lift is now a private clone of the keeper's crowd-atlas material, with an emissive term using the same atlas, fading to `0.20 × night` during the conversation.
 
@@ -467,7 +467,7 @@ Night views: [baseline](regression/baseline-24a9d01/views/gpu-face-night-convers
 
 **First run:** no step of the fix run failed, so nothing needed a corrective rerun.
 
-**Confirmatory rerun:** WebGL 2 first greetings landed on exactly 100.0 ms in four of twelve samples. These gaps are counted in whole frames, so 100.0 ms means a stall over 83 ms and at most 100 ms. I therefore repeated both WebGL 2 cold orders into [fix-197266f-rerun1](regression/fix-197266f-rerun1/) at 4be1671 with the glow edit, 18:28–18:33 UTC, with load rising to 6.6 from other work:
+**Confirmatory rerun:** WebGL 2 first greetings landed on exactly 100.0 ms in four of twelve samples. These gaps are counted in whole frames, so 100.0 ms means a stall over 83 ms and at most 100 ms. I therefore repeated both WebGL 2 cold orders into [fix-197266f-rerun1](regression/fix-197266f-rerun1/) at 4be1671 with the glow edit, 18:28–18:33 UTC, with load rising to 6.6. Coordinator browser checks overlapped this extra run at 18:29:06–18:30:41 and 18:31:00–18:31:44 UTC. Treat these extra timings as potentially affected by contention.
 - **Forward:** Portales 150, 16.8, 16.8 ms; Mercaderes 16.8 ×3. The 150 ms launch was also the slow one, 14.7 s to control.
 - **Reverse:** every greeting 16.8 ms. Time to control 3.7–4.7 s for every selection.
 
