@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "sources": {
+  "handkeyed": {
+   "wave": {
+    "seconds": 3.2,
+    "slipMillimetres": 0.01,
+    "sinkMillimetres": 0,
+    "limitBreaks": 0,
+    "peakTurnDegrees": 7.57
+   },
+   "turn": {
+    "seconds": 2.2,
+    "slipMillimetres": 4.17,
+    "sinkMillimetres": 0,
+    "limitBreaks": 0,
+    "peakTurnDegrees": 7.52
+   },
+   "sit": {
+    "seconds": 3.4,
+    "slipMillimetres": 0.01,
+    "sinkMillimetres": 0,
+    "limitBreaks": 0,
+    "peakTurnDegrees": 3.69
+   }
+  },
+  "cmu": {
+   "wave": {
+    "trial": "143_25",
+    "seconds": 4.67,
+    "slipMillimetres": 82.67,
+    "sinkMillimetres": 33.4,
+    "limitBreaks": 9,
+    "peakTurnDegrees": 42.4
+   },
+   "turn": {
+    "trial": "69_16",
+    "seconds": 2.07,
+    "slipMillimetres": 202.71,
+    "sinkMillimetres": 21.6,
+    "limitBreaks": 7,
+    "peakTurnDegrees": 6.55
+   },
+   "sit": {
+    "trial": "143_18",
+    "seconds": 1.93,
+    "slipMillimetres": 58.45,
+    "sinkMillimetres": 28.75,
+    "limitBreaks": 38,
+    "peakTurnDegrees": 20.94
+   }
+  }
+ }
+}

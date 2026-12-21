@@ -1,0 +1,225 @@
+{
+ "schema": 1,
+ "reviewed": "2026-12-21",
+ "reviewer": "Iris, an AI agent. This is a reading of the published terms, not legal advice.",
+ "rule": "Only permitted sources may be downloaded, run or published. Held sources need the owner first.",
+ "sources": [
+  {
+   "id": "hy-motion-1.0",
+   "verdict": "rejected",
+   "why": "The licence forbids using or displaying the outputs in the EU, UK and South Korea. A public web game reaches all three.",
+   "revision": "Hugging Face 620dd559f8d964aac2f82f1204fe6a35ad8ad14d, licence dated 2025-12-30",
+   "code": "Tencent HY-Motion 1.0 Community License",
+   "weights": "Same licence",
+   "datasets": "Over 3,000 hours. The report names 12 million in-the-wild video clips processed with GVHMR, and about 500 hours of capture and animation assets",
+   "performers": "No consent statement found for people in the video clips",
+   "output": "Tencent claims no rights, but sections 5b and 5c restrict use",
+   "territory": "Worldwide except the EU, UK and South Korea",
+   "redistribution": "Inside the territory, with licence and notice",
+   "commercial": "Yes, up to 1 million monthly users",
+   "notices": "Licence copy, Notice file, machine-generated label",
+   "uncertainty": "Whether a retargeted clip still counts as Output was not tested. We assume it does",
+   "published": "26 GB of video memory, 24 GB for Lite. Motions under 5 s use less",
+   "links": [
+    "https://huggingface.co/tencent/HY-Motion-1.0/blob/main/LICENSE.txt",
+    "https://huggingface.co/tencent/HY-Motion-1.0",
+    "https://arxiv.org/abs/2512.23464"
+   ]
+  },
+  {
+   "id": "momask",
+   "verdict": "rejected",
+   "why": "The released checkpoints were trained on HumanML3D, which is built from AMASS. The AMASS licence bans commercial use, including training networks for it.",
+   "revision": "Code c71ea6c694d8f221c742ff435d9447fa88f91707 (2026-11-13), HumanML3D 94a6636c9c463b7a9414c3401a6f1b67e6c51824",
+   "code": "MIT",
+   "weights": "No separate licence found in the README",
+   "datasets": "HumanML3D (AMASS and HumanAct12) and KIT-ML. The README says their licences must be followed",
+   "performers": "Many source collections. Consent not traceable from the repository",
+   "output": "Not addressed",
+   "territory": "No limit found",
+   "redistribution": "AMASS may not be shared in any form",
+   "commercial": "No, through AMASS",
+   "notices": "MIT text for code",
+   "uncertainty": "The effect of the AMASS terms on outputs is a legal question. The repository also depends on SMPL",
+   "published": "BVH output with optional foot correction that \"sometimes will fail\"",
+   "links": [
+    "https://github.com/EricGuo5513/momask-codes",
+    "https://github.com/EricGuo5513/HumanML3D",
+    "https://amass.is.tue.mpg.de/license.html"
+   ]
+  },
+  {
+   "id": "kimodo-soma-rp-v1.2",
+   "verdict": "held",
+   "why": "The terms fit the game, but running it means accepting the NVIDIA and Meta licences. That is the owner's decision.",
+   "revision": "Weights 0e3c89024d896064b6851201373f7834784a386b (2026-10-13), code e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954 (2026-10-15)",
+   "code": "Apache-2.0",
+   "weights": "NVIDIA Open Model License, last modified 2025-10-24. The text encoder needs Meta Llama 3 8B Instruct, which is gated and has its own licence",
+   "datasets": "Bones Rigplay 1: 700 hours of proprietary optical capture. The card says all training data has provenance",
+   "performers": "Card: roughly equal numbers of male and female actors, no personal data. No consent document is linked",
+   "output": "NVIDIA claims no ownership. An output is not a Derivative Model",
+   "territory": "Global",
+   "redistribution": "Outputs: no limit found. Model: with licence and notice",
+   "commercial": "Yes",
+   "notices": "None required for outputs in the NVIDIA text. Llama 3 asks products that use it to show \"Built with Meta Llama 3\"",
+   "uncertainty": "Whether offline use of the Llama encoder triggers that notice. The user indemnifies NVIDIA for claims about outputs. NVIDIA's Trustworthy AI terms were not reviewed",
+   "published": "About 17 GB of video memory, or under 3 GB with the encoder on the CPU. Tested on Linux, Windows and NVIDIA cards. 10 s at 30 fps at most. The card warns of foot skating",
+   "links": [
+    "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2",
+    "https://github.com/nv-tlabs/kimodo",
+    "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+    "https://github.com/meta-llama/llama3/blob/main/LICENSE"
+   ]
+  },
+  {
+   "id": "kimodo-smplx-rp-v1",
+   "verdict": "rejected",
+   "why": "The checkpoint is under the NVIDIA R&D licence and uses the SMPL-X body.",
+   "revision": "Listed in the Kimodo README at e1c219c",
+   "code": "Apache-2.0",
+   "weights": "NVIDIA internal scientific R&D licence. Text not reviewed",
+   "datasets": "Bones Rigplay 1",
+   "performers": "As above",
+   "output": "Not reviewed",
+   "territory": "Not reviewed",
+   "redistribution": "Not reviewed",
+   "commercial": "Not established",
+   "notices": "Not reviewed",
+   "uncertainty": "Rejected on the licence title and SMPL-X alone",
+   "published": "None used",
+   "links": [
+    "https://github.com/nv-tlabs/kimodo"
+   ]
+  },
+  {
+   "id": "bones-seed",
+   "verdict": "held",
+   "why": "Usable only by academics and companies under 1,000,000 USD of yearly revenue, and the access form asks for personal details.",
+   "revision": "Hugging Face 2f59b2077b9da34dd4e43618e705c7cb962c9a66",
+   "code": "Not applicable",
+   "weights": "Not applicable",
+   "datasets": "142,220 recorded motions",
+   "performers": "No statement reviewed",
+   "output": "Results belong to the licensee, but may not include the raw data",
+   "territory": "No limit found in the passages read",
+   "redistribution": "Raw data: no",
+   "commercial": "Below the revenue limit, and it ends 30 days after passing it",
+   "notices": "Not established",
+   "uncertainty": "Whether a retargeted clip in a public game counts as redistributing data",
+   "published": "None used",
+   "links": [
+    "https://bones.studio/info/seed-license",
+    "https://huggingface.co/datasets/bones-studio/seed"
+   ]
+  },
+  {
+   "id": "cmu-mocap",
+   "verdict": "permitted",
+   "why": "Free to copy, modify and include in sold products. The recordings may not be resold directly, even converted.",
+   "revision": "Archived terms of 2026-11-25 (home) and 2026-12-07 (FAQ). The live site timed out",
+   "code": "Not applicable",
+   "weights": "Not applicable",
+   "datasets": "Direct recordings, Vicon at 120 Hz",
+   "performers": "Numbered subjects. No consent statement on the two pages read",
+   "output": "Recording itself",
+   "territory": "No limit found",
+   "redistribution": "FAQ: may be copied, modified or redistributed. Home page: no direct resale",
+   "commercial": "Yes, inside a product",
+   "notices": "Asked for in publications: \"The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.\"",
+   "uncertainty": "A clip offered on its own could be direct resale. Ship clips only inside the game",
+   "published": "None used",
+   "inputs": {
+    "69.asf": "c3019031ae5789b1d43d3bba424229ac544ccc68bb8c06e7d67bf75b1c41605f",
+    "69_16.amc": "2d9848b05cb7b69e7abe65f5405ec25f4971cfd764707560a3cb8bddad2afe91",
+    "143.asf": "6d7207da3bb9eceeaa32f23fb641b69f5836d11242b00c052e7d64f0cbe20a35",
+    "143_18.amc": "569b08c314d08e0d32e0474e2a69fc73f4c340f6cf773b174c06361250e2e9c5",
+    "143_25.amc": "23b09138701a3796592fc1bf16e31ac1cb4501a130f57f5f0dd2238fab0bd72c",
+    "141.asf": "e32993b8079c0914ed4d865ad53f7b9646398808855233e6f650d4f4417df2bb",
+    "141_16.amc": "755f065106adb3b40ba6bd118d6aa6f66858e2553851fa40b530705b12dee1ca"
+   },
+   "links": [
+    "http://web.archive.org/web/20261125080829/http://mocap.cs.cmu.edu/",
+    "http://web.archive.org/web/20261207122856/http://mocap.cs.cmu.edu/faqs.php"
+   ]
+  },
+  {
+   "id": "100style",
+   "verdict": "permitted",
+   "why": "CC BY 4.0. It has walks, runs, idles and transitions, but no greeting or sitting, so it cannot cover the brief.",
+   "revision": "Zenodo 8127870, 100STYLE.zip md5 3cf627852fd8192024c04a8d0ef49583",
+   "code": "Not applicable",
+   "weights": "Not applicable",
+   "datasets": "Direct recordings of 100 walking styles",
+   "performers": "One actor for every style. No consent statement found",
+   "output": "Recording itself",
+   "territory": "Worldwide",
+   "redistribution": "Yes, with credit and a note of changes",
+   "commercial": "Yes",
+   "notices": "\"The 100STYLE Dataset - Ian Mason\", with the licence link",
+   "uncertainty": "Not downloaded or measured. Partial downloads from Zenodo timed out",
+   "published": "Over 4 million frames in BVH",
+   "links": [
+    "https://zenodo.org/records/8127870",
+    "https://www.ianxmason.com/100style/"
+   ]
+  },
+  {
+   "id": "bandai-namco",
+   "verdict": "rejected",
+   "why": "CC BY-NC 4.0: no commercial use.",
+   "revision": "Repository README, 2026-12-21",
+   "code": "MIT viewer",
+   "weights": "Not applicable",
+   "datasets": "Direct recordings",
+   "performers": "Not reviewed",
+   "output": "Recording itself",
+   "territory": "Worldwide",
+   "redistribution": "Non-commercial only",
+   "commercial": "No",
+   "notices": "Credit",
+   "uncertainty": "None for this decision",
+   "published": "None used",
+   "links": [
+    "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset"
+   ]
+  },
+  {
+   "id": "lafan1",
+   "verdict": "rejected",
+   "why": "CC BY-NC-ND 4.0: no commercial use and no adaptations.",
+   "revision": "Repository README, 2026-12-21",
+   "code": "Not reviewed",
+   "weights": "Not applicable",
+   "datasets": "Direct recordings",
+   "performers": "Not reviewed",
+   "output": "Recording itself",
+   "territory": "Worldwide",
+   "redistribution": "Unmodified and non-commercial only",
+   "commercial": "No",
+   "notices": "Credit",
+   "uncertainty": "None for this decision",
+   "published": "None used",
+   "links": [
+    "https://github.com/ubisoft/ubisoft-laforge-animation-dataset"
+   ]
+  },
+  {
+   "id": "handkeyed",
+   "verdict": "permitted",
+   "why": "Original keys written for this project.",
+   "revision": "handkey.mjs in this folder",
+   "code": "Project",
+   "weights": "None",
+   "datasets": "None",
+   "performers": "None",
+   "output": "Project",
+   "territory": "Worldwide",
+   "redistribution": "Yes",
+   "commercial": "Yes",
+   "notices": "None",
+   "uncertainty": "Written by an AI agent. Copyright in such work varies by country",
+   "published": "None used",
+   "links": []
+  }
+ ]
+}

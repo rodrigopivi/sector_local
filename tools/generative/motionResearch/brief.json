@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "note": "Written on 2026-12-21 before any source was measured. Times in seconds, lengths in metres.",
+  "body": {"rig": "resident.mh14", "id": "reference", "stature": 1.65},
+  "actions": {
+    "wave": {"text": "Standing, raise the right hand beside the head, wave to someone ahead, lower it.", "seconds": [2, 6], "root": "fixed"},
+    "turn": {"text": "Standing, turn about 90 degrees on the spot by stepping, and stand again.", "seconds": [1, 4], "root": "yaw"},
+    "sit": {"text": "Standing in front of a seat, sit down and stay seated with the hands at rest.", "seconds": [2, 6], "root": "fixed"}
+  },
+  "measures": {
+    "slipMillimetres": "Travel of each foot while its sole is within 15 mm of the floor, counting the slower of heel and toe so that a pivot is free. The larger foot is reported.",
+    "sinkMillimetres": "Deepest sole point below the floor.",
+    "limitBreaks": "Frames with a joint outside the rig map limits.",
+    "peakTurnDegrees": "Largest joint rotation between frames at 30 per second."
+  }
+}
