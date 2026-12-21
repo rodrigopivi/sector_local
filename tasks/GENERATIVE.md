@@ -112,7 +112,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 ## Facial identity and animation
 
-Start GEN_25 as independent research alongside the framework kickoff. Keep GEN_07 on existing residents. The offline [GNM Shape](https://github.com/google/GNM/tree/main/gnm/shape) experiment must add zero startup bytes and no browser dependencies. Use fictional faces. Retain existing rigs, shared atlas and deterministic identities as controls. A research pass permits a compiler experiment only. Gate runtime adoption on QA_30 and scope integration files before claiming. Keep the campaign playable without optional head assets.
+[GEN_25 results](evidence/GEN_25/README.md) support an offline GEN_26 compiler experiment alongside framework development. Keep GEN_07 on existing residents. The offline [GNM Shape](https://github.com/google/GNM/tree/main/gnm/shape) experiment must add zero startup bytes and no browser dependencies. Use fictional faces. Retain existing rigs, shared atlas and deterministic identities as controls. A research pass permits a compiler experiment only. Gate runtime adoption on QA_30 and scope integration files before claiming. Keep the campaign playable without optional head assets.
 
 | Card | Requires | Deliverable |
 |---|---|---|
