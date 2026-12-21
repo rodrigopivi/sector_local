@@ -272,3 +272,32 @@ The [browser harness](boot.mjs) staged each actual startup in an inert, hidden f
 The separate same-document session probe returned to one baseline resource after 21 geometry and material disposals per renderer. All eight production launch checks passed. These probes cover different lifetimes. The full plaza still owns document listeners and animation loops. Live replacement within one document, including cancellation, weather and GPU teardown, remains open. No physical device measurements.
 
 Full npm test passed 695 of 698. GNM_INPUT was absent. Both keyboard bicycle timing assertions failed under load (20.45 and 21.85 ms riding). All three riding checks passed alone with `node --test --test-concurrency=1 tests/riding.integration.test.mjs` (17.05 and 16.94 ms riding). No test threshold changed.
+
+## Phase 8 • Interactive city switching in development
+
+Use `npm run dev` and open `/?citySwitch&city=harbor&quality=low`. Choose **Arequipa** to start at the plaza. Move around, select Tarde and Lluvia and try the switch back to Harbor. Throttle the network for a longer cancellation window. The active city has a gold button. Cancelar keeps its window, inputs, position and weather. Committing a city starts a fresh visit at its registered spawn. The first version supports ordinary play only. It forwards quality and reflections. Pilot links continue to use the ordinary launcher.
+
+### Lifetime
+
+The top document owns a SceneSession and the control bar. Every city gets a same-origin child document so existing global input, audio and animation hooks remain scoped to that visit. This is lifetime isolation for trusted bundled code. Both documents share storage. Only IDs from the host registry can be selected and the launcher validates the installed ID and anchors. Candidates start hidden and inert, with a 90 second deadline. After the entry resolves and a frame elapses, only the current ticket can make its document visible. Failed and superseded candidates are retired. Removal runs even if the renderer's disposal fails. Switching is opt-in on the development server. Ordinary links do not use frames.
+
+This design temporarily needs two rendering contexts and may compete with the active scene during preparation. A hidden document can still run code. Future adapters that write saves during setup must defer those writes to activation. Renderer disposal counts do not establish GPU memory reclamation. The test does not establish seamless in-place replacement in one scene or physical phone performance.
+
+### Reproduce
+
+```sh
+node --test tests/sz_01.test.mjs
+node tasks/evidence/SZ_01/imports.mjs
+npm test
+node tasks/evidence/SZ_01/switch.mjs qa-output/SZ_01/fresh-switch-run
+```
+
+The focused suite passed 15/15. The production import audit passed. All 39 output files (27,428,445 bytes) were byte-identical to the build at 09e0b65 including GEN_39 and ART_33. The switcher adds no production frame work or shipped assets.
+
+### Results
+
+The [switch test](switch.mjs) used headless Chrome, low quality, WebGPU 960×600 and WebGL 2 390×844 with emulated touch. Five successful entries and one injected failure after Harbor's first draw produced six initialized renderers and five completed disposal calls per backend. One visible game document remained. The probe also rejected an unknown ID, blocked the Arequipa module, blocked the Harbor manifest and cancelled a stalled manifest before releasing the delayed response. Harbor-first startup showed no detected Arequipa assets. Both backends preserved feet, local storage, camera within 0.001 and rain on rollback. Keyboard and touch moved the player afterwards. Returning to Arequipa after a successful switch started dry at (0, 0.055, 35).
+
+[Matched images](phase8) show the Cathedral and player framed alike before and after failure. The status fits beside both buttons at 390 px. The touch pad, weather toggle and pause controls stay accessible. Rain ripples and background activity advance between captures. The new bar takes 44 px of vertical space, which is noticeable in portrait. Median frame interval was 16.7 ms in each 60-frame sample. Before and after rollback, p95 was 16.8 and 16.7 ms on WebGPU, 16.7 and 16.8 ms on WebGL 2. These samples exclude switch time and are display-capped.
+
+The project suite passed 715/719. Optional GNM and Anny model inputs were absent. The two known keyboard bicycle frame limits failed (22.47 and 20.55 ms riding). ART_33 recorded the same two failures before this phase. No thresholds changed.
