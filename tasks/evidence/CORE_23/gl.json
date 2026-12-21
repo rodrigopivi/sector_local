@@ -1,0 +1,1176 @@
+{
+  "chrome": "159.0.8154.110",
+  "samples": [
+    {
+      "quality": "low",
+      "fault": null,
+      "blocked": [],
+      "external": [],
+      "errors": [],
+      "byMove": 20557288,
+      "total": 20557288,
+      "backend": "WebGL 2",
+      "moveMs": 9630,
+      "residents": "ready",
+      "paving": "low",
+      "footer": "Maqueta · WebGL 2",
+      "requests": [
+        {
+          "path": "index.html",
+          "start": 0,
+          "end": 4,
+          "transfer": 916,
+          "body": 616,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-BSliZiRa.css",
+          "start": 11,
+          "end": 16,
+          "transfer": 2629,
+          "body": 2329,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-CAmA2bp1.js",
+          "start": 11,
+          "end": 37,
+          "transfer": 411202,
+          "body": 410902,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "start": 186,
+          "end": 192,
+          "transfer": 867061,
+          "body": 866761,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "start": 186,
+          "end": 191,
+          "transfer": 139832,
+          "body": 139532,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "start": 186,
+          "end": 193,
+          "transfer": 808141,
+          "body": 807841,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "start": 186,
+          "end": 193,
+          "transfer": 143340,
+          "body": 143040,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "start": 186,
+          "end": 194,
+          "transfer": 1962215,
+          "body": 1961915,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "start": 186,
+          "end": 192,
+          "transfer": 114941,
+          "body": 114641,
+          "byMove": true
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "start": 186,
+          "end": 194,
+          "transfer": 623990,
+          "body": 623690,
+          "byMove": true
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "start": 196,
+          "end": 197,
+          "transfer": 275274,
+          "body": 274974,
+          "byMove": true
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "start": 196,
+          "end": 198,
+          "transfer": 578410,
+          "body": 578110,
+          "byMove": true
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "start": 196,
+          "end": 197,
+          "transfer": 47091,
+          "body": 46791,
+          "byMove": true
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "start": 533,
+          "end": 684,
+          "transfer": 4724077,
+          "body": 4723777,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "start": 533,
+          "end": 537,
+          "transfer": 1363238,
+          "body": 1362938,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "start": 533,
+          "end": 538,
+          "transfer": 1629416,
+          "body": 1629116,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "start": 533,
+          "end": 538,
+          "transfer": 1315320,
+          "body": 1315020,
+          "byMove": true
+        },
+        {
+          "path": "assets/residents-BMI9jiqD.bin",
+          "start": 8650,
+          "end": 8800,
+          "transfer": 4033372,
+          "body": 4033072,
+          "byMove": true
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "start": 8654,
+          "end": 8655,
+          "transfer": 93955,
+          "body": 93655,
+          "byMove": true
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "start": 8654,
+          "end": 8656,
+          "transfer": 832690,
+          "body": 832390,
+          "byMove": true
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "start": 8654,
+          "end": 8656,
+          "transfer": 590178,
+          "body": 589878,
+          "byMove": true
+        }
+      ]
+    },
+    {
+      "quality": "high",
+      "fault": null,
+      "blocked": [],
+      "external": [],
+      "errors": [],
+      "byMove": 24968427,
+      "total": 24968427,
+      "backend": "WebGL 2",
+      "moveMs": 3672,
+      "residents": "ready",
+      "paving": "high",
+      "footer": "Maqueta · WebGL 2",
+      "requests": [
+        {
+          "path": "index.html",
+          "start": 0,
+          "end": 1,
+          "transfer": 916,
+          "body": 616,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-CAmA2bp1.js",
+          "start": 7,
+          "end": 30,
+          "transfer": 411202,
+          "body": 410902,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-BSliZiRa.css",
+          "start": 7,
+          "end": 11,
+          "transfer": 2629,
+          "body": 2329,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "start": 178,
+          "end": 184,
+          "transfer": 867061,
+          "body": 866761,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "start": 178,
+          "end": 181,
+          "transfer": 139832,
+          "body": 139532,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "start": 178,
+          "end": 182,
+          "transfer": 143340,
+          "body": 143040,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "start": 178,
+          "end": 182,
+          "transfer": 114941,
+          "body": 114641,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "start": 178,
+          "end": 183,
+          "transfer": 808141,
+          "body": 807841,
+          "byMove": true
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "start": 178,
+          "end": 184,
+          "transfer": 623990,
+          "body": 623690,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "start": 178,
+          "end": 184,
+          "transfer": 1962215,
+          "body": 1961915,
+          "byMove": true
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "start": 186,
+          "end": 189,
+          "transfer": 275274,
+          "body": 274974,
+          "byMove": true
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "start": 186,
+          "end": 189,
+          "transfer": 578410,
+          "body": 578110,
+          "byMove": true
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "start": 186,
+          "end": 188,
+          "transfer": 47091,
+          "body": 46791,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "start": 520,
+          "end": 525,
+          "transfer": 1315320,
+          "body": 1315020,
+          "byMove": true
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "start": 520,
+          "end": 673,
+          "transfer": 4724077,
+          "body": 4723777,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "start": 520,
+          "end": 524,
+          "transfer": 1363238,
+          "body": 1362938,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "start": 520,
+          "end": 524,
+          "transfer": 1629416,
+          "body": 1629116,
+          "byMove": true
+        },
+        {
+          "path": "assets/residents-BMI9jiqD.bin",
+          "start": 3220,
+          "end": 3288,
+          "transfer": 4033372,
+          "body": 4033072,
+          "byMove": true
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "start": 3224,
+          "end": 3225,
+          "transfer": 93955,
+          "body": 93655,
+          "byMove": true
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "start": 3224,
+          "end": 3226,
+          "transfer": 832690,
+          "body": 832390,
+          "byMove": true
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "start": 3224,
+          "end": 3226,
+          "transfer": 590178,
+          "body": 589878,
+          "byMove": true
+        },
+        {
+          "path": "assets/textureLoader-BuLuzxrT.js",
+          "start": 3254,
+          "end": 3256,
+          "transfer": 24704,
+          "body": 24404,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "start": 3332,
+          "end": 3336,
+          "transfer": 1338263,
+          "body": 1337963,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "start": 3332,
+          "end": 3336,
+          "transfer": 1265925,
+          "body": 1265625,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "start": 3332,
+          "end": 3336,
+          "transfer": 1239145,
+          "body": 1238845,
+          "byMove": true
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "start": 3617,
+          "end": 3619,
+          "transfer": 15469,
+          "body": 15169,
+          "byMove": true
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "start": 3617,
+          "end": 3619,
+          "transfer": 527633,
+          "body": 527333,
+          "byMove": true
+        }
+      ]
+    },
+    {
+      "quality": "low",
+      "fault": "delay",
+      "blocked": [],
+      "external": [],
+      "errors": [],
+      "byMove": 16523916,
+      "total": 20557288,
+      "backend": "WebGL 2",
+      "moveMs": 3418,
+      "residents": "ready",
+      "paving": "low",
+      "footer": "Maqueta · WebGL 2",
+      "requests": [
+        {
+          "path": "index.html",
+          "start": 0,
+          "end": 2,
+          "transfer": 916,
+          "body": 616,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-CAmA2bp1.js",
+          "start": 4,
+          "end": 26,
+          "transfer": 411202,
+          "body": 410902,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-BSliZiRa.css",
+          "start": 4,
+          "end": 7,
+          "transfer": 2629,
+          "body": 2329,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "start": 174,
+          "end": 178,
+          "transfer": 867061,
+          "body": 866761,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "start": 174,
+          "end": 179,
+          "transfer": 1962215,
+          "body": 1961915,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "start": 174,
+          "end": 179,
+          "transfer": 808141,
+          "body": 807841,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "start": 174,
+          "end": 177,
+          "transfer": 139832,
+          "body": 139532,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "start": 174,
+          "end": 181,
+          "transfer": 143340,
+          "body": 143040,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "start": 174,
+          "end": 181,
+          "transfer": 114941,
+          "body": 114641,
+          "byMove": true
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "start": 174,
+          "end": 183,
+          "transfer": 623990,
+          "body": 623690,
+          "byMove": true
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "start": 185,
+          "end": 187,
+          "transfer": 275274,
+          "body": 274974,
+          "byMove": true
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "start": 185,
+          "end": 187,
+          "transfer": 578410,
+          "body": 578110,
+          "byMove": true
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "start": 185,
+          "end": 187,
+          "transfer": 47091,
+          "body": 46791,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "start": 513,
+          "end": 517,
+          "transfer": 1315320,
+          "body": 1315020,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "start": 513,
+          "end": 518,
+          "transfer": 1629416,
+          "body": 1629116,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "start": 513,
+          "end": 517,
+          "transfer": 1363238,
+          "body": 1362938,
+          "byMove": true
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "start": 513,
+          "end": 659,
+          "transfer": 4724077,
+          "body": 4723777,
+          "byMove": true
+        },
+        {
+          "path": "assets/residents-BMI9jiqD.bin",
+          "start": 3228,
+          "end": 6237,
+          "transfer": 4033372,
+          "body": 4033072,
+          "byMove": false
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "start": 3231,
+          "end": 3236,
+          "transfer": 832690,
+          "body": 832390,
+          "byMove": true
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "start": 3231,
+          "end": 3234,
+          "transfer": 93955,
+          "body": 93655,
+          "byMove": true
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "start": 3231,
+          "end": 3235,
+          "transfer": 590178,
+          "body": 589878,
+          "byMove": true
+        }
+      ]
+    },
+    {
+      "quality": "low",
+      "fault": "hdr",
+      "blocked": [
+        "/assets/kiara_1_dawn_2k-UCgBu0ch.hdr"
+      ],
+      "external": [],
+      "errors": [],
+      "byMove": null,
+      "total": 10283016,
+      "moveMs": null,
+      "footer": "No se pudo cargar la plaza. Recarga la página para volver a intentarlo.",
+      "requests": [
+        {
+          "path": "index.html",
+          "start": 0,
+          "end": 2,
+          "transfer": 916,
+          "body": 616,
+          "byMove": false
+        },
+        {
+          "path": "assets/index-BSliZiRa.css",
+          "start": 4,
+          "end": 7,
+          "transfer": 2629,
+          "body": 2329,
+          "byMove": false
+        },
+        {
+          "path": "assets/index-CAmA2bp1.js",
+          "start": 4,
+          "end": 27,
+          "transfer": 411202,
+          "body": 410902,
+          "byMove": false
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "start": 177,
+          "end": 182,
+          "transfer": 1962215,
+          "body": 1961915,
+          "byMove": false
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "start": 177,
+          "end": 181,
+          "transfer": 867061,
+          "body": 866761,
+          "byMove": false
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "start": 177,
+          "end": 184,
+          "transfer": 808141,
+          "body": 807841,
+          "byMove": false
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "start": 177,
+          "end": 184,
+          "transfer": 139832,
+          "body": 139532,
+          "byMove": false
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "start": 177,
+          "end": 184,
+          "transfer": 143340,
+          "body": 143040,
+          "byMove": false
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "start": 177,
+          "end": 184,
+          "transfer": 114941,
+          "body": 114641,
+          "byMove": false
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "start": 177,
+          "end": 187,
+          "transfer": 623990,
+          "body": 623690,
+          "byMove": false
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "start": 189,
+          "end": 191,
+          "transfer": 275274,
+          "body": 274974,
+          "byMove": false
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "start": 189,
+          "end": 191,
+          "transfer": 578410,
+          "body": 578110,
+          "byMove": false
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "start": 189,
+          "end": 191,
+          "transfer": 47091,
+          "body": 46791,
+          "byMove": false
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "start": 522,
+          "end": 524,
+          "transfer": 0,
+          "body": 0,
+          "byMove": false
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "start": 522,
+          "end": 528,
+          "transfer": 1315320,
+          "body": 1315020,
+          "byMove": false
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "start": 522,
+          "end": 527,
+          "transfer": 1363238,
+          "body": 1362938,
+          "byMove": false
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "start": 522,
+          "end": 528,
+          "transfer": 1629416,
+          "body": 1629116,
+          "byMove": false
+        }
+      ]
+    },
+    {
+      "quality": "low",
+      "fault": "residents",
+      "blocked": [
+        "/assets/residents-BMI9jiqD.bin"
+      ],
+      "external": [],
+      "errors": [],
+      "byMove": 16523916,
+      "total": 16523916,
+      "backend": "WebGL 2",
+      "moveMs": 3467,
+      "residents": "failed",
+      "paving": "low",
+      "footer": "Maqueta · WebGL 2",
+      "requests": [
+        {
+          "path": "index.html",
+          "start": 0,
+          "end": 2,
+          "transfer": 916,
+          "body": 616,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-BSliZiRa.css",
+          "start": 4,
+          "end": 7,
+          "transfer": 2629,
+          "body": 2329,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-CAmA2bp1.js",
+          "start": 4,
+          "end": 27,
+          "transfer": 411202,
+          "body": 410902,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "start": 176,
+          "end": 181,
+          "transfer": 1962215,
+          "body": 1961915,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "start": 176,
+          "end": 180,
+          "transfer": 867061,
+          "body": 866761,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "start": 177,
+          "end": 181,
+          "transfer": 808141,
+          "body": 807841,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "start": 177,
+          "end": 180,
+          "transfer": 139832,
+          "body": 139532,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "start": 177,
+          "end": 183,
+          "transfer": 143340,
+          "body": 143040,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "start": 177,
+          "end": 184,
+          "transfer": 114941,
+          "body": 114641,
+          "byMove": true
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "start": 177,
+          "end": 189,
+          "transfer": 623990,
+          "body": 623690,
+          "byMove": true
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "start": 191,
+          "end": 193,
+          "transfer": 275274,
+          "body": 274974,
+          "byMove": true
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "start": 191,
+          "end": 193,
+          "transfer": 578410,
+          "body": 578110,
+          "byMove": true
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "start": 191,
+          "end": 193,
+          "transfer": 47091,
+          "body": 46791,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "start": 531,
+          "end": 535,
+          "transfer": 1315320,
+          "body": 1315020,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "start": 531,
+          "end": 536,
+          "transfer": 1363238,
+          "body": 1362938,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "start": 531,
+          "end": 535,
+          "transfer": 1629416,
+          "body": 1629116,
+          "byMove": true
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "start": 531,
+          "end": 686,
+          "transfer": 4724077,
+          "body": 4723777,
+          "byMove": true
+        },
+        {
+          "path": "assets/residents-BMI9jiqD.bin",
+          "start": 3277,
+          "end": 3281,
+          "transfer": 0,
+          "body": 0,
+          "byMove": true
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "start": 3280,
+          "end": 3282,
+          "transfer": 93955,
+          "body": 93655,
+          "byMove": true
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "start": 3280,
+          "end": 3283,
+          "transfer": 832690,
+          "body": 832390,
+          "byMove": true
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "start": 3280,
+          "end": 3284,
+          "transfer": 590178,
+          "body": 589878,
+          "byMove": true
+        }
+      ]
+    },
+    {
+      "quality": "high",
+      "fault": "ktx2",
+      "blocked": [
+        "/assets/arm-CAD1jDOp.ktx2"
+      ],
+      "external": [],
+      "errors": [],
+      "byMove": 23729282,
+      "total": 23729282,
+      "backend": "WebGL 2",
+      "moveMs": 3743,
+      "residents": "ready",
+      "paving": "fallback",
+      "footer": "Maqueta · WebGL 2",
+      "requests": [
+        {
+          "path": "index.html",
+          "start": 0,
+          "end": 2,
+          "transfer": 916,
+          "body": 616,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-CAmA2bp1.js",
+          "start": 4,
+          "end": 27,
+          "transfer": 411202,
+          "body": 410902,
+          "byMove": true
+        },
+        {
+          "path": "assets/index-BSliZiRa.css",
+          "start": 4,
+          "end": 7,
+          "transfer": 2629,
+          "body": 2329,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "start": 177,
+          "end": 182,
+          "transfer": 867061,
+          "body": 866761,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "start": 177,
+          "end": 182,
+          "transfer": 1962215,
+          "body": 1961915,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "start": 177,
+          "end": 186,
+          "transfer": 808141,
+          "body": 807841,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "start": 177,
+          "end": 186,
+          "transfer": 139832,
+          "body": 139532,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "start": 177,
+          "end": 186,
+          "transfer": 143340,
+          "body": 143040,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "start": 177,
+          "end": 186,
+          "transfer": 114941,
+          "body": 114641,
+          "byMove": true
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "start": 177,
+          "end": 188,
+          "transfer": 623990,
+          "body": 623690,
+          "byMove": true
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "start": 189,
+          "end": 191,
+          "transfer": 578410,
+          "body": 578110,
+          "byMove": true
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "start": 189,
+          "end": 191,
+          "transfer": 275274,
+          "body": 274974,
+          "byMove": true
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "start": 189,
+          "end": 191,
+          "transfer": 47091,
+          "body": 46791,
+          "byMove": true
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "start": 522,
+          "end": 675,
+          "transfer": 4724077,
+          "body": 4723777,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "start": 522,
+          "end": 526,
+          "transfer": 1315320,
+          "body": 1315020,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "start": 522,
+          "end": 526,
+          "transfer": 1629416,
+          "body": 1629116,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "start": 522,
+          "end": 527,
+          "transfer": 1363238,
+          "body": 1362938,
+          "byMove": true
+        },
+        {
+          "path": "assets/residents-BMI9jiqD.bin",
+          "start": 3285,
+          "end": 3354,
+          "transfer": 4033372,
+          "body": 4033072,
+          "byMove": true
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "start": 3289,
+          "end": 3291,
+          "transfer": 93955,
+          "body": 93655,
+          "byMove": true
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "start": 3289,
+          "end": 3293,
+          "transfer": 832690,
+          "body": 832390,
+          "byMove": true
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "start": 3289,
+          "end": 3293,
+          "transfer": 590178,
+          "body": 589878,
+          "byMove": true
+        },
+        {
+          "path": "assets/textureLoader-BuLuzxrT.js",
+          "start": 3321,
+          "end": 3326,
+          "transfer": 24704,
+          "body": 24404,
+          "byMove": true
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "start": 3398,
+          "end": 3401,
+          "transfer": 1338263,
+          "body": 1337963,
+          "byMove": true
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "start": 3398,
+          "end": 3401,
+          "transfer": 1265925,
+          "body": 1265625,
+          "byMove": true
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "start": 3398,
+          "end": 3399,
+          "transfer": 0,
+          "body": 0,
+          "byMove": true
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "start": 3686,
+          "end": 3690,
+          "transfer": 527633,
+          "body": 527333,
+          "byMove": true
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "start": 3686,
+          "end": 3690,
+          "transfer": 15469,
+          "body": 15169,
+          "byMove": true
+        }
+      ]
+    }
+  ]
+}
