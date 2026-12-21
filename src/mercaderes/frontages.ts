@@ -1,6 +1,7 @@
 import type {shopSigns} from '../santaCatalina/shops'
 import type {StreetBatch} from '../streetFacade'
 import {market,runs} from './route'
+import {FRONTS,RIM,dressWindow,tradeOf,windowSeed,type Trade} from './displays'
 
 // The references identify the bank and its clock as one address (217).
 // World X is a visual estimate, independent of the address number.
@@ -190,20 +191,11 @@ function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:Return
       }
       for(const sign of [-1,1])box(u+sign*.12,1.13,-.23,.046,.4,.055,brass)
     }else{
-      pane(u,1.55,-.46,d,2.31,(seed+i)%3!==0)
-      box(u,.23,-.22,d,.45,.51,tint)
-      for(const s of [-1,1])box(u+s*d*.23,1.54,-.4,.057,2.22,.07,tint)
-      // Recess the shelves behind the shop line. Silhouette the stock
-      // against the panes, leaving the transoms clear at night.
-      for(const y of [.53,1.24]){
-        box(u,y,-.24,d-.04,.065,.34,wood)
-        const n=Math.floor(d/.28)
-        for(let k=0;k<n;k++){
-          const a=(k+.5-n/2)*.27
-          const h=.22+((seed+i*7+k*3+Math.round(y))%5)*.063
-          box(u+a,y+.033+h/2,-.26,.21,h,.16,[0xefd5a4,0x854136,0x36504b,0xc99058][(k+seed)%4]!)
-        }
-      }
+      // ENV_58: each window is dressed for the trade on the sign of its
+      // half of the front, behind that trade's own stall riser and bars.
+      const lit=(seed+i)%3!==0
+      pane(u,1.55,-.46,d,2.31,lit)
+      dress(m,f,u,d,tradeOf(seed,i,n,entry),windowSeed(seed,f.x,i),(i+seed)%2?-1:1,lit)
       box(u,2.61,-.22,d-.25,.043,.07,0xffdda2)
     }
     if(closed)for(let j=-3;j<=3;j++)box(u+j*d/8,3.1,-.29,.032,.67,.046,iron)
@@ -214,6 +206,44 @@ function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:Return
         box(u,3.88,.13,w+.09,.43,.19,color)
       }
       for(let j=-3;j<=3;j++)box(u+j*.23,4.65,.052,.11,.31,.08,white)
+    }
+  }
+}
+
+// One shop window: stall riser, glazing bars and the goods from displays.ts,
+// all in the block's masonry batch. Lit windows glow on joinery and panels.
+function dress(m:StreetBatch,f:typeof parcels[number],u:number,d:number,trade:Trade,seed:number,mirror:number,lit:boolean){
+  const {riser,tint,stone,panels,bars,rails}=FRONTS[trade]
+  // A lit window warms its joinery and panels at every height: the spill
+  // reaches full strength for anything above lightY (streetFacade.ts).
+  const light=lit?.2:0
+  const at=(a:number,v:number)=>[f.x+a*f.nz+v*f.nx,f.z-a*f.nx+v*f.nz] as const
+  const box=(a:number,y:number,v:number,w:number,h:number,depth:number,c:number,cut?:'plinth'|'surround',slope=0,yaw=0)=>{
+    const [x,z]=at(a,v),cos=Math.cos(yaw),sin=Math.sin(yaw)
+    m.box(x,y,z,f.nx*cos-f.nz*sin,f.nx*sin+f.nz*cos,w,h,depth,c,cut,0,light,slope)
+  }
+  box(u,riser/2,-.22,d,riser,.51,stone??tint,stone?'plinth':undefined)
+  if(panels){
+    const count=Math.max(1,Math.round(d/1.25))
+    for(let k=0;k<count;k++){
+      const [x,z]=at(u+(k+.5-count/2)*d/count,.035+RIM)
+      m.raised(x,riser/2,z,f.nx,f.nz,d/count-.12,riser-.16,panels,light)
+    }
+  }
+  // Close the gap under the lit backing above a low riser.
+  if(riser<.395)box(u,(riser+.4)/2,-.44,d,.4-riser,0,stone??tint)
+  // Joinery seen only from the street: no backs, and no caps on the bars.
+  box(u,riser+.015,-.06,d,.03,.05,tint,'surround')
+  for(const b of bars)box(u+b*d,(riser+2.66)/2,-.055,.04,2.66-riser,.035,tint,'surround')
+  for(const y of rails)box(u,y,-.055,d,.035,.035,tint,'surround')
+  for(const p of dressWindow(trade,{width:d,floor:riser,seed,mirror,lit})){
+    if(p.kind==='box')box(u+p.u,p.y,p.v,p.w,p.h,p.d,p.c,undefined,p.slope,p.yaw)
+    else if(p.kind==='panel'){
+      const [x,z]=at(u+p.u,p.v)
+      m.raised(x,p.y,z,f.nx,f.nz,p.w,p.h,p.c,light)
+    }else{
+      const [x,z]=at(u+p.u,p.v)
+      m.petal(x,p.y,z,f.nx,f.nz,p.angle,p.length,p.width,p.depth,p.c)
     }
   }
 }
