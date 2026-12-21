@@ -18,7 +18,12 @@ const audit={name:'renderer-lifetime',enforce:'pre',transform(code,id){
     `
   }
   if(!id.endsWith('/src/renderer.ts'))return
-  return code.replace('function configure(renderer: WebGPURenderer) {',match=>match+`
+  const guard=`
+    import { TSL as engine } from 'three/webgpu'
+    import { cameraViewMatrix as view } from 'three/tsl'
+    if (engine.cameraViewMatrix !== view) throw Error('Multiple Three.js shader graphs')
+  `
+  return guard+code.replace('function configure(renderer: WebGPURenderer) {',match=>match+`
     const counters=parent.__renderers??={started:0,disposed:0}
     counters.started++
     const dispose=renderer.dispose.bind(renderer)

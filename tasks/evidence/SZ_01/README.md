@@ -301,3 +301,9 @@ The [switch test](switch.mjs) used headless Chrome, low quality, WebGPU 960×600
 [Matched images](phase8) show the Cathedral and player framed alike before and after failure. The status fits beside both buttons at 390 px. The touch pad, weather toggle and pause controls stay accessible. Rain ripples and background activity advance between captures. The new bar takes 44 px of vertical space, which is noticeable in portrait. Median frame interval was 16.7 ms in each 60-frame sample. Before and after rollback, p95 was 16.8 and 16.7 ms on WebGPU, 16.7 and 16.8 ms on WebGL 2. These samples exclude switch time and are display-capped.
 
 The project suite passed 715/719. Optional GNM and Anny model inputs were absent. The two known keyboard bicycle frame limits failed (22.47 and 20.55 ms riding). ART_33 recorded the same two failures before this phase. No thresholds changed.
+
+## Final integration review
+
+On 1833d94 the 24 focused city and pack tests, opening design check, graph audit and detached disposal probe passed. The canonical development server exposed an additional failure after rain activation. Vite discovered a nested QA worktree's index and bundled its Three.js for TSL separately from the renderer. The WGSL compiler rejected a duplicate camera uniform named render.cameraViewMatrix_1. The isolated checkout had concealed this problem.
+
+Restrict dependency discovery to index.html and deduplicate Three.js. The switch probe now checks cameraViewMatrix identity across the two module entries. The canonical checkout with nested worktrees passed the WebGPU and WebGL 2 switching sequence under this configuration. Production files matched byte for byte. This gate covers the shared city modules and registered adapters. Individual Arequipa builders and the legacy pilot entry still depend on Arequipa. Retain physical hardware and peak memory checks for rollout.
