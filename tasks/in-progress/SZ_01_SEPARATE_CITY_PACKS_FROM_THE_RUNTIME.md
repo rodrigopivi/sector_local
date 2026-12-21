@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: QA_28, SZ_13, GEN_33, SZ_15
 Priority: required
 Owner: codex
-Writes: src/main.ts, src/cities/arequipa, src/follow.ts, src/generative/camera/pilot.ts, src/generative/adapters/frontage.ts, src/generative/adapters/bicycle.ts, src/generative/adapters/resident.ts, src/generative/city, src/generative/pilot.ts, src/generative/validate.ts, content/cities/arequipa/manifest.json, content/fixtures/cities, tests/sz_01.test.mjs, tests/gen_03.test.mjs, tools/generative/compile.mjs, tools/generative/packagePilot.mjs, src/generative/pilotCity.ts, tsconfig.json, tasks/evidence/SZ_01
+Writes: src/main.ts, src/walk.ts, tests/debug.test.mjs, tests/pigeons.test.mjs, tests/pedestrians.test.mjs, tools/generative/baseline.mjs, src/cities/arequipa, src/follow.ts, src/generative/camera/pilot.ts, src/generative/adapters/frontage.ts, src/generative/adapters/bicycle.ts, src/generative/adapters/resident.ts, src/generative/city, src/generative/pilot.ts, src/generative/validate.ts, content/cities/arequipa/manifest.json, content/fixtures/cities, tests/sz_01.test.mjs, tests/gen_03.test.mjs, tools/generative/compile.mjs, tools/generative/packagePilot.mjs, src/generative/pilotCity.ts, tsconfig.json, tasks/evidence/SZ_01
 Blocked by: none
 
 ## Outcome
