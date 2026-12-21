@@ -113,7 +113,14 @@ The pixel count includes ordinary collar, cuff and hem edges, so compare arms ra
 
 ## Visual critique
 
-Written by Iris, an AI agent. **A human critique is still needed** to satisfy the card.
+**Human critique (project owner, 2026-12-21), on the seated and walking views:** the arm position looks too robotic, not natural.
+
+- This applies to every column, including the shipped control, so it does not separate Anny from our body. The poses come from `src/pedestrians.ts`.
+- Seated, both arms use the same fixed shoulder and elbow angles. The hands hover above the thighs instead of resting on them.
+- The hands keep the splayed fingers of the rest pose, because the 14-bone rig has no wrist or finger bones.
+- The fix is a runtime pose change, outside this card's paths. It needs its own card.
+
+Notes by Iris, an AI agent:
 
 - [standing-front.jpg](standing-front.jpg): the arms are hard to tell apart. Anny is slightly broader at the waist and shoulders.
 - [walk-seated-side.jpg](walk-seated-side.jpg): the strides match. Short Anny's knee sits lower. Cloth is ragged under the seat in every arm.
@@ -151,4 +158,5 @@ node --test tests/gen_38.test.mjs
 
 - **GEN_39:** use the shipped 14-bone resident as the control.
 - **GEN_45:** build the wardrobe matrix on the current body basis. Give seated hips and short residents extra attention; both are weak today without Anny.
+- **New card (proposed):** natural resident arms. Rest seated hands on the thighs for each body, vary left and right, and relax the hand shape and walking swing.
 - **QA_31:** there is no Anny adoption to gate.
