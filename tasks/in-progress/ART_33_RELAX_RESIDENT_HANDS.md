@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ART_14, ART_17, GEN_39
 Priority: optional
 Owner: iris
-Writes: src/pedestrians.ts, tools/residents/relax_hands.py, src/residents/residents.bin, src/residents/README.md, tests/art_33.test.mjs, tasks/evidence/ART_33
+Writes: src/pedestrians.ts, tools/residents/relax_hands.py, src/residents/residents.bin, src/residents/README.md, tests/art_33.test.mjs, tests/gen_07.test.mjs, tasks/evidence/ART_33
 Blocked by: none
 
 ## Outcome
