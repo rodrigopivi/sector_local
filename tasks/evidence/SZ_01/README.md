@@ -132,3 +132,63 @@ node --test --test-timeout=60000 tests/traversal.test.mjs
 Built a separate scratch copy of this phase with only src/main.ts, src/generative/launchRecovery.ts and tests/gen_34.test.mjs overlaid from c1c973b. No edits to the GEN_34 worktree. In that copy run npm run build followed by `GEN34_REPORT=report.json node --test tests/gen_34.test.mjs`.
 
 All four tests passed. The [combined browser report](phase4-recovery.json) covers 10 failures with and without &play on WebGPU and WebGL 2. The failed links restored the ordinary walking spawn and allowed movement. The bilingual notice could be dismissed, sentinel saves were unchanged and the unknown name made no pack request. Valid encounters kept their own spawn. The test also checked the ordinary tour. This is an integration rehearsal against the code commit, pending the final GEN_34 evidence handoff.
+
+## Phase 5 • Opening missions and city independence
+
+The registered Arequipa pilot remains an INTERACT greeting. Its three published selections inherit weather, use the shop entry and grant only pilot.greeted. The Night preset changes presentation. It does not grant campaign weather control. Harbor is a lifecycle fixture.
+
+### Opening review
+
+[Design rows 1–2](../../../GAME_DESIGN_PLAN.md#L50) govern the following review. IDs come from the [planning study](../SZ_14/opening.json) and remain provisional.
+
+| Mission | Location and climate | Objective evidence needed | Attempt access and durable payoff |
+| --- | --- | --- | --- |
+| M01 Operation Clean Plaza | Plaza de Armas, Bright Day. Bind plaza.admin outside the Cathedral. | Administrator or mayor hires the player. Count distinct qualifying flock departures by home. Resolve civilian panic before awarding the silenced-air-rifle bonus. Preserve valid progress after panic. | Loan air rifle and mission aim. Revoke on exit. Grant Air Rifle / Silenced Pistol and cash once on completion. Keep the weapon choice, amounts and bonus configurable. |
+| M02 Tourist Takedown | Fountain in the Plaza, then Portales and alleys, Sunny Afternoon. Bind fountain.north and verify the study route with actors. | The pickpocket takes the tourist's gear. Allow sprint-tackle or disable. Require recovery of the gear. Test losing and reacquiring the runner. | Loan tackle and mission disable. Revoke on exit. Grant Sprint-Tackle and Stamina Upgrade once on completion. |
+
+Neither mission has a registered objective, climate, published trigger or pilot reward flag. The [offline check](opening.mjs) compares both complete design rows, checks the proposed transition and reward fields, and verifies 24 isolated rejections across the three published variants. Each mutation must fail at the affected field. This is a compatibility check, not mission execution. Do not add campaign rewards to the pilot flag store.
+
+- GEN_20 owns the campaign graph, acceptance checkpoints, retry, reward transactions and durable transitions M01 → M02 → M03.
+- SZ_02 owns reversible climate, scope-limited equipment, controls and camera. Keep general FPS locked. Restore the destination mode on abort.
+- SZ_03 needs both systems and CORE_05. Recheck ambient scares, bonus ordering, pursuit and recovery on both renderers, including retry and reload. No interior encounter is authorized by either opening mission.
+
+### Lifecycle and imports
+
+The failure injection reproduced two stranded crowd obstacles when walking cleanup threw. Independent cleanup callbacks now remove the keeper and bicycle obstacles even when the walking callback fails. The test preserves an unrelated blocker and checks one error report. A separate test supersedes a Night request that ignores cancellation. Its late response cannot replace Portales or create another bicycle.
+
+The [production graph check](imports.mjs) follows Vite's resolved static and dynamic edges before tree shaking. All five shared city modules reached zero selected city files. The bicycle, frontage and resident adapters still reach five, four and one respectively. The opt-in pilot reaches 24 via the Arequipa market. The ordinary entry imports the plaza directly. Harbor stays outside the shipped graph. This audit cannot detect data passed through callbacks or prove whole-world independence.
+
+### Startup handoff after GEN_34
+
+1. Review the final GEN_34 handoff and reserve src/main.ts on main before editing. Preserve tour, study, calibration, debug, walking links and recovery. Keep the default route free of pilot requests.
+2. Put existing plaza construction, world queries and population factories behind the trusted Arequipa entry. Keep renderer creation in the host. Check the graph again, including transitive imports from lighting and camera helpers.
+3. Stage a candidate without installing global controls. Keep the live city active through validation and shader preparation. Publish only the current ticket. On failure keep the previous pose, input, storage and weather. Dispose superseded listeners, animation loops, actors, blockers and owned resources.
+4. Repeat the Harbor-first network and rollback checks through the actual entry. Compare ordinary and encounter spawn, controls, camera and saves on desktop and touch. Verify GPU counts and device cost before closing SZ_01.
+
+### Entry measurements
+
+[Raw samples](phase5-entry.json) from headless Chrome 159.0.8154.113 at Low, 960 × 600. Elapsed time from navigation start to first reported walking coordinates, in milliseconds. Each pair in a cell is a fresh browser context followed by a repeat navigation in that context. One pair per combination. The capture alternates build order. These samples cannot establish a timing regression or a hardware frame budget.
+
+| Backend and link | a20f35c cold / repeat | Phase 5 cold / repeat |
+| --- | ---: | ---: |
+| WebGPU play | 2814 / 2511 | 2731 / 2526 |
+| WebGPU Mercaderes | 3524 / 3343 | 3593 / 3323 |
+| WebGL 2 play | 3209 / 2998 | 3382 / 2990 |
+| WebGL 2 Mercaderes | 4254 / 3895 | 4116 / 3867 |
+
+Completed subresource transfers by that point were 15,006,186 bytes for ordinary play and 20,581,600 for Mercaderes on the candidate. The measure excludes the main document and outstanding transfers. Ordinary play requested no pilot resources by that point. Production output grew 13 bytes to 27,420,735. Only the pilot JS differed after normalizing generated chunk filenames.
+
+### Reproduction
+
+Start with the a20f35c production dist retained as qa-output/SZ_01/phase5/base. Run from the candidate root with a fresh JSON output path.
+
+```sh
+node tasks/evidence/SZ_01/opening.mjs
+node tasks/evidence/SZ_01/imports.mjs
+node --test tests/sz_01.test.mjs tests/gen_12.test.mjs
+npm test
+node tasks/evidence/SZ_01/entry.mjs qa-output/SZ_01/phase5/base dist qa-output/SZ_01/phase5/entry.json
+node --test --test-concurrency=1 tests/riding.integration.test.mjs
+```
+
+Focused tests passed 16/16. The full run passed 689 of 691 with one optional GNM_INPUT skip and one WebGPU riding timing failure (18.88 ms vs 16.65 ms walking). The first isolated retry exceeded the five-second mount wait. The subsequent serial riding file passed 3/3 with 16.78 ms riding vs 16.67 ms walking on WebGPU. Timing sensitivity is unresolved. The riding tests use ordinary play.

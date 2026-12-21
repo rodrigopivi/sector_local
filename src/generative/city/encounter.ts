@@ -138,12 +138,13 @@ export function prepareEncounter<Stock>(binding:Binding<Stock>){
       }
       let uninstall:(()=>void)|undefined
       scope.defer(()=>{
-        uninstall?.()
         for(const b of obstacles){
           const i=crowd.blocks.indexOf(b)
           if(i>=0)crowd.blocks.splice(i,1)
         }
       })
+      // Independent LIFO steps keep a failed walk teardown from stranding crowd blocks.
+      scope.defer(()=>uninstall?.())
       activate=()=>{
         completed=!!objective.state().reward
         scene.add(group)

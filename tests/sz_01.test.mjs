@@ -305,3 +305,69 @@ test('production pilot resolves city ground before fetch and releases a cancelle
     await assert.rejects(pilot.mount({}),/already used/)
   }
 })
+
+test('a failing walk cleanup cannot leave crowd obstacles or remove another scene’s blockers',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
+    optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/SZ_01/retire',logLevel:'error'})
+  t.after(()=>server.close())
+  const {pilot}=await server.ssrLoadModule('/src/generative/pilot.ts')
+  const {parse}=await server.ssrLoadModule('/src/residents/model.ts')
+  const T=await server.ssrLoadModule('three/webgpu')
+  const materials=[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]
+  globalThis.window=new EventTarget()
+  t.after(()=>{delete globalThis.window;for(const m of materials)m.dispose()})
+  t.mock.method(globalThis,'fetch',async()=>new Response(published('mercaderes')))
+  const failure=Error('walk cleanup')
+  const report=t.mock.method(console,'error',()=>{})
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera()
+  const other={x:1,z:2}
+  const crowd={root:new T.Group(),meshes:[{material:materials}],blocks:[other]}
+  const walk={install:()=>()=>{throw failure}}
+  const p=await pilot('mercaderes',false)
+  p.onShared(parse(new Uint8Array(readFileSync('src/residents/residents.bin')).buffer))
+  const active=await p.mount({scene,camera,walk,crowd,reduced:()=>true,compile:async()=>{}})
+  assert.equal(crowd.blocks.length,3)
+  await Promise.all([active.dispose(),p.dispose()])
+  assert.deepEqual(crowd.blocks,[other])
+  assert.equal(scene.children.length,0)
+  assert.equal(report.mock.callCount(),1)
+  assert.equal(report.mock.calls[0].arguments[0],failure)
+})
+
+test('a late market response after cancellation cannot build a bicycle or replace the live city',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
+    optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/SZ_01/supersede',logLevel:'error'})
+  t.after(()=>server.close())
+  const {createMarket}=await server.ssrLoadModule('/src/cities/arequipa/market.ts')
+  const {citySession}=await import('../src/generative/city/session.ts')
+  const started=Promise.withResolvers(),late=Promise.withResolvers()
+  const bikes=[],retired=[]
+  const {stage}=createMarket({bicycleFactory:()=>{
+    const id=bikes.length
+    bikes.push(id)
+    return {dispose:()=>retired.push(id)}
+  }})
+  t.mock.method(globalThis,'fetch',async(url,{signal})=>{
+    if(url.includes('/night/')){
+      started.resolve(signal)
+      return late.promise
+    }
+    return new Response(read('public/'+url))
+  })
+  const session=citySession(new Map([['arequipa',stage]]))
+  assert.ok((await session.prepare('arequipa','mercaderes')).activate())
+  const original=session.current
+  const pending=assert.rejects(session.prepare('arequipa','night'),{name:'AbortError'})
+  const signal=await started.promise
+  const next=await session.prepare('arequipa','portales')
+  assert.equal(signal.aborted,true)
+  assert.equal(session.current,original)
+  assert.ok(next.activate())
+  late.resolve(new Response(published('night')))
+  await pending
+  assert.equal(session.current.variant.id,'portales')
+  assert.deepEqual(bikes,[0,1])
+  assert.deepEqual(retired,[0])
+  await session.dispose()
+  assert.deepEqual(retired,[0,1])
+})
