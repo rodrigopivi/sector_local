@@ -1,0 +1,255 @@
+{
+ "tag": "ref-gpu",
+ "backend": "gpu",
+ "revision": "4acb08b12aecca894095c5e8b36de4c781a3982e",
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "runs": [
+  {
+   "run": 0,
+   "early": {
+    "firstScene": 2337.0999999046326,
+    "toDraw": 44.299999713897705,
+    "navigationToDraw": 2864.5,
+    "setup": 44.299999713897705,
+    "peakGap": 120.19999980926514
+   },
+   "direct": {
+    "firstScene": 2278.5,
+    "toDraw": 38.40000009536743,
+    "navigationToDraw": 2793.9000000953674,
+    "setup": 38.40000009536743,
+    "peakGap": 118.40000009536743
+   },
+   "repeat": {
+    "firstScene": 2278.5,
+    "toDraw": 0.8999996185302734,
+    "navigationToDraw": 6342.099999904633,
+    "setup": 0.8999996185302734,
+    "peakGap": 13.5
+   },
+   "route": [
+    {
+     "placed": {
+      "x": 80,
+      "z": -65.09474535165724,
+      "y": -0.01
+     },
+     "yaw": -1.4643723886810636,
+     "start": [
+      80,
+      -65.09474535165724
+     ],
+     "reached": true,
+     "ms": 7883.799999713898,
+     "end": {
+      "x": 121.256,
+      "z": -69.502
+     },
+     "frames": 474,
+     "frameMedianMs": 16.7,
+     "frameP95Ms": 16.7,
+     "frameMaxMs": 16.8,
+     "drawsMedian": 396,
+     "cpuMedianMs": 13.4,
+     "cpuP95Ms": 15.9
+    },
+    {
+     "placed": {
+      "x": 80,
+      "z": -65.09474535165724,
+      "y": -0.01
+     },
+     "yaw": -1.4643723886810636,
+     "start": [
+      80,
+      -65.09474535165724
+     ],
+     "reached": true,
+     "ms": 7890.5,
+     "end": {
+      "x": 121.155,
+      "z": -69.491
+     },
+     "frames": 474,
+     "frameMedianMs": 16.7,
+     "frameP95Ms": 16.7,
+     "frameMaxMs": 16.8,
+     "drawsMedian": 392,
+     "cpuMedianMs": 7.5,
+     "cpuP95Ms": 12.6
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "early": {
+    "firstScene": 2251.0999999046326,
+    "toDraw": 38,
+    "navigationToDraw": 2776.2000002861023,
+    "setup": 38,
+    "peakGap": 118
+   },
+   "direct": {
+    "firstScene": 2242.699999809265,
+    "toDraw": 37.59999990463257,
+    "navigationToDraw": 2754.0999999046326,
+    "setup": 37.59999990463257,
+    "peakGap": 116.5
+   },
+   "repeat": {
+    "firstScene": 2242.699999809265,
+    "toDraw": 0.8000001907348633,
+    "navigationToDraw": 6310.5,
+    "setup": 0.8000001907348633,
+    "peakGap": 13.200000286102295
+   },
+   "route": [
+    {
+     "placed": {
+      "x": 80,
+      "z": -65.09474535165724,
+      "y": -0.01
+     },
+     "yaw": -1.4643723886810636,
+     "start": [
+      80,
+      -65.09474535165724
+     ],
+     "reached": true,
+     "ms": 7878.099999904633,
+     "end": {
+      "x": 121.155,
+      "z": -69.491
+     },
+     "frames": 473,
+     "frameMedianMs": 16.7,
+     "frameP95Ms": 16.8,
+     "frameMaxMs": 16.8,
+     "drawsMedian": 396,
+     "cpuMedianMs": 7.5,
+     "cpuP95Ms": 8.1
+    },
+    {
+     "placed": {
+      "x": 80,
+      "z": -65.09474535165724,
+      "y": -0.01
+     },
+     "yaw": -1.4643723886810636,
+     "start": [
+      80,
+      -65.09474535165724
+     ],
+     "reached": true,
+     "ms": 7880.5,
+     "end": {
+      "x": 121.154,
+      "z": -69.491
+     },
+     "frames": 473,
+     "frameMedianMs": 16.7,
+     "frameP95Ms": 16.8,
+     "frameMaxMs": 16.8,
+     "drawsMedian": 392,
+     "cpuMedianMs": 7.4,
+     "cpuP95Ms": 7.9
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "early": {
+    "firstScene": 2258.199999809265,
+    "toDraw": 44.299999713897705,
+    "navigationToDraw": 2786.199999809265,
+    "setup": 44.299999713897705,
+    "peakGap": 118.80000019073486
+   },
+   "direct": {
+    "firstScene": 2249.800000190735,
+    "toDraw": 44.09999990463257,
+    "navigationToDraw": 2768.4000000953674,
+    "setup": 44.09999990463257,
+    "peakGap": 116.40000009536743
+   },
+   "repeat": {
+    "firstScene": 2249.800000190735,
+    "toDraw": 0.9000000953674316,
+    "navigationToDraw": 6324.900000095367,
+    "setup": 0.9000000953674316,
+    "peakGap": 13.599999904632568
+   },
+   "route": [
+    {
+     "placed": {
+      "x": 80,
+      "z": -65.09474535165724,
+      "y": -0.01
+     },
+     "yaw": -1.4643723886810636,
+     "start": [
+      80,
+      -65.09474535165724
+     ],
+     "reached": true,
+     "ms": 7878.300000190735,
+     "end": {
+      "x": 121.154,
+      "z": -69.491
+     },
+     "frames": 473,
+     "frameMedianMs": 16.7,
+     "frameP95Ms": 16.7,
+     "frameMaxMs": 16.8,
+     "drawsMedian": 396,
+     "cpuMedianMs": 7.5,
+     "cpuP95Ms": 8.1
+    },
+    {
+     "placed": {
+      "x": 80,
+      "z": -65.09474535165724,
+      "y": -0.01
+     },
+     "yaw": -1.4643723886810636,
+     "start": [
+      80,
+      -65.09474535165724
+     ],
+     "reached": true,
+     "ms": 7880.5,
+     "end": {
+      "x": 121.154,
+      "z": -69.491
+     },
+     "frames": 473,
+     "frameMedianMs": 16.7,
+     "frameP95Ms": 16.8,
+     "frameMaxMs": 16.8,
+     "drawsMedian": 392,
+     "cpuMedianMs": 7.6,
+     "cpuP95Ms": 8.3
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "backendName": "WebGPU",
+ "hardware": {
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+  "webgpu": {
+   "vendor": "apple",
+   "architecture": "metal-3",
+   "fallback": false
+  }
+ },
+ "facade": {
+  "x": 122.8,
+  "z": -71.65235893290219,
+  "nx": -0.05598320408382559,
+  "nz": 0.9984317106645345
+ }
+}

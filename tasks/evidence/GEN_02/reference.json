@@ -1,0 +1,970 @@
+{
+ "revision": "4acb08b12aecca894095c5e8b36de4c781a3982e",
+ "fixture": {
+  "path": "content/fixtures/gen01/mercaderes.json",
+  "sha256": "812c80756f9cb83ddc1b256b609ce93290f7a1d793f923d49db997b752248976"
+ },
+ "tree": {
+  "src": "e0dec6977ca24e4ac211254faeac4c4dcf551c95",
+  "content": "7642cbdbadda7a0ad9eafbf815b29bf67cb7ea19"
+ },
+ "node": "v22.19.0",
+ "reference": {
+  "parcels": {
+   "count": 54,
+   "bytes": 11398,
+   "sha256": "b14c39d779bbb86f25f6698ec1b5520407f73cad3fb113d42aa5ce22f135e93d"
+  },
+  "meshes": [
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 155749,
+    "triangles": 83594,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1868988,
+      "sha256": "10e10fd57acf0875ef6366a8d13bec9ad397b81eb13946cf774036824a59efb3"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1868988,
+      "sha256": "52720e851c4cd96ccd85a8e089b052669cc10018cf34e2c642ee02c11e902a47"
+     },
+     "color": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 622996,
+      "sha256": "e294b52ce29e9645ad29f8eff3794fb132365d277a4ccd53a292aa11f62e3afa"
+     },
+     "uv": {
+      "type": "Float32Array",
+      "size": 2,
+      "normalized": false,
+      "bytes": 1245992,
+      "sha256": "744cfaa5752ffe261a5d6ed5c73d97f8105da8f6498461796fe102e84bd52051"
+     },
+     "stoneFinish": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 622996,
+      "sha256": "cda2f52bbb0296936799d914462e41a7533da84c630fa50c915cc77402fceb5b"
+     },
+     "index": {
+      "type": "Uint32Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 1003128,
+      "sha256": "610e0bb0055fc4084d22fec0c9a03b7b92dbe393e3eb9287cc6368e1e1a07197"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 688,
+    "triangles": 344,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 8256,
+      "sha256": "45a4a3d3fc1e476149f51d02f73a37b6d18ec9066cb201e79f175f5693c506fe"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 8256,
+      "sha256": "9800a96188898ec0bcd7dad06b2c6d3bb07c486ed5b12a85419a655c48ceb6cd"
+     },
+     "paneInfo": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 2752,
+      "sha256": "3535c109b0c243eca3ffa6840304e2866c99f0900225c1d9f194d5a2771c4f86"
+     },
+     "uv": {
+      "type": "Uint16Array",
+      "size": 2,
+      "normalized": true,
+      "bytes": 2752,
+      "sha256": "58e43521b93578c00b50d801592ac481dea24d8f68a5ecf6b403d5ec6b6528c7"
+     },
+     "index": {
+      "type": "Uint16Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 2064,
+      "sha256": "6a8498e6847e5e83960ae55780c2367c0dc056abf72ba5a81c5113898538b588"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 166564,
+    "triangles": 88532,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1998768,
+      "sha256": "249e85a05d4f546e9352596cbba106907e16947dd0420abfedd67c748787f344"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1998768,
+      "sha256": "749d47fb7ff530643ea20f8ba982b87dce4722c9bff690984b42c5e4b9fc7bb1"
+     },
+     "color": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 666256,
+      "sha256": "fffefc7f77835954a06eac5f586c86d5e78165fe9fb284a5977cc138e6af8f74"
+     },
+     "uv": {
+      "type": "Float32Array",
+      "size": 2,
+      "normalized": false,
+      "bytes": 1332512,
+      "sha256": "aba7d8d0c2923aece4bcd1c99ba8af0bb1d716367739d870e572d2cfcd9e37cf"
+     },
+     "stoneFinish": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 666256,
+      "sha256": "e2b0fc27ad457e3a5fb0fffc13383a072036ba3fa3bf3029d114e3ebfd9bb3ac"
+     },
+     "index": {
+      "type": "Uint32Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 1062384,
+      "sha256": "f2642602ea7da71f883081afe81e2ed7882cb8635223193e75bfe1af5d7e9c10"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 964,
+    "triangles": 482,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 11568,
+      "sha256": "4b8d89a1ee80bb911be54c8ef164d2240f241009e754f7c4c1aff2781977903c"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 11568,
+      "sha256": "d78117693a6abc99a89ea1e12975c6e06f96296a3484ed27f87547d9c4ce138a"
+     },
+     "paneInfo": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 3856,
+      "sha256": "02fb1af36347fbc24e09e3fcfb5d9f9adc77d308e255d184e8dc7cb7d741871a"
+     },
+     "uv": {
+      "type": "Uint16Array",
+      "size": 2,
+      "normalized": true,
+      "bytes": 3856,
+      "sha256": "10443ec848edac41df5df2a371075007b152c3030af3e0cad23cce3ef07f5562"
+     },
+     "index": {
+      "type": "Uint16Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 2892,
+      "sha256": "16edf2389d3bd34dfd8bb24a4e13da6616516e570669b91a4143071db9d37b69"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 150285,
+    "triangles": 80982,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1803420,
+      "sha256": "9444999cdfa89bf6bf710426ae6a9c5f8a99366601a64910dc581953a3f21ad2"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1803420,
+      "sha256": "b5a0501898c5286eefa23562ad900dd003b449e08909b79b7b8f919d9cd2bed9"
+     },
+     "color": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 601140,
+      "sha256": "ac83097bde073062499e7fa513621a75d6f94044b110e5ffb9b7e121489c9eca"
+     },
+     "uv": {
+      "type": "Float32Array",
+      "size": 2,
+      "normalized": false,
+      "bytes": 1202280,
+      "sha256": "c7b65fa73c2e7c3f398d9a57d9bea7c1c8c5af19760b9498aea4fcabb64f9f5f"
+     },
+     "stoneFinish": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 601140,
+      "sha256": "0f8a049734e625aec6459db06d43fa01ac08999900735d538512f8071cf6f108"
+     },
+     "index": {
+      "type": "Uint32Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 971784,
+      "sha256": "775ded2b332d65a3050ed4abad83c14f23c265a6edcf5c4b67aa8d4861f6a3c8"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 744,
+    "triangles": 372,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 8928,
+      "sha256": "3fdf445bbe2461227a2bdda11d1fb3a025cb33c0d064d87fd7faa86d2410b6bb"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 8928,
+      "sha256": "351a9d1f6fe9197b5117ef409278775dc010d9def939a4a26e87c8c4ac4f3777"
+     },
+     "paneInfo": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 2976,
+      "sha256": "1a714aad33b708f72c2ccd187cf13607df283324d60080ec6fac799e6f63215e"
+     },
+     "uv": {
+      "type": "Uint16Array",
+      "size": 2,
+      "normalized": true,
+      "bytes": 2976,
+      "sha256": "838f0a14d63d35fba68c52739ef65930fe9a7ee06a3ce6c55ddf2008931f892c"
+     },
+     "index": {
+      "type": "Uint16Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 2232,
+      "sha256": "019aee07210f53f6b9d2f7a8e8dffea0a23b2154e403c1883e878a3791c27c1c"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 157451,
+    "triangles": 84490,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1889412,
+      "sha256": "1912207658d7803b9350aaa6eb1c423b119e78e2f0956e9c8cb9b42a825aa11e"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 1889412,
+      "sha256": "af201cc7bb39ab6004aff70bd65dc42af43070be564e4d2a43f5f5511b147f66"
+     },
+     "color": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 629804,
+      "sha256": "7f2e4f1b41e5c28fb786ebebfd21fcfd3746c97c49c2c7dad3a0de3a93219649"
+     },
+     "uv": {
+      "type": "Float32Array",
+      "size": 2,
+      "normalized": false,
+      "bytes": 1259608,
+      "sha256": "e5364cef950bd8dee3d1d1ee16c18f8316857567db07c013610859698ef6fe11"
+     },
+     "stoneFinish": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 629804,
+      "sha256": "5545596973a75c90e7ffbf1155b3af08c8eeae0dbedd28517548db8afc829335"
+     },
+     "index": {
+      "type": "Uint32Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 1013880,
+      "sha256": "e0c868a57f8af20c6e59fa63200d37c3797a4ecf46d4707bdf040ec491b6f98c"
+     }
+    }
+   },
+   {
+    "name": "",
+    "material": "MeshStandardNodeMaterial",
+    "vertices": 788,
+    "triangles": 394,
+    "buffers": {
+     "position": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 9456,
+      "sha256": "0848a480bddbdc7e943927416cea6e7615790f36fb7a9082843f0aa5d17a7d41"
+     },
+     "normal": {
+      "type": "Float32Array",
+      "size": 3,
+      "normalized": false,
+      "bytes": 9456,
+      "sha256": "9d9b2dba4ee5ace7fb7f4588a0d712fb3b92d9f354a398515b528462d7271e5a"
+     },
+     "paneInfo": {
+      "type": "Uint8Array",
+      "size": 4,
+      "normalized": true,
+      "bytes": 3152,
+      "sha256": "8b6c009cd51fa16d506df3510588138d3b20c9ffd1d6521378470cd39f1fe043"
+     },
+     "uv": {
+      "type": "Uint16Array",
+      "size": 2,
+      "normalized": true,
+      "bytes": 3152,
+      "sha256": "c50384f855d65c6373ec934309d2e8bc089dab84c846e09a91fecd9754aed8f8"
+     },
+     "index": {
+      "type": "Uint16Array",
+      "size": 1,
+      "normalized": false,
+      "bytes": 2364,
+      "sha256": "529267a64413a1c89fd4241375253818a3be545bc0c635982197d4d422b5e777"
+     }
+    }
+   }
+  ],
+  "bufferBytes": 29364576,
+  "triangles": 339190,
+  "lights": {
+   "count": 54,
+   "sha256": "8435bd04960f5bfc6d8e284c7bbbc871edac8c6c8ef3f8a2153d359a821106dc"
+  },
+  "collisions": {
+   "count": 629,
+   "sha256": "a610aa3cffabfd970d3ba02e4aa1907480a4b2d74aff6f908b4c96c720effb70"
+  }
+ },
+ "repeatable": {
+  "sameProcess": true,
+  "afterControl": true
+ },
+ "seedControl": {
+  "field": "parcels[2].seed",
+  "from": 7,
+  "to": 8,
+  "parcelsChanged": true,
+  "meshesChanged": [
+   {
+    "name": "",
+    "index": 0,
+    "buffers": [
+     "position",
+     "normal",
+     "color",
+     "uv",
+     "stoneFinish",
+     "index"
+    ],
+    "triangles": -60
+   },
+   {
+    "name": "",
+    "index": 1,
+    "buffers": [
+     "paneInfo"
+    ],
+    "triangles": 0
+   }
+  ],
+  "lightsChanged": false,
+  "collisionsChanged": false
+ },
+ "pilot": {
+  "parcel": {
+   "block": 1,
+   "side": "north",
+   "start": 116.6,
+   "end": 129,
+   "x": 122.8,
+   "z": -71.65235893290219,
+   "nx": -0.05598320408382559,
+   "nz": 0.9984317106645345,
+   "width": 12.419477333854745,
+   "h": 6.1,
+   "seed": 7,
+   "color": 14932424,
+   "style": "display"
+  },
+  "face": {
+   "facingYaw": 3.0856,
+   "lights": [
+    {
+     "x": 115.88,
+     "z": -70.86,
+     "u": -6.865,
+     "v": 1.179
+    },
+    {
+     "x": 128.217,
+     "z": -70.207,
+     "u": 5.49,
+     "v": 1.14
+    }
+   ]
+  },
+  "bays": [
+   {
+    "bay": 0,
+    "kind": "window",
+    "u": -4.14,
+    "from": -5.85,
+    "to": -2.43,
+    "lit": true
+   },
+   {
+    "bay": 1,
+    "kind": "door",
+    "u": 0,
+    "from": -1.1,
+    "to": 1.1,
+    "lit": null
+   },
+   {
+    "bay": 2,
+    "kind": "window",
+    "u": 4.14,
+    "from": 2.43,
+    "to": 5.85,
+    "lit": false
+   }
+  ],
+  "section": {
+   "axisZ": -64.853,
+   "north": -71.652,
+   "south": -57.134,
+   "y": -0.01,
+   "clearStrip": [
+    0,
+    2.2
+   ],
+   "furnitureLine": 2.99
+  },
+  "floor": {
+   "samples": 375,
+   "onFloor": 367,
+   "min": -0.01,
+   "max": -0.01,
+   "sha256": "c1d482ec29f70e57cea6141093bf0c6093f46ee3fe57c388df7d8b6e8a7c8604"
+  },
+  "frame": "local x = −u (west), local z = −v at the street-facing yaw",
+  "localToFace": {
+   "u": -1,
+   "v": 0
+  }
+ },
+ "studies": [
+  {
+   "name": "fixture as frozen (yaw 0)",
+   "anchors": {
+    "market.north.pilot": {
+     "x": 122.8,
+     "y": -0.01,
+     "z": -71.652,
+     "yaw": 0,
+     "u": 0,
+     "v": 0,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": -0.2,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 10.013
+      },
+      "doorApron": 0,
+      "drain": 2.135,
+      "shopper": 3.976,
+      "route": {
+       "name": "market-0-walk",
+       "d": 6.299
+      },
+      "nearestLight": 5.607
+     }
+    },
+    "shop.pilot.entry": {
+     "x": 122.8,
+     "y": null,
+     "z": -73.652,
+     "yaw": 0,
+     "u": -0.112,
+     "v": -1.997,
+     "ground": null,
+     "walkable": false,
+     "inClearStrip": false,
+     "clearance": {
+      "solid": 0.197,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 10.795
+      },
+      "doorApron": 0,
+      "drain": 4.132,
+      "shopper": 4.763,
+      "route": {
+       "name": "market-0-walk",
+       "d": 8.299
+      },
+      "nearestLight": 6.42
+     }
+    },
+    "shop.pilot.counter": {
+     "x": 124.6,
+     "y": null,
+     "z": -72.452,
+     "yaw": 0,
+     "u": 1.752,
+     "v": -0.899,
+     "ground": null,
+     "walkable": false,
+     "inClearStrip": false,
+     "clearance": {
+      "solid": -1.221,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 8.325
+      },
+      "doorApron": 0.332,
+      "drain": 2.714,
+      "shopper": 5.589,
+      "route": {
+       "name": "market-0-walk",
+       "d": 6.79
+      },
+      "nearestLight": 4.257
+     }
+    },
+    "shop.pilot.stand": {
+     "x": 120.3,
+     "y": null,
+     "z": -72.752,
+     "yaw": 0,
+     "u": -2.558,
+     "v": -0.958,
+     "ground": null,
+     "walkable": false,
+     "inClearStrip": false,
+     "clearance": {
+      "solid": -0.96,
+      "furniture": {
+       "kind": "lamp",
+       "x": 109,
+       "d": 10.548
+      },
+      "doorApron": 0.577,
+      "drain": 2.745,
+      "shopper": 1.615,
+      "route": {
+       "name": "market-seat-0",
+       "d": 6.581
+      },
+      "nearestLight": 4.808
+     },
+     "bike": {
+      "yaw": 1.5708,
+      "length": 1.73,
+      "width": 0.6,
+      "fromKeeper": 3.115,
+      "fromEntry": 1.742
+     }
+    },
+    "keeper.pilot.gaze": {
+     "x": 124.6,
+     "y": null,
+     "z": -72.452
+    }
+   },
+   "shot": {
+    "player": {
+     "x": 124.6,
+     "z": -73.752
+    },
+    "eye": {
+     "x": 124.18,
+     "y": 1.62,
+     "z": -74.652
+    },
+    "target": {
+     "x": 124.6,
+     "y": null,
+     "z": -72.452
+    },
+    "fov": 57,
+    "distance": null,
+    "sightBlockedSamples": 0,
+    "solid": 1.272,
+    "followBoom": {
+     "walk": 3.461,
+     "ride": 4.548
+    }
+   }
+  },
+  {
+   "name": "fixture with street-facing yaw",
+   "anchors": {
+    "market.north.pilot": {
+     "x": 122.8,
+     "y": -0.01,
+     "z": -71.652,
+     "yaw": 3.0856,
+     "u": 0,
+     "v": 0,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": -0.2,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 10.013
+      },
+      "doorApron": 0,
+      "drain": 2.135,
+      "shopper": 3.976,
+      "route": {
+       "name": "market-0-walk",
+       "d": 6.299
+      },
+      "nearestLight": 5.607
+     }
+    },
+    "shop.pilot.entry": {
+     "x": 122.688,
+     "y": -0.01,
+     "z": -69.655,
+     "yaw": 3.0856,
+     "u": 0,
+     "v": 2,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": 1.8,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 9.702
+      },
+      "doorApron": 1,
+      "drain": 0.135,
+      "shopper": 4.007,
+      "route": {
+       "name": "market-0-walk",
+       "d": 4.302
+      },
+      "nearestLight": 5.557
+     }
+    },
+    "shop.pilot.counter": {
+     "x": 120.958,
+     "y": -0.01,
+     "z": -70.954,
+     "yaw": 3.0856,
+     "u": -1.8,
+     "v": 0.8,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": 0.28,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 11.297
+      },
+      "doorApron": 0.38,
+      "drain": 1.015,
+      "shopper": 1.748,
+      "route": {
+       "name": "market-0-walk",
+       "d": 5.271
+      },
+      "nearestLight": 5.079
+     }
+    },
+    "shop.pilot.stand": {
+     "x": 125.235,
+     "y": -0.01,
+     "z": -70.414,
+     "yaw": 3.0856,
+     "u": 2.5,
+     "v": 1.1,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": 0.6,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 6.423
+      },
+      "doorApron": 0.535,
+      "drain": 0.735,
+      "shopper": 5.499,
+      "route": {
+       "name": "market-0-walk",
+       "d": 4.732
+      },
+      "nearestLight": 2.99
+     },
+     "bike": {
+      "yaw": -1.6268,
+      "length": 1.73,
+      "width": 0.6,
+      "fromKeeper": 3.115,
+      "fromEntry": 1.742
+     }
+    },
+    "keeper.pilot.gaze": {
+     "x": 120.958,
+     "y": 1.57,
+     "z": -70.954
+    }
+   },
+   "shot": {
+    "player": {
+     "x": 120.885,
+     "z": -69.656
+    },
+    "eye": {
+     "x": 121.254,
+     "y": 1.61,
+     "z": -68.734
+    },
+    "target": {
+     "x": 120.958,
+     "y": 1.57,
+     "z": -70.954
+    },
+    "fov": 57,
+    "distance": 2.24,
+    "sightBlockedSamples": 0,
+    "solid": 2.8,
+    "followBoom": {
+     "walk": 3.461,
+     "ride": 4.548
+    }
+   }
+  },
+  {
+   "name": "proposed",
+   "anchors": {
+    "market.north.pilot": {
+     "x": 122.8,
+     "y": -0.01,
+     "z": -71.652,
+     "yaw": 3.0856,
+     "u": 0,
+     "v": 0,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": -0.2,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 10.013
+      },
+      "doorApron": 0,
+      "drain": 2.135,
+      "shopper": 3.976,
+      "route": {
+       "name": "market-0-walk",
+       "d": 6.299
+      },
+      "nearestLight": 5.607
+     }
+    },
+    "shop.pilot.entry": {
+     "x": 122.688,
+     "y": -0.01,
+     "z": -69.655,
+     "yaw": 3.0856,
+     "u": 0,
+     "v": 2,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": 1.8,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 9.702
+      },
+      "doorApron": 1,
+      "drain": 0.135,
+      "shopper": 4.007,
+      "route": {
+       "name": "market-0-walk",
+       "d": 4.302
+      },
+      "nearestLight": 5.557
+     }
+    },
+    "shop.pilot.counter": {
+     "x": 120.95,
+     "y": -0.01,
+     "z": -70.804,
+     "yaw": 3.0856,
+     "u": -1.8,
+     "v": 0.95,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": true,
+     "clearance": {
+      "solid": 0.43,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 11.276
+      },
+      "doorApron": 0.38,
+      "drain": 0.865,
+      "shopper": 1.744,
+      "route": {
+       "name": "market-0-walk",
+       "d": 5.121
+      },
+      "nearestLight": 5.07
+     }
+    },
+    "shop.pilot.stand": {
+     "x": 125.733,
+     "y": -0.01,
+     "z": -68.583,
+     "yaw": 3.0856,
+     "u": 3.1,
+     "v": 2.9,
+     "ground": -0.01,
+     "walkable": true,
+     "inClearStrip": false,
+     "clearance": {
+      "solid": 2.4,
+      "furniture": {
+       "kind": "tub",
+       "x": 133,
+       "d": 5.722
+      },
+      "doorApron": 1.962,
+      "drain": 0.335,
+      "shopper": 6.321,
+      "route": {
+       "name": "market-0-walk",
+       "d": 2.904
+      },
+      "nearestLight": 2.968
+     },
+     "bike": {
+      "yaw": -1.6268,
+      "length": 1.73,
+      "width": 0.6,
+      "fromKeeper": 4.039,
+      "fromEntry": 2.314
+     }
+    },
+    "keeper.pilot.gaze": {
+     "x": 120.95,
+     "y": 1.57,
+     "z": -70.804
+    }
+   },
+   "shot": {
+    "player": {
+     "x": 120.877,
+     "z": -69.506
+    },
+    "eye": {
+     "x": 121.246,
+     "y": 1.61,
+     "z": -68.584
+    },
+    "target": {
+     "x": 120.95,
+     "y": 1.57,
+     "z": -70.804
+    },
+    "fov": 57,
+    "distance": 2.24,
+    "sightBlockedSamples": 0,
+    "solid": 2.95,
+    "followBoom": {
+     "walk": 3.461,
+     "ride": 4.548
+    }
+   }
+  }
+ ]
+}

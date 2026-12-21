@@ -1,0 +1,227 @@
+{
+ "tag": "ref-gl",
+ "backend": "gl",
+ "revision": "4acb08b12aecca894095c5e8b36de4c781a3982e",
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "poses": {
+  "env56-first": [
+   128,
+   1.59,
+   -61.694826192400974,
+   133,
+   4,
+   -68.79482619240098,
+   78
+  ],
+  "pilot-front": [
+   122.453,
+   1.59,
+   -65.462,
+   122.8,
+   1.89,
+   -71.652,
+   62
+  ],
+  "pilot-approach": [
+   109.63,
+   1.59,
+   -68.985,
+   123.776,
+   1.49,
+   -71.197,
+   60
+  ],
+  "pilot-ots": [
+   121.246,
+   1.61,
+   -68.584,
+   120.95,
+   1.57,
+   -70.804,
+   57
+  ],
+  "pilot-stand": [
+   130.08,
+   1.49,
+   -65.736,
+   125.733,
+   0.59,
+   -68.583,
+   55
+  ]
+ },
+ "errors": [],
+ "backendName": "WebGL 2",
+ "hardware": {
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+  "webgpu": null
+ },
+ "dawn-env56-first": {
+  "frames": 32,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.7,
+  "drawsMedian": 106,
+  "cpuMedianMs": 3,
+  "cpuP95Ms": 3.9,
+  "triangles": 1281853,
+  "calls": null
+ },
+ "dawn-pilot-front": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 133,
+  "cpuMedianMs": 3.6,
+  "cpuP95Ms": 4.5,
+  "triangles": 1394358,
+  "calls": null
+ },
+ "dawn-pilot-approach": {
+  "frames": 31,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 69,
+  "cpuMedianMs": 3.1,
+  "cpuP95Ms": 3.8,
+  "triangles": 689084,
+  "calls": null
+ },
+ "dawn-pilot-ots": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 145,
+  "cpuMedianMs": 3.7,
+  "cpuP95Ms": 5.6,
+  "triangles": 1688504,
+  "calls": null
+ },
+ "dawn-pilot-stand": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 179,
+  "cpuMedianMs": 4,
+  "cpuP95Ms": 4.4,
+  "triangles": 2797187,
+  "calls": null
+ },
+ "dusk-env56-first": {
+  "frames": 31,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 106,
+  "cpuMedianMs": 3.4,
+  "cpuP95Ms": 4.3,
+  "triangles": 1281853,
+  "calls": null
+ },
+ "dusk-pilot-front": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.7,
+  "drawsMedian": 133,
+  "cpuMedianMs": 3.9,
+  "cpuP95Ms": 4.4,
+  "triangles": 1394358,
+  "calls": null
+ },
+ "dusk-pilot-approach": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 67,
+  "cpuMedianMs": 3.1,
+  "cpuP95Ms": 3.8,
+  "triangles": 667245,
+  "calls": null
+ },
+ "dusk-pilot-ots": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 145,
+  "cpuMedianMs": 3.8,
+  "cpuP95Ms": 4.3,
+  "triangles": 1688504,
+  "calls": null
+ },
+ "dusk-pilot-stand": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 179,
+  "cpuMedianMs": 4.1,
+  "cpuP95Ms": 4.5,
+  "triangles": 2797187,
+  "calls": null
+ },
+ "rain-env56-first": {
+  "frames": 31,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 105,
+  "cpuMedianMs": 3,
+  "cpuP95Ms": 3.5,
+  "triangles": 1260310,
+  "calls": null
+ },
+ "rain-pilot-front": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 134,
+  "cpuMedianMs": 3.7,
+  "cpuP95Ms": 4.7,
+  "triangles": 1394358,
+  "calls": null
+ },
+ "rain-pilot-approach": {
+  "frames": 30,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 66,
+  "cpuMedianMs": 3.1,
+  "cpuP95Ms": 3.8,
+  "triangles": 647422,
+  "calls": null
+ },
+ "rain-pilot-ots": {
+  "frames": 31,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 150,
+  "cpuMedianMs": 3.9,
+  "cpuP95Ms": 4.9,
+  "triangles": 1732884,
+  "calls": null
+ },
+ "rain-pilot-stand": {
+  "frames": 31,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 174,
+  "cpuMedianMs": 4.1,
+  "cpuP95Ms": 4.8,
+  "triangles": 2744503,
+  "calls": null
+ }
+}
