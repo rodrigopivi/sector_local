@@ -2,6 +2,7 @@ import {marketRoutes,marketWalkers,marketSeats,shoppers} from './mercaderes/life
 import {westRoutes,westWalkers} from './santaCatalina/walkers'
 import {cathedralLift} from './elevations'
 import {
+  type BufferGeometry,
   Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
   Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
 } from 'three/webgpu'
@@ -738,7 +739,13 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
 // Bodies are built at 1.75 m and scaled to the resident's stature.
 
 type Limb={s:number,thigh:Bone,shin:Bone,foot:Bone,arm:Bone,elbow:Bone,forearm:number}
-interface Rig{root:Bone,hips:Bone,chest:Bone,head:Bone,bones:Bone[],limbs:Limb[],leg:{thigh:number,shin:number,ankle:number}}
+/**
+ * Seated hand contact, measured on one dressed body (ART_33). seat is a point
+ * on top of the clothed thigh in thigh space; palm is where the resting hand
+ * touches it, in forearm space with the forearm turned palm down.
+ */
+type Lap={seat:Vector3,palm:Vector3,twist:Quaternion}
+interface Rig{lap?:[Lap,Lap],root:Bone,hips:Bone,chest:Bone,head:Bone,bones:Bone[],limbs:Limb[],leg:{thigh:number,shin:number,ankle:number}}
 const DOWN=new Vector3(0,-1,0)
 
 /** Bones at the joints of one body, oriented along its rest limbs. */
@@ -777,6 +784,92 @@ export function rigFor(body:Float32Array):Rig{
   return {root,hips,chest,head,bones:M.BONES.map(n=>byName[n]!),limbs,leg:{thigh,shin,ankle}}
 }
 
+/** Forearm turn that brings an inward palm down, and the elbow's outward swing. */
+const PALM_DOWN=1,ELBOW_OUT=.22
+/** Forward angles of the bench pose. */
+const SEATED={thigh:Math.PI/2-.05,chest:-.08}
+const UP_Y=new Vector3(0,1,0)
+/**
+ * Where each hand rests on the lap, from the dressed rest geometry. Clothes,
+ * build and arm length all differ, so the contact is measured, not assumed.
+ * Runs once per resident while loading, from the rest pose, so that sitting
+ * down costs nothing and the result never depends on the moment.
+ */
+function lapFor(rig:Rig,geometry:BufferGeometry):[Lap,Lap]{
+  const position=geometry.getAttribute('position').array,index=geometry.getAttribute('skinIndex').array,weight=geometry.getAttribute('skinWeight').array
+  /** The vertices that mostly follow one bone, by index, in its own space. */
+  function part(bone:Bone){
+    const b=rig.bones.indexOf(bone),out=new Map<number,Vector3>(),inverse=bone.matrixWorld.clone().invert()
+    for(let i=0,k=0;k<index.length;i++,k+=4){
+      let w=0,all=0
+      for(let c=k;c<k+4;c++){all+=weight[c]!;if(index[c]===b)w+=weight[c]!}
+      if(w>.5*all)out.set(i,new Vector3().fromArray(position,i*3).applyMatrix4(inverse))
+    }
+    return out
+  }
+  return rig.limbs.map((limb,j)=>{
+    const {s,thigh,elbow,forearm}=limb,at=rig.leg.thigh*(s<0 ? .82:.77),CELL=.012
+    // The front of a hanging thigh (-Z) is its top when seated. Keep the
+    // highest cloth or skin in each cell of a grid along and across it,
+    // sampled inside triangles because trousers have few vertices.
+    const top=new Map<number,number>(),cell=(x:number,y:number)=>Math.round(x/CELL)*1000+Math.round(y/CELL)
+    const leg=part(thigh),tri=geometry.getIndex()!.array,N=5
+    for(let f=0;f<tri.length;f+=3){
+      const a=leg.get(tri[f]!),b=a && leg.get(tri[f+1]!),c=b && leg.get(tri[f+2]!)
+      if(!a || !b || !c || Math.min(a.z,b.z,c.z)>0)continue
+      for(let u=0;u<=N;u++)for(let v=0;v<=N-u;v++){
+        const i=u/N,k=v/N,l=1-i-k,key=cell(a.x*i+b.x*k+c.x*l,a.y*i+b.y*k+c.y*l)
+        top.set(key,Math.max(top.get(key)??-1,-(a.z*i+b.z*k+c.z*l)))
+      }
+    }
+    const twist=new Quaternion().setFromAxisAngle(UP_Y,s*PALM_DOWN)
+    const hand=[...part(elbow).values()].filter(p=>p.y<-(forearm-.064)-.03)
+    const turned=hand.map(p=>p.clone().applyQuaternion(twist)),tip=Math.min(...turned.map(p=>p.y))
+    // With the palm down the forearm's +Z faces the lap. Aim with the fingers.
+    const palm=new Vector3(0,tip+.05,Math.max(...turned.filter(p=>p.y<tip+.09).map(p=>p.z)))
+    const lap:Lap={seat:new Vector3(s*.012,-at,-.08),palm,twist}
+    // Pose this arm over the seated thigh and close the gap that remains.
+    const arm=limb.arm.quaternion.clone(),fore=elbow.quaternion.clone(),hang=thigh.quaternion.clone(),chest=rig.chest.rotation.clone()
+    thigh.rotation.set(SEATED.thigh,0,s*-.06);rig.chest.rotation.set(SEATED.chest,0,0)
+    const m=new Matrix4(),q=new Vector3()
+    for(let pass=0;pass<3;pass++){
+      restHand(rig,lap,j,1)
+      for(const b of [rig.chest,limb.arm,elbow,thigh])b.updateMatrix()
+      m.copy(thigh.matrix).invert().multiply(rig.chest.matrix).multiply(limb.arm.matrix).multiply(elbow.matrix)
+      let gap=Infinity
+      for(const p of hand){
+        q.copy(p).applyMatrix4(m)
+        const under=top.get(cell(q.x,q.y))
+        if(under!==undefined)gap=Math.min(gap,-q.z-under)
+      }
+      if(gap<Infinity)lap.seat.z+=gap-.001
+    }
+    limb.arm.quaternion.copy(arm);elbow.quaternion.copy(fore);thigh.quaternion.copy(hang);rig.chest.rotation.copy(chest)
+    return lap
+  }) as [Lap,Lap]
+}
+const _seat=new Vector3(),_reach=new Vector3(),_chest=new Matrix4(),_swing=new Quaternion(),_lap=new Quaternion(),_bent=new Quaternion()
+const X_AXIS=new Vector3(1,0,0)
+/** Turn one arm toward its resting place on the lap, by weight from 0 to 1. */
+function restHand(rig:Rig,{seat,palm,twist}:Lap,j:number,amount:number){
+  const {s,thigh,arm,elbow}=rig.limbs[j]!
+  // Hips space to chest space, then measured from the shoulder.
+  rig.chest.updateMatrix()
+  _seat.copy(seat).applyQuaternion(thigh.quaternion).add(thigh.position).applyMatrix4(_chest.copy(rig.chest.matrix).invert()).sub(arm.position)
+  // The palm sits off the forearm's axis, so bend for the elbow-to-palm line.
+  const upper=-elbow.position.y,line=Math.hypot(palm.y,palm.z),offset=Math.atan2(palm.z,-palm.y)
+  const far=Math.min(upper+line-1e-4,Math.max(Math.abs(upper-line)+1e-4,_seat.length()))
+  const bend=offset+Math.acos(Math.max(-1,Math.min(1,(far*far-upper*upper-line*line)/(2*upper*line))))
+  _bent.setFromAxisAngle(X_AXIS,bend)
+  _reach.copy(palm).applyQuaternion(_bent);_reach.y-=upper
+  _seat.normalize()
+  _lap.setFromUnitVectors(_reach.normalize(),_seat)
+  // Swing the elbow a little away from the ribs about the shoulder-to-hand line.
+  _lap.premultiply(_swing.setFromAxisAngle(_seat,-s*ELBOW_OUT))
+  arm.quaternion.slerp(_lap,amount)
+  elbow.quaternion.slerp(_bent.multiply(twist),amount)
+}
+
 function shadowTexture(){
   if(typeof document==='undefined')return undefined
   const canvas=document.createElement('canvas'),size=32
@@ -805,6 +898,7 @@ export function residentMesh(data:M.Data,look:Look){
   M.sculptFace(body,look.features,look.shape.weight)
   const rig=rigFor(body)
   const geometry=M.residentGeometry(data,body,{style:look.style,outfit:look.outfit,shoes:look.shoes,hat:look.hat,hair:look.hair},tints(look),M.faceTile(look.face))
+  rig.lap=lapFor(rig,geometry)
   const extra=layer(look)
   if(extra){
     extra.position.copy(rig.head.position)
@@ -929,7 +1023,7 @@ export function pedestrians(options:Options={}){
     const gesture=activity*Math.max(0,turn)**3
     const nod=activity*Math.max(0,-turn)**2*(diner?.solo ? .29 : .09*(1+Math.sin(4*beat)))
     const bow=p.role==='pray'?.35:0
-    rig.chest.rotation.set(mix(body.lean,(diner ? .075 : -.08)-bow*.4+gesture*.042,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
+    rig.chest.rotation.set(mix(body.lean,(diner ? .075 : SEATED.chest)-bow*.4+gesture*.042,seated)+breath,body.twist*(1-seated)-rig.hips.rotation.y,body.roll*(1-seated)+shift*.6-sway*.68)
     rig.chest.scale.set(1,1+breath*.6,1+breath)
     rig.head.rotation.set(-body.lean*.78+bow*.9*seated-nod,-body.twist*.8+p.head,0)
     const cart=carts.get(i)
@@ -945,7 +1039,7 @@ export function pedestrians(options:Options={}){
       const bend=Math.acos(Math.max(-1,Math.min(1,(down*down+z*z-leg.thigh**2-leg.shin**2)/(2*leg.thigh*leg.shin))))
       const hip=Math.atan2(-z,down)+Math.atan2(leg.shin*Math.sin(bend),leg.thigh+leg.shin*Math.cos(bend))
       // Seated: thighs forward, shins down, feet a little apart.
-      thigh.rotation.set(mix(hip,Math.PI/2-.05,seated),0,mix(0,s*-.06,seated))
+      thigh.rotation.set(mix(hip,SEATED.thigh,seated),0,mix(0,s*-.06,seated))
       shin.rotation.set(mix(-bend,-Math.PI/2+.12,seated),0,0)
       foot.rotation.set(mix(-hip+bend+f.pitch+pitches[j]!,-.07,seated),0,0)
       const pray=p.role==='pray'
@@ -972,6 +1066,11 @@ export function pedestrians(options:Options={}){
       }
       arm.rotation.set(mix(f.arm*(.85+.14*Math.sin(l.height*41)),pray?.75:.42,seated),0,s*mix(body.spread+clear,pray?-.12:.1,seated))
       elbow.rotation.set(mix(f.elbow,pray?1.45:.95,seated),0,mix(-s*.12,pray?s*.5:0,seated))
+      // Settle the hand onto the thigh during the last half of sitting down.
+      if(rig.lap && !pray && seated>.4){
+        const t=Math.min(1,(seated-.4)/.6)
+        restHand(rig,rig.lap[j]!,j,t*t*(3-2*t))
+      }
     }
     rig.root.updateMatrixWorld(true)
   }
