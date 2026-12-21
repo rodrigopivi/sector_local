@@ -71,3 +71,37 @@ The audit finds zero city markers under the shared encounter and camera. The SZ_
 Both builds recorded 172 draws and 1,773,437 triangles on approach and return, 450 draws and 7,138,597 triangles during the greeting. Frame interval p95 was 16.7–16.8 ms in 60-frame samples. Geometry counts stayed stable within each run but differed between builds (WebGPU 325 → 307, WebGL 2 327 → 305). These capped samples cannot establish device cost or memory savings.
 
 The application still boots Arequipa. The independent encounter build checks one boundary only. A second city boot without Arequipa resources, live swaps and campaign verification remain open pending integration with GEN_34.
+
+## Phase 3 • Detached city loading and rollback
+
+The [city session](../../../src/generative/city/session.ts) snapshots a trusted loader map. A city ID selects a callback, never a URL. The returned catalog must match that ID. The session validates the variant and resolves ground for every anchor before the adapter prepares a candidate. The host retains its existing scene until it activates the ticket. Call cancel to discard pending work, dispose to close the session. Owned resources belong on the preparation scope even when a load fails.
+
+The [market adapter](../../../src/cities/arequipa/stage.ts) uses the plaza ground sampler, the same fetch and planning path as the ordinary pilot, and the parked bicycle builder. Scene cancellation and the 15 second timeout both interrupt the pack request. The adapter prepares the plan and bicycle without installing the keeper, UI or controls.
+
+### Repeat the check
+
+From the worker root, run these separately.
+
+```sh
+node --test tests/sz_01.test.mjs tests/gen_12.test.mjs
+node tasks/evidence/SZ_01/swap.mjs
+npm test
+```
+
+Headless Chrome 159.0.8154.113 with a separate Vite page, 128 × 128 offscreen renderer. Harbor starts with a simple quay block. No Arequipa module or pack requests were observed before selecting Arequipa. A forced HTTP 404 for Night left the original Harbor instance attached. Ten visits alternating Mercaderes and Portales each returned to Harbor. All 11 pack requests were accounted for.
+
+| Renderer | Instances | Geometry disposals | Material disposals | Geometry counter before / live / after |
+| --- | ---: | ---: | ---: | --- |
+| WebGPU | 21 | 21 | 21 | 1 / 2 / 1 |
+| WebGL 2 | 21 | 21 | 21 | 1 / 2 / 1 |
+
+The counts cover the objects under test, not browser heap, GPU bytes or cached JS modules. No device or visual performance claim. The independent production library test also checks that the session imports no city code. Focused checks passed 13/13 including the final bundle test. The regular build has 38 files totalling 27,419,465 bytes (+73 vs phase 2).
+
+The ordinary game still starts in Arequipa. This page is a lifecycle test only. It cannot establish full world teardown, player handoff or mission readiness. Keep the Mercaderes greeting outside progression. Neither the sunrise greeting nor the Harbor fixture implements the Bright Day plaza objective or Sunny Afternoon chase in [the opening rows](../../../GAME_DESIGN_PLAN.md#L50). The production startup path remains reserved to GEN_34.
+
+Production launch checks passed 8/8 across both renderers with ordinary play requesting zero pilot files. The full run before the final bundle test passed 684 of 687 with optional GNM_INPUT skipped. WebGPU timed out waiting for 20 debug overlay frames and riding exceeded the frame interval budget (21.38 ms vs walking 16.67 ms). Both passed in a serial rerun (riding 17.35 ms vs walking 16.67 ms). Timing sensitivity under load remains unresolved.
+
+```sh
+node --test --test-concurrency=1 --test-name-pattern='default renderer' tests/debug.test.mjs tests/riding.integration.test.mjs
+node tasks/evidence/SZ_01/launch.mjs
+```

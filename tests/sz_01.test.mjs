@@ -220,3 +220,56 @@ test('market instances isolate placement, appearance, parking and camera clearan
   assert.equal(scene.children.length,0)
   assert.deepEqual(createMarket().plan(text),base)
 })
+
+test('lazy city selection pins registrations, rejects mismatches and supersedes a slow import',async()=>{
+  const {citySession}=await import('../src/generative/city/session.ts')
+  const catalog=installCity(source,host())
+  let loads=0,prepared=0,released=0
+  const adapter={catalog,ground,async prepare(selection,scope){
+    prepared++
+    scope.defer(()=>released++)
+    return selection.locate('pier')
+  }}
+  const slow=Promise.withResolvers(),started=Promise.withResolvers()
+  const entries=new Map([
+    ['harbor',async()=>{loads++;return adapter}],
+    ['other',async()=>adapter]
+  ])
+  const session=citySession(entries)
+  entries.clear()
+  await assert.rejects(session.prepare('constructor','intro'),at('/cityId'))
+  assert.equal(loads,0)
+  await assert.rejects(session.prepare('other','intro'),at('/cityId'))
+  await assert.rejects(session.prepare('harbor','portales'),at('/variants'))
+  assert.equal(prepared,0)
+  assert.ok((await session.prepare('harbor','intro')).activate())
+  assert.equal(session.current.instance.y,3.25)
+  assert.equal(session.current.spawn.y,3)
+  const ticket=await session.prepare('harbor','intro')
+  await assert.rejects(session.prepare('unknown','intro'),at('/cityId'))
+  assert.equal(ticket.activate(),false)
+  await session.dispose()
+  assert.equal(released,2)
+  assert.equal(session.current,undefined)
+
+  const race=citySession(new Map([['harbor',async()=>{started.resolve();return slow.promise}]]))
+  const pending=assert.rejects(race.prepare('harbor','intro'),{name:'AbortError'})
+  await started.promise
+  const closing=race.dispose()
+  slow.resolve(adapter)
+  await Promise.all([pending,closing])
+  assert.equal(prepared,2)
+})
+
+test('city session browser build includes only shared code and the pack schema',async()=>{
+  const {build}=await import('vite')
+  const result=await build({configFile:false,logLevel:'error',publicDir:false,
+    build:{write:false,lib:{entry:'src/generative/city/session.ts',formats:['es']}}})
+  const chunks=[result].flat().flatMap(r=>r.output).filter(c=>c.type==='chunk')
+  assert.equal(chunks.length,1)
+  for(const file of Object.keys(chunks[0].modules))
+    assert.ok(file.includes('/src/generative/')||file.endsWith('/content/schema/pack.v1.schema.json'),file)
+  assert.deepEqual(chunks[0].imports,[])
+  assert.deepEqual(chunks[0].dynamicImports,[])
+  assert.doesNotMatch(chunks[0].code,/arequipa|mercaderes|harbor|dockworkers/i)
+})

@@ -33,13 +33,18 @@ export function createMarket({
     return {pack,resolved,shop,keeper}
   }
 
+  async function load(name:string,signal=AbortSignal.timeout(15000)){
+    const key=installed.variant(name).id
+    const response=await fetch('./pilot/'+key+'/pack.json',{redirect:'error',signal})
+    if(!response.ok)throw Error('Paquete '+key+' HTTP '+response.status)
+    return plan(await response.text(),key)
+  }
+
   async function pilot(name:string,atNight:boolean){
     // Resolve aliases before lookup. Only a validated manifest ID can reach fetch.
     const requested=!name||name==='mercaderes'?(atNight?'night':'mercaderes'):name
     const key=installed.variant(requested).id
-    const response=await fetch('./pilot/'+key+'/pack.json',{redirect:'error',signal:AbortSignal.timeout(15000)})
-    if(!response.ok)throw Error('Paquete '+key+' HTTP '+response.status)
-    const {pack,resolved,shop,keeper}=plan(await response.text(),key)
+    const {pack,resolved,shop,keeper}=await load(key)
     const bicycle=pilotBicycle(resolved,undefined,site,parking)
     const {counter,entrance}=shop
     // Approach just off the keeper’s axis so the protagonist never hides the greeting target at spawn.
@@ -63,5 +68,5 @@ export function createMarket({
       }
     })
   }
-  return {plan,pilot}
+  return {plan,pilot,load}
 }
