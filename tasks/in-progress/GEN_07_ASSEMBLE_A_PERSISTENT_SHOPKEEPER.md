@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_03, GEN_04, ART_16, GEN_31
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/generative/adapters/resident.ts, src/residentLooks.ts, src/residents/pilot.ts, content/pilot/keeper.json, tests/gen_07.test.mjs, tasks/evidence/GEN_07
 Blocked by: none
 

@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_02, GEN_03, GEN_04, GEN_31, GEN_32
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/adapters/frontage.ts, src/mercaderes/build.ts, src/mercaderes/frontages.ts, content/pilot/shop.json, tests/gen_06.test.mjs, tasks/evidence/GEN_06
 Blocked by: none
 
