@@ -2,7 +2,7 @@
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
-**[GEN_32 stock isolation](evidence/GEN_32/README.md) is ready. GEN_04 passed review. [GEN_06 shop](evidence/GEN_06/README.md) passed. [GEN_09 camera](evidence/GEN_09/README.md) passed with stand-ins. [GEN_11 objective](evidence/GEN_11/README.md) passed. Finish the GEN_07 keeper, GEN_08 bicycle and GEN_10 dialogue before GEN_12 integration using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+**[GEN_32 stock isolation](evidence/GEN_32/README.md) is ready. GEN_04 passed review. [GEN_06 shop](evidence/GEN_06/README.md) passed. [GEN_09 camera](evidence/GEN_09/README.md) passed with stand-ins. [GEN_11 objective](evidence/GEN_11/README.md) passed. [GEN_10 dialogue](evidence/GEN_10/README.md) passed. Finish the GEN_07 keeper and GEN_08 bicycle before GEN_12 integration using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
 This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
@@ -89,7 +89,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_07](in-progress/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16, GEN_31 | Iris |
 | [GEN_08](todo/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04, GEN_31 | Iris |
 | [GEN_09](done/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07, GEN_31 | Codex |
-| [GEN_10](in-progress/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Codex |
+| [GEN_10](done/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Codex |
 | [GEN_11](done/GEN_11_INTERPRET_THE_PILOT_OBJECTIVE.md) | 8. Missions and scenes | Interpret the pilot objective | GEN_03, GEN_04, CORE_04 | Codex |
 | [GEN_12](todo/GEN_12_INTEGRATE_THE_PLAYABLE_PILOT.md) | 8. Missions and scenes | Integrate the playable pilot | GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11 | Codex |
 | [QA_28](todo/QA_28_DECIDE_PILOT_ADOPTION.md) | 8. Missions and scenes | Decide pilot adoption | GEN_12, CORE_21 | Review |
