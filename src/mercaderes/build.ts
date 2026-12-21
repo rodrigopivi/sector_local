@@ -34,7 +34,17 @@ export function marketPaving(){
   return g
 }
 
-export function marketBuildings(source:MeshStandardMaterial){
+// The adapter selects an existing parcel by reference. No replacement geometry
+// or authored lot properties cross this boundary.
+export type DisplayStock={readonly parcel:typeof parcels[number],readonly seed:number}
+
+export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock){
+  if(stock!==undefined){
+    if(!parcels.includes(stock.parcel)||stock.parcel.style!=='display')
+      throw Error('Stock requires an existing display parcel')
+    if(!Number.isInteger(stock.seed)||stock.seed<0||stock.seed>0xffffffff)
+      throw RangeError('Stock seed must be a uint32')
+  }
   const group=new Group(),lights:{x:number,z:number}[]=[]
   group.name='Calle Mercaderes'
   const signs=shopSigns()
@@ -66,7 +76,7 @@ export function marketBuildings(source:MeshStandardMaterial){
     for(const lot of parcels){
       if(lot.block!==index+1)continue
       const {x,z,nx,nz,width,h,seed,color}=lot
-      if(!customFront(masonry,panes,lot,signs))front(x,z,nx,nz,width,h,seed,true,0,color)
+      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed))front(x,z,nx,nz,width,h,seed,true,0,color)
       if(lot.style!=='iron'){
         // Keep the buried mass behind the side street's door reveals.
         // The slanted end cap would otherwise cover the first bay.

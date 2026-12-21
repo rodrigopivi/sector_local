@@ -1,0 +1,48 @@
+{
+ "tag": "gl-8",
+ "backend": "gl",
+ "revision": "5fdd5522d36a324fe06eb9c1bce46158ccef811c",
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "poses": {
+  "pilot-front": [
+   122.453,
+   1.59,
+   -65.462,
+   122.8,
+   1.89,
+   -71.652,
+   62
+  ]
+ },
+ "errors": [],
+ "backendName": "WebGL 2",
+ "hardware": {
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+  "webgpu": null
+ },
+ "dawn-pilot-front": {
+  "frames": 16,
+  "frameMedianMs": 33.3,
+  "frameP95Ms": 33.4,
+  "frameMaxMs": 33.4,
+  "drawsMedian": 133,
+  "cpuMedianMs": 5.3,
+  "cpuP95Ms": 7.4,
+  "triangles": 1394354,
+  "calls": null
+ },
+ "rain-pilot-front": {
+  "frames": 16,
+  "frameMedianMs": 33.3,
+  "frameP95Ms": 33.4,
+  "frameMaxMs": 33.4,
+  "drawsMedian": 134,
+  "cpuMedianMs": 5.2,
+  "cpuP95Ms": 7,
+  "triangles": 1394354,
+  "calls": null
+ }
+}
