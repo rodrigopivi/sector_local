@@ -1,7 +1,7 @@
 # SZ_01 — Separate city packs from the runtime
 
 Milestone: A3
-Depends on: QA_28, SZ_13, GEN_33
+Depends on: QA_28, SZ_13, GEN_33, SZ_15
 Priority: required
 Owner: unassigned
 Writes: src/generative/city, content/cities/arequipa/manifest.json, content/fixtures/cities, tests/sz_01.test.mjs, tasks/evidence/SZ_01
