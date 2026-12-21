@@ -1,0 +1,1943 @@
+{
+ "revision": "c1c973b1f8218d0b4788a386b761c7924d7f9dbf",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T20:34:25.713Z",
+ "base": "http://127.0.0.1:5341",
+ "modes": {
+  "gpu": {
+   "runs": {
+    "control": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": null,
+      "note": null,
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "valid": {
+     "start": {
+      "player": [
+       121.8189,
+       -0.01,
+       -66.6042
+      ],
+      "playerBlocks": 631,
+      "crowdBlocks": 631,
+      "sceneChildren": 43,
+      "pilotObjects": 4,
+      "lights": 6,
+      "camera": {
+       "p": [
+        121.8189,
+        1.733,
+        -63.1435
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "active",
+      "note": null,
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "futureSchema": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "futureSchema+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "truncated": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "truncated+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "htmlBody": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "htmlBody+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "notFound": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "notFound+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "otherCity": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "otherCity+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "unregisteredOutfit": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "unregisteredOutfit+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "movedCounter": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "movedCounter+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "redirect": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "redirect+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "unknownName": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "unknownName+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "failedMount": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-mount",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    },
+    "failedMount+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-mount",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGPU"
+    }
+   },
+   "matchesControl": {
+    "futureSchema": true,
+    "futureSchema+play": true,
+    "truncated": true,
+    "truncated+play": true,
+    "htmlBody": true,
+    "htmlBody+play": true,
+    "notFound": true,
+    "notFound+play": true,
+    "otherCity": true,
+    "otherCity+play": true,
+    "unregisteredOutfit": true,
+    "unregisteredOutfit+play": true,
+    "movedCounter": true,
+    "movedCounter+play": true,
+    "redirect": true,
+    "redirect+play": true,
+    "unknownName": true,
+    "unknownName+play": true,
+    "failedMount": true,
+    "failedMount+play": true
+   }
+  },
+  "gl": {
+   "runs": {
+    "control": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": null,
+      "note": null,
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "valid": {
+     "start": {
+      "player": [
+       121.8189,
+       -0.01,
+       -66.6042
+      ],
+      "playerBlocks": 631,
+      "crowdBlocks": 631,
+      "sceneChildren": 43,
+      "pilotObjects": 4,
+      "lights": 6,
+      "camera": {
+       "p": [
+        121.8189,
+        1.733,
+        -63.1435
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "active",
+      "note": null,
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "futureSchema": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "futureSchema+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "truncated": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "truncated+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "htmlBody": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "htmlBody+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "notFound": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "notFound+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "otherCity": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "otherCity+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "unregisteredOutfit": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "unregisteredOutfit+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.48,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "movedCounter": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "movedCounter+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "redirect": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "redirect+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "unknownName": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "unknownName+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-load",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "failedMount": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-mount",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.443,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    },
+    "failedMount+play": {
+     "start": {
+      "player": [
+       0,
+       0.055,
+       35
+      ],
+      "playerBlocks": 629,
+      "crowdBlocks": 629,
+      "sceneChildren": 42,
+      "pilotObjects": 0,
+      "lights": 6,
+      "camera": {
+       "p": [
+        0,
+        1.798,
+        38.4607
+       ],
+       "q": [
+        -0.0749,
+        0,
+        0,
+        0.9972
+       ],
+       "fov": 65,
+       "near": 0.18
+      },
+      "conversation": false,
+      "dialogs": 0,
+      "paused": false,
+      "prompt": "Explorar",
+      "encounter": "failed-mount",
+      "note": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close",
+      "saves": []
+     },
+     "moved": 1.479,
+     "requests": [
+      "/content/pilot/keeper.json",
+      "/pilot/mercaderes/pack.json"
+     ],
+     "errors": [],
+     "backend": "WebGL 2"
+    }
+   },
+   "matchesControl": {
+    "futureSchema": true,
+    "futureSchema+play": true,
+    "truncated": true,
+    "truncated+play": true,
+    "htmlBody": true,
+    "htmlBody+play": true,
+    "notFound": true,
+    "notFound+play": true,
+    "otherCity": true,
+    "otherCity+play": true,
+    "unregisteredOutfit": true,
+    "unregisteredOutfit+play": true,
+    "movedCounter": true,
+    "movedCounter+play": true,
+    "redirect": true,
+    "redirect+play": true,
+    "unknownName": true,
+    "unknownName+play": true,
+    "failedMount": true,
+    "failedMount+play": true
+   }
+  }
+ }
+}

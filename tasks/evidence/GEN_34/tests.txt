@@ -1,0 +1,37 @@
+GEN_34 test record (headless Chrome, one Mac). Paths relativized.
+
+== npm test 1 at c1c973b (serial gen_34 browser study)
+not ok 86 - debug menu, Part jumps, tools and hooks on default renderer
+not ok 350 - invalid encounters fall back to ordinary ?play on both renderers, with and without &play
+not ok 508 - ride a parked bicycle with the keyboard on the default renderer
+# failed 1 WebGL 2
+# tests 688
+# pass 684
+# fail 2
+# cancelled 1
+# skipped 1
+  error: 'page.waitForFunction: Timeout 30000ms exceeded.'
+  error: 'test timed out after 900000ms'
+  error: 'frame interval riding 18.43109243457057 vs 16.67727272799521'
+
+== npm test 2 at f739a5e (parallel renderer browsers)
+not ok 508 - ride a parked bicycle with the keyboard on the default renderer
+not ok 509 - ride a parked bicycle with the keyboard on WebGL 2
+# failed 1 WebGL 2
+# tests 688
+# pass 685
+# fail 2
+# cancelled 0
+# skipped 1
+  error: 'frame interval riding 19.882727271860297 vs 16.653030305197746'
+  error: 'frame interval riding 19.753153152293986 vs 16.64090909018661'
+
+== riding.integration alone, alternating fix (f739a5e) and base (53c6d0f)
+1 fix load=7.93 # pass 3 # fail 0
+1 base load=4.87 # pass 3 # fail 0
+2 fix load=3.72 # pass 3 # fail 0
+2 base load=2.86 # pass 3 # fail 0
+
+== gen_34 alone
+c1c973b serial: 4/4 pass (about 3.5 min)
+f739a5e parallel: # pass 4 # fail 0  (2:07)
