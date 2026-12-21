@@ -29,6 +29,12 @@ CORE_06 addresses the fixed 30 fps animation ceiling before ART_03. Check frame 
 
 [QA_09](evidence/QA_09/README.md) found intermittent differences associated with WebGPU sun shadows. Save a minimal scene with the same bronze material and shadow path, compare controlled shadow settings and test another browser build or device before attributing the cause. Keep this separate from QA_10. Revisit if ART_03 detects persistent shimmer or higher transient counts.
 
+## City Immersion • 20 December 2026
+
+Accepted for planning as an optional A3 track. See [all 37 cards and proposed leads](CITY_IMMERSION.md#milestone-index). Existing [diners](done/ART_15_TERRACE_DINERS.md) and [Mercaderes residents](done/ENV_57_MERCADERES_LIFE.md) give us a starting point. First test a walking group that stops and resumes without blocking anyone in ART_21 and ART_22. Then evaluate occupied café thresholds, close-up finish, daily routines and connected walks. The milestone reviews cover crowd conflicts, missing evidence, weather leaks and runtime cost.
+
+CORE_18 and CORE_19 remain deferred by user preference. Do not require either proposal for the immersion work or the current ENV_58 handoff.
+
 ## Proposing work
 
 Include the player-visible problem, a supporting image or measurement, the proposed change, smallest test, risks, likely write paths and affected milestone. Identify anything requiring on-site evidence. The coordinator can fold it into an existing outcome, defer it with a reason, or create a card from [TEMPLATE.md](TEMPLATE.md). For a new card, assign a unique ID, set dependencies and write paths, connect required work to the relevant gate, update the roadmap and validate the board. Link the decision here.

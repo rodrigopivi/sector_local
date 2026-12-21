@@ -10,6 +10,7 @@ Follow dependencies within each phase. The milestones below describe review poin
 | A2 • Reconstruct Arequipa | Walkable-scale landmarks, interior and skyline across lighting states | ENV_03–08, ART_02 | ART_02 supplies the baseline |
 | A2P • Photorealism | Refine surfaces, landmarks, vegetation, light and night rain against the photos, then optimize | CORE_06, QA_08–17, ART_05–06, ENV_10–21, FX_04–06, ART_03, QA_03 | QA_03 checks readiness for traversal |
 | A3 • Parts 1–3 | Sunrise, vendor, puzzles, quake and eruption | CORE_03–05, CORE_07–09, ART_07–09, INPUT_01, ANIM_01–07, UI_02, UI_01, ART_04, ART_10–12, REF_05, ENV_24, ENV_26–27, QA_19, QA_04, STORY_01–05, FX_01–03 | QA_05 passes before any Phase B work |
+| A3 • [City Immersion](CITY_IMMERSION.md) | Optional track for city life, interactive buildings, visual fidelity, daily schedules and connected streets | ART_21–32, REF_10–15, ENV_59–70, CORE_20, FX_07 | QA_23–27 review the five milestones. Existing story gates remain unchanged. |
 | B1 • Part 4 | Three plaza waves, protected nave and escape | PLAY_01–04 | PLAY_04 verifies wave progression |
 | B2 • Part 5 and full run | Underground encounters, boss, dawn, credits and playtesting | ENV_09, PLAY_05–06, STORY_06, QA_06 | QA_07 accepts the entire game |
 | R1 • Release | Reproducible static build, documentation and report | QA_18, REL_01–02 | REL_02 signs off the tested build |

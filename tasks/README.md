@@ -1,6 +1,6 @@
 # El Fuego del Apu • Development board
 
-[Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
+[Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [City Immersion](CITY_IMMERSION.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
 
 The brief defines the game. This board tracks delivery. Resolve conflicts in the brief and update dependent cards together. Keep one file per task. Its directory is its status.
 
