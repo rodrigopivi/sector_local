@@ -170,16 +170,16 @@ test('existing pedestrians are unchanged (fingerprints from 18e42f2)',()=>{
   const pinned={looks: "cb0289b0e9ebe35cbd2cdbeca2d741f5d6923412ad90e737ac8a0028620663a6",
      crowd: "227b393d2bca901782647fdf960383167b74b607e9b3d88354e73670aae5794a",
      people: 130, geometry: [
-    "e03f3dc5216a2ca630b144a3b727582b58f0afe3bf24f7ffe354e135712b8e72",
-     "22ed5efa5f33010ed743df0e4498f4d4bc4f78c05a6d8760cbce3419944f3df2",
-     "126f9b70466e923f7c285c1a447d51c938139d0c55d16fee9f5909b7351f8835",
-     "220316b97e564fa30e177295afd07ab8a4b3554745a37c8422ff32d70ad654d5",
-     "95d555779ee4218f49c6020a6cdce0b11cb7c517d03ca45f5bdb5448ec3f31c0"]}
+    "931440254b417e6c51214f4832b16e7d013dcef7bb585c06820d2fe480c37024",
+     "356b42275326c9024db10cc5a0ebb43ed324c2504dc3a40b779fb6fb091cdb17",
+     "0b76b7045509ad8176a708d5f77a75626e55b233961e9934deb8f7186bcc8632",
+     "ce2b81b73a7926726a327c30373ecff6d5dfd05d6248b75402c417c04cb9d078",
+     "c5c5d1131bd1d238ba2880420a4153d900936ab71478e1a2810b28717aaa0c96"]}
   const crowd=P.crowdSimulation({market:true,west:true}).people.map(p=>p.look)
   assert.equal(crowd.length,pinned.people)
   assert.equal(sha(JSON.stringify(L.looks(130,10))),pinned.looks)
   assert.equal(sha(JSON.stringify(crowd)),pinned.crowd)
-  // Vertex attributes of five residents, hashed as pinned on the base commit.
+  // Vertex attributes of five residents, repinned when ART_33 curled the fingers.
   const attributes=g=>sha(Buffer.concat(Object.values(g.attributes).map(a=>Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength))))
   assert.deepEqual([0,7,40,95,129].map(i=>attributes(P.residentMesh(data,crowd[i]).geometry)),pinned.geometry)
 })

@@ -8,19 +8,17 @@ import {png} from '../../../tools/generative/rigs/study.mjs'
 
 const [before,after,out]=process.argv.slice(2),rt=await runtime(),{M,P}=rt
 const file=p=>M.parse(new Uint8Array(readFileSync(p)).buffer),data=[file(before),file(after)]
-const adult=(gender,o)=>({gender,age:.55,muscle:.5,weight:.5,height:.5,proportions:.5,asian:.6,african:.05,...o})
-const PEOPLE=[{name:'man',shape:adult(.98),stature:1.68,outfit:'male_casualsuit02',hair:'short02'},
-  {name:'woman',shape:adult(.02,{weight:.45,muscle:.4}),stature:1.55,outfit:'female_casualsuit02',hair:'long01'},
-  {name:'child',shape:{...adult(0),age:.1875,muscle:.4,weight:.48},stature:1.3,outfit:'female_casualsuit01',hair:'ponytail01'}]
-const poser=crowdPoser(rt)
-function model(d,p){
-  const body=M.bodyPositions(d,p.shape);M.sculptFace(body,[],p.shape.weight)
-  const rig=P.rigFor(body);rig.root.updateMatrixWorld(true)
-  const inverse=rig.bones.map(b=>b.matrixWorld.clone().invert())
-  const g=M.residentGeometry(d,body,{style:'plain',outfit:p.outfit,shoes:'shoes01',hat:null,hair:p.hair},
-    {top:[1,1,1],bottom:[1,1,1],hair:[1,1,1],skin:[1,1,1]},M.faceTile(0))
-  const part=[];['head','body','eyes',p.outfit,'shoes01',p.hair].forEach((n,i)=>{for(let k=d.view(n+'.pos').length;k--;)part.push([[196,148,118],[196,148,118],[240,240,240],[74,116,160],[60,52,48],[44,34,28]][i])})
-  return {rig,inverse,g,part,stature:p.stature,weight:p.shape.weight}
+const poser=crowdPoser(rt),looks=poser.crowd.people.map(p=>p.look)
+// Three shipped residents: a man, a woman and a child.
+const PEOPLE=[l=>l.sex&&l.age>30&&l.age<50&&l.outfit==='male_casualsuit03',l=>!l.sex&&l.age>30&&l.age<60&&l.outfit==='female_casualsuit01',l=>l.age<13&&!l.sex]
+  .map(f=>({...looks.find(f),hat:null,style:'plain'}))
+function model(d,look){
+  const {rig,geometry:g}=P.residentMesh(d,look),inverse=rig.bones.map(b=>b.matrixWorld.clone().invert()),part=[]
+  // Before: the old floating pose, which a rig without lap contact still uses.
+  if(d===data[0])delete rig.lap
+  ;['head','body','eyes',look.outfit,look.shoes,look.hair].forEach((n,i)=>{if(n)for(let k=d.view(n+'.pos').length;k--;)part.push([[196,148,118],[196,148,118],[240,240,240],[74,116,160],[60,52,48],[44,34,28]][i])})
+  if(part.length!==g.getAttribute('position').count)throw Error('Unexpected resident geometry order')
+  return {rig,inverse,g,part,stature:look.height,weight:look.shape.weight}
 }
 const models=PEOPLE.map(p=>data.map(d=>model(d,p))),flat=models.flat()
 const pose=i=>poser.put(i,flat).map((bones,k)=>{
@@ -54,5 +52,6 @@ function sheet(name,rows,w,h){
 }
 const walk=pose(poser.walker),sit=pose(poser.sitter),mid=new Vector3(0,.88,0),pair=(poses,i,...a)=>[0,1].map(k=>[poses[i*2+k],...a])
 sheet('walk-seated.png',PEOPLE.map((_,i)=>[...pair(walk,i,65,mid,1.95),...pair(sit,i,65,mid,1.95)]),260,420)
+sheet('lap.png',PEOPLE.map((_,i)=>[...pair(sit,i,90,new Vector3(0,.62,-.25),.75),...pair(sit,i,20,new Vector3(0,.62,-.25),.75)]),340,340)
 sheet('hands.png',PEOPLE.map((_,i)=>['L','R'].flatMap(s=>[0,1].map(k=>[walk[i*2+k],s==='R'?90:-90,walk[i*2+k].hand(s),.34])).concat([0,1].map(k=>[sit[i*2+k],0,sit[i*2+k].hand('L'),.34]))),260,260)
 poser.crowd.dispose()

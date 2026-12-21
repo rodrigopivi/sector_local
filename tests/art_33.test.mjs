@@ -45,3 +45,32 @@ test('adult and child fingers curl and close up, on both hands',()=>{
     }
   }
 })
+
+test('seated hands rest on the clothed lap of every shipped resident',async()=>{
+  const {runtime,crowdPoser}=await import('../tools/generative/bodies/control.mjs'),{clearances}=await import('../tasks/evidence/ART_33/lap.mjs')
+  const rt=await runtime(),poser=crowdPoser(rt)
+  for(const {look} of poser.crowd.people){
+    const c=clearances(rt,poser,look)
+    for(const s of ['L','R']){
+      assert.ok(c[s].gap>-4 && c[s].gap<12,`${look.outfit} ${look.height} ${s} gap ${c[s].gap}`)
+      assert.ok(c[s].over>.5,`${look.outfit} ${s} hand off the thigh`)
+    }
+  }
+  poser.crowd.dispose()
+})
+
+test('hands settle without a jump while sitting down',async()=>{
+  const {runtime,crowdPoser}=await import('../tools/generative/bodies/control.mjs')
+  const rt=await runtime(),{crowd,sitter}=crowdPoser(rt),p=crowd.people[sitter],hand=rt.M.BONES.indexOf('elbowL')
+  const at=sitting=>{
+    p.stand=1-sitting;crowd.update(1e-9,{x:1e4,y:0,z:1e4})
+    const {root,bones,limbs}=crowd.rigs[sitter];root.updateMatrixWorld(true)
+    return bones[hand].position.clone().set(0,-limbs[0].forearm-.08,0).applyMatrix4(bones[hand].matrixWorld).applyMatrix4(root.matrixWorld.clone().invert())
+  }
+  let previous=at(0),worst=0,travel=0
+  const start=previous
+  for(let i=1;i<=200;i++){const next=at(i/200),d=next.distanceTo(previous);worst=Math.max(worst,d);travel+=d;previous=next}
+  assert.ok(start.distanceTo(previous)>.2,'the hand moves')
+  assert.ok(worst<.02,`largest step ${worst} of ${travel}`)
+  crowd.dispose()
+})
