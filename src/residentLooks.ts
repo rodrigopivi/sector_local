@@ -226,7 +226,7 @@ export function misfits(face:FaceInfo|undefined,dress:Dress):Misfit[]{
   const out:Misfit[]=[]
   const kind=(name:string|null,want:string)=>name===null || kindOf(name)===want
   if(!face)return [{field:'portrait',reason:'Unknown portrait'}]
-  if(face.age<13)out.push({field:'portrait',reason:'Adult residents need an adult portrait'})
+  if(face.age<18)out.push({field:'portrait',reason:'Adult residents need an adult portrait'})
   if(!kind(dress.outfit,'outfit'))out.push({field:'outfit',reason:`${dress.outfit} is not an outfit`})
   else if(!OUTFITS[face.sex?'male':'female'].includes(dress.outfit))
     out.push({field:'outfit',reason:`${dress.outfit} is cut for the other body`})

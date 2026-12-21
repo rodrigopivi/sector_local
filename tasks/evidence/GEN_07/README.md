@@ -245,3 +245,17 @@ Move GEN_07 to done and tick all three acceptance boxes.
 Evidence: `tasks/evidence/GEN_07/README.md`, commits bf05520, a169524 and the evidence commit.
 
 Next consumers are GEN_12 (startup, the city policy for `keeper.market`, collision and the light decision) and GEN_14 (generalise `Dress`, `Cast` and `misfits` into wardrobes).
+
+## Coordinator review on combined main
+
+Reviewed 7adb156 against d98afc6. The committed scope covers 44 files. The worker's untracked dependency symlink stayed outside the merge. The original 16 keeper tests passed, along with all 154 combined framework and pedestrian tests with GEN_25 inputs enabled.
+
+The adult-only casting helper originally borrowed the crowd's age 13 threshold. With a compatible outfit this admitted portrait 27 (age 17). A regression reproduced the error before correction and now checks the boundary at 18. The selected portrait 28, its two outfits and ordinary crowd generation are unchanged. After correction all 17 keeper tests and 155 combined tests passed. The production build matched the combined GEN_04 baseline byte for byte.
+
+Verify with the GEN_25 fixtures installed.
+
+```
+node --test tests/gen_07.test.mjs
+GNM_INPUT=qa-output/GEN_25 GNM_PYTHON=qa-output/GEN_25/venv/bin/python node --test --test-concurrency=2 tests/gen_*.test.mjs tests/pedestrians.test.mjs
+npm run build
+```

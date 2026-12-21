@@ -257,12 +257,23 @@ test('casting and catalog errors are structured PackErrors at the field',()=>{
   rejects(()=>bind({records:{'keeper.pilot':{voice:'subtitles'}}}),'override')
 })
 
+test('adult casting excludes a 17-year-old even when every garment fits',()=>{
+  const dress={...casting.wardrobe['keeper.standard'],outfit:'female_casualsuit01',hair:null}
+  const teen={...casting,cast:{portrait:'27'},wardrobe:{...casting.wardrobe,'keeper.standard':dress}}
+  const face=L.FACES.find(f=>f.id===teen.cast.portrait)
+  assert.equal(face.age,17)
+  rejects(()=>bind({casting:teen}),'outfit','/casting/wardrobe/keeper.standard')
+  const fit=readCasting({...teen,cast:undefined}).wardrobe.get('keeper.standard')
+  assert.deepEqual(L.misfits(face,fit).map(m=>m.field),['portrait'])
+  assert.deepEqual(L.misfits({...face,age:18},fit),[])
+})
+
 test('no cast: the face stream picks a fitting adult portrait deterministically',()=>{
   const {cast,...open}=casting
   const a=bind({casting:open}).spec,b=bind({casting:open}).spec
   assert.equal(a.portrait,b.portrait)
   const face=L.FACES.find(f=>f.id===a.portrait)
-  assert.ok(face.sex===1 && face.age>=13)
+  assert.ok(face.sex===1 && face.age>=18)
   assert.equal(a.outfit.substituted,null)
 })
 
