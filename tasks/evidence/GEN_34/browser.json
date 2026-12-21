@@ -1,0 +1,1656 @@
+{
+ "gpu": {
+  "control": {
+   "walking": true,
+   "feet": [
+    0,
+    0.055,
+    35
+   ],
+   "moved": 1.6926806171429831,
+   "note": null,
+   "dismissed": null,
+   "pilotRequests": [],
+   "errors": [],
+   "backend": "WebGPU",
+   "encounter": null,
+   "conversation": false,
+   "prompt": "Explorar",
+   "dialogs": 0,
+   "saves": {
+    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "gen34.unrelated": "keep"
+   }
+  },
+  "valid": {
+   "walking": true,
+   "feet": [
+    121.81886444567232,
+    -0.01,
+    -66.60422294080773
+   ],
+   "moved": 1.3992006171429807,
+   "note": null,
+   "dismissed": null,
+   "pilotRequests": [
+    "/pilot/mercaderes/pack.json"
+   ],
+   "errors": [],
+   "backend": "WebGPU",
+   "encounter": "active",
+   "conversation": false,
+   "prompt": "Explorar",
+   "dialogs": 0,
+   "saves": {
+    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "gen34.unrelated": "keep",
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+   }
+  },
+  "cases": {
+   "futureSchema": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4359938971429784,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/schemaVersion (schema)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "futureSchema+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3626806171429777,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/schemaVersion (schema)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "truncated": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3994206171429795,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "truncated+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3626270171429837,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "htmlBody": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.399033897142985,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "htmlBody+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3624606171429505,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "notFound": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992538971429767,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "missing",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se encontró el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack was not found."
+     ],
+     "path": "HTTP 404",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "notFound+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3994206171429866,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "missing",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se encontró el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack was not found."
+     ],
+     "path": "HTTP 404",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "otherCity": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3994206171429866,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/cityId (city)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "otherCity+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992006171429736,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/cityId (city)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unregisteredOutfit": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992006171429807,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/records/1/outfit (missing)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unregisteredOutfit+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992538971429695,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/records/1/outfit (missing)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "movedCounter": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4361606171430097,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/anchors/shop.pilot.counter (frontage)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "movedCounter+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3996406171429854,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/anchors/shop.pilot.counter (frontage)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "redirect": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.399253897142998,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "download",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo descargar el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack could not be downloaded."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "redirect+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992006171429807,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "download",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo descargar el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack could not be downloaded."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unknownName": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3994206171429653,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "unknown",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "Este encuentro no existe."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "This encounter does not exist."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unknownName+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3994206171429937,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "unknown",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "Este encuentro no existe."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "This encounter does not exist."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "failedMount": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.36714285714298,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "prepare",
+     "stage": "mount",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo preparar el encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter could not be prepared."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-mount",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "failedMount+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3671428571429871,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "prepare",
+     "stage": "mount",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo preparar el encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter could not be prepared."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGPU",
+    "encounter": "failed-mount",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   }
+  }
+ },
+ "gl": {
+  "control": {
+   "walking": true,
+   "feet": [
+    0,
+    0.055,
+    35
+   ],
+   "moved": 0.5194738971428592,
+   "note": null,
+   "dismissed": null,
+   "pilotRequests": [],
+   "errors": [],
+   "backend": "WebGL 2",
+   "encounter": null,
+   "conversation": false,
+   "prompt": "Explorar",
+   "dialogs": 0,
+   "saves": {
+    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "gen34.unrelated": "keep"
+   }
+  },
+  "valid": {
+   "walking": true,
+   "feet": [
+    121.81886444567232,
+    -0.01,
+    -66.60422294080773
+   ],
+   "moved": 1.1836628571429344,
+   "note": null,
+   "dismissed": null,
+   "pilotRequests": [
+    "/pilot/mercaderes/pack.json"
+   ],
+   "errors": [],
+   "backend": "WebGL 2",
+   "encounter": "active",
+   "conversation": false,
+   "prompt": "Explorar",
+   "dialogs": 0,
+   "saves": {
+    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "gen34.unrelated": "keep",
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+   }
+  },
+  "cases": {
+   "futureSchema": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992538971429695,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/schemaVersion (schema)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "futureSchema+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4359938971429997,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/schemaVersion (schema)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /schemaVersion (schema)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "truncated": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4227738971430028,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "truncated+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3860270171429718,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "htmlBody": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.399420617142951,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "htmlBody+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4225538971429472,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "damaged",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro está dañado o incompleto."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack is damaged or incomplete."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro está dañado o incompleto.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack is damaged or incomplete.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "notFound": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3860338971429798,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "missing",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se encontró el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack was not found."
+     ],
+     "path": "HTTP 404",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "notFound+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992538971429624,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "missing",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se encontró el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack was not found."
+     ],
+     "path": "HTTP 404",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se encontró el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack was not found.\n\nAutores · Authors: HTTP 404\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "otherCity": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4359406171429754,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/cityId (city)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "otherCity+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.4373628571429578,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/cityId (city)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /cityId (city)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unregisteredOutfit": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.386140617142999,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/records/1/outfit (missing)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unregisteredOutfit+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3625138971429607,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/records/1/outfit (missing)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /records/1/outfit (missing)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "movedCounter": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3859206171429577,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/anchors/shop.pilot.counter (frontage)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "movedCounter+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3626806171429848,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "incompatible",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "El paquete del encuentro no coincide con esta versión de la ciudad."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack does not match this version of the city."
+     ],
+     "path": "/anchors/shop.pilot.counter (frontage)",
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEl paquete del encuentro no coincide con esta versión de la ciudad.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack does not match this version of the city.\n\nAutores · Authors: /anchors/shop.pilot.counter (frontage)\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "redirect": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3859206171429932,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "download",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo descargar el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack could not be downloaded."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "redirect+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3858138971429526,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "download",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo descargar el paquete del encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter pack could not be downloaded."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo descargar el paquete del encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter pack could not be downloaded.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unknownName": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3992538971429624,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "unknown",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "Este encuentro no existe."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "This encounter does not exist."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "unknownName+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.362733897142931,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "unknown",
+     "stage": "load",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "Este encuentro no existe."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "This encounter does not exist."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nEste encuentro no existe.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThis encounter does not exist.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-load",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "failedMount": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.3859206171429648,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "prepare",
+     "stage": "mount",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo preparar el encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter could not be prepared."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-mount",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   },
+   "failedMount+play": {
+    "walking": true,
+    "feet": [
+     0,
+     0.055,
+     35
+    ],
+    "moved": 1.385813897142981,
+    "note": {
+     "role": "status",
+     "live": "polite",
+     "kind": "prepare",
+     "stage": "mount",
+     "es": [
+      "Encuentro no disponible. Sigues explorando la plaza.",
+      "No se pudo preparar el encuentro."
+     ],
+     "en": [
+      "Encounter unavailable. You can keep exploring the plaza.",
+      "The encounter could not be prepared."
+     ],
+     "path": null,
+     "text": "Encuentro no disponible. Sigues explorando la plaza.\n\nNo se pudo preparar el encuentro.\n\nEncounter unavailable. You can keep exploring the plaza.\n\nThe encounter could not be prepared.\n\nCerrar · Close"
+    },
+    "dismissed": true,
+    "pilotRequests": [
+     "/pilot/mercaderes/pack.json"
+    ],
+    "errors": [],
+    "backend": "WebGL 2",
+    "encounter": "failed-mount",
+    "conversation": false,
+    "prompt": "Explorar",
+    "dialogs": 0,
+    "saves": {
+     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "gen34.unrelated": "keep"
+    }
+   }
+  }
+ }
+}

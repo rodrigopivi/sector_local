@@ -1,0 +1,493 @@
+{
+ "revision": "c1c973b1f8218d0b4788a386b761c7924d7f9dbf",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T20:45:45.667Z",
+ "builds": {
+  "base": "http://127.0.0.1:4342",
+  "fix": "http://127.0.0.1:4341"
+ },
+ "repeats": 3,
+ "samples": [
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gpu",
+   "name": "play",
+   "ms": 3091,
+   "errors": 0,
+   "walking": true,
+   "load": 6.32
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "play",
+   "ms": 2969,
+   "errors": 0,
+   "walking": true,
+   "load": 6.13
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gpu",
+   "name": "failed",
+   "ms": 4681,
+   "errors": 0,
+   "walking": false,
+   "load": 6.04
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "failed",
+   "ms": 3009,
+   "errors": 0,
+   "walking": true,
+   "load": 6.04
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gpu",
+   "name": "valid",
+   "ms": 3841,
+   "errors": 0,
+   "walking": true,
+   "load": 6.2
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "valid",
+   "ms": 3871,
+   "errors": 0,
+   "walking": true,
+   "load": 5.94
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gpu",
+   "name": "tour",
+   "ms": 4647,
+   "errors": 0,
+   "walking": false,
+   "load": 6.19
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "tour",
+   "ms": 4661,
+   "errors": 0,
+   "walking": false,
+   "load": 6.89
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gl",
+   "name": "play",
+   "ms": 3590,
+   "errors": 0,
+   "walking": true,
+   "load": 6.58
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gl",
+   "name": "play",
+   "ms": 3489,
+   "errors": 0,
+   "walking": true,
+   "load": 6.58
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gl",
+   "name": "failed",
+   "ms": 5378,
+   "errors": 0,
+   "walking": false,
+   "load": 6.16
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gl",
+   "name": "failed",
+   "ms": 3513,
+   "errors": 0,
+   "walking": true,
+   "load": 6.16
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gl",
+   "name": "valid",
+   "ms": 4627,
+   "errors": 0,
+   "walking": true,
+   "load": 5.91
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gl",
+   "name": "valid",
+   "ms": 4577,
+   "errors": 0,
+   "walking": true,
+   "load": 6.24
+  },
+  {
+   "i": 0,
+   "build": "base",
+   "mode": "gl",
+   "name": "tour",
+   "ms": 5383,
+   "errors": 0,
+   "walking": false,
+   "load": 6.06
+  },
+  {
+   "i": 0,
+   "build": "fix",
+   "mode": "gl",
+   "name": "tour",
+   "ms": 5161,
+   "errors": 0,
+   "walking": false,
+   "load": 5.81
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "play",
+   "ms": 2750,
+   "errors": 0,
+   "walking": true,
+   "load": 5.51
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gpu",
+   "name": "play",
+   "ms": 2676,
+   "errors": 0,
+   "walking": true,
+   "load": 5.51
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "failed",
+   "ms": 2690,
+   "errors": 0,
+   "walking": true,
+   "load": 5.31
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gpu",
+   "name": "failed",
+   "ms": 4345,
+   "errors": 0,
+   "walking": false,
+   "load": 5.04
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "valid",
+   "ms": 3471,
+   "errors": 0,
+   "walking": true,
+   "load": 4.72
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gpu",
+   "name": "valid",
+   "ms": 3495,
+   "errors": 0,
+   "walking": true,
+   "load": 4.72
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "tour",
+   "ms": 4284,
+   "errors": 0,
+   "walking": false,
+   "load": 4.58
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gpu",
+   "name": "tour",
+   "ms": 4296,
+   "errors": 0,
+   "walking": false,
+   "load": 4.77
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gl",
+   "name": "play",
+   "ms": 3164,
+   "errors": 0,
+   "walking": true,
+   "load": 4.47
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gl",
+   "name": "play",
+   "ms": 3172,
+   "errors": 0,
+   "walking": true,
+   "load": 4.47
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gl",
+   "name": "failed",
+   "ms": 3199,
+   "errors": 0,
+   "walking": true,
+   "load": 4.43
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gl",
+   "name": "failed",
+   "ms": 4963,
+   "errors": 0,
+   "walking": false,
+   "load": 4.4
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gl",
+   "name": "valid",
+   "ms": 4175,
+   "errors": 0,
+   "walking": true,
+   "load": 4.37
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gl",
+   "name": "valid",
+   "ms": 4159,
+   "errors": 0,
+   "walking": true,
+   "load": 4.66
+  },
+  {
+   "i": 1,
+   "build": "fix",
+   "mode": "gl",
+   "name": "tour",
+   "ms": 4964,
+   "errors": 0,
+   "walking": false,
+   "load": 4.36
+  },
+  {
+   "i": 1,
+   "build": "base",
+   "mode": "gl",
+   "name": "tour",
+   "ms": 5020,
+   "errors": 0,
+   "walking": false,
+   "load": 4.57
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gpu",
+   "name": "play",
+   "ms": 2734,
+   "errors": 0,
+   "walking": true,
+   "load": 4.57
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "play",
+   "ms": 2724,
+   "errors": 0,
+   "walking": true,
+   "load": 4.53
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gpu",
+   "name": "failed",
+   "ms": 4352,
+   "errors": 0,
+   "walking": false,
+   "load": 4.49
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "failed",
+   "ms": 2693,
+   "errors": 0,
+   "walking": true,
+   "load": 4.49
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gpu",
+   "name": "valid",
+   "ms": 3609,
+   "errors": 0,
+   "walking": true,
+   "load": 4.45
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "valid",
+   "ms": 3482,
+   "errors": 0,
+   "walking": true,
+   "load": 4.57
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gpu",
+   "name": "tour",
+   "ms": 4310,
+   "errors": 0,
+   "walking": false,
+   "load": 4.69
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gpu",
+   "name": "tour",
+   "ms": 4312,
+   "errors": 0,
+   "walking": false,
+   "load": 4.47
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gl",
+   "name": "play",
+   "ms": 3194,
+   "errors": 0,
+   "walking": true,
+   "load": 4.47
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gl",
+   "name": "play",
+   "ms": 3311,
+   "errors": 0,
+   "walking": true,
+   "load": 4.67
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gl",
+   "name": "failed",
+   "ms": 4962,
+   "errors": 0,
+   "walking": false,
+   "load": 4.62
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gl",
+   "name": "failed",
+   "ms": 3170,
+   "errors": 0,
+   "walking": true,
+   "load": 4.65
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gl",
+   "name": "valid",
+   "ms": 4096,
+   "errors": 0,
+   "walking": true,
+   "load": 4.68
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gl",
+   "name": "valid",
+   "ms": 4160,
+   "errors": 0,
+   "walking": true,
+   "load": 4.68
+  },
+  {
+   "i": 2,
+   "build": "base",
+   "mode": "gl",
+   "name": "tour",
+   "ms": 4940,
+   "errors": 0,
+   "walking": false,
+   "load": 4.54
+  },
+  {
+   "i": 2,
+   "build": "fix",
+   "mode": "gl",
+   "name": "tour",
+   "ms": 4983,
+   "errors": 0,
+   "walking": false,
+   "load": 4.34
+  }
+ ]
+}
