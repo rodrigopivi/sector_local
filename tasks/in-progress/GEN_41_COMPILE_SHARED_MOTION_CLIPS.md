@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_39, GEN_40
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tools/generative/clips, content/fixtures/gen41, tests/gen_41.test.mjs, tasks/evidence/GEN_41
 Blocked by: none
 
