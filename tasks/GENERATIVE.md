@@ -154,7 +154,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|
-| [GEN_38](todo/GEN_38_COMPARE_ANNY_WITH_RESIDENT_BODIES.md) | ART_14, GEN_07 | Compare Anny with resident bodies |
+| [GEN_38](in-progress/GEN_38_COMPARE_ANNY_WITH_RESIDENT_BODIES.md) | ART_14, GEN_07 | Compare Anny with resident bodies |
 | [GEN_39](todo/GEN_39_DEFINE_THE_RESIDENT_RETARGETING_CONTRACT.md) | ART_14, GEN_07, ANIM_06 | Define the resident retargeting contract |
 | [GEN_40](todo/GEN_40_EVALUATE_MOTION_GENERATION_SOURCES.md) | GEN_01, QA_28 | Evaluate motion generation sources |
 | [GEN_41](todo/GEN_41_COMPILE_SHARED_MOTION_CLIPS.md) | GEN_39, GEN_40 | Compile shared motion clips |

@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ART_14, GEN_07
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tools/generative/bodies, tests/gen_38.test.mjs, tasks/evidence/GEN_38
 Blocked by: none
 
