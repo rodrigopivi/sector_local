@@ -555,7 +555,8 @@ const owned=page=>page.evaluate(()=>{
     let inside=false;for(let p=o.parent;p;p=p.parent)if(p===group)inside=true
     if(inside||(o.isPointLight&&o.color.getHex()===0xffdfbc))lights++
   })
-  keeper?.traverse(o=>{for(const m of [o.material].flat())if(m&&m.emissiveIntensity>glow)glow=m.emissiveIntensity})
+  // Effective glow: intensity times the brightest emissive channel (black emissive glows 0).
+  keeper?.traverse(o=>{for(const m of [o.material].flat()){const e=m?.emissive?Math.max(m.emissive.r,m.emissive.g,m.emissive.b)*m.emissiveIntensity:0;if(e>glow)glow=e}})
   const {geometries,textures,drawCalls}=window.__aqpDebug.perf()
   const hook=window.__qaWalk
   return {names,lights,sceneLights,keeperGlow:+glow.toFixed(4),crowdBlocks:window.__residents.blocks.length,walkBlocks:hook?.player?.blocks.length??null,geometries,textures,drawCalls,

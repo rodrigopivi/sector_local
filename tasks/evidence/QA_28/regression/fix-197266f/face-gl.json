@@ -1,0 +1,424 @@
+{
+ "revision": "4be16712244ee7478e373744e99cba2253beb3ec",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T17:52:47.466Z",
+ "base": "http://127.0.0.1:5291",
+ "mode": "gl",
+ "samples": [
+  {
+   "phase": "day",
+   "approach": {
+    "geometry": {
+     "center": [
+      404.4,
+      245.1,
+      0.9
+     ],
+     "visible": true,
+     "face": [
+      398,
+      241,
+      13,
+      15
+     ],
+     "eyes": [
+      399,
+      243,
+      11,
+      4
+     ],
+     "left": [
+      375,
+      241,
+      14,
+      15
+     ],
+     "right": [
+      420,
+      241,
+      14,
+      15
+     ],
+     "pxPerMetre": 91
+    },
+    "stats": {
+     "face": {
+      "mean": 129.1,
+      "p10": 67,
+      "p90": 185,
+      "n": 195
+     },
+     "eyes": {
+      "mean": 137.6,
+      "p10": 78,
+      "p90": 184.7,
+      "n": 44
+     },
+     "left": {
+      "mean": 155.6,
+      "p10": 138.5,
+      "p90": 196.9,
+      "n": 210
+     },
+     "right": {
+      "mean": 147.3,
+      "p10": 139.4,
+      "p90": 153.4,
+      "n": 210
+     }
+    },
+    "faceSpread": 118,
+    "faceToBackground": 0.852
+   },
+   "conversation": {
+    "geometry": {
+     "center": [
+      480,
+      300,
+      0.9
+     ],
+     "visible": true,
+     "face": [
+      467,
+      290,
+      27,
+      31
+     ],
+     "eyes": [
+      468,
+      296,
+      23,
+      9
+     ],
+     "left": [
+      419,
+      290,
+      29,
+      31
+     ],
+     "right": [
+      513,
+      290,
+      29,
+      31
+     ],
+     "pxPerMetre": 192
+    },
+    "stats": {
+     "face": {
+      "mean": 135.8,
+      "p10": 70.3,
+      "p90": 186.6,
+      "n": 837
+     },
+     "eyes": {
+      "mean": 151,
+      "p10": 102.9,
+      "p90": 184,
+      "n": 207
+     },
+     "left": {
+      "mean": 55.9,
+      "p10": 49.3,
+      "p90": 61.4,
+      "n": 899
+     },
+     "right": {
+      "mean": 138.7,
+      "p10": 130.8,
+      "p90": 146.2,
+      "n": 899
+     }
+    },
+    "faceSpread": 116.3,
+    "faceToBackground": 1.396
+   },
+   "fillIntensity": null,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "keeperGlow": 1,
+   "errors": []
+  },
+  {
+   "phase": "night",
+   "approach": {
+    "geometry": {
+     "center": [
+      404.4,
+      245.1,
+      0.9
+     ],
+     "visible": true,
+     "face": [
+      398,
+      241,
+      13,
+      15
+     ],
+     "eyes": [
+      399,
+      243,
+      11,
+      4
+     ],
+     "left": [
+      375,
+      241,
+      14,
+      15
+     ],
+     "right": [
+      420,
+      241,
+      14,
+      15
+     ],
+     "pxPerMetre": 91
+    },
+    "stats": {
+     "face": {
+      "mean": 42.1,
+      "p10": 22.1,
+      "p90": 61.7,
+      "n": 195
+     },
+     "eyes": {
+      "mean": 43.9,
+      "p10": 26,
+      "p90": 61.7,
+      "n": 44
+     },
+     "left": {
+      "mean": 50,
+      "p10": 39.5,
+      "p90": 73.7,
+      "n": 210
+     },
+     "right": {
+      "mean": 44.1,
+      "p10": 39.5,
+      "p90": 47.5,
+      "n": 210
+     }
+    },
+    "faceSpread": 39.6,
+    "faceToBackground": 0.895
+   },
+   "conversation": {
+    "geometry": {
+     "center": [
+      480,
+      300,
+      0.9
+     ],
+     "visible": true,
+     "face": [
+      467,
+      290,
+      27,
+      31
+     ],
+     "eyes": [
+      468,
+      296,
+      23,
+      9
+     ],
+     "left": [
+      419,
+      290,
+      29,
+      31
+     ],
+     "right": [
+      513,
+      290,
+      29,
+      31
+     ],
+     "pxPerMetre": 192
+    },
+    "stats": {
+     "face": {
+      "mean": 78,
+      "p10": 25.8,
+      "p90": 103.7,
+      "n": 837
+     },
+     "eyes": {
+      "mean": 81.4,
+      "p10": 62.7,
+      "p90": 103.7,
+      "n": 207
+     },
+     "left": {
+      "mean": 193.6,
+      "p10": 195.3,
+      "p90": 208.7,
+      "n": 899
+     },
+     "right": {
+      "mean": 41,
+      "p10": 37.5,
+      "p90": 44.5,
+      "n": 899
+     }
+    },
+    "faceSpread": 77.9,
+    "faceToBackground": 0.665
+   },
+   "fillIntensity": null,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "keeperGlow": 1,
+   "errors": []
+  },
+  {
+   "phase": "rain",
+   "approach": {
+    "geometry": {
+     "center": [
+      405.4,
+      245.3,
+      0.9
+     ],
+     "visible": true,
+     "face": [
+      399,
+      241,
+      13,
+      15
+     ],
+     "eyes": [
+      400,
+      243,
+      11,
+      4
+     ],
+     "left": [
+      376,
+      241,
+      14,
+      15
+     ],
+     "right": [
+      421,
+      241,
+      14,
+      15
+     ],
+     "pxPerMetre": 91
+    },
+    "stats": {
+     "face": {
+      "mean": 41.9,
+      "p10": 23,
+      "p90": 62.7,
+      "n": 195
+     },
+     "eyes": {
+      "mean": 43.7,
+      "p10": 26.1,
+      "p90": 61.9,
+      "n": 44
+     },
+     "left": {
+      "mean": 48,
+      "p10": 39.3,
+      "p90": 73.7,
+      "n": 210
+     },
+     "right": {
+      "mean": 44.1,
+      "p10": 39.5,
+      "p90": 47.5,
+      "n": 210
+     }
+    },
+    "faceSpread": 39.7,
+    "faceToBackground": 0.91
+   },
+   "conversation": {
+    "geometry": {
+     "center": [
+      480,
+      300,
+      0.9
+     ],
+     "visible": true,
+     "face": [
+      467,
+      290,
+      27,
+      31
+     ],
+     "eyes": [
+      468,
+      296,
+      23,
+      9
+     ],
+     "left": [
+      419,
+      290,
+      29,
+      31
+     ],
+     "right": [
+      513,
+      290,
+      29,
+      31
+     ],
+     "pxPerMetre": 192
+    },
+    "stats": {
+     "face": {
+      "mean": 78.1,
+      "p10": 25.8,
+      "p90": 102.9,
+      "n": 837
+     },
+     "eyes": {
+      "mean": 81.4,
+      "p10": 61.8,
+      "p90": 102.8,
+      "n": 207
+     },
+     "left": {
+      "mean": 194,
+      "p10": 195.4,
+      "p90": 209.4,
+      "n": 899
+     },
+     "right": {
+      "mean": 40.9,
+      "p10": 37.7,
+      "p90": 44.4,
+      "n": 899
+     }
+    },
+    "faceSpread": 77.1,
+    "faceToBackground": 0.665
+   },
+   "fillIntensity": null,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "keeperGlow": 1,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "revision": "4be16712244ee7478e373744e99cba2253beb3ec",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T17:53:35.297Z",
+ "base": "http://127.0.0.1:5291",
+ "mode": "gpu",
+ "samples": [
+  {
+   "run": 0,
+   "condition": "control",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "plain",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "greeted",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "unlit",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "control",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.04,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "plain",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "greeted",
+   "mountGap": 16.7,
+   "pedalGap": 16.8,
+   "speed": 4.04,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "unlit",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.04,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "control",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "plain",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "greeted",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.04,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "unlit",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.04,
+   "fills": 0,
+   "keeperLights": 0,
+   "sceneLights": {
+    "DirectionalLight": 1,
+    "HemisphereLight": 1,
+    "PointLight": 4
+   },
+   "errors": []
+  }
+ ]
+}

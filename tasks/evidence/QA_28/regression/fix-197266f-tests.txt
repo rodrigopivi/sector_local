@@ -1,0 +1,20 @@
+# Full suite on the fix checkout (197266f), serial, GNM input present
+not ok 504 - ride a parked bicycle with the keyboard on the default renderer
+# failed 1 WebGL 2
+# tests 679
+# pass 678
+# fail 1
+# skipped 0
+exit 1
+  error: 'frame interval riding 18.33916666905085 vs 16.66412213740458'
+
+# Isolated reruns of 'ride a parked bicycle with the keyboard' (2 tests each: default renderer, WebGL 2)
+fix: 2/2 pass
+pre: 2/2 pass
+fix-2: 1/2 pass error: 'page.waitForFunction: Timeout 5000ms exceeded.'
+fix-r1: 2/2 pass
+pre-r1: 2/2 pass
+fix-r2: 2/2 pass
+pre-r2: 2/2 pass
+fix-r3: 2/2 pass
+pre-r3: 2/2 pass

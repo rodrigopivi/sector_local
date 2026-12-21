@@ -1,0 +1,48 @@
+{
+ "note": "Builds served by the Phase 2 suite. Each was built with npx vite build from the named revision, node_modules from npm ci at the QA_28 branch (lockfile identical).",
+ "fix": {
+  "revision": "197266fed11df84bddc7d2d601d60f3e6720cfc9",
+  "evidenceRevision": "a18a321f95ca9e296e2a5e6744b8b712a3889f79",
+  "sameRuntimeAsEvidence": true,
+  "dist": "dist-fix",
+  "served": [
+   "preview 4291",
+   "dev 5291"
+  ],
+  "files": 38,
+  "bytes": 27414584,
+  "treeSha256": "70af673d53ed9cb547c430157cae548ea2bcbd4df48fc938362c8235bda6f583"
+ },
+ "fixVariant": {
+  "from": "dist-fix",
+  "pack": "tasks/evidence/QA_28/variant.json",
+  "dist": "dist-fix-variant",
+  "served": [
+   "preview 4293"
+  ],
+  "files": 38,
+  "bytes": 27415214,
+  "treeSha256": "e81411055c28ffdaaa9033f7dd13ae5d189e6ce3cb44331a6271a28d3a9ddf5d"
+ },
+ "control": {
+  "revision": "0438ec5",
+  "role": "pre-integration build, matched and cold controls",
+  "dist": "dist-pre",
+  "served": [
+   "preview 4282",
+   "dev 5282"
+  ],
+  "files": 31,
+  "bytes": 27343843,
+  "treeSha256": "96aa391dee0f31803abec320230eabc95fd33a2a0ee3a46b309aac2a3d09849c"
+ },
+ "baseline": {
+  "revision": "24a9d01",
+  "role": "pre-fix pilot, regression/baseline-24a9d01",
+  "dist": "dist",
+  "note": "runtime identical to f85294e",
+  "files": 38,
+  "bytes": 27414338,
+  "treeSha256": "e189c4c360a6ded9272393ed40be49c790d51b15bf8cf0a85c7b4e3f2cadbab4"
+ }
+}
