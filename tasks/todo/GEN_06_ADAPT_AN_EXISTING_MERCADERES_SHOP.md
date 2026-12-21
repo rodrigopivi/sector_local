@@ -1,7 +1,7 @@
 # GEN_06 — Adapt an existing Mercaderes shop
 
 Milestone: A3
-Depends on: GEN_02, GEN_03, GEN_04
+Depends on: GEN_02, GEN_03, GEN_04, GEN_31
 Priority: required
 Owner: unassigned
 Writes: src/generative/adapters/frontage.ts, src/mercaderes/build.ts, src/mercaderes/frontages.ts, content/pilot/shop.json, tests/gen_06.test.mjs, tasks/evidence/GEN_06
@@ -12,6 +12,8 @@ Blocked by: none
 Accept one resolved display definition through the existing parcel builder. Replace the selected lot in a test build exactly once. Export entrance and look-at anchors. Preserve Iris’s shelving work.
 
 [Generative Framework](../GENERATIVE.md) · Architecture · Suggested for Codex. Follow the shared contracts, ownership and measurement rules there.
+
+Use the [measured pilot](../../content/fixtures/gen31/mercaderes.json). Bind the measured parcel frame. Zero clearance marks a wall origin, never a walkable spawn.
 
 ## Acceptance
 

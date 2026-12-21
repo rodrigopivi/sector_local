@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-Review Iris’s GEN_02 baseline and complete [GEN_04](GENERATIVE.md#kickoff) before adapting the Mercaderes shop in GEN_06. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
+Apply the GEN_02 placement in GEN_31 and complete [GEN_04](GENERATIVE.md#kickoff) before adapting the Mercaderes shop in GEN_06. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
 
 ## Start a session
 

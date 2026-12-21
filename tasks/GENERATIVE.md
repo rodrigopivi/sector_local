@@ -2,7 +2,7 @@
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
-**Next are GEN_02 review and GEN_04 identity resolution. [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+**Next are GEN_31 measured placement and GEN_04 identity resolution. [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
 This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
@@ -79,14 +79,15 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | Card | Workstream | Deliverable | Needs | Suggested lead |
 |---|---|---|---|---|
 | [GEN_01](done/GEN_01_FREEZE_THE_PILOT_CONTRACT.md) | 1. Definition format and validation | Freeze the pilot contract | CORE_17, QA_22, CORE_04 | Codex |
-| [GEN_02](in-progress/GEN_02_PIN_MERCADERES_REFERENCE_OUTPUTS.md) | 1. Definition format and validation | Pin Mercaderes reference outputs | ENV_58, CORE_17 | Iris |
+| [GEN_02](done/GEN_02_PIN_MERCADERES_REFERENCE_OUTPUTS.md) | 1. Definition format and validation | Pin Mercaderes reference outputs | ENV_58, CORE_17 | Iris |
+| [GEN_31](in-progress/GEN_31_BIND_MEASURED_PILOT_PLACEMENT.md) | 1. Definition format and validation | Bind measured pilot placement | GEN_02, GEN_03 | Codex |
 | [GEN_03](done/GEN_03_COMPILE_AND_VALIDATE_PACKS.md) | 1. Definition format and validation | Compile and validate packs | GEN_01 | Codex |
 | [GEN_04](todo/GEN_04_RESOLVE_STABLE_IDENTITIES_AND_DEFAULTS.md) | 2. Determinism and resource ownership | Resolve stable identities and defaults | GEN_01 | Iris |
 | [GEN_05](done/GEN_05_OWN_SCENE_RESOURCES_AND_TEARDOWN.md) | 2. Determinism and resource ownership | Own scene resources and teardown | GEN_01, CORE_17 | Codex |
-| [GEN_06](todo/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04 | Codex |
-| [GEN_07](todo/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16 | Iris |
-| [GEN_08](todo/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04 | Iris |
-| [GEN_09](todo/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07 | Codex |
+| [GEN_06](todo/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04, GEN_31 | Codex |
+| [GEN_07](todo/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16, GEN_31 | Iris |
+| [GEN_08](todo/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04, GEN_31 | Iris |
+| [GEN_09](todo/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07, GEN_31 | Codex |
 | [GEN_10](todo/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Iris |
 | [GEN_11](todo/GEN_11_INTERPRET_THE_PILOT_OBJECTIVE.md) | 8. Missions and scenes | Interpret the pilot objective | GEN_03, GEN_04, CORE_04 | Codex |
 | [GEN_12](todo/GEN_12_INTEGRATE_THE_PLAYABLE_PILOT.md) | 8. Missions and scenes | Integrate the playable pilot | GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11 | Codex |
