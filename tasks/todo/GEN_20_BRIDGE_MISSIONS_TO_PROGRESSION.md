@@ -15,6 +15,7 @@ Add objective graphs, branches, conditions, retries and declared actions. Build 
 
 ## Acceptance
 
+- [ ] Prove M06 scoped access and M13 FPS unlock are distinct. Replay M27–30 checkpoints with durable door state, no duplicate statue and exactly one M29 reward.
 - [ ] Cover unreachable nodes, bounded loops, skip, replay, denied saves and content-version migration. Restore from a safe checkpoint with no duplicated rewards or skipped prerequisites.
 - [ ] Verify all 31 IDs, act limits, temporary vs permanent unlocks and postgame gating. Test wrong-city saves, rollback after failed activation and duplicate terminal events. Never write pilot, debug or prototype state.
 - [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.

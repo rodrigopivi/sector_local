@@ -11,15 +11,15 @@ Start GEN_01 and GEN_02 together. Keep the Mercaderes greeting as a small revers
 | Gate | Requires | Coverage | Deliverable |
 |---|---|---|---|
 | [SZ_01](todo/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) | QA_28 | City contract | Load one versioned city catalog with local resources, climate, factions, anchors and mission capabilities. Adapt the existing Arequipa builders through an instance entry point. |
-| [SZ_02](todo/SZ_02_BIND_WORLD_AND_PLAYER_CAPABILITIES.md) | SZ_01 | Runtime | Attach reversible time, weather, camera, movement, faction, heat and inventory services. Keep aiming separate from locomotion and cinematic ownership. |
+| [SZ_02](todo/SZ_02_BIND_WORLD_AND_PLAYER_CAPABILITIES.md) | SZ_01, CORE_22 | Runtime | Attach reversible time, weather, camera, movement, faction, heat and inventory services. Keep aiming separate from locomotion and cinematic ownership. |
 | [SZ_03](todo/SZ_03_PLAY_THE_PLAZA_OPENING.md) | GEN_20, SZ_02, CORE_05 | M01–02 | Count distinct flock events, civilian panic and cash, then run the theft, pursuit and recovery through the portales. Integrate UI and input on both renderers. |
 | [SZ_04](todo/SZ_04_BUILD_THE_STREET_ENCOUNTERS.md) | QA_05 | M03–05 | Add the courtyard, counter timing, three rounds, four distinct deliveries, patrol detection, timed routes and the vehicle ambush. |
 | [SZ_05](todo/SZ_05_CONNECT_ROOFTOP_AND_INVESTIGATION_MISSIONS.md) | SZ_04 | M06–10 | Verify roof access and sightlines. Add scoped identification, armor, rooftop defense, the terrace duel, tailing and the garage search. |
 | [SZ_06](todo/SZ_06_FINISH_AND_REVIEW_ACT_I.md) | SZ_05 | M11–13 | Add motorcycles, car arrivals, storefront defense and the rainy escort. Integrate full FPS toggle and clean-shot economy. |
 | [SZ_07](todo/SZ_07_STAGE_UNREST_AND_THE_ROOFTOP_CHASE.md) | SZ_06 | M14–18 | Budget crowd tiers, smoke and fire for extraction, looting and the office ledger. Implement the phone chase with fixed 3D waypoints, authored vault boxes and forgiving tackle distance. Add balcony identification. |
 | [SZ_08](todo/SZ_08_BUILD_THE_CONVENT_AND_DISTRICT_ROUTES.md) | SZ_07 | M19–24 | Verify courtyard, cloisters, safehouse, opposite roof, van route and substation. Add stealth, cousin dialogue, evidence, fog, escort interception and timed defusal. |
-| [SZ_09](todo/SZ_09_FINISH_AND_REVIEW_ACT_II.md) | SZ_08 | M25–27 | Stage blackout, exterior steps, three distinct totems, first tremor and perimeter door state. Gate any protected boundary change on recorded approval. |
-| [SZ_10](todo/SZ_10_STAGE_ERUPTION_AND_RESOLVE_THE_SIEGE.md) | SZ_09 | M28–29 | Create orange sky, ash, tremors, damage states, rescues, chaos and bounded wave encounters. Record the protected-space decision before implementing M29. |
+| [SZ_09](todo/SZ_09_FINISH_AND_REVIEW_ACT_II.md) | SZ_08 | M25–27 | Stage blackout, exterior steps, three distinct totems, first tremor and perimeter door state. Breach the main Cathedral doors in M27 and persist their state into Act III. |
+| [SZ_10](todo/SZ_10_STAGE_ERUPTION_AND_RESOLVE_THE_SIEGE.md) | SZ_09 | M28–29 | Create orange sky, ash, tremors, damage states, rescues, chaos and bounded wave encounters. Run the M29 FPS siege inside the Cathedral through the main altar encounter. |
 | [SZ_11](todo/SZ_11_RESTORE_THE_BEACON_AND_DEFEAT_THE_BOSS.md) | SZ_10 | M30–31 | Carry and return the unique Tuturutu, defend its ring, pulse shockwaves and break boss armor. Close the portal and restore bright daylight. |
 | [SZ_12](todo/SZ_12_UNLOCK_AND_EXIT_FREE_ROAM.md) | SZ_11 | Postgame | Gate climate selection and endless Plaza survival on M31 completion. Separate session state, spawn budgets and pooled resources from campaign state. |
 
@@ -33,11 +33,26 @@ After SZ_12 run QA_06 player sessions, QA_07 through all three acts and postgame
 - **Execution.** Validate → preload → arm trigger → snapshot and apply overrides → run steps → verify result → commit reward and next checkpoint together → release scene. Scope events by city, mission, attempt and actor. Ignore stale and duplicate events. On failure or cancellation discard provisional rewards, restore the prior scene and return to a safe anchor. Save versioned IDs, seed, objective counters, evidence, unlock ledger, cash, heat or chaos and durable world changes. Keep transient camera and particle state out. Validate saves before restore. Preserve unknown versions and fall back to memory on denial. Isolate campaign, pilot, debug and sandbox stores.
 - **Player and world.** Third person by default. Resolve temporary shots, OTS, FPS, scoped and thermal modes against allowed actions, equipment and location. Restore prior rig, input and cursor after every exit. Separate time, precipitation, smoke, power, ash and shaking. Bind product variants from clear afternoon through fog, protest, storm, blackout and full orange eruption to named profiles. Blend and cancel safely. Keep shelter dry, support reduced motion, and preserve dry exploration. Budget nearby interactive agents separately from distant visual crowds. Test CPU, GPU, draw calls, pool growth and cold bytes before raising caps.
 
-## Design issues to settle before the affected work
+## Campaign rules
 
-| Decision | Proposed handling and verification |
+The [master design](../GAME_DESIGN_PLAN.md) governs the campaign. Apply its mission rows directly. The engine checks the active mission, stage and encounter area before enabling an action. The Arequipa pack supplies these bindings. Keep city-specific mission numbers out of the reusable runtime.
+
+| Mission or mode | Required behavior |
 |---|---|
-| Tutorial abilities precede their unlocks | Loan the required ability for M01, M02, M06, M17, M24 and M27 when needed. Confirm M01 weapon choice and bonus rules with product. Distinguish M06 scoped access from the M13 general FPS toggle. Cancelled attempts must revoke loans. |
-| Narrative continuity | Confirm the M16 night to M17 afternoon time jump, the M21 safehouse location, and how the statue moves from M10 theft to M30 recovery. Keep the M24 backup failure independent of successful defusal. Track each item by one durable ID. |
-| Active Cathedral | M22, M25 and M27 require precise exterior boundaries. M29 explicitly calls for combat inside. Current project rules prohibit it. Hold that encounter until product resolves the conflict. Options include a fictional separate siege space or an explicitly approved policy change. No pack may bypass the restriction. |
-| Scale and fidelity | Verify convent interiors, office, terrace links, garage, substation and vehicle paths. Reconcile pedestrian streets with temporary traffic. Establish crowd and weather budgets on physical devices before committing to visible density. No survey or device results assumed. |
+| Tour, pilot and ordinary exploration | Preserve the active church, visitors and dry interior. No siege actors or combat in the nave. |
+| M22 | Use the opposite rooftop viewpoint and Cathedral tower lookouts in fog. Thermal access comes from M18. Night vision is earned here. |
+| M25 | Enable combat on the exterior steps during the blackout. Restore the previous lighting and encounter state on abort. |
+| M27 | Breach the locked main doors. Save their changed collision and appearance on completion. The rear entrance is separate. Opening the main doors does not start the siege. |
+| M28 | Run Plaza rescues, tremors and the chaos meter. Preserve the door state across checkpoints. |
+| M29 | Run Cathedral Siege inside the actual game Cathedral during full orange eruption. Use FPS waves of cultists and underworld creatures through the nave to the High Priest at the main altar. Grant the Cult Relic Blaster once on victory. |
+| M30 and M31 | End interior waves and return to the Plaza. Restore the unique Tuturutu, activate the shockwave, defeat the Main Demon and return to bright sunlight. |
+| Postgame | Completion of M31 unlocks all climate choices and endless demon survival in the Plaza. Selecting eruption weather alone never restarts M29 or the campaign. |
+
+On checkpoint restore, reconstruct durable state first, then activate only the correct encounter. On cancellation, retry, failure or completion, clear old actors, hit events, input ownership and temporary effects. Restore the destination mode’s camera, collision and population. Shelter remains independent of combat. Keep indoor rain excluded.
+
+### Progression and continuity
+
+- Follow the mission table for time and place. M16 ends at night and M17 starts on a sunny afternoon. M20 takes place in the convent and M21 proceeds to the safehouse in heavy night rain. M24 success still leads to the backup grid failure in M25.
+- When a mission needs a capability before its reward, provide it for the attempt. Revoke temporary access on abort and persist only the listed payoff on completion. Cover M01, M02, M06, M17, M24 and M27. Separate scoped rooftop access in M06 from general FPS aiming in M13. Keep unspecified reward choices, bonus values and timing thresholds configurable.
+- Apply heat, clean-shot bonuses and civilian response in Acts I–II. Use volcanic chaos in Act III. Track one Tuturutu from the M10 theft through M30 recovery, carrying and placement. The obsidian seal clue is a separate item. Keep the exact recovery handoff configurable.
+- Verify campaign interiors, roof links, garage, substation and vehicle routes against references. Preserve normal pedestrian streets outside scripted traffic. Measure crowd and weather budgets on physical devices before committing to density.

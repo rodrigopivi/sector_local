@@ -17,7 +17,7 @@ Implement a typed event reducer for approach, interact, dialogue, completion and
 
 - [ ] Consume triggerZone, weatherOverride, objectiveType and unlockReward. Exercise INTERACT with inherited weather and one pilot flag. Prove cancellation releases every override and never advances M01.
 - [ ] Reject wrong actor, out-of-order events, invalid transitions and duplicate grants. Test leave and return, cancellation mid-line, a stale version and denied storage.
-- [ ] Replay from each safe checkpoint and verify the same actor, objective and reward count. Preserve all production progression keys, seal state and protected-space rules.
+- [ ] Replay from each safe checkpoint and verify the same actor, objective and reward count. Keep pilot flags separate from campaign saves. Pilot events must never activate campaign combat.
 - [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff

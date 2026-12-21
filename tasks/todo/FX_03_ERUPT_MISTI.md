@@ -13,7 +13,7 @@ Synchronize ash column, orange sky, lava glow, fires, ashfall, fallen palms, cra
 ## Acceptance
 
 - [ ] Check the eruption from multiple exits. Update collisions as props change.
-- [ ] Part 3 ends outside with control intact and a stable Part 4 handoff. No combat in the nave.
+- [ ] Part 3 ends outside with control intact and a stable Part 4 handoff. Keep this prototype transition separate from M29 siege activation.
 
 ## Evidence and handoff
 

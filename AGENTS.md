@@ -1,6 +1,6 @@
 # Sector Zone: Arequipa • Instructions for agents
 
-Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority. Use [product design](GAME_DESIGN_PLAN.md) for campaign intent and [engine delivery](tasks/SECTOR_ZONE.md) for integration gates. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
+Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority. Treat the [master design](GAME_DESIGN_PLAN.md) as authoritative for gameplay, locations, mission order, climate and rewards. It supersedes conflicting project rules, prototype cards and historical reviews. Use [campaign rules](tasks/SECTOR_ZONE.md#campaign-rules) for mission transitions and [engine delivery](tasks/SECTOR_ZONE.md) for integration gates. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
 
 ## Start every session
 
@@ -24,7 +24,7 @@ Use the [parallel work guide](tasks/PARALLEL.md) for commands, assignments, scop
 - One active card per owner. A worker may read broadly and edit only the reserved files and directories. This includes generated files, tests, snapshots and documentation. Keep scratch output in ignored `qa-output/<ID>/` inside your own worktree. Save review evidence in the reserved `tasks/evidence/<ID>/`.
 - Only the coordinator changes task states, dependencies, shared instructions, the roadmap or the [ideas list](tasks/IDEAS.md). A worker returns the proposed card update in its handoff. Keep unrelated fixes out of the assignment.
 - Separate files can still share runtime contracts. Agree on data shapes, exported names, units, event order and who wires the feature before parallel edits. If a change affects a shared interface, another claim or a baseline, pause that change and report the exact need. Continue independent work.
-- Keep runtime assets local and review licensing and attribution. Keep provisional geometry and puzzle facts configurable. REF_02 and REF_03 require on-site evidence. Never invent a survey result. Keep the Cathedral free of combat and indoor rain.
+- Keep runtime assets local and review licensing and attribution. Keep provisional geometry and puzzle facts configurable. REF_02 and REF_03 require on-site evidence. Never invent a survey result. Keep rain outside the Cathedral. Implement the designated Cathedral encounters, including the M27 main-door breach and M29 indoor FPS siege. Scope combat to the active encounter and restore ordinary exploration on exit.
 - Follow the current TypeScript, Three.js and Vite patterns. Preserve WebGL 2 fallback, reduced motion and the dry path. Keep Spanish labels consistent. Avoid dependency and lockfile changes unless explicitly in scope.
 
 ## Verify and hand off

@@ -16,7 +16,7 @@ Use the [REF_05 map and review views](../evidence/REF_05/README.md) and [photo s
 ## Acceptance
 
 - [ ] Show the gate, stone reveal, side steps and level bypass from the lane. Cross the full depth both ways without a teleport, camera pop, floating floor, body clipping or exposing the void.
-- [ ] Verify the rear route from each front entrance. Keep the organ, altar, pews and visitors intact. Verify the indoor boundary for protected play and rain. Preserve the story sequence and document conditions for future story actions.
+- [ ] Verify the rear route from each front entrance. Keep the organ, altar, pews and visitors intact. Keep rain outside. Test ordinary visits and the M29 siege separately. Preserve M27 main-door state independently of rear access.
 - [ ] Compare interior and exterior sightlines on both renderers. Include reverse traversal, reduced motion and touch. Hand off the exact sheltered footprint and threshold to the existing dining and weather systems.
 
 ## Evidence and handoff

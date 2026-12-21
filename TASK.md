@@ -1,6 +1,6 @@
 # Sector Zone: Arequipa
 
-The [product plan](GAME_DESIGN_PLAN.md) defines campaign scope and mission order. This brief defines engineering and art requirements. Follow the [engine plan](tasks/SECTOR_ZONE.md) for dependencies and unresolved product decisions.
+The [product plan](GAME_DESIGN_PLAN.md) defines campaign scope and mission order. This brief defines engineering and art requirements. Follow the [engine plan](tasks/SECTOR_ZONE.md) for dependencies and mission-specific rules.
 
 ## 1. Vision
 
@@ -9,8 +9,7 @@ Build a recognizable, photorealistic downtown for a Spanish-first third-person b
 ## 2. The setting
 
 Use the [28 reference photos](references/README.md) for visible details. These are
-published photos, not a field survey. Confirm the two pending puzzle values on site
-before fixing the stone location or lock combination.
+published photos, not a field survey. Only verify the two historical puzzle values on site if those optional puzzles return. Neither is a campaign prerequisite.
 - The Basilica Cathedral of Arequipa fills one entire side of the plaza: a long
   neoclassical facade in white sillar (volcanic stone), with two bell towers.
 - Extend the walkable area behind the Cathedral along Santa Catalina, the
@@ -74,7 +73,7 @@ before fixing the stone location or lock combination.
 
 Deliver M01–13 street jobs and escalating turf war, M14–27 political unrest, Santa Catalina and the cult, then M28–31 eruption, Tuturutu restoration and the Main Demon. Restore clear daylight and unlock climate selection and survival. No fixed 30-minute target. Test pacing by mission.
 
-Reuse mapped streets, arcades and stairs. Verify new interiors, roof links, traffic routes and entrances against references before authoring encounters. Keep the active Cathedral protected and dry. M29 conflicts with that rule and needs a documented product resolution before implementation. Treat factions and supernatural events as fiction. Preserve respectful treatment of local culture and bystanders.
+Reuse mapped streets, arcades and stairs. Verify new interiors, roof links, traffic routes and entrances against references before authoring encounters. Keep indoor rain excluded across all modes. Follow the [campaign rules](tasks/SECTOR_ZONE.md#campaign-rules) for the M22 rooftop encounter, M25 steps, M27 main-door breach and M29 indoor Cathedral Siege. M29 requires FPS waves through the nave to the main altar during the full orange eruption. Restore ordinary interior behavior outside that encounter. Treat factions and supernatural events as fiction. Preserve respectful treatment of local culture and bystanders.
 
 ### Combat feel
 Lethal but not gory (no dismemberment, no blood pools). Enemies dissolve into ash/smoke

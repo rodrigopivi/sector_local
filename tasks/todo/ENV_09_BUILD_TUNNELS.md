@@ -13,7 +13,7 @@ Build a fictional subterranean route with two or three short encounter areas, a 
 ## Acceptance
 
 - [ ] Inspect lighting with flashlight on and off, lava glow, landmarks, collision and boundaries.
-- [ ] Entry and exit connect without crossing the protected nave or increasing initial download beyond budget.
+- [ ] Entry and exit connect without disrupting the M29 nave encounter or exceeding the initial download budget.
 
 ## Evidence and handoff
 

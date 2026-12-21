@@ -8,7 +8,7 @@ Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
 
 ## Outcome
 
-Place a fictional mark below the central pipes, visible at dusk. Keep the nave a protected space.
+Place a fictional mark below the central pipes, visible at dusk. Keep this optional puzzle independent of M29 combat.
 
 ## Acceptance
 

@@ -2,7 +2,7 @@
 
 [Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [Generative Framework](GENERATIVE.md) · [City Immersion](CITY_IMMERSION.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
 
-The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engine plan](SECTOR_ZONE.md) tracks delivery decisions. This board tracks delivery. Resolve conflicts in the brief and update dependent cards together. Keep one file per task. Its directory is its status.
+The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engine plan](SECTOR_ZONE.md) tracks delivery decisions. This board tracks delivery. When a project rule conflicts with the master design, follow the design and update the brief, rules and dependent cards together. Superseded prototype cards and completed reviews document earlier builds only. Keep one file per task. Its directory is its status.
 
 ## Delivery priority
 

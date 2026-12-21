@@ -13,7 +13,7 @@ Build hooded cultist and fast ash-creature game behaviors, readable animations, 
 ## Acceptance
 
 - [ ] Check both enemy types around changed scenery and plaza boundaries without gore.
-- [ ] No stranded enemies or Cathedral entry. Defeat and cleanup events fire once.
+- [ ] No stranded enemies. Verify Cathedral entry follows the mission state. Defeat and cleanup events fire once.
 
 ## Evidence and handoff
 

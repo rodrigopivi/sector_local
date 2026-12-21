@@ -15,6 +15,7 @@ Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIG
 
 ## Acceptance
 
+- [ ] Bind actions to mission, stage and area as specified in the [campaign rules](../SECTOR_ZONE.md#campaign-rules). Test temporary equipment, permanent unlocks, denied requests and cancellation with synthetic fixtures. Climate and camera alone cannot enable an encounter.
 - [ ] Exercise dry to wet to dry, shelter, interrupted blends, lens collision, reduced motion, touch, pause and denied abilities. Confirm normal exploration resumes after abort.
 - [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
 

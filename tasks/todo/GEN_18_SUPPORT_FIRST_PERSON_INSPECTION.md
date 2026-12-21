@@ -16,7 +16,7 @@ Reuse SZ_02 if present. Campaign aiming is delivered by SZ_02 and the relevant m
 ## Acceptance
 
 - [ ] Verify near-plane, head and hair occlusion, hands, crosshair targeting and doorway clearance at standing and moving heights. Match interactions on mouse and touch.
-- [ ] Restore body visibility and movement on exit, mounting and interruption. Test protected spaces. Reserve weapon handling and combat for PLAY cards.
+- [ ] Restore body visibility and movement on exit, mounting and interruption. Check exploration and authorized encounters separately. Route combat controls through SZ_02 and the campaign cards.
 - [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff

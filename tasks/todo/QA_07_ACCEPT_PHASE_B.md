@@ -8,11 +8,12 @@ Blocked by: none
 
 ## Outcome
 
-Repeat the phase protocol across M01–31 with both difficulties, failures, reloads, restored daylight and postgame. Include the approved M29 resolution, civilian safety and survival exit.
+Repeat the phase protocol across M01–31 with both difficulties, failures, reloads, restored daylight and postgame. Include M29 interior FPS combat, civilian response and survival exit.
 
 ## Acceptance
 
-- [ ] Attach clean end-to-end runs including a normal-input playthrough, protected-space checks and worst-wave timings.
+- [ ] Replay the M27 breach through M30 with a reload inside M29. Verify the altar encounter, single reward and cleanup. Select eruption weather after M31 and verify that only explicit survival activation starts Plaza waves.
+- [ ] Attach clean end-to-end runs including a normal-input playthrough, mission-specific encounter boundaries and worst-wave timings.
 - [ ] Fix and rerun all failures. Verify final startup size and compare against Phase A screenshots and metrics.
 
 ## Evidence and handoff

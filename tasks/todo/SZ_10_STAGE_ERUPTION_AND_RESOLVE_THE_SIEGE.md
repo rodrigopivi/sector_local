@@ -1,4 +1,4 @@
-# SZ_10 — Stage eruption and resolve the siege
+# SZ_10 — Stage the eruption and Cathedral Siege
 
 Milestone: B2
 Depends on: SZ_09
@@ -9,13 +9,15 @@ Blocked by: none
 
 ## Outcome
 
-M28–29 · Create orange sky, ash, tremors, damage states, rescues, chaos and bounded wave encounters. Record the protected-space decision before implementing M29.
+M28–29 · Create orange sky, ash, tremors, damage states, rescues, chaos and bounded wave encounters. Run the M29 FPS siege inside the Cathedral through the main altar encounter.
 
 Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIGN_PLAN.md). Treat this as an integration gate. Split implementation by system and mission with explicit reservations before dispatch.
 
 ## Acceptance
 
-- [ ] Verify normal exploration stays protected. Exercise the approved siege route, retry, damage rollback, ally rescue and low-motion alternatives. Attach the decision and acceptance evidence.
+- [ ] Verify M28 rescues, chaos, damage rollback and reduced motion. Resume from the breached main doors without spawning M29 early.
+- [ ] Complete FPS waves inside the Cathedral under full orange eruption through the High Priest encounter at the main altar. Verify the Cult Relic Blaster is granted once across death, retry and reload.
+- [ ] Return to the Plaza for M30. Check for stale actors, hits, camera ownership and indoor rain. Verify ordinary visits remain peaceful.
 - [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
 
 ## Evidence and handoff

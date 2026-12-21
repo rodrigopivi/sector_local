@@ -10,12 +10,12 @@
 | A3 campaign opening | SZ_01 city boundary, GEN_20 saves and graph, SZ_02 capabilities, UI_01 settings, CORE_05 streaming, SZ_03 playable M01–02 | QA_05 |
 | B1 Act I | SZ_04–06 finish M03–13 and replay from M01 | SZ_06 |
 | B2 Act II | SZ_07–09 deliver M14–27 including the rooftop chase and convent | SZ_09 |
-| B2 Act III | SZ_10–12 deliver M28–31 and free roam after the protected-space decision | QA_06 and QA_07 |
+| B2 Act III | SZ_10–12 deliver M28–31 including Cathedral Siege, restored daylight, free roam and survival | QA_06 and QA_07 |
 | R1 | Verify art, physical performance, distribution and credits | QA_18 → REL_01 → REL_02 |
 
 Use [board dependencies](README.md) and the [mission breakdown](SECTOR_ZONE.md#delivery). Split each campaign gate into scoped work before dispatch. Core and instance work may proceed independently after agreeing on IDs, units, events and integration ownership. Serialize GPU measurements. [City Immersion](CITY_IMMERSION.md) and broader authoring tools remain optional. CORE_18 and CORE_19 remain deferred.
 
-The former puzzle, tunnel and five-Part encounters are retained only for history and possible reuse. Their cards cannot gate the campaign. REF_02 and REF_03 still require field evidence if revived. Keep the existing Cathedral protected while the siege decision is outstanding.
+The former puzzle, tunnel and five-Part encounters are retained only for history and possible reuse. Their cards cannot gate the campaign. REF_02 and REF_03 still require field evidence if revived. Follow the [campaign rules](SECTOR_ZONE.md#campaign-rules) for each Cathedral encounter. The master design authorizes M29 inside the Cathedral.
 
 ## Existing environment baselines
 
@@ -38,7 +38,7 @@ Record build identity, date, browser, OS, CPU/GPU, device, resolution, pixel rat
 
 - **Visual review.** Repeat fixed camera poses and seeds at sunrise, afternoon, dusk and eruption. Include the dry nave, rainy night, blackout, smoke, eruption and restored sunlight as each becomes available. Pair real locations with photo IDs and explain viewpoint differences. Check fictional scenes for scale, continuity and visibility.
 - **Progression.** Use headless automation to complete every available mission through actual objective events. Use debug jumps for isolated retries only. Exercise reload at each checkpoint, aborted objectives, focus loss, denied storage, language changes and touch input. Verify zero console errors and no stalled objectives.
-- **Collision.** Inventory every collider and test approach, sliding, corners, jumping and boundaries in intact and damaged states. Include falling props, door thresholds, spawn points and roof links and interior transitions. Confirm safe traversal and the Cathedral restriction.
+- **Collision.** Inventory every collider and test approach, sliding, corners, jumping and boundaries in intact and damaged states. Include falling props, door thresholds, spawn points and roof links and interior transitions. Verify M27 main-door collision, M29 interior combat and safe traversal after leaving the encounter. Check that climate changes alone cannot trigger combat.
 - **Performance.** Log Low and High separately on the same timed route after warmup. Record average fps, 95th-percentile frame time and worst scene. Test automatic High to Medium adjustment separately. Verify sustained 60 fps on a mid-range integrated-graphics laptop and 30 fps on a recent mid-range phone on Low. Label headless results separately from hardware measurements.
 - **Delivery.** Measure cold-cache transferred bytes up to first control, under 30 MB. Check loading progress, streamed transitions, failed requests and local-only runtime assets. Verify WebGL2 fallback and WebGPU where available. Repeat on the final production build if packaging changes runtime behavior.
 

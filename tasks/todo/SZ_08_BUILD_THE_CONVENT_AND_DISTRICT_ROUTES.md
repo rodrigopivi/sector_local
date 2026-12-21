@@ -15,6 +15,7 @@ Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIG
 
 ## Acceptance
 
+- [ ] Verify M20 convent access, M21 safehouse transition and M22 tower encounter from the opposite roof. Check thermal and night-vision unlock order.
 - [ ] Check navigation, indoor rain exclusion, restricted zones and accessible fog contrast. Persist the dagger and distinguish a failed timer from scripted backup failure.
 - [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
 
