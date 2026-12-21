@@ -1,0 +1,174 @@
+[
+  {
+    "name": "gpu-dawn-960",
+    "width": 960,
+    "height": 600,
+    "lang": "es",
+    "box": {
+      "top": 421.125,
+      "width": 648,
+      "height": 157,
+      "scroll": false,
+      "targets": [
+        [
+          44,
+          44
+        ],
+        [
+          56,
+          44
+        ],
+        [
+          100,
+          44
+        ]
+      ]
+    },
+    "outcomes": [
+      "dialogueComplete",
+      "cancel",
+      "cancel",
+      "skip"
+    ],
+    "errors": [],
+    "frames": {
+      "before": [
+        16.7,
+        16.8
+      ],
+      "modal": [
+        16.7,
+        16.8
+      ]
+    }
+  },
+  {
+    "name": "gl-rain-960",
+    "width": 960,
+    "height": 600,
+    "lang": "en",
+    "box": {
+      "top": 421.125,
+      "width": 648,
+      "height": 157,
+      "scroll": false,
+      "targets": [
+        [
+          54,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          65,
+          44
+        ]
+      ]
+    },
+    "outcomes": [
+      "dialogueComplete",
+      "cancel",
+      "cancel",
+      "skip"
+    ],
+    "errors": [],
+    "frames": {
+      "before": [
+        16.7,
+        16.8
+      ],
+      "modal": [
+        16.7,
+        16.7
+      ]
+    }
+  },
+  {
+    "name": "gpu-rain-320",
+    "width": 320,
+    "height": 568,
+    "lang": "es",
+    "box": {
+      "top": 385.203125,
+      "width": 294,
+      "height": 161,
+      "scroll": false,
+      "targets": [
+        [
+          44,
+          44
+        ],
+        [
+          56,
+          44
+        ],
+        [
+          88,
+          44
+        ]
+      ]
+    },
+    "outcomes": [
+      "dialogueComplete",
+      "cancel",
+      "cancel",
+      "skip"
+    ],
+    "errors": [],
+    "frames": {
+      "before": [
+        16.7,
+        16.7
+      ],
+      "modal": [
+        16.7,
+        16.8
+      ]
+    }
+  },
+  {
+    "name": "gl-dawn-568",
+    "width": 568,
+    "height": 320,
+    "lang": "en",
+    "box": {
+      "top": 197.203125,
+      "width": 542,
+      "height": 115,
+      "scroll": false,
+      "targets": [
+        [
+          54,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          53,
+          44
+        ]
+      ]
+    },
+    "outcomes": [
+      "dialogueComplete",
+      "cancel",
+      "cancel",
+      "skip"
+    ],
+    "errors": [],
+    "frames": {
+      "before": [
+        16.7,
+        16.7
+      ],
+      "modal": [
+        16.7,
+        16.7
+      ]
+    }
+  }
+]
