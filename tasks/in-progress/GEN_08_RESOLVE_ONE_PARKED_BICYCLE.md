@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_03, GEN_04, VEH_04, GEN_31
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/adapters/bicycle.ts, content/pilot/bicycle.json, tests/gen_08.test.mjs, tasks/evidence/GEN_08
 Blocked by: none
 

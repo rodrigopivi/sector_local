@@ -87,7 +87,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_32](done/GEN_32_ISOLATE_DISPLAY_STOCK.md) | 3. Architecture | Isolate display stock | GEN_02, GEN_31, ENV_58 | Codex |
 | [GEN_06](done/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04, GEN_31, GEN_32 | Codex |
 | [GEN_07](in-progress/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16, GEN_31 | Iris |
-| [GEN_08](todo/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04, GEN_31 | Iris |
+| [GEN_08](in-progress/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04, GEN_31 | Codex |
 | [GEN_09](done/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07, GEN_31 | Codex |
 | [GEN_10](done/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Codex |
 | [GEN_11](done/GEN_11_INTERPRET_THE_PILOT_OBJECTIVE.md) | 8. Missions and scenes | Interpret the pilot objective | GEN_03, GEN_04, CORE_04 | Codex |
