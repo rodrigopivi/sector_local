@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ART_05, ENV_56, ENV_58
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: src/stone.ts, src/surface.ts, src/streetFacade.ts, tests/art_28.test.mjs, tasks/evidence/ART_28
 Blocked by: none
 

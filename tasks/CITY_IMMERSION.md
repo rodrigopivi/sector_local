@@ -59,7 +59,7 @@ Compare a working doorway, shop glass and nearby residents against matched photo
 
 | Card | Deliverable | Depends on | Suggested lead |
 |---|---|---|---|
-| [ART_28](todo/ART_28_WEATHER_SILLAR_AND_PAVING.md) | Weather sillar and paving | ART_05, ENV_56, ENV_58 | Iris |
+| [ART_28](in-progress/ART_28_WEATHER_SILLAR_AND_PAVING.md) | Weather sillar and paving | ART_05, ENV_56, ENV_58 | Iris |
 | [ENV_65](todo/ENV_65_REFINE_DOORS_AND_IRONWORK.md) | Refine doors and ironwork | ART_28, ENV_61 | Iris |
 | [ART_29](todo/ART_29_IMPROVE_GLASS_AND_GROUND_CONTACT.md) | Improve glass and ground contact | ART_06, ENV_62, ART_28 | Codex |
 | [ART_30](todo/ART_30_REFINE_RESIDENT_FACES_AND_CLOTHING.md) | Refine resident faces and clothing | ART_16, ART_17 | Iris |
