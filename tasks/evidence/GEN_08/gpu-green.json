@@ -1,0 +1,52 @@
+{
+ "tag": "gpu-green",
+ "backend": "gpu",
+ "revision": "643dc1d7b6209440e631e8772c38b2d36227ca43",
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "poses": {
+  "pilot-stand": [
+   130.08,
+   1.49,
+   -65.736,
+   125.733,
+   0.59,
+   -68.583,
+   55
+  ]
+ },
+ "errors": [],
+ "backendName": "WebGPU",
+ "hardware": {
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+  "webgpu": {
+   "vendor": "apple",
+   "architecture": "metal-3",
+   "fallback": false
+  }
+ },
+ "dawn-pilot-stand": {
+  "frames": 29,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 50,
+  "drawsMedian": 180,
+  "cpuMedianMs": 3.5,
+  "cpuP95Ms": 3.9,
+  "triangles": 2803373,
+  "calls": null
+ },
+ "rain-pilot-stand": {
+  "frames": 31,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.8,
+  "frameMaxMs": 16.8,
+  "drawsMedian": 177,
+  "cpuMedianMs": 3,
+  "cpuP95Ms": 3.7,
+  "triangles": 2772742,
+  "calls": null
+ }
+}
