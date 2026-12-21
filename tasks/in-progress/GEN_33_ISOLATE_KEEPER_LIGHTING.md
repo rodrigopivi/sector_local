@@ -3,9 +3,9 @@
 Milestone: A3
 Depends on: GEN_12
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/pilot.ts, src/generative/keeperLight.ts, tests/gen_33.test.mjs, tasks/evidence/GEN_33
-Blocked by: Independent QA_28 Phase 2 on 197266f
+Blocked by: none
 
 ## Outcome
 
@@ -19,4 +19,4 @@ Resolve the QA_28 interaction stalls without changing shared scene lighting. Sup
 
 ## Evidence and handoff
 
-Paused for Iris. Worker stopped with runtime 197266f and evidence a18a321 on codex/gen_33-codex. Scope checked against f380958. Reclaim for acceptance after SZ_15. Preserve the candidate and compare independent results before integration.
+Pending. QA_28 remains on hold for Iris.

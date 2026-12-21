@@ -13,7 +13,7 @@ City contract · Load one versioned city catalog with local resources, climate, 
 
 Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIGN_PLAN.md). Treat this as an integration gate. Split implementation by system and mission with explicit reservations before dispatch.
 
-Read the [SZ_13 dependency audit and staged migration plan](../evidence/SZ_13/README.md) before claiming implementation. Confirm QA_28 adoption and expand reservations before wiring existing builders.
+Read the [SZ_13 dependency audit and staged migration plan](../evidence/SZ_13/README.md) and [SZ_15 contract proposal and offline probes](../evidence/SZ_15/README.md) before claiming implementation. Confirm QA_28 adoption and expand reservations before wiring existing builders.
 
 ## Acceptance
 

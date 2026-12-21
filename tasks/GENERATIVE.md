@@ -8,7 +8,9 @@ This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE
 
 ## Pilot follow-ups
 
-[QA_28](in-progress/QA_28_DECIDE_PILOT_ADOPTION.md) remains on hold for independent [GEN_33](todo/GEN_33_ISOLATE_KEEPER_LIGHTING.md) verification. Keep the tested runtime fixed. These follow-ups map Iris’s six findings at fd81b86 to the board.
+[SZ_15](evidence/SZ_15/README.md) documents the proposed city contract, two offline fixtures, migration stages and budgets. SZ_01 owns runtime implementation after adoption.
+
+[QA_28](in-progress/QA_28_DECIDE_PILOT_ADOPTION.md) remains on hold for independent [GEN_33](in-progress/GEN_33_ISOLATE_KEEPER_LIGHTING.md) verification. Keep the tested runtime fixed. These follow-ups map Iris’s six findings at fd81b86 to the board.
 
 | Order | Work | Integration boundary |
 |---|---|---|
