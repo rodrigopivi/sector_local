@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_01
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: tools/generative/compile.mjs, tools/generative/check.mjs, src/generative/validate.ts, content/fixtures/gen03, tests/gen_03.test.mjs, tasks/evidence/GEN_03
 Blocked by: none
 
