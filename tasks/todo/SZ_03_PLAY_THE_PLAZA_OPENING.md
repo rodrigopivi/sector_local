@@ -13,6 +13,8 @@ M01–02 · Count distinct flock events, civilian panic and cash, then run the t
 
 Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIGN_PLAN.md). Treat this as an integration gate. Split implementation by system and mission with explicit reservations before dispatch.
 
+Use the [SZ_14 opening study](../evidence/SZ_14/README.md) for scenario examples, trial route and test cases. Recheck the chase with live actors before locking its timing.
+
 ## Acceptance
 
 - [ ] Fail and retry a chase, lose and reacquire a runner, reload between missions and replay both. Verify one grant per outcome, tutorial access and no rewards on cancellation.
