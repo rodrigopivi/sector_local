@@ -1,0 +1,4294 @@
+{
+ "revision": "4be16712244ee7478e373744e99cba2253beb3ec",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T18:03:24.466Z",
+ "base": "http://127.0.0.1:5291",
+ "mode": "gl",
+ "runs": [
+  {
+   "run": 0,
+   "condition": "control",
+   "sinceLoad": 5843,
+   "thrown": [],
+   "worstGap": 133.3,
+   "worstAfter": "shop",
+   "worstIndex": 1,
+   "over100": [
+    [
+     1,
+     "shop",
+     133.3
+    ]
+   ],
+   "longTaskTotal": 144,
+   "longest": 144,
+   "geometries": [
+    270,
+    352
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 5843.7,
+     "geometries": 270,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5846.9,
+     "geometries": 270,
+     "worstGap": 133.3,
+     "longTasks": [
+      144
+     ]
+    },
+    {
+     "target": "bici",
+     "t": 5997.5,
+     "geometries": 289,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6033.8,
+     "geometries": 299,
+     "worstGap": 33.3,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6160.6,
+     "geometries": 307,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6163.9,
+     "geometries": 307,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6288.9,
+     "geometries": 322,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6291.9,
+     "geometries": 322,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6415.4,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6419,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 6542.2,
+     "geometries": 335,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6544.9,
+     "geometries": 335,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 6668.2,
+     "geometries": 338,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6696.6,
+     "geometries": 348,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 6823.3,
+     "geometries": 348,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6826.3,
+     "geometries": 348,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6949.7,
+     "geometries": 348,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6952.5,
+     "geometries": 348,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7075.8,
+     "geometries": 348,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7078.7,
+     "geometries": 348,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7202.1,
+     "geometries": 348,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7213.6,
+     "geometries": 350,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7340.2,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7343,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 7466.4,
+     "geometries": 350,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7479.8,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 7605.5,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7608.5,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 7731.9,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7734.6,
+     "geometries": 350,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7857.1,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7860,
+     "geometries": 350,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7983.2,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7985.9,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8117.2,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8136.7,
+     "geometries": 352,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 8261.7,
+     "geometries": 352,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8264.6,
+     "geometries": 352,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 8388.7,
+     "geometries": 352,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8391.7,
+     "geometries": 352,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 8515.9,
+     "geometries": 352,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8518.8,
+     "geometries": 352,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 8642.1,
+     "geometries": 352,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8644.8,
+     "geometries": 352,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 8768.6,
+     "geometries": 352,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8777.7,
+     "geometries": 352,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8901.5,
+     "geometries": 352,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8907.9,
+     "geometries": 352,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "pilot",
+   "sinceLoad": 5852,
+   "thrown": [],
+   "worstGap": 33.3,
+   "worstAfter": "calle",
+   "worstIndex": 4,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    266,
+    337
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 5852.9,
+     "geometries": 266,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5855.7,
+     "geometries": 266,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 5980.6,
+     "geometries": 274,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5983.7,
+     "geometries": 274,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6107.7,
+     "geometries": 281,
+     "worstGap": 33.3,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6149.9,
+     "geometries": 298,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6276.4,
+     "geometries": 306,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6284.2,
+     "geometries": 315,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6408.2,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6419.3,
+     "geometries": 323,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 6543.3,
+     "geometries": 326,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6562.9,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 6688.6,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6691.9,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 6815.1,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6818.2,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6941.8,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6952.7,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7076.4,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7089.3,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7214.8,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7217.8,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7341.3,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7348.7,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 7472.2,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7475.1,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 7598.4,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7601.4,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 7724,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7734.5,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7858.1,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7869.7,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7996.3,
+     "geometries": 329,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7999.3,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8122.6,
+     "geometries": 329,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8125.4,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 8248.6,
+     "geometries": 329,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8251.3,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 8374.7,
+     "geometries": 329,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8391.2,
+     "geometries": 337,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 8515.6,
+     "geometries": 337,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8518.5,
+     "geometries": 337,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 8641.9,
+     "geometries": 337,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8653.3,
+     "geometries": 337,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 8777,
+     "geometries": 337,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8786.5,
+     "geometries": 337,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8913.4,
+     "geometries": 337,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8916.3,
+     "geometries": 337,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "control-warm",
+   "sinceLoad": 29766,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 9,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    368,
+    370
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 29766.7,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29770.4,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 29893.9,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29897,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30020.6,
+     "geometries": 368,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30023.5,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30147,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30149.7,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 30273.3,
+     "geometries": 368,
+     "worstGap": 16.5,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30279.3,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 30402.8,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30406,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 30529.2,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30532.2,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 30655.4,
+     "geometries": 368,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30658.4,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30793.5,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30794.9,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30918.2,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30920.8,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31045.4,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31048.2,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31171.5,
+     "geometries": 368,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31180.2,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 31303.7,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31306.6,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 31429.9,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31432.6,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 31556,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31566.8,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 31691,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31703.2,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31826.9,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31829.8,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31953.1,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31955.7,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 32079,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32081.8,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 32204.3,
+     "geometries": 370,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32207.2,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 32340.8,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32346.9,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 32468.6,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32471.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 32594.7,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32597.5,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32720.8,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32723.7,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "pilot-warm",
+   "sinceLoad": 29768,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 1,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    343,
+    345
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 29768.7,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29771.6,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 29896.4,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29898.2,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30021.5,
+     "geometries": 343,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30032.9,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30155.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30158.4,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 30281.7,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30284.7,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 30411.8,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30414.9,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 30538.6,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30541.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 30679.7,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30682.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30805.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30816.1,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30939.8,
+     "geometries": 343,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30951.2,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31075.1,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31083.4,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31206,
+     "geometries": 345,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31214.3,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 31340.4,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31351.3,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 31474.8,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31486.8,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 31611.5,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31614.5,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 31736.3,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31739.1,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31861.7,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31864.5,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31988,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31990.8,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 32114.1,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32117.1,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 32239.6,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32241.2,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 32374.6,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32380.4,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 32503.7,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32506.4,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 32629.7,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32632.4,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32755.9,
+     "geometries": 345,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32758.7,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "control",
+   "sinceLoad": 5665,
+   "thrown": [],
+   "worstGap": 83.3,
+   "worstAfter": "shop",
+   "worstIndex": 1,
+   "over100": [],
+   "longTaskTotal": 97,
+   "longest": 97,
+   "geometries": [
+    273,
+    353
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 5665.4,
+     "geometries": 273,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5668.3,
+     "geometries": 273,
+     "worstGap": 83.3,
+     "longTasks": [
+      97
+     ]
+    },
+    {
+     "target": "bici",
+     "t": 5791.6,
+     "geometries": 291,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5794.2,
+     "geometries": 291,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 5921.4,
+     "geometries": 302,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5924.3,
+     "geometries": 302,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6047.5,
+     "geometries": 314,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6050.3,
+     "geometries": 314,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6171.8,
+     "geometries": 321,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6175.3,
+     "geometries": 321,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 6298.4,
+     "geometries": 327,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6301.3,
+     "geometries": 327,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 6424.6,
+     "geometries": 330,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6455.2,
+     "geometries": 340,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 6582.1,
+     "geometries": 340,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6585.2,
+     "geometries": 340,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6708.6,
+     "geometries": 340,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6711.3,
+     "geometries": 340,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6848,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6850.9,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6973.1,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6975.8,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7099,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7101.8,
+     "geometries": 351,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 7224.3,
+     "geometries": 351,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7227,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 7350.5,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7353.5,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 7476.9,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7483.6,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7607,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7609.7,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7733,
+     "geometries": 351,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7735.8,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7859,
+     "geometries": 351,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7878.2,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 8003.9,
+     "geometries": 353,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8006.5,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 8132,
+     "geometries": 353,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8134.9,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 8257.1,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8260,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 8391.8,
+     "geometries": 353,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8394.5,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 8517.9,
+     "geometries": 353,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8520.5,
+     "geometries": 353,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8647.2,
+     "geometries": 353,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8650,
+     "geometries": 353,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "pilot",
+   "sinceLoad": 5735,
+   "thrown": [],
+   "worstGap": 33.4,
+   "worstAfter": "calle",
+   "worstIndex": 4,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    264,
+    330
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 5735.9,
+     "geometries": 264,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5739,
+     "geometries": 264,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 5865,
+     "geometries": 272,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5868.3,
+     "geometries": 272,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 5991.9,
+     "geometries": 279,
+     "worstGap": 33.4,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6035.5,
+     "geometries": 296,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6163.5,
+     "geometries": 305,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6168.4,
+     "geometries": 305,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6292.7,
+     "geometries": 312,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6300.6,
+     "geometries": 315,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 6424.4,
+     "geometries": 318,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6427.4,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 6551.1,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6554,
+     "geometries": 318,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 6682,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6685,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6808.3,
+     "geometries": 318,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6810.9,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6934.1,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6937,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7060.3,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7070.1,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7193.7,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7199.8,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 7323.1,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7325.8,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 7449.3,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7452.4,
+     "geometries": 318,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 7575.9,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7586.7,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7714.9,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7717.9,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7841.2,
+     "geometries": 318,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7844,
+     "geometries": 318,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7967.3,
+     "geometries": 318,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7969.9,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 8092.2,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8125.6,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 8252.5,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8255.2,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 8380.5,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8383.3,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 8506.7,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8509.4,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 8632.8,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8635.5,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8759,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8776.7,
+     "geometries": 330,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "control-warm",
+   "sinceLoad": 29732,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 5,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    368,
+    370
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 29732.4,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29735.3,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 29858.8,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29870.2,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 29993.9,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30003.9,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30130.4,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30133.1,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 30256.4,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30259.3,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 30382.5,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30385.4,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 30508.8,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30521.3,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 30647.3,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30650.1,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30773.6,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30776.3,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30899.6,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30902.4,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31025.8,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31036.5,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31160.1,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31167.4,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 31291,
+     "geometries": 368,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31293.6,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 31416.8,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31418.5,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 31541.7,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31552.2,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 31675.7,
+     "geometries": 368,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31687.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31811,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31819,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31942.4,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31950.1,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 32073.5,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32076.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 32199.7,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32202.6,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 32326.2,
+     "geometries": 370,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32335.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 32458.8,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32471.7,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 32597.5,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32600.2,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32723.9,
+     "geometries": 370,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32726.8,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "pilot-warm",
+   "sinceLoad": 29745,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 5,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    343,
+    345
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 29745.4,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29748.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 29871.9,
+     "geometries": 343,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29874.9,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 29998.4,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30001.2,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30124.8,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30130.8,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 30254.4,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30257.1,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 30380.6,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30383.7,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 30507.2,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30519.9,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 30644.6,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30647.7,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30771.1,
+     "geometries": 343,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30774,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30897.4,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30900.1,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31023.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31029.7,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31153.2,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31156,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 31279.1,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31281.9,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 31405.3,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31417.8,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 31541.5,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31551.1,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 31674.8,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31687,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31811,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31813.7,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31937,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31939.8,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 32063.2,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32064.6,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 32187.9,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32201.2,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 32328.4,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32331.4,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 32454.6,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32457.6,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 32580.9,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32583.7,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32707,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32715.4,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "control",
+   "sinceLoad": 5695,
+   "thrown": [],
+   "worstGap": 100,
+   "worstAfter": "shop",
+   "worstIndex": 1,
+   "over100": [],
+   "longTaskTotal": 102,
+   "longest": 102,
+   "geometries": [
+    275,
+    359
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 5709.9,
+     "geometries": 275,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5713,
+     "geometries": 275,
+     "worstGap": 100,
+     "longTasks": [
+      102
+     ]
+    },
+    {
+     "target": "bici",
+     "t": 5939.1,
+     "geometries": 310,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5942.1,
+     "geometries": 310,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6066.4,
+     "geometries": 320,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6069.4,
+     "geometries": 320,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6192.7,
+     "geometries": 327,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6201.8,
+     "geometries": 334,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6325.2,
+     "geometries": 340,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6328.1,
+     "geometries": 340,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 6461.4,
+     "geometries": 348,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6480,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 6604.9,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6607.8,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 6732.7,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6736.2,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6859.5,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6862.5,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6985.9,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6988.9,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7112.6,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7118.4,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7241.9,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7243.4,
+     "geometries": 350,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 7366.9,
+     "geometries": 350,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7369.7,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 7493,
+     "geometries": 350,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7495.9,
+     "geometries": 350,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 7633.5,
+     "geometries": 358,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7636.2,
+     "geometries": 358,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7759.7,
+     "geometries": 358,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7772.6,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7897.7,
+     "geometries": 359,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7900.4,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8022.7,
+     "geometries": 359,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8025.5,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 8147.9,
+     "geometries": 359,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8150.9,
+     "geometries": 359,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 8274.3,
+     "geometries": 359,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8277.2,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 8400.5,
+     "geometries": 359,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8403.2,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 8526.6,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8538.7,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 8665.5,
+     "geometries": 359,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8668.5,
+     "geometries": 359,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8792.1,
+     "geometries": 359,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8801.3,
+     "geometries": 359,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "pilot",
+   "sinceLoad": 5752,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 5,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    264,
+    335
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 5752.7,
+     "geometries": 264,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5755.6,
+     "geometries": 264,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 5880.5,
+     "geometries": 272,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 5883.6,
+     "geometries": 272,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6007.4,
+     "geometries": 279,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6009.2,
+     "geometries": 279,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6131.5,
+     "geometries": 287,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6134.5,
+     "geometries": 287,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 6267.3,
+     "geometries": 294,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6273.3,
+     "geometries": 296,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 6396.7,
+     "geometries": 305,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6399.6,
+     "geometries": 305,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 6522.9,
+     "geometries": 305,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6525.6,
+     "geometries": 305,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 6648.4,
+     "geometries": 305,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6651.2,
+     "geometries": 305,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 6774.6,
+     "geometries": 305,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6777.4,
+     "geometries": 305,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 6914,
+     "geometries": 316,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 6917,
+     "geometries": 316,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7040.3,
+     "geometries": 316,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7043.6,
+     "geometries": 316,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7175.7,
+     "geometries": 318,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7195.1,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 7321.6,
+     "geometries": 320,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7323.3,
+     "geometries": 320,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 7447.6,
+     "geometries": 320,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7450.5,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 7573.9,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7576.6,
+     "geometries": 320,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 7699.9,
+     "geometries": 320,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7701.1,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 7824.5,
+     "geometries": 320,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7833.5,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 7956.8,
+     "geometries": 320,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 7959.6,
+     "geometries": 320,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 8083,
+     "geometries": 320,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8085.8,
+     "geometries": 320,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 8208.9,
+     "geometries": 320,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8223.8,
+     "geometries": 328,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 8348.4,
+     "geometries": 328,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8351.1,
+     "geometries": 328,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 8474.3,
+     "geometries": 328,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8490.1,
+     "geometries": 335,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 8613.8,
+     "geometries": 335,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8616.5,
+     "geometries": 335,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 8739.8,
+     "geometries": 335,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 8742.3,
+     "geometries": 335,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "control-warm",
+   "sinceLoad": 29793,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 1,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    368,
+    370
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 29793.1,
+     "geometries": 368,
+     "worstGap": 1.9,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29806.6,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 29932.8,
+     "geometries": 368,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29936,
+     "geometries": 368,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30059.8,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30061.2,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30193.2,
+     "geometries": 368,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30204.4,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 30328.2,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30336.6,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 30458.7,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30467.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 30590.8,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30592.2,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 30716.4,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30719.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30842.9,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30854.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30977.9,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30989.7,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31115.3,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31118.2,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31241.6,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31244.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 31366.4,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31369,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 31492.4,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31504.4,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 31630.7,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31632.2,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 31755.7,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31758.4,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31881.6,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31884.6,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32007.9,
+     "geometries": 370,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32010.8,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 32134.1,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32137.3,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 32260.9,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32272.9,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 32395.6,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32401.7,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 32524,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32526.7,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 32649.8,
+     "geometries": 370,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32652.6,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32775.7,
+     "geometries": 370,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32778.2,
+     "geometries": 370,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "pilot-warm",
+   "sinceLoad": 29770,
+   "thrown": [],
+   "worstGap": 16.8,
+   "worstAfter": "shop",
+   "worstIndex": 5,
+   "over100": [],
+   "longTaskTotal": 0,
+   "longest": 0,
+   "geometries": [
+    343,
+    345
+   ],
+   "textures": 60,
+   "jumps": [
+    {
+     "target": "pasaje",
+     "t": 29770.3,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29773.1,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 29897.3,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 29900.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30022.5,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30025.4,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30148.7,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30151.6,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 30274.9,
+     "geometries": 343,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30277.8,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 30408.3,
+     "geometries": 343,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30411.3,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 30534.4,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30537.3,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 30658.8,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30661.7,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 30797.1,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30799.9,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 30923.3,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 30925.8,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31049.1,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31051.8,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31175.1,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31183.7,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 31307.8,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31310.7,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 31433.4,
+     "geometries": 343,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31436.4,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 31558.5,
+     "geometries": 343,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31569,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 31692.5,
+     "geometries": 343,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31706.8,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 31831,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31833.7,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 31957,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 31960,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "pasaje",
+     "t": 32083.4,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32086.3,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "bici",
+     "t": 32209.4,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32220.8,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    },
+    {
+     "target": "calle",
+     "t": 32344.3,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32349.3,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "catalina",
+     "t": 32472.4,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32475.5,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "monasterio",
+     "t": 32598.9,
+     "geometries": 345,
+     "worstGap": null,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32601.7,
+     "geometries": 345,
+     "worstGap": 16.7,
+     "longTasks": []
+    },
+    {
+     "target": "plaza",
+     "t": 32724.7,
+     "geometries": 345,
+     "worstGap": 16.6,
+     "longTasks": []
+    },
+    {
+     "target": "shop",
+     "t": 32727.5,
+     "geometries": 345,
+     "worstGap": 16.8,
+     "longTasks": []
+    }
+   ],
+   "errors": []
+  }
+ ]
+}

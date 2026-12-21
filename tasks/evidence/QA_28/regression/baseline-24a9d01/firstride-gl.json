@@ -1,0 +1,118 @@
+{
+ "revision": "e6f7db5f6c3f0039a6310605a51b7b24069d3784",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T16:59:57.001Z",
+ "base": "http://127.0.0.1:5281",
+ "mode": "gl",
+ "samples": [
+  {
+   "run": 0,
+   "condition": "control",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "plain",
+   "mountGap": 16.8,
+   "pedalGap": 433.3,
+   "speed": 4.04,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "greeted",
+   "mountGap": 16.8,
+   "pedalGap": 100,
+   "speed": 4.08,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 0,
+   "condition": "unlit",
+   "mountGap": 16.8,
+   "pedalGap": 283.3,
+   "speed": 3.58,
+   "fills": 1,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "control",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "plain",
+   "mountGap": 16.8,
+   "pedalGap": 100,
+   "speed": 4.03,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "greeted",
+   "mountGap": 16.8,
+   "pedalGap": 100,
+   "speed": 4.03,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "condition": "unlit",
+   "mountGap": 16.8,
+   "pedalGap": 133.4,
+   "speed": 4.03,
+   "fills": 1,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "control",
+   "mountGap": 16.8,
+   "pedalGap": 16.8,
+   "speed": 4.03,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "plain",
+   "mountGap": 16.8,
+   "pedalGap": 116.7,
+   "speed": 4.04,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "greeted",
+   "mountGap": 16.8,
+   "pedalGap": 116.7,
+   "speed": 4.04,
+   "fills": 0,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "condition": "unlit",
+   "mountGap": 16.8,
+   "pedalGap": 133.4,
+   "speed": 4.03,
+   "fills": 1,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "revision": "e6f7db5f6c3f0039a6310605a51b7b24069d3784",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T17:28:13.584Z",
+ "base": "http://127.0.0.1:4281",
+ "mode": "gpu",
+ "steps": [
+  {
+   "name": "start",
+   "feet": [
+    121.81886444567232,
+    -0.01,
+    -66.60422294080773
+   ],
+   "debugHook": false,
+   "requests": [
+    "/assets/pilot-DMi-vmQo.js",
+    "/pilot/mercaderes/pack.json"
+   ]
+  },
+  {
+   "name": "approach",
+   "feet": [
+    121.81886444567232,
+    -0.01,
+    -68.85158579795082
+   ],
+   "prompt": "Saludar"
+  },
+  {
+   "name": "tenCancellations",
+   "rewarded": false,
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+   },
+   "prompt": "Explorar"
+  },
+  {
+   "name": "movementRestored",
+   "moved": 0.93
+  },
+  {
+   "name": "complete",
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   },
+   "announce": "Saludo completado · Mercaderes",
+   "promptAfter": "Explorar"
+  },
+  {
+   "name": "noRepeat",
+   "dialogOpen": 0,
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  },
+  {
+   "name": "reload",
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   },
+   "announce": "Saludo completado · Mercaderes",
+   "prompt": "Explorar"
+  },
+  {
+   "name": "disabled",
+   "feet": [
+    0,
+    0.055,
+    35
+   ],
+   "prompt": "Explorar",
+   "requests": [],
+   "announce": ""
+  },
+  {
+   "name": "saves",
+   "untouched": true,
+   "added": [
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
+   ]
+  },
+  {
+   "name": "skip",
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

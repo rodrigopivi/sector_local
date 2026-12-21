@@ -1,0 +1,155 @@
+[
+ {
+  "step": "face http://127.0.0.1:5281 gpu",
+  "start": "2026-12-21T16:30:33.955Z",
+  "load": "{ 6.51 6.99 6.01 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T16:31:25.602Z"
+ },
+ {
+  "step": "face http://127.0.0.1:5281 gl",
+  "start": "2026-12-21T16:51:27.726Z",
+  "load": "{ 4.16 6.69 5.89 }",
+  "foreignBrowsers": 7,
+  "ok": true,
+  "end": "2026-12-21T16:52:14.109Z"
+ },
+ {
+  "step": "firstride http://127.0.0.1:5281 gpu",
+  "start": "2026-12-21T16:55:14.466Z",
+  "load": "{ 4.06 5.10 5.36 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T16:58:16.613Z"
+ },
+ {
+  "step": "firstride http://127.0.0.1:5281 gl",
+  "start": "2026-12-21T16:59:56.882Z",
+  "load": "{ 6.22 5.79 5.57 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:02:54.263Z"
+ },
+ {
+  "step": "jumplog http://127.0.0.1:5281 gpu",
+  "start": "2026-12-21T17:02:54.278Z",
+  "load": "{ 5.74 5.58 5.50 }",
+  "foreignBrowsers": 0,
+  "ok": false,
+  "error": "Command failed: node tools/generative/pilotReview.mjs jumplog http://127.0.0.1:5281 gpu tasks/evidence/QA_28/regression/baseline-24a9d01/jumplog-gpu.json",
+  "end": "2026-12-21T17:03:26.553Z"
+ },
+ {
+  "step": "jumplog http://127.0.0.1:5281 gl",
+  "start": "2026-12-21T17:03:26.568Z",
+  "load": "{ 4.77 5.35 5.41 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:08:57.612Z"
+ },
+ {
+  "step": "probe http://127.0.0.1:5281 gpu",
+  "start": "2026-12-21T17:08:57.626Z",
+  "load": "{ 2.27 3.71 4.63 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:10:48.936Z"
+ },
+ {
+  "step": "probe http://127.0.0.1:5281 gl",
+  "start": "2026-12-21T17:10:48.951Z",
+  "load": "{ 3.71 3.74 4.53 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:12:42.470Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4281",
+  "start": "2026-12-21T17:12:42.486Z",
+  "load": "{ 3.83 3.72 4.41 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:16:14.293Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4281",
+  "start": "2026-12-21T17:16:14.308Z",
+  "load": "{ 3.17 3.48 4.15 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:18:30.676Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4281",
+  "start": "2026-12-21T17:18:30.689Z",
+  "load": "{ 1.66 2.79 3.77 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:21:34.194Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4281",
+  "start": "2026-12-21T17:21:34.208Z",
+  "load": "{ 3.50 2.96 3.63 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:23:52.988Z"
+ },
+ {
+  "step": "matched http://127.0.0.1:5282 http://127.0.0.1:5281",
+  "start": "2026-12-21T17:23:53.002Z",
+  "load": "{ 4.29 3.29 3.64 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:25:53.838Z"
+ },
+ {
+  "step": "matched http://127.0.0.1:5282 http://127.0.0.1:5281",
+  "start": "2026-12-21T17:25:53.854Z",
+  "load": "{ 2.98 3.13 3.53 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:28:13.029Z"
+ },
+ {
+  "step": "route http://127.0.0.1:4281 gpu",
+  "start": "2026-12-21T17:28:13.044Z",
+  "load": "{ 3.25 3.30 3.54 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:28:43.442Z"
+ },
+ {
+  "step": "route http://127.0.0.1:4281 gl",
+  "start": "2026-12-21T17:28:43.456Z",
+  "load": "{ 2.74 3.18 3.49 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:29:27.509Z"
+ },
+ {
+  "step": "route http://127.0.0.1:4281 touch",
+  "start": "2026-12-21T17:29:27.524Z",
+  "load": "{ 3.72 3.37 3.54 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:29:58.886Z"
+ },
+ {
+  "step": "negative http://127.0.0.1:4281 tasks/evidence/QA_28/regression/baseline-24a9d01/negative.json",
+  "start": "2026-12-21T17:29:58.900Z",
+  "load": "{ 3.45 3.34 3.53 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:30:37.433Z"
+ },
+ {
+  "step": "storage http://127.0.0.1:4283 tasks/evidence/QA_28/regression/baseline-24a9d01/storage.json",
+  "start": "2026-12-21T17:30:37.447Z",
+  "load": "{ 3.14 3.28 3.49 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:31:05.864Z"
+ }
+]

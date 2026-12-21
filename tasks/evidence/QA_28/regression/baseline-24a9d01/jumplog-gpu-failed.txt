@@ -1,0 +1,21 @@
+{"mode":"gpu","run":0,"condition":"control","sinceLoad":5685,"worstGap":316.7,"after":"shop","index":1,"over100":1,"longest":316,"longTotal":316}
+{"mode":"gpu","run":0,"condition":"pilot","sinceLoad":7803,"worstGap":266.8,"after":"bici","index":26,"over100":3,"longest":267,"longTotal":267}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: parameter 1 is not of type 'GPURenderPipeline'.
+    at WebGPUPipelineUtils.setPipeline (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:37401:13)
+    at setPipelineAndBindings (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:38889:26)
+    at draw (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:38923:7)
+    at WebGPUBackend.draw (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:39025:9)
+    at WebGPURenderer._renderObjectDirect (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:27685:18)
+    at WebGPURenderer.renderObject (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:27641:12)
+    at WebGPURenderer.<anonymous> (http://127.0.0.1:5281/src/renderer.ts:124:14)
+    at WebGPURenderer._renderObjects (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:27586:12)
+    at WebGPURenderer._renderScene (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:26684:64)
+    at WebGPURenderer.render (http://127.0.0.1:5281/node_modules/.vite/deps/chunk-SJJZT6ZZ.js?v=c6a226f2:26503:10)
+    at Object.jumplog (tools/generative/pilotReview.mjs:952:24)
+    at async file://tools/generative/pilotReview.mjs:1099:1 {
+  log: []
+}

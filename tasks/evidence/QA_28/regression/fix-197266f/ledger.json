@@ -1,0 +1,154 @@
+[
+ {
+  "step": "face http://127.0.0.1:5291 gpu",
+  "start": "2026-12-21T17:52:06.208Z",
+  "load": "{ 2.92 3.00 3.35 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:52:47.316Z"
+ },
+ {
+  "step": "face http://127.0.0.1:5291 gl",
+  "start": "2026-12-21T17:52:47.329Z",
+  "load": "{ 4.28 3.47 3.52 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:53:35.150Z"
+ },
+ {
+  "step": "firstride http://127.0.0.1:5291 gpu",
+  "start": "2026-12-21T17:53:35.164Z",
+  "load": "{ 3.28 3.31 3.46 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:56:06.359Z"
+ },
+ {
+  "step": "firstride http://127.0.0.1:5291 gl",
+  "start": "2026-12-21T17:56:06.373Z",
+  "load": "{ 1.89 2.76 3.21 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T17:58:55.660Z"
+ },
+ {
+  "step": "jumplog http://127.0.0.1:5291 gpu",
+  "start": "2026-12-21T17:58:55.674Z",
+  "load": "{ 2.23 2.35 2.94 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:03:24.322Z"
+ },
+ {
+  "step": "jumplog http://127.0.0.1:5291 gl",
+  "start": "2026-12-21T18:03:24.336Z",
+  "load": "{ 2.19 2.06 2.62 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:08:00.844Z"
+ },
+ {
+  "step": "probe http://127.0.0.1:5291 gpu",
+  "start": "2026-12-21T18:08:00.859Z",
+  "load": "{ 3.11 2.54 2.66 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:09:49.460Z"
+ },
+ {
+  "step": "probe http://127.0.0.1:5291 gl",
+  "start": "2026-12-21T18:09:49.474Z",
+  "load": "{ 2.35 2.53 2.65 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:11:40.139Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4291",
+  "start": "2026-12-21T18:11:40.153Z",
+  "load": "{ 3.32 2.54 2.62 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:14:27.608Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4291",
+  "start": "2026-12-21T18:14:27.624Z",
+  "load": "{ 1.90 2.29 2.50 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:16:41.045Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4291",
+  "start": "2026-12-21T18:16:41.059Z",
+  "load": "{ 6.98 3.71 3.00 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:19:23.876Z"
+ },
+ {
+  "step": "cold http://127.0.0.1:4282 http://127.0.0.1:4291",
+  "start": "2026-12-21T18:19:23.893Z",
+  "load": "{ 3.87 3.42 2.98 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:21:37.080Z"
+ },
+ {
+  "step": "matched http://127.0.0.1:5282 http://127.0.0.1:5291",
+  "start": "2026-12-21T18:21:37.095Z",
+  "load": "{ 3.17 3.51 3.09 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:23:36.375Z"
+ },
+ {
+  "step": "matched http://127.0.0.1:5282 http://127.0.0.1:5291",
+  "start": "2026-12-21T18:23:36.389Z",
+  "load": "{ 3.12 3.53 3.17 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:25:48.404Z"
+ },
+ {
+  "step": "route http://127.0.0.1:4291 gpu",
+  "start": "2026-12-21T18:25:48.419Z",
+  "load": "{ 3.43 3.36 3.14 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:26:15.186Z"
+ },
+ {
+  "step": "route http://127.0.0.1:4291 gl",
+  "start": "2026-12-21T18:26:15.200Z",
+  "load": "{ 4.12 3.52 3.20 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:26:53.957Z"
+ },
+ {
+  "step": "route http://127.0.0.1:4291 touch",
+  "start": "2026-12-21T18:26:53.972Z",
+  "load": "{ 3.56 3.44 3.18 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:27:21.590Z"
+ },
+ {
+  "step": "negative http://127.0.0.1:4291 tasks/evidence/QA_28/regression/fix-197266f/negative.json",
+  "start": "2026-12-21T18:27:21.606Z",
+  "load": "{ 3.96 3.54 3.23 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:27:59.925Z"
+ },
+ {
+  "step": "storage http://127.0.0.1:4293 tasks/evidence/QA_28/regression/fix-197266f/storage.json",
+  "start": "2026-12-21T18:27:59.940Z",
+  "load": "{ 3.72 3.54 3.24 }",
+  "foreignBrowsers": 0,
+  "ok": true,
+  "end": "2026-12-21T18:28:26.538Z"
+ }
+]

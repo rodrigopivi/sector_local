@@ -1,0 +1,730 @@
+{
+ "revision": "4be16712244ee7478e373744e99cba2253beb3ec",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T18:28:28.998Z",
+ "control": "tasks/evidence/QA_28/regression/baseline-24a9d01",
+ "fix": "tasks/evidence/QA_28/regression/fix-197266f",
+ "keeperLights": 0,
+ "checks": {
+  "firstride-gpu": {
+   "pass": true,
+   "control": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "plain": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "greeted": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "unlit": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "keeperLights": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": 0
+  },
+  "jumps-gpu": {
+   "pass": true,
+   "control": [
+    233.4,
+    266.7,
+    316.7
+   ],
+   "pilot": [
+    50,
+    16.8,
+    16.8
+   ],
+   "controlWarm": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "pilotWarm": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "thrown": 0,
+   "errors": 0,
+   "rule": "cold: pilot median within 100 ms of the no-pilot median; warm: pilot median at most 100 ms"
+  },
+  "firstride-gl": {
+   "pass": true,
+   "control": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "plain": [
+    50,
+    16.8,
+    16.8
+   ],
+   "greeted": [
+    49.9,
+    16.8,
+    16.8
+   ],
+   "unlit": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "keeperLights": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": 0
+  },
+  "jumps-gl": {
+   "pass": true,
+   "control": [
+    133.3,
+    83.3,
+    100
+   ],
+   "pilot": [
+    33.3,
+    33.4,
+    16.8
+   ],
+   "controlWarm": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "pilotWarm": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "thrown": 0,
+   "errors": 0,
+   "rule": "cold: pilot median within 100 ms of the no-pilot median; warm: pilot median at most 100 ms"
+  },
+  "greeting-gl-forward": {
+   "pass": true,
+   "mercaderes": [
+    83.4,
+    100,
+    100
+   ],
+   "portales": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "ready": {
+    "pre-ordinary": [
+     9183,
+     7435,
+     7528
+    ],
+    "ordinary": [
+     3753,
+     3762,
+     3749
+    ],
+    "mercaderes": [
+     8256,
+     8164,
+     8436
+    ],
+    "portales": [
+     4395,
+     4443,
+     4388
+    ]
+   }
+  },
+  "downloads-gl-forward": {
+   "pass": true,
+   "ordinaryPilotRequests": [
+    0,
+    0,
+    0
+   ],
+   "maxBytes": 20580322
+  },
+  "greeting-gpu-forward": {
+   "pass": true,
+   "mercaderes": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "portales": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "ready": {
+    "pre-ordinary": [
+     3190,
+     3112,
+     3082
+    ],
+    "ordinary": [
+     3072,
+     3091,
+     3179
+    ],
+    "mercaderes": [
+     3669,
+     3701,
+     3713
+    ],
+    "portales": [
+     3671,
+     3675,
+     3708
+    ]
+   }
+  },
+  "downloads-gpu-forward": {
+   "pass": true,
+   "ordinaryPilotRequests": [
+    0,
+    0,
+    0
+   ],
+   "maxBytes": 20580322
+  },
+  "greeting-gl-reverse": {
+   "pass": true,
+   "mercaderes": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "portales": [
+    16.8,
+    100,
+    100
+   ],
+   "ready": {
+    "pre-ordinary": [
+     3810,
+     3796,
+     3803
+    ],
+    "ordinary": [
+     7530,
+     7581,
+     7574
+    ],
+    "mercaderes": [
+     4440,
+     4472,
+     4486
+    ],
+    "portales": [
+     4507,
+     8357,
+     8551
+    ]
+   }
+  },
+  "downloads-gl-reverse": {
+   "pass": true,
+   "ordinaryPilotRequests": [
+    0,
+    0,
+    0
+   ],
+   "maxBytes": 20580322
+  },
+  "greeting-gpu-reverse": {
+   "pass": true,
+   "mercaderes": [
+    16.8,
+    16.8,
+    16.8
+   ],
+   "portales": [
+    83.4,
+    16.8,
+    16.8
+   ],
+   "ready": {
+    "pre-ordinary": [
+     3074,
+     3038,
+     3041
+    ],
+    "ordinary": [
+     3094,
+     3048,
+     3060
+    ],
+    "mercaderes": [
+     3787,
+     3782,
+     3684
+    ],
+    "portales": [
+     3773,
+     3758,
+     3692
+    ]
+   }
+  },
+  "downloads-gpu-reverse": {
+   "pass": true,
+   "ordinaryPilotRequests": [
+    0,
+    0,
+    0
+   ],
+   "maxBytes": 20580322
+  },
+  "p95-gpu": {
+   "pass": true,
+   "medianP95Change": -0.6,
+   "draws": [
+    [
+     169,
+     169,
+     173
+    ],
+    [
+     169,
+     169,
+     173
+    ],
+    [
+     169,
+     169,
+     173
+    ]
+   ]
+  },
+  "camera-gpu": {
+   "pass": true,
+   "handoffs": [
+    [
+     "Salir",
+     {
+      "move": 0,
+      "turn": 0,
+      "fov": 0
+     }
+    ],
+    [
+     "Escape",
+     {
+      "move": 0,
+      "turn": 0,
+      "fov": 0
+     }
+    ],
+    [
+     "Terminar",
+     {
+      "move": 0,
+      "turn": 0,
+      "fov": 0
+     }
+    ]
+   ]
+  },
+  "lifetime-gpu": {
+   "pass": true,
+   "visits": [
+    315,
+    315,
+    317,
+    319,
+    319,
+    319,
+    320,
+    321,
+    321,
+    322
+   ],
+   "control": [
+    338,
+    339,
+    340,
+    342,
+    342,
+    343,
+    344,
+    344,
+    344,
+    344
+   ],
+   "keeperLights": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sceneLightSets": [
+    "{\"DirectionalLight\":1,\"HemisphereLight\":1,\"PointLight\":4}"
+   ],
+   "teardown": {
+    "names": [],
+    "lights": 0,
+    "sceneLights": {
+     "DirectionalLight": 1,
+     "HemisphereLight": 1,
+     "PointLight": 4
+    },
+    "keeperGlow": 0,
+    "crowdBlocks": 629,
+    "walkBlocks": 629,
+    "geometries": 310,
+    "textures": 60,
+    "drawCalls": 476,
+    "conversation": false,
+    "camera": {
+     "p": [
+      121.81886,
+      1.73303,
+      -64.63798
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    }
+   },
+   "errors": 0
+  },
+  "face-gpu": {
+   "pass": true,
+   "rows": [
+    {
+     "phase": "day",
+     "face": [
+      135.8,
+      135.9
+     ],
+     "eyes": [
+      151,
+      151.1
+     ],
+     "ratio": [
+      1.394,
+      1.397
+     ],
+     "spread": [
+      115.8,
+      116.3
+     ],
+     "keeperLights": 0,
+     "faceChange": 0.1,
+     "eyesChange": 0.1,
+     "ratioChange": 0.2
+    },
+    {
+     "phase": "night",
+     "face": [
+      77.5,
+      78.1
+     ],
+     "eyes": [
+      80.9,
+      81.5
+     ],
+     "ratio": [
+      0.61,
+      0.662
+     ],
+     "spread": [
+      99.1,
+      77.9
+     ],
+     "keeperLights": 0,
+     "faceChange": 0.8,
+     "eyesChange": 0.7,
+     "ratioChange": 8.5
+    },
+    {
+     "phase": "rain",
+     "face": [
+      78,
+      78.2
+     ],
+     "eyes": [
+      81.8,
+      81.5
+     ],
+     "ratio": [
+      0.618,
+      0.666
+     ],
+     "spread": [
+      98.3,
+      77.2
+     ],
+     "keeperLights": 0,
+     "faceChange": 0.3,
+     "eyesChange": -0.4,
+     "ratioChange": 7.8
+    }
+   ]
+  },
+  "p95-gl": {
+   "pass": true,
+   "medianP95Change": 0,
+   "draws": [
+    [
+     169,
+     169,
+     173
+    ],
+    [
+     169,
+     169,
+     173
+    ],
+    [
+     169,
+     169,
+     173
+    ]
+   ]
+  },
+  "camera-gl": {
+   "pass": true,
+   "handoffs": [
+    [
+     "Salir",
+     {
+      "move": 0,
+      "turn": 0,
+      "fov": 0
+     }
+    ],
+    [
+     "Escape",
+     {
+      "move": 0,
+      "turn": 0,
+      "fov": 0
+     }
+    ],
+    [
+     "Terminar",
+     {
+      "move": 0,
+      "turn": 0,
+      "fov": 0
+     }
+    ]
+   ]
+  },
+  "lifetime-gl": {
+   "pass": true,
+   "visits": [
+    313,
+    313,
+    315,
+    317,
+    317,
+    317,
+    318,
+    319,
+    319,
+    320
+   ],
+   "control": [
+    338,
+    339,
+    340,
+    342,
+    342,
+    343,
+    344,
+    344,
+    344,
+    344
+   ],
+   "keeperLights": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sceneLightSets": [
+    "{\"DirectionalLight\":1,\"HemisphereLight\":1,\"PointLight\":4}"
+   ],
+   "teardown": {
+    "names": [],
+    "lights": 0,
+    "sceneLights": {
+     "DirectionalLight": 1,
+     "HemisphereLight": 1,
+     "PointLight": 4
+    },
+    "keeperGlow": 0,
+    "crowdBlocks": 629,
+    "walkBlocks": 629,
+    "geometries": 310,
+    "textures": 60,
+    "drawCalls": 477,
+    "conversation": false,
+    "camera": {
+     "p": [
+      121.81886,
+      1.73303,
+      -64.67406
+     ],
+     "q": [
+      -0.07493,
+      0,
+      0,
+      0.99719
+     ],
+     "fov": 65,
+     "zoom": 1
+    }
+   },
+   "errors": 0
+  },
+  "face-gl": {
+   "pass": true,
+   "rows": [
+    {
+     "phase": "day",
+     "face": [
+      135.8,
+      135.8
+     ],
+     "eyes": [
+      151,
+      151
+     ],
+     "ratio": [
+      1.394,
+      1.396
+     ],
+     "spread": [
+      116.4,
+      116.3
+     ],
+     "keeperLights": 0,
+     "faceChange": 0,
+     "eyesChange": 0,
+     "ratioChange": 0.1
+    },
+    {
+     "phase": "night",
+     "face": [
+      77.4,
+      78
+     ],
+     "eyes": [
+      80.9,
+      81.4
+     ],
+     "ratio": [
+      0.615,
+      0.665
+     ],
+     "spread": [
+      98.7,
+      77.9
+     ],
+     "keeperLights": 0,
+     "faceChange": 0.8,
+     "eyesChange": 0.6,
+     "ratioChange": 8.1
+    },
+    {
+     "phase": "rain",
+     "face": [
+      77.6,
+      78.1
+     ],
+     "eyes": [
+      81.3,
+      81.4
+     ],
+     "ratio": [
+      0.616,
+      0.665
+     ],
+     "spread": [
+      98.6,
+      77.1
+     ],
+     "keeperLights": 0,
+     "faceChange": 0.6,
+     "eyesChange": 0.1,
+     "ratioChange": 8
+    }
+   ]
+  },
+  "route-gpu": {
+   "pass": true
+  },
+  "route-gl": {
+   "pass": true
+  },
+  "route-touch": {
+   "pass": true
+  },
+  "negative": {
+   "pass": true
+  },
+  "storage": {
+   "pass": true
+  }
+ },
+ "missing": [],
+ "result": "PASS"
+}
