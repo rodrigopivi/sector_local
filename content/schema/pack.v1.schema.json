@@ -1,0 +1,783 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sector Zone pilot pack v1",
+  "$ref": "#/$defs/Pack",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*(?![\\s\\S])"
+    },
+    "Seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "Capability": {
+      "enum": [
+        "INTERACT"
+      ]
+    },
+    "Pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "generatorVersion": {
+          "const": 1
+        },
+        "contentVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "cityId": {
+          "$ref": "#/$defs/Id"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "seed": {
+          "$ref": "#/$defs/Seed"
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Capability"
+          },
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "catalog": {
+          "$ref": "#/$defs/CityCatalog"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Definition"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "generatorVersion",
+        "contentVersion",
+        "cityId",
+        "id",
+        "seed",
+        "requiredCapabilities",
+        "catalog",
+        "records"
+      ]
+    },
+    "CityCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "player": {
+          "$ref": "#/$defs/Id"
+        },
+        "follow": {
+          "$ref": "#/$defs/Id"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Anchor"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "climates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "player",
+        "follow",
+        "resources",
+        "anchors",
+        "factions",
+        "climates",
+        "flags"
+      ]
+    },
+    "Resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "outfit",
+            "voice",
+            "clip",
+            "material"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "variant": {
+          "$ref": "#/$defs/Id"
+        },
+        "source": {
+          "$ref": "#/$defs/ResourceSource"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "version",
+        "variant",
+        "source"
+      ]
+    },
+    "ResourceSource": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RegisteredResource"
+        },
+        {
+          "$ref": "#/$defs/LocalResource"
+        }
+      ]
+    },
+    "RegisteredResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "registered"
+        },
+        "key": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ]
+    },
+    "LocalResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "local"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+[.](?:webp|ogg|mp3|glb|bin)(?![\\s\\S])"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "type",
+        "path",
+        "attribution",
+        "license"
+      ]
+    },
+    "Anchor": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WorldAnchor"
+        },
+        {
+          "$ref": "#/$defs/LocalAnchor"
+        }
+      ]
+    },
+    "WorldAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "frame": {
+          "const": "world"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -500,
+          "maximum": 500
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -3.141592653589793,
+          "maximum": 3.141592653589793
+        },
+        "ground": {
+          "enum": [
+            "sample",
+            "absolute"
+          ]
+        },
+        "clearanceM": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "id",
+        "frame",
+        "x",
+        "y",
+        "z",
+        "yaw",
+        "ground",
+        "clearanceM"
+      ]
+    },
+    "LocalAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "frame": {
+          "const": "local"
+        },
+        "owner": {
+          "$ref": "#/$defs/Id"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -500,
+          "maximum": 500
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -3.141592653589793,
+          "maximum": 3.141592653589793
+        },
+        "ground": {
+          "enum": [
+            "sample",
+            "absolute"
+          ]
+        },
+        "clearanceM": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "id",
+        "frame",
+        "owner",
+        "x",
+        "y",
+        "z",
+        "yaw",
+        "ground",
+        "clearanceM"
+      ]
+    },
+    "Definition": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Frontage"
+        },
+        {
+          "$ref": "#/$defs/Resident"
+        },
+        {
+          "$ref": "#/$defs/Bicycle"
+        },
+        {
+          "$ref": "#/$defs/Camera"
+        },
+        {
+          "$ref": "#/$defs/Dialogue"
+        },
+        {
+          "$ref": "#/$defs/Mission"
+        }
+      ]
+    },
+    "Frontage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "frontage"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "family": {
+          "const": "display"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Id"
+        },
+        "seed": {
+          "$ref": "#/$defs/Seed"
+        },
+        "finish": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "family",
+        "anchor",
+        "seed",
+        "finish"
+      ]
+    },
+    "Resident": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "resident"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Id"
+        },
+        "family": {
+          "const": "adult"
+        },
+        "seed": {
+          "$ref": "#/$defs/Seed"
+        },
+        "outfit": {
+          "$ref": "#/$defs/Id"
+        },
+        "voice": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "anchor",
+        "family",
+        "seed",
+        "outfit",
+        "voice"
+      ]
+    },
+    "Bicycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "bicycle"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Id"
+        },
+        "frame": {
+          "const": "step"
+        },
+        "basket": {
+          "enum": [
+            "wire",
+            "none"
+          ]
+        },
+        "paint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 7,
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "rideable": {
+          "const": false
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "anchor",
+        "frame",
+        "basket",
+        "paint",
+        "rideable"
+      ]
+    },
+    "Camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "camera"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "mode": {
+          "const": "ots"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "fovDegrees": {
+          "type": "number",
+          "minimum": 25,
+          "maximum": 90
+        },
+        "blendSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "fallback": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "mode",
+        "target",
+        "fovDegrees",
+        "blendSeconds",
+        "fallback"
+      ]
+    },
+    "Dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "dialogue"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "lines"
+      ]
+    },
+    "Line": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "speaker": {
+          "$ref": "#/$defs/Id"
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "es": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 280,
+              "pattern": "\\S"
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 280,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "es",
+            "en"
+          ]
+        },
+        "gesture": {
+          "enum": [
+            "nod",
+            "wave"
+          ]
+        },
+        "clip": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "speaker",
+        "text"
+      ]
+    },
+    "Mission": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "mission"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "start": {
+          "$ref": "#/$defs/Id"
+        },
+        "triggerZone": {
+          "$ref": "#/$defs/Id"
+        },
+        "weatherOverride": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "const": null
+            }
+          ]
+        },
+        "objectiveType": {
+          "$ref": "#/$defs/Capability"
+        },
+        "unlockReward": {
+          "$ref": "#/$defs/FlagReward"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 2,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "start",
+        "triggerZone",
+        "weatherOverride",
+        "objectiveType",
+        "unlockReward",
+        "steps"
+      ]
+    },
+    "FlagReward": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "flag"
+        },
+        "id": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    "Step": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/EnterStep"
+        },
+        {
+          "$ref": "#/$defs/InteractStep"
+        },
+        {
+          "$ref": "#/$defs/DialogueStep"
+        },
+        {
+          "$ref": "#/$defs/FinishStep"
+        }
+      ]
+    },
+    "EnterStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "on": {
+          "const": "enter"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "next": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "target",
+        "next"
+      ]
+    },
+    "InteractStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "on": {
+          "const": "interact"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "next": {
+          "$ref": "#/$defs/Id"
+        },
+        "shot": {
+          "$ref": "#/$defs/Id"
+        },
+        "dialogue": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "target",
+        "next",
+        "shot",
+        "dialogue"
+      ]
+    },
+    "DialogueStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "on": {
+          "const": "dialogueComplete"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "next": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "on",
+        "target",
+        "next"
+      ]
+    },
+    "FinishStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "finish": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "finish"
+      ]
+    }
+  }
+}

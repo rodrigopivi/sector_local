@@ -1,0 +1,208 @@
+{
+  "cityId": "delta",
+  "contentVersion": 1,
+  "requiredCapabilities": [
+    "INTERACT"
+  ],
+  "schemaVersion": 1,
+  "generatorVersion": 1,
+  "id": "harbor.welcome",
+  "seed": 0,
+  "catalog": {
+    "player": "visitor",
+    "follow": "chase",
+    "resources": [
+      {
+        "id": "timber",
+        "kind": "material",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "timber"
+        }
+      },
+      {
+        "id": "host.coat",
+        "kind": "outfit",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "host.coat"
+        }
+      },
+      {
+        "id": "captions",
+        "kind": "voice",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "captions"
+        }
+      }
+    ],
+    "anchors": [
+      {
+        "id": "dock.origin",
+        "frame": "world",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.2,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "stall.enter",
+        "frame": "local",
+        "owner": "stall",
+        "x": 0,
+        "y": 0,
+        "z": -2,
+        "yaw": 0,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "stall.spot",
+        "frame": "local",
+        "owner": "stall",
+        "x": 1.8,
+        "y": 0,
+        "z": -0.8,
+        "yaw": 0,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "rack.space",
+        "frame": "local",
+        "owner": "stall",
+        "x": -2.5,
+        "y": 0,
+        "z": -1.1,
+        "yaw": 0,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "host.eyes",
+        "frame": "local",
+        "owner": "host",
+        "x": 0,
+        "y": 1.58,
+        "z": 0,
+        "yaw": 0,
+        "ground": "absolute",
+        "clearanceM": 0
+      }
+    ],
+    "factions": [],
+    "climates": [
+      "morning"
+    ],
+    "flags": [
+      "visit.met"
+    ]
+  },
+  "records": [
+    {
+      "kind": "frontage",
+      "id": "stall",
+      "family": "display",
+      "anchor": "dock.origin",
+      "seed": 7,
+      "finish": "timber"
+    },
+    {
+      "kind": "resident",
+      "id": "host",
+      "anchor": "stall.spot",
+      "family": "adult",
+      "seed": 48291,
+      "outfit": "host.coat",
+      "voice": "captions"
+    },
+    {
+      "kind": "bicycle",
+      "id": "cycle",
+      "anchor": "rack.space",
+      "frame": "step",
+      "basket": "none",
+      "paint": "#eac482",
+      "rideable": false
+    },
+    {
+      "kind": "camera",
+      "id": "view",
+      "mode": "ots",
+      "target": "host.eyes",
+      "fovDegrees": 57,
+      "blendSeconds": 0,
+      "fallback": "chase"
+    },
+    {
+      "kind": "dialogue",
+      "id": "chat",
+      "lines": [
+        {
+          "id": "hello",
+          "speaker": "host",
+          "text": {
+            "es": "¿Buscas el muelle?",
+            "en": "Looking for the pier?"
+          },
+          "gesture": "nod"
+        },
+        {
+          "id": "answer",
+          "speaker": "visitor",
+          "text": {
+            "es": "Sí, por favor.",
+            "en": "Yes, please."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "mission",
+      "id": "visit",
+      "start": "arrive",
+      "steps": [
+        {
+          "id": "arrive",
+          "on": "enter",
+          "target": "stall.enter",
+          "next": "greet"
+        },
+        {
+          "id": "greet",
+          "on": "interact",
+          "target": "host",
+          "shot": "view",
+          "dialogue": "chat",
+          "next": "hear"
+        },
+        {
+          "id": "hear",
+          "on": "dialogueComplete",
+          "target": "chat",
+          "next": "exit"
+        },
+        {
+          "id": "exit",
+          "finish": true
+        }
+      ],
+      "triggerZone": "stall.enter",
+      "weatherOverride": null,
+      "objectiveType": "INTERACT",
+      "unlockReward": {
+        "kind": "flag",
+        "id": "visit.met"
+      }
+    }
+  ]
+}
