@@ -2,19 +2,20 @@ import {Mesh,type BufferGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {bicycleMaterial,bicycleModel,RIG} from '../../vehicles/bicycleModel'
 import {parkedBicycles,parkedBlock,type ParkedBicycle} from '../../vehicles/parking'
-import {marketFloor} from '../../mercaderes/route'
 import {toWorld,type ResolvedScene} from '../resolve'
 import {PackError} from '../validate'
-import {bindFrontage} from './frontage'
+import {bindFrontage,marketSite,type MarketSite} from './frontage'
 
 function invalid(field:string):never {
   throw new PackError('bicycle','/records/bike.pilot/'+field,'Expected the measured decorative bicycle')
 }
 
-function specFor(scene:ResolvedScene):ParkedBicycle {
-  bindFrontage(scene)
+export const marketParking={parkedBicycles,parkedBlock}
+
+function specFor(scene:ResolvedScene,site:MarketSite,parking:typeof marketParking) {
+  bindFrontage(scene,site)
   const bikes=scene.records.filter(r=>r.kind==='bicycle'),b=bikes[0]
-  if(!b||bikes.length!==1||b.id!=='bike.pilot'||parkedBicycles.some(p=>p.id===b.id))invalid('id')
+  if(!b||bikes.length!==1||b.id!=='bike.pilot'||parking.parkedBicycles.some(p=>p.id===b.id))invalid('id')
   if(b.family!=='step')invalid('frame')
   const a=scene.anchors.find(p=>p.id==='shop.pilot.stand')
   const wall=scene.anchors.find(p=>p.id==='market.north.pilot')!
@@ -22,7 +23,7 @@ function specFor(scene:ResolvedScene):ParkedBicycle {
   const t=b.transform
   if(!a||!t||a.id!==b.anchor||a.frame!=='local'||a.owner!=='shop.pilot'||a.clearanceM!==.6||
     a.x!==expected.x||a.z!==expected.z||a.yaw!==expected.yaw||
-    t.x!==a.x||t.z!==a.z||t.yaw!==a.yaw||t.y!==a.y||a.ground!==a.y||a.y!==marketFloor(a.x,a.z))
+    t.x!==a.x||t.z!==a.z||t.yaw!==a.yaw||t.y!==a.y||a.ground!==a.y||a.y!==site.ground(a.x,a.z))
     invalid('anchor')
   const {paint,basket,lean,steer,rideable,stand}=b.params
   if(rideable!==false)invalid('rideable')
@@ -32,8 +33,9 @@ function specFor(scene:ResolvedScene):ParkedBicycle {
   if(typeof steer!=='number'||!(Math.abs(steer)<=.6))invalid('steer')
   if(basket!=='wire'&&basket!=='none')invalid('basket')
   // Main plaza asset family only. Never append this spec to the ride registry.
-  return {id:b.id,plaza:'main',x:t.x,z:t.z,yaw:t.yaw,frame:b.family,stand,lean,steer,
+  const spec:ParkedBicycle={id:b.id,plaza:'main',x:t.x,z:t.z,yaw:t.yaw,frame:b.family,stand,lean,steer,
     paint:parseInt(paint.slice(1),16),basket:basket==='none'?null:basket,crank:.9,wheel:0}
+  return {spec,y:a.y}
 }
 
 function lowest(g:BufferGeometry){
@@ -82,17 +84,17 @@ function bake(spec:ParkedBicycle,material:ReturnType<typeof bicycleMaterial>){
 
 /** GEN_12 owns insertion and removal of the single block. Supply the shared
  * bicycle material when available. Disposal never releases a borrowed material. */
-export function pilotBicycle(scene:ResolvedScene,shared?:ReturnType<typeof bicycleMaterial>){
-  const spec=specFor(scene)
+export function pilotBicycle(scene:ResolvedScene,shared?:ReturnType<typeof bicycleMaterial>,
+  site:MarketSite=marketSite,parking=marketParking){
+  const {spec,y}=specFor(scene,site,parking)
   const material=shared??bicycleMaterial()
   const geometry=bake(spec,material)
   const mesh=new Mesh(geometry,material)
   mesh.name=spec.id
   mesh.castShadow=mesh.receiveShadow=true
-  const y=marketFloor(spec.x,spec.z)!
   mesh.position.set(spec.x,y,spec.z)
   mesh.rotation.y=spec.yaw
-  const block=parkedBlock(spec)
+  const block=parking.parkedBlock(spec)
   geometry.computeBoundingBox()
   const {min,max}=geometry.boundingBox!
   // Include the turned grips and basket, retaining the stock minimum envelope.

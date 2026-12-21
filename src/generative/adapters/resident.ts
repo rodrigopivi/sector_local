@@ -78,7 +78,9 @@ function dress(entry:unknown,at:string):Dress {
     top:colour(e.top,at+'/top'),bottom:colour(e.bottom,at+'/bottom'),
     ...e.hairColour===undefined?{}:{hairColour:colour(e.hairColour,at+'/hairColour')}})
 }
-function cast(v:unknown,at:string):Cast {
+export const residentAppearance={FACES,castLook,misfits,seeded}
+
+function cast(v:unknown,at:string,FACES:typeof residentAppearance.FACES):Cast {
   const c=object(v,at)
   for(const k of Object.keys(c))if(k!=='portrait' && k!=='build')fail('unknown',at+'/'+k,'Unknown cast field')
   const portrait=text(c.portrait,at+'/portrait') as string
@@ -93,14 +95,15 @@ function cast(v:unknown,at:string):Cast {
 }
 
 /** Check a casting file. Every dress is checked against the cast body too. */
-export function readCasting(json:unknown,at='/casting'):{cast?:Cast,wardrobe:ReadonlyMap<string,Dress>,fallback?:string} {
+export function readCasting(json:unknown,at='/casting',appearance=residentAppearance):{cast?:Cast,wardrobe:ReadonlyMap<string,Dress>,fallback?:string} {
+  const {FACES,misfits}=appearance
   const c=object(json,at)
   for(const k of Object.keys(c))if(!['record','cast','wardrobe','fallback'].includes(k))fail('unknown',at+'/'+k,'Unknown casting field')
   const wardrobe=new Map(Object.entries(object(c.wardrobe,at+'/wardrobe')).map(([k,v])=>[k,dress(v,at+'/wardrobe/'+k)]))
   if(!wardrobe.size)fail('missing',at+'/wardrobe','Declare at least one outfit')
   const fallback=c.fallback===undefined?undefined:text(c.fallback,at+'/fallback') as string
   if(fallback!==undefined && !wardrobe.has(fallback))fail('missing',at+'/fallback','Fallback is not in the wardrobe')
-  const who=c.cast===undefined?undefined:cast(c.cast,at+'/cast')
+  const who=c.cast===undefined?undefined:cast(c.cast,at+'/cast',FACES)
   if(who){
     const face=FACES.find(f=>f.id===who.portrait)
     if(fallback!==undefined){
@@ -115,10 +118,11 @@ export function readCasting(json:unknown,at='/casting'):{cast?:Cast,wardrobe:Rea
  * Bind one resolved resident. pack is the validated pack the scene was
  * resolved from (for the outfit catalog); casting is readCasting's input.
  */
-export function bindResident(pack:Pack,scene:ResolvedScene,id:string,casting:unknown,options:BindOptions={}):ResidentSpec {
+export function bindResident(pack:Pack,scene:ResolvedScene,id:string,casting:unknown,options:BindOptions={},appearance=residentAppearance):ResidentSpec {
+  const {FACES,castLook,misfits,seeded}=appearance
   if(pack.id!==scene.packId || pack.contentVersion!==scene.contentVersion || pack.cityId!==scene.cityId)
     fail('version','/packId','Scene was not resolved from this pack')
-  const {cast:who,wardrobe,fallback}=readCasting(casting)
+  const {cast:who,wardrobe,fallback}=readCasting(casting,'/casting',appearance)
   const matches=scene.records.filter(r=>r.id===id)
   const r=matches[0]
   const at='/records/'+id

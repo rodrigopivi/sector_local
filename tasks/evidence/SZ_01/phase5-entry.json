@@ -1,0 +1,269 @@
+{
+  "chrome": "159.0.8154.113",
+  "samples": [
+    {
+      "build": "base",
+      "pilot": false,
+      "warm": false,
+      "backend": "WebGPU",
+      "ms": 2814,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 15001385,
+      "transferBytes": 15006185,
+      "pilotFiles": []
+    },
+    {
+      "build": "base",
+      "pilot": false,
+      "warm": true,
+      "backend": "WebGPU",
+      "ms": 2511,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 9444090,
+      "transferBytes": 4800,
+      "pilotFiles": []
+    },
+    {
+      "build": "candidate",
+      "pilot": false,
+      "warm": false,
+      "backend": "WebGPU",
+      "ms": 2731,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 15001386,
+      "transferBytes": 15006186,
+      "pilotFiles": []
+    },
+    {
+      "build": "candidate",
+      "pilot": false,
+      "warm": true,
+      "backend": "WebGPU",
+      "ms": 2526,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 9444091,
+      "transferBytes": 4800,
+      "pilotFiles": []
+    },
+    {
+      "build": "candidate",
+      "pilot": true,
+      "warm": false,
+      "backend": "WebGPU",
+      "ms": 3593,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 20575000,
+      "transferBytes": 20581600,
+      "pilotFiles": [
+        "/assets/pilot-CKMZNAO8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "candidate",
+      "pilot": true,
+      "warm": true,
+      "backend": "WebGPU",
+      "ms": 3323,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 15017705,
+      "transferBytes": 6600,
+      "pilotFiles": [
+        "/assets/pilot-CKMZNAO8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "base",
+      "pilot": true,
+      "warm": false,
+      "backend": "WebGPU",
+      "ms": 3524,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 20574995,
+      "transferBytes": 20581595,
+      "pilotFiles": [
+        "/assets/pilot-DADisnv8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "base",
+      "pilot": true,
+      "warm": true,
+      "backend": "WebGPU",
+      "ms": 3343,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 10710626,
+      "transferBytes": 6600,
+      "pilotFiles": [
+        "/assets/pilot-DADisnv8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "candidate",
+      "pilot": false,
+      "warm": false,
+      "backend": "WebGL 2",
+      "ms": 3382,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 15001386,
+      "transferBytes": 15006186,
+      "pilotFiles": []
+    },
+    {
+      "build": "candidate",
+      "pilot": false,
+      "warm": true,
+      "backend": "WebGL 2",
+      "ms": 2990,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 9444091,
+      "transferBytes": 4800,
+      "pilotFiles": []
+    },
+    {
+      "build": "base",
+      "pilot": false,
+      "warm": false,
+      "backend": "WebGL 2",
+      "ms": 3209,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 15001385,
+      "transferBytes": 15006185,
+      "pilotFiles": []
+    },
+    {
+      "build": "base",
+      "pilot": false,
+      "warm": true,
+      "backend": "WebGL 2",
+      "ms": 2998,
+      "feet": [
+        0,
+        0.055,
+        35
+      ],
+      "resourceBytes": 9444090,
+      "transferBytes": 4800,
+      "pilotFiles": []
+    },
+    {
+      "build": "base",
+      "pilot": true,
+      "warm": false,
+      "backend": "WebGL 2",
+      "ms": 4254,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 20574995,
+      "transferBytes": 20581595,
+      "pilotFiles": [
+        "/assets/pilot-DADisnv8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "base",
+      "pilot": true,
+      "warm": true,
+      "backend": "WebGL 2",
+      "ms": 3895,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 10710626,
+      "transferBytes": 6600,
+      "pilotFiles": [
+        "/assets/pilot-DADisnv8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "candidate",
+      "pilot": true,
+      "warm": false,
+      "backend": "WebGL 2",
+      "ms": 4116,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 20575000,
+      "transferBytes": 20581600,
+      "pilotFiles": [
+        "/assets/pilot-CKMZNAO8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    },
+    {
+      "build": "candidate",
+      "pilot": true,
+      "warm": true,
+      "backend": "WebGL 2",
+      "ms": 3867,
+      "feet": [
+        121.81886444567232,
+        -0.01,
+        -66.60422294080773
+      ],
+      "resourceBytes": 15017705,
+      "transferBytes": 6600,
+      "pilotFiles": [
+        "/assets/pilot-CKMZNAO8.js",
+        "/pilot/mercaderes/pack.json"
+      ]
+    }
+  ]
+}
