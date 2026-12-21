@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-Continue with [GEN_03](GENERATIVE.md#kickoff) using the frozen GEN_01 contract. Iris owns GEN_02 in parallel. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
+Continue with [GEN_05](GENERATIVE.md#kickoff) for staged sessions and resource lifetime after [GEN_03](evidence/GEN_03/README.md). Iris owns GEN_02 in parallel. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
 
 ## Start a session
 
