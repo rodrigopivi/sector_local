@@ -1,0 +1,264 @@
+{
+ "revision": "197266fed11df84bddc7d2d601d60f3e6720cfc9",
+ "dirty": false,
+ "node": "v22.19.0",
+ "date": "2026-12-21T16:38:37.169Z",
+ "pre": "http://127.0.0.1:60140",
+ "base": "http://127.0.0.1:60141",
+ "mode": "gl",
+ "order": "reverse",
+ "samples": [
+  {
+   "run": 0,
+   "name": "portales",
+   "ready": 5240,
+   "backend": "WebGL 2",
+   "bytes": 20580322,
+   "hook": false,
+   "pilot": [
+    "/assets/pilot-BwYdOAFH.js",
+    "/pilot/portales/pack.json"
+   ],
+   "spawn": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 9492,
+   "greetGap": 16.8,
+   "during": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "finishGap": 33.3,
+   "errors": []
+  },
+  {
+   "run": 0,
+   "name": "mercaderes",
+   "ready": 4506,
+   "backend": "WebGL 2",
+   "bytes": 20580293,
+   "hook": false,
+   "pilot": [
+    "/assets/pilot-BwYdOAFH.js",
+    "/pilot/mercaderes/pack.json"
+   ],
+   "spawn": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 8483,
+   "greetGap": 16.8,
+   "during": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "finishGap": 33.2,
+   "errors": []
+  },
+  {
+   "run": 0,
+   "name": "ordinary",
+   "ready": 9857,
+   "backend": "WebGL 2",
+   "bytes": 20557286,
+   "hook": false,
+   "pilot": [],
+   "spawn": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 14478,
+   "errors": []
+  },
+  {
+   "run": 0,
+   "name": "pre-ordinary",
+   "ready": 3796,
+   "backend": "WebGL 2",
+   "bytes": 20555430,
+   "hook": false,
+   "pilot": [],
+   "spawn": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 8479,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "name": "portales",
+   "ready": 10437,
+   "backend": "WebGL 2",
+   "bytes": 20580322,
+   "hook": false,
+   "pilot": [
+    "/assets/pilot-BwYdOAFH.js",
+    "/pilot/portales/pack.json"
+   ],
+   "spawn": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 14434,
+   "greetGap": 100,
+   "during": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "finishGap": 16.8,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "name": "mercaderes",
+   "ready": 4470,
+   "backend": "WebGL 2",
+   "bytes": 20580293,
+   "hook": false,
+   "pilot": [
+    "/assets/pilot-BwYdOAFH.js",
+    "/pilot/mercaderes/pack.json"
+   ],
+   "spawn": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 8542,
+   "greetGap": 16.8,
+   "during": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "finishGap": 33.3,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "name": "ordinary",
+   "ready": 10357,
+   "backend": "WebGL 2",
+   "bytes": 20557286,
+   "hook": false,
+   "pilot": [],
+   "spawn": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 15142,
+   "errors": []
+  },
+  {
+   "run": 1,
+   "name": "pre-ordinary",
+   "ready": 4159,
+   "backend": "WebGL 2",
+   "bytes": 20555430,
+   "hook": false,
+   "pilot": [],
+   "spawn": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 9193,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "name": "portales",
+   "ready": 12020,
+   "backend": "WebGL 2",
+   "bytes": 20580322,
+   "hook": false,
+   "pilot": [
+    "/assets/pilot-BwYdOAFH.js",
+    "/pilot/portales/pack.json"
+   ],
+   "spawn": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 16191,
+   "greetGap": 116.7,
+   "during": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "finishGap": 16.8,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "name": "mercaderes",
+   "ready": 5099,
+   "backend": "WebGL 2",
+   "bytes": 20580293,
+   "hook": false,
+   "pilot": [
+    "/assets/pilot-BwYdOAFH.js",
+    "/pilot/mercaderes/pack.json"
+   ],
+   "spawn": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 9253,
+   "greetGap": 16.8,
+   "during": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "finishGap": 33.2,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "name": "ordinary",
+   "ready": 10973,
+   "backend": "WebGL 2",
+   "bytes": 20557286,
+   "hook": false,
+   "pilot": [],
+   "spawn": {
+    "p95": 16.8,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 15793,
+   "errors": []
+  },
+  {
+   "run": 2,
+   "name": "pre-ordinary",
+   "ready": 4328,
+   "backend": "WebGL 2",
+   "bytes": 20555430,
+   "hook": false,
+   "pilot": [],
+   "spawn": {
+    "p95": 16.7,
+    "median": 16.7,
+    "worst": 16.8
+   },
+   "wall": 9442,
+   "errors": []
+  }
+ ]
+}

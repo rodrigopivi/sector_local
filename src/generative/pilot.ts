@@ -1,8 +1,9 @@
-import {Group,PointLight,type Object3D,type PerspectiveCamera,type Scene} from 'three/webgpu'
+import {Group,type MeshStandardMaterial,type Object3D,type PerspectiveCamera,type Scene} from 'three/webgpu'
 import type {setupWalk} from '../walk'
 import type {pedestrians,Options} from '../pedestrians'
 import {createResident,sharedFrom} from '../residents/pilot'
 import {marketFloor} from '../mercaderes/route'
+import {keeperLight} from './keeperLight'
 import {SceneSession} from './session'
 import {validatePack} from './validate'
 import {resolvePack} from './resolve'
@@ -58,20 +59,20 @@ export async function pilot(name:string,atNight:boolean){
   const ledger=pilotLedger(storage)
   async function mount({scene,camera,walk,crowd,reduced,lighting,compile}:Host){
     const root=new Group()
-    const fill=new PointLight(0xffdfbc,0,2.6)
-    fill.position.set(120.42,2.04,-69.89)
     let update=(dt:number)=>false
     let completed=false
     let activate=()=>{}
     const ticket=await session.prepare(root,[async(group,scope)=>{
-      scope.defer(()=>{group.removeFromParent();bicycle.dispose();fill.dispose()})
+      scope.defer(()=>{group.removeFromParent();bicycle.dispose()})
       const data=await shared
       scope.signal.throwIfAborted()
       const assets=data&&sharedFrom(crowd,data)
-      if(!assets)throw Error('No se pudo cargar el comerciante')
-      const actor=createResident(keeper,assets,{reduced})
+      if(!assets||!(assets.materials[0] as MeshStandardMaterial).isMeshStandardMaterial)throw Error('No se pudo cargar el comerciante')
+      const light=keeperLight(assets.materials[0] as MeshStandardMaterial)
+      scope.defer(()=>light.face.dispose())
+      const actor=createResident(keeper,{...assets,materials:[light.face,assets.materials[1]]},{reduced})
       scope.defer(()=>actor.dispose())
-      group.add(actor.root,bicycle.mesh,fill)
+      group.add(actor.root,bicycle.mesh)
       const parts:Object3D[]=[]
       group.traverse(o=>{if('isMesh' in o)parts.push(o)})
       // As for the protagonist, detach before yielding to the next render.
@@ -87,7 +88,7 @@ export async function pilot(name:string,atNight:boolean){
         dialogue=undefined
         shot?.abort()
         shot=null
-        fill.intensity=0
+        light.clear()
         actor.attend(null)
       }
       const objective=pilotObjective(pack,ledger,request=>{
@@ -149,7 +150,7 @@ export async function pilot(name:string,atNight:boolean){
         actor.update(dt)
         if(shot){
           if(!walk.feet||!shot.update(dt,walk.feet,actor.gaze()))dialogue?.cancel()
-          else fill.intensity=Math.min(2.4*lighting.night,reduced()?2.4:fill.intensity+dt*6)
+          else light.update(dt,lighting.night,reduced())
         }
         return !!shot
       }
