@@ -2,7 +2,7 @@
 
 [Board and workflow](README.md) · [Requirements](../TASK.md) · [Agent assignments](PARALLEL.md) · [Ideas](IDEAS.md)
 
-**Current priority — [Generative Framework](GENERATIVE.md).** Deliver the versioned Mercaderes pilot before expanding City Immersion. Begin with GEN_01 while Iris completes ENV_58. QA_28 decides adoption before QA_05. The extended tools and generators depend on pilot acceptance. The historical development sequence below still defines the game and story.
+**Current priority — [Generative Framework](GENERATIVE.md).** Deliver the versioned Mercaderes pilot before expanding City Immersion. Begin with GEN_01 and run GEN_02 independently on the integrated ENV_58 build. QA_28 decides adoption before QA_05. The extended tools and generators depend on pilot acceptance. The historical development sequence below still defines the game and story.
 
 Follow dependencies within each phase. The milestones below describe review points. Estimates for the five Parts describe player time, not development time.
 

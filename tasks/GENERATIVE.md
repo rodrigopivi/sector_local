@@ -10,13 +10,13 @@ The first 12 engineering cards and QA_28 are the required A3 pilot. QA_05 and th
 
 1. At the canonical checkout run `git status -sb`, `git worktree list`, `python3 tasks/check.py` and `node tasks/generative/probe.mjs`. Inspect the [pilot example](generative/pilot.example.json), [GEN_01](todo/GEN_01_FREEZE_THE_PILOT_CONTRACT.md), TASK.md and [progression contract](../src/progression/README.md). Claim GEN_01 with `python3 tasks/dispatch.py claim GEN_01 codex`, review and commit the claim before edits. Keep code in the assigned checkout. The example is a design fixture, not yet accepted game content.
 2. Freeze the contract, valid and invalid examples and key limits first. Build no player-facing features on an unsettled format. The current TypeScript build is strict. Start with JSON and existing tooling. If a validator needs a new package, decide scope explicitly before changing dependencies. Defer YAML until it can normalize to the same validated representation.
-3. Iris finishes ENV_58 in her current worktree. Codex reviews and integrates it separately. Its existing comparison is sufficient to start that review while CORE_18 is deferred. GEN_02 then pins the real integrated reference for the pilot. Do not edit or benchmark against Iris’s unmerged working files.
+3. Use main with [ENV_58](evidence/ENV_58/README.md) integrated for GEN_02. Capture the real pilot reference in a separate worktree. Check the shop and bike anchors before GEN_06.
 4. At every handoff, check dependencies and literal write paths again. Use [dispatch and review rules](PARALLEL.md). Only committed claims reserve files. Keep independent output roots and ports. Serialize GPU timing runs even with isolated checkouts. If both workers need a shared change, the coordinator assigns one owner and records the interface first.
 
 | Sequence | Codex | Iris |
 |---|---|---|
-| A | GEN_01 schema and fixtures | Finish ENV_58 |
-| B | GEN_03 validator | GEN_02 reference run once ENV_58 lands |
+| A | GEN_01 schema and fixtures | GEN_02 integrated reference |
+| B | GEN_03 validator | Complete GEN_02 clearance and timing checks |
 | C | GEN_05 session and resource lifetime | GEN_04 identity and resolver after GEN_01 |
 | D | GEN_06 existing shop | GEN_07 keeper and clothing |
 | E | GEN_09 camera transition | GEN_08 bicycle |
@@ -24,7 +24,7 @@ The first 12 engineering cards and QA_28 are the required A3 pilot. QA_05 and th
 | G | GEN_12 single integration owner | Review the combined route read-only |
 | Gate | Coordinator records QA_28 | Reproduce the data-only change independently |
 
-If ENV_58 review delays GEN_06, advance GEN_09 or GEN_11 once prerequisites pass. GEN_04 can precede GEN_02. QA reviews require an explicit owner and evidence. Lead suggestions do not assign future work.
+If GEN_02 measurements delay GEN_06, advance GEN_09 or GEN_11 once prerequisites pass. GEN_04 can precede GEN_02. QA reviews require an explicit owner and evidence. Lead suggestions do not assign future work.
 
 ## Pilot and baseline
 
@@ -33,6 +33,8 @@ Use the existing first-block north display parcel, X 116.6–129 m on the plaza 
 **Route.** Enter Mercaderes on foot. Approach the shop, inspect the parked bicycle, greet the keeper, blend to an over-the-shoulder shot, read or skip two lines, receive a pilot-only flag and return to the previous follow camera. Leave, reload, ride an existing bicycle and revisit. A second author changes the display seed, outfit, bike paint, framing and dialogue with no source edits. Rebuild only the content pack. Verify that the player, other buildings and production checkpoints remain unchanged.
 
 On main at fc7d56b the [repeatable Node probe](generative/probe.mjs) round-tripped 54 **resolved** parcels across seven styles. JSON was 11,398 bytes and gzip 2,395 bytes. Both builds matched on eight meshes with 28,750,280 bytes of geometry buffers and 54 light records. A seed change produced different geometry. This checks a single process with placeholder materials. It does not measure network savings, texture quality, GPU memory or frame time. The current game already generates the geometry. Use the current production build as the cost baseline and include resources and generators in all comparisons.
+
+**Post-ENV_58 reference (b7f7744, 20 December).** The combined probe again matched all 54 parcels, eight meshes and 54 lights. Changing the seed still changed geometry. The JSON sizes stayed fixed while geometry grew by 614,296 bytes to **29,364,576 bytes**. The combined production build measured 27,343,795 bytes across 31 files. GEN_02 still needs to pin exact outputs, check clearances and capture both renderers. Only 810 triangles remain under the Mercaderes building cap.
 
 ## Shared contracts
 

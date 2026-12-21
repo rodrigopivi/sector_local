@@ -6,7 +6,7 @@ The brief defines the game. This board tracks delivery. Resolve conflicts in the
 
 ## Delivery priority
 
-Start [GEN_01](GENERATIVE.md#kickoff) first. Finish the existing ENV_58 assignment independently. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue.
+Start [GEN_01](GENERATIVE.md#kickoff) first. GEN_02 can now capture the integrated ENV_58 reference in parallel. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue.
 
 ## Start a session
 
