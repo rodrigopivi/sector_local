@@ -13,6 +13,8 @@ Deliver the continuous walk, climb, greet, sit and stand demonstration for QA_31
 
 Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-motion). Confirm shared interfaces and reserve integration paths before changing existing consumers.
 
+Check the [GEN_38 arm critique](../evidence/GEN_38/README.md#visual-critique) in the matched views. Show relaxed, slightly asymmetric arms with seated hands supported by the thighs across statures. Flag hovering hands and clothing intersections.
+
 ## Acceptance
 
 - [ ] Resolve approach, clearance, facing, pelvis target and feet from one seat transform. Test three statures on flat and graded ground. Keep one actor and one reservation through approach, turn, descent, seated idle, rise and exit.

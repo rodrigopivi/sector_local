@@ -9,7 +9,7 @@ Blocked by: none
 
 ## Outcome
 
-Describe the existing resident skeleton in a versioned rig map for GEN_41. Use the player rig as a comparison. Preserve both shipped skeletons.
+Describe the existing resident skeleton in a versioned rig map for GEN_41. Use the player rig as a comparison. Preserve both shipped skeletons. Use the shipped 14-bone MakeHuman control from [GEN_38](../evidence/GEN_38/README.md). Include relaxed arm swing in the stride review.
 
 Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-motion). Confirm shared interfaces and reserve integration paths before changing existing consumers.
 

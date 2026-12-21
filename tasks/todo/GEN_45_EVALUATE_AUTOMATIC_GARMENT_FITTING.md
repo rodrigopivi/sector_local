@@ -15,7 +15,7 @@ Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-mot
 
 ## Acceptance
 
-- [ ] Fit a top, lower garment and shoes to three body profiles. Use the current body basis when GEN_38 holds Anny. Check seated, walking, raised-arm and cycling poses.
+- [ ] Fit a top, lower garment and shoes to three body profiles. Use the shipped MakeHuman basis selected by [GEN_38](../evidence/GEN_38/README.md). Include the short profile and measure seated hip clipping. Check seated, walking, raised-arm and cycling poses.
 - [ ] Measure exposed skin errors, intersections, joint deformation, UV distortion, bytes and fit time against authored garments. Reject unsupported combinations with an actionable slot path.
 - [ ] Verify a repeatable fit, missing garment recovery and unchanged saved identities. Deliver a compatibility table and recommendation for GEN_46 without changing the wardrobe resolver.
 
