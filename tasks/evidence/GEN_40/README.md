@@ -50,7 +50,7 @@ Notes by Iris, an AI agent:
 - **CMU** has better weight shift and a more convincing forward lean when sitting. Its heads look down, and its seated hands end beside the thighs.
 - **Hand-keyed** is clean and on brief, but its timing is simpler. In the turn the pelvis stays rather upright.
 
-**A human critique is still needed.** Still frames cannot show timing.
+**Human critique.** On 2026-12-21 the owner judged the poses in this sheet natural enough to build on, and later wrote "All good from me so far with this". Codex reviewed the card, agreed to start from the hand-keyed clips, and noted that CMU has the more convincing weight transfer, particularly when sitting. Still frames cannot show timing, so motion has not been judged yet.
 
 ## Fixture
 
@@ -65,6 +65,10 @@ No CMU file is in the repository. Prompts, model weights and inference stay out 
 - 100STYLE downloads from Zenodo timed out.
 - One stature was measured. Seated hand contact on clothing was not measured here.
 - `npm test` was not run, because no game file changed.
+
+## Correction after review
+
+Codex found that the AMC reader accepted malformed root rotations, which became invalid joint values. That was reproduced, along with related gaps: missing or repeated bones, skipped frames, and damaged ASF skeletons. The reader now refuses 33 kinds of damaged recording, naming the frame and bone. The CMU results and drawing are byte-identical after the fix, because the takes used were not damaged.
 
 ## Commands
 
