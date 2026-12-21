@@ -13,6 +13,16 @@
 //   node tools/generative/pilotReview.mjs ride <devURL> <gpu|gl> <out.json>
 //   node tools/generative/pilotReview.mjs cold <preURL> <previewURL> <gpu|gl> <out.json> [forward|reverse]
 //   node tools/generative/pilotReview.mjs matched <preDevURL> <devURL> <gpu|gl> <out.json> [shotsDir]
+//   node tools/generative/pilotReview.mjs firstride <devURL> <gpu|gl> <out.json> [repeats]
+//   node tools/generative/pilotReview.mjs face <devURL> <gpu|gl> <out.json> [shotsDir]
+//   node tools/generative/pilotReview.mjs jumplog <devURL> <gpu|gl> <out.json> [repeats]
+//   node tools/generative/pilotReview.mjs suite <label> <devURL> <previewURL> <preURL> <preDevURL> [variantURL]
+//   node tools/generative/pilotReview.mjs compare <controlDir> <fixDir> <out.json>
+//
+// suite runs every regression study serially into
+// tasks/evidence/QA_28/regression/<label>/ (never reused), waiting while any
+// other Playwright browser runs, and keeps a ledger of each step, including
+// failures. compare applies the QA_28 acceptance rules to two such runs.
 //
 // offline and variant use Node only. The browser commands use the installed
 // Chrome through playwright-core, at 960 × 600, Low quality and Math.random
@@ -794,8 +804,296 @@ async function matched(pre,base,mode,out,shots){
   save(out,report)
 }
 
-const commands={offline,variant,route,storage,negative,probe,jumps,ride,cold,matched}
+// ─────────────────────── Regression suite for the lighting fix ───────────────────────
+
+/** Fresh page per sample: the first pedal stroke at the stock Bici, under one condition. */
+async function firstRideSample(browser,base,mode,condition){
+  const query=condition==='control'?'':'&pilot=mercaderes'
+  const {page,ctx,errors}=await dev(browser,base,mode,query)
+  try{
+    await page.waitForTimeout(3000)
+    await exposeWalk(page)
+    let fills=0
+    if(condition==='greeted'){
+      await page.evaluate(()=>window.__qaWalk.place(121.8189,-66.6042,0));await page.waitForTimeout(700)
+      await approach(page,mode);await greet(page,mode);await page.waitForTimeout(1500)
+      await press(page,mode,'Omitir');await closed(page);await page.waitForTimeout(500)
+    }
+    if(condition==='unlit')fills=await page.evaluate(()=>{
+      // Diagnostic only: detach warm point lights the pilot added, in this page session.
+      const l=[];window.__residents.root.parent.traverse(o=>{if(o.isPointLight&&o.color.getHex()===0xffdfbc)l.push(o)})
+      l.forEach(o=>o.removeFromParent());return l.length})
+    await page.evaluate(()=>window.__aqpDebug.go('bici'));await page.waitForTimeout(800)
+    const mountGap=await gapDuring(page,async()=>{
+      await page.evaluate(()=>window.__aqpDebug.mount())
+      await page.waitForFunction(()=>window.__aqpDebug.bikeState()?.phase==='riding',null,{timeout:15000})
+    },300)
+    // Pedal and steer left round the parked bicycle ahead, as the riding test does.
+    const pedalGap=await gapDuring(page,async()=>{
+      await page.keyboard.down('KeyW');await page.keyboard.down('KeyA')
+      await page.waitForFunction(()=>window.__aqpDebug.bikeState().yaw>2.6,null,{timeout:8000,polling:'raf'}).catch(()=>{})
+      await page.keyboard.up('KeyA');await page.waitForTimeout(600)
+    },300)
+    await page.keyboard.up('KeyW')
+    const speed=await page.evaluate(()=>window.__aqpDebug.bikeState()?.speed??null)
+    return {condition,mountGap,pedalGap,speed:speed===null?null:+speed.toFixed(2),fills,errors}
+  }finally{await ctx.close()}
+}
+async function firstride(base,mode,out,repeats='3'){
+  const report={...stamp(),base,mode,samples:[]}
+  const browser=await launch()
+  try{
+    for(let run=0;run<+repeats;run++)for(const condition of ['control','plain','greeted','unlit']){
+      const s={run,...await firstRideSample(browser,base,mode,condition)}
+      report.samples.push(s);log({mode,...s})
+    }
+  }finally{await browser.close()}
+  save(out,report)
+}
+
+/** Pixel statistics of the keeper's face and the background beside the head. */
+async function faceSample(page,decoder,shots,name){
+  const geometry=await page.evaluate(()=>{
+    const scene=window.__residents.root.parent,cam=window.__camera
+    const eye=scene.getObjectByName('keeper.pilot.gaze')
+    if(!eye)return null
+    eye.updateWorldMatrix(true,false)
+    const P=eye.getWorldPosition(eye.position.clone())
+    const rect=document.querySelector('canvas').getBoundingClientRect()
+    const right=eye.position.clone().set(1,0,0).applyQuaternion(cam.quaternion)
+    const up=eye.position.clone().set(0,1,0).applyQuaternion(cam.quaternion)
+    const px=(dx,dy)=>{
+      const v=P.clone().addScaledVector(right,dx).addScaledVector(up,dy).project(cam)
+      return [rect.left+(v.x+1)/2*rect.width,rect.top+(1-v.y)/2*rect.height,v.z]
+    }
+    const c=px(0,0)
+    const box=(x0,x1,y0,y1)=>{const a=px(x0,y1),b=px(x1,y0);return [Math.round(a[0]),Math.round(a[1]),Math.max(1,Math.round(b[0]-a[0])),Math.max(1,Math.round(b[1]-a[1]))]}
+    return {center:c.map(v=>+v.toFixed(1)),visible:c[2]<1&&c[0]>0&&c[0]<rect.width&&c[1]>0&&c[1]<rect.height,
+      face:box(-.07,.07,-.11,.05),eyes:box(-.06,.06,-.025,.02),left:box(-.32,-.17,-.11,.05),right:box(.17,.32,-.11,.05),
+      pxPerMetre:+(px(.1,0)[0]-c[0]).toFixed(1)*10}
+  })
+  if(!geometry)return {missing:true}
+  const png=await page.screenshot({type:'png'})
+  if(shots)await page.screenshot({path:shots+'/'+name+'.jpg',quality:85})
+  const stats=await decoder.evaluate(async({b64,regions})=>{
+    const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode()
+    const c=document.createElement('canvas');c.width=img.width;c.height=img.height
+    const g=c.getContext('2d');g.drawImage(img,0,0)
+    const out={}
+    for(const [k,[x,y,w,h]] of Object.entries(regions)){
+      const x0=Math.max(0,x),y0=Math.max(0,y),w0=Math.max(1,Math.min(w,img.width-x0)),h0=Math.max(1,Math.min(h,img.height-y0))
+      const d=g.getImageData(x0,y0,w0,h0).data,L=[]
+      // Rec. 709 luma of the displayed sRGB values, 0–255.
+      for(let i=0;i<d.length;i+=4)L.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])
+      L.sort((a,b)=>a-b)
+      const q=p=>+L[Math.min(L.length-1,Math.floor(p*L.length))].toFixed(1)
+      out[k]={mean:+(L.reduce((a,b)=>a+b,0)/L.length).toFixed(1),p10:q(.1),p90:q(.9),n:L.length}
+    }
+    return out
+  },{b64:png.toString('base64'),regions:{face:geometry.face,eyes:geometry.eyes,left:geometry.left,right:geometry.right}})
+  const background=(stats.left.mean+stats.right.mean)/2
+  return {geometry,stats,faceSpread:+(stats.face.p90-stats.face.p10).toFixed(1),
+    faceToBackground:+(stats.face.mean/Math.max(1,background)).toFixed(3)}
+}
+async function face(base,mode,out,shots){
+  const report={...stamp(),base,mode,samples:[]}
+  const browser=await launch()
+  try{
+    const decoder=await (await browser.newContext()).newPage()
+    for(const [phase,query,rain] of [['day','&pilot=mercaderes',false],['night','&pilot=mercaderes&night',false],['rain','&pilot=mercaderes&night',true]]){
+      const {page,ctx,errors}=await dev(browser,base,mode,query)
+      try{
+        await page.waitForTimeout(2500)
+        if(rain){await page.locator('.weather').click({force:true});await page.waitForTimeout(3500)}
+        await approach(page,mode);await page.waitForTimeout(1200)
+        const approachView=await faceSample(page,decoder,shots,mode+'-face-'+phase+'-approach')
+        await greet(page,mode);await page.waitForTimeout(1800)
+        const conversationView=await faceSample(page,decoder,shots,mode+'-face-'+phase+'-conversation')
+        const fill=await page.evaluate(()=>{let v=null;window.__residents.root.parent.traverse(o=>{if(o.isLight&&o.color?.getHex?.()===0xffdfbc)v=+o.intensity.toFixed(3)});return v})
+        await page.keyboard.press('Escape');await closed(page)
+        const s={phase,approach:approachView,conversation:conversationView,fillIntensity:fill,errors}
+        report.samples.push(s)
+        log({mode,phase,approachFace:approachView.stats?.face.mean,conversationFace:conversationView.stats?.face.mean,
+          eyes:conversationView.stats?.eyes.mean,ratio:conversationView.faceToBackground,spread:conversationView.faceSpread,fill})
+      }finally{await ctx.close()}
+    }
+  }finally{await browser.close()}
+  save(out,report)
+}
+
+/** Location jumps with per-jump gaps and long-task attribution. */
+async function jumplog(base,mode,out,repeats='3'){
+  const report={...stamp(),base,mode,runs:[]}
+  const places=['pasaje','bici','calle','catalina','monasterio','plaza']
+  const browser=await launch()
+  try{
+    for(let run=0;run<+repeats;run++)for(const condition of ['control','pilot','unlit','control-warm','pilot-warm']){
+      const {page,ctx,errors}=await dev(browser,base,mode,condition.startsWith('control')?'':'&pilot=mercaderes')
+      try{
+        await exposeWalk(page)
+        if(condition==='unlit')await page.evaluate(()=>{const l=[];window.__residents.root.parent.traverse(o=>{if(o.isPointLight&&o.color.getHex()===0xffdfbc)l.push(o)});l.forEach(o=>o.removeFromParent())})
+        // Warm: one slow visit to every place first, so only repeat visits are timed.
+        if(condition.endsWith('warm'))for(const p of places){
+          await page.evaluate(p=>window.__aqpDebug.go(p),p);await page.waitForTimeout(2500)
+          await page.evaluate(()=>window.__qaWalk.place(121.8189,-66.6042,0));await page.waitForTimeout(1500)
+        }
+        await page.evaluate(()=>{
+          window.__qaLong=[];window.__qaFrames=[]
+          new PerformanceObserver(l=>{for(const e of l.getEntries())window.__qaLong.push({t:+e.startTime.toFixed(1),d:+e.duration.toFixed(1)})}).observe({type:'longtask'})
+          let last=performance.now()
+          const loop=t=>{if(!window.__qaFrames)return;window.__qaFrames.push([+t.toFixed(1),+(t-last).toFixed(1)]);last=t;requestAnimationFrame(loop)}
+          requestAnimationFrame(loop)
+        })
+        const sinceLoad=await page.evaluate(()=>Math.round(performance.now()))
+        const jumps=[]
+        for(let i=0;i<4;i++)for(const p of places){
+          for(const target of [p,'shop']){
+            const before=await page.evaluate(()=>{const {geometries,textures}=window.__aqpDebug.perf();return {t:performance.now(),geometries,textures}})
+            await page.evaluate(p=>p==='shop'?window.__qaWalk.place(121.8189,-66.6042,0):window.__aqpDebug.go(p),target)
+            await page.waitForTimeout(target==='shop'?120:0)
+            jumps.push({target,t:+before.t.toFixed(1),geometries:before.geometries})
+          }
+        }
+        await page.waitForTimeout(2000)
+        const {frames,long,after}=await page.evaluate(()=>{const f=window.__qaFrames;window.__qaFrames=null
+          const {geometries,textures}=window.__aqpDebug.perf();return {frames:f,long:window.__qaLong,after:{geometries,textures}}})
+        // Attribute each long frame to the jump that preceded it.
+        for(let j=0;j<jumps.length;j++){
+          const t0=jumps[j].t,t1=jumps[j+1]?.t??Infinity
+          const gaps=frames.filter(([t])=>t>t0&&t<=t1).map(([,g])=>g)
+          jumps[j].worstGap=gaps.length?Math.max(...gaps):null
+          jumps[j].longTasks=long.filter(e=>e.t>=t0&&e.t<t1).map(e=>e.d)
+        }
+        const worst=jumps.reduce((a,b)=>(b.worstGap??0)>(a.worstGap??0)?b:a)
+        const r={run,condition,sinceLoad,worstGap:worst.worstGap,worstAfter:worst.target,worstIndex:jumps.indexOf(worst),
+          over100:jumps.filter(j=>j.worstGap>100).map(j=>[jumps.indexOf(j),j.target,j.worstGap]),
+          longTaskTotal:+long.reduce((a,e)=>a+e.d,0).toFixed(0),longest:Math.max(0,...long.map(e=>e.d)),
+          geometries:[jumps[0].geometries,after.geometries],textures:after.textures,jumps,errors}
+        report.runs.push(r)
+        log({mode,run,condition,sinceLoad,worstGap:r.worstGap,after:r.worstAfter,index:r.worstIndex,over100:r.over100.length,longest:r.longest,longTotal:r.longTaskTotal})
+      }finally{await ctx.close()}
+    }
+  }finally{await browser.close()}
+  save(out,report)
+}
+
+/** Every regression study, one at a time, into a new directory. */
+async function suite(label,dev_,preview,pre,predev,variantURL){
+  const root='tasks/evidence/QA_28/regression/'+label
+  if(existsSync(root))throw Error('Refusing to reuse '+root)
+  mkdirSync(root+'/views',{recursive:true})
+  const self='tools/generative/pilotReview.mjs'
+  const foreign=()=>{try{return execFileSync('pgrep',['-f','playwright_chromiumdev_profile'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).length}catch{return 0}}
+  const load=()=>execFileSync('sysctl',['-n','vm.loadavg'],{encoding:'utf8'}).trim()
+  const steps=[['face',dev_,'gpu',root+'/face-gpu.json',root+'/views'],['face',dev_,'gl',root+'/face-gl.json',root+'/views']]
+  for(const m of ['gpu','gl'])steps.push(['firstride',dev_,m,root+'/firstride-'+m+'.json'])
+  for(const m of ['gpu','gl'])steps.push(['jumplog',dev_,m,root+'/jumplog-'+m+'.json'])
+  for(const m of ['gpu','gl'])steps.push(['probe',dev_,m,root+'/probe-'+m+'.json'])
+  for(const o of ['forward','reverse'])for(const m of ['gl','gpu'])steps.push(['cold',pre,preview,m,root+'/cold-'+m+'-'+o+'.json',o])
+  for(const m of ['gpu','gl'])steps.push(['matched',predev,dev_,m,root+'/matched-'+m+'.json',root+'/views'])
+  for(const m of ['gpu','gl','touch'])steps.push(['route',preview,m,root+'/route-'+m+'.json',root+'/views'])
+  steps.push(['negative',preview,root+'/negative.json'])
+  if(variantURL)steps.push(['storage',variantURL,root+'/storage.json',root+'/views'])
+  const ledger=[]
+  for(const step of steps){
+    for(let i=0;i<60&&foreign();i++)await new Promise(r=>setTimeout(r,20000))
+    const entry={step:step.slice(0,3).join(' '),start:new Date().toISOString(),load:load(),foreignBrowsers:foreign()}
+    try{execFileSync(process.execPath,[self,...step],{stdio:'inherit',timeout:2400000});entry.ok=true}
+    catch(e){entry.ok=false;entry.error=String(e.message).slice(0,200)}
+    entry.end=new Date().toISOString()
+    ledger.push(entry);writeFileSync(root+'/ledger.json',JSON.stringify(ledger,null,1)+'\n')
+  }
+  console.log(JSON.stringify({root,failed:ledger.filter(e=>!e.ok).map(e=>e.step)}))
+}
+
+/** Score a fix run against a control run with the QA_28 acceptance rules. */
+function compare(controlDir,fixDir,out){
+  const rd=(d,f)=>{const p=join(d,f);return existsSync(p)?JSON.parse(readFileSync(p,'utf8')):null}
+  const verdict={...stamp(),control:controlDir,fix:fixDir,checks:{}}
+  const put=(k,pass,detail)=>{verdict.checks[k]={pass,...detail};log({check:k,pass,...detail})}
+  const reproducible=xs=>xs.filter(x=>x>100).length>=2
+  for(const m of ['gpu','gl']){
+    const f=rd(fixDir,'firstride-'+m+'.json')
+    if(!f){put('firstride-'+m,null,{missing:true});continue}
+    const by=c=>f.samples.filter(s=>s.condition===c).map(s=>s.pedalGap)
+    const ctl=by('control'),pilot=[...by('plain'),...by('greeted')]
+    // Pilot-only: the pilot condition repeats above 100 ms while the same browser's control does not.
+    const pilotOnly=c=>reproducible(by(c))&&!reproducible(ctl)
+    put('firstride-'+m,!pilotOnly('plain')&&!pilotOnly('greeted'),
+      {control:ctl,plain:by('plain'),greeted:by('greeted'),unlit:by('unlit'),mount:f.samples.map(s=>s.mountGap),
+        controlOver100:ctl.filter(x=>x>100).length,pilotOver100:pilot.filter(x=>x>100).length,
+        errors:f.samples.reduce((a,s)=>a+s.errors.length,0)})
+    const j=rd(fixDir,'jumplog-'+m+'.json')
+    if(j){
+      const w=c=>j.runs.filter(r=>r.condition===c).map(r=>r.worstGap)
+      const median=xs=>[...xs].sort((a,b)=>a-b)[xs.length>>1]
+      put('jumps-'+m,median(w('pilot'))<=median(w('control'))+100&&median(w('pilot-warm'))<=100,{control:w('control'),pilot:w('pilot'),unlit:w('unlit'),
+        controlWarm:w('control-warm'),pilotWarm:w('pilot-warm'),
+        rule:'cold: pilot median within 100 ms of the no-pilot median; warm: pilot median at most 100 ms. First-visit spikes are reported, not failed'})
+    }
+  }
+  for(const o of ['forward','reverse'])for(const m of ['gl','gpu']){
+    const c=rd(fixDir,'cold-'+m+'-'+o+'.json')
+    if(!c){put('greeting-'+m+'-'+o,null,{missing:true});continue}
+    const g=n=>c.samples.filter(s=>s.name===n).map(s=>s.greetGap)
+    const ordinary=c.samples.filter(s=>s.name==='ordinary')
+    // Ordinary routes have no greeting, so any reproducible greeting gap is pilot-only.
+    put('greeting-'+m+'-'+o,!reproducible(g('mercaderes'))&&!reproducible(g('portales')),{mercaderes:g('mercaderes'),portales:g('portales'),
+      ready:Object.fromEntries(['pre-ordinary','ordinary','mercaderes','portales'].map(n=>[n,c.samples.filter(s=>s.name===n).map(s=>s.ready)]))})
+    put('downloads-'+m+'-'+o,ordinary.every(s=>s.pilot.length===0)&&c.samples.every(s=>s.bytes<30e6&&!s.hook&&!s.errors.length),
+      {ordinaryPilotRequests:ordinary.map(s=>s.pilot.length),maxBytes:Math.max(...c.samples.map(s=>s.bytes))})
+  }
+  for(const m of ['gpu','gl']){
+    const x=rd(fixDir,'matched-'+m+'.json')
+    if(x)put('p95-'+m,x.medianP95Change<=10&&x.pairs.every(p=>p.sameCamera&&p.parityDraws),
+      {medianP95Change:x.medianP95Change,draws:x.pairs.map(p=>[p.pre.drawCalls,p.off.drawCalls,p.on.drawCalls])})
+    const p=rd(fixDir,'probe-'+m+'.json')
+    if(p){
+      const exact=p.handoffs.every(h=>h.restoredVsBefore.move===0&&h.restoredVsBefore.turn===0&&h.restoredVsBefore.fov===0&&h.inputBlocked&&h.movedAfter>.3)
+      const steady=p.visits.every(v=>v.names.length===4&&v.crowdBlocks===p.visits[0].crowdBlocks&&v.walkBlocks===p.visits[0].walkBlocks&&v.textures===p.visits[0].textures)
+      const lights=new Set(p.visits.map(v=>v.lights))
+      const clean=p.afterTeardown.names.length===0&&p.afterTeardown.lights===0&&p.afterTeardown.crowdBlocks===p.mounted.crowdBlocks-2
+      put('camera-'+m,exact,{handoffs:p.handoffs.map(h=>[h.how,h.restoredVsBefore])})
+      put('lifetime-'+m,steady&&clean&&lights.size===1,{visits:p.visits.map(v=>v.geometries),control:p.controlVisits?.map(v=>v.geometries),
+        lightsPerVisit:[...lights],teardown:p.afterTeardown})
+    }
+    const fc=rd(controlDir,'face-'+m+'.json'),ff=rd(fixDir,'face-'+m+'.json')
+    if(fc&&ff){
+      const rows=['day','night','rain'].map(ph=>{
+        const a=fc.samples.find(s=>s.phase===ph)?.conversation,b=ff.samples.find(s=>s.phase===ph)?.conversation
+        if(!a?.stats||!b?.stats)return {phase:ph,missing:true}
+        const rel=(x,y)=>+((y/x-1)*100).toFixed(1)
+        return {phase:ph,face:[a.stats.face.mean,b.stats.face.mean],eyes:[a.stats.eyes.mean,b.stats.eyes.mean],
+          ratio:[a.faceToBackground,b.faceToBackground],spread:[a.faceSpread,b.faceSpread],
+          faceChange:rel(a.stats.face.mean,b.stats.face.mean),eyesChange:rel(a.stats.eyes.mean,b.stats.eyes.mean),
+          ratioChange:rel(a.faceToBackground,b.faceToBackground)}
+      })
+      // Readability: at night the eyes and the face-to-background ratio must not fall by more than 10%.
+      // Daytime may not move by more than 10% either way. Visual review still decides.
+      const ok=rows.every(r=>!r.missing&&(r.phase==='day'?Math.abs(r.faceChange)<=10:r.eyesChange>=-10&&r.ratioChange>=-10))
+      put('face-'+m,ok,{rows})
+    }
+  }
+  for(const m of ['gpu','gl','touch']){
+    const r=rd(fixDir,'route-'+m+'.json')
+    if(!r)continue
+    const s=Object.fromEntries(r.steps.map(x=>[x.name,x]))
+    const terminal=v=>Object.values(v.saves??{}).length===1&&Object.values(v.saves)[0].endsWith('"pilot.greeted"]')
+    put('route-'+m,!s.tenCancellations.rewarded&&terminal(s.complete)&&s.noRepeat.dialogOpen===0&&terminal(s.reload)&&terminal(s.skip)&&
+      s.saves.untouched&&s.disabled.requests.length===0&&!s.start.debugHook&&r.errors.length===0,{})
+  }
+  const n=rd(fixDir,'negative.json')
+  if(n)put('negative',Object.values(n.cases).every(c=>c.note&&!c.pilotSaves.length&&c.seedsUntouched&&!c.pageErrors.length),{})
+  const st=rd(fixDir,'storage.json')
+  if(st)put('storage',st.untouched&&!st.errors.length,{})
+  const values=Object.values(verdict.checks).map(c=>c.pass)
+  verdict.result=values.includes(false)?'HOLD':values.includes(null)?'INCOMPLETE':'PASS'
+  log({result:verdict.result})
+  save(out,verdict)
+}
+
+const commands={offline,variant,route,storage,negative,probe,jumps,ride,cold,matched,firstride,face,jumplog,suite,compare}
 if(!commands[command]){console.error('Usage: see the header of tools/generative/pilotReview.mjs');process.exit(2)}
 if(shotsDirOf(command))mkdirSync(shotsDirOf(command),{recursive:true})
-function shotsDirOf(c){return c==='route'?args[3]:c==='storage'?args[2]:c==='matched'?args[4]:null}
+function shotsDirOf(c){return c==='route'?args[3]:c==='storage'?args[2]:c==='matched'?args[4]:c==='face'?args[3]:null}
 await commands[command](...args)
