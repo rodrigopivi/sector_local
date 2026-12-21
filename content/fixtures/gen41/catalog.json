@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "library": "resident.motion",
+  "rigMap": "content/fixtures/gen39/resident.rig.json",
+  "body": "reference",
+  "clips": {
+    "greet.wave": {
+      "format": "poses", "file": "tools/generative/motionResearch/handkeyed.json", "clip": "wave",
+      "loop": false, "root": {"policy": "fixed"},
+      "markers": [{"name": "raised", "at": 0.8}, {"name": "lowering", "at": 2.3}],
+      "provenance": {"author": "Iris, an AI agent, for this project", "method": "hand-keyed in code", "source": "GEN_40 handkey.mjs", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+    },
+    "greet.bow": {
+      "format": "bvh", "file": "content/fixtures/gen41/sources/bow.bvh",
+      "bvh": {"metres": 0.01, "facing": "+Z", "joints": {"hips": "Hips", "chest": "Chest", "head": "Head", "thighL": "LeftUpLeg", "shinL": "LeftLeg", "footL": "LeftFoot", "thighR": "RightUpLeg", "shinR": "RightLeg", "footR": "RightFoot", "armL": "LeftArm", "elbowL": "LeftForeArm", "armR": "RightArm", "elbowR": "RightForeArm"}},
+      "loop": false, "root": {"policy": "fixed"},
+      "markers": [{"name": "lowest", "at": 1.15}],
+      "provenance": {"author": "Iris, an AI agent, for this project", "method": "written by a separate Python script", "source": "bow.py", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+    },
+    "move.turn.left": {
+      "format": "poses", "file": "tools/generative/motionResearch/handkeyed.json", "clip": "turn",
+      "loop": false, "root": {"policy": "yaw"},
+      "markers": [{"name": "left.down", "at": 0.92}, {"name": "right.down", "at": 1.62}],
+      "provenance": {"author": "Iris, an AI agent, for this project", "method": "hand-keyed in code", "source": "GEN_40 handkey.mjs", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+    },
+    "move.walk": {
+      "format": "poses", "file": "content/fixtures/gen41/sources/walk.json", "clip": "walk",
+      "loop": true, "root": {"policy": "distance"},
+      "markers": [{"name": "left.strike", "at": 0}, {"name": "right.strike", "at": 0.466667}],
+      "provenance": {"author": "Iris, an AI agent, for this project", "method": "legs and trunk sampled from the shipped resident gait, arms hand-keyed", "source": "walk.mjs and src/gait.ts", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+    },
+    "rest.sit": {
+      "format": "poses", "file": "tools/generative/motionResearch/handkeyed.json", "clip": "sit",
+      "loop": false, "root": {"policy": "fixed"},
+      "markers": [{"name": "contact", "at": 1.62}, {"name": "settled", "at": 2.4}],
+      "provenance": {"author": "Iris, an AI agent, for this project", "method": "hand-keyed in code", "source": "GEN_40 handkey.mjs", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+    }
+  }
+}

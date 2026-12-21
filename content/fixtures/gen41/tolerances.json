@@ -1,0 +1,11 @@
+{
+  "note": "Declared on 2026-12-21 before any clip was compiled. Millimetres at the resident's own stature.",
+  "angularDegrees": 0.5,
+  "endpointMillimetres": 3,
+  "contactDriftMillimetres": 3,
+  "markerMilliseconds": 1,
+  "loopDegrees": 0.1,
+  "loopMillimetres": 0.5,
+  "decodeMilliseconds": 5,
+  "bytesShareOfRaw": 0.35
+}

@@ -1,0 +1,546 @@
+{
+ "clipVersion": 1,
+ "library": "resident.motion",
+ "rig": {
+  "id": "resident.mh14",
+  "rigMapVersion": 1,
+  "body": "reference",
+  "sha256": "e5b61519057f44c644962149775420876f2dd28beb19832f67cc8ae4b2bfa0f7"
+ },
+ "pack": {
+  "file": "clips-99f3cd81953b.bin",
+  "bytes": 11650,
+  "sha256": "99f3cd81953bf0663592f8b236fd59fb70e224f0d467be809903ec324d03baf6"
+ },
+ "clips": {
+  "greet.bow": {
+   "rate": 24,
+   "frames": 61,
+   "loop": false,
+   "root": {
+    "policy": "fixed"
+   },
+   "contacts": {
+    "L": [
+     [
+      0,
+      2.5
+     ]
+    ],
+    "R": [
+     [
+      0,
+      2.5
+     ]
+    ]
+   },
+   "markers": [
+    {
+     "name": "lowest",
+     "at": 1.15
+    }
+   ],
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "written by a separate Python script",
+    "source": "bow.py",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "content/fixtures/gen41/sources/bow.bvh",
+    "sha256": "13fd3e15c56bf594c61915ce0b74953062443352c0d400ade622cbf43bc8a5e1"
+   },
+   "offset": 0,
+   "bytes": 1582,
+   "sha256": "9b90e16cbb7ad60f7d9ac9f9c540b65995c82c602bc0cae532994cdad4855487",
+   "tracks": [
+    {
+     "role": "hips.position",
+     "keys": 16
+    },
+    {
+     "role": "hips",
+     "keys": 21
+    },
+    {
+     "role": "chest",
+     "keys": 29
+    },
+    {
+     "role": "head",
+     "keys": 18
+    },
+    {
+     "role": "thighL",
+     "keys": 28
+    },
+    {
+     "role": "shinL",
+     "keys": 2
+    },
+    {
+     "role": "footL",
+     "keys": 10
+    },
+    {
+     "role": "thighR",
+     "keys": 28
+    },
+    {
+     "role": "shinR",
+     "keys": 2
+    },
+    {
+     "role": "footR",
+     "keys": 10
+    },
+    {
+     "role": "armL",
+     "keys": 2
+    },
+    {
+     "role": "elbowL",
+     "keys": 7
+    },
+    {
+     "role": "armR",
+     "keys": 37
+    },
+    {
+     "role": "elbowR",
+     "keys": 35
+    }
+   ]
+  },
+  "greet.wave": {
+   "rate": 30,
+   "frames": 97,
+   "loop": false,
+   "root": {
+    "policy": "fixed"
+   },
+   "contacts": {
+    "L": [
+     [
+      0,
+      3.2
+     ]
+    ],
+    "R": [
+     [
+      0,
+      3.2
+     ]
+    ]
+   },
+   "markers": [
+    {
+     "name": "raised",
+     "at": 0.8
+    },
+    {
+     "name": "lowering",
+     "at": 2.3
+    }
+   ],
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "hand-keyed in code",
+    "source": "GEN_40 handkey.mjs",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "tools/generative/motionResearch/handkeyed.json",
+    "sha256": "da8c063d3b4d0bbb64f315362f9acf110289e257d8c7e778d058288df9622403"
+   },
+   "offset": 1582,
+   "bytes": 2086,
+   "sha256": "ad8d36a375883680a1a09e92755c6f221227cc717f68de9ae197822ecdbe6fb8",
+   "tracks": [
+    {
+     "role": "hips.position",
+     "keys": 13
+    },
+    {
+     "role": "hips",
+     "keys": 13
+    },
+    {
+     "role": "chest",
+     "keys": 19
+    },
+    {
+     "role": "head",
+     "keys": 24
+    },
+    {
+     "role": "thighL",
+     "keys": 14
+    },
+    {
+     "role": "shinL",
+     "keys": 7
+    },
+    {
+     "role": "footL",
+     "keys": 9
+    },
+    {
+     "role": "thighR",
+     "keys": 16
+    },
+    {
+     "role": "shinR",
+     "keys": 17
+    },
+    {
+     "role": "footR",
+     "keys": 12
+    },
+    {
+     "role": "armL",
+     "keys": 8
+    },
+    {
+     "role": "elbowL",
+     "keys": 8
+    },
+    {
+     "role": "armR",
+     "keys": 75
+    },
+    {
+     "role": "elbowR",
+     "keys": 80
+    }
+   ]
+  },
+  "move.turn.left": {
+   "rate": 30,
+   "frames": 67,
+   "loop": false,
+   "root": {
+    "policy": "yaw"
+   },
+   "contacts": {
+    "L": [
+     [
+      0,
+      0.333333
+     ],
+     [
+      0.9,
+      2.2
+     ]
+    ],
+    "R": [
+     [
+      0,
+      1.033333
+     ],
+     [
+      1.6,
+      2.2
+     ]
+    ]
+   },
+   "markers": [
+    {
+     "name": "left.down",
+     "at": 0.92
+    },
+    {
+     "name": "right.down",
+     "at": 1.62
+    }
+   ],
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "hand-keyed in code",
+    "source": "GEN_40 handkey.mjs",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "tools/generative/motionResearch/handkeyed.json",
+    "sha256": "da8c063d3b4d0bbb64f315362f9acf110289e257d8c7e778d058288df9622403"
+   },
+   "offset": 3668,
+   "bytes": 2822,
+   "sha256": "05dcbbeb2e4cca7c1bb5e2d66aece6f734088eaabaa6d6be6a3e895b8842e2d3",
+   "tracks": [
+    {
+     "role": "hips.position",
+     "keys": 32
+    },
+    {
+     "role": "hips",
+     "keys": 33
+    },
+    {
+     "role": "chest",
+     "keys": 22
+    },
+    {
+     "role": "head",
+     "keys": 24
+    },
+    {
+     "role": "thighL",
+     "keys": 47
+    },
+    {
+     "role": "shinL",
+     "keys": 41
+    },
+    {
+     "role": "footL",
+     "keys": 45
+    },
+    {
+     "role": "thighR",
+     "keys": 46
+    },
+    {
+     "role": "shinR",
+     "keys": 39
+    },
+    {
+     "role": "footR",
+     "keys": 49
+    },
+    {
+     "role": "armL",
+     "keys": 18
+    },
+    {
+     "role": "elbowL",
+     "keys": 11
+    },
+    {
+     "role": "armR",
+     "keys": 17
+    },
+    {
+     "role": "elbowR",
+     "keys": 10
+    },
+    {
+     "role": "root.yaw",
+     "keys": 34
+    }
+   ]
+  },
+  "move.walk": {
+   "rate": 30,
+   "frames": 29,
+   "loop": true,
+   "root": {
+    "policy": "distance",
+    "metres": 1.056222
+   },
+   "contacts": {
+    "L": [
+     [
+      0,
+      0.466667
+     ]
+    ],
+    "R": [
+     [
+      0.466667,
+      0.933333
+     ]
+    ]
+   },
+   "markers": [
+    {
+     "name": "left.strike",
+     "at": 0
+    },
+    {
+     "name": "right.strike",
+     "at": 0.466667
+    }
+   ],
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "legs and trunk sampled from the shipped resident gait, arms hand-keyed",
+    "source": "walk.mjs and src/gait.ts",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "content/fixtures/gen41/sources/walk.json",
+    "sha256": "ebbf6482eabddfb1209980f135e03496c5c3f25260acb46da8ebc1e964c82aeb"
+   },
+   "offset": 6490,
+   "bytes": 2108,
+   "sha256": "568536d8b09fcf5c1faf84bdf24a7a95fa56083362daccc6d9252a626a08dd60",
+   "tracks": [
+    {
+     "role": "hips.position",
+     "keys": 29
+    },
+    {
+     "role": "hips",
+     "keys": 15
+    },
+    {
+     "role": "chest",
+     "keys": 16
+    },
+    {
+     "role": "head",
+     "keys": 19
+    },
+    {
+     "role": "thighL",
+     "keys": 28
+    },
+    {
+     "role": "shinL",
+     "keys": 27
+    },
+    {
+     "role": "footL",
+     "keys": 28
+    },
+    {
+     "role": "thighR",
+     "keys": 28
+    },
+    {
+     "role": "shinR",
+     "keys": 27
+    },
+    {
+     "role": "footR",
+     "keys": 28
+    },
+    {
+     "role": "armL",
+     "keys": 27
+    },
+    {
+     "role": "elbowL",
+     "keys": 22
+    },
+    {
+     "role": "armR",
+     "keys": 27
+    },
+    {
+     "role": "elbowR",
+     "keys": 21
+    }
+   ]
+  },
+  "rest.sit": {
+   "rate": 30,
+   "frames": 103,
+   "loop": false,
+   "root": {
+    "policy": "fixed"
+   },
+   "contacts": {
+    "L": [
+     [
+      0,
+      3.4
+     ]
+    ],
+    "R": [
+     [
+      0,
+      3.4
+     ]
+    ]
+   },
+   "markers": [
+    {
+     "name": "contact",
+     "at": 1.62
+    },
+    {
+     "name": "settled",
+     "at": 2.4
+    }
+   ],
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "hand-keyed in code",
+    "source": "GEN_40 handkey.mjs",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "tools/generative/motionResearch/handkeyed.json",
+    "sha256": "da8c063d3b4d0bbb64f315362f9acf110289e257d8c7e778d058288df9622403"
+   },
+   "offset": 8598,
+   "bytes": 3052,
+   "sha256": "63168f6d89ab2c1cc04f9bc7ca8d1f4a55ac83b824a6d21a4a9cfb48252ea9df",
+   "tracks": [
+    {
+     "role": "hips.position",
+     "keys": 38
+    },
+    {
+     "role": "hips",
+     "keys": 39
+    },
+    {
+     "role": "chest",
+     "keys": 23
+    },
+    {
+     "role": "head",
+     "keys": 43
+    },
+    {
+     "role": "thighL",
+     "keys": 51
+    },
+    {
+     "role": "shinL",
+     "keys": 39
+    },
+    {
+     "role": "footL",
+     "keys": 35
+    },
+    {
+     "role": "thighR",
+     "keys": 52
+    },
+    {
+     "role": "shinR",
+     "keys": 40
+    },
+    {
+     "role": "footR",
+     "keys": 35
+    },
+    {
+     "role": "armL",
+     "keys": 21
+    },
+    {
+     "role": "elbowL",
+     "keys": 19
+    },
+    {
+     "role": "armR",
+     "keys": 20
+    },
+    {
+     "role": "elbowR",
+     "keys": 21
+    }
+   ]
+  }
+ }
+}
