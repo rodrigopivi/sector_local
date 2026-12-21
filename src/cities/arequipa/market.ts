@@ -1,0 +1,67 @@
+import type {MeshStandardMaterial} from 'three/webgpu'
+import {createResident,sharedFrom} from '../../residents/pilot'
+import {keeperLight} from '../../generative/keeperLight'
+import {prepareEncounter} from '../../generative/city/encounter'
+import {clearance as defaultClearance} from '../../generative/city/clearance'
+import {validatePack} from '../../generative/validate'
+import {resolvePack} from '../../generative/resolve'
+import {city,families,installed} from './pilotCity'
+import {bindFrontage,marketSite} from '../../generative/adapters/frontage'
+import {bindResident,residentAppearance} from '../../generative/adapters/resident'
+import {pilotBicycle,marketParking} from '../../generative/adapters/bicycle'
+import {pilotLedger,pilotObjective} from '../../generative/mission/pilot'
+import casting from '../../../content/pilot/keeper.json'
+
+/** Trusted per-instance queries. Pack data cannot replace the city bindings. */
+export function createMarket({
+  site=marketSite,parking=marketParking,appearance=residentAppearance,clearance=defaultClearance
+}={}){
+  function plan(text:string,variant?:string){
+    const pack=validatePack(text,city)
+    installed.checkPack(pack,variant)
+    const resolved=resolvePack(pack,{families,ground:site.ground})
+    const shop=bindFrontage(resolved,site)
+    const keeper=bindResident(pack,resolved,'keeper.pilot',casting,{gaze:true},appearance)
+    const shot=pack.records.find(r=>r.kind==='camera')
+    const talk=pack.records.find(r=>r.kind==='dialogue')
+    const mission=pack.records.find(r=>r.kind==='mission')
+    if(pack.records.length!==6||shot?.id!=='shot.keeper'||shot.mode!=='ots'||shot.target!==shop.lookAt.id||
+       talk?.id!=='talk.keeper'||mission?.triggerZone!==shop.entrance.id||
+       !mission.steps.some(s=>'on' in s&&s.on==='interact'&&s.target==='keeper.pilot'&&s.shot===shot.id&&s.dialogue===talk.id))
+      throw Error('Invalid pilot bindings at /records')
+    pilotObjective(pack,pilotLedger(),()=>()=>{}).dispose()
+    return {pack,resolved,shop,keeper}
+  }
+
+  async function pilot(name:string,atNight:boolean){
+    // Resolve aliases before lookup. Only a validated manifest ID can reach fetch.
+    const requested=!name||name==='mercaderes'?(atNight?'night':'mercaderes'):name
+    const key=installed.variant(requested).id
+    const response=await fetch('./pilot/'+key+'/pack.json',{redirect:'error',signal:AbortSignal.timeout(15000)})
+    if(!response.ok)throw Error('Paquete '+key+' HTTP '+response.status)
+    const {pack,resolved,shop,keeper}=plan(await response.text(),key)
+    const bicycle=pilotBicycle(resolved,undefined,site,parking)
+    const {counter,entrance}=shop
+    // Approach just off the keeper’s axis so the protagonist never hides the greeting target at spawn.
+    const spawn={x:(counter.x+entrance.x)/2,z:counter.z+4.2}
+    const body={x:counter.x,z:counter.z,w:.27,d:.25,c:1,s:0,top:counter.y+1.8}
+    return prepareEncounter({
+      pack,resolved,stock:shop.stock,counter,entrance,spawn,body,bicycle,clearance,
+      follow:city.follow,gaze:shop.lookAt.id,
+      night:atNight||key==='night',
+      label:id=>id===city.player?'Tú':'Comerciante',
+      completed:'Saludo completado · Mercaderes',
+      inspect:'Bicicleta del comerciante · Mercaderes',
+      createActor(crowd,data,reduced,scope){
+        const assets=data&&sharedFrom(crowd,data)
+        if(!assets||!(assets.materials[0] as MeshStandardMaterial).isMeshStandardMaterial)throw Error('No se pudo cargar el comerciante')
+        const light=keeperLight(assets.materials[0] as MeshStandardMaterial)
+        scope.defer(()=>light.face.dispose())
+        const actor=createResident(keeper,{...assets,materials:[light.face,assets.materials[1]]},{reduced})
+        scope.defer(()=>actor.dispose())
+        return {actor,light}
+      }
+    })
+  }
+  return {plan,pilot}
+}

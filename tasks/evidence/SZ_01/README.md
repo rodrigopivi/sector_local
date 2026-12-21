@@ -38,3 +38,36 @@ The next slice needs camera, ground, frontage, bicycle and resident adapter rese
 ```sh
 node --test --test-concurrency=1 --test-timeout=90000 tests/riding.integration.test.mjs tests/shell.test.mjs
 ```
+
+## Phase 2 • City services for the greeting
+
+Control revision c9f2262 (same runtime as de1a404). The [Arequipa market](../../../src/cities/arequipa/market.ts) owns the installed variant, terrain, parcel and parking services, keeper casting, spawn and presentation bindings. GEN_34 still calls the same opt-in pilot API. The CLI and review tools retain their original registration import.
+
+The [shared encounter](../../../src/generative/city/encounter.ts) prepares and releases the actor, bicycle, UI and shot using those bindings. The live shot uses the validated mission request, gaze and follow IDs. Follow and conversation cameras share one clearance implementation. A blocked shot must relinquish input even when another city instance uses different clearance rules.
+
+### Reproduction
+
+Run in the candidate root with separate dependencies for the control. Use a fresh output directory per comparison. Let each browser run finish before starting another.
+
+```sh
+node --test tests/follow.test.mjs tests/gen_0{6,7,8,9}.test.mjs tests/gen_12.test.mjs tests/gen_33.test.mjs tests/sz_01.test.mjs
+node tasks/evidence/SZ_13/audit.mjs
+npm test
+node --test --test-name-pattern='keyboard on the default renderer' tests/riding.integration.test.mjs
+node tasks/evidence/SZ_01/parity.mjs /path/to/control qa-output/SZ_01/pair1
+node tasks/evidence/SZ_01/launch.mjs
+```
+
+The audit finds zero city markers under the shared encounter and camera. The SZ_01 test also builds the encounter as an independent browser entry and checks the emitted module list. Arequipa's entry still imports the production builders. Test overrides supply unavailable ground, missing parcel and portrait, an occupied bicycle ID, a tracked parking factory and blocked sightlines. The original instance remains usable after the custom one is disposed.
+
+- Build and type check passed. Same 38 files, 27,418,492 → 27,419,392 bytes. JS gzip level 6 per file 479,351 → 479,804 bytes.
+- npm test passed 684/686. Optional GNM_INPUT skipped. Default keyboard ride frame interval 20.54 ms vs walking 16.66 ms failed during the suite. The separate rerun passed at 17.64 ms vs 16.67 ms. This does not resolve the existing timing sensitivity.
+- Focused tests passed 53/53. All eight production launch checks passed across WebGPU and WebGL 2. Ordinary play requested no pilot files. Mercaderes day, Mercaderes night and Portales each requested the pilot chunk and the expected pack.
+
+### Matched scene review
+
+[Report and camera samples](phase2/report.json) from headless Chrome 159, Low, 960 × 600, seed 33, one development run per build and renderer against c9f2262. The shop door and display stay aligned in the [control](phase2/control-gpu-greeting.jpg) and [candidate](phase2/candidate-gpu-greeting.jpg). The keeper's face reads clearly above the dialogue with slight idle hair variation. At the forced approach position the player obscures the keeper in [both](phase2/control-gl-approach.jpg) [views](phase2/candidate-gl-approach.jpg), though Saludar remains legible. Approach and return camera values match. Greeting camera components differ by less than 0.000074.
+
+Both builds recorded 172 draws and 1,773,437 triangles on approach and return, 450 draws and 7,138,597 triangles during the greeting. Frame interval p95 was 16.7–16.8 ms in 60-frame samples. Geometry counts stayed stable within each run but differed between builds (WebGPU 325 → 307, WebGL 2 327 → 305). These capped samples cannot establish device cost or memory savings.
+
+The application still boots Arequipa. The independent encounter build checks one boundary only. A second city boot without Arequipa resources, live swaps and campaign verification remain open pending integration with GEN_34.

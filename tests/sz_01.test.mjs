@@ -156,3 +156,67 @@ test('selector uses installed variants only and preserves data-only upgrades',as
   data=JSON.stringify({...JSON.parse(data),id:'other'})
   await assert.rejects(pilot('mercaderes',false),at('/id'))
 })
+
+test('the browser bundle for shared greeting services has no city builders or pilot data',async()=>{
+  const {build}=await import('vite')
+  const result=await build({configFile:false,logLevel:'error',publicDir:false,
+    build:{write:false,minify:false,lib:{entry:'src/generative/city/encounter.ts',formats:['es']},
+      rollupOptions:{external:['three/webgpu']}}})
+  const chunks=[result].flat().flatMap(r=>r.output).filter(c=>c.type==='chunk')
+  const modules=chunks.flatMap(c=>Object.keys(c.modules))
+  assert.ok(modules.some(m=>m.endsWith('/city/clearance.ts')))
+  for(const file of modules)assert.ok(file.includes('/src/generative/'),file)
+  for(const chunk of chunks)assert.doesNotMatch(chunk.code,/arequipa|mercaderes|keeper\.pilot|shot\.keeper/i)
+})
+
+test('market instances isolate placement, appearance, parking and camera clearance',async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
+    optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/SZ_01/instances',logLevel:'error'})
+  t.after(()=>server.close())
+  const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
+  const {createMarket}=await load('cities/arequipa/market')
+  const {marketSite}=await load('generative/adapters/frontage')
+  const {marketParking}=await load('generative/adapters/bicycle')
+  const {residentAppearance}=await load('generative/adapters/resident')
+  const {parse}=await load('residents/model')
+  const T=await server.ssrLoadModule('three/webgpu')
+  const text=published('mercaderes'),base=createMarket().plan(text)
+  const reject=options=>assert.throws(()=>createMarket(options).plan(text),e=>!!e.code&&!!e.at)
+  reject({site:{...marketSite,parcels:[]}})
+  reject({site:{...marketSite,ground:()=>undefined}})
+  reject({appearance:{...residentAppearance,FACES:[]}})
+  t.mock.method(globalThis,'fetch',async()=>new Response(text))
+  const occupied=createMarket({parking:{...marketParking,parkedBicycles:[{id:'bike.pilot'}]}})
+  await assert.rejects(occupied.pilot('',false),at('/records/bike.pilot/id'))
+
+  let checks=0,locks=0,parked=0,entry
+  const isolated=createMarket({
+    clearance:()=>{checks++;return 0},
+    parking:{...marketParking,parkedBlock:b=>{parked++;return marketParking.parkedBlock(b)}}
+  })
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(56,1.6,.25,42000)
+  const materials=[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]
+  const crowd={root:new T.Group(),meshes:[{material:materials}],blocks:[]}
+  const walk={onFoot:true,feet:{x:120.877,y:-.01,z:-69.506},blocks:[],
+    install:e=>{entry=e;return ()=>{entry=undefined}},
+    suspend:()=>{locks++;return ()=>locks--},announce:()=>{}}
+  globalThis.window=new EventTarget()
+  t.after(()=>{delete globalThis.window;for(const m of materials)m.dispose()})
+  const warn=t.mock.method(console,'warn',()=>{})
+  const pilot=await isolated.pilot('',false)
+  pilot.onShared(parse(new Uint8Array(readFileSync('src/residents/residents.bin')).buffer))
+  const session=await pilot.mount({scene,crowd,walk,camera,reduced:()=>true,compile:async()=>{}})
+  try{
+    assert.equal(parked,1)
+    assert.equal(entry.prompt(),'Saludar')
+    assert.ok(entry.interact())
+    assert.ok(checks>0)
+    assert.equal(locks,0)
+    assert.equal(warn.mock.calls[0].arguments[0].message,'Vista obstruida')
+    assert.equal(entry.prompt(),'Saludar')
+  }finally{await session.dispose()}
+  assert.equal(entry,undefined)
+  assert.equal(crowd.blocks.length,0)
+  assert.equal(scene.children.length,0)
+  assert.deepEqual(createMarket().plan(text),base)
+})
