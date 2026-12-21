@@ -23,6 +23,8 @@ A rig map describes one skeleton so that authored motion can move between bodies
 - `bind` is the pose the mesh was skinned in. Resident limbs point along the MakeHuman A-pose, so their bind rotations are not identity.
 - `neutral` is the zero pose. Clip rotations are relative to this, never to `bind`.
 
+`neutral` rotations are always identity, limbs hang straight down, and both sets share the same joint offsets apart from the hips. The validator enforces this.
+
 Use `bind` only to build inverse bind matrices.
 
 ## Who owns what

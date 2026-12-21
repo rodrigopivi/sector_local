@@ -78,6 +78,7 @@ test('the checks catch broken legs, pelvis and plain copying',()=>{
   assert.ok(Math.abs(points(body[id],sunk).heelL.y)*body[id].scale*1000>d.tolerances.soleMillimetres)
   assert.equal(limitBreaks(body[id],{...pose,turns:{...pose.turns,shinL:euler(25)}})[0].role,'shinL','a knee cannot bend forward')
   assert.throws(()=>retarget(player,body[id],{...frame,turns:{...frame.turns,root:[0,0,0,1]}}),e=>e.at==='/turns/root')
+  assert.throws(()=>retarget(player,body[id],{...frame,turns:{...frame.turns,constructor:[0,0,0,1]}}),e=>e.at==='/turns/constructor')
   assert.throws(()=>retarget(player,body[id],{...frame,turns:{...frame.turns,head:undefined}}),e=>e.at==='/turns/head')
 })
 
@@ -114,11 +115,17 @@ test('damaged rig maps are refused with their file and path',()=>{
     ['scale','/bodies/2/scale',m=>{m.bodies[2].scale[2]=1.2}],
     ['scale','/bodies/0/bind/2/scale',m=>{m.bodies[0].bind[2].scale=[1,1.1,1]}],
     ['quaternion','/bodies/0/bind/4/rotation',m=>{m.bodies[0].bind[4].rotation=[0,0,0,2]}],
-    ['length',`/bodies/0/neutral/${at('shinR')}/position`,m=>{m.bodies[0].neutral[at('shinR')].position=[0,0,0]}],
+    ['length',`/bodies/0/neutral/${at('shinR')}/position`,m=>{for(const set of ['neutral','bind'])m.bodies[0][set][at('shinR')].position=[0,-.01,0]}],
     ['limits','/joints/5/limits/0',m=>{m.joints[5].limits[0]=[10,-10]}],
     ['convention','/convention/forward',m=>{m.convention.forward='+Z'}],
     ['convention','/convention/quaternion',m=>{m.convention.quaternion='wxyz'}],
     ['ownership','/ownership/rootYaw',m=>{m.ownership.rootYaw='clip'}],
+    ['neutral',`/bodies/0/neutral/${at('armL')}/rotation`,m=>{m.bodies[0].neutral[at('armL')].rotation=[1,0,0,0]}],
+    ['neutral',`/bodies/0/neutral/${at('shinL')}/position`,m=>{for(const set of ['neutral','bind'])m.bodies[0][set][at('shinL')].position=[.4,0,0]}],
+    ['neutral','/bodies/0/tips/elbowL',m=>{m.bodies[0].tips.elbowL=[0,.25,0]}],
+    ['side',`/bodies/0/neutral/${at('thighL')}/position/0`,m=>{for(const set of ['neutral','bind'])m.bodies[0][set][at('thighL')].position[0]*=-1}],
+    ['length',`/bodies/0/bind/${at('shinL')}/position`,m=>{m.bodies[0].bind[at('shinL')].position=[0,-.2,0]}],
+    ['sole','/bodies/0/soles/footL/heel/1',m=>{m.bodies[0].soles.footL.heel[1]=.07}],
     ['schema','/joints/2/colour',m=>{m.joints[2].colour='red'}],
     ['schema','/bodies/0/tips',m=>{delete m.bodies[0].tips}],
   ]

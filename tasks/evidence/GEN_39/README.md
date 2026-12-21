@@ -28,7 +28,7 @@ Tolerances were written to `content/fixtures/gen39/tolerances.json` before any r
 - **Why the leg solve matters:** copying rotations alone misses the stride's ankle targets by 4.3–8.5 mm and fails the tolerance.
 - **Shipped poses:** the crowd's own walk and bench poses stay inside the joint limits and survive the round trip between all three statures.
 - **Left and right:** the authored pose reaches with the −X hand on every stature. Swapping sides is detected.
-- **Rejections:** 23 damaged maps and one truncated file are refused with file and path. They cover versions, missing bones, cycles, order, scale, quaternions, limits, axes and ownership.
+- **Rejections:** 29 damaged maps and one truncated file are refused with file and path. They cover versions, missing bones, cycles, order, scale, quaternions, limits, axes, ownership, swapped sides and a wrong zero pose.
 - **Optional joints:** a neck folds into the head; hands and fingers are dropped and reported.
 - **Deterministic:** two exports match each other and the committed files. Nothing is downloaded.
 
@@ -65,7 +65,7 @@ python3 tasks/check.py
 
 All 9 focused tests pass in under 2 s. `npm test` was not run, because no runtime file changed. Full numbers are in [results.json](results.json).
 
-**Scope check:** pending. The card was still unassigned on main when this was written, and `dispatch.py scope` needs a committed claim. All changes are inside the card's listed `Writes`.
+**Review:** at the owner's request, Iris reviewed this card instead of a second person. The review found that the validator accepted swapped sides, a non-zero zero pose, sideways or upward limbs, soles above the ankle, and bind lengths that differ from neutral. All are now refused and tested. No independent review was done.
 
 ## Changed paths
 

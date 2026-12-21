@@ -19,7 +19,7 @@ export function rigBody(map,id=map.bodies[0].id){
   const offset=role=>V(body.neutral[at[role]].position)
   const legs=Object.fromEntries(SIDES.map(s=>[s,{thigh:offset('shin'+s).length(),shin:offset('foot'+s).length(),hip:offset('thigh'+s),ankle:-body.soles['foot'+s].heel[1]}]))
   const reach=(legs.L.thigh+legs.L.shin+legs.R.thigh+legs.R.shin)/2,ankle=(legs.L.ankle+legs.R.ankle)/2
-  return {map,body,at,legs,reach,ankle,scale:body.scale[0],has:role=>role in at}
+  return {map,body,at,legs,reach,ankle,scale:body.scale[0],has:role=>Object.hasOwn(at,role)}
 }
 
 /** World matrices of every joint in the root frame, before body scale. */
@@ -66,7 +66,7 @@ export function checkPose(pose,source='pose'){
   if('root' in (pose.turns??{}))fail('/turns/root','Navigation owns the root')
   for(const role of Object.keys(REQUIRED))if(role!=='root'&&!pose.turns?.[role])fail('/turns/'+role,'Required')
   for(const [role,q] of Object.entries(pose.turns)){
-    if(!(role in REQUIRED)&&!(role in OPTIONAL))fail('/turns/'+role,'Unknown role')
+    if(!Object.hasOwn(REQUIRED,role)&&!Object.hasOwn(OPTIONAL,role))fail('/turns/'+role,'Unknown role')
     if(!Array.isArray(q)||q.length!==4||!q.every(Number.isFinite)||Math.abs(Math.hypot(...q)-1)>1e-5)fail('/turns/'+role,'Expected a unit quaternion')
   }
 }

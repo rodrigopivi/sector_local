@@ -122,12 +122,24 @@ export function validateRigMap(map,source='rig map'){
         if(t.scale.some(v=>v!==1))fail('scale',p+'/scale','Only the body scale may differ from 1')
       })
     }
+    // Transfer copies turns from the zero pose, so it must be the same in every rig.
+    b.neutral.forEach((t,i)=>{if(t.rotation.slice(0,3).some(v=>Math.abs(v)>1e-6))fail('neutral',`${at}/neutral/${i}/rotation`,'The zero pose has identity rotations')})
+    map.joints.forEach((j,i)=>{
+      if(j.role!=='hips'&&b.bind[i].position.some((v,a)=>Math.abs(v-b.neutral[i].position[a])>1e-5))fail('length',`${at}/bind/${i}/position`,'Bind and neutral must share joint offsets')
+    })
+    const hangs=(v,p)=>{if(Math.abs(v[0])>1e-5||Math.abs(v[2])>1e-5||!(v[1]<0))fail('neutral',p,'Limbs must hang along -Y')}
+    for(const role of ['shinL','shinR','footL','footR','elbowL','elbowR'])hangs(b.neutral[byRole.get(role)].position,`${at}/neutral/${byRole.get(role)}/position`)
+    for(const role of ['thighL','thighR','armL','armR']){
+      const i=byRole.get(role),x=b.neutral[i].position[0]
+      if(!(role.endsWith('L')?x<0:x>0))fail('side',`${at}/neutral/${i}/position/0`,'Left is -X and right is +X')
+    }
     object(b.tips,at+'/tips',['elbowL','elbowR'])
-    for(const s of 'LR')vector(b.tips['elbow'+s],`${at}/tips/elbow${s}`)
+    for(const s of 'LR'){vector(b.tips['elbow'+s],`${at}/tips/elbow${s}`);hangs(b.tips['elbow'+s],`${at}/tips/elbow${s}`)}
     object(b.soles,at+'/soles',['footL','footR'])
     for(const s of 'LR'){
       const p=`${at}/soles/foot${s}`,v=b.soles['foot'+s]
       object(v,p,['heel','toe']);vector(v.heel,p+'/heel');vector(v.toe,p+'/toe')
+      for(const k of ['heel','toe'])if(!(v[k][1]<0))fail('sole',`${p}/${k}/1`,'The sole must be below the ankle')
     }
     for(const role of ['shinL','shinR','footL','footR','elbowL','elbowR'])
       if(!(Math.hypot(...b.neutral[byRole.get(role)].position)>.05))fail('length',`${at}/neutral/${byRole.get(role)}/position`,'Limb is too short to solve')
