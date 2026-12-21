@@ -104,14 +104,18 @@ test('a failed mount after validation releases objects, blockers and installs no
 // ───────────────────────────── Browser ─────────────────────────────
 
 const SEEDS={'sector-zone-arequipa/progression':'{"gen34":"sentinel"}','gen34.unrelated':'keep'}
-test('invalid encounters fall back to ordinary ?play on both renderers, with and without &play',{timeout:900000},async t=>{
+test('invalid encounters fall back to ordinary ?play on both renderers, with and without &play',{timeout:1800000},async t=>{
   const site=await preview({preview:{host:'127.0.0.1',port:0},logLevel:'error'})
   t.after(()=>site.close())
   const base='http://127.0.0.1:'+site.httpServer.address().port+'/'
-  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
-  t.after(()=>browser.close())
+  // One browser per renderer: keyboard input reaches only the focused page of a browser.
+  const browsers={}
+  for(const mode of ['gpu','gl']){
+    browsers[mode]=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+    t.after(()=>browsers[mode].close())
+  }
   async function visit(mode,query,c){
-    const ctx=await browser.newContext({viewport:{width:960,height:600}})
+    const ctx=await browsers[mode].newContext({viewport:{width:960,height:600}})
     const page=await ctx.newPage()
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
@@ -156,7 +160,9 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
     return {walking,feet,moved,note,dismissed,pilotRequests,errors,...state}
   }
   const report={}
-  for(const mode of ['gpu','gl']){
+  // Each renderer runs in its own browser in parallel: 23 launches each, about 2 min alone,
+  // but several times longer beside the rest of npm test.
+  async function renderer(mode){
     const control=await visit(mode,'play')
     assert.equal(control.backend,mode==='gl'?'WebGL 2':'WebGPU')
     // Wall-clock walks vary with shader compilation, so bound the distance instead of matching it.
@@ -200,5 +206,6 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
       assert.equal(r.dismissed,true,label)
     }
   }
+  await Promise.all(['gpu','gl'].map(renderer))
   if(process.env.GEN34_REPORT)(await import('node:fs')).writeFileSync(process.env.GEN34_REPORT,JSON.stringify(report,null,1))
 })
