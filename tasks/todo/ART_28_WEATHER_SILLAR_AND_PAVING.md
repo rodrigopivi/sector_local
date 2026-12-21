@@ -3,9 +3,9 @@
 Milestone: A3
 Depends on: ART_05, ENV_56, ENV_58
 Priority: optional
-Owner: codex
+Owner: unassigned
 Writes: src/stone.ts, src/surface.ts, src/streetFacade.ts, tests/art_28.test.mjs, tasks/evidence/ART_28
-Blocked by: none
+Blocked by: Await QA_28 review before integrating the isolated finish study.
 
 ## Outcome
 
@@ -21,4 +21,4 @@ Compare a controlled finish pass on a Mercaderes wall, a plaza bay and a worn si
 
 ## Evidence and handoff
 
-Pending. Save the tested revision, checks, measurements, limitations and next integration step in `tasks/evidence/ART_28/README.md`.
+2026-12-21 • Work paused after testing codex/art_28-codex at 608b6fc (base cef911b). Preserve this branch. Review its evidence and rerun combined checks before closing. Save the tested revision, checks, measurements, limitations and next integration step in `tasks/evidence/ART_28/README.md`.
