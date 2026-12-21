@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separation and GEN_34 launch recovery over optional City Immersion work. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
+After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separation and GEN_34 launch recovery over optional City Immersion work. Readiness indicates satisfied dependencies. For [character bodies and motion](GENERATIVE.md#character-bodies-and-motion), start with GEN_39 when capacity opens. GEN_38 and GEN_40 can run independently. QA_31 gates adoption, alongside QA_30 for [facial work](GENERATIVE.md#facial-identity-and-animation).
 
 ## Start a session
 

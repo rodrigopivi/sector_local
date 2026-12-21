@@ -132,7 +132,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 ## Facial identity and animation
 
-[GEN_25 results](evidence/GEN_25/README.md) support an offline GEN_26 compiler experiment alongside framework development. Keep GEN_07 on existing residents. The offline [GNM Shape](https://github.com/google/GNM/tree/main/gnm/shape) experiment must add zero startup bytes and no browser dependencies. Use fictional faces. Retain existing rigs, shared atlas and deterministic identities as controls. A research pass permits a compiler experiment only. Gate runtime adoption on QA_30 and scope integration files before claiming. Keep the campaign playable without optional head assets.
+[GEN_25](evidence/GEN_25/README.md) evaluated GNM and [GEN_26](evidence/GEN_26/README.md) produced the offline head compiler. GEN_27 can test attachment once GEN_14 provides the wardrobe contract. Keep GEN_07 on existing residents. The offline [GNM Shape](https://github.com/google/GNM/tree/main/gnm/shape) experiment must add zero startup bytes and no browser dependencies. Use fictional faces. Retain existing rigs, shared atlas and deterministic identities as controls. Gate runtime adoption on QA_30 and scope integration files before claiming. Keep the campaign playable without optional head assets.
 
 | Card | Requires | Deliverable |
 |---|---|---|
@@ -143,3 +143,42 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | GEN_29 | GEN_28 | Animate expressions and gaze |
 | GEN_30 | GEN_29, GEN_19 | Synchronize dialogue and lips |
 | QA_30 | GEN_30 | Decide facial system adoption |
+
+## Character bodies and motion
+
+**First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
+
+**Order.** SZ_01 and GEN_34 keep their current assignments. When an owner is free, start GEN_39 for the motion pipeline. GEN_38 and GEN_40 can run independently. GEN_41 can compile a hand-keyed clip even if all external generators are held. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
+
+| Card | Direct dependencies | Outcome |
+|---|---|---|
+| [GEN_38](todo/GEN_38_COMPARE_ANNY_WITH_RESIDENT_BODIES.md) | ART_14, GEN_07 | Compare Anny with resident bodies |
+| [GEN_39](todo/GEN_39_DEFINE_THE_RESIDENT_RETARGETING_CONTRACT.md) | ART_14, GEN_07, ANIM_06 | Define the resident retargeting contract |
+| [GEN_40](todo/GEN_40_EVALUATE_MOTION_GENERATION_SOURCES.md) | GEN_01, QA_28 | Evaluate motion generation sources |
+| [GEN_41](todo/GEN_41_COMPILE_SHARED_MOTION_CLIPS.md) | GEN_39, GEN_40 | Compile shared motion clips |
+| [GEN_42](todo/GEN_42_RESOLVE_SEMANTIC_CHARACTER_ACTIONS.md) | GEN_41, SZ_01, GEN_07 | Resolve semantic character actions |
+| [GEN_43](todo/GEN_43_CORRECT_RESIDENT_FOOT_CONTACT.md) | GEN_42, ANIM_06, ART_18 | Correct resident foot contact |
+| [GEN_44](todo/GEN_44_ALIGN_SITTING_WITH_SEAT_ANCHORS.md) | GEN_43 | Align sitting with seat anchors |
+| [GEN_45](todo/GEN_45_EVALUATE_AUTOMATIC_GARMENT_FITTING.md) | GEN_14, GEN_38, GEN_39 | Evaluate automatic garment fitting |
+| [GEN_46](todo/GEN_46_FIT_GNM_HEADS_ACROSS_BODY_VARIANTS.md) | GEN_27, GEN_45 | Fit GNM heads across body variants |
+| [GEN_47](todo/GEN_47_VARY_EMOTIONAL_CHARACTER_PERFORMANCES.md) | GEN_42, GEN_36, GEN_29 | Vary emotional character performances |
+| [QA_31](todo/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44 | Decide character and motion adoption |
+
+### Integration boundaries
+
+| Existing owner | Extension and limit |
+|---|---|
+| [Resident body basis](../src/residents/model.ts), GEN_07 and GEN_14 | Preserve stable identity, stature, rig, wardrobe slots and shared atlas. Compare Anny against the same MakeHuman-derived resident. GEN_45 consumes the wardrobe matrix. Keep GEN_37 overrides constrained by GEN_04. |
+| GEN_01, GEN_03 and GEN_04 | Version the rig map and clip format separately. Resolve actor, action, style and target IDs from a bounded catalog. Derive a separate deterministic motion stream so changing a gesture cannot change a face or outfit. Validate through the existing compiler before activation. Any pack schema change needs a migration and explicit reservations. |
+| GEN_05 and SZ_01 | Use local shared clip leases and city-provided ground, clearance and seat anchors. Follow the [shared units and lifecycle](#shared-contracts). Before runtime wiring, agree on the city query interface and reserve its files. Keep the ordinary route free of new startup assets. |
+| ANIM_06, ART_18 and navigation | Navigation owns world movement, collision and occupancy. The pose solver consumes a root trajectory once and corrects limbs relative to it. Preserve player foot planting, bicycle controls and existing seating fallback. A clip cannot teleport the actor or reserve a seat. |
+| GEN_36, GEN_29 and GEN_30 | The dialogue director schedules one cue per line. GEN_47 varies presentation within that cue. Preserve gaze, jaw timing and reduced motion. GEN_27 owns basic head attachment. GEN_46 tests the same attachment across body shapes. |
+| GEN_11, GEN_20 and SZ_02 | Motion markers are presentation events. Mission completion, saved rewards, player control and camera ownership remain with the established systems. Missing optional motion must leave the encounter playable. |
+
+### Offline sources and adoption
+
+Start with original hand-keyed clips and approved local assets. Evaluate [Anny](https://github.com/naver/anny) with the native rig and topology first. Treat [SMPL-X](https://github.com/vchoutas/smplx#license) as a reference pending appropriate rights. Check [HY-Motion output restrictions](https://huggingface.co/tencent/HY-Motion-1.0/blob/main/LICENSE.txt) against intended territories and review [MoMask](https://github.com/EricGuo5513/momask-codes) checkpoints and source datasets independently of its code license. Keep an input and output rights record per artifact. No generator, weights, runtime inference service or unreviewed asset enters the browser.
+
+Before comparing candidates, pin the control revision, route, sizes, contact tolerances and failure cases. Include an interrupted sit and a deliberately broken foot or pelvis track to prove the tests catch regressions. Report contact errors in centimetres, timings in milliseconds, build and transfer bytes separately, plus author cleanup time per accepted clip. Compare repeated uses of a shared clip with unique exports. Storage savings must be measured.
+
+QA_31 is required to ship any part of this optional track. Apply the [decision gates](#decision-gates) per tier and document a rollback to current residents. An offline study can finish with a hold. A passing motion review covers only the tested features. If GEN_45–47 arrive later, give each a scoped follow-up review under the same criteria before enabling it. QA_30 remains required for facial adoption. Neither review substitutes for QA_29 authoring or campaign QA.
