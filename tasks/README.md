@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-Finish the [GEN_07 keeper](GENERATIVE.md#kickoff) before GEN_12 integration. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
+Integrate the [GEN_12 playable Mercaderes greeting](GENERATIVE.md#kickoff). Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
 
 ## Start a session
 
