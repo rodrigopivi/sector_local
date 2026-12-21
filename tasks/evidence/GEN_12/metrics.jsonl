@@ -1,0 +1,18 @@
+{"run":0,"name":"ordinary","backend":"WebGPU","hook":false,"packs":[],"bytes":20556374,"ready":3121,"p95":22.1,"worst":22.4}
+{"run":0,"name":"mercaderes","backend":"WebGPU","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/mercaderes/pack.json"],"bytes":20579297,"ready":4468,"p95":27.6,"worst":91.3}
+{"run":0,"name":"portales","backend":"WebGPU","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/portales/pack.json"],"bytes":20579326,"ready":4029,"p95":17.7,"worst":18}
+{"run":1,"name":"ordinary","backend":"WebGPU","hook":false,"packs":[],"bytes":20556374,"ready":3004,"p95":23.1,"worst":29.9}
+{"run":1,"name":"mercaderes","backend":"WebGPU","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/mercaderes/pack.json"],"bytes":20579297,"ready":4007,"p95":17.5,"worst":17.7}
+{"run":1,"name":"portales","backend":"WebGPU","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/portales/pack.json"],"bytes":20579326,"ready":4018,"p95":17.1,"worst":17.3}
+{"run":2,"name":"ordinary","backend":"WebGPU","hook":false,"packs":[],"bytes":20556374,"ready":2966,"p95":22.8,"worst":29.4}
+{"run":2,"name":"mercaderes","backend":"WebGPU","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/mercaderes/pack.json"],"bytes":20579297,"ready":4043,"p95":17.8,"worst":18.5}
+{"run":2,"name":"portales","backend":"WebGPU","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/portales/pack.json"],"bytes":20579326,"ready":4155,"p95":17.2,"worst":17.4}
+{"run":0,"name":"ordinary","backend":"WebGL 2","hook":false,"packs":[],"bytes":20556374,"ready":9908,"p95":22.6,"worst":32.4}
+{"run":0,"name":"mercaderes","backend":"WebGL 2","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/mercaderes/pack.json"],"bytes":20579297,"ready":16970,"p95":17.6,"worst":32.6}
+{"run":0,"name":"portales","backend":"WebGL 2","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/portales/pack.json"],"bytes":20579326,"ready":5071,"p95":17.4,"worst":18.7}
+{"run":1,"name":"ordinary","backend":"WebGL 2","hook":false,"packs":[],"bytes":20556374,"ready":3571,"p95":22.2,"worst":25}
+{"run":1,"name":"mercaderes","backend":"WebGL 2","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/mercaderes/pack.json"],"bytes":20579297,"ready":5061,"p95":17.9,"worst":19.6}
+{"run":1,"name":"portales","backend":"WebGL 2","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/portales/pack.json"],"bytes":20579326,"ready":5155,"p95":17.3,"worst":19.8}
+{"run":2,"name":"ordinary","backend":"WebGL 2","hook":false,"packs":[],"bytes":20556374,"ready":3620,"p95":22.5,"worst":24.8}
+{"run":2,"name":"mercaderes","backend":"WebGL 2","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/mercaderes/pack.json"],"bytes":20579297,"ready":5002,"p95":17.7,"worst":19.9}
+{"run":2,"name":"portales","backend":"WebGL 2","hook":false,"packs":["/assets/pilot-B5ySA0rD.js","/pilot/portales/pack.json"],"bytes":20579326,"ready":5005,"p95":17.5,"worst":19.2}
