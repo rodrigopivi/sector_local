@@ -105,3 +105,30 @@ Production launch checks passed 8/8 across both renderers with ordinary play req
 node --test --test-concurrency=1 --test-name-pattern='default renderer' tests/debug.test.mjs tests/riding.integration.test.mjs
 node tasks/evidence/SZ_01/launch.mjs
 ```
+
+## Phase 4 • Use the city session for pilot links
+
+The production opt-in [market entry](../../../src/cities/arequipa/market.ts) now uses the same detached loader as the swap probe. The registry resolves a validated city, variant and plaza spawn before fetching. The encounter still places the player at the selected market entrance. The city owns the staged bicycle, while the encounter owns its group, actor, controls and dialogue. Disposing before mount or during the wait for the crowd atlas releases the bicycle. A failed or retired encounter cannot be mounted again.
+
+This change leaves the top-level plaza bootstrap and campaign state untouched. Public links still select Arequipa. Harbor remains a fixture. Whole-world replacement and device checks remain open.
+
+### Checks from the worker root
+
+```sh
+node --test tests/sz_01.test.mjs tests/gen_12.test.mjs
+node tasks/evidence/SZ_01/swap.mjs
+npm test
+node --test --test-name-pattern='keyboard on the default renderer' tests/riding.integration.test.mjs
+node --test --test-timeout=60000 tests/traversal.test.mjs
+```
+
+- Type check and production build passed. Total size 27,420,722 bytes (+1,257 from phase 3).
+- 14/14 focused tests passed. Missing spawn ground prevented fetch. Each of three cancellation paths released one geometry and one material even after repeated disposal.
+- Headless Chrome 159.0.8154.113 passed the phase 3 probe again on both renderers. Each run retired 21 geometry and material pairs and returned to the initial geometry count of one.
+- The full run reported 679 passes, two failures and one optional GNM_INPUT skip. WebGPU keyboard riding measured 21.07 ms vs walking 16.66 ms, passing separately at 17.70 vs 16.66 ms. The stalled traversal process was terminated after a separate 16/16 pass. The full run remains non-green.
+
+### Combined review with GEN_34 c1c973b
+
+Built a separate scratch copy of this phase with only src/main.ts, src/generative/launchRecovery.ts and tests/gen_34.test.mjs overlaid from c1c973b. No edits to the GEN_34 worktree. In that copy run npm run build followed by `GEN34_REPORT=report.json node --test tests/gen_34.test.mjs`.
+
+All four tests passed. The [combined browser report](phase4-recovery.json) covers 10 failures with and without &play on WebGPU and WebGL 2. The failed links restored the ordinary walking spawn and allowed movement. The bilingual notice could be dismissed, sentinel saves were unchanged and the unknown name made no pack request. Valid encounters kept their own spawn. The test also checked the ordinary tour. This is an integration rehearsal against the code commit, pending the final GEN_34 evidence handoff.

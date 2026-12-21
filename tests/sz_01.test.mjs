@@ -142,11 +142,11 @@ test('selector uses installed variants only and preserves data-only upgrades',as
   for(const name of ['unknown','../other','constructor','https://other'])await assert.rejects(pilot(name,false),at('/variants'))
   assert.deepEqual(calls,[])
   for(const [name,night,key] of [['',false,'mercaderes'],['mercaderes',true,'night'],['portales',true,'portales']]){
-    await pilot(name,night)
+    await (await pilot(name,night)).dispose()
     assert.equal(calls.at(-1),'./pilot/'+key+'/pack.json')
   }
   data=read('tasks/evidence/QA_28/variant.json')
-  await pilot('portales',false)
+  await (await pilot('portales',false)).dispose()
   const invalid=JSON.parse(published('mercaderes'))
   invalid.catalog.resources[0].source.key='other'
   data=JSON.stringify(invalid)
@@ -272,4 +272,36 @@ test('city session browser build includes only shared code and the pack schema',
   assert.deepEqual(chunks[0].imports,[])
   assert.deepEqual(chunks[0].dynamicImports,[])
   assert.doesNotMatch(chunks[0].code,/arequipa|mercaderes|harbor|dockworkers/i)
+})
+
+test('production pilot resolves city ground before fetch and releases a cancelled mount exactly once',{timeout:10000},async t=>{
+  const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
+    optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/SZ_01/cancel',logLevel:'error'})
+  t.after(()=>server.close())
+  const {createMarket}=await server.ssrLoadModule('/src/cities/arequipa/market.ts')
+  const {pilotBicycle}=await server.ssrLoadModule('/src/generative/adapters/bicycle.ts')
+  const fetch=t.mock.method(globalThis,'fetch',async()=>new Response(published('mercaderes')))
+  await assert.rejects(createMarket({ground:()=>()=>undefined}).pilot('',false),at('/anchors/0'))
+  assert.equal(fetch.mock.callCount(),0)
+  globalThis.window=new EventTarget()
+  t.after(()=>{delete globalThis.window})
+  let geometries=0,materials=0
+  const market=createMarket({bicycleFactory(...args){
+    const bike=pilotBicycle(...args)
+    bike.mesh.geometry.addEventListener('dispose',()=>geometries++)
+    bike.mesh.material.addEventListener('dispose',()=>materials++)
+    return bike
+  }})
+  for(const mode of ['unmounted','waiting','pagehide']){
+    const pilot=await market.pilot('',false)
+    const baseline=geometries
+    const pending=mode==='unmounted'?null:assert.rejects(pilot.mount({}),{name:'AbortError'})
+    await Promise.resolve()
+    if(mode==='pagehide')window.dispatchEvent(new Event('pagehide'))
+    else await pilot.dispose()
+    await pending
+    await pilot.dispose()
+    assert.deepEqual([geometries,materials],[baseline+1,baseline+1],mode)
+    await assert.rejects(pilot.mount({}),/already used/)
+  }
 })

@@ -10,11 +10,15 @@ import {bindFrontage,marketSite} from '../../generative/adapters/frontage'
 import {bindResident,residentAppearance} from '../../generative/adapters/resident'
 import {pilotBicycle,marketParking} from '../../generative/adapters/bicycle'
 import {pilotLedger,pilotObjective} from '../../generative/mission/pilot'
+import {citySession} from '../../generative/city/session'
+import {marketLoader} from './stage'
+import {groundSampler} from '../../traversal'
 import casting from '../../../content/pilot/keeper.json'
 
 /** Trusted per-instance queries. Pack data cannot replace the city bindings. */
 export function createMarket({
-  site=marketSite,parking=marketParking,appearance=residentAppearance,clearance=defaultClearance
+  site=marketSite,parking=marketParking,appearance=residentAppearance,clearance=defaultClearance,ground=groundSampler,
+  bicycleFactory=pilotBicycle
 }={}){
   function plan(text:string,variant?:string){
     const pack=validatePack(text,city)
@@ -33,19 +37,22 @@ export function createMarket({
     return {pack,resolved,shop,keeper}
   }
 
-  async function load(name:string,signal=AbortSignal.timeout(15000)){
-    const key=installed.variant(name).id
+  async function load(key:string,signal:AbortSignal){
     const response=await fetch('./pilot/'+key+'/pack.json',{redirect:'error',signal})
     if(!response.ok)throw Error('Paquete '+key+' HTTP '+response.status)
     return plan(await response.text(),key)
   }
 
+  const stage=marketLoader(load,plan=>bicycleFactory(plan.resolved,undefined,site,parking),ground)
+
   async function pilot(name:string,atNight:boolean){
     // Resolve aliases before lookup. Only a validated manifest ID can reach fetch.
     const requested=!name||name==='mercaderes'?(atNight?'night':'mercaderes'):name
-    const key=installed.variant(requested).id
-    const {pack,resolved,shop,keeper}=await load(key)
-    const bicycle=pilotBicycle(resolved,undefined,site,parking)
+    const session=citySession(new Map([[installed.cityId,stage]]))
+    const ticket=await session.prepare(installed.cityId,requested)
+    if(!ticket.activate()||!session.current)throw Error('Pilot cancelled')
+    const {instance,variant}=session.current
+    const {pack,resolved,shop,keeper,bicycle}=instance
     const {counter,entrance}=shop
     // Approach just off the keeper’s axis so the protagonist never hides the greeting target at spawn.
     const spawn={x:(counter.x+entrance.x)/2,z:counter.z+4.2}
@@ -53,7 +60,8 @@ export function createMarket({
     return prepareEncounter({
       pack,resolved,stock:shop.stock,counter,entrance,spawn,body,bicycle,clearance,
       follow:city.follow,gaze:shop.lookAt.id,
-      night:atNight||key==='night',
+      night:atNight||variant.id==='night',
+      release:session.dispose,
       label:id=>id===city.player?'Tú':'Comerciante',
       completed:'Saludo completado · Mercaderes',
       inspect:'Bicicleta del comerciante · Mercaderes',
@@ -68,5 +76,5 @@ export function createMarket({
       }
     })
   }
-  return {plan,pilot,load}
+  return {plan,pilot,stage}
 }

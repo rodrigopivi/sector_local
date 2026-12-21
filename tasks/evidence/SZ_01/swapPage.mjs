@@ -16,7 +16,7 @@ export async function boot(forceWebGL){
   const baseline=renderer.info.memory.geometries
   const errors=[]
   const session=citySession(new Map([
-    ['arequipa',async signal=>(await import('../../../src/cities/arequipa/stage.ts')).stageMarket(signal)],
+    ['arequipa',async signal=>(await import('../../../src/cities/arequipa/market.ts')).createMarket().stage(signal)],
     ['harbor',async()=>({
       catalog:installCity(harbor,{frame:'quay',revision:1,policy:{
         cityId:'harbor',player:'visitor',follow:'trail',flags:[],world:['dock'],

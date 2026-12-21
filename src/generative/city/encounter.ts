@@ -28,7 +28,8 @@ type Binding<Stock>={
   entrance:ResolvedAnchor
   spawn:{x:number,z:number}
   body:Block
-  bicycle:{mesh:Object3D,block:Block,dispose:()=>void}
+  bicycle:{mesh:Object3D,block:Block}
+  release:()=>Promise<void>
   follow:string
   gaze:string
   night:boolean
@@ -53,13 +54,29 @@ export function prepareEncounter<Stock>(binding:Binding<Stock>){
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Session only */}
   const ledger=pilotLedger(storage)
-  async function mount({scene,camera,walk,crowd,reduced,lighting,compile}:Host){
+  let started=false
+  let closing:Promise<void>|undefined
+  function hide(e:PageTransitionEvent){if(!e.persisted)void dispose()}
+  function dispose(){
+    globalThis.window?.removeEventListener('pagehide',hide)
+    // Unblock preparation if the crowd has not supplied its shared atlas yet.
+    onShared(undefined)
+    return closing??=session.dispose().then(binding.release)
+  }
+  globalThis.window?.addEventListener('pagehide',hide)
+  async function mount(host:Host){
+    if(started||closing)throw Error('Encounter already used')
+    started=true
+    try{return await attach(host)}
+    catch(error){await dispose();throw error}
+  }
+  async function attach({scene,camera,walk,crowd,reduced,lighting,compile}:Host){
     const root=new Group()
     let update=(dt:number)=>false
     let completed=false
     let activate=()=>{}
     const ticket=await session.prepare(root,[async(group,scope)=>{
-      scope.defer(()=>{group.removeFromParent();bicycle.dispose()})
+      scope.defer(()=>group.removeFromParent())
       const data=await shared
       scope.signal.throwIfAborted()
       const {actor,light}=binding.createActor(crowd,data,reduced,scope)
@@ -148,17 +165,9 @@ export function prepareEncounter<Stock>(binding:Binding<Stock>){
       }
     }])
     if(!ticket.activate())throw Error('Pilot cancelled')
-    try{
-      activate()
-      if(binding.night)lighting.setNight()
-    }catch(error){await session.dispose();throw error}
-    function hide(e:PageTransitionEvent){if(!e.persisted)void dispose()}
-    function dispose(){
-      window.removeEventListener('pagehide',hide)
-      return session.dispose()
-    }
-    window.addEventListener('pagehide',hide)
+    activate()
+    if(binding.night)lighting.setNight()
     return {update:(dt:number)=>session.current?update(dt):false,dispose,completed}
   }
-  return {stock:binding.stock,onShared,mount}
+  return {stock:binding.stock,onShared,mount,dispose}
 }
