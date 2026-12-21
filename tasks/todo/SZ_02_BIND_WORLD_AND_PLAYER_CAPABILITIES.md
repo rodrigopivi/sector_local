@@ -1,7 +1,7 @@
 # SZ_02 — Bind world and player capabilities
 
 Milestone: A3
-Depends on: SZ_01
+Depends on: SZ_01, CORE_22
 Priority: required
 Owner: unassigned
 Writes: src/generative/capabilities, content/cities/arequipa/profiles, tests/sz_02.test.mjs, tasks/evidence/SZ_02
