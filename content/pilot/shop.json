@@ -1,0 +1,8 @@
+{
+  "kind": "frontage",
+  "id": "shop.pilot",
+  "family": "display",
+  "anchor": "market.north.pilot",
+  "seed": 7,
+  "finish": "stone"
+}
