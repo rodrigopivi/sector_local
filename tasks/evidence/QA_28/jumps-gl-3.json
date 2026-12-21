@@ -1,0 +1,64 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:44:27.227Z",
+ "base": "http://127.0.0.1:5281",
+ "mode": "gl",
+ "rapid": {
+  "jumps": 48,
+  "worstGap": 16.8,
+  "state": {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 322,
+   "textures": 60,
+   "drawCalls": 173,
+   "conversation": false
+  }
+ },
+ "control": {
+  "worstGap": 66.7,
+  "errors": []
+ },
+ "duringConversation": {
+  "dialogOpen": 0,
+  "feet": [
+   -26.45,
+   0.055,
+   -37.9
+  ],
+  "saves": {
+   "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"approach\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+  },
+  "camera": {
+   "move": 152.78353,
+   "turn": 0.56155,
+   "fov": -8
+  },
+  "state": {
+   "names": [
+    "Resident keeper.pilot",
+    "keeper.pilot",
+    "keeper.pilot.gaze",
+    "bike.pilot"
+   ],
+   "lights": 1,
+   "crowdBlocks": 631,
+   "walkBlocks": 631,
+   "geometries": 335,
+   "textures": 60,
+   "drawCalls": 126,
+   "conversation": false
+  }
+ },
+ "errors": [],
+ "warnings": []
+}

@@ -1,0 +1,54 @@
+{
+ "revision": "95731799e986460a554e12cb1123ab43c323eb2b",
+ "dirty": true,
+ "node": "v22.19.0",
+ "date": "2026-12-21T15:40:42.276Z",
+ "base": "http://127.0.0.1:4283",
+ "visits": [
+  {
+   "q": "pilot=mercaderes",
+   "greeted": true,
+   "lines": [
+    "Buenos días. ¿Buscas la plaza?",
+    "Sí, gracias."
+   ],
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  },
+  {
+   "q": "pilot=mercaderes&night",
+   "greeted": false,
+   "status": "Saludo completado · Mercaderes",
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  },
+  {
+   "q": "pilot=portales",
+   "greeted": true,
+   "lines": [
+    "¡Pase, pase! Aquí mirar no cuesta nada. ¿Busca la plaza o algo que abrigue?",
+    "La plaza, por favor.",
+    "Siga derecho hasta la catedral de sillar. Si llega al volcán, ya se pasó.",
+    "Gracias. ¿Y las telas?",
+    "Otro día se las enseño. Hoy solo vendo indicaciones, y esas van por la casa."
+   ],
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]",
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/4/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  },
+  {
+   "q": "pilot=mercaderes",
+   "greeted": false,
+   "status": "Saludo completado · Mercaderes",
+   "saves": {
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]",
+    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/4/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+   }
+  }
+ ],
+ "untouched": true,
+ "errors": []
+}
