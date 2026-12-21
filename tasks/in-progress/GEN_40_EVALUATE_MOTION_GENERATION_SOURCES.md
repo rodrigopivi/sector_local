@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_01, QA_28
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tools/generative/motionResearch, tasks/evidence/GEN_40
 Blocked by: none
 
