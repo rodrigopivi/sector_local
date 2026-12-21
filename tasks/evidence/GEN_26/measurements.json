@@ -1,0 +1,50 @@
+{
+  "neutral": {
+    "seed": null,
+    "vertices": 18437,
+    "triangles": 35324,
+    "mode": "full",
+    "bytes": 2576028,
+    "gzip6": 1093610,
+    "sha256": "c686569d4c8254465e98a6738a74194e206e4655c7227d93c8d9b6947e8bac07",
+    "targets": 4
+  },
+  "a": {
+    "seed": 42,
+    "vertices": 18437,
+    "triangles": 35324,
+    "mode": "full",
+    "bytes": 2576028,
+    "gzip6": 1093453,
+    "sha256": "58fcf25954d3f7dc9637ab99df29278852e309e75b31a9de84fe2b3f26d73964",
+    "targets": 4
+  },
+  "light": {
+    "seed": 42,
+    "vertices": 14198,
+    "triangles": 27844,
+    "mode": "light",
+    "bytes": 1988460,
+    "gzip6": 839552,
+    "sha256": "e4b532ba04861d8b90615af9fbdb77a11d3f72ce710fd7a6bf97bdb1fc9f8625",
+    "targets": 4
+  },
+  "bank": {
+    "seed": null,
+    "vertices": 18437,
+    "triangles": 35324,
+    "mode": "bank",
+    "bytes": 9662932,
+    "gzip6": 6609392,
+    "sha256": "0e99002e9c08c77d2d576af9d44028acd6dcdb247b67198cf3bc1f7058d49c4e",
+    "targets": 20
+  },
+  "max_axis_error_m": {
+    "bank_to_baked": 0.0,
+    "gnm_neutral": 7.450580596923828e-09,
+    "gnm_0": 7.450580596923828e-09,
+    "gnm_100": 7.450580596923828e-09,
+    "gnm_200": 7.450580596923828e-09,
+    "gnm_201": 7.450580596923828e-09
+  }
+}
