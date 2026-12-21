@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_12, CORE_21
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: tools/generative/pilotReview.mjs, tasks/evidence/QA_28
 Blocked by: none
 
