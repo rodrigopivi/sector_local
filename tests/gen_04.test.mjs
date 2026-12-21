@@ -241,3 +241,62 @@ test('resolution is pure: frozen, repeatable, and never touches Math.random or t
   assert.equal(id.stable,'["arequipa","pilot.mercaderes","keeper.pilot"]')
   assert.equal(id.revision,'["arequipa","pilot.mercaderes",2,"keeper.pilot"]')
 })
+
+// Review findings, 21 December 2026 (GEN_32 cross-check).
+test('review 1: resource overrides must name a catalog resource of the right kind',()=>{
+  const run=records=>resolve(revision2,{scenario:{...scenario,records}})
+  const at='/scenario/records/keeper.pilot/outfit'
+  rejects(()=>run({'keeper.pilot':{outfit:'stone'}}),'kind',at)
+  rejects(()=>run({'keeper.pilot':{outfit:'unknown'}}),'missing',at)
+  rejects(()=>run({'keeper.pilot':{outfit:'keeper.pilot'}}),'missing',at)
+  // v1 requires every resource field, so a stale family default never reaches a record.
+  const loose=families.map(f=>f.family==='adult'?{...f,defaults:{...f.defaults,voice:'radio'}}:f)
+  const pack=JSON.parse(revision2)
+  pack.records.push({kind:'resident',id:'npc.vendor',anchor:'shop.pilot.entry',family:'adult',seed:1,outfit:'keeper.standard',voice:'subtitles'})
+  assert.ok(resolve(JSON.stringify(pack),{families:loose}))
+  // Valid overrides still resolve to the declared resource.
+  assert.equal(byId(run({'keeper.pilot':{outfit:'keeper.standard'}}).records,'keeper.pilot').params.outfit,'keeper.standard')
+})
+
+test('review 2: seed overrides are unsigned 32-bit integers, never null',()=>{
+  const at='/scenario/records/shop.pilot/seed'
+  for(const seed of [null,-1,1.5,'8',2**32,true])
+    rejects(()=>resolve(revision2,{scenario:{...scenario,records:{'shop.pilot':{seed}}}}),'seed',at)
+  for(const seed of [0,4294967295]){
+    const shop=byId(resolve(revision2,{scenario:{...scenario,records:{'shop.pilot':{seed}}}}).records,'shop.pilot')
+    assert.equal(shop.params.seed,seed)
+    assert.equal(shop.seeds.stock,streamSeed({generatorVersion:1,worldSeed:33,packId:'pilot.mercaderes',recordId:'shop.pilot',feature:'stock',seed}))
+  }
+  // Null cannot replace a non-null value elsewhere either.
+  rejects(()=>resolve(revision2,{scenario:{...scenario,records:{'keeper.pilot':{idleLook:null}}}}),'type','/scenario/records/keeper.pilot/idleLook')
+  rejects(()=>resolve(revision2,{scenario:{...scenario,records:{'bike.pilot':{paint:null}}}}),'type')
+})
+
+test('review 3: an override for a record without a registered family is a PackError at the field',()=>{
+  const without=families.filter(f=>f.kind!=='resident')
+  rejects(()=>resolve(revision2,{families:without,scenario:{...scenario,records:{'keeper.pilot':{gesture:'wave'}}}}),
+    'family','/scenario/records/keeper.pilot/gesture')
+  rejects(()=>resolve(revision2,{families:without,scenario}),'family')
+})
+
+test('review 4: resolving never freezes or shares the caller\'s families, pack or scenario',()=>{
+  const nested=structuredClone(families)
+  const adult=nested.find(f=>f.family==='adult')
+  adult.defaults.palette={skin:[.62,.45,.36],hair:['black']}
+  adult.overridable.push('palette')
+  const changes={...scenario,records:{...scenario.records,'keeper.pilot':{palette:{skin:[.5,.4,.3],hair:['grey']}}}}
+  const before=JSON.stringify([nested,changes])
+  const plain=resolve(revision2,{families:nested})
+  const b=resolve(revision2,{families:nested,scenario:changes})
+  assert.equal(Object.isFrozen(adult.defaults.palette),false)
+  assert.equal(Object.isFrozen(adult.defaults.palette.skin),false)
+  assert.equal(Object.isFrozen(changes.records['keeper.pilot'].palette),false)
+  assert.equal(JSON.stringify([nested,changes]),before)
+  const keeper=byId(plain.records,'keeper.pilot').params.palette
+  assert.ok(Object.isFrozen(keeper) && Object.isFrozen(keeper.skin))
+  assert.notEqual(keeper,adult.defaults.palette)
+  assert.deepEqual(byId(b.records,'keeper.pilot').params.palette,{skin:[.5,.4,.3],hair:['grey']})
+  // The caller may still edit its own defaults; resolved output keeps its copy.
+  adult.defaults.palette.skin[0]=1
+  assert.equal(keeper.skin[0],.62)
+})

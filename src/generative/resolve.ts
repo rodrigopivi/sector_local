@@ -160,19 +160,35 @@ export function familyTable(families:readonly Family[],generatorVersion:number):
   return table
 }
 
-function check(family:Merged,field:string,value:Value,at:string) {
+// Fields that name a catalog resource, and the resource kind they need.
+const RESOURCES:{readonly [kind:string]:{readonly [field:string]:string}}={
+  frontage:{finish:'material'},resident:{outfit:'outfit',voice:'voice'},
+}
+
+/** Check one layer's value against the family and the value it replaces. */
+function check(family:Merged,field:string,value:Value,at:string,current?:Value) {
   if (value===undefined) fail('value',at,'Undefined is not a value; omit the field instead')
   if (typeof value==='number' && !Number.isFinite(value)) fail('value',at,'Expected a finite number')
-  const fallback=family.defaults[field]
+  // Seeds feed the per-ID streams: always an unsigned 32-bit integer.
+  if (field==='seed' && !(Number.isInteger(value) && (value as number)>=0 && (value as number)<=0xffffffff))
+    fail('seed',at,'Expected a seed from 0 to 4294967295')
+  const allowed=family.variants[field]
+  const fallback=current!==undefined && current!==null ? current : family.defaults[field]
+  // Null is a value of its own: only where the field is already null, absent or a declared variant.
+  if (value===null && fallback!==undefined && fallback!==null && !allowed?.includes(null))
+    fail('type',at,`${field} cannot be null`)
   if (fallback!==undefined && fallback!==null && value!==null && typeof fallback!==typeof value)
     fail('type',at,`Expected ${typeof fallback} for ${field}`)
-  const allowed=family.variants[field]
   if (allowed && !allowed.some(v=>v===value)) fail('variant',at,`Unknown ${field} variant ${JSON.stringify(value)}`)
   const range=family.ranges[field]
   if (range && (typeof value!=='number' || value<range[0] || value>range[1])) fail('range',at,`${field} outside ${range[0]}–${range[1]}`)
   const pattern=family.patterns[field]
   if (pattern && (typeof value!=='string' || !new RegExp('^(?:'+pattern+')$').test(value))) fail('format',at,`${field} does not match ${pattern}`)
 }
+
+// Resolved values never share objects with the caller's families, pack or scenario.
+const clone=(v:Value):Value=>Array.isArray(v)?v.map(clone):v && typeof v==='object'
+  ?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,clone(x as Value)])):v
 
 const freeze=<T>(v:T):T=>{
   if (v && typeof v==='object' && !Object.isFrozen(v)) {
@@ -187,6 +203,7 @@ export function resolvePack(pack:Pack,options:ResolveOptions):ResolvedScene {
   const families=familyTable(options.families,pack.generatorVersion)
   const anchors=new Map(pack.catalog.anchors.map((a,i)=>[a.id,[a,i] as const]))
   const records=new Map(pack.records.map((r,i)=>[r.id,[r,i] as const]))
+  const resources=new Map(pack.catalog.resources.map(r=>[r.id,r]))
 
   // Anchors: parent first, ground sampled once at the transformed X/Z.
   const placed=new Map<string,ResolvedAnchor>()
@@ -229,10 +246,11 @@ export function resolvePack(pack:Pack,options:ResolveOptions):ResolvedScene {
       const at=pointer('scenario','records',id)
       if (anchors.has(id)) fail('landmark',at,'Anchors are authored placement and cannot be overridden')
       const [r]=records.get(id) ?? fail('missing',at,'Unknown record '+id)
-      const f=families.get(r.kind+'/'+familyOf(r))!
+      const key=r.kind+'/'+familyOf(r),f=families.get(key)
       for (const field of Object.keys(fields)) {
         if (FIXED.has(field)) fail('landmark',at+pointer(field),'Identity and placement are fixed by the author')
-        if (!f.overridable.includes(field)) fail('override',at+pointer(field),`${field} is not overridable for ${f.key}`)
+        if (!f) fail('family',at+pointer(field),'No family registered for '+key)
+        if (!f!.overridable.includes(field)) fail('override',at+pointer(field),`${field} is not overridable for ${key}`)
       }
     }
   }
@@ -241,27 +259,38 @@ export function resolvePack(pack:Pack,options:ResolveOptions):ResolvedScene {
     const at=pointer('records',i)
     const name=familyOf(r),key=r.kind+'/'+name
     const f=families.get(key) ?? fail('family',at,'No family registered for '+key)
-    const params:Record<string,Value>={},sources:Record<string,'default'|'instance'|'override'>={}
-    for (const [k,v] of Object.entries(f.defaults)){params[k]=v;sources[k]='default'}
+    const params:Record<string,Value>={},sources:Record<string,'default'|'instance'|'override'>={},origin:Record<string,string>={}
+    for (const [k,v] of Object.entries(f.defaults)){
+      origin[k]=pointer('families',key,'defaults',k)
+      check(f,k,v,origin[k])
+      params[k]=clone(v);sources[k]='default'
+    }
     for (const [k,v] of Object.entries(r)) {
       if (SELECT.has(k)) continue
-      check(f,k,v as Value,at+pointer(k))
-      params[k]=v as Value
+      origin[k]=at+pointer(k)
+      check(f,k,v as Value,origin[k],params[k])
+      params[k]=clone(v as Value)
       sources[k]='instance'
     }
     const changes=s?.records[r.id]
     if (changes) for (const k of Object.keys(changes)) {
-      const v=changes[k]!
-      check(f,k,v,pointer('scenario','records',r.id,k))
-      params[k]=v
+      origin[k]=pointer('scenario','records',r.id,k)
+      check(f,k,changes[k]!,origin[k],params[k])
+      params[k]=clone(changes[k]!)
       sources[k]='override'
+    }
+    // Resource fields must name a declared catalog resource of the right kind, whichever layer set them.
+    for (const [k,kind] of Object.entries(RESOURCES[r.kind]??{})) {
+      if (!(k in params)) continue
+      const v=params[k],resource=typeof v==='string'?resources.get(v):undefined
+      if (!resource) fail('missing',origin[k]!,`${k} must name a catalog ${kind}, got ${JSON.stringify(v)}`)
+      if (resource!.kind!==kind) fail('kind',origin[k]!,`${k} needs a ${kind}, ${v} is a ${resource!.kind}`)
     }
     const anchor='anchor' in r?r.anchor:null
     const where=anchor?placed.get(anchor)!:null
-    const authored=r as {seed?:number}
     const seeds=Object.fromEntries(f.streams.map(feature=>[feature,streamSeed({
       generatorVersion:pack.generatorVersion,worldSeed:pack.seed,packId:pack.id,recordId:r.id,feature,
-      seed:typeof params.seed==='number'?params.seed:authored.seed})]))
+      seed:params.seed as number|undefined})]))
     const sorted=(o:Record<string,unknown>)=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]))
     return {id:r.id,kind:r.kind,family:name,identity:identity(pack,r.id),anchor,
       transform:where?{x:where.x,y:where.y,z:where.z,yaw:where.yaw}:null,

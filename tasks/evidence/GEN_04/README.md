@@ -131,6 +131,22 @@ Resolving revision 2 with the real `marketFloor` (`src/mercaderes/route.ts`) and
     - lamp (8, 1.85, 22) at yaw −π/2, wrapped.
   - **Ground sampling:** the host is asked exactly once per sampled anchor, and a gap in the ground reports `ground`.
 
+### Review fixes (after c2c34f8)
+
+The coordinator tested c2c34f8 independently against GEN_32 and found four defects. Each now has a regression test (`review 1`–`review 4`), and all four tests fail against the c2c34f8 `resolve.ts`, reproducing the reported behaviour:
+
+1. **Resource fields are checked against the catalog.**
+   - After the layers merge, `frontage.finish`, `resident.outfit` and `resident.voice` must name a declared resource of the right kind: material, outfit or voice.
+   - `outfit: "stone"` is now `kind`, and `outfit: "unknown"` is `missing`, each at `/scenario/records/keeper.pilot/outfit`.
+2. **Seeds are uint32 at every layer.**
+   - `null`, −1, 1.5, `"8"`, 2³² and `true` are rejected with `seed` at the field path. 0 and 4294967295 resolve, and the stream follows the overridden seed.
+   - Null may replace a value only where it is already null or absent, or where `null` is a declared variant. So `idleLook: null` or `paint: null` are `type` errors.
+3. **A missing family is a PackError.** An override naming a record whose family isn't registered raises `PackError('family')` at the override's field path (for example `/scenario/records/keeper.pilot/gesture`), not a `TypeError`.
+4. **Caller data is never frozen.**
+   - Defaults, instance values and overrides are deep-cloned into the result before it's frozen.
+   - Nested family defaults and scenario values stay mutable and unchanged.
+   - Resolved values are frozen copies that later edits by the caller don't affect.
+
 ### The tests can fail
 
 I mutated scratch copies and restored them byte-for-byte:
@@ -144,8 +160,8 @@ I mutated scratch copies and restored them byte-for-byte:
 npm ci
 node qa-output/GEN_04/vectors.mjs            # one-off generator of vectors.json (scratch)
 python3 tasks/evidence/GEN_04/crosscheck.py  # 12 vectors, 3 hashes match
-node --test tests/gen_04.test.mjs            # 10/10
-node --test tests/gen_01.test.mjs tests/gen_02.test.mjs tests/gen_03.test.mjs tests/gen_04.test.mjs tests/gen_05.test.mjs tests/gen_31.test.mjs   # 77/77
+node --test tests/gen_04.test.mjs            # 14/14
+node --test tests/gen_01.test.mjs tests/gen_02.test.mjs tests/gen_03.test.mjs tests/gen_04.test.mjs tests/gen_05.test.mjs tests/gen_31.test.mjs   # 81/81
 npx tsc --noEmit -p .
 npm test -- --test-concurrency=1
 python3 tasks/dispatch.py scope GEN_04
