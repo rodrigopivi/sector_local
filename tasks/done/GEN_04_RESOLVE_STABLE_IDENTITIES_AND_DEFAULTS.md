@@ -21,4 +21,4 @@ Implement a pure resolver for family defaults, instance parameters and allowlist
 
 ## Evidence and handoff
 
-2026-12-21 • c2c34f8 and 05d647b merged 36d1705 • [Resolver evidence](../evidence/GEN_04/README.md). All four corrections independently verified. 14 resolver tests and 86/86 combined framework tests including GEN_32, 12 vectors and 3 hashes passed. Production build passed. Parallel browser suite stalled after test 76 and is tracked separately. Next consumers — GEN_06 through GEN_11.
+2026-12-21 • c2c34f8 and 05d647b merged 36d1705 • [Resolver evidence](../evidence/GEN_04/README.md). All four corrections independently verified. 14 resolver tests and 86/86 combined framework tests including GEN_32, 12 vectors and 3 hashes passed. Production build passed. Parallel suite 625/629. All 16 tests in the three affected files passed serially. See GEN_06 evidence. Next consumers — GEN_06 through GEN_11.

@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_03, GEN_04, CORE_07, GEN_31
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/camera/pilot.ts, content/pilot/camera.json, tests/gen_09.test.mjs, tasks/evidence/GEN_09
 Blocked by: none
 

@@ -17,10 +17,10 @@ Use the GEN_32 stock input to preserve the signed trade and pane lighting. Use t
 
 ## Acceptance
 
-- [ ] Match GEN_02 mesh buffers and lights for unchanged inputs and the clearance tests for all 54 lots. Verify unchanged neighbors and no extra draw calls for parity mode.
-- [ ] Change only an allowed finish or stock seed and demonstrate a localized difference. Reject geometry encroachment, moved boundaries and edits to the bank or clock. No default route change.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [x] Match GEN_02 mesh buffers and lights for unchanged inputs and the clearance tests for all 54 lots. Verify unchanged neighbors and no extra draw calls for parity mode.
+- [x] Change only an allowed finish or stock seed and demonstrate a localized difference. Reject geometry encroachment, moved boundaries and edits to the bank or clock. No default route change.
+- [x] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 
-Pending. Save commands, inputs, revision, results and remaining risks in `tasks/evidence/GEN_06/README.md`. Next consumer — GEN_12 and GEN_13.
+2026-12-21 • a00e522 • [Shop evidence](../evidence/GEN_06/README.md). 119 focused tests, scope, board and build passed. Eight matched views with unchanged draws. Parallel suite limits recorded. Next consumers — GEN_12 and GEN_13.
