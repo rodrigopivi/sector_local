@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_03, GEN_04, ART_12
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/dialogue/pilot.ts, content/pilot/dialogue.json, tests/gen_10.test.mjs, tasks/evidence/GEN_10
 Blocked by: none
 
