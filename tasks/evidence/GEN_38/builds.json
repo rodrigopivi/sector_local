@@ -1,0 +1,169 @@
+{
+ "schema": 1,
+ "date": "2026-12-21",
+ "machine": "Apple silicon Mac, CPU only, 4 torch threads",
+ "anny": [
+  {
+   "secondsTotal": 18.42175008310005,
+   "annyBuildSeconds": 16.809915374964476,
+   "peakMb": 3644.109375,
+   "cacheBytes": 1017615424
+  },
+  {
+   "secondsTotal": 18.80620662495494,
+   "annyBuildSeconds": 17.33787479205057,
+   "peakMb": 3643.765625,
+   "cacheBytes": 1017615424
+  }
+ ],
+ "controlBasis": {
+  "seconds": 4.665756207890809,
+  "peakMb": 2283.328125,
+  "meanDifferenceMm": 5.960410498495605e-05,
+  "basisAgreement": 0.9999993919305341,
+  "fitMeanMm": 2.104066598821013,
+  "fitMaxMm": 26.18820407380851
+ },
+ "repeat": {
+  "identicalOutputs": true,
+  "cacheTensorsIdentical": true,
+  "cacheFilesIdentical": false
+ },
+ "parity": {
+  "0.0": {
+   "meanMm": 1.901653343680325,
+   "maxMm": 13.502614835283884,
+   "annyM": 1.307115929999999,
+   "makehumanM": 1.30709193
+  },
+  "0.5": {
+   "meanMm": 116.23613087791036,
+   "maxMm": 176.83290105690483,
+   "annyM": 1.8519167300000032,
+   "makehumanM": 1.67359193
+  },
+  "1.0": {
+   "meanMm": 1.9016533436833791,
+   "maxMm": 13.50261483527948,
+   "annyM": 2.396717530000009,
+   "makehumanM": 2.3966935300000003
+  }
+ },
+ "solvedHeights": {
+  "short-light-makehuman": {
+   "height": 0.26316485553979874,
+   "stature": 1.5000000011106729
+  },
+  "short-light-anny": {
+   "height": 0.17701519280672073,
+   "stature": 1.5000000067139823
+  },
+  "short-average-makehuman": {
+   "height": 0.2631760910153389,
+   "stature": 1.500000004714244
+  },
+  "short-average-anny": {
+   "height": 0.1770225688815117,
+   "stature": 1.500000004289406
+  },
+  "short-heavy-makehuman": {
+   "height": 0.261506624519825,
+   "stature": 1.4999999952826202
+  },
+  "short-heavy-anny": {
+   "height": 0.17508045583963394,
+   "stature": 1.5000000014081656
+  },
+  "reference-light-makehuman": {
+   "height": 0.46780332177877426,
+   "stature": 1.6499999968638424
+  },
+  "reference-light-anny": {
+   "height": 0.314680315554142,
+   "stature": 1.6499999949441166
+  },
+  "reference-average-makehuman": {
+   "height": 0.4678145572543144,
+   "stature": 1.6500000004674122
+  },
+  "reference-average-anny": {
+   "height": 0.3146875575184822,
+   "stature": 1.649999996172232
+  },
+  "reference-heavy-makehuman": {
+   "height": 0.4675876721739769,
+   "stature": 1.6500000013576006
+  },
+  "reference-heavy-anny": {
+   "height": 0.31307049840688705,
+   "stature": 1.6499999979469382
+  },
+  "tall-light-makehuman": {
+   "height": 0.6219746395945549,
+   "stature": 1.8500000106836758
+  },
+  "tall-light-anny": {
+   "height": 0.4982338324189186,
+   "stature": 1.8500000008993793
+  },
+  "tall-average-makehuman": {
+   "height": 0.6219801381230354,
+   "stature": 1.8499999960899758
+  },
+  "tall-average-anny": {
+   "height": 0.4982408955693245,
+   "stature": 1.8500000069977722
+  },
+  "tall-heavy-makehuman": {
+   "height": 0.621980331838131,
+   "stature": 1.8499999912953116
+  },
+  "tall-heavy-anny": {
+   "height": 0.4970572218298912,
+   "stature": 1.849999993331968
+  }
+ },
+ "annyBlendshapes": [
+  318,
+  19158,
+  3
+ ],
+ "arrays": {
+  "check-heads": "7f650863b9c3f3ceedcc42c72b89d4340ea7264ab700a86cbe91d9e783589ab3",
+  "check-posed": "323d55403face050e0264728a2d094329e44770843cba85b463583a3a7a4df0d",
+  "check-rest": "c3b27bcb9ba6515da60f5a7443da8edb9de469e0d601d48eaf2cb55ae37372d1",
+  "check-turn": "e3e78f946a15da7ec07980b3b4d8bd2a9b5d47c1fecef7fd2afbb033ba6d4c88",
+  "indices": "838172f1ba13bb0fa1305c74b2159335fb79d29040a4c208622b3e71c51b8dd9",
+  "parents": "a991bc4067318f68abde4d00c50295bd43355b1610d0800e9d9f0bfb191857d8",
+  "reference-average-anny": "6176b07f4ba1a5b4e5d070f56a4d7e812966e6fbc7491cc9a279b504f46f6419",
+  "reference-average-anny-heads": "75d142e4437b9dcde3dfcb52bd83b4ce525aee7945a5943f3d1c3ce489655781",
+  "reference-average-makehuman": "22cd91cdbd914eaf66a22354baa74e5ca9efea77062e1b287ee30d217c739a1d",
+  "reference-heavy-anny": "9195a256e580a5d6145547d05030bf8df4cafc7f31518ad26f42211350cca979",
+  "reference-heavy-anny-heads": "f2592605621595cf5057a7f4b80b4192c0d80e5d3f110c9ebceac79c89e86391",
+  "reference-heavy-makehuman": "ee037cddff8226f9ff9887ddcdc9cd63f727e79dd794ee36ab3e327a082bc1e7",
+  "reference-light-anny": "f1c8ab455bc14f3b31bfad37f168822f85c1758296e69ef06d8f55a53313bdff",
+  "reference-light-anny-heads": "3324963c7dbfbb2da041ff6a5704ac7f8faac3d823d64eb099dfd9fbeec575a0",
+  "reference-light-makehuman": "2a02cd09e4972af0a2117664fb1d7c3e46804d952318b43b66e7a7f48c800fca",
+  "short-average-anny": "1812f47930b5f8bfd18b6657ad4dd5a43cca49ad20054acafd2831a15adb3f39",
+  "short-average-anny-heads": "7debc683c973cc5edb538a52b657575bbfa5873d297abf937324843a218a7426",
+  "short-average-makehuman": "25e91f5677a7d4f5db607d1008f55b2f75df45ac2765eb4a374f4ed764808d0d",
+  "short-heavy-anny": "2a0c9131895bb8b0658b64d7c8d2209c855e2b798238711d7d024783fc52f121",
+  "short-heavy-anny-heads": "76f2fccdc5bc7e3480a89c4f0fa0ecac89729fda408551a25ad714f91aaa1919",
+  "short-heavy-makehuman": "f07bbb2ac35b63afc9fd6747d1f2799d6f1bed5f901b6928c6080544c2ca0247",
+  "short-light-anny": "348ec9f534173e3013e805c8d29e227057889b263df3744ca465d10ad572325f",
+  "short-light-anny-heads": "e5ca481c7cd190b4b3a29e7652d636daf96ddd3f0bbbecd9c6b11809f5bb8ead",
+  "short-light-makehuman": "92a901fe33c106fc4c48f4d855659bc64bf4bc5f7f90c1d355e85b8f961893f2",
+  "tall-average-anny": "8d88a1fe89d437584432bc3cfface40d506bde803ed62704e7960e5d14f252c1",
+  "tall-average-anny-heads": "7b594515f0e144ad1846800edeed47c60d4ad3b49bda5ed568f36e3388612217",
+  "tall-average-makehuman": "459b774e0e52d52a031a83e1babec74841d0ff6e3faf8648e0d75794f521e0d8",
+  "tall-heavy-anny": "f433cd2cb1302694a64deca40ab198e6fd91eb2f876e2d08e93428ab5361b0f5",
+  "tall-heavy-anny-heads": "d3f0185b15ed6dff223f59975a5980d655a44138e20124ada90720bb96d5c415",
+  "tall-heavy-makehuman": "bfbf92e78174bdedfa5002673dfde8a76fab5c64b862d233e49f7c5fa0fbfddc",
+  "tall-light-anny": "f26f2dd939bf4b1fc2cb6fdbba7f9f143e54e45fe62c1345d0f2969c71292e2e",
+  "tall-light-anny-heads": "bd9db80ebab661f6e7366487e2a59346782f12c286f689c7d21da34007cbcf9c",
+  "tall-light-makehuman": "0e4e5ed7040372541c55844d47a4598bbb95939df3dd2cde60f2aa1904e00f68",
+  "triangles": "813c59ba79d891dabd4f657fe042dbc20bf21518b13a59087bd4b5bf0941f7b3",
+  "used": "055241434ffca75255b750dece67c92962296fe272af8ebdb72696cc6d6e06f8",
+  "weights": "60020cd98d20ed94416161dc1ecd7ad485b88617a95bfb79c3fc7f6def03804b"
+ }
+}
