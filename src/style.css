@@ -100,3 +100,6 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
   .walk-pause button,.walk-pause .sources{grid-column:1/-1;justify-self:center}
   .walk-pause p{line-height:1.4;font-size:13px;margin:4px 0 12px}
 }
+
+/* The modal owns the screen and input until the follow camera is restored. */
+.walking.conversation :is(.walk-hud,.walk-toggle,.lighting,.weather) {visibility:hidden}

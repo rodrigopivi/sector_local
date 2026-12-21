@@ -258,5 +258,5 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
-  return {render,advance,target:world.renderTarget,cascades,waitForPipeline}
+  return {get night(){return night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }

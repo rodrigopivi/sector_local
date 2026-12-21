@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": 1,
+  "contentVersion": 3,
+  "cityId": "arequipa",
+  "id": "pilot.mercaderes",
+  "seed": 33,
+  "requiredCapabilities": [
+    "INTERACT"
+  ],
+  "catalog": {
+    "player": "player",
+    "follow": "follow",
+    "resources": [
+      {
+        "id": "stone",
+        "kind": "material",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "stone"
+        }
+      },
+      {
+        "id": "keeper.standard",
+        "kind": "outfit",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "keeper.standard"
+        }
+      },
+      {
+        "id": "subtitles",
+        "kind": "voice",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "subtitles"
+        }
+      },
+      {
+        "id": "keeper.market",
+        "kind": "outfit",
+        "version": 1,
+        "variant": "standard",
+        "source": {
+          "type": "registered",
+          "key": "keeper.market"
+        }
+      }
+    ],
+    "anchors": [
+      {
+        "id": "market.north.pilot",
+        "frame": "world",
+        "x": 122.8,
+        "y": 0,
+        "z": -71.652,
+        "yaw": 3.0856,
+        "ground": "sample",
+        "clearanceM": 0
+      },
+      {
+        "id": "shop.pilot.entry",
+        "frame": "local",
+        "owner": "shop.pilot",
+        "x": 0,
+        "y": 0,
+        "z": -2,
+        "yaw": 0,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "shop.pilot.counter",
+        "frame": "local",
+        "owner": "shop.pilot",
+        "x": 1.8,
+        "y": 0,
+        "z": -0.95,
+        "yaw": 0,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "shop.pilot.stand",
+        "frame": "local",
+        "owner": "shop.pilot",
+        "x": -3.1,
+        "y": 0,
+        "z": -2.9,
+        "yaw": 1.5708,
+        "ground": "sample",
+        "clearanceM": 0.6
+      },
+      {
+        "id": "keeper.pilot.gaze",
+        "frame": "local",
+        "owner": "keeper.pilot",
+        "x": 0,
+        "y": 1.58,
+        "z": 0,
+        "yaw": 0,
+        "ground": "absolute",
+        "clearanceM": 0
+      }
+    ],
+    "factions": [],
+    "climates": [
+      "sunrise"
+    ],
+    "flags": [
+      "pilot.greeted"
+    ]
+  },
+  "records": [
+    {
+      "kind": "frontage",
+      "id": "shop.pilot",
+      "family": "display",
+      "anchor": "market.north.pilot",
+      "seed": 8,
+      "finish": "stone"
+    },
+    {
+      "kind": "resident",
+      "id": "keeper.pilot",
+      "anchor": "shop.pilot.counter",
+      "family": "adult",
+      "seed": 48291,
+      "outfit": "keeper.market",
+      "voice": "subtitles"
+    },
+    {
+      "kind": "bicycle",
+      "id": "bike.pilot",
+      "anchor": "shop.pilot.stand",
+      "frame": "step",
+      "basket": "wire",
+      "paint": "#982f24",
+      "rideable": false
+    },
+    {
+      "kind": "camera",
+      "id": "shot.keeper",
+      "mode": "ots",
+      "target": "keeper.pilot.gaze",
+      "fovDegrees": 50,
+      "blendSeconds": 0.4,
+      "fallback": "follow"
+    },
+    {
+      "kind": "dialogue",
+      "id": "talk.keeper",
+      "lines": [
+        {
+          "id": "line.welcome",
+          "speaker": "keeper.pilot",
+          "text": {
+            "es": "¿Vas a la plaza? Sigue por Mercaderes hasta los portales.",
+            "en": "Heading to the square? Follow Mercaderes to the arcades."
+          }
+        },
+        {
+          "id": "line.reply",
+          "speaker": "player",
+          "text": {
+            "es": "¡Gracias! Ya veo los arcos.",
+            "en": "Thanks! I can see the arches now."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "mission",
+      "id": "mission.greeting",
+      "start": "approach",
+      "steps": [
+        {
+          "id": "approach",
+          "on": "enter",
+          "target": "shop.pilot.entry",
+          "next": "meet"
+        },
+        {
+          "id": "meet",
+          "on": "interact",
+          "target": "keeper.pilot",
+          "shot": "shot.keeper",
+          "dialogue": "talk.keeper",
+          "next": "listen"
+        },
+        {
+          "id": "listen",
+          "on": "dialogueComplete",
+          "target": "talk.keeper",
+          "next": "done"
+        },
+        {
+          "id": "done",
+          "finish": true
+        }
+      ],
+      "triggerZone": "shop.pilot.entry",
+      "weatherOverride": null,
+      "objectiveType": "INTERACT",
+      "unlockReward": {
+        "kind": "flag",
+        "id": "pilot.greeted"
+      }
+    }
+  ]
+}

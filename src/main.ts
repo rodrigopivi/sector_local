@@ -40,11 +40,26 @@ async function start() {
     }
     return
   }
+  const params=new URLSearchParams(location.search)
+  function pilotError(error:unknown){
+    console.warn('Mercaderes',error)
+    const note=document.createElement('output')
+    const path=error instanceof Error&&'at' in error?String(error.at):''
+    note.textContent='Encuentro no disponible · '+path+' '+String(error)
+    note.style.cssText='position:fixed;inset:15% 10% auto;background:#161719ee;color:white;padding:12px;z-index:20'
+    document.body.append(note)
+    setTimeout(()=>note.remove(),8000)
+  }
+  let pilot:Awaited<ReturnType<typeof import('./generative/pilot').pilot>>|undefined
+  if(params.has('pilot')){
+    try{pilot=await (await import('./generative/pilot')).pilot(params.get('pilot')!,params.has('night'))}
+    catch(error){pilotError(error)}
+  }
   status.textContent='Cargando la plaza…'
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     new URLSearchParams(location.search).get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed).catch(error=>{
+  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock).catch(error=>{
     console.error(error)
     status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
     throw error
@@ -135,6 +150,7 @@ async function start() {
   renderer.domElement.dataset.residents='loading'
   const residents=pedestrians({
     west:true,market:true,
+    ...(pilot?{onShared:pilot.onShared}:{}),
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{renderer.domElement.dataset.residents=status},
   })
@@ -152,8 +168,15 @@ async function start() {
     lastX=near.x;lastZ=near.z
     return {x:near.x,z:near.z,speed}
   }
-  const params=new URLSearchParams(location.search)
-  if(params.has('play'))walk.toggleWalk()
+  let encounter:Awaited<ReturnType<NonNullable<typeof pilot>['mount']>>|undefined
+  if(pilot){
+    try{
+      encounter=await pilot.mount({scene,camera,walk,crowd:residents,lighting,reduced:()=>reducedMotion.matches,compile})
+    }catch(error){pilotError(error)}
+  }
+  if((params.has('play')||encounter)&&!walk.feet)walk.toggleWalk()
+  if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
+
   const quality=params.get('quality')
   const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
   renderer.domElement.dataset.paving=low?'low':'streaming'
@@ -214,7 +237,8 @@ async function start() {
       advanceWind(dt,reducedMotion.matches)
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
-      lighting.render(moved)
+      const framing=encounter?.update(dt)
+      lighting.render(moved||framing)
       // Tour presets can jump directly into a draw whose WebGPU pipeline is
       // still being compiled. Warm both streets from the walking spawn only.
       if(walk.feet&&!streetsStarted){

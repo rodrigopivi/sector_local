@@ -14,7 +14,15 @@ import { estimates } from './plaza'
 import { registerWalk } from './debug/hooks'
 import { createRideControl } from './rideControl'
 
+export interface Encounter {
+  spawn:{x:number,z:number}
+  obstacles:Block[]
+  interact:()=>boolean
+  prompt:()=>string
+}
+
 export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void){
+  let encounter:Encounter|undefined,suspended=false
   const toggle=document.createElement('button')
   toggle.className='walk-toggle'
   toggle.textContent='Caminar'
@@ -77,6 +85,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
         canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
         return
       }
+      if(encounter?.interact())return
       if(getOn()){
         canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
         return
@@ -108,7 +117,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   let changed=false
   function orbit(dx:number,dy:number){
     if(!rig)return false
-    if(pause.open)return true
+    if(pause.open||suspended)return true
     const speed=settings.sensitivity/100
     rig.orbit(dx*speed,dy*speed)
     changed=true
@@ -166,7 +175,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(locked())orbit(e.movementX,e.movementY)
   })
   canvas.addEventListener('wheel',e=>{
-    if(!rig || pause.open || e.ctrlKey)return
+    if(!rig || suspended || pause.open || e.ctrlKey)return
     e.preventDefault()
     rig.zoom(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))
     changed=true
@@ -193,7 +202,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       restore()
       return
     }
-    player=createTraversal(estimates.bays,estimates.floor)
+    player=createTraversal(estimates.bays,estimates.floor,encounter?.spawn)
+    if(encounter)player.setObstacles(encounter.obstacles)
     ride.attach(player.blocks)
     scene.add(actor.root)
     rig=followCamera(camera,player.blocks)
@@ -227,7 +237,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   pause.querySelector('button')!.onclick=togglePause
   pause.oncancel=e=>{e.preventDefault();togglePause()}
   window.addEventListener('keydown',e=>{
-    if(!player || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
+    if(!player || suspended || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
     if(e.code==='KeyP'){e.preventDefault();togglePause();return}
     if(pause.open)return
     if(e.code==='Escape'){
@@ -293,7 +303,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   stick.onlostpointercapture=e=>{if(pointer===e.pointerId)release()}
   const down=(action:Action)=>Number(actions.down(action))
   function advance(dt:number,vehicle?:Block){
-    if(!player || !rig)return false
+    if(!player || !rig || suspended)return false
     if(noticeTime>0){
       noticeTime-=dt
       if(noticeTime<=0)notice.textContent=''
@@ -302,8 +312,14 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const forward=down('forward')-down('back')-stickY
     if(ride.riding)return pedal(dt,side,vehicle)
     // Offer the nearest parked bicycle.
-    const near=!!ride.nearest(player.feet)
-    if(near && !prompting){announce('E · Subir a la bicicleta');noticeTime=Infinity;prompting=true;explore.textContent='Subir'}
+    const offer=encounter?.prompt()
+    const near=!!offer||!!ride.nearest(player.feet)
+    if(near && (!prompting||!noticeTime||explore.textContent!==(offer||'Subir'))){
+      announce('E · '+(offer||'Subir a la bicicleta'))
+      noticeTime=Infinity
+      prompting=true
+      explore.textContent=offer||'Subir'
+    }
     else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent='Explorar'}
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
@@ -328,7 +344,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   // Riding: the stick and keys drive the bicycle, not the walker.
   function pedal(dt:number,side:number,vehicle?:Block){
-    if(!player || !rig)return false
+    if(!player || !rig || suspended)return false
     const clamp=(v:number)=>Math.min(1,Math.max(0,v))
     const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
       steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
@@ -366,6 +382,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       ride.forceOff()
       setRiding(false)
       player=createTraversal(estimates.bays,estimates.floor,{x,z})
+      if(encounter)player.setObstacles(encounter.obstacles)
       ride.attach(player.blocks)
       rig=followCamera(camera,player.blocks)
       actor.reset(yaw)
@@ -388,5 +405,31 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     },
   })
   // Read-only feet position while walking, for ambient reactions such as pigeons (ART_04).
-  return {advance,orbit,toggleWalk,character:actor.root,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
+  function install(next:Encounter){
+    encounter=next
+    player?.setObstacles(next.obstacles)
+    return ()=>{
+      if(encounter!==next)return
+      encounter=undefined
+      player?.setObstacles([])
+    }
+  }
+  function suspend(){
+    suspended=true
+    document.body.classList.add('conversation')
+    prompting=false
+    notice.textContent=''
+    explore.textContent='Explorar'
+    clear()
+    if(locked())document.exitPointerLock()
+    return ()=>{
+      document.body.classList.remove('conversation')
+      clear()
+      suspended=false
+      changed=true
+    }
+  }
+  return {install,suspend,announce,get blocks(){return player?.blocks},
+    get onFoot(){return !!player&&!player.airborne&&!ride.riding},
+    advance,orbit,toggleWalk,character:actor.root,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

@@ -278,6 +278,17 @@ export function groundSampler({bays,floor}=portalDimensions){
 
 export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   const {blocks,galleries,select}=collisionLayout(bays,floor)
+  // Gallery transitions rebuild blocks in place. Reinsert session obstacles
+  // only on returning to ground level, preserving the array held by the rig.
+  let obstacles:readonly Block[]=[]
+  function setObstacles(next:readonly Block[]){
+    for(const b of obstacles){
+      const i=blocks.indexOf(b)
+      if(i>=0)blocks.splice(i,1)
+    }
+    obstacles=next
+    if(level===0)blocks.push(...obstacles)
+  }
   let stairPace=0
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
@@ -305,6 +316,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
             level=next
             building=level?edge:undefined
             select(edge,level)
+            if(level===0)blocks.push(...obstacles)
           }
           return .08+(upper?floor:0)+s.ramp(depth)
         }
@@ -449,5 +461,5 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The active collision floor can differ from the character's height on stairs.
   if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
-  return {feet,step,stop,blocks,get airborne(){return !grounded},get pace(){return pace},get held(){return held}}
+  return {feet,step,stop,blocks,setObstacles,get airborne(){return !grounded},get pace(){return pace},get held(){return held}}
 }

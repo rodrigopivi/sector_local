@@ -37,7 +37,7 @@ export const estimates = {
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()
-export async function plazaScene(detailed:boolean) {
+export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marketBuildings>[1]) {
   const scene = new Scene()
   const camera = new PerspectiveCamera(56,1,.25,42000)
   // Batch each shared shape, including differently colored instances.
@@ -77,7 +77,7 @@ export async function plazaScene(detailed:boolean) {
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   const west=buildCatalina(sillar,garden.plantTrees)
   const cross=crossBuildings(sillar)
-  const market=marketBuildings(sillar)
+  const market=marketBuildings(sillar,stock)
   furnish(market.group,garden.kit,garden.plantTrees)
   const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights])
   slabs.emissiveNode=pathPools().add(pools)

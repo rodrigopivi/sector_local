@@ -815,6 +815,8 @@ export function residentMesh(data:M.Data,look:Look){
 }
 
 export interface Options{market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
+  /** Borrow parsed bodies once the first mesh can lend its atlas materials. */
+  onShared?:(data:M.Data|undefined)=>void
   /** Baked body data. Without it the browser fetches residents.bin. */
   data?:M.Data
   onLoad?:(status:'ready'|'failed')=>void}
@@ -1019,18 +1021,21 @@ export function pedestrians(options:Options={}){
         if(i)await new Promise(resolve=>setTimeout(resolve,0))
         if(signal.aborted)return
         add(i,data)
+        if(i===0)options.onShared?.(data)
         write(i,sim.people[i]!,view)
         shadow.instanceMatrix.needsUpdate=true
       }
       complete()
     }catch(error){
       if(signal.aborted)return
+      options.onShared?.(undefined)
       options.onLoad?.('failed')
       console.warn('Residentes:',error)
     }
   }
   if(options.data){
     for(let i=0;i<n;i++)add(i,options.data)
+    options.onShared?.(options.data)
     complete()
   }else if(typeof document!=='undefined'){
     if(document.readyState==='complete')void start()
@@ -1041,6 +1046,7 @@ export function pedestrians(options:Options={}){
   return {
     root,
     people:sim.people,
+    blocks:sim.blocks,
     rigs,
     meshes,
     get ready(){return ready},

@@ -1,0 +1,38 @@
+// Rebuild only the registered local packs. No Vite/engine rebuild is required.
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {pathToFileURL,fileURLToPath} from 'node:url'
+import {prepare} from './compile.mjs'
+import {validatePack} from '../../src/generative/validate.ts'
+import {city} from '../../src/generative/pilotCity.ts'
+const file=name=>new URL('../../content/pilot/'+name+'.json',import.meta.url)
+const read=name=>readFileSync(file(name),'utf8')
+export function assemble(){
+  const keeper=JSON.parse(read('keeper'))
+  const header={schemaVersion:1,generatorVersion:1,contentVersion:2,cityId:'arequipa',
+    id:'pilot.mercaderes',seed:33,requiredCapabilities:['INTERACT']}
+  const records=[read('shop'),JSON.stringify(keeper.record),...['bicycle','camera','dialogue','mission'].map(read)]
+  const text=JSON.stringify(header).slice(0,-1)+',"catalog":'+read('catalog')+',"records":['+records.join(',')+']}'
+  return validatePack(text,city)
+}
+export function evening(day){
+  const preset=JSON.parse(read('variants/night'))
+  const pack=structuredClone(day)
+  pack.records.find(r=>r.kind==='resident').outfit=preset.outfit
+  pack.records.find(r=>r.kind==='dialogue').lines[0].text=preset.greeting
+  return validatePack(JSON.stringify(pack),city)
+}
+export function packages(){
+  const day=prepare(fileURLToPath(file('index')),city)
+  const alt=prepare(fileURLToPath(file('variants/portales')),city)
+  const night=new Map(day.files)
+  night.set('pack.json',JSON.stringify(evening(JSON.parse(day.files.get('pack.json'))))+'\n')
+  return {mercaderes:day.files,night,portales:alt.files}
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  writeFileSync(file('index'),JSON.stringify(assemble(),null,2)+'\n')
+  for(const [name,files] of Object.entries(packages())){
+    const dir=new URL('../../public/pilot/'+name+'/',import.meta.url)
+    mkdirSync(dir,{recursive:true})
+    for(const [path,text] of files)writeFileSync(new URL(path,dir),text)
+  }
+}
