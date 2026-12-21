@@ -14,8 +14,8 @@ This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE
 
 | Order | Work | Integration boundary |
 |---|---|---|
-| After adoption | [SZ_01](todo/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) · B3 shared city policy | Establish the installed catalog before expanding authoring. |
-| Alongside city work | [GEN_34](todo/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) · B5 launch recovery | Own the failed launch path. Serialize main.ts edits with CORE_05. |
+| After adoption | [SZ_01](in-progress/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) · B3 shared city policy | Establish the installed catalog before expanding authoring. |
+| Alongside city work | [GEN_34](in-progress/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) · B5 launch recovery | Own the failed launch path. Serialize main.ts edits with CORE_05. |
 | Author tools | [GEN_35](todo/GEN_35_IDENTIFY_SOURCE_RECORDS_IN_VALIDATION_ERRORS.md) · B4 source diagnostics | Coordinate compiler edits with SZ_01. |
 | After city bindings | [GEN_36](todo/GEN_36_BIND_DIALOGUE_GESTURES_AND_SPEAKER_NAMES.md) · B1 and B2 dialogue | Reserve pilot.ts separately from scenario wiring. |
 | After city bindings | [GEN_37](todo/GEN_37_EXPOSE_RESIDENT_AND_BICYCLE_OVERRIDES.md) · B6 scenario overrides | Reuse GEN_04 and retain the existing pack format where possible. |

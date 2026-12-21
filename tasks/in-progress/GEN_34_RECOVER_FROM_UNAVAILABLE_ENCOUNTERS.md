@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: QA_28, GEN_33
 Priority: required
-Owner: unassigned
+Owner: iris
+Writes: src/main.ts, src/generative/launchRecovery.ts, tests/gen_34.test.mjs, tasks/evidence/GEN_34
 Blocked by: none
 
 ## Outcome
