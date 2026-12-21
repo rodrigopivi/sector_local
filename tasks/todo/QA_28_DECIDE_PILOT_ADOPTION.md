@@ -1,7 +1,7 @@
 # QA_28 — Decide pilot adoption
 
 Milestone: A3
-Depends on: GEN_12
+Depends on: GEN_12, CORE_21
 Priority: required
 Owner: unassigned
 Writes: tools/generative/pilotReview.mjs, tasks/evidence/QA_28
