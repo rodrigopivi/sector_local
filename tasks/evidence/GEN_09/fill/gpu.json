@@ -1,0 +1,47 @@
+{
+ "tag": "gpu",
+ "backend": "gpu",
+ "revision": "243ee1526d243803019a4560bdf9ba3cfb80aa03",
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "poses": {
+  "pilot-ots": [
+   121.246,
+   1.61,
+   -68.584,
+   120.95,
+   1.57,
+   -70.804,
+   57
+  ]
+ },
+ "errors": [],
+ "backendName": "WebGPU",
+ "hardware": {
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "webgl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+  "webgpu": {
+   "vendor": "apple",
+   "architecture": "metal-3",
+   "fallback": false
+  }
+ },
+ "rainEye": [
+  121.2460535414824,
+  1.61,
+  -68.58393737548944,
+  57
+ ],
+ "rain-pilot-ots": {
+  "frames": 3,
+  "frameMedianMs": 16.7,
+  "frameP95Ms": 16.7,
+  "frameMaxMs": 16.7,
+  "drawsMedian": 150,
+  "cpuMedianMs": 3,
+  "cpuP95Ms": 3.3,
+  "triangles": 1732884,
+  "calls": null
+ }
+}
