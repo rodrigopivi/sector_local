@@ -22,10 +22,10 @@ Wire the six existing records into one opt-in local pilot from a single entry po
 
 ## Acceptance
 
-- [ ] Walk and use touch to approach, speak, switch view, skip or finish and reload. Cancel at each stage, revisit ten times and prove one shopkeeper, one bicycle obstacle and one reward. Preserve free walking and riding outside.
-- [ ] Run a second valid pack using only data changes. Test invalid pack fallback, actor and camera cleanup, no debug hooks in production and no unrequested pilot resources on the ordinary route.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [x] Walk and use touch to approach, speak, switch view, skip or finish and reload. Cancel at each stage, revisit ten times and prove one shopkeeper, one bicycle obstacle and one reward. Preserve free walking and riding outside.
+- [x] Run a second valid pack using only data changes. Test invalid pack fallback, actor and camera cleanup, no debug hooks in production and no unrequested pilot resources on the ordinary route.
+- [x] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 
-Pending. Save commands, inputs, revision, results and remaining risks in `tasks/evidence/GEN_12/README.md`. Next consumer — QA_28.
+2026-12-21 • caf2cc2, 0393752 • [Playable route, matched views, commands and measurements](../evidence/GEN_12/README.md). Two pack revisions plus a night preset, isolated pilot save, reversible camera, inspection, keyboard and touch, ten cancellations and ten teardown cycles. Build and four focused tests passed. Final concurrent run 674/677, all three failures passed individually. Headless only. Check cold WebGL 2 startup, debug teleport timing and device coverage at QA_28 before adoption.
