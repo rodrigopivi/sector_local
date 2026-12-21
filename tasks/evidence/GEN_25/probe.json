@@ -1,0 +1,52 @@
+{
+  "model_sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "file_bytes": 53838789,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "vertices": 17821,
+  "triangles": 35324,
+  "components": [
+    "skin",
+    "left_eye",
+    "right_eye",
+    "upper_teeth_and_gums",
+    "lower_teeth_and_gums",
+    "tongue"
+  ],
+  "identity": 253,
+  "expression": 383,
+  "dense_position_bases_bytes": 136009872,
+  "joints": 4,
+  "neutral_bounds_m": [
+    [
+      -0.12777356803417206,
+      0.06556179374456406,
+      -0.09221039712429047
+    ],
+    [
+      0.127635657787323,
+      0.40711015462875366,
+      0.14650166034698486
+    ]
+  ],
+  "eye_spacing_mm": 61.70534896850586,
+  "unique_samples": 32,
+  "seed0_sha256": "47da7b72b418e5effae3850ed95bea3fe3d9dd35d537f72283315dd186763884",
+  "expression_max_delta_mm": 7.931578159332275,
+  "load_ms": 138.54,
+  "warm_ms_median_p95": [
+    1.259,
+    1.598
+  ],
+  "positions_only": {
+    "single_float32_bytes": 213852,
+    "base_plus_16_int16_modes_bytes": 1924732,
+    "shared_gzip6_bytes": 1628817,
+    "baked_gzip6_bytes_with_base_32": 3044994,
+    "shared_bytes_with_weights_32": 1630865,
+    "first_shared_win_count": 17,
+    "float32_bytes_per_identity": 64,
+    "reconstruction_max_mm": 0.0004479806812014431
+  }
+}
