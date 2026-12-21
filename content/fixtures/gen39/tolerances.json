@@ -1,0 +1,10 @@
+{
+  "note": "Declared on 2026-12-21 before any retarget was measured. World metres at each resident's stature.",
+  "roundTripDegrees": 0.01,
+  "roundTripMillimetres": 0.05,
+  "orientationDegrees": 0.01,
+  "soleMillimetres": 2,
+  "ankleMillimetres": 2,
+  "stridePercent": 1,
+  "armReachPercent": 2
+}

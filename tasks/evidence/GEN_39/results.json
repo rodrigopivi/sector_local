@@ -1,0 +1,370 @@
+{
+ "schema": 1,
+ "tolerances": {
+  "note": "Declared on 2026-12-21 before any retarget was measured. World metres at each resident's stature.",
+  "roundTripDegrees": 0.01,
+  "roundTripMillimetres": 0.05,
+  "orientationDegrees": 0.01,
+  "soleMillimetres": 2,
+  "ankleMillimetres": 2,
+  "stridePercent": 1,
+  "armReachPercent": 2
+ },
+ "clips": {
+  "asymmetric": {
+   "short": {
+    "pass": true,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.27816,
+    "armReachPercent": 0.00035,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.41656,
+    "rootSpeedRatio": 0.89555
+   },
+   "reference": {
+    "pass": true,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.46645,
+    "rootSpeedRatio": 1
+   },
+   "tall": {
+    "pass": true,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.38089,
+    "armReachPercent": 0.00154,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.53744,
+    "rootSpeedRatio": 1.14782
+   }
+  },
+  "stride": {
+   "short": {
+    "pass": true,
+    "roundTripDegrees": 0.00001,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00005,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0.02536,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.48072,
+    "rootSpeedRatio": 0.82834
+   },
+   "reference": {
+    "pass": true,
+    "roundTripDegrees": 0.00001,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00006,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0.02554,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.53679,
+    "rootSpeedRatio": 0.92496
+   },
+   "tall": {
+    "pass": true,
+    "roundTripDegrees": 0.00001,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00007,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0.02476,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.61614,
+    "rootSpeedRatio": 1.06169
+   }
+  },
+  "relaxed": {
+   "short": {
+    "pass": true,
+    "roundTripDegrees": 0.00001,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00005,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0.00612,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.48072,
+    "rootSpeedRatio": 0.82834
+   },
+   "reference": {
+    "pass": true,
+    "roundTripDegrees": 0.00001,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00006,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0.00616,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.53679,
+    "rootSpeedRatio": 0.92496
+   },
+   "tall": {
+    "pass": true,
+    "roundTripDegrees": 0.00001,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00007,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0.00598,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.61614,
+    "rootSpeedRatio": 1.06169
+   }
+  }
+ },
+ "copyOnly": {
+  "asymmetric": {
+   "short": {
+    "pass": true,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0,
+    "ankleMillimetres": 0.37253,
+    "stridePercent": 0.30088,
+    "armReachPercent": 0.00035,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.41647,
+    "rootSpeedRatio": 0.89555
+   },
+   "reference": {
+    "pass": true,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0,
+    "ankleMillimetres": 0,
+    "stridePercent": 0,
+    "armReachPercent": 0,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.46645,
+    "rootSpeedRatio": 1
+   },
+   "tall": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0,
+    "ankleMillimetres": 4.35887,
+    "stridePercent": 0.6708,
+    "armReachPercent": 0.00154,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.53899,
+    "rootSpeedRatio": 1.14782
+   }
+  },
+  "stride": {
+   "short": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 1.26711,
+    "ankleMillimetres": 7.92493,
+    "stridePercent": 0.11816,
+    "armReachPercent": 0.02536,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.48129,
+    "rootSpeedRatio": 0.82834
+   },
+   "reference": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 1.35534,
+    "ankleMillimetres": 8.4767,
+    "stridePercent": 0.11318,
+    "armReachPercent": 0.02554,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.5374,
+    "rootSpeedRatio": 0.92496
+   },
+   "tall": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.68324,
+    "ankleMillimetres": 4.27325,
+    "stridePercent": 0.04971,
+    "armReachPercent": 0.02476,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.61645,
+    "rootSpeedRatio": 1.06169
+   }
+  },
+  "relaxed": {
+   "short": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 1.26711,
+    "ankleMillimetres": 7.92493,
+    "stridePercent": 0.11816,
+    "armReachPercent": 0.00612,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.48129,
+    "rootSpeedRatio": 0.82834
+   },
+   "reference": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 1.35534,
+    "ankleMillimetres": 8.4767,
+    "stridePercent": 0.11318,
+    "armReachPercent": 0.00616,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.5374,
+    "rootSpeedRatio": 0.92496
+   },
+   "tall": {
+    "pass": false,
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.68324,
+    "ankleMillimetres": 4.27325,
+    "stridePercent": 0.04971,
+    "armReachPercent": 0.00598,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.61645,
+    "rootSpeedRatio": 1.06169
+   }
+  }
+ },
+ "shipped": {
+  "short": {
+   "limitBreaks": [],
+   "to-reference": {
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00006,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.08263,
+    "armReachPercent": 0.00023,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.60914,
+    "rootSpeedRatio": 1.11664
+   },
+   "to-tall": {
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00007,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.19577,
+    "armReachPercent": 0.00078,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.69998,
+    "rootSpeedRatio": 1.2817
+   }
+  },
+  "reference": {
+   "limitBreaks": [],
+   "to-short": {
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00005,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.08383,
+    "armReachPercent": 0.00023,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.53678,
+    "rootSpeedRatio": 0.89555
+   },
+   "to-tall": {
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.00006,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.11479,
+    "armReachPercent": 0.00101,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.68936,
+    "rootSpeedRatio": 1.14782
+   }
+  },
+  "tall": {
+   "limitBreaks": [],
+   "to-short": {
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.1709,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.20319,
+    "armReachPercent": 0.00078,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.52409,
+    "rootSpeedRatio": 0.78021
+   },
+   "to-reference": {
+    "roundTripDegrees": 0,
+    "roundTripMillimetres": 0,
+    "orientationDegrees": 0,
+    "soleMillimetres": 0.19064,
+    "ankleMillimetres": 0,
+    "stridePercent": 0.11743,
+    "armReachPercent": 0.00101,
+    "shortMillimetres": 0,
+    "limitBreaks": 0,
+    "stepMetres": 0.58572,
+    "rootSpeedRatio": 0.87121
+   }
+  }
+ }
+}
