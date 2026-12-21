@@ -7,9 +7,10 @@
 // pack, binds keeper.pilot with content/pilot/keeper.json and assembles the
 // keeper on the crowd's own atlases. Outfit B is a second author's scenario
 // override to the registered keeper.market outfit. Each outfit is captured
-// in three views, then disposed. A control frame without the keeper precedes
-// them. Only the capture adds the keeper: no source file changes. As in
-// GEN_09, one existing shopper stands in for the player at the counter.
+// in three views, then disposed. Control frames without the keeper come
+// before and after them; the second shows time-dependent rain passes. Only
+// the capture adds the keeper: no source file changes. As in GEN_09, one
+// existing shopper stands in for the player at the counter.
 import {mkdirSync,existsSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {resolve} from 'node:path'
@@ -169,7 +170,8 @@ try{
           await p.waitForTimeout(2500)
         }
         // Controls before and after both outfits separate the keeper from time-dependent passes.
-        const motion=label==='dawn'?[['keeper.standard','turn',['full']],['keeper.standard','wave',['mid']]]:[]
+        // Motion frames (turn, wave) once, at dawn on WebGPU.
+        const motion=label==='dawn' && backend==='gpu'?[['keeper.standard','turn',['full']],['keeper.standard','wave',['mid']]]:[]
         for(const [outfit,name,views] of [[null,'control'],['keeper.standard','standard'],['keeper.market','market'],[null,'after'],...motion]){
           const run=report.runs[label+'-'+name]={}
           if(outfit)Object.assign(run,await p.evaluate(cast,[outfit,views?name:null]))
@@ -182,7 +184,8 @@ try{
             const perf=await p.evaluate(()=>window.__aqpDebug.perf())
             Object.assign(run[view],stats(await p.evaluate(()=>window.qaFrames)),
               {triangles:perf.triangles,calls:perf.drawCalls,textures:perf.textures,geometries:perf.geometries})
-            await p.screenshot({path:`${out}/${backend}-${label}-${name}-${view}.jpg`,quality:82})
+            // The trailing control is kept as numbers only.
+            if(name!=='after')await p.screenshot({path:`${out}/${backend}-${label}-${name}-${view}.jpg`,quality:72})
             console.log(backend,label,name,view,run[view].draws,run[view].frameMedianMs,'tex',perf.textures)
           }
           if(outfit)run.disposed=await p.evaluate(()=>{
