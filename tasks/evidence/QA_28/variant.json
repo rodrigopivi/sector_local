@@ -1,0 +1,243 @@
+{
+  "catalog": {
+    "anchors": [
+      {
+        "clearanceM": 0,
+        "frame": "local",
+        "ground": "absolute",
+        "id": "keeper.pilot.gaze",
+        "owner": "keeper.pilot",
+        "x": 0,
+        "y": 1.58,
+        "yaw": 0,
+        "z": 0
+      },
+      {
+        "clearanceM": 0,
+        "frame": "world",
+        "ground": "sample",
+        "id": "market.north.pilot",
+        "x": 122.8,
+        "y": 0,
+        "yaw": 3.0856,
+        "z": -71.652
+      },
+      {
+        "clearanceM": 0.6,
+        "frame": "local",
+        "ground": "sample",
+        "id": "shop.pilot.counter",
+        "owner": "shop.pilot",
+        "x": 1.8,
+        "y": 0,
+        "yaw": 0,
+        "z": -0.95
+      },
+      {
+        "clearanceM": 0.6,
+        "frame": "local",
+        "ground": "sample",
+        "id": "shop.pilot.entry",
+        "owner": "shop.pilot",
+        "x": 0,
+        "y": 0,
+        "yaw": 0,
+        "z": -2
+      },
+      {
+        "clearanceM": 0.6,
+        "frame": "local",
+        "ground": "sample",
+        "id": "shop.pilot.stand",
+        "owner": "shop.pilot",
+        "x": -3.1,
+        "y": 0,
+        "yaw": 1.5708,
+        "z": -2.9
+      }
+    ],
+    "climates": [
+      "sunrise"
+    ],
+    "factions": [],
+    "flags": [
+      "pilot.greeted"
+    ],
+    "follow": "follow",
+    "player": "player",
+    "resources": [
+      {
+        "id": "keeper.market",
+        "kind": "outfit",
+        "source": {
+          "key": "keeper.market",
+          "type": "registered"
+        },
+        "variant": "standard",
+        "version": 1
+      },
+      {
+        "id": "keeper.standard",
+        "kind": "outfit",
+        "source": {
+          "key": "keeper.standard",
+          "type": "registered"
+        },
+        "variant": "standard",
+        "version": 1
+      },
+      {
+        "id": "stone",
+        "kind": "material",
+        "source": {
+          "key": "stone",
+          "type": "registered"
+        },
+        "variant": "standard",
+        "version": 1
+      },
+      {
+        "id": "subtitles",
+        "kind": "voice",
+        "source": {
+          "key": "subtitles",
+          "type": "registered"
+        },
+        "variant": "standard",
+        "version": 1
+      }
+    ]
+  },
+  "cityId": "arequipa",
+  "contentVersion": 4,
+  "generatorVersion": 1,
+  "id": "pilot.mercaderes",
+  "records": [
+    {
+      "anchor": "shop.pilot.stand",
+      "basket": "none",
+      "frame": "step",
+      "id": "bike.pilot",
+      "kind": "bicycle",
+      "paint": "#a3402b",
+      "rideable": false
+    },
+    {
+      "anchor": "shop.pilot.counter",
+      "family": "adult",
+      "id": "keeper.pilot",
+      "kind": "resident",
+      "outfit": "keeper.market",
+      "seed": 48291,
+      "voice": "subtitles"
+    },
+    {
+      "id": "mission.greeting",
+      "kind": "mission",
+      "objectiveType": "INTERACT",
+      "start": "approach",
+      "steps": [
+        {
+          "id": "approach",
+          "next": "meet",
+          "on": "enter",
+          "target": "shop.pilot.entry"
+        },
+        {
+          "dialogue": "talk.keeper",
+          "id": "meet",
+          "next": "listen",
+          "on": "interact",
+          "shot": "shot.keeper",
+          "target": "keeper.pilot"
+        },
+        {
+          "id": "listen",
+          "next": "done",
+          "on": "dialogueComplete",
+          "target": "talk.keeper"
+        },
+        {
+          "finish": true,
+          "id": "done"
+        }
+      ],
+      "triggerZone": "shop.pilot.entry",
+      "unlockReward": {
+        "id": "pilot.greeted",
+        "kind": "flag"
+      },
+      "weatherOverride": null
+    },
+    {
+      "anchor": "market.north.pilot",
+      "family": "display",
+      "finish": "stone",
+      "id": "shop.pilot",
+      "kind": "frontage",
+      "seed": 1540
+    },
+    {
+      "blendSeconds": 0.9,
+      "fallback": "follow",
+      "fovDegrees": 44,
+      "id": "shot.keeper",
+      "kind": "camera",
+      "mode": "ots",
+      "target": "keeper.pilot.gaze"
+    },
+    {
+      "id": "talk.keeper",
+      "kind": "dialogue",
+      "lines": [
+        {
+          "id": "line.hello",
+          "speaker": "keeper.pilot",
+          "gesture": "wave",
+          "text": {
+            "es": "¡Pase, pase! Aquí mirar no cuesta nada. ¿Busca la plaza o algo que abrigue?",
+            "en": "Come in, come in! Looking costs nothing here. After the plaza, or something warm?"
+          }
+        },
+        {
+          "id": "line.ask",
+          "speaker": "player",
+          "text": {
+            "es": "La plaza, por favor.",
+            "en": "The plaza, please."
+          }
+        },
+        {
+          "id": "line.route",
+          "speaker": "keeper.pilot",
+          "gesture": "nod",
+          "text": {
+            "es": "Siga derecho hasta la catedral de sillar. Si llega al volcán, ya se pasó.",
+            "en": "Straight on to the sillar cathedral. If you reach the volcano, you have gone too far."
+          }
+        },
+        {
+          "id": "line.thanks",
+          "speaker": "player",
+          "text": {
+            "es": "Gracias. ¿Y las telas?",
+            "en": "Thanks. And the textiles?"
+          }
+        },
+        {
+          "id": "line.joke",
+          "speaker": "keeper.pilot",
+          "text": {
+            "es": "Otro día se las enseño. Hoy solo vendo indicaciones, y esas van por la casa.",
+            "en": "Another day I will show you. Today I only sell directions, and those are on the house."
+          }
+        }
+      ]
+    }
+  ],
+  "requiredCapabilities": [
+    "INTERACT"
+  ],
+  "schemaVersion": 1,
+  "seed": 33
+}
