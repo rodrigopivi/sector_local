@@ -1,0 +1,47 @@
+{
+  "status": "planning-only",
+  "cityId": "arequipa",
+  "missions": [
+    {
+      "id": "M01",
+      "title": "Operation Clean Plaza",
+      "triggerZone": "plaza.admin",
+      "weatherOverride": "brightDay",
+      "objectiveType": "DESTROY_N",
+      "parameters": {
+        "event": "flockCleared",
+        "distinctBy": "homeId",
+        "targets": ["south", "west", "east", "north"],
+        "required": "all",
+        "attemptAccess": ["airRifle", "missionAim"]
+      },
+      "unlockReward": {
+        "id": "opening.flock",
+        "equipmentPolicy": "design.airRifleOrSilencedPistol",
+        "cash": "balance.m01",
+        "bonus": "balance.m01Clean"
+      },
+      "next": "M02"
+    },
+    {
+      "id": "M02",
+      "title": "Tourist Takedown",
+      "triggerZone": "fountain.north",
+      "weatherOverride": "sunnyAfternoon",
+      "objectiveType": "WAYPOINT_CHASE",
+      "parameters": {
+        "route": "flores.passage.study",
+        "runner": "pickup.runner",
+        "gear": "tourist.gear",
+        "attemptAccess": ["sprintTackle", "missionDisable"],
+        "stops": ["sprintTackle", "disable"],
+        "completion": "gearRecovered"
+      },
+      "unlockReward": {
+        "id": "opening.recovery",
+        "abilities": ["sprintTackle", "staminaUpgrade"]
+      },
+      "next": "M03"
+    }
+  ]
+}
