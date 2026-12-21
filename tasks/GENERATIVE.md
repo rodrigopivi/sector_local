@@ -2,14 +2,14 @@
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
-**Start GEN_01 on local main.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+**Next is GEN_03 using the [frozen v1 contract](../content/schema/README.md).** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
 This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
 ## Kickoff
 
-1. At the canonical checkout run `git status -sb`, `git worktree list`, `python3 tasks/check.py` and `node tasks/generative/probe.mjs`. Inspect the [pilot example](generative/pilot.example.json), [GEN_01](todo/GEN_01_FREEZE_THE_PILOT_CONTRACT.md), TASK.md and [progression contract](../src/progression/README.md). Claim GEN_01 with `python3 tasks/dispatch.py claim GEN_01 codex`, review and commit the claim before edits. Keep code in the assigned checkout. The example is a design fixture, not yet accepted game content.
-2. Freeze the contract, valid and invalid examples and key limits first. Build no player-facing features on an unsettled format. The current TypeScript build is strict. Start with JSON and existing tooling. If a validator needs a new package, decide scope explicitly before changing dependencies. Defer YAML until it can normalize to the same validated representation.
+1. At the canonical checkout run `git status -sb`, `git worktree list`, `python3 tasks/check.py` and `node tasks/generative/probe.mjs`. Inspect the [pilot example](generative/pilot.example.json), [GEN_01](done/GEN_01_FREEZE_THE_PILOT_CONTRACT.md), TASK.md and [progression contract](../src/progression/README.md). Check the active board and commit the next claim before editing. Keep code in the assigned checkout. The example is a design fixture, not yet accepted game content.
+2. Use the [GEN_01 conformance corpus](evidence/GEN_01/README.md) for the compiler. Build no player-facing features on an unsettled format. The current TypeScript build is strict. Start with JSON and existing tooling. If a validator needs a new package, decide scope explicitly before changing dependencies. Defer YAML until it can normalize to the same validated representation.
 3. Use main with [ENV_58](evidence/ENV_58/README.md) integrated for GEN_02. Capture the real pilot reference in a separate worktree. Check the shop and bike anchors before GEN_06.
 4. At every handoff, check dependencies and literal write paths again. Use [dispatch and review rules](PARALLEL.md). Only committed claims reserve files. Keep independent output roots and ports. Serialize GPU timing runs even with isolated checkouts. If both workers need a shared change, the coordinator assigns one owner and records the interface first.
 
@@ -78,8 +78,8 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 | Card | Workstream | Deliverable | Needs | Suggested lead |
 |---|---|---|---|---|
-| [GEN_01](todo/GEN_01_FREEZE_THE_PILOT_CONTRACT.md) | 1. Definition format and validation | Freeze the pilot contract | CORE_17, QA_22, CORE_04 | Codex |
-| [GEN_02](todo/GEN_02_PIN_MERCADERES_REFERENCE_OUTPUTS.md) | 1. Definition format and validation | Pin Mercaderes reference outputs | ENV_58, CORE_17 | Iris |
+| [GEN_01](done/GEN_01_FREEZE_THE_PILOT_CONTRACT.md) | 1. Definition format and validation | Freeze the pilot contract | CORE_17, QA_22, CORE_04 | Codex |
+| [GEN_02](in-progress/GEN_02_PIN_MERCADERES_REFERENCE_OUTPUTS.md) | 1. Definition format and validation | Pin Mercaderes reference outputs | ENV_58, CORE_17 | Iris |
 | [GEN_03](todo/GEN_03_COMPILE_AND_VALIDATE_PACKS.md) | 1. Definition format and validation | Compile and validate packs | GEN_01 | Codex |
 | [GEN_04](todo/GEN_04_RESOLVE_STABLE_IDENTITIES_AND_DEFAULTS.md) | 2. Determinism and resource ownership | Resolve stable identities and defaults | GEN_01 | Iris |
 | [GEN_05](todo/GEN_05_OWN_SCENE_RESOURCES_AND_TEARDOWN.md) | 2. Determinism and resource ownership | Own scene resources and teardown | GEN_01, CORE_17 | Codex |
