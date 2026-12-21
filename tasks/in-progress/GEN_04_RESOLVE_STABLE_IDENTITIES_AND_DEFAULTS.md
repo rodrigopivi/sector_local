@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_01
 Priority: required
-Owner: unassigned
+Owner: iris
 Writes: src/generative/identity.ts, src/generative/resolve.ts, content/fixtures/gen04, tests/gen_04.test.mjs, tasks/evidence/GEN_04
 Blocked by: none
 

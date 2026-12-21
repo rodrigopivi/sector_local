@@ -2,7 +2,7 @@
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
-**Next are GEN_31 measured placement and GEN_04 identity resolution. [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+**Next is GEN_04 identity resolution using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
 This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
@@ -34,7 +34,7 @@ Use the existing first-block north display parcel, X 116.6–129 m on the plaza 
 
 On main at fc7d56b the [repeatable Node probe](generative/probe.mjs) round-tripped 54 **resolved** parcels across seven styles. JSON was 11,398 bytes and gzip 2,395 bytes. Both builds matched on eight meshes with 28,750,280 bytes of geometry buffers and 54 light records. A seed change produced different geometry. This checks a single process with placeholder materials. It does not measure network savings, texture quality, GPU memory or frame time. The current game already generates the geometry. Use the current production build as the cost baseline and include resources and generators in all comparisons.
 
-**Post-ENV_58 reference (b7f7744, 20 December).** The combined probe again matched all 54 parcels, eight meshes and 54 lights. Changing the seed still changed geometry. The JSON sizes stayed fixed while geometry grew by 614,296 bytes to **29,364,576 bytes**. The combined production build measured 27,343,795 bytes across 31 files. GEN_02 still needs to pin exact outputs, check clearances and capture both renderers. Only 810 triangles remain under the Mercaderes building cap.
+**Post-ENV_58 reference (b7f7744, 20 December).** The combined probe again matched all 54 parcels, eight meshes and 54 lights. Changing the seed still changed geometry. The JSON sizes stayed fixed while geometry grew by 614,296 bytes to **29,364,576 bytes**. The combined production build measured 27,343,795 bytes across 31 files. [GEN_02](evidence/GEN_02/README.md) pinned the outputs and both renderers at 4acb08b (27,343,798 bytes). Use [GEN_31](evidence/GEN_31/README.md) for placement. The frozen GEN_01 pack is an off-floor regression control. Only 810 triangles remain under the Mercaderes building cap.
 
 ## Campaign handoff
 
@@ -80,9 +80,9 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 |---|---|---|---|---|
 | [GEN_01](done/GEN_01_FREEZE_THE_PILOT_CONTRACT.md) | 1. Definition format and validation | Freeze the pilot contract | CORE_17, QA_22, CORE_04 | Codex |
 | [GEN_02](done/GEN_02_PIN_MERCADERES_REFERENCE_OUTPUTS.md) | 1. Definition format and validation | Pin Mercaderes reference outputs | ENV_58, CORE_17 | Iris |
-| [GEN_31](in-progress/GEN_31_BIND_MEASURED_PILOT_PLACEMENT.md) | 1. Definition format and validation | Bind measured pilot placement | GEN_02, GEN_03 | Codex |
+| [GEN_31](done/GEN_31_BIND_MEASURED_PILOT_PLACEMENT.md) | 1. Definition format and validation | Bind measured pilot placement | GEN_02, GEN_03 | Codex |
 | [GEN_03](done/GEN_03_COMPILE_AND_VALIDATE_PACKS.md) | 1. Definition format and validation | Compile and validate packs | GEN_01 | Codex |
-| [GEN_04](todo/GEN_04_RESOLVE_STABLE_IDENTITIES_AND_DEFAULTS.md) | 2. Determinism and resource ownership | Resolve stable identities and defaults | GEN_01 | Iris |
+| [GEN_04](in-progress/GEN_04_RESOLVE_STABLE_IDENTITIES_AND_DEFAULTS.md) | 2. Determinism and resource ownership | Resolve stable identities and defaults | GEN_01 | Iris |
 | [GEN_05](done/GEN_05_OWN_SCENE_RESOURCES_AND_TEARDOWN.md) | 2. Determinism and resource ownership | Own scene resources and teardown | GEN_01, CORE_17 | Codex |
 | [GEN_06](todo/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04, GEN_31 | Codex |
 | [GEN_07](todo/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16, GEN_31 | Iris |
