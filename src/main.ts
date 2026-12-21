@@ -15,6 +15,7 @@ import { setupTour } from './tour'
 import { pigeons, type Threat } from './pigeons'
 import { moralTraffic } from './sanFrancisco/traffic'
 import { pedestrians } from './pedestrians'
+import { reportFailure, startsWalking, type Stage } from './generative/launchRecovery'
 
 const status = document.querySelector('footer')!
 async function start() {
@@ -41,19 +42,18 @@ async function start() {
     return
   }
   const params=new URLSearchParams(location.search)
-  function pilotError(error:unknown){
+  // GEN_34: a failed pack or mount leaves ordinary walking play with a bilingual note.
+  // The note waits for walking play, so its reading time starts once the scene is visible.
+  let failure:{error:unknown,stage:Stage}|undefined
+  function pilotError(error:unknown,stage:Stage){
     console.warn('Mercaderes',error)
-    const note=document.createElement('output')
-    const path=error instanceof Error&&'at' in error?String(error.at):''
-    note.textContent='Encuentro no disponible · '+path+' '+String(error)
-    note.style.cssText='position:fixed;inset:15% 10% auto;background:#161719ee;color:white;padding:12px;z-index:20'
-    document.body.append(note)
-    setTimeout(()=>note.remove(),8000)
+    failure={error,stage}
+    if(params.has('walkAudit'))renderer.domElement.dataset.encounter='failed-'+stage
   }
   let pilot:Awaited<ReturnType<typeof import('./generative/pilot').pilot>>|undefined
   if(params.has('pilot')){
     try{pilot=await (await import('./generative/pilot')).pilot(params.get('pilot')!,params.has('night'))}
-    catch(error){pilotError(error)}
+    catch(error){pilotError(error,'load')}
   }
   status.textContent='Cargando la plaza…'
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
@@ -172,9 +172,12 @@ async function start() {
   if(pilot){
     try{
       encounter=await pilot.mount({scene,camera,walk,crowd:residents,lighting,reduced:()=>reducedMotion.matches,compile})
-    }catch(error){pilotError(error)}
+    }catch(error){pilotError(error,'mount')}
+    if(encounter&&params.has('walkAudit'))renderer.domElement.dataset.encounter='active'
   }
-  if((params.has('play')||encounter)&&!walk.feet)walk.toggleWalk()
+  // With ?pilot, a failed encounter starts at the ordinary ?play spawn.
+  if(startsWalking(params,!!encounter)&&!walk.feet)walk.toggleWalk()
+  if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
   const quality=params.get('quality')
