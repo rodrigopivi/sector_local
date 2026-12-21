@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SZ_01
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/mission/bridge.ts, src/generative/mission/graph.ts, src/generative/mission/checkpoints.ts, content/scenarios, tests/gen_20.test.mjs, tasks/evidence/GEN_20
 Blocked by: none
 
