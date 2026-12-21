@@ -1,0 +1,39 @@
+{
+  "record": {
+    "kind": "resident",
+    "id": "keeper.pilot",
+    "anchor": "shop.pilot.counter",
+    "family": "adult",
+    "seed": 48291,
+    "outfit": "keeper.standard",
+    "voice": "subtitles"
+  },
+  "cast": {
+    "portrait": "28",
+    "build": {
+      "weight": 0.6,
+      "muscle": 0.46
+    }
+  },
+  "wardrobe": {
+    "keeper.standard": {
+      "outfit": "male_casualsuit05",
+      "shoes": "shoes01",
+      "hat": null,
+      "hair": "short02",
+      "style": "plain",
+      "top": "#6b4a35",
+      "bottom": "#2c3446"
+    },
+    "keeper.market": {
+      "outfit": "male_casualsuit02",
+      "shoes": "shoes02",
+      "hat": null,
+      "hair": "short02",
+      "style": "bands",
+      "top": "#e3dccb",
+      "bottom": "#6a5d4d"
+    }
+  },
+  "fallback": "keeper.standard"
+}
