@@ -139,7 +139,7 @@ export function shareInstancePrograms(scene: Object3D) {
 // Compile a small set of draws against the real pass, lights and camera.
 // Three r180 submits pipeline creation synchronously, then waits for the
 // driver. Restore the live layers and target before yielding to the next frame.
-export function prepareDraws(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
+export function prepareDraws(renderer:WebGPURenderer,scene:Scene,camera:Camera,
   target:ReturnType<WebGPURenderer['getRenderTarget']>,objects:Object3D[]){
   const previous=renderer.getRenderTarget(),mask=camera.layers.mask
   const lights:Object3D[]=[]

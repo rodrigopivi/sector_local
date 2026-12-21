@@ -64,14 +64,14 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   /** Get on the nearest parked bicycle in reach, if any. */
   function getOn(){
-    if(!player || !actor || !ride.nearest(player.feet) || !ride.mount(player.feet,actor))return false
+    if(!player || !ride.nearest(player.feet) || !ride.mount(player.feet,actor))return false
     player.stop()
     setRiding(true)
     return true
   }
   const actions=actionState((action,pressed)=>{
     if(!player)return
-    if(pressed && action==='interact' && actor){
+    if(pressed && action==='interact'){
       if(ride.riding){
         if(ride.dismount()==='moving')announce('Frena del todo para bajarte.')
         canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
@@ -84,7 +84,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     }
     if(pressed){
       if(action==='jump')jump=true
-      if(action==='center' && rig && actor){
+      if(action==='center' && rig){
         rig.center(actor.root.rotation.y)
         changed=true
       }
@@ -102,7 +102,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
   })
   let player:ReturnType<typeof createTraversal>|undefined
-  let actor:ReturnType<typeof protagonist>|undefined
+  const actor=protagonist()
   let rig:ReturnType<typeof followCamera>|undefined
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let changed=false
@@ -186,8 +186,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       setRiding(false)
       player=undefined
       rig=undefined
-      actor!.root.removeFromParent()
-      actor!.reset()
+      actor.root.removeFromParent()
+      actor.reset()
       camera.near=near
       delete toggle.dataset.feet
       restore()
@@ -195,7 +195,6 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     }
     player=createTraversal(estimates.bays,estimates.floor)
     ride.attach(player.blocks)
-    actor??=protagonist()
     scene.add(actor.root)
     rig=followCamera(camera,player.blocks)
     changed=true
@@ -294,7 +293,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   stick.onlostpointercapture=e=>{if(pointer===e.pointerId)release()}
   const down=(action:Action)=>Number(actions.down(action))
   function advance(dt:number,vehicle?:Block){
-    if(!player || !actor || !rig)return false
+    if(!player || !rig)return false
     if(noticeTime>0){
       noticeTime-=dt
       if(noticeTime<=0)notice.textContent=''
@@ -329,7 +328,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   // Riding: the stick and keys drive the bicycle, not the walker.
   function pedal(dt:number,side:number,vehicle?:Block){
-    if(!player || !actor || !rig)return false
+    if(!player || !rig)return false
     const clamp=(v:number)=>Math.min(1,Math.max(0,v))
     const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
       steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
@@ -357,7 +356,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   // Development only (QA_04). Production builds replace DEV with false and drop this call.
   if(import.meta.env.DEV)registerWalk({
     get player(){return player},
-    get yaw(){return actor?.root.rotation.y??0},
+    get yaw(){return actor.root.rotation.y},
     release:clear,
     place(x,z,yaw){
       if(!player)toggleWalk()
@@ -369,7 +368,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       player=createTraversal(estimates.bays,estimates.floor,{x,z})
       ride.attach(player.blocks)
       rig=followCamera(camera,player.blocks)
-      actor!.reset(yaw)
+      actor.reset(yaw)
       rig.center(yaw)
       changed=true
       advance(0)
@@ -389,5 +388,5 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     },
   })
   // Read-only feet position while walking, for ambient reactions such as pigeons (ART_04).
-  return {advance,orbit,toggleWalk,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
+  return {advance,orbit,toggleWalk,character:actor.root,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

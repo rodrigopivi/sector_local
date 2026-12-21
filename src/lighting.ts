@@ -4,7 +4,7 @@ import {
   Color, DataTexture, DirectionalLight, Fog,
   HemisphereLight, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   PointLight, PostProcessing, RedFormat, RepeatWrapping, Vector3,
-  type PerspectiveCamera, type Scene, type WebGPURenderer,
+  type Object3D, type PerspectiveCamera, type Scene, type WebGPURenderer,
 } from 'three/webgpu'
 import { mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
@@ -221,7 +221,20 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     if(target!==4)dayPhase=t===1?target:dayFrom+(target-dayFrom)*eased
     apply()
   }
+  // Three caches WebGPU pipelines before they resolve. If a prepared
+  // character enters the scene mid-compile, keep the last complete frame
+  // until that single submission finishes. Input remains live.
+  let pending:Object3D|undefined
+  async function waitForPipeline(object:Object3D,work:Promise<void>){
+    pending=object
+    try{await work}
+    finally{
+      pending=undefined
+      if(object.parent)render(true)
+    }
+  }
   function render(cameraChanged=false){
+    if(pending?.parent)return
     // Blend the longer vista in along the east approach only.
     const {x,z}=camera.position
     const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(Math.abs(x)-40)/17))
@@ -242,5 +255,5 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
-  return {render,advance,target:world.renderTarget}
+  return {render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }

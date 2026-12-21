@@ -3,7 +3,8 @@ import { cathedral } from './traversal'
 import { insideNave } from './passageLayout'
 import { advanceWind } from './vegetation'
 import { framePacer } from './framePacing'
-import { WebGPUCoordinateSystem, type Object3D } from 'three/webgpu'
+import { getShadowMaterial } from 'three/tsl'
+import { WebGPUCoordinateSystem, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from './lighting'
 import './style.css'
 import { createRenderer, prepareDraws, displayScene, shareInstancePrograms, cullArcades } from './renderer'
@@ -125,6 +126,44 @@ async function start() {
   }
   const params=new URLSearchParams(location.search)
   if(params.has('play'))walk.toggleWalk()
+  else void prepareCharacter().catch(error=>console.warn('Preparación del personaje',error))
+
+  async function prepareCharacter(){
+    const root=walk.character,parts:Object3D[]=[]
+    root.traverse(part=>{if('isMesh' in part)parts.push(part)})
+    const leg=parts.find(part=>'isSkinnedMesh' in part)
+    // Each cascade uses a different override material. Submit the leg
+    // skin once per pass, without drawing it into the tour shadow maps.
+    if(leg)for(const light of lighting.cascades.lights){
+      await new Promise(requestAnimationFrame)
+      if(root.parent)return
+      const shadow=light.shadow
+      if(!shadow?.map)continue
+      const saved=scene.overrideMaterial
+      let work
+      try{
+        scene.add(root)
+        // Three r180 passes the lightweight CSM light to this helper
+        // internally, though its declaration only accepts a full Light.
+        scene.overrideMaterial=getShadowMaterial(light as unknown as Light)
+        work=prepareDraws(renderer,scene,shadow.camera,shadow.map,[leg])
+      }finally{
+        scene.overrideMaterial=saved
+        scene.remove(root)
+      }
+      await lighting.waitForPipeline(root,work)
+    }
+    for(const part of parts){
+      await new Promise(requestAnimationFrame)
+      if(root.parent)return
+      // Only the synchronous compile submission needs the scene hierarchy.
+      // Never leave a character in the tour while waiting for the driver.
+      let work
+      try{scene.add(root);work=compile([part])}
+      finally{scene.remove(root)}
+      await lighting.waitForPipeline(root,work)
+    }
+  }
   const quality=params.get('quality')
   const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
   renderer.domElement.dataset.paving=low?'low':'streaming'
