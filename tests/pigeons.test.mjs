@@ -192,8 +192,8 @@ test('rendering uses three instanced draws without casting into static shadow ma
   assert.equal(disposed,6)
 })
 
-test('main.ts feeds the walking player and tremor events, never the tour camera',()=>{
-  const main=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8')
+test('Arequipa entry feeds the walking player and tremor events, never the tour camera',()=>{
+  const main=readFileSync(new URL('../src/cities/arequipa/start.ts',import.meta.url),'utf8')
   assert.match(main,/flocks\.update\(dt,threat\(dt\)\)/)
   assert.match(main,/addEventListener\('tremor'/)
   assert.match(main,/const near=walk\.feet/)

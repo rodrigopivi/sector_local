@@ -21,7 +21,7 @@ export interface Encounter {
   prompt:()=>string
 }
 
-export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void){
+export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void,spawn:Encounter['spawn']){
   let encounter:Encounter|undefined,suspended=false
   const toggle=document.createElement('button')
   toggle.className='walk-toggle'
@@ -202,7 +202,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       restore()
       return
     }
-    player=createTraversal(estimates.bays,estimates.floor,encounter?.spawn)
+    player=createTraversal(estimates.bays,estimates.floor,encounter?.spawn??spawn)
     if(encounter)player.setObstacles(encounter.obstacles)
     ride.attach(player.blocks)
     scene.add(actor.root)

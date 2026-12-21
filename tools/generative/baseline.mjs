@@ -308,7 +308,7 @@ function frameStats(frames){
 }
 // CORE_17 marks: activation stages and the first post-processing render with Caminante.
 const timingPlugin={name:'gen02-timing',enforce:'pre',transform(code,id){
-  if(id.endsWith('/src/main.ts')){
+  if(id.endsWith('/src/main.ts')||id.endsWith('/src/cities/arequipa/start.ts')){
     return code.replace('  const quality=params',`
     if(params.has('early'))
     requestAnimationFrame(()=>document.querySelector('.walk-toggle').click())
