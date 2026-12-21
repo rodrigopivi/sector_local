@@ -6,7 +6,7 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 ## Delivery priority
 
-Build the conversation camera in [GEN_09](GENERATIVE.md#kickoff) alongside the GEN_07 keeper. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
+Implement the pilot objective in [GEN_11](GENERATIVE.md#kickoff) alongside the GEN_07 keeper. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue. The [facial workstream](GENERATIVE.md#facial-identity-and-animation) remains optional.
 
 ## Start a session
 
