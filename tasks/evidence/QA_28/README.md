@@ -1,6 +1,6 @@
 # QA_28 · Mercaderes pilot adoption review
 
-**Recommendation: HOLD.** The data contract, route, saves, camera handoffs, teardown, parity and cost envelope pass. Two pilot interactions reproducibly stall the frame for more than 100 ms, which the [measurement protocol](../../GENERATIVE.md#decision-gates) defines as a hold:
+**Recommendation: HOLD.** The [regression suite](#regression-suite-for-the-lighting-fix) for the lighting fix and its pre-fix baseline (24a9d01) are below, with the [jump-stall investigation](#location-jump-stall-investigation) and the [authoring backlog](BACKLOG.md). The data contract, route, saves, camera handoffs, teardown, parity and cost envelope pass. Two pilot interactions reproducibly stall the frame for more than 100 ms, which the [measurement protocol](../../GENERATIVE.md#decision-gates) defines as a hold:
 1. **Riding after the pilot loads:** the first pedal stroke stalls 83–417 ms, in 6 of 6 recorded runs across both renderers. The same ride without the pilot stays at 16.8 ms.
 2. **First greeting on WebGL 2:** after the graphics setup changes, the first greeting stalls 200–233 ms, in 6 of 6 cold starts across both launch orders.
 
@@ -290,3 +290,105 @@ python3 tasks/dispatch.py scope QA_28 && python3 tasks/check.py
   - Reject gestures on player lines.
 - **SZ_01:** pass anchors, parcels and shot IDs into the frontage, bicycle and camera adapters, so the synthetic city can run as well as validate.
 - **Next migration candidate:** the GEN_09–11 camera, dialogue and objective trio, for SZ_03's opening encounter. Those modules already run against the synthetic city unchanged.
+
+## Regression suite for the lighting fix
+
+This is Phase 1 of the post-hold assignment. The branch was fast-forwarded to 24a9d01, which has no runtime change since f85294e. `pilotReview.mjs` gained five commands; no game file was changed.
+
+| Command | Measures |
+|---|---|
+| `firstride` | First pedal stroke at the stock Bici, in a fresh page per sample. Three runs of four conditions: `control` (no pilot), `plain` (pilot loaded), `greeted` (pilot, after a skipped greeting) and `unlit` (pilot with the fill light detached in the page; diagnostic only). It steers round the parked bike as the riding test does |
+| `face` | Keeper face illumination by day, at night and at night in rain, on the approach and in the conversation shot. It measures Rec. 709 luma of the displayed pixels in boxes projected from `keeper.pilot.gaze`: face (14 × 16 cm), eyes and the background either side of the head. It also records the fill light's intensity and saves views |
+| `jumplog` | 48 debug jumps (six places, each followed by a return to the shop), with per-jump worst frame gap, long tasks and renderer geometry count. Conditions: `control`, `pilot`, and both again after one slow warm-up visit to every place (`-warm`). A jump that throws is recorded, and the study continues |
+| `suite <label> …` | Runs face, firstride, jumplog, probe (camera handoffs, ten visits, teardown), cold in both orders on both renderers, matched p95 and draw parity, route on WebGPU, WebGL 2 and touch, negative and storage. Runs one at a time into the new directory `regression/<label>/`, waits while any other Playwright browser runs, and records start, end, load and outcome of every step in `ledger.json`, including failures |
+| `compare <control> <fix> <out>` | Applies the acceptance rules below and writes a verdict per check plus `PASS`, `HOLD` or `INCOMPLETE` |
+
+**Acceptance rules in `compare`:**
+- **Gap:** a pilot-only gap is one that exceeds 100 ms in at least two of three samples while the same-browser control doesn't. "Above 100 ms" is strict: 100.0 ms, a six-frame gap at 60 Hz, passes.
+- **First ride:** fails if `plain` or `greeted` has a pilot-only gap.
+- **Greeting:** fails if the first greeting of either pilot route exceeds 100 ms in two of three cold launches, in either order. Ordinary routes have no greeting.
+- **Jumps:**
+  - Fails if the median first-visit worst gap with the pilot exceeds the no-pilot median by more than 100 ms.
+  - Also fails if the warmed pilot median exceeds 100 ms.
+  - First-visit spikes common to both conditions are reported, not failed (CORE_17).
+- **Frame time and draws:** median paired p95 change ≤ 10%, the same camera in every pair, and equal draws between the pre-integration build and the build with the pilot off.
+- **Downloads:** zero pilot requests on the ordinary route, under 30 MB before control, no production hook, no page errors.
+- **Camera:** every handoff restores position, orientation and field of view exactly, blocks input during the shot and allows movement afterwards.
+- **Lifetime:** four pilot objects and one light on every visit, blocks and textures constant, and teardown removes everything and returns the blocks.
+- **Face:**
+  - Daytime conversation face luma within ±10% of the control run.
+  - At night and in rain, the eye luma and the face-to-background ratio must not fall by more than 10%.
+  - Views are still reviewed by eye, because a fix that changes how the face is lit is expected to change the numbers.
+- **Route, negative and storage:** the earlier QA_28 criteria, unchanged.
+
+### Pre-fix baseline (24a9d01)
+
+[`regression/baseline-24a9d01/`](regression/baseline-24a9d01/) holds the full suite, all 19 steps, from the [ledger](regression/baseline-24a9d01/ledger.json). Load was 1.7–7.0, recorded per step.
+
+The WebGPU `jumplog` step failed on its first attempt and is kept as [jumplog-gpu-failed.txt](regression/baseline-24a9d01/jumplog-gpu-failed.txt). Its `unlit` condition detached the fill light, which forces every pipeline to recompile. The debug `go()` then rendered synchronously and three.js threw `parameter 1 is not of type 'GPURenderPipeline'`. That condition was removed from `jumplog` and the step rerun. The WebGL 2 step had run before the change, so it still carries `unlit` rows.
+
+Scoring the baseline against itself gives [HOLD](regression/baseline-24a9d01/verdict.json): the suite detects the stalls the review reported.
+
+| Check | WebGPU | WebGL 2 |
+|---|---|---|
+| First pedal: no pilot | 16.8, 16.8, 16.8 | 16.8, 16.8, 16.8 |
+| First pedal: pilot | **283.3, 100.1, 100** | **433.3, 100, 116.7** |
+| First pedal: pilot, greeted | **100, 116.7, 283.3** | **100, 100, 116.7** |
+| First pedal: light detached (diagnostic) | 116.7, 116.6, 466.6 | 283.3, 133.4, 133.4 |
+| First greeting, forward order (Mercaderes) | 150, 16.8, 16.8 | **233.4, 250, 233.3** |
+| First greeting, reverse order (Portales first) | 150, 16.8, 16.8 | **216.6, 216.7, 233.2** |
+| First-visit jumps: no pilot, pilot | 283–300, 233–250 | 67–117, **300–483** |
+| Warmed jumps: no pilot, pilot | 16.8, 16.8 | 16.8, 16.8 |
+| Median paired p95 change; draws | 0%; 169, 169, 173 | 0%; 169, 169, 173 |
+| Ordinary-route pilot requests; bytes | 0; 20.58 MB | 0; 20.58 MB |
+| Camera restore after Salir, Escape, Terminar | exact | exact |
+| Ten visits: renderer geometries, pilot vs control | 315→322 vs 338→344 | 313→320 vs 338→344 |
+| Route, negative (8), storage | pass | pass |
+
+The light-detached diagnostic no longer cleanly models a fix. Detaching the light is itself a light change, so the next draws recompile, and the earlier single-condition result (16.8 ms, `ridecause.mjs`) didn't reproduce under the suite's fresh-page timing. Only a fixed build decides.
+
+**Face illumination**, conversation shot, luma 0–255. WebGPU and WebGL 2 agree within 1%:
+
+| Phase | Face on approach | Face in shot | Eyes | Background left, right | Fill intensity |
+|---|---|---|---|---|---|
+| Day | 129 | 136 | 151 | 56, 139 | 0 |
+| Night | 42 | 78 | 81 | 196, 58 | 2.4 |
+| Night, rain | 42 | 78 | 82 | 194, 58 | 2.4 |
+
+At night the fill nearly doubles the face's luma in the shot (42 → 78). That is the readability the fix must keep. The bright left background is the lit textile window. Views are in [`regression/baseline-24a9d01/views/`](regression/baseline-24a9d01/views/) (`*-face-*`).
+
+### Phase 2 procedure
+
+1. Check out Codex's fix SHA in a scratch worktree with `node_modules` linked. Build it, then start its preview and development servers on free ports. Keep the pre-integration (0438ec5) servers as the control builds, and rebuild the variant from the fix build with `pilotReview variant`.
+2. `node tools/generative/pilotReview.mjs suite fix-<sha7> <fixDev> <fixPreview> <prePreview> <preDev> <fixVariantPreview>`
+3. `node tools/generative/pilotReview.mjs compare tasks/evidence/QA_28/regression/baseline-24a9d01 tasks/evidence/QA_28/regression/fix-<sha7> tasks/evidence/QA_28/regression/fix-<sha7>/verdict.json`
+4. Rerun any failed or hold check, in a new label directory (`fix-<sha7>-rerun1`). Keep the first run.
+5. Compare the face views by eye at night. Record the tested SHA, verdicts and limits here.
+
+## Location jump stall investigation
+
+These measurements are from the debug-jump tools only. No runtime was changed.
+
+**Observations:**
+1. **The stalls are first-visit costs.**
+   - After one slow visit to every place, 48 rapid jumps stayed at 16.8 ms on both renderers, with and without the pilot (12 of 12 warmed runs).
+   - On a first visit, the browser's long-task observer recorded one main-thread task of 238–301 ms (WebGPU) or 67–489 ms (WebGL 2) right after the jump.
+2. **On WebGPU the cost predates the pilot:** 233–300 ms in both conditions.
+3. **On WebGL 2 the pilot multiplies it:**
+   - 300–483 ms with the pilot against 67–117 ms without, three of three, at the first visit to the Bici or the Pasaje.
+   - That is the same light-configuration cost as the riding and greeting stalls: every street material that first draws after the pilot mounts compiles a program variant with one more point light.
+4. **The 1.47 s case** (review `jumps-gl-1`, 1466.7 ms, against 433 and 17 ms in the next two runs) was the first run of the session, with the pilot, on WebGL 2.
+   - Each `jumps` run launched a new browser, and macOS keeps compiled Metal shaders between launches, so the three runs went from cold to warm.
+   - The cold WebGL 2 launch costs about 10 s before control for the same reason.
+   - The likely cause is cold-cache program compilation of many street materials at once, made larger by the extra light. It isn't asset loading: the textures stayed at 60, and geometry grew as much or more without the pilot.
+5. **Geometry:** first visits add 53–119 renderer geometries (street streaming), with and without the pilot. Warmed runs add 0–2, so there is no leak.
+6. **Debug-hook race:** `go()` in `src/debug/index.ts` calls `render()` synchronously, outside the frame loop. When pipelines were invalidated, WebGPU threw before an asynchronous pipeline was ready. This is development-only, since production has no `go()`. It does show that a synchronous render after a light change can reach an object whose pipeline isn't built.
+
+**Recommended follow-up** (for Codex and CORE_17, not done here):
+- **Keep the light set fixed for the session,** which is what the lighting fix is doing. Then confirm with `jumplog` that the WebGL 2 first-visit pilot median falls back near the control's.
+- **CORE_17: prewarm first-visit pipelines.**
+  - Run `compileAsync` on each street block's materials as it streams in, before it becomes visible, or ahead of a known jump target.
+  - Re-prewarm whenever the scene's light set changes.
+  - Measure on a machine without a warm Metal cache: a fresh macOS user, Windows or Linux, and a phone. There, the cold cost may repeat on every launch.
+- **Debug tools:** schedule `go()`, `jump()` and `retry()` renders into the frame loop, or await `compileAsync`, so developer jumps can't throw.
+- **Test:** add a WebGL 2 cold-jump comparison, pilot against control, to the browser suite. Use the `jumplog` thresholds so a returning light-configuration cost is caught.

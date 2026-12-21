@@ -927,11 +927,13 @@ async function jumplog(base,mode,out,repeats='3'){
   const places=['pasaje','bici','calle','catalina','monasterio','plaza']
   const browser=await launch()
   try{
-    for(let run=0;run<+repeats;run++)for(const condition of ['control','pilot','unlit','control-warm','pilot-warm']){
+    // No 'unlit' condition here: detaching the light mid-session recompiles every
+    // pipeline, and the debug jump's immediate render then raced a pending WebGPU
+    // pipeline (baseline 24a9d01, jumplog gpu). firstride keeps it as a diagnostic.
+    for(let run=0;run<+repeats;run++)for(const condition of ['control','pilot','control-warm','pilot-warm']){
       const {page,ctx,errors}=await dev(browser,base,mode,condition.startsWith('control')?'':'&pilot=mercaderes')
       try{
         await exposeWalk(page)
-        if(condition==='unlit')await page.evaluate(()=>{const l=[];window.__residents.root.parent.traverse(o=>{if(o.isPointLight&&o.color.getHex()===0xffdfbc)l.push(o)});l.forEach(o=>o.removeFromParent())})
         // Warm: one slow visit to every place first, so only repeat visits are timed.
         if(condition.endsWith('warm'))for(const p of places){
           await page.evaluate(p=>window.__aqpDebug.go(p),p);await page.waitForTimeout(2500)
@@ -949,9 +951,10 @@ async function jumplog(base,mode,out,repeats='3'){
         for(let i=0;i<4;i++)for(const p of places){
           for(const target of [p,'shop']){
             const before=await page.evaluate(()=>{const {geometries,textures}=window.__aqpDebug.perf();return {t:performance.now(),geometries,textures}})
-            await page.evaluate(p=>p==='shop'?window.__qaWalk.place(121.8189,-66.6042,0):window.__aqpDebug.go(p),target)
+            // A throwing jump is recorded and the study continues.
+            const thrown=await page.evaluate(p=>{try{p==='shop'?window.__qaWalk.place(121.8189,-66.6042,0):window.__aqpDebug.go(p);return null}catch(e){return String(e.message)}},target)
             await page.waitForTimeout(target==='shop'?120:0)
-            jumps.push({target,t:+before.t.toFixed(1),geometries:before.geometries})
+            jumps.push({target,t:+before.t.toFixed(1),geometries:before.geometries,...thrown?{thrown}:{}})
           }
         }
         await page.waitForTimeout(2000)
@@ -965,7 +968,7 @@ async function jumplog(base,mode,out,repeats='3'){
           jumps[j].longTasks=long.filter(e=>e.t>=t0&&e.t<t1).map(e=>e.d)
         }
         const worst=jumps.reduce((a,b)=>(b.worstGap??0)>(a.worstGap??0)?b:a)
-        const r={run,condition,sinceLoad,worstGap:worst.worstGap,worstAfter:worst.target,worstIndex:jumps.indexOf(worst),
+        const r={run,condition,sinceLoad,thrown:jumps.filter(j=>j.thrown).map(j=>[jumps.indexOf(j),j.target,j.thrown]),worstGap:worst.worstGap,worstAfter:worst.target,worstIndex:jumps.indexOf(worst),
           over100:jumps.filter(j=>j.worstGap>100).map(j=>[jumps.indexOf(j),j.target,j.worstGap]),
           longTaskTotal:+long.reduce((a,e)=>a+e.d,0).toFixed(0),longest:Math.max(0,...long.map(e=>e.d)),
           geometries:[jumps[0].geometries,after.geometries],textures:after.textures,jumps,errors}
@@ -999,7 +1002,7 @@ async function suite(label,dev_,preview,pre,predev,variantURL){
     for(let i=0;i<60&&foreign();i++)await new Promise(r=>setTimeout(r,20000))
     const entry={step:step.slice(0,3).join(' '),start:new Date().toISOString(),load:load(),foreignBrowsers:foreign()}
     try{execFileSync(process.execPath,[self,...step],{stdio:'inherit',timeout:2400000});entry.ok=true}
-    catch(e){entry.ok=false;entry.error=String(e.message).slice(0,200)}
+    catch(e){entry.ok=false;entry.error=String(e.message).split(process.cwd()+'/').join('').split(process.execPath).join('node').slice(0,200)}
     entry.end=new Date().toISOString()
     ledger.push(entry);writeFileSync(root+'/ledger.json',JSON.stringify(ledger,null,1)+'\n')
   }
@@ -1027,7 +1030,7 @@ function compare(controlDir,fixDir,out){
     if(j){
       const w=c=>j.runs.filter(r=>r.condition===c).map(r=>r.worstGap)
       const median=xs=>[...xs].sort((a,b)=>a-b)[xs.length>>1]
-      put('jumps-'+m,median(w('pilot'))<=median(w('control'))+100&&median(w('pilot-warm'))<=100,{control:w('control'),pilot:w('pilot'),unlit:w('unlit'),
+      put('jumps-'+m,median(w('pilot'))<=median(w('control'))+100&&median(w('pilot-warm'))<=100,{control:w('control'),pilot:w('pilot'),
         controlWarm:w('control-warm'),pilotWarm:w('pilot-warm'),
         rule:'cold: pilot median within 100 ms of the no-pilot median; warm: pilot median at most 100 ms. First-visit spikes are reported, not failed'})
     }
