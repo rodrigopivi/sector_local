@@ -23,4 +23,4 @@ Use the [measured pilot](../../content/fixtures/gen31/mercaderes.json). Compare 
 
 ## Evidence and handoff
 
-2026-12-21 • 3417fca • [Camera evidence](../evidence/GEN_09/README.md). Seven camera tests passed in isolation and on combined main, build byte-identical, scope and board clean. Both renderers tested with two residents and trial fill. Confirm GEN_07 outfits and real input bridge in GEN_12. Full serial suite still running. Next consumers — GEN_12 and GEN_17.
+2026-12-21 • 3417fca • [Camera evidence](../evidence/GEN_09/README.md). Seven camera tests passed in isolation and on combined main, build byte-identical, scope and board clean. Both renderers tested with two residents and trial fill. Confirm GEN_07 outfits and real input bridge in GEN_12. Full serial suite passed 639/639, including the previously intermittent browser checks. Next consumers — GEN_12 and GEN_17.
