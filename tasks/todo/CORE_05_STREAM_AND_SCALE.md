@@ -10,6 +10,8 @@ Blocked by: none
 
 Implement progress, retry and staged loading. Tune Low, Medium, High and sustained High-to-Medium auto-adjustment.
 
+Use the [CORE_23 measurements and proposed stages](../evidence/CORE_23/README.md). Start with launch recovery and verify shared environment fallback before deferring street builders. Reserve implementation paths before dispatch.
+
 ## Acceptance
 
 - [ ] Cold startup transfers under 30 MB including dependencies before control. Test delayed assets and failures.
