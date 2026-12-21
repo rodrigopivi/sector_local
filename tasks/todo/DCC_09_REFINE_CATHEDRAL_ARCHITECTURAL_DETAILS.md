@@ -1,0 +1,24 @@
+# DCC_09 — Refine Cathedral architectural details
+
+Milestone: A3
+Depends on: DCC_06, ENV_10, ENV_13
+Priority: optional
+Owner: unassigned
+Writes: assets-source/blender/architecture/cathedral, tools/blender/cathedral, tests/dcc_09.test.mjs, tasks/evidence/DCC_09
+Blocked by: none
+
+## Outcome
+
+Evaluate one Cathedral entrance bay and a reusable carved capital before widening the landmark scope.
+
+Follow the [Blender workflow](../BLENDER.md). Reserve any additional integration files before editing shared consumers.
+
+## Acceptance
+
+- [ ] Match local references, façade rhythm, tower sightlines and sillar scale. Compare sculpted, baked and existing detail at pedestrian and distant views. Flag uncertain dimensions.
+- [ ] Verify asymmetric stair grades, passage access, camera clearance and dry nave. Preserve the main-door boundary for M27 and interior space for M29. Keep encounter logic in the campaign.
+- [ ] Measure the portal review matrix against the current Cathedral. Report reuse, remaining artistic gaps and a recommendation for later towers, vaults and interior fittings.
+
+## Evidence and handoff
+
+Pending. Record revision, exact inputs, permissions, commands, results, limits and next consumer in `tasks/evidence/DCC_09/README.md`. Run focused, scope and board checks. Run npm test for runtime changes and include matched evidence for visible changes.

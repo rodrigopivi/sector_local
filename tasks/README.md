@@ -8,6 +8,8 @@ The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engin
 
 After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separation and GEN_34 launch recovery over optional City Immersion work. Readiness indicates satisfied dependencies. For [character bodies and motion](GENERATIVE.md#character-bodies-and-motion), start with GEN_39 when capacity opens. GEN_38 and GEN_40 can run independently. QA_31 gates adoption, alongside QA_30 for [facial work](GENERATIVE.md#facial-identity-and-animation).
 
+The optional [Blender workflow](BLENDER.md) begins with DCC_01 and DCC_02. These can proceed independently when owners are available. QA_32 reviews the San Francisco portal before wider adoption.
+
 ## Start a session
 
 Read [AGENTS.md](../AGENTS.md) and the [parallel work guide](PARALLEL.md). Run `git status --short --branch`, `git worktree list` and `python3 tasks/check.py` from the repository root. The board on local main is authoritative. The directory of a card gives its status.
@@ -38,6 +40,7 @@ Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the n
 | --- | --- |
 | REF | Local evidence and spatial measurements |
 | GEN | Content schemas, deterministic assembly, adapters, directors and author tools |
+| DCC | Digital content creation with Blender, offline export, asset validation and matched studies |
 | CORE | Browser runtime, state, movement and loading |
 | ART | Materials, lighting, optimization and ambient life |
 | ENV | Architecture, props, terrain and tunnels |

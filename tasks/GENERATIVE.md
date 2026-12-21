@@ -75,6 +75,8 @@ After QA_28, run GEN_20 and SZ_02 against SZ_01. Reuse GEN_09 camera takeover, G
 
 ## Authoring to runtime
 
+The [Blender workflow](BLENDER.md) supplies optional local assets upstream of GEN_03. DCC_02 defines exchange metadata and DCC_03 verifies exported geometry. GEN_13 assembles approved architectural modules against city parcels. Preserve the existing catalog, deterministic resolver, resource leases and city placement. QA_32 gates adoption of the offline process.
+
 Author local records → check syntax and schema → resolve IDs, anchors and typed dependencies → compile a canonical pack plus a resource manifest → prepare required assets off the interaction path → activate one scene session → release or restore. Keep the existing map builder as the default. A local opt-in entry such as `?scenario=mercaderes-greeting` selects a registered pack ID. Never use an input string as a filesystem path. Fetch only the selected packaged content. Support a separate content build with no engine source or bundle edits. Verify the normal build cannot load unvalidated data.
 
 GEN_01 defines the record kinds and a typed extension point. GEN_03 owns validation and packaging. GEN_06–11 each deliver one authored record and independently test their adapter using fixtures. GEN_12 owns the pack index, catalog bindings and the only pilot connection to production startup. Add additional capabilities under the appropriate family's own schema and fixture paths after QA_28. For shared version changes, reserve the schema and compiler paths with a coordinator-approved card first. Maintain an explicit old-version fixture and reject future packs safely.
@@ -176,6 +178,8 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | GEN_11, GEN_20 and SZ_02 | Motion markers are presentation events. Mission completion, saved rewards, player control and camera ownership remain with the established systems. Missing optional motion must leave the encounter playable. |
 
 ### Offline sources and adoption
+
+[DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) can inspect clothing fit, neck seams and animation contacts after GEN_39 and GEN_41. Keep Blender corrections reproducible through the shared compiler. The hand-keyed control and QA_31 demonstration must run independently of DCC_11.
 
 Start with original hand-keyed clips and approved local assets. Evaluate [Anny](https://github.com/naver/anny) with the native rig and topology first. Treat [SMPL-X](https://github.com/vchoutas/smplx#license) as a reference pending appropriate rights. Check [HY-Motion output restrictions](https://huggingface.co/tencent/HY-Motion-1.0/blob/main/LICENSE.txt) against intended territories and review [MoMask](https://github.com/EricGuo5513/momask-codes) checkpoints and source datasets independently of its code license. Keep an input and output rights record per artifact. No generator, weights, runtime inference service or unreviewed asset enters the browser.
 

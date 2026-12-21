@@ -52,6 +52,7 @@ published photos, not a field survey. Only verify the two historical puzzle valu
 - Assets: **Option (b)**. No scan was supplied. Model the plaza from the photos
   using modular arches, façade sections and towers. Source CC0 PBR textures for
   sillar, cobblestone, bronze, palm bark and grass in /assets/textures.
+- Evaluate [Blender for offline asset production](tasks/BLENDER.md) through the San Francisco Church portal study. Keep procedural layouts and playable fallbacks. QA_32 gates pipeline adoption. Ordinary development and the static game must remain independent of Blender.
 - Lighting: physically based, ACES/AgX tone mapping, HDRI sky, cascaded shadow maps,
   SSAO, subtle bloom, atmospheric haze so the distant volcanoes read as far away.
 - Distant volcanoes: real-shaped terrain meshes (from elevation data if available) or a

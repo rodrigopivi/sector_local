@@ -33,6 +33,12 @@ npm run dev
 
 Open the local URL printed by Vite. Use Ctrl+C to stop it.
 
+## Offline asset authoring
+
+Blender is optional. The [Blender workflow and roadmap](tasks/BLENDER.md) starts with an offline toolchain and a San Francisco Church portal comparison. Export scripts and game integration are planned. Use the existing npm commands for development and deployment. Keep authoring files out of the static build.
+
+For a landmark study, begin with the current procedural builder and a matched reference view. Preserve gameplay anchors and collision. Record source rights and export settings alongside the candidate. Follow the [asset review matrix](tasks/BLENDER.md#san-francisco-portal-review) before proposing a replacement.
+
 ## Verification and deployment
 
 - `npm run typecheck` runs strict TypeScript checks.
