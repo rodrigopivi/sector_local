@@ -3,15 +3,15 @@
 Milestone: A3
 Depends on: GEN_40, GEN_41
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tools/generative/kimodo, tasks/evidence/GEN_48
-Blocked by: Meta must grant the owner's Hugging Face account access to Llama 3 8B Instruct.
+Blocked by: none
 
 ## Outcome
 
 Generate the GEN_40 brief with NVIDIA Kimodo SOMA-RP v1.2, offline, and compare it with the hand-keyed and CMU clips. Add a relaxed walk, because stiff walking arms are the owner's main complaint. A documented hold is a valid result.
 
-The owner asked for this trial on 2026-12-21, accepted the NVIDIA Open Model License and requested Llama 3 access. [GEN_40](../evidence/GEN_40/README.md) holds the rights review.
+The owner asked for this trial on 2026-12-21, accepted the NVIDIA Open Model License and received Llama 3 access from Meta. [GEN_40](../evidence/GEN_40/README.md) holds the rights review.
 
 ## Acceptance
 
