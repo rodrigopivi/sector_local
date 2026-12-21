@@ -9,34 +9,70 @@ const DEG=Math.PI/180,HALF=new Quaternion(0,1,0,0),DOWN=new Vector3(0,-1,0)
 /** ASF Euler lists apply X first, then Y, then Z, about fixed axes. */
 const euler=(x,y,z)=>{const q=(a,v)=>new Quaternion().setFromAxisAngle(new Vector3(...a),v*DEG);return q([0,0,1],z).multiply(q([0,1,0],y)).multiply(q([1,0,0],x))}
 
+const damaged=(kind,where,detail)=>{throw Error(`Damaged ${kind} at ${where}: ${detail}`)}
+const ROOT_ORDER='TX TY TZ RX RY RZ',DOFS=['rx','ry','rz']
 export function parseAsf(text){
-  const unit=Number(/length\s+([\d.]+)/.exec(text)?.[1]),bones={}
-  if(!(unit>0))throw Error('ASF without a length unit')
-  for(const [,body] of text.slice(text.indexOf(':bonedata')).matchAll(/begin([\s\S]*?)end/g)){
+  const fail=(where,detail)=>damaged('ASF',where,detail),units=text.slice(text.indexOf(':units'),text.indexOf(':root')),unit=Number(/^\s*length\s+([\d.]+)\s*$/m.exec(units)?.[1]),bones=Object.create(null)
+  if(!(unit>0))fail(':units','no length unit')
+  if(!/^\s*angle\s+deg\s*$/m.test(units))fail(':units','angles must be in degrees')
+  // The solver knows one root layout. Anything else would be read wrongly.
+  const root=text.slice(text.indexOf(':root'),text.indexOf(':bonedata')),field=k=>new RegExp('^\\s*'+k+'\\s+(.*)$','m').exec(root)?.[1].trim().split(/\s+/).join(' ')
+  if(field('order')!==ROOT_ORDER)fail(':root','order must be '+ROOT_ORDER)
+  if(field('axis')!=='XYZ')fail(':root','axis must be XYZ')
+  for(const k of ['position','orientation'])if(field(k)!=='0 0 0')fail(':root',k+' must be zero')
+  for(const [,body] of text.slice(text.indexOf(':bonedata')).matchAll(/^\s*begin\s*$([\s\S]*?)^\s*end\s*$/gm)){
     const get=k=>new RegExp('^\\s*'+k+'\\s+(.*)$','m').exec(body)?.[1].trim().split(/\s+/)
     const name=get('name')?.[0]
-    if(!name)continue
-    const axis=euler(...get('axis').slice(0,3).map(Number))
-    bones[name]={direction:new Vector3(...get('direction').map(Number)).normalize(),length:Number(get('length')[0]),axis,dof:get('dof')??[]}
+    if(!name)continue // the hierarchy block
+    const numbers=(k,n)=>{const v=get(k)?.slice(0,n).map(Number);if(v?.length!==n||!v.every(Number.isFinite))fail(name,'bad '+k);return v}
+    if(name==='root'||name in bones)fail(name,'repeated bone')
+    const direction=new Vector3(...numbers('direction',3)),[length]=numbers('length',1),dof=get('dof')??[]
+    if(!(direction.length()>1e-6)||!(length>=0))fail(name,'no direction or length')
+    if(get('axis')?.[3]!=='XYZ')fail(name,'axis must be XYZ')
+    // Values are read by name, but turns always apply in X, Y, Z order.
+    if(!dof.every((d,i)=>DOFS.includes(d)&&(!i||DOFS.indexOf(d)>DOFS.indexOf(dof[i-1]))))fail(name,'unsupported dof '+dof.join(' '))
+    bones[name]={direction:direction.normalize(),length,axis:euler(...numbers('axis',3)),dof}
   }
-  const parent={}
-  for(const line of text.slice(text.indexOf(':hierarchy')).split('\n')){
+  const parent=Object.create(null),tree=text.indexOf(':hierarchy')
+  if(tree<0||!Object.keys(bones).length)fail(':hierarchy','no skeleton')
+  for(const line of text.slice(tree).split('\n').slice(1)){
     const [a,...children]=line.trim().split(/\s+/)
-    if(a==='root'||bones[a])for(const c of children){if(!bones[c])throw Error('ASF hierarchy names unknown bone '+c);parent[c]=a}
+    if(!a||a==='begin'||a==='end')continue
+    if(a!=='root'&&!(a in bones))fail(':hierarchy','unknown bone '+a)
+    for(const c of children){
+      if(!(c in bones))fail(':hierarchy','unknown bone '+c)
+      if(c in parent)fail(':hierarchy',c+' has two parents')
+      parent[c]=a
+    }
   }
+  for(const name in bones){let at=name,steps=0;while(at!=='root'){at=parent[at];if(!at||++steps>1000)fail(name,'does not reach the root')}}
   // The file is in inches divided by the unit length.
   return {bones,parent,metres:.0254/unit}
 }
 export function parseAmc(text,asf){
-  const frames=[];let frame
+  const frames=[],moving=Object.keys(asf.bones).filter(n=>asf.bones[n].dof.length)
+  let frame,number=0
+  const fail=(name,detail)=>damaged('AMC frame',`${number}, ${name}`,detail)
+  // Every frame must state the root and each moving bone exactly once.
+  const close=()=>{if(frame)for(const n of ['root',...moving])if(!(n in frame))fail(n,'missing')}
   for(const raw of text.split('\n')){
     const line=raw.trim()
     if(!line||line[0]==='#'||line[0]===':')continue
-    if(/^\d+$/.test(line)){frame={};frames.push(frame);continue}
-    const [name,...values]=line.split(/\s+/),n=values.map(Number)
-    if(!frame||n.some(v=>!Number.isFinite(v))||(name!=='root'&&n.length!==asf.bones[name]?.dof.length))throw Error('Damaged AMC frame '+frames.length+' at '+name)
+    if(/^\d+$/.test(line)){
+      close();const next=Number(line)
+      if(frame&&next!==number+1)fail('numbering',`${next} follows`)
+      number=next;frame=Object.create(null);frames.push(frame);continue
+    }
+    const [name,...values]=line.split(/\s+/),n=values.map(Number),want=name==='root'?6:asf.bones[name]?.dof.length
+    if(!frame)fail(name,'values before the first frame')
+    if(!want)fail(name,'not a moving bone')
+    if(name in frame)fail(name,'repeated')
+    if(n.length!==want)fail(name,`expected ${want} numbers, found ${n.length}`)
+    if(!n.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e5))fail(name,'not a usable number')
     frame[name]=n
   }
+  close()
+  if(!frames.length)fail('file','no frames')
   return frames
 }
 /** World orientation of every bone, and joint positions, in rig map axes and metres. */
