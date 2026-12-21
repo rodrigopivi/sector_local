@@ -2,7 +2,7 @@
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
-**Next is GEN_04 identity resolution using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+**Next are GEN_32 stock isolation and GEN_04 identity resolution using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) are ready for integration in GEN_12.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
 This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
@@ -84,7 +84,8 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_03](done/GEN_03_COMPILE_AND_VALIDATE_PACKS.md) | 1. Definition format and validation | Compile and validate packs | GEN_01 | Codex |
 | [GEN_04](in-progress/GEN_04_RESOLVE_STABLE_IDENTITIES_AND_DEFAULTS.md) | 2. Determinism and resource ownership | Resolve stable identities and defaults | GEN_01 | Iris |
 | [GEN_05](done/GEN_05_OWN_SCENE_RESOURCES_AND_TEARDOWN.md) | 2. Determinism and resource ownership | Own scene resources and teardown | GEN_01, CORE_17 | Codex |
-| [GEN_06](todo/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04, GEN_31 | Codex |
+| [GEN_32](in-progress/GEN_32_ISOLATE_DISPLAY_STOCK.md) | 3. Architecture | Isolate display stock | GEN_02, GEN_31, ENV_58 | Codex |
+| [GEN_06](todo/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04, GEN_31, GEN_32 | Codex |
 | [GEN_07](todo/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16, GEN_31 | Iris |
 | [GEN_08](todo/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04, GEN_31 | Iris |
 | [GEN_09](todo/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07, GEN_31 | Codex |
