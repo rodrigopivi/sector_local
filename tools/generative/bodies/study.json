@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "anny": {
+    "repository": "https://github.com/naver/anny",
+    "tag": "v0.6.2",
+    "revision": "8f35dc2df1c4062fd2fae86734f9705de50c0c2b",
+    "rig": "anny",
+    "topology": "anny-full",
+    "sha256": {
+      "LICENSE": "1d459b13c9650c763d6351ce21ad3b02433c80131195cf9d908de4fbc213cf27",
+      "src/anny/data/mpfb2/LICENSE.md": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+      "src/anny/data/mpfb2/3dobjs/base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "src/anny/data/mpfb2/rigs/standard/weights.default.json": "c3df45e2f2165663b483b7fa3dfed6f1bd5e2dd48d8825308de1a8453a88b111",
+      "src/anny/data/mpfb2/rigs/standard/rig.default.json": "8b949de35c2dd70dbb5094e57a8586c3b9a9f650775a293212581a8f67be6797",
+      "src/anny/data/cached/anny.pth": "20e9a6c017b53f5dbde99a232245a36603446b09c65de1627df6786185553ac4"
+    }
+  },
+  "makehumanRevision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "resident": {"gender": 0.98, "age": 0.55, "proportions": 0.5, "asian": 0.6, "african": 0.05,
+    "outfit": "male_casualsuit02", "shoes": "shoes01", "hair": "short02"},
+  "statures": {"short": 1.5, "reference": 1.65, "tall": 1.85},
+  "builds": {"light": {"weight": 0.2, "muscle": 0.4}, "average": {"weight": 0.5, "muscle": 0.5}, "heavy": {"weight": 0.85, "muscle": 0.55}}
+}

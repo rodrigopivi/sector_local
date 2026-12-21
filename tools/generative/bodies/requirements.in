@@ -1,0 +1,9 @@
+torch==2.9.1
+roma==1.7.1
+numpy==2.3.5
+pyyaml
+pillow
+safetensors
+trimesh
+requests
+scipy
