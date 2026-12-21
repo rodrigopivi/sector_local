@@ -223,11 +223,14 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   }
   // Three caches WebGPU pipelines before they resolve. If a prepared
   // character enters the scene mid-compile, keep the last complete frame
-  // until that single submission finishes. Input remains live.
+  // until every pass settles, even if one fails. Input remains live.
   let pending:Object3D|undefined
-  async function waitForPipeline(object:Object3D,work:Promise<void>){
+  async function waitForPipeline(object:Object3D,passes:Promise<void>[]){
     pending=object
-    try{await work}
+    try{
+      const results=await Promise.allSettled(passes)
+      for(const result of results)if(result.status==='rejected')throw result.reason
+    }
     finally{
       pending=undefined
       if(object.parent)render(true)

@@ -61,12 +61,50 @@ async function start() {
   if(new URLSearchParams(location.search).has('rainAudit')){
     renderer.domElement.addEventListener('sample',()=>lighting.render())
   }
+  // Include the flock in the first tour render so its instanced shaders
+  // are ready before a player can switch cameras.
+  // Pigeon flocks scatter from the walking player and from a 'tremor' event
+  // dispatched on the canvas (ART_04). The guided tour camera never alarms them.
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+  const flocks=pigeons({reduced:()=>reducedMotion.matches})
+  scene.add(flocks.root)
+  if(import.meta.env.DEV)Object.assign(window,{__pigeons:flocks})
+  renderer.domElement.addEventListener('tremor',event=>{
+    const origin=(event as CustomEvent<{x:number,z:number}|undefined>).detail
+    flocks.scatter(origin && Number.isFinite(origin.x) && Number.isFinite(origin.z)?origin:undefined)
+  })
   const restoreTour=setupTour(camera,cathedralFrame,()=>{
     updateDetail(camera)
     lighting.render(true)
   },(dx,dy)=>walk.orbit(dx,dy))
   const audio=ambience(cathedral.world(-23,0))
   const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>resize(),audio.pause)
+  void prepareCharacter().catch(error=>console.warn('Preparación del personaje',error))
+
+  async function prepareCharacter(){
+    const root=walk.character,parts:Object3D[]=[]
+    root.traverse(part=>{if('isMesh' in part)parts.push(part)})
+    const leg=parts.find(part=>'isSkinnedMesh' in part)
+    // Submit while the tour is loading so the driver can work alongside
+    // scene setup. No live frame should contain this temporary actor.
+    const saved=scene.overrideMaterial,passes:Promise<void>[]=[]
+    try{
+      scene.add(root)
+      passes.push(compile(parts))
+      if(leg)for(const light of lighting.cascades.lights){
+        const shadow=light.shadow
+        if(!shadow?.map)continue
+        // Three r180 passes the lightweight CSM light to this helper
+        // internally, though its declaration only accepts a full Light.
+        scene.overrideMaterial=getShadowMaterial(light as unknown as Light)
+        passes.push(prepareDraws(renderer,scene,shadow.camera,shadow.map,[leg]))
+      }
+    }finally{
+      scene.overrideMaterial=saved
+      scene.remove(root)
+    }
+    await lighting.waitForPipeline(root,passes)
+  }
   let resize=()=>{}
   status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
     scale:()=>walk.scale,bind:fn=>{resize=fn},
@@ -90,16 +128,6 @@ async function start() {
       }
     }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
   }
-  // Pigeon flocks scatter from the walking player and from a 'tremor' event
-  // dispatched on the canvas (ART_04). The guided tour camera never alarms them.
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
-  const flocks=pigeons({reduced:()=>reducedMotion.matches})
-  scene.add(flocks.root)
-  if(import.meta.env.DEV)Object.assign(window,{__pigeons:flocks})
-  renderer.domElement.addEventListener('tremor',event=>{
-    const origin=(event as CustomEvent<{x:number,z:number}|undefined>).detail
-    flocks.scatter(origin && Number.isFinite(origin.x) && Number.isFinite(origin.z)?origin:undefined)
-  })
   let lastX:number|undefined,lastZ=0
   // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
   // their distance from the player. An 'evacuate' event on the canvas clears
@@ -126,44 +154,6 @@ async function start() {
   }
   const params=new URLSearchParams(location.search)
   if(params.has('play'))walk.toggleWalk()
-  else void prepareCharacter().catch(error=>console.warn('Preparación del personaje',error))
-
-  async function prepareCharacter(){
-    const root=walk.character,parts:Object3D[]=[]
-    root.traverse(part=>{if('isMesh' in part)parts.push(part)})
-    const leg=parts.find(part=>'isSkinnedMesh' in part)
-    // Each cascade uses a different override material. Submit the leg
-    // skin once per pass, without drawing it into the tour shadow maps.
-    if(leg)for(const light of lighting.cascades.lights){
-      await new Promise(requestAnimationFrame)
-      if(root.parent)return
-      const shadow=light.shadow
-      if(!shadow?.map)continue
-      const saved=scene.overrideMaterial
-      let work
-      try{
-        scene.add(root)
-        // Three r180 passes the lightweight CSM light to this helper
-        // internally, though its declaration only accepts a full Light.
-        scene.overrideMaterial=getShadowMaterial(light as unknown as Light)
-        work=prepareDraws(renderer,scene,shadow.camera,shadow.map,[leg])
-      }finally{
-        scene.overrideMaterial=saved
-        scene.remove(root)
-      }
-      await lighting.waitForPipeline(root,work)
-    }
-    for(const part of parts){
-      await new Promise(requestAnimationFrame)
-      if(root.parent)return
-      // Only the synchronous compile submission needs the scene hierarchy.
-      // Never leave a character in the tour while waiting for the driver.
-      let work
-      try{scene.add(root);work=compile([part])}
-      finally{scene.remove(root)}
-      await lighting.waitForPipeline(root,work)
-    }
-  }
   const quality=params.get('quality')
   const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
   renderer.domElement.dataset.paving=low?'low':'streaming'
