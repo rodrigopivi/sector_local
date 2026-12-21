@@ -6,6 +6,22 @@
 
 This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
+## Pilot follow-ups
+
+[QA_28](in-progress/QA_28_DECIDE_PILOT_ADOPTION.md) remains on hold for independent [GEN_33](in-progress/GEN_33_ISOLATE_KEEPER_LIGHTING.md) verification. Keep the tested runtime fixed. These follow-ups map Iris’s six findings at fd81b86 to the board.
+
+| Order | Work | Integration boundary |
+|---|---|---|
+| After adoption | [SZ_01](todo/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) · B3 shared city policy | Establish the installed catalog before expanding authoring. |
+| Alongside city work | [GEN_34](todo/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) · B5 launch recovery | Own the failed launch path. Serialize main.ts edits with CORE_05. |
+| Author tools | [GEN_35](todo/GEN_35_IDENTIFY_SOURCE_RECORDS_IN_VALIDATION_ERRORS.md) · B4 source diagnostics | Coordinate compiler edits with SZ_01. |
+| After city bindings | [GEN_36](todo/GEN_36_BIND_DIALOGUE_GESTURES_AND_SPEAKER_NAMES.md) · B1 and B2 dialogue | Reserve pilot.ts separately from scenario wiring. |
+| After city bindings | [GEN_37](todo/GEN_37_EXPOSE_RESIDENT_AND_BICYCLE_OVERRIDES.md) · B6 scenario overrides | Reuse GEN_04 and retain the existing pack format where possible. |
+
+At f380958 the CLI rejects each published pilot pack at `/catalog/resources/0/source/key` while `packages()` reproduces all three byte for byte. The CLI reads the GEN_03 fixture inventory and the packager uses pilotCity.ts. For B3 compare complete packs, including the assembled night pack. The night source file alone is a preset.
+
+[CORE_05](todo/CORE_05_STREAM_AND_SCALE.md) tracks cold first visits separately from the lighting regression. Keep GEN_20 and SZ_02 on the campaign path after SZ_01. Optional authoring work does not gate M01–02.
+
 ## Kickoff
 
 1. At the canonical checkout run `git status -sb`, `git worktree list`, `python3 tasks/check.py` and `node tasks/generative/probe.mjs`. Inspect the [pilot example](generative/pilot.example.json), [GEN_01](done/GEN_01_FREEZE_THE_PILOT_CONTRACT.md), TASK.md and [progression contract](../src/progression/README.md). Check the active board and commit the next claim before editing. Keep code in the assigned checkout. The example is a design fixture, not yet accepted game content.

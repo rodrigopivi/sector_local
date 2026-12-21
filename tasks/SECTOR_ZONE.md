@@ -6,11 +6,11 @@
 
 ## Delivery
 
-Start GEN_01 and GEN_02 together. Keep the Mercaderes greeting as a small reversible test of authoring and cleanup. It earns no campaign progress. QA_28 must demonstrate a second data-only city fixture before adoption. Then run SZ_01 and CORE_05 as their dependencies allow. GEN_20 and SZ_02 can work independently against the frozen city contract. Integrate at SZ_03. QA_05 gates rollout on a playable opening with two different objectives. Later rows are review gates requiring smaller scoped cards before implementation.
+Start GEN_01 and GEN_02 together. Keep the Mercaderes greeting as a small reversible test of authoring and cleanup. It earns no campaign progress. QA_28 must demonstrate a second data-only city fixture before adoption. After approval of QA_28 and GEN_33, run SZ_01 and [GEN_34](todo/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) in separate scopes. CORE_05 follows GEN_34 and UI_01. GEN_20 and SZ_02 can work independently against the frozen city contract. Integrate at SZ_03. QA_05 gates rollout on a playable opening with two different objectives. Later rows are review gates requiring smaller scoped cards before implementation.
 
 | Gate | Requires | Coverage | Deliverable |
 |---|---|---|---|
-| [SZ_01](todo/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) | QA_28, [SZ_13](evidence/SZ_13/README.md) | City contract | Load one versioned city catalog with local resources, climate, factions, anchors and mission capabilities. Adapt the existing Arequipa builders through an instance entry point. |
+| [SZ_01](todo/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) | QA_28, [GEN_33](in-progress/GEN_33_ISOLATE_KEEPER_LIGHTING.md), [SZ_13](evidence/SZ_13/README.md) | City contract | Load one versioned city catalog with local resources, climate, factions, anchors and mission capabilities. Adapt the existing Arequipa builders through an instance entry point. |
 | [SZ_02](todo/SZ_02_BIND_WORLD_AND_PLAYER_CAPABILITIES.md) | SZ_01, CORE_22 | Runtime | Attach reversible time, weather, camera, movement, faction, heat and inventory services. Keep aiming separate from locomotion and cinematic ownership. |
 | [SZ_03](todo/SZ_03_PLAY_THE_PLAZA_OPENING.md) | GEN_20, SZ_02, CORE_05, [SZ_14](evidence/SZ_14/README.md) | M01–02 | Count distinct flock events, civilian panic and cash, then run the theft, pursuit and recovery through the portales. Integrate UI and input on both renderers. |
 | [SZ_04](todo/SZ_04_BUILD_THE_STREET_ENCOUNTERS.md) | QA_05 | M03–05 | Add the courtyard, counter timing, three rounds, four distinct deliveries, patrol detection, timed routes and the vehicle ambush. |

@@ -17,6 +17,7 @@ Read the [SZ_13 dependency audit and staged migration plan](../evidence/SZ_13/RE
 
 ## Acceptance
 
+- [ ] QA_28 B3. Use one installed city policy in the CLI, packager and runtime. Require explicit selection of the GEN_03 test inventory. Compare acceptance and rejection across all three for published packs, assembled variants and invalid bindings. Select new variants by validated manifest ID. Reject unknown IDs before fetching. Keep the night preset as assembly input until GEN_37.
 - [ ] Swap to a minimal second fixture and back. Verify no city imports in the runtime, no leaked resources or IDs and rollback on missing content.
 - [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
 

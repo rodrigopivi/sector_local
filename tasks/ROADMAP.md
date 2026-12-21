@@ -6,8 +6,8 @@
 
 | Milestone | Deliverable | Review |
 |---|---|---|
-| A3 framework | GEN_01 and GEN_02 in parallel, then GEN_03–12. Author a shop encounter, validate a second city fixture and prove rollback. | QA_28 |
-| A3 campaign opening | SZ_01 city boundary, GEN_20 saves and graph, SZ_02 capabilities, UI_01 settings, CORE_05 streaming, SZ_03 playable M01–02 | QA_05 |
+| A3 framework | GEN_01 and GEN_02 in parallel, then GEN_03–12. Author a shop encounter, validate a second city fixture, prove rollback and retest GEN_33. See the [pilot follow-ups](GENERATIVE.md#pilot-follow-ups). | QA_28 |
+| A3 campaign opening | SZ_01 city boundary, GEN_34 launch recovery, GEN_20 saves and graph, SZ_02 capabilities, UI_01 settings, CORE_05 streaming, SZ_03 playable M01–02 | QA_05 |
 | B1 Act I | SZ_04–06 finish M03–13 and replay from M01 | SZ_06 |
 | B2 Act II | SZ_07–09 deliver M14–27 including the rooftop chase and convent | SZ_09 |
 | B2 Act III | SZ_10–12 deliver M28–31 including Cathedral Siege, restored daylight, free roam and survival | QA_06 and QA_07 |
