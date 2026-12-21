@@ -1,0 +1,245 @@
+{
+ "streamVersion": 1,
+ "algorithm": "FNV-1a 32 + fmix32 → SplitMix32 ×4 → SFC32, 12 discarded draws",
+ "hash32": {
+  "": 2872998923,
+  "a": 444641715,
+  "aqp": 3976620959
+ },
+ "vectors": [
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "shop.pilot",
+    "feature": "stock",
+    "seed": 7
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0shop.pilot\\0stock\\07",
+   "seed": 1086754732,
+   "next": [
+    1740713803,
+    1896385846,
+    2905676811,
+    2460293258
+   ],
+   "float": 0.4052915151696652,
+   "int10": 4
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "shop.pilot",
+    "feature": "stock",
+    "seed": 8
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0shop.pilot\\0stock\\08",
+   "seed": 3805969585,
+   "next": [
+    3386904999,
+    101412110,
+    2024675450,
+    2090045134
+   ],
+   "float": 0.7885752709116787,
+   "int10": 7
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "shop.pilot",
+    "feature": "stock",
+    "seed": 0
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0shop.pilot\\0stock\\00",
+   "seed": 2921887701,
+   "next": [
+    2300556850,
+    2442948684,
+    3685305718,
+    2641547239
+   ],
+   "float": 0.5356401321478188,
+   "int10": 5
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "shop.pilot",
+    "feature": "stock"
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0shop.pilot\\0stock\\0-",
+   "seed": 775867934,
+   "next": [
+    3291435019,
+    2884089444,
+    2662638383,
+    2298330876
+   ],
+   "float": 0.7663469340186566,
+   "int10": 7
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "keeper.pilot",
+    "feature": "face",
+    "seed": 48291
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0keeper.pilot\\0face\\048291",
+   "seed": 2603941644,
+   "next": [
+    1546445078,
+    973673236,
+    1442055907,
+    720600401
+   ],
+   "float": 0.3600598028860986,
+   "int10": 3
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "keeper.pilot",
+    "feature": "body",
+    "seed": 48291
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0keeper.pilot\\0body\\048291",
+   "seed": 2405346406,
+   "next": [
+    3223051811,
+    858117038,
+    391497007,
+    176176677
+   ],
+   "float": 0.7504252276849002,
+   "int10": 7
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "bike.pilot",
+    "feature": "wear"
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0bike.pilot\\0wear\\0-",
+   "seed": 3160897316,
+   "next": [
+    3805728050,
+    3455711916,
+    3183912896,
+    2239092998
+   ],
+   "float": 0.8860901114530861,
+   "int10": 8
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 0,
+    "packId": "pilot.mercaderes",
+    "recordId": "bike.pilot",
+    "feature": "wear"
+   },
+   "text": "aqp-stream/1\\01\\00\\0pilot.mercaderes\\0bike.pilot\\0wear\\0-",
+   "seed": 2868730510,
+   "next": [
+    3950759798,
+    376623260,
+    1054350291,
+    1953499486
+   ],
+   "float": 0.919857946690172,
+   "int10": 9
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 4294967295,
+    "packId": "pilot.mercaderes",
+    "recordId": "bike.pilot",
+    "feature": "wear",
+    "seed": 4294967295
+   },
+   "text": "aqp-stream/1\\01\\04294967295\\0pilot.mercaderes\\0bike.pilot\\0wear\\04294967295",
+   "seed": 455576915,
+   "next": [
+    3587400777,
+    1800258856,
+    2193165293,
+    2296079632
+   ],
+   "float": 0.835256831953302,
+   "int10": 8
+  },
+  {
+   "key": {
+    "generatorVersion": 2,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "bike.pilot",
+    "feature": "wear"
+   },
+   "text": "aqp-stream/1\\02\\033\\0pilot.mercaderes\\0bike.pilot\\0wear\\0-",
+   "seed": 1998986583,
+   "next": [
+    2919183390,
+    3168355184,
+    2200121012,
+    404218081
+   ],
+   "float": 0.6796753476373851,
+   "int10": 6
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "harbor.delta",
+    "recordId": "bike.pilot",
+    "feature": "wear"
+   },
+   "text": "aqp-stream/1\\01\\033\\0harbor.delta\\0bike.pilot\\0wear\\0-",
+   "seed": 1886405885,
+   "next": [
+    4183050322,
+    330288902,
+    603593989,
+    1203292796
+   ],
+   "float": 0.9739422989077866,
+   "int10": 9
+  },
+  {
+   "key": {
+    "generatorVersion": 1,
+    "worldSeed": 33,
+    "packId": "pilot.mercaderes",
+    "recordId": "keeper.pilot",
+    "feature": "año"
+   },
+   "text": "aqp-stream/1\\01\\033\\0pilot.mercaderes\\0keeper.pilot\\0año\\0-",
+   "seed": 2322819394,
+   "next": [
+    4148745670,
+    2963605677,
+    9456669,
+    1983372167
+   ],
+   "float": 0.9659551247023046,
+   "int10": 9
+  }
+ ]
+}
