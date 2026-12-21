@@ -232,3 +232,43 @@ node tasks/evidence/SZ_01/launch.mjs
 Type check and build passed. Production output totalled 27,422,059 bytes, up 1,324 vs f44e235. The original manifest encoded as base64 occurred in the pilot chunk alone. The six shared city modules reached zero selected city markers. All 23 focused tests passed. The full run passed 690/693 with optional GNM_INPUT skipped. The WebGPU debug overlay exceeded 30 seconds waiting for 20 frames. The WebGPU bicycle frame interval was 18.44 ms riding vs 16.66 ms walking.
 
 Both failures passed serially. The full run remains timing-sensitive. All eight headless Chrome 159.0.8154.113 launches passed across WebGPU and WebGL 2. Ordinary play requested no pilot files. Each encounter requested its lazy chunk and the selected JSON pack. No physical-device or new frame-cost measurement.
+
+## Phase 7 • City startup after GEN_34
+
+Control a515b60 includes the GEN_34 recovery changes. The browser host owns renderer creation, calibration and a fixed loader table. Only the Arequipa entry starts the plaza, lighting, tour, walks, crowds and optional pilot. It passes the catalog spawn into walking unless an encounter supplies its own. Invalid IDs never become import paths. Entry identity and every ground anchor are checked before creating the renderer. Harbor is a development fixture at `?city=harbor` and production rejects it. Normal Arequipa URLs still work without a city parameter.
+
+The [graph audit](imports.mjs) found zero selected city dependencies in the eager host or across the seven shared city modules, including dynamic edges from those shared modules. Arequipa owns the lazy plaza graph. The historical pilot wrapper and three specialized adapters remain city-dependent. No fixture entered the production graph. The manifest and its validation now load on ordinary Arequipa startup. No additional public file was needed.
+
+### Reproduce
+
+Use a separate control checkout with dependencies and built dist. Run from the candidate with a fresh output path.
+
+```sh
+out=qa-output/SZ_01/phase7
+mkdir -p "$out"
+node --test tests/sz_01.test.mjs tests/gen_03.test.mjs tests/gen_12.test.mjs
+node tasks/evidence/SZ_01/opening.mjs
+node tasks/evidence/SZ_01/imports.mjs
+npm test
+node tasks/evidence/SZ_01/parity.mjs "$control" "$out/pair"
+node tasks/evidence/SZ_01/entry.mjs "$control/dist" dist "$out/entry.json"
+node tasks/evidence/SZ_01/boot.mjs "$out/boot"
+node tasks/evidence/SZ_01/swap.mjs
+node tasks/evidence/SZ_01/launch.mjs
+```
+
+### Appearance and cost
+
+[Matched views](phase7/pair) use seeded headless Chrome 159, 960×600, low quality, dawn, both backends. In the WebGPU approach pair the shop display, player silhouette, greeting prompt and pavement line up. Pedestrian positions differ slightly. The keeper remains visible over the dialogue panel in the WebGL 2 greeting. The existing player shoulder still obscures much of the shop. Across all six pairs camera components differ by less than 0.001 and both blocker counts match. Draws remain 172/450/172 for approach, greeting and resume. Triangles and textures match. Reported geometries fell from 325 to 307 WebGPU and 305 WebGL 2. Timing of asset residency may affect these counts. Frame p95 was 16.7–16.8 ms on the control and 16.7 ms on the candidate at a 60 Hz cap.
+
+[Production samples](phase7/entry.json) cover cold and repeat launches on both backends. Ordinary play requested no pilot files and the encounter requested its chunk and selected pack. Total dist moved from 27,425,919 to 27,425,780 bytes across 38 to 39 files. Cold ordinary transfer rose by 8,211 bytes. WebGPU cold walking went from 2.92 to 2.76 s, WebGL 2 from 3.24 to 3.46 s. The WebGL 2 control encounter took 8.59 s cold and 3.97 s warm. Single samples cannot establish a speed change.
+
+All 24 focused tests passed. The opening check reconfirmed M01 and M02 remain isolated from the greeting. This phase changes no mission objective, climate, location or reward.
+
+### Rollback and remaining work
+
+The [browser harness](boot.mjs) staged each actual startup in an inert, hidden frame. A blocked Arequipa module left Harbor live. A missing Harbor manifest and an unknown ID preserved the plaza, storage and feet at (0, 0.055, 35). Keyboard movement reached Z 33.70 on desktop WebGPU and emulated touch reached Z 33.91 on WebGL 2. Returning to Harbor detached the previous document and left no walk toggle. Its [plain dock](phase7/boot) is intentionally a fixture. It shows posts on the quay, water and the backend label without plaza controls. Harbor-first requests included no detected Arequipa modules or pilot assets.
+
+The separate same-document session probe returned to one baseline resource after 21 geometry and material disposals per renderer. All eight production launch checks passed. These probes cover different lifetimes. The full plaza still owns document listeners and animation loops. Live replacement within one document, including cancellation, weather and GPU teardown, remains open. No physical device measurements.
+
+Full npm test passed 695 of 698. GNM_INPUT was absent. Both keyboard bicycle timing assertions failed under load (20.45 and 21.85 ms riding). All three riding checks passed alone with `node --test --test-concurrency=1 tests/riding.integration.test.mjs` (17.05 and 16.94 ms riding). No test threshold changed.

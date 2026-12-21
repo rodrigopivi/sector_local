@@ -29,7 +29,10 @@ function reach(root,lazy){
   return files
 }
 const installed=/^(src\/(cities|mercaderes|crossStreets|sanFrancisco|santaCatalina)\/|content\/(cities|pilot)\/|src\/(traversal|plaza|residentLooks|vehicles\/parking)\.ts$)/
-const normal=reach('src/main.ts',false)
+const shell=reach('src/main.ts',false)
+assert.deepEqual([...shell].filter(id=>installed.test(id)),[])
+const normal=reach('src/cities/arequipa/start.ts',false)
+assert.ok(normal.has('src/plaza.ts'))
 const all=reach('src/main.ts',true)
 assert.ok(!normal.has('src/generative/pilot.ts'))
 assert.ok(all.has('src/generative/pilot.ts'))
@@ -39,5 +42,5 @@ for(const id of [...all].sort()){
   if(!id.startsWith('src/generative/')&&!['src/main.ts','src/cities/arequipa/market.ts'].includes(id))continue
   const markers=[...reach(id,true)].filter(p=>installed.test(p))
   if(id.startsWith('src/generative/city/'))assert.deepEqual(markers,[],id)
-  console.log(id,normal.has(id)?'eager':'lazy',markers.length,graph.get(id).lazy.join(','))
+  console.log(id,shell.has(id)?'shell':normal.has(id)?'city':'lazy',markers.length,graph.get(id).lazy.join(','))
 }

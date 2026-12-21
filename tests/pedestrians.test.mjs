@@ -289,8 +289,8 @@ test('looks follow their rules',()=>{
   assert.ok(all.some(l=>l.age<25) && all.some(l=>l.age>=70),'young and old')
 })
 
-test('main.ts updates residents with the player and camera and listens for evacuation',()=>{
-  const main=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8')
+test('Arequipa entry updates residents with the player and camera and listens for evacuation',()=>{
+  const main=readFileSync(new URL('../src/cities/arequipa/start.ts',import.meta.url),'utf8')
   assert.match(main,/residents\.update\(dt,walk\.feet\?\?\(import\.meta\.env\.DEV && /)
   assert.match(main,/addEventListener\('evacuate',\(\)=>residents\.evacuate\(\)\)/)
   assert.match(main,/addEventListener\('residents-return',\(\)=>residents\.restore\(\)\)/)

@@ -5,6 +5,7 @@ import {cpSync,readFileSync,mkdirSync,mkdtempSync,writeFileSync,existsSync} from
 import {spawnSync} from 'node:child_process'
 import {createServer} from 'vite'
 import {installCity,manifestBytes} from '../src/generative/city/manifest.ts'
+import {prepareCity} from "../src/generative/city/start.ts"
 import {SceneSession} from '../src/generative/session.ts'
 import {ResourceRegistry} from '../src/generative/resources.ts'
 import {maxPackBytes,validatePack} from '../src/generative/validate.ts'
@@ -506,4 +507,23 @@ test('market streaming rejects corrupt, missing and oversized bodies without rep
   await session.dispose()
   assert.deepEqual(freed,[0,1])
   assert.equal(session.current,undefined)
+})
+
+test('browser entry resolves only registered cities and validates ground before startup',async()=>{
+  const catalog=installCity(source,host())
+  let calls=0
+  const entry={catalog,ground:()=>({x,z})=>ground(x,z),start:()=>assert.fail('premature mount')}
+  const loaders=new Map([['harbor',async()=>{calls++;return {entry}}]])
+  for(const id of ['','constructor','../harbor','harbor/intro']){
+    await assert.rejects(prepareCity(loaders,id),/Unknown city/)
+  }
+  assert.equal(calls,0)
+  const prepared=await prepareCity(loaders,'harbor')
+  assert.equal(calls,1)
+  assert.deepEqual(prepared.spawn,{id:'start',x:8,z:-4,y:3})
+  assert.equal(prepared.locate('pier').y,3.25)
+  loaders.set('other',loaders.get('harbor'))
+  await assert.rejects(prepareCity(loaders,'other'),/registration mismatch/)
+  entry.ground=()=>({x})=>x===8?3:undefined
+  await assert.rejects(prepareCity(loaders,'harbor'),at('/anchors/1'))
 })

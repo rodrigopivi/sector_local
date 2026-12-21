@@ -161,12 +161,12 @@ test('debug progression storage is memory only and isolated from the player key'
   assert.equal(walkHook(),hook)
 })
 
-test('main.ts and walk.ts reach the toolkit only behind import.meta.env.DEV',()=>{
-  const main=readFileSync(root+'src/main.ts','utf8'),walk=readFileSync(root+'src/walk.ts','utf8')
-  assert.doesNotMatch(main,/import[^(]*from '\.\/debug/,'no static debug import in main.ts')
-  assert.equal(main.match(/import\('\.\/debug'\)/g)?.length,1)
+test('Arequipa entry and walk.ts reach the toolkit only behind import.meta.env.DEV',()=>{
+  const main=readFileSync(root+'src/cities/arequipa/start.ts','utf8'),walk=readFileSync(root+'src/walk.ts','utf8')
+  assert.doesNotMatch(main,/import[^(]*from '\.\.\/\.\.\/debug/,'no static debug import in Arequipa entry')
+  assert.equal(main.match(/import\('\.\.\/\.\.\/debug'\)/g)?.length,1)
   const block=main.slice(main.indexOf('if(import.meta.env.DEV){'))
-  assert.ok(block.indexOf("import('./debug')")>0 && block.indexOf("import('./debug')")<block.indexOf('\n  }\n'),'dynamic import inside the DEV block')
+  assert.ok(block.indexOf("import('../../debug')")>0 && block.indexOf("import('../../debug')")<block.indexOf('\n  }\n'),'dynamic import inside the DEV block')
   assert.match(walk,/import \{ registerWalk \} from '\.\/debug\/hooks'/)
   assert.equal(walk.match(/registerWalk\(/g)?.length,1)
   assert.match(walk,/if\(import\.meta\.env\.DEV\)registerWalk\(/)
