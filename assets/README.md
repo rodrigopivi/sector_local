@@ -8,9 +8,9 @@ Each texture folder contains three maps of the stated pixel dimensions. Physical
 
 | Local files | Source and creator | Pixels | Repeat or coverage |
 | --- | --- | --- | --- |
-| [Sillar](textures/sillar/) | [Original procedural approximation](../tools/materials.py), Codex for El Fuego del Apu | 1024 × 1024 | 1 × 1 m |
+| [Sillar](textures/sillar/) | [Original procedural approximation](../tools/materials.py), Codex for Sector Zone: Arequipa | 1024 × 1024 | 1 × 1 m |
 | [Cobble](textures/square_cobblestone/) | [Square Cobblestone](https://polyhaven.com/a/square_cobblestone), Sơn Nguyễn | 2048 × 2048 | 2 × 2 m |
-| [Bronze](textures/bronze/) | [Original procedural approximation](../tools/materials.py), Codex for El Fuego del Apu | 1024 × 1024 | 0.5 × 0.5 m |
+| [Bronze](textures/bronze/) | [Original procedural approximation](../tools/materials.py), Codex for Sector Zone: Arequipa | 1024 × 1024 | 0.5 × 0.5 m |
 | [Palm bark](textures/palm_tree_bark/) | [Palm Tree Bark](https://polyhaven.com/a/palm_tree_bark), Dimitrios Savva (photography), Rico Cilliers (processing) | 1024 × 2048 | 1.3 × 2.6 m provisional |
 | [Grass](textures/leafy_grass/) | [Leafy Grass](https://polyhaven.com/a/leafy_grass), Charlotte Baglioni | 1024 × 1024 | 2 × 2 m |
 | [Dawn lighting](lighting/kiara_1_dawn_2k.hdr) | [Kiara 1 Dawn](https://polyhaven.com/a/kiara_1_dawn), Greg Zaal | 2048 × 1024 | 360° × 180° equirectangular |

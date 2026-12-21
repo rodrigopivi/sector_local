@@ -12,7 +12,7 @@ Deliver the report with build identity, screenshots, test matrix, actual fps and
 
 ## Acceptance
 
-- [ ] Verify every required card is complete except this one. Link Phase A and B evidence and document optional rain disposition.
+- [ ] Verify every required card is complete except this one. Link QA_05, act reviews, QA_07 and QA_18 evidence including required rain.
 - [ ] Repeat a clean production smoke test and record release decision. Any blocking regression reopens the relevant gate.
 
 ## Evidence and handoff

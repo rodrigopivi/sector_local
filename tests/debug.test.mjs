@@ -21,7 +21,7 @@ const {Group,BufferGeometry}=await import('three/webgpu')
 await ssr.close()
 
 const BLOCKS=collisionLayout(LAYOUT.bays,LAYOUT.floor).blocks
-const PLAYER_KEY='el-fuego-del-apu/progression'
+const PLAYER_KEY='sector-zone-arequipa/progression'
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<=tolerance,a+' vs '+b)
 const freePort=()=>new Promise((resolve,reject)=>{
   const s=listen().once('error',reject).listen(0,'127.0.0.1',()=>{const {port}=s.address();s.close(()=>resolve(port))})
@@ -150,12 +150,12 @@ test('overlay follows the live floor in both directions without rebuilding every
 
 test('debug progression storage is memory only and isolated from the player key',()=>{
   const storage=memoryStorage()
-  const session=P.createProgression({storage,config:{storageKey:'el-fuego-del-apu/progression/debug'}})
+  const session=P.createProgression({storage,config:{storageKey:'sector-zone-arequipa/progression/debug'}})
   for(const part of [3,5,2])session.jumpTo(part)
   session.newGame();session.jumpTo(4)
   assert.equal(storage.size,1)
   assert.equal(storage.getItem(PLAYER_KEY),null)
-  assert.equal(JSON.parse(storage.getItem('el-fuego-del-apu/progression/debug')).part,4)
+  assert.equal(JSON.parse(storage.getItem('sector-zone-arequipa/progression/debug')).part,4)
   const hook={player:undefined,release(){},place:()=>({x:0,y:0,z:0})}
   registerWalk(hook)
   assert.equal(walkHook(),hook)
@@ -279,7 +279,7 @@ for(const webgl of [false,true]){
     const {page,errors,api,where,moved}=await devSession(t,{webgl})
     const storage=()=>page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())+JSON.stringify(Object.entries(sessionStorage).sort()))
     const saved=await storage()
-    assert.match(saved,/"el-fuego-del-apu\/progression"/)
+    assert.match(saved,/"sector-zone-arequipa\/progression"/)
     const state=await api('state')
     console.log('# backend',state.renderer.backend,'navigator.gpu',await page.evaluate(()=>!!navigator.gpu))
     assert.ok(['WebGPU','WebGL 2'].includes(state.renderer.backend))

@@ -8,7 +8,7 @@ Blocked by: none
 
 ## Outcome
 
-Repeat the phase protocol across Parts 1–5 with both difficulties, deaths, reloads, tunnels, boss and dawn.
+Repeat the phase protocol across M01–31 with both difficulties, failures, reloads, restored daylight and postgame. Include the approved M29 resolution, civilian safety and survival exit.
 
 ## Acceptance
 

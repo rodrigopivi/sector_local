@@ -1,15 +1,10 @@
-# Project: "El Fuego del Apu" — a browser 3D game in Arequipa's Plaza de Armas
+# Sector Zone: Arequipa
 
-You are building a complete, playable third-person 3D browser game. Work autonomously
-through both phases below, testing as you go. Do not stop at a prototype: the goal is a
-polished, shareable game that people from Arequipa will recognize as THEIR plaza.
+The [product plan](GAME_DESIGN_PLAN.md) defines campaign scope and mission order. This brief defines engineering and art requirements. Follow the [engine plan](tasks/SECTOR_ZONE.md) for dependencies and unresolved product decisions.
 
 ## 1. Vision
-A ~30-minute third-person game: a calm, photorealistic morning in Arequipa's Plaza de
-Armas → a mystery with three riddles → an earthquake and an eruption of the Misti volcano
-→ third-person combat in the burning plaza and in tunnels under the Cathedral.
-Priorities, in order: (1) the plaza looks and feels real, (2) it is fun and easy to
-play, (3) it runs smoothly in a browser.
+
+Build a recognizable, photorealistic downtown for a Spanish-first third-person browser adventure with switchable aim perspectives. The reusable Sector Zone runtime interprets the Arequipa pack. Prioritize place, enjoyable controls and smooth desktop and mobile play. The current build is a traversal preview. The five-Part progression prototype remains a development fixture.
 
 ## 2. The setting
 
@@ -39,7 +34,7 @@ before fixing the stone location or lock combination.
   The central plaza polygon measures roughly 87 × 83 m. The approximately
   105 m figure from [MINCETUR](https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=972)
   applies to each portal frontage. Preserve the separate forecourt and street gaps.
-- Riddle landmarks:
+- Optional historical puzzle references, outside campaign dependencies:
   1. [Tuturutu’s trumpet](references/419.jpg) — bearing pending. From behind the
      figure, sight along the horn toward the rim of the plaza. Record the facing
      landmark and compass bearing. Do not infer it from the statue’s gaze.
@@ -62,12 +57,12 @@ before fixing the stone location or lock combination.
   SSAO, subtle bloom, atmospheric haze so the distant volcanoes read as far away.
 - Distant volcanoes: real-shaped terrain meshes (from elevation data if available) or a
   high-quality layered backdrop; they must look right from everywhere in the plaza.
-- The same map appears in three moods, with no new geometry needed:
+- Reuse the same map across the full climate matrix. Retain three visual comparisons:
   1. Golden sunrise (clean, warm, white stone glowing)
   2. Darkening afternoon (clouds rolling in, colder light)
   3. Eruption (orange sky, ash particles falling, fires, lava glow, cracks in the ground)
-- Allow optional rain in Tarde, Ocaso, Erupción and Noche. Keep Amanecer dry.
-  As dusk gives way to night around the third seal,
+- Allow rain in Tarde, Ocaso, Erupción and Noche. Keep Amanecer dry.
+  As dusk gives way to night,
   let a light shower darken exposed paving. Break up reflections of lamps and
   the Cathedral with stone joints and small puddle ripples. Keep sheltered
   arcades mostly dry and rain out of the Cathedral. Let rain soften audibly
@@ -75,63 +70,16 @@ before fixing the stone location or lock combination.
 - Life: animated pigeons that scatter when you approach, a few idle NPCs, swaying palms,
   fountain water, ambient city sound, Cathedral bells.
 
-## 4. Gameplay — keep it simple
-Play as one visible protagonist throughout the game. He has a slim build, long hair, glasses, a blue hoodie, shorts and a dragon tattoo on one calf. Follow behind the character, allow free camera orbit and keep the camera clear of walls. Walk, sprint, turn and jump with the same character.
+## 4. Campaign
 
-Controls (desktop): WASD move relative to camera, mouse orbit, Shift sprint, Space jump, E interact, LMB
-shoot, RMB aim, R reload, F flashlight, H hint. Mobile: virtual joystick + touch-look +
-buttons. Settings: mouse sensitivity, quality (Low/Medium/High), volume.
-UI language: Spanish by default, English toggle.
+Deliver M01–13 street jobs and escalating turf war, M14–27 political unrest, Santa Catalina and the cult, then M28–31 eruption, Tuturutu restoration and the Main Demon. Restore clear daylight and unlock climate selection and survival. No fixed 30-minute target. Test pacing by mission.
 
-### Part 1 — Morning in the Plaza (~3 min, no danger)
-Opening shot: slow camera move at sunrise from the arcades toward the Cathedral with the
-Misti behind it, then hand over control. Objective: find the old book vendor under the
-arcades. He hands over a manuscript with a prophecy: "Cuando los tres sellos sean
-hallados, el Apu despertará." A small tremor; pigeons scatter.
-
-### Part 2 — The Riddles (~8 min)
-Three riddles, each yields a seal. A manuscript UI shows the riddle text; H gives a hint
-(3 hint levels per riddle). Each solved riddle shifts the lighting darker and tremors
-get stronger.
-1. Fountain: "El que sopla pero nunca toca señala el camino." → follow the
-   Tuturutu's trumpet direction to a marked stone.
-2. Arcades: "Cuenta los arcos por donde sale el sol." → enter the arch count into a
-   hidden box's lock.
-3. Cathedral: "La voz de la casa blanca habla al anochecer." → go inside at dusk, find
-   the mark near the organ.
-Use the [interior photos](references/README.md#cathedral-interior) to match the
-vaulted nave, rows of pews, columns, altar and choir stalls. Include the organ
-and candles. NO combat inside
-the Cathedral at any point — it is a real, active church.
-
-### Part 3 — Earthquake and Eruption (~2 min, player keeps control)
-Taking the third seal triggers a strong earthquake: camera shake, dust, falling debris.
-Objective: get out of the Cathedral. Outside: palms fall, the fountain cracks, the Misti
-erupts (big ash column, orange sky, falling ash). Hooded cultists appear in the arcades.
-
-### Part 4 — Battle in the Plaza (~8 min)
-Pick up a revolver. Three waves:
-- Wave 1: cultists only (take cover behind arcade columns, benches, planters, shoot)
-- Wave 2: + ash creatures (fast melee rushers rising from ground cracks)
-- Wave 3: both, plus lava bombs with visible landing indicators
-Shotgun pickup after wave 1. Ammo and health pickups placed around the plaza.
-After wave 3 the cult leader escapes through a crack that opened at the Cathedral's base.
-
-### Part 5 — Beneath the Cathedral (~8 min)
-Fictional tunnels: dark, flashlight + lava glow through cracks. 2–3 short corridor
-fights, then the seal chamber. Boss: the cult leader, possessed and wreathed in fire.
-Three glowing seals around the chamber shield him; shoot each seal to make him
-vulnerable, then defeat him. Ending: seals shatter, tremors stop, the player climbs
-back to the plaza at dawn — damaged but standing, ash settling, the Misti calm. Credits.
+Reuse mapped streets, arcades and stairs. Verify new interiors, roof links, traffic routes and entrances against references before authoring encounters. Keep the active Cathedral protected and dry. M29 conflicts with that rule and needs a documented product resolution before implementation. Treat factions and supernatural events as fiction. Preserve respectful treatment of local culture and bystanders.
 
 ### Combat feel
 Lethal but not gory (no dismemberment, no blood pools). Enemies dissolve into ash/smoke
 when defeated. Clear hit feedback (hitmarker, sound, enemy flinch), recoil, readable
 health/ammo HUD, damage direction indicator. Difficulty: Fácil / Normal.
-
-### Story tone
-The prophecy and the cult are fictional. Treat Andean beliefs (the Apu) and the
-Cathedral with respect. The earthquake is dramatic but shows no victims.
 
 ## 5. Technical requirements
 - Target: 60 fps on a mid-range laptop (integrated GPU, High→Medium auto-adjust),
@@ -139,8 +87,8 @@ Cathedral with respect. The earthquake is dramatic but shows no victims.
 - Compress assets (KTX2 textures, Draco/meshopt geometry), LODs, instancing for
   repeated props (arches, benches, palms), frustum culling.
 - Initial load under 30 MB with a loading screen showing progress; stream the rest.
-- Checkpoints at the start of each Part, saved in localStorage (wrapped in try/catch).
-- Debug menu (backtick key, hidden in release builds): jump to any Part, toggle god
+- Versioned mission checkpoints at safe boundaries, saved in localStorage (wrapped in try/catch).
+- Debug menu (backtick key, hidden in release builds): jump to a mission in isolated memory, toggle god
   mode, show fps, show colliders.
 - No external runtime services; must work as static files on any static host.
 
@@ -148,17 +96,7 @@ Cathedral with respect. The earthquake is dramatic but shows no victims.
 Use the [development board](tasks/README.md) and [roadmap](tasks/ROADMAP.md)
 for task selection, dependencies, evidence and phase reviews.
 
-Phase A: Parts 1–3 (plaza, mystery, earthquake/eruption). Make the plaza look great
-FIRST, before building systems. Phase B: Parts 4–5 (combat, tunnels, boss).
-At the end of each Phase, verify, fix, and only then continue:
-- Run the game in a headless browser; take screenshots at fixed viewpoints in each mood
-  (sunrise, afternoon, eruption, tunnels) and critically compare them with the reference
-  photos. Include the nave and a rainy night view if rain is enabled.
-  Fix anything that looks wrong, flat or fake.
-- Run an automated playthrough of every Part (via debug hooks) to confirm each
-  objective can be completed and nothing soft-locks.
-- Zero console errors; measure fps on the Low and High presets and report numbers.
-- Check every collider: the player can't fall out of the world or get stuck.
+Run the [review protocol](tasks/ROADMAP.md) on the first playable missions, each act and the complete campaign. Include input-driven completion, checkpoint recovery, collision, accessibility, visual references, console logs and device measurements.
 
 ## 7. Deliverables
 - Source repository with a README (how to run, build, and deploy as static files).

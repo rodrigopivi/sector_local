@@ -1,6 +1,6 @@
 # Story progression
 
-A standalone module for the five Parts in [TASK.md](../../TASK.md#4-gameplay--keep-it-simple). It tracks the current Part, objective, key items, seals and world mood. It saves a checkpoint at the start of each Part. It has no Three.js, DOM or input dependencies. Import everything from `src/progression/index.ts`.
+A standalone module for the five prototype Parts. See the [campaign plan](../../tasks/SECTOR_ZONE.md) for the separate production contract. It tracks the current Part, objective, key items, seals and world mood. It saves a checkpoint at the start of each Part. It has no Three.js, DOM or input dependencies. Import everything from `src/progression/index.ts`.
 
 Story modules call `dispatch` with validated story events. They never send keyboard, pointer or touch events. INPUT_01 maps devices to actions. Story and play modules turn actions into the events below once the game rule is satisfied, for example after a puzzle module has checked a solution.
 
@@ -84,10 +84,10 @@ The pure functions `apply`, `startOf`, `parseEvent`, `eventKey`, `objectiveOf`, 
 
 ## Storage schema
 
-The key is `el-fuego-del-apu/progression`. Version 1 stores only start-of-Part states:
+This five-Part prototype is confined to development. The campaign will use a separate city and campaign namespace. The rename changes the prototype key without importing earlier test records. The key is `sector-zone-arequipa/progression`. Version 1 stores only start-of-Part states:
 
 ```json
-{"schema":"el-fuego-del-apu/progression","version":1,"part":3,"inventory":["manuscript"],"seals":{"fountain":"held","arcades":"held","cathedral":"held"}}
+{"schema":"sector-zone-arequipa/progression","version":1,"part":3,"inventory":["manuscript"],"seals":{"fountain":"held","arcades":"held","cathedral":"held"}}
 ```
 
 - The record must have exactly these five fields. `inventory` and `seals` must equal the start fixture for `part`, and the value must be at most 4096 characters. Otherwise it is `corrupt`.

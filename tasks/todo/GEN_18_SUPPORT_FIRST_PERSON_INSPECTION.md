@@ -9,7 +9,7 @@ Blocked by: none
 
 ## Outcome
 
-Offer an opt-in first-person investigation profile and separate aiming capability. Keep third person as default and reject unsupported FPS combat requests.
+Reuse SZ_02 if present. Campaign aiming is delivered by SZ_02 and the relevant mission gates. Offer an opt-in first-person investigation profile and separate aiming capability. Keep third person as default and reject unsupported FPS combat requests.
 
 [Generative Framework](../GENERATIVE.md) · Camera and cinematics · Suggested for Codex. Follow the shared contracts, ownership and measurement rules there.
 

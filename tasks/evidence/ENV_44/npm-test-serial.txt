@@ -1422,7 +1422,7 @@ not ok 236 - plaza viewpoints and approaches
     page.waitForSelector: Timeout 30000ms exceeded.
     Call log:
     [2m  - waiting for locator('canvas[data-backend="WebGL 2"]') to be visible[22m
-    [2m    - locator resolved to visible <canvas width="390" height="844" data-backend="WebGL 2" data-paving="streaming" data-residents="loading" data-reflections="environment" data-engine="three.js r180 webgpu" aria-label="El Fuego del Apu · Arequipa"></canvas>[22m
+    [2m    - locator resolved to visible <canvas width="390" height="844" data-backend="WebGL 2" data-paving="streaming" data-residents="loading" data-reflections="environment" data-engine="three.js r180 webgpu" aria-label="Sector Zone: Arequipa"></canvas>[22m
 
   code: 'ERR_TEST_FAILURE'
   name: 'TimeoutError'

@@ -1,0 +1,23 @@
+# SZ_01 — Separate city packs from the runtime
+
+Milestone: A3
+Depends on: QA_28
+Priority: required
+Owner: unassigned
+Writes: src/generative/city, content/cities/arequipa/manifest.json, content/fixtures/cities, tests/sz_01.test.mjs, tasks/evidence/SZ_01
+Blocked by: none
+
+## Outcome
+
+City contract · Load one versioned city catalog with local resources, climate, factions, anchors and mission capabilities. Adapt the existing Arequipa builders through an instance entry point.
+
+Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIGN_PLAN.md). Treat this as an integration gate. Split implementation by system and mission with explicit reservations before dispatch.
+
+## Acceptance
+
+- [ ] Swap to a minimal second fixture and back. Verify no city imports in the runtime, no leaked resources or IDs and rollback on missing content.
+- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
+
+## Evidence and handoff
+
+Pending. Attach build, fixture IDs, checks, measurements, known limits and downstream contracts in tasks/evidence/SZ_01/.

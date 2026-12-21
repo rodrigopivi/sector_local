@@ -1,6 +1,6 @@
-# El Fuego del Apu
+# Sector Zone: Arequipa
 
-[Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md) · [Agent instructions](AGENTS.md) · [Parallel work](tasks/PARALLEL.md) · [Ideas](tasks/IDEAS.md)
+[Product design](GAME_DESIGN_PLAN.md) · [Engine plan](tasks/SECTOR_ZONE.md) · [Brief](TASK.md) · [Board](tasks/README.md) · [Roadmap](tasks/ROADMAP.md) · [Agent instructions](AGENTS.md) · [Parallel work](tasks/PARALLEL.md) · [Ideas](tasks/IDEAS.md)
 
 ## Explore in third person
 

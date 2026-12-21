@@ -8,7 +8,7 @@ const P=await server.ssrLoadModule('/src/progression/index.ts')
 const {collisionLayout,createTraversal,radius}=await server.ssrLoadModule('/src/traversal.ts')
 await server.close()
 
-const KEY='el-fuego-del-apu/progression'
+const KEY='sector-zone-arequipa/progression'
 const BAYS={Flores:15,Municipal:15,'San Agustín':15}
 
 function memory(initial){

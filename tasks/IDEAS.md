@@ -1,4 +1,4 @@
-# Ideas for El Fuego del Apu
+# Ideas for Sector Zone: Arequipa
 
 [Board](README.md) · [Roadmap](ROADMAP.md) · [Delegation guide](PARALLEL.md)
 

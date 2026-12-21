@@ -1,4 +1,9 @@
 {
+  "cityId": "arequipa",
+  "contentVersion": 1,
+  "requiredCapabilities": [
+    "INTERACT"
+  ],
   "schemaVersion": 1,
   "generatorVersion": 1,
   "id": "pilot.mercaderes",
@@ -46,12 +51,18 @@
         {
           "id": "line.welcome",
           "speaker": "keeper.pilot",
-          "text": {"es": "Buenos días. ¿Buscas la plaza?", "en": "Good morning. Looking for the plaza?"}
+          "text": {
+            "es": "Buenos días. ¿Buscas la plaza?",
+            "en": "Good morning. Looking for the plaza?"
+          }
         },
         {
           "id": "line.reply",
           "speaker": "player",
-          "text": {"es": "Sí, gracias.", "en": "Yes, thank you."}
+          "text": {
+            "es": "Sí, gracias.",
+            "en": "Yes, thank you."
+          }
         }
       ]
     },
@@ -60,11 +71,38 @@
       "id": "mission.greeting",
       "start": "approach",
       "steps": [
-        {"id": "approach", "on": "enter", "target": "shop.pilot.entry", "next": "meet"},
-        {"id": "meet", "on": "interact", "target": "keeper.pilot", "shot": "shot.keeper", "dialogue": "talk.keeper", "next": "listen"},
-        {"id": "listen", "on": "dialogueComplete", "target": "talk.keeper", "next": "done"},
-        {"id": "done", "finish": true, "grantOnce": "pilot.greeted"}
-      ]
+        {
+          "id": "approach",
+          "on": "enter",
+          "target": "shop.pilot.entry",
+          "next": "meet"
+        },
+        {
+          "id": "meet",
+          "on": "interact",
+          "target": "keeper.pilot",
+          "shot": "shot.keeper",
+          "dialogue": "talk.keeper",
+          "next": "listen"
+        },
+        {
+          "id": "listen",
+          "on": "dialogueComplete",
+          "target": "talk.keeper",
+          "next": "done"
+        },
+        {
+          "id": "done",
+          "finish": true
+        }
+      ],
+      "triggerZone": "shop.pilot.entry",
+      "weatherOverride": null,
+      "objectiveType": "INTERACT",
+      "unlockReward": {
+        "kind": "flag",
+        "id": "pilot.greeted"
+      }
     }
   ]
 }

@@ -17,7 +17,7 @@ import { ITEM_LABELS, LIGHTS, OBJECTIVES, PLACEMENT_REASONS, SEAL_LABELS, SEAL_S
 
 export const API_VERSION=1
 /** Progression key for the isolated debug session. Held in memory only, never in Web Storage. */
-export const DEBUG_STORAGE_KEY='el-fuego-del-apu/progression/debug'
+export const DEBUG_STORAGE_KEY='sector-zone-arequipa/progression/debug'
 
 type Walk=ReturnType<typeof setupWalk>
 export interface DebugContext{

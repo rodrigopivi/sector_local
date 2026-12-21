@@ -2,9 +2,9 @@
 
 Milestone: A3
 Depends on: FX_02
-Priority: required
+Priority: optional
 Owner: unassigned
-Blocked by: none
+Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
 
 ## Outcome
 

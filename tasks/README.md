@@ -1,8 +1,8 @@
-# El Fuego del Apu • Development board
+# Sector Zone: Arequipa • Development board
 
 [Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [Generative Framework](GENERATIVE.md) · [City Immersion](CITY_IMMERSION.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
 
-The brief defines the game. This board tracks delivery. Resolve conflicts in the brief and update dependent cards together. Keep one file per task. Its directory is its status.
+The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engine plan](SECTOR_ZONE.md) tracks delivery decisions. This board tracks delivery. Resolve conflicts in the brief and update dependent cards together. Keep one file per task. Its directory is its status.
 
 ## Delivery priority
 
@@ -44,7 +44,8 @@ Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the n
 | ANIM | Character movement, gait, foot placement and secondary motion |
 | INPUT | Desktop and touch actions |
 | UI | Interface, settings and languages |
-| STORY | Narrative, riddles and ending |
+| SZ | Sector Zone runtime, Arequipa missions and world systems |
+| STORY | Archived puzzle prototype |
 | FX | Weather and disaster effects |
 | PLAY | Encounters and game mechanics |
 | QA | Automation, reviews and phase approvals |

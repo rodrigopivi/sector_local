@@ -1,6 +1,6 @@
-# El Fuego del Apu • Instructions for agents
+# Sector Zone: Arequipa • Instructions for agents
 
-Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
+Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority. Use [product design](GAME_DESIGN_PLAN.md) for campaign intent and [engine delivery](tasks/SECTOR_ZONE.md) for integration gates. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
 
 ## Start every session
 

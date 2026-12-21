@@ -1,7 +1,7 @@
 import { isPart, startOf } from './machine'
 import { ITEMS, SEALS, type ItemId, type LoadResult, type Part, type ProgressState, type SealState, type StorageLike } from './types'
 
-export const SCHEMA='el-fuego-del-apu/progression'
+export const SCHEMA='sector-zone-arequipa/progression'
 export const VERSION=1
 /** Larger stored values are treated as corrupt without parsing. */
 export const MAX_BYTES=4096

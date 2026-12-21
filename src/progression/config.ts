@@ -50,7 +50,7 @@ export const DEFAULT_CONFIG:ProgressionConfig=Object.freeze({
   // The organ clue needs dusk, which arrives with the second seal (STORY_02).
   sealPrerequisites:Object.freeze({fountain:Object.freeze([]),arcades:Object.freeze([]),cathedral:Object.freeze(['fountain','arcades'] as const)}),
   corridors:3,
-  storageKey:'el-fuego-del-apu/progression',
+  storageKey:'sector-zone-arequipa/progression',
 })
 
 /**

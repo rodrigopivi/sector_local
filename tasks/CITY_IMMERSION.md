@@ -4,7 +4,7 @@
 
 Resume after [Generative Framework](GENERATIVE.md) QA_28 with **ART_21**. The first playable result is **ART_22**, where two groups stop, face each other, talk and resume walking. Then bring a tray to an existing terrace table and let the player step through the café door. That short route tests crowd behavior, architecture, lighting and audio in a place the player already knows.
 
-These five milestones form an optional A3 track. The order below is a delivery preference. Individual prerequisites control when work can begin. Each milestone ends in a review on the combined build. QA_27 ties the five together. QA_05 now requires the framework pilot review. Story dependencies remain intact. If adopted for release, complete the relevant reviews before phase acceptance and update the release dependencies then. UI_01 still precedes STORY_01. REF_02 and REF_03 still need field evidence.
+These five milestones form an optional A3 track. The order below is a delivery preference. Individual prerequisites control when work can begin. Each milestone ends in a review on the combined build. QA_27 ties the five together. QA_05 now requires the framework pilot review. The [campaign](SECTOR_ZONE.md) owns mandatory mission locations. Coordinate shared geometry before claiming expansions. REF_02 and REF_03 remain optional field checks.
 
 ## Assignments after QA_28
 

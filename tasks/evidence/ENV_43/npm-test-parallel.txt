@@ -1,13 +1,13 @@
 
-> el-fuego-del-apu@0.1.0 test
+> sector-zone-arequipa@0.1.0 test
 > npm run build && node --test tests/*.test.mjs
 
 
-> el-fuego-del-apu@0.1.0 build
+> sector-zone-arequipa@0.1.0 build
 > npm run typecheck && vite build
 
 
-> el-fuego-del-apu@0.1.0 typecheck
+> sector-zone-arequipa@0.1.0 typecheck
 > tsc --noEmit
 
 vite v7.3.8 building client environment for production...

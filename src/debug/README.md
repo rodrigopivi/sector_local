@@ -27,7 +27,7 @@ The game keeps rendering while the menu is open, so overlays and timing stay liv
 
 ## Part navigation
 
-The toolkit runs its own CORE_04 session: `createProgression({storage: memoryStorage(), config: {storageKey: 'el-fuego-del-apu/progression/debug'}})`. Storage is a `Map` in memory. Debug jumps, retries and resets never read or write `localStorage` and never touch the player's checkpoint at `el-fuego-del-apu/progression`. No game code consumes progression yet, so this session is the only one running.
+The toolkit runs its own CORE_04 session: `createProgression({storage: memoryStorage(), config: {storageKey: 'sector-zone-arequipa/progression/debug'}})`. Storage is a `Map` in memory. Debug jumps, retries and resets never read or write `localStorage` and never touch the player's checkpoint at `sector-zone-arequipa/progression`. No game code consumes progression yet, so this session is the only one running.
 
 After each jump, retry or reset, the toolkit checks the Part's spawn with `checkPlacement` before moving the player. The spawn must pass three checks:
 

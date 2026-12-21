@@ -1,10 +1,10 @@
-# Generative Framework • priority roadmap
+# Sector Zone • Generative framework
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
 **Start GEN_01 on local main.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
-The first 12 engineering cards and QA_28 are the required A3 pilot. QA_05 and the five entry points into City Immersion depend on QA_28. UI_01 remains technically ready, behind this work in delivery order. Preserve the story sequence, both on-site checks and the deferred CORE_18 and CORE_19 proposals. Extended migrations are planned as optional pending pilot evidence. Choose the next workstream at QA_28. No wholesale conversion of the city, content pipeline or save data is assumed.
+This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
 ## Kickoff
 
@@ -36,17 +36,23 @@ On main at fc7d56b the [repeatable Node probe](generative/probe.mjs) round-tripp
 
 **Post-ENV_58 reference (b7f7744, 20 December).** The combined probe again matched all 54 parcels, eight meshes and 54 lights. Changing the seed still changed geometry. The JSON sizes stayed fixed while geometry grew by 614,296 bytes to **29,364,576 bytes**. The combined production build measured 27,343,795 bytes across 31 files. GEN_02 still needs to pin exact outputs, check clearances and capture both renderers. Only 810 triangles remain under the Mercaderes building cap.
 
+## Campaign handoff
+
+The [pilot example](generative/pilot.example.json) declares an Arequipa greeting. Its trigger is the frontage entry, its weather inherits the active scene, and its sole reward is a pilot flag. Validate a second synthetic city by changing the catalog and data alone. Keep world coordinates, faction names, dialogue, assets and reward tables in the pack. The compiler must reject city-specific dependencies in shared fixtures.
+
+After QA_28, run GEN_20 and SZ_02 against SZ_01. Reuse GEN_09 camera takeover, GEN_10 dialogue and GEN_11 objective events. Camera timelines, generated voices and extra vehicles can evolve separately. Optional GEN_21 profiles must delegate to SZ_02. Mission-specific validation, safe restoration and input parity belong to each mandatory gate. Use SZ_03 to verify the opening before scaling to the other 29 missions.
+
 ## Shared contracts
 
 | Boundary | Owner and rule |
 |---|---|
-| Pack | GEN_01 defines schemaVersion, generatorVersion, pack ID, seed and records. GEN_03 normalizes the author's JSON into an immutable local manifest. Reject duplicate keys or IDs, unknown capabilities, unsafe paths, remote resources, recursive expansion and unbounded lists. No scripts, eval, arbitrary imports or action code in definitions. |
+| Pack | GEN_01 defines cityId, contentVersion, schemaVersion, generatorVersion, pack ID, seed, requiredCapabilities and records. See the [runtime contract](SECTOR_ZONE.md#runtime-contract). GEN_03 normalizes the author's JSON into an immutable local manifest. Reject duplicate keys or IDs, unknown capabilities, unsafe paths, remote resources, recursive expansion and unbounded lists. No scripts, eval, arbitrary imports or action code in definitions. |
 | References | GEN_04 resolves stable IDs against a typed catalog. Exact record IDs and explicitly declared anchors occupy one checked namespace. Do not split IDs on dots to guess ownership. The player, follow rig, market slot, outfits and voice presets are catalog entries. Register anchors before resolving consumers. Defaults → instance → permitted scenario overrides. Distinguish missing, false and zero. |
 | Reproducibility | Pin the seed algorithm and vectors across processes. Derive per-record and per-feature streams from version, world seed, pack ID, record ID and optional seed. Sort by stable ID where order is immaterial. Preserve ordered shots, lines and steps. Never depend on creation order or global Math.random. |
 | Space and time | Use plaza metres, Y up, forward −Z at yaw zero, yaw in radians and vertical field of view in degrees. Store durations in seconds. Use named anchors with explicit local frames, ground sampling and clearances. Derive visual placement, interaction and collision from one resolved transform. Preserve authored grades, landmark identity and available survey evidence. |
 | Assets | Keep high-quality meshes, textures and optional clips shared and local. Build heavy art offline. Deduplicate by immutable resource ID, version and variant. Use runtime generators for assembly and parameters. Report licenses, attribution and actor voice rights. No dependence on browser speech or network voices. |
 | Lifetime | GEN_05 owns prepare → activate → release. Prepare a candidate without touching the live scene, await all critical passes and commit once. Cancel stale requests and free only owned resources. On failure retain the previous scene, release modal input and surface the precise field or missing asset. No new renderer or parallel game loop. |
-| Story | GEN_11 validates events from known actor, location and objective IDs. Only named actions may run. Validate reachability, exits and bounded retries. A deliberate dialogue skip completes once. Cancellation returns to interaction without reward. The pilot uses a separate versioned key and memory fallback. Never trust a pack to authorize combat, write production storage or satisfy a real seal. GEN_20 alone bridges to CORE_04. |
+| Story | GEN_11 validates events from known actor, location and objective IDs. Only named actions may run. Validate reachability, exits and bounded retries. A deliberate dialogue skip completes once. Cancellation returns to interaction without reward. The pilot uses a separate versioned key and memory fallback. A pack cannot authorize combat or write storage. GEN_11 implements INTERACT and delegates one terminal unlockReward to the pilot ledger. GEN_20 owns campaign checkpoints independently of CORE_04. |
 | Presentation | One active camera owner. Save pose, projection, input focus, cursor and movement state before takeover. Restore on completion, abort, missing target or failed load. Accessibility, collision and protected areas override mode requests. Exploration defaults yield to authored mission and temporary shots. First-person investigation and later weapon controls are separate capabilities. |
 
 ## Authoring to runtime
@@ -84,9 +90,9 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_10](todo/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Iris |
 | [GEN_11](todo/GEN_11_INTERPRET_THE_PILOT_OBJECTIVE.md) | 8. Missions and scenes | Interpret the pilot objective | GEN_03, GEN_04, CORE_04 | Codex |
 | [GEN_12](todo/GEN_12_INTEGRATE_THE_PLAYABLE_PILOT.md) | 8. Missions and scenes | Integrate the playable pilot | GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11 | Codex |
-| [QA_28](todo/QA_28_DECIDE_PILOT_ADOPTION.md) | 8. Missions and scenes | Decide pilot adoption | GEN_12 | Review |
+| [QA_28](todo/QA_28_DECIDE_PILOT_ADOPTION.md) | 8. Missions and scenes | Decide pilot adoption | GEN_12, CORE_21 | Review |
 
-### Expansion • adopt only after QA_28
+### After QA_28 • GEN_20 required, other extensions optional
 
 | Card | Workstream | Deliverable | Needs | Suggested lead |
 |---|---|---|---|---|
@@ -97,8 +103,8 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_17](todo/GEN_17_DIRECT_SHOTS_AND_CAMERA_TIMELINES.md) | 6. Camera and cinematics | Direct shots and camera timelines | QA_28 | Codex |
 | [GEN_18](todo/GEN_18_SUPPORT_FIRST_PERSON_INSPECTION.md) | 6. Camera and cinematics | Support first person inspection | GEN_17 | Codex |
 | [GEN_19](todo/GEN_19_RESOLVE_DIALOGUE_AND_VOICE_PROFILES.md) | 7. Dialogue and voices | Resolve dialogue and voice profiles | QA_28 | Iris |
-| [GEN_20](todo/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | GEN_17, GEN_19 | Codex |
-| [GEN_21](todo/GEN_21_COMPOSE_WORLD_AND_GAMEPLAY_PROFILES.md) | 9. World and gameplay modes | Compose world and gameplay profiles | GEN_13, GEN_14, GEN_16, GEN_18, GEN_20 | Codex |
+| [GEN_20](todo/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | SZ_01 | Codex |
+| [GEN_21](todo/GEN_21_COMPOSE_WORLD_AND_GAMEPLAY_PROFILES.md) | 9. World and gameplay modes | Compose world and gameplay profiles | GEN_13, GEN_14, GEN_16, GEN_18, GEN_20, SZ_02 | Codex |
 | [GEN_22](todo/GEN_22_STREAM_REGIONAL_CONTENT_SAFELY.md) | 10. Streaming and caching | Stream regional content safely | GEN_21 | Codex |
 | [GEN_23](todo/GEN_23_BUILD_AUTHORING_CHECKS_AND_PREVIEWS.md) | 11. Authoring and review | Build authoring checks and previews | QA_28 | Iris |
 | [GEN_24](todo/GEN_24_EDIT_A_SCENE_VISUALLY.md) | 11. Authoring and review | Edit a scene visually | GEN_23, GEN_21 | Iris |

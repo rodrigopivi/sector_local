@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: FX_04, ART_12, STORY_02
 Priority: optional
 Owner: unassigned
-Blocked by: none
+Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
 
 ## Outcome
 

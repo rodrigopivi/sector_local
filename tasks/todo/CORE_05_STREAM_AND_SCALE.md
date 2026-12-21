@@ -1,7 +1,7 @@
 # CORE_05 — Stream and scale
 
 Milestone: A3
-Depends on: ART_03, UI_01, FX_03
+Depends on: ART_03, UI_01, QA_28
 Priority: required
 Owner: unassigned
 Blocked by: none

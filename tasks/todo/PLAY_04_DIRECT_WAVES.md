@@ -2,9 +2,9 @@
 
 Milestone: B1
 Depends on: PLAY_02, PLAY_03
-Priority: required
+Priority: optional
 Owner: unassigned
-Blocked by: none
+Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
 
 ## Outcome
 

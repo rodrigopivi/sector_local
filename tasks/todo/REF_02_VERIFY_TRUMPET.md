@@ -2,7 +2,7 @@
 
 Milestone: A1
 Depends on: none
-Priority: required
+Priority: optional
 Owner: unassigned
 Blocked by: on-site evidence
 
