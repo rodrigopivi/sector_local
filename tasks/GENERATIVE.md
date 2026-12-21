@@ -15,7 +15,7 @@ This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE
 | Order | Work | Integration boundary |
 |---|---|---|
 | After adoption | [SZ_01](in-progress/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) · B3 shared city policy | Establish the installed catalog before expanding authoring. |
-| Alongside city work | [GEN_34](in-progress/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) · B5 launch recovery | Own the failed launch path. Serialize main.ts edits with CORE_05. |
+| Accepted | [GEN_34](done/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) · B5 launch recovery | Preserve walking recovery when changing startup. Serialize main.ts edits with CORE_05. |
 | Author tools | [GEN_35](todo/GEN_35_IDENTIFY_SOURCE_RECORDS_IN_VALIDATION_ERRORS.md) · B4 source diagnostics | Coordinate compiler edits with SZ_01. |
 | After city bindings | [GEN_36](todo/GEN_36_BIND_DIALOGUE_GESTURES_AND_SPEAKER_NAMES.md) · B1 and B2 dialogue | Reserve pilot.ts separately from scenario wiring. |
 | After city bindings | [GEN_37](todo/GEN_37_EXPOSE_RESIDENT_AND_BICYCLE_OVERRIDES.md) · B6 scenario overrides | Reuse GEN_04 and retain the existing pack format where possible. |
@@ -150,7 +150,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 **First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
 
-**Order.** SZ_01 and GEN_34 keep their current assignments. When an owner is free, start GEN_39 for the motion pipeline. GEN_38 and GEN_40 can run independently. GEN_41 can compile a hand-keyed clip even if all external generators are held. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
+**Order.** GEN_34 is complete. SZ_01 continues with startup integration. When an owner is free, start GEN_39 for the motion pipeline. GEN_38 and GEN_40 can run independently. GEN_41 can compile a hand-keyed clip even if all external generators are held. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|

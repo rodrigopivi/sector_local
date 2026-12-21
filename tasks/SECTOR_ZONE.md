@@ -6,7 +6,7 @@
 
 ## Delivery
 
-Start GEN_01 and GEN_02 together. Keep the Mercaderes greeting as a small reversible test of authoring and cleanup. It earns no campaign progress. QA_28 must demonstrate a second data-only city fixture before adoption. After approval of QA_28 and GEN_33, run SZ_01 and [GEN_34](in-progress/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) in separate scopes. CORE_05 follows GEN_34 and UI_01. GEN_20 and SZ_02 can work independently against the frozen city contract. Integrate at SZ_03. QA_05 gates rollout on a playable opening with two different objectives. Later rows are review gates requiring smaller scoped cards before implementation.
+Start GEN_01 and GEN_02 together. Keep the Mercaderes greeting as a small reversible test of authoring and cleanup. It earns no campaign progress. QA_28 approved the pilot. Preserve [GEN_34](done/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) walking recovery during SZ_01 startup integration. CORE_05 follows GEN_34 and UI_01. GEN_20 and SZ_02 can work independently against the frozen city contract. Integrate at SZ_03. QA_05 gates rollout on a playable opening with two different objectives. Later rows are review gates requiring smaller scoped cards before implementation.
 
 | Gate | Requires | Coverage | Deliverable |
 |---|---|---|---|
