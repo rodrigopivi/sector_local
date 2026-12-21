@@ -1,0 +1,884 @@
+{
+ "backend": "gpu",
+ "revision": "a16952480bdce1c7b189250b21be170632d64ec6",
+ "dirty": false,
+ "viewport": "960x600",
+ "seed": 33,
+ "quality": "low",
+ "errors": [],
+ "runs": {
+  "dawn-control": {
+   "ots": {
+    "camera": [
+     121.23,
+     1.61,
+     -68.578,
+     57
+    ],
+    "frames": 49,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 145,
+    "cpuMedianMs": 3.4,
+    "cpuP95Ms": 4.1,
+    "triangles": 1688504,
+    "calls": 145,
+    "textures": 57,
+    "geometries": 279
+   }
+  },
+  "dawn-standard": {
+   "spec": {
+    "portrait": "28",
+    "outfit": {
+     "resource": "keeper.standard",
+     "requested": "keeper.standard",
+     "worn": "keeper.standard",
+     "substituted": null
+    },
+    "height": 1.68,
+    "transform": {
+     "x": 120.94965569206504,
+     "y": -0.01,
+     "z": -70.80422294080773,
+     "yaw": 3.0856
+    },
+    "gaze": {
+     "id": "keeper.pilot.gaze",
+     "frame": "local",
+     "owner": "keeper.pilot",
+     "x": 120.94965569206504,
+     "y": 1.57,
+     "z": -70.80422294080773,
+     "yaw": 3.0856,
+     "ground": null,
+     "clearanceM": 0
+    }
+   },
+   "buildMs": 8.399999618530273,
+   "eyeOffset": -0.010321030616760485,
+   "gaze": {
+    "id": "keeper.pilot.gaze",
+    "x": 120.963870848942,
+    "y": 1.550753189168741,
+    "z": -70.67955359996392
+   },
+   "state": {
+    "yaw": 3.0856,
+    "turning": false,
+    "stepping": -1,
+    "gesture": -1,
+    "attending": true,
+    "feet": [
+     {
+      "x": 121.05818182396348,
+      "z": -70.73756498448175,
+      "lift": 0,
+      "planted": true
+     },
+     {
+      "x": 120.84112956016659,
+      "z": -70.87088089713372,
+      "lift": 0,
+      "planted": true
+     }
+    ]
+   },
+   "sharedMaterials": true,
+   "vertices": 16079,
+   "triangles": 22479,
+   "before": {
+    "frames": 0,
+    "fps": 0,
+    "meanMs": 0,
+    "p95Ms": 0,
+    "worstMs": 0,
+    "cpuMeanMs": 0,
+    "cpuP95Ms": 0,
+    "backend": "WebGPU",
+    "drawCalls": 145,
+    "triangles": 1688504,
+    "geometries": 279,
+    "textures": 57,
+    "width": 960,
+    "height": 600,
+    "pixelRatio": 1,
+    "measuring": false,
+    "headless": true
+   },
+   "ots": {
+    "camera": [
+     121.229,
+     1.61,
+     -68.577,
+     57
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 148,
+    "cpuMedianMs": 3.3,
+    "cpuP95Ms": 4.1,
+    "triangles": 1710999,
+    "calls": 148,
+    "textures": 57,
+    "geometries": 281
+   },
+   "face": {
+    "camera": [
+     120.717,
+     1.581,
+     -69.492,
+     40
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.7,
+    "draws": 95,
+    "cpuMedianMs": 3,
+    "cpuP95Ms": 3.7,
+    "triangles": 997789,
+    "calls": 95,
+    "textures": 57,
+    "geometries": 281
+   },
+   "full": {
+    "camera": [
+     119.52,
+     1.25,
+     -68.156,
+     50
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 73,
+    "cpuMedianMs": 3,
+    "cpuP95Ms": 3.8,
+    "triangles": 870952,
+    "calls": 73,
+    "textures": 57,
+    "geometries": 281
+   },
+   "disposed": {
+    "inScene": false
+   },
+   "afterDispose": {
+    "textures": 57,
+    "geometries": 279
+   }
+  },
+  "dawn-market": {
+   "spec": {
+    "portrait": "28",
+    "outfit": {
+     "resource": "keeper.market",
+     "requested": "keeper.market",
+     "worn": "keeper.market",
+     "substituted": null
+    },
+    "height": 1.68,
+    "transform": {
+     "x": 120.94965569206504,
+     "y": -0.01,
+     "z": -70.80422294080773,
+     "yaw": 3.0856
+    },
+    "gaze": {
+     "id": "keeper.pilot.gaze",
+     "frame": "local",
+     "owner": "keeper.pilot",
+     "x": 120.94965569206504,
+     "y": 1.57,
+     "z": -70.80422294080773,
+     "yaw": 3.0856,
+     "ground": null,
+     "clearanceM": 0
+    }
+   },
+   "buildMs": 10.300000190734863,
+   "eyeOffset": -0.010321030616760485,
+   "gaze": {
+    "id": "keeper.pilot.gaze",
+    "x": 120.963870848942,
+    "y": 1.550753189168741,
+    "z": -70.67955359996392
+   },
+   "state": {
+    "yaw": 3.0856,
+    "turning": false,
+    "stepping": -1,
+    "gesture": -1,
+    "attending": true,
+    "feet": [
+     {
+      "x": 121.05818182396348,
+      "z": -70.73756498448175,
+      "lift": 0,
+      "planted": true
+     },
+     {
+      "x": 120.84112956016659,
+      "z": -70.87088089713372,
+      "lift": 0,
+      "planted": true
+     }
+    ]
+   },
+   "sharedMaterials": true,
+   "vertices": 15412,
+   "triangles": 21585,
+   "before": {
+    "frames": 0,
+    "fps": 0,
+    "meanMs": 0,
+    "p95Ms": 0,
+    "worstMs": 0,
+    "cpuMeanMs": 0,
+    "cpuP95Ms": 0,
+    "backend": "WebGPU",
+    "drawCalls": 70,
+    "triangles": 848457,
+    "geometries": 279,
+    "textures": 57,
+    "width": 960,
+    "height": 600,
+    "pixelRatio": 1,
+    "measuring": false,
+    "headless": true
+   },
+   "ots": {
+    "camera": [
+     121.229,
+     1.61,
+     -68.577,
+     57
+    ],
+    "frames": 49,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 148,
+    "cpuMedianMs": 3.5,
+    "cpuP95Ms": 3.9,
+    "triangles": 1710105,
+    "calls": 148,
+    "textures": 57,
+    "geometries": 281
+   },
+   "face": {
+    "camera": [
+     120.717,
+     1.581,
+     -69.492,
+     40
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 95,
+    "cpuMedianMs": 3.2,
+    "cpuP95Ms": 3.6,
+    "triangles": 996895,
+    "calls": 95,
+    "textures": 57,
+    "geometries": 281
+   },
+   "full": {
+    "camera": [
+     119.52,
+     1.25,
+     -68.156,
+     50
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 73,
+    "cpuMedianMs": 3.4,
+    "cpuP95Ms": 4,
+    "triangles": 870058,
+    "calls": 73,
+    "textures": 57,
+    "geometries": 281
+   },
+   "disposed": {
+    "inScene": false
+   },
+   "afterDispose": {
+    "textures": 57,
+    "geometries": 279
+   }
+  },
+  "dawn-after": {
+   "ots": {
+    "camera": [
+     121.23,
+     1.61,
+     -68.578,
+     57
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 149,
+    "cpuMedianMs": 3.7,
+    "cpuP95Ms": 4.1,
+    "triangles": 1732884,
+    "calls": 149,
+    "textures": 57,
+    "geometries": 281
+   }
+  },
+  "dawn-turn": {
+   "spec": {
+    "portrait": "28",
+    "outfit": {
+     "resource": "keeper.standard",
+     "requested": "keeper.standard",
+     "worn": "keeper.standard",
+     "substituted": null
+    },
+    "height": 1.68,
+    "transform": {
+     "x": 120.94965569206504,
+     "y": -0.01,
+     "z": -70.80422294080773,
+     "yaw": 3.0856
+    },
+    "gaze": {
+     "id": "keeper.pilot.gaze",
+     "frame": "local",
+     "owner": "keeper.pilot",
+     "x": 120.94965569206504,
+     "y": 1.57,
+     "z": -70.80422294080773,
+     "yaw": 3.0856,
+     "ground": null,
+     "clearanceM": 0
+    }
+   },
+   "buildMs": 9.800000190734863,
+   "eyeOffset": -0.010321030616760485,
+   "gaze": {
+    "id": "keeper.pilot.gaze",
+    "x": 120.83542563541457,
+    "y": 1.5431969575928992,
+    "z": -70.76190527226571
+   },
+   "state": {
+    "yaw": 2.6103461667204333,
+    "turning": true,
+    "stepping": 0,
+    "gesture": -1,
+    "attending": true,
+    "feet": [
+     {
+      "x": 120.98532627014359,
+      "z": -70.68307031243377,
+      "lift": 0.006035263638278593,
+      "planted": false
+     },
+     {
+      "x": 120.84112956016659,
+      "z": -70.87088089713372,
+      "lift": 0,
+      "planted": true
+     }
+    ]
+   },
+   "sharedMaterials": true,
+   "vertices": 16079,
+   "triangles": 22479,
+   "before": {
+    "frames": 0,
+    "fps": 0,
+    "meanMs": 0,
+    "p95Ms": 0,
+    "worstMs": 0,
+    "cpuMeanMs": 0,
+    "cpuP95Ms": 0,
+    "backend": "WebGPU",
+    "drawCalls": 149,
+    "triangles": 1732884,
+    "geometries": 281,
+    "textures": 57,
+    "width": 960,
+    "height": 600,
+    "pixelRatio": 1,
+    "measuring": false,
+    "headless": true
+   },
+   "full": {
+    "camera": [
+     119.392,
+     1.25,
+     -68.239,
+     50
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 73,
+    "cpuMedianMs": 3.2,
+    "cpuP95Ms": 3.7,
+    "triangles": 870952,
+    "calls": 73,
+    "textures": 57,
+    "geometries": 283
+   },
+   "disposed": {
+    "inScene": false
+   },
+   "afterDispose": {
+    "textures": 57,
+    "geometries": 281
+   }
+  },
+  "dawn-wave": {
+   "spec": {
+    "portrait": "28",
+    "outfit": {
+     "resource": "keeper.standard",
+     "requested": "keeper.standard",
+     "worn": "keeper.standard",
+     "substituted": null
+    },
+    "height": 1.68,
+    "transform": {
+     "x": 120.94965569206504,
+     "y": -0.01,
+     "z": -70.80422294080773,
+     "yaw": 3.0856
+    },
+    "gaze": {
+     "id": "keeper.pilot.gaze",
+     "frame": "local",
+     "owner": "keeper.pilot",
+     "x": 120.94965569206504,
+     "y": 1.57,
+     "z": -70.80422294080773,
+     "yaw": 3.0856,
+     "ground": null,
+     "clearanceM": 0
+    }
+   },
+   "buildMs": 10.599999904632568,
+   "eyeOffset": -0.010321030616760485,
+   "gaze": {
+    "id": "keeper.pilot.gaze",
+    "x": 120.97832434125085,
+    "y": 1.5540361815202177,
+    "z": -70.68376896604951
+   },
+   "state": {
+    "yaw": 3.0856,
+    "turning": false,
+    "stepping": -1,
+    "gesture": 0.8333333333333343,
+    "attending": true,
+    "feet": [
+     {
+      "x": 121.05818182396348,
+      "z": -70.73756498448175,
+      "lift": 0,
+      "planted": true
+     },
+     {
+      "x": 120.84112956016659,
+      "z": -70.87088089713372,
+      "lift": 0,
+      "planted": true
+     }
+    ]
+   },
+   "sharedMaterials": true,
+   "vertices": 16079,
+   "triangles": 22479,
+   "before": {
+    "frames": 0,
+    "fps": 0,
+    "meanMs": 0,
+    "p95Ms": 0,
+    "worstMs": 0,
+    "cpuMeanMs": 0,
+    "cpuP95Ms": 0,
+    "backend": "WebGPU",
+    "drawCalls": 70,
+    "triangles": 848457,
+    "geometries": 281,
+    "textures": 57,
+    "width": 960,
+    "height": 600,
+    "pixelRatio": 1,
+    "measuring": false,
+    "headless": true
+   },
+   "mid": {
+    "camera": [
+     120.567,
+     1.504,
+     -68.704,
+     45
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 100,
+    "cpuMedianMs": 3.4,
+    "cpuP95Ms": 4,
+    "triangles": 1035541,
+    "calls": 100,
+    "textures": 57,
+    "geometries": 283
+   },
+   "disposed": {
+    "inScene": false
+   },
+   "afterDispose": {
+    "textures": 57,
+    "geometries": 281
+   }
+  },
+  "rain-control": {
+   "ots": {
+    "camera": [
+     121.23,
+     1.61,
+     -68.578,
+     57
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 150,
+    "cpuMedianMs": 2.8,
+    "cpuP95Ms": 3.2,
+    "triangles": 1732884,
+    "calls": 150,
+    "textures": 61,
+    "geometries": 283
+   }
+  },
+  "rain-standard": {
+   "spec": {
+    "portrait": "28",
+    "outfit": {
+     "resource": "keeper.standard",
+     "requested": "keeper.standard",
+     "worn": "keeper.standard",
+     "substituted": null
+    },
+    "height": 1.68,
+    "transform": {
+     "x": 120.94965569206504,
+     "y": -0.01,
+     "z": -70.80422294080773,
+     "yaw": 3.0856
+    },
+    "gaze": {
+     "id": "keeper.pilot.gaze",
+     "frame": "local",
+     "owner": "keeper.pilot",
+     "x": 120.94965569206504,
+     "y": 1.57,
+     "z": -70.80422294080773,
+     "yaw": 3.0856,
+     "ground": null,
+     "clearanceM": 0
+    }
+   },
+   "buildMs": 13.400000095367432,
+   "eyeOffset": -0.010321030616760485,
+   "gaze": {
+    "id": "keeper.pilot.gaze",
+    "x": 120.963870848942,
+    "y": 1.550753189168741,
+    "z": -70.67955359996392
+   },
+   "state": {
+    "yaw": 3.0856,
+    "turning": false,
+    "stepping": -1,
+    "gesture": -1,
+    "attending": true,
+    "feet": [
+     {
+      "x": 121.05818182396348,
+      "z": -70.73756498448175,
+      "lift": 0,
+      "planted": true
+     },
+     {
+      "x": 120.84112956016659,
+      "z": -70.87088089713372,
+      "lift": 0,
+      "planted": true
+     }
+    ]
+   },
+   "sharedMaterials": true,
+   "vertices": 16079,
+   "triangles": 22479,
+   "before": {
+    "frames": 0,
+    "fps": 0,
+    "meanMs": 0,
+    "p95Ms": 0,
+    "worstMs": 0,
+    "cpuMeanMs": 0,
+    "cpuP95Ms": 0,
+    "backend": "WebGPU",
+    "drawCalls": 150,
+    "triangles": 1732884,
+    "geometries": 283,
+    "textures": 61,
+    "width": 960,
+    "height": 600,
+    "pixelRatio": 1,
+    "measuring": false,
+    "headless": true
+   },
+   "ots": {
+    "camera": [
+     121.229,
+     1.61,
+     -68.577,
+     57
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.7,
+    "draws": 285,
+    "cpuMedianMs": 4.6,
+    "cpuP95Ms": 5.1,
+    "triangles": 3466508,
+    "calls": 285,
+    "textures": 61,
+    "geometries": 285
+   },
+   "face": {
+    "camera": [
+     120.717,
+     1.581,
+     -69.492,
+     40
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 173,
+    "cpuMedianMs": 3.9,
+    "cpuP95Ms": 4.2,
+    "triangles": 1955385,
+    "calls": 173,
+    "textures": 61,
+    "geometries": 285
+   },
+   "full": {
+    "camera": [
+     119.52,
+     1.25,
+     -68.156,
+     50
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 132,
+    "cpuMedianMs": 3.5,
+    "cpuP95Ms": 3.9,
+    "triangles": 1748167,
+    "calls": 132,
+    "textures": 61,
+    "geometries": 285
+   },
+   "disposed": {
+    "inScene": false
+   },
+   "afterDispose": {
+    "textures": 61,
+    "geometries": 283
+   }
+  },
+  "rain-market": {
+   "spec": {
+    "portrait": "28",
+    "outfit": {
+     "resource": "keeper.market",
+     "requested": "keeper.market",
+     "worn": "keeper.market",
+     "substituted": null
+    },
+    "height": 1.68,
+    "transform": {
+     "x": 120.94965569206504,
+     "y": -0.01,
+     "z": -70.80422294080773,
+     "yaw": 3.0856
+    },
+    "gaze": {
+     "id": "keeper.pilot.gaze",
+     "frame": "local",
+     "owner": "keeper.pilot",
+     "x": 120.94965569206504,
+     "y": 1.57,
+     "z": -70.80422294080773,
+     "yaw": 3.0856,
+     "ground": null,
+     "clearanceM": 0
+    }
+   },
+   "buildMs": 14.599999904632568,
+   "eyeOffset": -0.010321030616760485,
+   "gaze": {
+    "id": "keeper.pilot.gaze",
+    "x": 120.963870848942,
+    "y": 1.550753189168741,
+    "z": -70.67955359996392
+   },
+   "state": {
+    "yaw": 3.0856,
+    "turning": false,
+    "stepping": -1,
+    "gesture": -1,
+    "attending": true,
+    "feet": [
+     {
+      "x": 121.05818182396348,
+      "z": -70.73756498448175,
+      "lift": 0,
+      "planted": true
+     },
+     {
+      "x": 120.84112956016659,
+      "z": -70.87088089713372,
+      "lift": 0,
+      "planted": true
+     }
+    ]
+   },
+   "sharedMaterials": true,
+   "vertices": 15412,
+   "triangles": 21585,
+   "before": {
+    "frames": 0,
+    "fps": 0,
+    "meanMs": 0,
+    "p95Ms": 0,
+    "worstMs": 0,
+    "cpuMeanMs": 0,
+    "cpuP95Ms": 0,
+    "backend": "WebGPU",
+    "drawCalls": 126,
+    "triangles": 1703177,
+    "geometries": 283,
+    "textures": 61,
+    "width": 960,
+    "height": 600,
+    "pixelRatio": 1,
+    "measuring": false,
+    "headless": true
+   },
+   "ots": {
+    "camera": [
+     121.229,
+     1.61,
+     -68.577,
+     57
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 291,
+    "cpuMedianMs": 4.6,
+    "cpuP95Ms": 5,
+    "triangles": 3509298,
+    "calls": 291,
+    "textures": 61,
+    "geometries": 287
+   },
+   "face": {
+    "camera": [
+     120.717,
+     1.581,
+     -69.492,
+     40
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 173,
+    "cpuMedianMs": 3.7,
+    "cpuP95Ms": 4.1,
+    "triangles": 1953597,
+    "calls": 173,
+    "textures": 61,
+    "geometries": 287
+   },
+   "full": {
+    "camera": [
+     119.52,
+     1.25,
+     -68.156,
+     50
+    ],
+    "frames": 48,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.7,
+    "frameMaxMs": 16.8,
+    "draws": 132,
+    "cpuMedianMs": 3.7,
+    "cpuP95Ms": 4.6,
+    "triangles": 1746379,
+    "calls": 132,
+    "textures": 61,
+    "geometries": 287
+   },
+   "disposed": {
+    "inScene": false
+   },
+   "afterDispose": {
+    "textures": 61,
+    "geometries": 285
+   }
+  },
+  "rain-after": {
+   "ots": {
+    "camera": [
+     121.23,
+     1.61,
+     -68.578,
+     57
+    ],
+    "frames": 49,
+    "frameMedianMs": 16.7,
+    "frameP95Ms": 16.8,
+    "frameMaxMs": 16.8,
+    "draws": 273,
+    "cpuMedianMs": 4.5,
+    "cpuP95Ms": 4.7,
+    "triangles": 3360728,
+    "calls": 273,
+    "textures": 61,
+    "geometries": 285
+   }
+  }
+ },
+ "backendName": "WebGPU"
+}

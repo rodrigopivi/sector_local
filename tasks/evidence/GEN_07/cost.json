@@ -1,0 +1,14 @@
+{
+ "node": "v22.19.0",
+ "bindMs": 0.268,
+ "assembleMs": 10.49,
+ "updateIdleUs": 11,
+ "updateTurnUs": 8,
+ "updateMaxUs": 275,
+ "vertices": 16079,
+ "triangles": 22479,
+ "geometryBytes": 1228246,
+ "bones": 14,
+ "castingBytes": 787,
+ "residentsBin": 4033072
+}
