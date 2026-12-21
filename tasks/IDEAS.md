@@ -29,6 +29,10 @@ CORE_06 addresses the fixed 30 fps animation ceiling before ART_03. Check frame 
 
 [QA_09](evidence/QA_09/README.md) found intermittent differences associated with WebGPU sun shadows. Save a minimal scene with the same bronze material and shadow path, compare controlled shadow settings and test another browser build or device before attributing the cause. Keep this separate from QA_10. Revisit if ART_03 detects persistent shimmer or higher transient counts.
 
+## Generative Framework • 20 December 2026
+
+[Priority plan and 26 cards](GENERATIVE.md#board-index). The existing [Mercaderes builders](../src/mercaderes/frontages.ts) and [resident assets](../src/residents/README.md) already assemble variants. Test a whole scene with one external definition before expanding. GEN_01 defines the contract. QA_28 compares data-only changes, actual cost, replay and rollback. Preserve shared assets and reject new runtime dependencies without a demonstrated need. Defer the editor and broader conversions until that review. City Immersion follows QA_28.
+
 ## City Immersion • 20 December 2026
 
 Accepted for planning as an optional A3 track. See [all 37 cards and proposed leads](CITY_IMMERSION.md#milestone-index). Existing [diners](done/ART_15_TERRACE_DINERS.md) and [Mercaderes residents](done/ENV_57_MERCADERES_LIFE.md) give us a starting point. First test a walking group that stops and resumes without blocking anyone in ART_21 and ART_22. Then evaluate occupied café thresholds, close-up finish, daily routines and connected walks. The milestone reviews cover crowd conflicts, missing evidence, weather leaks and runtime cost.

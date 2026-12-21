@@ -1,7 +1,7 @@
 # CORE_20 — Define the exploration clock
 
 Milestone: A3
-Depends on: CORE_04, ART_02
+Depends on: CORE_04, ART_02, QA_28
 Priority: optional
 Owner: unassigned
 Writes: src/world/clock.ts, tests/core_20.test.mjs, tasks/evidence/CORE_20

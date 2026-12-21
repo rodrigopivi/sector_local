@@ -1,8 +1,12 @@
 # El Fuego del Apu • Development board
 
-[Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [City Immersion](CITY_IMMERSION.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
+[Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [Generative Framework](GENERATIVE.md) · [City Immersion](CITY_IMMERSION.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
 
 The brief defines the game. This board tracks delivery. Resolve conflicts in the brief and update dependent cards together. Keep one file per task. Its directory is its status.
+
+## Delivery priority
+
+Start [GEN_01](GENERATIVE.md#kickoff) first. Finish the existing ENV_58 assignment independently. Before further City Immersion implementation, prove the Mercaderes scene through QA_28. The board lists dependency readiness, not a ranked queue.
 
 ## Start a session
 
@@ -33,6 +37,7 @@ Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the n
 | Module | Responsibility |
 | --- | --- |
 | REF | Local evidence and spatial measurements |
+| GEN | Content schemas, deterministic assembly, adapters, directors and author tools |
 | CORE | Browser runtime, state, movement and loading |
 | ART | Materials, lighting, optimization and ambient life |
 | ENV | Architecture, props, terrain and tunnels |

@@ -1,7 +1,7 @@
 # REF_11 — Compare expansion corridors
 
 Milestone: A3
-Depends on: REF_09, ENV_52, QA_22
+Depends on: REF_09, ENV_52, QA_22, QA_28
 Priority: optional
 Owner: unassigned
 Writes: references/expansion, tasks/evidence/REF_11

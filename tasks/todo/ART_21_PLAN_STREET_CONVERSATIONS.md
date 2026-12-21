@@ -1,7 +1,7 @@
 # ART_21 — Plan street conversations
 
 Milestone: A3
-Depends on: ART_15, ART_17, ART_18, ENV_50, ENV_57
+Depends on: ART_15, ART_17, ART_18, ENV_50, ENV_57, QA_28
 Priority: optional
 Owner: unassigned
 Writes: src/life/conversations.ts, tests/art_21.test.mjs, tasks/evidence/ART_21

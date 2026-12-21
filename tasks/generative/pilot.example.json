@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": 1,
+  "id": "pilot.mercaderes",
+  "seed": 33,
+  "records": [
+    {
+      "kind": "frontage",
+      "id": "shop.pilot",
+      "family": "display",
+      "anchor": "market.north.pilot",
+      "seed": 7,
+      "finish": "stone"
+    },
+    {
+      "kind": "resident",
+      "id": "keeper.pilot",
+      "anchor": "shop.pilot.counter",
+      "family": "adult",
+      "seed": 48291,
+      "outfit": "keeper.standard",
+      "voice": "subtitles"
+    },
+    {
+      "kind": "bicycle",
+      "id": "bike.pilot",
+      "anchor": "shop.pilot.stand",
+      "frame": "step",
+      "basket": "wire",
+      "paint": "#1f4a3a",
+      "rideable": false
+    },
+    {
+      "kind": "camera",
+      "id": "shot.keeper",
+      "mode": "ots",
+      "target": "keeper.pilot.gaze",
+      "fovDegrees": 57,
+      "blendSeconds": 0.4,
+      "fallback": "follow"
+    },
+    {
+      "kind": "dialogue",
+      "id": "talk.keeper",
+      "lines": [
+        {
+          "id": "line.welcome",
+          "speaker": "keeper.pilot",
+          "text": {"es": "Buenos días. ¿Buscas la plaza?", "en": "Good morning. Looking for the plaza?"}
+        },
+        {
+          "id": "line.reply",
+          "speaker": "player",
+          "text": {"es": "Sí, gracias.", "en": "Yes, thank you."}
+        }
+      ]
+    },
+    {
+      "kind": "mission",
+      "id": "mission.greeting",
+      "start": "approach",
+      "steps": [
+        {"id": "approach", "on": "enter", "target": "shop.pilot.entry", "next": "meet"},
+        {"id": "meet", "on": "interact", "target": "keeper.pilot", "shot": "shot.keeper", "dialogue": "talk.keeper", "next": "listen"},
+        {"id": "listen", "on": "dialogueComplete", "target": "talk.keeper", "next": "done"},
+        {"id": "done", "finish": true, "grantOnce": "pilot.greeted"}
+      ]
+    }
+  ]
+}

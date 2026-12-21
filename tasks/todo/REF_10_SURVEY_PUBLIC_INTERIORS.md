@@ -1,7 +1,7 @@
 # REF_10 — Survey public interiors
 
 Milestone: A3
-Depends on: REF_05, REF_07, REF_08
+Depends on: REF_05, REF_07, REF_08, QA_28
 Priority: optional
 Owner: unassigned
 Writes: references/interiors, tasks/evidence/REF_10

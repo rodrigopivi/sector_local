@@ -2,16 +2,18 @@
 
 [Board](README.md) · [Roadmap](ROADMAP.md) · [Proposals](IDEAS.md) · 20 December 2026
 
-Start with **ART_21**. The first playable result is **ART_22**, where two groups stop, face each other, talk and resume walking. Then bring a tray to an existing terrace table and let the player step through the café door. That short route tests crowd behavior, architecture, lighting and audio in a place the player already knows.
+Resume after [Generative Framework](GENERATIVE.md) QA_28 with **ART_21**. The first playable result is **ART_22**, where two groups stop, face each other, talk and resume walking. Then bring a tray to an existing terrace table and let the player step through the café door. That short route tests crowd behavior, architecture, lighting and audio in a place the player already knows.
 
-These five milestones form an optional A3 track. The order below is a delivery preference. Individual prerequisites control when work can begin. Each milestone ends in a review on the combined build. QA_27 ties the five together. Keep the existing QA_05 and story dependencies intact. If adopted for release, complete the relevant reviews before phase acceptance and update the release dependencies then. UI_01 still precedes STORY_01. REF_02 and REF_03 still need field evidence.
+These five milestones form an optional A3 track. The order below is a delivery preference. Individual prerequisites control when work can begin. Each milestone ends in a review on the combined build. QA_27 ties the five together. QA_05 now requires the framework pilot review. Story dependencies remain intact. If adopted for release, complete the relevant reviews before phase acceptance and update the release dependencies then. UI_01 still precedes STORY_01. REF_02 and REF_03 still need field evidence.
 
-## First assignments
+## Assignments after QA_28
+
+These pairings apply when this track resumes. Reuse accepted resident, interaction, camera and location definitions. Keep ambient behavior separate from scripted mission dialogue. CORE_20 owns simulation time, and GEN_21 consumes time and overrides when available. Coordinate building work with GEN_13 and wardrobe work with GEN_14. Check for overlapping claims before dispatch.
 
 | When | Codex | Iris |
 |---|---|---|
-| Now | ART_21, deterministic conversation behavior | Finish ENV_58 in its existing checkout |
-| After those handoffs | ART_22, connect resident gestures | REF_10, collect public interior evidence |
+| Once resumed | ART_21, deterministic conversation behavior | REF_10, public interior evidence |
+| After those handoffs | ART_22, connect resident gestures | Review the café threshold plan |
 | After the pilot plan | ART_23, walking and bicycle encounters | ENV_59, threshold data and tests |
 | When ready | ENV_60, connect door interaction | ART_24, table service after ART_23 |
 

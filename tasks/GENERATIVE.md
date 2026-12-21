@@ -1,0 +1,103 @@
+# Generative Framework • priority roadmap
+
+[Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
+
+**Start GEN_01 on local main.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+
+The first 12 engineering cards and QA_28 are the required A3 pilot. QA_05 and the five entry points into City Immersion depend on QA_28. UI_01 remains technically ready, behind this work in delivery order. Preserve the story sequence, both on-site checks and the deferred CORE_18 and CORE_19 proposals. Extended migrations are planned as optional pending pilot evidence. Choose the next workstream at QA_28. No wholesale conversion of the city, content pipeline or save data is assumed.
+
+## Kickoff
+
+1. At the canonical checkout run `git status -sb`, `git worktree list`, `python3 tasks/check.py` and `node tasks/generative/probe.mjs`. Inspect the [pilot example](generative/pilot.example.json), [GEN_01](todo/GEN_01_FREEZE_THE_PILOT_CONTRACT.md), TASK.md and [progression contract](../src/progression/README.md). Claim GEN_01 with `python3 tasks/dispatch.py claim GEN_01 codex`, review and commit the claim before edits. Keep code in the assigned checkout. The example is a design fixture, not yet accepted game content.
+2. Freeze the contract, valid and invalid examples and key limits first. Build no player-facing features on an unsettled format. The current TypeScript build is strict. Start with JSON and existing tooling. If a validator needs a new package, decide scope explicitly before changing dependencies. Defer YAML until it can normalize to the same validated representation.
+3. Iris finishes ENV_58 in her current worktree. Codex reviews and integrates it separately. Its existing comparison is sufficient to start that review while CORE_18 is deferred. GEN_02 then pins the real integrated reference for the pilot. Do not edit or benchmark against Iris’s unmerged working files.
+4. At every handoff, check dependencies and literal write paths again. Use [dispatch and review rules](PARALLEL.md). Only committed claims reserve files. Keep independent output roots and ports. Serialize GPU timing runs even with isolated checkouts. If both workers need a shared change, the coordinator assigns one owner and records the interface first.
+
+| Sequence | Codex | Iris |
+|---|---|---|
+| A | GEN_01 schema and fixtures | Finish ENV_58 |
+| B | GEN_03 validator | GEN_02 reference run once ENV_58 lands |
+| C | GEN_05 session and resource lifetime | GEN_04 identity and resolver after GEN_01 |
+| D | GEN_06 existing shop | GEN_07 keeper and clothing |
+| E | GEN_09 camera transition | GEN_08 bicycle |
+| F | GEN_11 objective and recovery | GEN_10 dialogue |
+| G | GEN_12 single integration owner | Review the combined route read-only |
+| Gate | Coordinator records QA_28 | Reproduce the data-only change independently |
+
+If ENV_58 review delays GEN_06, advance GEN_09 or GEN_11 once prerequisites pass. GEN_04 can precede GEN_02. QA reviews require an explicit owner and evidence. Lead suggestions do not assign future work.
+
+## Pilot and baseline
+
+Use the existing first-block north display parcel, X 116.6–129 m on the plaza map. These coordinates describe the current model, not a verified street number. GEN_02 confirms a visible, unobstructed shopkeeper spot beside the storefront, approach area, safe bike placement and sightlines. The counter anchor is an outdoor interaction point. No enterable shop is assumed. If space is insufficient, document another evidenced display lot and revise the fixture before integration.
+
+**Route.** Enter Mercaderes on foot. Approach the shop, inspect the parked bicycle, greet the keeper, blend to an over-the-shoulder shot, read or skip two lines, receive a pilot-only flag and return to the previous follow camera. Leave, reload, ride an existing bicycle and revisit. A second author changes the display seed, outfit, bike paint, framing and dialogue with no source edits. Rebuild only the content pack. Verify that the player, other buildings and production checkpoints remain unchanged.
+
+On main at fc7d56b the [repeatable Node probe](generative/probe.mjs) round-tripped 54 **resolved** parcels across seven styles. JSON was 11,398 bytes and gzip 2,395 bytes. Both builds matched on eight meshes with 28,750,280 bytes of geometry buffers and 54 light records. A seed change produced different geometry. This checks a single process with placeholder materials. It does not measure network savings, texture quality, GPU memory or frame time. The current game already generates the geometry. Use the current production build as the cost baseline and include resources and generators in all comparisons.
+
+## Shared contracts
+
+| Boundary | Owner and rule |
+|---|---|
+| Pack | GEN_01 defines schemaVersion, generatorVersion, pack ID, seed and records. GEN_03 normalizes the author's JSON into an immutable local manifest. Reject duplicate keys or IDs, unknown capabilities, unsafe paths, remote resources, recursive expansion and unbounded lists. No scripts, eval, arbitrary imports or action code in definitions. |
+| References | GEN_04 resolves stable IDs against a typed catalog. Exact record IDs and explicitly declared anchors occupy one checked namespace. Do not split IDs on dots to guess ownership. The player, follow rig, market slot, outfits and voice presets are catalog entries. Register anchors before resolving consumers. Defaults → instance → permitted scenario overrides. Distinguish missing, false and zero. |
+| Reproducibility | Pin the seed algorithm and vectors across processes. Derive per-record and per-feature streams from version, world seed, pack ID, record ID and optional seed. Sort by stable ID where order is immaterial. Preserve ordered shots, lines and steps. Never depend on creation order or global Math.random. |
+| Space and time | Use plaza metres, Y up, forward −Z at yaw zero, yaw in radians and vertical field of view in degrees. Store durations in seconds. Use named anchors with explicit local frames, ground sampling and clearances. Derive visual placement, interaction and collision from one resolved transform. Preserve authored grades, landmark identity and available survey evidence. |
+| Assets | Keep high-quality meshes, textures and optional clips shared and local. Build heavy art offline. Deduplicate by immutable resource ID, version and variant. Use runtime generators for assembly and parameters. Report licenses, attribution and actor voice rights. No dependence on browser speech or network voices. |
+| Lifetime | GEN_05 owns prepare → activate → release. Prepare a candidate without touching the live scene, await all critical passes and commit once. Cancel stale requests and free only owned resources. On failure retain the previous scene, release modal input and surface the precise field or missing asset. No new renderer or parallel game loop. |
+| Story | GEN_11 validates events from known actor, location and objective IDs. Only named actions may run. Validate reachability, exits and bounded retries. A deliberate dialogue skip completes once. Cancellation returns to interaction without reward. The pilot uses a separate versioned key and memory fallback. Never trust a pack to authorize combat, write production storage or satisfy a real seal. GEN_20 alone bridges to CORE_04. |
+| Presentation | One active camera owner. Save pose, projection, input focus, cursor and movement state before takeover. Restore on completion, abort, missing target or failed load. Accessibility, collision and protected areas override mode requests. Exploration defaults yield to authored mission and temporary shots. First-person investigation and later weapon controls are separate capabilities. |
+
+## Authoring to runtime
+
+Author local records → check syntax and schema → resolve IDs, anchors and typed dependencies → compile a canonical pack plus a resource manifest → prepare required assets off the interaction path → activate one scene session → release or restore. Keep the existing map builder as the default. A local opt-in entry such as `?scenario=mercaderes-greeting` selects a registered pack ID. Never use an input string as a filesystem path. Fetch only the selected packaged content. Support a separate content build with no engine source or bundle edits. Verify the normal build cannot load unvalidated data.
+
+GEN_01 defines the record kinds and a typed extension point. GEN_03 owns validation and packaging. GEN_06–11 each deliver one authored record and independently test their adapter using fixtures. GEN_12 owns the pack index, catalog bindings and the only pilot connection to production startup. Add additional capabilities under the appropriate family's own schema and fixture paths after QA_28. For shared version changes, reserve the schema and compiler paths with a coordinator-approved card first. Maintain an explicit old-version fixture and reject future packs safely.
+
+## Decision gates
+
+- **Contract** — GEN_01 fixes field limits and stable IDs. GEN_03 must reject missing references, unsupported versions, malformed numbers, conflicting anchors, bad file paths, cycles and excess resource counts with source locations. Mutate one field per negative fixture. Valid output must match across clean processes.
+- **Parity** — GEN_02 is the accepted baseline. Unchanged frontage inputs must preserve geometry buffers, lighting and collision. Local edits must affect only declared dependents. Test camera clearance, primary and touch controls, rainy shelter, reduced motion, dry sunrise, the closed Cathedral rear and combat-free nave. Preserve debug isolation. Compare screenshots manually as well as with automated checks.
+- **Cost** — compare production builds with the feature off, on and with a second pack. Count compressed transfer before control, full build bytes, incremental pack size, asset sharing, cold generation and first draw, p95 and worst callback gap, triangles, calls, resource counts and memory where available. Log first visit separately from repeat. Use the same device, browser, seed 33, camera, viewport, route and quality. Run at least three fresh paired starts per renderer without other benchmarks and document variability. Repeat ten visits to detect leaks.
+- **Acceptance** — under 30 MB transferred before control, zero unsolicited pilot downloads on the default route, zero uncaught errors, no duplicate side effects and no growth in owned resources after warmup and disposal. Keep draw count stable in parity mode. Investigate any repeatable new stall. Proposed pilot thresholds are a hold for median paired p95 regression above 10% or a new reproducible interaction gap above 100 ms. Report existing spikes separately, including CORE_17. Keep laptop 60 fps and phone 30 fps targets, document hardware gaps and never infer physical performance from headless runs.
+- **Rollback** — keep the legacy path selectable until the replacement passes. Disable the pilot and replay the baseline with no stale entities, assets, flags or camera state. If a gate fails, stop dependent work, keep fixtures and captures, fix the smallest failing component and repeat. Do not silently regenerate reference outputs.
+- **Scale** — QA_28 requires a data-only revision of the pilot. QA_29 requires a genuinely different scenario by a second author, regional crossings and a version migration. Compare author effort, reusability and cost with the existing builders before adopting each family. Preserve single ownership of gameplay, input, world state and progression.
+
+## Board index
+
+The eleven workstreams are numbered by domain. Execute the dependency graph and kickoff order. Links point to initial card locations. After a move, use `find tasks -name 'GEN_01_*.md'`.
+
+### Pilot • prove one complete scene
+
+| Card | Workstream | Deliverable | Needs | Suggested lead |
+|---|---|---|---|---|
+| [GEN_01](todo/GEN_01_FREEZE_THE_PILOT_CONTRACT.md) | 1. Definition format and validation | Freeze the pilot contract | CORE_17, QA_22, CORE_04 | Codex |
+| [GEN_02](todo/GEN_02_PIN_MERCADERES_REFERENCE_OUTPUTS.md) | 1. Definition format and validation | Pin Mercaderes reference outputs | ENV_58, CORE_17 | Iris |
+| [GEN_03](todo/GEN_03_COMPILE_AND_VALIDATE_PACKS.md) | 1. Definition format and validation | Compile and validate packs | GEN_01 | Codex |
+| [GEN_04](todo/GEN_04_RESOLVE_STABLE_IDENTITIES_AND_DEFAULTS.md) | 2. Determinism and resource ownership | Resolve stable identities and defaults | GEN_01 | Iris |
+| [GEN_05](todo/GEN_05_OWN_SCENE_RESOURCES_AND_TEARDOWN.md) | 2. Determinism and resource ownership | Own scene resources and teardown | GEN_01, CORE_17 | Codex |
+| [GEN_06](todo/GEN_06_ADAPT_AN_EXISTING_MERCADERES_SHOP.md) | 3. Architecture | Adapt an existing Mercaderes shop | GEN_02, GEN_03, GEN_04 | Codex |
+| [GEN_07](todo/GEN_07_ASSEMBLE_A_PERSISTENT_SHOPKEEPER.md) | 4. Characters and clothing | Assemble a persistent shopkeeper | GEN_03, GEN_04, ART_16 | Iris |
+| [GEN_08](todo/GEN_08_RESOLVE_ONE_PARKED_BICYCLE.md) | 5. Transport | Resolve one parked bicycle | GEN_03, GEN_04, VEH_04 | Iris |
+| [GEN_09](todo/GEN_09_BLEND_A_CONVERSATION_CAMERA.md) | 6. Camera and cinematics | Blend a conversation camera | GEN_03, GEN_04, CORE_07 | Codex |
+| [GEN_10](todo/GEN_10_PLAY_A_SHORT_BILINGUAL_EXCHANGE.md) | 7. Dialogue and voices | Play a short bilingual exchange | GEN_03, GEN_04, ART_12 | Iris |
+| [GEN_11](todo/GEN_11_INTERPRET_THE_PILOT_OBJECTIVE.md) | 8. Missions and scenes | Interpret the pilot objective | GEN_03, GEN_04, CORE_04 | Codex |
+| [GEN_12](todo/GEN_12_INTEGRATE_THE_PLAYABLE_PILOT.md) | 8. Missions and scenes | Integrate the playable pilot | GEN_05, GEN_06, GEN_07, GEN_08, GEN_09, GEN_10, GEN_11 | Codex |
+| [QA_28](todo/QA_28_DECIDE_PILOT_ADOPTION.md) | 8. Missions and scenes | Decide pilot adoption | GEN_12 | Review |
+
+### Expansion • adopt only after QA_28
+
+| Card | Workstream | Deliverable | Needs | Suggested lead |
+|---|---|---|---|---|
+| [GEN_13](todo/GEN_13_COMPILE_A_FULL_STREET_BLOCK.md) | 3. Architecture | Compile a full street block | QA_28 | Codex |
+| [GEN_14](todo/GEN_14_COMPOSE_BODIES_AND_WARDROBES.md) | 4. Characters and clothing | Compose bodies and wardrobes | QA_28 | Iris |
+| [GEN_15](todo/GEN_15_CONFIGURE_RIDEABLE_BICYCLE_VARIANTS.md) | 5. Transport | Configure rideable bicycle variants | QA_28 | Iris |
+| [GEN_16](todo/GEN_16_BUILD_CAR_AND_MOTORBIKE_FAMILIES.md) | 5. Transport | Build car and motorbike families | GEN_15, ART_19 | Iris |
+| [GEN_17](todo/GEN_17_DIRECT_SHOTS_AND_CAMERA_TIMELINES.md) | 6. Camera and cinematics | Direct shots and camera timelines | QA_28 | Codex |
+| [GEN_18](todo/GEN_18_SUPPORT_FIRST_PERSON_INSPECTION.md) | 6. Camera and cinematics | Support first person inspection | GEN_17 | Codex |
+| [GEN_19](todo/GEN_19_RESOLVE_DIALOGUE_AND_VOICE_PROFILES.md) | 7. Dialogue and voices | Resolve dialogue and voice profiles | QA_28 | Iris |
+| [GEN_20](todo/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | GEN_17, GEN_19 | Codex |
+| [GEN_21](todo/GEN_21_COMPOSE_WORLD_AND_GAMEPLAY_PROFILES.md) | 9. World and gameplay modes | Compose world and gameplay profiles | GEN_13, GEN_14, GEN_16, GEN_18, GEN_20 | Codex |
+| [GEN_22](todo/GEN_22_STREAM_REGIONAL_CONTENT_SAFELY.md) | 10. Streaming and caching | Stream regional content safely | GEN_21 | Codex |
+| [GEN_23](todo/GEN_23_BUILD_AUTHORING_CHECKS_AND_PREVIEWS.md) | 11. Authoring and review | Build authoring checks and previews | QA_28 | Iris |
+| [GEN_24](todo/GEN_24_EDIT_A_SCENE_VISUALLY.md) | 11. Authoring and review | Edit a scene visually | GEN_23, GEN_21 | Iris |
+| [QA_29](todo/QA_29_ACCEPT_THE_AUTHORING_WORKFLOW.md) | 11. Authoring and review | Accept the authoring workflow | GEN_22, GEN_24 | Review |

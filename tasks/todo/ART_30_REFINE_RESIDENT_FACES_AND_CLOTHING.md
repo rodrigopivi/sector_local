@@ -1,7 +1,7 @@
 # ART_30 — Refine resident faces and clothing
 
 Milestone: A3
-Depends on: ART_16, ART_17
+Depends on: ART_16, ART_17, QA_28
 Priority: optional
 Owner: unassigned
 Writes: src/residentLooks.ts, src/residents/wardrobe.ts, assets/runtime/wardrobe, tests/art_30.test.mjs, tasks/evidence/ART_30
