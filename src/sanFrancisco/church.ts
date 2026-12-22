@@ -6,6 +6,13 @@ import {coursedStone,streetBatch} from '../streetFacade'
 import {atriumLift} from '../elevations'
 import {atriumEdge,precinct,gardenRails,naveX,naveStart,chapelZ,type DistrictBuilder,type Solid} from './contracts'
 
+// The review link cannot change mission or encounter geometry.
+export function portalMode(){
+  if(typeof location==='undefined')return
+  const q=new URLSearchParams(location.search),mode=q.get('portal')
+  if(!q.has('campaign')&&!q.has('pilot')&&(mode==='study'||mode==='control'))return mode
+}
+
 // Provisional relief dimensions from the street photographs. Local offsets are
 // measured from the portal at pavement level, positive Z towards Zela.
 export const buildChurch:DistrictBuilder=({layout,stone})=>{
@@ -14,8 +21,9 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   const X=portal.x,Z=portal.z,Y=layout.section(fence.z).street+.004+atriumLift
   // The fence stands at the top of the Zela flight (ENV_42).
   const left=divide-X,right=east-X,gate=atriumEdge-Z
-  const group=new Group(),solids:Solid[]=[],batch=streetBatch(true)
-  const trim:BufferGeometry[]=[],metal:BufferGeometry[]=[]
+  const group=new Group(),solids:Solid[]=[]
+  let batch=streetBatch(true)
+  let trim:BufferGeometry[]=[],metal:BufferGeometry[]=[]
   const lime=0xeee6d8,shadow=0xb7a993,brick=0xab7056,edge=0xd39772,iron=0x292929
   const sides=[-1,1],pi=Math.PI
   function block(x:number,y:number,z:number,w:number,h:number,d:number,c=lime){
@@ -241,6 +249,9 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   head.lineTo(r,6.7-spring)
   head.lineTo(-r,6.7-spring)
   relief(head,0,spring,-.4,.57,brick)
+  // Separate only the pieces that can be replaced. Ordinary play keeps three batches.
+  const original=portalMode()?{batch,trim,metal}:undefined
+  if(original){batch=streetBatch(true);trim=[];metal=[]}
   for(let i=-8;i<8;i++){
     const x=(i+.5)*r/8,h=spring+Math.sqrt(r*r-x*x)-rise+.035
     block(x,rise+h/2,-.32,r/8-.006,h,.16,i%3?0x67402c:0x563e30)
@@ -254,6 +265,15 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
       for(let k=0;k<5;k++)part(new SphereGeometry(.049,7,4),s*w*(k+.5)/5,y,-.125,0xa17b4b,metal)
     }
     arch(s*.27,2,-.105,.085,.027,.04,iron,2*pi)
+  }
+  block(0,rise+portal.height/2,-.19,.045,portal.height,.09,iron)
+  for(const [offset,w,d,c] of [[0,.09,.66,edge],[.09,.22,.59,0x8c4d38],[.31,.07,.73,edge]] as const){
+    arch(0,spring,-.31,r+offset,w,d,c)
+    for(const s of sides)block(s*(r+offset+w/2),spring/2,-.31+d/2,w,spring,d,c)
+  }
+  const control=original?{batch,trim,metal}:undefined
+  if(original){batch=original.batch;trim=original.trim;metal=original.metal}
+  for(const s of sides){
     block(s*3.24,3.35,-.1,3.24,6.7,.57,brick)
     const niche=s*3.29
     block(niche,2.45,.2,1.17,2.54,.05,0x704538)
@@ -271,11 +291,6 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
       solid(x,.35,.6,.7,6.3)
     }
     solid(s*3.35,.19,3.46,.38,6.7)
-  }
-  block(0,rise+portal.height/2,-.19,.045,portal.height,.09,iron)
-  for(const [offset,w,d,c] of [[0,.09,.66,edge],[.09,.22,.59,0x8c4d38],[.31,.07,.73,edge]] as const){
-    arch(0,spring,-.31,r+offset,w,d,c)
-    for(const s of sides)block(s*(r+offset+w/2),spring/2,-.31+d/2,w,spring,d,c)
   }
   for(const [y,w,h,c] of [[6.34,10.55,.16,edge],[6.6,10.37,.36,brick],[6.85,10.74,.14,edge],
     [7,10.96,.16,brick]] as const)block(0,y,.24,w,h,.96,c)
@@ -326,6 +341,16 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   for(const mesh of surfaces){
     mesh.castShadow=mesh.receiveShadow=true
     group.add(mesh)
+  }
+  if(control){
+    const door=new Group()
+    door.name='SanFranciscoDoor'
+    door.userData.threshold=[X,Y+rise,Z]
+    door.add(control.batch.mesh(surfaces[0]!.material),
+      new Mesh(mergeGeometries(control.trim),source),
+      new Mesh(mergeGeometries(control.metal),surfaces[2]!.material))
+    for(const child of door.children)child.castShadow=child.receiveShadow=true
+    group.add(door)
   }
   return {group,solids,height}
 }
