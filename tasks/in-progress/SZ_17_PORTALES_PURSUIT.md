@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: GEN_20, SZ_02, SZ_14, CORE_05
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: codex
+Writes: src/cities/arequipa/pursuit.ts, tests/sz_17.test.mjs, tasks/evidence/SZ_17
 Blocked by: none
 
 ## Outcome
