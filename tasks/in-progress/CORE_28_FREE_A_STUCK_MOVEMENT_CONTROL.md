@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_27
 Priority: optional
 Owner: iris
-Writes: src/walk.ts, tests/core_28.test.mjs, tasks/evidence/CORE_28
+Writes: src/walk.ts, src/tour.ts, src/heldPointer.ts, tests/core_28.test.mjs, tasks/evidence/CORE_28
 Blocked by: none
 
 ## Outcome
