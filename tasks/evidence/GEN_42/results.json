@@ -1,0 +1,103 @@
+{
+ "schema": 1,
+ "requests": {
+  "reserved": [
+   {
+    "id": "keeper.greet",
+    "clip": "greet.wave",
+    "tempo": 0.8909,
+    "gain": 0.7758
+   },
+   {
+    "id": "keeper.turn",
+    "clip": "move.turn.left",
+    "tempo": 1,
+    "gain": 0.5743
+   },
+   {
+    "id": "keeper.walk",
+    "clip": "move.walk",
+    "tempo": 1,
+    "gain": 0.5564
+   }
+  ],
+  "warm": [
+   {
+    "id": "keeper.greet",
+    "clip": "greet.wave",
+    "tempo": 1.1409,
+    "gain": 0.9879
+   },
+   {
+    "id": "keeper.turn",
+    "clip": "move.turn.left",
+    "tempo": 1,
+    "gain": 0.9621
+   },
+   {
+    "id": "keeper.walk",
+    "clip": "move.walk",
+    "tempo": 1,
+    "gain": 0.9532
+   }
+  ]
+ },
+ "motion": {
+  "reserved walk": {
+   "deepestSoleMillimetres": 4.4565,
+   "longestSlipMillimetres": 21.6129,
+   "largestJointStepDegrees": 9.2102
+  },
+  "reserved turn left": {
+   "deepestSoleMillimetres": 8.6701,
+   "longestSlipMillimetres": 0.0003,
+   "largestJointStepDegrees": 3.1996
+  },
+  "reserved turn right": {
+   "deepestSoleMillimetres": 7.9322,
+   "longestSlipMillimetres": 0.0005,
+   "largestJointStepDegrees": 3.1441
+  },
+  "reserved greet": {
+   "deepestSoleMillimetres": 6.7316,
+   "longestSlipMillimetres": 0,
+   "largestJointStepDegrees": 2.5796
+  },
+  "warm walk": {
+   "deepestSoleMillimetres": 4.4565,
+   "longestSlipMillimetres": 21.6129,
+   "largestJointStepDegrees": 9.2102
+  },
+  "warm turn left": {
+   "deepestSoleMillimetres": 8.6701,
+   "longestSlipMillimetres": 0.0003,
+   "largestJointStepDegrees": 3.1996
+  },
+  "warm turn right": {
+   "deepestSoleMillimetres": 7.9322,
+   "longestSlipMillimetres": 0.0005,
+   "largestJointStepDegrees": 3.1441
+  },
+  "warm greet": {
+   "deepestSoleMillimetres": 6.7316,
+   "longestSlipMillimetres": 0,
+   "largestJointStepDegrees": 4.5224
+  },
+  "resident’s own turn": {
+   "deepestSoleMillimetres": 8.6701,
+   "longestSlipMillimetres": 0.0003,
+   "largestJointStepDegrees": 3.1996
+  },
+  "resident’s own wave": {
+   "deepestSoleMillimetres": 6.3266,
+   "longestSlipMillimetres": 0,
+   "largestJointStepDegrees": 6.6767
+  }
+ },
+ "cost": {
+  "note": "median CPU microseconds per update in Node on the author’s Mac",
+  "own": 8.959,
+  "idle": 4.542,
+  "walk": 10.541
+ }
+}
