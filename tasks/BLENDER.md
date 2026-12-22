@@ -9,7 +9,7 @@
 Can a detailed San Francisco Church portal improve the pedestrian view enough to justify its download, rendering and maintenance costs? Compare one replaceable part before committing to a Cathedral or convent rebuild. Keep the procedural church playable throughout.
 
 1. **Foundations.** DCC_01 pins the offline tools. DCC_02 defines exchange independently using an asymmetric door with a marked hinge. Agree on the fixture before exporting.
-2. **Prove the round trip.** DCC_03 exports and reads the fixture back in Three.js. DCC_04, DCC_05 and DCC_13 then cover materials, geometry and review automation in parallel. Serialize performance captures.
+2. **Prove the round trip.** DCC_03 exports and reads the fixture back in Three.js. DCC_04, DCC_05 and DCC_13 then cover materials, geometry and review automation in parallel. Serialize performance captures. The [matched door review](evidence/DCC_13/README.md) documents the capture and evidence checks for the next study.
 3. **One opt-in landmark study.** DCC_08 uses the accepted SZ_01 boundary. QA_32 independently compares both versions. A hold keeps the current portal as the default.
 4. **Expand only after approval.** DCC_06 supplies the architectural kit. DCC_07, DCC_09 and DCC_10 use it for streets, Cathedral details and Santa Catalina. DCC_11 and DCC_12 test whether the approved exchange process also works for characters and vehicles. Each new family needs its own evidence before shipping.
 
@@ -31,7 +31,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 | [DCC_10](todo/DCC_10_BUILD_SANTA_CATALINA_CLOISTER_MODULES.md) | DCC_06, ENV_47, REF_07 | Build Santa Catalina cloister modules |
 | [DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) | QA_32, GEN_39, GEN_41 | Verify rig and animation interchange |
 | [DCC_12](todo/DCC_12_VERIFY_VEHICLE_AND_PROP_INTERCHANGE.md) | QA_32, VEH_04, GEN_08 | Verify vehicle and prop interchange |
-| [DCC_13](todo/DCC_13_AUTOMATE_MATCHED_ASSET_REVIEWS.md) | DCC_03, QA_28 | Automate matched asset reviews |
+| [DCC_13](done/DCC_13_AUTOMATE_MATCHED_ASSET_REVIEWS.md) | DCC_03, QA_28 | Automate matched asset reviews |
 | [QA_32](todo/QA_32_DECIDE_BLENDER_PIPELINE_ADOPTION.md) | DCC_08 | Decide Blender pipeline adoption |
 
 ## From references to a playable asset
