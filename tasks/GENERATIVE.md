@@ -22,7 +22,7 @@ This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE
 
 At f380958 the CLI rejects each published pilot pack at `/catalog/resources/0/source/key` while `packages()` reproduces all three byte for byte. The CLI reads the GEN_03 fixture inventory and the packager uses pilotCity.ts. For B3 compare complete packs, including the assembled night pack. The night source file alone is a preset.
 
-[CORE_05](todo/CORE_05_STREAM_AND_SCALE.md) tracks cold first visits separately from the lighting regression. Keep GEN_20 and SZ_02 on the campaign path after SZ_01. Optional authoring work does not gate M01–02.
+[CORE_05](done/CORE_05_STREAM_AND_SCALE.md) tracks cold first visits separately from the lighting regression. Keep GEN_20 and SZ_02 on the campaign path after SZ_01. Optional authoring work does not gate M01–02.
 
 ## Kickoff
 
