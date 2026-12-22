@@ -201,7 +201,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   const residents=pedestrians({
     west:true,market:true,
     onShared:shared=>{
-      if(params.get('campaign')==='opening'&&!pilot)residentData=shared
+      if(!pilot)residentData=shared
       pilot?.onShared(shared)
       // Let parallel GL shader compilation finish before the first pair
       // of resident materials enters a live draw. Never gate movement.
@@ -233,8 +233,23 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(traffic)scene.add(traffic.root)
   if(import.meta.env.DEV)Object.assign(window,{__residents:residents,__camera:camera})
   if(import.meta.env.DEV)Object.assign(window,{__traffic:traffic})
+  renderer.domElement.addEventListener('evacuate',()=>{evacuated=true;visitor?.leave()})
   renderer.domElement.addEventListener('evacuate',()=>residents.evacuate())
+  // The visitor frees its seat before the crowd takes its own back.
+  renderer.domElement.addEventListener('residents-return',()=>{evacuated=false;visitor?.restore()})
   renderer.domElement.addEventListener('residents-return',()=>residents.restore())
+  // GEN_51: one resident with the motion adopted in QA_31. Optional, so it
+  // loads a few seconds into the first walk and any failure leaves the city
+  // as it is. The campaign and the shop encounter run without it.
+  let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitor>>|undefined,visitorIn=4,evacuated=false
+  async function inviteVisitor(shared:NonNullable<typeof residentData>){
+    try{
+      visitor=await (await import('./visitor')).mountVisitor({scene,camera,crowd:residents,data:shared,compile,
+        reduced:()=>reducedMotion.matches,obstacles:()=>walk.blocks})
+      if(evacuated)visitor.leave()
+      if(import.meta.env.DEV)Object.assign(window,{__visitor:visitor})
+    }catch(error){console.warn('Visitante de la plaza',error)}
+  }
   function threat(dt:number):Threat|null{
     const near=walk.feet
     if(!near){lastX=undefined;return null}
@@ -314,6 +329,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
       session?.update(dt,nearby)
+      if(!pilot&&!requested&&residentData&&walk.feet&&residents.ready&&(visitorIn-=dt)<=0){
+        void inviteVisitor(residentData)
+        residentData=undefined
+      }
+      visitor?.update(dt,walk.feet??null)
       traffic?.update(dt,walk.feet??null,reducedMotion.matches)
       advanceWind(dt,reducedMotion.matches)
       lighting.advance(dt)

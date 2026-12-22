@@ -1,0 +1,44 @@
+{
+ "mode": "gl",
+ "tier": "high",
+ "load": "3.5",
+ "before": {
+  "frames": 420,
+  "p50": 16.7,
+  "p95": 16.8,
+  "worst": 16.8,
+  "cpu50": 7.7,
+  "cpu95": 9.3,
+  "cpuWorst": 10.1
+ },
+ "loading": {
+  "frames": 239,
+  "p50": 16.7,
+  "p95": 16.7,
+  "worst": 16.8,
+  "cpu50": 8,
+  "cpu95": 10.5,
+  "cpuWorst": 13.1
+ },
+ "with": {
+  "frames": 420,
+  "p50": 16.7,
+  "p95": 16.8,
+  "worst": 16.8,
+  "cpu50": 7.9,
+  "cpu95": 9.6,
+  "cpuWorst": 12.4
+ },
+ "doing": "walk",
+ "after": {
+  "frames": 419,
+  "p50": 16.7,
+  "p95": 16.7,
+  "worst": 16.8,
+  "cpu50": 7.8,
+  "cpu95": 9.6,
+  "cpuWorst": 10.9
+ },
+ "renderer": null,
+ "errors": []
+}

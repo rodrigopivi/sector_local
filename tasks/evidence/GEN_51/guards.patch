@@ -1,0 +1,31 @@
+--- a/tests/gen_42.test.mjs
++++ b/tests/gen_42.test.mjs
+@@ -306,8 +306,12 @@
+   await assert.rejects(mount(text,{actor}),e=>e.code==='rig'&&e.at==='/actors/keeper.pilot')
+ })
+
+-test('the ordinary route does not load any of this',()=>{
++test('only the plaza visitor loads this, and only when invited',()=>{
++  // GEN_51 brought the adopted motion into the game. Everything else still stays away from it.
+   const all=d=>readdirSync(d,{withFileTypes:true}).flatMap(f=>f.isDirectory()?all(join(d,f.name)):[join(d,f.name)])
+-  for(const f of all('src').filter(f=>/\.ts$/.test(f)&&!f.startsWith(join('src','generative','motion'))))
++  const allowed=[join('src','cities','arequipa','visitor.ts'),join('src','residents','visitor.ts'),join('src','residents','places.ts'),join('src','pedestrians.ts')]
++  for(const f of all('src').filter(f=>/\.ts$/.test(f)&&!f.startsWith(join('src','generative','motion'))&&!allowed.includes(f)))
+     assert.doesNotMatch(readFileSync(f,'utf8'),/generative\/motion|\.\/motion\/|clips\/clip\.mjs/,f)
+-})
++  // The seat record is plain bookkeeping. The entry may use that file and no other.
++  for(const f of allowed.slice(2))for(const [,path] of readFileSync(f,'utf8').matchAll(/^import (?!type).*from '([^']*generative[^']*)'/gm))assert.match(path,/motion\/seating\/seat$/,f)
++})
+--- a/tests/gen_44.test.mjs
++++ b/tests/gen_44.test.mjs
+@@ -104,8 +104,8 @@
+   assert.deepEqual([...new Set(h.log.map(f=>f.label))],['climb','descend','greet','approach','turn','down','seated','up','leave'])
+   assert.ok(Math.max(...h.log.map(f=>f.root.y))-Math.min(...h.log.map(f=>f.root.y))>1.3)
+ })
+-test('nothing in the game loads seating, and a clip that travels is refused',async()=>{
+-  const files=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.ts')&&!f.includes('motion/seating'))
++test('only the plaza visitor and the seat record load seating, and a clip that travels is refused',async()=>{
++  const files=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.ts')&&!f.includes('motion/seating')&&!['pedestrians.ts','residents/places.ts','residents/visitor.ts','cities/arequipa/visitor.ts'].includes(f))
+   for(const f of files)assert.doesNotMatch(readFileSync('src/'+f,'utf8'),/motion\/seating/,f)
+   const h=await stage({at:{x:42,z:-28}});assert.throws(()=>R.createSitting(h.actor,{loop:true,root:{policy:'distance'}}))
+ })
