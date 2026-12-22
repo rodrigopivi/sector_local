@@ -238,19 +238,19 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // The visitor frees its seat before the crowd takes its own back.
   renderer.domElement.addEventListener('residents-return',()=>{evacuated=false;visitor?.restore()})
   renderer.domElement.addEventListener('residents-return',()=>residents.restore())
-  // GEN_51: one resident with the motion adopted in QA_31. He loads beside
-  // the crowd, so that he is there from the start (GEN_52). Any failure leaves
+  // GEN_51, GEN_53: residents with the motion adopted in QA_31. The first loads
+  // beside the crowd, to be there from the start (GEN_52). The others follow. Any failure leaves
   // the city as it is. The campaign and the shop encounter run without it.
-  let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitor>>|undefined,evacuated=false
+  let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitors>>|undefined,evacuated=false
   async function inviteVisitor(shared:NonNullable<typeof residentData>){
     try{
-      visitor=await (await import('./visitor')).mountVisitor({scene,camera,crowd:residents,data:shared,
+      visitor=await (await import('./visitor')).mountVisitors({scene,camera,crowd:residents,data:shared,
         // His materials share the crowd's pipeline. Three r180 stops when a draw
         // meets a WebGPU pipeline still being prepared, so only GL warms it.
         compile:renderer.coordinateSystem===WebGPUCoordinateSystem?()=>Promise.resolve():compile,
-        reduced:()=>reducedMotion.matches,obstacles:()=>walk.blocks})
+        reduced:()=>reducedMotion.matches,obstacles:()=>walk.blocks,ready:()=>residents.ready})
       if(evacuated)visitor.leave()
-      if(import.meta.env.DEV)Object.assign(window,{__visitor:visitor})
+      if(import.meta.env.DEV)Object.assign(window,{__visitor:visitor.list[0],__visitors:visitor.list})
     }catch(error){console.warn('Visitante de la plaza',error)}
   }
   function threat(dt:number):Threat|null{

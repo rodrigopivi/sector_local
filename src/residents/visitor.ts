@@ -27,6 +27,10 @@ export interface VisitorParts {
   readonly meet?:()=>Point|null
   /** Whether the player can see the resident now. */
   readonly seen?:()=>boolean
+  /** GEN_53: asked once a greeting could begin. False while someone else is greeting. */
+  readonly turn?:()=>boolean
+  /** Metres per second at ease. */
+  readonly speed?:number
 }
 export type Doing='pause'|'think'|'walk'|'greet'|'sit'|'gone'
 export interface Visitor {
@@ -42,17 +46,17 @@ export interface Visitor {
     /** They have greeted the player since they came in. */
     readonly met:boolean}
 }
-/** Metres: gap that is never closed, gap at which a walk stops, distance at which the player is greeted, and beyond which it is too late to wave. */
-export const GAP={least:.6,stop:1.05,greet:8,late:13}
+/** Metres: gap that is never closed, gap kept while going round someone, gap at which a walk stops, distance at which the player is greeted, and beyond which it is too late to wave. */
+export const GAP={least:.6,pass:.7,stop:1.05,greet:8,late:13}
 // TURN is in radians: the resident turns on the spot only for more than .45.
-const SPEED=1.15,SPAN=60,TURN=.5,PATIENCE=1.4
+const SPAN=60,TURN=.5,PATIENCE=1.4
 /** Radians: near enough to facing someone to raise a hand. Seconds given to walking up to the player, and between two greetings, sooner once they have been away. */
 const FACING=1,APPROACH=60,AGAIN=75,SOON=12
 const wrap=(a:number)=>a-Math.PI*2*Math.round(a/(Math.PI*2))
 const apart=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z)
 
 export function createVisitor(parts:VisitorParts):Visitor {
-  const {actor,performer,contact,sitting,navigation,ground,places,seats,build,stops,start,random}=parts,root=actor.root,v=new Vector3()
+  const {actor,performer,contact,sitting,navigation,ground,places,seats,build,stops,start,random,speed=1.15}=parts,root=actor.root,v=new Vector3()
   let doing:Doing,timer:number,path:Point[],walk:Playback|null,heading:number,pace:number,facing:Point|null
   let search:Search|null,goal:Point|null,look:Point|null,seat:{plan:Plan,way:number}|null,after:'pause'|'sit',tail:Point[]
   let waited:number,failed:number,again:number,wave:Playback|null,greeted:number,leaving:boolean,blocked:boolean
@@ -156,11 +160,13 @@ export function createVisitor(parts:VisitorParts):Visitor {
       if(!walk)return 0
     }
     let left=far;for(let i=1;i<path.length && left<4;i++)left+=apart(path[i]!,path[i-1]!)
-    let most=Math.min(SPEED,Math.sqrt(3.2*left)+.02)
+    let most=Math.min(speed,Math.sqrt(3.2*left)+.02)
     if(far>.05)most*=1-.55*Math.min(1,Math.abs(wrap(want-heading))/1.2)
+    // After a stop the way already leads round them. Waiting for more room could take for ever.
+    const room=failed?GAP.pass:GAP.stop
     const near=(o:Point)=>{
       const ox=o.x-p.x,oz=o.z-p.z,d=Math.hypot(ox,oz)
-      if(d<GAP.stop && far>1e-6 && (ox*dx+oz*dz)/(d*far)>.35)blocked=true
+      if(d<room && far>1e-6 && (ox*dx+oz*dz)/(d*far)>.35)blocked=true
     }
     for(const o of others)if(!o.gone)near(o)
     if(player)near(player)
@@ -183,6 +189,7 @@ export function createVisitor(parts:VisitorParts):Visitor {
     const d=apart(player,root.position)
     // The first time, wait until they can see it.
     if(d>GAP.greet || !met && approach>0 && parts.seen && !parts.seen())return false
+    if(parts.turn?.()===false)return false
     if(seat)again=0
     drop();doing='greet';timer=0;wave=null;greeted=AGAIN
     return true
@@ -204,6 +211,8 @@ export function createVisitor(parts:VisitorParts):Visitor {
       if(leaving)again++
       pause(1.5)
     }else if(doing==='walk'){
+      // Creeping up to the bench, they may be standing still enough for it to take over early.
+      if(seat && !sitting.state.free)path=[]
       waited=blocked?waited+dt:Math.max(0,waited-dt)
       if(waited>PATIENCE){
         waited=0
