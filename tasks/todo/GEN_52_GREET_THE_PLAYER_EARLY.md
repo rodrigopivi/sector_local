@@ -3,9 +3,9 @@
 Milestone: A3
 Depends on: GEN_51
 Priority: optional
-Owner: iris
+Owner: unassigned
 Writes: src/residents/visitor.ts, src/cities/arequipa/visitor.ts, src/cities/arequipa/start.ts, tests/gen_51.test.mjs, tests/gen_52.test.mjs, tasks/evidence/GEN_52
-Blocked by: none
+Blocked by: the owner trying the finished branch codex/gen_52-iris (5e2daf9)
 
 ## Outcome
 
