@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEN_42, ANIM_06, ART_18
 Priority: optional
 Owner: iris
-Writes: src/generative/motion/contact, tests/gen_43.test.mjs, tasks/evidence/GEN_43
+Writes: src/generative/motion/contact, src/generative/motion/actions/resident.ts, tests/gen_42.test.mjs, tests/gen_43.test.mjs, tasks/evidence/GEN_43
 Blocked by: none
 
 ## Outcome
