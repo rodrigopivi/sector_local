@@ -1,0 +1,2510 @@
+{
+  "chrome": "159.0.8154.113",
+  "device": "headless",
+  "seed": 33,
+  "poses": {
+    "forecourt": [
+      69,
+      3.85,
+      -443,
+      69,
+      5.8,
+      -454
+    ],
+    "threshold": [
+      66.9,
+      4.26,
+      -451.1,
+      69,
+      4.9,
+      -453.65
+    ],
+    "zela": [
+      69,
+      3.12,
+      -431.7,
+      69,
+      8,
+      -454
+    ],
+    "approach": [
+      69,
+      3.1,
+      -408,
+      69,
+      6,
+      -454
+    ],
+    "moral": [
+      67.55,
+      2.4,
+      -185,
+      69,
+      6,
+      -454
+    ]
+  },
+  "fov": 56,
+  "revision": "5b64395374c3ef80d85c6ebd0ac078ac88a60b72",
+  "runs": [
+    {
+      "api": "gpu",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3187,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+        "gpu": "metal-3"
+      },
+      "backend": "WebGPU",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "near",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gpu",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "missing",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3063,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+        "gpu": "metal-3"
+      },
+      "backend": "WebGPU",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "fallback",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gpu",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "bad",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3076,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+        "gpu": "metal-3"
+      },
+      "backend": "WebGPU",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "fallback",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gpu",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "cancel",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3056,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+        "gpu": "metal-3"
+      },
+      "backend": "WebGPU",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "control",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gpu",
+      "quality": "high",
+      "touch": false,
+      "role": "",
+      "play": true,
+      "fault": "default",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3097,
+      "bytesAtReady": 19770399,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)",
+        "gpu": "metal-3"
+      },
+      "backend": "WebGPU",
+      "spawn": [
+        0,
+        0.055,
+        35
+      ]
+    },
+    {
+      "api": "gl",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3655,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+      },
+      "backend": "WebGL 2",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "near",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gl",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "missing",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3532,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+      },
+      "backend": "WebGL 2",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "fallback",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gl",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "bad",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3556,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+      },
+      "backend": "WebGL 2",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "fallback",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gl",
+      "quality": "high",
+      "touch": false,
+      "role": "study",
+      "play": true,
+      "fault": "cancel",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/portalStudy-jvvFZmkC.js",
+          "bytes": 46824,
+          "gzip": 14351,
+          "hash": "0d2b89f117964f04028cd6c15a714dd0a7ce8f2f956550c965e42b15be1a69fd"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/portal-Do84kOQ4.glb",
+          "bytes": 1055800,
+          "gzip": 193028,
+          "hash": "8270711d292b81bba5c18d95521da0c6d4ce86fba320a14b53cbca3e08c4450a"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/clips-d9067a75d583-ZLNQL6gR.bin",
+          "bytes": 12528,
+          "gzip": 10366,
+          "hash": "d9067a75d583609b7611befe24833bd1e87225dce96bb129c0916e947eba1b96"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3651,
+      "bytesAtReady": 19784750,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+      },
+      "backend": "WebGL 2",
+      "spawn": [
+        69,
+        2.14325,
+        -445
+      ],
+      "state": "control",
+      "stop": [
+        69,
+        2.62325,
+        -453.33
+      ],
+      "rises": [
+        2.143,
+        2.263,
+        2.383,
+        2.503,
+        2.623
+      ]
+    },
+    {
+      "api": "gl",
+      "quality": "high",
+      "touch": false,
+      "role": "",
+      "play": true,
+      "fault": "default",
+      "iteration": 0,
+      "viewport": {
+        "width": 960,
+        "height": 600
+      },
+      "requests": [
+        {
+          "path": "index.html",
+          "bytes": 616,
+          "gzip": 368,
+          "hash": "6de0cb4e068b8f1c18f728aacb716f6bac8643a668d302256dbc311f6f4a1fa1"
+        },
+        {
+          "path": "assets/index-CxqTZA96.js",
+          "bytes": 835732,
+          "gzip": 232532,
+          "hash": "438916f2022d79156ee90c14ffe186d40a7aa46ed18f9f16bfb8d20da56ae0e8"
+        },
+        {
+          "path": "assets/index-BEz_6l6f.css",
+          "bytes": 12397,
+          "gzip": 3443,
+          "hash": "d6345d5cab3ecfd702edca9b36bcefbf7c2a007a1307e96fea1c6d1738e8ba0d"
+        },
+        {
+          "path": "assets/start-DjcDQ1qf.js",
+          "bytes": 508068,
+          "gzip": 206644,
+          "hash": "3c4ea9301af3d7af5c8ca1f0d65b7aa7d374222e5dcf556cd75447481ab60de1"
+        },
+        {
+          "path": "assets/diff-CYIYowSD.png",
+          "bytes": 866761,
+          "gzip": 867044,
+          "hash": "09f47159c081854ab44ac8fae493254ff7953dd88bf3c0ae511167451d12c779"
+        },
+        {
+          "path": "assets/nor_gl-BxGD78Bv.png",
+          "bytes": 1961915,
+          "gzip": 1962533,
+          "hash": "b41edbd18fbe0c4b532057d21e485ee2419f18f5f3767db8b2c2b3a510e0f938"
+        },
+        {
+          "path": "assets/arm-Biz9Tqp6.png",
+          "bytes": 807841,
+          "gzip": 808109,
+          "hash": "197c68a42ef685c40054321363ba1461be49cb8e3ae3fbd6aae7a6daa16435be"
+        },
+        {
+          "path": "assets/diff-B_G3GE7C.jpg",
+          "bytes": 139532,
+          "gzip": 139546,
+          "hash": "a693c73fe448acf030906ad79d9ba8c4a3d9cdc2cd67280de75e95057298111b"
+        },
+        {
+          "path": "assets/nor_gl-DwEpMCgW.jpg",
+          "bytes": 143040,
+          "gzip": 143045,
+          "hash": "19d7b02b9cbdc83e61ceda22c3a6802febc47c8c088238a9f4f16294ba4c7990"
+        },
+        {
+          "path": "assets/arm-Bv9vA1f3.jpg",
+          "bytes": 114641,
+          "gzip": 114630,
+          "hash": "ff560bc8e852f6e5bbeaf7f99da13d3f0f0d0c34ae552739bdc971c0fb086a23"
+        },
+        {
+          "path": "assets/ridges-Tz9dkjxu.png",
+          "bytes": 623690,
+          "gzip": 580767,
+          "hash": "1b16e838114e87d10fd1da2e9c403050ec066f407d70e958703e76fcc16b7f29"
+        },
+        {
+          "path": "assets/bark-C8ANRV_t.jpg",
+          "bytes": 274974,
+          "gzip": 274849,
+          "hash": "29853e4fd8c0872cf005a9ffd16d3b45bde0e7222e415df365458a3296fc69ab"
+        },
+        {
+          "path": "assets/grass-DYMd8c8u.jpg",
+          "bytes": 578110,
+          "gzip": 578095,
+          "hash": "2aa78fac3bc4d9214136f187e064ae7fa308c7ce24a986cba27f9296f32a638a"
+        },
+        {
+          "path": "assets/leaf-cluster-DeAgAD5g.png",
+          "bytes": 46791,
+          "gzip": 46652,
+          "hash": "2a4f2779e2b9ed1deaca37d2eacd6fb3cbf41f9829aad06aa9699beb8f4153ab"
+        },
+        {
+          "path": "assets/kiara_1_dawn_2k-UCgBu0ch.hdr",
+          "bytes": 6149550,
+          "gzip": 4723894,
+          "hash": "7261c613b35a9b760ed5c7846ec8182532b90d89f6a8385c42bb743883159a66"
+        },
+        {
+          "path": "assets/diff-BBZpmQ5A.png",
+          "bytes": 1315020,
+          "gzip": 1315443,
+          "hash": "6aebd77e9c33a89fd20067b634ad545e60fe64d2975f0412bfca701926e2db7a"
+        },
+        {
+          "path": "assets/nor_gl-DWZMrlqP.png",
+          "bytes": 1362938,
+          "gzip": 1363376,
+          "hash": "93c4ca01bd12e7a9b5ca7d52bb36d82c96a61dfece5a392fb32aa1b0eeb29817"
+        },
+        {
+          "path": "assets/arm-HGwC1jIV.png",
+          "bytes": 1629116,
+          "gzip": 1629634,
+          "hash": "5d0dd7515bcc48e5165ff591aa742544dfbb98c1297d169ec8bbff167caa0b16"
+        },
+        {
+          "path": "assets/residents-EbcTxhpk.bin",
+          "bytes": 4033072,
+          "gzip": 3268502,
+          "hash": "c896c142684965ee09ce403c0fc0a0d2c75f203e1f5b44c33af7d6625ffea461"
+        },
+        {
+          "path": "assets/face-BE5IxC6Z.jpg",
+          "bytes": 93655,
+          "gzip": 93433,
+          "hash": "be6c267bae11425bda3f685e180cc02f72d1e27f113b5bb2de210b1e6d4c4933"
+        },
+        {
+          "path": "assets/faces-DyUmQILr.webp",
+          "bytes": 832390,
+          "gzip": 832663,
+          "hash": "63a789b5f3f0e319e5bc9b4d2077232711078a5831f1c01fb664f5441ef42f88"
+        },
+        {
+          "path": "assets/clothes-DrmM-s9Q.webp",
+          "bytes": 589878,
+          "gzip": 585197,
+          "hash": "6b9faa3c05af996b9f3bfe6aec656f863434e70ec3ccc0822121277c9014ada3"
+        },
+        {
+          "path": "assets/textureLoader-5QfWTRpe.js",
+          "bytes": 60076,
+          "gzip": 24398,
+          "hash": "ae217973de0d7182f30709f46d78bf9d116516e4faa81c8534a73f9efc4e704a"
+        },
+        {
+          "path": "assets/diff-C0NcPeN-.ktx2",
+          "bytes": 1337963,
+          "gzip": 1338174,
+          "hash": "5002bfc74726ce588a14710954ac745b22fcafe51a0e6bb795f8d9eb1b6d3101"
+        },
+        {
+          "path": "assets/nor_gl-DThQqQ0j.ktx2",
+          "bytes": 1265625,
+          "gzip": 1265802,
+          "hash": "bda593dc7e400a903ddced482f49760d7ec728e0584749022baf863dd4d4f719"
+        },
+        {
+          "path": "assets/arm-CAD1jDOp.ktx2",
+          "bytes": 1238845,
+          "gzip": 1239000,
+          "hash": "6db415f78a426c01aa6b6aa1b7c812c18936fc1e60ef2fbb5fcaf8a7cd0f86d4"
+        },
+        {
+          "path": "assets/visitor-YYuZqE94.js",
+          "bytes": 52628,
+          "gzip": 22321,
+          "hash": "5673652626240d1c2de93fdbc54564e0041694f4cbe5670a9a3cdf245814f6dd"
+        },
+        {
+          "path": "assets/identity-73uaznku.js",
+          "bytes": 8995,
+          "gzip": 4435,
+          "hash": "1fa17d14e9cd3fb5f2c530c49a9d9cafdcd554c633f77170bbb135cdbf91af95"
+        },
+        {
+          "path": "assets/session-D7RofIEx.js",
+          "bytes": 2174,
+          "gzip": 810,
+          "hash": "8d48593003ab8e69a698f97d0dd83fa4657f3a676875ce5c8375c3be37344486"
+        },
+        {
+          "path": "assets/basis_transcoder-o4Hde_L7.js",
+          "bytes": 57529,
+          "gzip": 15143,
+          "hash": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+        },
+        {
+          "path": "assets/basis_transcoder-VXdx5NbI.wasm",
+          "bytes": 527333,
+          "gzip": 247535,
+          "hash": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+        },
+        {
+          "path": "assets/library-DqKj8rpx.json",
+          "bytes": 6650,
+          "gzip": 1206,
+          "hash": "60dd8ed1d6d07d9c12d12d44decb7eeb07f8557f2daf93f8f0a58b0fceab532d"
+        }
+      ],
+      "errors": [],
+      "views": {},
+      "ready": 3570,
+      "bytesAtReady": 19770399,
+      "hardware": {
+        "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)"
+      },
+      "backend": "WebGL 2",
+      "spawn": [
+        0,
+        0.055,
+        35
+      ]
+    }
+  ]
+}

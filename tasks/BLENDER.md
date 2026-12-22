@@ -10,7 +10,7 @@ Can a detailed San Francisco Church portal improve the pedestrian view enough to
 
 1. **Foundations.** DCC_01 pins the offline tools. DCC_02 defines exchange independently using an asymmetric door with a marked hinge. Agree on the fixture before exporting.
 2. **Prove the round trip.** DCC_03 exports and reads the fixture back in Three.js. DCC_04, DCC_05 and DCC_13 then cover materials, geometry and review automation in parallel. Serialize performance captures. The [matched door review](evidence/DCC_13/README.md) documents the capture and evidence checks for the next study.
-3. **One opt-in landmark study.** DCC_08 uses the accepted SZ_01 boundary. QA_32 independently compares both versions. A hold keeps the current portal as the default.
+3. **One opt-in landmark study.** DCC_08 uses the accepted SZ_01 boundary. Try [the closed portal](evidence/DCC_08/README.md) with `?play&portal=study` and press O to compare. QA_32 independently compares both versions. A hold keeps the current portal as the default.
 4. **Expand only after approval.** DCC_06 supplies the architectural kit. DCC_07, DCC_09 and DCC_10 use it for streets, Cathedral details and Santa Catalina. DCC_11 and DCC_12 test whether the approved exchange process also works for characters and vehicles. Each new family needs its own evidence before shipping.
 
 All cards are optional for the campaign. QA_32 is mandatory for adopting this pipeline. The coordinator removes the explicit blockers on DCC_06, DCC_11 and DCC_12 only for approved uses. A completed review alone does not authorize deployment. Keep SZ_01 and GEN_34 on their current assignments.
@@ -26,7 +26,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 | [DCC_05](done/DCC_05_VALIDATE_DETAIL_LEVELS_AND_COLLISION_PROXIES.md) | DCC_03, ENV_42 | Validate detail levels and collision proxies |
 | [DCC_06](todo/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
 | [DCC_07](todo/DCC_07_GENERATE_MODULAR_COLONIAL_FACADES.md) | DCC_06, GEN_13 | Generate modular colonial facades |
-| [DCC_08](todo/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SZ_01 | Prototype the San Francisco church portal |
+| [DCC_08](done/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SZ_01 | Prototype the San Francisco church portal |
 | [DCC_09](todo/DCC_09_REFINE_CATHEDRAL_ARCHITECTURAL_DETAILS.md) | DCC_06, ENV_10, ENV_13 | Refine Cathedral architectural details |
 | [DCC_10](todo/DCC_10_BUILD_SANTA_CATALINA_CLOISTER_MODULES.md) | DCC_06, ENV_47, REF_07 | Build Santa Catalina cloister modules |
 | [DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) | QA_32, GEN_39, GEN_41 | Verify rig and animation interchange |
