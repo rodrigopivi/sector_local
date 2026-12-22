@@ -5,7 +5,7 @@ Depends on: CORE_24
 Priority: optional
 Owner: unassigned
 Writes: tasks/evidence/CORE_25
-Blocked by: repeat the measurements after CORE_28 and CORE_29
+Blocked by: none
 
 ## Outcome
 
