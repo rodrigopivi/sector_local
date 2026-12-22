@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_07, GEN_41, GEN_44
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/residents/pilot.ts, src/cities/arequipa/market.ts, tools/generative/clips, content/fixtures/gen41, tests/gen_41.test.mjs, tests/gen_50.test.mjs, tasks/evidence/GEN_50
 Blocked by: none
 
