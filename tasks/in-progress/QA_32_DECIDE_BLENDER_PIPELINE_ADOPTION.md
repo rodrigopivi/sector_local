@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_08
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tasks/evidence/QA_32
 Blocked by: none
 
