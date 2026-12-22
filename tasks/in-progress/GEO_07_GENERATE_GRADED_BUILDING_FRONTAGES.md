@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEO_06, GEN_13, ENV_39
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/geo/frontages, tests/geo_07.test.mjs, tasks/evidence/GEO_07
 Blocked by: none
 
