@@ -23,7 +23,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 | [DCC_02](done/DCC_02_DEFINE_THE_ASSET_EXCHANGE_CONTRACT.md) | GEN_03, GEN_05 | Define the asset exchange contract |
 | [DCC_03](done/DCC_03_EXPORT_AND_VALIDATE_GLB_ASSETS.md) | DCC_01, DCC_02 | Export and validate GLB assets |
 | [DCC_04](done/DCC_04_BAKE_AND_COMPRESS_ARCHITECTURAL_MATERIALS.md) | DCC_03, ART_05 | Bake and compress architectural materials |
-| [DCC_05](todo/DCC_05_VALIDATE_DETAIL_LEVELS_AND_COLLISION_PROXIES.md) | DCC_03, ENV_42 | Validate detail levels and collision proxies |
+| [DCC_05](done/DCC_05_VALIDATE_DETAIL_LEVELS_AND_COLLISION_PROXIES.md) | DCC_03, ENV_42 | Validate detail levels and collision proxies |
 | [DCC_06](todo/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
 | [DCC_07](todo/DCC_07_GENERATE_MODULAR_COLONIAL_FACADES.md) | DCC_06, GEN_13 | Generate modular colonial facades |
 | [DCC_08](todo/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SZ_01 | Prototype the San Francisco church portal |
@@ -58,7 +58,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 
 **Identifiers.** DCC_02 owns the interchange description. Include stable asset ID, version, variant, content digest, local bounds, named anchors, material slots, LOD references and rights record. Keep IDs separate from paths. Blender object names are authoring labels. Preserve GEN_04 deterministic choices and GEN_05 resource sharing. A pack cannot grant itself a new resource or execute Python. Changes to shared schemas require a separate reservation and migration test.
 
-**Geometry and shading.** Reuse accepted sillar, iron and wood materials where possible. Measure material splits and draw calls after export. Batch compatible static parts and instance repeated modules where it helps. Compare uncompressed controls with KTX2 textures and Meshopt or Draco geometry including local decoder bytes, first use and fallback behavior. Keep the same anchor and openings across detail levels. A proxy is diagnostic until explicitly approved by the collision owner.
+**Geometry and shading.** Reuse accepted sillar, iron and wood materials where possible. Measure material splits and draw calls after export. Batch compatible static parts and instance repeated modules where it helps. Compare uncompressed controls with KTX2 textures and Meshopt or Draco geometry including local decoder bytes, first use and fallback behavior. Keep the same anchor and openings across detail levels. A proxy is diagnostic until explicitly approved by the collision owner. The [portal detail study](evidence/DCC_05/README.md) records projected-size thresholds and checks the closed doorway, stairs and ramp.
 
 **Gameplay authority.** Street widths, building plots, elevation, shelter, crowd routes, navigation, physics and mission triggers stay in the game. Never render the detailed surface on top of its procedural duplicate. Preserve ordinary walking, bicycle access and camera clearance through changes in visual detail. Keep campaign access and activation rules in the [master plan](../GAME_DESIGN_PLAN.md).
 
