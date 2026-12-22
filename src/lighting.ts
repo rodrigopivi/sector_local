@@ -1,3 +1,4 @@
+import {localize,text} from './language'
 import { fixtures } from './fixtureLight'
 import { leafSun, leafStrength } from './vegetation'
 import {
@@ -152,7 +153,12 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   })
   const weather=document.createElement('button')
   weather.className='weather'
-  weather.textContent='Lluvia'
+  localize(en=>{
+    weather.textContent=en?'Rain':'Lluvia'
+    if(weather.title)weather.title=text('No se pudo cargar la lluvia','Rain could not load')
+    controls.setAttribute('aria-label',en?'Lighting':'Iluminación')
+    buttons.forEach((b,i)=>b.textContent=en?['Dawn','Afternoon','Sunset','Eruption','Night'][i]!:moods[i]!.label)
+  })
   weather.setAttribute('aria-pressed','false')
   weather.hidden=true
   // A return to dawn cancels an in-flight first load, even if another
@@ -170,7 +176,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       if(id!==request)return
       await setRain(false)
       weather.setAttribute('aria-pressed','false')
-      weather.title='No se pudo cargar la lluvia'
+      weather.title=text('No se pudo cargar la lluvia','Rain could not load')
       console.warn(error)
     }finally{
       if(id===request)weather.disabled=false

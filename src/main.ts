@@ -1,7 +1,10 @@
+import {requireLandscape} from './orientation'
+import {setLanguage,text} from './language'
 import './style.css'
 import {createRenderer,displayScene} from './renderer'
 import {calibrationScene} from './calibration'
 import {prepareCity,type CityLoader} from './generative/city/start'
+import {readSettings} from './settings'
 
 const cities=new Map<string,CityLoader>([
   ['arequipa',()=>import('./cities/arequipa/start')]
@@ -10,6 +13,9 @@ if(import.meta.env.DEV)cities.set('harbor',()=>import('../content/fixtures/citie
 
 const status=document.querySelector('footer')!
 async function start(){
+  setLanguage(readSettings().language)
+  status.textContent=text('Preparando escena…','Preparing scene…')
+  await requireLandscape()
   const params=new URLSearchParams(location.search)
   const id=params.get('city')??'arequipa'
   if(import.meta.env.DEV&&params.has('citySwitch')){
@@ -18,16 +24,16 @@ async function start(){
     return
   }
   const city=params.has('calibration')?undefined:await prepareCity(cities,id).catch(error=>{
-    status.textContent='No se pudo cargar la ciudad. Comprueba el enlace o recarga la página.'
+    status.textContent=text('No se pudo cargar la ciudad. Comprueba el enlace o recarga la página.','City unavailable. Check the link or reload the page.')
     throw error
   })
   const renderer=await createRenderer(document.querySelector('canvas')!).catch(error=>{
-    status.textContent='Se necesita WebGL 2 o WebGPU para mostrar la escena.'
+    status.textContent=text('Se necesita WebGL 2 o WebGPU para mostrar la escena.','WebGL 2 or WebGPU is required to display this scene.')
     throw error
   })
   if(!city){
     const {scene,camera,frame}=calibrationScene()
-    status.textContent='Materiales · '+displayScene(renderer,scene,camera,frame)
+    status.textContent=text('Materiales · ','Materials · ')+displayScene(renderer,scene,camera,frame)
     return
   }
   if(import.meta.env.DEV&&params.has('cityFrame')){

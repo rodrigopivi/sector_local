@@ -4,7 +4,7 @@ import {readSettings} from '../src/settings.ts'
 
 test('walk preferences tolerate unavailable storage and validate fields separately',()=>{
   const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
-  const defaults={sensitivity:100,resolution:100,volume:55}
+  const defaults={sensitivity:100,resolution:100,volume:55,language:'es',difficulty:'normal'}
   try{
     Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('blocked')}})
     assert.deepEqual(readSettings(),defaults)
@@ -19,6 +19,11 @@ test('walk preferences tolerate unavailable storage and validate fields separate
     assert.deepEqual(readSettings(),{...defaults,sensitivity:25,resolution:60})
     raw='{"resolution":200,"sensitivity":200}'
     assert.deepEqual(readSettings(),{...defaults,sensitivity:200})
+    raw='{"language":"en","difficulty":"hard","volume":25}'
+    assert.deepEqual(readSettings(),{...defaults,language:'en',difficulty:'hard',volume:25})
+    for(raw of ['{"language":"fr","difficulty":"constructor"}','{"difficulty":["easy"]}']){
+      assert.deepEqual(readSettings(),defaults)
+    }
     raw='{"volume":0}'
     assert.equal(readSettings().volume,0)
     raw='{"volume":101}'

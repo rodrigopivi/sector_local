@@ -1,7 +1,9 @@
+import {needsRotation} from './orientation'
+import {localize,text} from './language'
 import {marketName} from './mercaderes/route'
 import {linkAt} from './crossStreets/layout'
 import {catalinaName} from './santaCatalina/layout'
-import { pauseSettings } from './settings'
+import { hintSeconds, pauseSettings } from './settings'
 import { districtName } from './sanFrancisco/contracts'
 import { insideNave, passageName } from './passageLayout'
 import { travelHeading } from './turn'
@@ -54,9 +56,26 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const audit=new URLSearchParams(location.search).has('walkAudit')
   const near=camera.near
   let noticeTime=0
-  function announce(text:string){
-    notice.textContent=text
-    noticeTime=4
+  let message=''
+  function translated(value:string){
+    switch(value){
+      case 'Saludar':return text(value,'Greet')
+      case 'Inspeccionar':return text(value,'Inspect')
+      case 'Saludo completado · Mercaderes':return text(value,'Greeting complete · Mercaderes')
+      case 'Bicicleta del comerciante · Mercaderes':return text(value,'Shopkeeper’s bicycle · Mercaderes')
+      case 'Acércate al comerciante para saludar':return text(value,'Approach the shopkeeper to say hello')
+      case 'Acércate de frente al comerciante.':return text(value,'Approach the shopkeeper from the front.')
+      case 'Frena del todo para bajarte.':return text(value,'Stop completely to dismount.')
+      case 'Catedral de Arequipa · Nave':return text(value,'Arequipa Cathedral · Nave')
+      case 'Pileta · El Tuturutu corona la fuente':return text(value,'Fountain · El Tuturutu stands atop the fountain')
+      case 'Acércate a la pileta y pulsa Explorar o la tecla E.':return text(value,'Approach the fountain and press Explore or E.')
+      default:return text(value,value.replace(/^Plaza de Armas · A (\d+) m del centro de la pileta$/,'Plaza de Armas · $1 m from the center of the fountain'))
+    }
+  }
+  function announce(value:string){
+    message=value
+    notice.textContent=translated(value)
+    noticeTime=hintSeconds[settings.difficulty]
   }
   // Bicycles (CORE_13): E gets on near a parked one and off once stopped.
   const ride=createRideControl(scene)
@@ -67,7 +86,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(prompting){prompting=false;notice.textContent='';noticeTime=0}
     document.body.classList.toggle('riding',on)
     hint.innerHTML=hintText()
-    explore.textContent=on?'Bajarse':'Explorar'
+    explore.textContent=on?text('Bajarse','Dismount'):text('Explorar','Explore')
     if(!on)rig?.ride(undefined)
   }
   /** Get on the nearest parked bicycle in reach, if any. */
@@ -147,8 +166,48 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const unlocked=hint.innerHTML
   const locked=()=>document.pointerLockElement===canvas
   function hintText(){
-    const text=ride.riding?RIDE_HINT:unlocked
-    return locked()?text.replace('Arrastra o haz clic para mirar','Esc liberar ratón'):text
+    const keys=ride.riding
+      ? text(RIDE_HINT,'W pedal · S brake · A D steer · Shift sprint · E dismount when stopped · P pause<br>Drag or click to look · C center')
+      : text(unlocked,'WASD move · Shift sprint · Space jump · E explore · P pause<br>Drag or click to look · Wheel zoom · C center')
+    return locked()?keys.replace(text('Arrastra o haz clic para mirar','Drag or click to look'),text('Esc liberar ratón','Esc release mouse')):keys
+  }
+  const keys=pause.querySelector('.keys')!,help=pause.querySelector('.touch-help')!
+  const keysES=keys.innerHTML,helpES=help.textContent
+  function explainControls(en:boolean){
+    if(ride.riding){
+      keys.innerHTML=text('W pedalear · S frenar · A D girar<br>Mayús esprintar · E bajarse al parar · P continuar',
+        'W pedal · S brake · A D steer<br>Shift sprint · E dismount when stopped · P resume')
+      help.textContent=text('Usa el círculo para pedalear y girar. Frena del todo antes de bajarte.',
+        'Use the circle to pedal and steer. Brake to a stop before dismounting.')
+      return
+    }
+    keys.innerHTML=en?'Hold WASD for 2 s to run.<br>Shift sprint · Space jump<br>E explore · H hint · C center · P resume':keysES
+    help.textContent=en?'Drag the circle gently to walk. Hold at the edge for 2 s to run or drag farther to sprint. Swipe with another finger to look around.':helpES
+  }
+  localize(en=>{
+    toggle.textContent=player?text('Volver al recorrido','Back to tour'):text('Caminar','Walk')
+    hint.innerHTML=hintText()
+    stick.setAttribute('aria-label',en?'Move':'Moverse')
+    hud.querySelector('.jump')!.textContent=en?'Jump':'Saltar'
+    const brake=hud.querySelector('.brake')!
+    brake.textContent=en?'Brake':'Frenar'
+    brake.setAttribute('aria-label',brake.textContent)
+    const button=hud.querySelector<HTMLButtonElement>('.pause')!
+    button.title=en?'Pause (P)':'Pausa (P)'
+    button.setAttribute('aria-label',en?'Pause':'Pausa')
+    pause.setAttribute('aria-label',en?'Game paused':'Juego en pausa')
+    pause.querySelector('h2')!.textContent=en?'Paused':'En pausa'
+    pause.querySelector('button')!.textContent=en?'Resume':'Continuar'
+    explainControls(en)
+    explore.textContent=ride.riding?text('Bajarse','Dismount'):text('Explorar','Explore')
+    if(prompting)showOffer(encounter?.prompt())
+    else if(noticeTime>0)notice.textContent=translated(message)
+  })
+  function showOffer(offer?:string){
+    notice.textContent='E · '+(offer?translated(offer):text('Subir a la bicicleta','Ride bicycle'))
+    noticeTime=Infinity
+    prompting=true
+    explore.textContent=offer?translated(offer):text('Subir','Ride')
   }
   let click:{id:number,x:number,y:number}|undefined
   canvas.addEventListener('pointerdown',e=>{
@@ -186,7 +245,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     noticeTime=0
     const starting=!player
     document.body.classList.toggle('walking',starting)
-    toggle.textContent=starting?'Volver al recorrido':'Caminar'
+    toggle.textContent=starting?text('Volver al recorrido','Back to tour'):text('Caminar','Walk')
     toggle.setAttribute('aria-pressed',String(starting))
     toggle.blur()
     if(player){
@@ -216,6 +275,12 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     advance(0)
     refresh()
   }
+  function orientationChanged(){
+    if(needsRotation())clear()
+    onPause(pause.open||needsRotation())
+  }
+  document.addEventListener('game-orientation',orientationChanged)
+  if(needsRotation())orientationChanged()
   toggle.onclick=toggleWalk
   function togglePause(){
     clear()
@@ -224,6 +289,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       panel.remove()
     }else{
       if(locked())document.exitPointerLock()
+      explainControls(settings.language==='en')
       pause.querySelector('button')!.before(panel)
       pause.showModal()
     }
@@ -314,13 +380,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     // Offer the nearest parked bicycle.
     const offer=encounter?.prompt()
     const near=!!offer||!!ride.nearest(player.feet)
-    if(near && (!prompting||!noticeTime||explore.textContent!==(offer||'Subir'))){
-      announce('E · '+(offer||'Subir a la bicicleta'))
-      noticeTime=Infinity
-      prompting=true
-      explore.textContent=offer||'Subir'
-    }
-    else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent='Explorar'}
+    if(near && (!prompting||!noticeTime||explore.textContent!==(offer?translated(offer):text('Subir','Ride'))))showOffer(offer)
+    else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent=text('Explorar','Explore')}
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
     const wishX=side*c-forward*s,wishZ=-side*s-forward*c
@@ -419,7 +480,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     document.body.classList.add('conversation')
     prompting=false
     notice.textContent=''
-    explore.textContent='Explorar'
+    explore.textContent=text('Explorar','Explore')
     clear()
     if(locked())document.exitPointerLock()
     return ()=>{
@@ -431,5 +492,5 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   return {install,suspend,announce,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
-    advance,orbit,toggleWalk,character:actor.root,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
+    advance,orbit,toggleWalk,character:actor.root,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

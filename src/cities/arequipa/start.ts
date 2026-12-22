@@ -1,3 +1,4 @@
+import {localize,text} from '../../language'
 import { ambience } from '../../ambience'
 import { cathedral, groundSampler } from '../../traversal'
 import { insideNave } from '../../passageLayout'
@@ -26,14 +27,17 @@ async function start({renderer,status,spawn,params}:CityContext) {
   const link=document.createElement('a')
   link.className='switch'
   link.href=study?'./':'?sunrise'
-  link.textContent=study?'← Plaza':'Estudio →'
+  localize(en=>{
+    link.textContent=study?'← Plaza':en?'Study →':'Estudio →'
+    document.querySelector('main p')!.textContent=en?'Arequipa · Peru':'Arequipa · Perú'
+  })
   document.body.append(link)
   if(study) {
-    status.textContent='Cargando materiales…'
+    status.textContent=text('Cargando materiales…','Loading materials…')
     const {showStudy}=await import('../../sunrise')
     try { await showStudy(renderer) } catch(error) {
       console.error(error)
-      status.textContent="No se pudo cargar el estudio. Vuelve a la plaza o recarga la página."
+      status.textContent=text('No se pudo cargar el estudio. Vuelve a la plaza o recarga la página.','Study unavailable. Return to the plaza or reload the page.')
     }
     return
   }
@@ -50,13 +54,13 @@ async function start({renderer,status,spawn,params}:CityContext) {
     try{pilot=await (await import('../../generative/pilot')).pilot(params.get('pilot')!,params.has('night'))}
     catch(error){pilotError(error,'load')}
   }
-  status.textContent='Cargando la plaza…'
+  status.textContent=text('Cargando la plaza…','Loading the plaza…')
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     params.get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
   const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock).catch(error=>{
     console.error(error)
-    status.textContent='No se pudo cargar la plaza. Recarga la página para volver a intentarlo.'
+    status.textContent=text('No se pudo cargar la plaza. Recarga la página para volver a intentarlo.','Plaza unavailable. Reload the page to retry.')
     throw error
   })
   if (renderer.coordinateSystem !== WebGPUCoordinateSystem) {
@@ -116,9 +120,10 @@ async function start({renderer,status,spawn,params}:CityContext) {
     await lighting.waitForPipeline(root,passes)
   }
   let resize=()=>{}
-  status.textContent='Maqueta · '+displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
+  const backend=displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
     scale:()=>walk.scale,bind:fn=>{resize=fn},
   })
+  localize(en=>status.textContent=(en?'Preview · ':'Maqueta · ')+backend)
   // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
   if(import.meta.env.DEV){
     try{

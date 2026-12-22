@@ -1,3 +1,4 @@
+import {language} from '../../language'
 import {readPack} from '../../generative/city/document'
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {createResident,sharedFrom} from '../../residents/pilot'
@@ -66,7 +67,8 @@ export function createMarket({
       follow:city.follow,gaze:shop.lookAt.id,
       night:atNight||variant.id==='night',
       release:session.dispose,
-      label:id=>id===city.player?'Tú':'Comerciante',
+      language,
+      label:(id,locale)=>id===city.player?(locale==='en'?'You':'Tú'):(locale==='en'?'Shopkeeper':'Comerciante'),
       completed:'Saludo completado · Mercaderes',
       inspect:'Bicicleta del comerciante · Mercaderes',
       createActor(crowd,data,reduced,scope){

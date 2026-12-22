@@ -4,6 +4,8 @@
 
 ## Explore in third person
 
+Phones and tablets require landscape orientation. Rotate to enter the game. Turning upright pauses play until you rotate back, preserving any open pause menu. Desktop windows can use either orientation. Press P or tap pause to change language, exploration hint duration, camera sensitivity, volume and resolution.
+
 Append `?play` to the local URL or choose **Caminar** in the tour. One visible protagonist starts on the south path facing the fountain. Drag to orbit independently or click the scene to capture the mouse where supported. Press **Esc** to release it. Scroll to zoom and press **C** to restore the default view behind the character. Use **WASD** to walk relative to the camera. Keep moving for two seconds to run automatically. Hold **Shift** to sprint immediately and press **Space** to jump. Press **E** to explore your surroundings and **H** for a hint. Press **P** or select **Ⅱ** to pause. Resume with **P**, **Esc** or **Continuar**. On touch screens, push the left pad partway to keep walking, hold at its edge for two seconds to run or pull beyond it to sprint. Drag the scene with another finger and tap **Saltar** or **Explorar**. All three paces accelerate progressively. Releasing movement at full sprint takes 0.25 seconds and 1 m to stop on clear ground. Pause, blur and resizing stop horizontal motion immediately. With the mouse free, **Esc** or **Volver al recorrido** restores the selected guided viewpoint and slider position. Re-entering starts a fresh walk.
 
 Walk around the chained fountain garden, cross the road and pass through the central gate to climb the Cathedral steps. Turn left at the central crossing for the organ. The camera moves closer when a wall or column is behind you, then pulls back as you clear it. The base URL still opens the guided tour. See the [third-person traversal review](tasks/evidence/CORE_07/README.md). This traversal preview has no story objectives yet.
@@ -46,7 +48,7 @@ For a landmark study, begin with the current procedural builder and a matched re
 - `npm run typecheck` runs strict TypeScript checks.
 - `npm run build` checks types and generates the production files in `dist/`.
 - `npm run preview` serves the existing build locally.
-- `npm test` builds and tests the nested production URL in headless Google Chrome. Install Chrome locally first. The test exercises desktop, portrait, landscape and missing WebGL 2. Set `CAPTURE_DIR=tasks/evidence/CORE_02` before the command for desktop backend comparisons. Use `PLAZA_DIR=/tmp/plaza npm test` for the guided views.
+- `npm test` builds and tests the nested production URL in headless Google Chrome. Install Chrome locally first. The test exercises desktop resizing, the mobile rotation prompt, landscape play and missing WebGL 2. Set `CAPTURE_DIR=tasks/evidence/CORE_02` before the command for desktop backend comparisons. Use `PLAZA_DIR=/tmp/plaza npm test` for the guided views.
 - `python3 tasks/check.py` validates task dependencies, active owners and write reservations. Run `python3 tests/test_dispatch.py` for isolated workflow tests.
 
 Copy the contents of `dist/` to a static HTTP host at the root or a subdirectory such as `/games/aqp/`. Keep the assets folder beside index.html and use a trailing slash on the directory URL. Runtime assets are local.
