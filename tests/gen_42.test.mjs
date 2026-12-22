@@ -306,8 +306,12 @@ test('another skeleton is refused, and the reference body matches the rig map',a
   await assert.rejects(mount(text,{actor}),e=>e.code==='rig'&&e.at==='/actors/keeper.pilot')
 })
 
-test('the ordinary route does not load any of this',()=>{
+test('only the plaza visitor loads this, and only when invited',()=>{
+  // GEN_51 brought the adopted motion into the game. Everything else still stays away from it.
   const all=d=>readdirSync(d,{withFileTypes:true}).flatMap(f=>f.isDirectory()?all(join(d,f.name)):[join(d,f.name)])
-  for(const f of all('src').filter(f=>/\.ts$/.test(f)&&!f.startsWith(join('src','generative','motion'))))
+  const allowed=[join('src','cities','arequipa','visitor.ts'),join('src','residents','visitor.ts'),join('src','residents','places.ts'),join('src','pedestrians.ts')]
+  for(const f of all('src').filter(f=>/\.ts$/.test(f)&&!f.startsWith(join('src','generative','motion'))&&!allowed.includes(f)))
     assert.doesNotMatch(readFileSync(f,'utf8'),/generative\/motion|\.\/motion\/|clips\/clip\.mjs/,f)
+  // The seat record is plain bookkeeping. The entry may use that file and no other.
+  for(const f of allowed.slice(2))for(const [,path] of readFileSync(f,'utf8').matchAll(/^import (?!type).*from '([^']*generative[^']*)'/gm))assert.match(path,/motion\/seating\/seat$/,f)
 })

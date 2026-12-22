@@ -28,18 +28,21 @@
 
 No frame was missed, also while loading. Frames are capped at 60 Hz, so GPU time below that cap is not visible here. The resident was walking in all four runs; sitting and greeting were not timed. These runs came before the collision block was limited to 5 m.
 
-`views.jpg` shows walking, greeting and sitting on WebGPU, high tier. The owner's critique is pending.
+`views.jpg` shows walking, greeting and sitting on WebGPU, high tier. The owner approved these views on 2026-12-22.
 
 ## Tests
 
-- `tests/gen_51.test.mjs`: 8 pass.
-- Other non-browser files: 782 tests, 773 pass, 3 skipped, 6 fail. Four were capture tests that need a production build; they pass with one. **Two still fail**, see below.
-- Browser files: 57 tests, 55 pass. The two failures were debug tests that count the player's obstacles, and led to the 5 m limit. That file passes since; the other browser files were not run again.
+On this branch combined with main at `6fe1453` (which adds GEN_13), with a production build present:
+
+- Non-browser files: 787 tests, 785 pass, 2 skipped, 0 fail. This includes the 8 in `tests/gen_51.test.mjs`.
+- Browser files, one at a time: 57 tests, 57 pass.
 - Type check and build pass.
 
-## Open: two older guards
+An earlier run failed two debug tests that count the player's obstacles. That led to the 5 m limit.
 
-`tests/gen_42.test.mjs` and `tests/gen_44.test.mjs` each assert that nothing in the game loads this motion. QA_31 adopted it, so both must change, but neither file is in this card's `Writes`. `guards.patch` proposes the change: only the visitor and the seat record may use it. The two changed tests pass on a scratch copy.
+## Two older guards
+
+`tests/gen_42.test.mjs` and `tests/gen_44.test.mjs` each asserted that nothing in the game loads this motion. QA_31 adopted it, and the owner approved changing both. Only the visitor and the seat record may use it now.
 
 ## Limits
 
