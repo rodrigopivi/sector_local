@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "note": "Written on 2026-12-21 before any prompted motion was generated. wave, turn and sit follow the GEN_40 brief. Every seed is kept and measured.",
+  "steps": 100,
+  "textGuidance": 2.0,
+  "seeds": [1, 2, 3, 4],
+  "actions": {
+    "wave": {"text": "A person stands still, raises the right hand beside the head, waves to someone ahead, then lowers the arm.", "seconds": 4},
+    "turn": {"text": "A person standing still turns 90 degrees to the left on the spot by stepping, then stands still.", "seconds": 3},
+    "sit": {"text": "A person standing in front of a chair sits down on it and stays seated with both hands resting on the thighs.", "seconds": 4},
+    "walk": {"text": "A person walks forward at a relaxed pace with loose arms swinging naturally.", "seconds": 5}
+  }
+}
