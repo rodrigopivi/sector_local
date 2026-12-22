@@ -2,7 +2,7 @@
 
 [Board](README.md) · [Roadmap](ROADMAP.md) · [Generative framework](GENERATIVE.md) · [Engine contract](SECTOR_ZONE.md#runtime-contract)
 
-**The [offline bootstrap](evidence/DCC_01/README.md) is verified on Apple silicon.** Production adoption awaits QA_32. The [exchange contract](../tools/blender/contract/README.md) is verified with the measured doorway. DCC_03 tests GLB export and readback. Keep ordinary development, CI for the game and static deployment independent of the authoring environment. The [existing head verifier](../tools/generative/heads/verify.mjs) demonstrates GLB inspection in tooling. It does not establish a production building loader.
+**The [offline bootstrap](evidence/DCC_01/README.md) is verified on Apple silicon.** Production adoption awaits QA_32. The [exchange contract](../tools/blender/contract/README.md) is verified with the measured doorway. The [GLB round trip](evidence/DCC_03/README.md) is verified for this untextured fixture. Keep ordinary development, CI for the game and static deployment independent of the authoring environment. The [existing head verifier](../tools/generative/heads/verify.mjs) demonstrates GLB inspection in tooling. It does not establish a production building loader.
 
 ## First decision
 
@@ -21,7 +21,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 |---|---|---|
 | [DCC_01](done/DCC_01_PIN_THE_BLENDER_TOOLCHAIN.md) | none | Pin the Blender toolchain |
 | [DCC_02](done/DCC_02_DEFINE_THE_ASSET_EXCHANGE_CONTRACT.md) | GEN_03, GEN_05 | Define the asset exchange contract |
-| [DCC_03](todo/DCC_03_EXPORT_AND_VALIDATE_GLB_ASSETS.md) | DCC_01, DCC_02 | Export and validate GLB assets |
+| [DCC_03](done/DCC_03_EXPORT_AND_VALIDATE_GLB_ASSETS.md) | DCC_01, DCC_02 | Export and validate GLB assets |
 | [DCC_04](todo/DCC_04_BAKE_AND_COMPRESS_ARCHITECTURAL_MATERIALS.md) | DCC_03, ART_05 | Bake and compress architectural materials |
 | [DCC_05](todo/DCC_05_VALIDATE_DETAIL_LEVELS_AND_COLLISION_PROXIES.md) | DCC_03, ENV_42 | Validate detail levels and collision proxies |
 | [DCC_06](todo/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
