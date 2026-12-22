@@ -4,7 +4,7 @@
  "tier": "low",
  "headed": false,
  "node": "v22.19.0",
- "date": "2026-12-22T03:36:52.469Z",
+ "date": "2026-12-22T06:54:38.511Z",
  "starts": [],
  "noManifest": {
   "done": true,
@@ -68,7 +68,7 @@
   "errors": []
  },
  "playerBeside": {
-  "metres": 4.36,
+  "metres": 4.3,
   "residentWas": "greet",
   "errors": []
  },

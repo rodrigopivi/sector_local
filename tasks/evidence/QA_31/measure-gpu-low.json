@@ -4,7 +4,7 @@
  "tier": "low",
  "headed": false,
  "node": "v22.19.0",
- "date": "2026-12-22T03:41:04.581Z",
+ "date": "2026-12-22T06:35:22.305Z",
  "starts": [
   {
    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
@@ -21,280 +21,32 @@
    "before": {
     "frames": 239,
     "medianMs": 16.7,
-    "p95Ms": 16.8,
-    "p99Ms": 16.8,
-    "worstMs": 16.8,
-    "over100Ms": 0,
-    "drawCalls": 161,
-    "triangles": 1806522,
-    "geometries": 203,
-    "textures": 58,
-    "heapMB": 569.9
-   },
-   "runs": [
-    {
-     "readyMs": 34.5,
-     "finished": true,
-     "released": 1,
-     "fallbacks": [],
-     "frames": 1777,
-     "medianMs": 16.7,
-     "p95Ms": 16.8,
-     "p99Ms": 16.8,
-     "worstMs": 16.8,
-     "over100Ms": 0,
-     "worstByLabel": {
-      "mount": 16.6,
-      "start": 16.7,
-      "greet": 16.8,
-      "approach": 16.8,
-      "turn": 16.8,
-      "down": 16.8,
-      "seated": 16.8,
-      "up": 16.8,
-      "leave": 16.8,
-      "walk": 16.8
-     },
-     "cpuMs": {
-      "median": 0.1,
-      "p95": 0.2,
-      "most": 8.5
-     },
-     "live": {
-      "drawCalls": 154,
-      "triangles": 1735497,
-      "geometries": 205,
-      "textures": 58,
-      "heapMB": 576.7
-     }
-    },
-    {
-     "readyMs": 19.8,
-     "finished": true,
-     "released": 1,
-     "fallbacks": [],
-     "frames": 1777,
-     "medianMs": 16.7,
-     "p95Ms": 16.8,
-     "p99Ms": 16.8,
-     "worstMs": 16.8,
-     "over100Ms": 0,
-     "worstByLabel": {
-      "start": 16.7,
-      "greet": 16.8,
-      "approach": 16.8,
-      "turn": 16.8,
-      "down": 16.8,
-      "seated": 16.8,
-      "up": 16.8,
-      "leave": 16.8,
-      "walk": 16.8
-     },
-     "cpuMs": {
-      "median": 0.1,
-      "p95": 0.2,
-      "most": 7.1
-     },
-     "live": {
-      "drawCalls": 162,
-      "triangles": 1803788,
-      "geometries": 205,
-      "textures": 58,
-      "heapMB": 605.6
-     }
-    }
-   ],
-   "after": {
-    "frames": 239,
-    "medianMs": 16.7,
-    "p95Ms": 16.8,
-    "p99Ms": 16.8,
-    "worstMs": 16.8,
-    "over100Ms": 0,
-    "drawCalls": 152,
-    "triangles": 1713086,
-    "geometries": 203,
-    "textures": 58,
-    "heapMB": 604.8
-   },
-   "transfer": {
-    "beforeGzip": 19772602,
-    "addedGzip": 43754,
-    "addedBytes": 98783,
-    "added": [
-     "/assets/qa31-CtH20uGz.js 21573",
-     "/assets/keeper-D1BoP8fp.js 9174",
-     "/assets/session-D7RofIEx.js 810",
-     "/assets/library-DK1xmrSQ.json 1839",
-     "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
-    ],
-    "reviewFilesBefore": 0
-   },
-   "errors": []
-  },
-  {
-   "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-   "screen": [
-    960,
-    600,
-    1
-   ],
-   "touch": false,
-   "hidden": false,
-   "backend": "WebGPU",
-   "tier": "low",
-   "secure": true,
-   "before": {
-    "frames": 239,
-    "medianMs": 16.7,
-    "p95Ms": 16.8,
-    "p99Ms": 16.8,
-    "worstMs": 16.8,
-    "over100Ms": 0,
-    "drawCalls": 161,
-    "triangles": 1806522,
-    "geometries": 203,
-    "textures": 58,
-    "heapMB": 571.7
-   },
-   "runs": [
-    {
-     "readyMs": 33.9,
-     "finished": true,
-     "released": 1,
-     "fallbacks": [],
-     "frames": 1777,
-     "medianMs": 16.7,
-     "p95Ms": 16.7,
-     "p99Ms": 16.8,
-     "worstMs": 16.8,
-     "over100Ms": 0,
-     "worstByLabel": {
-      "mount": 16.6,
-      "start": 16.7,
-      "greet": 16.8,
-      "approach": 16.8,
-      "turn": 16.8,
-      "down": 16.8,
-      "seated": 16.8,
-      "up": 16.8,
-      "leave": 16.8,
-      "walk": 16.8
-     },
-     "cpuMs": {
-      "median": 0.1,
-      "p95": 0.2,
-      "most": 8.4
-     },
-     "live": {
-      "drawCalls": 154,
-      "triangles": 1735497,
-      "geometries": 205,
-      "textures": 58,
-      "heapMB": 577.7
-     }
-    },
-    {
-     "readyMs": 19.1,
-     "finished": true,
-     "released": 1,
-     "fallbacks": [],
-     "frames": 1776,
-     "medianMs": 16.7,
-     "p95Ms": 16.7,
-     "p99Ms": 16.8,
-     "worstMs": 16.8,
-     "over100Ms": 0,
-     "worstByLabel": {
-      "start": 16.7,
-      "greet": 16.8,
-      "approach": 16.8,
-      "turn": 16.8,
-      "down": 16.8,
-      "seated": 16.8,
-      "up": 16.8,
-      "leave": 16.8,
-      "walk": 16.8
-     },
-     "cpuMs": {
-      "median": 0.1,
-      "p95": 0.2,
-      "most": 6.9
-     },
-     "live": {
-      "drawCalls": 162,
-      "triangles": 1803788,
-      "geometries": 205,
-      "textures": 58,
-      "heapMB": 606.5
-     }
-    }
-   ],
-   "after": {
-    "frames": 239,
-    "medianMs": 16.7,
-    "p95Ms": 16.8,
-    "p99Ms": 16.8,
-    "worstMs": 16.8,
-    "over100Ms": 0,
-    "drawCalls": 152,
-    "triangles": 1713086,
-    "geometries": 203,
-    "textures": 58,
-    "heapMB": 609.7
-   },
-   "transfer": {
-    "beforeGzip": 19772602,
-    "addedGzip": 43754,
-    "addedBytes": 98783,
-    "added": [
-     "/assets/qa31-CtH20uGz.js 21573",
-     "/assets/keeper-D1BoP8fp.js 9174",
-     "/assets/session-D7RofIEx.js 810",
-     "/assets/library-DK1xmrSQ.json 1839",
-     "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
-    ],
-    "reviewFilesBefore": 0
-   },
-   "errors": []
-  },
-  {
-   "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-   "screen": [
-    960,
-    600,
-    1
-   ],
-   "touch": false,
-   "hidden": false,
-   "backend": "WebGPU",
-   "tier": "low",
-   "secure": true,
-   "before": {
-    "frames": 239,
-    "medianMs": 16.7,
     "p95Ms": 16.7,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.001,
     "drawCalls": 161,
     "triangles": 1806522,
     "geometries": 203,
     "textures": 58,
-    "heapMB": 495.6
+    "heapMB": 576.1
    },
    "runs": [
     {
-     "readyMs": 35.4,
+     "readyMs": 35.7,
      "finished": true,
      "released": 1,
      "fallbacks": [],
      "frames": 1778,
      "medianMs": 16.7,
-     "p95Ms": 16.8,
+     "p95Ms": 16.7,
      "p99Ms": 16.8,
      "worstMs": 16.8,
      "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 162,
      "worstByLabel": {
       "mount": 16.7,
       "start": 16.7,
@@ -310,27 +62,29 @@
      "cpuMs": {
       "median": 0.1,
       "p95": 0.2,
-      "most": 7
+      "most": 8.9
      },
      "live": {
       "drawCalls": 154,
       "triangles": 1735497,
       "geometries": 205,
       "textures": 58,
-      "heapMB": 512.2
+      "heapMB": 598.8
      }
     },
     {
-     "readyMs": 17.1,
+     "readyMs": 18.7,
      "finished": true,
      "released": 1,
      "fallbacks": [],
      "frames": 1776,
      "medianMs": 16.7,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "worstMs": 16.8,
      "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 154,
      "worstByLabel": {
       "start": 16.6,
       "greet": 16.8,
@@ -345,14 +99,148 @@
      "cpuMs": {
       "median": 0.1,
       "p95": 0.2,
-      "most": 5.5
+      "most": 7.4
      },
      "live": {
       "drawCalls": 162,
       "triangles": 1803788,
       "geometries": 205,
       "textures": 58,
-      "heapMB": 524.2
+      "heapMB": 598.2
+     }
+    }
+   ],
+   "after": {
+    "frames": 239,
+    "medianMs": 16.7,
+    "p95Ms": 16.8,
+    "p99Ms": 16.8,
+    "worstMs": 16.8,
+    "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.001,
+    "drawCalls": 149,
+    "triangles": 1688631,
+    "geometries": 203,
+    "textures": 58,
+    "heapMB": 602
+   },
+   "transfer": {
+    "beforeGzip": 19774394,
+    "addedGzip": 43370,
+    "addedBytes": 96972,
+    "added": [
+     "/assets/qa31-C4-axb_Z.js 21710",
+     "/assets/keeper-Dxpo2zz5.js 9239",
+     "/assets/session-D7RofIEx.js 810",
+     "/assets/library-DqKj8rpx.json 1253",
+     "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
+    ],
+    "reviewFilesBefore": 0
+   },
+   "errors": []
+  },
+  {
+   "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "screen": [
+    960,
+    600,
+    1
+   ],
+   "touch": false,
+   "hidden": false,
+   "backend": "WebGPU",
+   "tier": "low",
+   "secure": true,
+   "before": {
+    "frames": 239,
+    "medianMs": 16.7,
+    "p95Ms": 16.7,
+    "p99Ms": 16.8,
+    "worstMs": 16.8,
+    "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.001,
+    "drawCalls": 161,
+    "triangles": 1806522,
+    "geometries": 203,
+    "textures": 58,
+    "heapMB": 514.1
+   },
+   "runs": [
+    {
+     "readyMs": 43.1,
+     "finished": true,
+     "released": 1,
+     "fallbacks": [],
+     "frames": 1779,
+     "medianMs": 16.7,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "worstMs": 16.8,
+     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 162,
+     "worstByLabel": {
+      "mount": 16.7,
+      "start": 16.6,
+      "greet": 16.8,
+      "approach": 16.8,
+      "turn": 16.8,
+      "down": 16.8,
+      "seated": 16.8,
+      "up": 16.8,
+      "leave": 16.8,
+      "walk": 16.8
+     },
+     "cpuMs": {
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 9.4
+     },
+     "live": {
+      "drawCalls": 154,
+      "triangles": 1735497,
+      "geometries": 205,
+      "textures": 58,
+      "heapMB": 525.1
+     }
+    },
+    {
+     "readyMs": 21.2,
+     "finished": true,
+     "released": 1,
+     "fallbacks": [],
+     "frames": 1775,
+     "medianMs": 16.7,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "worstMs": 16.8,
+     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 154,
+     "worstByLabel": {
+      "start": 16.7,
+      "greet": 16.8,
+      "approach": 16.8,
+      "turn": 16.8,
+      "down": 16.8,
+      "seated": 16.8,
+      "up": 16.8,
+      "leave": 16.8,
+      "walk": 16.8
+     },
+     "cpuMs": {
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 7.7
+     },
+     "live": {
+      "drawCalls": 162,
+      "triangles": 1803788,
+      "geometries": 205,
+      "textures": 58,
+      "heapMB": 531.7
      }
     }
    ],
@@ -363,21 +251,157 @@
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.002,
     "drawCalls": 152,
     "triangles": 1713086,
     "geometries": 203,
     "textures": 58,
-    "heapMB": 537.5
+    "heapMB": 528.3
    },
    "transfer": {
-    "beforeGzip": 19772602,
-    "addedGzip": 43754,
-    "addedBytes": 98783,
+    "beforeGzip": 19774394,
+    "addedGzip": 43370,
+    "addedBytes": 96972,
     "added": [
-     "/assets/qa31-CtH20uGz.js 21573",
-     "/assets/keeper-D1BoP8fp.js 9174",
+     "/assets/qa31-C4-axb_Z.js 21710",
+     "/assets/keeper-Dxpo2zz5.js 9239",
      "/assets/session-D7RofIEx.js 810",
-     "/assets/library-DK1xmrSQ.json 1839",
+     "/assets/library-DqKj8rpx.json 1253",
+     "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
+    ],
+    "reviewFilesBefore": 0
+   },
+   "errors": []
+  },
+  {
+   "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "screen": [
+    960,
+    600,
+    1
+   ],
+   "touch": false,
+   "hidden": false,
+   "backend": "WebGPU",
+   "tier": "low",
+   "secure": true,
+   "before": {
+    "frames": 239,
+    "medianMs": 16.7,
+    "p95Ms": 16.8,
+    "p99Ms": 16.8,
+    "worstMs": 16.8,
+    "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.003,
+    "drawCalls": 161,
+    "triangles": 1806522,
+    "geometries": 203,
+    "textures": 58,
+    "heapMB": 564.9
+   },
+   "runs": [
+    {
+     "readyMs": 34.6,
+     "finished": true,
+     "released": 1,
+     "fallbacks": [],
+     "frames": 1779,
+     "medianMs": 16.7,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "worstMs": 16.8,
+     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 162,
+     "worstByLabel": {
+      "mount": 16.6,
+      "start": 16.6,
+      "greet": 16.8,
+      "approach": 16.8,
+      "turn": 16.8,
+      "down": 16.8,
+      "seated": 16.8,
+      "up": 16.8,
+      "leave": 16.8,
+      "walk": 16.8
+     },
+     "cpuMs": {
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 9
+     },
+     "live": {
+      "drawCalls": 154,
+      "triangles": 1735497,
+      "geometries": 205,
+      "textures": 58,
+      "heapMB": 595.5
+     }
+    },
+    {
+     "readyMs": 19,
+     "finished": true,
+     "released": 1,
+     "fallbacks": [],
+     "frames": 1776,
+     "medianMs": 16.7,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "worstMs": 16.8,
+     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 154,
+     "worstByLabel": {
+      "start": 16.6,
+      "greet": 16.8,
+      "approach": 16.8,
+      "turn": 16.8,
+      "down": 16.8,
+      "seated": 16.8,
+      "up": 16.8,
+      "leave": 16.8,
+      "walk": 16.8
+     },
+     "cpuMs": {
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 5.9
+     },
+     "live": {
+      "drawCalls": 162,
+      "triangles": 1803788,
+      "geometries": 205,
+      "textures": 58,
+      "heapMB": 597.3
+     }
+    }
+   ],
+   "after": {
+    "frames": 239,
+    "medianMs": 16.7,
+    "p95Ms": 16.8,
+    "p99Ms": 16.8,
+    "worstMs": 16.8,
+    "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0,
+    "drawCalls": 152,
+    "triangles": 1713086,
+    "geometries": 203,
+    "textures": 58,
+    "heapMB": 609.8
+   },
+   "transfer": {
+    "beforeGzip": 19774394,
+    "addedGzip": 43370,
+    "addedBytes": 96972,
+    "added": [
+     "/assets/qa31-C4-axb_Z.js 21710",
+     "/assets/keeper-Dxpo2zz5.js 9239",
+     "/assets/session-D7RofIEx.js 810",
+     "/assets/library-DqKj8rpx.json 1253",
      "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
     ],
     "reviewFilesBefore": 0

@@ -4,7 +4,7 @@
  "tier": "high",
  "headed": false,
  "node": "v22.19.0",
- "date": "2026-12-22T03:52:50.699Z",
+ "date": "2026-12-22T06:47:02.982Z",
  "starts": [
   {
    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
@@ -19,66 +19,34 @@
    "tier": "high",
    "secure": true,
    "before": {
-    "frames": 239,
+    "frames": 240,
     "medianMs": 16.7,
     "p95Ms": 16.8,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.001,
     "drawCalls": 161,
     "triangles": 1806522,
     "geometries": 203,
     "textures": 61,
-    "heapMB": 616.1
+    "heapMB": 597.4
    },
    "runs": [
     {
-     "readyMs": 34.9,
+     "readyMs": 34.3,
      "finished": true,
      "released": 1,
      "fallbacks": [],
-     "frames": 1778,
+     "frames": 1775,
      "medianMs": 16.7,
      "p95Ms": 16.7,
      "p99Ms": 16.8,
      "worstMs": 16.8,
      "over100Ms": 0,
-     "worstByLabel": {
-      "mount": 16.6,
-      "start": 16.7,
-      "greet": 16.8,
-      "approach": 16.8,
-      "turn": 16.8,
-      "down": 16.8,
-      "seated": 16.8,
-      "up": 16.8,
-      "leave": 16.8,
-      "walk": 16.8
-     },
-     "cpuMs": {
-      "median": 0.2,
-      "p95": 0.3,
-      "most": 8.8
-     },
-     "live": {
-      "drawCalls": 154,
-      "triangles": 1735497,
-      "geometries": 205,
-      "textures": 61,
-      "heapMB": 518.8
-     }
-    },
-    {
-     "readyMs": 24.7,
-     "finished": true,
-     "released": 1,
-     "fallbacks": [],
-     "frames": 1778,
-     "medianMs": 16.7,
-     "p95Ms": 16.8,
-     "p99Ms": 16.8,
-     "worstMs": 16.8,
-     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 161,
      "worstByLabel": {
       "start": 16.6,
       "greet": 16.8,
@@ -91,41 +59,80 @@
       "walk": 16.8
      },
      "cpuMs": {
-      "median": 0.2,
-      "p95": 0.3,
-      "most": 5.2
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 9
+     },
+     "live": {
+      "drawCalls": 154,
+      "triangles": 1735497,
+      "geometries": 205,
+      "textures": 61,
+      "heapMB": 589.3
+     }
+    },
+    {
+     "readyMs": 18.5,
+     "finished": true,
+     "released": 1,
+     "fallbacks": [],
+     "frames": 1776,
+     "medianMs": 16.7,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "worstMs": 16.8,
+     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 154,
+     "worstByLabel": {
+      "start": 16.7,
+      "greet": 16.8,
+      "approach": 16.8,
+      "turn": 16.8,
+      "down": 16.8,
+      "seated": 16.8,
+      "up": 16.8,
+      "leave": 16.8,
+      "walk": 16.8
+     },
+     "cpuMs": {
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 7.8
      },
      "live": {
       "drawCalls": 162,
       "triangles": 1803788,
       "geometries": 205,
       "textures": 61,
-      "heapMB": 526.4
+      "heapMB": 610
      }
     }
    ],
    "after": {
     "frames": 239,
     "medianMs": 16.7,
-    "p95Ms": 16.8,
+    "p95Ms": 16.7,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.002,
     "drawCalls": 149,
     "triangles": 1688631,
     "geometries": 203,
     "textures": 61,
-    "heapMB": 522.3
+    "heapMB": 613.8
    },
    "transfer": {
-    "beforeGzip": 23902846,
-    "addedGzip": 43754,
-    "addedBytes": 98783,
+    "beforeGzip": 23904638,
+    "addedGzip": 43370,
+    "addedBytes": 96972,
     "added": [
-     "/assets/qa31-CtH20uGz.js 21573",
-     "/assets/keeper-D1BoP8fp.js 9174",
+     "/assets/qa31-C4-axb_Z.js 21710",
+     "/assets/keeper-Dxpo2zz5.js 9239",
      "/assets/session-D7RofIEx.js 810",
-     "/assets/library-DK1xmrSQ.json 1839",
+     "/assets/library-DqKj8rpx.json 1253",
      "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
     ],
     "reviewFilesBefore": 0
@@ -147,31 +154,35 @@
    "before": {
     "frames": 239,
     "medianMs": 16.7,
-    "p95Ms": 16.7,
+    "p95Ms": 16.8,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.002,
     "drawCalls": 161,
     "triangles": 1806522,
     "geometries": 203,
     "textures": 61,
-    "heapMB": 593.2
+    "heapMB": 609.8
    },
    "runs": [
     {
-     "readyMs": 36.3,
+     "readyMs": 37,
      "finished": true,
      "released": 1,
      "fallbacks": [],
-     "frames": 1778,
+     "frames": 1776,
      "medianMs": 16.7,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "worstMs": 16.8,
      "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 161,
      "worstByLabel": {
       "mount": 16.7,
-      "start": 16.6,
+      "start": 16.7,
       "greet": 16.8,
       "approach": 16.8,
       "turn": 16.8,
@@ -184,18 +195,18 @@
      "cpuMs": {
       "median": 0.1,
       "p95": 0.2,
-      "most": 10
+      "most": 9.9
      },
      "live": {
       "drawCalls": 154,
       "triangles": 1735497,
       "geometries": 205,
       "textures": 61,
-      "heapMB": 591.3
+      "heapMB": 605.5
      }
     },
     {
-     "readyMs": 19.6,
+     "readyMs": 20.2,
      "finished": true,
      "released": 1,
      "fallbacks": [],
@@ -205,8 +216,10 @@
      "p99Ms": 16.8,
      "worstMs": 16.8,
      "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 154,
      "worstByLabel": {
-      "start": 16.7,
+      "start": 16.8,
       "greet": 16.8,
       "approach": 16.8,
       "turn": 16.8,
@@ -226,32 +239,34 @@
       "triangles": 1803788,
       "geometries": 205,
       "textures": 61,
-      "heapMB": 616.2
+      "heapMB": 617.3
      }
     }
    ],
    "after": {
     "frames": 239,
     "medianMs": 16.7,
-    "p95Ms": 16.8,
+    "p95Ms": 16.7,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.003,
     "drawCalls": 149,
     "triangles": 1688631,
     "geometries": 203,
     "textures": 61,
-    "heapMB": 600.4
+    "heapMB": 625.2
    },
    "transfer": {
-    "beforeGzip": 23902846,
-    "addedGzip": 43754,
-    "addedBytes": 98783,
+    "beforeGzip": 23904638,
+    "addedGzip": 43370,
+    "addedBytes": 96972,
     "added": [
-     "/assets/qa31-CtH20uGz.js 21573",
-     "/assets/keeper-D1BoP8fp.js 9174",
+     "/assets/qa31-C4-axb_Z.js 21710",
+     "/assets/keeper-Dxpo2zz5.js 9239",
      "/assets/session-D7RofIEx.js 810",
-     "/assets/library-DK1xmrSQ.json 1839",
+     "/assets/library-DqKj8rpx.json 1253",
      "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
     ],
     "reviewFilesBefore": 0
@@ -271,66 +286,34 @@
    "tier": "high",
    "secure": true,
    "before": {
-    "frames": 239,
+    "frames": 240,
     "medianMs": 16.7,
     "p95Ms": 16.7,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.001,
     "drawCalls": 161,
     "triangles": 1806522,
     "geometries": 203,
     "textures": 61,
-    "heapMB": 581.1
+    "heapMB": 615
    },
    "runs": [
     {
-     "readyMs": 32.7,
+     "readyMs": 33.6,
      "finished": true,
      "released": 1,
      "fallbacks": [],
-     "frames": 1777,
+     "frames": 1778,
      "medianMs": 16.7,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "worstMs": 16.8,
      "over100Ms": 0,
-     "worstByLabel": {
-      "mount": 16.6,
-      "start": 16.7,
-      "greet": 16.8,
-      "approach": 16.8,
-      "turn": 16.8,
-      "down": 16.8,
-      "seated": 16.8,
-      "up": 16.8,
-      "leave": 16.8,
-      "walk": 16.8
-     },
-     "cpuMs": {
-      "median": 0.1,
-      "p95": 0.3,
-      "most": 9
-     },
-     "live": {
-      "drawCalls": 154,
-      "triangles": 1735497,
-      "geometries": 205,
-      "textures": 61,
-      "heapMB": 577.6
-     }
-    },
-    {
-     "readyMs": 19.2,
-     "finished": true,
-     "released": 1,
-     "fallbacks": [],
-     "frames": 1776,
-     "medianMs": 16.7,
-     "p95Ms": 16.7,
-     "p99Ms": 16.8,
-     "worstMs": 16.8,
-     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 162,
      "worstByLabel": {
       "start": 16.7,
       "greet": 16.8,
@@ -345,39 +328,78 @@
      "cpuMs": {
       "median": 0.1,
       "p95": 0.2,
-      "most": 6.8
+      "most": 8.9
+     },
+     "live": {
+      "drawCalls": 154,
+      "triangles": 1735497,
+      "geometries": 205,
+      "textures": 61,
+      "heapMB": 611.9
+     }
+    },
+    {
+     "readyMs": 22.3,
+     "finished": true,
+     "released": 1,
+     "fallbacks": [],
+     "frames": 1776,
+     "medianMs": 16.7,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "worstMs": 16.8,
+     "over100Ms": 0,
+     "browserFrameMs": 16.7,
+     "drawCalls": 154,
+     "worstByLabel": {
+      "start": 16.7,
+      "greet": 16.8,
+      "approach": 16.8,
+      "turn": 16.8,
+      "down": 16.8,
+      "seated": 16.8,
+      "up": 16.8,
+      "leave": 16.8,
+      "walk": 16.8
+     },
+     "cpuMs": {
+      "median": 0.1,
+      "p95": 0.2,
+      "most": 7.9
      },
      "live": {
       "drawCalls": 162,
       "triangles": 1803788,
       "geometries": 205,
       "textures": 61,
-      "heapMB": 596.6
+      "heapMB": 633.5
      }
     }
    ],
    "after": {
     "frames": 239,
     "medianMs": 16.7,
-    "p95Ms": 16.8,
+    "p95Ms": 16.7,
     "p99Ms": 16.8,
     "worstMs": 16.8,
     "over100Ms": 0,
+    "browserFrameMs": 16.7,
+    "readMs": 0.001,
     "drawCalls": 149,
     "triangles": 1688631,
     "geometries": 203,
     "textures": 61,
-    "heapMB": 586.4
+    "heapMB": 619.1
    },
    "transfer": {
-    "beforeGzip": 23902846,
-    "addedGzip": 43754,
-    "addedBytes": 98783,
+    "beforeGzip": 23904638,
+    "addedGzip": 43370,
+    "addedBytes": 96972,
     "added": [
-     "/assets/qa31-CtH20uGz.js 21573",
-     "/assets/keeper-D1BoP8fp.js 9174",
+     "/assets/qa31-C4-axb_Z.js 21710",
+     "/assets/keeper-Dxpo2zz5.js 9239",
      "/assets/session-D7RofIEx.js 810",
-     "/assets/library-DK1xmrSQ.json 1839",
+     "/assets/library-DqKj8rpx.json 1253",
      "/assets/clips-d9067a75d583-ZLNQL6gR.bin 10358"
     ],
     "reviewFilesBefore": 0

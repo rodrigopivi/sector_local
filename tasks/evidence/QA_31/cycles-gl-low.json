@@ -4,7 +4,7 @@
  "tier": "low",
  "headed": false,
  "node": "v22.19.0",
- "date": "2026-12-22T03:56:53.534Z",
+ "date": "2026-12-22T06:53:12.097Z",
  "starts": [],
  "cycles": {
   "idle": {
@@ -15,7 +15,7 @@
      "triangles": 1806522,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 494.2,
+     "heapMB": 494.3,
      "listeners": 18,
      "children": 41
     },
@@ -65,7 +65,7 @@
      "triangles": 1736253,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 494.9,
+     "heapMB": 495,
      "listeners": 18,
      "children": 41
     },
@@ -85,7 +85,7 @@
      "triangles": 1785925,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 495.1,
+     "heapMB": 495.2,
      "listeners": 18,
      "children": 41
     },
@@ -101,27 +101,27 @@
     },
     {
      "phase": "idle",
-     "drawCalls": 159,
-     "triangles": 1781293,
+     "drawCalls": 156,
+     "triangles": 1756838,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 495.6,
+     "heapMB": 495.7,
      "listeners": 18,
      "children": 41
     },
     {
      "phase": "idle",
-     "drawCalls": 153,
-     "triangles": 1733599,
+     "drawCalls": 151,
+     "triangles": 1713980,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 495.9,
+     "heapMB": 496,
      "listeners": 18,
      "children": 41
     }
    ],
    "errors": [],
-   "mbPerCycle": 0.2,
+   "mbPerCycle": 0.21,
    "listenersPerCycle": 0
   },
   "own": {
@@ -154,7 +154,7 @@
      "triangles": 1806522,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 500,
+     "heapMB": 500.1,
      "listeners": 18,
      "children": 41
     },
@@ -165,15 +165,15 @@
      "triangles": 1733599,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 500.6,
+     "heapMB": 500.7,
      "listeners": 18,
      "children": 41
     },
     {
      "phase": "down",
      "holder": null,
-     "drawCalls": 149,
-     "triangles": 1704018,
+     "drawCalls": 152,
+     "triangles": 1728473,
      "geometries": 203,
      "textures": 58,
      "heapMB": 501.3,
@@ -198,7 +198,7 @@
      "triangles": 1785925,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 501.8,
+     "heapMB": 501.9,
      "listeners": 18,
      "children": 41
     },
@@ -209,7 +209,7 @@
      "triangles": 1806522,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 502,
+     "heapMB": 502.1,
      "listeners": 18,
      "children": 41
     },
@@ -242,16 +242,16 @@
      "triangles": 1786095,
      "geometries": 203,
      "textures": 58,
-     "heapMB": 503.4,
+     "heapMB": 503.5,
      "listeners": 18,
      "children": 41
     }
    ],
    "errors": [],
-   "mbPerCycle": 0.39,
+   "mbPerCycle": 0.4,
    "listenersPerCycle": 0
   },
-  "shared": {
+  "borrowed": {
    "rows": [
     {
      "phase": "none",
@@ -354,8 +354,8 @@
     {
      "phase": "down",
      "holder": null,
-     "drawCalls": 158,
-     "triangles": 1782067,
+     "drawCalls": 153,
+     "triangles": 1733599,
      "geometries": 203,
      "textures": 58,
      "heapMB": 512.5,
