@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: SZ_21
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: codex
+Writes: src/cities/arequipa/opening.ts, src/cities/arequipa/opening.css, src/cities/arequipa/start.ts, src/cities/arequipa/cleanPlaza.ts, src/cities/arequipa/sightlines.ts, src/walk.ts, tests/sz_19.test.mjs, tasks/evidence/SZ_19, README.md
 Blocked by: none
 
 ## Outcome
