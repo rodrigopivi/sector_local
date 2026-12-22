@@ -164,7 +164,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_45](todo/GEN_45_EVALUATE_AUTOMATIC_GARMENT_FITTING.md) | GEN_14, GEN_38, GEN_39 | Evaluate automatic garment fitting |
 | [GEN_46](todo/GEN_46_FIT_GNM_HEADS_ACROSS_BODY_VARIANTS.md) | GEN_27, GEN_45 | Fit GNM heads across body variants |
 | [GEN_47](todo/GEN_47_VARY_EMOTIONAL_CHARACTER_PERFORMANCES.md) | GEN_42, GEN_36, GEN_29 | Vary emotional character performances |
-| [GEN_48](in-progress/GEN_48_TRY_KIMODO_MOTION_GENERATION.md) | GEN_40, GEN_41 | Try Kimodo motion generation |
+| [GEN_48](done/GEN_48_TRY_KIMODO_MOTION_GENERATION.md) | GEN_40, GEN_41 | Try Kimodo motion generation |
 | [QA_31](todo/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44 | Decide character and motion adoption |
 
 ### Integration boundaries
