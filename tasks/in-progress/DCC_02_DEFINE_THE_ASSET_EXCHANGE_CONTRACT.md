@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_03, GEN_05
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/blender/contract, content/fixtures/dcc02, tests/dcc_02.test.mjs, tasks/evidence/DCC_02
 Blocked by: none
 
