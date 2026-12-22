@@ -6,7 +6,7 @@ import {validatePack} from '../../../src/generative/validate'
 import {resolvePack} from '../../../src/generative/resolve'
 import {marketFloor} from '../../../src/mercaderes/route'
 import {bindResident} from '../../../src/generative/adapters/resident'
-import {createResident,sharedFrom} from '../../../src/residents/pilot'
+import {createResident,ownShared,sharedFrom} from '../../../src/residents/pilot'
 import * as M from '../../../src/residents/model'
 import {SceneSession} from '../../../src/generative/session'
 import {clipRegistry,libraryKey} from '../../../src/generative/motion/actions/library'
@@ -33,12 +33,12 @@ let data
 const frame=()=>new Promise(requestAnimationFrame),wait=ms=>new Promise(r=>setTimeout(r,ms))
 
 /** Mount one resident that plays a sequence in real time. */
-export async function mount({sequence='bench',stature=1.65,own=false}={}){
+export async function mount({sequence='bench',stature=1.65,borrow=false}={}){
   const crowd=window.__residents,world=crowd.root.parent,pack=validatePack(packText,cities[0])
   const scene=resolvePack(pack,{families,ground:marketFloor,scenario:{id:'height',packId:pack.id,contentVersion:pack.contentVersion,records:{'keeper.pilot':{heightM:stature}}}})
   data??=M.parse(await (await fetch(M.DATA_URL)).arrayBuffer())
-  // own: this resident's copies of the crowd's materials, sharing their textures, so that they can be disposed with it.
-  let shared=sharedFrom(crowd,data);if(own)shared={...shared,materials:shared.materials.map(m=>m.clone()),shadow:shared.shadow?.clone()}
+  // borrow: the crowd's own materials, as before GEN_50. It leaks and is kept as the control.
+  const lent=sharedFrom(crowd,data),own=borrow?null:ownShared(lent),shared=own?.shared??lent
   const actor=createResident({...bindResident(pack,scene,'keeper.pilot',keeper,{gaze:true}),transform:{x:0,y:0,z:0,yaw:0},gesture:'wave'},shared)
   const ground=groundSampler(),{blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8),bones=actor.mesh.skeleton.bones,by=Object.fromEntries(bones.map(b=>[b.name,b]))
   const clear=(x,z,id)=>{const s=seats.find(s=>s.id===id);return clearance(x,z,s?blocks.filter(b=>{const dx=s.x-b.x,dz=s.z-b.z;return Math.abs(b.c*dx-b.s*dz)>b.w||Math.abs(b.s*dx+b.c*dz)>b.d}):blocks)}
@@ -59,7 +59,7 @@ export async function mount({sequence='bench',stature=1.65,own=false}={}){
     const a=performance.now(),next=labels.next();if(next.done){demo.done=true;return}
     demo.label=next.value;h.step(dt);cpu.push([demo.label,performance.now()-a])
   })
-  demo.dispose=async()=>{cancelAnimationFrame(id);sitting?.release();actor.root.removeFromParent();if(block){block.removeFromParent();block.geometry.dispose();block.material.dispose()}await session.dispose();if(own)for(const m of [...shared.materials,shared.shadow])m?.dispose()}
+  demo.dispose=async()=>{cancelAnimationFrame(id);sitting?.release();actor.root.removeFromParent();if(block){block.removeFromParent();block.geometry.dispose();block.material.dispose()}await session.dispose();own?.dispose()}
   return demo
 }
 /** Hold one view, on a seat, from the front corner. */
@@ -70,13 +70,13 @@ const tails=l=>({frames:l.length,medianMs:rank(l,.5),p95Ms:rank(l,.95),p99Ms:ran
 function recorder(label){const gaps=[];let last,on=true;requestAnimationFrame(function f(t){if(!on)return;if(last!==undefined)gaps.push([label(),t-last]);last=t;requestAnimationFrame(f)});return ()=>{on=false;return gaps}}
 const memory=()=>{globalThis.gc?.();const p=window.__aqpDebug.perf();return {drawCalls:p.drawCalls,triangles:p.triangles,geometries:p.geometries,textures:p.textures,heapMB:performance.memory?+(performance.memory.usedJSHeapSize/1048576).toFixed(1):null}}
 /** Control, first run, repeat run, control. Same page, camera and crowd. */
-export async function measure({quiet=5000,control=5000,own=false}={}){
+export async function measure({quiet=5000,control=5000}={}){
   window.__residentsLive=true;look();await wait(quiet);look()
   const r={agent:navigator.userAgent,screen:[innerWidth,innerHeight,devicePixelRatio],touch:matchMedia('(pointer:coarse)').matches,hidden:document.hidden,backend:window.__aqpDebug.perf().backend,tier:document.querySelector('canvas').dataset.quality,secure:isSecureContext}
   const idle=async()=>{const stop=recorder(()=>'control');await wait(control);return {...tails(stop().map(g=>g[1])),...memory()}}
   r.before=await idle();r.runs=[]
   for(let i=0;i<2;i++){
-    let demo,label='mount';const stop=recorder(()=>demo?.done?'done':demo?demo.label:label),a=performance.now();demo=await mount({own});const ready=performance.now()-a;let live
+    let demo,label='mount';const stop=recorder(()=>demo?.done?'done':demo?demo.label:label),a=performance.now();demo=await mount();const ready=performance.now()-a;let live
     for(let t=performance.now();!demo.done&&performance.now()-t<60000;){await frame();if(demo.label==='seated')live=memory()}
     const gaps=stop(),by={};for(const [l,g] of gaps)(by[l]??=[]).push(g)
     r.runs.push({readyMs:+ready.toFixed(1),finished:demo.done,released:demo.ledger.released,fallbacks:demo.fallbacks,...tails(gaps.map(g=>g[1])),worstByLabel:Object.fromEntries(Object.entries(by).map(([l,g])=>[l,rank(g,1)])),cpuMs:{median:rank(demo.cpu.map(c=>c[1]),.5),p95:rank(demo.cpu.map(c=>c[1]),.95),most:rank(demo.cpu.map(c=>c[1]),1)},live})
@@ -88,12 +88,12 @@ export async function measure({quiet=5000,control=5000,own=false}={}){
  * Mount and tear down n times, stopping in a different phase each time. kind 'idle' waits as long
  * without mounting, which shows the city's own growth. listeners counts what the crowd's face material still holds.
  */
-export async function cycles(n=10,kind='shared'){
+export async function cycles(n=10,kind='own'){
   const face=window.__residents.meshes.find(m=>m).material[0],row=(phase,extra)=>({phase,...extra,...memory(),listeners:face._listeners?.dispose?.length??0,children:window.__residents.root.parent.children.length})
   window.__residentsLive=true;look();await wait(3000);const phases=['greet','approach','turn','down','seated'],seconds=[1,4,6,8,10],rows=[row('none')]
   for(let i=0;i<n;i++){
     if(kind==='idle'){await wait(seconds[i%5]*1000+600);rows.push(row('idle'));continue}
-    const want=phases[i%phases.length],d=await mount({own:kind==='own'});for(let t=performance.now();d.label!==want&&!d.done&&performance.now()-t<15000;)await frame();await wait(200);const got=d.label;await d.dispose();await wait(400);rows.push(row(got,{holder:d.ledger.holder('plaza.bench')??null}))
+    const want=phases[i%phases.length],d=await mount({borrow:kind==='borrowed'});for(let t=performance.now();d.label!==want&&!d.done&&performance.now()-t<15000;)await frame();await wait(200);const got=d.label;await d.dispose();await wait(400);rows.push(row(got,{holder:d.ledger.holder('plaza.bench')??null}))
   }
   return rows
 }

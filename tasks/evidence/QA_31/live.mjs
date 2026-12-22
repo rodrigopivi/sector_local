@@ -1,7 +1,6 @@
-// Browser review.  node tasks/evidence/QA_31/live.mjs DIST OUT COMMAND [gpu|gl] [low|high] [starts] [--headed] [--own]
+// Browser review.  node tasks/evidence/QA_31/live.mjs DIST OUT COMMAND [gpu|gl] [low|high] [starts] [--headed]
 //   measure  fresh browser per start: control, first run, repeat run, control
-//            --own gives the resident its own copies of the crowd's materials
-//   cycles   ten mounts and teardowns, beside an idle control and a variant with its own materials
+//   cycles   ten mounts and teardowns, beside an idle control and the borrowed materials of before GEN_50
 //   checks   missing content, player input beside the resident, and the untouched route
 // Run one at a time, with no other GPU work.
 import {writeFileSync,mkdirSync,readFileSync} from 'node:fs'
@@ -9,7 +8,7 @@ import {join} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {chromium} from 'playwright-core'
 import {serve} from './serve.mjs'
-const args=process.argv.slice(2),headed=args.includes('--headed'),own=args.includes('--own'),[dist,out,command,mode='gpu',tier='low',starts='3']=args.filter(a=>!a.startsWith('--'))
+const args=process.argv.slice(2),headed=args.includes('--headed'),[dist,out,command,mode='gpu',tier='low',starts='3']=args.filter(a=>!a.startsWith('--'))
 if(!command)throw Error('usage: live.mjs DIST OUT COMMAND …')
 mkdirSync(out,{recursive:true});const site=await serve(join(dist,'review'),join(out,'posted')),base=`http://127.0.0.1:${site.port}/`
 const launch=()=>chromium.launch({channel:'chrome',headless:!headed,args:['--enable-unsafe-swiftshader','--use-angle=metal','--enable-precise-memory-info',...command==='cycles'?['--js-flags=--expose-gc']:[],...headed?['--window-size=1440,900']:[]]})
@@ -26,13 +25,13 @@ const report={command,mode,tier,headed,node:process.version,date:new Date().toIS
 try{
   if(command==='measure')for(let i=0;i<+starts;i++){
     const b=await launch();try{
-      const s=await open(b,'?quality='+tier);report.browser=b.version();const before=new Set(s.requests);await s.load();const r=await s.page.evaluate(own=>window.__qa31.measure({quiet:4000,control:4000,own}),own)
+      const s=await open(b,'?quality='+tier);report.browser=b.version();const before=new Set(s.requests);await s.load();const r=await s.page.evaluate(()=>window.__qa31.measure({quiet:4000,control:4000}))
       const added=[...new Set(s.requests)].filter(u=>!before.has(u)).map(gz),first=[...before].map(gz),sum=(l,k)=>l.reduce((a,f)=>a+f[k],0)
       r.transfer={beforeGzip:sum(first,'gzip'),addedGzip:sum(added,'gzip'),addedBytes:sum(added,'bytes'),added:added.map(f=>f.file+' '+f.gzip),reviewFilesBefore:first.filter(f=>/qa31|clips-|library-/.test(f.file)).length};r.errors=s.errors;report.starts.push(r)
       const [x,y]=r.runs;console.log(mode,r.backend,r.tier,'p95',r.before.p95Ms,x.p95Ms,y.p95Ms,r.after.p95Ms,'worst',r.before.worstMs,x.worstMs,y.worstMs,'cpu',JSON.stringify(x.cpuMs),JSON.stringify(x.worstByLabel),'draws',r.before.drawCalls,x.live?.drawCalls,r.errors.length)
     }finally{await b.close()}
   }
-  if(command==='cycles')await Promise.all(['idle','shared','own'].map(async kind=>{const b=await launch();try{
+  if(command==='cycles')await Promise.all(['idle','borrowed','own'].map(async kind=>{const b=await launch();try{
     const s=await open(b,'?quality='+tier);await s.load();const rows=await s.page.evaluate(k=>window.__qa31.cycles(10,k),kind),last=rows.at(-1),first=rows[1];(report.cycles??={})[kind]={rows,errors:s.errors,mbPerCycle:+((last.heapMB-first.heapMB)/(rows.length-2)).toFixed(2),listenersPerCycle:(last.listeners-first.listeners)/(rows.length-2)}
     console.log(mode,kind,'MB/cycle',report.cycles[kind].mbPerCycle,'listeners/cycle',report.cycles[kind].listenersPerCycle,rows.map(c=>[c.geometries,c.textures,c.heapMB].join('/')).join(' '),s.errors.length)
   }finally{await b.close()}}))
@@ -57,4 +56,4 @@ try{
     }finally{await b.close()}
   }
 }finally{await site.close()}
-writeFileSync(join(out,`${command}-${mode}-${tier}${own?'-own':''}${headed?'-headed':''}.json`),JSON.stringify(report,null,1)+'\n')
+writeFileSync(join(out,`${command}-${mode}-${tier}${headed?'-headed':''}.json`),JSON.stringify(report,null,1)+'\n')
