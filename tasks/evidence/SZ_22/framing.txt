@@ -1,0 +1,18 @@
+moved [ 0, 0.055, 27.637257142856956 ]
+moved [ 0, 0.055, 35.319999999999744 ]
+{"id":"mission","name":"desktop","frames":66,"frameMedianMs":16.7,"frameP95Ms":16.7,"frameMaxMs":16.8,"cpuMaxMs":5.1,"drawsMedian":221,"drawsMax":221,"cpuMedianMs":4.5,"cpuP95Ms":4.9}
+aim 1 [ 0, 0.055, 35.319999999999744 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 0 / 4
+✓ Despejado · Sur
+Q · Salir
+{"id":"aim","name":"desktop","frames":66,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":11.2,"drawsMedian":187,"drawsMax":507,"cpuMedianMs":4.3,"cpuP95Ms":9.7}
+moved [ 0, -0.01, 41.29650285714304 ]
+moved [ 0, 0.055, 27.637257142856935 ]
+moved [ 0, 0.055, 35.427520000000044 ]
+{"id":"mission","name":"phone","frames":33,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":9.2,"drawsMedian":223,"drawsMax":223,"cpuMedianMs":5.8,"cpuP95Ms":6.7}
+aim 1 [ 0, 0.055, 35.427520000000044 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 0 / 4
+⚠ Testigos · Sur
+Salir
+{"id":"aim","name":"phone","frames":33,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":6.7,"drawsMedian":208,"drawsMax":208,"cpuMedianMs":5.6,"cpuP95Ms":6.7}
+moved [ 0, -0.01, 41.29766287276808 ]

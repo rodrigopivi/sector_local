@@ -570,7 +570,17 @@ export function protagonist(){
     turn.reset(yaw)
     root.rotation.y=yaw
   }
-  return {root,pose,ride,reset:import.meta.env.DEV?resetFacing:reset,
+  // Layer a braced upper body over the current stride without moving the feet.
+  function brace({hands,raised,side,kick,pitch}:{hands:Pair<HandTarget>,raised:number,side:number,kick:number,pitch:number}){
+    chest.rotation.x+=raised*(-.13+Math.max(-.35,Math.min(.27,pitch*.32)))+.043*kick
+    chest.rotation.y-=side*(.18+.22*raised)
+    chest.rotation.z-=side*.065*raised
+    head.rotation.x+=.104*raised
+    head.rotation.y+=side*(.18+.22*raised)
+    head.rotation.z-=side*.16*raised
+    for(const [i,h] of hands.entries())reachFor(i,h)
+  }
+  return {root,pose,ride,brace,reset:import.meta.env.DEV?resetFacing:reset,
     /** Joints for tooling and tests (ANIM_09): pelvis, chest, head and limbs, left first. */
     joints:{hips,chest,head,limbs},
     /** Pivots for tooling: the crown carrying the long hair and both drawcords. */
