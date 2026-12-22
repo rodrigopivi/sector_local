@@ -23,4 +23,6 @@ Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-mot
 
 2026-12-21: a first pass by Iris recommends a hold. Its evidence is at 3c193fa on `codex/qa_31-iris`. It waits for GEN_50, then a physical laptop and phone.
 
+2026-12-22: GEN_50 is in and a physical laptop passes, with evidence at f96bf0c on the same branch. It waits for a phone. Paused while Iris works on CORE_24.
+
 Pending. Record date, revision, inputs, changed paths, commands, results, limits and next consumer in `tasks/evidence/QA_31/README.md`. Run focused checks and the board and scope checks. For runtime changes run npm test. For visible changes include matched views and a human critique.

@@ -1,0 +1,58 @@
+[
+ {
+  "kind": "before",
+  "mode": "gpu",
+  "seconds": 40,
+  "mb": [
+   493.01,
+   493.3,
+   493.92,
+   494.56,
+   495.11
+  ],
+  "mbPerMinute": 3.15,
+  "errors": []
+ },
+ {
+  "kind": "before",
+  "mode": "gl",
+  "seconds": 40,
+  "mb": [
+   493.66,
+   493.62,
+   493.93,
+   494.25,
+   494.58
+  ],
+  "mbPerMinute": 1.38,
+  "errors": []
+ },
+ {
+  "kind": "after",
+  "mode": "gpu",
+  "seconds": 40,
+  "mb": [
+   492.5,
+   492.19,
+   492.2,
+   492.21,
+   492.21
+  ],
+  "mbPerMinute": -0.44,
+  "errors": []
+ },
+ {
+  "kind": "after",
+  "mode": "gl",
+  "seconds": 40,
+  "mb": [
+   493.13,
+   493.09,
+   493.09,
+   493.1,
+   493.1
+  ],
+  "mbPerMinute": -0.04,
+  "errors": []
+ }
+]

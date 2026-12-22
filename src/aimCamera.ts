@@ -1,4 +1,4 @@
-import {MathUtils,type PerspectiveCamera} from 'three/webgpu'
+import {MathUtils,Vector3,type PerspectiveCamera} from 'three/webgpu'
 import type {Block} from './traversal'
 import {clearance} from './generative/city/clearance'
 
@@ -16,6 +16,10 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
   const cfg={...aimDefaults,...options}
   let access:Access='none',selected:View='third',held=false,side=1,zoom=1
   let weight=0,first=0,offset=1,fov=65,baseFov=65,baseNear=.18
+  const focus=new Vector3()
+  let equipped=false,latched=false,aimHeld=false,blend=0
+  function aiming(){return equipped&&selected==='ots'&&(latched||aimHeld)}
+  function release(){latched=aimHeld=false}
   function mode():View{
     if(access==='forced')return 'fps'
     return held&&selected==='third'?'ots':selected
@@ -26,7 +30,10 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
     camera.near=near
     camera.updateProjectionMatrix()
   }
-  function allow(value:Access){
+  function allow(value:Access,rifle=false){
+    equipped=rifle&&value!=='none'&&value!=='forced'
+    release()
+    blend=0
     if(weight)lens(baseFov,baseNear)
     access=value
     selected='third'
@@ -37,6 +44,7 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
   function cycle(){
     if(access==='none'||access==='forced')return
     held=false
+    release()
     selected=selected==='third'?'ots':selected==='ots'&&access==='full'?'fps':'third'
   }
   function apply(feet:{x:number,y:number,z:number},yaw:number,pitch:number,dt:number,reduced:boolean){
@@ -51,13 +59,14 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
       const n=reduced?b:MathUtils.damp(a,b,cfg.response,dt)
       return Math.abs(n-b)<.001?b:n
     }
+    blend=ease(blend,Number(aiming()))
     weight=ease(weight,Number(view!=='third'))
     if(!weight){lens(baseFov,baseNear);return false}
     if(view!=='third')first=ease(first,Number(view==='fps'))
     offset=ease(offset,side)
     const normal=MathUtils.lerp(cfg.otsFov,cfg.fpsFov,first)
     const target=2*Math.atan(Math.tan(normal*Math.PI/360)/zoom)*180/Math.PI
-    fov=ease(fov,view==='third'?baseFov:target)
+    fov=ease(fov,view==='third'?baseFov:aiming()?Math.min(30,target):target)
     lens(fov,.06)
     const s=Math.sin(yaw),c=Math.cos(yaw)
     const back=cfg.boom*Math.cos(pitch)*(1-first),right=cfg.offset*offset*(1-first)
@@ -71,16 +80,31 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
     const ratio=length>1e-6?clearance(feet,dx/length,dz/length,length,y+Math.min(0,dy),blocks)/length:0
     p.set(feet.x+dx*ratio,y+dy*ratio,feet.z+dz*ratio)
     camera.rotation.set(MathUtils.lerp(camera.rotation.x,pitch,weight),yaw,0,'YXZ')
-    return length*ratio<.52
+    if(blend){
+      // Use the unobstructed shoulder ray as the reference. Converge the
+      // moving eye on its paving intersection instead of shifting the hit.
+      camera.getWorldDirection(focus)
+      const depth=focus.y<-.001?MathUtils.clamp((feet.y-p.y)/focus.y,.25,40):40
+      focus.multiplyScalar(depth).add(p)
+      p.set(MathUtils.lerp(p.x,feet.x,blend),MathUtils.lerp(p.y,y,blend),MathUtils.lerp(p.z,feet.z,blend))
+      camera.lookAt(focus)
+    }
+    return length*ratio*(1-blend)<.52
   }
   return {allow,cycle,apply,get mode(){return mode()},get access(){return access},
     get side(){return side},get magnification(){return zoom},get transitioning(){return weight>0},
-    get sensitivity(){return mode()==='third'?1:cfg.sensitivity/zoom},
-    hold(on:boolean){held=on&&access!=='none'},
-    swap(){if(mode()==='ots')side=-side},
-    toggleZoom(){zoom=zoom>1?1:Math.min(2,cfg.maxZoom)},
+    get equipped(){return equipped},get aiming(){return aiming()},get blend(){return blend},
+    toggleAim(){if(equipped&&selected==='ots')latched=!latched},
+    release,
+    get sensitivity(){return mode()==='third'?1:cfg.sensitivity/(aiming()?Math.max(1.65,zoom):zoom)},
+    hold(on:boolean){
+      aimHeld=on&&equipped&&selected==='ots'
+      held=on&&access!=='none'&&!equipped
+    },
+    swap(){if(mode()==='ots'&&!aiming())side=-side},
+    toggleZoom(){if(aiming())return;zoom=zoom>1?1:Math.min(2,cfg.maxZoom)},
     zoom(pixels:number){
-      if(mode()==='third')return false
+      if(mode()==='third'||aiming())return false
       zoom=MathUtils.clamp(zoom*Math.exp(-pixels*.0015),cfg.minZoom,cfg.maxZoom)
       return true
     }}

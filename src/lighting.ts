@@ -10,7 +10,7 @@ import {
 import { mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
-import { bloom } from 'three/addons/tsl/display/BloomNode.js'
+import { bloom } from './bloom'
 
 const moods=[
   {label:'Amanecer',top:0x528dc6,horizon:0xcadcf1,cloud:.16,sun:0xffdfb8,key:3.4,sky:0xe6f3ff,fill:.89,

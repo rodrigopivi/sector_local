@@ -22,6 +22,7 @@ export interface Encounter {
   obstacles:Block[]
   interact:()=>boolean
   prompt:()=>string
+  scatter?:()=>void
   cameraAccess?:()=>CameraAccess
   leave?:()=>void
   onFootOnly?:()=>boolean
@@ -106,6 +107,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   const actions=actionState((action,pressed)=>{
     if(!player)return
+    if(action==='shoot'&&pressed)encounter?.scatter?.()
     if(action==='aim')rig?.sight.hold(pressed)
     if(pressed && action==='interact'){
       if(ride.riding){
@@ -163,6 +165,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   function clear(){
     player?.stop()
     actions.clear()
+    rig?.sight.release()
     jump=false
     click=undefined
     release()
@@ -174,11 +177,19 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const hint=hud.querySelector('span')!
   const views=document.createElement('div')
   views.className='view-controls'
-  views.innerHTML='<button class="view-cycle"></button><button class="view-side"></button><button class="view-zoom"></button><i></i>'
+  views.innerHTML='<button class="view-cycle"></button><button class="view-side"></button><button class="view-aim"></button><button class="view-zoom"></button><i></i>'
   hud.append(views)
   const cycle=views.querySelector<HTMLButtonElement>('.view-cycle')!
   const swap=views.querySelector<HTMLButtonElement>('.view-side')!
   const magnify=views.querySelector<HTMLButtonElement>('.view-zoom')!
+  const aim=views.querySelector<HTMLButtonElement>('.view-aim')!
+  function toggleAim(){
+    if(!rig||pause.open||suspended||needsRotation()||ride.riding)return
+    rig.sight.toggleAim()
+    drawSight()
+    changed=true
+  }
+  aim.onclick=()=>{aim.blur();toggleAim()}
   function zoomLabel(){
     magnify.textContent=(rig?.sight.magnification??1)>1?'1×':'2×'
   }
@@ -193,8 +204,15 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   function drawSight(){
     const sight=rig?.sight
     const mode=sight&&sight.access!=='none'?sight.mode:''
-    if(mode===previousView)return
-    previousView=mode
+    const aiming=!!sight?.aiming
+    const state=[mode,sight?.equipped,aiming,document.documentElement.lang].join('/')
+    if(state===previousView)return
+    previousView=state
+    views.classList.toggle('armed',!!sight?.equipped)
+    views.classList.toggle('aiming',aiming)
+    aim.setAttribute('aria-pressed',String(aiming))
+    aim.textContent=(matchMedia('(pointer:coarse)').matches?'':'G · ')+(aiming?text('Bajar','Lower'):text('Apuntar','Aim'))
+    aim.title=text('Mira (G o mantener botón derecho)','Sight (G or hold right mouse)')
     zoomLabel()
     views.dataset.mode=mode
     cycle.textContent=mode==='third'?'3PP':mode.toUpperCase()
@@ -364,6 +382,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(!player || suspended || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
     if(e.code==='KeyP'){e.preventDefault();togglePause();return}
     if(pause.open)return
+    if(e.code==='KeyG'){toggleAim();return}
     if(e.code==='KeyV'||e.code==='KeyX'){switchSight(e.code==='KeyX');return}
     if(e.code==='Escape'){
       if(locked())document.exitPointerLock()
@@ -452,7 +471,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
     const root=actor.root
     const access=encounter?.cameraAccess?.()??(lab&&!encounter?'full':'none')
-    if(rig.sight.access!==access){rig.sight.allow(access);root.visible=true;changed=true}
+    if(rig.sight.access!==access){rig.sight.allow(access,!!encounter?.scatter);root.visible=true;changed=true}
     drawSight()
     const heading=rig.sight.mode==='third'?travelHeading(dx,dz,wishX,wishZ):rig.yaw
     root.position.set(x,y,z)
@@ -592,7 +611,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
+  return {get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return !suspended&&rig?.sight.mode==='ots'},beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }
