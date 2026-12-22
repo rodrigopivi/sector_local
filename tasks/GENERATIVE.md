@@ -167,7 +167,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_48](done/GEN_48_TRY_KIMODO_MOTION_GENERATION.md) | GEN_40, GEN_41 | Try Kimodo motion generation |
 | [GEN_49](done/GEN_49_ADOPT_GENERATED_WALK_AND_SIT.md) | GEN_41, GEN_48 | Adopt the generated walk and sit |
 | [GEN_50](done/GEN_50_PREPARE_RESIDENT_MOTION_FOR_ADOPTION.md) | GEN_07, GEN_41, GEN_44 | Prepare resident motion for adoption |
-| [QA_31](todo/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44, GEN_50 | Decide character and motion adoption |
+| [QA_31](in-progress/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44, GEN_50 | Decide character and motion adoption |
 
 ### Integration boundaries
 
