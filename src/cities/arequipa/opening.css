@@ -1,0 +1,21 @@
+.opening {display:none}
+.walking:not(.conversation) .opening {
+  position:fixed;top:78px;left:24px;display:flex;align-items:center;gap:18px;
+  padding:12px 14px;border:1px solid #ffda9e44;border-radius:14px;
+  background:#102331f5;color:#fff4df;text-align:left;box-shadow:0 4px 18px #06182333
+}
+.opening-info {display:grid;gap:4px;font:13px/1.2 system-ui}
+.opening-info small {color:#ffda9e;font:650 10px system-ui;letter-spacing:.09em;text-transform:uppercase}
+.opening-info strong {font:normal 21px Georgia,serif}
+.opening-info span {color:#d6e3ef}
+.opening button {min-height:44px;padding:0 14px;border:none;border-radius:9px;background:#ffda9e;color:#14232d;font:600 14px system-ui;cursor:pointer}
+.opening button:disabled {background:#344956;color:#c7d2da;cursor:default}
+.opening button:focus-visible {outline:2px solid white;outline-offset:3px}
+.walking.opening-active :is(.lighting,.weather){display:none}
+.walking.opening-active .opening {top:20px}
+@media(pointer:coarse),(max-width:870px){
+  .walking:not(.conversation) .opening {top:auto;bottom:12px;left:50%;transform:translateX(-50%);gap:10px;padding:8px 10px;width:max-content;max-width:calc(100vw - 284px)}
+  .opening-info strong {font-size:17px}
+  .opening-info {font-size:12px;gap:2px}
+  .opening-info small {letter-spacing:.03em}
+}
