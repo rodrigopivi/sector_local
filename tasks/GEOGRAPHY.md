@@ -10,14 +10,22 @@ Reconstruct the area from Plaza de Armas north to Zela along Santa Catalina and 
 | [GEO_02](done/GEO_02_CALIBRATE_THE_CITY_COORDINATE_SYSTEM.md) | Calibrate the city coordinate system | GEO_01, REF_01, REF_06 |
 | [GEO_03](done/GEO_03_EXTRACT_STREETS_AND_FOOTPRINTS.md) | Extract streets and footprints | GEO_02 |
 | [GEO_04](done/GEO_04_BUILD_THE_TERRAIN_SURFACE.md) | Build the terrain surface | GEO_02 |
-| [GEO_05](todo/GEO_05_GENERATE_CONNECTED_STREETS.md) | Generate connected streets | GEO_03, GEO_04 |
+| [GEO_05](done/GEO_05_GENERATE_CONNECTED_STREETS.md) | Generate connected streets | GEO_03, GEO_04 |
 | [GEO_06](todo/GEO_06_DERIVE_BLOCKS_AND_PARCELS.md) | Derive blocks and parcels | GEO_05 |
 | [GEO_07](todo/GEO_07_GENERATE_GRADED_BUILDING_FRONTAGES.md) | Generate graded building frontages | GEO_06, GEN_13, ENV_39 |
 | [GEO_08](todo/GEO_08_REVIEW_THE_NORTHERN_PILOT.md) | Review the northern pilot | GEO_07 |
 | [GEO_09](todo/GEO_09_STREAM_GEOGRAPHIC_SECTORS.md) | Stream geographic sectors | GEO_08, CORE_05 |
 | [GEO_10](todo/GEO_10_EXPAND_DOWNTOWN_BY_SECTOR.md) | Expand downtown by sector | GEO_09 |
 
-Start with GEO_01. Extraction and terrain can proceed independently after calibration, using the same pilot boundary and transform. Retain the authored city as the control. A completed study can recommend a hold. Only the coordinator releases adoption blockers after reviewing evidence.
+GEO_01–05 establish the northern pilot. GEO_06 follows the two closed blocks between Moral, Ugarte and Zela. Retain the authored city as the control. A completed study can recommend a hold. Only the coordinator releases adoption blockers after reviewing evidence.
+
+## Future western expansion • Río Chili and Puente Grau
+
+Reserve a future GEO_10 sector study for the streets descending from the historic centre to Avenida La Marina, the Río Chili banks and Puente Grau. This is a planning direction only. Keep GEO_06–09 focused on the northern pilot.
+
+- Extend the licensed street extract and obtain independent height controls at the upper street tie-ins, intermediate crossings, La Marina, banks and both bridge approaches. Verify the horizontal and vertical datums and check gradients in both directions. Preserve local landings and changes in slope.
+- Survey or verify retaining walls, terraces, steps, ramps, level door thresholds and drainage along the descent. Never extrapolate the provisional 60 cm cross-street drop or interpret flat CAD geometry as elevation.
+- Model bridge deck, banks, water and any lower routes as separate surfaces where they overlap in plan. Track route connectivity by level so walking, bicycle, collision and camera queries cannot snap between deck and river. Verify clearances and sector seams before opening the area.
 
 ## Inputs and confidence
 
