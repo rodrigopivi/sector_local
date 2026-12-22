@@ -1,0 +1,382 @@
+{
+ "command": "cycles",
+ "mode": "gl",
+ "tier": "low",
+ "headed": false,
+ "node": "v22.19.0",
+ "date": "2026-12-22T03:56:53.534Z",
+ "starts": [],
+ "cycles": {
+  "idle": {
+   "rows": [
+    {
+     "phase": "none",
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.2,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.1,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.1,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 153,
+     "triangles": 1733599,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.3,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 151,
+     "triangles": 1713002,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.6,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 153,
+     "triangles": 1736253,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.9,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 153,
+     "triangles": 1736253,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 495,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 159,
+     "triangles": 1785925,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 495.1,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 495.4,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 159,
+     "triangles": 1781293,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 495.6,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "idle",
+     "drawCalls": 153,
+     "triangles": 1733599,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 495.9,
+     "listeners": 18,
+     "children": 41
+    }
+   ],
+   "errors": [],
+   "mbPerCycle": 0.2,
+   "listenersPerCycle": 0
+  },
+  "own": {
+   "rows": [
+    {
+     "phase": "none",
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.3,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "greet",
+     "holder": null,
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 499.9,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "approach",
+     "holder": null,
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 500,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "turn",
+     "holder": null,
+     "drawCalls": 153,
+     "triangles": 1733599,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 500.6,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "down",
+     "holder": null,
+     "drawCalls": 149,
+     "triangles": 1704018,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 501.3,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "seated",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1785925,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 501.9,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "greet",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1785925,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 501.8,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "approach",
+     "holder": null,
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 502,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "turn",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1781293,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 502.4,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "down",
+     "holder": null,
+     "drawCalls": 158,
+     "triangles": 1782067,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 502.9,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "seated",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1786095,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 503.4,
+     "listeners": 18,
+     "children": 41
+    }
+   ],
+   "errors": [],
+   "mbPerCycle": 0.39,
+   "listenersPerCycle": 0
+  },
+  "shared": {
+   "rows": [
+    {
+     "phase": "none",
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 494.3,
+     "listeners": 18,
+     "children": 41
+    },
+    {
+     "phase": "greet",
+     "holder": null,
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 499.9,
+     "listeners": 19,
+     "children": 41
+    },
+    {
+     "phase": "approach",
+     "holder": null,
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 501.3,
+     "listeners": 20,
+     "children": 41
+    },
+    {
+     "phase": "turn",
+     "holder": null,
+     "drawCalls": 153,
+     "triangles": 1733599,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 503.1,
+     "listeners": 21,
+     "children": 41
+    },
+    {
+     "phase": "down",
+     "holder": null,
+     "drawCalls": 152,
+     "triangles": 1728473,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 504.9,
+     "listeners": 22,
+     "children": 41
+    },
+    {
+     "phase": "seated",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1785925,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 506.7,
+     "listeners": 23,
+     "children": 41
+    },
+    {
+     "phase": "greet",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1785925,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 507.9,
+     "listeners": 24,
+     "children": 41
+    },
+    {
+     "phase": "approach",
+     "holder": null,
+     "drawCalls": 161,
+     "triangles": 1806522,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 509.3,
+     "listeners": 25,
+     "children": 41
+    },
+    {
+     "phase": "turn",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1781293,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 510.8,
+     "listeners": 26,
+     "children": 41
+    },
+    {
+     "phase": "down",
+     "holder": null,
+     "drawCalls": 158,
+     "triangles": 1782067,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 512.5,
+     "listeners": 27,
+     "children": 41
+    },
+    {
+     "phase": "seated",
+     "holder": null,
+     "drawCalls": 159,
+     "triangles": 1786095,
+     "geometries": 203,
+     "textures": 58,
+     "heapMB": 514.3,
+     "listeners": 28,
+     "children": 41
+    }
+   ],
+   "errors": [],
+   "mbPerCycle": 1.6,
+   "listenersPerCycle": 1
+  }
+ }
+}
