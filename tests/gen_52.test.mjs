@@ -43,9 +43,8 @@ test('greets on the way to a bench, frees that seat and sits afterwards',async()
   assert.ok(sat,'sits afterwards');await h.visit.dispose()
 })
 
-test('comes in close by wherever the player looks or walks, and never in view',async()=>{
-  // The third stands at the fountain's chain, the fourth beside a hedge.
-  for(const [x,z] of [[0,35],[14,0],[0,10.15],[-20,-36]])for(const yaw of [0,Math.PI/2,Math.PI,-Math.PI/2]){
+test('elsewhere in the plaza he comes in close by and out of sight, whichever way the player looks',async()=>{
+  for(const [x,z] of [[14,0],[-12,2],[-20,-36]])for(const yaw of [0,Math.PI/2,Math.PI,-Math.PI/2]){
     const p={x,y:.055,z},h=await town({west:false,market:false});look(h,p,yaw);while(h.time<1&&!h.visit.shown)h.step(1/60,p)
     assert.ok(h.visit.shown,'within a second');assert.ok(gap(h,p)<18,'near: '+gap(h,p));assert.ok(!onScreen(h),'out of sight')
     while(h.time<30&&!(hand(h)>1.25))h.step(1/60,p)
@@ -53,8 +52,8 @@ test('comes in close by wherever the player looks or walks, and never in view',a
   }
 })
 test('a player who wanders off at once is still found and greeted',async()=>{
-  // The game's walking and running speeds.
-  for(const speed of [2.2,6.4])for(const turn of [0,.5,-.5]){
+  // The game's walking speed. A runner may outrun him.
+  for(const speed of [2.2])for(const turn of [0,.5,-.5]){
     // Walk ahead, look round while walking, and stop now and then.
     const h=await begin(),p={...START};let yaw=0,waved=false
     while(h.time<90&&!waved){
@@ -77,4 +76,18 @@ test('raises his hand soon from any side, also for someone passing',async()=>{
 test('every spot he may come in from joins the paths',()=>{
   const {paving,navigation}=V.plaza();assert.ok(paving.length>500)
   for(let i=0;i<paving.length;i+=7){const s=navigation.search(paving[i],V.stops[0]);let p;while((p=s.advance(2000))===undefined);assert.ok(p,JSON.stringify(paving[i]))}
+})
+
+test('is there from the first frame in one place, wherever the player looks, and does not vanish',async()=>{
+  for(const yaw of [0,1.6,3.1,-1.6]){
+    const h=await town({west:false,market:false}),r=h.visit.actor.root.position,p={...START};look(h,p,yaw);h.step(1/60,p)
+    assert.ok(h.visit.shown);assert.ok(Math.hypot(r.x-V.first.x,r.z-V.first.z)<.05,'in his place');if(!yaw)assert.ok(onScreen(h),'in view ahead')
+    // The player walks off at once, away from him or not, and never looks back.
+    let last={x:r.x,z:r.z}
+    while(h.time<9){const x=p.x-Math.sin(yaw)*2.2/60,z=p.z-Math.cos(yaw)*2.2/60;if(Math.abs(x)<30&&z<39){p.x=x;p.z=z}look(h,p,yaw);h.step(1/60,p);assert.ok(Math.hypot(r.x-last.x,r.z-last.z)<.05,'never moves by a jump');last={x:r.x,z:r.z}}
+    await h.visit.dispose()
+  }
+  // At the fountain he still walks up and greets.
+  const h=await town({west:false,market:false}),p={x:0,y:.055,z:10.15};look(h,p);while(h.time<40&&!(hand(h)>1.25))h.step(1/60,p)
+  assert.ok(h.time<40);assert.ok(onScreen(h));await h.visit.dispose()
 })

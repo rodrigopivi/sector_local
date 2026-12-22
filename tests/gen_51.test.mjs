@@ -106,6 +106,6 @@ test('evacuation, return and teardown free the seat and leave nothing',async()=>
 })
 test('only ordinary play invites the visitor, and only the adopted files ship',()=>{
   const start=readFileSync('src/cities/arequipa/start.ts','utf8'),mount=readFileSync('src/cities/arequipa/visitor.ts','utf8')
-  assert.match(start,/if\(!pilot&&!requested&&residentData&&walk\.feet&&residents\.ready/);assert.doesNotMatch(start,/^import (?!type).*'\.\/visitor'/m)
+  assert.match(start,/if\(!pilot&&!requested&&residentData&&walk\.feet\)/);assert.doesNotMatch(start,/^import (?!type).*'\.\/visitor'/m)
   assert.doesNotMatch(mount,/rights-|greet\.bow|turn\./)
 })

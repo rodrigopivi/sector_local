@@ -45,8 +45,8 @@ const fountain={x:0,z:0}
 const REACH=5
 /** Metres from which they walk up to a player once. */
 const MEET=40
-/** Metres from the player at which they come in, just out of sight, and beyond which they start again nearer if nobody has seen them. While the player walks on, NEAR is enough. */
-const NEAR=8.5,FAR=15,LOST=17,MOVES=10
+/** Metres from the player at which they come in, just out of sight, and beyond which they start again nearer if nobody has seen them.  */
+const NEAR=8.5,FAR=15,LOST=32,MOVES=3
 /** Corners and crossings of the garden paths, and what one sees from them. */
 export const stops=[
   {x:14.2,z:13.9,look:fountain},{x:-14.2,z:14.1,look:fountain},{x:-13.9,z:-13.4,look:fountain},{x:13.8,z:-6.5,look:fountain},
@@ -54,6 +54,8 @@ export const stops=[
   {x:20.6,z:36.4,look:fountain},{x:-20.2,z:-36.6,look:cathedral.world(0,0)},{x:0,z:-36.5,look:cathedral.world(0,0)},
 ]
 export const bounds={x0:-42.4,x1:42.4,z0:-41,z1:41}
+/** Where he stands from the start, on the path ahead of the usual spawn, and that spawn. */
+export const first={x:3,z:23},spawn={x:0,z:35}
 /** Where they may come in while the player is outside the plaza. */
 export const entries=[{x:17.2,z:37},{x:-17.2,z:37},{x:38.4,z:4},{x:-38.4,z:-4},{x:17.2,z:-36.6}]
 
@@ -144,7 +146,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     return camera.position.distanceTo(sphere.center)<90 && frustum.intersectsSphere(sphere)
   }
   // Seconds out of touch, and how often they may still start again nearer.
-  let lost=0,moves=MOVES
+  let lost=0,moves=MOVES,been=false
   // The player's smoothed speed, to meet them where they are going.
   const pace={x:0,z:0},was={x:NaN,z:0},LEAD=1.5
   // A jump to another place counts as standing.
@@ -217,8 +219,11 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
       near=seen && camera.position.distanceTo(sphere.center)<35
       if(!shown){
         // Come into the plaza out of sight, and never on top of anyone.
-        const at=player && comeIn(player)
+        // The first time he is simply there, like the crowd that appears around him. Later he comes in out of sight.
+        const there=player && !been && Math.hypot(player.x-spawn.x,player.z-spawn.z)<25 && Math.hypot(player.x-first.x,player.z-first.z)>4
+        const at=there?first:player && comeIn(player)
         if(!at)return
+        been=true
         visitor.reset(at)
         show(true)
       }
@@ -228,7 +233,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
       host=Math.abs((player.y??0)-p.y)<1.5?player:null
       const s0=visitor.state
       // Nobody has met them yet and the player has gone elsewhere: start again nearer.
-      lost=host && moves>0 && !seen && !s0.met && !s0.leaving && Math.hypot(host.x-p.x,host.z-p.z)>(Math.hypot(pace.x,pace.z)>.8?NEAR:LOST)?lost+dt:0
+      lost=host && moves>0 && !seen && !s0.met && !s0.leaving && Math.hypot(host.x-p.x,host.z-p.z)>LOST?lost+dt:0
       if(lost>1.5){
         const at=inPlaza(host!)?comeIn(host!,true):null
         if(at){moves--;visitor.reset(at)}

@@ -238,13 +238,16 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // The visitor frees its seat before the crowd takes its own back.
   renderer.domElement.addEventListener('residents-return',()=>{evacuated=false;visitor?.restore()})
   renderer.domElement.addEventListener('residents-return',()=>residents.restore())
-  // GEN_51: one resident with the motion adopted in QA_31. Optional, so it
-  // loads a few seconds into the first walk and any failure leaves the city
-  // as it is. The campaign and the shop encounter run without it.
-  let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitor>>|undefined,visitorIn=4,evacuated=false
+  // GEN_51: one resident with the motion adopted in QA_31. He loads beside
+  // the crowd, so that he is there from the start (GEN_52). Any failure leaves
+  // the city as it is. The campaign and the shop encounter run without it.
+  let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitor>>|undefined,evacuated=false
   async function inviteVisitor(shared:NonNullable<typeof residentData>){
     try{
-      visitor=await (await import('./visitor')).mountVisitor({scene,camera,crowd:residents,data:shared,compile,
+      visitor=await (await import('./visitor')).mountVisitor({scene,camera,crowd:residents,data:shared,
+        // His materials share the crowd's pipeline. Three r180 stops when a draw
+        // meets a WebGPU pipeline still being prepared, so only GL warms it.
+        compile:renderer.coordinateSystem===WebGPUCoordinateSystem?()=>Promise.resolve():compile,
         reduced:()=>reducedMotion.matches,obstacles:()=>walk.blocks})
       if(evacuated)visitor.leave()
       if(import.meta.env.DEV)Object.assign(window,{__visitor:visitor})
@@ -329,7 +332,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
       session?.update(dt,nearby)
-      if(!pilot&&!requested&&residentData&&walk.feet&&residents.ready&&(visitorIn-=dt)<=0){
+      if(!pilot&&!requested&&residentData&&walk.feet){
         void inviteVisitor(residentData)
         residentData=undefined
       }
