@@ -165,3 +165,22 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
     bottom:auto;top:12px;left:max(14px,env(safe-area-inset-left));transform:none
   }
 }
+.walk-hud .view-controls .view-aim,
+.walk-hud .view-controls.armed.aiming[data-mode=ots] .view-zoom,
+.walk-hud .view-controls.aiming .view-side {display:none}
+.walk-hud .view-controls.armed[data-mode=ots] .view-aim {display:block}
+.walk-hud .view-controls.aiming .view-aim {background:#ffda9e;color:#162531}
+.view-controls.aiming i{
+  background:#ff5a32;border:1px solid #491909;box-shadow:0 0 2px #fff9;
+  width:4px;height:4px
+}
+.view-controls.aiming i::before,.view-controls.aiming i::after{
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:50vh;height:1px;background:linear-gradient(to right,#12171c 0 29%,#12171cc9 29% calc(50% - 6px),transparent calc(50% - 6px) calc(50% + 6px),#12171cc9 calc(50% + 6px) 71%,#12171c 71%);
+  filter:drop-shadow(0 1px #ffffff40)
+}
+.view-controls.aiming i::after{transform:translate(-50%,-50%) rotate(90deg)}
+
+@media(pointer:coarse) and (max-width:710px){
+  .walk-hud .view-controls.armed button{min-width:44px;padding:8px;font-size:12px}
+}

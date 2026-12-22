@@ -1,0 +1,2 @@
+{"id":"shoulder","name":"desktop","frames":66,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":10.2,"drawsMedian":186,"drawsMax":506,"cpuMedianMs":4.2,"cpuP95Ms":8.6}
+{"id":"shoulder","name":"phone","frames":33,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":8.6,"drawsMedian":207,"drawsMax":207,"cpuMedianMs":5.9,"cpuP95Ms":6.9}
