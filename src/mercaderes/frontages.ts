@@ -1,3 +1,4 @@
+import {blockOne,type OpeningPlan} from '../generative/architecture/block'
 import type {shopSigns} from '../santaCatalina/shops'
 import type {StreetBatch} from '../streetFacade'
 import {market,runs} from './route'
@@ -15,11 +16,6 @@ const {bankX,bankWidth}=studies
 // crossing. A zero end takes the remaining length of that block.
 const properties:{north:Parcel[],south:Parcel[]}[]=[
   {
-    north:[[100,10.8,14,cream],[116.6,8.3,5,ochre],[129,6.1,7,stone,'display'],[146.6,9.4,10,cream],
-      [163,12.2,8,ochre],[0,8.3,17,cream,'gallery']],
-    south:[[102,13.2,2,rose,'peach'],[116.6,10.2,7,cream],[132,8.5,13,stone],
-      [146.6,5.6,11,0xe0cfae,'shutters'],[158,9.2,16,blue],[0,11.6,19,0xe1b796]]
-  },{
     north:[[bankX-bankWidth/2,9.8,4,0xc5c3be,'display'],[bankX+bankWidth/2,12.4,0,stone,'bank'],
       [238.6,7.6,12,cream],[260.1,8,18,0xc19970,'shutters'],[277,9.7,23,blue],
       [290,5.7,3,cream,'display'],[0,9.4,6,0xe5c29b]],
@@ -39,10 +35,10 @@ const properties:{north:Parcel[],south:Parcel[]}[]=[
   }
 ]
 
-export const parcels=runs.flatMap(({block,side,a,b,nx,nz})=>{
+const remaining=runs.filter(r=>r.block!==1).flatMap(({block,side,a,b,nx,nz})=>{
   let start=Math.max(a.x,side==='north'?86.6:89.7)
   const endX=market.crossings[block-1]!.x0
-  return properties[block-1]![side].flatMap(([limit,h,seed,color,style='house'])=>{
+  return properties[block-2]![side].flatMap(([limit,h,seed,color,style='house'])=>{
     const end=limit||endX
     if(end<=start||end>b.x+.001)return []
     const x=(start+end)/2,z=a.z-(x-a.x)*nx/nz,width=(end-start)/Math.abs(nz)
@@ -51,6 +47,7 @@ export const parcels=runs.flatMap(({block,side,a,b,nx,nz})=>{
     return [lot]
   })
 })
+export const parcels=[...blockOne.parcels,...remaining]
 type Face=Pick<typeof parcels[number],'x'|'z'|'nx'|'nz'|'width'>
 // u follows the elevation, v is positive towards the street.
 function frame(m:StreetBatch,g:StreetBatch,{x,z,nx,nz}:Face){
@@ -160,19 +157,19 @@ function bank(m:StreetBatch,g:StreetBatch,f:Face){
 
 // A continuous recessed shop row or a low row of painted folding shutters.
 // Keep the first entrance clear regardless of the width of the last bay.
-function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed){
+function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan){
   const {box,pane}=frame(m,g,f)
   const {width:w,h,seed,color}=f,closed=f.style==='shutters'
-  const n=Math.max(2,Math.round(w/4.1)),pitch=w/n
+  const n=plan?.bays??Math.max(2,Math.round(w/4.1)),pitch=w/n
   box(0,h/2,-.97,w,h,.25,color,'ashlar')
   box(0,(h+3.52)/2,-.22,w,h-3.52,.48,color,'head')
   box(0,h-.23,.145,w,.19,.34,cream)
   box(0,h-.49,.07,w,.095,.22,0xbeaf96)
   box(0,3.54,.13,w,.12,.34,white)
-  const entry=Math.floor(n/2)
+  const entry=plan?.entry??Math.floor(n/2)
   const tint=closed?(seed===2?0x36504b:wood):0x40494c
   for(let i=0;i<n;i++){
-    const u=(i+.5)*pitch-w/2,d=i===entry?2.2:pitch-.72
+    const u=(i+.5)*pitch-w/2,d=i===entry?(plan?.shop.door??2.2):pitch-(plan?.shop.pier??.72)
     for(const s of [-1,1]){
       const b=(pitch-d)/2,t=u+s*(d+b)/2
       box(t,1.76,-.39,b,3.52,.81,color,'pier')
@@ -344,11 +341,11 @@ function stucco(m:StreetBatch,g:StreetBatch,f:Face){
   }
 }
 
-export function customFront(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed){
+export function customFront(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan){
   switch(f.style){
     case 'bank':bank(m,g,f);return true
     case 'iron':balconyCorner(m,g,f);return true
-    case 'display':case 'shutters':shops(m,g,f,signs,stockSeed);return true
+    case 'display':case 'shutters':shops(m,g,f,signs,stockSeed,plan);return true
     case 'peach':stucco(m,g,f);return false
     default:return false
   }

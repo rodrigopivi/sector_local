@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "block": 1,
+  "shelter": 1.25,
+  "lampInset": 0.72,
+  "shop": {"door": 2.2, "pier": 0.72},
+  "north": [
+    {"id":"n01","end":100,"style":"house","height":10.8,"floors":2,"bays":4,"entry":2,"seed":14,"wash":"f5e9d1"},
+    {"id":"n02","end":116.6,"style":"house","height":8.3,"floors":2,"bays":5,"entry":2,"seed":5,"wash":"e3ab53"},
+    {"id":"n03","end":129,"style":"display","height":6.1,"floors":1,"bays":3,"entry":1,"seed":7,"wash":"e3d9c8"},
+    {"id":"n04","end":146.6,"style":"house","height":9.4,"floors":2,"bays":5,"entry":2,"seed":10,"wash":"f5e9d1"},
+    {"id":"n05","end":163,"style":"house","height":12.2,"floors":3,"bays":4,"entry":2,"seed":8,"wash":"e3ab53"},
+    {"id":"n06","end":"crossing","style":"gallery","height":8.3,"floors":2,"bays":5,"entry":2,"seed":17,"wash":"f5e9d1"}
+  ],
+  "south": [
+    {"id":"s01","end":102,"style":"peach","height":13.2,"floors":3,"bays":3,"entry":1,"seed":2,"wash":"e6a184"},
+    {"id":"s02","end":116.6,"style":"house","height":10.2,"floors":2,"bays":4,"entry":2,"seed":7,"wash":"f5e9d1"},
+    {"id":"s03","end":132,"style":"house","height":8.5,"floors":2,"bays":4,"entry":2,"seed":13,"wash":"e3d9c8"},
+    {"id":"s04","end":146.6,"style":"shutters","height":5.6,"floors":1,"bays":4,"entry":2,"seed":11,"wash":"e0cfae"},
+    {"id":"s05","end":158,"style":"house","height":9.2,"floors":2,"bays":3,"entry":1,"seed":16,"wash":"acc5c4"},
+    {"id":"s06","end":"crossing","style":"house","height":11.6,"floors":3,"bays":6,"entry":3,"seed":19,"wash":"e1b796"}
+  ]
+}
