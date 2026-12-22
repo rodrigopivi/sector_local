@@ -1,0 +1,118 @@
+{
+  "checked_points": {
+    "Plaza de Armas": 8,
+    "curvas1": 6970,
+    "curvas5": 2320
+  },
+  "contour_z_counts": {
+    "0.0": 9290
+  },
+  "geodata": 0,
+  "header": {
+    "EXTMAX": [
+      230796.1208401565,
+      8186573.458560758,
+      0.0
+    ],
+    "EXTMIN": [
+      227971.8408401565,
+      8184507.163620474,
+      0.0
+    ],
+    "INSUNITS": 0
+  },
+  "layers": {
+    "0": {
+      "BLOCK": 4,
+      "ENDBLK": 4,
+      "VIEWPORT": 2
+    },
+    "AREQUIPA 25000": {
+      "INSERT": 1
+    },
+    "LOTES": {
+      "LINE": 9085,
+      "LWPOLYLINE": 62
+    },
+    "MAN": {
+      "ARC": 16,
+      "CIRCLE": 1,
+      "LINE": 669,
+      "LWPOLYLINE": 1230
+    },
+    "NOM-URBA": {
+      "TEXT": 6
+    },
+    "Plaza de Armas": {
+      "LWPOLYLINE": 1
+    },
+    "RIO": {
+      "LINE": 257,
+      "LWPOLYLINE": 130
+    },
+    "Texto": {
+      "TEXT": 2
+    },
+    "ZONA TRABAJO": {
+      "LWPOLYLINE": 1
+    },
+    "Zonificaci\u00f3n": {
+      "HATCH": 2,
+      "LINE": 21,
+      "LWPOLYLINE": 1,
+      "MTEXT": 9,
+      "SOLID": 7,
+      "TABLE": 1
+    },
+    "cgrid": {
+      "LINE": 10,
+      "LWPOLYLINE": 1
+    },
+    "coordenada": {
+      "TEXT": 20
+    },
+    "corte gene": {
+      "LWPOLYLINE": 3
+    },
+    "curvas1": {
+      "LWPOLYLINE": 48,
+      "SPLINE": 177
+    },
+    "curvas5": {
+      "LWPOLYLINE": 12,
+      "POLYLINE_2D": 1,
+      "SEQEND": 1,
+      "SPLINE": 40,
+      "VERTEX_2D": 100
+    },
+    "lay": {},
+    "norte": {
+      "CIRCLE": 1,
+      "LWPOLYLINE": 5,
+      "TEXT": 1
+    },
+    "texto cota": {
+      "TEXT": 28
+    }
+  },
+  "numeric_labels": [
+    2300,
+    2305,
+    2310,
+    2315,
+    2320,
+    2325,
+    2330,
+    2335,
+    2340,
+    2345,
+    2350,
+    2355,
+    2360,
+    2365,
+    2370,
+    2375
+  ],
+  "reader": "LibreDWG 0.15",
+  "version": "AC1027"
+}

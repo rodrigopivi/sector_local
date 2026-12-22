@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEO_01, REF_01, REF_06
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/geo/coordinates, tests/geo_02.test.mjs, tasks/evidence/GEO_02
 Blocked by: none
 
