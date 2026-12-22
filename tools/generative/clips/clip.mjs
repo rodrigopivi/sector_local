@@ -13,7 +13,7 @@ export class ClipError extends Error{
 const finite=v=>typeof v==='number'&&Number.isFinite(v)
 const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 
-/** Timing, root, contacts, markers and rights: shared by sources and manifests. */
+/** Timing, root, contacts and markers: shared by sources and manifests. */
 export function checkMeta(c,source,at,fail=(code,p,d)=>{throw new ClipError(code,source,at+p,d)}){
   if(!plain(c))fail('type','','Expected an object')
   if(!finite(c.rate)||c.rate<=0||c.rate>LIMITS.rate)fail('limit','/rate',`Expected up to ${LIMITS.rate} samples per second`)
@@ -40,12 +40,14 @@ export function checkMeta(c,source,at,fail=(code,p,d)=>{throw new ClipError(code
     if(!finite(m.at)||m.at<0||m.at>seconds+EPS||m.at<last)fail('marker',`/markers/${i}/at`,'Markers must be in time order inside the clip')
     names.add(m.name);last=m.at
   })
-  const p=c.provenance
+  return seconds
+}
+/** Origin and rights of one clip. Kept in the repository, never in the library a browser reads. */
+export function checkRights(p,source,at,fail=(code,q,d)=>{throw new ClipError(code,source,at+q,d)}){
   if(!plain(p))fail('rights','/provenance','Missing')
   for(const k of ['author','method','source','licence','created'])if(typeof p[k]!=='string'||!p[k].trim())fail('rights','/provenance/'+k,'Missing')
   if(p.redistributable!==true)fail('rights','/provenance/redistributable','Only redistributable motion may be published')
   if(!Array.isArray(p.notices)||!p.notices.every(n=>typeof n==='string'&&n))fail('rights','/provenance/notices','Expected a list, empty if none are due')
-  return seconds
 }
 
 // ── Packing ──

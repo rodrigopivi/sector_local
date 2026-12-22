@@ -40,6 +40,22 @@ export function sharedFrom(crowd:{readonly meshes:readonly (SkinnedMesh|undefine
   return {data,materials:[materials[0]!,materials[1]!],...shadow && !Array.isArray(shadow)?{shadow}:{}}
 }
 
+/**
+ * The same assets with this resident's own copies of the materials. The
+ * copies share the crowd's textures. Use it for any resident that can leave
+ * before the crowd does, and dispose the copies after the resident: three.js
+ * keeps every mesh drawn with a material reachable until that material is
+ * disposed, whatever happens to the mesh's geometry (GEN_50).
+ */
+export function ownShared(shared:Shared):{readonly shared:Shared,dispose():void} {
+  const materials=[shared.materials[0].clone(),shared.materials[1].clone()] as const
+  const shadow=shared.shadow?.clone()
+  return {shared:{...shared,materials,...shadow?{shadow}:{}},dispose(){
+    for(const m of materials)m.dispose()
+    shadow?.dispose()
+  }}
+}
+
 const TAU=Math.PI*2
 const wrap=(a:number)=>a-TAU*Math.round(a/TAU)
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))

@@ -7,7 +7,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {Quaternion,Vector3} from 'three/webgpu'
 import {readRigMap} from '../rigs/rigmap.mjs'
 import {checkPose,limitBreaks,points,retarget,rigBody} from '../rigs/retarget.mjs'
-import {CLIP_VERSION,ClipError,LIMITS,ROLES,checkMeta,decode,maskBytes,packPart,packTurn,slerp,unpackPart,unpackTurn,validateLibrary} from './clip.mjs'
+import {CLIP_VERSION,ClipError,LIMITS,ROLES,checkMeta,checkRights,decode,maskBytes,packPart,packTurn,slerp,unpackPart,unpackTurn,validateLibrary} from './clip.mjs'
 import {bvhPoses,parseBvh} from './bvh.mjs'
 
 export const ROOT=fileURLToPath(new URL('../../../',import.meta.url)),HOME=join(ROOT,'content/fixtures/gen41')
@@ -98,13 +98,12 @@ function packClip(frames,entry,contacts,rate){
 /** Build everything in memory. Nothing is written until all of it is valid. */
 export function compile(catalog,{root=ROOT,source='catalog.json'}={}){
   if(catalog?.schema!==1)throw new ClipError('version',source,'/schema','Expected 1')
-  const map=readRigMap(join(root,catalog.rigMap)),rig=rigBody(map,catalog.body),clips={},packs=[],raw={};let offset=0
+  const map=readRigMap(join(root,catalog.rigMap)),rig=rigBody(map,catalog.body),clips={},rights={},packs=[],raw={};let offset=0
   for(const id of Object.keys(catalog.clips).sort()){
     const entry=catalog.clips[id],at='/clips/'+id,read=readSource(id,entry,rig,root),{rate}=read,frames=read.frames
     const contacts=findContacts(rig,frames,rate,entry.root.policy==='distance'?read.metres:0),rootInfo={...entry.root,...(entry.root.policy==='distance'?{metres:read.metres}:{})}
-    const meta={rate,frames:frames.length,loop:entry.loop,root:rootInfo,contacts,markers:entry.markers,
-      provenance:{...entry.provenance,file:entry.file,sha256:digest(readFileSync(join(root,entry.file)))}}
-    checkMeta(meta,source,at)
+    const meta={rate,frames:frames.length,loop:entry.loop,root:rootInfo,contacts,markers:entry.markers}
+    checkRights(entry.provenance,source,at);checkMeta(meta,source,at)
     if(entry.root.policy!=='yaw'&&frames.some(f=>Math.abs(f.yaw)>1e-9))throw new ClipError('root',source,at+'/root','The source turns, but its policy is '+entry.root.policy)
     if(entry.loop){
       const a=frames[0].pose,b=frames.at(-1).pose
@@ -112,7 +111,7 @@ export function compile(catalog,{root=ROOT,source='catalog.json'}={}){
     }
     frames.forEach((f,i)=>{const [bad]=limitBreaks(rig,f.pose);if(bad)throw new ClipError('limits',source,`${at}/frames/${i}`,`${bad.role} ${bad.axis} is ${bad.degrees.toFixed(1)} degrees, outside ${bad.limit}`)})
     const {tracks,bytes}=packClip(frames,entry,contacts,rate)
-    clips[id]={...meta,offset,bytes:bytes.length,sha256:digest(bytes),tracks};offset+=bytes.length;packs.push(bytes);raw[id]={rate,frames}
+    clips[id]={...meta,offset,bytes:bytes.length,sha256:digest(bytes),tracks};rights[id]={sha256:clips[id].sha256,provenance:{...entry.provenance,file:entry.file,sha256:digest(readFileSync(join(root,entry.file)))}};offset+=bytes.length;packs.push(bytes);raw[id]={rate,frames}
   }
   const pack=Buffer.concat(packs),sha=digest(pack)
   const manifest={clipVersion:CLIP_VERSION,library:catalog.library,rig:{id:map.id,rigMapVersion:map.rigMapVersion,body:rig.body.id,sha256:digest(readFileSync(join(root,catalog.rigMap)))},
@@ -121,31 +120,37 @@ export function compile(catalog,{root=ROOT,source='catalog.json'}={}){
   if(text.length>LIMITS.manifestBytes)throw new ClipError('limit',source,'','Manifest too large')
   validateLibrary(JSON.parse(text),pack,{rig:map,digest,source:'library.json'})
   for(const id in clips)decode(manifest,pack,id)
-  return {manifest,text,pack,raw,rig,map}
+  return {manifest,text,pack,rights:JSON.stringify({note:'Origin and rights of the clips in '+manifest.pack.file+'. For the repository only: do not serve it.',clips:rights},null,1)+'\n',raw,rig,map}
 }
-/** Read and check a published library. */
+/** The rights record that belongs to a pack. */
+export const rightsFile=manifest=>manifest.pack.file.replace('clips-','rights-').replace('.bin','.json')
+/** Read and check a published library with its rights record. */
 export function openLibrary(dir,map){
   const manifest=readJson(join(dir,'library.json'),'library.json'),name=manifest.pack?.file
   if(!/^clips-[0-9a-f]{12}\.bin$/.test(name??''))throw new ClipError('pack','library.json','/pack/file','Unexpected name')
   if(!existsSync(join(dir,name)))throw new ClipError('pack','library.json','/pack/file','File not found')
   const pack=readFileSync(join(dir,name))
-  validateLibrary(manifest,pack,{rig:map,digest});return {manifest,pack}
+  validateLibrary(manifest,pack,{rig:map,digest})
+  const source=rightsFile(manifest);if(!existsSync(join(dir,source)))throw new ClipError('rights',source,'','File not found')
+  const rights=readJson(join(dir,source),source)
+  for(const id in manifest.clips){const r=rights.clips?.[id];if(r?.sha256!==manifest.clips[id].sha256)throw new ClipError('rights',source,'/clips/'+id,'No record for this clip');checkRights(r.provenance,source,'/clips/'+id+'/provenance')}
+  return {manifest,pack}
 }
 /**
  * Publish in an order that keeps the previous library readable throughout: the
- * new pack has its own name, the manifest moves into place in one step, and
- * only then does the old pack go.
+ * new pack and its rights record have their own names, the manifest moves into place in one step, and
+ * only then do the old ones go.
  */
-export function publish(dir,{text,pack,manifest}){
+export function publish(dir,{text,pack,rights,manifest}){
   mkdirSync(dir,{recursive:true})
-  writeFileSync(join(dir,manifest.pack.file),pack)
+  writeFileSync(join(dir,manifest.pack.file),pack);writeFileSync(join(dir,rightsFile(manifest)),rights)
   writeFileSync(join(dir,'library.json.next'),text);renameSync(join(dir,'library.json.next'),join(dir,'library.json'))
-  for(const f of readdirSync(dir))if(/^clips-[0-9a-f]{12}\.bin$/.test(f)&&f!==manifest.pack.file)rmSync(join(dir,f))
+  for(const f of readdirSync(dir))if(/^(clips-[0-9a-f]{12}\.bin|rights-[0-9a-f]{12}\.json)$/.test(f)&&f!==manifest.pack.file&&f!==rightsFile(manifest))rmSync(join(dir,f))
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2),dir=args.find(a=>!a.startsWith('-'))??HOME,built=compile(readJson(join(HOME,'catalog.json'),'catalog.json'))
   if(args.includes('--check')){
-    const same=existsSync(join(dir,'library.json'))&&readFileSync(join(dir,'library.json'),'utf8')===built.text&&existsSync(join(dir,built.manifest.pack.file))&&readFileSync(join(dir,built.manifest.pack.file)).equals(built.pack)
+    const holds=(f,b)=>existsSync(join(dir,f))&&readFileSync(join(dir,f)).equals(Buffer.from(b)),same=holds('library.json',built.text)&&holds(built.manifest.pack.file,built.pack)&&holds(rightsFile(built.manifest),built.rights)
     if(!same){console.error('The clip library is stale');process.exit(1)}
     console.log('The clip library matches')
   }else{publish(dir,built);console.log(`${Object.keys(built.manifest.clips).length} clips, ${built.pack.length} bytes, ${built.manifest.pack.sha256}`)}

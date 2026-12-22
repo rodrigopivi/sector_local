@@ -9,7 +9,9 @@
 
 ## Library
 
-`library.json` names one pack, `clips-<hash>.bin`. Each clip records its digest, provenance, sample rate, frame count, loop flag, root policy, contact intervals and markers. All times are seconds from the start of the clip.
+`library.json` names one pack, `clips-<hash>.bin`. Each clip records its digest, sample rate, frame count, loop flag, root policy, contact intervals and markers. All times are seconds from the start of the clip.
+
+`rights-<hash>.json` has the pack's hash in its name and records every clip's author, method, source, licence and source digest. It is for the repository only. A browser never needs it, and `library.json` does not mention it.
 
 - **Root policy.** Navigation always owns position and heading. `fixed` clips stay in place. `yaw` clips carry a heading track in radians. `distance` clips loop and state the metres travelled per cycle on the reference body. For another body, multiply by its leg reach over the reference reach.
 - **Loops.** The last frame repeats the first. `sample` wraps a loop and holds the ends of any other clip.
@@ -28,4 +30,4 @@ A source is refused if it lacks an author, method, source, licence or date, is n
 
 ## Publishing
 
-Everything is built and decoded in memory first. The new pack is then written under its own name, the manifest is renamed into place, and the old pack is deleted. A refusal or interruption before that rename leaves the previous library readable.
+Everything is built and decoded in memory first. The new pack and its rights record are then written under their own names, the manifest is renamed into place, and the old ones are deleted. A refusal or interruption before that rename leaves the previous library readable.
