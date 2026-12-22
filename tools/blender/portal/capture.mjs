@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {resolve} from 'node:path'
 import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,existsSync} from 'node:fs'
@@ -30,7 +31,7 @@ async function load({api='gpu',quality='high',touch=false,role='study',play=fals
   page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,180))})
   await page.addInitScript(instrument,api==='gl')
   await page.addInitScript(()=>{let n=33;Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)})
-  await page.route('**/*',route=>{
+  await page.route('**/*',async route=>{
     const u=new URL(route.request().url())
     const path=u.pathname==='/'?'index.html':u.pathname.slice(1)
     const file=resolve('dist',path)
@@ -40,9 +41,12 @@ async function load({api='gpu',quality='high',touch=false,role='study',play=fals
     if(path.endsWith('.glb')&&path.includes('portal-')){
       if(fault==='missing')return route.fulfill({status:404})
       if(fault==='bad')data[100]^=1
-      if(fault==='cancel')return route.abort()
+      if(fault==='cancel'){
+        await page.evaluate(()=>window.__portal.switchTo(false))
+        await page.waitForTimeout(80)
+      }
     }
-    return route.fulfill({path:file,body:undefined,...(fault==='bad'&&path.endsWith('.glb')?{path:undefined,body:data}:{})})
+    return route.fulfill(fault==='bad'&&path.endsWith('.glb')?{body:data}:{path:file})
   })
   const start=Date.now()
   const params=new URLSearchParams({quality,walkAudit:''})
@@ -138,8 +142,50 @@ async function pair(config){
   save()
   await page.close()
 }
+async function exercise(api,fault){
+  const role=fault==='default'?'':'study'
+  const {page,run}=await load({api,role,play:true,fault})
+  await page.waitForFunction(()=>window.qaFeet())
+  const initial=await page.evaluate(()=>({feet:window.qaFeet(),portal:document.body.dataset.portal,
+    storage:JSON.stringify(localStorage)}))
+  run.spawn=initial.feet
+  run.state=initial.portal
+  if(!role){
+    assert.ok(!run.requests.some(r=>/portalStudy-|portal-.*glb/.test(r.path)))
+    assert.deepEqual([run.spawn[0],run.spawn[2]],[0,35])
+  }else{
+    assert.equal(initial.portal,fault?(fault==='cancel'?'control':'fallback'):'near')
+    assert.deepEqual([run.spawn[0],run.spawn[2]],[69,-445])
+    if(!fault){
+      await page.screenshot({path:dir+'/'+api+'-walk.jpg',quality:88})
+      await page.keyboard.press('KeyO')
+      await page.waitForFunction(()=>document.body.dataset.portal==='control')
+      await page.keyboard.press('KeyO')
+      await page.waitForFunction(()=>document.body.dataset.portal==='near')
+    }
+    await page.keyboard.down('KeyW')
+    await page.waitForFunction(()=>window.qaFeet()[2]<-453.28,null,{timeout:12000})
+    await page.waitForTimeout(350)
+    await page.keyboard.up('KeyW')
+    run.stop=await page.evaluate(()=>window.qaFeet())
+    assert.ok(Math.abs(run.stop[2]+453.33)<.01)
+    assert.ok(Math.abs(run.stop[1]-2.62325)<.01)
+    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),initial.storage)
+    run.rises=await page.evaluate(()=>[...new Set(window.qaTrack.map(p=>+p[2].toFixed(3)))])
+    if(fault){
+      const visible=await page.evaluate(()=>window.__portal.scene.getObjectByName('SanFranciscoDoor').visible)
+      assert.ok(visible)
+    }
+  }
+  assert.deepEqual(run.errors,[])
+  await page.close()
+  save()
+}
 try{
-  if(smoke)await pair({})
+  if(process.argv.includes('exercise')){
+    for(const api of ['gpu','gl'])for(const fault of ['','missing','bad','cancel','default'])
+      await exercise(api,fault)
+  }else if(smoke)await pair({})
   else for(const api of ['gpu','gl'])for(const touch of [false,true])for(const quality of ['high','low'])
     for(const role of quality==='high'?['control','study']:['study','control']){
       if(!process.env.API||process.env.API===api)await pair({api,touch,quality,role})
