@@ -1,0 +1,4 @@
+{"mode":"gpu","kind":"without","starts":[{"slow":19,"worst":133,"playing":2657,"crowd":6069},{"slow":20,"worst":133,"playing":2548,"crowd":6005},{"slow":21,"worst":133,"playing":2542,"crowd":6180}]}
+{"mode":"gpu","kind":"with","starts":[{"slow":24,"worst":133,"playing":2611,"he":3044,"crowd":6264},{"slow":25,"worst":133,"playing":2563,"he":2992,"crowd":6124},{"slow":28,"worst":133,"playing":2542,"he":3005,"crowd":6260}]}
+{"mode":"gl","kind":"without","starts":[{"slow":39,"worst":217,"playing":3270,"crowd":7126},{"slow":43,"worst":233,"playing":3260,"crowd":7116},{"slow":46,"worst":217,"playing":3368,"crowd":7383}]}
+{"mode":"gl","kind":"with","starts":[{"slow":43,"worst":233,"playing":3263,"he":3813,"crowd":7284},{"slow":47,"worst":233,"playing":3252,"he":3817,"crowd":7132},{"slow":46,"worst":233,"playing":3356,"he":3933,"crowd":7428}]}
