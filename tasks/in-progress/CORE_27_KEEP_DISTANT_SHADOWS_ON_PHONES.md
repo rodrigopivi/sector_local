@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_24
 Priority: optional
 Owner: iris
-Writes: src/lighting.ts, src/renderer.ts, src/shadowHold.ts, src/quality.ts, src/cities/arequipa/start.ts, tests/core_27.test.mjs, tasks/evidence/CORE_27
+Writes: src/lighting.ts, src/renderer.ts, src/shadowHold.ts, src/quality.ts, src/residents/model.ts, src/pedestrians.ts, src/fountain.ts, src/cities/arequipa/start.ts, tests/core_27.test.mjs, tasks/evidence/CORE_27
 Blocked by: none
 
 ## Outcome
@@ -15,6 +15,8 @@ On the owner's iPhone 14 the game runs at 13 to 30 fps in play and looks blurred
 
 - [ ] On phones the middle and far shadow maps are drawn only when needed. No shadow is missing in view, and the player's own shadow never lags.
 - [ ] Phones draw about twice as many pixels in each direction. Graphics memory is measured, because the phone may already have closed the page for lack of it.
+- [ ] When the phone loses its graphics device the player gets a message with a way to reload, and loading needs less memory. In the owner's test the device was lost in 2 of 4 WebGPU starts and the picture froze.
+- [ ] The game stays playable while people and streets arrive. It ran at 4 to 8 fps until the crowd was complete.
 - [ ] The desktop picture and frame times are unchanged.
 - [ ] The owner repeats the phone test and accepts the picture.
 
