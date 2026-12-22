@@ -3,12 +3,13 @@
 Milestone: A3
 Depends on: CORE_24
 Priority: optional
-Owner: unassigned
-Blocked by: deferred until the owner gives mobile its own time
+Owner: iris
+Writes: tasks/evidence/CORE_25
+Blocked by: none
 
 ## Outcome
 
-On 2026-12-22 the owner tried the game on an iPhone. It works, but needs a lot of optimisation. Find out what is slow on a real phone, then improve the largest costs first. The owner has not yet said what bothers them most, so ask before planning.
+On 2026-12-22 the owner tried the game on an iPhone. It works, but needs a lot of optimisation. Find out what is slow on a real phone, then improve the largest costs first. The owner offered the phone for measurements on 2026-12-22. They have not yet said what bothers them most, so ask before planning.
 
 ## Acceptance
 
