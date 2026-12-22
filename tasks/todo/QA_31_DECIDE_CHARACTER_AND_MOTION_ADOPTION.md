@@ -1,9 +1,9 @@
 # QA_31 — Decide character and motion adoption
 
 Milestone: A3
-Depends on: GEN_38, GEN_44
+Depends on: GEN_38, GEN_44, GEN_50
 Priority: optional
-Owner: iris
+Owner: unassigned
 Writes: tasks/evidence/QA_31
 Blocked by: none
 
@@ -20,5 +20,7 @@ Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-mot
 - [ ] Audit rights through shipped files, verify offline-only models stay out of the build and record fallback ownership. Mark absent GEN_45–47 features unapproved. Require a fresh scoped review for later additions and QA_30 approval for GNM faces.
 
 ## Evidence and handoff
+
+2026-12-21: a first pass by Iris recommends a hold. Its evidence is at 3c193fa on `codex/qa_31-iris`. It waits for GEN_50, then a physical laptop and phone.
 
 Pending. Record date, revision, inputs, changed paths, commands, results, limits and next consumer in `tasks/evidence/QA_31/README.md`. Run focused checks and the board and scope checks. For runtime changes run npm test. For visible changes include matched views and a human critique.

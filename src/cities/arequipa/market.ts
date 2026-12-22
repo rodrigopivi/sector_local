@@ -1,7 +1,7 @@
 import {language} from '../../language'
 import {readPack} from '../../generative/city/document'
 import type {MeshStandardMaterial} from 'three/webgpu'
-import {createResident,sharedFrom} from '../../residents/pilot'
+import {createResident,ownShared,sharedFrom} from '../../residents/pilot'
 import {keeperLight} from '../../generative/keeperLight'
 import {prepareEncounter} from '../../generative/city/encounter'
 import {clearance as defaultClearance} from '../../generative/city/clearance'
@@ -74,9 +74,12 @@ export function createMarket({
       createActor(crowd,data,reduced,scope){
         const assets=data&&sharedFrom(crowd,data)
         if(!assets||!(assets.materials[0] as MeshStandardMaterial).isMeshStandardMaterial)throw Error('No se pudo cargar el comerciante')
-        const light=keeperLight(assets.materials[0] as MeshStandardMaterial)
+        // Undone in reverse: the actor goes first, then its copies of the crowd's materials.
+        const own=ownShared(assets)
+        scope.defer(own.dispose)
+        const light=keeperLight(own.shared.materials[0] as MeshStandardMaterial)
         scope.defer(()=>light.face.dispose())
-        const actor=createResident(keeper,{...assets,materials:[light.face,assets.materials[1]]},{reduced})
+        const actor=createResident(keeper,{...own.shared,materials:[light.face,own.shared.materials[1]]},{reduced})
         scope.defer(()=>actor.dispose())
         return {actor,light}
       }

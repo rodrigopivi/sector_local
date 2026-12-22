@@ -1,0 +1,75 @@
+{
+ "note": "Origin and rights of the clips in clips-d9067a75d583.bin. For the repository only: do not serve it.",
+ "clips": {
+  "greet.bow": {
+   "sha256": "867ec191ef8bc7b98e3203f81abbe409a0d26f742dcbca4195ea79d85133664b",
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "written by a separate Python script",
+    "source": "bow.py",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "content/fixtures/gen41/sources/bow.bvh",
+    "sha256": "13fd3e15c56bf594c61915ce0b74953062443352c0d400ade622cbf43bc8a5e1"
+   }
+  },
+  "greet.wave": {
+   "sha256": "aeb73861bb80417e10c8ab97a377d19cc50d16976828177f4592bb3148b33c91",
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "hand-keyed in code",
+    "source": "GEN_40 handkey.mjs",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "tools/generative/motionResearch/handkeyed.json",
+    "sha256": "da8c063d3b4d0bbb64f315362f9acf110289e257d8c7e778d058288df9622403"
+   }
+  },
+  "move.turn.left": {
+   "sha256": "86891c9b385ce63480b0f8ec84c1947f5644df70d9452fd928841e5483d19458",
+   "provenance": {
+    "author": "Iris, an AI agent, for this project",
+    "method": "hand-keyed in code",
+    "source": "GEN_40 handkey.mjs",
+    "licence": "Project",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "tools/generative/motionResearch/handkeyed.json",
+    "sha256": "da8c063d3b4d0bbb64f315362f9acf110289e257d8c7e778d058288df9622403"
+   }
+  },
+  "move.walk": {
+   "sha256": "9012c06d8297b9f294170fb953e5cfb576848a2bf4da6070f1b05cd250d46b84",
+   "provenance": {
+    "author": "NVIDIA Kimodo SOMA-RP v1.2, prompted by Iris for this project",
+    "method": "generated offline from text, then cleaned by finish.mjs",
+    "source": "GEN_48 take walk-3",
+    "licence": "NVIDIA Open Model License, which claims no rights in outputs",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "content/fixtures/gen41/sources/kimodo-walk.json",
+    "sha256": "41ab703bc0e93da9588a25efa34d8e874fc33f78e5d817a762fc98f6980ff63a"
+   }
+  },
+  "rest.sit": {
+   "sha256": "725f714f303171d6c246e1b1463ff8b275f528c97ea9909396ed42c92b84d4a9",
+   "provenance": {
+    "author": "NVIDIA Kimodo SOMA-RP v1.2, prompted by Iris for this project",
+    "method": "generated offline from text, then cleaned by finish.mjs",
+    "source": "GEN_48 take sit-2",
+    "licence": "NVIDIA Open Model License, which claims no rights in outputs",
+    "created": "2026-12-21",
+    "redistributable": true,
+    "notices": [],
+    "file": "content/fixtures/gen41/sources/kimodo-sit.json",
+    "sha256": "0c6bf8c2576761edf5586ac0b8c5032183ccfff4a92b5997b3f82d7e5da119c5"
+   }
+  }
+ }
+}

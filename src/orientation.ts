@@ -18,6 +18,7 @@ export function requireLandscape(){
   gate.oncancel=e=>e.preventDefault()
   function update(){
     const mobile=coarse.matches || navigator.maxTouchPoints>0 && /Android|iPhone|iPad|Macintosh/i.test(navigator.userAgent)
+    document.documentElement.toggleAttribute('data-mobile',mobile)
     const next=mobile&&portrait.matches
     if(next===blocked)return
     blocked=next

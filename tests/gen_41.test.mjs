@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import {dirname,join} from 'node:path'
 import {parseBvh,bvhPoses} from '../tools/generative/clips/bvh.mjs'
 import {ClipError,LIMITS,decode,markersBetween,maskBytes,packTurn,sample,unpackTurn,validateLibrary} from '../tools/generative/clips/clip.mjs'
-import {HOME,ROOT,compile,digest,openLibrary,publish,readJson} from '../tools/generative/clips/compile.mjs'
+import {HOME,ROOT,compile,digest,openLibrary,publish,readJson,rightsFile} from '../tools/generative/clips/compile.mjs'
 import {study,verdict} from '../tools/generative/clips/study.mjs'
 import {findContacts} from '../tools/generative/clips/compile.mjs'
 import {FILE,build as keyWalk} from '../tools/generative/clips/walk.mjs'
@@ -21,7 +21,7 @@ test('two clean builds equal the committed library',async()=>{
     const again=compile(catalog())
     assert.equal(again.text,built.text);assert.ok(again.pack.equals(built.pack))
     const live=openLibrary(HOME,map)
-    assert.equal(readFileSync(join(HOME,'library.json'),'utf8'),built.text);assert.ok(live.pack.equals(built.pack))
+    assert.equal(again.rights,built.rights);assert.equal(readFileSync(join(HOME,rightsFile(built.manifest)),'utf8'),built.rights);assert.equal(readFileSync(join(HOME,'library.json'),'utf8'),built.text);assert.ok(live.pack.equals(built.pack))
     assert.equal(serialize(await keyWalk()),readFileSync(FILE,'utf8'))
   }finally{globalThis.fetch=network}
 })
@@ -61,7 +61,7 @@ test('a foot swinging close to the floor is not a contact',()=>{
 })
 test('an independently written BVH uses the same decoder',()=>{
   const bow=decode(built.manifest,built.pack,'greet.bow'),stand=points(rig,sample(bow,0).pose),low=points(rig,sample(bow,1.15).pose)
-  assert.equal(built.manifest.clips['greet.bow'].provenance.file.endsWith('.bvh'),true)
+  assert.equal(JSON.parse(built.rights).clips['greet.bow'].provenance.file.endsWith('.bvh'),true)
   // Head forward and down, soles still, and the person's right hand at the chest.
   assert.ok(low.shoulderL.z<stand.shoulderL.z-.1,'leans forward');assert.ok(low.shoulderL.y<stand.shoulderL.y-.02)
   for(const k of ['heelL','heelR'])assert.ok(low[k].distanceTo(stand[k])<.003,k)
@@ -103,7 +103,7 @@ test('a damaged or incompatible library is refused',()=>{
   refused('digest',check(()=>{},flipped));refused('pack',check(()=>{},built.pack.subarray(1)))
   refused('version',check(m=>m.clipVersion=2));refused('rig',check(()=>{},built.pack,{...map,rigMapVersion:2}));refused('rig',check(()=>{},built.pack,{...map,id:'player'}))
   refused('digest',check((m,c)=>c.sha256='0'.repeat(64)));refused('pack',check((m,c)=>c.offset++));refused('missing',check((m,c)=>c.tracks.pop()));refused('track',check((m,c)=>c.tracks[3].keys=1))
-  refused('contact',check((m,c)=>c.contacts.L=[[.2,.1]]));refused('rights',check((m,c)=>delete c.provenance.licence));refused('limit',check((m,c)=>c.frames=LIMITS.frames+1))
+  refused('contact',check((m,c)=>c.contacts.L=[[.2,.1]]));refused('limit',check((m,c)=>c.frames=LIMITS.frames+1))
   refused('missing',()=>decode(built.manifest,built.pack,'constructor'))
   // A key bit past the last frame, or a missing end key, cannot be decoded.
   const c=built.manifest.clips['move.walk'],bad=Buffer.from(built.pack);bad[c.offset]&=~1;refused('track',()=>decode(built.manifest,bad,'move.walk'))
@@ -111,7 +111,7 @@ test('a damaged or incompatible library is refused',()=>{
 })
 test('a refused or interrupted publish leaves the previous library usable',t=>{
   const dir=mkdtempSync(join(tmpdir(),'gen41-'));t.after(()=>rmSync(dir,{recursive:true,force:true}))
-  cpSync(join(HOME,'library.json'),join(dir,'library.json'));cpSync(join(HOME,built.manifest.pack.file),join(dir,built.manifest.pack.file))
+  cpSync(join(HOME,'library.json'),join(dir,'library.json'));for(const f of [built.manifest.pack.file,rightsFile(built.manifest)])cpSync(join(HOME,f),join(dir,f))
   const before=readFileSync(join(dir,'library.json'),'utf8'),unlicensed=catalog();delete unlicensed.clips['greet.bow'].provenance.licence
   refused('rights',()=>publish(dir,compile(unlicensed)))
   assert.equal(readFileSync(join(dir,'library.json'),'utf8'),before);assert.ok(sample(decode(...Object.values(openLibrary(dir,map)),'greet.wave'),1))
@@ -121,5 +121,5 @@ test('a refused or interrupted publish leaves the previous library usable',t=>{
   assert.equal(Object.keys(openLibrary(dir,map).manifest.clips).length,5)
   publish(dir,next)
   assert.equal(Object.keys(openLibrary(dir,map).manifest.clips).length,4)
-  assert.deepEqual(readdirSync(dir).sort(),[next.manifest.pack.file,'library.json'].sort());assert.ok(!existsSync(join(dir,'library.json.next')))
+  assert.deepEqual(readdirSync(dir).sort(),[next.manifest.pack.file,rightsFile(next.manifest),'library.json'].sort());assert.ok(!existsSync(join(dir,'library.json.next')))
 })
