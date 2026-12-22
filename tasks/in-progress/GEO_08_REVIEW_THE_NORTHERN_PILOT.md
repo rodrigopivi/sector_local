@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: GEO_07
 Priority: optional
-Owner: unassigned
-Writes: tools/geo/pilot, tests/geo_08.test.mjs, tasks/evidence/GEO_08
+Owner: iris
+Writes: tools/geo/pilot, tests/geo_08.test.mjs, tasks/evidence/GEO_08, src/northPilot, src/plaza.ts, src/crossStreets/build.ts, src/santaCatalina/build.ts, src/sanFrancisco/frontages.ts, src/sanFrancisco/route.ts
 Blocked by: none
 
 ## Outcome
