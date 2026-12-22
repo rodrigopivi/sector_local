@@ -1,0 +1,249 @@
+{
+ "backend": "gpu",
+ "errors": [],
+ "runs": [
+  {
+   "stature": 1.65,
+   "start": "plaza",
+   "frames": 4530,
+   "problems": [],
+   "released": 1,
+   "holder": null,
+   "labels": {
+    "climb": {
+     "frames": 491,
+     "sinkMm": 12.18,
+     "airMm": 14.46,
+     "pelvisMm": 30.35
+    },
+    "descend": {
+     "frames": 835,
+     "sinkMm": 8.18,
+     "airMm": 3.11,
+     "pelvisMm": 40.45
+    },
+    "greet": {
+     "frames": 326,
+     "sinkMm": 5.73,
+     "airMm": 0,
+     "pelvisMm": 3.37
+    },
+    "approach": {
+     "frames": 1688,
+     "sinkMm": 10.55,
+     "airMm": 6.07,
+     "pelvisMm": 35.04
+    },
+    "turn": {
+     "frames": 217,
+     "sinkMm": 5.64,
+     "airMm": 0,
+     "pelvisMm": 6.27
+    },
+    "down": {
+     "frames": 211,
+     "sinkMm": 3.87,
+     "airMm": 0,
+     "pelvisMm": 8.61
+    },
+    "seated": {
+     "frames": 151,
+     "sinkMm": 2.39,
+     "airMm": 0,
+     "pelvisMm": 0
+    },
+    "up": {
+     "frames": 172,
+     "sinkMm": 3.92,
+     "airMm": 0,
+     "pelvisMm": 8.17
+    },
+    "leave": {
+     "frames": 439,
+     "sinkMm": 5.74,
+     "airMm": 7.71,
+     "pelvisMm": 29.44
+    }
+   },
+   "visible": true
+  },
+  {
+   "stature": 1.65,
+   "start": "slope",
+   "frames": 985,
+   "problems": [],
+   "released": 1,
+   "holder": null,
+   "labels": {
+    "approach": {
+     "frames": 84,
+     "sinkMm": 15.4,
+     "airMm": 0,
+     "pelvisMm": 25.76
+    },
+    "turn": {
+     "frames": 219,
+     "sinkMm": 8.86,
+     "airMm": 0,
+     "pelvisMm": 2.73
+    },
+    "down": {
+     "frames": 211,
+     "sinkMm": 2.16,
+     "airMm": 0,
+     "pelvisMm": 7.9
+    },
+    "seated": {
+     "frames": 120,
+     "sinkMm": 1.93,
+     "airMm": 0,
+     "pelvisMm": 0
+    },
+    "up": {
+     "frames": 172,
+     "sinkMm": 2.16,
+     "airMm": 0,
+     "pelvisMm": 7.51
+    },
+    "leave": {
+     "frames": 179,
+     "sinkMm": 8.8,
+     "airMm": 0,
+     "pelvisMm": 24.1
+    }
+   },
+   "visible": true
+  },
+  {
+   "stature": 1.5,
+   "start": "plaza",
+   "frames": 4530,
+   "problems": [],
+   "released": 1,
+   "holder": null,
+   "labels": {
+    "climb": {
+     "frames": 491,
+     "sinkMm": 4.48,
+     "airMm": 13.54,
+     "pelvisMm": 30.09
+    },
+    "descend": {
+     "frames": 835,
+     "sinkMm": 6.58,
+     "airMm": 7.36,
+     "pelvisMm": 33.36
+    },
+    "greet": {
+     "frames": 326,
+     "sinkMm": 5.39,
+     "airMm": 0,
+     "pelvisMm": 3.07
+    },
+    "approach": {
+     "frames": 1688,
+     "sinkMm": 65.08,
+     "airMm": 23.87,
+     "pelvisMm": 50.17
+    },
+    "turn": {
+     "frames": 217,
+     "sinkMm": 5.3,
+     "airMm": 0,
+     "pelvisMm": 5.82
+    },
+    "down": {
+     "frames": 211,
+     "sinkMm": 3.65,
+     "airMm": 1.26,
+     "pelvisMm": 8.41
+    },
+    "seated": {
+     "frames": 151,
+     "sinkMm": 0,
+     "airMm": 0.47,
+     "pelvisMm": 0
+    },
+    "up": {
+     "frames": 172,
+     "sinkMm": 3.71,
+     "airMm": 1.26,
+     "pelvisMm": 7.97
+    },
+    "leave": {
+     "frames": 439,
+     "sinkMm": 5.4,
+     "airMm": 5.79,
+     "pelvisMm": 27.5
+    }
+   },
+   "visible": true
+  },
+  {
+   "stature": 1.85,
+   "start": "plaza",
+   "frames": 4532,
+   "problems": [],
+   "released": 1,
+   "holder": null,
+   "labels": {
+    "climb": {
+     "frames": 491,
+     "sinkMm": 6.41,
+     "airMm": 14.71,
+     "pelvisMm": 45.68
+    },
+    "descend": {
+     "frames": 835,
+     "sinkMm": 8.02,
+     "airMm": 3.88,
+     "pelvisMm": 31.35
+    },
+    "greet": {
+     "frames": 326,
+     "sinkMm": 6.24,
+     "airMm": 0,
+     "pelvisMm": 3.77
+    },
+    "approach": {
+     "frames": 1690,
+     "sinkMm": 49.34,
+     "airMm": 12.27,
+     "pelvisMm": 47.8
+    },
+    "turn": {
+     "frames": 217,
+     "sinkMm": 6.17,
+     "airMm": 0,
+     "pelvisMm": 7.01
+    },
+    "down": {
+     "frames": 211,
+     "sinkMm": 6.98,
+     "airMm": 0,
+     "pelvisMm": 9.58
+    },
+    "seated": {
+     "frames": 151,
+     "sinkMm": 6.63,
+     "airMm": 0,
+     "pelvisMm": 0
+    },
+    "up": {
+     "frames": 172,
+     "sinkMm": 6.98,
+     "airMm": 0,
+     "pelvisMm": 9.1
+    },
+    "leave": {
+     "frames": 439,
+     "sinkMm": 6.24,
+     "airMm": 5.53,
+     "pelvisMm": 30.55
+    }
+   },
+   "visible": true
+  }
+ ],
+ "renderer": "WebGPU"
+}
