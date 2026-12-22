@@ -1,0 +1,80 @@
+{
+ "command": "checks",
+ "mode": "gl",
+ "tier": "low",
+ "headed": false,
+ "node": "v22.19.0",
+ "date": "2026-12-22T06:54:38.511Z",
+ "starts": [],
+ "noManifest": {
+  "done": true,
+  "skipped": [
+   "sit",
+   "walk"
+  ],
+  "fallbacks": [
+   [
+    "keeper.greet",
+    "Failed to fetch"
+   ],
+   [
+    "keeper.turn",
+    "Failed to fetch"
+   ],
+   [
+    "keeper.walk",
+    "Failed to fetch"
+   ]
+  ],
+  "movedMm": 0,
+  "visible": true,
+  "reserved": 0,
+  "crowd": 130,
+  "pageErrors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ "noPack": {
+  "done": true,
+  "skipped": [
+   "sit",
+   "walk"
+  ],
+  "fallbacks": [
+   [
+    "keeper.greet",
+    "Failed to fetch"
+   ],
+   [
+    "keeper.turn",
+    "Failed to fetch"
+   ],
+   [
+    "keeper.walk",
+    "Failed to fetch"
+   ]
+  ],
+  "movedMm": 0,
+  "visible": true,
+  "reserved": 0,
+  "crowd": 130,
+  "pageErrors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ "playerAlone": {
+  "metres": 4.3,
+  "residentWas": null,
+  "errors": []
+ },
+ "playerBeside": {
+  "metres": 4.3,
+  "residentWas": "greet",
+  "errors": []
+ },
+ "ordinary": {
+  "requests": 27,
+  "review": 0,
+  "errors": []
+ }
+}

@@ -1,0 +1,560 @@
+{
+ "shared.short": {
+  "seconds": 75.5,
+  "style": "warm",
+  "clips": [
+   "move.walk",
+   "greet.wave"
+  ],
+  "sittings": 1,
+  "problems": [],
+  "released": 1,
+  "holder": null,
+  "visible": true,
+  "rootMmPerFrame": 171.3,
+  "labels": {
+   "walk": {
+    "seconds": 26.5196,
+    "sinkMm": 6.9,
+    "hangMm": 13.5,
+    "pelvisMmPerFrame": 34.8
+   },
+   "look": {
+    "seconds": 2.505,
+    "sinkMm": 5.3,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 2.9
+   },
+   "greet": {
+    "seconds": 2.9392,
+    "sinkMm": 3.7,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 1.9
+   },
+   "approach": {
+    "seconds": 28.1896,
+    "sinkMm": 65.1,
+    "hangMm": 23.9,
+    "pelvisMmPerFrame": 50.1
+   },
+   "turn": {
+    "seconds": 3.6239,
+    "sinkMm": 5.3,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 5.8
+   },
+   "down": {
+    "seconds": 3.5237,
+    "sinkMm": 3.6,
+    "hangMm": 1.3,
+    "pelvisMmPerFrame": 8.4
+   },
+   "seated": {
+    "seconds": 2.5217,
+    "sinkMm": 0,
+    "hangMm": 0.5,
+    "pelvisMmPerFrame": 0
+   },
+   "up": {
+    "seconds": 2.8724,
+    "sinkMm": 3.2,
+    "hangMm": 1.3,
+    "pelvisMmPerFrame": 8
+   },
+   "leave": {
+    "seconds": 2.9893,
+    "sinkMm": 5.4,
+    "hangMm": 0.7,
+    "pelvisMmPerFrame": 24.2
+   }
+  }
+ },
+ "shared.reference": {
+  "seconds": 75.5,
+  "style": "warm",
+  "clips": [
+   "move.walk",
+   "greet.wave"
+  ],
+  "sittings": 1,
+  "problems": [],
+  "released": 1,
+  "holder": null,
+  "visible": true,
+  "rootMmPerFrame": 171.3,
+  "labels": {
+   "walk": {
+    "seconds": 26.5196,
+    "sinkMm": 12.2,
+    "hangMm": 14.5,
+    "pelvisMmPerFrame": 31.6
+   },
+   "look": {
+    "seconds": 2.505,
+    "sinkMm": 5.7,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 3.2
+   },
+   "greet": {
+    "seconds": 2.9392,
+    "sinkMm": 3.9,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 2
+   },
+   "approach": {
+    "seconds": 28.1896,
+    "sinkMm": 10.6,
+    "hangMm": 6.1,
+    "pelvisMmPerFrame": 35.1
+   },
+   "turn": {
+    "seconds": 3.6239,
+    "sinkMm": 5.6,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 6.3
+   },
+   "down": {
+    "seconds": 3.5237,
+    "sinkMm": 3.9,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 8.6
+   },
+   "seated": {
+    "seconds": 2.5217,
+    "sinkMm": 2.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0
+   },
+   "up": {
+    "seconds": 2.8724,
+    "sinkMm": 3.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 8.2
+   },
+   "leave": {
+    "seconds": 2.9893,
+    "sinkMm": 5.7,
+    "hangMm": 0.7,
+    "pelvisMmPerFrame": 23.9
+   }
+  }
+ },
+ "shared.tall": {
+  "seconds": 75.5,
+  "style": "warm",
+  "clips": [
+   "move.walk",
+   "greet.wave"
+  ],
+  "sittings": 1,
+  "problems": [],
+  "released": 1,
+  "holder": null,
+  "visible": true,
+  "rootMmPerFrame": 171.3,
+  "labels": {
+   "walk": {
+    "seconds": 26.5029,
+    "sinkMm": 8.6,
+    "hangMm": 14.7,
+    "pelvisMmPerFrame": 45.7
+   },
+   "look": {
+    "seconds": 2.505,
+    "sinkMm": 6.2,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 3.6
+   },
+   "greet": {
+    "seconds": 2.9392,
+    "sinkMm": 4.2,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 2.3
+   },
+   "approach": {
+    "seconds": 28.223,
+    "sinkMm": 49.3,
+    "hangMm": 12.3,
+    "pelvisMmPerFrame": 47.8
+   },
+   "turn": {
+    "seconds": 3.6239,
+    "sinkMm": 6.2,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 7
+   },
+   "down": {
+    "seconds": 3.5237,
+    "sinkMm": 7,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 9.6
+   },
+   "seated": {
+    "seconds": 2.5217,
+    "sinkMm": 6.6,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0
+   },
+   "up": {
+    "seconds": 2.8724,
+    "sinkMm": 7,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 9.1
+   },
+   "leave": {
+    "seconds": 2.9893,
+    "sinkMm": 6.2,
+    "hangMm": 0.8,
+    "pelvisMmPerFrame": 23.9
+   }
+  }
+ },
+ "second.short": {
+  "seconds": 42.2,
+  "style": "reserved",
+  "clips": [
+   "greet.wave",
+   "move.walk"
+  ],
+  "sittings": 2,
+  "problems": [],
+  "released": 2,
+  "holder": null,
+  "visible": true,
+  "rootMmPerFrame": 20.9,
+  "labels": {
+   "greet": {
+    "seconds": 7.3146,
+    "sinkMm": 14.1,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0.5
+   },
+   "approach": {
+    "seconds": 2.8056,
+    "sinkMm": 8.2,
+    "hangMm": 3.7,
+    "pelvisMmPerFrame": 34.2
+   },
+   "turn": {
+    "seconds": 7.3146,
+    "sinkMm": 8.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 4.8
+   },
+   "down": {
+    "seconds": 7.0474,
+    "sinkMm": 1.7,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 8.5
+   },
+   "seated": {
+    "seconds": 3.0227,
+    "sinkMm": 1.1,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0
+   },
+   "up": {
+    "seconds": 5.7448,
+    "sinkMm": 1.7,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 8.1
+   },
+   "leave": {
+    "seconds": 5.9786,
+    "sinkMm": 8.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 24.1
+   },
+   "walk": {
+    "seconds": 0.5344,
+    "sinkMm": 3.8,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0.9
+   },
+   "look": {
+    "seconds": 2.505,
+    "sinkMm": 3.8,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 2.1
+   }
+  }
+ },
+ "second.reference": {
+  "seconds": 42.2,
+  "style": "reserved",
+  "clips": [
+   "greet.wave",
+   "move.walk"
+  ],
+  "sittings": 2,
+  "problems": [],
+  "released": 2,
+  "holder": null,
+  "visible": true,
+  "rootMmPerFrame": 20.9,
+  "labels": {
+   "greet": {
+    "seconds": 7.3146,
+    "sinkMm": 15.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0.5
+   },
+   "approach": {
+    "seconds": 2.8056,
+    "sinkMm": 7.5,
+    "hangMm": 2.4,
+    "pelvisMmPerFrame": 32
+   },
+   "turn": {
+    "seconds": 7.3146,
+    "sinkMm": 8.8,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 3.6
+   },
+   "down": {
+    "seconds": 7.0474,
+    "sinkMm": 2.2,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 7.9
+   },
+   "seated": {
+    "seconds": 3.0227,
+    "sinkMm": 1.9,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0
+   },
+   "up": {
+    "seconds": 5.7448,
+    "sinkMm": 2.2,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 7.5
+   },
+   "leave": {
+    "seconds": 5.9786,
+    "sinkMm": 8.8,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 24.1
+   },
+   "walk": {
+    "seconds": 0.5344,
+    "sinkMm": 4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 1
+   },
+   "look": {
+    "seconds": 2.505,
+    "sinkMm": 4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 2.3
+   }
+  }
+ },
+ "second.tall": {
+  "seconds": 42.2,
+  "style": "reserved",
+  "clips": [
+   "greet.wave",
+   "move.walk"
+  ],
+  "sittings": 2,
+  "problems": [],
+  "released": 2,
+  "holder": null,
+  "visible": true,
+  "rootMmPerFrame": 20.9,
+  "labels": {
+   "greet": {
+    "seconds": 7.3146,
+    "sinkMm": 17.1,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0.6
+   },
+   "approach": {
+    "seconds": 2.8056,
+    "sinkMm": 19.4,
+    "hangMm": 2.5,
+    "pelvisMmPerFrame": 29.5
+   },
+   "turn": {
+    "seconds": 7.3146,
+    "sinkMm": 13.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 4.8
+   },
+   "down": {
+    "seconds": 7.0474,
+    "sinkMm": 4.1,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 10.6
+   },
+   "seated": {
+    "seconds": 3.0227,
+    "sinkMm": 3.8,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 0
+   },
+   "up": {
+    "seconds": 5.7448,
+    "sinkMm": 4.1,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 10.1
+   },
+   "leave": {
+    "seconds": 5.9786,
+    "sinkMm": 7.6,
+    "hangMm": 1.2,
+    "pelvisMmPerFrame": 24.1
+   },
+   "walk": {
+    "seconds": 0.5344,
+    "sinkMm": 4.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 1.1
+   },
+   "look": {
+    "seconds": 2.505,
+    "sinkMm": 4.4,
+    "hangMm": 0,
+    "pelvisMmPerFrame": 2.5
+   }
+  }
+ },
+ "cancel.reference": {
+  "walk.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 1.2,
+   "onGroundMm": 0,
+   "clear": 0.46
+  },
+  "walk.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  },
+  "greet.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 0,
+   "pelvisMmPerFrame": 0.2,
+   "onGroundMm": 0,
+   "clear": 4.02
+  },
+  "greet.release": {
+   "reached": true,
+   "holder": null,
+   "released": 0
+  },
+  "approach.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 0.2,
+   "onGroundMm": 0,
+   "clear": 4.02
+  },
+  "approach.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  },
+  "turn.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 4.6,
+   "onGroundMm": 0,
+   "clear": 0.04
+  },
+  "turn.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  },
+  "down.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 1.3,
+   "onGroundMm": 0,
+   "clear": 0.04
+  },
+  "down.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  },
+  "seated.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 8.2,
+   "onGroundMm": 0,
+   "clear": 0.04
+  },
+  "seated.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  },
+  "up.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 8.2,
+   "onGroundMm": 0,
+   "clear": 0.04
+  },
+  "up.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  },
+  "leave.cancel": {
+   "reached": true,
+   "free": true,
+   "holder": null,
+   "released": 1,
+   "pelvisMmPerFrame": 3.3,
+   "onGroundMm": 0,
+   "clear": 0.04
+  },
+  "leave.release": {
+   "reached": true,
+   "holder": null,
+   "released": 1
+  }
+ },
+ "benches.reference": {
+  "benches": 20,
+  "crowdUses": [
+   0,
+   6,
+   9,
+   13,
+   3,
+   10,
+   17
+  ],
+  "demonstrationBench": {
+   "bench": 16,
+   "metres": 0.45
+  },
+  "shared": false
+ },
+ "blocked.reference": {
+  "blockedReason": "Something stands in front of the seat",
+  "blockedPlan": null,
+  "secondWhileHeld": null,
+  "afterRelease": true,
+  "released": 1
+ }
+}

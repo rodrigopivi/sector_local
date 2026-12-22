@@ -1,0 +1,11 @@
+{
+  "note": "Action sequences for the QA_31 review. director.mjs plays any of them. x and z are plaza metres. 'shared' is the GEN_44 route. 'second' differs only in this data: other style, order, place and seat.",
+  "shared": {"style": "warm", "start": [43.8, -63.5], "yaw": 0, "people": [[44.7, -60]], "steps": [
+    {"do": "walk", "to": "steps"}, {"do": "walk", "to": [[43.6, -60]]}, {"do": "look", "at": [44.7, -60]}, {"do": "greet"},
+    {"do": "sit", "seat": "plaza.bench", "via": [[42.4, -57.6], [42.4, -52], [42, -33]], "rest": 2.5}, {"do": "walk", "to": [[41.6, -24]]}]},
+  "second": {"style": "reserved", "start": "slope.block", "yaw": 0, "people": [], "steps": [
+    {"do": "greet"}, {"do": "sit", "seat": "slope.block", "rest": 2}, {"do": "walk", "to": "start"}, {"do": "look", "at": [84, -430]}, {"do": "greet"},
+    {"do": "sit", "seat": "slope.block", "rest": 1}, {"do": "walk", "to": "start"}]},
+  "bench": {"style": "warm", "start": [42, -33], "yaw": 3.1416, "people": [], "steps": [
+    {"do": "greet"}, {"do": "sit", "seat": "plaza.bench", "rest": 2}, {"do": "walk", "to": [[41.6, -24]]}]}
+}
