@@ -20,13 +20,13 @@ A resident playing the GEN_42 walk now sets its shoes on the installed city grou
 
 ## Results
 
-Headless, 60 Hz, 1.25 m/s. Each figure is the worst of the three bodies (1.50, 1.65 and 1.85 m) after the first half second, given as **raw clip / corrected / crowd gait**. The crowd gait is a copy of the `src/pedestrians.ts` formula on the same resident: the procedural control. Only the lowest 3 cm of each shoe is measured. `results.json` has every body and both Cathedral sides.
+Headless, 60 Hz, 1.25 m/s. Each figure is the worst of the three bodies (1.50, 1.65 and 1.85 m) after the first half second, given as **raw clip / corrected / crowd gait**. The crowd gait is a copy of the `src/pedestrians.ts` formula on the same resident: the procedural control. Only the lowest 3 cm of each shoe is measured. `results.json` has every body and both Cathedral sides. Corrected during GEN_44: the sidewalk was first labelled 9%, which is the average over the route including its level ends.
 
 | Route | Slip mm | Sink mm | Gap mm | Contact frames with a gap % | Knee speed °/s | Pelvis mm per frame |
 |---|---|---|---|---|---|---|
 | Level | 27 / 17 / 14 | 5 / 4 / 10 | 11 / 6 / 2 | 39 / 7 / 0 | 606 / 701 / 868 | 5 / 5 / 15 |
-| 9% sidewalk up | 31 / 20 / 13 | 65 / 8 / 11 | 69 / 20 / 2 | 44 / 8 / 0 | 606 / 777 / 1542 | 7 / 18 / 36 |
-| 9% sidewalk down | 36 / 22 / 16 | 49 / 9 / 12 | 59 / 6 / 2 | 43 / 14 / 0 | 606 / 1804 / 1152 | 9 / 18 / 23 |
+| 14.7% sidewalk up | 31 / 20 / 13 | 65 / 8 / 11 | 69 / 20 / 2 | 44 / 8 / 0 | 606 / 777 / 1542 | 7 / 18 / 36 |
+| 14.7% sidewalk down | 36 / 22 / 16 | 49 / 9 / 12 | 59 / 6 / 2 | 43 / 14 / 0 | 606 / 1804 / 1152 | 9 / 18 / 23 |
 | Curb up | 27 / 22 / 14 | 113 / 5 / 10 | 121 / 14 / 2 | 41 / 10 / 0 | 606 / 1982 / 3040 | 113 / 19 / 112 |
 | Curb down | 27 / 37 / 17 | 112 / 8 / 14 | 115 / 44 / 5 | 35 / 7 / 13 | 606 / 2199 / 2966 | 114 / 28 / 110 |
 | Side steps up | 27 / 21 / 17 | 132 / 10 / 42 | 125 / 25 / 2 | 38 / 9 / 0 | 606 / 2753 / 3179 | 119 / 21 / 126 |

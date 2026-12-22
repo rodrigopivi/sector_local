@@ -150,7 +150,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 **First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
 
-**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 to GEN_43, GEN_48 and GEN_49 are complete. Next, connect GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
+**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 to GEN_44, GEN_48 and GEN_49 are complete. Next, review the result at QA_31. The wardrobe and expression experiments can arrive separately.
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|
@@ -160,7 +160,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_41](done/GEN_41_COMPILE_SHARED_MOTION_CLIPS.md) | GEN_39, GEN_40 | Compile shared motion clips |
 | [GEN_42](done/GEN_42_RESOLVE_SEMANTIC_CHARACTER_ACTIONS.md) | GEN_41, SZ_01, GEN_07 | Resolve semantic character actions |
 | [GEN_43](done/GEN_43_CORRECT_RESIDENT_FOOT_CONTACT.md) | GEN_42, ANIM_06, ART_18 | Correct resident foot contact |
-| [GEN_44](in-progress/GEN_44_ALIGN_SITTING_WITH_SEAT_ANCHORS.md) | GEN_43 | Align sitting with seat anchors |
+| [GEN_44](done/GEN_44_ALIGN_SITTING_WITH_SEAT_ANCHORS.md) | GEN_43 | Align sitting with seat anchors |
 | [GEN_45](todo/GEN_45_EVALUATE_AUTOMATIC_GARMENT_FITTING.md) | GEN_14, GEN_38, GEN_39 | Evaluate automatic garment fitting |
 | [GEN_46](todo/GEN_46_FIT_GNM_HEADS_ACROSS_BODY_VARIANTS.md) | GEN_27, GEN_45 | Fit GNM heads across body variants |
 | [GEN_47](todo/GEN_47_VARY_EMOTIONAL_CHARACTER_PERFORMANCES.md) | GEN_42, GEN_36, GEN_29 | Vary emotional character performances |
