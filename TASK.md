@@ -4,7 +4,7 @@ The [product plan](GAME_DESIGN_PLAN.md) defines campaign scope and mission order
 
 ## 1. Vision
 
-Build a recognizable, photorealistic downtown for a Spanish-first third-person browser adventure with switchable aim perspectives. The reusable Sector Zone runtime interprets the Arequipa pack. Prioritize place, enjoyable controls and smooth desktop and mobile play. The current build is a traversal preview. The five-Part progression prototype remains a development fixture.
+Build a recognizable, photorealistic downtown for a Spanish-first third-person browser adventure with switchable aim perspectives. The reusable Sector Zone runtime interprets the Arequipa pack. Prioritize place, enjoyable controls and smooth desktop and landscape-only mobile play. On mobile, require landscape before entry and pause in portrait until the player rotates back. The current build is a traversal preview. The five-Part progression prototype remains a development fixture.
 
 ## 2. The setting
 
