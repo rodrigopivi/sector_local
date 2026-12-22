@@ -1,3 +1,4 @@
+import {interactionRadius,waypoint} from './waypoint'
 import {mountPlaza,type PlazaHost} from './cleanPlaza'
 import type {Threat} from '../../pigeons'
 import './opening.css'
@@ -46,7 +47,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     return p?Math.hypot(p.x-anchor.x,p.z-anchor.z):Infinity
   }
   function near(){
-    return walk.onFoot&&!walk.paused&&distance()<=2&&Math.abs(walk.feet!.y-.055)<.3
+    return walk.onFoot&&!walk.paused&&distance()<=interactionRadius&&Math.abs(walk.feet!.y-.055)<.3
   }
   function leave(){
     const token=game.read().token
@@ -75,6 +76,7 @@ export function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
   const {id,anchor,completed,checkpoint}=session
   if(id==='M01')return mountPlaza(walk,session,host)
+  const pin=waypoint(host.scene,host.camera,session)
   const replay=completed.includes(id)
   const touch=matchMedia('(pointer: coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const card=document.createElement('section')
@@ -135,5 +137,5 @@ export function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting
   })
   document.body.append(card)
   localize(draw)
-  return {birds:undefined,update:(_dt:number,_nearby:Threat|null)=>draw()}
+  return {birds:undefined,update:(_dt:number,_nearby:Threat|null)=>{pin.update(walk.feet,walk.paused);draw()}}
 }
