@@ -3,7 +3,8 @@
 Milestone: A3
 Depends on: ART_03, UI_01, QA_28, CORE_23, GEN_34
 Priority: required
-Owner: unassigned
+Owner: codex
+Writes: src/loading.ts, src/quality.ts, src/main.ts, src/cities/arequipa/start.ts, src/plaza.ts, src/fountain.ts, src/renderer.ts, src/settings.ts, src/style.css, src/walk.ts, tests/core_05.test.mjs, tasks/evidence/CORE_05, README.md
 Blocked by: none
 
 ## Outcome
