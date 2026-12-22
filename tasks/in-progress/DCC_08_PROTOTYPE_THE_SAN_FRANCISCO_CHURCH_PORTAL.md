@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: DCC_04, DCC_05, DCC_13, ENV_36, SZ_01
 Priority: optional
-Owner: unassigned
-Writes: assets-source/blender/architecture/sanFrancisco, tools/blender/portal, src/sanFrancisco/portalStudy.ts, tests/dcc_08.test.mjs, tasks/evidence/DCC_08
+Owner: codex
+Writes: assets-source/blender/architecture/sanFrancisco, tools/blender/portal, src/sanFrancisco/portalStudy.ts, src/sanFrancisco/church.ts, src/plaza.ts, src/walk.ts, content/assets/sanFrancisco, tests/dcc_08.test.mjs, tasks/evidence/DCC_08
 Blocked by: none
 
 ## Outcome
