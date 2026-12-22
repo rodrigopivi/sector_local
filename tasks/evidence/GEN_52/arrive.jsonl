@@ -1,2 +1,10 @@
-{"mode":"gpu","errors":[],"enters":9.6,"inView":22.6,"greets":27}
-{"mode":"gl","errors":[],"enters":10.7,"inView":23.8,"greets":28.2}
+{"mode":"gpu","name":"looksRight","errors":[],"waveAfter":16.9,"cameInAt":9.7,"poppedIn":false,"gap":5.5,"onScreen":true}
+{"mode":"gpu","name":"looksBack","errors":[],"waveAfter":17.6,"cameInAt":9,"poppedIn":false,"gap":3.6,"onScreen":true}
+{"mode":"gpu","name":"waits","errors":[],"waveAfter":19,"cameInAt":9.7,"poppedIn":false,"gap":3.8,"onScreen":true}
+{"mode":"gpu","name":"wanders","errors":[],"waveAfter":14.1,"cameInAt":8.7,"poppedIn":false,"gap":7.9,"onScreen":true}
+{"mode":"gpu","name":"walksAtOnce","errors":[],"waveAfter":18.1,"cameInAt":9.6,"poppedIn":false,"gap":2.5,"onScreen":true}
+{"mode":"gl","name":"looksRight","errors":[],"waveAfter":19.5,"cameInAt":9.7,"poppedIn":false,"gap":5.5,"onScreen":true}
+{"mode":"gl","name":"looksBack","errors":[],"waveAfter":20.2,"cameInAt":9,"poppedIn":false,"gap":3.6,"onScreen":true}
+{"mode":"gl","name":"waits","errors":[],"waveAfter":21.6,"cameInAt":9.7,"poppedIn":false,"gap":3.8,"onScreen":true}
+{"mode":"gl","name":"wanders","errors":[],"waveAfter":15.4,"cameInAt":8,"poppedIn":false,"gap":7.2,"onScreen":true}
+{"mode":"gl","name":"walksAtOnce","errors":[],"waveAfter":19.2,"cameInAt":9.6,"poppedIn":false,"gap":2.5,"onScreen":true}

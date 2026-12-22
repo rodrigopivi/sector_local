@@ -1,0 +1,44 @@
+{
+ "mode": "gpu",
+ "tier": "low",
+ "load": "4.4",
+ "before": {
+  "frames": 419,
+  "p50": 16.7,
+  "p95": 16.7,
+  "worst": 16.8,
+  "cpu50": 8.1,
+  "cpu95": 8.5,
+  "cpuWorst": 9.1
+ },
+ "loading": {
+  "frames": 240,
+  "p50": 16.7,
+  "p95": 16.7,
+  "worst": 16.8,
+  "cpu50": 8.3,
+  "cpu95": 8.7,
+  "cpuWorst": 11
+ },
+ "with": {
+  "frames": 419,
+  "p50": 16.7,
+  "p95": 16.7,
+  "worst": 16.8,
+  "cpu50": 8.3,
+  "cpu95": 8.7,
+  "cpuWorst": 9.1
+ },
+ "doing": "walk",
+ "after": {
+  "frames": 419,
+  "p50": 16.7,
+  "p95": 16.7,
+  "worst": 16.8,
+  "cpu50": 8.3,
+  "cpu95": 8.6,
+  "cpuWorst": 9
+ },
+ "renderer": null,
+ "errors": []
+}
