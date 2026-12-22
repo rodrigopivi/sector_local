@@ -37,7 +37,7 @@ export const estimates = {
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()
-export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marketBuildings>[1]) {
+export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marketBuildings>[1],stage?:(n:number)=>Promise<void>) {
   const scene = new Scene()
   const camera = new PerspectiveCamera(56,1,.25,42000)
   // Batch each shared shape, including differently colored instances.
@@ -73,7 +73,9 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const street=new Mesh(road,weathered(paving,true))
   street.receiveShadow=true
   scene.add(street)
+  await stage?.(3)
   const garden=await gardens(slabs)
+  await stage?.(4)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   const west=buildCatalina(sillar,garden.plantTrees)
   const cross=crossBuildings(sillar)
@@ -180,9 +182,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       place(cube,ivory,(x+u)/2,.151,(z+v)/2,Math.hypot(x-u,z-v)+.06,.242,.18,Math.atan2(z-v,u-x))
     }
   }
+  await stage?.(5)
   const pileta=await fountain(sillar,estimates.statueYaw,detailed)
   scene.add(pileta.root)
   scene.environment=pileta.env
+  await stage?.(6)
 
   const arcadeBounds=new Map<Object3D,Box3>()
   const cathedralFrame=new Matrix4()
@@ -244,7 +248,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   let rain:ReturnType<typeof import('./rain').createRain>|undefined
   // Replace the complete material at once. A rain toggle during download
   // must keep using the wet shader, including its new roughness sampler.
-  function replacePaving(source:MeshStandardMaterial){
+  function replacePaving(source:MeshStandardMaterial=paving){
     const next=weathered(source,true)
     next.emissiveNode=passagePools().add(pools)
     if(rain)rain.replaceRoad(next)
@@ -252,9 +256,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       street.material.dispose()
       street.material=next
     }
-    for(const map of [paving.map,paving.normalMap,paving.roughnessMap])map?.dispose()
-    paving.dispose()
-    source.dispose()
+    // Both source map sets are shared across switches for this scene's lifetime.
   }
   let ready:Promise<void>|undefined,loading:Promise<void>|undefined
   let revision=0

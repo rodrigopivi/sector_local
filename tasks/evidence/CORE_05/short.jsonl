@@ -1,0 +1,2 @@
+{"backend":"WebGL 2","first":19712207,"total":24984724,"z":31.870052142857013,"frames":270,"frameMedianMs":16.7,"frameP95Ms":33.4,"frameMaxMs":549.9,"cpuMaxMs":536.4,"drawsMedian":525,"drawsMax":541,"cpuMedianMs":8.1,"cpuP95Ms":9.7,"errors":[]}
+{"backend":"WebGPU","first":16564917,"total":24984724,"z":31.907012142856953,"frames":271,"frameMedianMs":16.7,"frameP95Ms":33.3,"frameMaxMs":150,"cpuMaxMs":119.7,"drawsMedian":530,"drawsMax":541,"cpuMedianMs":8.3,"cpuP95Ms":9.2,"errors":[]}
