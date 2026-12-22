@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: UI_02
 Priority: required
 Owner: codex
-Writes: src/orientation.ts, tests/orientation.test.mjs, README.md, src/settings.ts, src/language.ts, src/main.ts, src/walk.ts, src/tour.ts, src/lighting.ts, src/sunrise.ts, src/cities/arequipa/start.ts, src/cities/arequipa/market.ts, src/generative/city/encounter.ts, src/style.css, tests/settings.test.mjs, tasks/evidence/UI_01
+Writes: src/orientation.ts, tests/traversal.test.mjs, README.md, src/settings.ts, src/language.ts, src/main.ts, src/walk.ts, src/tour.ts, src/lighting.ts, src/sunrise.ts, src/cities/arequipa/start.ts, src/cities/arequipa/market.ts, src/generative/city/encounter.ts, src/style.css, tests/settings.test.mjs, tasks/evidence/UI_01
 Blocked by: none
 
 ## Outcome
