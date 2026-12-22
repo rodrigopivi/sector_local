@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SZ_01, CORE_22
 Priority: required
-Owner: unassigned
+Owner: codex
 Writes: src/generative/capabilities, content/cities/arequipa/profiles, tests/sz_02.test.mjs, tasks/evidence/SZ_02
 Blocked by: none
 
