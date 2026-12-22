@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_24
 Priority: optional
 Owner: iris
-Writes: src/lighting.ts, src/renderer.ts, src/shadowHold.ts, src/quality.ts, src/residents/model.ts, src/pedestrians.ts, src/fountain.ts, src/traversal.ts, src/cities/arequipa/start.ts, tests/core_27.test.mjs, tasks/evidence/CORE_27
+Writes: src/lighting.ts, src/renderer.ts, src/shadowHold.ts, src/quality.ts, src/residents/model.ts, src/pedestrians.ts, src/fountain.ts, src/traversal.ts, src/cities/arequipa/start.ts, tests/core_27.test.mjs, tests/gen_07.test.mjs, tasks/evidence/CORE_27
 Blocked by: none
 
 ## Outcome
