@@ -13,6 +13,10 @@ export function preferred(query:string|null):Mode {
   return 'auto'
 }
 
+// Drawn pixels per CSS pixel. The processor limits phones, not their pixels,
+// and their small dense screens look blurred at one (CORE_25).
+export const pixelCap=(tier:Tier,touch:boolean)=>touch||tier==='high'?2:tier==='medium'?1.5:1
+
 export function qualityPolicy(initial:Mode,touch:boolean){
   let mode=initial
   let tier:Tier=mode==='auto'?(touch?'low':'high'):mode

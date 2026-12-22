@@ -1,5 +1,5 @@
 import {loading,fallback} from '../../loading'
-import {qualityPolicy,pavingStream} from '../../quality'
+import {pixelCap,qualityPolicy,pavingStream} from '../../quality'
 import {localize,text} from '../../language'
 import { ambience } from '../../ambience'
 import { cathedral, groundSampler } from '../../traversal'
@@ -90,7 +90,8 @@ async function start({renderer,status,spawn,params}:CityContext) {
     compiling++
     return work.finally(()=>{compiling--})
   }
-  const lighting=lightPlaza(renderer,scene,camera,reflections,(active,gradual)=>setRain(active,gradual,compile))
+  const touch=matchMedia('(pointer: coarse)')
+  const lighting=lightPlaza(renderer,scene,camera,reflections,(active,gradual)=>setRain(active,gradual,compile),()=>touch.matches)
   if(params.has('rainAudit')){
     renderer.domElement.addEventListener('sample',()=>lighting.render())
   }
@@ -138,7 +139,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }
     await lighting.waitForPipeline(root,passes)
   }
-  const touch=matchMedia('(pointer: coarse)')
   const policy=qualityPolicy(walk.quality,touch.matches)
   const data=renderer.domElement.dataset
   data.quality=policy.tier
@@ -164,7 +164,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     resize()
   }
   const backend=displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
-    scale:()=>walk.scale,pixelCap:()=>policy.tier==='low'?1:policy.tier==='medium'?1.5:2,bind:fn=>{resize=fn},
+    scale:()=>walk.scale,pixelCap:()=>pixelCap(policy.tier,touch.matches),bind:fn=>{resize=fn},
   })
   localize(en=>status.textContent=(en?'Preview · ':'Maqueta · ')+backend)
   // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
@@ -341,7 +341,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       const framing=encounter?.update(dt)
-      lighting.render(moved||framing)
+      lighting.render(moved||framing?'moving':false)
       drawn()
       // Tour presets can jump directly into a draw whose WebGPU pipeline is
       // still being compiled. Warm both streets from the walking spawn only.

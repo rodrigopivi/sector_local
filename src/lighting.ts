@@ -3,15 +3,16 @@ import { fixtures } from './fixtureLight'
 import { leafSun, leafStrength } from './vegetation'
 import {
   Color, DataTexture, DirectionalLight, Fog,
-  HemisphereLight, LinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  HemisphereLight, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   PointLight, PostProcessing, RedFormat, RepeatWrapping, Vector3,
-  type Object3D, type PerspectiveCamera, type Scene, type WebGPURenderer,
+  type Object3D, type OrthographicCamera, type PerspectiveCamera, type Scene, type WebGPURenderer,
 } from 'three/webgpu'
 import { mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
 import { drawFrame } from './renderer'
+import { shadowHold, type Box } from './shadowHold'
 
 const moods=[
   {label:'Amanecer',top:0x528dc6,horizon:0xcadcf1,cloud:.16,sun:0xffdfb8,key:3.4,sky:0xe6f3ff,fill:.89,
@@ -68,10 +69,33 @@ export class PlazaShadows extends CSMShadowNode {
   override setup(builder: Parameters<CSMShadowNode['setup']>[0]) {
     return this.expression ??= super.setup(builder)
   }
+
+  // What each layer has to cover for the current view, in light space. The
+  // shader blends neighbouring layers a little beyond each split.
+  slices():Box[]{
+    const {light,camera,frustums,breaks,maxFar}=this as unknown as {light:DirectionalLight,camera:PerspectiveCamera,
+      frustums:{vertices:{near:Vector3[],far:Vector3[]}}[],breaks:number[],maxFar:number}
+    const toLight=new Matrix4().lookAt(light.position,light.target.position,new Vector3(0,1,0)).invert().multiply(camera.matrixWorld)
+    const v=new Vector3()
+    return frustums.map(({vertices},i)=>{
+      const b:Box={x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity,z0:Infinity,z1:-Infinity}
+      for(const p of [...vertices.near,...vertices.far]){
+        v.copy(p).applyMatrix4(toLight)
+        b.x0=Math.min(b.x0,v.x);b.x1=Math.max(b.x1,v.x)
+        b.y0=Math.min(b.y0,v.y);b.y1=Math.max(b.y1,v.y)
+        b.z0=Math.min(b.z0,v.z);b.z1=Math.max(b.z1,v.z)
+      }
+      const edge=i===frustums.length-1?breaks[i-1]??0:breaks[i]!
+      const blend=.125*edge*edge*Math.min(maxFar,camera.far)
+      b.x0-=blend;b.x1+=blend;b.y0-=blend;b.y1+=blend
+      return b
+    })
+  }
 }
 
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
-                           reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean,gradual?:boolean)=>Promise<void>){
+                           reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean,gradual?:boolean)=>Promise<void>,
+                           keepShadows:()=>boolean=()=>false){
   const sun=new DirectionalLight(),fill=new HemisphereLight()
   sun.position.set(86,55,56)
   leafSun.value.copy(sun.position).normalize()
@@ -80,7 +104,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   sun.shadow.camera.far=530
   sun.shadow.normalBias=.056
   sun.shadow.bias=-.00013
-  const cascades:CSMShadowNode=new PlazaShadows(sun,{cascades:3,maxFar:185,lightMargin:170})
+  const cascades=new PlazaShadows(sun,{cascades:3,maxFar:185,lightMargin:170})
   cascades.fade=true
   Object.assign(sun.shadow,{shadowNode:cascades})
   scene.add(sun,fill)
@@ -271,24 +295,40 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     }
   }
   let redo=false
-  function render(cameraChanged=false){
+  const hold=shadowHold()
+  const toSun=new Matrix4().lookAt(sun.position,sun.target.position,new Vector3(0,1,0)).invert()
+  // 'moving' is an ordinary step of the camera. true asks for everything anew.
+  function render(change:boolean|'moving'=false){
     if(pending?.parent)return
     // A failed frame may have left a shadow map half drawn.
-    cameraChanged||=redo
+    if(redo)change=true
+    const keep=keepShadows()
+    if(change===true || !keep)hold.reset()
+    const cameraChanged=!!change
     // Blend the longer vista in along the east approach only.
     const {x,z}=camera.position
     const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(Math.abs(x)-40)/17))
     fog.far=localFar+(640-localFar)*corridor
     if(cameraChanged)camera.updateMatrixWorld()
-    if(cameraChanged && cascades.camera){
+    if((cameraChanged||keep) && cascades.camera){
       cascades.updateFrustums()
+      const boxes=keep?cascades.slices():[]
+      const draw=keep?hold.pick(cameraChanged,boxes):cascades.lights.map((_,i)=>i)
       // r180 positions cascade lights after the scene matrix pass. Sync both
       // matrices before caching so a new view never uses the previous view's shadows.
-      ;(cascades as CSMShadowNode & {updateBefore():void}).updateBefore()
-      for(const light of cascades.lights){
+      ;(cascades as unknown as {updateBefore():void}).updateBefore()
+      for(const i of draw){
+        const light=cascades.lights[i]!
         light.updateMatrixWorld()
         light.target.updateMatrixWorld()
-        if(light.shadow)light.shadow.needsUpdate=true
+        if(!light.shadow)continue
+        light.shadow.needsUpdate=true
+        if(keep){
+          const {right:half,far}=light.shadow.camera as OrthographicCamera
+          const at=light.position.clone().applyMatrix4(toSun)
+          // The far layer can be deeper than its map. Allow it some drift.
+          hold.drawn(i,{x:at.x,y:at.y,half,top:at.z,depth:Math.max(far,at.z-boxes[i]!.z0+40)})
+        }
       }
     }
     redo=true

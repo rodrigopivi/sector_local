@@ -7,7 +7,10 @@ ColorManagement.enabled = true
 
 export async function createRenderer(canvas: HTMLCanvasElement) {
   const forceWebGL = !navigator.gpu
-  const renderer = new WebGPURenderer({ canvas, forceWebGL, antialias: true, trackTimestamp: new URLSearchParams(location.search).has('measure') })
+  // The city is drawn to a texture and copied to the canvas, so smoothing the
+  // canvas edges changes nothing there. Save phones its memory.
+  const antialias = !matchMedia('(pointer: coarse)').matches
+  const renderer = new WebGPURenderer({ canvas, forceWebGL, antialias, trackTimestamp: new URLSearchParams(location.search).has('measure') })
   // Three retries on WebGL 2 if adapter or device acquisition fails.
   try {
     await renderer.init()
@@ -16,7 +19,7 @@ export async function createRenderer(canvas: HTMLCanvasElement) {
     // A late failure can leave the first canvas bound to a WebGPU context.
     const fresh = canvas.cloneNode(false) as HTMLCanvasElement
     canvas.replaceWith(fresh)
-    const fallback = new WebGPURenderer({ canvas: fresh, forceWebGL: true, antialias: true })
+    const fallback = new WebGPURenderer({ canvas: fresh, forceWebGL: true, antialias })
     await fallback.init()
     return configure(fallback)
   }
