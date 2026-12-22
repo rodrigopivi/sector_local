@@ -1,3 +1,4 @@
+import type {CameraAccess} from './generative/capabilities'
 import {needsRotation} from './orientation'
 import {localize,text} from './language'
 import {marketName} from './mercaderes/route'
@@ -21,6 +22,7 @@ export interface Encounter {
   obstacles:Block[]
   interact:()=>boolean
   prompt:()=>string
+  cameraAccess?:()=>CameraAccess
   leave?:()=>void
   onFootOnly?:()=>boolean
 }
@@ -56,7 +58,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   document.body.append(toggle,hud,pause)
   const stick=hud.querySelector<HTMLButtonElement>('.pad')!
   const notice=hud.querySelector('output')!
-  const audit=new URLSearchParams(location.search).has('walkAudit')
+  const params=new URLSearchParams(location.search)
+  const audit=params.has('walkAudit')
+  const lab=params.get('camera')==='lab'&&params.has('play')&&!params.has('campaign')&&!params.has('pilot')
   const near=camera.near
   let noticeTime=0
   let message=''
@@ -95,12 +99,14 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   /** Get on the nearest parked bicycle in reach, if any. */
   function getOn(){
     if(!player || encounter?.onFootOnly?.() || !ride.nearest(player.feet) || !ride.mount(player.feet,actor))return false
+    resetSight()
     player.stop()
     setRiding(true)
     return true
   }
   const actions=actionState((action,pressed)=>{
     if(!player)return
+    if(action==='aim')rig?.sight.hold(pressed)
     if(pressed && action==='interact'){
       if(ride.riding){
         if(ride.dismount()==='moving')announce('Frena del todo para bajarte.')
@@ -166,6 +172,48 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   document.addEventListener('visibilitychange',clear)
   const canvas=document.querySelector('canvas')!
   const hint=hud.querySelector('span')!
+  const views=document.createElement('div')
+  views.className='view-controls'
+  views.innerHTML='<button class="view-cycle"></button><button class="view-side"></button><button class="view-zoom"></button><i></i>'
+  hud.append(views)
+  const cycle=views.querySelector<HTMLButtonElement>('.view-cycle')!
+  const swap=views.querySelector<HTMLButtonElement>('.view-side')!
+  const magnify=views.querySelector<HTMLButtonElement>('.view-zoom')!
+  function zoomLabel(){
+    magnify.textContent=(rig?.sight.magnification??1)>1?'1×':'2×'
+  }
+  magnify.onclick=()=>{
+    magnify.blur()
+    if(!rig||pause.open||suspended||needsRotation()||rig.sight.mode==='third')return
+    rig.sight.toggleZoom()
+    zoomLabel()
+    changed=true
+  }
+  let previousView=''
+  function drawSight(){
+    const sight=rig?.sight
+    const mode=sight&&sight.access!=='none'?sight.mode:''
+    if(mode===previousView)return
+    previousView=mode
+    zoomLabel()
+    views.dataset.mode=mode
+    cycle.textContent=mode==='third'?'3PP':mode.toUpperCase()
+    cycle.disabled=sight?.access==='forced'
+  }
+  function resetSight(){
+    rig?.sight.allow('none')
+    actor.root.visible=true
+    drawSight()
+  }
+  function switchSight(side:boolean){
+    if(!rig||pause.open||suspended||needsRotation()||ride.riding||rig.sight.access==='none')return
+    if(side)rig.sight.swap()
+    else rig.sight.cycle()
+    drawSight()
+    changed=true
+  }
+  cycle.onclick=()=>{cycle.blur();switchSight(false)}
+  swap.onclick=()=>{swap.blur();switchSight(true)}
   const unlocked=hint.innerHTML
   const locked=()=>document.pointerLockElement===canvas
   function hintText(){
@@ -188,6 +236,10 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     help.textContent=en?'Drag the circle gently to walk. Hold at the edge for 2 s to run or drag farther to sprint. Swipe with another finger to look around.':helpES
   }
   localize(en=>{
+    magnify.title=text('Cambiar aumento','Toggle zoom')
+    cycle.title=text('Cambiar cámara (V)','Cycle camera (V)')
+    swap.title=text('Cambiar hombro (X)','Swap shoulder (X)')
+    swap.textContent=text('Hombro','Shoulder')
     toggle.textContent=player?text('Volver al recorrido','Back to tour'):text('Caminar','Walk')
     hint.innerHTML=hintText()
     stick.setAttribute('aria-label',en?'Move':'Moverse')
@@ -240,10 +292,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(!rig || suspended || pause.open || e.ctrlKey)return
     e.preventDefault()
     rig.zoom(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))
+    if(rig.sight.mode!=='third')zoomLabel()
     changed=true
   },{passive:false})
   function toggleWalk(){
-    if(player)encounter?.leave?.()
+    if(player){encounter?.leave?.();resetSight()}
     clear()
     notice.textContent=''
     noticeTime=0
@@ -311,6 +364,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(!player || suspended || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
     if(e.code==='KeyP'){e.preventDefault();togglePause();return}
     if(pause.open)return
+    if(e.code==='KeyV'||e.code==='KeyX'){switchSight(e.code==='KeyX');return}
     if(e.code==='Escape'){
       if(locked())document.exitPointerLock()
       else toggleWalk()
@@ -324,13 +378,13 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   })
   window.addEventListener('keyup',e=>actions.release(e.code))
   canvas.addEventListener('mousedown',e=>{
-    if(!player || pause.open || !locked())return
+    if(!player || pause.open || suspended || (!locked()&&!(e.button===2&&rig?.sight.access!=='none')))return
     const code='Mouse'+e.button
     const action=bindings[code as keyof typeof bindings]
     if(action)actions.press(code,action)
   })
   window.addEventListener('mouseup',e=>actions.release('Mouse'+e.button))
-  canvas.addEventListener('contextmenu',e=>{if(locked())e.preventDefault()})
+  canvas.addEventListener('contextmenu',e=>{if(locked()||rig&&rig.sight.access!=='none')e.preventDefault()})
   function bindButton(selector:string,action:Action){
     const button=hud.querySelector<HTMLButtonElement>(selector)!
     button.onpointerdown=e=>{
@@ -397,16 +451,26 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const {x,y,z}=player.feet
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
     const root=actor.root
-    const heading=travelHeading(dx,dz,wishX,wishZ)
+    const access=encounter?.cameraAccess?.()??(lab&&!encounter?'full':'none')
+    if(rig.sight.access!==access){rig.sight.allow(access);root.visible=true;changed=true}
+    drawSight()
+    const heading=rig.sight.mode==='third'?travelHeading(dx,dz,wishX,wishZ):rig.yaw
     root.position.set(x,y,z)
     const animating=actor.pose(dt,dt?distance/Math.min(dt,.15):0,player.airborne,reduced.matches,heading)
     const eye=camera.position,ox=eye.x,oy=eye.y,oz=eye.z
+    const oldFov=camera.fov,oldPitch=camera.rotation.x
     rig.follow(player.feet,dt,reduced.matches)
-    if(!changed && ox===eye.x && oy===eye.y && oz===eye.z)return animating
+    const adjusting=rig.sight.transitioning||rig.sight.mode!=='third'
+    if(adjusting){
+      if(vehicle)player.blocks.push(vehicle)
+      root.visible=!rig.applyAim(player.feet,dt,reduced.matches)
+      if(vehicle)player.blocks.pop()
+    }else if(access!=='none')root.visible=true
+    if(!changed && oldFov===camera.fov && oldPitch===camera.rotation.x && ox===eye.x && oy===eye.y && oz===eye.z)return animating
     changed=false
     if(audit){
       toggle.dataset.feet=JSON.stringify([x,y,z])
-      if(encounter?.onFootOnly)toggle.dataset.view=JSON.stringify([...camera.position,...camera.quaternion,camera.fov])
+      if(lab||encounter?.onFootOnly)toggle.dataset.view=JSON.stringify([...camera.position,...camera.quaternion,camera.fov])
     }
     detail()
     return true
@@ -445,6 +509,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     release:clear,
     place(x,z,yaw){
       encounter?.leave?.()
+      resetSight()
       onDebugJump?.()
       if(!player)toggleWalk()
       clear()
@@ -518,6 +583,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(!player)return
       clear()
       if(locked())document.exitPointerLock()
+      resetSight()
       player=previous
       rig=view
       actor.reset()

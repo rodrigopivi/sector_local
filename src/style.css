@@ -48,8 +48,8 @@ html[data-mobile] :is(.lighting,.weather){display:none}
   .walking .lighting{bottom:auto;top:64px}
   .walking .weather{bottom:auto;top:12px;left:12px;right:auto}
   .walking .walk-toggle{top:12px;bottom:auto}
-  .walk-hud button:first-of-type{left:20px;right:auto;width:104px;height:104px;border-radius:50%;background:#14232d99;color:transparent;border:1px solid #fff6}
-  .walk-hud button:first-of-type:after{content:"";position:absolute;inset:32px;border-radius:50%;background:#ffda9e;transform:translate(var(--x,0),var(--y,0))}
+  .walk-hud > button:first-of-type{left:20px;right:auto;width:104px;height:104px;border-radius:50%;background:#14232d99;color:transparent;border:1px solid #fff6}
+  .walk-hud > button:first-of-type:after{content:"";position:absolute;inset:32px;border-radius:50%;background:#ffda9e;transform:translate(var(--x,0),var(--y,0))}
 }
 @media(pointer:fine) and (min-width:871px){
   .walking .lighting{top:20px;bottom:auto;left:24px;transform:none}
@@ -143,3 +143,25 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
 .walk-settings .quality {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
 .walk-settings .quality select {width:48%;margin:0}
 @media(max-height:420px){.walk-settings #difficulty-help{margin:4px 0 8px}.walk-settings input[type=range]{height:29px}.walk-settings legend{margin-bottom:3px}}
+
+.view-controls {display:none}
+.view-controls:is([data-mode=third],[data-mode=ots],[data-mode=fps]) {
+  position:fixed;bottom:24px;left:calc(50% - 32px);display:flex;gap:6px
+}
+.walk-hud .view-controls button {
+  position:static;display:block;min-height:44px;min-width:64px;padding:10px 14px;
+  color:#fff4df;background:#102331ef;border:1px solid #ffda9e66;letter-spacing:.04em
+}
+.walk-hud .view-controls:not([data-mode=ots]) .view-side,
+.walk-hud .view-controls .view-zoom {display:none}
+.view-controls:not([data-mode=third]) .view-cycle {color:#ffda9e}
+.view-controls:not([data-mode=third]) i {
+  position:fixed;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);
+  border:2px solid white;width:5px;height:5px;border-radius:50%;box-shadow:0 0 3px 1px #101820
+}
+@media(pointer:coarse),(max-width:870px){
+  .walk-hud .view-controls:is([data-mode=ots],[data-mode=fps]) .view-zoom {display:block;min-width:44px}
+  .view-controls:is([data-mode=third],[data-mode=ots],[data-mode=fps]) {
+    bottom:auto;top:12px;left:max(14px,env(safe-area-inset-left));transform:none
+  }
+}
