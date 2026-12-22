@@ -1,0 +1,76 @@
+{"id":"mission","name":"desktop","frames":67,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":4.6,"drawsMedian":219,"drawsMax":221,"cpuMedianMs":4.2,"cpuP95Ms":4.5}
+aim 1 [ 0, 0.055, 35 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 0 / 4
+✓ Despejado · Sur
+Q · Salir
+post M01 / ALERTA 0 · SIN PÁNICO
+Grupos 1 / 4
+Grupo despejado +18
+Q · Salir
+moved [ -3.906830358012789e-7, 0.055, 13.663497142857155 ]
+moved [ -14.295863247825816, 0.055, 13.663497404622444 ]
+aim 2 [ -14.295863247825816, 0.055, 13.663497404622444 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 1 / 4
+✓ Despejado · Oeste
+Q · Salir
+post M01 / ALERTA 0 · SIN PÁNICO
+Grupos 2 / 4
+Grupo despejado +14
+Q · Salir
+moved [ -14.295862562868166, 0.055, -14.3923654525204 ]
+moved [ 0.32000029427481064, 0.055, -14.392365095687724 ]
+aim 3 [ 0.32000029427481064, 0.055, -14.392365095687724 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 2 / 4
+✓ Despejado · Norte
+Q · Salir
+post M01 / ALERTA 0 · SIN PÁNICO
+Grupos 3 / 4
+Grupo despejado +12
+Q · Salir
+moved [ 2.7525481514176766, 0.055, -14.392365036299292 ]
+aim 4 [ 2.7525481514176766, 0.055, -14.392365036299292 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 3 / 4
+✓ Despejado · Este
+Q · Salir
+post M01 / ALERTA 0 · SIN PÁNICO
+Grupos 4 / 4
+Grupo despejado +16
+{"cityId":"arequipa","version":1,"seed":1,"completed":[{"id":"M01","clean":true,"evidence":["accepted","flockCleared"],"pressure":0}]}
+{"id":"mission","name":"phone","frames":33,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":9.6,"drawsMedian":222,"drawsMax":222,"cpuMedianMs":5.7,"cpuP95Ms":6.9}
+aim 1 [ 0, 0.055, 35 ] M01 / ALERTA 0 · SIN PÁNICO
+Grupos 0 / 4
+⚠ Testigos · Sur
+Salir
+post M01 / ALERTA 12 · ⚠ PÁNICO
+Grupos 1 / 4
+Grupo despejado +18
+Salir
+moved [ -3.9262834819012097e-7, 0.055, 13.557257142857242 ]
+moved [ -14.402103249771201, 0.055, 13.557257406567642 ]
+aim 2 [ -14.402103249771201, 0.055, 13.557257406567642 ] M01 / ALERTA 12 · ⚠ PÁNICO
+Grupos 1 / 4
+⚠ Testigos · Oeste
+Salir
+post M01 / ALERTA 24 · ⚠ PÁNICO
+Grupos 2 / 4
+Grupo despejado +14
+Salir
+moved [ -14.40210119494549, 0.055, -14.497965450575157 ]
+moved [ 0.4275216621973241, 0.055, -14.497964364421238 ]
+aim 3 [ 0.4275216621973241, 0.055, -14.497964364421238 ] M01 / ALERTA 24 · ⚠ PÁNICO
+Grupos 2 / 4
+⚠ Testigos · Norte
+Salir
+post M01 / ALERTA 36 · ⚠ PÁNICO
+Grupos 3 / 4
+Grupo despejado +12
+Salir
+moved [ 2.7502895193401833, 0.055, -14.497964208473727 ]
+aim 4 [ 2.7502895193401833, 0.055, -14.497964208473727 ] M01 / ALERTA 36 · ⚠ PÁNICO
+Grupos 3 / 4
+⚠ Testigos · Este
+Salir
+post M01 / ALERTA 48 · ⚠ PÁNICO
+Grupos 4 / 4
+Grupo despejado +16
+{"cityId":"arequipa","version":1,"seed":1,"completed":[{"id":"M01","clean":false,"evidence":["accepted","flockCleared"],"pressure":48}]}

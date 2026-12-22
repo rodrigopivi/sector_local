@@ -308,8 +308,9 @@ async function start({renderer,status,spawn,params}:CityContext) {
         resize()
       }
       const moved=walk.advance(dt,traffic?.vehicle)
-      const nearby=threat(dt)
-      flocks.update(dt,nearby)
+      // Only advance the visible flock. Sample walking speed once per tick.
+      const nearby=session?.birds?threat(dt):null
+      if(!session?.birds)flocks.update(dt,threat(dt))
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
       session?.update(dt,nearby)
