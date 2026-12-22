@@ -1,0 +1,106 @@
+{"kind":"hello","clock":"17:52:45"}
+{"kind":"hello","clock":"17:54:46"}
+{"id":"knld07","t":"1","kind":"begin","at":1109,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"17:54:49"}
+{"id":"knld07","t":"1","kind":"loading","at":4784,"gpuMB":1,"title":"Loading the plaza…","clock":"17:54:53"}
+{"id":"knld07","t":"1","kind":"loading","at":9446,"gpuMB":1,"title":"Loading the plaza…","clock":"17:54:57"}
+{"id":"knld07","t":"1","kind":"loading","at":20520,"gpuMB":381,"title":"Preview · WebGPU","clock":"17:55:09"}
+{"id":"knld07","t":"1","kind":"loading","at":24549,"gpuMB":488,"title":"Preview · WebGPU","clock":"17:55:12"}
+{"id":"knld07","t":"1","kind":"loading","at":28687,"gpuMB":529,"title":"Preview · WebGPU","clock":"17:55:16"}
+{"id":"knld07","t":"1","kind":"loading","at":32801,"gpuMB":537,"title":"Preview · WebGPU","clock":"17:55:21"}
+{"id":"knld07","t":"1","kind":"loading","at":36983,"gpuMB":561,"title":"Preview · WebGPU","clock":"17:55:25"}
+{"id":"knld07","t":"1","kind":"ready","at":39342,"playing":20519,"crowd":39341,"files":35,"MB":23,"lastFile":37245,"backend":"WebGPU","quality":"low","coarse":true,"frames":140,"fps":7.4,"p50":124,"p95":229,"worst":980,"over50":125,"script50":20,"script95":48,"gpu50":83,"gpu95":157,"draws":522,"triangles":8385783,"textures":60,"geometries":289,"gpuMB":574,"size":[729,328],"clock":"17:55:27"}
+{"id":"knld07","t":"1","kind":"stage","at":53228,"name":"still","frames":240,"fps":30,"p50":33,"p95":35,"worst":43,"over50":0,"script50":8,"script95":11,"gpu50":32,"gpu95":36,"draws":0,"triangles":0,"textures":60,"geometries":315,"gpuMB":600,"size":[729,328],"clock":"17:55:42"}
+{"id":"knld07","t":"1","kind":"stage","at":65495,"name":"turning","frames":232,"fps":23.1,"p50":33,"p95":59,"worst":1959,"over50":22,"script50":22,"script95":55,"gpu50":27,"gpu95":61,"draws":560,"triangles":8779771,"textures":60,"geometries":331,"gpuMB":619,"size":[729,328],"clock":"17:55:53"}
+{"id":"knld07","t":"1","kind":"visible","at":75667,"state":"hidden","clock":"17:56:03"}
+{"id":"knld07","t":"1","kind":"begin","at":493,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"17:56:04"}
+{"id":"knld07","t":"1","kind":"loading","at":4990,"gpuMB":1,"title":"Loading the plaza…","clock":"17:56:08"}
+{"id":"knld07","t":"1","kind":"loading","at":17457,"gpuMB":381,"title":"Preview · WebGPU","clock":"17:56:21"}
+{"id":"knld07","t":"1","kind":"error","at":18149,"message":"device lost destroyed ","clock":"17:56:21"}
+{"id":"knld07","t":"1","kind":"loading","at":21457,"gpuMB":434,"title":"Preview · WebGPU","clock":"17:56:25"}
+{"id":"knld07","t":"1","kind":"loading","at":25462,"gpuMB":434,"title":"Preview · WebGPU","clock":"17:56:29"}
+{"id":"knld07","t":"1","kind":"ready","at":25607,"playing":17457,"crowd":25606,"files":33,"MB":0,"lastFile":25592,"backend":"WebGPU","quality":"low","coarse":true,"frames":127,"fps":15.4,"p50":49,"p95":92,"worst":646,"over50":55,"script50":4,"script95":7,"gpu50":162,"gpu95":162,"draws":0,"triangles":0,"textures":57,"geometries":174,"gpuMB":434,"size":[729,328],"clock":"17:56:29"}
+{"id":"knld07","t":"1","kind":"visible","at":28113,"state":"hidden","clock":"17:56:31"}
+{"id":"knld07","t":"1","kind":"begin","at":135,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"17:56:31"}
+{"id":"knld07","t":"1","kind":"loading","at":15943,"gpuMB":381,"title":"Preview · WebGPU","clock":"17:56:47"}
+{"id":"knld07","t":"1","kind":"loading","at":20051,"gpuMB":490,"title":"Preview · WebGPU","clock":"17:56:51"}
+{"id":"knld07","t":"1","kind":"loading","at":24186,"gpuMB":529,"title":"Preview · WebGPU","clock":"17:56:55"}
+{"id":"knld07","t":"1","kind":"loading","at":28341,"gpuMB":538,"title":"Preview · WebGPU","clock":"17:57:00"}
+{"id":"knld07","t":"1","kind":"loading","at":32513,"gpuMB":568,"title":"Preview · WebGPU","clock":"17:57:04"}
+{"id":"knld07","t":"1","kind":"ready","at":32516,"playing":15943,"crowd":32514,"files":32,"MB":0,"lastFile":28381,"backend":"WebGPU","quality":"low","coarse":true,"frames":128,"fps":7.8,"p50":149,"p95":216,"worst":666,"over50":115,"script50":12,"script95":24,"gpu50":100,"gpu95":150,"draws":225,"triangles":2837406,"textures":60,"geometries":283,"gpuMB":568,"size":[729,328],"clock":"17:57:04"}
+{"id":"knld07","t":"1","kind":"stage","at":46187,"name":"still","frames":240,"fps":30,"p50":33,"p95":34,"worst":50,"over50":0,"script50":9,"script95":14,"gpu50":34,"gpu95":36,"draws":0,"triangles":0,"textures":60,"geometries":297,"gpuMB":579,"size":[729,328],"clock":"17:57:18"}
+{"id":"knld07","t":"1","kind":"stage","at":58003,"name":"turning","frames":234,"fps":23.4,"p50":35,"p95":78,"worst":178,"over50":49,"script50":30,"script95":76,"gpu50":36,"gpu95":79,"draws":495,"triangles":8367723,"textures":60,"geometries":301,"gpuMB":585,"size":[729,328],"clock":"17:57:29"}
+{"id":"knld07","t":"1","kind":"stage","at":75804,"name":"moving","frames":399,"fps":24.9,"p50":37,"p95":75,"worst":168,"over50":49,"script50":29,"script95":72,"gpu50":35,"gpu95":76,"draws":511,"triangles":8584298,"textures":60,"geometries":301,"gpuMB":585,"size":[729,328],"clock":"17:57:47"}
+{"id":"knld07","t":"1","kind":"done","at":75916,"errors":[],"clock":"17:57:47"}
+{"id":"knld07","t":"1","kind":"visible","at":76267,"state":"hidden","clock":"17:57:47"}
+{"id":"knld07","t":"2","kind":"begin","at":721,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"17:57:48"}
+{"id":"knld07","t":"2","kind":"loading","at":5516,"gpuMB":1,"title":"Loading the plaza…","clock":"17:57:53"}
+{"id":"knld07","t":"2","kind":"loading","at":18729,"gpuMB":381,"title":"Preview · WebGPU","clock":"17:58:07"}
+{"id":"knld07","t":"2","kind":"loading","at":22788,"gpuMB":490,"title":"Preview · WebGPU","clock":"17:58:10"}
+{"id":"knld07","t":"2","kind":"loading","at":26898,"gpuMB":529,"title":"Preview · WebGPU","clock":"17:58:16"}
+{"id":"knld07","t":"2","kind":"begin","at":340,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"17:58:19"}
+{"id":"knld07","t":"2","kind":"loading","at":16860,"gpuMB":381,"title":"Preview · WebGPU","clock":"17:58:36"}
+{"id":"knld07","t":"2","kind":"loading","at":21032,"gpuMB":490,"title":"Preview · WebGPU","clock":"17:58:39"}
+{"id":"knld07","t":"2","kind":"loading","at":25052,"gpuMB":509,"title":"Preview · WebGPU","clock":"17:58:44"}
+{"id":"knld07","t":"2","kind":"loading","at":29111,"gpuMB":534,"title":"Preview · WebGPU","clock":"17:58:47"}
+{"id":"knld07","t":"2","kind":"loading","at":33145,"gpuMB":544,"title":"Preview · WebGPU","clock":"17:58:51"}
+{"id":"knld07","t":"2","kind":"ready","at":36480,"playing":16860,"crowd":36479,"files":33,"MB":0,"lastFile":33563,"backend":"WebGPU","quality":"low","coarse":true,"frames":128,"fps":6.5,"p50":168,"p95":249,"worst":621,"over50":123,"script50":15,"script95":48,"gpu50":107,"gpu95":166,"draws":567,"triangles":8700823,"textures":60,"geometries":283,"gpuMB":566,"size":[729,328],"clock":"17:58:55"}
+{"id":"knld07","t":"2","kind":"stage","at":51267,"name":"still","frames":371,"fps":46.3,"p50":18,"p95":31,"worst":122,"over50":5,"script50":13,"script95":28,"gpu50":23,"gpu95":34,"draws":234,"triangles":2890584,"textures":60,"geometries":296,"gpuMB":576,"size":[729,328],"clock":"17:59:09"}
+{"id":"knld07","t":"2","kind":"stage","at":62847,"name":"turning","frames":288,"fps":28.8,"p50":30,"p95":78,"worst":97,"over50":28,"script50":28,"script95":75,"gpu50":32,"gpu95":79,"draws":496,"triangles":8368983,"textures":60,"geometries":300,"gpuMB":583,"size":[729,328],"clock":"17:59:21"}
+{"id":"knld07","t":"2","kind":"stage","at":80420,"name":"moving","frames":436,"fps":27.3,"p50":31,"p95":79,"worst":103,"over50":46,"script50":29,"script95":77,"gpu50":33,"gpu95":80,"draws":513,"triangles":8605533,"textures":60,"geometries":300,"gpuMB":583,"size":[729,328],"clock":"17:59:39"}
+{"id":"knld07","t":"2","kind":"stage","at":98023,"name":"no people","frames":460,"fps":28.7,"p50":30,"p95":81,"worst":93,"over50":44,"script50":28,"script95":80,"gpu50":31,"gpu95":84,"draws":484,"triangles":8239361,"textures":60,"geometries":300,"gpuMB":583,"size":[729,328],"clock":"17:59:56"}
+{"id":"knld07","t":"2","kind":"done","at":98087,"errors":[],"clock":"17:59:56"}
+{"id":"knld07","t":"2","kind":"visible","at":98223,"state":"hidden","clock":"17:59:56"}
+{"id":"knld07","t":"3","kind":"begin","at":128,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":false,"hdr":true,"clock":"17:59:56"}
+{"id":"knld07","t":"3","kind":"loading","at":4452,"gpuMB":0,"title":"Loading the plaza…","clock":"18:00:01"}
+{"id":"knld07","t":"3","kind":"loading","at":50799,"gpuMB":0,"title":"Preview · WebGL 2","clock":"18:00:47"}
+{"id":"knld07","t":"3","kind":"loading","at":55824,"gpuMB":0,"title":"Preview · WebGL 2","clock":"18:00:53"}
+{"id":"knld07","t":"3","kind":"loading","at":60033,"gpuMB":0,"title":"Preview · WebGL 2","clock":"18:00:56"}
+{"id":"knld07","t":"3","kind":"loading","at":64242,"gpuMB":0,"title":"Preview · WebGL 2","clock":"18:01:01"}
+{"id":"knld07","t":"3","kind":"loading","at":68320,"gpuMB":0,"title":"Preview · WebGL 2","clock":"18:01:05"}
+{"id":"knld07","t":"3","kind":"ready","at":68792,"playing":50799,"crowd":68790,"files":34,"MB":0,"lastFile":68587,"backend":"WebGL 2","quality":"low","coarse":true,"frames":124,"fps":6.7,"p50":70,"p95":270,"worst":1561,"over50":117,"script50":13,"script95":32,"gpu50":null,"gpu95":null,"draws":226,"triangles":2840214,"textures":60,"geometries":227,"gpuMB":null,"size":[729,328],"clock":"18:01:05"}
+{"id":"knld07","t":"3","kind":"stage","at":82619,"name":"still","frames":177,"fps":21.8,"p50":34,"p95":150,"worst":196,"over50":32,"script50":9,"script95":30,"gpu50":null,"gpu95":null,"draws":232,"triangles":2865355,"textures":60,"geometries":297,"gpuMB":null,"size":[729,328],"clock":"18:01:20"}
+{"id":"knld07","t":"3","kind":"stage","at":95577,"name":"turning","frames":197,"fps":19.6,"p50":47,"p95":74,"worst":122,"over50":44,"script50":16,"script95":42,"gpu50":null,"gpu95":null,"draws":499,"triangles":8392194,"textures":60,"geometries":301,"gpuMB":null,"size":[729,328],"clock":"18:01:32"}
+{"id":"knld07","t":"3","kind":"stage","at":113388,"name":"moving","frames":306,"fps":19.1,"p50":48,"p95":75,"worst":133,"over50":73,"script50":16,"script95":42,"gpu50":null,"gpu95":null,"draws":517,"triangles":8630004,"textures":60,"geometries":301,"gpuMB":null,"size":[729,328],"clock":"18:01:50"}
+{"id":"knld07","t":"3","kind":"done","at":114095,"errors":[],"clock":"18:01:50"}
+{"id":"knld07","t":"3","kind":"visible","at":114191,"state":"hidden","clock":"18:01:51"}
+{"id":"knld07","t":"4","kind":"begin","at":159,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"18:01:51"}
+{"id":"knld07","t":"4","kind":"loading","at":4089,"gpuMB":1,"title":"Loading the plaza…","clock":"18:01:55"}
+{"id":"knld07","t":"4","kind":"loading","at":18553,"gpuMB":373,"title":"Preview · WebGPU","clock":"18:02:09"}
+{"id":"knld07","t":"4","kind":"loading","at":22622,"gpuMB":480,"title":"Preview · WebGPU","clock":"18:02:13"}
+{"id":"knld07","t":"4","kind":"loading","at":26790,"gpuMB":486,"title":"Preview · WebGPU","clock":"18:02:17"}
+{"id":"knld07","t":"4","kind":"loading","at":30915,"gpuMB":526,"title":"Preview · WebGPU","clock":"18:02:21"}
+{"id":"knld07","t":"4","kind":"loading","at":34938,"gpuMB":532,"title":"Preview · WebGPU","clock":"18:02:25"}
+{"id":"knld07","t":"4","kind":"loading","at":39055,"gpuMB":560,"title":"Preview · WebGPU","clock":"18:02:30"}
+{"id":"knld07","t":"4","kind":"ready","at":39449,"playing":18552,"crowd":39448,"files":35,"MB":0,"lastFile":39100,"backend":"WebGPU","quality":"low","coarse":true,"frames":131,"fps":6.2,"p50":175,"p95":275,"worst":840,"over50":131,"script50":15,"script95":33,"gpu50":118,"gpu95":191,"draws":223,"triangles":2815759,"textures":60,"geometries":286,"gpuMB":564,"size":[437,196],"clock":"18:02:30"}
+{"id":"knld07","t":"4","kind":"stage","at":53005,"name":"still","frames":334,"fps":41.6,"p50":19,"p95":34,"worst":113,"over50":6,"script50":16,"script95":30,"gpu50":21,"gpu95":38,"draws":232,"triangles":2865355,"textures":60,"geometries":297,"gpuMB":571,"size":[437,196],"clock":"18:02:44"}
+{"id":"knld07","t":"4","kind":"stage","at":64845,"name":"turning","frames":259,"fps":25.8,"p50":33,"p95":81,"worst":112,"over50":24,"script50":31,"script95":78,"gpu50":35,"gpu95":83,"draws":495,"triangles":8367723,"textures":60,"geometries":301,"gpuMB":577,"size":[437,196],"clock":"18:02:55"}
+{"id":"knld07","t":"4","kind":"stage","at":82446,"name":"moving","frames":400,"fps":24.9,"p50":33,"p95":74,"worst":119,"over50":40,"script50":31,"script95":70,"gpu50":35,"gpu95":75,"draws":512,"triangles":8585918,"textures":60,"geometries":301,"gpuMB":577,"size":[437,196],"clock":"18:03:13"}
+{"id":"knld07","t":"4","kind":"done","at":82512,"errors":[],"clock":"18:03:13"}
+{"id":"knld07","t":"4","kind":"visible","at":82595,"state":"hidden","clock":"18:03:13"}
+{"id":"knld07","t":"play","kind":"begin","at":572,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 Mobile/15E148 Safari/604.1","screen":[390,844,3],"cores":4,"webgpu":true,"hdr":true,"clock":"18:03:14"}
+{"id":"knld07","t":"play","kind":"loading","at":5152,"gpuMB":1,"title":"Loading the plaza…","clock":"18:03:19"}
+{"id":"knld07","t":"play","kind":"loading","at":17720,"gpuMB":381,"title":"Preview · WebGPU","clock":"18:03:32"}
+{"id":"knld07","t":"play","kind":"loading","at":21774,"gpuMB":490,"title":"Preview · WebGPU","clock":"18:03:35"}
+{"id":"knld07","t":"play","kind":"loading","at":25860,"gpuMB":529,"title":"Preview · WebGPU","clock":"18:03:39"}
+{"id":"knld07","t":"play","kind":"loading","at":30005,"gpuMB":535,"title":"Preview · WebGPU","clock":"18:03:43"}
+{"id":"knld07","t":"play","kind":"loading","at":34010,"gpuMB":550,"title":"Preview · WebGPU","clock":"18:03:47"}
+{"id":"knld07","t":"play","kind":"ready","at":36621,"playing":17720,"crowd":36620,"files":34,"MB":0,"lastFile":34027,"backend":"WebGPU","quality":"low","coarse":true,"frames":133,"fps":7,"p50":161,"p95":252,"worst":578,"over50":129,"script50":13,"script95":31,"gpu50":100,"gpu95":171,"draws":223,"triangles":2815759,"textures":60,"geometries":289,"gpuMB":574,"size":[729,328],"clock":"18:03:50"}
+{"id":"knld07","t":"play","kind":"play","at":46964,"minute":0.2,"n":0,"where":[0,35],"paused":false,"frames":300,"fps":29.8,"p50":33,"p95":37,"worst":73,"over50":3,"script50":9,"script95":20,"gpu50":25,"gpu95":41,"draws":576,"triangles":8750419,"textures":60,"geometries":297,"gpuMB":579,"size":[729,328],"clock":"18:04:01"}
+{"id":"knld07","t":"play","kind":"play","at":59043,"minute":0.4,"n":1,"where":[-23,-37],"paused":false,"frames":200,"fps":18.7,"p50":42,"p95":99,"worst":193,"over50":80,"script50":38,"script95":93,"gpu50":43,"gpu95":98,"draws":479,"triangles":8076132,"textures":60,"geometries":308,"gpuMB":594,"size":[729,328],"clock":"18:04:14"}
+{"id":"knld07","t":"play","kind":"play","at":70887,"minute":0.6,"n":2,"where":[-19,-42],"paused":false,"frames":75,"fps":7.2,"p50":32,"p95":59,"worst":7845,"over50":9,"script50":24,"script95":58,"gpu50":28,"gpu95":52,"draws":481,"triangles":8108558,"textures":63,"geometries":312,"gpuMB":642,"size":[1458,656],"clock":"18:04:24"}
+{"id":"knld07","t":"play","kind":"play","at":82174,"minute":0.8,"n":3,"where":[-15,-38],"paused":false,"frames":218,"fps":19.9,"p50":39,"p95":103,"worst":212,"over50":66,"script50":31,"script95":96,"gpu50":36,"gpu95":102,"draws":525,"triangles":8615311,"textures":63,"geometries":318,"gpuMB":644,"size":[1458,656],"clock":"18:04:35"}
+{"id":"knld07","t":"play","kind":"play","at":92882,"minute":0.9,"n":4,"where":[59,-53],"paused":false,"frames":211,"fps":19.9,"p50":43,"p95":103,"worst":156,"over50":48,"script50":39,"script95":98,"gpu50":45,"gpu95":104,"draws":576,"triangles":10148170,"textures":63,"geometries":363,"gpuMB":712,"size":[1458,656],"clock":"18:04:46"}
+{"id":"knld07","t":"play","kind":"play","at":103635,"minute":1.1,"n":5,"where":[150,-62],"paused":false,"frames":221,"fps":20.7,"p50":41,"p95":101,"worst":126,"over50":48,"script50":38,"script95":97,"gpu50":42,"gpu95":102,"draws":386,"triangles":6085426,"textures":63,"geometries":365,"gpuMB":714,"size":[1458,656],"clock":"18:04:57"}
+{"id":"knld07","t":"play","kind":"play","at":114638,"minute":1.3,"n":6,"where":[214,-63],"paused":false,"frames":262,"fps":25.1,"p50":34,"p95":79,"worst":96,"over50":29,"script50":26,"script95":75,"gpu50":33,"gpu95":80,"draws":681,"triangles":11240570,"textures":63,"geometries":367,"gpuMB":714,"size":[1458,656],"clock":"18:05:09"}
+{"id":"knld07","t":"play","kind":"play","at":126857,"minute":1.5,"n":7,"where":[155,-68],"paused":false,"frames":155,"fps":14.2,"p50":56,"p95":130,"worst":231,"over50":111,"script50":51,"script95":125,"gpu50":61,"gpu95":135,"draws":740,"triangles":11679508,"textures":63,"geometries":367,"gpuMB":714,"size":[1458,656],"clock":"18:05:20"}
+{"id":"knld07","t":"play","kind":"play","at":137426,"minute":1.7,"n":8,"where":[58,-51],"paused":false,"frames":157,"fps":15,"p50":56,"p95":127,"worst":145,"over50":142,"script50":51,"script95":123,"gpu50":59,"gpu95":131,"draws":673,"triangles":11161598,"textures":63,"geometries":367,"gpuMB":714,"size":[1458,656],"clock":"18:05:31"}
+{"id":"knld07","t":"play","kind":"play","at":148028,"minute":1.9,"n":9,"where":[50,-34],"paused":false,"frames":136,"fps":13.3,"p50":34,"p95":72,"worst":4962,"over50":20,"script50":28,"script95":68,"gpu50":34,"gpu95":70,"draws":477,"triangles":7571082,"textures":63,"geometries":367,"gpuMB":693,"size":[1093,492],"clock":"18:05:42"}
+{"id":"knld07","t":"play","kind":"play","at":159041,"minute":2,"n":10,"where":[141,-63],"paused":false,"frames":214,"fps":20.1,"p50":41,"p95":93,"worst":208,"over50":56,"script50":34,"script95":90,"gpu50":40,"gpu95":94,"draws":375,"triangles":5951652,"textures":63,"geometries":374,"gpuMB":701,"size":[1093,492],"clock":"18:05:53"}
+{"id":"knld07","t":"play","kind":"play","at":169718,"minute":2.2,"n":11,"where":[230,-64],"paused":false,"frames":282,"fps":27.5,"p50":33,"p95":65,"worst":86,"over50":23,"script50":23,"script95":62,"gpu50":25,"gpu95":65,"draws":288,"triangles":4122115,"textures":63,"geometries":374,"gpuMB":701,"size":[1093,492],"clock":"18:06:03"}
+{"id":"knld07","t":"play","kind":"play","at":180988,"minute":2.4,"n":12,"where":[135,-64],"paused":false,"frames":168,"fps":15.9,"p50":51,"p95":116,"worst":195,"over50":85,"script50":47,"script95":110,"gpu50":56,"gpu95":118,"draws":718,"triangles":11649752,"textures":63,"geometries":374,"gpuMB":701,"size":[1093,492],"clock":"18:06:14"}
+{"id":"knld07","t":"play","kind":"play","at":192041,"minute":2.6,"n":13,"where":[51,-45],"paused":false,"frames":172,"fps":16,"p50":55,"p95":118,"worst":130,"over50":121,"script50":51,"script95":114,"gpu50":58,"gpu95":122,"draws":649,"triangles":10797430,"textures":63,"geometries":374,"gpuMB":701,"size":[1093,492],"clock":"18:06:26"}
+{"id":"knld07","t":"play","kind":"play","at":203073,"minute":2.8,"n":14,"where":[27,-51],"paused":false,"frames":154,"fps":14.5,"p50":55,"p95":149,"worst":226,"over50":110,"script50":49,"script95":145,"gpu50":59,"gpu95":151,"draws":592,"triangles":9688685,"textures":63,"geometries":375,"gpuMB":701,"size":[1093,492],"clock":"18:06:37"}
+{"id":"knld07","t":"play","kind":"play","at":214455,"minute":3,"n":15,"where":[112,-59],"paused":false,"frames":168,"fps":16,"p50":54,"p95":125,"worst":143,"over50":131,"script50":50,"script95":120,"gpu50":57,"gpu95":127,"draws":687,"triangles":11431819,"textures":63,"geometries":375,"gpuMB":701,"size":[1093,492],"clock":"18:06:48"}
+{"id":"knld07","t":"play","kind":"play","at":221624,"minute":3.1,"n":16,"where":[100,-62],"paused":false,"frames":101,"fps":15.7,"p50":53,"p95":132,"worst":139,"over50":94,"script50":48,"script95":127,"gpu50":57,"gpu95":136,"draws":672,"triangles":11431338,"textures":63,"geometries":375,"gpuMB":701,"size":[1093,492],"clock":"18:06:55"}
+{"id":"knld07","t":"play","kind":"finished","at":221675,"errors":[],"clock":"18:06:55"}
+{"id":"knld07","t":"play","kind":"visible","at":221823,"state":"hidden","clock":"18:06:55"}
