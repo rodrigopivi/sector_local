@@ -1,3 +1,4 @@
+import {localize,text} from './language'
 import {cathedralLift} from './elevations'
 import { barrierLimit } from './barriers'
 import { MathUtils, Vector3, type Matrix4, type PerspectiveCamera } from 'three/webgpu'
@@ -108,6 +109,23 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
   const slider=panel.querySelector('input')!
   const canvas=document.querySelector('canvas')!
   views.forEach(({label},i)=>select.add(new Option(label,String(i))))
+  const labels:Record<string,string>={
+    Apertura:'Opening',Catedral:'Cathedral',Municipalidad:'City Hall',Pileta:'Fountain',Galería:'Gallery',
+    Esquina:'Corner',Ingreso:'Entrance',Nave:'Nave',Altar:'Altar',Órgano:'Organ','Arco oeste':'West arch',
+    Torre:'Tower','Puerta oeste':'West door','Puerta este':'East door',Jardines:'Gardens',Paseo:'Promenade',
+    Alameda:'Tree-lined avenue',Trompeta:'Trumpet',Cascadas:'Cascades','Galería municipal':'Municipal gallery',
+    Bandera:'Flag',Bóvedas:'Vaults',Fachada:'Facade',Campanario:'Bell tower',Pórtico:'Portico',Soportales:'Arcades',
+    'Torre y pileta':'Tower and fountain','Vista alta':'High view'
+  }
+  function describe(entering:boolean){
+    slider.setAttribute('aria-label',entering?text('Plaza a órgano','Plaza to organ'):text('Acercarse a la pileta','Approach the fountain'))
+  }
+  localize(en=>{
+    panel.querySelector('label')!.firstChild!.nodeValue=en?'View ':'Vista '
+    panel.querySelector('span')!.textContent=en?'Drag to look around':'Arrastra para mirar'
+    views.forEach(({label},i)=>select.options[i]!.text=en?labels[label]??label:label)
+    describe(views[select.selectedIndex]?.label==='Ingreso')
+  })
   function update() {
     const view=views[select.selectedIndex]!
     camera.fov=view.label==='Bronce'?10:view.label==='Caída'?43:['Misti','Chachani','Pichu Pichu','Torre','Torre y pileta'].includes(view.label)?33:56
@@ -126,7 +144,7 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
     }
     const entering=view.label==='Ingreso'
     slider.disabled=!view.route&&!entering
-    slider.setAttribute('aria-label',entering?'Plaza a órgano':'Acercarse a la pileta')
+    describe(entering)
     const points=[start,...(view.route??[]).map(p=>new Vector3(p[0]!,1.65,p[1]!))]
     const t=Number(slider.value)/100
     let remaining=t*points.slice(1).reduce((sum,p,i)=>sum+p.distanceTo(points[i]!),0)

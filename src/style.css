@@ -103,3 +103,29 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
 
 /* The modal owns the screen and input until the follow camera is restored. */
 .walking.conversation :is(.walk-hud,.walk-toggle,.lighting,.weather) {visibility:hidden}
+
+.walk-settings .preferences {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.walk-settings b {font-weight:500}
+.walk-settings select {display:block;width:100%;margin-top:6px;border:1px solid #ffe4bc55;background:#071821;color:#fff2da;border-radius:9px;padding:0 10px;height:44px;font:16px system-ui;color-scheme:dark}
+.walk-settings select:focus-visible {outline:2px solid #ffda9e}
+.walk-settings #difficulty-help {display:block;margin:7px 0 16px;font:13px/1.4 system-ui;letter-spacing:normal;color:#d3dce2}
+.walk-pause h2 {margin:6px 0}
+.walk-pause p {margin:8px 0 16px;line-height:1.45}
+.walk-settings {margin-bottom:16px}
+@media(max-height:480px) and (min-width:600px){
+  .walk-pause[open] {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto auto auto auto}
+  .walk-pause .walk-settings {grid-row:1/6}
+  .walk-pause button,.walk-pause .sources {grid-column:1}
+}
+
+.rotate-device[open] {
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;
+  width:100%;max-width:none;height:100dvh;max-height:none;
+  display:grid;place-items:center;align-content:center;gap:14px;
+  border:0;padding:20px;color:#fff2da;
+  background:radial-gradient(ellipse at 50% 38%,#213c4d,#091822 85%);
+}
+.rotate-device::backdrop {background:#091822}
+.rotate-device svg {color:#ffda9e;margin-bottom:10px}
+.rotate-device h2 {margin:0;font:normal clamp(26px,7vw,36px) Georgia,serif}
+.rotate-device p {margin:0;text-transform:none;font:16px/1.45 system-ui;letter-spacing:normal}

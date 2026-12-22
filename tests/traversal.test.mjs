@@ -155,6 +155,13 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
     if(touch)await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
     await page.goto('http://127.0.0.1:'+site.httpServer.address().port+'/?walkAudit')
+    if(touch){
+      await page.waitForSelector('.rotate-device[open]')
+      assert.equal(await page.locator('canvas[data-backend]').count(),0)
+      await page.keyboard.press('Escape')
+      assert.ok(await page.locator('.rotate-device').isVisible())
+      await page.setViewportSize({width:812,height:375})
+    }
     await page.waitForSelector('canvas[data-backend]')
     const toggle=page.locator('.walk-toggle')
     const capture=async label=>{
@@ -170,6 +177,18 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
     // Wait for the canvas swap as well as the DOM overlay on WebGL 2.
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
     await capture('walk')
+    if(touch){
+      await page.setViewportSize({width:390,height:844})
+      await page.waitForSelector('.rotate-device[open]')
+      const before=await feet()
+      await page.keyboard.down('w')
+      await page.waitForTimeout(300)
+      await page.keyboard.up('w')
+      assert.deepEqual(await feet(),before)
+      await page.setViewportSize({width:812,height:375})
+      await page.waitForSelector('.rotate-device',{state:'detached'})
+      assert.deepEqual(await feet(),before)
+    }
     await page.evaluate(()=>{
       window.actions=[]
       document.querySelector('canvas').addEventListener('plaza-action',e=>window.actions.push(e.detail))
@@ -182,7 +201,7 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
       const pad=await page.locator('.pad').boundingBox()
       const use=await page.locator('.explore').boundingBox()
       const thumb={x:pad.x+52,y:pad.y-18,id:1}
-      const look={x:275,y:355,id:2}
+      const look={x:375,y:210,id:2}
       const tap={x:use.x+20,y:use.y+20,id:3}
       await send('touchStart',{...thumb,y:pad.y+20})
       await send('touchMove',thumb)

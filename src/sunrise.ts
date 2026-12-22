@@ -1,3 +1,4 @@
+import {text} from './language'
 import {
   Float32BufferAttribute, BoxGeometry, CanvasTexture, Color, MeshBasicMaterial, PlaneGeometry, CylinderGeometry, DirectionalLight, EquirectangularReflectionMapping,
   ExtrudeGeometry, Fog, HemisphereLight, Mesh, MeshStandardMaterial, PerspectiveCamera,
@@ -301,14 +302,14 @@ export async function showStudy(renderer:WebGPURenderer) {
   }
   poses.forEach(([name],i)=>{
     const button=document.createElement('button')
-    button.textContent=name
+    button.textContent=text(name,['Arcade','Stone','Gallery','Overview','Facade'][i]!)
     button.onclick=()=>{choose(i); renderer.render(scene,camera)}
     nav.append(button)
   })
   choose(0)
   renderer.toneMappingExposure=.86
   const backend=displayScene(renderer,scene,camera)
-  document.querySelector('footer')!.textContent='Amanecer · '+backend
+  document.querySelector('footer')!.textContent=text('Amanecer · ','Dawn · ')+backend
   if(new URLSearchParams(location.search).has('measure')) {
     const times:number[]=[]
     let drawCalls=0, triangles=0

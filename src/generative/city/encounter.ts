@@ -33,7 +33,8 @@ type Binding<Stock>={
   follow:string
   gaze:string
   night:boolean
-  label:(id:string)=>string
+  language:()=> 'es'|'en'
+  label:(id:string,locale:'es'|'en')=>string
   completed:string
   inspect:string
   clearance:typeof clearance
@@ -112,7 +113,7 @@ export function prepareEncounter<Stock>(binding:Binding<Stock>){
           actor.attend({...feet,y:feet.y+1.55})
           actor.greet()
           dialogue=showDialogue(document.body,pack,request,{
-            label:binding.label,
+            label:binding.label,language:binding.language(),
             dispatch:event=>{
               if(objective.dispatch(event)&&objective.state().reward)walk.announce(binding.completed)
             }
