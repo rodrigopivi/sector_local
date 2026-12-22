@@ -1,0 +1,36 @@
+{
+  "decoder": {
+    "bytes": 24848,
+    "gzip": 6499
+  },
+  "plain": {
+    "sha256": "5c9b48b17a4b9c1c6ae2b0b93b9101e2fc2f01e5bf6fc42ca9a0ae0665b054d3",
+    "bytes": 3088,
+    "gzip": 910,
+    "triangles": 24,
+    "maxError": 9.83065643022684e-8,
+    "issues": [
+      "NODE_EMPTY",
+      "NODE_EMPTY"
+    ]
+  },
+  "meshopt": {
+    "sha256": "556129b2279ff41cd92798406ddf6b20c37bf29b3b4bfc69a6bb80d0c03b25c8",
+    "bytes": 3408,
+    "gzip": 1156,
+    "triangles": 24,
+    "maxError": 9.83065643022684e-8,
+    "issues": [
+      "UNSUPPORTED_EXTENSION",
+      "NODE_EMPTY",
+      "NODE_EMPTY",
+      "UNUSED_OBJECT"
+    ],
+    "decodedIssues": [
+      "NODE_EMPTY",
+      "NODE_EMPTY"
+    ]
+  },
+  "maxDelta": 0,
+  "manifest": "66850cbb57f7709081167ef7f06aac3507d99ec3971ea0f74c340f8cac6dd727"
+}

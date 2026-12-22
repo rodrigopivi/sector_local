@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "asset": "architecture.door",
+  "variant": "left",
+  "version": 2,
+  "author": {
+    "revision": "7fc41a7c2768c0ba9c6ec621ce03b4e1387250ec",
+    "recipe": "tools/blender/export/export.py",
+    "sha256": "f6f08836c84daf49f65a4eae65e7010521d24028325282a48b29e3454dfdee9d",
+    "toolchain": "blender-4.5.18-4b433dc91dcc"
+  },
+  "rights": {
+    "license": "LicenseRef-Project-Original",
+    "attribution": "Sector Zone: Arequipa · original DCC_01 door fixture"
+  },
+  "space": "engine-m-y-up-minus-z",
+  "origin": "threshold",
+  "forward": [
+    0,
+    0,
+    -1
+  ],
+  "sockets": [
+    {
+      "id": "threshold",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "hinge",
+      "position": [
+        -0.6,
+        1.2,
+        0
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "leaf",
+      "material": "wood"
+    },
+    {
+      "id": "handle",
+      "material": "brass"
+    }
+  ],
+  "budget": {
+    "bytes": 4096,
+    "triangles": 48,
+    "draws": 2
+  },
+  "files": [
+    {
+      "id": "control",
+      "path": "door.glb",
+      "bytes": 3088,
+      "sha256": "5c9b48b17a4b9c1c6ae2b0b93b9101e2fc2f01e5bf6fc42ca9a0ae0665b054d3"
+    }
+  ],
+  "lods": [
+    {
+      "id": "near",
+      "file": "control",
+      "bounds": [
+        [
+          -0.6,
+          0,
+          -0.12
+        ],
+        [
+          0.6,
+          2.4,
+          0.04
+        ]
+      ],
+      "slots": [
+        "leaf",
+        "handle"
+      ],
+      "triangles": 24,
+      "draws": 2
+    }
+  ]
+}
