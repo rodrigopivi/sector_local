@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "asset": "architecture.door",
+  "variant": "left",
+  "version": 1,
+  "author": {
+    "revision": "ff54ea1650d583865def7ae3cf7cb0c1f1101fd5",
+    "recipe": "tools/blender/bootstrap/door.py",
+    "sha256": "96fe8e0c3b3f206c1df66ef7d3d8fe33ac51ab1ecbdb5ca3eff102ab529199d5",
+    "toolchain": "blender-4.5.18-4b433dc91dcc"
+  },
+  "rights": {
+    "license": "LicenseRef-Project-Original",
+    "attribution": "Sector Zone: Arequipa · original DCC_01 door fixture"
+  },
+  "space": "engine-m-y-up-minus-z",
+  "origin": "threshold",
+  "forward": [0, 0, -1],
+  "sockets": [
+    {"id": "threshold", "position": [0, 0, 0]},
+    {"id": "hinge", "position": [-0.6, 1.2, 0]}
+  ],
+  "slots": [
+    {"id": "leaf", "material": "wood"},
+    {"id": "handle", "material": "brass"}
+  ],
+  "budget": {"bytes": 4096, "triangles": 48, "draws": 2},
+  "files": [
+    {
+      "id": "control",
+      "path": "door.geometry.json",
+      "sha256": "a48e65d00031911e69c10d4f35a3024f38d73216587fbece9442995af4380980",
+      "bytes": 185
+    }
+  ],
+  "lods": [
+    {
+      "id": "near",
+      "file": "control",
+      "bounds": [[-0.6, 0, -0.12], [0.6, 2.4, 0.04]],
+      "slots": ["leaf", "handle"],
+      "triangles": 24,
+      "draws": 2
+    }
+  ]
+}
