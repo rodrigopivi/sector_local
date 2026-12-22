@@ -66,6 +66,8 @@ export const REFERENCE=Object.freeze({reach:.853483,ankle:.0726001,scale:.942857
 export const LEAST_TURN=.6
 /** Clips whose hand rests on the body. A partial arm would leave it hovering, so style and reduced motion shape only trunk and head. */
 const TOUCHING:ReadonlySet<string>=new Set(['greet.bow'])
+/** Share of the left foot's first contact at which a walk opens. Here the feet pass each other as they stand (GEN_43). */
+const OPENING=.35
 const FADE=.25,REDUCED=.6,STILL=.05,LONGEST_STEP=2,LAYERS=4
 const LEGS=['thighL','shinL','footL','thighR','shinR','footR'],ARMS=['armL','elbowL','armR','elbowR']
 
@@ -173,7 +175,9 @@ function perform(actor:Actor,requests:ReadonlyMap<string,MotionRequest>,clips:Re
       if(!clip)return stand(fallbacks.get(id)!)
       // One walk or turn at a time. A greeting can play over either.
       if(action!=='greet')for(const l of layers)if(l.request.action!=='greet')finish(l)
-      const layer:Layer={request,clip,mirror,time:0,weight:0,stopping:false,done:false}
+      // A walk starts from standing, so open it with one foot under the body and the other passing.
+      const first=action==='walk'?clip.contacts.L[0]:undefined,time=first?first[0]+(first[1]-first[0])*OPENING:0
+      const layer:Layer={request,clip,mirror,time,weight:0,stopping:false,done:false}
       layers=[...layers.slice(1-LAYERS),layer]
       return {clip:clip.id,reason:null,get active(){return !layer.stopping && layers.includes(layer)},get contact(){
         if(action!=='walk' || !layers.includes(layer))return null
