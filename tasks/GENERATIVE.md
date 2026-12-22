@@ -170,6 +170,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [QA_31](done/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44, GEN_50 | Decide character and motion adoption |
 | [GEN_51](done/GEN_51_BRING_ADOPTED_MOTION_INTO_THE_PLAZA.md) | QA_31, GEN_44, SZ_01 | Bring adopted motion into the plaza |
 | [GEN_52](done/GEN_52_GREET_THE_PLAYER_EARLY.md) | GEN_51 | Greet the player early |
+| [GEN_53](in-progress/GEN_53_BRING_MORE_RESIDENTS_INTO_THE_PLAZA.md) | GEN_52, CORE_26 | Bring more residents into the plaza |
 
 ### Integration boundaries
 
