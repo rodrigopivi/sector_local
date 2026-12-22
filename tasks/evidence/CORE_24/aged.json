@@ -1,0 +1,74 @@
+[
+ {
+  "mode": "gpu",
+  "kind": "stock",
+  "minutes": 0,
+  "medianCpuMs": 1.3
+ },
+ {
+  "mode": "gpu",
+  "kind": "stock",
+  "minutes": 10,
+  "medianCpuMs": 2.5
+ },
+ {
+  "mode": "gpu",
+  "kind": "stock",
+  "minutes": 30,
+  "medianCpuMs": 2.5
+ },
+ {
+  "mode": "gpu",
+  "kind": "ours",
+  "minutes": 0,
+  "medianCpuMs": 1.2
+ },
+ {
+  "mode": "gpu",
+  "kind": "ours",
+  "minutes": 10,
+  "medianCpuMs": 1.3
+ },
+ {
+  "mode": "gpu",
+  "kind": "ours",
+  "minutes": 30,
+  "medianCpuMs": 1.5
+ },
+ {
+  "mode": "gl",
+  "kind": "stock",
+  "minutes": 0,
+  "medianCpuMs": 1.2
+ },
+ {
+  "mode": "gl",
+  "kind": "stock",
+  "minutes": 10,
+  "medianCpuMs": 1.5
+ },
+ {
+  "mode": "gl",
+  "kind": "stock",
+  "minutes": 30,
+  "medianCpuMs": 1.5
+ },
+ {
+  "mode": "gl",
+  "kind": "ours",
+  "minutes": 0,
+  "medianCpuMs": 0.8
+ },
+ {
+  "mode": "gl",
+  "kind": "ours",
+  "minutes": 10,
+  "medianCpuMs": 1.1
+ },
+ {
+  "mode": "gl",
+  "kind": "ours",
+  "minutes": 30,
+  "medianCpuMs": 1.2
+ }
+]
