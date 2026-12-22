@@ -20,11 +20,14 @@ The [design](../../../GAME_DESIGN_PLAN.md) lists Air Rifle / Silenced Pistol and
 
 Compare [desktop before](desktop-before.jpg) and [active](desktop-mission.jpg), [landscape before](phone-before.jpg) and [active](phone-mission.jpg) from the same south spawn, Bright Day, low quality. The administrator stands to the left, leaving the path open. The raised marker separates the target from the player's head in third person. Shoulder aim places it just above the birds. The player still obscures the centre of the path in third person. Distant birds are small on a phone, so the direction, distance and clear-shot message matter. The landscape brief leaves the movement stick and action buttons accessible.
 
-The build grows from 41 files and 27,491,505 bytes to 42 and 27,505,950 (+14,445 raw bytes). No new downloaded art. Frame samples cover about 1.1 seconds at rest in headless Chrome, with WebGPU at 960×600 and emulated touch WebGL 2 at 844×390 with reduced motion. These short capped samples cannot establish physical phone performance or sustained GPU cost.
+The build grows from 41 files and 27,491,505 bytes to 42 and 27,505,977 (+14,472 raw bytes). No new downloaded art. Frame samples cover about 1.1 seconds at rest in headless Chrome, with WebGPU at 960×600 and emulated touch WebGL 2 at 844×390 with reduced motion. These short capped samples cannot establish physical phone performance or sustained GPU cost.
 
 | View | Frame median ms | Frame p95 ms | CPU median ms | Median draws |
 |---|---:|---:|---:|---:|
-| Desktop preview → active | 16.7 → 16.7 | 16.8 → 16.7 | 3.8 → 4.2 | 213 → 219 |
-| Landscape preview → active | 33.3 → 33.3 | 33.4 → 33.4 | 3.9 → 4.0 | 217 → 222 |
+| Desktop preview → active | 16.7 → 16.7 | 16.8 → 16.8 | 3.8 → 4.2 | 213 → 219 |
+| Landscape preview → active | 33.3 → 33.3 | 33.4 → 33.4 | 3.9 → 5.7 | 217 → 222 |
 
-See the [desktop aim](desktop-aim1.jpg), [clean result](desktop-result.jpg), [touch aim](phone-aim1.jpg) and [disturbed result](phone-result.jpg). Both routes checked refusal, pause, abort and restart. The desktop save recorded zero pressure and the touch save recorded 48. Type checking and 27 focused campaign, flock, session, sightline and camera tests passed.
+See the [desktop aim](desktop-aim1.jpg), [clean result](desktop-result.jpg), [touch aim](phone-aim1.jpg) and [disturbed result](phone-result.jpg). Both routes checked refusal, pause, abort and restart. The desktop save recorded zero pressure and the touch save recorded 48. Type checking and 37 focused campaign, flock, session, sightline and camera tests passed.
+
+
+The first full suite flagged the ambient pigeon wiring check and two bicycle timing limits. Exploration now calls the original ambient update directly and the hidden simulation pauses during the job. All three bicycle checks passed in isolation. The table uses the second mission capture after this fix. [First run](runs.txt) and [recheck](recheck.txt) preserve the samples separately. The landscape CPU median varied between 4.0 and 5.7 ms across runs.
