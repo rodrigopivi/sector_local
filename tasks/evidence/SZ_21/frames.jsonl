@@ -1,0 +1,12 @@
+{"name":"desktop","id":"before","backend":"WebGPU","frames":61,"frameMedianMs":16.7,"frameP95Ms":16.7,"frameMaxMs":16.8,"cpuMaxMs":9.6,"drawsMedian":213,"drawsMax":544,"cpuMedianMs":3.6,"cpuP95Ms":4.2}
+{"name":"phone","id":"before","backend":"WebGL 2","frames":30,"frameMedianMs":33.3,"frameP95Ms":50,"frameMaxMs":50,"cpuMaxMs":4.3,"drawsMedian":217,"drawsMax":217,"cpuMedianMs":3.7,"cpuP95Ms":4.2}
+{"name":"desktop","id":"third","backend":"WebGPU","frames":61,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":9.2,"drawsMedian":213,"drawsMax":544,"cpuMedianMs":3.6,"cpuP95Ms":4.1}
+{"name":"desktop","id":"right","backend":"WebGPU","frames":60,"frameMedianMs":16.7,"frameP95Ms":16.7,"frameMaxMs":16.8,"cpuMaxMs":9.6,"drawsMedian":182,"drawsMax":501,"cpuMedianMs":3.6,"cpuP95Ms":4.2}
+{"name":"desktop","id":"left","backend":"WebGPU","frames":60,"frameMedianMs":16.7,"frameP95Ms":16.7,"frameMaxMs":16.8,"cpuMaxMs":9.8,"drawsMedian":181,"drawsMax":501,"cpuMedianMs":3.8,"cpuP95Ms":4.3}
+{"name":"desktop","id":"fps","backend":"WebGPU","frames":60,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":9.4,"drawsMedian":193,"drawsMax":481,"cpuMedianMs":4,"cpuP95Ms":4.4}
+{"name":"desktop","id":"mission","backend":"WebGPU","frames":60,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":9.4,"drawsMedian":182,"drawsMax":501,"cpuMedianMs":3.5,"cpuP95Ms":9.3}
+{"name":"phone","id":"third","backend":"WebGL 2","frames":31,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":50,"cpuMaxMs":4.5,"drawsMedian":217,"drawsMax":217,"cpuMedianMs":3.6,"cpuP95Ms":4.3}
+{"name":"phone","id":"right","backend":"WebGL 2","frames":30,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":6.5,"drawsMedian":197,"drawsMax":197,"cpuMedianMs":4.2,"cpuP95Ms":6.5}
+{"name":"phone","id":"left","backend":"WebGL 2","frames":30,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":9.2,"drawsMedian":195,"drawsMax":198,"cpuMedianMs":5,"cpuP95Ms":6.9}
+{"name":"phone","id":"fps","backend":"WebGL 2","frames":30,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":7.3,"drawsMedian":199,"drawsMax":199,"cpuMedianMs":5.5,"cpuP95Ms":7}
+{"name":"phone","id":"mission","backend":"WebGL 2","frames":30,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.5,"cpuMaxMs":8.1,"drawsMedian":197,"drawsMax":198,"cpuMedianMs":4,"cpuP95Ms":6.6}

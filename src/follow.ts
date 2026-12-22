@@ -1,3 +1,4 @@
+import {aimCamera} from './aimCamera'
 import {laneOffset} from './elevations'
 import { tables, lane } from './passageLayout'
 import { MathUtils, type PerspectiveCamera } from 'three/webgpu'
@@ -14,17 +15,20 @@ export const RIDE={boom:4.6,pitch:-.09,fov:65,fovGain:9,
   hold:1.5}
 
 export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairClearance?:(x:number,z:number)=>number}){
+  const sight=aimCamera(camera,blocks)
   let yaw=0,pitch=-.15,distance=3.5,desired=3.5,reach=3.5
   let base:number|undefined
   let riding:{speed:number,heading:number}|undefined,ridden=0,held=0,widened=false
   function orbit(x:number,y:number){
-    yaw-=x*.005
-    pitch=MathUtils.clamp(pitch-y*.005,-.95,.235)
+    yaw-=x*.005*sight.sensitivity
+    const aiming=sight.mode!=='third'
+    pitch=MathUtils.clamp(pitch-y*.005*sight.sensitivity,aiming?-1.35:-.95,aiming?1.2:.235)
     held=RIDE.hold
   }
   /** Frame a rider: speed in metres per second and the bicycle's heading. Undefined on foot. */
   function ride(r?:{speed:number,heading:number}){riding=r}
   function zoom(pixels:number){
+    if(sight.zoom(pixels))return
     desired=MathUtils.clamp(desired*Math.exp(pixels*.0015),1.65,5.5)
   }
   function center(heading:number){
@@ -44,6 +48,7 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
         pitch=MathUtils.damp(pitch,RIDE.pitch,3,dt)
       }
     }
+    if(sight.mode==='third')pitch=MathUtils.clamp(pitch,-.95,.235)
     const boom=MathUtils.lerp(desired,Math.max(desired,RIDE.boom),ridden)
     const x=Math.sin(yaw),z=Math.cos(yaw)
     distance=reduced ? boom : MathUtils.damp(distance,boom,14,dt)
@@ -91,5 +96,5 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
     camera.position.set(cx,target+height,cz)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
   }
-  return {orbit,zoom,center,follow,ride,get yaw(){return yaw},get riding(){return ridden}}
+  return {sight,applyAim:(feet:Position,dt:number,reduced:boolean)=>sight.apply(feet,yaw,pitch,dt,reduced),orbit,zoom,center,follow,ride,get yaw(){return yaw},get riding(){return ridden}}
 }

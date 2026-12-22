@@ -3,7 +3,7 @@ import scenario from '../../../content/scenarios/arequipa.json'
 import profiles from '../../../content/cities/arequipa/profiles/campaign.json'
 import {campaign} from '../../generative/mission/bridge'
 import {compileCampaign} from '../../generative/mission/graph'
-import {attach,bindProfiles,capabilities} from '../../generative/capabilities'
+import {type CameraAccess,attach,bindProfiles,capabilities} from '../../generative/capabilities'
 import {localize,text} from '../../language'
 import type {setupWalk} from '../../walk'
 import type {lightPlaza} from '../../lighting'
@@ -38,6 +38,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     },
   })
   let active=false
+  let cameraAccess:CameraAccess='none'
   function distance(){
     const p=walk.feet
     return p?Math.hypot(p.x-anchor.x,p.z-anchor.z):Infinity
@@ -49,6 +50,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     const token=game.read().token
     if(token)game.abort(token)
     active=false
+    cameraAccess='none'
     lease.release()
   }
   function enter(touch:boolean,reducedMotion:boolean){
@@ -57,11 +59,12 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       const frame=lease.update({area:zone,paused:walk.paused,cinematic:false,aim:'third',
         moving:false,touch,reducedMotion,sheltered:false,lensClearance:3.6},0)
       if(!frame?.actions.includes(first?'talk':'witness'))throw Error('Invalid opening trigger')
+      cameraAccess=frame.cameraAccess
       active=true
       return true
     }catch(error){leave();throw error}
   }
-  return {id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
+  return {get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
 }
 
 export function mountOpening(walk:Walk,lighting:Lighting,params:URLSearchParams,start:Point){
@@ -125,7 +128,7 @@ export function mountOpening(walk:Walk,lighting:Lighting,params:URLSearchParams,
     if(session.active)leave()
     else enter()
   }
-  walk.install({spawn:anchor,obstacles:[],prompt:()=>'',interact:enter,leave,onFootOnly:()=>session.active})
+  walk.install({spawn:anchor,obstacles:[],prompt:()=>'',interact:enter,leave,cameraAccess:()=>session.cameraAccess,onFootOnly:()=>session.active})
   window.addEventListener('keydown',e=>{
     if(e.code==='KeyQ'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&session.active&&!walk.paused)leave()
   })

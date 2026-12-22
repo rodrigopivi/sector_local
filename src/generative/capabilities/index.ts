@@ -44,6 +44,7 @@ export function bindProfiles(config: Campaign, input: unknown) {
   return freeze({...p, schedule:config.missions})
 }
 
+export type CameraAccess='none'|'shoulder'|'full'|'forced'
 type Aim = 'third'|'ots'|'fps'|'scope'|'thermal'
 type Input = {
   area: string
@@ -124,6 +125,8 @@ export function capabilities(profile: ReturnType<typeof bindProfiles>, current: 
     if (i.sheltered) climate.rain = 0
     if (i.reducedMotion) climate.tremor = climate.lightning = 0
     const forceFPS = actions.some(a => ['waves','priest','defuse'].includes(a))
+    const cameraAccess:CameraAccess = forceFPS ? 'forced' : gear.includes('fpsAim') ? 'full' :
+      gear.includes('missionAim') || actions.includes('combat') ? 'shoulder' : 'none'
     const allowed = i.aim === 'third' || i.aim === 'ots' ||
       (i.aim === 'fps' && gear.includes('fpsAim')) ||
       (i.aim === 'scope' && actions.includes('scope')) ||
@@ -133,6 +136,7 @@ export function capabilities(profile: ReturnType<typeof bindProfiles>, current: 
     const distance = first || !Number.isFinite(i.lensClearance) ? 0 :
       Math.max(0,Math.min(base.distance,i.lensClearance-0.1))
     return freeze({
+      cameraAccess,
       token, climate, gear, actions: canControl ? [...actions] : [],
       faction: endless ? 'demons' : inArea ? binding?.faction : undefined,
       meter: v.mission ? {kind:v.act === 3 ? 'chaos' : 'heat', value:v.pressure} : undefined,
