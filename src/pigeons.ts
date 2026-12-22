@@ -15,11 +15,11 @@ export type BirdState='ground'|'flee'|'away'|'land'
 
 // Open paving disks clear of every collider by at least 0.4 m, at pavement
 // height 0.055 m and outside the nave (see tests/pigeons.test.mjs).
-export const HOMES:readonly Home[]=Object.freeze([
-  {x:0,z:18,radius:2.2,count:9},
-  {x:-15,z:0,radius:2.2,count:7},
-  {x:18,z:-15,radius:2.2,count:8},
-  {x:0,z:-24,radius:2.2,count:6},
+export const HOMES:readonly (Home & {readonly id:string})[]=Object.freeze([
+  {id:'south',x:0,z:18,radius:2.2,count:9},
+  {id:'west',x:-15,z:0,radius:2.2,count:7},
+  {id:'east',x:18,z:-15,radius:2.2,count:8},
+  {id:'north',x:0,z:-24,radius:2.2,count:6},
 ].map(h=>Object.freeze(h)))
 export const PAVING=.055
 
@@ -111,6 +111,8 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
     b.peck=b.action===1?b.peck+dt:0
     b.y=PAVING
   }
+  // Mission holds expire at the next landing check after the stage exits.
+  const holds=new Map<number,()=>boolean>()
   function fly(b:Bird,dt:number,threat:Threat|null,low:boolean){
     const h=homes[b.home]!
     b.wing+=dt*(low?3:b.state==='away'?5:9)
@@ -131,6 +133,8 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
         const range=threat && threat.speed>=ALARM.speed?ALARM.run:ALARM.walk
         const safe=!threat || Math.hypot(threat.x-h.x,threat.z-h.z)>h.radius+range+1
         if(!safe){b.timer=1+random()*2;return}
+        if(holds.get(b.home)?.()){b.timer=1;return}
+        holds.delete(b.home)
         const [x,z]=spot(h)
         b.state='land';b.tx=x;b.tz=z;b.fx=b.x;b.fy=b.y;b.fz=b.z;b.progress=0
       }
@@ -182,7 +186,14 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
     }
     return n
   }
-  return {birds,update,scatter}
+  function clearHome(home:number,from:Pick<Threat,'x'|'z'>,active:()=>boolean){
+    // A returning flock is still in flight. Require a grounded target.
+    if(!birds.some(b=>b.home===home&&b.state==='ground'))return 0
+    const count=scatterFlock(home,from.x,from.z)
+    if(count)holds.set(home,active)
+    return count
+  }
+  return {birds,update,scatter,clearHome}
 }
 
 // ---------- Rendering ----------
@@ -296,6 +307,7 @@ export function pigeons(options:Parameters<typeof flockSimulation>[0]={}){
     root,
     birds:sim.birds,
     scatter:sim.scatter,
+    clearHome:sim.clearHome,
     /** Advance the flocks and refresh the instances. */
     update(dt:number,threat:Threat|null){
       const moving=sim.update(dt,threat)
