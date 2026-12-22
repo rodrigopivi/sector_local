@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_03, ART_05
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/blender/baking, assets-source/blender/materials, tests/dcc_04.test.mjs, tasks/evidence/DCC_04
 Blocked by: none
 
