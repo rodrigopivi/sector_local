@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: SZ_16
 Priority: required
-Owner: unassigned
-Writes: unplanned
+Owner: codex
+Writes: src/cities/arequipa/opening.ts, src/cities/arequipa/opening.css, src/cities/arequipa/start.ts, src/lighting.ts, src/walk.ts, src/follow.ts, tests/sz_18.test.mjs, tasks/evidence/SZ_18, README.md
 Blocked by: none
 
 ## Outcome
