@@ -125,7 +125,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_17](todo/GEN_17_DIRECT_SHOTS_AND_CAMERA_TIMELINES.md) | 6. Camera and cinematics | Direct shots and camera timelines | QA_28 | Codex |
 | [GEN_18](todo/GEN_18_SUPPORT_FIRST_PERSON_INSPECTION.md) | 6. Camera and cinematics | Support first person inspection | GEN_17 | Codex |
 | [GEN_19](todo/GEN_19_RESOLVE_DIALOGUE_AND_VOICE_PROFILES.md) | 7. Dialogue and voices | Resolve dialogue and voice profiles | QA_28 | Iris |
-| [GEN_20](todo/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | SZ_01 | Codex |
+| [GEN_20](done/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | SZ_01 | Codex |
 | [GEN_21](todo/GEN_21_COMPOSE_WORLD_AND_GAMEPLAY_PROFILES.md) | 9. World and gameplay modes | Compose world and gameplay profiles | GEN_13, GEN_14, GEN_16, GEN_18, GEN_20, SZ_02 | Codex |
 | [GEN_22](todo/GEN_22_STREAM_REGIONAL_CONTENT_SAFELY.md) | 10. Streaming and caching | Stream regional content safely | GEN_21 | Codex |
 | [GEN_23](todo/GEN_23_BUILD_AUTHORING_CHECKS_AND_PREVIEWS.md) | 11. Authoring and review | Build authoring checks and previews | QA_28 | Iris |
