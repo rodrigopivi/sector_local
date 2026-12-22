@@ -25,10 +25,10 @@ function settle(rig,frames,face,keepYaw){
     return {root:{x:0,z:0,yaw:given},pose:{hips:[d.x,pose.hips[1],d.z],turns:{...pose.turns,hips:about(yaw-given).multiply(Q(pose.turns.hips)).toArray()}}}
   })
 }
-/** Move one ankle in the root frame with the pelvis and the sole's angle held. */
-function moveAnkle(rig,pose,s,delta){
+/** Put one ankle at a point in the root frame with the pelvis and the sole's angle held. */
+function moveAnkle(rig,pose,s,target){
   const w=forward(rig,pose),hip=jointAt(rig,w,'thigh'+s),foot=turnAt(rig,w,'foot'+s),pelvis=turnAt(rig,w,'hips'),{thigh:l1,shin:l2}=rig.legs[s]
-  const d=jointAt(rig,w,'foot'+s).add(delta).sub(hip),length=Math.min(l1+l2-1e-6,Math.max(Math.abs(l1-l2)+1e-4,d.length())),y=d.normalize().negate()
+  const d=target.clone().sub(hip),length=Math.min(l1+l2-1e-6,Math.max(Math.abs(l1-l2)+1e-4,d.length())),y=d.normalize().negate()
   const x=new Vector3(1,0,0).applyQuaternion(turnAt(rig,w,'thigh'+s));x.addScaledVector(y,-x.dot(y)).normalize()
   const X=new Vector3(1,0,0),bend=Math.acos(Math.min(1,Math.max(-1,(length**2-l1*l1-l2*l2)/(2*l1*l2)))),lead=Math.acos(Math.min(1,Math.max(-1,(l1*l1+length**2-l2*l2)/(2*l1*length))))
   const thigh=new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x,y,new Vector3().crossVectors(x,y))).multiply(new Quaternion().setFromAxisAngle(X,lead)),shin=new Quaternion().setFromAxisAngle(X,-bend)
@@ -44,10 +44,12 @@ function standing(world,i,s){
 }
 /**
  * Hold each standing foot still and on the floor, and keep swinging feet out
- * of it. Between stances the correction fades from one to the next.
+ * of it. Between stances the correction fades from one to the next. Where a
+ * straight leg cannot reach, the hips come down, eased over nearby frames.
+ * Walks skip that: it makes them crouch, and their feet already land.
  */
-export function plant(rig,frames,metres=0){
-  const world=soles(rig,frames,metres),n=frames.length;let most=0
+export function plant(rig,frames,{metres=0,lower=true}={}){
+  const world=soles(rig,frames,metres),n=frames.length,targets=frames.map(()=>({}));let most=0
   for(const s of 'LR'){
     const fix=Array(n).fill(null),low=i=>Math.min(world[i]['heel'+s].y,world[i]['toe'+s].y)
     for(let i=1;i<n;){
@@ -64,9 +66,14 @@ export function plant(rig,frames,metres=0){
         fix[i].y=Math.max(fix[i].y,-low(i))
       }
     }
-    fix.forEach((f,i)=>{most=Math.max(most,f.length());moveAnkle(rig,frames[i].pose,s,f.clone().divideScalar(rig.scale).applyQuaternion(about(-frames[i].root.yaw)))})
+    fix.forEach((f,i)=>{most=Math.max(most,f.length());targets[i][s]=points(rig,frames[i].pose)['ankle'+s].add(f.clone().divideScalar(rig.scale).applyQuaternion(about(-frames[i].root.yaw)))})
   }
-  return most*1000
+  const need=!lower?frames.map(()=>0):frames.map(({pose},i)=>{const w=forward(rig,pose);return Math.max(0,...['L','R'].map(s=>{const h=jointAt(rig,w,'thigh'+s),a=targets[i][s],l=(rig.legs[s].thigh+rig.legs[s].shin)*.9999;return h.y-a.y-Math.sqrt(Math.max(0,l*l-(h.x-a.x)**2-(h.z-a.z)**2))}))})
+  // Widen each dip, then average, so that the eased drop is never less than the need.
+  const R=4,at=(v,i)=>v[Math.min(n-1,Math.max(0,i))],span=Array.from({length:2*R+1},(_,k)=>k-R),wide=need.map((_,i)=>Math.max(...span.map(k=>at(need,i+k))))
+  let drop=0
+  frames.forEach(({pose},i)=>{const d=span.reduce((sum,k)=>sum+at(wide,i+k),0)/span.length;drop=Math.max(drop,d);pose.hips=[pose.hips[0],pose.hips[1]-d,pose.hips[2]];for(const s of 'LR')moveAnkle(rig,pose,s,targets[i][s])})
+  return {feet:most*1000,hips:drop*rig.scale*1000}
 }
 /** The stride whose ends match best, closed by spreading the difference over it. */
 export function loopWalk(rig,frames){
@@ -84,14 +91,17 @@ export function loopWalk(rig,frames){
   const step=first.hips.map((v,i)=>v-last.hips[i]),turn=Object.fromEntries(Object.keys(first.turns).map(r=>{const d=Q(last.turns[r]).invert().multiply(Q(first.turns[r]));if(d.w<0)d.set(-d.x,-d.y,-d.z,-d.w);return [r,d]}))
   out.forEach((f,i)=>{const u=i/T;f.pose.hips=f.pose.hips.map((v,k)=>v+step[k]*u);for(const r in turn)f.pose.turns[r]=Q(f.pose.turns[r]).multiply(new Quaternion().slerp(turn[r],u)).normalize().toArray()})
   // Closing the loop moves the feet a little. Plant them again inside three joined strides and keep the middle one.
-  const joined=Array.from({length:3*T+1},(_,i)=>structuredClone(out[i%T]));plant(rig,joined,3*metres)
-  const middle=joined.slice(T,2*T);return {frames:[...middle,structuredClone(middle[0])],metres,gap,from:a,to:b}
+  const joined=Array.from({length:3*T+1},(_,i)=>structuredClone(out[i%T]));plant(rig,joined,{metres:3*metres,lower:false})
+  // Open on the left foot's landing.
+  const world=soles(rig,joined,3*metres);let open=T;while(open<2*T&&!(standing(world,open+1,'L')&&!standing(world,open,'L')))open++
+  if(open===2*T)throw Error('The left foot never lands')
+  const middle=joined.slice(open,open+T);return {frames:[...middle,structuredClone(middle[0])],metres,gap,from:a,to:b}
 }
 export function finish(rig,name,frames){
-  const first=frames[0].root.yaw,moved=plant(rig,frames)
+  const first=frames[0].root.yaw,moved=plant(rig,frames,{lower:name!=='walk'})
   let out,metres,loop
   if(name==='walk'){loop=loopWalk(rig,frames);out=loop.frames;metres=loop.metres}else out=settle(rig,frames,first,name==='turn')
-  return {frames:out,metres,notes:{footCorrectionMillimetres:moved,...(loop?{loopGapDegrees:loop.gap,loopFrames:[loop.from,loop.to]}:{})}}
+  return {frames:out,metres,notes:{footCorrectionMillimetres:moved.feet,hipsLoweredMillimetres:moved.hips,...(loop?{loopGapDegrees:loop.gap,loopFrames:[loop.from,loop.to]}:{})}}
 }
 /** Slide of a foot while it stands: a sole point within 20 mm of the floor and slower than 0.3 m/s. Worst single stance. */
 export function stanceSlip(rig,frames,metres=0){

@@ -24,16 +24,16 @@
       "provenance": {"author": "Iris, an AI agent, for this project", "method": "hand-keyed in code", "source": "GEN_40 handkey.mjs", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
     },
     "move.walk": {
-      "format": "poses", "file": "content/fixtures/gen41/sources/walk.json", "clip": "walk",
+      "format": "poses", "file": "content/fixtures/gen41/sources/kimodo-walk.json", "clip": "walk",
       "loop": true, "root": {"policy": "distance"},
-      "markers": [{"name": "left.strike", "at": 0}, {"name": "right.strike", "at": 0.466667}],
-      "provenance": {"author": "Iris, an AI agent, for this project", "method": "legs and trunk sampled from the shipped resident gait, arms hand-keyed", "source": "walk.mjs and src/gait.ts", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+      "markers": [{"name": "left.strike", "at": 0}, {"name": "right.strike", "at": 0.6}],
+      "provenance": {"author": "NVIDIA Kimodo SOMA-RP v1.2, prompted by Iris for this project", "method": "generated offline from text, then cleaned by finish.mjs", "source": "GEN_48 take walk-3", "licence": "NVIDIA Open Model License, which claims no rights in outputs", "created": "2026-12-21", "redistributable": true, "notices": []}
     },
     "rest.sit": {
-      "format": "poses", "file": "tools/generative/motionResearch/handkeyed.json", "clip": "sit",
+      "format": "poses", "file": "content/fixtures/gen41/sources/kimodo-sit.json", "clip": "sit",
       "loop": false, "root": {"policy": "fixed"},
-      "markers": [{"name": "contact", "at": 1.62}, {"name": "settled", "at": 2.4}],
-      "provenance": {"author": "Iris, an AI agent, for this project", "method": "hand-keyed in code", "source": "GEN_40 handkey.mjs", "licence": "Project", "created": "2026-12-21", "redistributable": true, "notices": []}
+      "markers": [{"name": "contact", "at": 1.933333}, {"name": "settled", "at": 2.5}],
+      "provenance": {"author": "NVIDIA Kimodo SOMA-RP v1.2, prompted by Iris for this project", "method": "generated offline from text, then cleaned by finish.mjs", "source": "GEN_48 take sit-2", "licence": "NVIDIA Open Model License, which claims no rights in outputs", "created": "2026-12-21", "redistributable": true, "notices": []}
     }
   }
 }
