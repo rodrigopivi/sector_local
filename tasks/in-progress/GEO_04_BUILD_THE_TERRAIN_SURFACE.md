@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEO_02
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/geo/terrain, tests/geo_04.test.mjs, tasks/evidence/GEO_04
 Blocked by: none
 
