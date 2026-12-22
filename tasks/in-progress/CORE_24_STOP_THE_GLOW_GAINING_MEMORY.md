@@ -2,8 +2,8 @@
 
 Milestone: A3
 Depends on: GEN_50
-Priority: required
-Owner: unassigned
+Priority: optional
+Owner: iris
 Writes: src/bloom.ts, src/lighting.ts, tests/core_24.test.mjs, tasks/evidence/CORE_24
 Blocked by: none
 
