@@ -37,10 +37,10 @@ test('keeper fill changes only intensity, respects daylight and snaps for reduce
   source.dispose()
 })
 
-test('mount and compile rollback preserve scene lights and release only the private material',async t=>{
+test('mount and compile rollback preserve scene lights and release only the private materials',async t=>{
   const data=parse(new Uint8Array(readFileSync('src/residents/residents.bin')).buffer)
-  const atlas=new T.Texture()
-  const materials=[new T.MeshStandardMaterial({map:atlas}),new T.MeshStandardMaterial()]
+  const atlas=new T.Texture(),cloth=new T.Texture()
+  const materials=[new T.MeshStandardMaterial({map:atlas}),new T.MeshStandardMaterial({map:cloth})]
   const crowd={root:new T.Group(),meshes:[{material:materials}],blocks:[]}
   const scene=new T.Scene(),sentinel=new T.PointLight()
   scene.add(sentinel)
@@ -50,7 +50,7 @@ test('mount and compile rollback preserve scene lights and release only the priv
     assert.deepEqual(lights,[sentinel.uuid])
   }
   let borrowed=0
-  for(const m of [...materials,atlas])m.addEventListener('dispose',()=>borrowed++)
+  for(const m of [...materials,atlas,cloth])m.addEventListener('dispose',()=>borrowed++)
   t.mock.method(globalThis,'fetch',async()=>new Response(readFileSync('public/pilot/mercaderes/pack.json')))
   globalThis.window=new EventTarget()
   t.after(()=>{delete globalThis.window})
@@ -64,8 +64,10 @@ test('mount and compile rollback preserve scene lights and release only the priv
         const [face,outfit]=parts.find(o=>o.isSkinnedMesh).material
         assert.notEqual(face,materials[0])
         assert.equal(face.emissiveMap,atlas)
-        assert.equal(outfit,materials[1])
-        face.addEventListener('dispose',()=>released++)
+        // Its own copy, or three.js would keep the keeper reachable through the crowd's material (GEN_50).
+        assert.notEqual(outfit,materials[1])
+        assert.equal(outfit.map,cloth)
+        for(const m of [face,outfit])m.addEventListener('dispose',()=>released++)
         if(fail)throw Error('compile failed')
       }})
     if(fail)await assert.rejects(pending,/compile failed/)
@@ -77,7 +79,7 @@ test('mount and compile rollback preserve scene lights and release only the priv
       await session.dispose()
     }
     check()
-    assert.equal(released,1)
+    assert.equal(released,2)
     assert.equal(borrowed,0)
   }
 })
