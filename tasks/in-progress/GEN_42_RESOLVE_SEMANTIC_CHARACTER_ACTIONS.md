@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_41, SZ_01, GEN_07
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/generative/motion/actions, content/fixtures/gen42, tests/gen_42.test.mjs, tasks/evidence/GEN_42
 Blocked by: none
 
