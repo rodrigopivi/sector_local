@@ -13,6 +13,8 @@
 
 The ordinary game keeps the procedural door. I suggest that the coordinator releases DCC_06 for untextured architectural parts only, with a photograph of each part required before it is modelled. DCC_11 and DCC_12 stay blocked, because this study says nothing about rigs or vehicles.
 
+The owner agreed on 2026-12-22. The study has done its job of validating Blender, and is richer in detail than the current door. The brick correction and further models wait until other priorities are done.
+
 ## Why the portal is held
 
 Two photographers on Wikimedia Commons show the same doorway: [detail of the entrance](https://commons.wikimedia.org/wiki/File:Detalle_Portada_de_ingreso_de_la_iglesia_de_San_Francisco,_Arequipa.jpg) and [front view, 2023](https://commons.wikimedia.org/wiki/File:Arequipa,_Iglesia_de_San_Francisco,_2023_(01).jpg), both CC BY-SA 4.0. They were used to judge only. None is copied here and none may become a texture without its licence terms.
