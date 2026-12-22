@@ -1,3 +1,4 @@
+import {blockOne} from '../generative/architecture/block'
 import {BufferGeometry,Float32BufferAttribute,Group,type MeshStandardMaterial} from 'three/webgpu'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {shopSigns} from '../santaCatalina/shops'
@@ -38,9 +39,10 @@ export function marketPaving(){
 // or authored lot properties cross this boundary.
 export type DisplayStock={readonly parcel:typeof parcels[number],readonly seed:number}
 
-export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock){
+export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,first=blockOne){
+  const lots=first===blockOne?parcels:[...first.parcels,...parcels.filter(p=>p.block!==1)]
   if(stock!==undefined){
-    if(!parcels.includes(stock.parcel)||stock.parcel.style!=='display')
+    if(!lots.includes(stock.parcel)||stock.parcel.style!=='display')
       throw Error('Stock requires an existing display parcel')
     if(!Number.isInteger(stock.seed)||stock.seed<0||stock.seed>0xffffffff)
       throw RangeError('Stock seed must be a uint32')
@@ -73,10 +75,12 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock)
         }
       }
     }
-    for(const lot of parcels){
+    for(const lot of lots){
       if(lot.block!==index+1)continue
       const {x,z,nx,nz,width,h,seed,color}=lot
-      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed))front(x,z,nx,nz,width,h,seed,true,0,color)
+      const plan=first.plans.get(lot)
+      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed,plan))
+        front(x,z,nx,nz,width,h,seed,true,0,color,undefined,plan)
       if(lot.style!=='iron'){
         // Keep the buried mass behind the side street's door reveals.
         // The slanted end cap would otherwise cover the first bay.
@@ -87,7 +91,7 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock)
         masonry.box(x-nx*depth+nz*shift,h/2-.2,z-nz*depth-nx*shift,nx,nz,width-west-east,h,6,color,'ashlar')
       }
       // Wrought iron lamp at the leading edge of the property.
-      const u=width*.5-.72
+      const u=width*.5-(plan?.lampInset??.72)
       const lamp=(v:number,y:number,w:number,height:number,d:number,tint=0x292929)=>
         masonry.box(x+u*nz+v*nx,y,z-u*nx+v*nz,nx,nz,w,height,d,tint)
       lamp(.18,3.57,.16,.57,.25)
@@ -107,7 +111,7 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock)
       for(const x of [j.x0,j.x1]){
         const nx=x===j.x0?1:-1
         const start=market.section(j.terminal?Math.min(x,j.x):x)[side],end=sign===1?j.z0:j.z1
-        const lot=parcels.find(p=>p.side===side && (p.start===x || p.end===x))
+        const lot=lots.find(p=>p.side===side && (p.start===x || p.end===x))
         if(lot?.style!=='iron'){
           front(x,(start+end)/2,nx,0,Math.abs(end-start),lot?.h && lot.h>=6?Math.max(lot.h,7.4):lot?.h??9.2,
             (lot?.seed??8)+2,true,0,lot?.color??0xedd9b8)

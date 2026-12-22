@@ -1,3 +1,4 @@
+import {blockOne} from './generative/architecture/block'
 import {market,marketFloor,marketRoute} from './mercaderes/route'
 import {seam} from './mercaderes/layout'
 import {linkAt,links,linkFloor} from './crossStreets/layout'
@@ -36,7 +37,7 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
-    if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-1.25
+    if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-(x<seam.x?1.25:blockOne.shelter)
     return marketClearance(market.section(x),z)
   }
   if(z<district.profile.blendStart){
@@ -70,7 +71,7 @@ export function passageClearance(x:number,z:number){
 
 function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
   const lane=Math.min(z-north,south-z)
-  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,z-j.z0,j.z1-z):-Infinity)-1.25
+  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,z-j.z0,j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
