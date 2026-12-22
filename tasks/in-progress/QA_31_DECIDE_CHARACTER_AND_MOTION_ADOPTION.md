@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_38, GEN_44
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tasks/evidence/QA_31
 Blocked by: none
 
