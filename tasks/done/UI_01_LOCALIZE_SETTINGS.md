@@ -13,9 +13,9 @@ Build Spanish-first menus and English toggle, difficulty and readable prompts. I
 
 ## Acceptance
 
-- [ ] Switch language mid-session with no missing strings. Check long labels in mobile landscape. Require rotation before playing in mobile portrait and preserve state across rotation.
-- [ ] Settings apply immediately, survive reload when storage works and degrade safely otherwise.
+- [x] Switch language mid-session with no missing strings. Check long labels in mobile landscape. Require rotation before playing in mobile portrait and preserve state across rotation.
+- [x] Settings apply immediately, survive reload when storage works and degrade safely otherwise.
 
 ## Evidence and handoff
 
-Pending
+2026-12-21 • 4680166 • Spanish and English controls, difficulty-based hints and a landscape requirement for mobile. Combined build matched and 32 focused checks passed. Three full-suite failures passed serially. Headless emulation only. [Evidence](../evidence/UI_01/README.md).
