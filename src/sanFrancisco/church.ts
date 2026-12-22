@@ -243,11 +243,13 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   // Recessed double leaves under a round arch. Carry the shared plaza
   // joinery shader through the raised panels, straps and individual planks.
   const r=1.62,spring=rise+portal.height-r
+  // Keep the backing 2 cm behind the jambs and arch to avoid coplanar stone faces.
+  const backingRadius=r+.02,backingWidth=4.86-backingRadius
   const head=new Shape()
-  head.moveTo(-r,0)
-  head.absarc(0,0,r,pi,0,true)
-  head.lineTo(r,6.7-spring)
-  head.lineTo(-r,6.7-spring)
+  head.moveTo(-backingRadius,0)
+  head.absarc(0,0,backingRadius,pi,0,true)
+  head.lineTo(backingRadius,6.7-spring)
+  head.lineTo(-backingRadius,6.7-spring)
   relief(head,0,spring,-.4,.57,brick)
   // Separate only the pieces that can be replaced. Ordinary play keeps three batches.
   const original=portalMode()?{batch,trim,metal}:undefined
@@ -274,7 +276,7 @@ export const buildChurch:DistrictBuilder=({layout,stone})=>{
   const control=original?{batch,trim,metal}:undefined
   if(original){batch=original.batch;trim=original.trim;metal=original.metal}
   for(const s of sides){
-    block(s*3.24,3.35,-.1,3.24,6.7,.57,brick)
+    block(s*(backingRadius+backingWidth/2),3.35,-.1,backingWidth,6.7,.57,brick)
     const niche=s*3.29
     block(niche,2.45,.2,1.17,2.54,.05,0x704538)
     lunette(niche,3.72,.185,.585,0x704538)
