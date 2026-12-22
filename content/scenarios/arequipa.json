@@ -1,0 +1,1053 @@
+{
+  "cityId": "arequipa",
+  "version": 1,
+  "actEnds": [
+    13,
+    27,
+    31
+  ],
+  "initial": {
+    "tuturutu": "fountain",
+    "mainDoors": "locked"
+  },
+  "missions": [
+    {
+      "id": "M01",
+      "title": "Operation Clean Plaza",
+      "location": "Plaza de Armas",
+      "weatherOverride": "Bright Day",
+      "objective": "The Cathedral admin/mayor hires you to clear a massive pigeon flock ruining the sillar stone. Silenced air-rifle bonus for not panicking tourists.",
+      "payoff": "Air Rifle / Silenced Pistol & Cash",
+      "stages": [
+        {
+          "id": "accepted",
+          "events": [
+            "accepted"
+          ],
+          "dialogue": true
+        },
+        {
+          "id": "flockCleared",
+          "events": [
+            "flockCleared"
+          ],
+          "targets": [
+            "south",
+            "west",
+            "east",
+            "north"
+          ]
+        }
+      ],
+      "attemptAccess": [
+        "airRifle",
+        "missionAim"
+      ],
+      "unlockReward": [
+        "airRifle",
+        "cash"
+      ],
+      "requires": [],
+      "bonus": "cleanFlockCash",
+      "triggerZone": "plaza.admin",
+      "objectiveType": "DESTROY_N"
+    },
+    {
+      "id": "M02",
+      "title": "Tourist Takedown",
+      "location": "Plaza & Portales",
+      "weatherOverride": "Sunny Afternoon",
+      "objective": "A pickpocket snatches a tourist's gear by the fountain and bolts. Chase through the portales and alleys; sprint-tackle or disable.",
+      "payoff": "Sprint-Tackle & Stamina Upgrade",
+      "stages": [
+        {
+          "id": "gearStolen",
+          "events": [
+            "gearStolen"
+          ]
+        },
+        {
+          "id": "chase",
+          "events": [
+            "sprintTackle",
+            "disable"
+          ]
+        },
+        {
+          "id": "gearRecovered",
+          "events": [
+            "gearRecovered"
+          ]
+        }
+      ],
+      "attemptAccess": [
+        "sprintTackle",
+        "missionDisable"
+      ],
+      "unlockReward": [
+        "sprintTackle",
+        "staminaUpgrade"
+      ],
+      "requires": [],
+      "triggerZone": "fountain.north",
+      "objectiveType": "WAYPOINT_CHASE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M03",
+      "title": "The Underground Ring",
+      "location": "Backstreet Courtyard",
+      "weatherOverride": "Night",
+      "objective": "Fight 3 escalating rounds in an illegal downtown bare-knuckle ring to earn quick cash and street cred.",
+      "payoff": "Melee Counter Upgrade & Cash",
+      "stages": [
+        {
+          "id": "round1",
+          "events": [
+            "round1"
+          ]
+        },
+        {
+          "id": "round2",
+          "events": [
+            "round2"
+          ]
+        },
+        {
+          "id": "round3",
+          "events": [
+            "round3"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "meleeCounter",
+        "cash"
+      ],
+      "requires": [],
+      "triggerZone": "study.M03",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M04",
+      "title": "Green Express",
+      "location": "Downtown Alleys",
+      "weatherOverride": "Dusk / Sunset",
+      "objective": "Timed delivery of 4 weed packages dodging serenazgo patrol cones. Your last client (an off-duty guard) leaks rumors of \"robed men at the Cathedral.\"",
+      "payoff": "Radar / Patrol Vision & Cash",
+      "stages": [
+        {
+          "id": "package1",
+          "events": [
+            "package1"
+          ]
+        },
+        {
+          "id": "package2",
+          "events": [
+            "package2"
+          ]
+        },
+        {
+          "id": "package3",
+          "events": [
+            "package3"
+          ]
+        },
+        {
+          "id": "package4",
+          "events": [
+            "package4"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "patrolVision",
+        "cash"
+      ],
+      "requires": [],
+      "triggerZone": "study.M04",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M05",
+      "title": "Turf Violation",
+      "location": "Downtown Alley",
+      "weatherOverride": "Night",
+      "objective": "Two Cocaine Cartel SUVs box you in—they think you're moving product in their zone. Survive the ambush shootout.",
+      "payoff": "9mm Tactical Pistol",
+      "stages": [
+        {
+          "id": "ambushSurvived",
+          "events": [
+            "ambushSurvived"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "tacticalPistol"
+      ],
+      "requires": [],
+      "triggerZone": "study.M05",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M06",
+      "title": "Eyes on the Sillar",
+      "location": "Colonial Rooftops",
+      "weatherOverride": "Sunny Afternoon",
+      "objective": "Climb portales terraces; use your FPS Sniper Rifle to scan the square, identify undercover cartel members (handoffs, hidden guns), and drop them cleanly.",
+      "payoff": "FPS Sniper Rifle & Rooftop Access",
+      "stages": [
+        {
+          "id": "climbed",
+          "events": [
+            "climbed"
+          ]
+        },
+        {
+          "id": "identified",
+          "events": [
+            "identified"
+          ]
+        },
+        {
+          "id": "targetsCleared",
+          "events": [
+            "targetsCleared"
+          ]
+        }
+      ],
+      "attemptAccess": [
+        "sniper",
+        "rooftop",
+        "scope"
+      ],
+      "unlockReward": [
+        "sniper",
+        "rooftop"
+      ],
+      "requires": [],
+      "triggerZone": "study.M06",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M07",
+      "title": "Rooftop Retaliation",
+      "location": "Downtown Rooftops",
+      "weatherOverride": "Dusk",
+      "objective": "The cartel sends stairwell hit squads and balcony counter-snipers. Alternate long-range sniping with close-quarters rooftop defense.",
+      "payoff": "Body Armor & Extended Mag",
+      "stages": [
+        {
+          "id": "stairwellCleared",
+          "events": [
+            "stairwellCleared"
+          ]
+        },
+        {
+          "id": "roofDefended",
+          "events": [
+            "roofDefended"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "armor",
+        "extendedMag"
+      ],
+      "requires": [],
+      "triggerZone": "study.M07",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M08",
+      "title": "The Penthouse Drop",
+      "location": "Fortified Terrace",
+      "weatherOverride": "Clear Night",
+      "objective": "Rooftop-to-rooftop counter-sniper duel against the cartel's plaza lieutenant. Uncovers receipts tying them to a local extortion ring.",
+      "payoff": "Cartel SMG & Heavy Cash",
+      "stages": [
+        {
+          "id": "duelWon",
+          "events": [
+            "duelWon"
+          ]
+        },
+        {
+          "id": "receiptsFound",
+          "events": [
+            "receiptsFound"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "cartelSMG",
+        "heavyCash"
+      ],
+      "requires": [],
+      "triggerZone": "study.M08",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M09",
+      "title": "Cobro de Cupos",
+      "location": "Downtown Streets",
+      "weatherOverride": "Afternoon",
+      "objective": "Tail a protection-money collector on foot to their stash house without getting spotted, then breach and wipe out the band.",
+      "payoff": "Stealth Detection Meter",
+      "stages": [
+        {
+          "id": "tailed",
+          "events": [
+            "tailed"
+          ]
+        },
+        {
+          "id": "breached",
+          "events": [
+            "breached"
+          ]
+        },
+        {
+          "id": "gangCleared",
+          "events": [
+            "gangCleared"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "stealthMeter"
+      ],
+      "requires": [],
+      "triggerZone": "study.M09",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M10",
+      "title": "The Stolen Tuturutu",
+      "location": "Plaza → Garage",
+      "weatherOverride": "Clear Night",
+      "objective": "The iconic brass Tuturutu vanishes from the fountain. Follow clues, raid a backstreet garage, clear the thieves, and discover a glowing volcanic obsidian seal inside.",
+      "payoff": "Story Hook (Why is this sealed?)",
+      "stages": [
+        {
+          "id": "stolen",
+          "events": [
+            "stolen"
+          ],
+          "effects": {
+            "tuturutu": "stolen"
+          }
+        },
+        {
+          "id": "cluesFound",
+          "events": [
+            "cluesFound"
+          ]
+        },
+        {
+          "id": "garageCleared",
+          "events": [
+            "garageCleared"
+          ]
+        },
+        {
+          "id": "sealFound",
+          "events": [
+            "sealFound"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "obsidianSealClue"
+      ],
+      "requires": [],
+      "triggerZone": "study.M10",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M11",
+      "title": "The Motorcycle Hitmen",
+      "location": "Downtown Perimeter",
+      "weatherOverride": "Sunny Afternoon",
+      "objective": "Armed extortion thugs on bikes roar past shops firing warning shots. Intercept and wipe out the hit-squad before they hit 3 storefronts.",
+      "payoff": "Dodge Roll / Speed Upgrade",
+      "stages": [
+        {
+          "id": "intercepted",
+          "events": [
+            "intercepted"
+          ]
+        },
+        {
+          "id": "squadCleared",
+          "events": [
+            "squadCleared"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "dodgeRoll",
+        "speed"
+      ],
+      "requires": [],
+      "triggerZone": "study.M11",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M12",
+      "title": "Shakedown at the Portales",
+      "location": "Plaza Arches",
+      "weatherOverride": "Afternoon",
+      "objective": "Ambush the extortion gang's main collector as his car pulls into the square; use colonial pillars for cover against his backup crew.",
+      "payoff": "Health Capacity Upgrade",
+      "stages": [
+        {
+          "id": "collectorStopped",
+          "events": [
+            "collectorStopped"
+          ]
+        },
+        {
+          "id": "backupCleared",
+          "events": [
+            "backupCleared"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "health"
+      ],
+      "requires": [],
+      "triggerZone": "study.M12",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M13",
+      "title": "Silent Witness",
+      "location": "Rainy Side Streets",
+      "weatherOverride": "Heavy Rain + Night",
+      "objective": "Escort a journalist who photographed cult crates entering the Cathedral after hours through a tight cover shootout.",
+      "payoff": "Full FPS Aim Toggle",
+      "stages": [
+        {
+          "id": "escorted",
+          "events": [
+            "escorted"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "fpsAim"
+      ],
+      "requires": [],
+      "triggerZone": "study.M13",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M14",
+      "title": "Plaza en Llamas (Riot)",
+      "location": "Plaza de Armas",
+      "weatherOverride": "Overcast Dusk",
+      "objective": "Political scandal explodes—thousands of protesters flood the Plaza with banners, bonfires, and tear gas. Extract an informant through the chaos.",
+      "payoff": "Gas Mask / Tear-Gas Resistance",
+      "stages": [
+        {
+          "id": "extracted",
+          "events": [
+            "extracted"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "gasMask"
+      ],
+      "requires": [],
+      "triggerZone": "study.M14",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M15",
+      "title": "Looting Under Cover",
+      "location": "Downtown Shops",
+      "weatherOverride": "Smoky Night",
+      "objective": "A rival gang exploits the riot to rob jewelry shops near the Cathedral. Cut through the perimeter, ambush the looters, and reclaim the cash.",
+      "payoff": "Shop Discount & Cash",
+      "stages": [
+        {
+          "id": "perimeterPassed",
+          "events": [
+            "perimeterPassed"
+          ]
+        },
+        {
+          "id": "lootersCleared",
+          "events": [
+            "lootersCleared"
+          ]
+        },
+        {
+          "id": "reclaimed",
+          "events": [
+            "reclaimed"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "shopDiscount",
+        "cash"
+      ],
+      "requires": [],
+      "triggerZone": "study.M15",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M16",
+      "title": "The Mayor's Dirty Money",
+      "location": "Municipal Offices",
+      "weatherOverride": "Night",
+      "objective": "Infiltrate guarded offices mid-protest to steal the ledger tying politicians to the extortion ring and Cathedral.",
+      "payoff": "Suppressed Tactical Rifle",
+      "stages": [
+        {
+          "id": "infiltrated",
+          "events": [
+            "infiltrated"
+          ]
+        },
+        {
+          "id": "ledgerTaken",
+          "events": [
+            "ledgerTaken"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "suppressedRifle"
+      ],
+      "requires": [],
+      "triggerZone": "study.M16",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M17",
+      "title": "The Blackmail Phone",
+      "location": "Colonial Rooftops & Portales",
+      "weatherOverride": "Sunny Afternoon",
+      "objective": "Right after the office breach, the mayor's right-hand man grabs a burner phone with photos of your cousin and a corrupt priest, and flees across the rooftops. Guided rooftop parkour chase to tackle him before he wipes/leaks the phone.",
+      "payoff": "Parkour Vault Boost & Personal Lead",
+      "stages": [
+        {
+          "id": "phoneTaken",
+          "events": [
+            "phoneTaken"
+          ]
+        },
+        {
+          "id": "chaseFinished",
+          "events": [
+            "chaseFinished"
+          ]
+        },
+        {
+          "id": "tackled",
+          "events": [
+            "tackled"
+          ]
+        }
+      ],
+      "attemptAccess": [
+        "vaultBoost"
+      ],
+      "unlockReward": [
+        "vaultBoost",
+        "personalLead"
+      ],
+      "requires": [],
+      "triggerZone": "study.M17",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M18",
+      "title": "False Flag Riot",
+      "location": "Balcony Overwatch",
+      "weatherOverride": "Smoky Dusk",
+      "objective": "You learn the Cult is paying masked agitators to keep the Plaza burning. Use your FPS Sniper Scope to pick off the instigators cleanly without hitting protesters.",
+      "payoff": "High-Zoom Thermal Scope",
+      "stages": [
+        {
+          "id": "instigatorsStopped",
+          "events": [
+            "instigatorsStopped"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "thermalScope"
+      ],
+      "requires": [],
+      "triggerZone": "study.M18",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M19",
+      "title": "El Padrino del Sillar",
+      "location": "Syndicate Courtyard",
+      "weatherOverride": "Afternoon",
+      "objective": "Storm the extortion syndicate's fortified base in a multi-room FPS gunfight and eliminate the boss to end the cupos for good.",
+      "payoff": "Heavy Vest & Vault Cash",
+      "stages": [
+        {
+          "id": "roomsCleared",
+          "events": [
+            "roomsCleared"
+          ]
+        },
+        {
+          "id": "bossDefeated",
+          "events": [
+            "bossDefeated"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "heavyVest",
+        "vaultCash"
+      ],
+      "requires": [],
+      "triggerZone": "study.M19",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M20",
+      "title": "Walls of Silence",
+      "location": "Convento de Santa Catalina",
+      "weatherOverride": "Overcast Dusk",
+      "objective": "Sneak through the red-and-blue labyrinthine cloisters to meet your cousin (a nun). She reveals what the priest did—and his secret meetings in the basement.",
+      "payoff": "Convent Map Access",
+      "stages": [
+        {
+          "id": "cloistersPassed",
+          "events": [
+            "cloistersPassed"
+          ]
+        },
+        {
+          "id": "cousinMet",
+          "events": [
+            "cousinMet"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "conventMap"
+      ],
+      "requires": [],
+      "triggerZone": "study.M20",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M21",
+      "title": "Confession in Red",
+      "location": "Santa Catalina → Safehouse",
+      "weatherOverride": "Heavy Rain + Night",
+      "objective": "Follow the priest through rain-soaked alleys to his safehouse, wipe out his guards, and take your revenge. Discover a crimson obsidian dagger proving he was a Cult of Misti recruiter.",
+      "payoff": "Obsidian Dagger (Story Proof)",
+      "stages": [
+        {
+          "id": "followed",
+          "events": [
+            "followed"
+          ]
+        },
+        {
+          "id": "guardsCleared",
+          "events": [
+            "guardsCleared"
+          ]
+        },
+        {
+          "id": "revenge",
+          "events": [
+            "revenge"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "obsidianDagger"
+      ],
+      "requires": [],
+      "triggerZone": "study.M21",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M22",
+      "title": "Red Lights in the Belltower",
+      "location": "Cathedral Rooftops",
+      "weatherOverride": "Foggy Night",
+      "objective": "Red smoke pours from the Cathedral towers. Use thermal/FPS scope from an opposite roof to silently drop masked cult lookouts.",
+      "payoff": "Night-Vision Toggle",
+      "stages": [
+        {
+          "id": "lookoutsCleared",
+          "events": [
+            "lookoutsCleared"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "nightVision"
+      ],
+      "requires": [
+        "thermalScope",
+        "fpsAim"
+      ],
+      "triggerZone": "study.M22",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M23",
+      "title": "Black Market Arms Run",
+      "location": "Downtown Streets",
+      "weatherOverride": "Afternoon",
+      "objective": "Intercept a smuggler's van cutting through downtown, defeat the armed escort, and hijack military-grade hardware.",
+      "payoff": "Pump Shotgun & Assault Rifle",
+      "stages": [
+        {
+          "id": "intercepted",
+          "events": [
+            "intercepted"
+          ]
+        },
+        {
+          "id": "escortCleared",
+          "events": [
+            "escortCleared"
+          ]
+        },
+        {
+          "id": "hijacked",
+          "events": [
+            "hijacked"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "shotgun",
+        "assaultRifle"
+      ],
+      "requires": [],
+      "triggerZone": "study.M23",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M24",
+      "title": "Sabotage at the Substation",
+      "location": "Power Substation",
+      "weatherOverride": "Stormy Night",
+      "objective": "Tactical FPS race against the clock to defuse cult bombs targeting the downtown power grid before they trigger a blackout.",
+      "payoff": "Defusal Kit & Armor",
+      "stages": [
+        {
+          "id": "bombsDefused",
+          "events": [
+            "bombsDefused"
+          ]
+        }
+      ],
+      "attemptAccess": [
+        "defusalKit"
+      ],
+      "unlockReward": [
+        "defusalKit",
+        "armor"
+      ],
+      "requires": [],
+      "triggerZone": "study.M24",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M25",
+      "title": "Blackout During the March",
+      "location": "Cathedral Steps",
+      "weatherOverride": "Pitch-Black Night",
+      "objective": "The backup grid fails mid-protest. Fight cult infiltrators by bonfire light and sirens up the Cathedral steps.",
+      "payoff": "Tactical Flashlight & Stun Grenades",
+      "stages": [
+        {
+          "id": "blackout",
+          "events": [
+            "blackout"
+          ]
+        },
+        {
+          "id": "stepsCleared",
+          "events": [
+            "stepsCleared"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "flashlight",
+        "stunGrenades"
+      ],
+      "requires": [],
+      "triggerZone": "study.M25",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M26",
+      "title": "Break the Seal",
+      "location": "Hidden Courtyards",
+      "weatherOverride": "Night + Rain",
+      "objective": "Destroy 3 humming obsidian totems guarded by armed cultists—triggering the first screen-shaking micro-earthquake.",
+      "payoff": "EMP / Frag Grenades",
+      "stages": [
+        {
+          "id": "totem1",
+          "events": [
+            "totem1"
+          ]
+        },
+        {
+          "id": "totem2",
+          "events": [
+            "totem2"
+          ]
+        },
+        {
+          "id": "totem3",
+          "events": [
+            "totem3"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "emp",
+        "fragGrenades"
+      ],
+      "requires": [],
+      "triggerZone": "study.M26",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M27",
+      "title": "Infiltration: Cathedral Perimeter",
+      "location": "Plaza Barricades",
+      "weatherOverride": "Stormy Night",
+      "objective": "Breach the heavily fortified Plaza using the fountain and arches as FPS cover; blow open the locked main Cathedral doors.",
+      "payoff": "Explosive Breaching Charges",
+      "stages": [
+        {
+          "id": "perimeterCleared",
+          "events": [
+            "perimeterCleared"
+          ]
+        },
+        {
+          "id": "breached",
+          "events": [
+            "breached"
+          ],
+          "effects": {
+            "mainDoors": "breached"
+          }
+        }
+      ],
+      "attemptAccess": [
+        "charges"
+      ],
+      "unlockReward": [
+        "charges"
+      ],
+      "requires": [],
+      "triggerZone": "study.M27",
+      "objectiveType": "SEQUENCE",
+      "bonus": "cleanShotCash"
+    },
+    {
+      "id": "M28",
+      "title": "Earthquake Lockdown",
+      "location": "Downtown & Plaza",
+      "weatherOverride": "Deep Orange Sky + Tremors",
+      "objective": "The ritual starts. Sky turns fully orange, ash falls, ground cracks open. Rescue allies while surviving first-wave shadow hounds/ash demons.",
+      "payoff": "Volcanic Chaos Meter",
+      "stages": [
+        {
+          "id": "alliesRescued",
+          "events": [
+            "alliesRescued"
+          ]
+        },
+        {
+          "id": "waveSurvived",
+          "events": [
+            "waveSurvived"
+          ]
+        }
+      ],
+      "attemptAccess": [
+        "chaosMeter"
+      ],
+      "unlockReward": [
+        "chaosMeter"
+      ],
+      "requires": [],
+      "triggerZone": "study.M28",
+      "objectiveType": "SEQUENCE"
+    },
+    {
+      "id": "M29",
+      "title": "Cathedral Siege",
+      "location": "Inside Cathedral",
+      "weatherOverride": "Full Orange Eruption",
+      "objective": "Non-stop FPS wave shootout through fanatical cultists and underworld beasts up to the main altar to kill the High Priest.",
+      "payoff": "Cult Relic Blaster",
+      "stages": [
+        {
+          "id": "naveCleared",
+          "events": [
+            "naveCleared"
+          ]
+        },
+        {
+          "id": "priestDefeated",
+          "events": [
+            "priestDefeated"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "relicBlaster"
+      ],
+      "requires": [
+        "fpsAim"
+      ],
+      "triggerZone": "study.M29",
+      "objectiveType": "SEQUENCE"
+    },
+    {
+      "id": "M30",
+      "title": "The Tuturutu Beacon",
+      "location": "Plaza Fountain",
+      "weatherOverride": "Dark Orange + Ash Storm",
+      "objective": "With the portal still open, carry the Tuturutu back across the demon-infested square to restore its seal atop the fountain. It pulses golden shockwaves that blast demons back while you hold the center ring.",
+      "payoff": "Tuturutu Shockwave Ability",
+      "stages": [
+        {
+          "id": "recovered",
+          "events": [
+            "recovered"
+          ],
+          "effects": {
+            "tuturutu": "carried"
+          }
+        },
+        {
+          "id": "placed",
+          "events": [
+            "placed"
+          ],
+          "effects": {
+            "tuturutu": "placed"
+          },
+          "access": [
+            "shockwave"
+          ]
+        },
+        {
+          "id": "defended",
+          "events": [
+            "defended"
+          ],
+          "access": [
+            "shockwave"
+          ]
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "shockwave"
+      ],
+      "requires": [],
+      "triggerZone": "study.M30",
+      "objectiveType": "SEQUENCE"
+    },
+    {
+      "id": "M31",
+      "title": "Misti's Wrath (Finale)",
+      "location": "Plaza de Armas",
+      "weatherOverride": "Max Orange + Lightning",
+      "objective": "The Main Demon invoked by the cult erupts in the center of the Plaza while Misti erupts overhead. Use heavy weapons, rooftop sniper angles, explosive charges, and the Tuturutu Shockwave to shatter its obsidian armor and kill it—collapsing the portal and calming Misti back into bright Arequipa sunlight.",
+      "payoff": "Campaign Complete + Free-Roam Sandbox Mode",
+      "stages": [
+        {
+          "id": "demonDefeated",
+          "events": [
+            "demonDefeated"
+          ],
+          "effects": {
+            "sky": "brightDay"
+          }
+        }
+      ],
+      "attemptAccess": [],
+      "unlockReward": [
+        "freeRoam",
+        "allClimates",
+        "plazaSurvival"
+      ],
+      "requires": [],
+      "triggerZone": "study.M31",
+      "objectiveType": "SEQUENCE"
+    }
+  ],
+  "seed": 1
+}
