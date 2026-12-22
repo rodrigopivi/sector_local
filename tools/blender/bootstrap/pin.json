@@ -1,0 +1,13 @@
+{
+  "release": "https://download.blender.org/release/Blender4.5/blender-4.5.18-macos-arm64.dmg",
+  "sha256": "b3d17097e7ae8550183897d4a7455cabb96cfb4dfe9c377d7a9085d23c6cf507",
+  "executableSha256": "528ef21adf0b02a03c1ded324b526e29a08cc31320e9073e39def6ecf04c1ef6",
+  "runtime": {
+    "platform": "darwin",
+    "machine": "arm64",
+    "blender": "4.5.18",
+    "build": "4b433dc91dcc",
+    "python": "3.11.15",
+    "gltf": "4.5.51"
+  }
+}
