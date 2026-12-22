@@ -1,0 +1,4 @@
+{"name":"before-phone","backend":"WebGL 2","frames":37,"frameMedianMs":33.3,"frameP95Ms":50,"frameMaxMs":50,"cpuMaxMs":4.6,"drawsMedian":217,"drawsMax":217,"cpuMedianMs":3.7,"cpuP95Ms":4.4}
+{"name":"before-desktop","backend":"WebGPU","frames":74,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":4.4,"drawsMedian":213,"drawsMax":213,"cpuMedianMs":3.5,"cpuP95Ms":4.2}
+{"name":"after-phone","backend":"WebGL 2","frames":37,"frameMedianMs":33.3,"frameP95Ms":33.5,"frameMaxMs":49.9,"cpuMaxMs":6.2,"drawsMedian":217,"drawsMax":217,"cpuMedianMs":3.7,"cpuP95Ms":5.9}
+{"name":"after-desktop","backend":"WebGPU","frames":74,"frameMedianMs":16.7,"frameP95Ms":16.7,"frameMaxMs":16.8,"cpuMaxMs":4.7,"drawsMedian":213,"drawsMax":213,"cpuMedianMs":3.6,"cpuP95Ms":4.2}

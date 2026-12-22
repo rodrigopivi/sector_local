@@ -91,16 +91,19 @@ export function mountOpening(walk:Walk,lighting:Lighting,params:URLSearchParams,
       checkpoint.status==='protected'?text('Partida protegida · Solo sesión','Save protected · Session only'):
       text('Solo esta sesión','Session only')
     const mode=replay?text('Repetición','Replay'):text('Campaña','Campaign')
-    label.textContent=mode+'  /  '+id+'   ·   '+save
+    label.textContent=(active?text('Vista previa','Preview'):mode)+'  /  '+id+'   ·   '+save
     title.textContent=first?text('Operación Plaza Limpia','Operation Clean Plaza'):text('Atrapa al carterista','Tourist Takedown')
+    const goal=first
+      ?text('Próximamente podrás ahuyentar a las palomas sin asustar a los turistas.','Coming soon · Clear the pigeons without scaring tourists.')
+      :text('Próximamente podrás perseguir al carterista y recuperar el bolso.','Coming soon · Chase the pickpocket and recover the bag.')
     card.setAttribute('aria-label',title.textContent)
     status.textContent=error?text('No se pudo iniciar.','Could not start.'):
-      active?(first?text('Vista previa · Día despejado','Preview · Bright day'):text('Vista previa · Tarde soleada','Preview · Sunny afternoon')):
+      active||near?goal:
       (first?text('Sendero sur','South path'):text('Norte de la pileta','North of the fountain'))+
-      (near?'':Number.isFinite(distance)?' · '+distance+' m':'')
+      (Number.isFinite(distance)?' · '+distance+' m':'')
     button.disabled=!active&&!near
     const keyHint=touch.matches?'':active?'Q · ':'E · '
-    button.textContent=keyHint+(active?text('Salir','Leave'):text('Iniciar','Start'))
+    button.textContent=keyHint+(active?text('Salir','Leave'):text('Vista previa','Preview'))
   }
   function leave(){
     session.leave()
