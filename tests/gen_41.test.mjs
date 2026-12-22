@@ -7,6 +7,7 @@ import {parseBvh,bvhPoses} from '../tools/generative/clips/bvh.mjs'
 import {ClipError,LIMITS,decode,markersBetween,maskBytes,packTurn,sample,unpackTurn,validateLibrary} from '../tools/generative/clips/clip.mjs'
 import {HOME,ROOT,compile,digest,openLibrary,publish,readJson} from '../tools/generative/clips/compile.mjs'
 import {study,verdict} from '../tools/generative/clips/study.mjs'
+import {findContacts} from '../tools/generative/clips/compile.mjs'
 import {FILE,build as keyWalk} from '../tools/generative/clips/walk.mjs'
 import {degreesBetween,points} from '../tools/generative/rigs/retarget.mjs'
 import {serialize} from '../tools/generative/rigs/rigmap.mjs'
@@ -45,8 +46,18 @@ test('loops wrap, single clips hold, and markers fire once',()=>{
   const steps=[];for(let t=-.001;t<walk.seconds*3-.01;t+=.016)steps.push(...markersBetween(walk,t,Math.min(t+.016,walk.seconds*3-.01)))
   assert.deepEqual(steps.map(m=>m.name),['left.strike','right.strike','left.strike','right.strike','left.strike','right.strike'])
   assert.deepEqual(markersBetween(wave,0,99).map(m=>m.name),['raised','lowering']);assert.deepEqual(markersBetween(wave,1,1),[])
-  assert.equal(walk.root.policy,'distance');assert.ok(walk.root.metres>.9&&walk.root.metres<1.2)
+  assert.equal(walk.root.policy,'distance');assert.ok(Math.abs(walk.root.metres-1.538)<.01)
   assert.ok(Math.abs(sample(decode(built.manifest,built.pack,'move.turn.left'),9).yaw-Math.PI/2)<1e-3)
+})
+test('a foot swinging close to the floor is not a contact',()=>{
+  const {frames,rate}=built.raw['move.walk'],{metres}=built.manifest.clips['move.walk'].root,lows=s=>frames.map((f,i)=>[i/rate,Math.min(points(rig,f.pose)['heel'+s].y,points(rig,f.pose)['toe'+s].y)])
+  const {L,R}=findContacts(rig,frames,rate,metres)
+  assert.equal(L.length,1);assert.equal(R.length,2) // the right stance crosses the loop's seam
+  assert.ok(lows('L').some(([t,y])=>y<.002&&t>L[0][1]+.1),'this walk has a low swing to ignore')
+  // Standing still, the same soles at the same heights are contacts throughout.
+  const stand=Array.from({length:10},()=>({pose:frames[5].pose,yaw:0}));assert.deepEqual(findContacts(rig,stand,rate).L,[[0,.3]])
+  // Dragged at walking pace, they are not.
+  assert.deepEqual(findContacts(rig,stand,rate,.5).L,[])
 })
 test('an independently written BVH uses the same decoder',()=>{
   const bow=decode(built.manifest,built.pack,'greet.bow'),stand=points(rig,sample(bow,0).pose),low=points(rig,sample(bow,1.15).pose)

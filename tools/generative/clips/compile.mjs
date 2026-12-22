@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto'
 import {existsSync,mkdirSync,readFileSync,readdirSync,renameSync,rmSync,statSync,writeFileSync} from 'node:fs'
 import {isAbsolute,join,relative,resolve} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
+import {Quaternion,Vector3} from 'three/webgpu'
 import {readRigMap} from '../rigs/rigmap.mjs'
 import {checkPose,limitBreaks,points,retarget,rigBody} from '../rigs/retarget.mjs'
 import {CLIP_VERSION,ClipError,LIMITS,ROLES,checkMeta,decode,maskBytes,packPart,packTurn,slerp,unpackPart,unpackTurn,validateLibrary} from './clip.mjs'
@@ -12,11 +13,11 @@ import {bvhPoses,parseBvh} from './bvh.mjs'
 export const ROOT=fileURLToPath(new URL('../../../',import.meta.url)),HOME=join(ROOT,'content/fixtures/gen41')
 export const digest=b=>createHash('sha256').update(b).digest('hex')
 export const readJson=(path,source)=>{try{return JSON.parse(readFileSync(path,'utf8'))}catch(e){throw new ClipError('read',source,'',e.message)}}
-/** Largest error allowed when a key is dropped. Legs are tight: they carry the feet. */
-const KEEP={leg:.05,trunk:.08,arm:.15,hips:.0003,yaw:.05},DEG=Math.PI/180
-const group=r=>/^(thigh|shin|foot)|^hips$/.test(r)?'leg':/^(arm|elbow)/.test(r)?'arm':'trunk'
+/** Largest error allowed when a key is dropped. Legs are tight: they carry the feet. The head carries nothing. */
+const KEEP={leg:.08,trunk:.08,arm:.2,head:.4,hips:.0003,yaw:.05},DEG=Math.PI/180
+const group=r=>/^(thigh|shin|foot)|^hips$/.test(r)?'leg':/^(arm|elbow)/.test(r)?'arm':r==='head'?'head':'trunk'
 /** Metres. A sole this close to the floor has landed; one still arriving has not. */
-const NEAR=.002
+const NEAR=.002,SLOW=.3
 
 /** Source file to poses on the reference body, plus navigation's yaw. */
 export function readSource(id,entry,rig,root=ROOT){
@@ -41,12 +42,21 @@ export function readSource(id,entry,rig,root=ROOT){
     return {pose:f.pose,yaw}
   })}
 }
-/** Times when each sole is on the floor, at least three frames long. */
-export function findContacts(rig,frames,rate){
-  const out={L:[],R:[]},down=frames.map(f=>{const p=points(rig,f.pose);return {L:Math.min(p.heelL.y,p.toeL.y)<NEAR,R:Math.min(p.heelR.y,p.toeR.y)<NEAR}})
-  for(const s of ['L','R'])for(let i=0,from=-1;i<=down.length;i++){
-    if(i<down.length&&down[i][s]){if(from<0)from=i}
-    else if(from>=0){if(i-from>=3)out[s].push([+(from/rate).toFixed(6),+((i-1)/rate).toFixed(6)]);from=-1}
+/**
+ * Times when each sole stands on the floor, at least three frames long. A sole
+ * point counts while it is low and slower than 0.3 m/s over the ground, so a
+ * foot that swings close to the floor does not.
+ */
+export function findContacts(rig,frames,rate,metres=0){
+  const out={L:[],R:[]},n=frames.length,q=new Quaternion(),up=new Vector3(0,1,0)
+  const world=frames.map(({pose,yaw=0},i)=>{const p=points(rig,pose),w={};q.setFromAxisAngle(up,yaw);for(const s of 'LR')for(const k of ['heel','toe']){w[k+s]=p[k+s].applyQuaternion(q).multiplyScalar(rig.scale);w[k+s].z-=metres*i/(n-1)}return w})
+  const still=(i,j,k)=>i>=0&&j<n&&Math.min(world[i][k].y,world[j][k].y)<NEAR&&Math.hypot(world[j][k].x-world[i][k].x,world[j][k].z-world[i][k].z)*rate<SLOW
+  for(const s of ['L','R']){
+    const down=world.map((w,i)=>['heel'+s,'toe'+s].some(k=>w[k].y<NEAR&&(still(i-1,i,k)||still(i,i+1,k))))
+    for(let i=0,from=-1;i<=n;i++){
+      if(i<n&&down[i]){if(from<0)from=i}
+      else if(from>=0){if(i-from>=3)out[s].push([+(from/rate).toFixed(6),+((i-1)/rate).toFixed(6)]);from=-1}
+    }
   }
   return out
 }
@@ -91,7 +101,7 @@ export function compile(catalog,{root=ROOT,source='catalog.json'}={}){
   const map=readRigMap(join(root,catalog.rigMap)),rig=rigBody(map,catalog.body),clips={},packs=[],raw={};let offset=0
   for(const id of Object.keys(catalog.clips).sort()){
     const entry=catalog.clips[id],at='/clips/'+id,read=readSource(id,entry,rig,root),{rate}=read,frames=read.frames
-    const contacts=findContacts(rig,frames,rate),rootInfo={...entry.root,...(entry.root.policy==='distance'?{metres:read.metres}:{})}
+    const contacts=findContacts(rig,frames,rate,entry.root.policy==='distance'?read.metres:0),rootInfo={...entry.root,...(entry.root.policy==='distance'?{metres:read.metres}:{})}
     const meta={rate,frames:frames.length,loop:entry.loop,root:rootInfo,contacts,markers:entry.markers,
       provenance:{...entry.provenance,file:entry.file,sha256:digest(readFileSync(join(root,entry.file)))}}
     checkMeta(meta,source,at)

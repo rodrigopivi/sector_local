@@ -94,8 +94,8 @@ export async function run(out){
   const rt=await shipped(),bodies=Object.fromEntries(ids.map(i=>[i,mesh(rt,map,i)])),clips=Object.fromEntries(Object.keys(manifest.clips).map(id=>[id,decode(manifest,pack,id)]))
   const today=(await keyWalk({ownArms:true})).clips.walk,W=210,H=360,SMALL=.7
   const at=(id,t)=>{const c=clips[id];return sample(c,c.loop?t:t%(c.seconds+.6))},angle={'greet.wave':20,'greet.bow':55,'move.turn.left':20,'move.walk':60,'rest.sit':65}
-  // The sitting clip starts ahead of its seat. Centre it for drawing only.
-  const centre=(id,pose)=>id==='rest.sit'?{...pose,hips:[pose.hips[0],pose.hips[1],pose.hips[2]+.3]}:pose
+  // The seat is behind the sitting clip's start. Centre it for drawing only.
+  const centre=(id,pose)=>id==='rest.sit'?{...pose,hips:[pose.hips[0],pose.hips[1],pose.hips[2]-.15]}:pose
   const page=(w,h)=>({width:w,height:h,pixels:new Uint8Array(w*h*3).fill(232)})
   const FPS=15,LENGTH=6,pages=[]
   for(let f=0;f<LENGTH*(today.length-1)/2;f++){

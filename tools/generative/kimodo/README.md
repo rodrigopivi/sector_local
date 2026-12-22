@@ -8,4 +8,5 @@ Tools for generating resident motion from text with NVIDIA Kimodo SOMA-RP v1.2. 
 - `correct.py`: optional. Runs NVIDIA's Intel-only foot cleanup under Rosetta. The trial did not need it.
 - `import.mjs TAKES OUT`: measures and draws every take on the resident.
 - `finish.mjs TAKES OUT take...`: plants the feet, closes one walking stride into a loop, compiles through GEN_41 and draws the result beside the approved clips. It writes the generated clips to `OUT/work`, so use a scratch folder.
+- `adopt.mjs TAKES take...`: writes approved takes as pose sources for the GEN_41 library.
 - `check.mjs`: tests the foot cleanup without any model.
