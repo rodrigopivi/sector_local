@@ -3,13 +3,13 @@
 Milestone: A3
 Depends on: CORE_24
 Priority: optional
-Owner: iris
+Owner: unassigned
 Writes: tasks/evidence/CORE_25
-Blocked by: none
+Blocked by: first measurements are on codex/core_25-iris at 0a34cd2, repeat them after CORE_27
 
 ## Outcome
 
-On 2026-12-22 the owner tried the game on an iPhone. It works, but needs a lot of optimisation. Find out what is slow on a real phone, then improve the largest costs first. The owner offered the phone for measurements on 2026-12-22. They have not yet said what bothers them most, so ask before planning.
+On 2026-12-22 the owner tried the game on an iPhone. It works, but needs a lot of optimisation. Find out what is slow on a real phone, then improve the largest costs first. The owner offered the phone for measurements on 2026-12-22. What bothers them most is the blurred picture.
 
 ## Acceptance
 
