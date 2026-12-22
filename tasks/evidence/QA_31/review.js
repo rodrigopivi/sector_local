@@ -66,20 +66,28 @@ export async function mount({sequence='bench',stature=1.65,borrow=false}={}){
 export function look(seat=seats[0]){const c=window.__camera,y=seat.yaw+.7;c.position.set(seat.x-Math.sin(y)*4.4,seat.y+1.1,seat.z-Math.cos(y)*4.4);c.lookAt(seat.x,seat.y+.35,seat.z);c.fov=45;c.updateProjectionMatrix();c.updateMatrixWorld()}
 const rank=(l,p)=>{const s=[...l].sort((a,b)=>a-b);return s.length?+s[Math.min(s.length-1,Math.ceil(s.length*p)-1)].toFixed(2):null}
 const tails=l=>({frames:l.length,medianMs:rank(l,.5),p95Ms:rank(l,.95),p99Ms:rank(l,.99),worstMs:rank(l,1),over100Ms:l.filter(v=>v>100).length})
-/** Collect frame gaps with the label they belong to until stop() is called. */
-function recorder(label){const gaps=[];let last,on=true;requestAnimationFrame(function f(t){if(!on)return;if(last!==undefined)gaps.push([label(),t-last]);last=t;requestAnimationFrame(f)});return ()=>{on=false;return gaps}}
+/**
+ * Gaps between frames the game drew, with the label they belong to, until stop() is called. The game
+ * draws at most 60 times a second, or 30 on touch, and skips the other browser frames: those have no
+ * draw calls. Our callback follows the game's, which queued its own first.
+ */
+function recorder(label){const gaps=[],every=[];let last,seen,on=true,draws=0,cost=0;requestAnimationFrame(function f(t){
+  if(!on)return;if(seen!==undefined)every.push(t-seen);seen=t
+  const a=performance.now(),d=window.__aqpDebug.perf();cost+=performance.now()-a
+  if(d.drawCalls>0){draws=d.drawCalls;if(last!==undefined)gaps.push([label(),t-last]);last=t}
+  requestAnimationFrame(f)});return ()=>{on=false;return {gaps,every,draws,readMs:+(cost/Math.max(1,every.length)).toFixed(3)}}}
 const memory=()=>{globalThis.gc?.();const p=window.__aqpDebug.perf();return {drawCalls:p.drawCalls,triangles:p.triangles,geometries:p.geometries,textures:p.textures,heapMB:performance.memory?+(performance.memory.usedJSHeapSize/1048576).toFixed(1):null}}
 /** Control, first run, repeat run, control. Same page, camera and crowd. */
 export async function measure({quiet=5000,control=5000}={}){
   window.__residentsLive=true;look();await wait(quiet);look()
   const r={agent:navigator.userAgent,screen:[innerWidth,innerHeight,devicePixelRatio],touch:matchMedia('(pointer:coarse)').matches,hidden:document.hidden,backend:window.__aqpDebug.perf().backend,tier:document.querySelector('canvas').dataset.quality,secure:isSecureContext}
-  const idle=async()=>{const stop=recorder(()=>'control');await wait(control);return {...tails(stop().map(g=>g[1])),...memory()}}
+  const idle=async()=>{const stop=recorder(()=>'control');await wait(control);const {gaps,every,draws,readMs}=stop();return {...tails(gaps.map(g=>g[1])),browserFrameMs:rank(every,.5),readMs,...memory(),drawCalls:draws}}
   r.before=await idle();r.runs=[]
   for(let i=0;i<2;i++){
     let demo,label='mount';const stop=recorder(()=>demo?.done?'done':demo?demo.label:label),a=performance.now();demo=await mount();const ready=performance.now()-a;let live
     for(let t=performance.now();!demo.done&&performance.now()-t<60000;){await frame();if(demo.label==='seated')live=memory()}
-    const gaps=stop(),by={};for(const [l,g] of gaps)(by[l]??=[]).push(g)
-    r.runs.push({readyMs:+ready.toFixed(1),finished:demo.done,released:demo.ledger.released,fallbacks:demo.fallbacks,...tails(gaps.map(g=>g[1])),worstByLabel:Object.fromEntries(Object.entries(by).map(([l,g])=>[l,rank(g,1)])),cpuMs:{median:rank(demo.cpu.map(c=>c[1]),.5),p95:rank(demo.cpu.map(c=>c[1]),.95),most:rank(demo.cpu.map(c=>c[1]),1)},live})
+    const {gaps,every,draws}=stop(),by={};for(const [l,g] of gaps)(by[l]??=[]).push(g)
+    r.runs.push({readyMs:+ready.toFixed(1),finished:demo.done,released:demo.ledger.released,fallbacks:demo.fallbacks,...tails(gaps.map(g=>g[1])),browserFrameMs:rank(every,.5),drawCalls:draws,worstByLabel:Object.fromEntries(Object.entries(by).map(([l,g])=>[l,rank(g,1)])),cpuMs:{median:rank(demo.cpu.map(c=>c[1]),.5),p95:rank(demo.cpu.map(c=>c[1]),.95),most:rank(demo.cpu.map(c=>c[1]),1)},live})
     await demo.dispose();await wait(600)
   }
   r.after=await idle();return r
@@ -103,6 +111,8 @@ if(params.has('qa31')){
   const note=document.createElement('div');note.style.cssText='position:fixed;z-index:99999;left:0;right:0;bottom:0;padding:14px;font:600 17px system-ui;background:#000c;color:#fff;text-align:center;pointer-events:none';note.textContent='QA_31: cargando… / loading…';document.body.append(note)
   const say=t=>{note.textContent='QA_31: '+t},errors=[];addEventListener('error',e=>errors.push(String(e.message).slice(0,200)))
   ;(async()=>{
+    // Keep the phone awake: a locked screen stops the frames.
+    await navigator.wakeLock?.request('screen').catch(()=>{})
     for(let t=0;!(window.__camera&&window.__aqpDebug&&document.querySelector('canvas')?.dataset.residents==='ready');t++){if(t>240)throw Error('The city did not load');await wait(500)}
     say('midiendo, no toques la pantalla · measuring, please do not touch (about 1 min)');const r=await measure()
     say('desmontaje · teardown (about 1 min)');r.cycles=await cycles();r.errors=errors
