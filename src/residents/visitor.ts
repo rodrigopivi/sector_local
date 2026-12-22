@@ -23,6 +23,8 @@ export interface VisitorParts {
   readonly stops:readonly (Point & {readonly look:Point})[]
   readonly start:Point,readonly random:()=>number
   readonly walk:string,readonly greet:string
+  /** GEN_52: an open spot in front of the player, if they are near enough to walk up to. */
+  readonly meet?:()=>Point|null
 }
 export type Doing='pause'|'think'|'walk'|'greet'|'sit'|'gone'
 export interface Visitor {
@@ -39,7 +41,7 @@ export interface Visitor {
 /** Metres: gap that is never closed, gap at which a walk stops, distance at which the player is greeted. */
 export const GAP={least:.6,stop:1.05,greet:3.4}
 // TURN is in radians: the resident turns on the spot only for more than .45.
-const SPEED=1.15,SPAN=60,TURN=.5,PATIENCE=1.4
+const SPEED=1.15,SPAN=60,TURN=.5,PATIENCE=1.4,TRIES=3
 const wrap=(a:number)=>a-Math.PI*2*Math.round(a/(Math.PI*2))
 const apart=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z)
 
@@ -48,12 +50,14 @@ export function createVisitor(parts:VisitorParts):Visitor {
   let doing:Doing,timer:number,path:Point[],walk:Playback|null,heading:number,pace:number,facing:Point|null
   let search:Search|null,goal:Point|null,look:Point|null,seat:{plan:Plan,way:number}|null,after:'pause'|'sit',tail:Point[]
   let waited:number,failed:number,again:number,wave:Playback|null,greeted:number,leaving:boolean,blocked:boolean
+  // Walks up to the player that are left this visit, and whether one is under way.
+  let tries:number,meeting:boolean
 
   function reset(at:Point=start) {
     sitting.release();walk?.stop();wave?.stop()
     doing='pause';timer=2;path=[];walk=null;heading=0;pace=0;facing=null
     search=null;goal=null;look=null;seat=null;after='pause';tail=[]
-    waited=0;failed=0;again=0;wave=null;greeted=0;leaving=false;blocked=false
+    waited=0;failed=0;again=0;wave=null;greeted=0;leaving=false;blocked=false;tries=TRIES;meeting=false
     actor.reset()
     root.position.set(at.x,ground(at)??0,at.z);root.rotation.y=0
     contact.release()
@@ -65,7 +69,7 @@ export function createVisitor(parts:VisitorParts):Visitor {
   function pause(seconds:number) {doing='pause';timer=seconds;path=[]}
   /** Give the current plan up and stand where we are. */
   function drop() {
-    path=[];search=null;goal=null;tail=[]
+    meeting=false;path=[];search=null;goal=null;tail=[]
     if(seat){sitting.cancel();seat=null}
   }
   function seek(to:Point,avoid:readonly Avoid[]=[]) {
@@ -106,6 +110,8 @@ export function createVisitor(parts:VisitorParts):Visitor {
       const far=[...stops].sort((a,b)=>Math.hypot(b.x,b.z)-Math.hypot(a.x,a.z)).filter(s=>apart(s,root.position)>3)
       after='pause';seek(far[Math.floor(random()*Math.min(3,far.length))]!);return
     }
+    const spot=tries>0 && greeted<=0?parts.meet?.():null
+    if(spot){tries--;meeting=true;after='pause';tail=[];seek(spot);return}
     if(again--<=0){
       const taken=takeSeat()
       if(taken){
@@ -118,6 +124,8 @@ export function createVisitor(parts:VisitorParts):Visitor {
     look=stop.look;after='pause';tail=[];seek(stop)
   }
   function arrive() {
+    // Near enough, the greeting begins at once. Otherwise they have moved on: look again.
+    if(meeting){meeting=false;pause(.3);return}
     if(after==='sit' && seat){doing='sit';timer=22+random()*30;return}
     pause(5+random()*8)
     if(look)face(look)
@@ -163,8 +171,11 @@ export function createVisitor(parts:VisitorParts):Visitor {
     return d
   }
   function greeting(player:Point|null) {
-    if(!player || leaving || greeted>0 || doing!=='pause' && doing!=='walk' || seat || apart(player,root.position)>GAP.greet)return false
-    drop();doing='greet';timer=0;wave=null;greeted=75
+    if(!player || leaving || greeted>0 || doing!=='pause' && doing!=='walk' || !sitting.state.free)return false
+    // On the way to them, first come to where they can see it.
+    if(apart(player,root.position)>(meeting?1.8:GAP.greet))return false
+    if(seat)again=0
+    tries=0;drop();doing='greet';timer=0;wave=null;greeted=75
     return true
   }
 

@@ -43,6 +43,8 @@ const scene:ResolvedScene={cityId:'arequipa',packId:ID,contentVersion:1,generato
 const fountain={x:0,z:0}
 /** Metres within which the resident joins the player's obstacles. */
 const REACH=5
+/** Metres from which they walk up to a player once. */
+const MEET=40
 /** Corners and crossings of the garden paths, and what one sees from them. */
 export const stops=[
   {x:14.2,z:13.9,look:fountain},{x:-14.2,z:14.1,look:fountain},{x:-13.9,z:-13.4,look:fountain},{x:13.8,z:-6.5,look:fountain},
@@ -78,6 +80,16 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     {outfit:'male_casualsuit02',shoes:'shoes02',hat:null,hair:'short02',style:'plain',top:0x4f6f5c,bottom:0x3a3f4a},seeded(seeds.body))
   const actor=createResident({id:ID,look,transform:{x:0,y:0,z:0,yaw:0},gaze:null,gesture:'wave',idleLook:true,seeds} as Parameters<typeof createResident>[0],own.shared,{reduced})
   const {ground,clear,navigation}=plaza()
+  /** Ahead of the player, a little to one side, so that they do not hide him from the camera. */
+  let host:{x:number,z:number}|null=null
+  function meet() {
+    const p=actor.root.position,a=host,f=camera.getWorldDirection(new Vector3()),long=Math.hypot(f.x,f.z)
+    if(!a || long<.2 || Math.hypot(a.x-p.x,a.z-p.z)>MEET)return null
+    const x=f.x/long,z=f.z/long
+    return [1.3,-1.3].map(side=>({x:a.x+x*2.4-z*side,z:a.z+z*2.4+x*side}))
+      .sort((b,c)=>Math.hypot(b.x-p.x,b.z-p.z)-Math.hypot(c.x-p.x,c.z-p.z))
+      .map(q=>navigation.near(q)).find(q=>{const d=q?Math.hypot(q.x-a.x,q.z-a.z):0;return d>1.4 && d<3.2})??null
+  }
   let near=true,disposed=false,shown=false,left=0,away=false
   const ticket=await session.prepare(box,[async(b,scope)=>{
     scope.defer(()=>{actor.dispose();own.dispose()})
@@ -94,7 +106,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
   const contact=createContact(actor,{ground,enabled:()=>near}),sitting=createSitting(actor,box.sit!)
   const visitor=createVisitor({actor,performer:box.performer!,contact,sitting,navigation,ground,clear,places:crowd.places,seats:gardenPlaces,
     build:{leg:(bone('shinL').position.length()+bone('footL').position.length())*bone('root').scale.y,stature:look.height},
-    stops,start:entries[0]!,random:seeded(seeds.idle),walk:'visitor.walk',greet:'visitor.greet'})
+    stops,start:entries[0]!,meet,random:seeded(seeds.idle),walk:'visitor.walk',greet:'visitor.greet'})
   const guest={x:0,z:0,yaw:0,speed:0,role:'walk' as 'walk'|'sit',gone:false}
   // Solid for the player only, and low, so that the camera looks over it.
   const block:Block={x:0,z:0,w:.2,d:.2,c:1,s:0,top:0}
@@ -131,14 +143,15 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
       near=seen && camera.position.distanceTo(sphere.center)<35
       if(!shown){
         // Come into the plaza out of sight, and never on top of anyone.
-        const at=player && entries.find(e=>!inView(e) && crowd.people.every(o=>o.gone || Math.hypot(o.x-e.x,o.z-e.z)>1.2) && Math.hypot(player.x-e.x,player.z-e.z)>2)
+        const at=player && [...entries].sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z)).find(e=>!inView(e) && crowd.people.every(o=>o.gone || Math.hypot(o.x-e.x,o.z-e.z)>1.2) && Math.hypot(player.x-e.x,player.z-e.z)>2)
         if(!at)return
         visitor.reset(at)
         show(true)
       }
       actor.mesh.visible=seen
       if(!player){solid(null);return}
-      visitor.update(dt,Math.abs((player.y??0)-p.y)<1.5?player:null,crowd.people)
+      host=Math.abs((player.y??0)-p.y)<1.5?player:null
+      visitor.update(dt,host,crowd.people)
       const s=visitor.state
       guest.x=block.x=p.x;guest.z=block.z=p.z;guest.yaw=s.yaw;guest.speed=s.speed;guest.role=s.seated?'sit':'walk';block.top=p.y+.6
       if(s.leaving){
