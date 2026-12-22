@@ -1,0 +1,22 @@
+# GEO_09 — Stream geographic sectors
+
+Milestone: A3
+Depends on: GEO_08, CORE_05
+Priority: optional
+Owner: unassigned
+Writes: tools/geo/stream, tests/geo_09.test.mjs, tasks/evidence/GEO_09
+Blocked by: Coordinator must confirm GEO_08 pilot approval before integration.
+
+## Outcome
+
+Stream geographic sectors for the [downtown pilot](../GEOGRAPHY.md). Reserve additional shared or runtime paths before editing.
+
+## Acceptance
+
+- [ ] Extend CORE_05 with stable sector IDs, shared edges, predictive loading and bounded eviction. Keep collision ready ahead of the player.
+- [ ] Measure cold and warm traversal, fast bicycle reversals, rain, teleport, failed loads and repeated teardown on both renderers and landscape phones.
+- [ ] Compare worst frames, p95, peak memory, requests and visible transitions against control. Verify fallback and recovery without losing entity state.
+
+## Evidence and handoff
+
+Pending. Record inputs, revision, commands, comparisons, uncertainties and next decision in tasks/evidence/GEO_09/README.md. Follow the [verification rules](../GEOGRAPHY.md#verification).

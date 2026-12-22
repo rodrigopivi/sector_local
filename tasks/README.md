@@ -10,6 +10,8 @@ After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separa
 
 The optional [Blender workflow](BLENDER.md) begins with DCC_01 and DCC_02. These can proceed independently when owners are available. QA_32 reviews the San Francisco portal before wider adoption.
 
+The [GEO roadmap](GEOGRAPHY.md) starts with GEO_01, a source audit for the northern downtown pilot. It can proceed independently of QA_32.
+
 ## Start a session
 
 Read [AGENTS.md](../AGENTS.md) and the [parallel work guide](PARALLEL.md). Run `git status --short --branch`, `git worktree list` and `python3 tasks/check.py` from the repository root. The board on local main is authoritative. The directory of a card gives its status.
