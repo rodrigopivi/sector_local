@@ -53,8 +53,8 @@
       await send('done',{errors});location.href=runs[index+1][1]+'&t='+runs[index+1][0];return
     }
     stage='your turn: play!';window.__frame=null
-    const end=document.createElement('button');end.textContent='Finish test';end.style.cssText='position:fixed;z-index:99999;left:50%;top:44px;transform:translateX(-50%);font:600 15px system-ui;padding:8px 16px;border-radius:12px;border:0;background:#ffd48a;color:#222';document.body.append(end)
-    let over=false;end.onclick=()=>{over=true};const from=now();let n=0
+    const end=document.createElement('button');end.textContent='Finish test';end.style.cssText='position:fixed;z-index:99999;left:50%;bottom:6px;transform:translateX(-50%);font:600 15px system-ui;padding:8px 16px;border-radius:12px;border:0;background:#ffd48a;color:#222';document.body.append(end)
+    let over=false;let asked=0;end.onclick=()=>{if(now()-asked<4000)over=true;else{asked=now();end.textContent='Tap again to finish';setTimeout(()=>{end.textContent='Finish test'},4000)}};const from=now();let n=0
     while(!over){log=[];for(let i=0;i<20&&!over;i++)await wait(500);const f=window.__game.walk.feet;await send('play',{minute:+((now()-from)/60000).toFixed(1),n:n++,where:f?[Math.round(f.x),Math.round(f.z)]:null,paused:!!window.__game.walk.paused,...stats(log)})}
     await send('finished',{errors});location.href='/thanks'
   })()

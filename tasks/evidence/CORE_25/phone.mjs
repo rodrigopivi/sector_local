@@ -7,7 +7,10 @@ if(command==='build'){
   const {build}=await import('vite'),swap=(c,a,b)=>{if(!c.includes(a))throw Error('missing '+a);return c.replace(a,b)}
   await build({plugins:[{name:'phone',enforce:'pre',transform(c,id){if(/arequipa\/start\.ts$/.test(id)){
     c=swap(c,'framePacer(touch.matches?30:60)',"framePacer(new URLSearchParams(location.search).get('cap')==='60'?60:touch.matches?30:60)")
-    return swap(c,'lighting.render(moved||framing)',';(window as any).__game??={renderer,scene,walk,residents};(window as any).__drew=((window as any).__drew??0)+1;{const own=(window as any).__frame,turned=own?.(camera);if(turned)updateDetail(camera);lighting.render(own?turned:moved||framing)}')}}}],build:{outDir:dist,emptyOutDir:false},logLevel:'error'});process.exit()
+    // Builds before CORE_27 pass a flag, later ones the word 'moving'.
+    const late=c.includes("lighting.render(moved||framing?'moving':false)"),call=late?"lighting.render(moved||framing?'moving':false)":'lighting.render(moved||framing)'
+    const mine=late?"own?(turned?'moving':false):moved||framing?'moving':false":'own?turned:moved||framing'
+    return swap(c,call,';(window as any).__game??={renderer,scene,walk,residents,camera,lighting};(window as any).__drew=((window as any).__drew??0)+1;{const own=(window as any).__frame,turned=own?.(camera);if(turned)updateDetail(camera);lighting.render('+mine+');(window as any).__after?.()}')}}}],build:{outDir:dist,emptyOutDir:false},logLevel:'error'});process.exit()
 }
 const {createServer}=await import(cert?'node:https':'node:http'),root=resolve(dist),TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg'}
 mkdirSync(reports,{recursive:true})
