@@ -1,6 +1,6 @@
 # CORE_27 evidence — kept distant shadows and a sharper phone picture
 
-2026-12-22. Everything here applies to devices with a coarse pointer. Laptop results come from headless Chrome on a Mac posing as an iPhone 14. They are not phone results. The phone test by the owner is pending.
+2026-12-22. Everything here applies to devices with a coarse pointer. Laptop results come from headless Chrome on a Mac posing as an iPhone 14. They are not phone results. The owner's phone results have their own section.
 
 ## What changed
 
@@ -34,6 +34,23 @@ The first version of this check compared nothing, because Three draws a shadow m
 
 Graphics memory, estimated from the sizes of textures and buffers: about 587 MB before, 627 MB with the sharper picture, 591 MB without canvas smoothing. The last figure was taken after 8 s in the plaza, the others along the three places, so they are not strictly alike.
 
+## The owner's iPhone 14
+
+`iphone14.jsonl`, same phone, browser and test as CORE_25. Frames per second.
+
+| Run | Before, 729×328 | After, 1458×656 |
+|---|---|---|
+| 1, limit 30: still, turning, moving | 30.0, 23.4, 24.9 | 27.0, 29.9, 28.9 |
+| 1, 95th percentile frame, turning and moving | 78, 75 ms | 40, 45 ms |
+| 3, WebGL 2, limit 60 | 21.8, 19.6, 19.1 | 24.5, 25.3, 23.6 |
+| 4, limit 60, resolution 60%: 437×196 before, 874×393 after | 41.6, 25.8, 24.9 | 39.4, 46.4, 43.0 |
+
+Run 2 and most of the play part do not count. In both the phone lost its graphics device, 32.5 s and 42.1 s after the page opened, as the crowd was completed. The frames counted afterwards drew nothing.
+
+**Lost device.** `lost.mjs` destroys the device on the laptop. The picture freezes for good, there is no message, and the frame loop goes on at 30 fps. Three r180 ignores every render after the loss, so the note from CORE_26 never appears. It happened in 1 of 7 WebGPU starts before this change and in 2 of 4 after it. The cause is not known. The numbers are too small to say whether the sharper picture makes it more frequent, but that is possible.
+
+**The first seconds.** Between the first picture and the complete crowd the phone still runs at 4 to 8 fps, as before. Script in a frame takes 12 to 16 ms there, and the GPU answers after about 100 ms. Four times fewer pixels did not help in run 4. That points to work outside the frame script, such as preparing pipelines, but it is not proven. In run 1 play began only after 74 s, against 17 to 19 s in the other WebGPU runs. The cause is unknown.
+
 ## Tests
 
 - `tests/core_27.test.mjs`: 6 pass. One turns the camera at about 60° a second for 300 frames and checks that every kept map covers the view. The maps are drawn 300, 50 and 39 times instead of 300 each.
@@ -43,5 +60,5 @@ Graphics memory, estimated from the sizes of textures and buffers: about 587 MB 
 ## Limits
 
 - Shadows of cars beyond the nearest layer can lag by up to 30 moving frames.
-- Phones, heat and memory on a real device are not measured yet.
+- Heat was not measured. Memory on the phone is an estimate from sizes. The second phone session holds no walk, because the owner ended the play part early.
 - The desktop was checked by the browser tests and by reading the code path, not by a new timing run.
