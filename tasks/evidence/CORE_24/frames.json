@@ -1,0 +1,74 @@
+[
+ {
+  "kind": "before",
+  "mode": "gpu",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.7,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "after",
+  "mode": "gpu",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.7,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "before",
+  "mode": "gpu",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "after",
+  "mode": "gpu",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "before",
+  "mode": "gl",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.7,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "after",
+  "mode": "gl",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "before",
+  "mode": "gl",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.7,
+  "worstMs": 16.8,
+  "errors": []
+ },
+ {
+  "kind": "after",
+  "mode": "gl",
+  "frames": 600,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "worstMs": 16.8,
+  "errors": []
+ }
+]
