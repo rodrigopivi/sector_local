@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_24
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/lighting.ts, src/shadowHold.ts, src/quality.ts, src/cities/arequipa/start.ts, tests/core_27.test.mjs, tasks/evidence/CORE_27
 Blocked by: none
 
