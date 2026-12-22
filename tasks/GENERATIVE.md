@@ -168,7 +168,8 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_49](done/GEN_49_ADOPT_GENERATED_WALK_AND_SIT.md) | GEN_41, GEN_48 | Adopt the generated walk and sit |
 | [GEN_50](done/GEN_50_PREPARE_RESIDENT_MOTION_FOR_ADOPTION.md) | GEN_07, GEN_41, GEN_44 | Prepare resident motion for adoption |
 | [QA_31](done/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44, GEN_50 | Decide character and motion adoption |
-| [GEN_51](in-progress/GEN_51_BRING_ADOPTED_MOTION_INTO_THE_PLAZA.md) | QA_31, GEN_44, SZ_01 | Bring adopted motion into the plaza |
+| [GEN_51](done/GEN_51_BRING_ADOPTED_MOTION_INTO_THE_PLAZA.md) | QA_31, GEN_44, SZ_01 | Bring adopted motion into the plaza |
+| [GEN_52](in-progress/GEN_52_GREET_THE_PLAYER_EARLY.md) | GEN_51 | Greet the player early |
 
 ### Integration boundaries
 
