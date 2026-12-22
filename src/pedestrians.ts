@@ -8,6 +8,8 @@ import {
 } from 'three/webgpu'
 import { stroller, grip } from './residents/stroller'
 import { layer } from './residents/layers'
+import { createPlaces, gardenPlaces, placeAt } from './residents/places'
+import type { Reservation } from './generative/motion/seating/seat'
 import { looks, seeded, type Look } from './residentLooks'
 import * as M from './residents/model'
 import { createGait } from './gait'
@@ -153,6 +155,8 @@ export interface Person{
   leaving:boolean,gone:boolean,leave:number,stand:number
   gait:ReturnType<typeof createGait>
 }
+/** Someone outside the crowd whom it walks round, such as src/residents/visitor.ts. */
+export type Guest=Pick<Person,'x'|'z'|'yaw'|'speed'|'role'|'gone'>
 export interface Player{readonly x:number,readonly y?:number,readonly z:number}
 
 // Distance to the centre line between the back and front wheels.
@@ -177,6 +181,20 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
     (o.route!==undefined && routes[o.route]!.seat===spot && o.dir>0) || (o.role==='sit' && o.district &&
     Math.hypot(o.x-spots[spot]!.x,o.z-spots[spot]!.z)<.2)))
+  // GEN_51: the crowd holds its seats in the record every resident uses.
+  const seatId=(spot:number)=>'street.'+spot
+  const places=createPlaces([...gardenPlaces,...SEATS.map((s,i)=>placeAt('crowd.'+i,s)),...spots.map((s,i)=>placeAt(seatId(i),s))])
+  const holds=new Map<string,Reservation>()
+  function hold(id:string,taken:boolean){
+    const own=holds.get(id)
+    if(taken && !own){const r=places.reserve(id,'crowd');if(r)holds.set(id,r)}
+    else if(!taken && own){own.release();holds.delete(id)}
+  }
+  function holdSeats(){
+    SEATS.forEach((s,i)=>{const p=people[WALKERS.length+i]!;hold('crowd.'+i,!p.gone && Math.hypot(p.x-s.x,p.z-s.z)<.3)})
+    spots.forEach((_,i)=>hold(seatId(i),seatTaken(i)))
+  }
+  const lent=(spot:number)=>{const who=places.holder(seatId(spot));return who!==null && who!=='crowd'}
   // Continue through a shared junction onto another path when possible.
   // Exclude immediate backtracking on an overlapping section.
   function junction(p:Person){
@@ -186,7 +204,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       if(key===p.route || !route.district!==!p.district)continue
       // Strollers keep to step-free routes. A bench must be free.
       if(p.pushchair && route.district && (!route.stepFree || route.pram===false))continue
-      if(route.seat!==undefined && (p.leaving || p.pushchair || companions.has(p) || seatTaken(route.seat)))continue
+      if(route.seat!==undefined && (p.leaving || p.pushchair || companions.has(p) || seatTaken(route.seat) || lent(route.seat)))continue
       // Two abreast need more than a narrow sidewalk.
       if(route.district && companions.has(p) && (route.maxSide??.9)<.45)continue
       for(const distance of route.lengths){
@@ -219,6 +237,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   }
   const all=looks(WALKERS.length+SEATS.length+SHOPS.length+customers.length+diningSeats.length+2)
   const people:Person[]=[]
+  const guests:Guest[]=[]
+  let everyone:readonly (Person|Guest)[]=people
   const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0,r=random):Person=>({role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+r()*20,phase:r()*TAU,sway:.13+r()*.12,head:0,headTarget:0,headTimer:r()*4,
     leaving:false,gone:false,leave:0,stand:0,sitting:0,stall:0,gait:createGait()})
@@ -345,7 +365,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       const x=cart.x-Math.sin(cart.yaw)*d,z=cart.z-Math.cos(cart.yaw)*d
       if(clearance(x,z,blocks)<.36 || !freeOfCarts(cart,x,z))return false
     }
-    return !people.some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
+    return !everyone.some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
   }
   const start=people.map(p=>({...p,gait:p.gait}))
 
@@ -366,7 +386,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     let x=p.x+dx*scale,z=p.z+dz*scale
     // Crossing paths can share a corner. Slide around the other walker
     // while keeping the same per-frame travel limit.
-    for(const o of people){
+    for(const o of everyone){
       if(o===p || o.gone || o.role!=='walk')continue
       const ax=x-o.x,az=z-o.z,d2=ax*ax+az*az
       if(d2>=.5*.5 || d2===0)continue
@@ -403,8 +423,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     }
     // Other walkers: follow someone going our way, step right for someone
     // coming the other way, and wait for anyone crossing in front.
-    for(const o of people){
-      if(o===p || o.guardian===p || o.gone || o.role!=='walk')continue
+    for(const o of everyone){
+      if(o===p || 'guardian' in o && o.guardian===p || o.gone || o.role!=='walk')continue
       const dx=o.x-p.x,dz=o.z-p.z,ahead=dx*fx+dz*fz,across=Math.abs(dx*fz-dz*fx)
       if(ahead<=0 || ahead>1.6 || across>.75)continue
       const ox=-Math.sin(o.yaw),oz=-Math.cos(o.yaw),same=fx*ox+fz*oz
@@ -444,7 +464,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     if(p.pushchair){
       // Reserve braking space for the hood and front wheels.
       if(player && Math.hypot(p.x+fx*1.15-player.x,p.z+fz*1.15-player.z)<1.5)target=0
-      for(const o of people){
+      for(const o of everyone){
         if(o===p || o.gone || o.role!=='walk')continue
         const dx=o.x-p.x,dz=o.z-p.z,d=dx*fx+dz*fz
         if(d>0 && d<2.05 && Math.abs(dx*fz-dz*fx)<.59){
@@ -576,7 +596,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       const u=a.x+c*side+s*behind,v=a.z-s*side+c*behind
       const score=Math.hypot(u-p.x,v-p.z)+(.72-side)*.38
       if(score>=best || clearance(u,v,blocks)<.32)continue
-      if(people.some(o=>o!==p && o!==a && !o.gone && Math.hypot(u-o.x,v-o.z)<.54))continue
+      if(everyone.some(o=>o!==p && o!==a && !o.gone && Math.hypot(u-o.x,v-o.z)<.54))continue
       best=score;x=u;z=v
     }
     const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
@@ -584,7 +604,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     p.travel=p.speed=0
     if(step>.00001){
       const u=p.x+dx*step/d,v=p.z+dz*step/d
-      if(clearance(u,v,blocks)>=.3 && freeOfCarts(p,u,v) && !people.some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
+      if(clearance(u,v,blocks)>=.3 && freeOfCarts(p,u,v) && !everyone.some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
         p.x=u;p.z=v;p.travel=p.speed=step/dt
       }
     }
@@ -636,6 +656,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   function update(dt:number,player:Player|null,visible?:(p:Person)=>boolean,still=false){
     const step=Math.min(Math.max(dt,0),.1)
     if(!step)return false
+    everyone=guests.length?[...people,...guests]:people
     for(const p of people){
       if(p.gone)continue
       // An upstairs player can share a footprint with an arcade visitor.
@@ -681,6 +702,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
         if(p.leave>12 || (p.leave>1.5 && visible && !visible(p)))p.gone=true
       }
     }
+    holdSeats()
     return true
   }
   /** Send everyone away. Walkers head out along their route, others stand and leave. */
@@ -707,6 +729,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       Object.assign(p,{...s,gait:createGait()})
       p.rest=undefined;p.curb=undefined
     })
+    holdSeats()
   }
   /**
    * Crossing interface for ART_19 vehicles. crossing(id) reports who is on
@@ -727,7 +750,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       else held.delete(id)
     },
   }
-  return {people,update,evacuate,restore,get cleared(){return people.every(p=>p.gone)},routes,blocks,crossings}
+  holdSeats()
+  return {people,places,guests,update,evacuate,restore,get cleared(){return people.every(p=>p.gone)},routes,blocks,crossings}
 }
 
 // ---------- Rendering ----------
@@ -1145,6 +1169,10 @@ export function pedestrians(options:Options={}){
   return {
     root,
     people:sim.people,
+    /** Who sits where, shared by the crowd and any other resident. */
+    places:sim.places,
+    /** Others the crowd walks round. The owner keeps their position current. */
+    guests:sim.guests,
     blocks:sim.blocks,
     rigs,
     meshes,

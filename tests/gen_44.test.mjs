@@ -104,8 +104,8 @@ test('climb, descend, greet, sit, rise and walk on as one actor with one reserva
   assert.deepEqual([...new Set(h.log.map(f=>f.label))],['climb','descend','greet','approach','turn','down','seated','up','leave'])
   assert.ok(Math.max(...h.log.map(f=>f.root.y))-Math.min(...h.log.map(f=>f.root.y))>1.3)
 })
-test('nothing in the game loads seating, and a clip that travels is refused',async()=>{
-  const files=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.ts')&&!f.includes('motion/seating'))
+test('only the plaza visitor and the seat record load seating, and a clip that travels is refused',async()=>{
+  const files=readdirSync('src',{recursive:true}).filter(f=>f.endsWith('.ts')&&!f.includes('motion/seating')&&!['pedestrians.ts','residents/places.ts','residents/visitor.ts','cities/arequipa/visitor.ts'].includes(f))
   for(const f of files)assert.doesNotMatch(readFileSync('src/'+f,'utf8'),/motion\/seating/,f)
   const h=await stage({at:{x:42,z:-28}});assert.throws(()=>R.createSitting(h.actor,{loop:true,root:{policy:'distance'}}))
 })
