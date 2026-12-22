@@ -2,7 +2,9 @@
 
 2026-12-22 • Iris • measured at `0b42a6b`, which includes GEN_50. SZ_19 reached main later and is not in these figures
 
-**Recommendation: PASS on laptop for greeting, normal walking and sitting.** They pass in headless Chrome and on a physical laptop, and GEN_50 fixed the memory defect found by the first pass of this review. **On phones, accepted by the owner without measurements.** The final decision is the owner's.
+**Recommendation: PASS on laptop for greeting, normal walking and sitting.** They pass in headless Chrome and on a physical laptop, and GEN_50 fixed the memory defect found by the first pass of this review. **On phones, accepted by the owner without measurements.**
+
+**Decision, 2026-12-22: the owner accepted these recommendations.**
 
 **This review is not independent.** Iris, an AI agent, built most of the work under review. A second reviewer should repeat at least the commands below.
 
@@ -133,4 +135,4 @@ The review build switches development hooks on, so its transfer total is slightl
 
 ## Next consumer
 
-The owner's decision, then the integration work above.
+GEN_51, the integration work above.
