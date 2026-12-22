@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEN_51
 Priority: optional
 Owner: iris
-Writes: src/residents/visitor.ts, src/cities/arequipa/visitor.ts, tests/gen_52.test.mjs, tasks/evidence/GEN_52
+Writes: src/residents/visitor.ts, src/cities/arequipa/visitor.ts, src/cities/arequipa/start.ts, tests/gen_52.test.mjs, tasks/evidence/GEN_52
 Blocked by: none
 
 ## Outcome
@@ -14,6 +14,7 @@ The owner could not find the GEN_51 resident without a console script. He goes t
 ## Acceptance
 
 - [ ] At the usual start, with no input, he comes into view and waves within 40 seconds on both renderers.
+- [ ] He is there from the start, in one fixed place, together with the crowd and wherever the player looks or walks. This does not delay the start or the crowd.
 - [ ] He gives up after a few tries if the player keeps moving, and never follows them about. He does not come when the player is far away or on another floor.
 - [ ] He also greets on the way to a bench, gives up that seat, and sits afterwards.
 - [ ] The GEN_51 tests still pass: seats, routes, distances, evacuation and teardown.
