@@ -25,6 +25,12 @@ const moods=[
     ground:0x968c89,fog:0x2a3851,far:336,env:.017,ridge:0x344667,nave:0xffe9c8,lamp:4.6},
 ]
 
+// Opening missions are clear and dry. Keep the preview presets unchanged.
+const openingLight={
+  'Bright Day':{...moods[0]!,top:0x397eca,horizon:0xcce7fa,cloud:.08,sun:0xfff5dc,key:3.85,fill:1.04,far:470},
+  'Sunny Afternoon':{...moods[0]!,top:0x487bb6,horizon:0xf3dcba,cloud:.14,sun:0xffce93,key:3.12,fill:.95,far:425},
+}
+
 // Tileable fractal noise, independent of the fountain's random sequence.
 function cloudMap(){
   const size=256, data=new Uint8Array(size*size)
@@ -163,17 +169,19 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   weather.hidden=true
   // A return to dawn cancels an in-flight first load, even if another
   // lighting preset is selected before the dynamic import resolves.
-  let request=0
+  let request=0,rainRequested=false
   async function toggleRain(active:boolean){
+    rainRequested=active
     const id=++request
     weather.disabled=true
     try{
-      await setRain(active, !weather.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      await setRain(active, !mission && !weather.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       if(id!==request)return
       weather.setAttribute('aria-pressed',String(active))
       render()
     }catch(error){
       if(id!==request)return
+      rainRequested=false
       await setRain(false)
       weather.setAttribute('aria-pressed','false')
       weather.title=text('No se pudo cargar la lluvia','Rain could not load')
@@ -184,12 +192,30 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   }
   weather.onclick=()=>void toggleRain(weather.getAttribute('aria-pressed')!=='true')
   document.body.append(weather)
+  let mission: keyof typeof openingLight|undefined
+  function opening(name:string){
+    if(name!=='Bright Day'&&name!=='Sunny Afternoon')throw Error('Unknown opening light')
+    const rain=rainRequested
+    mission=name
+    controls.dataset.opening=name
+    controls.inert=weather.inert=true
+    void toggleRain(false)
+    function release(){
+      mission=undefined
+      delete controls.dataset.opening
+      controls.inert=weather.inert=false
+      try{apply()}finally{if(rain)void toggleRain(true)}
+    }
+    try{apply()}catch(error){release();throw error}
+    return release
+  }
   const other=new Color()
   let localFar=fog.far
   function apply(){
     const phase=dayPhase
     const i=Math.floor(phase),f=phase-i
-    const a=moods[i]!,b=moods[i+1]??a,n=moods[4]!
+    const override=mission&&openingLight[mission]
+    const a=override??moods[i]!,b=override??moods[i+1]??a,n=override??moods[4]!
     const blend=(x:number,y:number,z:number)=> (x+(y-x)*f)*(1-night)+night*z
     const tint=(c:Color,x:number,y:number,z:number)=>c.setHex(x).lerp(other.setHex(y),f).lerp(other.setHex(z),night)
     tint(zenith.value,a.top,b.top,n.top)
@@ -206,7 +232,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     scene.environmentIntensity=blend(a.env,b.env,n.env)
     const power=blend(a.lamp,b.lamp,n.lamp)
     fixtures.value=Math.max(0,(power-.65)/3.95)
-    const fountainLight=(1-night)*Math.max(0,1-Math.abs(2-phase))+night
+    const fountainLight=mission?0:(1-night)*Math.max(0,1-Math.abs(2-phase))+night
     poolLight.intensity=fountainLight*26
     reflections(scene.environmentIntensity/moods[0]!.env,fountainLight)
     if(nave)tint(nave.color,a.nave,b.nave,n.nave)
@@ -217,6 +243,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   }
   apply()
   function advance(dt:number){
+    if(mission)return
     if(current===target && night===(target===4?1:0) && (target===4||dayPhase===target))return
     elapsed+=Math.min(.1,dt)
     const t=Math.min(1,elapsed/(1.5*Math.max(1,Math.abs(target-from))))
@@ -264,5 +291,5 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
-  return {get night(){return night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
+  return {opening,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }

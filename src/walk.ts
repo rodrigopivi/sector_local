@@ -21,6 +21,8 @@ export interface Encounter {
   obstacles:Block[]
   interact:()=>boolean
   prompt:()=>string
+  leave?:()=>void
+  onFootOnly?:()=>boolean
 }
 
 export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void,spawn:Encounter['spawn'],onDebugJump?:()=>void){
@@ -92,7 +94,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   /** Get on the nearest parked bicycle in reach, if any. */
   function getOn(){
-    if(!player || !ride.nearest(player.feet) || !ride.mount(player.feet,actor))return false
+    if(!player || encounter?.onFootOnly?.() || !ride.nearest(player.feet) || !ride.mount(player.feet,actor))return false
     player.stop()
     setRiding(true)
     return true
@@ -241,6 +243,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     changed=true
   },{passive:false})
   function toggleWalk(){
+    if(player)encounter?.leave?.()
     clear()
     notice.textContent=''
     noticeTime=0
@@ -259,6 +262,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       actor.reset()
       camera.near=near
       delete toggle.dataset.feet
+      delete toggle.dataset.view
       restore()
       return
     }
@@ -380,7 +384,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(ride.riding)return pedal(dt,side,vehicle)
     // Offer the nearest parked bicycle.
     const offer=encounter?.prompt()
-    const near=!!offer||!!ride.nearest(player.feet)
+    const near=!!offer||(!encounter?.onFootOnly?.()&&!!ride.nearest(player.feet))
     if(near && (!prompting||!noticeTime||explore.textContent!==(offer?translated(offer):text('Subir','Ride'))))showOffer(offer)
     else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent=text('Explorar','Explore')}
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
@@ -400,7 +404,10 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     rig.follow(player.feet,dt,reduced.matches)
     if(!changed && ox===eye.x && oy===eye.y && oz===eye.z)return animating
     changed=false
-    if(audit)toggle.dataset.feet=JSON.stringify([x,y,z])
+    if(audit){
+      toggle.dataset.feet=JSON.stringify([x,y,z])
+      if(encounter?.onFootOnly)toggle.dataset.view=JSON.stringify([...camera.position,...camera.quaternion,camera.fov])
+    }
     detail()
     return true
   }
@@ -437,6 +444,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     get yaw(){return actor.root.rotation.y},
     release:clear,
     place(x,z,yaw){
+      encounter?.leave?.()
       onDebugJump?.()
       if(!player)toggleWalk()
       clear()
@@ -493,7 +501,32 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {install,suspend,announce,get blocks(){return player?.blocks},
+  // Retain the original traversal and camera rig at the safe entry point.
+  // The temporary walk shares the rendered character, never a second actor.
+  function beginAttempt(){
+    if(!player||!rig||player.airborne||ride.riding||pause.open||suspended)throw Error('Unsafe entry')
+    const previous=player,view=rig
+    const next=createTraversal(estimates.bays,estimates.floor,player.feet)
+    next.blocks.splice(0,next.blocks.length,...previous.blocks)
+    const nextView=followCamera(camera,next.blocks)
+    nextView.center(view.yaw)
+    clear()
+    player=next
+    rig=nextView
+    changed=true
+    return ()=>{
+      if(!player)return
+      clear()
+      if(locked())document.exitPointerLock()
+      player=previous
+      rig=view
+      actor.reset()
+      changed=true
+      advance(0)
+      changed=true
+    }
+  }
+  return {beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

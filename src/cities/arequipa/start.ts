@@ -247,8 +247,19 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }catch(error){pilotError(error,'mount')}
     if(encounter&&params.has('walkAudit'))renderer.domElement.dataset.encounter='active'
   }
+  const requested=params.get('campaign')==='opening'&&!params.has('pilot')
+  let session:ReturnType<typeof import('./opening').mountOpening>|undefined
+  if(requested){
+    try{
+      const {mountOpening}=await import('./opening')
+      session=mountOpening(walk,lighting,params,spawn)
+    }catch(error){
+      console.warn('Campaña',error)
+      fallback(text('Campaña no disponible.','Campaign unavailable.'))
+    }
+  }
   // With ?pilot, a failed encounter starts at the ordinary ?play spawn.
-  if(startsWalking(params,!!encounter)&&!walk.feet)walk.toggleWalk()
+  if((requested||startsWalking(params,!!encounter))&&!walk.feet)walk.toggleWalk()
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
@@ -295,6 +306,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
         resize()
       }
       const moved=walk.advance(dt,traffic?.vehicle)
+      session?.update()
       flocks.update(dt,threat(dt))
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
