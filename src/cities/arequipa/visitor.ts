@@ -2,7 +2,7 @@ import {Frustum,Matrix4,Sphere,Vector3,type Object3D,type PerspectiveCamera} fro
 import {clearance,type pedestrians} from '../../pedestrians'
 import {cathedral,collisionLayout,groundSampler,type Block} from '../../traversal'
 import {portalDimensions} from '../../portalStairs'
-import {castLook,seeded} from '../../residentLooks'
+import {castLook,seeded,type Look} from '../../residentLooks'
 import {createResident,ownShared,sharedFrom} from '../../residents/pilot'
 import {createNavigation} from '../../residents/navigation'
 import {gardenPlaces} from '../../residents/places'
@@ -17,8 +17,9 @@ import {createSitting} from '../../generative/motion/seating/resident'
 import type {Clip} from '../../../tools/generative/clips/clip.mjs'
 import library from '../../../content/fixtures/gen41/library.json?url'
 
-// GEN_51 • Casts one resident for the plaza with the motion QA_31 adopted.
-// Loaded once the player walks. Anything missing leaves the city as it was.
+// GEN_51 • Casts residents for the plaza with the motion QA_31 adopted.
+// GEN_53 • One of them walks up to the player. The others live there too and
+// greet whoever comes near. Loaded once the player walks. Anything missing leaves the city as it was.
 
 // Only the library and its pack may ship. The rights record beside them stays in the repository.
 const packs=import.meta.glob<string>('../../../content/fixtures/gen41/clips-*.bin',{query:'?url',import:'default',eager:true})
@@ -30,16 +31,16 @@ const registry=clipRegistry(()=>async file=>{
   if(!response.ok)throw Error('HTTP '+response.status)
   return new Uint8Array(await response.arrayBuffer())
 })
-const ID='plaza.visitor',LIBRARY={id:'resident.motion',version:1}
-const motion=JSON.stringify({
-  motionVersion:1,packId:ID,contentVersion:1,rig:{id:'resident.mh14',rigMapVersion:1},library:LIBRARY,
+const LIBRARY={id:'resident.motion',version:1}
+const PACK='plaza.visitor'
+const motion=(id:string)=>JSON.stringify({
+  motionVersion:1,packId:PACK,contentVersion:1,rig:{id:'resident.mh14',rigMapVersion:1},library:LIBRARY,
   // The bow and turn clips stay on hold (QA_31).
   styles:{warm:{walk:{clips:{'move.walk':1},gain:[.95,1]},greet:{clips:{'greet.wave':1},tempo:[1.05,1.15],gain:[.95,1]}}},
-  requests:[{id:'visitor.walk',actor:ID,action:'walk',style:'warm'},{id:'visitor.greet',actor:ID,action:'greet',style:'warm'}],
+  requests:[{id:'visitor.walk',actor:id,action:'walk',style:'warm'},{id:'visitor.greet',actor:id,action:'greet',style:'warm'}],
 })
-const seeds={body:51,face:51,idle:510}
-const scene:ResolvedScene={cityId:'arequipa',packId:ID,contentVersion:1,generatorVersion:1,seed:51,scenario:null,anchors:[],
-  records:[{id:ID,kind:'resident',family:'adult',identity:{} as never,anchor:null,transform:null,params:{},sources:{},seeds}]}
+const scene=(id:string,seeds:Member['seeds']):ResolvedScene=>({cityId:'arequipa',packId:PACK,contentVersion:1,generatorVersion:1,seed:seeds.body,scenario:null,anchors:[],
+  records:[{id,kind:'resident',family:'adult',identity:{} as never,anchor:null,transform:null,params:{},sources:{},seeds}]})
 const fountain={x:0,z:0}
 /** Metres within which the resident joins the player's obstacles. */
 const REACH=5
@@ -59,7 +60,33 @@ export const first={x:3,z:23},spawn={x:0,z:35}
 /** Where they may come in while the player is outside the plaza. */
 export const entries=[{x:17.2,z:37},{x:-17.2,z:37},{x:38.4,z:4},{x:-38.4,z:-4},{x:17.2,z:-36.6}]
 
-/** The plaza as this resident sees it. Shared with the tests. */
+/** Someone who lives in the plaza. */
+export interface Member {
+  readonly id:string,readonly seeds:{readonly body:number,readonly face:number,readonly idle:number}
+  readonly look:(random:()=>number)=>Look
+  /** Metres per second at ease. */
+  readonly speed:number
+  /** Where they stand when play begins at the usual spawn. */
+  readonly home:{readonly x:number,readonly z:number}
+  /** Whether they walk up to the player. Only one does. */
+  readonly host:boolean
+}
+export const members:readonly Member[]=[
+  {id:'plaza.visitor',seeds:{body:51,face:51,idle:510},speed:1.15,home:first,host:true,
+    look:r=>castLook({portrait:'12',build:{weight:.48,muscle:.5}},
+      {outfit:'male_casualsuit02',shoes:'shoes02',hat:null,hair:'short02',style:'plain',top:0x4f6f5c,bottom:0x3a3f4a},r)},
+  {id:'plaza.student',seeds:{body:61,face:61,idle:613},speed:1.24,home:{x:-3.5,z:15.5},host:false,
+    look:r=>castLook({portrait:'01',build:{weight:.4}},
+      {outfit:'female_casualsuit01',shoes:'shoes04',hat:null,hair:'ponytail01',style:'pack',top:0xc79a3c,bottom:0x5f7ba6},r,1.58)},
+  {id:'plaza.grandfather',seeds:{body:62,face:62,idle:627},speed:.98,home:{x:14.2,z:15.5},host:false,
+    look:r=>castLook({portrait:'34',build:{weight:.55,muscle:.4}},
+      {outfit:'male_elegantsuit01',shoes:'shoes01',hat:'fedora01',hair:null,style:'plain',top:0x6a5d4d,bottom:0x3d3b38},r,1.68)},
+  {id:'plaza.neighbour',seeds:{body:63,face:63,idle:631},speed:1.05,home:{x:-13.5,z:21},host:false,
+    look:r=>castLook({portrait:'29',build:{weight:.72}},
+      {outfit:'female_elegantsuit01',shoes:'shoes03',hat:null,hair:'short03',style:'scarf',top:0x9a6b8f,bottom:0x7a6a58},r,1.54)},
+]
+
+/** The plaza as the residents see it. Shared with the tests. */
 export function plaza() {
   const ground=groundSampler(),{blocks:all}=collisionLayout(portalDimensions.bays,portalDimensions.floor)
   const blocks=all.filter(b=>{const r=Math.hypot(b.w,b.d)+2;return b.x+r>bounds.x0 && b.x-r<bounds.x1 && b.z+r>bounds.z0 && b.z-r<bounds.z1})
@@ -79,16 +106,52 @@ export interface Hosts {
   readonly reduced:()=>boolean,readonly compile:(objects:Object3D[])=>Promise<void>
   /** The player's live obstacles, or undefined before the first walk. */
   readonly obstacles:()=>Block[]|undefined
+  /** Whether the crowd is complete. The others wait for that, so that neither slows the other down. */
+  readonly ready?:()=>boolean
 }
-export async function mountVisitor({scene:world,camera,crowd,data,reduced,compile,obstacles}:Hosts) {
+/** What the members share: the plaza, and whose turn it is to greet. */
+export interface Company {readonly town:ReturnType<typeof plaza>,turn():boolean}
+/** Seconds between two people raising a hand. */
+const APART=6
+/**
+ * Everyone, one after another. The first is there as soon as this resolves.
+ * The others follow one at a time, and one who cannot be loaded stays away.
+ */
+export async function mountVisitors(hosts:Hosts,cast:readonly Member[]=members) {
+  let time=0,last=-APART,disposed=false,away=false
+  const company:Company={town:plaza(),turn(){if(time-last<APART)return false;last=time;return true}}
+  type One=Awaited<ReturnType<typeof mountVisitor>>
+  const list:One[]=[await mountVisitor(hosts,cast[0],company)]
+  const complete=(async()=>{
+    for(const member of cast.slice(1)){
+      do await new Promise(resolve=>setTimeout(resolve,hosts.ready?250:0))
+      while(!disposed && hosts.ready?.()===false)
+      if(disposed)return
+      try{
+        const one=await mountVisitor(hosts,member,company)
+        if(disposed)return void await one.dispose()
+        if(away)one.leave()
+        list.push(one)
+      }catch(error){console.warn(member.id,error)}
+    }
+  })()
+  return {
+    list,complete,
+    update(dt:number,player:{x:number,y?:number,z:number}|null){time+=dt;for(const one of list)one.update(dt,player)},
+    leave(){away=true;for(const one of list)one.leave()},
+    restore(){away=false;for(const one of list)one.restore()},
+    async dispose(){disposed=true;await complete;await Promise.all(list.map(one=>one.dispose()))},
+  }
+}
+export async function mountVisitor({scene:world,camera,crowd,data,reduced,compile,obstacles}:Hosts,member=members[0]!,company?:Company) {
+  const {id:ID,seeds}=member,home=member.home
   const lent=sharedFrom(crowd,data)
   if(!lent)throw Error('The crowd is not ready')
   const session=new SceneSession<{performer?:Performer,sit?:Clip}>(),box:{performer?:Performer,sit?:Clip}={}
   const own=ownShared(lent)
-  const look=castLook({portrait:'12',build:{weight:.48,muscle:.5}},
-    {outfit:'male_casualsuit02',shoes:'shoes02',hat:null,hair:'short02',style:'plain',top:0x4f6f5c,bottom:0x3a3f4a},seeded(seeds.body))
+  const look=member.look(seeded(seeds.body))
   const actor=createResident({id:ID,look,transform:{x:0,y:0,z:0,yaw:0},gaze:null,gesture:'wave',idleLook:true,seeds} as Parameters<typeof createResident>[0],own.shared,{reduced})
-  const {ground,clear,level,navigation,paving}=plaza()
+  const {ground,clear,level,navigation,paving}=company?.town??plaza()
   /** Ahead of the player, a little to one side, so that they do not hide him from the camera. */
   let host:{x:number,z:number}|null=null
   function meet() {
@@ -111,7 +174,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
   let near=true,disposed=false,shown=false,left=0,away=false
   const ticket=await session.prepare(box,[async(b,scope)=>{
     scope.defer(()=>{actor.dispose();own.dispose()})
-    const m=await prepareMotion(motion,scene,registry,scope)
+    const m=await prepareMotion(motion(ID),scene(ID,seeds),registry,scope)
     const [reason]=m.fallbacks.values()
     if(reason)throw Error(reason)
     b.performer=m.bind(actor,{reduced})
@@ -124,7 +187,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
   const contact=createContact(actor,{ground,enabled:()=>near}),sitting=createSitting(actor,box.sit!)
   const visitor=createVisitor({actor,performer:box.performer!,contact,sitting,navigation,ground,clear,places:crowd.places,seats:gardenPlaces,
     build:{leg:(bone('shinL').position.length()+bone('footL').position.length())*bone('root').scale.y,stature:look.height},
-    stops,start:entries[0]!,meet,seen:onScreen,random:seeded(seeds.idle),walk:'visitor.walk',greet:'visitor.greet'})
+    stops,start:entries[0]!,speed:member.speed,...member.host?{meet}:{},...company?{turn:company.turn}:{},seen:onScreen,random:seeded(seeds.idle),walk:'visitor.walk',greet:'visitor.greet'})
   const guest={x:0,z:0,yaw:0,speed:0,role:'walk' as 'walk'|'sit',gone:false}
   // Solid for the player only, and low, so that the camera looks over it.
   const block:Block={x:0,z:0,w:.2,d:.2,c:1,s:0,top:0}
@@ -164,7 +227,8 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
    * again asks for one that is clearly better than where they are now.
    */
   function comeIn(player:{x:number,y?:number,z:number},again=false):{x:number,z:number}|null|undefined {
-    const free=(e:{x:number,z:number})=>!inView(e) && crowd.people.every(o=>o.gone || Math.hypot(o.x-e.x,o.z-e.z)>1.2)
+    const free=(e:{x:number,z:number})=>!inView(e) && [...crowd.people,...crowd.guests].every(o=>o===guest || o.gone || Math.hypot(o.x-e.x,o.z-e.z)>1.2)
+    if(!member.host)return [home,...stops,...entries].find(e=>Math.hypot(player.x-e.x,player.z-e.z)>6 && free(e))??null
     if(!inPlaza(player) || (player.y??0)>1.5)return entries.find(e=>Math.hypot(player.x-e.x,player.z-e.z)>2 && free(e))??null
     if(!scan){
       const f=camera.getWorldDirection(new Vector3()),list:{at:{x:number,z:number},score:number}[]=[]
@@ -220,8 +284,8 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
       if(!shown){
         // Come into the plaza out of sight, and never on top of anyone.
         // The first time he is simply there, like the crowd that appears around him. Later he comes in out of sight.
-        const there=player && !been && Math.hypot(player.x-spawn.x,player.z-spawn.z)<25 && Math.hypot(player.x-first.x,player.z-first.z)>4
-        const at=there?first:player && comeIn(player)
+        const there=player && !been && Math.hypot(player.x-spawn.x,player.z-spawn.z)<25 && Math.hypot(player.x-home.x,player.z-home.z)>(member.host?4:12)
+        const at=there?home:player && comeIn(player)
         if(!at)return
         been=true
         visitor.reset(at)
@@ -233,13 +297,13 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
       host=Math.abs((player.y??0)-p.y)<1.5?player:null
       const s0=visitor.state
       // Nobody has met them yet and the player has gone elsewhere: start again nearer.
-      lost=host && moves>0 && !seen && !s0.met && !s0.leaving && Math.hypot(host.x-p.x,host.z-p.z)>LOST?lost+dt:0
+      lost=member.host && host && moves>0 && !seen && !s0.met && !s0.leaving && Math.hypot(host.x-p.x,host.z-p.z)>LOST?lost+dt:0
       if(lost>1.5){
         const at=inPlaza(host!)?comeIn(host!,true):null
         if(at){moves--;visitor.reset(at)}
         if(at!==undefined)lost=0
       }else scan=null
-      visitor.update(dt,host,crowd.people)
+      visitor.update(dt,host,crowd.guests.length>1?[...crowd.people,...crowd.guests.filter(o=>o!==guest)]:crowd.people)
       const s=visitor.state
       guest.x=block.x=p.x;guest.z=block.z=p.z;guest.yaw=s.yaw;guest.speed=s.speed;guest.role=s.seated?'sit':'walk';block.top=p.y+.6
       if(s.leaving){

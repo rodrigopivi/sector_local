@@ -1,0 +1,8 @@
+{"mode":"gpu","tier":"low","kind":"one","load":3.7,"slow":23,"longest":1683,"playing":2692,"everyone":3142,"crowd":6437,"frames":359,"missed":0,"script50":8.5,"script95":9.9,"errors":[]}
+{"mode":"gpu","tier":"low","kind":"all","load":3.3,"slow":26,"longest":1583,"playing":2557,"crowd":6137,"everyone":6785,"frames":359,"missed":0,"script50":8.4,"script95":9.7,"errors":[]}
+{"mode":"gpu","tier":"low","kind":"all","load":3.1,"slow":25,"longest":1550,"playing":2522,"crowd":6239,"everyone":7031,"frames":360,"missed":0,"script50":8.6,"script95":10.2,"errors":[]}
+{"mode":"gpu","tier":"low","kind":"one","load":2.8,"slow":22,"longest":1550,"playing":2532,"everyone":3002,"crowd":6236,"frames":359,"missed":0,"script50":8.4,"script95":9.9,"errors":[]}
+{"mode":"gl","tier":"low","kind":"one","load":2.5,"slow":41,"longest":2250,"playing":3209,"everyone":3740,"crowd":6887,"frames":359,"missed":0,"script50":7.9,"script95":9.8,"errors":[]}
+{"mode":"gl","tier":"low","kind":"all","load":2.3,"slow":41,"longest":2067,"playing":3016,"crowd":6713,"everyone":7279,"frames":359,"missed":0,"script50":8.1,"script95":9.8,"errors":[]}
+{"mode":"gl","tier":"low","kind":"all","load":2,"slow":44,"longest":2050,"playing":3027,"crowd":6696,"everyone":7295,"frames":360,"missed":0,"script50":8.2,"script95":9.9,"errors":[]}
+{"mode":"gl","tier":"low","kind":"one","load":1.9,"slow":41,"longest":2083,"playing":3062,"everyone":3589,"crowd":6779,"frames":359,"missed":0,"script50":7.9,"script95":9.9,"errors":[]}
