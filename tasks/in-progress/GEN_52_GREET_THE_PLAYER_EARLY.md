@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEN_51
 Priority: optional
 Owner: iris
-Writes: src/residents/visitor.ts, src/cities/arequipa/visitor.ts, src/cities/arequipa/start.ts, tests/gen_52.test.mjs, tasks/evidence/GEN_52
+Writes: src/residents/visitor.ts, src/cities/arequipa/visitor.ts, src/cities/arequipa/start.ts, tests/gen_51.test.mjs, tests/gen_52.test.mjs, tasks/evidence/GEN_52
 Blocked by: none
 
 ## Outcome
