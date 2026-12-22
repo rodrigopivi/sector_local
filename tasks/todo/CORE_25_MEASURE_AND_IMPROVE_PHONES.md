@@ -5,7 +5,7 @@ Depends on: CORE_24
 Priority: optional
 Owner: unassigned
 Writes: tasks/evidence/CORE_25
-Blocked by: first measurements are on codex/core_25-iris at 0a34cd2, repeat them after CORE_27
+Blocked by: repeat the measurements after CORE_28 and CORE_29
 
 ## Outcome
 
@@ -19,4 +19,4 @@ On 2026-12-22 the owner tried the game on an iPhone. It works, but needs a lot o
 
 ## Evidence and handoff
 
-Pending. Record device, system, revision, commands, results and limits in `tasks/evidence/CORE_25/README.md`.
+2026-12-22 • First measurements and the target of a steady 30 fps are in [evidence](../evidence/CORE_25/README.md), the improvement in CORE_27. Heat over ten minutes and the touch controls are still to be measured. Record device, system, revision, commands, results and limits in `tasks/evidence/CORE_25/README.md`.
