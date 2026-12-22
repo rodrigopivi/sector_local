@@ -1,0 +1,24 @@
+{
+  "motionVersion": 1,
+  "packId": "pilot.mercaderes",
+  "contentVersion": 2,
+  "rig": {"id": "resident.mh14", "rigMapVersion": 1},
+  "library": {"id": "resident.motion", "version": 1},
+  "styles": {
+    "reserved": {
+      "walk": {"clips": {"move.walk": 1}, "gain": [0.55, 0.65]},
+      "turn": {"clips": {"move.turn.left": 1}, "gain": [0.55, 0.65]},
+      "greet": {"clips": {"greet.bow": 3, "greet.wave": 1}, "tempo": [0.8, 0.9], "gain": [0.7, 0.8]}
+    },
+    "warm": {
+      "walk": {"clips": {"move.walk": 1}, "gain": [0.95, 1]},
+      "turn": {"clips": {"move.turn.left": 1}, "gain": [0.95, 1]},
+      "greet": {"clips": {"greet.wave": 3, "greet.bow": 1}, "tempo": [1.05, 1.15], "gain": [0.95, 1]}
+    }
+  },
+  "requests": [
+    {"id": "keeper.greet", "actor": "keeper.pilot", "action": "greet", "style": "warm", "anchor": "shop.pilot.stand"},
+    {"id": "keeper.turn", "actor": "keeper.pilot", "action": "turn", "style": "warm", "anchor": "shop.pilot.stand"},
+    {"id": "keeper.walk", "actor": "keeper.pilot", "action": "walk", "style": "warm"}
+  ]
+}
