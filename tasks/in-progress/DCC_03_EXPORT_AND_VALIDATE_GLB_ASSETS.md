@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_01, DCC_02
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/blender/export, tests/dcc_03.test.mjs, tasks/evidence/DCC_03
 Blocked by: none
 
