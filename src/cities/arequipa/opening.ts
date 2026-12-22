@@ -1,3 +1,5 @@
+import {mountPlaza,type PlazaHost} from './cleanPlaza'
+import type {Threat} from '../../pigeons'
 import './opening.css'
 import scenario from '../../../content/scenarios/arequipa.json'
 import profiles from '../../../content/cities/arequipa/profiles/campaign.json'
@@ -64,15 +66,16 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
+  return {game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
 }
 
-export function mountOpening(walk:Walk,lighting:Lighting,params:URLSearchParams,start:Point){
+export function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
   const {id,anchor,completed,checkpoint}=session
-  const first=id==='M01',replay=completed.includes(id)
+  if(id==='M01')return mountPlaza(walk,session,host)
+  const replay=completed.includes(id)
   const touch=matchMedia('(pointer: coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const card=document.createElement('section')
   card.className='opening'
@@ -95,14 +98,12 @@ export function mountOpening(walk:Walk,lighting:Lighting,params:URLSearchParams,
       text('Solo esta sesión','Session only')
     const mode=replay?text('Repetición','Replay'):text('Campaña','Campaign')
     label.textContent=(active?text('Vista previa','Preview'):mode)+'  /  '+id+'   ·   '+save
-    title.textContent=first?text('Operación Plaza Limpia','Operation Clean Plaza'):text('Atrapa al carterista','Tourist Takedown')
-    const goal=first
-      ?text('Próximamente podrás ahuyentar a las palomas sin asustar a los turistas.','Coming soon · Clear the pigeons without scaring tourists.')
-      :text('Próximamente podrás perseguir al carterista y recuperar el bolso.','Coming soon · Chase the pickpocket and recover the bag.')
+    title.textContent=text('Atrapa al carterista','Tourist Takedown')
+    const goal=text('Próximamente podrás perseguir al carterista y recuperar el bolso.','Coming soon · Chase the pickpocket and recover the bag.')
     card.setAttribute('aria-label',title.textContent)
     status.textContent=error?text('No se pudo iniciar.','Could not start.'):
       active||near?goal:
-      (first?text('Sendero sur','South path'):text('Norte de la pileta','North of the fountain'))+
+      text('Norte de la pileta','North of the fountain')+
       (Number.isFinite(distance)?' · '+distance+' m':'')
     button.disabled=!active&&!near
     const keyHint=touch.matches?'':active?'Q · ':'E · '
@@ -134,5 +135,5 @@ export function mountOpening(walk:Walk,lighting:Lighting,params:URLSearchParams,
   })
   document.body.append(card)
   localize(draw)
-  return {update:draw}
+  return {birds:undefined,update:(_dt:number,_nearby:Threat|null)=>draw()}
 }

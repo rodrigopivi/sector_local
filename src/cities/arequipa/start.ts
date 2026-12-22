@@ -197,9 +197,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
   let warming:Promise<void>|undefined
+  let residentData:import('../../residents/model').Data|undefined
   const residents=pedestrians({
     west:true,market:true,
     onShared:shared=>{
+      if(params.get('campaign')==='opening'&&!pilot)residentData=shared
       pilot?.onShared(shared)
       // Let parallel GL shader compilation finish before the first pair
       // of resident materials enters a live draw. Never gate movement.
@@ -252,7 +254,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(requested){
     try{
       const {mountOpening}=await import('./opening')
-      session=mountOpening(walk,lighting,params,spawn)
+      session=mountOpening(walk,lighting,params,spawn,{camera,scene,residents,flocks,data:()=>residentData})
     }catch(error){
       console.warn('Campaña',error)
       fallback(text('Campaña no disponible.','Campaign unavailable.'))
@@ -306,10 +308,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
         resize()
       }
       const moved=walk.advance(dt,traffic?.vehicle)
-      session?.update()
-      flocks.update(dt,threat(dt))
+      const nearby=threat(dt)
+      flocks.update(dt,nearby)
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
+      session?.update(dt,nearby)
       traffic?.update(dt,walk.feet??null,reducedMotion.matches)
       advanceWind(dt,reducedMotion.matches)
       lighting.advance(dt)
@@ -332,7 +335,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       const {x,z}=walk.feet??camera.position
       const local=cathedral.local({x,z}),axes=camera.matrixWorld.elements
       audio.update({x,z,rightX:axes[0],rightZ:axes[2],inside:insideNave(local.x,local.z),
-        rain:rainLevel(x,z)},flocks.birds,walk.volume)
+        rain:rainLevel(x,z)},session?.birds??flocks.birds,walk.volume)
     }
     requestAnimationFrame(tick)
   }
