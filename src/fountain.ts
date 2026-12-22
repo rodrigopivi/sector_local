@@ -1,7 +1,7 @@
 import { poolGlints } from './fixtureLight'
 import {
-  CircleGeometry, DataTexture,
-  EquirectangularReflectionMapping, ExtrudeGeometry, Group, LatheGeometry,
+  CircleGeometry, DataTexture, DataUtils,
+  EquirectangularReflectionMapping, ExtrudeGeometry, Group, HalfFloatType, LatheGeometry,
   LinearFilter, Mesh, MeshStandardMaterial, MeshStandardNodeMaterial,
   RepeatWrapping, Shape, ShapeGeometry, SphereGeometry, TorusGeometry,
   Vector2, type BufferGeometry,
@@ -40,6 +40,21 @@ function rippleMap(){
   return texture
 }
 
+// Three keeps the sky and two sets of blurred copies, 92 MB at full size and
+// a quarter of that at half. Phones lose their graphics when memory runs short.
+export function halved(env:DataTexture){
+  const {width:w,height:h,data}=env.image as {width:number,height:number,data:Uint16Array}
+  if(env.type!==HalfFloatType || w%2 || h%2)return env
+  const out=new Uint16Array(w*h),value=DataUtils.fromHalfFloat
+  for(let y=0;y<h/2;y++)for(let x=0;x<w/2;x++)for(let c=0;c<4;c++){
+    const i=4*(2*y*w+2*x)+c
+    out[4*(y*w/2+x)+c]=DataUtils.toHalfFloat((value(data[i]!)+value(data[i+4]!)+value(data[i+4*w]!)+value(data[i+4*w+4]!))/4)
+  }
+  env.image={width:w/2,height:h/2,data:out}
+  env.needsUpdate=true
+  return env
+}
+
 // Local linear sky gradient keeps the shared environment and water samplers
 // on the same equirectangular path if the optional HDR cannot be decoded.
 function fallbackSky(){
@@ -58,7 +73,7 @@ function fallbackSky(){
 
 export async function fountain(sillar:MeshStandardMaterial,yaw:number,detailed:boolean) {
   const [bronze,env]=await Promise.all([
-    surface('bronze/','.png'),new HDRLoader().loadAsync(sky).catch(fallbackSky),
+    surface('bronze/','.png'),new HDRLoader().loadAsync(sky).then(env=>globalThis.matchMedia?.('(pointer: coarse)').matches?halved(env):env).catch(fallbackSky),
   ])
   env.mapping=EquirectangularReflectionMapping
   bronze.envMap=env

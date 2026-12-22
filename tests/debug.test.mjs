@@ -372,14 +372,23 @@ for(const webgl of [false,true]){
 
       // Collider overlay from the live traversal, released on hide.
       // Measure after two quiet frames so streaming or newly visible scenery is already counted.
-      await page.waitForTimeout(300)
-      const baseline=(await api('perf')).geometries
-      await page.click('.aqp-debug [data-tool="colliders"]')
-      assert.equal((await api('state')).colliders.count,BLOCKS.length)
-      await page.waitForFunction(b=>window.__aqpDebug.perf().geometries===b+2,baseline,{timeout:10000})
-      await page.click('.aqp-debug [data-tool="colliders"]')
-      await page.waitForFunction(b=>window.__aqpDebug.perf().geometries===b,baseline,{timeout:10000})
-        .catch(async e=>{throw new Error('geometries '+(await api('perf')).geometries+' vs baseline '+baseline+': '+e.message)})
+      // The residents of GEN_53 arrive one by one after the crowd and bring geometry of their own.
+      await page.waitForFunction(()=>window.__visitors?.length===4,null,{timeout:30000})
+      // Someone who walks into view for the first time also counts. That spoils
+      // one attempt, while geometry left behind by the overlay spoils them all.
+      const counts=n=>page.waitForFunction(n=>window.__aqpDebug.perf().geometries===n,n,{timeout:3000}).then(()=>true,()=>false)
+      const tries=[]
+      for(let clean=false;!clean;){
+        await page.waitForTimeout(300)
+        const baseline=(await api('perf')).geometries
+        await page.click('.aqp-debug [data-tool="colliders"]')
+        assert.equal((await api('state')).colliders.count,BLOCKS.length)
+        const shown=await counts(baseline+2)
+        await page.click('.aqp-debug [data-tool="colliders"]')
+        clean=await counts(baseline) && shown
+        tries.push(baseline+' then '+(await api('perf')).geometries)
+        assert.ok(clean || tries.length<5,'geometries before and after the overlay: '+tries.join(', '))
+      }
       assert.deepEqual((await api('state')).colliders,{visible:false,count:0})
 
       // Escape closes the menu without leaving walk mode.

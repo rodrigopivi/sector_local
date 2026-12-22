@@ -35,7 +35,20 @@ type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 export const cathedral=frontage('Cathedral')
 
+// Most points lie far from most rings. Residents ask for thousands of heights
+// when they choose a way, so rule those out by the ring's box first.
+const boxes=new WeakMap<number[][],readonly [number,number,number,number]>()
+function box(ring:number[][]){
+  let b=boxes.get(ring)
+  if(!b){
+    const x=ring.map(q=>q[0]!),z=ring.map(q=>q[1]!)
+    boxes.set(ring,b=[Math.min(...x),Math.max(...x),Math.min(...z),Math.max(...z)])
+  }
+  return b
+}
 function inside(p:Point,ring:number[][]){
+  const b=box(ring)
+  if(p.x<b[0] || p.x>b[1] || p.z<b[2] || p.z>b[3])return false
   let hit=false
   for(let i=1;i<ring.length;i++){
     const [x,z]=ring[i-1]! as [number,number]

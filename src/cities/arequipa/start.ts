@@ -9,7 +9,7 @@ import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
 import { WebGPUCoordinateSystem, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
-import { prepareDraws, keepDrawing, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
+import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
 import { plazaScene } from '../../plaza'
 import { setupWalk } from '../../walk'
 import { setupTour } from '../../tour'
@@ -34,6 +34,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     document.querySelector('main p')!.textContent=en?'Arequipa · Peru':'Arequipa · Perú'
   })
   document.body.append(link)
+  whenLost(renderer,()=>fallback(text('El dispositivo detuvo los gráficos. Recarga para seguir jugando.','Your device stopped the graphics. Reload to keep playing.')))
   if(study) {
     status.textContent=text('Cargando materiales…','Loading materials…')
     const {showStudy}=await import('../../sunrise')
@@ -199,7 +200,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   let warming:Promise<void>|undefined
   let residentData:import('../../residents/model').Data|undefined
   const residents=pedestrians({
-    west:true,market:true,
+    west:true,market:true,paced:()=>touch.matches,
     onShared:shared=>{
       if(!pilot)residentData=shared
       pilot?.onShared(shared)
@@ -304,6 +305,13 @@ async function start({renderer,status,spawn,params}:CityContext) {
       await work
     }
   }
+  // Preparing one draw takes a phone longer than a frame. Let the crowd arrive
+  // first, then leave several smooth frames between two of them.
+  async function rest(){
+    if(!touch.matches)return
+    do await new Promise(resolve=>setTimeout(resolve,300))
+    while(!residents.ready&&data.residents!=='failed')
+  }
   let marketStarted=false
   let streetsStarted=false
   function tick(ms:number,drawn:()=>void) {
@@ -347,7 +355,10 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // still being compiled. Warm both streets from the walking spawn only.
       if(walk.feet&&!streetsStarted){
         streetsStarted=true
-        void prepareStreet(objects=>walk.feet&&!(import.meta.env.DEV&&jumpQueued)?compile(objects):Promise.resolve(),traffic?.carModel)
+        void prepareStreet(async objects=>{
+          await rest()
+          if(walk.feet&&!(import.meta.env.DEV&&jumpQueued))await compile(objects)
+        },traffic?.carModel)
           .catch(error=>console.warn('Preparación de las calles',error))
       }
       // Begin on the east approach. Preparing every skin at plaza spawn

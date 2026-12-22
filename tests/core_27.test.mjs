@@ -1,12 +1,16 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {DirectionalLight,PerspectiveCamera,Vector3,Matrix4,WebGPUCoordinateSystem} from 'three/webgpu'
+import {readFileSync} from 'node:fs'
+import {DataTexture,DataUtils,HalfFloatType,DirectionalLight,PerspectiveCamera,Vector3,Matrix4,WebGPUCoordinateSystem} from 'three/webgpu'
 import {createServer} from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const {covers,shadowHold}=await server.ssrLoadModule('/src/shadowHold.ts')
 const {PlazaShadows}=await server.ssrLoadModule('/src/lighting.ts')
 const {pixelCap}=await server.ssrLoadModule('/src/quality.ts')
+const {whenLost}=await server.ssrLoadModule('/src/renderer.ts')
+const {halved}=await server.ssrLoadModule('/src/fountain.ts')
+const P=await server.ssrLoadModule('/src/pedestrians.ts'),M=await server.ssrLoadModule('/src/residents/model.ts')
 await server.close()
 
 const box=(x,r=10)=>({x0:x-r,x1:x+r,y0:-r,y1:r,z0:-20,z1:20})
@@ -81,4 +85,43 @@ test('a kept layer holds every point of the view that reads it, through turns an
 test('phones draw two pixels per CSS pixel, desktop tiers keep theirs',()=>{
   assert.deepEqual(['low','medium','high'].map(t=>pixelCap(t,false)),[1,1.5,2])
   assert.deepEqual(['low','medium','high'].map(t=>pixelCap(t,true)),[2,2,2])
+})
+
+test('a resident carries only the vertices that show, in compact formats',()=>{
+  const f=readFileSync(new URL('../src/residents/residents.bin',import.meta.url))
+  const data=M.parse(f.buffer.slice(f.byteOffset,f.byteOffset+f.byteLength))
+  let bytes=0
+  const people=P.crowdSimulation({west:true,market:true}).people.slice(0,12)
+  for(const p of people){
+    const {geometry:g}=P.residentMesh(data,p.look),{position,normal,uv,skinIndex,skinWeight}=g.attributes
+    assert.equal(new Set(g.index.array).size,position.count)
+    assert.equal(g.groups.at(-1).start+g.groups.at(-1).count,g.index.count)
+    for(let i=0;i<position.count;i+=7){
+      assert.ok(Math.abs(Math.hypot(normal.getX(i),normal.getY(i),normal.getZ(i))-1)<1e-3)
+      assert.ok(uv.getX(i)>=0&&uv.getX(i)<=1&&uv.getY(i)>=0&&uv.getY(i)<=1)
+      let sum=0
+      for(let c=0;c<4;c++){sum+=skinWeight.getComponent(i,c);assert.ok(skinIndex.getComponent(i,c)<M.BONES.length)}
+      assert.ok(Math.abs(sum-1)<.02,String(sum))
+    }
+    for(const a of [...Object.values(g.attributes),g.index])bytes+=a.array.byteLength
+  }
+  assert.ok(bytes/people.length<850e3,String(bytes/people.length))
+})
+
+test('half a sky keeps its light',()=>{
+  const w=8,h=4,data=new Uint16Array(w*h*4)
+  for(let i=0;i<data.length;i++)data[i]=DataUtils.toHalfFloat((i*37%101)/10)
+  const mean=(d,c)=>{let s=0,n=0;for(let i=c;i<d.length;i+=4){s+=DataUtils.fromHalfFloat(d[i]);n++}return s/n}
+  const before=[0,1,2,3].map(c=>mean(data,c)),sky=halved(new DataTexture(data,w,h,undefined,HalfFloatType))
+  assert.deepEqual([sky.image.width,sky.image.height,sky.image.data.length],[4,2,32])
+  before.forEach((m,c)=>assert.ok(Math.abs(mean(sky.image.data,c)-m)<.01))
+  const small=new DataTexture(new Uint8Array(32),4,2)
+  assert.equal(halved(small).image.width,4)
+})
+
+test('a lost graphics device is reported to Three and to the player',()=>{
+  const seen=[],renderer={onDeviceLost(info){assert.equal(this,renderer);seen.push(info.reason)}}
+  whenLost(renderer,()=>seen.push('told'))
+  renderer.onDeviceLost({reason:'destroyed'})
+  assert.deepEqual(seen,['destroyed','told'])
 })

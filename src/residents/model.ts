@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, Float32BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Vector3,
+  BufferAttribute, BufferGeometry, Vector3,
 } from 'three/webgpu'
 import manifest from './residents.json'
 import dataUrl from './residents.bin?url'
@@ -124,7 +124,16 @@ export function fitAsset(data:Data,asset:Asset,body:Float32Array){
 }
 
 /** Bone indices and weights for proxy positions, blended from their reference vertices. */
+const skins=new WeakMap<Data,Map<string,{index:Uint8Array,weight:Uint8Array}>>()
+/** The same for every body, so work it out once per garment. */
 function assetSkin(data:Data,asset:Asset){
+  let known=skins.get(data)
+  if(!known)skins.set(data,known=new Map())
+  let skin=known.get(asset.name)
+  if(!skin)known.set(asset.name,skin=blendSkin(data,asset))
+  return skin
+}
+function blendSkin(data:Data,asset:Asset){
   const ref=data.view<Uint16Array>(asset.name+'.ref'),w=data.view<Int16Array>(asset.name+'.w')
   const bi=data.view<Uint8Array>('skinIndex'),bw=data.view<Uint8Array>('skinWeight')
   const index=new Uint8Array(asset.positions*4),weight=new Uint8Array(asset.positions*4)
@@ -160,53 +169,48 @@ export interface Tile{u:number,v:number,w:number,h:number}
  * group 1 the clothing atlas (body skin, clothes, shoes, hat, hair).
  */
 export function residentGeometry(data:Data,body:Float32Array,outfit:Outfit,tints:Tints,face:Tile){
-  const pos:number[]=[],nrm:number[]=[],uv:number[]=[],col:number[]=[],si:number[]=[],sw:number[]=[]
-  const index:number[]=[]
-  const groups:[start:number,count:number,material:number][]=[]
-  const bi=data.view<Uint8Array>('skinIndex'),bw=data.view<Uint8Array>('skinWeight')
-  const deleted=new Set<number>()
+  interface Part{points:Float32Array,normals:Float32Array,pidx:Uint16Array,uvs:Uint16Array,corners:number[],material:number,
+    colour:(v:number)=>readonly number[],skin:{index:Uint8Array,weight:Uint8Array},slot:Int32Array}
+  const parts:Part[]=[]
+  let count=0,corner=0
+  const deleted=new Uint8Array(body.length/3)
   const assets=[outfit.outfit,outfit.shoes,outfit.hat,outfit.hair].filter(Boolean).map(n=>ASSETS.find(a=>a.name===n)!)
-  for(const a of assets)for(const v of data.view<Uint16Array>(a.name+'.delete'))deleted.add(v)
+  for(const a of assets)for(const v of data.view<Uint16Array>(a.name+'.delete'))deleted[v]=1
 
-  // Append one part: positions by position index, smooth normals over
-  // shared positions, then render vertices and triangles.
+  // Take one part: smooth normals over shared positions, the triangles that
+  // show, and a slot for every vertex that they use. Clothes hide about a
+  // fifth of the vertices, which are left out.
   function part(points:Float32Array,pidx:Uint16Array,uvs:Uint16Array,tri:Uint16Array|Uint32Array,material:number,
-    colour:(v:number)=>number[],skin:(p:number,out:number[])=>void,keep?:(t:number)=>boolean){
-    const base=pos.length/3,start=index.length
-    const normals=new Float32Array(points.length)
-    const a=new Vector3(),b=new Vector3(),c=new Vector3()
-    const kept:number[]=[]
+    colour:Part['colour'],skin:Part['skin'],keep?:(t:number)=>boolean){
+    const normals=new Float32Array(points.length),corners:number[]=[],slot=new Int32Array(pidx.length).fill(-1)
     for(let t=0;t<tri.length;t+=3){
       if(keep && !keep(t))continue
-      kept.push(t)
-      const i=pidx[tri[t]!]!,j=pidx[tri[t+1]!]!,k=pidx[tri[t+2]!]!
-      at(points,i,a);at(points,j,b);at(points,k,c)
-      b.sub(a);c.sub(a);b.cross(c)
-      for(const p of [i,j,k]){normals[3*p]!+=b.x;normals[3*p+1]!+=b.y;normals[3*p+2]!+=b.z}
+      const i=3*pidx[tri[t]!]!,j=3*pidx[tri[t+1]!]!,k=3*pidx[tri[t+2]!]!
+      const ax=points[i]!,ay=points[i+1]!,az=points[i+2]!
+      const bx=points[j]!-ax,by=points[j+1]!-ay,bz=points[j+2]!-az
+      const cx=points[k]!-ax,cy=points[k+1]!-ay,cz=points[k+2]!-az
+      const x=by*cz-bz*cy,y=bz*cx-bx*cz,z=bx*cy-by*cx
+      normals[i]!+=x;normals[i+1]!+=y;normals[i+2]!+=z
+      normals[j]!+=x;normals[j+1]!+=y;normals[j+2]!+=z
+      normals[k]!+=x;normals[k+1]!+=y;normals[k+2]!+=z
+      for(let c=t;c<t+3;c++){
+        const v=tri[c]!
+        if(slot[v]===-1)slot[v]=-2
+        corners.push(v)
+      }
     }
-    const s:number[]=[]
-    for(let v=0;v<pidx.length;v++){
-      const p=pidx[v]!
-      pos.push(points[3*p]!,points[3*p+1]!,points[3*p+2]!)
-      const n=Math.hypot(normals[3*p]!,normals[3*p+1]!,normals[3*p+2]!)||1
-      nrm.push(normals[3*p]!/n,normals[3*p+1]!/n,normals[3*p+2]!/n)
-      let u=uvs[2*v]!/65535,w=uvs[2*v+1]!/65535
-      if(material===0){u=face.u+u*face.w;w=face.v+w*face.h}
-      uv.push(u,w)
-      col.push(...colour(v))
-      skin(p,s);si.push(s[0]!,s[1]!,s[2]!,s[3]!);sw.push(s[4]!,s[5]!,s[6]!,s[7]!)
-      s.length=0
-    }
-    for(const t of kept)index.push(base+tri[t]!,base+tri[t+1]!,base+tri[t+2]!)
-    groups.push([start,index.length-start,material])
+    for(let v=0;v<slot.length;v++)if(slot[v]===-2)slot[v]=count++
+    corner+=corners.length
+    parts.push({points,normals,pidx,uvs,corners,material,colour,skin,slot})
   }
-  const bodySkin=(p:number,out:number[])=>{for(let j=0;j<4;j++)out.push(bi[4*p+j]!);for(let j=0;j<4;j++)out.push(bw[4*p+j]!/255)}
-  const white=()=>[1,1,1]
+  const bodySkin={index:data.view<Uint8Array>('skinIndex'),weight:data.view<Uint8Array>('skinWeight')}
+  const plain=[1,1,1] as const
+  const white=()=>plain
   for(const name of ['head','body'] as const){
     const pidx=data.view<Uint16Array>(name+'.pos'),tri=data.view<Uint16Array>(name+'.tri')
     part(body,pidx,data.view<Uint16Array>(name+'.uv'),tri,name==='head'?0:1,name==='head'?white:()=>tints.skin,bodySkin,
       // Clothing hides the body faces it covers.
-      t=>!deleted.has(pidx[tri[t]!]!) && !deleted.has(pidx[tri[t+1]!]!) && !deleted.has(pidx[tri[t+2]!]!))
+      t=>!(deleted[pidx[tri[t]!]!]! | deleted[pidx[tri[t+1]!]!]! | deleted[pidx[tri[t+2]!]!]!))
   }
   for(const a of [ASSETS.find(a=>a.kind==='eyes')!,...assets]){
     const points=fitAsset(data,a,body),skin=assetSkin(data,a)
@@ -222,10 +226,11 @@ export function residentGeometry(data:Data,body:Float32Array,outfit:Outfit,tints
     const region=data.view<Uint8Array>(a.name+'.region')
     const lum=a.lum??[1,1]
     const garment=data.view<Uint16Array>(a.name+'.pos')
+    const dye=lum.map((l,r)=>(r?tints.bottom:tints.top).map(x=>Math.min(3,x/l)))
+    const hair=tints.hair.map(x=>Math.min(3,x/lum[0]!))
     const colour=a.kind==='outfit'?(v:number)=>{
-      const r=region[v]!,t=r?tints.bottom:tints.top,l=lum[r]!
-      return t.map(x=>Math.min(3,x/l))
-    }:a.kind==='hair'?()=>tints.hair.map(x=>Math.min(3,x/lum[0]!)):white
+      return dye[region[v]!]!
+    }:a.kind==='hair'?()=>hair:white
     let coords=data.view<Uint16Array>(a.name+'.uv')
     if(a.kind==='outfit' && (outfit.style==='bands'||outfit.style==='diamonds')){
       coords=coords.slice()
@@ -239,28 +244,42 @@ export function residentGeometry(data:Data,body:Float32Array,outfit:Outfit,tints
       }
     }
     part(points,garment,coords,data.view<Uint16Array>(a.name+'.tri'),
-      a.kind==='eyes'?0:1,colour,(p,out)=>{
-        for(let j=0;j<4;j++)out.push(skin.index[4*p+j]!)
-        for(let j=0;j<4;j++)out.push(skin.weight[4*p+j]!/255)
-      })
+      a.kind==='eyes'?0:1,colour,skin)
   }
+  // Compact formats: texture coordinates and weights keep their baked precision.
+  const pos=new Float32Array(count*3),nrm=new Int16Array(count*4),uv=new Uint16Array(count*2),col=new Float32Array(count*3)
+  const si=new Uint8Array(count*4),sw=new Uint8Array(count*4)
   // Two groups: everything on the face atlas first, then the clothing atlas.
-  const sorted:number[]=[]
-  const merged:[number,number,number][]=[]
-  for(const m of [0,1]){
-    const start=sorted.length
-    for(const [s,c,mat] of groups)if(mat===m)for(let i=s;i<s+c;i++)sorted.push(index[i]!)
-    merged.push([start,sorted.length-start,m])
-  }
+  const index=count>65535?new Uint32Array(corner):new Uint16Array(corner)
   const g=new BufferGeometry()
-  g.setAttribute('position',new Float32BufferAttribute(pos,3))
-  g.setAttribute('normal',new Float32BufferAttribute(nrm,3))
-  g.setAttribute('uv',new Float32BufferAttribute(uv,2))
-  g.setAttribute('color',new Float32BufferAttribute(col,3))
-  g.setAttribute('skinIndex',new Uint16BufferAttribute(si,4))
-  g.setAttribute('skinWeight',new Float32BufferAttribute(sw,4))
-  g.setIndex(pos.length/3>65535?new Uint32BufferAttribute(sorted,1):new Uint16BufferAttribute(sorted,1))
-  for(const [s,c,m] of merged)g.addGroup(s,c,m)
+  let end=0
+  for(const m of [0,1]){
+    const start=end
+    for(const {points,normals,pidx,uvs,corners,material,colour,skin,slot} of parts){
+      if(material!==m)continue
+      for(const v of corners)index[end++]=slot[v]!
+      for(let v=0;v<slot.length;v++){
+        const o=slot[v]!
+        if(o<0)continue
+        const p=pidx[v]!,x=normals[3*p]!,y=normals[3*p+1]!,z=normals[3*p+2]!,n=32767/(Math.sqrt(x*x+y*y+z*z)||1)
+        pos[3*o]=points[3*p]!;pos[3*o+1]=points[3*p+1]!;pos[3*o+2]=points[3*p+2]!
+        nrm[4*o]=Math.round(x*n);nrm[4*o+1]=Math.round(y*n);nrm[4*o+2]=Math.round(z*n)
+        uv[2*o]=m?uvs[2*v]!:Math.round(face.u*65535+uvs[2*v]!*face.w)
+        uv[2*o+1]=m?uvs[2*v+1]!:Math.round(face.v*65535+uvs[2*v+1]!*face.h)
+        const c=colour(v)
+        col[3*o]=c[0]!;col[3*o+1]=c[1]!;col[3*o+2]=c[2]!
+        for(let j=0;j<4;j++){si[4*o+j]=skin.index[4*p+j]!;sw[4*o+j]=skin.weight[4*p+j]!}
+      }
+    }
+    g.addGroup(start,end-start,m)
+  }
+  g.setAttribute('position',new BufferAttribute(pos,3))
+  g.setAttribute('normal',new BufferAttribute(nrm,4,true))
+  g.setAttribute('uv',new BufferAttribute(uv,2,true))
+  g.setAttribute('color',new BufferAttribute(col,3))
+  g.setAttribute('skinIndex',new BufferAttribute(si,4))
+  g.setAttribute('skinWeight',new BufferAttribute(sw,4,true))
+  g.setIndex(new BufferAttribute(index,1))
   return g
 }
 

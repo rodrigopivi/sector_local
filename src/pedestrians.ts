@@ -894,6 +894,12 @@ function restHand(rig:Rig,{seat,palm,twist}:Lap,j:number,amount:number){
   elbow.quaternion.slerp(_bent.multiply(twist),amount)
 }
 
+// Hidden pages draw no frames, so do not wait for one there.
+const nextFrame=()=>new Promise<void>(resolve=>{
+  const timer=setTimeout(resolve,100)
+  requestAnimationFrame(()=>{clearTimeout(timer);resolve()})
+})
+
 function shadowTexture(){
   if(typeof document==='undefined')return undefined
   const canvas=document.createElement('canvas'),size=32
@@ -932,7 +938,10 @@ export function residentMesh(data:M.Data,look:Look){
   return {rig,geometry}
 }
 
-export interface Options{market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
+export interface Options{
+  /** Leave time for the game while people arrive, nearest first. */
+  paced?:()=>boolean,
+  market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Borrow parsed bodies once the first mesh can lend its atlas materials. */
   onShared?:(data:M.Data|undefined)=>void
   /** Baked body data. Without it the browser fetches residents.bin. */
@@ -1140,9 +1149,25 @@ export function pedestrians(options:Options={}){
         loadAtlas(M.FACES_URL,materials[0]!),
         loadAtlas(M.CLOTHES_URL,materials[1]!),
       ])
-      for(let i=0;i<n;i++){
-        if(i)await new Promise(resolve=>setTimeout(resolve,0))
+      // On phones the nearest people come first, and the game gets as much time
+      // as each short batch took, or it stutters until the last one stands
+      // there. Elsewhere the order is fixed, so that captures repeat exactly.
+      const paced=options.paced?.()??false
+      const waiting=Array.from({length:n},(_,i)=>i),away=(i:number)=>eye.distanceToSquared(spot.set(sim.people[i]!.x,sim.people[i]!.y,sim.people[i]!.z))
+      let began=performance.now()
+      while(waiting.length){
+        const spent=performance.now()-began
+        if(!paced && waiting.length<n)await new Promise(resolve=>setTimeout(resolve,0))
+        if(paced && spent>6){
+          const until=performance.now()+spent
+          do await nextFrame()
+          while(performance.now()<until)
+          began=performance.now()
+        }
         if(signal.aborted)return
+        let next=0
+        if(paced && watched && waiting.length<n)for(let k=1;k<waiting.length;k++)if(away(waiting[k]!)<away(waiting[next]!))next=k
+        const i=waiting.splice(next,1)[0]!
         add(i,data)
         if(i===0)options.onShared?.(data)
         write(i,sim.people[i]!,view)

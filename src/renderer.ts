@@ -79,6 +79,13 @@ export function drawFrame(renderer:WebGPURenderer,camera:Camera,draw:()=>void){
   }finally{failures.delete(renderer)}
 }
 
+// Three ignores every draw after the browser takes the graphics device away.
+// Nothing can be drawn again without a reload, so tell the player.
+export function whenLost(renderer:WebGPURenderer,tell:()=>void){
+  const report=renderer.onDeviceLost
+  renderer.onDeviceLost=info=>{report.call(renderer,info);tell()}
+}
+
 // Ask for every next frame, also after an error. Repeats of one error are
 // logged once. stopped runs when nothing has been drawn for two seconds.
 export function keepDrawing(frame:(ms:number,drawn:()=>void)=>void,stopped:()=>void){
