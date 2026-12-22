@@ -150,7 +150,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 **First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
 
-**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 to GEN_44, GEN_48 and GEN_49 are complete. A first QA_31 pass recommends a hold. Next, fix its findings in GEN_50 and finish QA_31 on physical devices. The wardrobe and expression experiments can arrive separately.
+**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 to GEN_44, GEN_48 and GEN_49 are complete. A first QA_31 pass recommends a hold. GEN_50 fixed its findings. Next, finish QA_31 on physical devices. The wardrobe and expression experiments can arrive separately.
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|
@@ -166,7 +166,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_47](todo/GEN_47_VARY_EMOTIONAL_CHARACTER_PERFORMANCES.md) | GEN_42, GEN_36, GEN_29 | Vary emotional character performances |
 | [GEN_48](done/GEN_48_TRY_KIMODO_MOTION_GENERATION.md) | GEN_40, GEN_41 | Try Kimodo motion generation |
 | [GEN_49](done/GEN_49_ADOPT_GENERATED_WALK_AND_SIT.md) | GEN_41, GEN_48 | Adopt the generated walk and sit |
-| [GEN_50](in-progress/GEN_50_PREPARE_RESIDENT_MOTION_FOR_ADOPTION.md) | GEN_07, GEN_41, GEN_44 | Prepare resident motion for adoption |
+| [GEN_50](done/GEN_50_PREPARE_RESIDENT_MOTION_FOR_ADOPTION.md) | GEN_07, GEN_41, GEN_44 | Prepare resident motion for adoption |
 | [QA_31](todo/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44, GEN_50 | Decide character and motion adoption |
 
 ### Integration boundaries
