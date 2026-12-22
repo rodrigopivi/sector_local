@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEO_02
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tools/geo/extract, tests/geo_03.test.mjs, tasks/evidence/GEO_03
 Blocked by: none
 
