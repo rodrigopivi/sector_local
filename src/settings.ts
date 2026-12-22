@@ -1,3 +1,4 @@
+import {modes,preferred,type Mode} from './quality.ts'
 import {localize,setLanguage,type Language} from './language.ts'
 
 export const hintSeconds={easy:7,normal:4,hard:3}
@@ -35,6 +36,9 @@ export function pauseSettings(resize:()=>void){
       </select></label>
     </div>
     <small id="difficulty-help"></small>
+    <label class="quality"><strong></strong><select id="game-quality">
+      ${modes.map(mode=>`<option value="${mode}"></option>`).join('')}
+    </select></label>
     <label for="look-speed"><b></b> <output for="look-speed"></output></label>
     <input id="look-speed" type="range" min="25" max="200" step="5">
     <label for="sound-level"><b></b> <output for="sound-level"></output></label>
@@ -44,6 +48,12 @@ export function pauseSettings(resize:()=>void){
     </fieldset>`
   function save(){
     try{localStorage.setItem(key,JSON.stringify(values))}catch{/* Current session only. */}
+  }
+  const quality=panel.querySelector<HTMLSelectElement>('#game-quality')!
+  quality.value=preferred(new URLSearchParams(location.search).get('quality'))
+  quality.onchange=()=>{
+    try{localStorage.setItem('sector-zone.quality',quality.value)}catch{/* Session only. */}
+    resize()
   }
   const language=panel.querySelector<HTMLSelectElement>('#game-language')!
   const difficulty=panel.querySelector<HTMLSelectElement>('#game-difficulty')!
@@ -66,6 +76,8 @@ export function pauseSettings(resize:()=>void){
     help()
   }
   localize(en=>{
+    panel.querySelector('.quality strong')!.textContent=en?'Graphics':'Gráficos'
+    Array.from(quality.options).forEach((o,i)=>o.textContent=(en?['Auto','Low','Medium','High']:['Auto','Bajos','Medios','Altos'])[i]!)
     const labels=en?['Language','Difficulty','Camera sensitivity','Volume']:['Idioma','Dificultad','Sensibilidad de cámara','Volumen']
     panel.querySelectorAll('b').forEach((b,i)=>b.textContent=labels[i]!)
     Array.from(difficulty.options).forEach((o,i)=>o.textContent=(en?['Easy','Normal','Hard']:['Fácil','Normal','Difícil'])[i]!)
@@ -98,5 +110,5 @@ export function pauseSettings(resize:()=>void){
       resize()
     }
   }
-  return {values,panel}
+  return {values,panel,get quality(){return quality.value as Mode}}
 }

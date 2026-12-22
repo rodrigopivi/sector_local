@@ -59,7 +59,11 @@ Run `node tools/startup-budget.mjs` separately from the browser test suite. The 
 
 ## Street texture preview
 
-Use `?quality=low` to keep the lightweight street textures or `?quality=high` to stream detailed paving after first control. This setting affects paving only. Open the [comparison gallery](tasks/evidence/ART_03/index.html) locally or see the [measurements and visual review](tasks/evidence/ART_03/README.md).
+Choose Graphics in the pause menu. A valid `?quality=auto`, `low`, `medium` or `high` overrides the saved choice on launch. Low and Medium keep preview paving and cap pixel density at 1× and 1.5×. High allows 2× and streams detailed paving after launch. Resolution scales the capped density. At 1× Low and Medium look the same. Auto starts Low on coarse pointers and High elsewhere. After three consecutive two-second windows below 50 fps during active play with detail and residents ready, Auto drops from High to Medium for the session. Manual choices stay fixed.
+
+The opening bar tracks preparation stages. Retry reloads the current link after a failed startup, missing environment or missing residents, so unsaved movement resets. If only detailed paving fails, retry keeps you in place. See [loading and recovery checks](tasks/evidence/CORE_05/README.md).
+
+Open the [comparison gallery](tasks/evidence/ART_03/index.html) locally or see the [measurements and visual review](tasks/evidence/ART_03/README.md).
 
 ## Animation timing
 

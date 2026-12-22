@@ -23,7 +23,7 @@ export interface Encounter {
   prompt:()=>string
 }
 
-export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void,spawn:Encounter['spawn']){
+export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void,spawn:Encounter['spawn'],onDebugJump?:()=>void){
   let encounter:Encounter|undefined,suspended=false
   const toggle=document.createElement('button')
   toggle.className='walk-toggle'
@@ -49,7 +49,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     Desliza otro dedo sobre la plaza para mirar alrededor.</p>
     <button autofocus>Continuar</button>
     <div class="sources">© OpenStreetMap contributors (ODbL) · Copernicus DEM</div>`
-  const {values:settings,panel}=pauseSettings(resize)
+  const preferences=pauseSettings(resize)
+  const {values:settings,panel}=preferences
   document.body.append(toggle,hud,pause)
   const stick=hud.querySelector<HTMLButtonElement>('.pad')!
   const notice=hud.querySelector('output')!
@@ -436,6 +437,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     get yaw(){return actor.root.rotation.y},
     release:clear,
     place(x,z,yaw){
+      onDebugJump?.()
       if(!player)toggleWalk()
       clear()
       if(locked())document.exitPointerLock()
@@ -450,7 +452,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       rig.center(yaw)
       changed=true
       advance(0)
-      refresh()
+      // Coalesce debug jumps into the ordinary frame loop.
+      changed=true
       return player.feet
     },
     ride:{
@@ -492,5 +495,5 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   return {install,suspend,announce,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
-    advance,orbit,toggleWalk,character:actor.root,get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
+    advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

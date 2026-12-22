@@ -40,9 +40,25 @@ function rippleMap(){
   return texture
 }
 
+// Local linear sky gradient keeps the shared environment and water samplers
+// on the same equirectangular path if the optional HDR cannot be decoded.
+function fallbackSky(){
+  const width=256,height=128,bytes=new Uint8Array(width*height*4)
+  for(let y=0;y<height;y++){
+    const t=y/height
+    const rgb=t<.5?[62,50,39]:[166-128*(t-.5),181-98*(t-.5),209-52*(t-.5)]
+    for(let x=0;x<width;x++)bytes.set([...rgb,255],4*(y*width+x))
+  }
+  const sky=new DataTexture(bytes,width,height)
+  sky.minFilter=sky.magFilter=LinearFilter
+  sky.userData.fallback=true
+  sky.needsUpdate=true
+  return sky
+}
+
 export async function fountain(sillar:MeshStandardMaterial,yaw:number,detailed:boolean) {
   const [bronze,env]=await Promise.all([
-    surface('bronze/','.png'),new HDRLoader().loadAsync(sky),
+    surface('bronze/','.png'),new HDRLoader().loadAsync(sky).catch(fallbackSky),
   ])
   env.mapping=EquirectangularReflectionMapping
   bronze.envMap=env

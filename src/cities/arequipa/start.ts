@@ -1,3 +1,5 @@
+import {loading,fallback} from '../../loading'
+import {qualityPolicy,pavingStream} from '../../quality'
 import {localize,text} from '../../language'
 import { ambience } from '../../ambience'
 import { cathedral, groundSampler } from '../../traversal'
@@ -54,11 +56,17 @@ async function start({renderer,status,spawn,params}:CityContext) {
     try{pilot=await (await import('../../generative/pilot')).pilot(params.get('pilot')!,params.has('night'))}
     catch(error){pilotError(error,'load')}
   }
+  async function stage(n:number){
+    loading(n)
+    // Give the browser a paint opportunity between synchronous builders.
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
+  }
+  await stage(2)
   status.textContent=text('Cargando la plaza…','Loading the plaza…')
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
     params.get('reflections')!=='low'
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock).catch(error=>{
+  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock,stage).catch(error=>{
     console.error(error)
     status.textContent=text('No se pudo cargar la plaza. Recarga la página para volver a intentarlo.','Plaza unavailable. Reload the page to retry.')
     throw error
@@ -67,9 +75,20 @@ async function start({renderer,status,spawn,params}:CityContext) {
     const bytes = shareInstancePrograms(scene)
     if (params.has('walkAudit')) renderer.domElement.dataset.instanceBytes = String(bytes)
   }
+  if(scene.environment?.userData.fallback){
+    renderer.domElement.dataset.environment='fallback'
+    fallback(text('Iluminación básica.','Basic lighting.'))
+  }
+  await stage(7)
   cullArcades(renderer,camera,arcadeBounds)
+  // Three can cache an unresolved WebGPU pipeline. A debug teleport can
+  // expose an off-screen mesh immediately, before its warmup settles.
+  let compiling=0,jumpQueued=false
   function compile(objects:Object3D[]):Promise<void>{
-    return prepareDraws(renderer,scene,camera,lighting.target,objects)
+    const work=prepareDraws(renderer,scene,camera,lighting.target,objects)
+    if(!import.meta.env.DEV)return work
+    compiling++
+    return work.finally(()=>{compiling--})
   }
   const lighting=lightPlaza(renderer,scene,camera,reflections,(active,gradual)=>setRain(active,gradual,compile))
   if(params.has('rainAudit')){
@@ -92,7 +111,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     lighting.render(true)
   },(dx,dy)=>walk.orbit(dx,dy))
   const audio=ambience(cathedral.world(-23,0))
-  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>resize(),audio.pause,spawn)
+  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>applySettings(),audio.pause,spawn,import.meta.env.DEV?()=>{jumpQueued=true}:undefined)
   void prepareCharacter().catch(error=>console.warn('Preparación del personaje',error))
 
   async function prepareCharacter(){
@@ -119,9 +138,33 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }
     await lighting.waitForPipeline(root,passes)
   }
+  const touch=matchMedia('(pointer: coarse)')
+  const policy=qualityPolicy(walk.quality,touch.matches)
+  const data=renderer.domElement.dataset
+  data.quality=policy.tier
   let resize=()=>{}
+  const stream=pavingStream(async()=>{
+    const {detailedPaving}=await import('../../textureLoader')
+    return detailedPaving(renderer)
+  },material=>{
+    replacePaving(material)
+    lighting.render()
+  },state=>{
+    data.paving=state
+    if(state==='fallback')fallback(text('Adoquines básicos.','Basic paving.'),()=>{
+      if(policy.tier==='high')void stream(true)
+    })
+  })
+  function applySettings(){
+    if(policy.mode!==walk.quality){
+      policy.select(walk.quality)
+      data.quality=policy.tier
+      void stream(policy.tier==='high')
+    }
+    resize()
+  }
   const backend=displayScene(renderer,scene,camera,undefined,()=>lighting.render(true),{
-    scale:()=>walk.scale,bind:fn=>{resize=fn},
+    scale:()=>walk.scale,pixelCap:()=>policy.tier==='low'?1:policy.tier==='medium'?1.5:2,bind:fn=>{resize=fn},
   })
   localize(en=>status.textContent=(en?'Preview · ':'Maqueta · ')+backend)
   // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
@@ -134,6 +177,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
       let begin:number|undefined
       walk.advance=(dt,vehicle)=>{begin=performance.now();return advance(dt,vehicle)}
       lighting.render=changed=>{
+        if(jumpQueued){
+          if(compiling||begin===undefined)return
+          jumpQueued=false
+          changed=true
+        }
         debug.beforeRender()
         render(changed)
         if(begin===undefined)return
@@ -148,12 +196,36 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // their distance from the player. An 'evacuate' event on the canvas clears
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
+  let warming:Promise<void>|undefined
   const residents=pedestrians({
     west:true,market:true,
-    ...(pilot?{onShared:pilot.onShared}:{}),
+    onShared:shared=>{
+      pilot?.onShared(shared)
+      // Let parallel GL shader compilation finish before the first pair
+      // of resident materials enters a live draw. Never gate movement.
+      if(!shared||pilot||renderer.coordinateSystem===WebGPUCoordinateSystem)return
+      const first=residents.meshes[0]
+      if(!first)return
+      warming=warmResidents(first)
+    },
     reduced:()=>reducedMotion.matches,
-    onLoad:status=>{renderer.domElement.dataset.residents=status},
+    onLoad:status=>{
+      if(status==='ready'&&warming){
+        void warming.then(()=>{data.residents='ready'})
+        return
+      }
+      data.residents=status
+      if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
+    },
   })
+  async function warmResidents(first:Object3D){
+    try{
+      const work=compile([first])
+      residents.root.visible=false
+      await work
+    }catch(error){console.warn('Preparación de peatones',error)}
+    finally{residents.root.visible=true}
+  }
   scene.add(residents.root)
   const traffic=moralTraffic(residents)
   if(traffic)scene.add(traffic.root)
@@ -180,28 +252,12 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
-  const quality=params.get('quality')
-  const low=quality==='low'||(quality!=='high'&&matchMedia('(pointer: coarse)').matches)
-  renderer.domElement.dataset.paving=low?'low':'streaming'
-  if(!low)requestAnimationFrame(async()=>{
-    let paving
-    try{
-      const {detailedPaving}=await import('../../textureLoader')
-      paving=await detailedPaving(renderer)
-    }catch(error){
-      renderer.domElement.dataset.paving='fallback'
-      console.warn('KTX2 no disponible. Se mantienen los adoquines iniciales.',error)
-      return
-    }
-    replacePaving(paving)
-    lighting.render()
-    renderer.domElement.dataset.paving='high'
-  })
-  const touch=matchMedia('(pointer: coarse)')
+  data.paving=policy.tier==='high'?'streaming':'low'
+  requestAnimationFrame(()=>{void stream(policy.tier==='high')})
   const makePacer=()=>framePacer(touch.matches?30:60)
   let pacer=makePacer()
   touch.addEventListener('change',()=>{pacer=makePacer()})
-  document.addEventListener('visibilitychange',()=>pacer.reset())
+  document.addEventListener('visibilitychange',()=>{pacer.reset();policy.reset()})
   let pauseStart:number|undefined,pausedMs=0
   // Unlike the street meshes, each offscreen resident is independently
   // hidden. Submit one skin per frame and restore visibility synchronously.
@@ -210,7 +266,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       if(!p.market)continue
       await new Promise(requestAnimationFrame)
       const mesh=residents.meshes[i]
-      if(!mesh || mesh.visible || !walk.feet)continue
+      if(!mesh || mesh.visible || !walk.feet || (import.meta.env.DEV&&jumpQueued))continue
       let work
       try{mesh.visible=true;work=compile([mesh])}
       finally{mesh.visible=false}
@@ -221,6 +277,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   let streetsStarted=false
   function tick(ms:number) {
     if(walk.paused){
+      policy.reset()
       pauseStart??=ms
       pacer.reset()
       requestAnimationFrame(tick)
@@ -232,6 +289,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
+      if(policy.observe(dt,!!walk.feet&&residents.ready&&data.paving==='high')){
+        data.quality=policy.tier
+        void stream(false)
+        resize()
+      }
       const moved=walk.advance(dt,traffic?.vehicle)
       flocks.update(dt,threat(dt))
       // Development captures can keep the tour lively with a distant stand-in player.
@@ -246,7 +308,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // still being compiled. Warm both streets from the walking spawn only.
       if(walk.feet&&!streetsStarted){
         streetsStarted=true
-        void prepareStreet(objects=>walk.feet?compile(objects):Promise.resolve(),traffic?.carModel)
+        void prepareStreet(objects=>walk.feet&&!(import.meta.env.DEV&&jumpQueued)?compile(objects):Promise.resolve(),traffic?.carModel)
           .catch(error=>console.warn('Preparación de las calles',error))
       }
       // Begin on the east approach. Preparing every skin at plaza spawn
