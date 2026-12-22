@@ -1,6 +1,6 @@
 # CORE_29 evidence — smoother play on phones
 
-2026-12-22. Everything here was measured in headless Chrome on a Mac posing as an iPhone 14, with the processor slowed four times where times are given. The phone has not confirmed it yet.
+2026-12-22. Everything here was measured in headless Chrome on a Mac posing as an iPhone 14, with the processor slowed four times where times are given. The owner's phone test follows at the end.
 
 ## What the long frames did
 
@@ -31,6 +31,23 @@ The second run before the change also recorded a processor profile, which adds s
 
 `complete.mjs` stops at four places in both streets, on WebGPU and WebGL 2, and compares an ordinary frame with one drawn anew in full: 0 % of the pixels differ. Hiding the street furniture changes up to 2.95 %, so the comparison would notice a missing object in three of the four places.
 
-Not measured: whether the graphics processor of the phone keeps up in free play. It needed 28 to 39 ms a frame there, close to the limit of 33 ms, and nothing here makes its work smaller.
+Nothing here makes the work of the graphics processor smaller.
 
 The whole suite passes: 864 of 871 tests without a browser with 7 skipped, and 61 of 61 with one.
+
+## The owner's phone test
+
+`iphone14.jsonl`, iPhone 14, build of e967530 with CORE_28, 2026-12-22. The routes of the two play sessions differ, and this one went further into the streets.
+
+| Free play, limit 30 | CORE_27 | This build |
+|---|---|---|
+| Frames per second, about ten seconds each | 18 to 26 | 19 to 30, seven of ten at 26 or more |
+| Longest frame | 2839 ms | 467 ms |
+| Frame time, 95th percentile | 64 to 220 ms | 34 to 143 ms |
+| Drawing, median | 21 to 25 ms | 8 to 26 ms |
+
+Moving in run 2, limit 60, went from 45 to 49 frames per second, and in run 3 on WebGL 2 from 24 to 28. No graphics device was lost.
+
+The owner tried to break the movement control and could not, saw no freezes, found the phone not too warm, and accepted the result.
+
+The target of no frame over 250 ms was missed twice in play: 467 ms near [90, -61] and 293 ms near [-14, -5]. The slowest stretches were 19 frames per second near [90, -61] and 23 on the way back near [137, -64]. Graphics memory grew to 568 MB in the streets.

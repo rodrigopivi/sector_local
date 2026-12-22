@@ -1,6 +1,6 @@
 # CORE_28 evidence — a movement control that cannot get stuck
 
-2026-12-22. All results are from headless Chrome on a Mac posing as an iPhone 14, with real touch events sent through the browser. The phone has not confirmed them yet.
+2026-12-22. All results are from headless Chrome on a Mac posing as an iPhone 14, with real touch events sent through the browser. The owner then tried to break the control on an iPhone 14 with e967530 and could not.
 
 The movement control and the drag to look around each remembered one finger and refused all others until the browser reported its end. Three ways to a dead control follow from that:
 
