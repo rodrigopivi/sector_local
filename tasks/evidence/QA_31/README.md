@@ -2,7 +2,7 @@
 
 2026-12-22 • Iris • measured at `0b42a6b`, which includes GEN_50. SZ_19 reached main later and is not in these figures
 
-**Recommendation so far: HOLD, because no phone has been measured.** The motion passes in headless Chrome and on a physical laptop, and GEN_50 fixed the memory defect found by the first pass of this review. The final decision is the owner's.
+**Recommendation: PASS on laptop for greeting, normal walking and sitting.** They pass in headless Chrome and on a physical laptop, and GEN_50 fixed the memory defect found by the first pass of this review. **On phones, accepted by the owner without measurements.** The final decision is the owner's.
 
 **This review is not independent.** Iris, an AI agent, built most of the work under review. A second reviewer should repeat at least the commands below.
 
@@ -11,27 +11,27 @@
 | Feature | Low, headless | High, headless | Laptop | Phone | Recommendation |
 |---|---|---|---|---|---|
 | Anny bodies (GEN_38) | Not a candidate | Not a candidate | — | — | **Reject.** Keep the shipped body, as GEN_38 advised |
-| Greeting with the wave clip | Pass | Pass | Pass | Not measured | Hold for the phone |
-| Walking with foot contact, on level ground, slopes and side steps | Pass | Pass | Pass | Not measured | Hold for the phone |
+| Greeting with the wave clip | Pass | Pass | Pass | Not measured, accepted by the owner | Pass on laptop |
+| Walking with foot contact, on level ground, slopes and side steps | Pass | Pass | Pass | Not measured, accepted by the owner | Pass on laptop |
 | Walking on steep flights | Fail | Fail | — | — | **Reject** for this clip. Use the crowd's walk |
-| Sitting and rising (GEN_44) | Pass | Pass | Pass | Not measured | Hold for the phone |
+| Sitting and rising (GEN_44) | Pass | Pass | Pass | Not measured, accepted by the owner | Pass on laptop |
 | Bow and turn clips | Not replayed here | Not replayed here | — | — | Hold. Only GEN_42's tests cover them |
 | Foot contact for the whole crowd | Not measured | Not measured | — | — | **Reject.** 31 residents cost 2.5 ms a frame of CPU. Use it for a few near the camera |
 | GEN_45, GEN_46, GEN_47 | Absent | Absent | — | — | Unapproved. Each needs its own review. GNM faces also need QA_30 |
 
 The laptop column covers both tiers on both renderers, one start each.
 
+## Phone
+
+No phone figures exist. The test page was served to the owner's iPhone twice and no report arrived. On 2026-12-22 the owner said that it works, that mobile needs much more optimisation, and that it is acceptable for now. That is an observation. It is not known whether the test page itself finished. The 30 fps phone target stays unproven until the mobile work happens.
+
 ## What remains
-
-Before a pass:
-
-1. **Measure a phone.** `review.js` does this by itself from one page. The page was served to the owner's phone for two hours on 2026-12-21 and no report arrived.
 
 Before any of this runs in the game, under cards of its own:
 
-2. **Give the crowd and residents one seat ledger.** The crowd keeps its own record of seven benches and knows nothing about GEN_44 reservations. The demonstration's bench is not one of the seven, so no clash was seen.
-3. **Make the resident an obstacle.** In the demonstration, the player and the crowd do not know it is there.
-4. **Take ownership of navigation.** The demonstration's host is not a game system.
+1. **Give the crowd and residents one seat ledger.** The crowd keeps its own record of seven benches and knows nothing about GEN_44 reservations. The demonstration's bench is not one of the seven, so no clash was seen.
+2. **Make the resident an obstacle.** In the demonstration, the player and the crowd do not know it is there.
+3. **Take ownership of navigation.** The demonstration's host is not a game system.
 
 ## Memory growth, fixed by GEN_50
 
@@ -47,7 +47,7 @@ Ten mounts and teardowns, after forced garbage collection:
 
 The three kinds ran side by side in separate browsers. The remaining 0.2 MB over the city is not residents kept in memory: heap snapshots over 20 cycles on WebGPU, in [GEN_50](../GEN_50/README.md), found none of their meshes or geometry.
 
-**The city alone also grows**, with no resident. That is outside this card and has no card yet.
+**The city alone also grows**, with no resident. CORE_24 fixes that. The figures above were taken before it.
 
 ## Cost
 
@@ -133,4 +133,4 @@ The review build switches development hooks on, so its transfer total is slightl
 
 ## Next consumer
 
-The phone run, then the owner's decision.
+The owner's decision, then the integration work above.
