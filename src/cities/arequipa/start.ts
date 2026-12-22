@@ -9,7 +9,7 @@ import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
 import { WebGPUCoordinateSystem, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
-import { prepareDraws, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
+import { prepareDraws, keepDrawing, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
 import { plazaScene } from '../../plaza'
 import { setupWalk } from '../../walk'
 import { setupTour } from '../../tour'
@@ -303,12 +303,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
   }
   let marketStarted=false
   let streetsStarted=false
-  function tick(ms:number) {
+  function tick(ms:number,drawn:()=>void) {
     if(walk.paused){
       policy.reset()
       pauseStart??=ms
       pacer.reset()
-      requestAnimationFrame(tick)
       return
     }
     if(pauseStart!==undefined){
@@ -340,6 +339,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       animate((ms-pausedMs)/1000)
       const framing=encounter?.update(dt)
       lighting.render(moved||framing)
+      drawn()
       // Tour presets can jump directly into a draw whose WebGPU pipeline is
       // still being compiled. Warm both streets from the walking spawn only.
       if(walk.feet&&!streetsStarted){
@@ -358,7 +358,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
       audio.update({x,z,rightX:axes[0],rightZ:axes[2],inside:insideNave(local.x,local.z),
         rain:rainLevel(x,z)},session?.birds??flocks.birds,walk.volume)
     }
-    requestAnimationFrame(tick)
   }
-  requestAnimationFrame(tick)
+  keepDrawing(tick,()=>fallback(text('La imagen se detuvo.','The picture has stopped.')))
 }

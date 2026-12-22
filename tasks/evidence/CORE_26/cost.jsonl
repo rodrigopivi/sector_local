@@ -1,0 +1,8 @@
+{"mode":"gpu","build":"before","frames":359,"missed":0,"p95":16.7,"script50":9.7,"script95":12.2,"errors":[]}
+{"mode":"gpu","build":"after","frames":359,"missed":0,"p95":16.7,"script50":9.5,"script95":12.2,"errors":[]}
+{"mode":"gpu","build":"after","frames":359,"missed":0,"p95":16.8,"script50":9,"script95":11.8,"errors":[]}
+{"mode":"gpu","build":"before","frames":359,"missed":0,"p95":16.7,"script50":9.8,"script95":12.4,"errors":[]}
+{"mode":"gl","build":"before","frames":359,"missed":0,"p95":16.7,"script50":8.8,"script95":11.8,"errors":[]}
+{"mode":"gl","build":"after","frames":359,"missed":0,"p95":16.8,"script50":8.4,"script95":11.5,"errors":[]}
+{"mode":"gl","build":"after","frames":355,"missed":5,"p95":16.8,"script50":13.6,"script95":18.4,"errors":[]}
+{"mode":"gl","build":"before","frames":318,"missed":42,"p95":33.3,"script50":17.8,"script95":23.9,"errors":[]}

@@ -1,0 +1,10 @@
+{"name":"control","delay":1500,"late":15,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"spin","delay":1500,"late":17,"alive":true,"longest":317,"errors":[],"count":0}
+{"name":"rain3","delay":1500,"late":33,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"rain1","delay":1500,"late":33,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"rain2","delay":1500,"late":33,"alive":true,"longest":225,"errors":[],"count":0}
+{"name":"control","delay":300,"late":37,"alive":true,"longest":217,"errors":[],"count":0}
+{"name":"spin","delay":300,"late":47,"alive":true,"longest":342,"errors":[],"count":0}
+{"name":"rain1","delay":300,"late":115,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"rain3","delay":300,"late":116,"alive":true,"longest":225,"errors":[],"count":0}
+{"name":"rain2","delay":300,"late":116,"alive":true,"longest":225,"errors":[],"count":0}
