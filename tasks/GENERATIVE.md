@@ -150,7 +150,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 **First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
 
-**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38, GEN_39, GEN_40 and GEN_41 are complete. GEN_48 tries Kimodo as another motion source and blocks nothing. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
+**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 to GEN_41 and GEN_48 are complete. GEN_49 replaces the walk and sit clips with the approved Kimodo takes. After SZ_01, connect GEN_42 → GEN_43 → GEN_44. Review the result at QA_31. The wardrobe and expression experiments can arrive separately.
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|
@@ -165,6 +165,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_46](todo/GEN_46_FIT_GNM_HEADS_ACROSS_BODY_VARIANTS.md) | GEN_27, GEN_45 | Fit GNM heads across body variants |
 | [GEN_47](todo/GEN_47_VARY_EMOTIONAL_CHARACTER_PERFORMANCES.md) | GEN_42, GEN_36, GEN_29 | Vary emotional character performances |
 | [GEN_48](done/GEN_48_TRY_KIMODO_MOTION_GENERATION.md) | GEN_40, GEN_41 | Try Kimodo motion generation |
+| [GEN_49](in-progress/GEN_49_ADOPT_GENERATED_WALK_AND_SIT.md) | GEN_41, GEN_48 | Adopt the generated walk and sit |
 | [QA_31](todo/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44 | Decide character and motion adoption |
 
 ### Integration boundaries
