@@ -1,0 +1,12 @@
+{"id":"shoulder","name":"desktop","frames":66,"frameMedianMs":16.7,"frameP95Ms":16.8,"frameMaxMs":16.8,"cpuMaxMs":10.2,"drawsMedian":186,"drawsMax":506,"cpuMedianMs":4.1,"cpuP95Ms":8.6}
+{"id":"sight","name":"desktop","frames":66,"frameMedianMs":16.7,"frameP95Ms":16.7,"frameMaxMs":16.7,"cpuMaxMs":8.9,"drawsMedian":137,"drawsMax":379,"cpuMedianMs":3.8,"cpuP95Ms":4.2}
+M01 / ALERTA 0 · SIN PÁNICO
+Grupos 0 / 4
+✓ Despejado · Sur
+Q · Salir
+{"id":"shoulder","name":"phone","frames":33,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.4,"cpuMaxMs":7.1,"drawsMedian":207,"drawsMax":207,"cpuMedianMs":6,"cpuP95Ms":7.1}
+{"id":"sight","name":"phone","frames":33,"frameMedianMs":33.3,"frameP95Ms":33.4,"frameMaxMs":33.5,"cpuMaxMs":6.1,"drawsMedian":139,"drawsMax":139,"cpuMedianMs":5.3,"cpuP95Ms":6.1}
+M01 / ALERTA 0 · SIN PÁNICO
+Grupos 0 / 4
+✓ Despejado · Sur
+Salir
