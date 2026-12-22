@@ -4,14 +4,15 @@ import { leafSun, leafStrength } from './vegetation'
 import {
   Color, DataTexture, DirectionalLight, Fog,
   HemisphereLight, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  PointLight, PostProcessing, RedFormat, RepeatWrapping, Vector3,
-  type Object3D, type OrthographicCamera, type PerspectiveCamera, type Scene, type WebGPURenderer,
+  PointLight, PostProcessing, RedFormat, RepeatWrapping, UniformArrayNode, Vector3,
+  type Light, type Object3D, type OrthographicCamera, type PerspectiveCamera, type Scene, type WebGPURenderer,
 } from 'three/webgpu'
-import { mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
+import { getShadowMaterial, mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
 import { drawFrame } from './renderer'
+import { gradualDraws } from './gradualDraws'
 import { shadowHold, type Box } from './shadowHold'
 
 const moods=[
@@ -59,6 +60,17 @@ function cloudMap(){
   return map
 }
 
+// Three r180 gives a uniform array new, empty storage whenever a material that
+// uses it is built, and fills it only in the next frame. The cascade splits are
+// shared, so each new material drew one frame without any shadows. Fill at once.
+const arrays=UniformArrayNode.prototype as unknown as {setup(builder:unknown):unknown,update():void}
+const setupArray=arrays.setup
+arrays.setup=function(builder){
+  const result=setupArray.call(this,builder)
+  this.update()
+  return result
+}
+
 // Three r180 creates a new cascade uniform array on every setup. Its node
 // ID appears in GLSL, defeating program reuse even for identical materials.
 // This sun has one camera and a fixed split count and fade mode. Reuse the
@@ -67,7 +79,15 @@ export class PlazaShadows extends CSMShadowNode {
   private expression: unknown
 
   override setup(builder: Parameters<CSMShadowNode['setup']>[0]) {
-    return this.expression ??= super.setup(builder)
+    if(this.expression)return this.expression
+    const expression=this.expression=super.setup(builder)
+    // Every caster shares one material per layer. Leaves turn its alpha test on
+    // and off, and each switch counted as a new version, so that Three compared
+    // all casters from scratch in every frame. A plain value counts nothing, and
+    // the setting still belongs to the comparison made when a caster is built.
+    for(const light of this.lights)Object.defineProperty(getShadowMaterial(light as unknown as Light),'alphaTest',
+      {value:0,writable:true,enumerable:true,configurable:true})
+    return expression
   }
 
   // What each layer has to cover for the current view, in light space. The
@@ -294,8 +314,14 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       if(object.parent)render(true)
     }
   }
-  let redo=false
+  let redo=false,walked=false
   const hold=shadowHold()
+  // Only on phones, and only once the first view of the walk is complete.
+  const gradual=gradualDraws<number>(renderer,scene,from=>{
+    if(from===camera)return -1
+    const i=cascades.lights.findIndex(light=>light.shadow?.camera===from)
+    return i<0?undefined:i
+  })
   const toSun=new Matrix4().lookAt(sun.position,sun.target.position,new Vector3(0,1,0)).invert()
   // 'moving' is an ordinary step of the camera. true asks for everything anew.
   function render(change:boolean|'moving'=false){
@@ -331,9 +357,12 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
         }
       }
     }
+    gradual.frame(keep&&walked&&change!==true)
+    walked||=change==='moving'
     redo=true
     drawFrame(renderer,camera,()=>post.render())
     redo=false
+    for(const i of gradual.missing)if(i>=0)hold.forget(i)
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }

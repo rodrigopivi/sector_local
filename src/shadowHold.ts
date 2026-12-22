@@ -20,6 +20,8 @@ export function shadowHold(){
   return {
     // Every layer has just been drawn, or has to be.
     reset(){held=[]},
+    // This layer lacks something. Draw it again in the next frame.
+    forget(i:number){delete held[i]},
     drawn(i:number,cover:Cover){held[i]={...cover,age:0,behind:false}},
     pick(moving:boolean,boxes:Box[]){
       const draw:number[]=[]
