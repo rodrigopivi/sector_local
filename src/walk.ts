@@ -1,3 +1,4 @@
+import {portalMode} from './sanFrancisco/church'
 import type {CameraAccess} from './generative/capabilities'
 import {needsRotation} from './orientation'
 import {localize,text} from './language'
@@ -337,7 +338,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       restore()
       return
     }
-    player=createTraversal(estimates.bays,estimates.floor,encounter?.spawn??spawn)
+    const entry=portalMode()?{x:69,z:-445}:spawn
+    player=createTraversal(estimates.bays,estimates.floor,encounter?.spawn??entry)
     if(encounter)player.setObstacles(encounter.obstacles)
     ride.attach(player.blocks)
     scene.add(actor.root)
