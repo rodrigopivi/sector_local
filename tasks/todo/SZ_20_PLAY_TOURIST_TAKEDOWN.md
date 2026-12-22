@@ -1,7 +1,7 @@
 # SZ_20 — Play Tourist Takedown
 
 Milestone: A3
-Depends on: SZ_17, SZ_19
+Depends on: SZ_17, SZ_19, SZ_22
 Priority: required
 Owner: unassigned
 Writes: unplanned
