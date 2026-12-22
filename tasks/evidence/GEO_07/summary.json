@@ -1,0 +1,958 @@
+[
+  {
+    "id": "moral-ugarte",
+    "individual": {
+      "draws": 14,
+      "bytes": 1766344,
+      "triangles": 22040,
+      "sha256": "b569220605c9bc196795d1ca2026d1ae146b95a7d5843417255f117f59322e6c"
+    },
+    "merged": {
+      "draws": 2,
+      "bytes": 1766344,
+      "triangles": 22040,
+      "sha256": "4ed1a5a320511992e1cf954e595f806db864af8b49adc6999eaa8ff917c4e235"
+    },
+    "alternate": {
+      "draws": 2,
+      "bytes": 1836500,
+      "triangles": 23422,
+      "sha256": "3adcae782cb5b57f3ca072cc20ce96100e4b2671ac4aededbf1a32c890232759"
+    },
+    "lots": [
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/francisco/37549",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/francisco/37549",
+          "floors": 1,
+          "bays": 2,
+          "entry": 0,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 4445,
+        "wash": 16117727,
+        "width": 7.21389574898728,
+        "depth": 4.88,
+        "height": 4.25,
+        "door": -1.80347393724682,
+        "opening": 2.3596,
+        "threshold": 0.5811740100068103,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          60.85094780004444,
+          -261.75321031686684
+        ],
+        "normal": [
+          0.9999629079017911,
+          0.008612944943168045
+        ],
+        "footprint": [
+          [
+            58.11998150525371,
+            -258.1696511829845
+          ],
+          [
+            58.182114392165495,
+            -265.3832793534422
+          ],
+          [
+            56.002195252939586,
+            -265.40205557341835
+          ],
+          [
+            55.9400623660278,
+            -258.18842740296066
+          ],
+          [
+            58.11998150525371,
+            -258.1696511829845
+          ]
+        ],
+        "gradeChange": 0.02524769859660192,
+        "maxLaneSlope": 0.04151661041031765
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/ugarte/25100",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/ugarte/25100",
+          "floors": 2,
+          "bays": 4,
+          "entry": 1,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "house",
+        "seed": 9874,
+        "wash": 15590354,
+        "width": 14.007447640036935,
+        "depth": 4.88,
+        "height": 8.5,
+        "door": -1.750930955004617,
+        "opening": 2.3596,
+        "threshold": 0.4879730468720401,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          -17.47826046474321,
+          -302.52225935147374
+        ],
+        "normal": [
+          -0.0012017950774376826,
+          -0.9999992778440351
+        ],
+        "footprint": [
+          [
+            -10.471296855796597,
+            -299.83067834210544
+          ],
+          [
+            -24.478734380271664,
+            -299.8138442604842
+          ],
+          [
+            -24.476114467002848,
+            -297.6338458347842
+          ],
+          [
+            -10.468676942527782,
+            -297.65067991640547
+          ],
+          [
+            -10.471296855796597,
+            -299.83067834210544
+          ]
+        ],
+        "gradeChange": -0.247248993246999,
+        "maxLaneSlope": 0.047648876023694345
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/ugarte/63301",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/ugarte/63301",
+          "floors": 1,
+          "bays": 2,
+          "entry": 1,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 474,
+        "wash": 16117727,
+        "width": 8.277473520436308,
+        "depth": 4.88,
+        "height": 4.25,
+        "door": 2.0693683801090765,
+        "opening": 2.3596,
+        "threshold": 0.730352485449588,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          17.77424020127244,
+          -302.5646256638365
+        ],
+        "normal": [
+          -0.0012017950774405746,
+          -0.9999992778440352
+        ],
+        "footprint": [
+          [
+            21.91621881938625,
+            -299.8696015271229
+          ],
+          [
+            13.638751276576814,
+            -299.8596537001923
+          ],
+          [
+            13.641371189845636,
+            -297.67965527449235
+          ],
+          [
+            21.918838732655068,
+            -297.6896031014229
+          ],
+          [
+            21.91621881938625,
+            -299.8696015271229
+          ]
+        ],
+        "gradeChange": -0.00003481739425703623,
+        "maxLaneSlope": 0.040001822722534046
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/moral/43239",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/moral/43239",
+          "floors": 2,
+          "bays": 3,
+          "entry": 2,
+          "gallery": true,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "gallery",
+        "seed": 1427,
+        "wash": 16117727,
+        "width": 10.504081135952696,
+        "depth": 4.88,
+        "height": 8.5,
+        "door": 3.501360378650899,
+        "opening": 2.3596,
+        "threshold": 0.3397433847118794,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          -1.1234425928670793,
+          -191.01789612139865
+        ],
+        "normal": [
+          -0.010955236892545062,
+          0.9999399895916894
+        ],
+        "footprint": [
+          [
+            -6.345588844134608,
+            -193.77527144188764
+          ],
+          [
+            4.157861937620191,
+            -193.66019674470476
+          ],
+          [
+            4.181744354045939,
+            -195.84006592201465
+          ],
+          [
+            -6.321706427708859,
+            -195.95514061919752
+          ],
+          [
+            -6.345588844134608,
+            -193.77527144188764
+          ]
+        ],
+        "gradeChange": 0.07680801860892003,
+        "maxLaneSlope": 0.04001661544262028
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/moral/54550",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/moral/54550",
+          "floors": 2,
+          "bays": 3,
+          "entry": 1,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "house",
+        "seed": 4474,
+        "wash": 15590354,
+        "width": 10.50408113595274,
+        "depth": 4.88,
+        "height": 8.5,
+        "door": 0,
+        "opening": 2.3596,
+        "threshold": 0.3394439369666557,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          10.186882877173542,
+          -190.893981390369
+        ],
+        "normal": [
+          -0.010955236892542531,
+          0.9999399895916894
+        ],
+        "footprint": [
+          [
+            4.964736625905985,
+            -193.65135671085798
+          ],
+          [
+            15.468187407660828,
+            -193.5362820136751
+          ],
+          [
+            15.49206982408657,
+            -195.716151190985
+          ],
+          [
+            4.988619042331727,
+            -195.83122588816786
+          ],
+          [
+            4.964736625905985,
+            -193.65135671085798
+          ]
+        ],
+        "gradeChange": -0.00040276144014006476,
+        "maxLaneSlope": 0.04001661544262039
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/moral/65861",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/moral/65861",
+          "floors": 2,
+          "bays": 3,
+          "entry": 0,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "house",
+        "seed": 2840,
+        "wash": 14265445,
+        "width": 10.504081135952703,
+        "depth": 4.88,
+        "height": 8.5,
+        "door": -3.501360378650901,
+        "opening": 2.3596,
+        "threshold": 0.33914448922143187,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          21.497208347214162,
+          -190.7700666593393
+        ],
+        "normal": [
+          -0.010955236892545057,
+          0.9999399895916894
+        ],
+        "footprint": [
+          [
+            16.27506209594663,
+            -193.5274419798283
+          ],
+          [
+            26.778512877701438,
+            -193.41236728264542
+          ],
+          [
+            26.802395294127187,
+            -195.5922364599553
+          ],
+          [
+            16.29894451237238,
+            -195.70731115713818
+          ],
+          [
+            16.27506209594663,
+            -193.5274419798283
+          ]
+        ],
+        "gradeChange": -0.00040276144014006476,
+        "maxLaneSlope": 0.04001661544262039
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "moral-ugarte/moral/82416",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "moral-ugarte/moral/82416",
+          "floors": 1,
+          "bays": 3,
+          "entry": 2,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 2795,
+        "wash": 16117727,
+        "width": 10.029578221280257,
+        "depth": 7,
+        "height": 4.25,
+        "door": 3.343192740426753,
+        "opening": 2.2831927404267525,
+        "threshold": 0.49657845348618956,
+        "stairs": true,
+        "setback": 4.8,
+        "run": 3.5999999999999996,
+        "origin": [
+          38.164016850174775,
+          -190.27296897942782
+        ],
+        "normal": [
+          -0.05913929370830564,
+          0.9982497402652718
+        ],
+        "footprint": [
+          [
+            33.44187353279302,
+            -195.36113881880047
+          ],
+          [
+            43.45389738715627,
+            -194.76799664660174
+          ],
+          [
+            43.58400383331454,
+            -196.96414607518537
+          ],
+          [
+            33.57197997895129,
+            -197.5572882473841
+          ],
+          [
+            33.44187353279302,
+            -195.36113881880047
+          ]
+        ],
+        "gradeChange": -0.0020759976026955007,
+        "maxLaneSlope": 0.061166882750594384
+      }
+    ]
+  },
+  {
+    "id": "ugarte-zela",
+    "individual": {
+      "draws": 14,
+      "bytes": 1007644,
+      "triangles": 12718,
+      "sha256": "b6fdc19190ed5a916bf2ccf38061df547802f40298481a1e46b1571d690c07b7"
+    },
+    "merged": {
+      "draws": 2,
+      "bytes": 1007644,
+      "triangles": 12718,
+      "sha256": "75ce9f1fa848144653eeab62fc1032295133167978b5b6d5494e6b7dc97a5357"
+    },
+    "alternate": {
+      "draws": 2,
+      "bytes": 1189632,
+      "triangles": 15212,
+      "sha256": "a3b11d3beb216afd64b4ad7e8646e23c185e2ebaaad7825beceeae18ae5cbb10"
+    },
+    "lots": [
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/santa/7190",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/santa/7190",
+          "floors": 1,
+          "bays": 2,
+          "entry": 0,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 3709,
+        "wash": 14265445,
+        "width": 8.544189486784308,
+        "depth": 7,
+        "height": 4.25,
+        "door": -2.136047371696077,
+        "opening": 2.3596,
+        "threshold": 0.5923473047143666,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          -50,
+          -414.0882788068956
+        ],
+        "normal": [
+          -1,
+          0
+        ],
+        "footprint": [
+          [
+            -47.3,
+            -418.3603735502877
+          ],
+          [
+            -47.3,
+            -409.81618406350344
+          ],
+          [
+            -43,
+            -409.81618406350344
+          ],
+          [
+            -43,
+            -418.3603735502877
+          ],
+          [
+            -47.3,
+            -418.3603735502877
+          ]
+        ],
+        "gradeChange": -0.03417675794713715,
+        "maxLaneSlope": 0.04173333333333332
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/santa/34832",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/santa/34832",
+          "floors": 2,
+          "bays": 3,
+          "entry": 1,
+          "gallery": true,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "gallery",
+        "seed": 4179,
+        "wash": 16117727,
+        "width": 9.743236134851418,
+        "depth": 7,
+        "height": 8.5,
+        "door": 0,
+        "opening": 2.187745378283806,
+        "threshold": 0.6308340037558946,
+        "stairs": true,
+        "setback": 4.8,
+        "run": 3.5999999999999996,
+        "origin": [
+          -50,
+          -385.84600093897365
+        ],
+        "normal": [
+          -1,
+          0
+        ],
+        "footprint": [
+          [
+            -45.2,
+            -390.71761900639933
+          ],
+          [
+            -45.2,
+            -380.97438287154796
+          ],
+          [
+            -43,
+            -380.97438287154796
+          ],
+          [
+            -43,
+            -390.71761900639933
+          ],
+          [
+            -45.2,
+            -390.71761900639933
+          ]
+        ],
+        "gradeChange": -0.038972944539405474,
+        "maxLaneSlope": 0.06218888888888892
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/zela/17127",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/zela/17127",
+          "floors": 1,
+          "bays": 1,
+          "entry": 0,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 3248,
+        "wash": 15590354,
+        "width": 5.539016743104386,
+        "depth": 7,
+        "height": 4.25,
+        "door": 0,
+        "opening": 2.3596,
+        "threshold": 0.8940504782182113,
+        "stairs": true,
+        "setback": 4.8,
+        "run": 3.5999999999999996,
+        "origin": [
+          -29.557752761334733,
+          -425.7171931944887
+        ],
+        "normal": [
+          0.028364830484176713,
+          -0.99959763724791
+        ],
+        "footprint": [
+          [
+            -26.925509923116902,
+            -420.8405679002151
+          ],
+          [
+            -32.46229797220066,
+            -420.9976811711823
+          ],
+          [
+            -32.52470059926585,
+            -418.79856636923694
+          ],
+          [
+            -26.987912550182088,
+            -418.6414530982697
+          ],
+          [
+            -26.925509923116902,
+            -420.8405679002151
+          ]
+        ],
+        "gradeChange": -0.09707957131172695,
+        "maxLaneSlope": 0.06583352889249029
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/zela/25232",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/zela/25232",
+          "floors": 1,
+          "bays": 2,
+          "entry": 1,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 6646,
+        "wash": 15590354,
+        "width": 6.7986933915429715,
+        "depth": 7,
+        "height": 4.25,
+        "door": 1.6996733478857426,
+        "opening": 2.3393466957714857,
+        "threshold": 1.0202340491970092,
+        "stairs": true,
+        "setback": 4.8,
+        "run": 3.5999999999999996,
+        "origin": [
+          -20.72474097613526,
+          -425.8622222120173
+        ],
+        "normal": [
+          -0.043311919011721454,
+          -0.9990615985371081
+        ],
+        "footprint": [
+          [
+            -17.120687021019698,
+            -421.2139587678192
+          ],
+          [
+            -23.913000508738293,
+            -420.91949431025915
+          ],
+          [
+            -23.817714286912505,
+            -418.7215587934775
+          ],
+          [
+            -17.02540079919391,
+            -419.01602325103755
+          ],
+          [
+            -17.120687021019698,
+            -421.2139587678192
+          ]
+        ],
+        "gradeChange": -0.1210422134958623,
+        "maxLaneSlope": 0.06590823168876332
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/zela/90096",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/zela/90096",
+          "floors": 1,
+          "bays": 1,
+          "entry": 0,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 9781,
+        "wash": 14265445,
+        "width": 5.351879424038255,
+        "depth": 7,
+        "height": 4.25,
+        "door": 0,
+        "opening": 2.3596,
+        "threshold": 1.2270899999999998,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          43.04651909049794,
+          -427.4
+        ],
+        "normal": [
+          0,
+          -1
+        ],
+        "footprint": [
+          [
+            45.72245880251707,
+            -424.7
+          ],
+          [
+            40.37057937847881,
+            -424.7
+          ],
+          [
+            40.37057937847881,
+            -420.4
+          ],
+          [
+            45.72245880251707,
+            -420.4
+          ],
+          [
+            45.72245880251707,
+            -424.7
+          ]
+        ],
+        "gradeChange": 0,
+        "maxLaneSlope": 0.04000000000000003
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/zela/99358",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/zela/99358",
+          "floors": 2,
+          "bays": 1,
+          "entry": 0,
+          "gallery": true,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "gallery",
+        "seed": 5358,
+        "wash": 15590354,
+        "width": 6.200286804136236,
+        "depth": 7,
+        "height": 8.5,
+        "door": 0,
+        "opening": 2.3596,
+        "threshold": 1.3870899999999997,
+        "stairs": true,
+        "setback": 4.8,
+        "run": 3.5999999999999996,
+        "origin": [
+          52.73249518656674,
+          -427.4
+        ],
+        "normal": [
+          0,
+          -1
+        ],
+        "footprint": [
+          [
+            55.83263858863486,
+            -422.59999999999997
+          ],
+          [
+            49.63235178449862,
+            -422.59999999999997
+          ],
+          [
+            49.63235178449862,
+            -420.4
+          ],
+          [
+            55.83263858863486,
+            -420.4
+          ],
+          [
+            55.83263858863486,
+            -422.59999999999997
+          ]
+        ],
+        "gradeChange": 0,
+        "maxLaneSlope": 0.06111111111111111
+      },
+      {
+        "key": {
+          "generatorVersion": 1,
+          "worldSeed": 42,
+          "packId": "geo.north",
+          "recordId": "ugarte-zela/ugarte/44813",
+          "feature": "frontage"
+        },
+        "plan": {
+          "id": "ugarte-zela/ugarte/44813",
+          "floors": 1,
+          "bays": 2,
+          "entry": 0,
+          "gallery": false,
+          "lampInset": 0.8,
+          "shop": {
+            "door": 2.2,
+            "pier": 0.6
+          }
+        },
+        "family": "shop",
+        "seed": 9627,
+        "wash": 15590354,
+        "width": 8.227072319703199,
+        "depth": 7,
+        "height": 4.25,
+        "door": -2.0567680799257997,
+        "opening": 2.3596,
+        "threshold": 0.7627809324820862,
+        "stairs": false,
+        "setback": 2.7,
+        "run": 1.5000000000000002,
+        "origin": [
+          -0.5771573231831404,
+          -314.0911504546872
+        ],
+        "normal": [
+          -0.0228281724643253,
+          0.9997394033156536
+        ],
+        "footprint": [
+          [
+            -4.627985443496866,
+            -316.8843513565348
+          ],
+          [
+            3.5969429284379415,
+            -316.69654233074414
+          ],
+          [
+            3.69510407003454,
+            -320.9954217650014
+          ],
+          [
+            -4.529824301900267,
+            -321.1832307907921
+          ],
+          [
+            -4.627985443496866,
+            -316.8843513565348
+          ]
+        ],
+        "gradeChange": 0.046716701382870096,
+        "maxLaneSlope": 0.04760549719308334
+      }
+    ]
+  }
+]
