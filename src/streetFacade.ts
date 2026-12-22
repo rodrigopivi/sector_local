@@ -1,3 +1,4 @@
+import type {OpeningPlan} from './generative/architecture/block'
 import type {shopSigns} from './santaCatalina/shops'
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Mesh, PlaneGeometry,
@@ -286,7 +287,7 @@ export function entryWidth(span:number,height:number,secondary:boolean){
 }
 
 export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false,signs?:ReturnType<typeof shopSigns>,surfaceLintels=false){
-  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number,original?:{z:number,width:number}){
+  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number,original?:{z:number,width:number},plan?:OpeningPlan){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
     }
@@ -320,8 +321,8 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       piece(corner*change/2,y,v,span+change,height,d,color,infill)
     }
     const tint=wash??(!near && seed%4===1 ? 0xc5bc94 : washes[seed%washes.length]!)
-    const count=Math.round((original?.width??width)/(near?3.65:4.65)), span=width/count
-    const floors=h<6?1:h>11?3:2, rise=h/floors
+    const count=plan?.bays??Math.round((original?.width??width)/(near?3.65:4.65)), span=width/count
+    const floors=plan?.floors??(h<6?1:h>11?3:2), rise=h/floors
     // Keep the bevels seated on the backing and extend the reveals
     // to meet it. The old solid core was only 7 mm behind the joinery.
     const deep=wash!==undefined
@@ -343,7 +344,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
     }
     // REF_07. Deep window guards alternate with recessed double doors.
     const historic=wash!==undefined
-    const gallery=historic && floors>1 && (wash===0xe89573 || seed%4===1)
+    const gallery=historic && floors>1 && (plan?.gallery || wash===0xe89573 || seed%4===1)
     if(historic){
       if(seed%3!==1)for(let j=0;j<=count;j++){
         const u=(j-count/2)*span+(j===0?.23:j===count?-.23:0)
@@ -395,7 +396,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       for(let i=0;i<=count;i++){
         const c=(i+.5)*span-width/2
         const narrow=i===sideEntry
-        const entrance=narrow||i===Math.floor(count/2)
+        const entrance=narrow||i===(plan?.entry??Math.floor(count/2))
         const shop=historic && !level && !entrance && seed%3!==0 && (i+seed)%2===0
         const w=historic&&!level
           ? entrance?entryWidth(span,head,narrow):Math.min(span-1.06,shop?2.55:standardWidth)

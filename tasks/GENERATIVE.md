@@ -118,7 +118,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 | Card | Workstream | Deliverable | Needs | Suggested lead |
 |---|---|---|---|---|
-| [GEN_13](todo/GEN_13_COMPILE_A_FULL_STREET_BLOCK.md) | 3. Architecture | Compile a full street block | QA_28 | Codex |
+| [GEN_13](done/GEN_13_COMPILE_A_FULL_STREET_BLOCK.md) | 3. Architecture | Compile a full street block | QA_28 | Codex |
 | [GEN_14](todo/GEN_14_COMPOSE_BODIES_AND_WARDROBES.md) | 4. Characters and clothing | Compose bodies and wardrobes | QA_28 | Iris |
 | [GEN_15](todo/GEN_15_CONFIGURE_RIDEABLE_BICYCLE_VARIANTS.md) | 5. Transport | Configure rideable bicycle variants | QA_28 | Iris |
 | [GEN_16](todo/GEN_16_BUILD_CAR_AND_MOTORBIKE_FAMILIES.md) | 5. Transport | Build car and motorbike families | GEN_15, ART_19 | Iris |
