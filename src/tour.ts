@@ -1,3 +1,4 @@
+import { heldPointer } from './heldPointer'
 import {localize,text} from './language'
 import {cathedralLift} from './elevations'
 import { barrierLimit } from './barriers'
@@ -179,23 +180,15 @@ export function setupTour(camera:PerspectiveCamera, frame:Matrix4, draw:()=>void
   }
   select.onchange=()=>{slider.value='0';update()}
   slider.oninput=update
-  let lastX=0,lastY=0,look:number|undefined
-  function stopLooking(){
-    if(look!==undefined && canvas.hasPointerCapture(look))canvas.releasePointerCapture(look)
-    look=undefined
-  }
+  let lastX=0,lastY=0
+  const drag=heldPointer(canvas,{
+    accept:e=>document.pointerLockElement!==canvas && (e.type!=='pointerdown' || e.button===0),
+    start(e){lastX=e.clientX;lastY=e.clientY},move:lookAround,end(){},
+  }),stopLooking=drag.release
   window.addEventListener('blur',stopLooking)
   window.addEventListener('resize',stopLooking)
   document.addEventListener('visibilitychange',stopLooking)
-  canvas.onlostpointercapture=e=>{if(e.pointerId===look)look=undefined}
-  canvas.onpointerdown=e=>{
-    if(document.pointerLockElement===canvas || look!==undefined || e.button!==0)return
-    look=e.pointerId
-    canvas.setPointerCapture(e.pointerId)
-    lastX=e.clientX;lastY=e.clientY
-  }
-  canvas.onpointermove=e=>{
-    if(e.pointerId!==look || !canvas.hasPointerCapture(e.pointerId)) return
+  function lookAround(e:PointerEvent){
     if(orbit(e.clientX-lastX,e.clientY-lastY)){
       lastX=e.clientX;lastY=e.clientY
       return
