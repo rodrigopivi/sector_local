@@ -1,6 +1,6 @@
 import {
   ACESFilmicToneMapping, ColorManagement, Frustum, StaticDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, Box3, type Camera, type Object3D, PCFShadowMap, SRGBColorSpace,
-  WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
+  RendererUtils, WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
 } from 'three/webgpu'
 
 ColorManagement.enabled = true
@@ -29,7 +29,69 @@ function configure(renderer: WebGPURenderer) {
   renderer.toneMappingExposure = 1
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
+  finishDraws(renderer)
   return renderer
+}
+
+type Draw={pipeline:object}
+type Backend={
+  isWebGPUBackend?:boolean
+  draw(object:Draw,info:unknown):void
+  get(key:object):{pipeline?:unknown}
+  createRenderPipeline(object:Draw,promises:Promise<void>[]|null):void
+}
+const failures=new WeakMap<WebGPURenderer,unknown>()
+
+// compileAsync in Three r180 shares a WebGPU pipeline before the driver has
+// finished it. A draw that meets one passes undefined to setPipeline, which
+// throws and abandons the frame. Finish it at once instead. Leaving the object
+// out would also leave it out of the shadow maps, which are drawn once and kept.
+// Any other failed draw is put aside until the frame has been closed properly.
+export function finishDraws(renderer:WebGPURenderer){
+  const backend=renderer.backend as unknown as Backend
+  const draw=backend.draw
+  backend.draw=function(object,info){
+    try{
+      if(backend.isWebGPUBackend && !backend.get(object.pipeline).pipeline)backend.createRenderPipeline(object,null)
+      draw.call(backend,object,info)
+    }catch(error){
+      if(!failures.has(renderer))failures.set(renderer,error)
+    }
+  }
+}
+
+// Draw one frame. If it fails, put back what Three changes on the way, so
+// that the next frame starts clean, and pass the error on.
+export function drawFrame(renderer:WebGPURenderer,camera:Camera,draw:()=>void){
+  const state=RendererUtils.saveRendererState(renderer),mask=camera.layers.mask,xr=renderer.xr.enabled
+  try{
+    draw()
+    if(failures.has(renderer))throw failures.get(renderer)
+  }catch(error){
+    RendererUtils.restoreRendererState(renderer,state)
+    camera.layers.mask=mask
+    renderer.xr.enabled=xr
+    ;(renderer as unknown as {_currentRenderContext:unknown})._currentRenderContext=null
+    throw error
+  }finally{failures.delete(renderer)}
+}
+
+// Ask for every next frame, also after an error. Repeats of one error are
+// logged once. stopped runs when nothing has been drawn for two seconds.
+export function keepDrawing(frame:(ms:number,drawn:()=>void)=>void,stopped:()=>void){
+  let since:number|undefined,told=false,last=''
+  const drawn=()=>{since=undefined}
+  function next(ms:number){
+    try{frame(ms,drawn)}
+    catch(error){
+      since??=ms
+      if(String(error)!==last)console.error(error)
+      last=String(error)
+      if(!told && ms-since>2000){told=true;stopped()}
+    }
+    requestAnimationFrame(next)
+  }
+  requestAnimationFrame(next)
 }
 
 export function displayScene(renderer: WebGPURenderer, scene: Scene, camera: PerspectiveCamera, frame?: (aspect: number) => void, draw:()=>void=()=>renderer.render(scene,camera),

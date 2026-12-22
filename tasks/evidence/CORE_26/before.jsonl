@@ -1,0 +1,10 @@
+{"name":"control","delay":1500,"late":15,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"spin","delay":1500,"late":17,"alive":false,"longest":333,"errors":["parameter 1 is not of type 'GPURenderPipeline'."],"count":1}
+{"name":"rain1","delay":1500,"late":33,"alive":false,"longest":242,"errors":["parameter 1 is not of type 'GPURenderPipeline'."],"count":1}
+{"name":"rain2","delay":1500,"late":33,"alive":true,"longest":225,"errors":[],"count":0}
+{"name":"rain3","delay":1500,"late":33,"alive":true,"longest":233,"errors":[],"count":0}
+{"name":"control","delay":300,"late":37,"alive":true,"longest":225,"errors":[],"count":0}
+{"name":"spin","delay":300,"late":29,"alive":false,"longest":392,"errors":["Failed to execute 'setPipeline' on 'GPURenderPassEncoder': parameter 1 is not of type 'GPURenderPipeline'.","console: [Texture \"output\"] usage (TextureBinding|RenderAttachment) includes writable usage and another usage in the same synchro","console: [Invalid CommandBuffer from CommandEncoder \"renderContext_19\"] is invalid due to a previous error.\n - While calling [Que"],"count":5}
+{"name":"rain2","delay":300,"late":115,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"rain1","delay":300,"late":115,"alive":true,"longest":242,"errors":[],"count":0}
+{"name":"rain3","delay":300,"late":116,"alive":true,"longest":233,"errors":[],"count":0}

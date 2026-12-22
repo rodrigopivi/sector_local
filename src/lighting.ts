@@ -11,6 +11,7 @@ import { mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
+import { drawFrame } from './renderer'
 
 const moods=[
   {label:'Amanecer',top:0x528dc6,horizon:0xcadcf1,cloud:.16,sun:0xffdfb8,key:3.4,sky:0xe6f3ff,fill:.89,
@@ -269,8 +270,11 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       if(object.parent)render(true)
     }
   }
+  let redo=false
   function render(cameraChanged=false){
     if(pending?.parent)return
+    // A failed frame may have left a shadow map half drawn.
+    cameraChanged||=redo
     // Blend the longer vista in along the east approach only.
     const {x,z}=camera.position
     const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(Math.abs(x)-40)/17))
@@ -287,7 +291,9 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
         if(light.shadow)light.shadow.needsUpdate=true
       }
     }
-    post.render()
+    redo=true
+    drawFrame(renderer,camera,()=>post.render())
+    redo=false
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
