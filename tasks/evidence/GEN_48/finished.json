@@ -1,0 +1,172 @@
+{
+ "schema": 1,
+ "picks": {
+  "wave-3": {
+   "id": "greet.wave",
+   "rawStanceSlipMillimetres": 24.507,
+   "footCorrectionMillimetres": 3.732,
+   "stanceSlipMillimetres": 1.262,
+   "cleanMilliseconds": 28,
+   "seconds": 4,
+   "bytes": 6176,
+   "contacts": {
+    "L": [
+     [
+      0,
+      3.2
+     ],
+     [
+      3.333,
+      4
+     ]
+    ],
+    "R": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "compiledAngularDegrees": 0.148,
+   "compiledEndpointMillimetres": 1.628,
+   "limitBreaksOnThreeBodies": 0,
+   "compiledStanceSlipMillimetres": 33.505,
+   "largestStanceShiftMillimetres": 2.581,
+   "approvedClip": {
+    "compiledStanceSlipMillimetres": 14,
+    "largestStanceShiftMillimetres": 0.728,
+    "bytes": 2086
+   }
+  },
+  "turn-3": {
+   "id": "move.turn.left",
+   "rawStanceSlipMillimetres": 30.617,
+   "footCorrectionMillimetres": 22.977,
+   "stanceSlipMillimetres": 0.654,
+   "cleanMilliseconds": 14,
+   "seconds": 3,
+   "bytes": 4974,
+   "contacts": {
+    "L": [
+     [
+      0,
+      0.967
+     ],
+     [
+      1.267,
+      2.4
+     ],
+     [
+      2.533,
+      3
+     ]
+    ],
+    "R": [
+     [
+      0,
+      1.467
+     ],
+     [
+      2.133,
+      3
+     ]
+    ]
+   },
+   "compiledAngularDegrees": 0.149,
+   "compiledEndpointMillimetres": 1.699,
+   "limitBreaksOnThreeBodies": 0,
+   "compiledStanceSlipMillimetres": 17.168,
+   "largestStanceShiftMillimetres": 1.744,
+   "approvedClip": {
+    "compiledStanceSlipMillimetres": 11.574,
+    "largestStanceShiftMillimetres": 2.992,
+    "bytes": 2822
+   }
+  },
+  "sit-2": {
+   "id": "rest.sit",
+   "rawStanceSlipMillimetres": 52.282,
+   "footCorrectionMillimetres": 22.553,
+   "stanceSlipMillimetres": 0.25,
+   "cleanMilliseconds": 15,
+   "seconds": 4,
+   "bytes": 5024,
+   "contacts": {
+    "L": [
+     [
+      0.667,
+      4
+     ]
+    ],
+    "R": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.667,
+      4
+     ]
+    ]
+   },
+   "compiledAngularDegrees": 0.149,
+   "compiledEndpointMillimetres": 1.344,
+   "limitBreaksOnThreeBodies": 0,
+   "compiledStanceSlipMillimetres": 26.064,
+   "largestStanceShiftMillimetres": 2.47,
+   "approvedClip": {
+    "compiledStanceSlipMillimetres": 21.515,
+    "largestStanceShiftMillimetres": 1.031,
+    "bytes": 3052
+   }
+  },
+  "walk-3": {
+   "id": "move.walk",
+   "rawStanceSlipMillimetres": 49.753,
+   "footCorrectionMillimetres": 28.716,
+   "loopGapDegrees": 6.417,
+   "loopFrames": [
+    67,
+    102
+   ],
+   "metres": 1.538,
+   "stanceSlipMillimetres": 0.043,
+   "cleanMilliseconds": 21,
+   "seconds": 1.167,
+   "bytes": 2970,
+   "contacts": {
+    "L": [
+     [
+      0.033,
+      0.767
+     ],
+     [
+      1,
+      1.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      0.167
+     ],
+     [
+      0.633,
+      1.167
+     ]
+    ]
+   },
+   "compiledAngularDegrees": 0.148,
+   "compiledEndpointMillimetres": 1.357,
+   "limitBreaksOnThreeBodies": 0,
+   "compiledStanceSlipMillimetres": 1.455,
+   "largestStanceShiftMillimetres": 0.21,
+   "approvedClip": {
+    "compiledStanceSlipMillimetres": 12.168,
+    "largestStanceShiftMillimetres": 4.154,
+    "bytes": 2108
+   }
+  }
+ },
+ "packBytes": 19144
+}
