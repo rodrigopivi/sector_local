@@ -53,7 +53,7 @@ Run 2 and most of the play part do not count. In both the phone lost its graphic
 
 ## Less memory, a message, and a smoother start
 
-After the phone test above. Not yet tried on the phone.
+After the phone test above. The owner's second phone test follows below.
 
 - **Message.** `whenLost` in `src/renderer.ts` shows a note with a reload button when the device is lost. `lost.mjs` confirms it on the laptop. Nothing resumes without the reload.
 - **People.** 130 residents were built on the main thread during play. Each now leaves out the vertices hidden by clothes (20%) and packs normals, texture coordinates, joints and weights. Together they take 93 MB of ordinary memory instead of 164. A build takes about 5 ms instead of 12 on the laptop. Every drawn corner of six residents has the same position, colour and joints. Normals and coordinates differ by less than 0.00002.
@@ -76,6 +76,21 @@ Frame times in the tour are like those of the kept shadows alone, except for the
 
 **An older fault found.** The first frame that shows a new material is drawn without any shadow. It happens two or three times in the first second, in the original build as well. It was not fixed here. When it falls into `compare.mjs`, about 25% of the pixels of that moment differ.
 
+## The owner's second phone test
+
+`iphone14-second.jsonl`, same phone, build `c936c5c`, 2026-12-22. No WebGPU run lost its graphics device, in four starts and three minutes of runs plus 50 s of play. That is too little to call it cured.
+
+| | First measurement | Kept shadows | This build |
+|---|---|---|---|
+| Frames per second until the crowd is complete, WebGPU | 6 to 8 | 4 to 8 | 18 to 33 |
+| Seconds from play to complete crowd | 18 to 22 | 15 to 34 | 3 to 8 |
+| Run 1, limit 30: still, turning, moving | 30.0, 23.4, 24.9 | 27.0, 29.9, 28.9 | 26.6, 29.5, 29.9 |
+| Graphics memory at the end of run 1 | 619 MB | 600 MB | 438 MB |
+
+Play begins after 14 to 19 s, as before. Phones went to sleep in run 3 for 36 s and the game went on afterwards.
+
+The owner found it much better in every way and accepted it. They also saw short freezes, slow stretches in play, and a movement control that stopped answering at the end. In play the ten-second averages were 18 to 26 fps, with one frame of 2.8 s near the start of Mercaderes. Run 4 came after several minutes of use and was slower than run 2 although it drew fewer pixels. Heat may be the reason, but it was not measured. These points are left to later cards.
+
 ## Tests
 
 - Without a browser: 856 tests, 849 pass, 7 skipped.
@@ -91,5 +106,5 @@ First part, before the phone test:
 ## Limits
 
 - Shadows of cars beyond the nearest layer can lag by up to 30 moving frames.
-- Heat was not measured. Memory on the phone is an estimate from sizes. The second phone session holds no walk, because the owner ended the play part early.
+- Heat was not measured. Memory on the phone is an estimate from sizes. The session with kept shadows alone holds no walk, because the owner ended the play part early.
 - The desktop was checked by the browser tests and by reading the code path, not by a new timing run.
