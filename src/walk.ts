@@ -22,6 +22,7 @@ export interface Encounter {
   obstacles:Block[]
   interact:()=>boolean
   prompt:()=>string
+  scatter?:()=>void
   cameraAccess?:()=>CameraAccess
   leave?:()=>void
   onFootOnly?:()=>boolean
@@ -106,6 +107,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   const actions=actionState((action,pressed)=>{
     if(!player)return
+    if(action==='shoot'&&pressed)encounter?.scatter?.()
     if(action==='aim')rig?.sight.hold(pressed)
     if(pressed && action==='interact'){
       if(ride.riding){
@@ -592,7 +594,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
+  return {get shoulderAim(){return !suspended&&rig?.sight.mode==='ots'},beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }
