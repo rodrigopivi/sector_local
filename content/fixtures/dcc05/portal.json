@@ -1,0 +1,13 @@
+{
+  "radius": 1.62,
+  "height": 4.5,
+  "rise": 0.48,
+  "landing": 3,
+  "tread": 0.6,
+  "outer": 7.4,
+  "split": 5,
+  "run": 6,
+  "columns": [2.25, 4.49, 4.95],
+  "sockets": {"threshold":[0,0,0],"hinge":[-1.62,1.44,-0.24],"latch":[0.27,1.52,-0.105]},
+  "segments": {"near":64,"middle":32,"distant":16}
+}

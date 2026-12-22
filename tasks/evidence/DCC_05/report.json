@@ -1,0 +1,119 @@
+{
+  "chrome": "159.0.8154.113",
+  "metrics": {
+    "near": {
+      "triangles": 2856,
+      "bytes": 130032,
+      "groups": 3,
+      "file": 132956,
+      "sha256": "232ff1bdeb811f5589a0c057d6e2cb23f20882d04732ca9ac17c1ca8229e271e"
+    },
+    "middle": {
+      "triangles": 1448,
+      "bytes": 66288,
+      "groups": 3,
+      "file": 69216,
+      "sha256": "ec568e4d3ef830b0000871f27bfa6fecd1ee5313951f08c710a0afc2335dc628"
+    },
+    "distant": {
+      "triangles": 624,
+      "bytes": 30816,
+      "groups": 3,
+      "file": 33740,
+      "sha256": "28035e3ce827074a5a030d99d679ef31d25919ae0302b275fc7b513c1e8c59f2"
+    }
+  },
+  "poses": {
+    "forecourt": [
+      0,
+      2,
+      10
+    ],
+    "oblique": [
+      5,
+      1.6,
+      8
+    ],
+    "zela": [
+      0,
+      1.6,
+      22
+    ],
+    "street": [
+      0,
+      1.6,
+      56
+    ],
+    "moral": [
+      0,
+      1.6,
+      268
+    ]
+  },
+  "authority": {
+    "world": [
+      69,
+      2.62325,
+      -453.65
+    ],
+    "stairs": [
+      0.48,
+      0.36,
+      0.24,
+      0.12,
+      0
+    ],
+    "probes": 1440,
+    "closed": 0.85,
+    "mouth": [
+      3.24,
+      2.6
+    ],
+    "flight": [
+      12.3,
+      11.66
+    ],
+    "ramp": [
+      2.3,
+      1.66
+    ]
+  },
+  "events": [
+    {
+      "z": 48,
+      "pixels": 54.02762232106405,
+      "from": "distant",
+      "to": "middle",
+      "changed": 4,
+      "maxPx": 1
+    },
+    {
+      "z": 16,
+      "pixels": 162.08286696319215,
+      "from": "middle",
+      "to": "near",
+      "changed": 362,
+      "maxPx": 1
+    },
+    {
+      "z": 19.75,
+      "pixels": 131.30763905878857,
+      "from": "near",
+      "to": "middle",
+      "changed": 292,
+      "maxPx": 1
+    },
+    {
+      "z": 61.75,
+      "pixels": 41.99718010382307,
+      "from": "middle",
+      "to": "distant",
+      "changed": 2,
+      "maxPx": 1
+    }
+  ],
+  "frames": 2082,
+  "medianUs": 0.030000019073486327,
+  "p95Us": 0.04000000953674317,
+  "calls": 3
+}
