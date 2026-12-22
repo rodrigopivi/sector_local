@@ -204,7 +204,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     const names=tr('Sur Oeste Este Norte','South West East North').split(' ')
     for(const [i,h] of HOMES.entries()){
       const pin=marks[i]!
-      if(cleared.has(h.id)){pin.hidden=true;continue}
+      if(walk.aiming||cleared.has(h.id)){pin.hidden=true;continue}
       const dx=h.x-feet.x,dz=h.z-feet.z,d=Math.hypot(dx,dz)
       if(d<=tuning.range+4)project(pin,h,walk.shoulderAim?.88:Math.min(3.4,1.4+d*.13))
       else pin.hidden=true
@@ -216,7 +216,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     guide=(Math.abs(angle)<.2?'↑':angle>0?'→':'←')+' '+name+' · '+Math.round(nearest)+' m'
     if(remaining>0){guide=feedback;return}
     if(!walk.shoulderAim){
-      guide+=' · '+(touch.matches?tr('Toca 3PP para apuntar','Tap 3PP to aim'):tr('V para apuntar','V to aim'))
+      guide+=' · '+(touch.matches?tr('Toca 3PP para ver al hombro','Tap 3PP for shoulder view'):tr('V para vista al hombro','V for shoulder view'))
       return
     }
     const s=sample()
@@ -325,7 +325,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       if(queued){queued=false;settle()}
       if(remaining<1.44&&!done)hud.classList.remove('fired')
       if(done&&remaining<.69)hud.classList.remove('fired')
-      if(rifle)walk.brace(rifle.update(camera,dt,walk.shoulderAim,walk.shoulderSide,quiet,reduced.matches))
+      if(rifle)walk.brace(rifle.update(camera,dt,walk.shoulderAim,walk.shoulderSide,quiet,reduced.matches,walk.sightBlend))
       if(done){
         if(remaining<=0){leave();return}
       }else guidePlayer()

@@ -1,4 +1,4 @@
-import {BoxGeometry,Color,CylinderGeometry,Float32BufferAttribute,Group,MathUtils,Mesh,MeshStandardMaterial,
+import {RingGeometry,MeshBasicMaterial,DoubleSide,BoxGeometry,Color,CylinderGeometry,Float32BufferAttribute,Group,MathUtils,Mesh,MeshStandardMaterial,
   Vector3,type BufferGeometry,type PerspectiveCamera} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import type {HandTarget,Pair} from './riding'
@@ -54,20 +54,80 @@ function model(){
   }}
 }
 
+// Eye relief view of the ocular bell, with an open aperture. The actual
+// scene stays visible through the bore and renders only once.
+function eyepiece(){
+  const parts:BufferGeometry[]=[]
+  function add(g:BufferGeometry,tint:number,z:number,x=0,y=0){
+    const c=new Color(tint),rgb=new Float32Array(g.getAttribute('position').count*3)
+    // Bake the highlights of the machined metal into this camera-local
+    // mesh so moving the rifle never needs another light or shadow pass.
+    const pos=g.getAttribute('position'),normal=g.getAttribute('normal')
+    for(let i=0;i<pos.count;i++){
+      const u=(pos.getX(i)+x)/.057,v=(pos.getY(i)+y)/.057
+      const sheen=Math.exp(-Math.pow(4*(u+.5*v+.33),2))
+      const light=Math.max(.22,.76+.52*v-.26*u+.7*sheen+.25*normal.getY(i))
+      c.clone().multiplyScalar(light).toArray(rgb,3*i)
+    }
+    g.setAttribute('color',new Float32BufferAttribute(rgb,3))
+    parts.push(g.translate(x,y,-z))
+  }
+  const rim=(a:number,b:number,z:number,color:number)=>add(new RingGeometry(a,b,128),color,z)
+  // Stagger the rings in depth so the inner wall foreshortens with recoil.
+  add(new BoxGeometry(.065,.055,.12),0x242731,.3,0,-.085)
+  add(new BoxGeometry(.038,.05,.12),0x0d1119,.293,0,-.085)
+  for(const s of [-1,1])add(new BoxGeometry(.007,.04,.13),0x835035,.3,s*.031,-.083)
+  add(new CylinderGeometry(.018,.018,.022,32).rotateZ(Math.PI/2),0x20232b,.256,.061)
+  add(new CylinderGeometry(.019,.019,.021,32),0x20232b,.256,0,.061)
+  for(let i=-6;i<=6;i++){
+    add(new BoxGeometry(.001,.018,.001),0x50525a,.237,i*.0026,.061)
+    add(new BoxGeometry(.018,.001,.001),0x50525a,.237,.061,i*.0026)
+  }
+  rim(.046,.057,.234,0x141820)
+  rim(.056,.057,.233,0x505764)
+  rim(.0556,.056,.232,0x7f8892)
+  rim(.051,.055,.233,0x353944)
+  rim(.05,.051,.232,0xa98a51)
+  rim(.045,.05,.231,0x171b21)
+  rim(.044,.045,.230,0x606574)
+  for(let i=0;i<72;i++){
+    const a=i*Math.PI/36
+    add(new BoxGeometry(.0015,.003,.001).rotateZ(a),i%6?0x161b22:0xaaa8a1,.232,-Math.sin(a)*.053,Math.cos(a)*.053)
+  }
+  add(new CylinderGeometry(.044,.046,.032,128,1,true).rotateX(Math.PI/2),0x0a0e15,.246)
+  rim(.044,.046,.262,0x42515a)
+  for(let i=0;i<6;i++)rim(.044+.0002*i,.0446+.0002*i,.232+.004*i,0x242e3a)
+  const mesh=new Mesh(mergeGeometries(parts),new MeshBasicMaterial({vertexColors:true,side:DoubleSide,fog:false,toneMapped:false}))
+  for(const g of parts)g.dispose()
+  mesh.name='M01 · Ocular'
+  mesh.visible=false
+  return mesh
+}
+
 export function airRifle(parent:Group){
   const gun=model()
   parent.add(gun.root)
+  const optic=eyepiece()
+  parent.parent?.add(optic)
   const hands:Pair<HandTarget>=[
     {at:[0,0,0],pole:[-.48,-1,.2],weight:1},
     {at:[0,0,0],pole:[.86,-.78,.18],weight:1},
   ]
   const point=new Vector3(),dir=new Vector3()
   let raised=0,kick=0
-  function update(camera:PerspectiveCamera,dt:number,aim:boolean,side:number,quiet:boolean,reduced:boolean){
+  function update(camera:PerspectiveCamera,dt:number,aim:boolean,side:number,quiet:boolean,reduced:boolean,blend=0){
     const root=gun.root
     gun.tip.visible=quiet
     raised=reduced?Number(aim):MathUtils.damp(raised,Number(aim),14,dt)
     kick=reduced?0:kick*Math.exp(-dt*19)
+    optic.visible=blend>.68
+    if(optic.visible){
+      optic.scale.setScalar(Math.tan(camera.fov*Math.PI/360)/Math.tan(Math.PI/12))
+      optic.position.copy(camera.position)
+      optic.quaternion.copy(camera.quaternion)
+      optic.translateZ(-.011*(1-blend)+.007*kick)
+      optic.translateY(-.07*(1-blend)+.003*kick)
+    }
     // Converge the barrel on the reticle rather than aiming parallel to
     // the offset camera. Limit the twist while the feet catch up on turns.
     camera.getWorldDirection(dir)
@@ -88,5 +148,10 @@ export function airRifle(parent:Group){
     }
     return {hands,raised,side,kick,pitch}
   }
-  return {...gun,update,fire(){kick=1}}
+  return {...gun,optic,update,fire(){kick=1},dispose(){
+    optic.removeFromParent()
+    optic.geometry.dispose()
+    optic.material.dispose()
+    gun.dispose()
+  }}
 }
