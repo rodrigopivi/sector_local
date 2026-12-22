@@ -3,9 +3,9 @@
 Milestone: A3
 Depends on: CORE_27
 Priority: optional
-Owner: iris
+Owner: unassigned
 Writes: src/walk.ts, src/tour.ts, src/heldPointer.ts, tests/core_28.test.mjs, tasks/evidence/CORE_28
-Blocked by: none
+Blocked by: finished on codex/core_28-iris at 55a61f2, awaits the owner's phone test together with CORE_29
 
 ## Outcome
 
