@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: QA_28
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: src/generative/architecture, content/districts/mercaderes, src/mercaderes/build.ts, src/mercaderes/frontages.ts, tests/gen_13.test.mjs, tasks/evidence/GEN_13
 Blocked by: none
 
