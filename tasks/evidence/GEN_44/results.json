@@ -1,0 +1,426 @@
+{
+ "schema": 1,
+ "bodies": {
+  "short": {
+   "plaza.bench": {
+    "fitted": {
+     "seatGapMm": [
+      -5.4,
+      -5.4
+     ],
+     "deepestInSeatMm": 6.1,
+     "footSlipMm": 0.8,
+     "soleMm": [
+      -3.7,
+      2.8
+     ],
+     "rootMovedMm": 0,
+     "pelvisMmPerFrame": 8.4,
+     "seconds": 7.88,
+     "handGapMm": [
+      0.4,
+      0.9
+     ],
+     "problems": []
+    },
+    "crowd": {
+     "seatGapMm": [
+      -40.1,
+      -40.1
+     ],
+     "deepestInSeatMm": 57.3,
+     "footSlipMm": 461.6,
+     "soleMm": [
+      -27.6,
+      106.2
+     ],
+     "rootMovedMm": 749.6,
+     "pelvisMmPerFrame": 17.1,
+     "seconds": 4.53
+    }
+   },
+   "slope.block": {
+    "fitted": {
+     "seatGapMm": [
+      -5.5,
+      -5.5
+     ],
+     "deepestInSeatMm": 5.6,
+     "footSlipMm": 0.7,
+     "soleMm": [
+      -1.8,
+      2.5
+     ],
+     "rootMovedMm": 0,
+     "pelvisMmPerFrame": 8.5,
+     "seconds": 7.88,
+     "handGapMm": [
+      -4.9,
+      -7.4
+     ],
+     "problems": []
+    },
+    "crowd": {
+     "seatGapMm": [
+      -40.1,
+      -40.1
+     ],
+     "deepestInSeatMm": 40.1,
+     "footSlipMm": 461.6,
+     "soleMm": [
+      -78.5,
+      66.7
+     ],
+     "rootMovedMm": 749.6,
+     "pelvisMmPerFrame": 17.1,
+     "seconds": 4.53
+    }
+   },
+   "route": {
+    "seconds": 75.5,
+    "problems": [],
+    "released": 1,
+    "parts": {
+     "climb": {
+      "seconds": 8.2,
+      "sinkMm": 4.5,
+      "hangMm": 13.5,
+      "pelvisMmPerFrame": 30.1
+     },
+     "descend": {
+      "seconds": 13.9,
+      "sinkMm": 6.6,
+      "hangMm": 7.4,
+      "pelvisMmPerFrame": 33.4
+     },
+     "greet": {
+      "seconds": 5.4,
+      "sinkMm": 5.4,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 3.1
+     },
+     "approach": {
+      "seconds": 28.1,
+      "sinkMm": 65.1,
+      "hangMm": 23.9,
+      "pelvisMmPerFrame": 50.2
+     },
+     "turn": {
+      "seconds": 3.6,
+      "sinkMm": 5.3,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 5.8
+     },
+     "down": {
+      "seconds": 3.5,
+      "sinkMm": 3.6,
+      "hangMm": 1.3,
+      "pelvisMmPerFrame": 8.4
+     },
+     "seated": {
+      "seconds": 2.5,
+      "sinkMm": 0,
+      "hangMm": 0.5,
+      "pelvisMmPerFrame": 0
+     },
+     "up": {
+      "seconds": 2.9,
+      "sinkMm": 3.7,
+      "hangMm": 1.3,
+      "pelvisMmPerFrame": 8
+     },
+     "leave": {
+      "seconds": 7.3,
+      "sinkMm": 5.4,
+      "hangMm": 5.8,
+      "pelvisMmPerFrame": 27.5
+     }
+    }
+   }
+  },
+  "reference": {
+   "plaza.bench": {
+    "fitted": {
+     "seatGapMm": [
+      -5.5,
+      -5.5
+     ],
+     "deepestInSeatMm": 5.6,
+     "footSlipMm": 0.5,
+     "soleMm": [
+      -3.9,
+      3.3
+     ],
+     "rootMovedMm": 0,
+     "pelvisMmPerFrame": 8.6,
+     "seconds": 7.88,
+     "handGapMm": [
+      5.5,
+      -5.3
+     ],
+     "problems": []
+    },
+    "crowd": {
+     "seatGapMm": [
+      -47.6,
+      -47.6
+     ],
+     "deepestInSeatMm": 47.6,
+     "footSlipMm": 428.4,
+     "soleMm": [
+      -49.7,
+      55.4
+     ],
+     "rootMovedMm": 749.6,
+     "pelvisMmPerFrame": 17.5,
+     "seconds": 4.53
+    }
+   },
+   "slope.block": {
+    "fitted": {
+     "seatGapMm": [
+      -6,
+      -6
+     ],
+     "deepestInSeatMm": 6.1,
+     "footSlipMm": 0.3,
+     "soleMm": [
+      -2.2,
+      3.5
+     ],
+     "rootMovedMm": 0,
+     "pelvisMmPerFrame": 7.9,
+     "seconds": 7.88,
+     "handGapMm": [
+      3.6,
+      -1.6
+     ],
+     "problems": []
+    },
+    "crowd": {
+     "seatGapMm": [
+      -47.6,
+      -47.6
+     ],
+     "deepestInSeatMm": 47.6,
+     "footSlipMm": 428.4,
+     "soleMm": [
+      -100.1,
+      22.6
+     ],
+     "rootMovedMm": 749.6,
+     "pelvisMmPerFrame": 17.5,
+     "seconds": 4.53
+    }
+   },
+   "route": {
+    "seconds": 75.5,
+    "problems": [],
+    "released": 1,
+    "parts": {
+     "climb": {
+      "seconds": 8.2,
+      "sinkMm": 12.2,
+      "hangMm": 14.5,
+      "pelvisMmPerFrame": 30.4
+     },
+     "descend": {
+      "seconds": 13.9,
+      "sinkMm": 8.2,
+      "hangMm": 3.1,
+      "pelvisMmPerFrame": 40.4
+     },
+     "greet": {
+      "seconds": 5.4,
+      "sinkMm": 5.7,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 3.4
+     },
+     "approach": {
+      "seconds": 28.1,
+      "sinkMm": 10.6,
+      "hangMm": 6.1,
+      "pelvisMmPerFrame": 35
+     },
+     "turn": {
+      "seconds": 3.6,
+      "sinkMm": 5.6,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 6.3
+     },
+     "down": {
+      "seconds": 3.5,
+      "sinkMm": 3.9,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 8.6
+     },
+     "seated": {
+      "seconds": 2.5,
+      "sinkMm": 2.4,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 0
+     },
+     "up": {
+      "seconds": 2.9,
+      "sinkMm": 3.9,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 8.2
+     },
+     "leave": {
+      "seconds": 7.3,
+      "sinkMm": 5.7,
+      "hangMm": 7.7,
+      "pelvisMmPerFrame": 29.4
+     }
+    }
+   }
+  },
+  "tall": {
+   "plaza.bench": {
+    "fitted": {
+     "seatGapMm": [
+      -6,
+      -6
+     ],
+     "deepestInSeatMm": 6.1,
+     "footSlipMm": 0.4,
+     "soleMm": [
+      -7,
+      1.5
+     ],
+     "rootMovedMm": 0,
+     "pelvisMmPerFrame": 9.6,
+     "seconds": 7.88,
+     "handGapMm": [
+      4.8,
+      0.1
+     ],
+     "problems": []
+    },
+    "crowd": {
+     "seatGapMm": [
+      -55.2,
+      -55.2
+     ],
+     "deepestInSeatMm": 55.2,
+     "footSlipMm": 378.3,
+     "soleMm": [
+      -88,
+      -3
+     ],
+     "rootMovedMm": 749.6,
+     "pelvisMmPerFrame": 18.3,
+     "seconds": 4.53
+    }
+   },
+   "slope.block": {
+    "fitted": {
+     "seatGapMm": [
+      -6,
+      -6
+     ],
+     "deepestInSeatMm": 6.1,
+     "footSlipMm": 0.5,
+     "soleMm": [
+      -4.1,
+      3.6
+     ],
+     "rootMovedMm": 0,
+     "pelvisMmPerFrame": 10.6,
+     "seconds": 7.88,
+     "handGapMm": [
+      7.1,
+      0.5
+     ],
+     "problems": []
+    },
+    "crowd": {
+     "seatGapMm": [
+      -55.2,
+      -55.2
+     ],
+     "deepestInSeatMm": 55.2,
+     "footSlipMm": 378.3,
+     "soleMm": [
+      -135.8,
+      16.1
+     ],
+     "rootMovedMm": 749.6,
+     "pelvisMmPerFrame": 18.3,
+     "seconds": 4.53
+    }
+   },
+   "route": {
+    "seconds": 75.5,
+    "problems": [],
+    "released": 1,
+    "parts": {
+     "climb": {
+      "seconds": 8.2,
+      "sinkMm": 6.4,
+      "hangMm": 14.7,
+      "pelvisMmPerFrame": 45.7
+     },
+     "descend": {
+      "seconds": 13.9,
+      "sinkMm": 8,
+      "hangMm": 3.9,
+      "pelvisMmPerFrame": 31.3
+     },
+     "greet": {
+      "seconds": 5.4,
+      "sinkMm": 6.2,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 3.8
+     },
+     "approach": {
+      "seconds": 28.2,
+      "sinkMm": 49.3,
+      "hangMm": 12.3,
+      "pelvisMmPerFrame": 47.8
+     },
+     "turn": {
+      "seconds": 3.6,
+      "sinkMm": 6.2,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 7
+     },
+     "down": {
+      "seconds": 3.5,
+      "sinkMm": 7,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 9.6
+     },
+     "seated": {
+      "seconds": 2.5,
+      "sinkMm": 6.6,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 0
+     },
+     "up": {
+      "seconds": 2.9,
+      "sinkMm": 7,
+      "hangMm": 0,
+      "pelvisMmPerFrame": 9.1
+     },
+     "leave": {
+      "seconds": 7.3,
+      "sinkMm": 6.2,
+      "hangMm": 5.5,
+      "pelvisMmPerFrame": 30.5
+     }
+    }
+   }
+  }
+ },
+ "cost": {
+  "note": "milliseconds of CPU in Node on the author’s Mac",
+  "turn": 0.001,
+  "down": 0.0096,
+  "seated": 0.0085,
+  "measureOnce": {
+   "median": 4.0408,
+   "most": 7.6
+  }
+ }
+}
