@@ -1,3 +1,5 @@
+import {airRifle} from '../../airRifle'
+import {waypoint} from './waypoint'
 import {Vector3,type PerspectiveCamera,type Scene} from 'three/webgpu'
 import {localize,text as tr} from '../../language'
 import {HOMES,PAVING,pigeons,type Threat} from '../../pigeons'
@@ -27,6 +29,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   const {camera,scene,residents}=host
   const {game,service,anchor}=session
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
+  const pin=waypoint(scene,camera,session)
+  let rifle:ReturnType<typeof airRifle>|undefined
   const ground=groundSampler()
   const replay=session.completed.includes('M01')
   const actors:Resident[]=[]
@@ -114,6 +118,9 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   function leave(){
     queued=false
     act=token=undefined
+    rifle?.dispose()
+    rifle=undefined
+    hud.classList.remove('fired')
     flock?.dispose()
     flock=undefined
     host.flocks.root.visible=true
@@ -135,6 +142,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       act=flockObjective(game,service,flock,sample,tuning)
       host.flocks.root.visible=false
       scene.add(flock.root)
+      rifle=airRifle(walk.character)
       actors[0]!.greet()
       quiet=true
       panic=patrol=declined=failed=false
@@ -161,6 +169,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   function settle(){
     const result=act?.({actor:'player',sequence:++sequence,token:token!})
     if(!result){say(tr('Busca un grupo en tierra con la vista libre.','Find a grounded group with a clear view.'));return}
+    rifle?.fire()
+    hud.classList.add('fired')
     cleared.add(result.home)
     progress=cleared.size
     panic||=!!result.panic.length
@@ -263,6 +273,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         location.assign(url)
       }else{
         retired=true
+        pin.dispose()
         hud.remove()
         uninstall()
         for(const actor of actors)actor.dispose()
@@ -301,6 +312,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   let elapsed=0
   function update(dt:number,nearby:Threat|null){
     if(retired)return
+    pin.update(walk.feet,done||walk.paused)
     hud.hidden=!walk.feet
     for(const actor of actors)actor.root.visible=!!walk.feet
     if(walk.paused||!walk.feet){queued=false;return}
@@ -311,6 +323,9 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       flock.update(dt,nearby)
       remaining-=dt
       if(queued){queued=false;settle()}
+      if(remaining<1.44&&!done)hud.classList.remove('fired')
+      if(done&&remaining<.69)hud.classList.remove('fired')
+      if(rifle)walk.brace(rifle.update(camera,dt,walk.shoulderAim,walk.shoulderSide,quiet,reduced.matches))
       if(done){
         if(remaining<=0){leave();return}
       }else guidePlayer()

@@ -1,0 +1,51 @@
+import {DoubleSide,Mesh,MeshBasicMaterial,RingGeometry,Vector3,type PerspectiveCamera,type Scene} from 'three/webgpu'
+import {PAVING} from '../../pigeons'
+
+export const interactionRadius=2
+type Point={x:number,z:number}
+type Session={anchor:Point,id:string,near():boolean,distance():number,active:boolean}
+
+// The camera can orbit independently of travel. Use its horizontal basis,
+// including for behind-camera anchors where projection reverses left/right.
+export function bearing(view:Point,dx:number,dz:number){
+  const angle=Math.atan2(view.x*dz-view.z*dx,view.x*dx+view.z*dz)
+  return '↑↗→↘↓↙←↖'[(Math.round(angle*4/Math.PI)+8)%8]!
+}
+
+export function waypoint(scene:Scene,camera:PerspectiveCamera,session:Session){
+  const {anchor,id}=session
+  const material=new MeshBasicMaterial({color:0xffbe47,side:DoubleSide,transparent:true,opacity:.88,depthWrite:false})
+  const ring=new Mesh(new RingGeometry(interactionRadius-.065,interactionRadius,96),material)
+  ring.name='Entry '+id
+  ring.rotation.x=-Math.PI/2
+  ring.position.set(anchor.x,PAVING+.018,anchor.z)
+  ring.visible=false
+  scene.add(ring)
+  const tag=document.createElement('div')
+  tag.className='mission-pin'
+  tag.hidden=true
+  tag.setAttribute('aria-hidden','true')
+  document.body.append(tag)
+  const screen=new Vector3(),forward=new Vector3()
+  function update(feet:Point|undefined,hide=false){
+    ring.visible=!!feet&&!hide&&!session.active
+    tag.hidden=!ring.visible
+    if(!feet||!ring.visible)return
+    const arrived=session.near()
+    material.color.setHex(arrived?0x75ffcf:0xffbe47)
+    camera.getWorldDirection(forward)
+    screen.set(anchor.x,PAVING+2.28,anchor.z).project(camera)
+    // Dock the direction cue instead of drawing through a briefing panel.
+    const x=50+screen.x*50,y=50-screen.y*50
+    const panel=innerWidth>870?x<48&&y<45:y>64
+    const outside=panel||screen.z>1||screen.z<0||Math.abs(screen.x)>.78||Math.abs(screen.y)>.55
+    const arrow=bearing(forward,anchor.x-feet.x,anchor.z-feet.z)
+    const label=(arrived?'✓ ':arrow+' ')+id+(arrived?'':' · '+Math.ceil(session.distance())+' m')
+    if(tag.textContent!==label)tag.textContent=label
+    tag.classList.toggle('arrived',arrived)
+    tag.classList.toggle('edge',outside)
+    tag.style.left=(outside?50:x)+'%'
+    tag.style.top=(outside?22:y)+'%'
+  }
+  return {update,dispose(){tag.remove();ring.removeFromParent();ring.geometry.dispose();material.dispose()}}
+}

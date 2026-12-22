@@ -594,7 +594,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {get shoulderAim(){return !suspended&&rig?.sight.mode==='ots'},beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
+  return {brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return !suspended&&rig?.sight.mode==='ots'},beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }
