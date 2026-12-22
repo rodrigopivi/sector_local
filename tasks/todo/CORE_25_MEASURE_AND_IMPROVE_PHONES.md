@@ -1,0 +1,21 @@
+# CORE_25 — Measure and improve phones
+
+Milestone: A3
+Depends on: CORE_24
+Priority: optional
+Owner: unassigned
+Blocked by: deferred until the owner gives mobile its own time
+
+## Outcome
+
+On 2026-12-22 the owner tried the game on an iPhone. It works, but needs a lot of optimisation. Find out what is slow on a real phone, then improve the largest costs first. The owner has not yet said what bothers them most, so ask before planning.
+
+## Acceptance
+
+- [ ] Measure a physical iPhone before any change: loading time, transfer, frame times against the 30 fps target, memory, heat over ten minutes and touch controls. QA_31's `serve.mjs` shows how to serve a page to a phone over HTTPS.
+- [ ] Agree on targets with the owner, then fix the largest measured costs under cards of their own.
+- [ ] Repeat the same measurements and an owner playtest on the phone. Desktop results do not get worse.
+
+## Evidence and handoff
+
+Pending. Record device, system, revision, commands, results and limits in `tasks/evidence/CORE_25/README.md`.
