@@ -1,0 +1,876 @@
+{
+  "decoder": [
+    {
+      "file": "basis_transcoder.js",
+      "bytes": 57529,
+      "gzip": 15169
+    },
+    {
+      "file": "basis_transcoder.wasm",
+      "bytes": 527333,
+      "gzip": 247619
+    }
+  ],
+  "runs": [
+    {
+      "api": "gpu",
+      "size": 256,
+      "format": "png",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1.3000001907348633
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 9,
+          "format": 1023,
+          "ms": 6.299999713897705
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1
+        },
+        {
+          "key": "timber-color",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.6999998092651367
+        },
+        {
+          "key": "timber-normal",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.8000001907348633
+        },
+        {
+          "key": "timber-orm",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.5
+        },
+        {
+          "key": "iron-color",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.7999997138977051
+        },
+        {
+          "key": "iron-normal",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.9000000953674316
+        },
+        {
+          "key": "iron-orm",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1.0999999046325684
+        }
+      ],
+      "bytes": 674387,
+      "gpu": 3145716,
+      "decode": 13.5,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 1,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.5,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.1999998092651367,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 1.5,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        16.98027613412229
+      ]
+    },
+    {
+      "api": "gpu",
+      "size": 256,
+      "format": "ktx2",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 9,
+          "format": 37808,
+          "ms": 56.30000019073486
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.5999999046325684
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.0999999046325684
+        },
+        {
+          "key": "timber-color",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.200000286102295
+        },
+        {
+          "key": "timber-normal",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.1999998092651367
+        },
+        {
+          "key": "timber-orm",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.0999999046325684
+        },
+        {
+          "key": "iron-color",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1
+        },
+        {
+          "key": "iron-normal",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.4000000953674316
+        },
+        {
+          "key": "iron-orm",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.1999998092651367
+        }
+      ],
+      "bytes": 619380,
+      "gpu": 786672,
+      "decode": 66.09999990463257,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 0.8000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.6999998092651367,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.4000000953674316,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 1.5999999046325684,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        17.90532544378698
+      ],
+      "fallback": {
+        "sillar-color": {
+          "rmse": 0.6247313875903987,
+          "last": [
+            225,
+            211,
+            190
+          ]
+        },
+        "sillar-normal": {
+          "rmse": 3.5869047125156066,
+          "last": [
+            129,
+            130,
+            251
+          ]
+        },
+        "sillar-orm": {
+          "rmse": 0.26569201054255626,
+          "last": [
+            255,
+            212,
+            0
+          ]
+        },
+        "timber-color": {
+          "rmse": 0.4539156625530094,
+          "last": [
+            137,
+            76,
+            47
+          ]
+        },
+        "timber-normal": {
+          "rmse": 0.9820652258110945,
+          "last": [
+            128,
+            127,
+            255
+          ]
+        },
+        "timber-orm": {
+          "rmse": 0.16802930110146216,
+          "last": [
+            255,
+            151,
+            0
+          ]
+        },
+        "iron-color": {
+          "rmse": 0.37585352085702883,
+          "last": [
+            66,
+            62,
+            57
+          ]
+        },
+        "iron-normal": {
+          "rmse": 0.649409412185731,
+          "last": [
+            128,
+            128,
+            255
+          ]
+        },
+        "iron-orm": {
+          "rmse": 0.15553220543374074,
+          "last": [
+            255,
+            118,
+            222
+          ]
+        }
+      }
+    },
+    {
+      "api": "gpu",
+      "size": 512,
+      "format": "png",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.6000003814697266
+        },
+        {
+          "key": "timber-color",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.3999996185302734
+        },
+        {
+          "key": "timber-normal",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.6000003814697266
+        },
+        {
+          "key": "timber-orm",
+          "levels": 10,
+          "format": 1023,
+          "ms": 1.3999996185302734
+        },
+        {
+          "key": "iron-color",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.5
+        },
+        {
+          "key": "iron-normal",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.9000000953674316
+        },
+        {
+          "key": "iron-orm",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3.700000286102295
+        }
+      ],
+      "bytes": 2805686,
+      "gpu": 12582900,
+      "decode": 24.100000381469727,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 0.8000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.299999713897705,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.3000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 2,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        16.857988165680474
+      ]
+    },
+    {
+      "api": "gpu",
+      "size": 512,
+      "format": "ktx2",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 10,
+          "format": 37808,
+          "ms": 59.69999980926514
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 10,
+          "format": 37808,
+          "ms": 4.599999904632568
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3.5
+        },
+        {
+          "key": "timber-color",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3.4000000953674316
+        },
+        {
+          "key": "timber-normal",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3
+        },
+        {
+          "key": "timber-orm",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3
+        },
+        {
+          "key": "iron-color",
+          "levels": 10,
+          "format": 37808,
+          "ms": 2.8000001907348633
+        },
+        {
+          "key": "iron-normal",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3.0999999046325684
+        },
+        {
+          "key": "iron-orm",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3
+        }
+      ],
+      "bytes": 2362016,
+      "gpu": 3145968,
+      "decode": 86.09999990463257,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 1,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.3000001907348633,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.3000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 1.6999998092651367,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        17.347140039447734
+      ],
+      "fallback": {
+        "sillar-color": {
+          "rmse": 0.7238140008066104,
+          "last": [
+            225,
+            211,
+            190
+          ]
+        },
+        "sillar-normal": {
+          "rmse": 3.069633842443823,
+          "last": [
+            129,
+            131,
+            250
+          ]
+        },
+        "sillar-orm": {
+          "rmse": 0.4468389750011497,
+          "last": [
+            255,
+            212,
+            0
+          ]
+        },
+        "timber-color": {
+          "rmse": 0.469575282617092,
+          "last": [
+            137,
+            76,
+            47
+          ]
+        },
+        "timber-normal": {
+          "rmse": 1.023154804507915,
+          "last": [
+            128,
+            127,
+            254
+          ]
+        },
+        "timber-orm": {
+          "rmse": 0.16653182615072037,
+          "last": [
+            255,
+            151,
+            0
+          ]
+        },
+        "iron-color": {
+          "rmse": 0.4697810383995011,
+          "last": [
+            66,
+            62,
+            57
+          ]
+        },
+        "iron-normal": {
+          "rmse": 0.6407976615644023,
+          "last": [
+            128,
+            128,
+            255
+          ]
+        },
+        "iron-orm": {
+          "rmse": 0.11758288334779092,
+          "last": [
+            255,
+            118,
+            222
+          ]
+        }
+      }
+    },
+    {
+      "api": "gl",
+      "size": 256,
+      "format": "png",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1.5
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.9000000953674316
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.9000000953674316
+        },
+        {
+          "key": "timber-color",
+          "levels": 9,
+          "format": 1023,
+          "ms": 0.6999998092651367
+        },
+        {
+          "key": "timber-normal",
+          "levels": 9,
+          "format": 1023,
+          "ms": 5.800000190734863
+        },
+        {
+          "key": "timber-orm",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1
+        },
+        {
+          "key": "iron-color",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1.1999998092651367
+        },
+        {
+          "key": "iron-normal",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1.1000003814697266
+        },
+        {
+          "key": "iron-orm",
+          "levels": 9,
+          "format": 1023,
+          "ms": 1.1999998092651367
+        }
+      ],
+      "bytes": 674387,
+      "gpu": 3145716,
+      "decode": 14.300000190734863,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 1.3000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.5999999046325684,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.3000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 1.6999998092651367,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        16.98027613412229
+      ]
+    },
+    {
+      "api": "gl",
+      "size": 256,
+      "format": "ktx2",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 9,
+          "format": 37808,
+          "ms": 67.2000002861023
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.6999998092651367
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.3000001907348633
+        },
+        {
+          "key": "timber-color",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.0999999046325684
+        },
+        {
+          "key": "timber-normal",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.3000001907348633
+        },
+        {
+          "key": "timber-orm",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.299999713897705
+        },
+        {
+          "key": "iron-color",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.200000286102295
+        },
+        {
+          "key": "iron-normal",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.4000000953674316
+        },
+        {
+          "key": "iron-orm",
+          "levels": 9,
+          "format": 37808,
+          "ms": 1.0999999046325684
+        }
+      ],
+      "bytes": 619380,
+      "gpu": 786672,
+      "decode": 77.90000009536743,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 0.8000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 0.9000000953674316,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 0.6999998092651367,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 0.8999996185302734,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        17.90335305719921
+      ]
+    },
+    {
+      "api": "gl",
+      "size": 512,
+      "format": "png",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 10,
+          "format": 1023,
+          "ms": 7.300000190734863
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3.5
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3
+        },
+        {
+          "key": "timber-color",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.5
+        },
+        {
+          "key": "timber-normal",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3.0999999046325684
+        },
+        {
+          "key": "timber-orm",
+          "levels": 10,
+          "format": 1023,
+          "ms": 1.5
+        },
+        {
+          "key": "iron-color",
+          "levels": 10,
+          "format": 1023,
+          "ms": 2.700000286102295
+        },
+        {
+          "key": "iron-normal",
+          "levels": 10,
+          "format": 1023,
+          "ms": 3.1999998092651367
+        },
+        {
+          "key": "iron-orm",
+          "levels": 10,
+          "format": 1023,
+          "ms": 4.099999904632568
+        }
+      ],
+      "bytes": 2805686,
+      "gpu": 12582900,
+      "decode": 30.90000009536743,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 1.1000003814697266,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.700000286102295,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.3000001907348633,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 1.8999996185302734,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        16.873767258382642
+      ]
+    },
+    {
+      "api": "gl",
+      "size": 512,
+      "format": "ktx2",
+      "maps": [
+        {
+          "key": "sillar-color",
+          "levels": 10,
+          "format": 37808,
+          "ms": 60.89999961853027
+        },
+        {
+          "key": "sillar-normal",
+          "levels": 10,
+          "format": 37808,
+          "ms": 4.200000286102295
+        },
+        {
+          "key": "sillar-orm",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3.1999998092651367
+        },
+        {
+          "key": "timber-color",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3.1000003814697266
+        },
+        {
+          "key": "timber-normal",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3
+        },
+        {
+          "key": "timber-orm",
+          "levels": 10,
+          "format": 37808,
+          "ms": 2.8999996185302734
+        },
+        {
+          "key": "iron-color",
+          "levels": 10,
+          "format": 37808,
+          "ms": 2.6000003814697266
+        },
+        {
+          "key": "iron-normal",
+          "levels": 10,
+          "format": 37808,
+          "ms": 3
+        },
+        {
+          "key": "iron-orm",
+          "levels": 10,
+          "format": 37808,
+          "ms": 2.799999713897705
+        }
+      ],
+      "bytes": 2362016,
+      "gpu": 3145968,
+      "decode": 85.7999997138977,
+      "shared": 3,
+      "sunrise-near": {
+        "submitMs": 1.1000003814697266,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "sunrise-far": {
+        "submitMs": 1.5999999046325684,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "night-near": {
+        "submitMs": 1.1000003814697266,
+        "calls": 53,
+        "triangles": 2817
+      },
+      "night-far": {
+        "submitMs": 1.5999999046325684,
+        "calls": 75,
+        "triangles": 4953
+      },
+      "wetDelta": [
+        0,
+        17.357001972386588
+      ]
+    }
+  ]
+}
