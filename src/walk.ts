@@ -1,3 +1,4 @@
+import { heldPointer } from './heldPointer'
 import {portalMode} from './sanFrancisco/church'
 import type {CameraAccess} from './generative/capabilities'
 import {needsRotation} from './orientation'
@@ -154,11 +155,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     changed=true
     return true
   }
-  let jump=false,stickX=0,stickY=0,pointer:number|undefined
-  function release(){
+  let jump=false,stickX=0,stickY=0
+  const thumb=heldPointer(stick,{accept:e=>(e.type!=='pointerdown' || e.button===0) && !pause.open,start:steer,move:steer,end:centre})
+  function centre(){
     actions.release('pad')
     stick.classList.remove('sprinting')
-    pointer=undefined
     stickX=stickY=0
     stick.style.removeProperty('--x')
     stick.style.removeProperty('--y')
@@ -169,7 +170,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     rig?.sight.release()
     jump=false
     click=undefined
-    release()
+    thumb.release()
+    centre()
   }
   window.addEventListener('blur',clear)
   window.addEventListener('resize',clear)
@@ -409,12 +411,12 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   function bindButton(selector:string,action:Action){
     const button=hud.querySelector<HTMLButtonElement>(selector)!
     button.onpointerdown=e=>{
-      if(e.button!==0 || !player || pause.open)return
-      e.preventDefault()
-      button.setPointerCapture(e.pointerId)
-      actions.press('touch'+e.pointerId,action)
+      if(e.button===0 && player && !pause.open)e.preventDefault()
     }
-    button.onlostpointercapture=e=>actions.release('touch'+e.pointerId)
+    heldPointer(button,{
+      accept:e=>e.type==='pointerdown' && e.button===0 && !!player && !pause.open,
+      start(){actions.press('touch'+selector,action)},move(){},end(){actions.release('touch'+selector)},
+    })
     button.onclick=e=>{
       if(e.detail || !player || pause.open)return
       actions.press(selector,action)
@@ -426,7 +428,6 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   bindButton('.explore','interact')
   bindButton('.brake','back')
   function steer(e:PointerEvent){
-    if(e.pointerId!==pointer)return
     const r=stick.getBoundingClientRect()
     const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
     const distance=Math.hypot(x,y)
@@ -439,14 +440,6 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     stick.style.setProperty('--x',stickX*30+'px')
     stick.style.setProperty('--y',stickY*30+'px')
   }
-  stick.onpointerdown=e=>{
-    if(pointer!==undefined || e.button!==0 || pause.open)return
-    pointer=e.pointerId
-    stick.setPointerCapture(pointer)
-    steer(e)
-  }
-  stick.onpointermove=steer
-  stick.onlostpointercapture=e=>{if(pointer===e.pointerId)release()}
   const down=(action:Action)=>Number(actions.down(action))
   function advance(dt:number,vehicle?:Block){
     if(!player || !rig || suspended)return false
