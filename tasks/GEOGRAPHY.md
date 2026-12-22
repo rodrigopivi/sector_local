@@ -6,9 +6,9 @@ Reconstruct the area from Plaza de Armas north to Zela along Santa Catalina and 
 
 | Card | Outcome | Dependencies |
 |---|---|---|
-| [GEO_01](todo/GEO_01_AUDIT_DOWNTOWN_MAP_SOURCES.md) | Audit downtown map sources | none |
-| [GEO_02](todo/GEO_02_CALIBRATE_THE_CITY_COORDINATE_SYSTEM.md) | Calibrate the city coordinate system | GEO_01, REF_01, REF_06 |
-| [GEO_03](todo/GEO_03_EXTRACT_STREETS_AND_FOOTPRINTS.md) | Extract streets and footprints | GEO_02 |
+| [GEO_01](done/GEO_01_AUDIT_DOWNTOWN_MAP_SOURCES.md) | Audit downtown map sources | none |
+| [GEO_02](done/GEO_02_CALIBRATE_THE_CITY_COORDINATE_SYSTEM.md) | Calibrate the city coordinate system | GEO_01, REF_01, REF_06 |
+| [GEO_03](done/GEO_03_EXTRACT_STREETS_AND_FOOTPRINTS.md) | Extract streets and footprints | GEO_02 |
 | [GEO_04](todo/GEO_04_BUILD_THE_TERRAIN_SURFACE.md) | Build the terrain surface | GEO_02 |
 | [GEO_05](todo/GEO_05_GENERATE_CONNECTED_STREETS.md) | Generate connected streets | GEO_03, GEO_04 |
 | [GEO_06](todo/GEO_06_DERIVE_BLOCKS_AND_PARCELS.md) | Derive blocks and parcels | GEO_05 |
