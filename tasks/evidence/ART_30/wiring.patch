@@ -1,0 +1,37 @@
+--- a/src/pedestrians.ts
++++ b/src/pedestrians.ts
+@@ -8,6 +8,7 @@
+ } from 'three/webgpu'
+ import { stroller, grip } from './residents/stroller'
+ import { layer } from './residents/layers'
++import { castWardrobe, disposeWardrobe, refineMaterials } from './residents/wardrobe'
+ import { createPlaces, gardenPlaces, placeAt } from './residents/places'
+ import type { Reservation } from './generative/motion/seating/seat'
+ import { looks, seeded, type Look } from './residentLooks'
+@@ -962,6 +963,8 @@
+     new MeshStandardMaterial({color:0xffffff,roughness:.77,metalness:0}),
+     new MeshStandardMaterial({color:0xffffff,roughness:.86,metalness:0,vertexColors:true,side:DoubleSide,alphaTest:.3}),
+   ]
++  refineMaterials(materials)
++  const wear=castWardrobe(sim.people.map(p=>p.look))
+   const map=shadowTexture()
+   const shadow=new InstancedMesh(new CircleGeometry(.42,16).rotateX(-Math.PI/2),
+     new MeshBasicMaterial({color:0x000000,transparent:true,opacity:map?1:.22,depthWrite:false,...(map?{map}:{})}),n)
+@@ -988,7 +991,8 @@
+   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
+   let still=false,settled=0
+   function add(i:number,data:M.Data){
+-    const {rig,geometry}=residentMesh(data,sim.people[i]!.look)
++    const {rig,geometry}=residentMesh(data,wear.look(i))
++    wear.finish(i,geometry)
+     const mesh=new SkinnedMesh(geometry,materials)
+     mesh.name='resident'
+     mesh.frustumCulled=false
+@@ -1246,6 +1250,7 @@
+       for(const cart of carts.values())cart.dispose()
+       shadow.geometry.dispose()
+       for(const mat of materials){mat.map?.dispose();mat.dispose()}
++      disposeWardrobe()
+       map?.dispose()
+       ;(shadow.material as MeshBasicMaterial).dispose()
+       shadow.dispose()
