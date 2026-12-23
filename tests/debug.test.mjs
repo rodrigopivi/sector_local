@@ -18,9 +18,9 @@ const {collisionLayout,createTraversal,radius}=await ssr.ssrLoadModule('/src/tra
 const {portalDimensions:LAYOUT}=await ssr.ssrLoadModule('/src/portalStairs.ts')
 const P=await ssr.ssrLoadModule('/src/progression/index.ts')
 const {Group,BufferGeometry}=await import('three/webgpu')
-// CORE_33: the ordinary game opens the café, which cuts the wall and adds its furniture.
+// CORE_33: the ordinary game opens the café and the shop, which cut the walls and add furniture.
 const {openThreshold}=await ssr.ssrLoadModule('/src/traversal.ts')
-openThreshold((await ssr.ssrLoadModule('/src/interiors/cafe.ts')).furnishedCafe().threshold)
+openThreshold((await ssr.ssrLoadModule('/src/interiors/cafe.ts')).furnishedCafe().threshold,(await ssr.ssrLoadModule('/src/interiors/shop.ts')).openShop().threshold)
 await ssr.close()
 
 const BLOCKS=collisionLayout(LAYOUT.bays,LAYOUT.floor).blocks
