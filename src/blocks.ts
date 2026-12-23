@@ -39,7 +39,7 @@ const grid:Seen=x=>x< -44
 const fromPlaza:Seen=(x,z)=>x< -44||z> -112
 const alongAgustin:Seen=(x,z)=>x< -44||(z> -85&&z< -48)
 /** ENV_86. The street runs on from the south side of the square and from General Morán. */
-const onBolognesi:Seen=(x,z)=>x< -44||z>0
+const onBolognesi:Seen=(x,z)=>x< -44||z>-30
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
