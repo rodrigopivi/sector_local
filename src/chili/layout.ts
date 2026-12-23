@@ -84,13 +84,19 @@ function pieces3(line:Line):Piece[]{
 export const river:readonly Knot[]=[[-300,-830,11],[-338.6,-771.3,11],[-393.2,-693.3,12],[-419,-649.2,12.5],[-419.5,-588.9,12.5],[-415.5,-555.7,12.4],[-411.8,-521.6,11],[-412.2,-462.9,11],...(openedMarina?riverOn:[[-410.6,-400.5,11],[-404,-330,11]] as const)]
 /** Surface of the water, falling 1 in 100 to the south. */
 export const waterLevel=(z:number)=>road-16.9-(z+555.7)*.01
+const reaches=river.slice(1).map(([bx,bz,bw],i)=>{const [ax,az,aw]=river[i]!,dx=bx-ax,dz=bz-az;return {ax,az,aw,bw,dx,dz,l:Math.hypot(dx,dz),z0:Math.min(az,bz),z1:Math.max(az,bz)}})
+let lastReach=0
 export function toRiver(x:number,z:number){
-  let d=Infinity,half=12,west=false
-  for(let i=1;i<river.length;i++){
-    const [ax,az,aw]=river[i-1]!,[bx,bz,bw]=river[i]!,dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz)
+  let d=Infinity,half=12,west=false,won=lastReach
+  // The river is asked for hundreds of thousands of times. The piece that was nearest to the last point tells which are too far for this one.
+  const {ax,az,dx,dz,l}=reaches[lastReach]!,u=clamp01(((x-ax)*dx+(z-az)*dz)/l/l),far=Math.hypot(x-ax-u*dx,z-az-u*dz)+1e-6
+  for(let i=0;i<reaches.length;i++){
+    const {ax,az,aw,bw,dx,dz,l,z0,z1}=reaches[i]!
+    if(z0-z>far||z-z1>far)continue
     const t=clamp01(((x-ax)*dx+(z-az)*dz)/l/l),e=Math.hypot(x-ax-t*dx,z-az-t*dz)
-    if(e<d){d=e;half=aw+(bw-aw)*t;west=(x-ax)*dz-(z-az)*dx<0}
+    if(e<d){d=e;half=aw+(bw-aw)*t;west=(x-ax)*dz-(z-az)*dx<0;won=i}
   }
+  lastReach=won
   return {/** Metres from the edge of the water, negative in it. */bank:d-half,west}
 }
 

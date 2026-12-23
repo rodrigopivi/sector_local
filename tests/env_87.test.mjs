@@ -111,6 +111,11 @@ test('no gap in the walls of the slopes, no house on La Marina, and every end of
   }
   for(const [px,pz,name] of [[-300,-308,'Calle Ugarte'],[-300,-191.4,'Calle Moral'],[-330,-70.3,'Calle San Agustín'],[-400,53,'Calle Puente Bolognesi'],[-520,52,'Puente Bolognesi']])assert.equal(marketName(px,pz),name)
 })
+test('the scenery beside the avenue stays small enough for a phone',async()=>{
+  let triangles=0,bytes=0
+  ;(await load('marina/build.ts')).marinaSouth().traverse(o=>{if(o.isMesh){const g=o.geometry;triangles+=g.index.count/3;for(const q of [g.index,...Object.values(g.attributes)])bytes+=q.array.byteLength}})
+  assert.ok(triangles<95000&&bytes<5.5e6,`${triangles} ${bytes}`)
+})
 test('?marinasur=off brings the rails back',async()=>{
   globalThis.location={search:'?play&marinasur=off'}
   const server=await createServer(options)
