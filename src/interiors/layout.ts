@@ -212,11 +212,20 @@ export function interior(plan:Plan,site:Site){
     return {v,opening,room:opening?undefined:plan.rooms.find(r=>holds(r,u,v))}
   }
   return {
-    plan,site,world,local,
+    plan,site,world,local,block,
     /** Ground the building takes. Cut it out of any older wall block with carve. */
     outline:block(bounds),
     walls:walls(plan).map(r=>block(r)),
     fixtures:plan.fixtures.map(f=>({id:f.id,...block(f,f.top)})),
+    /** What is left of an older wall around the building. A wall at another angle may only touch its outer walls. */
+    cut(wall:Block):Block[]{
+      const {u,v}=local(wall),{left,right,far,near}=bounds
+      const cos=Math.abs(wall.c*c+wall.s*s),sin=Math.abs(wall.s*c-wall.c*s),square=sin<1e-9
+      const du=wall.w*cos+wall.d*sin,dv=wall.w*sin+wall.d*cos,skin=square?0:plan.wall
+      if(u+du<=left+skin || u-du>=right-skin || v+dv<=far+skin || v-dv>=near)return [wall]
+      if(!square)throw Error(`Interior ${plan.id}: a wall crosses it at an angle`)
+      return carve({left:u-wall.w,right:u+wall.w,far:v-wall.d,near:v+wall.d},[bounds]).map(r=>({...block(r),top:wall.top}))
+    },
     /** Covered ground, wall tops included. Everything here stays dry. */
     roofs:carve(bounds,open).map(r=>block(r)),
     spots:plan.spots.map(({id,kind,u,v,look})=>{

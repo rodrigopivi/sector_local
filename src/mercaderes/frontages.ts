@@ -48,6 +48,12 @@ const remaining=runs.filter(r=>r.block!==1).flatMap(({block,side,a,b,nx,nz})=>{
   })
 })
 export const parcels=[...blockOne.parcels,...remaining]
+/**
+ * ENV_62. A display front whose first shop can be entered. The room fills the
+ * lot behind the first window and the door, up to `right`, under `ceiling`.
+ * Behind it, interiors/shop.ts draws the leaves, the walls and the glass.
+ */
+export type WalkIn={readonly parcel:typeof parcels[number],readonly right:number,readonly ceiling:number}
 type Face=Pick<typeof parcels[number],'x'|'z'|'nx'|'nz'|'width'>
 // u follows the elevation, v is positive towards the street.
 function frame(m:StreetBatch,g:StreetBatch,{x,z,nx,nz}:Face){
@@ -157,11 +163,15 @@ function bank(m:StreetBatch,g:StreetBatch,f:Face){
 
 // A continuous recessed shop row or a low row of painted folding shutters.
 // Keep the first entrance clear regardless of the width of the last bay.
-function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan){
+function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan,walkIn?:WalkIn){
   const {box,pane}=frame(m,g,f)
   const {width:w,h,seed,color}=f,closed=f.style==='shutters'
   const n=plan?.bays??Math.max(2,Math.round(w/4.1)),pitch=w/n
-  box(0,h/2,-.97,w,h,.25,color,'ashlar')
+  if(walkIn){
+    const {right:r,ceiling:c}=walkIn
+    box((r+w/2)/2,h/2,-.97,w/2-r,h,.25,color,'ashlar')
+    box((r-w/2)/2,(c+h)/2,-.97,w/2+r,h-c,.25,color,'ashlar')
+  }else box(0,h/2,-.97,w,h,.25,color,'ashlar')
   box(0,(h+3.52)/2,-.22,w,h-3.52,.48,color,'head')
   box(0,h-.23,.145,w,.19,.34,cream)
   box(0,h-.49,.07,w,.095,.22,0xbeaf96)
@@ -176,10 +186,13 @@ function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:Return
       box(t,.29,.055,b,.58,.09,0x827667,'plinth')
       box(u+s*(d/2+.05),1.88,.05,.1,3.2,.12,cream)
     }
-    box(u,.06,-.32,d,.12,.72,0x938579,'sill')
+    // People walk in over a flush floor. The sill, the backing and the drawn leaves go.
+    const through=walkIn && i<=entry
+    if(!through || i!==entry)box(u,.06,-.32,d,.12,.72,0x938579,'sill')
     pane(u,3.09,-.43,d,.73,!closed)
     box(u,2.72,-.27,d,.12,.36,tint)
-    if(i===entry||closed){
+    if(through && i===entry){}
+    else if(i===entry||closed){
       const pieces=i===0?2:6
       for(let j=0;j<pieces;j++){
         const a=u+d*((j+.5)/pieces-.5)
@@ -191,8 +204,8 @@ function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:Return
       // ENV_58: each window is dressed for the trade on the sign of its
       // half of the front, behind that trade's own stall riser and bars.
       const lit=(seed+i)%3!==0
-      pane(u,1.55,-.46,d,2.31,lit)
-      dress(m,f,u,d,tradeOf(seed,i,n,entry),windowSeed(stockSeed,f.x,i),(i+seed)%2?-1:1,lit)
+      if(!through)pane(u,1.55,-.46,d,2.31,lit)
+      dress(m,f,u,d,tradeOf(seed,i,n,entry),windowSeed(stockSeed,f.x,i),(i+seed)%2?-1:1,lit,through)
       box(u,2.61,-.22,d-.25,.043,.07,0xffdda2)
     }
     if(closed)for(let j=-3;j<=3;j++)box(u+j*d/8,3.1,-.29,.032,.67,.046,iron)
@@ -209,7 +222,7 @@ function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:Return
 
 // One shop window: stall riser, glazing bars and the goods from displays.ts,
 // all in the block's masonry batch. Lit windows glow on joinery and panels.
-function dress(m:StreetBatch,f:typeof parcels[number],u:number,d:number,trade:Trade,seed:number,mirror:number,lit:boolean){
+function dress(m:StreetBatch,f:typeof parcels[number],u:number,d:number,trade:Trade,seed:number,mirror:number,lit:boolean,through=false){
   const {riser,tint,stone,panels,bars,rails}=FRONTS[trade]
   // A lit window warms its joinery and panels at every height: the spill
   // reaches full strength for anything above lightY (streetFacade.ts).
@@ -228,7 +241,7 @@ function dress(m:StreetBatch,f:typeof parcels[number],u:number,d:number,trade:Tr
     }
   }
   // Close the gap under the lit backing above a low riser.
-  if(riser<.395)box(u,(riser+.4)/2,-.44,d,.4-riser,0,stone??tint)
+  if(riser<.395 && !through)box(u,(riser+.4)/2,-.44,d,.4-riser,0,stone??tint)
   // Joinery seen only from the street: no backs, and no caps on the bars.
   box(u,riser+.015,-.06,d,.03,.05,tint,'surround')
   for(const b of bars)box(u+b*d,(riser+2.66)/2,-.055,.04,2.66-riser,.035,tint,'surround')
@@ -341,11 +354,11 @@ function stucco(m:StreetBatch,g:StreetBatch,f:Face){
   }
 }
 
-export function customFront(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan){
+export function customFront(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan,walkIn?:WalkIn){
   switch(f.style){
     case 'bank':bank(m,g,f);return true
     case 'iron':balconyCorner(m,g,f);return true
-    case 'display':case 'shutters':shops(m,g,f,signs,stockSeed,plan);return true
+    case 'display':case 'shutters':shops(m,g,f,signs,stockSeed,plan,walkIn);return true
     case 'peach':stucco(m,g,f);return false
     default:return false
   }

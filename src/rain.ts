@@ -390,7 +390,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   }
   function audible(x:number,z:number){
     // ENV_61. Under the cafe roof the rain is heard through the door.
-    const room=currentThreshold()?.acoustics?.({x,z})
+    const room=currentThreshold({x,z})?.acoustics?.({x,z})
     if(room?.shelter){
       const street=.18+.82*Math.max(0,Math.min(1,clearance(x,Math.max(z,room.z))+.3))
       const through=.16+.62*room.door/(1+.09*((x-room.x)**2+(z-room.z)**2))
