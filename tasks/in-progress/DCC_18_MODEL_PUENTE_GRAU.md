@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: REF_17
 Priority: optional
 Owner: iris
-Writes: assets-source/puente-grau, src/bridge, README.md, tests, tasks/evidence/DCC_18
+Writes: assets-source/blender/architecture/puenteGrau, tools/blender/puenteGrau, src/bridge, README.md, tests, tasks/evidence/DCC_18
 Blocked by: none
 
 ## Outcome
