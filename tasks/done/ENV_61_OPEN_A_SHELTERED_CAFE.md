@@ -27,6 +27,6 @@ From ENV_60: light the player inside at night, let light fall from the open door
 
 22 December 2026, commit e6d0c81. [Report](../evidence/ENV_61/README.md). `?play&interiors` opens a furnished café with warm light, a dry floor, muffled rain and a door sound. The ordinary map is unchanged.
 
-Checked again on top of ART_30 and CORE_31: residents with the new clothing take the room's light on both renderers. npm test: 1,040 passed, 1 failed, 7 skipped. The failure was the bicycle CPU comparison of CORE_32. That file was then run alone.
+Checked again on top of ART_30 and CORE_31: residents with the new clothing take the room's light on both renderers. npm test: 1,040 passed, 1 failed, 7 skipped. The failure was the bicycle CPU comparison of CORE_32. It failed again when that file was run alone (9.45 ms riding, 5.23 walking), so load does not explain it. CORE_32 looks for the cause. This card does not change riding in the ordinary map.
 
 Accepted with limits. Frame times, a physical phone and Rodrigo's eye and ear are pending. The room is invented. Residents cannot enter until ART_24. Looking steeply down inside raises the camera to 4.7 m and the triangles from about 2 to 8 million, because the city's height rule draws more from up there.
