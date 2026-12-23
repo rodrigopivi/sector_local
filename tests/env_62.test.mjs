@@ -16,6 +16,7 @@ const {approach,problems}=await load('/src/interiors/layout.ts')
 const {furnishedCafe}=await load('/src/interiors/cafe.ts')
 const {buildShop,openShop,shopGlow,shopPlan,shopShade,shopSite,walkIn}=await load('/src/interiors/shop.ts')
 const {activeGlow,cafeGlow,doorway,enter,indoors}=await load('/src/interiors/shelter.ts')
+const {hideDistant}=await load('/src/interiors/distant.ts')
 const {placeOn,shopByDefault}=await load('/src/places.ts')
 const {createRain,clearance}=await load('/src/rain.ts')
 const {pavingVisibility}=await load('/src/rainVisibility.ts')
@@ -243,4 +244,25 @@ test('the shop is light and builds the same every time',t=>{
   const a=count(built(t)),b=count(built(t))
   assert.deepEqual(a,b)
   assert.ok(a.draws<=12 && a.triangles<50000,`${a.draws} draws ${a.triangles} triangles`)
+})
+
+test('distant streets rest only well inside a room, and come back before the door',()=>{
+  const scene=new Scene(),camera=new PerspectiveCamera(),market=new Object3D(),avenue=new Object3D(),park=new Object3D(),church=new Object3D(),arcade=new Object3D()
+  park.name='Jardines';church.name='Basílica Catedral de Arequipa';arcade.name='Flores'
+  scene.add(market,avenue,park,church,arcade)
+  let preparing=false
+  scene.onBeforeRender=()=>{market.visible=avenue.visible=true}
+  hideDistant(scene,camera,()=>preparing,market,[avenue])
+  const look=(x,y,z)=>{camera.position.set(x,y,z);scene.onBeforeRender();return [market,avenue,park,church,arcade].map(o=>+o.visible).join('')}
+  enter(cafeGlow)
+  // The street wall of the cafe ends at Z -126.4.
+  assert.equal(look(10.5,2,-120),'11111');assert.equal(look(10.5,2,-127.6),'11111')
+  assert.equal(look(10.5,2,-127.8),'00010')
+  // It comes back a little nearer to the door than it went, so standing there does not flicker.
+  assert.equal(look(10.5,2,-127.4),'00010');assert.equal(look(10.5,2,-127.2),'11111');assert.equal(look(10.5,2,-127.6),'11111')
+  assert.equal(look(10.5,9,-130),'11111');assert.equal(look(20,2,-130),'11111')
+  preparing=true;assert.equal(look(10.5,2,-130),'11111');preparing=false
+  enter(shopGlow)
+  const p=at(-1,-4);assert.equal(look(p.x,2,p.z),'10001')
+  enter(cafeGlow);assert.equal(look(10.5,2,-100),'11111')
 })

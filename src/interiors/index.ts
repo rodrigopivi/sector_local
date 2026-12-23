@@ -7,6 +7,7 @@ import type {Maps} from './doors'
 import {placeOn} from '../places'
 import {activeGlow,cafeGlow,display,enter,reveal,type Glow} from './shelter'
 export {buildCafe,furnish,furnishedCafe} from './cafe'
+export {hideDistant} from './distant'
 export {doorImage,reveal,spill} from './shelter'
 
 /** The shop, if it is open. Without it the street stays as it was. */

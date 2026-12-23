@@ -152,6 +152,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   }
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
+  // Well inside a room, the distant streets are neither drawn nor cast shadows.
+  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[])])
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
     // them before distant draws without relaxing normal arcade culling.
