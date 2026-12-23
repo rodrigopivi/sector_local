@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: REF_15
 Priority: optional
 Owner: iris
-Writes: src/jerusalen, src/streets.ts, src/barriers.ts, src/plaza.ts, src/traversal.ts, src/rainVisibility.ts, src/pedestrians.ts, src/mercaderes/layout.ts, src/sanFrancisco/layout.ts, src/sanFrancisco/route.ts, src/sanFrancisco/traffic.ts, src/sanFrancisco/frontages.ts, tests/env_69.test.mjs, tasks/evidence/ENV_69
+Writes: src/jerusalen, src/streets.ts, src/barriers.ts, src/plaza.ts, src/traversal.ts, src/rainVisibility.ts, src/pedestrians.ts, src/mercaderes/layout.ts, src/mercaderes/route.ts, src/mercaderes/build.ts, src/mercaderes/frontages.ts, src/rain.ts, src/sanFrancisco/layout.ts, src/sanFrancisco/route.ts, src/sanFrancisco/traffic.ts, src/sanFrancisco/frontages.ts, tests/env_69.test.mjs, tasks/evidence/ENV_69
 Blocked by: none
 
 ## Outcome
