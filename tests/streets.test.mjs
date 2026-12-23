@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 import { MeshStandardMaterial, Raycaster, Texture, Vector3 } from 'three/webgpu'
 
+// These are the four invented corners. The open one has its own test in env_74.
+globalThis.location={search:'?moran=off'}
+
 test('street corners keep the crossings clear and step back to a visible far block',async t=>{
   const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
   t.after(()=>server.close())

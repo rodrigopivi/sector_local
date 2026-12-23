@@ -1,6 +1,8 @@
 import {blockOne} from './generative/architecture/block'
 import {market,marketFloor,marketRoute} from './mercaderes/route'
 import {opened,openedNorth,openedZela} from './jerusalen/mode'
+import {openedMoran} from './moran/mode'
+import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
 import {linkAt,links,linkFloor} from './crossStreets/layout'
@@ -40,6 +42,7 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
   if(opened&&inJerusalen(x,z))return jerusalenClearance(x,z)-.45
+  if(openedMoran&&inMoran(x,z))return moranClearance(x,z)-.45
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
     if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-(x<seam.x?1.25:blockOne.shelter)
     return marketClearance(market.section(x),z)
@@ -75,12 +78,14 @@ export function passageClearance(x:number,z:number){
 
 /** Metres to the north rail of a crossing. Jerusalén has none once it is open. */
 const north1=(j:typeof market.crossings[number],z:number)=>opened&&j===market.crossings[0]?Infinity:z-j.z0
+/** The same to its south rail. San Juan de Dios has none once it is open. */
+const south1=(j:typeof market.crossings[number],z:number)=>openedMoran&&j===market.crossings[0]?Infinity:j.z1-z
 function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
   // The opened corner is wider on its north side. Closed, both edges agree.
   const corner=market.crossings[0]!
   const mouth=x>corner.x1&&x<=corner.north1?Math.min(corner.north1-x,north1(corner,z),south-z):-Infinity
   const lane=Math.max(Math.min(z-north,south-z),mouth)
-  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,north1(j,z),j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
+  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,north1(j,z),south1(j,z)):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
@@ -127,7 +132,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const open=opened?jerusalenFloor(x,z):undefined
+    const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)
     const offset=open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
@@ -190,6 +195,14 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
       if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
     }
   }
+  if(openedMoran)for(const [x0,x1,z0,z1] of [[70,178,48,64],[177,191,-48,78],[191,208,58,65]] as const){
+    const n=Math.round((x1-x0)*(z1-z0)*3.8)
+    for(let i=0;i<n;i++){
+      if(i%256===0)yield
+      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
+      if(inMoran(x,z)&&moranClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+    }
+  }
   const geo=new BufferGeometry()
   geo.setAttribute('position',new Float32BufferAttribute(positions,3))
   geo.setAttribute('drop',new Float32BufferAttribute(params,4))
@@ -250,6 +263,8 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const column=p.x.min(173).add(67).mul(10).add(p.x.sub(173).max(0).mul(4))
   const coverage=texture(mask,vec2(column.div(3920),p.y.add(129).div(86))).r
   const exposure=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
+    // South of the mask, only the open streets have paving past the plaza's corner.
+    .max(openedMoran?p.x.smoothstep(66,74).mul(p.y.smoothstep(-49.5,-48.5)):float(0))
   const exposed=exposure.mul(wetness)
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){

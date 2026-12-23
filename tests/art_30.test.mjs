@@ -124,15 +124,15 @@ test('the crowd in the game wears the finish, and so do the residents behind ?je
     ;({compactGeometry}=await opened.ssrLoadModule('/src/compact.ts'))
   }finally{delete globalThis.location;await opened.close()}
   const more=Q.crowdSimulation(flags).people.map(p=>p.look)
-  assert.equal(more.length,156)
+  assert.equal(more.length,165)
   // Appending people leaves everyone already in town as they were.
   const all=W.castWardrobe(more)
   cast.forEach((_,i)=>assert.deepEqual(all.look(i),wear.look(i)))
   const crowd=Q.pedestrians({...flags,data})
   try{
     for(let i=0;i<600 && !crowd.ready;i++)await new Promise(r=>setTimeout(r,20))
-    assert.equal(crowd.meshes.filter(Boolean).length,156)
-    for(let i=0;i<156;i++){
+    assert.equal(crowd.meshes.filter(Boolean).length,165)
+    for(let i=0;i<165;i++){
       const g=crowd.meshes[i].geometry,{geometry:plain}=P.residentMesh(data,all.look(i))
       all.finish(i,plain)
       compactGeometry(plain)

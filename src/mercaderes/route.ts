@@ -1,6 +1,8 @@
 import {mercaderes,seam} from './layout'
 import {opened,sunatCorner} from '../jerusalen/mode'
 import {jerusalenFloor,jerusalenName} from '../jerusalen/layout'
+import {openedMoran} from '../moran/mode'
+import {moranFloor,moranName} from '../moran/layout'
 
 // Allow an extra north-side furniture band beyond the wide plaza return.
 const bay={north:5.6}
@@ -13,6 +15,10 @@ export function marketFloor(x:number,z:number){
     const y=jerusalenFloor(x,z)
     if(y!==undefined)return y
   }
+  if(openedMoran){
+    const y=moranFloor(x,z)
+    if(y!==undefined)return y
+  }
   if(x<=seam.x||x>marketRoute.face)return undefined
   return marketRoute.floor(x,z)
 }
@@ -20,10 +26,12 @@ export function marketFloor(x:number,z:number){
 export function marketName(x:number,z:number){
   const open=opened?jerusalenName(x,z):undefined
   if(open)return open
+  const south=openedMoran?moranName(x,z):undefined
+  if(south)return south
   if(marketFloor(x,z)===undefined)return undefined
-  const {junction:j,north,south}=market.section(x)
+  const {junction:j,north,south:near}=market.section(x)
   if(j && z<north)return 'Calle '+j.north
-  if(j && z>south)return 'Calle '+j.south
+  if(j && z>near)return 'Calle '+j.south
   return 'Calle Mercaderes'
 }
 

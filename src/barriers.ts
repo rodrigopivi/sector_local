@@ -4,6 +4,8 @@ import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
 import {opened,openedNorth,openedZela} from './jerusalen/mode'
 import {closures as jerusalenClosures} from './jerusalen/layout'
+import {openedMoran} from './moran/mode'
+import {closures as moranClosures,thomas} from './moran/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
   MeshStandardMaterial, Vector3, type BufferGeometry,
@@ -14,9 +16,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 // the axis normal to the rail, its coordinate and the two ends along the rail.
 export const exits=[
   {axis:'x',at:-65,lo:-74,hi:-55.8},
-  ...marketRoute.closures.filter(e=>!(opened&&e===market.crossings[0]!.returns[0])),
+  ...marketRoute.closures.filter(e=>!(opened&&e===market.crossings[0]!.returns[0])&&!(openedMoran&&e===market.crossings[0]!.returns[1])),
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
-  {axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66},
+  ...(openedMoran?[thomas,...moranClosures]:[{axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66}] as const),
   ...district.closures.filter(e=>e.id.endsWith('-east')&&!(opened&&e.id==='moral-east')&&!(openedNorth&&e.id==='ugarte-east')&&!(openedZela&&e.id==='zela-east')),...westClosures,
   ...(opened?jerusalenClosures:[]),
 ] as const

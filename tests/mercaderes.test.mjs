@@ -107,10 +107,10 @@ test('the full scenery builds and lights every block without querying beyond Col
   }
 })
 
-test('all five closed arms have wet paving, named returns, side walls and a retreat from each barrier',()=>{
+test('all four closed arms have wet paving, named returns, side walls and a retreat from each barrier',()=>{
   const mesh=new Mesh(marketPaving())
-  // CORE_33: Jerusalén itself is open and has its own tests in env_69.
-  for(const j of market.crossings.slice(0,3))for(const d of j===market.crossings[0]?[1]:[-1,1]){
+  // Jerusalén (CORE_33) and San Juan de Dios (ENV_74) are open. Their tests are in env_69 and env_74.
+  for(const j of market.crossings.slice(1,3))for(const d of [-1,1]){
     const p=player(j.x,j.z)
     for(let i=0;i<50;i++)p.step(.1,0,d,true)
     near(p.feet.z,(d<0?j.z0:j.z1)-d*(.36+radius),.02)

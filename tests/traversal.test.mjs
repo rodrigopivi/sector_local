@@ -40,7 +40,7 @@ test('walk around the fountain, climb the central steps and return from the orga
     near(p.feet.y,.055)
   }
 })
-test('all thirteen road barriers stop the capsule including during a sprint jump',()=>{
+test('all road barriers stop the capsule including during a sprint jump',()=>{
   for(const {axis,at,lo,hi} of exits){
     const along=axis==='x'?'z':'x',s=axis==='x' && hi<-150?Math.sign(at-65):Math.sign(at)
     for(const distance of [lo+1,(lo+hi)/2,hi-1]){
@@ -131,7 +131,8 @@ test('both lateral Cathedral entrances allow returning through the gates',()=>{
 })
 
 test('diagonal sprints into the four street corners leave a clear return',()=>{
-  for(const [x,z] of [[-61.9,-74],[71.6,-72],[-56,57],[66,58]]){
+  // The fourth is the railing of La Compañía beside its rail (ENV_74).
+  for(const [x,z] of [[-61.9,-74],[71.6,-72],[-56,57],[78,64]]){
     const sx=Math.sign(x),sz=Math.sign(z)
     const start={x:x-sx*4,z:z-sz*4}
     const p=player(start)
