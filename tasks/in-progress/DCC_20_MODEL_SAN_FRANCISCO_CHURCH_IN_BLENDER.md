@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: DCC_18, QA_32
 Priority: optional
 Owner: iris-c
-Writes: assets-source/blender/architecture/sanFrancisco, tools/blender/sanFrancisco, src/sanFrancisco, references/san-francisco, tests/dcc_20.test.mjs, tasks/evidence/DCC_20
+Writes: assets-source/blender/architecture/sanFrancisco, tools/blender/sanFrancisco, src/sanFrancisco, references/san-francisco, tests/dcc_20.test.mjs, tests/sanFranciscoChurch.test.mjs, tests/sanFranciscoIntegration.test.mjs, tests/sanFranciscoLayout.test.mjs, tests/portalStairs.test.mjs, tasks/evidence/DCC_20
 Blocked by: none
 
 ## Outcome

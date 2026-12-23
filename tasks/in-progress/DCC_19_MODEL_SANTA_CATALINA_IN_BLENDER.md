@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: DCC_18
 Priority: optional
 Owner: iris-b
-Writes: assets-source/blender/architecture/santaCatalina, tools/blender/santaCatalina, src/santaCatalina, references/santa-catalina, tests/dcc_19.test.mjs, tasks/evidence/DCC_19
+Writes: assets-source/blender/architecture/santaCatalina, tools/blender/santaCatalina, src/santaCatalina, references/santa-catalina, tests/dcc_19.test.mjs, tests/santaCatalina.test.mjs, tasks/evidence/DCC_19
 Blocked by: none
 
 ## Outcome
