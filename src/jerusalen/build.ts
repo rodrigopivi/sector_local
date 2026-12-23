@@ -8,7 +8,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {shopSigns} from '../santaCatalina/shops'
 import {district} from '../sanFrancisco/contracts'
-import {design,part} from '../northPilot/build'
+import {design,drawDesign,part} from '../northPilot/build'
 import {cycle,fromRoad,height,inside,kerbs,outline,start,street,wallAt,walls,type XZ} from './layout'
 
 /** Fronts shorter than this are the returns between two houses. */
@@ -16,15 +16,17 @@ const shortest=3.4
 type Wall=Parameters<typeof part>[0]
 const middle=(w:{a:XZ,b:XZ,nx:number,nz:number,length:number}):Wall=>
   ({x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2,nx:w.nx,nz:w.nz,width:w.length})
-export const houses=walls.flatMap((w,i)=>{
-  if(w.length<shortest)return []
+type House=ReturnType<typeof design>&{id:string,street:typeof walls[number]['street'],wall:Wall,left:boolean,right:boolean}
+export const houses:House[]=[]
+for(const [i,w] of walls.entries()){
+  if(w.length<shortest)continue
   const n=Math.max(1,Math.round(w.length/10.5)),size=w.length/n
-  return Array.from({length:n},(_,k)=>{
+  for(let k=0;k<n;k++){
     const wall=part(middle(w),k*size,(k+1)*size),id=`jerusalen.${w.street}.${w.side}.${i}.${k}`
-    // One house in three may stay low, so the skyline steps as it does elsewhere.
-    return {id,street:w.street,wall,left:k===0,right:k===n-1,...design(id,size,42,(i*2+k)%3?2:1)}
-  })
-})
+    // One house in three stays low, so the skyline steps as it does elsewhere.
+    houses.push({id,street:w.street,wall,left:k===0,right:k===n-1,...design(id,size,42,(i*2+k)%3?2:1,houses.slice(-2),(i*2+k)%3?2:1)})
+  }
+}
 
 type Batch=ReturnType<typeof streetBatch>
 type Parts=Record<'stone'|'glass'|'signs',BufferGeometry[]>
@@ -59,7 +61,7 @@ export function jerusalenBuildings(source:MeshStandardMaterial){
       // The sill is 12 cm above the base of the wall, 6 cm above the sidewalk.
       const base=at(h.door)-.06
       add(parts,base,(m,g,s)=>{
-        facadeWriter(m,g,true,s,true)(x,z,nx,nz,width,h.height,h.seed,true,0,h.wash,undefined,h.plan)
+        drawDesign(m,g,s,h.wall,h)
         // Hold the mass back at the ends of a front, clear of the windows round the corner.
         const l=h.left?1.6:0,e=h.right?1.6:0,shift=(l-e)/2
         m.box(x-4*nx+nz*shift,h.height/2-.15,z-4*nz-nx*shift,nx,nz,width-l-e,h.height,6,h.wash,'ashlar')
