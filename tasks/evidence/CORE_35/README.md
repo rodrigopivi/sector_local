@@ -37,7 +37,7 @@ Game ready, one run each: 5.1 s before and 4.9 s after on WebGPU, 10.7 and 6.6 s
 
 ## Tests
 
-`tests/core_35.test.mjs`: values stay within one step of sixteen bits, bright colours are not cut off, shared data stays shared, changing and instanced data is untouched, and a released street keeps its marks. All test files: 1,091 passed, 0 failed, 7 skipped (they need Blender or private files). One test in `art_30.test.mjs` compared residents with unpacked data and now packs both sides. It was rerun alone after that change, not with the full set.
+`tests/core_35.test.mjs`: values stay within one step of sixteen bits, bright colours are not cut off, shared data stays shared, changing and instanced data is untouched, and a released street keeps its marks. All test files: 1,091 passed, 0 failed, 7 skipped (they need Blender or private files). One test in `art_30.test.mjs` compared residents with unpacked data and now packs both sides. The first merge went to main with that test unfinished: it loaded the packer from a server that was already closed, and the runner counts that as cancelled, not failed. The next commit corrects it, and the full set was run again with nothing cancelled.
 
 ## Limits
 

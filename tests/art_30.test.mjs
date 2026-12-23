@@ -118,9 +118,11 @@ test('the crowd in the game wears the finish, and so do the residents behind ?je
   const flags={market:true,west:true}
   globalThis.location={search:'?play&jerusalen'}
   const opened=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
-  let Q
-  try{Q=await opened.ssrLoadModule('/src/pedestrians.ts')}finally{delete globalThis.location;await opened.close()}
-  const {compactGeometry}=await server.ssrLoadModule('/src/compact.ts')
+  let Q,compactGeometry
+  try{
+    Q=await opened.ssrLoadModule('/src/pedestrians.ts')
+    ;({compactGeometry}=await opened.ssrLoadModule('/src/compact.ts'))
+  }finally{delete globalThis.location;await opened.close()}
   const more=Q.crowdSimulation(flags).people.map(p=>p.look)
   assert.equal(more.length,148)
   // Appending people leaves everyone already in town as they were.
