@@ -1,0 +1,22 @@
+# CORE_35 — Store colours and normals compactly
+
+Milestone: A3
+Depends on: CORE_34
+Priority: optional
+Owner: unassigned
+Writes: src/compact.ts, src/plaza.ts, src/residentAssets.ts, src/pedestrians.ts, src/cathedral.ts, src/cities/arequipa/start.ts, tests/core_35.test.mjs, tasks/evidence/CORE_35
+Blocked by: none
+
+## Outcome
+
+The city's geometry holds 373 MB with phone settings. About 139 MB of it are colours and normals kept as 32-bit numbers. Sixteen bits show the same picture. Reduce the memory before the next phone test, without changing anything a player sees.
+
+## Acceptance
+
+- [ ] Colours and normals of the static city and the residents use 16 bits. Anything that is changed or read while the game runs keeps working.
+- [ ] The same views before and after differ no more than two equal runs do, by day and at night on both renderers.
+- [ ] Report graphics memory before and after on both renderers, and the time to start. State that no phone was used. Run npm test.
+
+## Evidence and handoff
+
+Pending. Save the tested revision, checks, measurements, limitations and next integration step in `tasks/evidence/CORE_35/README.md`.
