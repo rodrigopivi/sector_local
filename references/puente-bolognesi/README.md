@@ -12,7 +12,7 @@
 4. The photographs below.
 5. [Heritage 7(7):158](https://www.mdpi.com/2571-9408/7/7/158) gives 1608 and flood damage, but no dimensions.
 
-"Scaled" means read from the 2001 elevations, enlarged, with the 75 m of source 1 as scale. The scan is turned by about half a degree. The north and south elevations, which are turned in opposite directions along the bridge, were used to remove it. They then agree within 0.1 m on arch tops and deck.
+"Scaled" means read from the 2001 elevations, enlarged, with the 75 m of source 1 as scale. The scan is turned by about half a degree. Comparing the bridge seen from the south and from the north removes that. Both then agree within 0.1 m on arch tops and deck.
 
 ## Dimensions
 
@@ -31,9 +31,9 @@
 | Round foot with a cone, south | pillar 1 | elevation and photograph | good |
 | Pointed feet, north side | pillars 1 and 2, standing out about 2.0 and 3.4 m with their base | plan. No open photograph | medium |
 | Railing | iron, about 1.05 m, wooden-looking handrail | photograph, height scaled | medium |
-| Lamps | 5 on each side, 18 to 20 m apart, top 4.65 m above the road | elevations, photograph | good |
+| Lamps | 18 to 20 m apart, places from the 2001 elevations. Those show them on both sides, 4.65 m tall. The later photograph shows them on the north side only, about 6.4 m tall. We follow the photograph | both | places good, height ±0.5 m |
 | Stone | sillar. The third arch was rebuilt in brick after 1868 | written, photograph | high |
-| Years | begun 1577, finished 1608 (Wikipedia and Heritage). Source 1 also says 1549 to 1550. Towers after the flood of 1790 | written | sources disagree |
+| Years | begun 1577, finished 1608 (popular accounts, 1608 also in source 5). Source 1 also says 1549 to 1550. Towers after the flood of 1790 | written | sources disagree |
 
 ## Levels, from the road at the east end of the bridge
 
