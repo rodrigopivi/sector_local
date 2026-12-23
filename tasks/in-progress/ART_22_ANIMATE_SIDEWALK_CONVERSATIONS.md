@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ART_21
 Priority: optional
-Owner: unassigned
+Owner: iris-2
 Writes: src/pedestrians.ts, src/life/gestures.ts, src/life/conversations.ts, src/sanFrancisco/route.ts, tests/art_22.test.mjs, tasks/evidence/ART_22
 Blocked by: none
 
