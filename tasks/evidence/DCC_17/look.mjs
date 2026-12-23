@@ -9,6 +9,7 @@ const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--ena
 try{const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('PAGE',e.message));const seen={};p.on('console',m=>{if(['error','warning'].includes(m.type())){const t=m.text().slice(0,200);if(!seen[t]){seen[t]=1;console.log('LOG',t)}}})
 if(gl)await p.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
 await p.goto(`http://127.0.0.1:${port}/?play&quality=high`);await p.waitForFunction(()=>window.__game?.walk.feet,null,{timeout:90000})
+if(flags.includes('sunset'))await p.getByText('Ocaso',{exact:true}).first().click()
 if(flags.includes('night'))await p.getByText('Noche',{exact:true}).first().click()
 if(flags.includes('rain')){await p.getByText('Lluvia',{exact:true}).first().click({timeout:90000});await p.waitForTimeout(8000)}
 console.log('backend',await p.evaluate(()=>window.__game.renderer?.backend?.constructor?.name??document.querySelector('canvas').dataset.backend??'?'))

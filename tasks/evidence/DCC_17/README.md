@@ -6,6 +6,8 @@
 
 ![Day, WebGPU](day.jpg)
 
+![Sunset, WebGPU](sunset.jpg)
+
 ![Night, WebGL 2](night-webgl.jpg)
 
 ## Source
@@ -30,7 +32,7 @@
 - **Drawing rules:** 128 views by day look the same as with everything drawn.
 - **All test files:** 1,119 passed, 0 failed, 0 cancelled, 7 skipped.
 
-The pictures and the loading check were made just before the last fix, which only gives a few faces of the yard door their plain stone.
+Day and sunset were seen on WebGPU, sunset and night on WebGL 2. The night pictures, the loading check and the drawing rules ran just before the last fix, which only gives a few faces of the yard door their plain stone.
 
 ## Cost
 
