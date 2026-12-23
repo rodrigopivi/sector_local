@@ -95,7 +95,7 @@ I recommend moving the game's east corner at Mercaderes out to the mapped line. 
 | Jerusalén after Moral | Z −202, X 184.57 to 189.99 | 5.4 m |
 | San José | X 208, Z −188.07 to −177.59 | 10.5 m |
 
-The corners at Moral do not line up. Jerusalén is 12.7 m wide before the crossing and 5.6 m after it on the map. That may be a drawing error, and photo 9 checks it.
+The corners at Moral do not line up. Jerusalén is 12.7 m wide before the crossing and 5.6 m after it on the map. That may be a drawing error, and photo 10 checks it.
 
 ## Kerbs, proposed
 
