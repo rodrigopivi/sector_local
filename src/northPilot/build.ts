@@ -31,11 +31,14 @@ export function part(w:Wall,from:number,to:number):Wall{
 
 const families=['house','gallery','shop'] as const
 const washes=[0xede3d2,0xd9ac65,0xe2b295,0xf5efdf]
-/** The GEO_07 rules for one lot, on its wall width without a forecourt. */
-export function design(id:string,width:number,worldSeed:number){
+/**
+ * The GEO_07 rules for one lot, on its wall width without a forecourt.
+ * least: storeys of the house it replaces, so a row does not lose its skyline.
+ */
+export function design(id:string,width:number,worldSeed:number,least=1){
   const rng=stream({generatorVersion:1,worldSeed,packId:'geo.north',recordId:id,feature:'frontage'})
   const family=rng.pick(families)
-  const floors=family==='shop'?1:2,bays=Math.max(1,Math.floor(width/2.9)),entry=rng.int(bays)
+  const floors=Math.max(least,family==='shop'?1:2),bays=Math.max(1,Math.floor(width/2.9)),entry=rng.int(bays)
   let seed=rng.int(10000)
   // The second door is narrower. Keep it off the main bay.
   // A shop with a third bay needs at least one shop window.
@@ -68,7 +71,7 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     }
   }
   /** Take over one existing house. False leaves it to the caller. */
-  function take(house:string,wall:Wall,level:Level,draw:Draw){
+  function take(house:string,wall:Wall,level:Level,draw:Draw,least=1){
     const lot=waiting.get(house)
     if(!lot)return false
     waiting.delete(house)
@@ -78,7 +81,7 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     const to=wall.width-lot.to<.01?wall.width:lot.to
     for(const [a,b] of [[0,lot.from],[to,wall.width]] as const)
       if(b>a)add(study,level,(m,g,s)=>draw(m,g,s,part(wall,a,b)))
-    const own=part(wall,lot.from,to),spec=design(lot.id,own.width,worldSeed)
+    const own=part(wall,lot.from,to),spec=design(lot.id,own.width,worldSeed,least)
     const street=(u:number)=>{
       const x=own.x+own.nz*u+own.nx*.02,z=own.z-own.nx*u+own.nz*.02,y=sidewalk(x,z)
       if(y===undefined)throw Error('No sidewalk before '+lot.id)

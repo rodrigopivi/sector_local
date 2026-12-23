@@ -7,9 +7,10 @@ import {spawn} from 'node:child_process'
 const [dist,how,way,mode='study',...flags]=process.argv.slice(2),gl=flags.includes('gl'),phone=flags.includes('phone')
 const port=9200+Math.floor(Math.random()*600),server=spawn('node',['tasks/evidence/CORE_25/phone.mjs','serve',dist,'qa-output/GEO_08/reports',String(port)])
 await new Promise(r=>server.stdout.once('data',r))
-// Middle of each street, except San Francisco, where planters stand on it.
+// Middle of each street, except San Francisco, where planters stand on it, and
+// Moral eastwards, where the car drives towards the walker and stops for them.
 const loop=[[50,-185.5],[-52,-186],[-57,-192],[-57,-303],[-52,-308.5],[52,-305.5],[67.5,-311],[67.5,-424],[52,-433]]
-const routes={foot:{out:[...loop,[20,-432.5]],back:[[-52,-186],[50,-185.5],[67.5,-192],[67.5,-298],[52,-305.5],[-52,-308.5],[-57,-315],[-57,-425],[-50,-431.5],[20,-432.5]]},
+const routes={foot:{out:[...loop,[20,-432.5]],back:[[-52,-184],[-44,-182.8],[48,-182.8],[67.5,-192],[67.5,-298],[52,-305.5],[-52,-308.5],[-57,-315],[-57,-425],[-50,-431.5],[20,-432.5]]},
   bike:{out:[[-50,-431.5],[-57,-425],[-57,-315],[-52,-308.5],[52,-305.5],[67.5,-298],[67.5,-193],[50,-185.5],[-45,-186]],
     back:[[52,-433],[69.5,-427],[69,-412],[67.5,-312],[52,-305.5],[-52,-308.5],[-57,-303],[-57,-193],[-50,-186],[45,-185.5]]}}
 const browser=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu']})
@@ -45,7 +46,7 @@ try{
       if(d<best-.3){best=d;since=now}
       if(d<(bike?4.5:2)){at++;best=Infinity;since=now}
       if(at===route.length||now-since>6000||now-start>110000){
-        if(at<route.length)stuck={at:[+f.x.toFixed(1),+f.z.toFixed(1)],to:t,yaw:+w.character.rotation.y.toFixed(2),held:[...held],near:w.blocks.filter(b=>Math.hypot(b.x-f.x,b.z-f.z)<3).map(b=>[+b.x.toFixed(1),+b.z.toFixed(1),+b.w.toFixed(1),+b.d.toFixed(1)])};for(const k of [...held])key(k,false);window.__after=undefined;return done()}
+        if(at<route.length)stuck={at:[+f.x.toFixed(1),+f.z.toFixed(1)],to:t,yaw:+w.character.rotation.y.toFixed(2),held:[...held],near:w.blocks.filter(b=>Math.hypot(b.x-f.x,b.z-f.z)<5).map(b=>[+b.x.toFixed(1),+b.z.toFixed(1),+b.w.toFixed(1),+b.d.toFixed(1)])};for(const k of [...held])key(k,false);window.__after=undefined;return done()}
       let e
       if(bike)e=Math.atan2(-dx,-dz)-w.character.rotation.y
       else{g.camera.getWorldDirection(V);e=Math.atan2(V.x,-V.z)-Math.atan2(dx,-dz)}
@@ -58,5 +59,6 @@ try{
     return {renderer:g.renderer.backend.isWebGPUBackend?'WebGPU':'WebGL 2',stage:`${at}/${route.length}`,stuck,seconds:Math.round((last-start)/1000),metres:Math.round(metres),insideWall:wall,cameraInWall:lens,
       largestStepBeyondSlope:+jump.toFixed(3),frames:frames.length,median:q(.5),p95:q(.95),worst:q(1),over50:frames.filter(f=>f>50).length,over100:frames.filter(f=>f>100).length}
   },{route:routes[how][way],bike:how==='bike'})
+  if(result.stuck)await page.screenshot({path:`qa-output/stuck-${how}-${way}-${mode}.png`})
   console.log(how,way,mode,JSON.stringify(result),errors.length?errors:'')
 }finally{await browser.close();server.kill()}
