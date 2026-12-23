@@ -8,6 +8,8 @@
 
 ![Night and rain, WebGL 2](night-rain-webgl.jpg)
 
+![Day on WebGL 2 above, night and rain on WebGPU below](other-renderers.jpg)
+
 ## Sources
 
 Middle lines, mapped fronts and the outline of Casa del Moral follow open map data (© OpenStreetMap contributors, ODbL 1.0). The house itself follows public domain photographs, see `tasks/evidence/DCC_23`.
