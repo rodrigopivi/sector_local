@@ -46,6 +46,8 @@ export interface MercaderesOptions{
   blendRun?:number
   returnDepth?:number
   railDepth?:number
+  /** World X of Jerusalén's north-east corner once the street is open (ENV_69). */
+  northEast?:number
 }
 const sides=['north','south'] as const
 export const clearWidth=2.2
@@ -58,7 +60,7 @@ const mix=(a:number,b:number,t:number)=>a+(b-a)*t
 const clamp=(v:number)=>Math.min(1,Math.max(0,v))
 
 export function mercaderes(options:MercaderesOptions={}){
-  const {blendRun=3,returnDepth=12,railDepth=.72}=options
+  const {blendRun=3,returnDepth=12,railDepth=.72,northEast}=options
   // The corner return ends at 116.6. Taper after the existing façades.
   const taperStart=116.6,taperEnd=146.6,taperZ=atX(taperEnd).z
   if(!(blendRun>0 && blendRun<=taperStart-seam.x && returnDepth>=4 && Number.isFinite(returnDepth)
@@ -77,9 +79,10 @@ export function mercaderes(options:MercaderesOptions={}){
     const left=blocks[i]!,right=blocks[i+1]??left
     const z0=p.z-Math.max(left.north,right.north)-returnDepth
     const z1=p.z+Math.max(left.south,right.south)+returnDepth
-    return {north:p.name,south,direction,x:p.x,z:p.z,m:p.m,x0,x1,z0,z1,
+    const north1=i===0?northEast??x1:x1
+    return {north:p.name,south,direction,x:p.x,z:p.z,m:p.m,x0,x1,north1,z0,z1,
       cycle:i===0?cycle:undefined,terminal:i===3,
-      returns:[{axis:'z',at:z0,lo:x0,hi:x1},{axis:'z',at:z1,lo:x0,hi:x1}] as const}
+      returns:[{axis:'z',at:z0,lo:x0,hi:north1},{axis:'z',at:z1,lo:x0,hi:x1}] as const}
   })
   function section(x:number){
     const axis=atX(x)
@@ -103,7 +106,8 @@ export function mercaderes(options:MercaderesOptions={}){
   function floor(x:number,z:number){
     if(!Number.isFinite(x)||!Number.isFinite(z)||x<=seam.x||x>stations[8]!.x)return undefined
     const s=section(x),j=s.junction
-    if(z<(j?.z0??s.north)||z>(j?.z1??s.south))return undefined
+    const mouth=x>crossings[0]!.x1&&x<=crossings[0]!.north1?crossings[0]:j
+    if(z<(mouth?.z0??s.north)||z>(j?.z1??s.south))return undefined
     const t=clamp((x-seam.x)/blendRun)
     return s.y+((cornerWrap(seam.x,z)??streetLevel)-streetLevel)*(1-t*t*(3-2*t))
   }
@@ -113,13 +117,16 @@ export function mercaderes(options:MercaderesOptions={}){
   const lots=crossings.flatMap((j,i)=>{
     const x0=i===0?seam.x:crossings[i-1]!.x1,x1=j.x0
     const cuts=[taperStart,taperEnd,...stations.map(p=>p.x)].filter(x=>x>x0&&x<x1).sort((a,b)=>a-b)
-    return sides.map(side=>({block:i+1,side,x0,x1,
-      wall:[x0,...cuts,x1].map(x=>({x,z:section(x)[side]}))}))
+    return sides.map(side=>{
+      const from=i&&side==='north'?crossings[i-1]!.north1:x0
+      return {block:i+1,side,x0:from,x1,wall:[from,...cuts.filter(x=>x>from),x1].map(x=>({x,z:section(x)[side]}))}
+    })
   })
   const returnWalls=crossings.slice(0,3).flatMap(j=>
-    [j.x0,j.x1].flatMap(x=>sides.map(side=>({
-      x,side,from:section(x)[side],to:side==='north'?j.z0:j.z1
-    }))))
+    [j.x0,j.x1].flatMap(edge=>sides.map(side=>{
+      const x=edge===j.x1&&side==='north'?j.north1:edge
+      return {x,side,from:section(x)[side],to:side==='north'?j.z0:j.z1}
+    })))
   const corridors=[3,4,7].map(index=>{
     const {x,m,name}=stations[index]!
     return {x,m,name,z:section(x).south,side:'south',layer:index===3?-1:undefined,open:false} as const

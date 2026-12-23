@@ -312,6 +312,14 @@ async function start({renderer,status,spawn,params}:CityContext) {
     do await new Promise(resolve=>setTimeout(resolve,300))
     while(!residents.ready&&data.residents!=='failed')
   }
+  // GEO_09, on request only: ?sectors, or ?sectors=40 for a budget in MB.
+  let streaming:ReturnType<typeof import('../../sectors').streamSectors>|undefined
+  if(params.has('sectors')){
+    try{
+      const {streamSectors}=await import('../../sectors')
+      streaming=streamSectors(renderer,scene,(Number(params.get('sectors'))||40)*1e6,text=>{data.sectors=text})
+    }catch(error){console.warn('Memoria de las calles',error);data.sectors='failed'}
+  }
   let marketStarted=false
   let streetsStarted=false
   function tick(ms:number,drawn:()=>void) {
@@ -349,6 +357,10 @@ async function start({renderer,status,spawn,params}:CityContext) {
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
       const framing=encounter?.update(dt)
+      if(streaming){
+        try{streaming.update(dt,walk.feet??null)}
+        catch(error){console.warn('Memoria de las calles',error);data.sectors='failed';streaming=undefined}
+      }
       lighting.render(moved||framing?'moving':false)
       drawn()
       // Tour presets can jump directly into a draw whose WebGPU pipeline is

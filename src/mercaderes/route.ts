@@ -1,17 +1,25 @@
 import {mercaderes,seam} from './layout'
+import {opened,sunatCorner} from '../jerusalen/mode'
+import {jerusalenFloor,jerusalenName} from '../jerusalen/layout'
 
 // Allow an extra north-side furniture band beyond the wide plaza return.
 const bay={north:5.6}
-export const market=mercaderes({blocks:[bay,bay,bay,bay]})
+export const market=mercaderes({blocks:[bay,bay,bay,bay],...(opened?{northEast:sunatCorner}:{})})
 // End the floor at the physical face. The traversal capsule supplies its
 // own radius when it hits this rail, including during a sprint jump.
 export const marketRoute=market.stage('full',0)
 export function marketFloor(x:number,z:number){
+  if(opened){
+    const y=jerusalenFloor(x,z)
+    if(y!==undefined)return y
+  }
   if(x<=seam.x||x>marketRoute.face)return undefined
   return marketRoute.floor(x,z)
 }
 
 export function marketName(x:number,z:number){
+  const open=opened?jerusalenName(x,z):undefined
+  if(open)return open
   if(marketFloor(x,z)===undefined)return undefined
   const {junction:j,north,south}=market.section(x)
   if(j && z<north)return 'Calle '+j.north
