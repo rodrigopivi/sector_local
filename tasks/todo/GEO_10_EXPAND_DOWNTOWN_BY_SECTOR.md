@@ -5,7 +5,7 @@ Depends on: GEO_09
 Priority: optional
 Owner: unassigned
 Writes: tools/geo/expansion, tests/geo_10.test.mjs, tasks/evidence/GEO_10
-Blocked by: ENV_69, which opens the approved first sector.
+Blocked by: Rodrigo's visual review of ENV_69, the first opened sector.
 
 ## Outcome
 

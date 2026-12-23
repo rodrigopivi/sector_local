@@ -19,10 +19,12 @@ Coordinator, 22 December 2026: the review of interiors (QA_24) was only a place 
 
 ## Acceptance
 
-- [ ] Test data and collision against the approved overlay before opening the rail. Walk both sidewalks and ride the allowed route in both directions. Check corner widths, ramps, door clearance and boundaries.
-- [ ] Compare both street faces and the terminating sightline by day and night. Test rain, residents, signage, lighting, return and disconnected edges. Add a follow-up card for any unmapped block.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [x] Test data and collision against the approved overlay before opening the rail. Walk both sidewalks and ride the allowed route in both directions. Check corner widths, ramps, door clearance and boundaries.
+- [x] Compare both street faces and the terminating sightline by day and night. Test rain, residents, signage, lighting, return and disconnected edges. Add a follow-up card for any unmapped block.
+- [x] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 
-Pending. Save the tested revision, checks, measurements, limitations and next integration step in `tasks/evidence/ENV_69/README.md`.
+22 December 2026, commit 551b722. [Report](../evidence/ENV_69/README.md). `?play&jerusalen` opens Jerusalén from Mercaderes to Moral and Moral east to San Francisco, on the mapped wall lines. The ordinary map is unchanged.
+
+Accepted with limits. All fronts are invented until the photographs exist. Heights are not measured. Frame times were inconclusive, no physical phone was used, and the street was not tried with `?sectors`. Follow-up: ENV_71 for the fronts, ENV_70 for the blocks beyond the rails.

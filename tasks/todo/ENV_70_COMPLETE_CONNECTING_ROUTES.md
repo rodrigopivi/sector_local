@@ -13,6 +13,8 @@ Close verified gaps between expanded streets and the existing district, includin
 
 [City Immersion](../CITY_IMMERSION.md) · Geographic Expansion · Suggested for Codex. Use REF_11 and REF_12–15 junction overlays as the starting point.
 
+ENV_69 left rails at z −202 on Jerusalén and x 208 on San José. The blocks beyond them are unmapped here and belong to this card.
+
 ## Acceptance
 
 - [ ] Trace at least one new continuous circuit from the plaza in both directions. Demonstrate all four branch connections and explain every retained barrier.
