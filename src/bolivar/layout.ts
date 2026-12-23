@@ -40,7 +40,7 @@ const agustin:readonly (readonly Knot[])[]=[
   [{x:start.plaza+.6,z:-66.2,half:10.3,other:7.8,road:4.6},{x:-73.3,z:-66.2,half:10.3,other:7.8,road:4.2},{x:-73.7,z:-66.2,half:6.3,other:7.8,road:4.2},{x:-77,z:-66.3,half:6.29,other:7.7,road:3.7},{x:-77.4,z:-66.3,half:6.28,other:7,road:3.7},
     {x:-88.8,z:-66.6,half:7.2,other:6.26,road:3},{x:-135,z:-66.8,half:6.2,other:4.3,road:2.6},{x:-149,z:-66.9,half:5.9,other:5.3,road:2.7},{x:-150.6,z:-66.9,half:5.15,other:5.3,road:2.7},{x:-174.05,z:-67,half:5.25,other:5.2,road:2.8},{x:-178,z:-67,half:5.25,other:5.2,road:2.8}],
   [{x:-177.5,z:-67.2,half:4.9,other:5.2,road:2.7},{x:-243,z:-68.4,half:4.9,other:5,road:2.7},{x:agustinEnd,z:openedCruzVerde?-68.8:-68.6,half:4.9,other:5,road:2.7}],
-  [{x:-180.6,z:-67,half:6.55,other:7.2,road:3},{x:-180.8,z:-37,half:6.95,other:7,road:3},{x:-180.8,z:-34.4,half:6.95,other:4.6,road:3},{x:-179.7,z:openedBolognesi?-2.75:end.bolivar,half:6.05,other:5.6,road:2.9},
+  [{x:-180.6,z:-67,half:6.55,other:7.2,road:3},{x:-180.8,z:-37,half:6.95,other:7,road:3},{x:-180.8,z:-34.4,half:6.95,other:4.6,road:3},{x:openedBolognesi?-179.6:-179.7,z:openedBolognesi?-2.75:end.bolivar,half:openedBolognesi?5.95:6.05,other:5.6,road:2.9},
     // Past the church the mapped houses stand 7 m apart, and further back at the corner of Bolognesi.
     ...(openedBolognesi?[{x:-179.6,z:-2.05,half:3.7,other:5.6,road:2.3},{x:-179.6,z:8.4,half:3.6,other:5.5,road:2.2},{x:-179.6,z:8.9,half:3.6,road:2.2},{x:-179.8,z:35,half:3.7,road:2.2},{x:-179.9,z:37.2,half:3.7,other:6.2,road:2.3},{x:-179.5,z:50,half:3.4,other:6.4,road:2.3},{x:-178,z:58,half:4.6,other:3.7,road:2.4},{x:-177.9,z:end.bolivar,half:4.6,other:3.8,road:2.4}]:[])],
 ]
@@ -88,7 +88,7 @@ const joined=(list:readonly Wall[]):Wall[]=>list.reduce<Wall[]>((out,w)=>{
 export const walls:readonly Wall[]=(openedAgustin?joined(grid.walls):grid.walls).map(w=>{
   const z=(w.a.z+w.b.z)/2,on=w.street==='bolivar'
   // Each half of the way down to Bolognesi is drawn with the street it belongs to.
-  if(openedBolognesi&&w.street==='sucre'&&z>-2.6)return {...w,street:'sucre-2'}
+  if(openedBolognesi&&w.street==='sucre'&&z>-3.2)return {...w,street:'sucre-2'}
   if(openedBolognesi&&w.street==='cruzverde'&&z>58)return {...w,street:'cruzverde-2'}
   if(!openedUgarteWest||z<-428||!(on||w.street==='villalba-2'))return w
   if(openedAgustin&&z>(on?-150:-180))return {...w,street:on?'bolivar-4':'villalba-5'}
