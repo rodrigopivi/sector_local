@@ -13,10 +13,10 @@ Rodrigo reported on 23 December 2026 that the camera drops under the floor while
 
 ## Acceptance
 
-- [ ] Walk both bridges from end to end, looking all round at every zoom: the camera stays above the deck.
-- [ ] Walk La Marina under both bridges: the camera stays below the stone.
-- [ ] The new test fails on the old code.
+- [x] Walk both bridges from end to end, looking all round at every zoom: the camera stays above the deck.
+- [x] Walk La Marina under both bridges: the camera stays below the stone.
+- [x] The new test fails on the old code.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `192e5b2`. See [the evidence](../evidence/CORE_36/README.md).
