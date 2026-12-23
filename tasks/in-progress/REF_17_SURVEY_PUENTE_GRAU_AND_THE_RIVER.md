@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: REF_11
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: references/puente-grau, tools/geo/terrain, tasks/evidence/REF_17
 Blocked by: none
 
