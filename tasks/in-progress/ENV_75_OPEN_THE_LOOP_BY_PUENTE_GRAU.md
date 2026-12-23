@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: REF_11, ENV_74
 Priority: optional
 Owner: iris
-Writes: src/grau, src/jerusalen, src/moran, src/places.ts, src/blocks.ts, src/barriers.ts, src/streets.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/mercaderes, src/sanFrancisco, src/santaCatalina, tests, tasks/evidence/ENV_75
+Writes: src/grau, src/terraces.ts, src/jerusalen, src/moran, src/places.ts, src/blocks.ts, src/barriers.ts, src/streets.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/mercaderes, src/sanFrancisco, src/santaCatalina, tests, tasks/evidence/ENV_75
 Blocked by: none
 
 ## Outcome
