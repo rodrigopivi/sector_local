@@ -5,13 +5,16 @@
 // there are plain blocks.
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
-import {openedUgarteWest} from './mode'
+import {house} from '../casaMoral/house'
+import {openedMoralWest,openedUgarteWest} from './mode'
 import {cells} from '../chili/build'
-import {behind,closures,convent,fromRoad,height,inside,street,walls,type Wall} from './layout'
+import {behind,casa,closures,convent,fromRoad,height,inside,street,walls,type Wall} from './layout'
 
-const plain=convent
+const plain=(w:Wall)=>convent(w)||casa(w)
 export const houses=plot('bolivar',walls,()=>undefined,plain)
 const [south,villalba]=closures
+/** Moral goes on down to the river. */
+const down:readonly End[]=[[-269,-195.7,0,1,34,6],[-269,-185.7,0,-1,34,9]]
 const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],...(openedUgarteWest?[[south.hi,south.at+17,-1,0,34,8]] as const:[]),[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
 const past:readonly End[]=[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
 /** Buildings of the convent on the map behind Bolívar and Ugarte. */
@@ -22,7 +25,7 @@ const inner=[[-163.8,-473.8,6,3.6],[-135.5,-459.5,4.4,11.4],[-127.8,-469.2,5,8],
 type Batch=Parameters<NonNullable<Parameters<typeof drawStreets>[4][number]['extra']>>[0]
 /** The convent's wall in short pieces, so its top follows the ground. */
 function enclose(m:Batch,has:(w:Wall)=>boolean){
-  for(const w of walls)if(plain(w)&&has(w)){
+  for(const w of walls)if(convent(w)&&has(w)){
     const n=openedUgarteWest?Math.ceil(w.length/12):1,size=w.length/n
     for(let i=0;i<n;i++){
       const t=(i+.5)/n,x=w.a.x+(w.b.x-w.a.x)*t,z=w.a.z+(w.b.z-w.a.z)*t,y=street(x,z)
@@ -46,12 +49,18 @@ export function bolivarBuildings(source:MeshStandardMaterial){
     {title:'Simón Bolívar',has:s=>s==='bolivar',...(openedUgarteWest?{}:{ends})},
     {title:'Zela a Villalba',has:s=>s==='zela-villalba'||s==='villalba-2',...(openedUgarteWest?{}:{ends:past})},
     ...(openedUgarteWest?[
-      {title:'Bolívar a Ugarte',has:(s:string)=>s==='bolivar-2',ends,extra:(m:Batch)=>{enclose(m,w=>w.street==='bolivar-2');blocks(m,back)}},
-      {title:'Villalba a Ugarte',has:(s:string)=>s==='villalba-3',ends:past},
+      {title:'Bolívar a Ugarte',has:(s:string)=>s==='bolivar-2',...(openedMoralWest?{}:{ends}),extra:(m:Batch)=>{enclose(m,w=>w.street==='bolivar-2');blocks(m,back)}},
+      {title:'Villalba a Ugarte',has:(s:string)=>s==='villalba-3',...(openedMoralWest?{}:{ends:past})},
       {title:'Ugarte oeste',has:(s:string)=>s==='ugarte-convento'||s==='ugarte-villalba',extra:(m:Batch)=>enclose(m,w=>w.street==='ugarte-convento')},
+    ]:[]),
+    ...(openedMoralWest?[
+      {title:'Bolívar a Moral',has:(s:string)=>s==='bolivar-3',ends},
+      {title:'Villalba a Moral',has:(s:string)=>s==='villalba-4',ends:past},
+      {title:'Moral oeste',has:(s:string)=>s==='moral-casa'||s==='moral-villalba',ends:down},
     ]:[]),
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
 }
+export const casaDelMoral=(source:MeshStandardMaterial)=>openedMoralWest?house(source,height):undefined
 
 /** One-metre squares cut along the kerbs and the fronts. The city's own cobbles reach X −150. */
 export function bolivarPaving(){
@@ -71,6 +80,7 @@ export function bolivarPaving(){
       if(part===1||part===2)fan(s,ring,lift)
     })
   }
-  for(const c of closures)road.quad([[c.lo,c.at-.1],[c.hi,c.at-.1],[c.lo,c.at+36],[c.hi,c.at+36]],-.02)
+  for(const c of closures)if(c.axis==='x')road.quad([[c.at-36,c.lo],[c.at+.1,c.lo],[c.at-36,c.hi],[c.at+.1,c.hi]],-.02)
+  else road.quad([[c.lo,c.at-.1],[c.hi,c.at-.1],[c.lo,c.at+36],[c.hi,c.at+36]],-.02)
   return {walks:s.geometry(),road:road.geometry()}
 }

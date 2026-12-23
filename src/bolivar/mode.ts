@@ -5,3 +5,5 @@ import {openedVillalba} from '../chili/mode'
 export const openedBolivar=openedVillalba&&placeOn('bolivar')
 /** ENV_82. Bolívar and Villalba go on to Ugarte, and Ugarte opens west of Santa Catalina. ?ugarteoeste=off ends both past Zela again. */
 export const openedUgarteWest=openedBolivar&&placeOn('ugarteoeste')
+/** ENV_83. The same three go on to Moral, with Casa del Moral on the corner. ?moraloeste=off ends them past Ugarte again. */
+export const openedMoralWest=openedUgarteWest&&placeOn('moraloeste')

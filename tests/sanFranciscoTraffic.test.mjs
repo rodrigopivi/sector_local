@@ -7,6 +7,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 const {moralFlow,moralTraffic}=await server.ssrLoadModule('/src/sanFrancisco/traffic.ts')
 const {crowdSimulation}=await server.ssrLoadModule('/src/pedestrians.ts')
 const {roadBarriers}=await server.ssrLoadModule('/src/barriers.ts')
+const {fromRoad,moralLine}=await server.ssrLoadModule('/src/bolivar/layout.ts')
 const {createTraversal}=await server.ssrLoadModule('/src/traversal.ts')
 await server.close()
 const clear={x:65,z:-177}
@@ -26,15 +27,16 @@ test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no par
     const {flow,step,road,sim}=setup()
     const arrivals=[]
     let last
-    for(let i=0;i<5400;i++){
+    for(let i=0;i<9000;i++){
       step(1)
       const car=flow.vehicle
       if(car){
         if(last===undefined){assert.ok(car.x-car.w>road.x1+6);arrivals.push(i)}
         else assert.ok(car.x<last)
-        assert.equal(car.z,flow.z)
-        assert.ok(car.z-car.d>road.z0 && car.z+car.d<road.z1)
-      }else if(last!==undefined)assert.ok(last+2.14< -83)
+        if(car.x> -77){assert.equal(car.z,flow.z);assert.ok(car.z-car.d>road.z0 && car.z+car.d<road.z1)}
+        // ENV_83: west of Santa Catalina it follows the bends, on the road and on its side of it.
+        else if(car.x< -80&&car.x> -250){assert.ok([-1,1].every(s=>fromRoad(car.x,car.z+s*car.d)<=0),`${car.x} ${car.z}`);assert.ok(car.z<moralLine(car.x))}
+      }else if(last!==undefined)assert.ok(last+2.14< -252)
       last=car?.x
       for(const id of ['ugarte','zela'])assert.equal(sim.crossings.state(id).held,false)
     }
@@ -80,7 +82,9 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
   assert.ok(flow.speed>0 && flow.speed<.2)
   step(230)
   assert.ok(flow.vehicle.x<46 && flow.vehicle.x> -56)
-  step(550)
+  // ENV_83: it drives on to the far side of Villalba.
+  let more=0
+  while(flow.vehicle){step(1);assert.ok(++more<1600)}
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
 })
@@ -88,7 +92,7 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
 test('live crowd clears multiple passes, including stroller nose and children',()=>{
   const {sim,flow,conflict}=setup()
   let passes=0,inside=false
-  for(let i=0;i<5400;i++){
+  for(let i=0;i<9000;i++){
     sim.update(.05,clear)
     flow.update(.05,clear)
     const b=flow.vehicle

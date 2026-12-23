@@ -40,7 +40,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('the old rails are gone',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['bolivar-moral','villalba-moral'])assert.ok(ids.includes(id))
+  for(const id of ['bolivar-agustin','villalba-agustin'])assert.ok(ids.includes(id))
   for(const id of ['bolivar-south','villalba-zela'])assert.ok(!ids.includes(id))
 })
 test('no gap in the walls, and every front faces open ground',()=>{

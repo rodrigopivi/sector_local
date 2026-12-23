@@ -38,16 +38,11 @@ test('a bicycle rides the loop both ways',()=>{
     assert.equal(i,way.length,`stopped at ${s.x} ${s.z}`)
   }
 })
-test('two rails close the streets that go on, and the old ones are gone',()=>{
+test('the rails past Ugarte are gone (ENV_83)',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['bolivar-moral','villalba-moral'])assert.ok(ids.includes(id))
-  for(const id of ['bolivar-ugarte','villalba-ugarte'])assert.ok(!ids.includes(id))
+  for(const id of ['bolivar-agustin','villalba-agustin'])assert.ok(ids.includes(id))
+  for(const id of ['bolivar-ugarte','villalba-ugarte','bolivar-moral','villalba-moral'])assert.ok(!ids.includes(id))
   assert.equal(ids.filter(id=>id==='outer').length,0)
-  for(const [x,from,rail] of [[-175.9,-281,-272],[-242.5,-305,-297]]){
-    const w=t.createTraversal(bays,floor,{x,z:from})
-    for(let k=0;k<900;k++)w.step(1/60,0,1)
-    assert.ok(w.feet.z>rail-3&&w.feet.z<rail,String(w.feet.z))
-  }
 })
 test('no gap in the walls, and every front faces open ground',()=>{
   for(const w of m.walls){

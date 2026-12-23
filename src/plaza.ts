@@ -152,6 +152,9 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
   if(chili)scene.add(chili.group,...riverside)
   if(grid)scene.add(grid.group)
+  // ENV_83.
+  const moral=west2?.casaDelMoral(sillar)
+  if(moral)grid!.group.add(moral)
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]

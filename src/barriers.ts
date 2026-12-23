@@ -87,7 +87,8 @@ export function roadBarriers(){
     // Keep the map boundary for walkers. Leave the westbound lane open
     // between the two banks of panels at each end of Moral.
     const moral='id' in exit && (exit.id.startsWith('moral-')||exit.id==='san-jose')?district.crossings.find(c=>c.id==='moral'):undefined
-    const spans=moral?[[lo,moral.road.z0+.5],[moral.road.z0+3.1,hi]] as const:[[lo,hi]] as const
+    const lane='lane' in exit?exit.lane:undefined
+    const spans=lane?[[lo,lane[0]],[lane[1],hi]] as const:moral?[[lo,moral.road.z0+.5],[moral.road.z0+3.1,hi]] as const:[[lo,hi]] as const
     const panels=spans.flatMap(([start,end])=>{
       const n=Math.ceil((end-start)/2.25),pitch=(end-start)/n
       return Array.from({length:n},(_,i)=>({mid:start+(i+.5)*pitch,pitch}))

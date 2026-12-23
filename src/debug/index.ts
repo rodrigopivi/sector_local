@@ -82,6 +82,8 @@ export const PLACES=Object.freeze({
     note:'Corner of Zela and Simón Bolívar, facing Bolívar. The wall of the convent is behind.'}),
   ugarteoeste:Object.freeze({label:'Ugarte y Simón Bolívar',x:-173.5,z:-289,yaw:Math.PI/2,
     note:'Corner of Ugarte and Simón Bolívar, facing Bolívar.'}),
+  casamoral:Object.freeze({label:'Casa del Moral',x:-156,z:-191.5,yaw:Math.PI,
+    note:'Calle Moral near Simón Bolívar, facing the carved door.'}),
   bici:Object.freeze({label:'Bici',x:-26.45,z:-37.9,yaw:0,
     note:'Plaza de Armas, north walk: between two parked bicycles, both within reach (E to ride).'}),
 } as const)

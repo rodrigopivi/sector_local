@@ -6,7 +6,7 @@ import {openedGrau,openedEast,mouthEast} from './grau/mode'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
 import {openedChili,openedVillalba} from './chili/mode'
 import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
-import {openedBolivar,openedUgarteWest} from './bolivar/mode'
+import {openedBolivar,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 import {clearance as bolivarClearance,bolivarFloor} from './bolivar/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
@@ -238,7 +238,8 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   }
   // ENV_81. Zela west, Simón Bolívar and Villalba to Zela.
   if(openedBolivar)for(const [x0,x1,z0,z1] of [[-172,-78,-494,-482],[-182,-170,-550,-419],[-238,-182,-437,-425],[-248,-238,-437,-419],
-    ...(openedUgarteWest?[[-183,-169,-419,-272],[-248,-237,-419,-297],[-169,-78,-296,-282],[-237,-183,-317,-305]] as const:[])] as const){
+    ...(openedUgarteWest?[[-183,-169,-419,-272],[-248,-237,-419,-297],[-169,-78,-296,-282],[-237,-183,-317,-305]] as const:[]),
+    ...(openedMoralWest?[[-184,-169,-272,-150],[-248,-238,-297,-174],[-169,-78,-194,-178],[-238,-183,-196,-182],[-252,-248,-196,-185],[-165,-144,-174,-157]] as const:[])] as const){
     const n=Math.round((x1-x0)*(z1-z0)*3)
     for(let i=0;i<n;i++){
       if(i%256===0)yield
