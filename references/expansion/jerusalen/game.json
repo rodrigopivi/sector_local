@@ -1,0 +1,96 @@
+{
+ "note": "Read from the game code. Metres. Heights are the game’s own estimates, not measurements.",
+ "mercaderes": {
+  "rail": {
+   "axis": "z",
+   "at": -82.1,
+   "lo": 180.4,
+   "hi": 189.8
+  },
+  "walls": {
+   "west": [
+    [
+     180.4,
+     -70.127
+    ],
+    [
+     180.4,
+     -82.1
+    ]
+   ],
+   "east": [
+    [
+     189.8,
+     -70.106
+    ],
+    [
+     189.8,
+     -82.1
+    ]
+   ]
+  },
+  "axis": [
+   185.1,
+   -64.5
+  ],
+  "cycle": {
+   "x": 186.8,
+   "width": 1.5
+  },
+  "sidewalk": 2.2,
+  "roadHalf": 2.5,
+  "height": {
+   "road": -0.01,
+   "besideWall": -0.01
+  }
+ },
+ "moral": {
+  "rail": {
+   "axis": "x",
+   "at": 90.118,
+   "lo": -189.8,
+   "hi": -180.8
+  },
+  "walls": {
+   "plaza": [
+    [
+     76.048,
+     -180.8
+    ],
+    [
+     90.118,
+     -180.8
+    ]
+   ],
+   "far": [
+    [
+     76.118,
+     -189.8
+    ],
+    [
+     90.118,
+     -189.8
+    ]
+   ]
+  },
+  "axis": [
+   66,
+   -185.3
+  ],
+  "sidewalk": 1.5,
+  "roadHalf": 3,
+  "backdropFace": 95.618,
+  "traffic": "west",
+  "height": {
+   "road": 0.165,
+   "besideWall": 0.248
+  }
+ },
+ "grades": {
+  "San Francisco, passage to Moral": 0.003,
+  "San Francisco, Moral to Ugarte": 0.0035,
+  "San Francisco, Ugarte to Zela": 0.004,
+  "Moral between Santa Catalina and San Francisco": 0.0176,
+  "Mercaderes": 0
+ }
+}

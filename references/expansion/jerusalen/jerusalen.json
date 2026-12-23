@@ -1,0 +1,1523 @@
+{
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+ "retrieved": "2026-12-23 00:50 UTC",
+ "frame": "arequipa-fountain-v1, metres, X right, negative Z away from the plaza past the Cathedral",
+ "inputs": {
+  "osm.json": "6421bac162ac255fa3161ec89a37b9562711b903852b1e6876712e1383b393f2",
+  "game.json": "d09dfde8e2584da0b727056c1a76c2c12d0b2d676eecf851408d6919aa243f6e"
+ },
+ "mapped": {
+  "JE1": {
+   "name": "Jerusalén, Mercaderes to Moral",
+   "mappedLength": 121,
+   "axis": [
+    [
+     185.14,
+     -64.51
+    ],
+    [
+     185.54,
+     -112.83
+    ],
+    [
+     187.36,
+     -178.89
+    ],
+    [
+     187.54,
+     -185.53
+    ]
+   ],
+   "sides": {
+    "W": {
+     "label": "west",
+     "fronts": [
+      {
+       "code": "W1",
+       "outline": 509994714,
+       "from": 4.8,
+       "to": 28.3,
+       "line": [
+        [
+         180.47,
+         -69.3
+        ],
+        [
+         180.76,
+         -92.8
+        ]
+       ],
+       "fromAxis": [
+        4.6,
+        4.7
+       ],
+       "levels": "3",
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "W2",
+       "outline": 532796437,
+       "from": 30.3,
+       "to": 38.5,
+       "line": [
+        [
+         180.91,
+         -94.8
+        ],
+        [
+         181.08,
+         -103.05
+        ]
+       ],
+       "fromAxis": [
+        4.4,
+        4.5
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "W3",
+       "outline": 532796436,
+       "from": 40,
+       "to": 45.5,
+       "line": [
+        [
+         180.96,
+         -104.55
+        ],
+        [
+         181.19,
+         -110.05
+        ]
+       ],
+       "fromAxis": [
+        4.3,
+        4.5
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "W4",
+       "outline": 478531172,
+       "from": 47.5,
+       "to": 57,
+       "line": [
+        [
+         181.42,
+         -112.05
+        ],
+        [
+         181.38,
+         -121.63
+        ]
+       ],
+       "fromAxis": [
+        4.1,
+        4.4
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "W5",
+       "outline": 402523850,
+       "from": 58.8,
+       "to": 81.5,
+       "line": [
+        [
+         181.38,
+         -123.38
+        ],
+        [
+         181.76,
+         -146.13
+        ]
+       ],
+       "fromAxis": [
+        4.5,
+        4.7
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "W6",
+       "outline": 402181806,
+       "from": 83.8,
+       "to": 112.3,
+       "line": [
+        [
+         182,
+         -148.37
+        ],
+        [
+         183.61,
+         -176.84
+        ]
+       ],
+       "fromAxis": [
+        3.7,
+        4.5
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      }
+     ],
+     "gaps": [
+      {
+       "from": 28.3,
+       "to": 30.3,
+       "length": 2
+      },
+      {
+       "from": 38.5,
+       "to": 40,
+       "length": 1.5
+      },
+      {
+       "from": 45.8,
+       "to": 47.5,
+       "length": 1.8
+      },
+      {
+       "from": 57,
+       "to": 58.8,
+       "length": 1.8
+      },
+      {
+       "from": 81.5,
+       "to": 83.8,
+       "length": 2.3
+      }
+     ]
+    },
+    "E": {
+     "label": "east",
+     "fronts": [
+      {
+       "code": "E1",
+       "outline": 328275271,
+       "from": 7.8,
+       "to": 35,
+       "line": [
+        [
+         193.5,
+         -72.2
+        ],
+        [
+         193.87,
+         -99.44
+        ]
+       ],
+       "fromAxis": [
+        8.3,
+        8.4
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": "SUNAT"
+      },
+      {
+       "code": "E2",
+       "outline": 478531171,
+       "from": 36.8,
+       "to": 57.5,
+       "line": [
+        [
+         191.48,
+         -101.21
+        ],
+        [
+         192.45,
+         -121.82
+        ]
+       ],
+       "fromAxis": [
+        6,
+        6.7
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "E3",
+       "outline": 478531175,
+       "from": 58.8,
+       "to": 67,
+       "line": [
+        [
+         192.92,
+         -123.06
+        ],
+        [
+         193.23,
+         -131.31
+        ]
+       ],
+       "fromAxis": [
+        7.1,
+        7.2
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "E4",
+       "outline": 478531170,
+       "from": 68.5,
+       "to": 84.8,
+       "line": [
+        [
+         193.45,
+         -132.8
+        ],
+        [
+         194.15,
+         -149.04
+        ]
+       ],
+       "fromAxis": [
+        7.4,
+        7.6
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "E5",
+       "outline": 409187502,
+       "from": 88.3,
+       "to": 113.8,
+       "line": [
+        [
+         195.1,
+         -152.51
+        ],
+        [
+         196.27,
+         -177.99
+        ]
+       ],
+       "fromAxis": [
+        8.5,
+        8.9
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      }
+     ],
+     "gaps": [
+      {
+       "from": 35,
+       "to": 36.8,
+       "length": 1.8
+      },
+      {
+       "from": 57.5,
+       "to": 58.8,
+       "length": 1.3
+      },
+      {
+       "from": 67,
+       "to": 68.5,
+       "length": 1.5
+      },
+      {
+       "from": 84.8,
+       "to": 88.3,
+       "length": 3.5
+      }
+     ]
+    }
+   },
+   "places": [
+    {
+     "node": 4252559257,
+     "number": "101",
+     "side": "W",
+     "at": 4.7,
+     "xz": [
+      182.4,
+      -69.2
+     ],
+     "name": null,
+     "kind": null,
+     "checked": null
+    },
+    {
+     "node": 4252559253,
+     "number": "100",
+     "side": "E",
+     "at": 5.8,
+     "xz": [
+      189.7,
+      -70.2
+     ],
+     "name": null,
+     "kind": null,
+     "checked": null
+    },
+    {
+     "node": 12463509765,
+     "number": null,
+     "side": "W",
+     "at": 34.3,
+     "xz": [
+      180,
+      -98.8
+     ],
+     "name": "Cruz Milagrosa",
+     "kind": "pharmacy",
+     "checked": null
+    },
+    {
+     "node": 5180017049,
+     "number": "110",
+     "side": "E",
+     "at": 39.5,
+     "xz": [
+      196.5,
+      -103.9
+     ],
+     "name": "Estudio contable",
+     "kind": "accountant",
+     "checked": null
+    },
+    {
+     "node": 5180012053,
+     "number": "120",
+     "side": "E",
+     "at": 44.8,
+     "xz": [
+      196.5,
+      -109.2
+     ],
+     "name": null,
+     "kind": "copyshop",
+     "checked": null
+    },
+    {
+     "node": 5180012051,
+     "number": "113",
+     "side": "W",
+     "at": 52.1,
+     "xz": [
+      175,
+      -116.9
+     ],
+     "name": "Ban Bif",
+     "kind": "bank",
+     "checked": null
+    },
+    {
+     "node": 5180012050,
+     "number": "134",
+     "side": "E",
+     "at": 62.1,
+     "xz": [
+      196,
+      -126.3
+     ],
+     "name": "Claro",
+     "kind": "mobile_phone",
+     "checked": null
+    },
+    {
+     "node": 5180012048,
+     "number": "115",
+     "side": "W",
+     "at": 72.2,
+     "xz": [
+      177.8,
+      -136.9
+     ],
+     "name": "Movistar",
+     "kind": "mobile_phone",
+     "checked": null
+    },
+    {
+     "node": 5081718923,
+     "number": "136",
+     "side": "E",
+     "at": 73.9,
+     "xz": [
+      197.4,
+      -138.1
+     ],
+     "name": "La Ibérica",
+     "kind": "gift",
+     "checked": null
+    },
+    {
+     "node": 5180012049,
+     "number": "126",
+     "side": "E",
+     "at": 82.8,
+     "xz": [
+      197.2,
+      -147
+     ],
+     "name": null,
+     "kind": "bureau_de_change",
+     "checked": null
+    },
+    {
+     "node": 914162033,
+     "number": "198",
+     "side": "W",
+     "at": 98.8,
+     "xz": [
+      169.4,
+      -163.8
+     ],
+     "name": "La Curacao",
+     "kind": "electronics",
+     "checked": null
+    },
+    {
+     "node": 5179991525,
+     "number": "136",
+     "side": "E",
+     "at": 110.4,
+     "xz": [
+      198.8,
+      -174.6
+     ],
+     "name": "La Ibérica",
+     "kind": "chocolate",
+     "checked": null
+    },
+    {
+     "node": 4252559261,
+     "number": "149",
+     "side": "W",
+     "at": 113.4,
+     "xz": [
+      184.9,
+      -178
+     ],
+     "name": null,
+     "kind": null,
+     "checked": null
+    },
+    {
+     "node": 4252559265,
+     "number": "150",
+     "side": "E",
+     "at": 114.5,
+     "xz": [
+      192.2,
+      -178.8
+     ],
+     "name": null,
+     "kind": null,
+     "checked": null
+    }
+   ],
+   "traffic": {
+    "towards": "Moral (−Z)",
+    "oneway": "yes",
+    "lanes": "1",
+    "surface": "sett",
+    "bus": "designated",
+    "hgv": "no",
+    "maxspeed": "45"
+   },
+   "cycleway": {
+    "line": [
+     [
+      186.81,
+      -64.52
+     ],
+     [
+      189.43,
+      -185.52
+     ]
+    ],
+    "width": "1.5",
+    "surface": "sett"
+   },
+   "widths": {
+    "narrowest": 10.5,
+    "middle": 12.6,
+    "widest": 13,
+    "narrowestAt": 37.6,
+    "stations": 80
+   }
+  },
+  "MOE": {
+   "name": "Moral, San Francisco to Jerusalén",
+   "mappedLength": 121.5,
+   "axis": [
+    [
+     66,
+     -185.28
+    ],
+    [
+     71.4,
+     -185.3
+    ],
+    [
+     95.7,
+     -185.34
+    ],
+    [
+     181.98,
+     -185.52
+    ],
+    [
+     187.54,
+     -185.53
+    ]
+   ],
+   "sides": {
+    "P": {
+     "label": "plaza side",
+     "fronts": [
+      {
+       "code": "P1",
+       "outline": 402180449,
+       "from": 7.8,
+       "to": 31.8,
+       "line": [
+        [
+         73.76,
+         -176.21
+        ],
+        [
+         78.76,
+         -179.2
+        ],
+        [
+         97.76,
+         -179.27
+        ]
+       ],
+       "fromAxis": [
+        6.1,
+        9.1
+       ],
+       "levels": "2",
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "P2",
+       "outline": 402523845,
+       "from": 37.3,
+       "to": 62.3,
+       "line": [
+        [
+         103.26,
+         -176.17
+        ],
+        [
+         128.26,
+         -177.11
+        ]
+       ],
+       "fromAxis": [
+        8.3,
+        9.2
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "P3",
+       "outline": 402523846,
+       "from": 64,
+       "to": 80.3,
+       "line": [
+        [
+         130.01,
+         -176.75
+        ],
+        [
+         146.26,
+         -176.31
+        ]
+       ],
+       "fromAxis": [
+        8.7,
+        9.1
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "P4",
+       "outline": 402181806,
+       "from": 83.8,
+       "to": 117.5,
+       "line": [
+        [
+         149.76,
+         -178.05
+        ],
+        [
+         183.51,
+         -176.84
+        ]
+       ],
+       "fromAxis": [
+        7.4,
+        8.7
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      }
+     ],
+     "gaps": [
+      {
+       "from": 31.8,
+       "to": 37.3,
+       "length": 5.5
+      },
+      {
+       "from": 62.3,
+       "to": 63.8,
+       "length": 1.5
+      },
+      {
+       "from": 80.3,
+       "to": 83.8,
+       "length": 3.5
+      }
+     ]
+    },
+    "F": {
+     "label": "far side",
+     "fronts": [
+      {
+       "code": "F1",
+       "outline": 447327617,
+       "from": 7.5,
+       "to": 26.5,
+       "line": [
+        [
+         73.49,
+         -189.96
+        ],
+        [
+         92.49,
+         -189.39
+        ]
+       ],
+       "fromAxis": [
+        4,
+        4.7
+       ],
+       "levels": "2",
+       "heightTag": "4",
+       "name": null
+      },
+      {
+       "code": "F2",
+       "outline": 409187503,
+       "from": 27.8,
+       "to": 32,
+       "line": [
+        [
+         93.74,
+         -189.42
+        ],
+        [
+         97.99,
+         -189.37
+        ]
+       ],
+       "fromAxis": [
+        4,
+        4.1
+       ],
+       "levels": null,
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "F3",
+       "outline": 581706372,
+       "from": 32.3,
+       "to": 40,
+       "line": [
+        [
+         98.24,
+         -189.37
+        ],
+        [
+         105.99,
+         -189.31
+        ]
+       ],
+       "fromAxis": [
+        3.9,
+        4
+       ],
+       "levels": "2",
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "F4",
+       "outline": 969975134,
+       "from": 40.3,
+       "to": 51,
+       "line": [
+        [
+         106.24,
+         -189.31
+        ],
+        [
+         116.99,
+         -189.4
+        ]
+       ],
+       "fromAxis": [
+        3.9,
+        4
+       ],
+       "levels": "2",
+       "heightTag": "4",
+       "name": null
+      },
+      {
+       "code": "F5",
+       "outline": 969975135,
+       "from": 51.5,
+       "to": 62.5,
+       "line": [
+        [
+         117.48,
+         -193.28
+        ],
+        [
+         128.48,
+         -193.15
+        ]
+       ],
+       "fromAxis": [
+        7.7,
+        7.9
+       ],
+       "levels": "2",
+       "heightTag": null,
+       "name": null
+      },
+      {
+       "code": "F6",
+       "outline": 447327629,
+       "from": 62.8,
+       "to": 74.8,
+       "line": [
+        [
+         128.73,
+         -193.14
+        ],
+        [
+         140.73,
+         -192.58
+        ]
+       ],
+       "fromAxis": [
+        7.1,
+        7.7
+       ],
+       "levels": "6",
+       "heightTag": "12",
+       "name": null
+      },
+      {
+       "code": "F7",
+       "outline": 581706370,
+       "from": 75,
+       "to": 88,
+       "line": [
+        [
+         140.99,
+         -189.59
+        ],
+        [
+         153.99,
+         -189.7
+        ]
+       ],
+       "fromAxis": [
+        4.2,
+        4.2
+       ],
+       "levels": "2",
+       "heightTag": "4",
+       "name": null
+      },
+      {
+       "code": "F8",
+       "outline": 405342480,
+       "from": 88.5,
+       "to": 118.3,
+       "line": [
+        [
+         154.48,
+         -194.48
+        ],
+        [
+         184.23,
+         -193.94
+        ]
+       ],
+       "fromAxis": [
+        8.4,
+        9
+       ],
+       "levels": "2",
+       "heightTag": null,
+       "name": "Caja Sullana"
+      }
+     ],
+     "gaps": [
+      {
+       "from": 26.5,
+       "to": 27.8,
+       "length": 1.3
+      }
+     ]
+    }
+   },
+   "places": [
+    {
+     "node": 4197558017,
+     "number": "199",
+     "side": "F",
+     "at": 6.1,
+     "xz": [
+      72.1,
+      -189.9
+     ],
+     "name": null,
+     "kind": null,
+     "checked": null
+    },
+    {
+     "node": 4115224111,
+     "number": "121",
+     "side": "F",
+     "at": 9.3,
+     "xz": [
+      75.3,
+      -192
+     ],
+     "name": "Mifarma",
+     "kind": "pharmacy",
+     "checked": null
+    },
+    {
+     "node": 8975779754,
+     "number": "119",
+     "side": "F",
+     "at": 15.1,
+     "xz": [
+      81.1,
+      -192
+     ],
+     "name": "Victoria",
+     "kind": "gift",
+     "checked": null
+    },
+    {
+     "node": 8975784039,
+     "number": "117",
+     "side": "F",
+     "at": 20.8,
+     "xz": [
+      86.8,
+      -192.2
+     ],
+     "name": "The Shop Showroom Arequipa",
+     "kind": "clothes",
+     "checked": null
+    },
+    {
+     "node": 8975804433,
+     "number": "115",
+     "side": "F",
+     "at": 29,
+     "xz": [
+      95,
+      -191.4
+     ],
+     "name": "HappyDent",
+     "kind": "dentist",
+     "checked": null
+    },
+    {
+     "node": 4335998792,
+     "number": null,
+     "side": "F",
+     "at": 33.5,
+     "xz": [
+      99.5,
+      -190.4
+     ],
+     "name": "Bitel",
+     "kind": "mobile_phone",
+     "checked": null
+    },
+    {
+     "node": 8975783869,
+     "number": null,
+     "side": "F",
+     "at": 37.9,
+     "xz": [
+      103.9,
+      -190.5
+     ],
+     "name": "Unión",
+     "kind": "books",
+     "checked": null
+    },
+    {
+     "node": 6577820287,
+     "number": null,
+     "side": "F",
+     "at": 49.4,
+     "xz": [
+      115.4,
+      -187.7
+     ],
+     "name": "Don Empanadón",
+     "kind": "restaurant",
+     "checked": null
+    },
+    {
+     "node": 914162069,
+     "number": "118",
+     "side": "P",
+     "at": 50,
+     "xz": [
+      116,
+      -171.3
+     ],
+     "name": "Serpost",
+     "kind": "post_office",
+     "checked": null
+    },
+    {
+     "node": 5169774232,
+     "number": "107",
+     "side": "F",
+     "at": 65.1,
+     "xz": [
+      131.1,
+      -194.1
+     ],
+     "name": "Xima",
+     "kind": "hotel",
+     "checked": null
+    },
+    {
+     "node": 4335998793,
+     "number": null,
+     "side": "P",
+     "at": 72.4,
+     "xz": [
+      138.4,
+      -173.9
+     ],
+     "name": "Entel",
+     "kind": "mobile_phone",
+     "checked": null
+    },
+    {
+     "node": 4335998796,
+     "number": "105",
+     "side": "F",
+     "at": 72.8,
+     "xz": [
+      138.7,
+      -193.3
+     ],
+     "name": "Farmacia Arequipa",
+     "kind": "pharmacy",
+     "checked": null
+    },
+    {
+     "node": 4106830807,
+     "number": "101",
+     "side": "F",
+     "at": 99.3,
+     "xz": [
+      165.3,
+      -195.1
+     ],
+     "name": "Caja Sullana",
+     "kind": "bank",
+     "checked": null
+    },
+    {
+     "node": 4197558018,
+     "number": "100",
+     "side": "F",
+     "at": 114.9,
+     "xz": [
+      180.9,
+      -189.9
+     ],
+     "name": null,
+     "kind": null,
+     "checked": null
+    }
+   ],
+   "traffic": {
+    "towards": "San Francisco (−X)",
+    "oneway": "yes",
+    "lanes": "2",
+    "surface": "sett",
+    "maxspeed": "40"
+   },
+   "widths": {
+    "narrowest": 10.1,
+    "middle": 16.2,
+    "widest": 17.1,
+    "narrowestAt": 26.1,
+    "stations": 84
+   }
+  },
+  "corners": {
+   "Mercaderes, west": [
+    180.47,
+    -69.24
+   ],
+   "Mercaderes, east": [
+    193.5,
+    -72.04
+   ],
+   "Moral, plaza side west": [
+    183.61,
+    -176.84
+   ],
+   "Moral, plaza side east": [
+    196.27,
+    -178.08
+   ],
+   "Moral, far side west": [
+    184.29,
+    -193.94
+   ],
+   "Moral, far side east": [
+    189.93,
+    -188.08
+   ]
+  },
+  "equipment": [
+   {
+    "node": 1284563195,
+    "xz": [
+     185.1,
+     -64.5
+    ],
+    "kind": "traffic_signals",
+    "kerb": null,
+    "marked": null
+   },
+   {
+    "node": 1284563454,
+    "xz": [
+     187.5,
+     -185.5
+    ],
+    "kind": "traffic_signals",
+    "kerb": null,
+    "marked": null
+   },
+   {
+    "node": 5180012052,
+    "xz": [
+     185.5,
+     -112.8
+    ],
+    "kind": "crossing",
+    "kerb": "flush",
+    "marked": "no"
+   },
+   {
+    "node": 9181377533,
+    "xz": [
+     66.1,
+     -191.7
+    ],
+    "kind": "crossing",
+    "kerb": "lowered",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377534,
+    "xz": [
+     71.4,
+     -185.3
+    ],
+    "kind": "crossing",
+    "kerb": "lowered",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377535,
+    "xz": [
+     66,
+     -179.7
+    ],
+    "kind": "crossing",
+    "kerb": "no",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377536,
+    "xz": [
+     60.5,
+     -185.2
+    ],
+    "kind": "crossing",
+    "kerb": "lowered",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377537,
+    "xz": [
+     194.9,
+     -185.5
+    ],
+    "kind": "crossing",
+    "kerb": "flush",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377538,
+    "xz": [
+     187.4,
+     -178.9
+    ],
+    "kind": "crossing",
+    "kerb": "flush",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377539,
+    "xz": [
+     187.7,
+     -191.8
+    ],
+    "kind": "crossing",
+    "kerb": "flush",
+    "marked": "yes"
+   },
+   {
+    "node": 9181377540,
+    "xz": [
+     182,
+     -185.5
+    ],
+    "kind": "crossing",
+    "kerb": "flush",
+    "marked": "yes"
+   },
+   {
+    "node": 14111486023,
+    "xz": [
+     191.9,
+     -179.2
+    ],
+    "kind": "surveillance",
+    "kerb": null,
+    "marked": null
+   }
+  ]
+ },
+ "game": {
+  "note": "Read from the game code. Metres. Heights are the game’s own estimates, not measurements.",
+  "mercaderes": {
+   "rail": {
+    "axis": "z",
+    "at": -82.1,
+    "lo": 180.4,
+    "hi": 189.8
+   },
+   "walls": {
+    "west": [
+     [
+      180.4,
+      -70.127
+     ],
+     [
+      180.4,
+      -82.1
+     ]
+    ],
+    "east": [
+     [
+      189.8,
+      -70.106
+     ],
+     [
+      189.8,
+      -82.1
+     ]
+    ]
+   },
+   "axis": [
+    185.1,
+    -64.5
+   ],
+   "cycle": {
+    "x": 186.8,
+    "width": 1.5
+   },
+   "sidewalk": 2.2,
+   "roadHalf": 2.5,
+   "height": {
+    "road": -0.01,
+    "besideWall": -0.01
+   }
+  },
+  "moral": {
+   "rail": {
+    "axis": "x",
+    "at": 90.118,
+    "lo": -189.8,
+    "hi": -180.8
+   },
+   "walls": {
+    "plaza": [
+     [
+      76.048,
+      -180.8
+     ],
+     [
+      90.118,
+      -180.8
+     ]
+    ],
+    "far": [
+     [
+      76.118,
+      -189.8
+     ],
+     [
+      90.118,
+      -189.8
+     ]
+    ]
+   },
+   "axis": [
+    66,
+    -185.3
+   ],
+   "sidewalk": 1.5,
+   "roadHalf": 3,
+   "backdropFace": 95.618,
+   "traffic": "west",
+   "height": {
+    "road": 0.165,
+    "besideWall": 0.248
+   }
+  },
+  "grades": {
+   "San Francisco, passage to Moral": 0.003,
+   "San Francisco, Moral to Ugarte": 0.0035,
+   "San Francisco, Ugarte to Zela": 0.004,
+   "Moral between Santa Catalina and San Francisco": 0.0176,
+   "Mercaderes": 0
+  },
+  "tie": {
+   "JE1": {
+    "at": [
+     185.29,
+     -82.1
+    ],
+    "railWidth": 9.4,
+    "gameWalls": [
+     180.4,
+     189.8
+    ],
+    "mappedWalls": [
+     180.63,
+     193.64
+    ],
+    "mappedWidth": 13.01,
+    "shift": [
+     0.23,
+     3.84
+    ]
+   },
+   "MOE": {
+    "at": [
+     90.12,
+     -185.33
+    ],
+    "railWidth": 9,
+    "gameWalls": [
+     -180.8,
+     -189.8
+    ],
+    "mappedWalls": [
+     -179.24,
+     -189.46
+    ],
+    "mappedWidth": 10.22,
+    "shift": [
+     1.56,
+     0.34
+    ]
+   }
+  },
+  "open": {
+   "JE1": 103.5,
+   "MOE": 97.4
+  }
+ },
+ "estimated": {
+  "heights": {
+   "status": "game estimate, not measured",
+   "mercaderesRail": -0.01,
+   "moralRail": 0.165,
+   "difference": 0.18,
+   "route": 200.9,
+   "evenGrade": 0.00087,
+   "jerusalenOnlyGrade": 0.00169,
+   "proposal": "all of the rise on Jerusalén, Moral level",
+   "today": {
+    "San Francisco, passage to Moral": 0.003,
+    "San Francisco, Moral to Ugarte": 0.0035,
+    "San Francisco, Ugarte to Zela": 0.004,
+    "Moral between Santa Catalina and San Francisco": 0.0176,
+    "Mercaderes": 0
+   },
+   "ifMoralKeptItsCrossSlope": {
+    "note": "Thought experiment only. Moral falls west of San Francisco in the game. If it rose at the same rate to Jerusalén:",
+    "cornerHeight": 1.88,
+    "jerusalenGrade": 0.0183
+   }
+  }
+ },
+ "proposed": {
+  "note": "Road and sidewalk widths copied from streets already in the game. Replace them when photographs or paces are available.",
+  "kerbs": {
+   "JE1": {
+    "west": [
+     [
+      182.79,
+      -82.12
+     ],
+     [
+      183.04,
+      -112.86
+     ],
+     [
+      184.85,
+      -178.6
+     ]
+    ],
+    "east": [
+     [
+      187.99,
+      -82.08
+     ],
+     [
+      188.24,
+      -112.81
+     ],
+     [
+      190.05,
+      -178.45
+     ]
+    ],
+    "road": 5.2
+   },
+   "MOE": {
+    "plaza": [
+     [
+      90.12,
+      -182.3
+     ],
+     [
+      100.12,
+      -181.8
+     ],
+     [
+      180,
+      -181.8
+     ]
+    ],
+    "far": [
+     [
+      90.12,
+      -188.3
+     ],
+     [
+      100.12,
+      -187.8
+     ],
+     [
+      180,
+      -187.8
+     ]
+    ],
+    "road": 6
+   }
+  },
+  "narrowestSidewalk": {
+   "JE1": {
+    "west": 1.2,
+    "east": 3.3
+   },
+   "MOE": {
+    "plaza": 3.8,
+    "far": 1.5
+   }
+  },
+  "closures": [
+   {
+    "id": "jerusalen-2",
+    "street": "Jerusalén after Moral",
+    "axis": "z",
+    "at": -202,
+    "lo": 184.57,
+    "hi": 189.99,
+    "width": 5.4,
+    "status": "proposal"
+   },
+   {
+    "id": "san-jose",
+    "street": "San José",
+    "axis": "x",
+    "at": 208,
+    "lo": -188.07,
+    "hi": -177.59,
+    "width": 10.5,
+    "status": "proposal"
+   }
+  ]
+ },
+ "unknown": [
+  "real heights and slopes",
+  "sidewalk and roadway widths",
+  "kerb heights and ramps",
+  "door and shop thresholds",
+  "front lines across the gaps",
+  "street lamps, poles and signs",
+  "what each side looks like beyond the linked photographs"
+ ]
+}
