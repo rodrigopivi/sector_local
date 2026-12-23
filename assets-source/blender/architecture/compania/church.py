@@ -14,19 +14,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from heights import lift  # noqa: E402
 from shape import Shape, arch, band, box, cos, grid, mirror, pi, plate, put, reveal, rim, sin, sweep, teeth, turned, write  # noqa: E402
-
-# Heights of the portal were first read as if everything lay on the wall. Parts that stand
-# out look higher from the street. Left as read, right corrected with front.jpg.
-heights = [(0, 0), (1.5, 1.5), (5.36, 5.02), (7.1, 6.47), (7.55, 7.0), (10.72, 10.4), (12.33, 11.9), (14.6, 14.9), (15.1, 15.65)]
-
-
-def lift(y):
-    for (a, b), (c, d) in zip(heights, heights[1:]):
-        if y <= c:
-            return b+(y-a)*(d-b)/(c-a)
-    return y+.55
-
 
 # Columns. Plain above, carved on the lower third: zigzags below, a spiral above.
 def zigzag(k, i):

@@ -26,6 +26,8 @@ While walking, the canvas emits `plaza-action` events with `detail: { action, pr
 
 Walking, jogging and sprinting blend automatically from actual travel. The slowed gait also responds to partial thumbstick movement. Arm timing uses short samples from the [Carnegie Mellon Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/) (02_01 and 02_03, funded by NSF EIA-0196217). Foot placement uses the local rig and a distance-based contact solver. See [motion sources, comparisons and limitations](tasks/evidence/ANIM_02/README.md).
 
+The carving on the front of La Compañía is a relief derived from the photograph [Arequipa Iglesia de la Compania de Jesus](https://commons.wikimedia.org/wiki/File:Arequipa_Iglesia_de_la_Compania_de_Jesus.jpg) by Unukorno, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0). Its light was flattened, its columns masked and a bird removed. See [how it was made](tasks/evidence/DCC_17/README.md).
+
 The shared clip library being prepared for residents includes a walk and a sitting motion generated offline with [NVIDIA Kimodo SOMA-RP v1.2](https://github.com/nv-tlabs/kimodo), whose text encoder is built with Meta Llama 3. The models are development tools and are not part of the game. See [how the clips were made](tasks/evidence/GEN_49/README.md).
 
 ## Guided tour
