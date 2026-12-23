@@ -8,7 +8,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clamp01} from '../elevations'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {avenueHeight,avenueStreet,land,near,outline,road,southEnd,toRiver,waterLevel,type Pair} from './layout'
-import {asphalt,beside,brush,chance,earth,grove,hill,hillEnd,inside,lawn,mix,smooth,terrace,white,type Brush,type Grove,type Level} from './park'
+import {beside,brush,chance,earth,grove,hill,hillEnd,inside,lawn,mix,smooth,terrace,white,type Brush,type Grove,type Level} from './park'
 
 // ---- Fronts close enough to be seen in detail
 type Front={x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,y:number,low:number}
@@ -32,34 +32,36 @@ function fronts(source:MeshStandardMaterial,name:string,list:readonly Front[]){
 
 // ---- East of the top of the way down
 /** Two roads begin at the openings in the fronts of ENV_77 and climb to the level of the city. */
-const roads=[{z:-623.25,half:4.1},{z:-649.5,half:5.3}] as const
+const roads=[{z:-623.2,half:4.25},{z:-649.5,half:5.35}] as const
 const climb=(x:number)=>road-2.2+2.2*smooth((x+238)/50)
 const topGround:Level=(x,z)=>{
   const d=Math.min(...roads.map(r=>Math.abs(z-r.z)-r.half))
-  return mix(climb(x),road-.02,smooth(d/2.5))
+  return mix(climb(x),road-.02,smooth(d/2.5)*smooth((x+237)/4))
 }
 function top(stone:MeshStandardMaterial,m:Brush,g:Grove){
   const free=inside(outline)
-  m.ground([-247,-129,-722,-568],2.5,(x,z)=>Math.min(-free(x,z)-.02,x+244.2,Math.abs(z+636)<21?99:x+240.5,z< -655.8?x+240.5:99),(x,z)=>x< -242&&Math.abs(z+636)<21?avenueHeight(x,z)-.03:topGround(x,z),(x,z)=>roads.some(r=>Math.abs(z-r.z)<r.half-1.2)?asphalt:earth,'road')
+  m.ground([-247,-129,-722,-568],2.5,(x,z)=>Math.min(-free(x,z)-.02,x+244.2,Math.abs(z+636)<21?99:x+240.5,z< -655.8?x+240.5:99),(x,z)=>x< -242&&Math.abs(z+636)<21?avenueHeight(x,z)-.03:topGround(x,z),(x,z)=>roads.some(r=>Math.abs(z-r.z)<r.half-1.2)?0x4b4a49:0x99938a,'road')
   const list:Front[]=[]
-  for(const [i,r] of roads.entries())for(const s of [-1,1])for(let k=0,x=-231;x<-184;k++){
+  for(const [i,r] of roads.entries())for(const s of [-1,1])for(let k=0,x=i?s<0?-240.2:-239:-240.6;x<-184;k++){
     const width=9.4+3.2*chance(i*9+k*3+s),mid=x+width/2,z=r.z+s*r.half,y=climb(mid),seed=Math.floor(90*chance(i*31+k*7+s*3+2))
     list.push({x:mid,z,nx:0,nz:-s,width:width-.03,h:chance(seed+.5)<.35?4.7:7.4+.8*chance(seed),seed,y:y-.03,low:climb(x)-.6})
     x+=width
   }
+  // The city stands above the fields.
+  m.wall([[-241.2,-663],[-241.2,-880]],(x,z)=>valley(x-1,z)-.6,()=>road+.7,.4,0xc9bfae)
   // Both roads turn at a last front.
   for(const r of roads)list.push({x:-176,z:r.z,nx:-1,nz:0,width:15,h:7.8,seed:Math.round(-r.z)%17,y:road-.05,low:road-.6})
   const level=()=>road
   for(const [j,[z,left]] of ([[-606,true],[-596,false],[-580,true],[-667,true],[-677,false],[-694,true],[-704,false]] as const).entries())
-    terrace(m,[[-231,z],[-132,z]],{seed:400+j*37,ground:level,left,deep:9,clear:x=>Math.abs(x+176)-4.5})
+    terrace(m,[[-231,z],[-132,z]],{seed:400+j*37,ground:level,left,deep:9,clear:x=>Math.abs(x+176)-9})
   for(let i=0;i<9;i++)g.tree(i%3?'round':'conifer',-226+i*10.5,road,i%2?-588:-686,7+5*chance(i+31),i+500,true)
   return fronts(stone,'Subida · fachadas inventadas',list)
 }
 
 // ---- The city behind the hillside
 function city(m:Brush){
-  for(const [j,[x,left]] of ([[-243,true],[-230,false],[-214,true],[-201,false],[-187,true],[-166,false],[-150,true],[-137,false]] as const).entries())
-    terrace(m,[[x,-532],[x,-344]],{seed:700+j*41,ground:()=>road-.03,left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
+  for(const [j,[x,left]] of ([[-241,true],[-223,false],[-216,true],[-198,false],[-191,true],[-158,false],[-152,true],[-134,false]] as const).entries())
+    terrace(m,[[x,j?-532:-509],[x,-344]],{seed:700+j*41,ground:()=>road-.03,left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
   m.ground([-252,-125,-541,-326],21,()=>1,()=>road-.03,earth,'road')
 }
 
@@ -67,6 +69,7 @@ function city(m:Brush){
 const last=-402
 /** Beyond the mapped roads the valley keeps its section and falls 1.2 in 100. */
 export const country:Level=(x,z)=>{
+  if(z>-324)return mix(country(x,-324),road-1,smooth((z+324)/34))
   if(z<=last)return z>=-552&&x>-372?hill(x,z):land(x,z)
   const k=z-last
   return land(x-.07*k,last)-.012*k
@@ -77,10 +80,10 @@ const walk:Level=(x,z)=>z<=last?avenueHeight(x,z):avenueHeight(x-.07*(z-last),la
 function middle(line:'west'|'east',z:number){
   const k=Math.max(0,z-last),Z=Math.min(z,last)
   let lo=-398,hi=-355
-  for(let i=0;i<22;i++){const x=(lo+hi)/2;if(near(line,x,Z).side<0)hi=x;else lo=x}
+  for(let i=0;i<22;i++){const x=(lo+hi)/2;if(near(line,x,Z).side<0)lo=x;else hi=x}
   return lo+.07*k
 }
-const south=-318
+const south=-324
 function avenue(m:Brush,g:Grove){
   const zs=Array.from({length:42},(_,i)=>mix(southEnd,south,i/41)),w=zs.map(z=>middle('west',z)),e=zs.map(z=>middle('east',z)),c=1.009
   const strip=(a:(i:number)=>number,b:(i:number)=>number,level:Level,tint:number,kind:'road'|'grass'|'wall',lift=0,only:(i:number)=>boolean=()=>true)=>{
@@ -90,26 +93,29 @@ function avenue(m:Brush,g:Grove){
     }
   }
   const at=(list:number[],by:number)=>(i:number)=>list[i]!+by*c,half=3.5,out=half+.14
-  strip(at(w,-half),at(w,half),street,asphalt,'road');strip(at(e,-half),at(e,half),street,asphalt,'road')
+  strip(at(w,-half),at(w,half),street,0x4b4a49,'road');strip(at(e,-half),at(e,half),street,0x4b4a49,'road')
   for(const [a,b,k,l] of [[w,w,-4.8,-out],[w,e,out,-out],[e,e,out,5.7]] as const){
-    strip(at(a,k),at(b,l),walk,a===w&&b===e?lawn:0xb3aa9c,a===w&&b===e?'grass':'road')
+    strip(at(a,k),at(b,l),walk,a===w&&b===e?0x646b40:0x99938a,'road')
   }
-  for(const [a,s] of [[w,-1],[w,1],[e,-1],[e,1]] as const)strip(at(a,s>0?half:-out),at(a,s>0?out:-half),(x,z)=>street(x,z)+.13*clamp01((Math.min(Math.abs(x-middle('west',z)),Math.abs(x-middle('east',z)))/c-half)/.14),0xd2cbbf,'road')
-  for(const a of [w,e])strip(at(a,-.07),at(a,.07),street,0xe8e4d8,'wall',.02,i=>i%2===0)
-  // The river wall and the stones below it.
-  const line=zs.map((z,i):Pair=>[w[i]!-4.8*c,z]).reverse()
-  m.wall(line,(x,z)=>country(x-1,z)-1.2,(x,z)=>walk(x,z)+.75,.35,0xb9b1a3)
-  m.ground([-424,-364,southEnd,-300],3,(x,z)=>Math.min(toRiver(x,Math.min(z,-331)).bank+2.5,z>south?99:middle('west',z)-5-x,toRiver(x,z).west?-1:1),country,0x9b958b,'road')
+  for(const [a,s] of [[w,-1],[w,1],[e,-1],[e,1]] as const)strip(at(a,s>0?half:-out),at(a,s>0?out:-half),(x,z)=>street(x,z)+.13*clamp01((Math.min(Math.abs(x-middle('west',z)),Math.abs(x-middle('east',z)))/c-half)/.14),0x99938a,'road')
+  for(const a of [w,e])strip(at(a,-.07),at(a,.07),street,0xd8d5cb,'wall',.02,i=>i%2===0)
+  for(const a of [w,e])for(const u of [.22-half,half-.22])strip(at(a,u-.05),at(a,u+.05),street,0xc99b2e,'wall',.015)
+  // ENV_78 ends the river wall at Z -345 and the bank at -340.
+  const line=zs.map((z,i):Pair=>[w[i]!-4.8*c,z]).filter(([,z])=>z>-347).reverse()
+  m.wall(line,(x,z)=>country(x-1,z)-1.2,(x,z)=>walk(x,z)+.95,.45,0xb9b1a3)
+  m.ground([-424,-364,-341,south],3,(x,z)=>Math.min(middle('west',z)-5-x,toRiver(x,z).west?-1:1),country,0x9b958b,'road')
+  m.ground([-450,-364,-326,-270],4,()=>1,(x,z)=>country(x,z)-.05,earth,'road')
   const row=zs.map((z,i):Pair=>[e[i]!+10.4,z]).filter(([,z])=>z>hillEnd+1)
   for(const by of [0,15.5,31,46.5,62,78,94])terrace(m,beside(row,by),{seed:900+by,ground:country,left:false,fine:by<20,deep:9.5,gaps:.08})
   m.ground([-376,-250,hillEnd,-300],5,(x,z)=>x-middle('east',Math.min(z,south))-5.6,country,earth,'road')
   // La Marina bends away behind a last row of houses.
-  terrace(m,[[-391,-313],[-318,-313]],{seed:977,ground:country,left:true,fine:true,deep:10,gaps:0,floors:s=>chance(s+.7)<.5?2:3})
+  terrace(m,[[-440,-300],[-318,-300]],{seed:977,ground:country,left:true,fine:true,deep:10,gaps:0,floors:s=>chance(s+.7)<.5?2:3})
   m.ground([-392,-310,south,-300],6,()=>1,country,earth,'road')
   for(let i=0;i<14;i++){const z=-398+i*6.2;if(z<-322)g.tree('round',middle('east',z)+7.8,country(middle('east',z)+7.8,z),z,4.4+1.5*chance(i+3),i+600,true)}
   for(let i=0;i<20;i++){const z=-476+i*8,x=(middle('west',z)+middle('east',z))/2;if(z<-324)g.tree('round',x,walk(x,z),z,3.6+1.3*chance(i+13),i+640,true)}
+  for(let i=0;i<9;i++)g.tree(i%2?'round':'tall',-436+i*6.3,country(-436+i*6.3,-311),-311,7+4*chance(i+17),i+680,true)
   // A low road bridge ends the view down the river. Its place is a guess.
-  const z=-330,y=waterLevel(z)+3.4,low=waterLevel(z)-1
+  const z=-340,y=waterLevel(z)+3.4,low=waterLevel(z)-1
   m.block(-405,y,z,0,1,46,.55,8,0xb4ada1);m.block(-405,y+.55,z-3.8,0,1,46,.85,.2,0xc9c2b5);m.block(-405,y+.55,z+3.8,0,1,46,.85,.2,0xc9c2b5)
   m.block(-405,low,z+3.7,0,1,46,y-low,.3,0x2a2d2b)
 }
@@ -119,19 +125,20 @@ const oval={x:-503,z:-556,r:17}
 const fromOval=(x:number,z:number)=>Math.hypot(x-oval.x,z-oval.z)
 /** The bank climbs to a plain. It is level with the bridge where the street reaches the oval. */
 export const plain:Level=(x,z)=>{
+  if(z<-799)return valley(x,z)
   const {bank}=toRiver(x,Math.min(z,-331)),y=land(x,z),s=Math.max(0,z+331)*.01
   const close=1-smooth((Math.min(fromOval(x,z)-24,Math.max(Math.abs(z+556)-9,-456-x>0?0:x+456))-3)/16)
-  return (bank<14.4?y-.12:mix(y,road-.03,smooth((bank-23)/8)*close))-s
+  return (bank<14.05&&z>-801&&z<-339?y-.3:mix(y,road-.03,smooth((bank-23)/8)*close))-s
 }
 const exits=[0,Math.PI/2+.25,Math.PI,-Math.PI/2+.2]
 function westBank(m:Brush,g:Grove){
-  const room:Level=(x,z)=>{const r=toRiver(x,Math.min(z,-331));return r.west||z<-832?r.bank-13:-1}
+  const room:Level=(x,z)=>{const r=toRiver(x,Math.min(z,-331));return z<-831?(x< -419?9:-1):!r.west?-1:z<-799||z>-342?9:r.bank-13.2}
   const carriage:Level=(x,z)=>Math.max(-Math.abs(fromOval(x,z)-oval.r)+4,x>oval.x&&x<-452.1?3.5-Math.abs(z+556):-9,...exits.slice(1).map(a=>{
     const u=(x-oval.x)*Math.cos(a)+(z-oval.z)*Math.sin(a),v=(z-oval.z)*Math.cos(a)-(x-oval.x)*Math.sin(a);return u>oval.r&&u<95?3.6-Math.abs(v):-9}))
   const local:Level=(x,z)=>Math.min(x+572,-425-x,z+625,-487-z)
-  m.ground([-575,-422,-628,-484],3,(x,z)=>Math.min(room(x,z),local(x,z)+.01),(x,z)=>plain(x,z)-(carriage(x,z)>0?.22:0),(x,z)=>fromOval(x,z)<34||Math.abs(z+556)<11&&x<-452?0xb5ac9e:toRiver(x,z).bank<34?0x9b9a68:0x97925f,'road')
-  m.ground([-790,-250,-940,-290],10,(x,z)=>Math.min(room(x,z),-local(x,z)+3),(x,z)=>plain(x,z)-(local(x,z)>0?.35:0),(x,z)=>chance(Math.floor(x/38)*13+Math.floor(z/29)*5)<.55?0x7c8b48:0x9f9366,'grass')
-  m.ground([-603,-452,-656,-456],1.5,(x,z)=>Math.min(carriage(x,z),fromOval(x,z)-oval.r+4,99),()=>road-.02,asphalt,'road')
+  m.ground([-575,-422,-628,-484],3,(x,z)=>Math.min(room(x,z),local(x,z)+.01),(x,z)=>plain(x,z)-(carriage(x,z)>0?.22:0),(x,z)=>fromOval(x,z)<34||Math.abs(z+556)<11&&x<-452?0x99938a:toRiver(x,z).bank<34?0x9b9a68:0x97925f,'road')
+  m.ground([-790,-250,-940,-290],10,(x,z)=>Math.min(room(x,z),-local(x,z)+12),(x,z)=>plain(x,z)-(local(x,z)>0?.35:0),(x,z)=>chance(Math.floor(x/38)*13+Math.floor(z/29)*5)<.3?0x828c5a:chance(Math.floor(x/38)*7+Math.floor(z/29)*11)<.5?0xa39a78:0xaaa08a,'grass')
+  m.ground([-603,-452,-656,-456],1.5,(x,z)=>Math.min(carriage(x,z),fromOval(x,z)-oval.r+4,99),()=>road-.02,0x4b4a49,'road')
   // The round lawn has a white kerb.
   const ring=Array.from({length:41},(_,i):Pair=>[oval.x+(oval.r-4)*Math.cos(i*Math.PI/20),oval.z+(oval.r-4)*Math.sin(i*Math.PI/20)])
   m.wall(ring,()=>road-.3,()=>road+.28,.3,white)
@@ -141,6 +148,8 @@ function westBank(m:Brush,g:Grove){
 function ovalFronts(){
   const list:Front[]=[],base={y:road-.05,low:road-.7}
   for(const s of [-1,1])for(let k=0;k<2;k++)list.push({x:-460.5-k*10.4,z:-556+s*9.6,nx:0,nz:-s,width:10.35,h:k?7.6:4.8,seed:11+k*5+s*3,...base})
+  // The corners look back at the bridge, so these houses have a second front.
+  for(const s of [-1,1])list.push({x:-454.4,z:-556+s*14.3,nx:1,nz:0,width:8.1,h:4.8,seed:11+s*3+6,...base,low:road-3})
   const n=16,r=31
   for(let i=0;i<n;i++){
     const a=(i+.5)*2*Math.PI/n
@@ -150,12 +159,12 @@ function ovalFronts(){
   return list
 }
 function westTrees(m:Brush,g:Grove){
-  const spots:readonly (readonly ['conifer'|'round'|'tall',number,number,number])[]=[['round',-503,-556,9],['round',-497,-562,6.5],['round',-509,-550,7],['conifer',-498,-549,9],['conifer',-509,-563,10]]
-  spots.forEach(([k,x,z,h],i)=>g.tree(k,x,road+.4,z,h,i+700))
+  const spots:readonly (readonly ['conifer'|'round'|'tall',number,number,number])[]=[['round',-503,-556,9],['round',-497,-562,6.5],['round',-509,-550,7],['conifer',-498,-549,9],['conifer',-509,-563,10],['round',-450.6,-568.2,5],['round',-450.4,-543.6,5.5]]
+  spots.forEach(([k,x,z,h],i)=>g.tree(k,x,x>-460?plain(x,z):road+.4,z,h,i+700))
   // Gums and willows on top of the bank, open where they would hide the volcanoes.
   for(let i=0;i<74;i++){
     const z=mix(-800,-335,(i+.7*chance(i+11))/74),want=17+22*chance(i+23)
-    if(Math.abs(z+556)<15)continue
+    if(Math.abs(z+556)<24)continue
     let x=-470
     for(let k=0;k<40;k++){const r=toRiver(x,z);x+=(r.west?r.bank-want:12)*.7}
     const up=z<-575,h=up?6+4*chance(i+5):11+8*chance(i+5)
@@ -171,14 +180,14 @@ function westTrees(m:Brush,g:Grove){
 /** North of La Marina. The valley floor rises at its far end, so the fields close the view. */
 export const valley:Level=(x,z)=>{
   const y=land(x,Math.max(z,-829))
-  return mix(y,road-1.5,smooth((-z-835)/70))
+  return mix(y,road-1.5,smooth((-z-800)/62))
 }
 function upstream(m:Brush,g:Grove){
   const free=inside(outline)
-  const room:Level=(x,z)=>{const r=toRiver(x,z);return Math.min(r.west&&z>-832?-1:z>-832?r.bank+1.5:99,-free(x,z)-.35,-241.5-x,z>-650?(x+246)*-1:99,-649.6-z)}
+  const room:Level=(x,z)=>{const r=toRiver(x,z);return Math.min(z<-831?99:r.west?-1:z<-799?99:r.bank-13,-free(x,z)-.35,-240.9-x,-652.5-z)}
   const field=(x:number,z:number)=>Math.floor((x*.8+z*.6)/27)*7+Math.floor((x*.6-z*.8)/34)*3
-  m.ground([-420,-238,-940,-648],5,room,valley,(x,z)=>toRiver(x,Math.max(z,-829)).bank<9?0x9b958b:[0x6f8a3c,0x86974a,0xa39a5e,0x5f7d38][Math.floor(4*chance(field(x,z)))]!,'grass')
-  m.ground([-246,-129,-940,-718],12,()=>1,(x,z)=>mix(road-.4,road-1.5,smooth((-z-835)/70)),0x86974a,'grass')
+  m.ground([-420,-238,-940,-648],5,room,(x,z)=>valley(x,z)-(z>-656.3||z>-801&&toRiver(x,z).bank<14.05?.3:0),(x,z)=>toRiver(x,Math.max(z,-829)).bank<9?0x9b958b:[0x74804d,0x848a58,0x989168,0x6b7a49][Math.floor(4*chance(field(x,z)))]!,'grass')
+  m.ground([-246,-129,-940,-718],12,()=>1,(x,z)=>mix(road-.4,road-1.5,smooth((-z-800)/62)),0x909661,'grass')
   const dry:Level=(x,z)=>Math.min(toRiver(x,z).bank-14,-649-z-15)
   // Houses among the fields, low enough to leave the horizon open.
   for(const [j,p] of ([[[-268,-684],[-262,-760]],[[-300,-700],[-275,-775]],[[-330,-735],[-300,-790]],[[-255,-700],[-248,-800]],[[-262,-858],[-160,-846]]] as readonly Pair[][]).entries())
@@ -188,7 +197,7 @@ function upstream(m:Brush,g:Grove){
     if(west||bank<3)continue
     g.tree(bank<16||i%4?'round':'tall',x,valley(x,z),z,bank<16?3.5+3*chance(i):5+3.5*chance(i),i+900,true)
   }
-  for(let i=0;i<26;i++){const x=-400+i*10.5,z=-846-24*chance(i+111);g.tree(i%3?'round':'tall',x,x<-330?plain(x,z):valley(x,z),z,6+4*chance(i+7),i+980,true)}
+  for(let i=0;i<26;i++){const x=-400+i*10.5,z=-826-34*chance(i+111);g.tree(i%3?'round':'tall',x,x<-330?plain(x,z):valley(x,z),z,6+4*chance(i+7),i+980,true)}
 }
 
 export function far(stone:MeshStandardMaterial):Group{

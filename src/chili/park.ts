@@ -10,7 +10,7 @@ import {arcadeGrain} from '../arcadeFinish'
 import {clamp01} from '../elevations'
 import {fixtures} from '../fixtureLight'
 import {vegetation} from '../vegetation'
-import {avenueHeight,banks,land,lines,northEdge,road,southEdge,within,type Pair} from './layout'
+import {avenueHeight,banks,land,lines,near,northEdge,outline,road,southEdge,widths,within,type Pair} from './layout'
 
 // ---- What both sides of the river share
 export type Point=readonly [number,number,number]
@@ -36,7 +36,7 @@ function painted(){
   const patch=noise(plan.mul(.0011)),clump=noise(plan.mul(.0081)),blade=noise(plan.mul(.083))
   const stain=noise(side.mul(vec2(.03,.0035))),speck=noise(side.mul(.017))
   // Turf dries in patches. Paint runs down the walls.
-  const turf=blend(vec3(1.2,1.08,.8),vec3(.82,1,.74),patch.smoothstep(.22,.78)).mul(clump.mul(.34).add(.83)).mul(blade.mul(.5).add(.75))
+  const turf=blend(vec3(1.16,1.06,.84),vec3(.86,1,.76),patch.smoothstep(.22,.78)).mul(clump.mul(.34).add(.83)).mul(blade.mul(.5).add(.75))
   const paint=stain.mul(.24).add(speck.mul(.1)).add(.82)
   const course=side.div(vec2(.42,.23)),line=course.y.floor(),cell=vec2(course.x.add(line.mul(.5)).floor(),line)
   const far=side.y.fwidth().max(side.x.fwidth()).smoothstep(.05,.25)
@@ -263,7 +263,7 @@ function sprays(){
   }
   for(let i=0;i<34;i++)for(const s of [-1,1]){
     const t=i/34,y=8+t*106,reach=(12+38*Math.sin(Math.PI*Math.min(1,.18+t*.86)))*(.7+.45*chance(i*2+s))
-    for(let k=0;k<5;k++)dab(64+s*reach*(k+.5)/5,y+reach*.1*k+3*chance(i+k),s*(.45+.12*k),reach*.17+3,2.1,.52+.09*k+.2*chance(i*5+k+s),1)
+    for(let k=0;k<5;k++)if(chance(i*7+k*3+s)<.8)dab(64+s*reach*(k+.5)/5,y+reach*.16*k+4*chance(i+k),s*(.6+.16*k),reach*.15+2.5,1.5,.45+.1*k+.3*chance(i*5+k+s),1)
   }
   for(let y=0;y<8;y++)for(let x=0;x<8;x++)data.set([215,215,215,255],(y*n*2+x)*4)
   const map=new DataTexture(data,n*2,n)
@@ -306,32 +306,36 @@ export function grove(){
     count++
     const r=(k:number)=>chance(seed*3.7+k*1.31+x*.11),lean=(r(1)-.5)*.07*h,at=(t:number):Point=>[x+lean*t*t,y+h*t,z+lean*.6*t*t]
     if(kin==='conifer'){
-      trunk([x,y-.4,z],at(.95),h*.021+.1,.03,0x6d5644)
-      const tiers=light?17:30,tint=pick([0x76805a,0x6a7853,0x877f5c,0x7c8259],seed+.2)
+      trunk([x,y-.4,z],at(.95),h*.021+.1,.03,0x7d6552)
+      // Old trees: bare below, with gaps, uneven sides and often a second leader.
+      const tiers=light?20:44,tint=pick([0x7d8560,0x737e58,0x8f8660,0x857f5a],seed+.2),fork=r(5)<.6?.1+.08*r(6):0,side=r(8)*6.3
       for(let i=0;i<tiers;i++){
-        const t=.13+.84*i/tiers,o=at(t),reach=h*(.235*(1-t)**.72+.022)*(.66+.55*r(i+3))
+        const t=.14+.85*((i+.5*r(i+200))/tiers),o=at(t),twin=fork&&t>.5&&i%2?1:0
+        const p:Point=[o[0]+twin*fork*h*(t-.4)*Math.cos(side),o[1]-twin*h*.05,o[2]+twin*fork*h*(t-.4)*Math.sin(side)]
         for(let k=0;k<3;k++){
-          const a=i*2.4+k*2.09+r(k+i)*.7,c=Math.cos(a),s=Math.sin(a),roll=(r(i*3+k)-.5)*1.7,w=reach*.95,rise=reach*(.2-.25*(1-t))
-          card(o,[c*reach,rise,s*reach],[-s*w*Math.cos(roll),w*Math.sin(roll),c*w*Math.cos(roll)],[c*.7,.75,s*.7],1,tint,.78+.4*t+.2*(r(i+k*9)-.5),reach*.34)
+          const a=i*2.4+k*2.09+r(k+i)*.9,gust=.62+.38*Math.sin(a*2+side+t*9),reach=h*(.25*(1-t)**.62*Math.min(1,.45+t*2.2)+.02)*(.55+.45*gust)*(.75+.5*r(i+3+k*50))
+          const c=Math.cos(a),s=Math.sin(a),roll=(r(i*3+k)-.5)*1.9,w=reach*(light?.95:.72),rise=reach*(.34*r(i+k*31)-.12)
+          card(p,[c*reach,rise,s*reach],[-s*w*Math.cos(roll),w*Math.sin(roll),c*w*Math.cos(roll)],[c*.7,.75,s*.7],1,tint,.72+.42*t+.3*(r(i+k*9)-.5),reach*.4)
         }
       }
       return
     }
-    const round=kin==='round',crowns:readonly (readonly [number,number,number,number,number])[]=round
-      ?[[0,.66,0,.36,.33]]
-      :[[0,.86,0,.13,.15],[.09,.7,.05,.15,.15],[-.1,.6,.05,.15,.14],[.03,.48,-.11,.15,.13],[-.02,.74,-.05,.15,.17]]
-    trunk([x,y-.4,z],at(round?.6:.8),h*(round?.032:.019)+.05,h*.012,round?0x6f5a47:0xb7a68f)
+    const round=kin==='round',lobes=light?3:5,crowns=round
+      ?Array.from({length:lobes},(_,i)=>{const a=i*2.39996,q=i?.12+.07*r(i+15):0;return [q*Math.cos(a),.7+(i?.24*(r(i+25)-.45):.05),q*Math.sin(a),light?.27:.21,light?.31:.27] as const})
+      :[[0,.86,0,.12,.15],[.09,.7,.05,.14,.14],[-.1,.6,.05,.14,.12],[.03,.48,-.11,.14,.11],[-.02,.74,-.07,.13,.15]] as const
+    trunk([x,y-.4,z],at(round?.58:.8),h*(round?.028:.019)+.05,h*.012,round?0x7f6a56:0xc0b09a)
     const tint=pick(round?[0x84985a,0x93a162,0x7a9052,0x9ea368]:[0x94a27a,0x8b9b6e,0x9fa87c],seed+.2)
     for(const [i,[dx,cy,dz,rx,ry]] of crowns.entries()){
-      const spin=r(9)*6.3,X=dx*Math.cos(spin)-dz*Math.sin(spin),Z=dx*Math.sin(spin)+dz*Math.cos(spin),o=at(cy),n=round?(light?30:52):(light?8:13)
+      const spin=r(9)*6.3,X=dx*Math.cos(spin)-dz*Math.sin(spin),Z=dx*Math.sin(spin)+dz*Math.cos(spin),o=at(cy),n=round?(light?11:17):(light?8:13)
+      if(i&&!light)trunk(at(.42),[o[0]+X*h,o[1],o[2]+Z*h],h*.011,.03,round?0x7f6a56:0xc0b09a,4)
       for(let k=0;k<n;k++){
-        const v=1-2*(k+.5)/n,a=k*2.39996+i+r(2)*6,q=Math.sqrt(1-v*v),bump=.8+.34*r(k+i*20+30),d=[q*Math.cos(a),v,q*Math.sin(a)] as const
-        const size=h*(round?.29:.17)*(.8+.4*r(k+60))*(light?1.25:1),roll=r(k+90)*6.3
+        const v=1-2*(k+.5)/n,a=k*2.39996+i+r(2)*6,q=Math.sqrt(1-v*v),bump=.75+.45*r(k+i*20+30),d=[q*Math.cos(a),v,q*Math.sin(a)] as const
+        const size=h*(round?light?.3:.215:.165)*(.8+.4*r(k+60))*(light?1.15:1),roll=r(k+90)*6.3
         const p:Point=[o[0]+(X+d[0]*rx*.72*bump)*h,o[1]+d[1]*ry*.72*bump*h,o[2]+(Z+d[2]*rx*.72*bump)*h]
         // Two directions across the ray from the middle of the crown.
-        const e=[-Math.sin(a),0,Math.cos(a)] as const,f=[-v*Math.cos(a),q,-v*Math.sin(a)] as const,c=Math.cos(roll),s=Math.sin(roll),tilt=.45
+        const e=[-Math.sin(a),0,Math.cos(a)] as const,f=[-v*Math.cos(a),q,-v*Math.sin(a)] as const,c=Math.cos(roll),s=Math.sin(roll),tilt=.55
         const g=[0,1,2].map(j=>(e[j]!*c+f[j]!*s)*size+d[j]!*size*tilt) as unknown as Point,b=[0,1,2].map(j=>(f[j]!*c-e[j]!*s)*size) as unknown as Point
-        card([p[0]-g[0]/2,p[1]-g[1]/2,p[2]-g[2]/2],g,b,[d[0],d[1]+.35,d[2]],0,tint,.8+.24*v+.16*r(k+7),round?0:size*.3)
+        card([p[0]-g[0]/2,p[1]-g[1]/2,p[2]-g[2]/2],g,b,[d[0]*.8+X*2,d[1]+.35+(cy-.65),d[2]*.8+Z*2],0,tint,.8+.2*v+.6*(cy-.68)+.2*(r(k+7)-.5),round?0:size*.3)
       }
     }
   }
@@ -348,14 +352,14 @@ export function grove(){
 export type Grove=ReturnType<typeof grove>
 
 // ---- The park
-export const white=0xf3efe6,lawn=0x8b8f5c,earth=0xa79b88,asphalt=0x55534f
+export const white=0xf3efe6,lawn=0x7a7e50,earth=0xa79b88,asphalt=0x55534f
 const edge=banks.find(b=>b.side==='park')!.line
 /** The inner edge of La Marina, from the bridge up to the corner of Villalba, and from the bridge down to the rail. */
 const cut=(z:number)=>{const i=edge.findIndex(p=>p[1]<z),a=edge[i-1]!,b=edge[i]!,t=(z-a[1])/(b[1]-a[1]);return {i,p:[mix(a[0],b[0],t),z] as Pair}}
-const under=cut(-563.7),over=cut(-547.1)
-export const northSide:readonly Pair[]=[under.p,...edge.slice(under.i)],southSide:readonly Pair[]=[...edge.slice(0,over.i),over.p]
-const upperX=[-374,-342,-310.4,-305,-256.2]
-const parkRing:Pair[]=[...northSide,[-256,northEdge(-256)],...[...upperX].slice(0,-1).reverse().map((x):Pair=>[x,northEdge(x)])]
+const above=cut(-563.7),over=cut(-547.1)
+export const northSide:readonly Pair[]=[above.p,...edge.slice(above.i)],southSide:readonly Pair[]=[...edge.slice(0,over.i),over.p]
+const upperX=[over.p[0],-342,-310.4,-305,-256.2]
+const parkRing:Pair[]=[...northSide,[-256,northEdge(-256)],...[...upperX].slice(1,-1).reverse().map((x):Pair=>[x,northEdge(x)]),[above.p[0]+.02,-563.45]]
 /** La Marina goes on to the south as mapped. */
 export const further:readonly Pair[]=beside([[-377.2,-489.3],[-366.1,-402.5],[-364.5,-390]],5.6)
 export const hillEnd=-401
@@ -363,12 +367,20 @@ const hillRing:Pair[]=[...southSide.slice().reverse(),[mix(further[0]![0],furthe
 /** A narrow road, closed to the player, climbs between the lawn and the houses. */
 export const ramp:readonly Pair[]=[[-372.6,-505],[-362,-501.5],[-350,-501],[-338,-504],[-326,-509.5],[-314,-516],[-302,-522],[-288,-526.5],[-272,-529.5],[-252,-530.5]]
 const rampLevels=(()=>{
-  const n=40,l=measure(ramp),y=Array.from({length:n+1},(_,i)=>{const {x,z}=along(ramp,i/n*l);return land(x,z)})
+  const n=40,l=measure(ramp),y=Array.from({length:n+1},(_,i)=>{const {x,z}=along(ramp,i/n*l);return slope(x,z)})
   for(let k=0;k<60;k++)for(let i=1;i<n;i++)y[i]=(y[i-1]!+y[i+1]!)/2*.6+y[i]!*.4
   return (s:number)=>{const t=clamp01(s/l)*n,i=Math.min(n-1,Math.floor(t));return mix(y[i]!,y[i+1]!,t-i)}
 })()
+/** land(), but beside the bridge the grass climbs slowly along its high walls. */
+export function slope(x:number,z:number){
+  const away=24*smooth((-312-x)/40)
+  if(!away)return land(x,z)
+  const E=near('east',x,z),C=near('connector',x,z),north=z<-555
+  const low=Math.max(.01,E.d-widths.park),flat=Math.max(.01,north?northEdge(x)-z:z-southEdge(x))+away,side=Math.max(.01,north?C.d-widths.connector:-252-x)
+  return ((E.y+.1)/low+(road-.05)/flat+(north?C.y-.05:road-.05)/side)/(1/low+1/flat+1/side)
+}
 export function hill(x:number,z:number){
-  const y=land(x,z)
+  const y=slope(x,z)
   if(z<-552||x< -374)return y
   const {d,s}=toLine(ramp,x,z)
   return mix(rampLevels(s),y,smooth((d-3.2)/6))
@@ -383,7 +395,7 @@ export function balustrade(m:Brush,path:readonly Pair[],level:Level,h:number,gap
   const rail=(low:number)=>(x:number,z:number)=>level(x,z)+low
   m.wall(beside(path,.02),rail(h-.16),rail(h),.24,white,.02)
   for(let i=0;i<=n;i++){
-    const s=clamp01(i/n)*l,a=along(path,Math.min(l-.2,Math.max(.2,s))),px=a.x+a.tz*.2,pz=a.z-a.tx*.2
+    const s=clamp01(i/n)*l,a=along(path,Math.min(l-.2,Math.max(.2,s))),px=a.x+a.tz*.24,pz=a.z-a.tx*.24
     pillar(m,px,level(a.x,a.z)-foot,pz,a.tx,a.tz,.34,h+foot+.05)
     if(i===n)break
     const k=Math.round(step/.42)
@@ -394,7 +406,7 @@ export function balustrade(m:Brush,path:readonly Pair[],level:Level,h:number,gap
 function limit(m:Brush,path:readonly Pair[],level:Level,h=.62){
   m.wall(path,(x,z)=>level(x,z)-.7,(x,z)=>level(x,z)+h,.24,white)
   const l=measure(path),n=Math.round(l/3.4)
-  for(let i=0;i<=n;i++){const a=along(path,Math.min(l-.2,Math.max(.2,i/n*l)));pillar(m,a.x+a.tz*.2,level(a.x,a.z)-.5,a.z-a.tx*.2,a.tx,a.tz,.32,h+.68)}
+  for(let i=0;i<=n;i++){const a=along(path,Math.min(l-.2,Math.max(.2,i/n*l)));pillar(m,a.x+a.tz*.27,level(a.x,a.z)-.5,a.z-a.tx*.27,a.tx,a.tz,.32,h+.68)}
 }
 /** Small white obelisks, as on the lawn in the photograph. */
 function obelisk(m:Brush,x:number,y:number,z:number){m.block(x,y-.2,z,0,1,.62,.45,.62,white);m.block(x,y+.25,z,0,1,.4,1.05,.4,white,'wall',.2,.2);m.block(x,y+1.3,z,0,1,.2,.16,.2,white,'wall',0)}
@@ -402,29 +414,43 @@ function bench(m:Brush,x:number,y:number,z:number,nx:number,nz:number){m.block(x
 const pavement:Level=(x,z)=>avenueHeight(x,z)
 
 const eastLine=lines.east.map(([x,z]):Pair=>[x,z])
+type Spot=readonly [Kin,number,number,number]
+/** Low branches of a conifer stay on its own side of the walls. */
+function plant(g:Grove,spots:readonly Spot[],free:Level,level:Level,seed:number){
+  spots.forEach(([kin,x,z,h],i)=>{
+    for(let k=0;k<30&&kin==='conifer'&&free(x,z)<h*.3;k++){
+      const a=free(x+.5,z)-free(x-.5,z),b=free(x,z+.5)-free(x,z-.5),l=Math.hypot(a,b)||1
+      x+=a/l*.4;z+=b/l*.4
+    }
+    g.tree(kin,x,level(x,z),z,h,seed+i)
+  })
+}
 function northPark(m:Brush,g:Grove){
   const free=inside(parkRing)
-  m.ground([-374,-254,-620,-560],2,(x,z)=>free(x,z)-.05,land,lawn,'grass')
+  m.ground([-374,-250,-624,-560],2,(x,z)=>free(x,z)-.05,slope,lawn,'grass')
   limit(m,northSide.slice().reverse(),pavement)
+  // Under the arch the pavement goes on to the abutment.
+  const open=inside(outline)
+  m.ground([-366,-359,-565,-546],1,(x,z)=>-open(x,z)-.02,(x,z)=>pavement(x,z)-.01,0x99938a,'road')
   // Three terraces follow the road round the hill.
   const bend=eastLine.slice(3,10)
   for(const [i,d] of [15,26,37].entries()){
     const line=refine(beside(bend.slice().reverse(),-d),2).filter(([x,z])=>free(x,z)>5&&z<-567-i*2)
     if(line.length<4)continue
-    balustrade(m,line.slice().reverse(),land,.72,3,.6)
+    balustrade(m,line.slice().reverse(),slope,.72,3,.6)
     const l=measure(line)
     for(let s=3;s<l-2;s+=5.2){
       const a=along(line,s),k=i===1?2.6:-2.4,x=a.x+a.tz*k,z=a.z-a.tx*k
-      if(i===1)obelisk(m,x,land(x,z),z);else if(Math.round(s/5.2)%2)bench(m,x,land(x,z),z,a.tz,-a.tx)
+      if(i===1)obelisk(m,x,slope(x,z),z);else if(Math.round(s/5.2)%2)bench(m,x,slope(x,z),z,a.tz,-a.tx)
     }
   }
-  const spots:readonly (readonly [Kin,number,number,number])[]=[
+  const spots:readonly Spot[]=[
     ['conifer',-354,-569,17],['conifer',-344,-567.6,15],['conifer',-333,-569.5,18],['conifer',-324,-567.4,14],['conifer',-311,-568,16.5],['conifer',-298,-566.5,15],['conifer',-287,-568.4,17.5],
     ['round',-277,-567,7],['conifer',-268,-568,14],['round',-262.5,-575,6.5],['round',-263.5,-589,7],['round',-265,-603,6.5],['round',-267,-613.5,6],
     ['round',-281,-615,6.5],['round',-296,-614.5,7],['round',-311,-608,7.5],['round',-327,-600,7],['round',-341,-587,7.5],['round',-351,-575,6],
     ['conifer',-280,-596,13],['conifer',-302,-592,15],['round',-318,-583,8],['round',-289,-582,7.5],['conifer',-272,-584,12],['round',-335,-577,6.5]]
-  spots.forEach(([kin,x,z,h],i)=>g.tree(kin,x,land(x,z),z,h,i+1))
-  for(let i=0;i<46;i++){const x=mix(-366,-258,chance(i+300)),z=mix(-616,-564,chance(i+400));if(free(x,z)>1.6&&free(x,z)<6)g.tree('round',x,land(x,z)-.55,z,1.7+.8*chance(i),i+50,true)}
+  plant(g,spots,free,slope,1)
+  for(let i=0;i<46;i++){const x=mix(-366,-258,chance(i+300)),z=mix(-616,-564,chance(i+400));if(free(x,z)>1.6&&free(x,z)<6)g.tree('round',x,slope(x,z)-.55,z,1.7+.8*chance(i),i+50,true)}
 }
 function upperWalls(m:Brush){
   const level=()=>road+.13
@@ -434,14 +460,23 @@ function upperWalls(m:Brush){
 function hillside(m:Brush,g:Grove){
   const free=inside(hillRing),path=(x:number,z:number)=>toLine(ramp,x,z).d,half=3.1
   const above=(x:number,z:number)=>{const s=toLine(ramp,x,z).s,a=along(ramp,s);return (x-a.x)*a.tz-(z-a.z)*a.tx>0}
+  // The pavement at the mouth of the ramp lies over the ground.
+  const low:Level=(x,z)=>hill(x,z)-(free(x,z)<3.2&&Math.hypot(x-ramp[0]![0],z-ramp[0]![1])<8.5?.16:0)
   m.ground([-376,-252,-552,-498],2,(x,z)=>Math.min(free(x,z)-.05,above(x,z)?path(x,z)-half:-1),hill,lawn,'grass')
-  m.ground([-376,-252,-540,-496],2,(x,z)=>Math.min(free(x,z)-.05,half-path(x,z)),hill,asphalt,'road')
-  m.ground([-376,-252,-536,hillEnd],3,(x,z)=>Math.min(free(x,z)-.05,above(x,z)?-1:path(x,z)-half),hill,earth,'road')
+  m.ground([-376,-252,-540,-496],2,(x,z)=>Math.min(free(x,z)-.05,half-path(x,z)),low,asphalt,'road')
+  m.ground([-376,-252,-536,hillEnd],3,(x,z)=>Math.min(free(x,z)-.05,above(x,z)?-1:path(x,z)-half),low,earth,'road')
   // The limit runs on past the mouth of the ramp as posts.
   const down=southSide.slice().reverse(),split=toLine(down,ramp[0]![0],ramp[0]![1]).s,total=measure(down)
   const piece=(a:number,b:number)=>refine(down,1).filter(p=>{const s=toLine(down,...p).s;return s>=a&&s<=b})
   limit(m,piece(0,split-4),pavement);limit(m,piece(split+4,total),pavement)
   for(let i=-2;i<=2;i++){const a=along(down,split+i*1.55);pillar(m,a.x+a.tz*.25,pavement(a.x,a.z)-.3,a.z-a.tx*.25,a.tx,a.tz,.3,1.05)}
+  m.wall([[over.p[0]+.1,-547.05],[-357.5,-547.05]],(x,z)=>pavement(x,z)-1,(x,z)=>Math.max(pavement(x,z)+.6,hill(x,z)+.3),.3,white)
+  const mouth=piece(split-4.6,split+8),rows=[.5,1.2,2,2.8,3.6].map(d=>beside(mouth,d)),lip=beside(mouth,-.9)
+  const under=(p:Pair):Point=>[p[0],pavement(...p)-.03,p[1]],top=(p:Pair,by:number):Point=>[p[0],hill(...p)+by,p[1]]
+  for(let i=1;i<mouth.length;i++){
+    const strips=[[under(lip[i-1]!),under(lip[i]!)],[under(mouth[i-1]!),under(mouth[i]!)],...rows.map(row=>[top(row[i-1]!,.03),top(row[i]!,.03)])]
+    strips.slice(1).forEach(([d,c],k)=>m.face([...strips[k]!,c!,d!],0x99938a,'road'))
+  }
   // White retaining wall on the side of the lawn, as in the photograph.
   const curb=beside(refine(ramp,3),half).filter(([x])=>x>-368&&x<-262)
   m.wall(curb,(x,z)=>hill(x,z)-.6,(x,z)=>hill(x,z)+.75,.3,white)
@@ -460,9 +495,9 @@ function hillside(m:Brush,g:Grove){
   }
   // Houses that look over the ramp onto the lawn.
   terrace(m,beside(refine(ramp,3),-half-2),{seed:301,ground:hill,left:true,fine:true,deep:8.5,clear:(x,z)=>Math.min(free(x,z)-1,path(x,z)-half-1)})
-  const spots:readonly (readonly [Kin,number,number,number])[]=[['conifer',-339,-541,16],['conifer',-324,-543,18],['conifer',-309,-542,16.5],['conifer',-297,-543.5,17.5],['conifer',-283,-541.5,14.5],['round',-271,-543,7],
+  const spots:readonly Spot[]=[['conifer',-339,-541,16],['conifer',-324,-543,18],['conifer',-309,-542,16.5],['conifer',-297,-543.5,17.5],['conifer',-283,-541.5,14.5],['round',-271,-543,7],
     ['conifer',-345,-514,13],['conifer',-338,-512,15],['round',-354,-512,7],['round',-362,-516,6],['round',-318,-524,6.5],['round',-303,-531,6.5],['round',-284,-534,6],['round',-265,-536,6.5]]
-  spots.forEach(([kin,x,z,h],i)=>g.tree(kin,x,hill(x,z),z,h,i+80))
+  plant(g,spots,free,hill,80)
   const front=row(-498,hillEnd,7.7)
   for(let s=5,i=0;s<measure(front);s+=11,i++){const a=along(front,s);g.tree('round',a.x,hill(a.x,a.z),a.z,4.6+1.4*chance(i+9),i+120,true)}
 }
