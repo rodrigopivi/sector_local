@@ -1,0 +1,20 @@
+// One lap of the whole city at 22 m/s with phone settings. Triangles, draws and graphics memory, not time.
+//   node tasks/evidence/ENV_76/loop.mjs DIST [sectors] [webgl]
+import {chromium,devices} from 'playwright-core';import {spawn} from 'node:child_process'
+const [dist,...flags]=process.argv.slice(2),port=9200+Math.floor(Math.random()*600),server=spawn('node',['tasks/evidence/CORE_25/phone.mjs','serve',dist,'qa-output/ENV_76/r',String(port)]);await new Promise(r=>server.stdout.once('data',r))
+const way=process.argv.includes("short")?[[66,-431.5],[9,-436],[8,-484],[6.5,-554.5],[188,-556.5],[195,-555],[193,-431],[66,-431.5]]:[[20,-20],[56,-48],[72,-65],[186,-66],[187,-184],[67,-185],[66,-431],[-64,-431],[-66,-128],[-62,-66],[-20,-30],[20,-20]]
+const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu']})
+try{const p=await (await b.newContext(devices['iPhone 14 landscape'])).newPage();p.on('pageerror',e=>console.log('PAGE',e.message));p.on('console',m=>m.type()==='warning'&&/Memoria|Piezas/.test(m.text())&&console.log(m.text()));if(flags.includes('webgl'))await p.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
+await p.goto(`http://127.0.0.1:${port}/?play&quality=low${flags.includes('sectors')?'&sectors=40':''}`);await p.waitForFunction(()=>window.__game?.walk.feet&&window.__game.residents.ready,null,{timeout:80000});await p.waitForTimeout(3000)
+const r=await p.evaluate(async way=>{const g=window.__game,at=g.renderer._attributes,R=g.renderer.info.render,T=[],N=[],M=[];let leg=0,d=0,last=performance.now(),done
+ const end=new Promise(q=>done=q)
+ const held=()=>{let b=0;const seen=new Set();g.scene.traverse(m=>{if(m.geometry)for(let a of [m.geometry.index,...Object.values(m.geometry.attributes)]){a=a?.data??a;if(a?.array&&!seen.has(a)&&at.has(a)){seen.add(a);b+=a.array.byteLength}}});return b/1e6}
+ window.__frame=c=>{const now=performance.now();d+=Math.min(.1,(now-last)/1000)*22;last=now
+  let [a,z]=[way[leg],way[leg+1]];while(z&&d>Math.hypot(z[0]-a[0],z[1]-a[1])){d-=Math.hypot(z[0]-a[0],z[1]-a[1]);leg++;[a,z]=[way[leg],way[leg+1]]}
+  if(!z){done();z=a=way.at(-1);d=0}
+  const l=Math.hypot(z[0]-a[0],z[1]-a[1])||1,x=a[0]+(z[0]-a[0])*d/l,y=a[1]+(z[1]-a[1])*d/l;Object.assign(g.walk.feet,{x,z:y});c.position.set(x,1.9,y);c.lookAt(x+(z[0]-a[0])/l*10,2.4,y+(z[1]-a[1])/l*10+.001);c.updateMatrixWorld();return true}
+ window.__after=()=>{T.push(R.triangles);N.push(R.drawCalls)}
+ const timer=setInterval(()=>M.push(held()),1000);await end;await new Promise(q=>setTimeout(q,10000));clearInterval(timer);const s=a=>[...a].sort((x,y)=>x-y),q=(a,f)=>s(a)[Math.floor((a.length-1)*f)]
+ return {gpu:!!g.renderer.backend.isWebGPUBackend,frames:T.length,t50:q(T,.5)/1e6,t95:q(T,.95)/1e6,n50:q(N,.5),n95:q(N,.95),start:M[0],peak:Math.max(...M),end:M.at(-1),sectors:Object.values(document.querySelectorAll('[data-sectors]')).map(e=>e.dataset.sectors)[0]}},way)
+console.log(dist.split('/').at(-1),flags.join(' ')||'-',r.gpu?'WebGPU':'WebGL 2',`frames ${r.frames} | M triangles median ${r.t50.toFixed(2)} p95 ${r.t95.toFixed(2)} | draws ${r.n50} / ${r.n95} | geometry MB start ${r.start.toFixed(0)} peak ${r.peak.toFixed(0)} end ${r.end.toFixed(0)}`,r.sectors??'')
+}finally{await b.close();server.kill()}

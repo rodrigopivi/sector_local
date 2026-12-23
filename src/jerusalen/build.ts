@@ -7,6 +7,7 @@ import type {MeshStandardMaterial} from 'three/webgpu'
 import {district} from '../sanFrancisco/contracts'
 import {drawStreets,plot,surface,type End} from './street'
 import {openedNorth,openedZela} from './mode'
+import {openedEast} from '../grau/mode'
 import {cycle,fromRoad,height,inside,kerbs,outline,start,street,ugarteStart,wallAt,walls,zelaStart,type BlockNumber} from './layout'
 
 export const houses=plot('jerusalen',walls)
@@ -16,7 +17,7 @@ const beyond:Readonly<Record<number,readonly End[]>>=openedNorth?{0:sanJose,2:[
   ...(openedZela?[]:[[185.6,-341,1,0,34,3],[194.57,-341,-1,0,34,8],[190,-358,0,1,14,13]] as const),
   [225,-300.24,0,-1,34,6],[225,-311.59,0,1,34,11],[242,-306,-1,0,14,16],
 ],4:openedZela?[
-  [188.5,-462,1,0,34,3],[198.12,-462,-1,0,34,8],[193.3,-479,0,1,14,13],
+  ...(openedEast?[]:[[188.5,-462,1,0,34,3],[198.12,-462,-1,0,34,8],[193.3,-479,0,1,14,13]] as const),
   [225,-422.1,0,-1,34,6],[225,-435.57,0,1,34,11],[242,-428.8,-1,0,16,16],
 ]:[]}:{0:[[184.57,-219,1,0,34,3],[189.99,-219,-1,0,34,8],[187.3,-236,0,1,12,13],...sanJose]}
 
@@ -107,7 +108,7 @@ export function jerusalenPaving(){
   }
   // Ground under the views past the rails.
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)
-  if(openedZela){flat(187,200,-483,-444);flat(207,246,-437,-420);flat(207,246,-313,-298)}
+  if(openedZela){if(!openedEast)flat(187,200,-483,-444);flat(207,246,-437,-420);flat(207,246,-313,-298)}
   else if(openedNorth){flat(184,196,-362,-323);flat(207,246,-313,-298)}
   else flat(183,192,-240,-201)
   flat(207,246,-190,-175)

@@ -15,7 +15,7 @@ export type Block={
 export const roof=8
 
 /** Between the houses of Jerusalén, on either side of Moral, clear of the corners. */
-const inJerusalen:Seen=(x,z)=>x>174&&((z< -84&&z> -168)||(z< -206&&z> -290)||(z< -328&&z> -412))
+const inJerusalen:Seen=(x,z)=>x>174&&((z< -84&&z> -168)||(z< -206&&z> -290)||(z< -328&&z> -412)||(z< -448&&z> -545))
 /** On Moral, Ugarte or Zela, away from the two long streets that look down to the square. */
 const awayFromSquare:Seen=(x,z)=>z< -165&&(Math.abs(x)<44||x>92)
 /** The raised camera looks over the low houses between the two long streets. */
@@ -24,9 +24,12 @@ const over=(z:number,y:number)=>y>3&&z<= -129
 const links=[-185.3,-308.7,-431.5]
 const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
 
+/** On Puente Grau between the lane and Jerusalén only its own houses show, and those at its two ends. */
+const onGrau:Seen=(x,z,y)=>z< -540&&x>25&&x<180&&y<=3
+
 const square:Seen=(x,z,y)=>!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
-const cross:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&(z< -112||(x>86&&z< -168))
-const avenue:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
+const cross:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(z< -112||(x>86&&z< -168))
+const avenue:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
 
 /** The square and the streets south of it. San Francisco looks across the square to the church. */
 const southSide:Seen=(x,z)=>z> -60||(x>44&&x<72)
@@ -56,8 +59,10 @@ export const blocks:readonly Block[]=[
   ...each('Zela este',(x,z)=>x>178||z< -340),
   ...each('General Morán',southSide),
   ...each('San Juan de Dios',(x,z)=>x>150||z>30),
-  ...each('San Francisco norte',(x,z)=>z< -415&&x<92),
-  ...each('Puente Grau',(x,z)=>(z< -415&&x<92)||x< -48),
+  ...each('San Francisco norte',(x,z)=>(z< -415&&x<92)||z< -530),
+  ...each('Puente Grau',(x,z)=>(z< -415&&x<92)||x< -48||z< -530),
+  ...each('Puente Grau este',(x,z)=>z< -415||x>178),
+  ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
   {name:'La Compañía',seen:southSide},
   {name:'Claustros de La Compañía',seen:southSide},

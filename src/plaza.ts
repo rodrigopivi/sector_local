@@ -222,7 +222,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     for(const g of walks)pavedSurface(g)
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
-  if(bridge)pavedSurface(bridge.grauPaving())
+  if(bridge){
+    const {walks,road:ground}=bridge.grauPaving()
+    pavedSurface(walks)
+    if(ground)(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
+  }
   pavedSurface(marketPaving())
   pavedSurface(routeWalks())
   pavedSurface(catalinaWalks())

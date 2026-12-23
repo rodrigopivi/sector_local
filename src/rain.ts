@@ -2,7 +2,7 @@ import {blockOne} from './generative/architecture/block'
 import {market,marketFloor,marketRoute} from './mercaderes/route'
 import {opened,openedNorth,openedZela} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
-import {openedGrau,mouthEast} from './grau/mode'
+import {openedGrau,openedEast,mouthEast} from './grau/mode'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
@@ -206,7 +206,8 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
       if(inMoran(x,z)&&moranClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
     }
   }
-  if(openedGrau)for(const [x0,x1,z0,z1] of [[3,11.5,-551,-484],[-66,-49,-574,-501],[-82,-66,-561,-550],[-49,24,-561,-550]] as const){
+  if(openedGrau)for(const [x0,x1,z0,z1] of [[3,11.5,-551,-484],[-66,-49,-574,-501],[-82,-66,-561,-550],[-49,24,-561,-550],
+    ...(openedEast?[[24,188,-562,-549],[55,63,-566,-562],[188,207,-572,-445],[207,212,-563,-551]] as const:[])] as const){
     const n=Math.round((x1-x0)*(z1-z0)*3.8)
     for(let i=0;i<n;i++){
       if(i%256===0)yield
