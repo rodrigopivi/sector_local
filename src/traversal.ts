@@ -1,5 +1,7 @@
 import {furnishings,marketFloor,runs,marketRoute,market} from './mercaderes/route'
 import {links,linkFloor} from './crossStreets/layout'
+import {opened} from './jerusalen/mode'
+import {walls as jerusalenWalls} from './jerusalen/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
 import { walkingSurface as eastFloor, districtNavigation } from './sanFrancisco/route'
@@ -161,6 +163,8 @@ export function collisionLayout(bays:Counts,floor:number){
     const inward=market.crossings.some(j=>j.x0===x)?1:-1
     block({x:x-.8*inward,z:(from+to)/2},2,Math.abs(to-from)+.12)
   }
+  if(opened)for(const {a,b,nx,nz,length,yaw} of jerusalenWalls)
+    block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
   // Side street walls return at the two new northern junctions.
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)
   for(const g of gates){

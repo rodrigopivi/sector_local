@@ -5,11 +5,13 @@ Depends on: GEO_09
 Priority: optional
 Owner: unassigned
 Writes: tools/geo/expansion, tests/geo_10.test.mjs, tasks/evidence/GEO_10
-Blocked by: Coordinator must confirm streaming budgets and sector approval.
+Blocked by: Rodrigo's visual review of ENV_69, the first opened sector.
 
 ## Outcome
 
 Expand downtown by sector for the [downtown pilot](../GEOGRAPHY.md). Reserve additional shared or runtime paths before editing.
+
+Coordinator, 22 December 2026: the streets' budget is 40 MB of graphics memory at rest on phones ([GEO_09](../evidence/GEO_09/README.md)). Rodrigo approved Jerusalén, Mercaderes to Moral with the east end of Moral, as the first sector.
 
 ## Acceptance
 

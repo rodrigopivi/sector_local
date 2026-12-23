@@ -23,6 +23,8 @@ import { fountain } from './fountain'
 import { portales } from './portales'
 import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
+import {opened} from './jerusalen/mode'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import { groundSampler } from './traversal'
 import { parkedBicycles } from './vehicles/parking'
 import { parkedBicyclesMesh } from './vehicles/bicycleModel'
@@ -91,13 +93,17 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     scene.add(pilot.finish())
     pilot.listen(scene)
   }
+  // ENV_69. The ordinary map never loads the open street.
+  const open=opened?await import('./jerusalen/build'):undefined
+  const jerusalen=open?.jerusalenBuildings(sillar)
   const market=marketBuildings(sillar,stock)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[])])
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
   const barriers=roadBarriers()
   scene.add(market.group,streets(sillar),barriers,avenue.group,west.group,cross.group)
+  if(jerusalen)scene.add(jerusalen.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
   // elevated study cameras open. Use the main eye for mirror passes too.
@@ -112,6 +118,12 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     const shared=preparing || links.some(l=>Math.abs(z-l.z)<13) || y>8 || (z< -54 && z> -129)
     avenue.group.visible=shared || x>48 || (z<=-129 && x> -20)
     west.group.visible=shared || x< -48 || (z<=-129 && x<=-20)
+    if(!jerusalen)return
+    // Seen from Mercaderes near its corner, along Moral and from itself.
+    jerusalen.group.visible=preparing || y>8 || x>86 || Math.abs(z+185.3)<13
+    cross.group.visible||=x>86 && z< -168
+    // Inside the block, its own houses hide San Francisco.
+    if(!preparing && x>174 && z< -84 && z> -168)avenue.group.visible=false
   }
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
@@ -161,7 +173,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       await work
     }
     const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [market.group,avenue.group,west.group,cross.group])
+    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
     for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
@@ -172,6 +184,12 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       finally{preparing=false;group.visible=false}
       await work
     }
+  }
+  if(open){
+    const {walks,road:ground}=open.jerusalenPaving()
+    pavedSurface(walks)
+    // One mesh, so the wet road and later material swaps cover it too.
+    ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
   pavedSurface(marketPaving())
   pavedSurface(routeWalks())

@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_59, INPUT_01, VEH_04
 Priority: optional
 Owner: unassigned
-Writes: src/interiors/doors.ts, src/traversal.ts, src/follow.ts, src/walk.ts, src/input.ts, src/plaza.ts, src/passage.ts, src/passageLayout.ts, tests/env_60.test.mjs, tasks/evidence/ENV_60
+Writes: src/interiors/doors.ts, src/traversal.ts, src/follow.ts, src/walk.ts, src/input.ts, src/plaza.ts, src/passage.ts, src/passageLayout.ts, src/streets.ts, tests/env_60.test.mjs, tasks/evidence/ENV_60
 Blocked by: none
 
 ## Outcome

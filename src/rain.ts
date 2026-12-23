@@ -1,5 +1,7 @@
 import {blockOne} from './generative/architecture/block'
 import {market,marketFloor,marketRoute} from './mercaderes/route'
+import {opened} from './jerusalen/mode'
+import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
 import {linkAt,links,linkFloor} from './crossStreets/layout'
 import {courtClearance,catalinaFloor,clearance as westClearance,end as westEnd} from './santaCatalina/layout'
@@ -36,6 +38,7 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // The two side corridors overlap the lane at its ends. No opening through
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
+  if(opened&&inJerusalen(x,z))return jerusalenClearance(x,z)-.45
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
     if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-(x<seam.x?1.25:blockOne.shelter)
     return marketClearance(market.section(x),z)
@@ -70,7 +73,10 @@ export function passageClearance(x:number,z:number){
 }
 
 function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
-  const lane=Math.min(z-north,south-z)
+  // The opened corner is wider on its north side. Closed, both edges agree.
+  const corner=market.crossings[0]!
+  const mouth=x>corner.x1&&x<=corner.north1?Math.min(corner.north1-x,z-corner.z0,south-z):-Infinity
+  const lane=Math.max(Math.min(z-north,south-z),mouth)
   return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,z-j.z0,j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
@@ -89,7 +95,8 @@ function* passageMask(){
     for(let i=0;i<w;i++){
       const z=(j+.5)/10-129
       const section=east[i-2400]
-      const d=i<2400?passageClearance((i+.5)/10-67,z):section?marketClearance(section,z):-1
+      const x=173+(i-2400+.5)/4
+      const d=i<2400?passageClearance((i+.5)/10-67,z):opened&&inJerusalen(x,z)?jerusalenClearance(x,z)-.45:section?marketClearance(section,z):-1
       data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
     }
   }
@@ -117,7 +124,8 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const offset=x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
+    const open=opened?jerusalenFloor(x,z):undefined
+    const offset=open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
       params.push(speed,tip*length,tip,offset)
@@ -167,6 +175,14 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
       if(i%256===0)yield
       const x=j.x0+random()*(j.x1-j.x0),z=j.z0+random()*(j.z1-j.z0)
       if(Math.abs(z-j.z)>4 && passageClearance(x,z)>.42 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+    }
+  }
+  if(opened)for(const [x0,x1,z0,z1] of [[180,197,-202,-82],[90,180,-195,-176],[197,208,-189,-177]] as const){
+    const n=Math.round((x1-x0)*(z1-z0)*3.8)
+    for(let i=0;i<n;i++){
+      if(i%256===0)yield
+      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
+      if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1)drop(x,z)
     }
   }
   const geo=new BufferGeometry()
