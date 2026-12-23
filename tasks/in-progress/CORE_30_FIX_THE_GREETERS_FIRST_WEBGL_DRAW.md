@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_52
 Priority: optional
-Owner: unassigned
+Owner: iris-3
 Writes: src/cities/arequipa/visitor.ts, src/residents/pilot.ts, tests/core_30.test.mjs, tasks/evidence/CORE_30
 Blocked by: none
 
