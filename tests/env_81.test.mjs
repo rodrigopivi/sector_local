@@ -40,7 +40,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('the old rails are gone',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-bolognesi','cruz-verde'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-bolognesi','cruz-verde-bolognesi'])assert.ok(ids.includes(id))
   for(const id of ['bolivar-south','villalba-zela'])assert.ok(!ids.includes(id))
 })
 test('no gap in the walls, and every front faces open ground',()=>{
@@ -63,7 +63,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.length>30)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<70000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<76000)
 })
 test('?bolivar=off brings the rails back',async()=>{
   globalThis.location={search:'?play&bolivar=off'}

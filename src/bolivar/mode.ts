@@ -9,3 +9,5 @@ export const openedUgarteWest=openedBolivar&&placeOn('ugarteoeste')
 export const openedMoralWest=openedUgarteWest&&placeOn('moraloeste')
 /** ENV_84. San Agustín from the plaza to Villalba, with its church. ?agustin=off ends Bolívar and Villalba past Moral again. */
 export const openedAgustin=openedMoralWest&&placeOn('agustin')
+/** ENV_85. Villalba goes on past San Agustín as Cruz Verde, up to Francisco Bolognesi. ?cruzverde=off ends it at San Agustín again. */
+export const openedCruzVerde=openedAgustin&&placeOn('cruzverde')

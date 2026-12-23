@@ -86,6 +86,8 @@ export const PLACES=Object.freeze({
     note:'Calle Moral near Simón Bolívar, facing the carved door.'}),
   agustin:Object.freeze({label:'San Agustín',x:-162,z:-68.5,yaw:Math.PI,
     note:'Calle San Agustín, before the gate of the church.'}),
+  cruzverde:Object.freeze({label:'Cruz Verde',x:-252,z:-49.5,yaw:2.834,
+    note:'Calle Cruz Verde just south of San Agustín, looking down the street.'}),
   bici:Object.freeze({label:'Bici',x:-26.45,z:-37.9,yaw:0,
     note:'Plaza de Armas, north walk: between two parked bicycles, both within reach (E to ride).'}),
 } as const)

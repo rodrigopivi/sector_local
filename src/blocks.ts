@@ -98,6 +98,7 @@ export const blocks:readonly Block[]=[
   ...each('Villalba a San Agustín',grid),
   ...each('Calle San Agustín',fromPlaza),
   ...each('San Agustín y Sucre',alongAgustin),
+  ...each('Cruz Verde',alongAgustin),
   {name:'Templo de San Agustín',seen:(x,z,y)=>alongAgustin(x,z,y)||(x>25&&z> -112)},
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},

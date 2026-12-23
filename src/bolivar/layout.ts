@@ -2,6 +2,7 @@
 // ENV_82 • Bolívar and Villalba on to Ugarte, and Ugarte from Santa Catalina.
 // ENV_83 • Both on to Moral, and Moral from Santa Catalina past Casa del Moral.
 // ENV_84 • Both on to San Agustín, San Agustín from the plaza, and Sucre along the church.
+// ENV_85 • Cruz Verde, which is Villalba south of San Agustín.
 //
 // Plaza metres, +X east, −Z north. Middle lines and fronts follow
 // OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0,
@@ -13,17 +14,17 @@ import {base} from '../crossStreets/layout'
 import {villalbaEnd} from '../villalba/plan'
 import {footprints,passage,patio,stand,toHouse} from '../casaMoral/site'
 import {footprints as churchSolids,railings,stand as churchDoor,type Solid} from '../sanAgustin/place'
-import {openedAgustin,openedMoralWest,openedUgarteWest} from './mode'
+import {openedAgustin,openedCruzVerde,openedMoralWest,openedUgarteWest} from './mode'
 import {net,type Knot,type Line,type Wall as Front} from './net'
 
-export type Street='bolivar'|'zela-convento'|'zela-villalba'|'villalba-2'|'bolivar-2'|'villalba-3'|'ugarte-convento'|'ugarte-villalba'|'bolivar-3'|'villalba-4'|'moral-casa'|'moral-villalba'|'bolivar-4'|'villalba-5'|'agustin'|'agustin-villalba'|'sucre'
+export type Street='bolivar'|'zela-convento'|'zela-villalba'|'villalba-2'|'bolivar-2'|'villalba-3'|'ugarte-convento'|'ugarte-villalba'|'bolivar-3'|'villalba-4'|'moral-casa'|'moral-villalba'|'bolivar-4'|'villalba-5'|'agustin'|'agustin-villalba'|'sucre'|'cruzverde'
 /** Where the new ground begins, at Santa Catalina and Puente Grau. */
 export const start={catalina:-77.6,plaza:-66,grau:-549.95}
 const zela=-419
 /** Where Bolívar and Villalba stop. */
-const end=openedAgustin?{bolivar:-3,villalba:-57}:openedMoralWest?{bolivar:-150,villalba:-174}:openedUgarteWest?{bolivar:-272,villalba:-297}:{bolivar:zela,villalba:zela}
+const end=openedCruzVerde?{bolivar:-3,villalba:46}:openedAgustin?{bolivar:-3,villalba:-57}:openedMoralWest?{bolivar:-150,villalba:-174}:openedUgarteWest?{bolivar:-272,villalba:-297}:{bolivar:zela,villalba:zela}
 const bolivarOn:readonly Knot[]=openedUgarteWest?[{x:-176.6,z:-400,half:5.4,road:2.9},{x:-176.4,z:-355,half:5.2,road:2.9},{x:-176.3,z:-318,half:5.6,road:2.9},{x:-176,z:-300,half:6.3,road:3},...(openedMoralWest?[{x:-176,z:-250,half:6.6,road:3},{x:-176.2,z:-225,half:6.4,road:3},{x:-176.7,z:-196,half:5.8,road:2.9},{x:-177.9,z:-180,half:5.1,road:2.8},{x:-178.1,z:-150,half:5.2,road:2.8},...(openedAgustin?[{x:-178.4,z:-139,half:5.1,road:2.8},{x:-178.2,z:-85,half:5.3,road:2.8},{x:-178.2,z:-66.5,half:5.3,road:2.8}]:[])]:[{x:-176,z:end.bolivar,half:6.5,road:3}])]:[]
-const villalbaOn:readonly Knot[]=openedUgarteWest?[{x:-242.4,z:-316,half:4.6,road:2.6},...(openedMoralWest?[{x:-243,z:-190,half:4.6,road:2.6}]:[]),...(openedAgustin?[{x:-243,z:-174,half:4.6,road:2.6}]:[]),{x:openedMoralWest?-243:-242.5,z:end.villalba,half:4.6,road:2.6}]:[]
+const villalbaOn:readonly Knot[]=openedUgarteWest?[{x:-242.4,z:-316,half:4.6,road:2.6},...(openedMoralWest?[{x:-243,z:-190,half:4.6,road:2.6}]:[]),...(openedAgustin?[{x:-243,z:-174,half:4.6,road:2.6}]:[]),{x:openedMoralWest?-243:-242.5,z:openedCruzVerde?-67:end.villalba,half:4.6,road:2.6}]:[]
 /** South is to the left. North of Casa del Moral the fronts step back. The last piece ends 9 m past the corner with Villalba. */
 const moral:readonly (readonly Knot[])[]=[
   [{x:start.catalina+.6,z:-185.2,half:5.5,road:2.9},{x:-90,z:-185.2,half:6.6,other:4.4,road:2.7},{x:-118,z:-185.6,half:6.6,other:4.1,road:2.6},{x:-136.6,z:-186,half:5.95,other:3.8,road:2.6},{x:-139,z:-186.1,half:6.05,other:5.7,road:2.6},
@@ -31,13 +32,17 @@ const moral:readonly (readonly Knot[])[]=[
   [{x:-176.5,z:-187.6,half:5.8,other:6.2,road:2.7},{x:-210,z:-189.2,half:5.6,other:5.8,road:2.7},{x:-243,z:-190.4,half:5,road:2.6},{x:-252,z:-190.7,half:5,road:2.6}],
 ]
 export const moralEnd=-252
+/** San Agustín ends past its corner with Cruz Verde. */
+const agustinEnd=openedCruzVerde?-262:moralEnd
 /** South is to the left. It leaves the plaza as wide as the plaza's own corner, past the side of the arcades. */
 const agustin:readonly (readonly Knot[])[]=[
   [{x:start.plaza+.6,z:-66.2,half:10.3,other:7.8,road:4.6},{x:-73.3,z:-66.2,half:10.3,other:7.8,road:4.2},{x:-73.7,z:-66.2,half:6.3,other:7.8,road:4.2},{x:-77,z:-66.3,half:6.29,other:7.7,road:3.7},{x:-77.4,z:-66.3,half:6.28,other:7,road:3.7},
     {x:-88.8,z:-66.6,half:7.2,other:6.26,road:3},{x:-135,z:-66.8,half:6.2,other:4.3,road:2.6},{x:-149,z:-66.9,half:5.9,other:5.3,road:2.7},{x:-150.6,z:-66.9,half:5.15,other:5.3,road:2.7},{x:-174.05,z:-67,half:5.25,other:5.2,road:2.8},{x:-178,z:-67,half:5.25,other:5.2,road:2.8}],
-  [{x:-177.5,z:-67.2,half:4.9,other:5.2,road:2.7},{x:-243,z:-68.4,half:4.9,other:5,road:2.7},{x:-252,z:-68.6,half:4.9,other:5,road:2.7}],
+  [{x:-177.5,z:-67.2,half:4.9,other:5.2,road:2.7},{x:-243,z:-68.4,half:4.9,other:5,road:2.7},{x:agustinEnd,z:openedCruzVerde?-68.8:-68.6,half:4.9,other:5,road:2.7}],
   [{x:-180.6,z:-67,half:6.55,other:7.2,road:3},{x:-180.8,z:-37,half:6.95,other:7,road:3},{x:-180.8,z:-34.4,half:6.95,other:4.6,road:3},{x:-179.7,z:end.bolivar,half:6.05,other:5.6,road:2.9}],
 ]
+/** The map's middle line runs into the mapped house on the east corner. Its front gives the direction, and from there the line goes straight to the map's next bend. */
+const cruzVerde:readonly Knot[]=[{x:-246,z:-68.2,half:4.6,road:2.6},{x:-268.5,z:2.4,half:4.6,road:2.6},{x:-270.9,z:16.3,half:4.6,road:2.6},{x:-272.8,z:end.villalba,half:4.6,road:2.6}]
 /** The middle of Moral, for the car. */
 export function moralLine(x:number){
   const p=moral.flat().filter((_,i)=>i!==moral[0]!.length-1&&i!==moral[0]!.length),i=Math.max(1,Math.min(p.length-1,p.findIndex(k=>k.x<=x)))
@@ -56,6 +61,7 @@ const lines:readonly Line<Street>[]=[
   ] as const:[]),
   ...(openedMoralWest?[{id:'moral-casa',name:'Calle Moral',knots:moral[0]!},{id:'moral-villalba',name:'Calle Moral',knots:moral[1]!}] as const:[]),
   ...(openedAgustin?[{id:'agustin',name:'Calle San Agustín',knots:agustin[0]!},{id:'agustin-villalba',name:'Calle San Agustín',knots:agustin[1]!},{id:'sucre',name:'Calle Sucre',knots:agustin[2]!}] as const:[]),
+  ...(openedCruzVerde?[{id:'cruzverde',name:'Calle Cruz Verde',knots:cruzVerde}] as const:[]),
 ]
 const grid=net(lines)
 /** South of Zela each street has buffers of its own, so the view can leave them out. */
@@ -81,18 +87,18 @@ export const mouth=(w:Wall)=>w.street==='agustin'&&(w.a.x+w.b.x)/2>(w.side==='le
 export const church=(w:Wall)=>w.street==='sucre'&&w.side==='left'||w.street==='agustin'&&w.side==='left'&&(w.a.x+w.b.x)/2< -150.6
 /** The map draws a large empty lot west of Villalba between Moral and San Agustín. */
 export const lot=(w:Wall)=>w.street==='villalba-5'&&w.side==='right'&&(w.a.z+w.b.z)/2<-70
-const far=(x:number,z:number)=>x>(openedAgustin&&z>-100?start.plaza:-76)||x<(openedMoralWest&&z>-200?moralEnd:-250)||z< -551||z>(openedAgustin?x< -210?x< -248.2||x> -237?-60:end.villalba:x< -172?end.bolivar:-52:x< -210?openedMoralWest&&x< -238&&x> -248?end.villalba:openedMoralWest?-180:end.villalba:x< -168?end.bolivar:openedMoralWest?-178:-280)
+const far=(x:number,z:number)=>x>(openedAgustin&&z>-100?start.plaza:-76)||x<(openedCruzVerde&&z>-100?z>-63?-290:agustinEnd:openedMoralWest&&z>-200?moralEnd:-250)||z< -551||z>(openedCruzVerde&&x< -238?end.villalba:openedAgustin?x< -210?x< -248.2||x> -237?-60:end.villalba:x< -172?end.bolivar:-52:x< -210?openedMoralWest&&x< -238&&x> -248?end.villalba:openedMoralWest?-180:end.villalba:x< -168?end.bolivar:openedMoralWest?-178:-280)
 export const inside=(x:number,z:number)=>!far(x,z)&&grid.inside(x,z)
 /** Rails where the streets go on. */
 export const closures=[
   {id:openedAgustin?'sucre-bolognesi':openedMoralWest?'bolivar-agustin':openedUgarteWest?'bolivar-moral':'bolivar-ugarte',side:-1,flush:false,axis:'z',at:end.bolivar,...(openedAgustin?{lo:-185.3,hi:-173.65}:openedMoralWest?{lo:-183.3,hi:-172.9}:openedUgarteWest?{lo:-182.5,hi:-169.5}:{lo:-180.8,hi:-170.4})},
-  {id:openedAgustin?'cruz-verde':openedMoralWest?'villalba-agustin':openedUgarteWest?'villalba-moral':'villalba-ugarte',side:-1,flush:false,axis:'z',at:end.villalba,...(openedMoralWest?{lo:-247.6,hi:-238.4}:openedUgarteWest?{lo:-247.1,hi:-237.9}:{lo:-247.6,hi:-238.4})},
+  {id:openedCruzVerde?'cruz-verde-bolognesi':openedAgustin?'cruz-verde':openedMoralWest?'villalba-agustin':openedUgarteWest?'villalba-moral':'villalba-ugarte',side:-1,flush:false,axis:'z',at:end.villalba,...(openedCruzVerde?{lo:-277.5,hi:-268.1}:openedMoralWest?{lo:-247.6,hi:-238.4}:openedUgarteWest?{lo:-247.1,hi:-237.9}:{lo:-247.6,hi:-238.4})},
   // The car leaves between its panels.
   ...(openedMoralWest?[{id:'moral-marina',side:1,flush:false,axis:'x',at:moralEnd,lo:-195.7,hi:-185.7,lane:[-193.3,-190.8]}] as const:[]),
-  ...(openedAgustin?[{id:'agustin-marina',side:1,flush:false,axis:'x',at:moralEnd,lo:-73.6,hi:-63.7}] as const:[]),
+  ...(openedAgustin?[{id:'agustin-marina',side:1,flush:false,axis:'x',at:agustinEnd,lo:openedCruzVerde?-73.8:-73.6,hi:-63.7}] as const:[]),
 ] as const
 /** Metres from the middle of the streets past their rails, for the invented city behind. */
-export const beyond=(x:number,z:number)=>Math.min(z>end.bolivar?Math.abs(x+(openedAgustin?179.7:openedMoralWest?178.1:175.8)):99,z>end.villalba?Math.abs(x+242.8):99,openedMoralWest&&x<moralEnd?Math.abs(z+190.7):99,openedAgustin&&x<moralEnd?Math.abs(z+68.6):99)
+export const beyond=(x:number,z:number)=>Math.min(z>end.bolivar?Math.abs(x+(openedAgustin?179.7:openedMoralWest?178.1:175.8)):99,z>end.villalba?Math.abs(x+(openedCruzVerde?272.8:242.8)):99,openedMoralWest&&x<moralEnd?Math.abs(z+190.7):99,openedAgustin&&z>-130&&x<agustinEnd?Math.abs(z+68.6):99)
 /** The wall round the convent stands on Zela, Bolívar and Ugarte. */
 export const convent=(w:Wall)=>w.street==='zela-convento'&&w.nz<0||w.street==='ugarte-convento'&&w.nz>0||(w.street==='bolivar'||w.street==='bolivar-2')&&w.nx<0&&(w.a.z+w.b.z)/2>-484&&(w.a.z+w.b.z)/2<-292
 /** The map has no heights. The ground keeps the level the game has west of Santa Catalina: 5 cm lower past Zela than on Puente Grau, and 60 cm lower at Ugarte. */
