@@ -9,6 +9,7 @@ const {westGrade}=await server.ssrLoadModule('/src/elevations.ts')
 const {closures}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {market,marketRoute}=await server.ssrLoadModule('/src/mercaderes/route.ts')
 const {closures:beyond}=await server.ssrLoadModule('/src/jerusalen/layout.ts')
+const {closures:south,thomas}=await server.ssrLoadModule('/src/moran/layout.ts')
 await server.close()
 
 test('all street closures match their visible rails and stop fast steps in either direction',()=>{
@@ -16,9 +17,9 @@ test('all street closures match their visible rails and stop fast steps in eithe
   group.updateMatrixWorld()
   const expected=[
     ['x',-65,-74,-55.8],['x',-64,43.3,57],['z',64,-56,-44.3],
-    ['x',74,48.3,58],['z',64,58.4,66],
+    // ENV_74: General Morán and San Juan de Dios are open. Three rails stand further out.
     // CORE_33: Moral's east end and Jerusalén's north end are open. Two rails stand further out.
-    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'&&c.id!=='zela-east'),...closures,...marketRoute.closures.filter(c=>c!==market.crossings[0].returns[0]),...beyond]
+    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'&&c.id!=='zela-east'),...closures,...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...beyond,thomas,...south]
       .map(c=>[c.axis,c.at,c.lo,c.hi])]
   assert.deepEqual(exits.map(c=>[c.axis,c.at,c.lo,c.hi]).sort(),expected.sort())
   assert.equal(group.children.length,expected.length)

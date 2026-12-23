@@ -28,6 +28,9 @@ const square:Seen=(x,z,y)=>!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
 const cross:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&(z< -112||(x>86&&z< -168))
 const avenue:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
 
+/** The square and the streets south of it. San Francisco looks across the square to the church. */
+const southSide:Seen=(x,z)=>z> -60||(x>44&&x<72)
+
 const onMoral:Seen=(_x,z)=>Math.abs(z+185.3)<13
 const each=(street:string,seen:Seen):Block[]=>['stone','glass','signs'].map(kind=>({name:`${street} ${kind}`,seen}))
 
@@ -51,6 +54,10 @@ export const blocks:readonly Block[]=[
   ...each('Ugarte este',(x,z)=>z< -200&&!(z< -340&&x<178)),
   ...each('Jerusalén a Zela',(x,z)=>x>178||z< -280),
   ...each('Zela este',(x,z)=>x>178||z< -340),
+  ...each('General Morán',southSide),
+  ...each('San Juan de Dios',(x,z)=>x>150||z>30),
+  {name:'La Compañía',seen:southSide},
+  {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.
   {name:'Café del pasaje',seen:(x,z)=>z< -100&&z> -140&&x> -50&&x<72},
   {name:'Comedores del pasaje',seen:(x,z,y)=>(z> -190||y>3)&&Math.abs(x)<92},

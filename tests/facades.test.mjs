@@ -4,6 +4,8 @@ import {createServer} from 'vite'
 import {MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
+// The fourth corner is La Compañía once General Morán is open (ENV_74). Look at the closed one.
+globalThis.location={search:'?moran=off'}
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
 const {portales}=await server.ssrLoadModule('/src/portales.ts')
 const {frontage,stairPlan}=await server.ssrLoadModule('/src/portalStairs.ts')
@@ -11,6 +13,7 @@ const {lane,approaches}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {bayLayout}=await server.ssrLoadModule('/src/bays.ts')
 const {cathedral}=await server.ssrLoadModule('/src/cathedral.ts')
 await server.close()
+delete globalThis.location
 const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
 const street=streets(stone)
 street.updateMatrixWorld()

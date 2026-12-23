@@ -203,11 +203,11 @@ test('spots keep off doors, and Santa Catalina offers its kerb side only',()=>{
   assert.ok(spots.every(s=>/^(sf-(left|right|centre)-\d|park-|catalina-|convent-wall)/.test(s.route)))
 })
 
-test('the twenty-six residents of Jerusalén are never asked, with the street open or closed',async()=>{
+test('the thirty-five residents of Jerusalén and General Morán are never asked, with the street open or closed',async()=>{
   // They are appended, and the street is part of the ordinary game (CORE_33).
   const open=P.crowdSimulation({...town,talk:true}),guests=open.people.slice(130)
-  assert.equal(guests.length,26)
-  assert.ok(guests.every(p=>p.quiet && p.route.startsWith('jerusalen')) && open.people.slice(0,130).every(p=>!p.quiet))
+  assert.equal(guests.length,35)
+  assert.ok(guests.every(p=>p.quiet && /^(jerusalen|moran)/.test(p.route)) && open.people.slice(0,130).every(p=>!p.quiet))
   let walked=0
   for(let f=0;f<30*240;f++){
     const last=guests.map(p=>[p.x,p.z])
@@ -216,7 +216,7 @@ test('the twenty-six residents of Jerusalén are never asked, with the street op
   }
   assert.ok(walked/10>120,'they keep walking '+walked/10)
   assert.ok(trio(open))
-  globalThis.location={search:'?play&jerusalen=off'}
+  globalThis.location={search:'?play&jerusalen=off&moran=off'}
   const server=await createServer(options)
   let Q
   try{Q=await server.ssrLoadModule('/src/pedestrians.ts')}finally{delete globalThis.location;await server.close()}

@@ -1,4 +1,5 @@
 import {westGrade} from './elevations'
+import {openedMoran} from './moran/mode'
 import { approaches, lane, setback } from './passageLayout'
 import { cathedralBlock } from './passage'
 import {Group, type Material, type MeshStandardMaterial} from 'three/webgpu'
@@ -28,6 +29,14 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
     masonry=batch(true)
     front=facadeWriter(masonry,glazing)
     const sx=Math.sign(x),sz=Math.sign(z)
+    if(openedMoran&&i===3){
+      // La Compañía stands here (ENV_74). Keep only the far west side of Álvarez Thomas.
+      const inner=x-10*sx,end=z+sz*28
+      front(inner-7*sx,end,0,-sz,14,11.8-i*.65,i+5,true)
+      front(inner,end+10*sz,sx,0,20,11.8-i*.65,i+7,true)
+      flush(wall)
+      return
+    }
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
@@ -89,7 +98,8 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
       // Open the north backdrop for both northbound streets.
       if(sign>0 || Math.abs(i)!==2 && Math.abs(i)!==3)terrace(i*24,sign*depth,0,-sign,h,seed)
       // Frame the continuation beyond Colón, clear of all four blocks.
-      terrace(sign>0 && (i===-3 || i===-2)?634:sign*depth,i*24,-sign,0,h,seed+3)
+      // General Morán runs through two of them on this side.
+      if(!(openedMoran && sign>0 && (i===2 || i===3)))terrace(sign>0 && (i===-3 || i===-2)?634:sign*depth,i*24,-sign,0,h,seed+3)
     }
   }
   flush(weathered(stone))

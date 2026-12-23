@@ -9,20 +9,12 @@ Everything on a "field" is carved in reality and flat here.
 
 Run by tools/blender/compania/build.mjs.
 """
-import json
 import math
 import sys
 from pathlib import Path
 
-import bpy
-from mathutils import Vector
-from mathutils.geometry import tessellate_polygon
-
-out = Path(sys.argv[sys.argv.index('--')+1]).resolve()
-bpy.ops.wm.read_factory_settings(use_empty=True)
-parts, places = {}, []
-sin, cos, pi = math.sin, math.cos, math.pi
-
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shape import Shape, arch, band, box, cos, grid, mirror, pi, plate, put, reveal, rim, sin, sweep, teeth, turned, write  # noqa: E402
 
 # Heights of the portal were first read as if everything lay on the wall. Parts that stand
 # out look higher from the street. Left as read, right corrected with front.jpg.
@@ -34,140 +26,6 @@ def lift(y):
         if y <= c:
             return b+(y-a)*(d-b)/(c-a)
     return y+.55
-
-
-class Shape:
-    def __init__(self):
-        self.points, self.faces = [], []
-
-    def add(self, points, faces):
-        n = len(self.points)
-        self.points += points
-        self.faces += [[i+n for i in f] for f in faces]
-        return self
-
-    def save(self, name, material, smooth=False, portal=False):
-        """Let Blender check and triangulate, then store millimetres."""
-        if portal:
-            self.points = [(x, lift(y), z) for x, y, z in self.points]
-        mesh = bpy.data.meshes.new(name)
-        mesh.from_pydata(self.points, [], self.faces)
-        if mesh.validate(verbose=False):
-            raise ValueError(name+' has broken faces')
-        mesh.calc_loop_triangles()
-        seen, position, index = {}, [], []
-        for tri in mesh.loop_triangles:
-            corners = [tuple(round(c*1000) for c in mesh.vertices[i].co) for i in tri.vertices]
-            a, b, c = map(Vector, corners)
-            if (b-a).cross(c-a).length < 1:
-                continue
-            for key in corners:
-                if key not in seen:
-                    seen[key] = len(seen)
-                    position.extend(key)
-                index.append(seen[key])
-        parts[name] = {'material': material, 'smooth': smooth, 'position': position, 'index': index}
-
-
-def grid(shape, rows, closed=False):
-    """Rows of equal length, each to the right along the wall, from low to high."""
-    n = len(rows[0])
-    shape.add([p for r in rows for p in r], [[k*n+i, k*n+(i+1) % n, (k+1)*n+(i+1) % n, (k+1)*n+i]
-              for k in range(len(rows)-1) for i in range(n if closed else n-1)])
-
-
-def box(s, x0, x1, y0, y1, z0, z1):
-    s.add([(x, y, z) for y in (y0, y1) for x, z in ((x0, z0), (x0, z1), (x1, z1), (x1, z0))],
-          [[1, 2, 6, 5], [0, 1, 5, 4], [2, 3, 7, 6], [4, 5, 6, 7], [3, 2, 1, 0]])
-
-
-def plate(s, z, outline, *holes):
-    """Flat wall facing the street, with openings."""
-    loops = [[Vector((x, y, 0)) for x, y in loop] for loop in (outline, *holes)]
-    flat = [(p.x, p.y, z) for loop in loops for p in loop]
-    faces = []
-    for a, b, c in tessellate_polygon(loops):
-        A, B, C = flat[a], flat[b], flat[c]
-        turn = (B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0])
-        if abs(turn) > 1e-7:
-            faces.append([a, b, c] if turn > 0 else [a, c, b])
-    s.add(flat, faces)
-
-
-def reveal(s, loop, z0, z1):
-    """Sides of an opening given counterclockwise, from the face z1 in to z0."""
-    n = len(loop)
-    s.add([(x, y, z) for z in (z0, z1) for x, y in loop], [[i, n+i, n+(i+1) % n, (i+1) % n] for i in range(n)])
-
-
-def rim(s, loop, z0, z1):
-    """Outside edge of a slab."""
-    n = len(loop)
-    s.add([(x, y, z) for z in (z0, z1) for x, y in loop], [[i, (i+1) % n, n+(i+1) % n, n+i] for i in range(n)])
-
-
-def arch(half, foot, spring, n=14, x=0):
-    return [(x-half, foot), (x+half, foot)]+[(x+half*cos(pi*i/n), spring+half*sin(pi*i/n)) for i in range(n+1)]
-
-
-def sweep(s, plan, profile, closed=False):
-    """Moulding (y, out) carried round a plan (x, z), with mitred corners."""
-    n, move = len(plan), []
-    for i in range(n):
-        normal = []
-        for a, b in ((i-1, i), (i, i+1)):
-            if closed or 0 <= a and b < n:
-                (x0, z0), (x1, z1) = plan[a % n], plan[b % n]
-                d = math.hypot(x1-x0, z1-z0)
-                normal.append((-(z1-z0)/d, (x1-x0)/d))
-        (ax, az), (bx, bz) = normal[0], normal[-1]
-        k = 1+ax*bx+az*bz
-        move.append(((ax+bx)/k, (az+bz)/k))
-    grid(s, [[(x+o*mx, y, z+o*mz) for (x, z), (mx, mz) in zip(plan, move)] for y, o in profile], closed)
-
-
-def teeth(s, plan, y0, y1, o0, o1, step, closed=False):
-    """Row of small blocks under a cornice."""
-    for (x0, z0), (x1, z1) in zip(plan, plan[1:]+plan[:1] if closed else plan[1:]):
-        d = math.hypot(x1-x0, z1-z0)
-        tx, tz = (x1-x0)/d, (z1-z0)/d
-        n = int((d+2*o0)/step)
-        for i in range(n):
-            a = d/2+(i-(n-1)/2)*step
-            c = [(a-step*.29, o0), (a+step*.29, o0), (a+step*.29, o1), (a-step*.29, o1)]
-            c = [(x0+t*tx-o*tz, z0+t*tz+o*tx) for t, o in c]
-            s.add([(x, y, z) for y in (y0, y1) for x, z in c], [[3, 2, 6, 7], [2, 1, 5, 6], [0, 3, 7, 4], [0, 1, 2, 3]])
-
-
-def band(s, cx, cy, a0, a1, n, profile, caps=True):
-    """Moulding (radius, z) carried round an arc. Angles from the top, to the right."""
-    turn = [a0+(a1-a0)*i/n for i in range(n+1)]
-    grid(s, [[(cx+r*sin(a), cy+r*cos(a), z) for a in turn] for r, z in profile])
-    if caps:
-        for a, flip in ((a0, 1), (a1, -1)):
-            s.add([(cx+r*sin(a), cy+r*cos(a), z) for r, z in profile], [list(range(len(profile)))[::flip]])
-
-
-def turned(name, profile, sides, material='dressed', smooth=False, turn=0., shift=None):
-    s, grow = Shape(), 1/cos(pi/4) if sides == 4 else 1
-    rows = []
-    for k, (y, r) in enumerate(profile):
-        row = []
-        for i in range(sides):
-            dy, dr, da = shift(k, i) if shift else (0, 0, 0)
-            a = turn+da+2*pi*i/sides
-            row.append(((r+dr)*grow*sin(a), y+dy, (r+dr)*grow*cos(a)))
-        rows.append(row)
-    grid(s, rows, True)
-    s.save(name, material, smooth)
-
-
-def put(name, x, y, z, sx=1, sy=None, sz=None):
-    places.append([name, *(round(v, 4) for v in (x, y, z, sx, sx if sy is None else sy, sx if sz is None else sz))])
-
-
-def mirror(plan):
-    return plan+[(-x, z) for x, z in plan[::-1]]
 
 
 # Columns. Plain above, carved on the lower third: zigzags below, a spiral above.
@@ -242,10 +100,10 @@ sweep(s, low, [(5.36, -.05), (5.44, .04), (5.56, .04), (5.6, .08), (5.68, .08), 
 sweep(s, low, [(6.22, 0), (6.26, .07), (6.34, .07), (6.36, .12), (6.5, .12), (6.52, .24), (6.68, .24), (6.72, .36), (6.88, .4), (6.9, .46), (7.04, .46), (7.1, .4), (7.1, -.6)])
 teeth(s, low, 6.36, 6.5, .12, .19, .2)
 teeth(s, low, 6.56, 6.68, .24, .33, .24)
-s.save('entablature-low', 'dressed', portal=True)
+s.save('entablature-low', 'dressed', lift=lift)
 s = Shape()
 sweep(s, low, [(5.68, 0), (6.22, 0)])
-s.save('field-frieze-low', 'field', portal=True)
+s.save('field-frieze-low', 'field', lift=lift)
 
 # Face behind the columns, with the door arch cut out.
 s = Shape()
@@ -266,7 +124,7 @@ for m in (-1, 1):
     curl = curl if m > 0 else [(-x, y) for x, y in curl[::-1]]
     plate(s, .1, curl)
     rim(s, curl, 0, .1)
-s.save('field-beside-portal', 'field', portal=True)
+s.save('field-beside-portal', 'field', lift=lift)
 
 s = Shape()
 band(s, 0, 3.63, -pi/2, pi/2, 20, [(1.32, .5), (1.32, .62), (1.44, .66), (1.5, .6), (1.74, .6), (1.8, .7), (1.92, .7), (1.92, .5)])
@@ -306,10 +164,10 @@ sweep(s, high, [(10.72, -.05), (10.78, .04), (10.86, .04), (10.9, .08), (10.96, 
 sweep(s, high, [(11.4, 0), (11.44, .07), (11.52, .07), (11.54, .13), (11.68, .13), (11.7, .26), (11.86, .26), (11.9, .38), (12.1, .44), (12.13, .52), (12.27, .52), (12.33, .46), (12.33, -.6)])
 teeth(s, high, 11.54, 11.68, .13, .2, .2)
 teeth(s, high, 11.74, 11.86, .26, .36, .24)
-s.save('entablature-high', 'dressed', portal=True)
+s.save('entablature-high', 'dressed', lift=lift)
 s = Shape()
 sweep(s, high, [(10.96, 0), (11.4, 0)])
-s.save('field-frieze-high', 'field', portal=True)
+s.save('field-frieze-high', 'field', lift=lift)
 for m in (-1, 1):
     for x in (2.17, 2.8):
         put('column-high', m*x, 7.0, .56, 1, 1.09)
@@ -323,7 +181,7 @@ for m in (-1, 1):
     wing = wing if m > 0 else [(-x, y) for x, y in wing[::-1]]
     plate(s, .1, wing)
     rim(s, wing, 0, .1)
-s.save('field-upper', 'field', portal=True)
+s.save('field-upper', 'field', lift=lift)
 # Shell above the window.
 s = Shape()
 reveal(s, niche, -.35, .3)
@@ -334,27 +192,27 @@ band(s, 0, 9.3, -pi/2, pi/2, 18, [(.95, .3), (.97, .4), (1.1, .4), (1.14, .3)])
 for m in (-1, 1):
     x0, x1 = sorted((m*.95, m*1.14))
     box(s, x0, x1, 7.8, 9.3, .3, .39)
-s.save('niche', 'dressed', portal=True)
+s.save('niche', 'dressed', lift=lift)
 s, n = Shape(), 30
 ring = [(.93*cos(pi*i/n), 9.3+.93*sin(pi*i/n), .22 if i % 2 else .1) for i in range(n+1)]
 mid = [(.5*cos(pi*i/n), 9.24+.5*sin(pi*i/n), -.12 if i % 2 else -.2) for i in range(n+1)]
 s.add(ring+mid+[(0, 9.14, -.33)], [[i, i+1, n+2+i, n+1+i] for i in range(n)]+[[n+1+i, n+2+i, 2*n+2] for i in range(n)])
-s.save('shell', 'dressed', portal=True)
+s.save('shell', 'dressed', lift=lift)
 s = Shape()
 plate(s, -.58, hole)
-s.save('window-dark', 'dark', portal=True)
+s.save('window-dark', 'dark', lift=lift)
 s = Shape()
 for i in range(1, 6):
     box(s, -.41+.137*i-.012, -.41+.137*i+.012, 7.8, 9.1, -.46, -.436)
 for i in range(1, 6):
     box(s, -.41, .41, 7.8+.217*i-.012, 7.8+.217*i+.012, -.47, -.45)
-s.save('window-bars', 'iron', portal=True)
+s.save('window-bars', 'iron', lift=lift)
 # Ledge under the window, on a bracket that hangs over the door.
 s = Shape()
 shelf = [(-1, .3), (-1, 1.15), (1, 1.15), (1, .3)]
 sweep(s, shelf, [(7.12, -.6), (7.3, -.42), (7.45, -.18), (7.55, -.05), (7.6, .02), (7.7, .02), (7.72, .08), (7.82, .08), (7.82, -.8)])
 sweep(s, [(-.3, .5), (-.3, 1.0), (.3, 1.0), (.3, .5)], [(5.75, -.2), (6.0, -.08), (6.3, 0), (6.4, .06), (6.55, .06), (6.6, -.02), (7.15, .12)])
-s.save('window-ledge', 'dressed', portal=True)
+s.save('window-ledge', 'dressed', lift=lift)
 
 # --- Curved gable
 r, cy = 4.13, 10.47
@@ -372,20 +230,20 @@ for i in range(37):
     s.add([(x, y, w) for w in (z+.2, z+.29) for x, y in m], [[4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]])
 band(s, 0, 14.58, -pi/2, pi/2, 12, [(.001, .72), (.3, .72), (.34, .82), (.5, .82), (.5, .3)])
 box(s, -.52, .52, 14.45, 14.62, .3, .95)
-s.save('gable', 'dressed', portal=True)
+s.save('gable', 'dressed', lift=lift)
 s = Shape()
 rr = r-.68
 face = [(rr*sin(a), cy+rr*cos(a)) for a in [end-2*end*i/24 for i in range(25)] if cy+rr*cos(a) > 12.33]
 arc = [(face[0][0], 12.33), *face, (face[-1][0], 12.33)]
 hollow = arch(.36, 12.75, 13.15, 10)
 plate(s, .52, arc, hollow)
-s.save('field-gable', 'field', portal=True)
+s.save('field-gable', 'field', lift=lift)
 s = Shape()
 reveal(s, hollow, .2, .52)
 plate(s, .2, hollow)
 band(s, 0, 13.15, -pi/2, pi/2, 10, [(.36, .52), (.38, .62), (.5, .62), (.52, .52)])
 sweep(s, [(-.62, .52), (-.62, .75), (.62, .75), (.62, .52)], [(12.45, -.12), (12.6, 0), (12.72, .06), (12.75, .06), (12.75, -.3)])
-s.save('gable-niche', 'dressed', portal=True)
+s.save('gable-niche', 'dressed', lift=lift)
 for m in (-1, 1):
     put('pinnacle', m*2.36, 14.1, .8, .95, 1.45)
 
@@ -400,8 +258,8 @@ for m in (-1, 1):
     pts = [p for p in pts if p[1] > 7.15]
     plate(field, .5, [(min(p[0] for p in pts), 7.1), (max(p[0] for p in pts), 7.1), *pts])
     put('pedestal', m*5.0, 8.45, .55, 1.05, 1.42)
-s.save('half-gables', 'dressed', portal=True)
-field.save('field-half-gables', 'field', portal=True)
+s.save('half-gables', 'dressed', lift=lift)
+field.save('field-half-gables', 'field', lift=lift)
 
 # --- Tower
 x0, x1, z0, z1 = 3.9, 10.95, -6.4, .12
@@ -566,7 +424,4 @@ for m in (-1, 1):
         box(s, x0, x1, y, y+.04, line-.02, line+.02)
 s.save('gate', 'iron')
 
-count = {k: len(v['index'])//3 for k, v in parts.items()}
-(out/'church.json').write_text(json.dumps({'parts': parts, 'places': places}, separators=(',', ':'), sort_keys=True))
-placed = {p[0] for p in places}
-print('triangles', sum(n for k, n in count.items() if k not in placed)+sum(count[p[0]] for p in places), count)
+write('church.json')
