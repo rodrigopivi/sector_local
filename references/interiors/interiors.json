@@ -1,0 +1,897 @@
+{
+ "note": "mapped: OpenStreetMap, errors of a metre or more. game: read from the game code. proposed: invented here. Heights are never measured.",
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+ "units": "metres, plaza frame, +X right, −Z away from the plaza, +Y up",
+ "mapped": {
+  "cafe": {
+   "building": {
+    "x": [
+     -2.3,
+     24.4
+    ],
+    "z": [
+     -134.7,
+     -123
+    ]
+   },
+   "backWing": {
+    "x": [
+     6.8,
+     13.7
+    ],
+    "z": [
+     -134.7,
+     -130
+    ],
+    "wide": 6.9,
+    "deep": 4.7
+   }
+  },
+  "shop": {
+   "number119": {
+    "x": [
+     114.4,
+     120.2
+    ],
+    "z": [
+     -94.3,
+     -68.2
+    ],
+    "wide": 5.8,
+    "deep": 26.1
+   },
+   "number121": {
+    "x": [
+     120.1,
+     124.7
+    ],
+    "z": [
+     -83.3,
+     -68.6
+    ],
+    "wide": 4.6,
+    "deep": 14.7
+   }
+  },
+  "courtyard": {
+   "house": {
+    "x": [
+     69.6,
+     122.8
+    ],
+    "z": [
+     -123,
+     -97.2
+    ]
+   },
+   "first": {
+    "x": [
+     76.8,
+     93
+    ],
+    "z": [
+     -118.7,
+     -103.7
+    ],
+    "wide": 16.2,
+    "deep": 15
+   },
+   "second": {
+    "x": [
+     102.1,
+     118.4
+    ],
+    "z": [
+     -118.4,
+     -103.5
+    ],
+    "wide": 16.3,
+    "deep": 14.9
+   }
+  },
+  "hotel": {
+   "streetWing": {
+    "x": [
+     -51.2,
+     -35.6
+    ],
+    "z": [
+     -339,
+     -318.8
+    ]
+   },
+   "northWing": {
+    "x": [
+     -51.2,
+     -29.6
+    ],
+    "z": [
+     -331.4,
+     -311.2
+    ]
+   },
+   "southWing": {
+    "x": [
+     -51.1,
+     -27.5
+    ],
+    "z": [
+     -352.1,
+     -338.9
+    ]
+   },
+   "courtyard": {
+    "x": [
+     -44.8,
+     -35.4
+    ],
+    "z": [
+     -333.4,
+     -318.8
+    ],
+    "wide": 9.4,
+    "deep": 14.6
+   }
+  },
+  "convent": {
+   "path": [
+    [
+     -107,
+     -303.7
+    ],
+    [
+     -94.2,
+     -304.5
+    ],
+    [
+     -60.8,
+     -304.9
+    ],
+    [
+     -55.4,
+     -304.4
+    ]
+   ],
+   "gap": {
+    "x": [
+     -87.8,
+     -72.9
+    ],
+    "wide": [
+     3.8,
+     5.3
+    ]
+   }
+  }
+ },
+ "game": {
+  "cafe": {
+   "line": [
+    10.5,
+    -125
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "openings": [
+    {
+     "centre": -6.8,
+     "width": 1.26,
+     "deep": -0.329,
+     "x": 3.7,
+     "z": -125,
+     "height": 4.8
+    },
+    {
+     "centre": -3.4,
+     "width": 1.78,
+     "deep": -0.329,
+     "x": 7.1,
+     "z": -125,
+     "height": 4.8
+    },
+    {
+     "centre": 0,
+     "width": 1.78,
+     "deep": -0.329,
+     "x": 10.5,
+     "z": -125,
+     "height": 4.8
+    },
+    {
+     "centre": 3.4,
+     "width": 1.78,
+     "deep": -0.329,
+     "x": 13.9,
+     "z": -125,
+     "height": 4.8
+    },
+    {
+     "centre": 6.8,
+     "width": 1.78,
+     "deep": -0.329,
+     "x": 17.3,
+     "z": -125,
+     "height": 4.8
+    }
+   ],
+   "nearest": {
+    "centre": 0,
+    "width": 1.78,
+    "deep": -0.329,
+    "x": 10.5,
+    "z": -125,
+    "height": 4.8
+   },
+   "floor": {
+    "street": 0.035,
+    "landing": 0.035,
+    "atWall": 0.035,
+    "behindWall": -0.01,
+    "room": -0.01
+   },
+   "walk": {
+    "stopsAt": [
+     10.5,
+     -124.45
+    ],
+    "pastWall": -0.55
+   },
+   "rain": {
+    "landing": 0.28,
+    "room": -48.155
+   },
+   "room": [
+    7.1,
+    13.5,
+    -134.3,
+    -126.4
+   ],
+   "solids": [
+    {
+     "x": [
+      -50,
+      58
+     ],
+     "z": [
+      -130,
+      -124.77
+     ],
+     "top": "any height"
+    }
+   ],
+   "solidsAtDoor": [
+    {
+     "x": [
+      -50,
+      58
+     ],
+     "z": [
+      -130,
+      -124.77
+     ],
+     "top": "any height"
+    }
+   ],
+   "visible": {
+    "src/streets.ts": {
+     "triangles": 56,
+     "x": [
+      2.4,
+      36
+     ],
+     "z": [
+      -132.124,
+      -129.93
+     ],
+     "top": 8.9
+    }
+   }
+  },
+  "shop": {
+   "line": [
+    122.8,
+    -71.652
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "openings": [
+    {
+     "centre": -4.32,
+     "width": 3.78,
+     "deep": -0.786,
+     "x": 118.48,
+     "z": -71.652,
+     "height": 3.5
+    },
+    {
+     "centre": 0,
+     "width": 2.18,
+     "deep": -0.865,
+     "x": 122.8,
+     "z": -71.652,
+     "height": 2.68
+    }
+   ],
+   "nearest": {
+    "centre": 0,
+    "width": 2.18,
+    "deep": -0.865,
+    "x": 122.8,
+    "z": -71.652,
+    "height": 2.68
+   },
+   "lot": {
+    "side": "north",
+    "from": 116.6,
+    "to": 129,
+    "height": 6.1,
+    "seed": 7,
+    "style": "display",
+    "trades": [
+     "knitwear",
+     "antiquarian"
+    ]
+   },
+   "floor": {
+    "street": -0.01,
+    "landing": -0.01,
+    "atWall": -0.01,
+    "behindWall": -0.01,
+    "room": -0.01
+   },
+   "walk": {
+    "stopsAt": [
+     120.731,
+     -71.248
+    ],
+    "pastWall": -0.405
+   },
+   "rain": {
+    "landing": -0.65,
+    "room": -39.72
+   },
+   "room": [
+    120.4,
+    124.4,
+    -81.8,
+    -72.4
+   ],
+   "solids": [
+    {
+     "x": [
+      116.529,
+      146.761
+     ],
+     "z": [
+      -73.801,
+      -70.115
+     ],
+     "top": "any height"
+    }
+   ],
+   "solidsAtDoor": [
+    {
+     "x": [
+      116.529,
+      146.761
+     ],
+     "z": [
+      -73.801,
+      -70.115
+     ],
+     "top": "any height"
+    }
+   ],
+   "visible": {
+    "src/mercaderes/build.ts": {
+     "triangles": 17,
+     "x": [
+      116.647,
+      129.368
+     ],
+     "z": [
+      -79.187,
+      -71.699
+     ],
+     "top": 6.09
+    }
+   }
+  },
+  "courtyard": {
+   "line": [
+    73.3,
+    -111.2
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "openings": [
+    {
+     "centre": -14.13,
+     "width": 2.04,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -125.33,
+     "height": 3.9
+    },
+    {
+     "centre": -10.8,
+     "width": 1.26,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -122,
+     "height": 3.9
+    },
+    {
+     "centre": -7.47,
+     "width": 2.04,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -118.67,
+     "height": 3.9
+    },
+    {
+     "centre": -3.8,
+     "width": 1.9,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -115,
+     "height": 4.44
+    },
+    {
+     "centre": 0.2,
+     "width": 1.26,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -111,
+     "height": 4.44
+    },
+    {
+     "centre": 4.2,
+     "width": 1.9,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -107,
+     "height": 4.44
+    },
+    {
+     "centre": 8.2,
+     "width": 1.9,
+     "deep": -0.329,
+     "x": 73.3,
+     "z": -103,
+     "height": 4.44
+    }
+   ],
+   "nearest": {
+    "centre": 0.2,
+    "width": 1.26,
+    "deep": -0.329,
+    "x": 73.3,
+    "z": -111,
+    "height": 4.44
+   },
+   "floor": {
+    "street": -0.01,
+    "landing": 0.085,
+    "atWall": 0.085,
+    "behindWall": -0.01,
+    "room": -0.01
+   },
+   "walk": {
+    "stopsAt": [
+     72.78,
+     -111.2
+    ],
+    "pastWall": -0.52
+   },
+   "rain": {
+    "landing": 0.18,
+    "room": -5.62
+   },
+   "room": [
+    77,
+    92.8,
+    -118.5,
+    -103.9
+   ],
+   "solids": [
+    {
+     "x": [
+      73.1,
+      86
+     ],
+     "z": [
+      -130,
+      -100.8
+     ],
+     "top": "any height"
+    }
+   ],
+   "solidsAtDoor": [
+    {
+     "x": [
+      73.1,
+      86
+     ],
+     "z": [
+      -130,
+      -100.8
+     ],
+     "top": "any height"
+    }
+   ],
+   "visible": {}
+  },
+  "hotel": {
+   "line": [
+    -50,
+    -326.2
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "openings": [
+    {
+     "centre": -9.94,
+     "width": 2.18,
+     "deep": -0.329,
+     "x": -50,
+     "z": -336.14,
+     "height": 3.92
+    },
+    {
+     "centre": 2.03,
+     "width": 2.44,
+     "deep": -0.329,
+     "x": -50,
+     "z": -324.17,
+     "height": 4.46
+    },
+    {
+     "centre": 6.02,
+     "width": 2.42,
+     "deep": -0.329,
+     "x": -50,
+     "z": -320.18,
+     "height": 4.46
+    },
+    {
+     "centre": 12.63,
+     "width": 0.72,
+     "deep": "open",
+     "x": -50,
+     "z": -313.57,
+     "height": 6.02
+    }
+   ],
+   "nearest": {
+    "centre": 2.03,
+    "width": 2.44,
+    "deep": -0.329,
+    "x": -50,
+    "z": -324.17,
+    "height": 4.46
+   },
+   "floor": {
+    "street": 0.067,
+    "landing": 0.172,
+    "atWall": 0.172,
+    "behindWall": -0.01,
+    "room": -0.01
+   },
+   "walk": {
+    "stopsAt": [
+     -50.32,
+     -326.2
+    ],
+    "pastWall": -0.32
+   },
+   "rain": {
+    "landing": 0.15,
+    "room": -10.35
+   },
+   "room": [
+    -44.8,
+    -35.4,
+    -333.4,
+    -318.9
+   ],
+   "solids": [
+    {
+     "x": [
+      -50,
+      -36
+     ],
+     "z": [
+      -425.9,
+      -314.2
+     ],
+     "top": "any height"
+    }
+   ],
+   "solidsAtDoor": [
+    {
+     "x": [
+      -50,
+      -36
+     ],
+     "z": [
+      -425.9,
+      -314.2
+     ],
+     "top": "any height"
+    }
+   ],
+   "visible": {
+    "src/santaCatalina/build.ts": {
+     "triangles": 8,
+     "x": [
+      -49,
+      -41
+     ],
+     "z": [
+      -346.114,
+      -314.2
+     ],
+     "top": 10.641
+    },
+    "src/crossStreets/build.ts": {
+     "triangles": 4,
+     "x": [
+      -36.252,
+      -24.365
+     ],
+     "z": [
+      -321.624,
+      -315.199
+     ],
+     "top": 5.618
+    }
+   }
+  },
+  "convent": {
+   "line": [
+    -63.6,
+    -304.9
+   ],
+   "facing": [
+    1,
+    0
+   ],
+   "openings": [
+    {
+     "centre": 0.01,
+     "width": 3.52,
+     "deep": "open",
+     "x": -63.6,
+     "z": -304.91,
+     "height": 4.38
+    }
+   ],
+   "nearest": {
+    "centre": 0.01,
+    "width": 3.52,
+    "deep": "open",
+    "x": -63.6,
+    "z": -304.91,
+    "height": 4.38
+   },
+   "floor": {
+    "street": -0.017,
+    "landing": 0.088,
+    "atWall": 0.088,
+    "behindWall": 0.088,
+    "room": 0.088
+   },
+   "walk": {
+    "stopsAt": [
+     -84.28,
+     -304.9
+    ],
+    "pastWall": 20.68
+   },
+   "rain": {
+    "landing": 0.15,
+    "room": 7.05
+   },
+   "room": [
+    -84.6,
+    -69.6,
+    -312.4,
+    -297.4
+   ],
+   "solids": [
+    {
+     "x": [
+      -78.3,
+      -74.9
+     ],
+     "z": [
+      -303.4,
+      -301
+     ],
+     "top": 0.609
+    }
+   ],
+   "solidsAtDoor": [],
+   "visible": {
+    "src/santaCatalina/build.ts": {
+     "triangles": 7113,
+     "x": [
+      -85.3,
+      -68.9
+     ],
+     "z": [
+      -312.885,
+      -276.9
+     ],
+     "top": 7.966
+    }
+   }
+  }
+ },
+ "proposed": {
+  "cafe": {
+   "door": {
+    "x": 10.5,
+    "line": -125,
+    "width": 1.84,
+    "leaf": 0.92,
+    "leavesAt": -125.3
+   },
+   "room": {
+    "x0": 7.15,
+    "x1": 13.35,
+    "z0": -134.35,
+    "z1": -126.4
+   },
+   "wall": 0.35,
+   "floor": 0.12,
+   "ceiling": 5,
+   "counter": {
+    "x0": 11.65,
+    "x1": 12.25,
+    "z0": -134.35,
+    "z1": -129
+   },
+   "shelf": {
+    "x0": 13.05,
+    "x1": 13.35,
+    "z0": -133.3,
+    "z1": -129
+   },
+   "staffDoor": {
+    "x0": 12.25,
+    "x1": 13.05
+   },
+   "set": {
+    "long": 1.9,
+    "across": 0.82
+   },
+   "tables": [
+    [
+     7.6,
+     -128.2
+    ],
+    [
+     7.6,
+     -130.3
+    ],
+    [
+     7.6,
+     -132.4
+    ],
+    [
+     9.6,
+     -130.3
+    ],
+    [
+     9.6,
+     -132.4
+    ]
+   ],
+   "service": {
+    "x": 11.2,
+    "z": -129.7
+   }
+  },
+  "checks": {
+   "areaM2": 49.3,
+   "landing": {
+    "deep": 2.95,
+    "wide": 3.64
+   },
+   "aisles": {
+    "tables": 1.18,
+    "counter": 1.64,
+    "back": 1
+   },
+   "playerWidth": 0.64,
+   "leavesClearRoomBy": 0.18,
+   "gapOutside": 4.72,
+   "sceneryInTheWay": {
+    "src/streets.ts": {
+     "triangles": 56,
+     "x": [
+      2.4,
+      36
+     ],
+     "z": [
+      -132.124,
+      -129.93
+     ],
+     "top": 8.9
+    }
+   },
+   "depthBeforeScenery": 3.53
+  }
+ },
+ "cost": {
+  "note": "Estimates, not measurements. Yardsticks are counted in the game.",
+  "yardsticks": {
+   "tableAndTwoChairs": 2044,
+   "placeSetting": 624,
+   "conventPortalPassageAndCourt": 13322,
+   "oneShopWindow": 626
+  },
+  "cafe": {
+   "newGeometry": [
+    3000,
+    5000
+   ],
+   "repeatedFurniture": 11468,
+   "drawCalls": [
+    3,
+    5
+   ]
+  },
+  "shop": {
+   "newGeometry": [
+    4000,
+    6000
+   ],
+   "drawCalls": [
+    2,
+    3
+   ]
+  },
+  "courtyard": {
+   "newGeometry": [
+    12000,
+    25000
+   ],
+   "drawCalls": [
+    2,
+    4
+   ]
+  },
+  "hotel": {
+   "newGeometry": [
+    15000,
+    25000
+   ],
+   "drawCalls": [
+    4,
+    6
+   ]
+  },
+  "convent": {
+   "alreadyBuilt": 13322,
+   "newGeometry": [
+    5000,
+    8000
+   ],
+   "drawCalls": [
+    1,
+    2
+   ]
+  }
+ }
+}
