@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_22
 Priority: optional
-Owner: unassigned
+Owner: iris-c
 Writes: assets-source/blender/architecture/casaMoral, tools/blender/casaMoral, src/casaMoral, references/casa-del-moral, tests/dcc_22.test.mjs, tasks/evidence/DCC_22, tasks/evidence/DCC_23
 Blocked by: none
 
