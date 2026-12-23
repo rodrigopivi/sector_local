@@ -1,0 +1,3 @@
+{"seed":11,"groups":33,"threeOrMore":1,"closest":0.53,"fastest":1.49,"onRoad":0,"wrongRoute":0,"longestStop":6.3,"longestStopBefore":6.5}
+{"seed":12,"groups":31,"threeOrMore":1,"closest":0.53,"fastest":1.41,"onRoad":0,"wrongRoute":0,"longestStop":7,"longestStopBefore":7.3}
+{"seed":13,"groups":30,"threeOrMore":1,"closest":0.5,"fastest":1.49,"onRoad":0,"wrongRoute":0,"longestStop":6.9,"longestStopBefore":6.7}

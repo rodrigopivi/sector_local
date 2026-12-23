@@ -23,7 +23,9 @@ export interface Resident extends Point{
   /** Whoever this child or partner walks beside. */
   readonly guardian?:object|undefined
   readonly rest?:object|undefined,readonly pushchair?:number
-  readonly look:{readonly age:number}
+  readonly look:{readonly age:number,readonly height?:number}
+  /** Never asked to stop, but still walked around. */
+  readonly quiet?:boolean
 }
 /** A place to stand beside a route. offset is metres to the right of its direction, to the line nearest the walkers. */
 export interface Spot{readonly id:string,readonly route:string,readonly distance:number,readonly offset:number}
@@ -44,10 +46,12 @@ export type Refusal='route'|'crossing'|'threshold'|'narrow'|'obstacle'|'level'|'
 export interface Pose extends Point{
   readonly yaw:number,readonly speed:number
   readonly phase:'approach'|'wait'|'talk'|'goodbye'|'leave'
-  /** Head turn from the body, radians. */
-  readonly head:number
+  /** Head turn from the shoulders, the shoulders' own turn from the feet, and head pitch, positive up. Radians. */
+  readonly head:number,readonly turn:number,readonly tilt:number
   /** 0 to 1: how much this resident is speaking, and a listener's nod. */
   readonly speaking:number,readonly nod:number
+  /** Seconds since the group formed, and since the talk began (negative before). Turn times count from the latter. */
+  readonly time:number,readonly clock:number,readonly turns:readonly Turn[]
 }
 export interface Release extends Point{
   readonly id:string,readonly reason:'finished'|'evacuated'|'player'|'blocked'|'lost'
@@ -70,7 +74,10 @@ export const TALK={
   /** Someone nearer than this to the player gives way. */
   personal:.62,
   cooldown:[60,120],spotCooldown:[25,50],
+  /** A staged group talks on until the player has been this near for this long. */
+  seen:25,seenFor:20,
 } as const
+const AHEAD={yaw:0,tilt:0}
 const LOOK=.5,SETTLE=.7,GOODBYE=1.6,REJOIN=2.6,FAREWELL=.45
 
 const smooth=(t:number)=>{const k=Math.max(0,Math.min(1,t));return k*k*(3-2*k)}
@@ -137,7 +144,7 @@ function curve(a:Point,ta:Point,b:Point,tb:Point){
 }
 
 interface Slot extends Point{readonly face:number}
-interface Look{readonly at:number,readonly yaw:number}
+interface Look{readonly at:number,readonly yaw:number,readonly tilt:number}
 interface Voice{readonly id:string,readonly looks:readonly Look[],readonly nods:readonly {at:number,long:number}[]}
 interface Companion extends Slot{readonly id:string,readonly yaw:number,readonly r0:number,readonly a0:number,readonly r1:number,readonly a1:number}
 /** One walker, with the child or partner beside them. */
@@ -152,10 +159,17 @@ interface Party{
   late:number,held:number,pace:number,stuck:number,done:boolean
 }
 interface Group{
-  readonly id:string,readonly spot:Spot,readonly start:number,readonly parties:readonly Party[],readonly turns:readonly Turn[],readonly voices:ReadonlyMap<string,Voice>
+  readonly id:string,readonly spot:Spot,readonly start:number,readonly parties:readonly Party[]
+  turns:readonly Turn[],voices:ReadonlyMap<string,Voice>
   /** Length of the talk, and when it starts, in seconds since the group formed. */
-  readonly length:number,begin:number
+  length:number,begin:number
+  /** Seconds the player has been near a staged group. Undefined when it ends by itself. */
+  seen?:number|undefined
+  /** Another round of turns. */
+  readonly more:(round:number)=>Talk
+  round:number
 }
+interface Talk{readonly turns:readonly Turn[],readonly voices:ReadonlyMap<string,Voice>,readonly length:number}
 const turnTime=(angle:number)=>Math.max(.6,.63*Math.abs(angle))
 const goTurn=(p:Party,face:number)=>wrap(face-p.go.h[0]!)
 const setOff=(p:Party)=>.45*turnTime(goTurn(p,p.slot.face))
@@ -179,13 +193,15 @@ function stand(g:Group,p:Party,t:number){
   return {lead,at,beside:{x:at.x+r*Math.cos(a),z:at.z+r*Math.sin(a),yaw:yaw(c.face,wrap(c.yaw-p.come.h[0]!))}}
 }
 
-export function createConversations(street:Street,{seed=21,limit=2}:{
+export function createConversations(street:Street,{seed=21,limit=2,staged}:{
   seed?:number,
+  /** Meet here at the start and talk until the player has seen it. Each spot is tried in turn. */
+  staged?:{readonly spots:readonly string[],readonly members:readonly string[]}|undefined
   /** Most conversations at one time. */
   limit?:number}={}){
   const byId=new Map(street.spots.map(s=>[s.id,s]))
   if(byId.size!==street.spots.length)throw Error('Spot IDs must be unique')
-  let groups:Group[]=[],elapsed=0,looked=0,formed=0,stopped=false
+  let groups:Group[]=[],elapsed=0,looked=0,formed=0,stopped=false,waiting=staged
   /** Residents and spots, and when each is free again. */
   const rested=new Map<string,number>(),aired=new Map<string,number>()
   let poses=new Map<string,Pose>()
@@ -264,7 +280,7 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
   const companionOf=(p:Resident,people:readonly Resident[])=>people.find(o=>o.guardian===p)
   /** Only someone already walking their route may be asked. Sitters, shoppers and prams are left alone. */
   function free(p:Resident){
-    return p.role==='walk' && !p.gone && !p.leaving && !p.guardian && !p.rest && p.pushchair===undefined && p.route!==undefined &&
+    return p.role==='walk' && !p.gone && !p.leaving && !p.guardian && !p.rest && p.pushchair===undefined && p.route!==undefined && !p.quiet && !waiting?.members.includes(p.id) &&
       p.wait<=0 && p.pause<=0 && p.speed>.4 && !poses.has(p.id) && (rested.get(p.id)??0)<=elapsed
   }
   function nearest(r:Track,p:Point,a:number,b:number){
@@ -340,7 +356,8 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
       const times=chosen.map(d=>d.come.time)
       if(Math.max(...times)-Math.min(...times)>TALK.wait)continue
       const talk=script(cast,guests,chosen,random)
-      const build=(ways:readonly number[],after:readonly number[]):Group=>({id,spot:s,start:elapsed,begin:Math.max(...times)+SETTLE,...talk,
+      const build=(ways:readonly number[],after:readonly number[]):Group=>({id,spot:s,start:elapsed,begin:Math.max(...times)+SETTLE,...talk,round:0,
+        more:round=>script(cast,guests,chosen,stream(seed,id+'|round '+round)),
         parties:chosen.map(({ways:w,...d},i)=>({...d,go:w[ways[i]!%w.length]!,after:after[i]!}))})
       const last=Math.max(...times)
       if(!apart(build([0,0,0],[0,0,0]),0,last+.5))continue
@@ -375,10 +392,11 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
     return true
   }
   /** Uneven turns, where each person looks and when listeners nod. Times are from the start of the talk. */
-  function script(cast:readonly Resident[],guests:readonly (Resident|undefined)[],parties:readonly {slot:Slot,companion?:Companion|undefined}[],random:()=>number){
+  function script(cast:readonly Resident[],guests:readonly (Resident|undefined)[],parties:readonly {slot:Slot,companion?:Companion|undefined}[],random:()=>number):Talk{
+    const eyes=(p:Resident)=>.93*(p.look.height??1.65)
     const people=parties.flatMap((p,i)=>{
       const guest=guests[i]
-      return [{id:cast[i]!.id,at:p.slot,child:false},...p.companion && guest?[{id:guest.id,at:p.companion as Slot,child:guest.look.age<13}]:[]]
+      return [{id:cast[i]!.id,at:p.slot,child:false,eyes:eyes(cast[i]!)},...p.companion && guest?[{id:guest.id,at:p.companion as Slot,child:guest.look.age<13,eyes:eyes(guest)}]:[]]
     })
     const adults=people.filter(p=>!p.child),count=adults.length*2+Math.floor(random()*4)
     const turns:Turn[]=[],spoken=new Map<string,number>()
@@ -395,24 +413,26 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
     }
     const length=t+GOODBYE,voices=new Map<string,Voice>()
     for(const p of people){
-      const looks:Look[]=[{at:0,yaw:0}],nods:{at:number,long:number}[]=[]
+      const looks:Look[]=[{at:0,yaw:0,tilt:0}],nods:{at:number,long:number}[]=[]
       const to=(q:Slot)=>Math.max(-1,Math.min(1,wrap(facing(q.x-p.at.x,q.z-p.at.z)-p.at.face)))
-      const look=(at:number,yaw:number)=>{if(at-looks.at(-1)!.at>.6 && at<t-.6)looks.push({at,yaw})}
+      // Adults look down to a child, and children up.
+      const up=(q:typeof p)=>Math.max(-.45,Math.min(.45,Math.atan2(q.eyes-p.eyes,gap(q.at,p.at))))
+      const look=(at:number,yaw:number,tilt:number)=>{if(at-looks.at(-1)!.at>.6 && at<t-.6)looks.push({at,yaw,tilt})}
       for(const turn of turns){
         const mine=turn.speaker===p.id,long=turn.end-turn.start
         const target=mine?adults.filter(o=>o.id!==p.id)[Math.floor(random()*(adults.length-1))]!:people.find(o=>o.id===turn.speaker)!
         // Listeners notice a new speaker a moment late.
         const begin=turn.start+(mine?0:.12+random()*.35)
-        look(begin,to(target.at))
+        look(begin,to(target.at),up(target))
         // Look away to think, or because a child is easily distracted.
         if(long>2.4 && random()<(p.child ? .8:mine ? .6:.25)){
           const away=begin+.8+random()*(long-2)
-          look(away,Math.max(-1,Math.min(1,to(target.at)+(random()<.5?-1:1)*(.3+random()*.4))))
-          look(away+.7+random()*.6,to(target.at))
+          look(away,Math.max(-1,Math.min(1,to(target.at)+(random()<.5?-1:1)*(.3+random()*.4))),up(target)-.1)
+          look(away+.7+random()*.6,to(target.at),up(target))
         }
         if(!mine)for(let n=turn.start+.7+random();n<turn.end-.4;n+=1.3+random()*2.6)if(random()<(p.child ? .3:.75))nods.push({at:n,long:.45+random()*.4})
       }
-      looks.push({at:t,yaw:0})
+      looks.push({at:t,yaw:0,tilt:0})
       voices.set(p.id,{id:p.id,looks,nods})
     }
     return {turns,voices,length}
@@ -423,13 +443,14 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
     let i=v.looks.length-1
     while(i>0 && v.looks[i]!.at>t)i--
     const b=v.looks[i]!,a=v.looks[i-1]??b
-    return a.yaw+(b.yaw-a.yaw)*smooth((t-b.at)/.5)
+    const k=smooth((t-b.at)/.5)
+    return {yaw:a.yaw+(b.yaw-a.yaw)*k,tilt:a.tilt+(b.tilt-a.tilt)*k}
   }
   function show(g:Group,p:Party){
     const t=elapsed-g.start,{lead,at,beside}=stand(g,p,t),talk=t-g.begin,left=goTime(g,p,t)>0
     const phase=left?'leave':talk>=g.length-GOODBYE?'goodbye':talk>=0?'talk':t-p.late>=p.come.time?'wait':'approach'
     const write=(id:string,q:Point & {yaw:number},speed:number)=>{
-      const v=g.voices.get(id)!,look=talk>0 && !left?gaze(v,talk):0
+      const v=g.voices.get(id)!,look=talk>0 && !left?gaze(v,talk):AHEAD
       let speaking=0,nod=0
       if(talk>0 && !left){
         for(const turn of g.turns)if(turn.speaker===id && talk>turn.start-.1 && talk<turn.end+.2)
@@ -439,14 +460,29 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
         const bye=(talk-g.length+GOODBYE-.3)/FAREWELL
         if(bye>0 && bye<1)nod=Math.sin(bye*Math.PI)**2
       }
-      // The shoulders follow a long look a little.
-      poses.set(id,{x:q.x,z:q.z,yaw:q.yaw+look*.25,speed,phase,head:look*.75,speaking,nod})
+      // The shoulders follow a long look a little. The feet stay where they are.
+      poses.set(id,{x:q.x,z:q.z,yaw:q.yaw,speed,phase,head:look.yaw*.75,turn:look.yaw*.25,tilt:look.tilt,speaking,nod,time:t,clock:talk,turns:g.turns})
     }
     write(p.id,lead,at.speed*p.pace)
     if(beside){
       const before=stand(g,p,t-.02).beside!
       write(p.companion!.id,beside,gap(before,beside)/.02*p.pace)
     }
+  }
+  /** Carry a staged talk on with another round, forgetting what has been said. */
+  function linger(g:Group,dt:number,player:Point|null){
+    if(g.seen===undefined)return
+    const t=elapsed-g.start-g.begin,end=g.length-GOODBYE
+    if(player && gap(player,frame(g.spot).c)<TALK.seen)g.seen+=dt
+    if(g.seen>=TALK.seenFor){g.seen=undefined;return}
+    if(t<end-1)return
+    const next=g.more(++g.round),later=<T extends {at:number}>(v:T)=>({...v,at:v.at+end})
+    g.turns=[...g.turns.filter(q=>q.end>t-3),...next.turns.map(q=>({...q,start:q.start+end,end:q.end+end}))]
+    g.voices=new Map([...g.voices].map(([id,v])=>{
+      const w=next.voices.get(id)!,old=v.looks.slice(0,-1)
+      return [id,{id,looks:[...old.slice(-3),...w.looks.slice(1).map(later)],nods:[...v.nods.filter(n=>n.at+n.long>t),...w.nods.map(later)]}]
+    }))
+    g.length=end+next.length
   }
   const idsOf=(p:Party)=>p.companion?[p.id,p.companion.id]:[p.id]
   function release(g:Group,p:Party,reason:Release['reason'],out:Release[]){
@@ -487,6 +523,15 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
     p.stuck=blocked?p.stuck+dt:0
   }
   function seek(people:readonly Resident[]){
+    if(waiting){
+      const cast=waiting.members.map(id=>people.find(p=>p.id===id))
+      // Everyone is on the move after a second or so. Later the chance has gone.
+      if(cast.every(p=>p!==undefined && p.speed>.4 && !p.leaving && !p.gone))for(const id of waiting.spots){
+        const s=byId.get(id),g=s && !refusal(s) && plan(s,cast as Resident[],people)
+        if(g){g.seen=0;groups.push(g);formed++;waiting=undefined;for(const p of g.parties)show(g,p);return}
+      }
+      if(elapsed>4)waiting=undefined
+    }
     if(groups.length>=limit || !street.spots.length)return
     const walkers=people.filter(free).sort((a,b)=>a.id<b.id?-1:1)
     if(walkers.length<2)return
@@ -513,9 +558,9 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
   /**
    * Advance by dt after the crowd has moved. Apply the poses to their residents
    * and hand each release back to the crowd. Do not call while the tour holds the
-   * street still. player is null when on another floor.
+   * street still. player is null when on another floor. Without join, nobody new stops.
    */
-  function update(dt:number,people:readonly Resident[],player:Point|null=null):{readonly poses:ReadonlyMap<string,Pose>,readonly released:readonly Release[]}{
+  function update(dt:number,people:readonly Resident[],player:Point|null=null,join=true):{readonly poses:ReadonlyMap<string,Pose>,readonly released:readonly Release[]}{
     const step=Math.min(Math.max(dt,0),.1),released:Release[]=[]
     if(!step || stopped)return {poses,released}
     elapsed+=step
@@ -525,6 +570,7 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
       if(ids.some(id=>{const p=now.get(id);return !p || p.gone || p.leaving})){close(g,'lost',released);continue}
       if(player && ids.some(id=>gap(poses.get(id)!,player)<TALK.personal)){close(g,'player',released);continue}
       for(const p of current)delay(g,p,step,people,player)
+      linger(g,step,player)
       // Everyone must arrive before the first word.
       if(elapsed-g.start<g.begin)g.begin=Math.max(...g.parties.map(p=>p.come.time+p.late))+SETTLE
       for(const p of current)show(g,p)
@@ -538,7 +584,7 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
     }
     // Look for company twice a second, on frames that 30 and 60 Hz share.
     const look=Math.floor(elapsed*2+1e-6)
-    if(look>looked){looked=look;seek(people)}
+    if(look>looked){looked=look;if(join)seek(people)}
     return {poses,released}
   }
   /** Break up every conversation. Call before the crowd evacuates. Nobody stops again until restore. */
@@ -552,7 +598,7 @@ export function createConversations(street:Street,{seed=21,limit=2}:{
   function restore(){
     groups=[];poses=new Map();rested.clear();aired.clear()
     elapsed=looked=formed=0
-    stopped=false
+    stopped=false;waiting=staged
   }
   return {update,evacuate,restore,refusal,
     /** Conversations under way. Turn times count from begin, in seconds since start. */
