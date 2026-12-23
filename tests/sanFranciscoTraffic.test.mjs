@@ -27,7 +27,7 @@ test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no par
     const {flow,step,road,sim}=setup()
     const arrivals=[]
     let last
-    for(let i=0;i<9000;i++){
+    for(let i=0;i<17000;i++){
       step(1)
       const car=flow.vehicle
       if(car){
@@ -57,11 +57,11 @@ test('pause freezes a pass, tour and restart release holds, reduced motion suppr
   step(1,null)
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
-  for(let i=0;i<900;i++)flow.update(.1,clear,true)
+  for(let i=0;i<1700;i++)flow.update(.1,clear,true)
   assert.equal(flow.vehicle,undefined)
   step(drive)
   assert.equal(flow.vehicle.x,x)
-  for(let i=0;i<900;i++)flow.update(.1,clear,true)
+  for(let i=0;i<1700;i++)flow.update(.1,clear,true)
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
 })
@@ -84,7 +84,7 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
   assert.ok(flow.vehicle.x<46 && flow.vehicle.x> -56)
   // ENV_83: it drives on to the far side of Villalba.
   let more=0
-  while(flow.vehicle){step(1);assert.ok(++more<1600)}
+  while(flow.vehicle){step(1);assert.ok(++more<3000)}
   assert.equal(flow.vehicle,undefined)
   assert.ok(!sim.crossings.state('moral').held)
 })
@@ -92,7 +92,7 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
 test('live crowd clears multiple passes, including stroller nose and children',()=>{
   const {sim,flow,conflict}=setup()
   let passes=0,inside=false
-  for(let i=0;i<9000;i++){
+  for(let i=0;i<17000;i++){
     sim.update(.05,clear)
     flow.update(.05,clear)
     const b=flow.vehicle

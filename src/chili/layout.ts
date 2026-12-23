@@ -359,9 +359,16 @@ const archSolids:Solid[]=openedMarina?openings.slice(2,5).map((o,i)=>{
   const a=i<2?o.east:openings[4]!.east,b=i<2?openings[i+3]!.west:range.s[1],p=toPlaza((a+b)/2,0)
   return {x:p.x,z:p.z,width:b-a,depth:2*archDepth,yaw:stand.yaw,top:bridgeLevel-.4}
 }):[]
-/** Collision. `upper` holds only for feet on the bridge and `lower` only for feet on La Marina. */
+/** Walls of La Marina that pass below the deck. */
+const passes=(p:Solid)=>{
+  if(!openedMarina||p.z<20||p.z>90)return false
+  const {s,t}=toArch(p.x,p.z),reach=Math.hypot(p.width,p.depth)/2+.5
+  return s>range.s[0]-reach&&s<range.s[1]+reach&&Math.abs(t)<archDepth+reach
+}
+/** Collision. `arch` holds only for feet below Puente Bolognesi, `upper` holds only for feet on the bridge and `lower` only for feet on La Marina. */
 export const solid={
-  always:[...[...deckSolids,...marinaSolids].filter(p=>!crossing(p)),...villalbaSolids,...archSolids],
+  always:[...[...deckSolids,...marinaSolids].filter(p=>!crossing(p)&&!passes(p)),...villalbaSolids],
+  arch:[...archSolids,...marinaSolids.filter(passes)],
   upper:deckSolids.filter(crossing),
   lower:[...marinaSolids.filter(crossing),box2(-388.05,-374.7,-560.95,-550.7),box2(-374.75,-372.4,-564.1,-547),box2(-374.55,-373.2,-566,-545.2)],
 }

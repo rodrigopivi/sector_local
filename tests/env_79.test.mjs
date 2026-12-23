@@ -51,9 +51,9 @@ test('the ground meets the plan along the open edges',()=>{
       assert.ok(Math.abs(L.land(a.x,a.z)-L.avenueHeight(a.x,a.z))<.25,`${a.x} ${a.z}`)
     }
   }
-  // Both roads go on past the rail without a step.
-  for(const line of ['west','east']){
-    const x=line==='west'?-387.1:-376.3,got=under(x,L.southEnd+.05,L.avenueStreet(x,L.southEnd)+1)
+  // Both roads go on past the rail without a step. Since ENV_87 src/marina/build.ts draws that end.
+  if(L.southEnd<-400)for(const line of ['west','east']){
+    const x=L.lines[line].at(-1)[0],got=under(x,L.southEnd+.05,L.avenueStreet(x,L.southEnd)+1)
     assert.ok(Math.abs(got-L.avenueStreet(x,L.southEnd))<.03,`${line} ${got}`)
   }
 })

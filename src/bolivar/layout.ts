@@ -52,7 +52,8 @@ const agustin:readonly (readonly Knot[])[]=[
 const cruzVerde:readonly Knot[]=[{x:-246,z:-68.2,half:4.6,road:2.6},{x:-268.5,z:2.4,half:4.6,road:2.6},{x:-270.9,z:16.3,half:4.6,road:2.6},{x:-272.8,z:46,half:4.6,road:2.6},
   ...(openedBolognesi?[{x:-273.3,z:53.6,half:4.6,road:2.6},{x:-274.7,z:end.villalba,half:4.6,road:2.6}]:[])]
 /** West end of Bolognesi. */
-const bolognesiEnd=openedMarina?-284:-287
+// The two pieces overlap a little, or a hairline of open ground stays between them.
+const bolognesiEnd=openedMarina?-284.3:-287
 /** South is to the left. It leaves the plaza between the arcades and the house on the corner of La Merced. */
 const bolognesi:readonly (readonly Knot[])[]=[
   [{x:start.plaza+.6,z:55.3,half:4.6,other:11.9,road:4.2,off:-1.2},{x:-71,z:55.2,half:4.7,other:11.8,road:4,off:-1},{x:-73.3,z:55.2,half:5.1,other:11.8,road:3.8,off:-.9},{x:-73.7,z:55.2,half:5.2,other:6.4,road:3.7,off:-.8},

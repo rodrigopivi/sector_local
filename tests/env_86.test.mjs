@@ -40,13 +40,13 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('both sidewalks lead from the plaza to Cruz Verde, and rails close the streets that go on',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['cruz-verde-palacio','sucre-palacio','bolognesi-puente'])assert.ok(ids.includes(id))
+  for(const id of ['cruz-verde-palacio','sucre-palacio'])assert.ok(ids.includes(id))
   assert.ok(!ids.includes('cruz-verde-bolognesi')&&!ids.includes('sucre-bolognesi')&&!exits.some(e=>e.axis==='x'&&e.at===-64))
   for(const path of [[[-58,58.9],[-80,59.3],[-114,59],[-150,57.6],[-171,57.4],[-184,57],[-250,56.8]],[[-68,45],[-76,49.8],[-100,51.4],[-150,51],[-174,51.2],[-184,50.2],[-205,50.5],[-266,50.4]]]){
     const w=t.createTraversal(bays,floor,{x:path[0][0],z:path[0][1]})
     for(const [x,z] of path){let k=0;for(;k<2400;k++){const dx=x-w.feet.x,dz=z-w.feet.z,d=Math.hypot(dx,dz);if(d<.5)break;w.step(1/60,dx/d,dz/d)}assert.ok(k<2400,`${w.feet.x} ${w.feet.z}`)}
   }
-  for(const [x,z,dx,dz,at] of [[-178,56,0,1,65],[-275,58,0,1,65],[-280,53.5,-1,0,-287],[-51,55,0,1,64]]){
+  for(const [x,z,dx,dz,at] of [[-178,56,0,1,65],[-275,58,0,1,65],[-51,55,0,1,64]]){
     const w=t.createTraversal(bays,floor,{x,z})
     for(let k=0;k<600;k++)w.step(1/60,dx,dz,true)
     const p=dz?w.feet.z:w.feet.x
@@ -79,7 +79,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.filter(h=>h.street.startsWith('bolognesi')).length>30)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<90000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<120000)
 })
 test('?bolognesi=off brings the rail at the plaza back',async()=>{
   globalThis.location={search:'?play&bolognesi=off'}

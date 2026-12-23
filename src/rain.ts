@@ -6,7 +6,7 @@ import {openedGrau,openedEast,mouthEast} from './grau/mode'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
 import {openedChili,openedVillalba} from './chili/mode'
 import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
-import {openedAgustin,openedBolivar,openedBolognesi,openedCruzVerde,openedMoralWest,openedUgarteWest} from './bolivar/mode'
+import {openedAgustin,openedBolivar,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 import {clearance as bolivarClearance,bolivarFloor} from './bolivar/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
@@ -228,12 +228,13 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     }
   }
   // ENV_77. The upper street, then La Marina, dry for a little way round the bridge.
-  if(openedChili)for(const [x0,x1,z0,z1,often] of [[-452,-82,-563,-547,3.4],[-262,-240,-656,-562,3],[-400,-262,-656,-565,2.2],[-400,-358,-545,-482,2.6],...(openedVillalba?[[-374,-255,-531,-476,2.6],[-280,-235,-551,-437,3]] as const:[])] as const){
+  if(openedChili)for(const [x0,x1,z0,z1,often] of [[-452,-82,-563,-547,3.4],[-262,-240,-656,-562,3],[-400,-262,-656,-565,2.2],[-400,-358,-545,-482,2.6],...(openedVillalba?[[-374,-255,-531,-476,2.6],[-280,-235,-551,-437,3]] as const:[]),
+    ...(openedMarina?[[-400,-346,-482,-400,1.8],[-400,-346,-400,-320,1.8],[-420,-346,-320,-240,1.8],[-446,-366,-240,-160,1.6],[-470,-396,-160,-90,1.6],[-500,-438,-90,-20,1.8],[-515,-466,-20,90,1.8]] as const:[])] as const){
     const n=Math.round((x1-x0)*(z1-z0)*often)
     for(let i=0;i<n;i++){
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),d=chiliClearance(x,z)
-      if(d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05))drop(x,z)
+      if(d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&!(z>0&&twoLevels(x,z))&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05))drop(x,z)
     }
   }
   // ENV_81. Zela west, Simón Bolívar and Villalba to Zela.
@@ -242,7 +243,8 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     ...(openedMoralWest?[[-184,-169,-272,-150],[-248,-238,-297,-174],[-169,-78,-194,-178],[-238,-183,-196,-182],[-252,-248,-196,-185],[-165,-144,-174,-157]] as const:[]),
     ...(openedAgustin?[[-184,-172,-150,-73],[-248,-238,-174,-57],[-174,-66,-75,-56],[-238,-184,-74,-62],[-252,-248,-74,-63],[-188,-173,-73,-3],[-174,-151,-61.5,-47.5]] as const:[]),
     ...(openedCruzVerde?[[-262,-252,-74,-63],[-261,-241,-64,-30],[-272,-251,-30,0],[-278,-263,0,46]] as const:[]),
-    ...(openedBolognesi?[[-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65]] as const:[])] as const){
+    ...(openedBolognesi?[[-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65]] as const:[]),
+    ...(openedMarina?[[-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-476,-287,47,60],[-550,-476,45,60]] as const:[])] as const){
     const n=Math.round((x1-x0)*(z1-z0)*3)
     for(let i=0;i<n;i++){
       if(i%256===0)yield

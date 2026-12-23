@@ -87,7 +87,10 @@ test('the water covers the river and its edges lie under the banks',()=>{
   for(const [x,y,z] of edges)if(z>-800&&z<-340)assert.ok(L.land(x,z)>y+.2,`${x} ${z}`)
 })
 test('the drawing stays inside its budget',()=>{
-  const all=[river,...parts],side=all.filter(m=>!m.name.includes('norte')).reduce((a,m)=>a+triangles(m),0)
+  // ENV_87. The stretch to Puente Bolognesi has a limit of its own.
+  const south=parts.filter(m=>m.name.includes('Bolognesi'))
+  assert.ok(south.length<=2&&south.reduce((a,m)=>a+triangles(m),0)<45000)
+  const all=[river,...parts].filter(m=>!south.includes(m)),side=all.filter(m=>!m.name.includes('norte')).reduce((a,m)=>a+triangles(m),0)
   assert.ok(all.length<=12);assert.ok(side<120000,String(side))
   assert.ok(all.reduce((a,m)=>a+triangles(m),0)<140000)
   // WebGL 2 may hold only 256 instances in a uniform block. Three uses one up to 1000.

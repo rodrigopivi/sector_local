@@ -130,9 +130,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_81. Zela west and the north of Simón Bolívar.
   const west2=openedBolivar?await import('./bolivar/build'):undefined
   const grid=west2?.bolivarBuildings(sillar)
+  // ENV_87. La Marina south, and Puente Bolognesi.
+  const [arch,south]=openedMarina&&over?await Promise.all([import('./puenteBolognesi/bridge'),import('./marina/build')]):[]
   const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(corner?.lights??[]),...(grid?.lights??[])])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(arch?.lamps??[]),...(corner?.lights??[]),...(grid?.lights??[])])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
@@ -150,10 +152,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   if(moran)scene.add(moran.group)
   if(grau)scene.add(grau.group)
   const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
-  // ENV_87. La Marina south, and Puente Bolognesi.
-  if(openedMarina&&over){
-    const [south,arch,plan]=await Promise.all([import('./marina/build'),import('./puenteBolognesi/bridge'),import('./marina/plan')])
-    riverside.push(arch.bridge(sillar,plan.bridgeLevel),south.marinaSouth())
+  if(arch&&south){
+    riverside.push(arch.bridge(sillar,south.bridgeLevel),south.marinaSouth())
   }
   if(chili)scene.add(chili.group,...riverside)
   if(grid)scene.add(grid.group)

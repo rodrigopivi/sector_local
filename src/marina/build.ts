@@ -10,6 +10,7 @@ import {avenueHeight,avenueStreet,land,lines,near,parkRuns,southEnd,toRiver,widt
 import {beside,brush,chance,earth,grove,inside,limit,mix,terrace,type Brush,type Grove,type Level} from '../chili/park'
 import {southPlain} from '../chili/far'
 import {bridgeLevel,brink,ways} from './plan'
+export {bridgeLevel}
 
 /** North, south and the last row of houses. */
 const north=-401,south=138,last=168

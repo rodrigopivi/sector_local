@@ -230,7 +230,7 @@ export const stones:readonly Stone[]=(()=>{
   for(let i=0;i<26;i++){const [x,z]=fromBridge(-22+2.2*(rnd()-.5)*(1+i/26),14+8*(rnd()-.5));put(x,z,.16+.34*rnd()**2,.85)}
   heap(560,1.05,1.7,-629,-489,4);heap(1500,.66,1.05,-628,-489,5);heap(1500,.42,.66,-610,-500,4);heap(1300,.22,.42,-588,-520,3)
   heap(1500,.9,1.7,range.north,-630,4.5);heap(1700,.9,1.7,-487,range.south,5)
-  if(openedMarina){midstream(120,.8,1.7,range.south,beyond);heap(2600,.9,1.8,range.south,beyond,4)}
+  if(openedMarina){midstream(120,.8,1.7,range.south,beyond);heap(2600,.9,1.7,range.south,beyond,4)}
   return out
 })()
 /** A river stone: a ball with a few worn sides, open underneath. */

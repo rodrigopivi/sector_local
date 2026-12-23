@@ -60,10 +60,15 @@ const long=(w:Way)=>{const p=pieces[w].at(-1)!;return p.s+p.l}
 /** Distance from the middle of a street and metres along it. */
 export function along(way:Way,x:number,z:number){
   let d=Infinity,s=0
-  for(const q of pieces[way]){
-    const t=clamp01(((x-q.ax)*q.dx+(z-q.az)*q.dz)/q.l/q.l),e=Math.hypot(x-q.ax-t*q.dx,z-q.az-t*q.dz)
-    if(e<d){d=e;s=q.s+t*q.l}
-  }
+  const at=pieces[way].map(q=>{
+    const t=clamp01(((x-q.ax)*q.dx+(z-q.az)*q.dz)/q.l/q.l),e=Math.hypot(x-q.ax-t*q.dx,z-q.az-t*q.dz),m=q.s+t*q.l
+    if(e<d){d=e;s=m}
+    return [e,m] as const
+  })
+  // Inside a bend two pieces are equally near. Blend their metres, so the sidewalk has no step there.
+  let sum=0,all=0
+  for(const [e,m] of at)if(e<d+2){const w=(1-(e-d)/2)**2;sum+=w*m;all+=w}
+  if(d<9)s=sum/all
   return {d,s}
 }
 /** Even slope between two distances, with a parabola of `ease` metres at each end. From 0 to 1. */

@@ -394,13 +394,15 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // ENV_77. The parapets of the bridge do not reach down to La Marina, nor its
   // walls up to the bridge. Change them in place, as the galleries do.
   let under=false,held77:Block[]=[],deep=false
-  const away:Block[]=[]
+  const away:Block[]=[],arches:Block[]=solid.arch.map(p=>({x:p.x,z:p.z,top:p.top,c:Math.cos(p.yaw),s:Math.sin(p.yaw),w:p.width/2,d:p.depth/2}))
   function arrange(y:number){
     if(parapets.length&&belowArch(y)!==deep){
-      // ENV_87. The railing of Puente Bolognesi, the same way.
+      // ENV_87. The railing of Puente Bolognesi above, its pillars below, the same way.
       deep=!deep
       if(deep)for(const p of parapets){const i=blocks.findIndex(b=>b.x===p.x&&b.z===p.z&&b.top===p.top);if(i>=0)away.push(...blocks.splice(i,1))}
       else blocks.push(...away.splice(0))
+      if(deep)blocks.push(...arches)
+      else for(const b of arches){const i=blocks.indexOf(b);if(i>=0)blocks.splice(i,1)}
     }
     if(!openedChili||below(y)===under)return
     under=!under
