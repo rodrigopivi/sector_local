@@ -34,6 +34,22 @@ Photographs, from the top: `street` by Valentin Ramirez, `overview` by Pburka, `
 
 Still plain, as in DCC_22: the panels and bosses over the street windows, the spouts, the wall on Simón Bolívar, the front east of the first window, the back. Still a guess: night lamps, roof, passage vault, coping of the patio.
 
+## Wall colour in the shade
+
+The front faces north and is in shade all day. In the daylight of the game its plain wall looked blue-violet. The wall tint went from `0xd9dbde` to `0xe0dcd6`. No other colour changed for this.
+
+![The house in the game, wall before and now](shade.jpg)
+
+These are pictures of the unfinished ENV_83 game, copied with this module in it. Mean colour on screen in the first view, WebGPU (WebGL 2 gave the same):
+
+| | Red, green, blue | Brightness |
+|---|---|---|
+| Wall before | 110, 109, 118 | 110 |
+| Wall now | 119, 110, 108 | 112 |
+| Doorway, side posts, unchanged | 115, 106, 111 | 108 |
+
+**The doorway is not paler than the wall in the shade.** It was already slightly darker by this measure, and now looks a little violet beside the wall. That needs a change to the doorway tint, which was outside the request. In a trial, `0xece6dc` for `dressed` and `carved` gave 128, 116, 109.
+
 ## The module
 
 `site.ts` is unchanged: position, outline, footprints and building lines. `house(stone, ground?)` takes and returns the same things.
@@ -46,7 +62,7 @@ Still plain, as in DCC_22: the panels and bosses over the street windows, the sp
 | Vertex data, WebGL 2 | 1.46 MB | 1.60 MB |
 | Draws | 1, plus one per shadow pass | the same |
 
-Vertex data is the size of the arrays, not a reading from the driver. **Not measured:** frame time, loading, driver memory, phones, flicker in motion, and the look inside the game.
+Vertex data is the size of the arrays, not a reading from the driver. **Not measured:** frame time, loading, driver memory, phones and flicker in motion.
 
 ## Checks
 
