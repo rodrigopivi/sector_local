@@ -126,7 +126,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const chili=over?.[0].chiliBuildings(sillar)
   const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[])])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[])])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
