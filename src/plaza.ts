@@ -26,6 +26,7 @@ import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
 import {opened} from './jerusalen/mode'
 import {placeOn} from './places'
+import {sight} from './blocks'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import { groundSampler, openThreshold } from './traversal'
 import { parkedBicycles } from './vehicles/parking'
@@ -127,29 +128,13 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   }
   const store=shop?.build(scene,market.group,sillar)
   if(jerusalen)scene.add(jerusalen.group)
-  // At pedestrian height the Cathedral and the eastern arcade hide the
-  // entire district from the square. Keep the Flores axis, approach and
-  // elevated study cameras open. Use the main eye for mirror passes too.
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]
   let preparing=false
-  scene.onBeforeRender=()=>{
-    const {x,y,z}=camera.position
-    market.group.visible=preparing || y>8 || (z< -45 && z> -100) || x>64
-    cross.group.visible=preparing || y>8 || z< -112
-    const shared=preparing || links.some(l=>Math.abs(z-l.z)<13) || y>8 || (z< -54 && z> -129)
-    avenue.group.visible=shared || x>48 || (z<=-129 && x> -20)
-    west.group.visible=shared || x< -48 || (z<=-129 && x<=-20)
-    // The blocks around the passage hide the cafe from everywhere else.
-    if(room)room.visible=preparing || y>8 || (z< -100 && z> -140 && x> -50 && x<72)
-    if(!jerusalen)return
-    // Seen from Mercaderes near its corner, along Moral and from itself.
-    jerusalen.group.visible=preparing || y>8 || x>86 || Math.abs(z+185.3)<13
-    cross.group.visible||=x>86 && z< -168
-    // Inside the block, its own houses hide San Francisco.
-    if(!preparing && x>174 && z< -84 && z> -168)avenue.group.visible=false
-  }
+  // CORE_34. What is drawn from where stands in blocks.ts, one rule for each piece.
+  let pieces:ReturnType<typeof sight<Object3D>>|undefined
+  scene.onBeforeRender=()=>pieces?.apply(camera.position,preparing)
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
   // Well inside a room, the distant streets are neither drawn nor cast shadows.
@@ -201,16 +186,17 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       finally{arcadeBounds.set(bay,box)}
       await work
     }
-    const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(room?[room]:[]),...(store?[store.room]:[])])
-      group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
-    for(const {object,group} of pending){
+    const pending=new Set<Mesh>()
+    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
+      group.traverse(object=>{if(object instanceof Mesh)pending.add(object)})
+    const shown=(o:Object3D|null):boolean=>!o||(o.visible&&shown(o.parent))
+    for(const object of pending){
       await new Promise(requestAnimationFrame)
-      if(group.visible)continue
+      if(shown(object))continue
       preparing=true
       let work
       try{work=compile([object])}
-      finally{preparing=false;group.visible=false}
+      finally{preparing=false;pieces?.apply(camera.position)}
       await work
     }
   }
@@ -228,12 +214,16 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   pavedSurface(passagePaving())
   pavedSurface(sidewalkPaving())
   const terrace=passageDining()
+  terrace.name='Comedores del pasaje'
   scene.add(terrace)
   if(room)indoors!.furnish(room,terrace,scene)
   scene.add(garden.root)
   // ART_20: bicycles on the kerbside furniture rows, one draw.
   const floor=groundSampler()
-  scene.add(parkedBicyclesMesh(parkedBicycles.filter(b=>b.plaza==='main'),(x,z)=>floor({x,z})??.055))
+  const bicycles=parkedBicyclesMesh(parkedBicycles.filter(b=>b.plaza==='main'),(x,z)=>floor({x,z})??.055)
+  // The Plaza San Francisco has a mesh of the same kind, with its own rule.
+  bicycles.name='Bicicletas de la plaza'
+  scene.add(bicycles)
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
   pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
   for (const points of Object.values(plan.lawns)) {
@@ -306,6 +296,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       scene.add(mesh)
     }
   }
+  pieces=sight(scene)
   let rain:ReturnType<typeof import('./rain').createRain>|undefined
   // Replace the complete material at once. A rain toggle during download
   // must keep using the wet shader, including its new roughness sampler.
