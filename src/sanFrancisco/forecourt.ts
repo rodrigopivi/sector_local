@@ -98,13 +98,13 @@ export function buildForecourt(layout:SanFranciscoLayout,batch:StreetBatch,trim:
   }
   for(const k of [-1,1]){
     block(chapel.face-chapel.flight/2,.33,chapel.v+k*(chapel.width/2+.13),chapel.flight,.66,.26,shadow)
-    solid(chapel.face-chapel.flight/2,chapel.v+k*(chapel.width/2+.13),chapel.flight,.26,.66)
   }
 
   // Nave, its two buttresses and the slab around its door.
   solid((naveU+back)/2,(vN+vS)/2,back-naveU,vS-vN,12.4)
   for(const v of [-16.1,-25.9])solid(naveU-.62,v,1.25,1.9,12.4)
   solid(naveU-.25,chapel.v,.5,5.3,7.8)
+  for(const k of [-1,1])solid(chapel.face-chapel.flight/2,chapel.v+k*(chapel.width/2+.13),chapel.flight,.26,.66)
   // East return, then the tower and front in one block.
   solid(right+.5,(south-Z)/2,1,south-Z,8)
   solid((left+right)/2,-6,right-left,12,12.2)

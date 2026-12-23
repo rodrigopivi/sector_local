@@ -71,7 +71,10 @@ test('old and new look share their footprints and heights',()=>{
   globalThis.location={search:'?sanfrancisco=old'}
   let before
   try{before=buildChurch({layout,stone})}finally{delete globalThis.location}
-  assert.deepEqual(now.solids,before.solids)
+  // Only the invented arch right of the front is gone.
+  const gone=before.solids.filter(p=>!now.solids.some(q=>JSON.stringify(q)===JSON.stringify(p)))
+  assert.deepEqual(gone.map(p=>[p.width,p.depth]),[[3.4,.3]])
+  assert.deepEqual(before.solids.filter(p=>p!==gone[0]),now.solids)
   for(let x=56;x<82;x+=.7)for(let z=-483;z<-438;z+=.7)assert.equal(now.height(x,z),before.height(x,z))
   assert.ok(now.group.getObjectByName('Templo de San Francisco'))
   assert.equal(before.group.getObjectByName('Templo de San Francisco'),undefined)

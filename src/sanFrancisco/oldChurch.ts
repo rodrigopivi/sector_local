@@ -125,6 +125,8 @@ export const buildOldChurch:DistrictBuilder=({layout,stone})=>{
   block(sideDoor,2,.05,2.6,4,.12,0x30231f)
   for(const s of sides)block(sideDoor+s*1.5,2,.14,.4,4,.35,shadow)
   lunette(sideDoor,4,.07,1.3,0x30231f)
+  // Its footprint keeps its old place in the list, before the piers of the portal.
+  solids.splice(solids.findIndex(p=>p.width===right-left)+1,0,{x:X+sideDoor,z:Z+.15,width:3.4,depth:.3,top:Y+5.7,yaw:0})
   arch(sideDoor,4,0,1.3,.4,.32,shadow)
   pediment(sideDoor,5.9,2.1,.94,.22,.19)
 

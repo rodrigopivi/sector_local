@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {PILOT,place,resolveAnchors,blockDistance,reference} from '../tools/generative/baseline.mjs'
 // CORE_33: this file guards building code against a pinned older map, so load that map.
-globalThis.location={search:'?jerusalen=off&moran=off&grau=off&interiors=off&north=off'}
+globalThis.location={search:'?jerusalen=off&moran=off&grau=off&interiors=off&north=off&sanfrancisco=old'}
 
 const pinned=JSON.parse(readFileSync('tasks/evidence/GEN_02/reference.json','utf8'))
 const live=await reference('.')

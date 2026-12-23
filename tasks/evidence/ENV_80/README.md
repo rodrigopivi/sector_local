@@ -36,10 +36,10 @@ The inside of the bend stays under 10 %, above which the bicycle takes a slope f
 
 - **Both ways:** walked and ridden between La Marina and the corner, Villalba to its rail and through the arches, without a step or a stop (`tests/env_80.test.mjs`).
 - **No way out:** a trace of every reachable position on both levels finds no gap.
-- **Paving:** 1.63 million points, 10 cm apart. 37 have no ground, all in a strip a few centimetres wide at the foot of one house front at X −256.
+- **Paving:** 1.63 million points, 10 cm apart. 37 have no ground, all within a metre of one house corner at X −256, Z −561.
 - **Residents:** eight more.
 - **Drawing rules (CORE_34):** 60 views on WebGPU by day and 60 on WebGL 2 at night. One differs, by 36 of 57,600 pixels.
-- **Tests:** @TESTS@
+- **Tests:** together with DCC_19 and DCC_20, 1,185 passed, 7 were skipped, none failed. One browser test (`gen_34`) allows 0.7 seconds of walking just after loading and fails now and then on a busy Mac, on the previous version too. It passed in the last run.
 
 ## Weight
 
@@ -51,6 +51,8 @@ One lap of the city at phone settings on a Mac, headless Chrome, WebGPU (`loop.m
 | Triangles, 95 % of frames below, millions | 5.44 | 4.91 | 5.17 |
 | Draws, median / 95 % | 206 / 353 | 165 / 309 | 166 / 316 |
 | Geometry in graphics memory at the end | 387 MB | 428 MB | 441 MB |
+
+With the new convent and church: 2.22 and 5.10 million triangles, the same draws and memory.
 
 ## Not measured
 

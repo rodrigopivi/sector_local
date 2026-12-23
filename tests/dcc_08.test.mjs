@@ -15,6 +15,9 @@ const {decodePortal,levelFor}=await load('portalStudy')
 await server.close()
 const map=new Texture(),stone=new MeshStandardMaterial({map,normalMap:map,roughnessMap:map})
 const normal=buildChurch({layout,stone})
+// DCC_20. The study belongs to the church before the Blender model.
+globalThis.location={search:'?sanfrancisco=old'}
+const old=buildChurch({layout,stone})
 globalThis.location={search:'?play&portal=study'}
 const study=buildChurch({layout,stone})
 delete globalThis.location
@@ -45,7 +48,7 @@ test('ordinary play and missions keep the original church',()=>{
   }
 })
 test('portal does not alter any solid, step, ramp or passage',()=>{
-  assert.deepEqual(study.solids,normal.solids)
+  assert.deepEqual(study.solids,old.solids)
   for(let x=61;x<=77;x+=.2)for(let z=-453.65;z<-430;z+=.05)
     assert.equal(study.height(x,z),normal.height(x,z))
   const [x,y,z]=door.userData.threshold
