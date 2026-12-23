@@ -40,7 +40,7 @@ export function net<S extends string>(streets:readonly Line<S>[]){
   function fromRoad(x:number,z:number){
     let a=Infinity,b=Infinity
     for(const i of all){
-      const p=on(i,x,z),v=Math.max(p.road,p.over)
+      const p=on(i,x,z),v=p.over>0?Math.max(p.road,p.over):p.road
       if(v<a){b=a;a=v}else if(v<b)b=v
     }
     return a>0&&b<radius?radius-Math.hypot(radius-a,radius-b):a

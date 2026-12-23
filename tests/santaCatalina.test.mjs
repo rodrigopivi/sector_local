@@ -36,8 +36,8 @@ test('only the outer arms end at rails with rain overhead',()=>{
   for(const {sign,gaps,limit} of sides)for(const {z} of gaps){
     const p=player(-56,z)
     for(let i=0;i<200;i++)p.step(1/30,sign,0,true)
-    // ENV_81. Zela goes on to Simón Bolívar.
-    if(z===-489.6){assert.ok(p.feet.x<limit-2&&passageClearance(p.feet.x,z)>0);continue}
+    // ENV_81, ENV_82. Zela and Ugarte go on to Simón Bolívar.
+    if(z===-489.6||(sign<0&&z===-288.4)){assert.ok(p.feet.x<limit-2&&passageClearance(p.feet.x,z)>0);continue}
     if(sign>0)assert.ok(p.feet.x>limit+2)
     else assert.ok(Math.abs(p.feet.x-limit+sign*.68)<.001)
     assert.ok(passageClearance(p.feet.x,z)>0)
