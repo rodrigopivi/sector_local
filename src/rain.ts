@@ -52,7 +52,8 @@ export function passageClearance(x:number,z:number){
   if(openedGrau&&inGrau(x,z))return grauClearance(x,z)-.45
   if(openedChili){
     const d=chiliClearance(x,z)
-    if(d!==undefined)return d-.45
+    // ENV_87. Where a street meets La Marina, and on the bridge over it, the wider of the two counts.
+    if(d!==undefined)return Math.max(d,openedMarina&&x<-250&&z>-420?bolivarClearance(x,z)??-9:-9)-.45
   }
   if(openedBolivar){
     const d=bolivarClearance(x,z)
