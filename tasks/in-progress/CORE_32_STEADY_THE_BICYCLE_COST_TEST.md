@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_31
 Priority: optional
-Owner: unassigned
+Owner: iris-3
 Writes: tests/riding.integration.test.mjs, tasks/evidence/CORE_32
 Blocked by: none
 
