@@ -13,6 +13,8 @@ const washes=[0xeee4d4,0xd6b18a,0xfff9eb,0xbcb8aa,0xe0c3a5,0xe4ddd0]
 const trim=0xfff6e5, iron=0x292929
 const unit=new BoxGeometry()
 const pane=new PlaneGeometry()
+/** A part modelled in Blender (DCC_14): local metres, x along the wall, y up, z out. */
+export type Form={position:readonly number[],normal:readonly number[],index:readonly number[]}
 export type StreetBatch=ReturnType<typeof streetBatch>
 type Infill='ashlar'|'pier'|'head'|'sill'|'plinth'|'surround'
 // The fourth finish byte stores a ledge distance (0–39 or 255) on
@@ -160,6 +162,23 @@ export function streetBatch(detailed=false,glazing=false){
     }
     for(let j=0;j<4;j++)indices.push(start+j,start+(j+1)%4,start+4)
   }
+  /** A modelled part in the same draw, stretched along the wall and upwards. */
+  function form(part:Form,x:number,y:number,z:number,nx:number,nz:number,wide:number,tall:number,tint:number,kind:'upright'|'level'|'iron'|'plain'='upright'){
+    const first=xyz.length/3,{position:p,normal:n}=part
+    color.setHex(tint)
+    const cut={upright:timber,level:crossGrain,iron:forged,plain:255}[kind]
+    for(let i=0;i<p.length;i+=3){
+      const u=p[i]!*wide,Y=y+p[i+1]!*tall,v=p[i+2]!
+      const a=n[i]!/wide,c=n[i+1]!/tall,b=n[i+2]!,length=Math.hypot(a,b,c)
+      const X=x+u*nz+v*nx,Z=z-u*nx+v*nz
+      xyz.push(X,Y,Z)
+      normals.push((a*nz+b*nx)/length,c/length,(-a*nx+b*nz)/length)
+      rgba.push(Math.round(color.r*255),Math.round(color.g*255),Math.round(color.b*255),255)
+      uv.push((Math.abs(a)>Math.abs(b)?v:u)/3+x*.23,(Math.abs(c)>.8*length?v:Y)/3+z*.13)
+      if(detailed)finish.push(255,255,0,cut)
+    }
+    for(const i of part.index)indices.push(first+i)
+  }
   function mesh(material:Material){
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(xyz,3))
@@ -170,7 +189,7 @@ export function streetBatch(detailed=false,glazing=false){
     g.setIndex(indices)
     return new Mesh(g,material)
   }
-  return {box,raised,windowPane,petal,mesh}
+  return {box,raised,windowPane,petal,form,mesh}
 }
 
 // Keep courses continuous across separate piers, lintels and corner returns.
