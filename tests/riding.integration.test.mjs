@@ -53,8 +53,10 @@ async function session(t,{webgl=false,touch=false}={}){
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   if(webgl)await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
+  if(EXTRA)await page.addInitScript(slowRide,EXTRA)
   await page.goto(`http://127.0.0.1:${port}/?play&walkAudit`)
-  await page.waitForFunction(()=>window.__aqpDebug?.state().walking && document.querySelector('canvas').dataset.paving!=='streaming',null,{timeout:180000})
+  const playing=()=>page.waitForFunction(()=>window.__aqpDebug?.state().walking && document.querySelector('canvas').dataset.paving!=='streaming',null,{timeout:180000})
+  await playing()
   const api=(fn,arg)=>page.evaluate(([fn,arg])=>window.__aqpDebug[fn](arg),[fn,arg])
   // Record the bicycle every animation frame.
   await page.evaluate(()=>{
@@ -65,13 +67,31 @@ async function session(t,{webgl=false,touch=false}={}){
   const samples=()=>page.evaluate(()=>window.__ride)
   const bike=()=>api('bikeState')
   const notice=()=>page.locator('.walk-hud output').innerText()
-  return {page,errors,api,samples,bike,notice}
+  return {page,errors,api,samples,bike,notice,playing}
+}
+const median=values=>{const s=[...values].sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+// CORE_32. Milliseconds of busy work added to each ride frame, to prove that
+// the cost check still fails when riding gets slower. Normally none.
+const EXTRA=Number(process.env.AQP_RIDE_EXTRA_MS??0)
+/** Keep the main thread busy inside the timed part of a ride frame, where the ride reads the reduced motion setting. */
+function slowRide(extra){
+  const own=Object.getOwnPropertyDescriptor(MediaQueryList.prototype,'matches').get
+  let last
+  Object.defineProperty(MediaQueryList.prototype,'matches',{get(){
+    const now=document.timeline.currentTime
+    if(last!==now && this.media.includes('reduced-motion') && window.__aqpDebug?.bikeState()){
+      last=now
+      const end=performance.now()+extra
+      while(performance.now()<end);
+    }
+    return own.call(this)
+  }})
 }
 const home=id=>parkedBlock(parkedBicycles.find(b=>b.id===id))
 
 for(const webgl of [false,true]){
   test(`ride a parked bicycle with the keyboard on ${webgl?'WebGL 2':'the default renderer'}`,async t=>{
-    const {page,errors,api,samples,bike,notice}=await session(t,{webgl})
+    const {page,errors,api,samples,bike,notice,playing}=await session(t,{webgl})
     const backend=(await api('state')).renderer.backend
     console.log('# backend',backend)
     if(webgl)assert.equal(backend,'WebGL 2')
@@ -94,14 +114,13 @@ for(const webgl of [false,true]){
     const heading=(above,limit)=>page.waitForFunction(([above,limit])=>{
       const yaw=window.__aqpDebug.bikeState().yaw
       return above?yaw>limit:yaw<limit
-    },[above,limit],{timeout:5000,polling:'raf'})
+    },[above,limit],{timeout:15000,polling:'raf'}).catch(async error=>{
+      throw new Error('steering to '+limit+': '+JSON.stringify(await bike()),{cause:error})
+    })
     await page.keyboard.down('KeyA');await heading(true,2.6);await page.keyboard.up('KeyA')
     assert.ok((await bike()).yaw-Math.PI/2>.4,'turned left '+(await bike()).yaw)
     await page.keyboard.down('KeyD');await heading(false,1.85);await page.keyboard.up('KeyD')
-    // Frame cost over the last stretch of the ride.
-    await api('setPerf',false);await api('setPerf',true)
     await page.waitForTimeout(2200)
-    const riding=await api('perf')
     b=await bike()
     b=await bike()
     assert.ok(b.speed>2.5,'speed '+b.speed)
@@ -135,26 +154,85 @@ for(const webgl of [false,true]){
     const last=ride.at(-1)
     assert.ok(Math.hypot(after.x-last.x,after.z-last.z)>.5,'stepped off to the side')
     assert.equal(await page.evaluate(()=>document.body.classList.contains('riding')),false)
-    // Walking on down the same walk, for the frame cost comparison: the
-    // camera moves every frame in both.
     await page.keyboard.down('KeyW')
-    await page.waitForTimeout(300)
-    await api('setPerf',false);await api('setPerf',true)
-    await page.waitForTimeout(2200)
-    const walking=await api('perf')
+    await page.waitForTimeout(500)
     await page.keyboard.up('KeyW')
     const walked=(await api('state')).player
     assert.ok(Math.hypot(walked.x-after.x,walked.z-after.z)>.3,'walks after riding')
-    // Frame time while riding stays within the walking budget (headless software rendering).
-    console.log('# frame ms walking',walking.meanMs.toFixed(2),'riding',riding.meanMs.toFixed(2),'cpu',walking.cpuMeanMs.toFixed(2),riding.cpuMeanMs.toFixed(2),'draws',walking.drawCalls,riding.drawCalls)
-    assert.ok(riding.cpuMeanMs<=walking.cpuMeanMs*1.3+1.5,'CPU per frame riding '+riding.cpuMeanMs+' vs '+walking.cpuMeanMs)
-    assert.ok(riding.meanMs<=walking.meanMs*1.1,'frame interval riding '+riding.meanMs+' vs '+walking.meanMs)
-    // Seven bicycle parts, each in the colour and shadow passes.
-    assert.ok(riding.drawCalls<=walking.drawCalls+40,'draws riding '+riding.drawCalls+' vs '+walking.drawCalls)
-    // A teleport while riding parks the bicycle and puts the rider on foot.
+    // A teleport back to the stands: the second bicycle is still there.
     assert.equal((await api('go','bici')).placed,true)
     assert.ok(await page.evaluate(()=>window.__aqpDebug.mount()),'mount the next bicycle')
     assert.equal(await notice(),'','the debug mount clears the prompt too')
+    // CORE_32. What a frame costs riding and on foot. Other programs change
+    // the speed of the machine within seconds, so the two alternate in short
+    // legs along the same walk. Each ride is compared with the legs on foot
+    // just before and just after it, and the median of the rounds decides.
+    // The camera moves in every leg. A burst of other work can still fall on
+    // most of the rides, so a set over a limit is measured again on a fresh
+    // page, three sets at most. A ride that is slow fails them all.
+    const seated=()=>page.waitForFunction(()=>window.__aqpDebug.bikeState()?.phase==='riding',null,{timeout:5000})
+    // Get off as soon as the game allows. Waiting to see a speed of zero can
+    // miss it: a held brake starts walking the bicycle back after 0.25 s.
+    const stop=async()=>{
+      await page.keyboard.down('KeyS')
+      await page.waitForFunction(()=>window.__aqpDebug.dismount()==='ok',null,{timeout:8000,polling:'raf'})
+      await page.keyboard.up('KeyS')
+      await page.waitForFunction(()=>window.__aqpDebug.bikeState()===null,null,{timeout:5000})
+    }
+    const measured=async move=>{
+      await api('setPerf',false);await api('setPerf',true)
+      await move()
+      return api('perf')
+    }
+    // Out and back, to end within reach of the bicycle.
+    const onFoot=()=>measured(async()=>{
+      for(const key of ['KeyW','KeyS']){
+        await page.keyboard.down(key);await page.waitForTimeout(600);await page.keyboard.up(key)
+      }
+    })
+    const sets=[]
+    for(let over=true;over && sets.length<3;){
+      if(sets.length){
+        await page.reload()
+        await playing()
+        // The city is still being filled in the first seconds of play.
+        await page.waitForTimeout(8000)
+        assert.equal((await api('go','bici')).placed,true)
+        assert.ok(await api('mount'))
+      }
+      await seated()
+      await page.keyboard.down('KeyW')
+      await page.keyboard.down('KeyA');await heading(true,2.6);await page.keyboard.up('KeyA')
+      await page.keyboard.down('KeyD');await heading(false,1.85);await page.keyboard.up('KeyD')
+      await page.keyboard.up('KeyW')
+      await stop()
+      const rounds=[]
+      for(let before=await onFoot();rounds.length<5;){
+        assert.ok(await api('mount'),'back on the bicycle in round '+rounds.length)
+        await seated()
+        await page.keyboard.down('KeyW')
+        await page.waitForTimeout(200)
+        const riding=await measured(()=>page.waitForTimeout(1200))
+        const speed=(await bike()).speed
+        await page.keyboard.up('KeyW')
+        await stop()
+        const next=await onFoot()
+        const foot=key=>(before[key]+next[key])/2
+        assert.ok(Math.min(before.frames,riding.frames,next.frames)>10,'frames measured')
+        rounds.push({cpu:riding.cpuMeanMs/foot('cpuMeanMs'),interval:riding.meanMs/foot('meanMs'),draws:riding.drawCalls-foot('drawCalls'),
+          note:`${speed.toFixed(1)} m/s cpu ${foot('cpuMeanMs').toFixed(2)}>${riding.cpuMeanMs.toFixed(2)}`})
+        before=next
+      }
+      const [cpu,interval,draws]=['cpu','interval','draws'].map(k=>median(rounds.map(r=>r[k])))
+      sets.push(`cpu x${cpu.toFixed(3)} interval x${interval.toFixed(3)} draws +${draws} (${rounds.map(r=>r.note+' x'+r.cpu.toFixed(2)).join(', ')})`)
+      console.log('# riding against walking: '+sets.at(-1))
+      // Measured: 1.0 to 1.16 times the walking cost (CORE_32). Seven bicycle
+      // parts, each in the colour and shadow passes.
+      over=cpu>1.25 || interval>1.1 || draws>40
+      if(over && sets.length===3)assert.fail('a frame costs too much riding (limits: cpu x1.25, interval x1.1, draws +40), three sets: '+sets.join(' | '))
+    }
+    // A teleport while riding parks the bicycle and puts the rider on foot.
+    assert.ok(await api('mount'))
     await page.waitForTimeout(300)
     assert.equal((await api('go','plaza')).placed,true)
     assert.equal(await bike(),null)
