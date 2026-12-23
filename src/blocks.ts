@@ -5,7 +5,7 @@
 // Rules hold for eyes near the ground. From higher than 8 m everything is
 // drawn. A piece that is hidden casts no shadow either, so a rule must also
 // leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
-import {openedBolivar,openedMoralWest,openedUgarteWest} from './bolivar/mode'
+import {openedAgustin,openedBolivar,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 
 export type Eye={readonly x:number,readonly y:number,readonly z:number}
 type Seen=(x:number,z:number,y:number)=>boolean
@@ -35,6 +35,8 @@ const overCasa:Seen=(x,z)=>openedMoralWest&&x> -215&&z> -198
 const onBolivar:Seen=(x,z,y)=>openedBolivar&&x< -90&&z<(openedMoralWest?-140:openedUgarteWest?-250:-405)&&!overCasa(x,z,y)
 /** ENV_82. West of Santa Catalina. */
 const grid:Seen=x=>x< -44
+/** ENV_84. San Agustín opens on the plaza, and the tower stands above its roofs. */
+const fromPlaza:Seen=(x,z)=>x< -44||z> -112
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
@@ -52,7 +54,7 @@ const onMoral:Seen=(_x,z)=>Math.abs(z+185.3)<13
 const each=(street:string,seen:Seen):Block[]=>['stone','glass','signs'].map(kind=>({name:`${street} ${kind}`,seen}))
 
 export const blocks:readonly Block[]=[
-  {name:'Calle Mercaderes',sector:'mercaderes',seen:(x,z)=>((z< -45&&z> -112)||x>64)&&!(z< -168&&x<172)},
+  {name:'Calle Mercaderes',sector:'mercaderes',seen:(x,z)=>((z<(openedAgustin?-25:-45)&&z> -112)||x>64)&&!(z< -168&&x<172)},
   {name:'Calle San Francisco',sector:'san-francisco',seen:avenue},
   // The block between Ugarte and Zela does not show from the east end of Moral,
   // and the church square shows from neither east end.
@@ -91,6 +93,10 @@ export const blocks:readonly Block[]=[
   ...each('Villalba a Moral',grid),
   ...each('Moral oeste',grid),
   {name:'Casa del Moral',seen:grid},
+  ...each('Bolívar a San Agustín',grid),
+  ...each('Villalba a San Agustín',grid),
+  ...each('Calle San Agustín',fromPlaza),
+  {name:'Templo de San Agustín',seen:fromPlaza},
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430},
@@ -98,7 +104,8 @@ export const blocks:readonly Block[]=[
   {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -430},
   {name:'Parque del Puente Grau',seen:river},
   {name:'Riberas lejanas',seen:river},
-  {name:'La Compañía',seen:southSide},
+  // Its towers stand above the south side of the square.
+  {name:'La Compañía',seen:(x,z,y)=>southSide(x,z,y)||(openedAgustin&&z> -85&&x> -66&&x<72)},
   {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.
   {name:'Café del pasaje',seen:(x,z)=>z< -100&&z> -140&&x> -50&&x<72},

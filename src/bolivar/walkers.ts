@@ -1,6 +1,6 @@
 import type {Route} from '../pedestrians'
 import {ground} from '../sanFrancisco/walkers'
-import {openedMoralWest,openedUgarteWest} from './mode'
+import {openedAgustin,openedMoralWest,openedUgarteWest} from './mode'
 import {sidewalk,type Street} from './layout'
 
 export const bolivarRoutes:Record<string,Route>={}
@@ -14,6 +14,8 @@ for(const [id,side,from,to,starts] of [
     ['ugarte-convento','left',3,90,[.3,.75]],['ugarte-convento','right',3,90,[.55]],['ugarte-villalba','left',9,58,[.5]],['ugarte-villalba','right',9,58,[.3]]] as const:[]),
   ...(openedMoralWest?[['bolivar','right',246,350,[.25,.7]],['bolivar','left',272,350,[.5]],['villalba-2','left',132,238,[.4]],['villalba-2','right',145,238,[.7]],
     ['moral-casa','left',3,93,[.2,.6]],['moral-casa','right',3,55,[.5]],['moral-casa','right',66,91,[.5]],['moral-villalba','left',10,58,[.4]],['moral-villalba','right',10,58,[.7]]] as const:[]),
+  ...(openedAgustin?[['bolivar','right',374,470,[.3,.75]],['bolivar','left',410,470,[.5]],['villalba-2','left',264,356,[.35]],['villalba-2','right',264,356,[.7]],
+    ['agustin','left',18,82,[.2,.7]],['agustin','right',18,104,[.35,.8]],['agustin','left',88,106,[.5]],['agustin-villalba','left',14,58,[.3]],['agustin-villalba','right',10,58,[.6]],['sucre','left',10,56,[.5]],['sucre','right',10,56,[.25]]] as const:[]),
 ] as [Street,'left'|'right',number,number,number[]][]){
   const route=`bolivar-${id}-${side}-${from}`
   bolivarRoutes[route]={points:sidewalk(id,side,from,to),loop:false,y:0,ground,district:true,maxSide:.12}

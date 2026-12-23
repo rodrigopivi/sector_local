@@ -40,7 +40,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('the rails past Ugarte are gone (ENV_83)',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['bolivar-agustin','villalba-agustin'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-bolognesi','cruz-verde'])assert.ok(ids.includes(id))
   for(const id of ['bolivar-ugarte','villalba-ugarte','bolivar-moral','villalba-moral'])assert.ok(!ids.includes(id))
   assert.equal(ids.filter(id=>id==='outer').length,0)
 })
@@ -64,7 +64,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.length>80)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<60000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<70000)
 })
 test('?ugarteoeste=off brings the rails past Zela back',async()=>{
   globalThis.location={search:'?play&ugarteoeste=off'}

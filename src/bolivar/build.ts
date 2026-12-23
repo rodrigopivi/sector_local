@@ -6,15 +6,18 @@
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {house} from '../casaMoral/house'
-import {openedMoralWest,openedUgarteWest} from './mode'
+import {church as sanAgustin} from '../sanAgustin/church'
+import {openedAgustin,openedMoralWest,openedUgarteWest} from './mode'
 import {cells} from '../chili/build'
-import {behind,casa,closures,convent,fromRoad,height,inside,street,walls,type Wall} from './layout'
+import {behind,casa,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,height,inside,street,walls,type Wall} from './layout'
 
-const plain=(w:Wall)=>convent(w)||casa(w)
+const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)
 export const houses=plot('bolivar',walls,()=>undefined,plain)
 const [south,villalba]=closures
 /** Moral goes on down to the river. */
 const down:readonly End[]=[[-269,-195.7,0,1,34,6],[-269,-185.7,0,-1,34,9]]
+/** San Agustín too. */
+const toRiver:readonly End[]=[[-269,-73.6,0,1,34,3],[-269,-63.7,0,-1,34,7],[-287,-68.6,1,0,13,11]]
 const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],...(openedUgarteWest?[[south.hi,south.at+17,-1,0,34,8]] as const:[]),[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
 const past:readonly End[]=[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
 /** Buildings of the convent on the map behind Bolívar and Ugarte. */
@@ -24,19 +27,47 @@ const inner=[[-163.8,-473.8,6,3.6],[-135.5,-459.5,4.4,11.4],[-127.8,-469.2,5,8],
 
 type Batch=Parameters<NonNullable<Parameters<typeof drawStreets>[4][number]['extra']>>[0]
 /** The convent's wall in short pieces, so its top follows the ground. */
-function enclose(m:Batch,has:(w:Wall)=>boolean){
-  for(const w of walls)if(convent(w)&&has(w)){
+function enclose(m:Batch,has:(w:Wall)=>boolean,down=0){
+  for(const w of walls)if((convent(w)||lot(w))&&has(w)){
     const n=openedUgarteWest?Math.ceil(w.length/12):1,size=w.length/n
     for(let i=0;i<n;i++){
-      const t=(i+.5)/n,x=w.a.x+(w.b.x-w.a.x)*t,z=w.a.z+(w.b.z-w.a.z)*t,y=street(x,z)
+      const t=(i+.5)/n,x=w.a.x+(w.b.x-w.a.x)*t,z=w.a.z+(w.b.z-w.a.z)*t,y=street(x,z)-down
       m.box(x-.4*w.nx,y+2.1,z-.4*w.nz,w.nx,w.nz,size+.04,4.5,.8,0xc9bfae,'ashlar')
       m.box(x-.4*w.nx,y+4.42,z-.4*w.nz,w.nx,w.nz,size+(n>1?.02:.1),.2,1,0xb9ae9b,'ashlar')
-      m.box(x-.39*w.nx,y+.3,z-.39*w.nz,w.nx,w.nz,size+.05,.8,.86,0x998b7a,'plinth')
+      m.box(x-.39*w.nx,y+down+.3,z-.39*w.nz,w.nx,w.nz,size+.05,.8,.86,0x998b7a,'plinth')
     }
   }
 }
 function blocks(m:Batch,list:readonly (readonly [number,number,number,number])[]){
   for(const [x,z,w,d] of list){const y=street(x,z);m.box(x,y+2.6,z,0,1,w,5.6,d,0xcdc3b2,'ashlar');m.box(x,y+5.45,z,0,1,w+.3,.18,d+.3,0xb3a793,'ashlar')}
+}
+
+/** A plain two-storey wing with an outer stair over a dark arch, as in the photographs of the forecourt (references/san-agustin/corner.jpg). */
+function convento(m:Batch){
+  const {x,near,far,top,stair,wall}=wing,y=courtLevel,mid=(near+far)/2,side=x-stair.width,steps=14
+  m.box(x+.4,y+top/2-.3,mid,-1,0,far-near,top+.6,.8,0xd8d3c9,'ashlar')
+  m.box(x+.4,y+top+.08,mid,-1,0,far-near+.1,.18,1,0xd6d2ca,'ashlar')
+  m.box(x-.01,y+stair.rise+1.05,-49.2,-1,0,1,2.1,.08,0x7a3a28)
+  m.box(x-.01,y+stair.rise+1.35,-53.4,-1,0,1,1.3,.06,0x2a2522)
+  for(let i=0;i<steps;i++){
+    const h=stair.rise*(i+1)/steps,run=(stair.landing-stair.from)/steps,z=stair.from+run*(i+.5)
+    m.box(x-stair.width/2,y+h/2-.1,z,0,-1,stair.width,h+.2,run+.01,0xf4f1ea,'ashlar')
+    // The parapet climbs with the steps.
+    m.box(side+.09,y+h+.42,z,-1,0,run+.01,.86,.2,0xfffdf6,'ashlar')
+    m.box(side+.09,y+h+.88,z,-1,0,run+.03,.09,.28,0xb9b2a6)
+  }
+  const flat=(stair.landing+far)/2,long=far-stair.landing
+  m.box(x-stair.width/2,y+stair.rise/2-.1,flat,0,-1,stair.width,stair.rise+.2,long,0xf4f1ea,'ashlar')
+  m.box(side+.09,y+stair.rise+.42,flat,-1,0,long,.86,.2,0xfffdf6,'ashlar')
+  m.box(side+.09,y+stair.rise+.88,flat,-1,0,long+.03,.09,.28,0xb9b2a6)
+  // The arch under the landing, as a dark opening.
+  for(let i=0;i<7;i++){
+    const a=i/7,b=(i+1)/7,w=2.5*Math.sqrt(1-((a+b)/2)**2)
+    m.box(side-.012,y+1.25+(a+b)/2*1.25,flat,-1,0,w,1.25/7+.005,.05,0x171310)
+  }
+  m.box(side-.012,y+.6,flat,-1,0,2.5,1.3,.05,0x171310)
+  m.box((wall.from+x)/2,y+wall.top/2-.2,wall.z,0,-1,x-wall.from,wall.top+.4,.5,0xe4e0d9,'ashlar')
+  m.box((wall.from+x)/2,y+wall.top+.05,wall.z,0,-1,x-wall.from+.1,.14,.66,0xd2cdc4,'ashlar')
 }
 
 export function bolivarBuildings(source:MeshStandardMaterial){
@@ -54,13 +85,19 @@ export function bolivarBuildings(source:MeshStandardMaterial){
       {title:'Ugarte oeste',has:(s:string)=>s==='ugarte-convento'||s==='ugarte-villalba',extra:(m:Batch)=>enclose(m,w=>w.street==='ugarte-convento')},
     ]:[]),
     ...(openedMoralWest?[
-      {title:'Bolívar a Moral',has:(s:string)=>s==='bolivar-3',ends},
-      {title:'Villalba a Moral',has:(s:string)=>s==='villalba-4',ends:past},
+      {title:'Bolívar a Moral',has:(s:string)=>s==='bolivar-3',...(openedAgustin?{}:{ends})},
+      {title:'Villalba a Moral',has:(s:string)=>s==='villalba-4',...(openedAgustin?{}:{ends:past})},
       {title:'Moral oeste',has:(s:string)=>s==='moral-casa'||s==='moral-villalba',ends:down},
+    ]:[]),
+    ...(openedAgustin?[
+      {title:'Bolívar a San Agustín',has:(s:string)=>s==='bolivar-4'},
+      {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',ends:past,extra:(m:Batch)=>enclose(m,lot,1.6)},
+      {title:'Calle San Agustín',has:(s:string)=>s==='agustin'||s==='agustin-villalba'||s==='sucre',ends:[...toRiver,...ends],extra:convento},
     ]:[]),
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
 }
 export const casaDelMoral=(source:MeshStandardMaterial)=>openedMoralWest?house(source,height):undefined
+export const churchOfSanAgustin=(source:MeshStandardMaterial)=>openedAgustin?sanAgustin(source,{height:(x,z)=>inCourt(x,z)?courtLevel:height(x,z)}):undefined
 
 /** One-metre squares cut along the kerbs and the fronts. The city's own cobbles reach X −150. */
 export function bolivarPaving(){
@@ -69,17 +106,34 @@ export function bolivarPaving(){
   const fan=(to:typeof s,ring:readonly (readonly [number,number])[],h=0)=>{
     for(let i=2;i<ring.length;i+=2)to.quad([ring[0]!,ring[i-1]!,ring[i+1]??ring[i]!,ring[i]!].map(p=>[p[0],p[1]]) as [number,number][],h)
   }
-  const limit=(x:number,z:number)=>Math.max(behind(x,z)-.35,x+77)
-  const done=new Set<number>()
+  const limit=(x:number,z:number)=>Math.max(behind(x,z)-.35,openedAgustin&&z>-100?x+66:x+77)
+  const done=new Set<number>(),tried=new Set<number>(),big=2
+  /** Four squares in one where neither a kerb nor a front comes near. The ground is almost flat over 2 m. */
+  const whole=(x:number,z:number)=>{
+    const X=Math.floor(x/big)*big,Z=Math.floor(z/big)*big,k=X*4096+Z
+    if(tried.has(k))return
+    tried.add(k)
+    const walk=fromRoad(X,Z)>0
+    for(let i=0;i<=big;i++)for(let j=0;j<=big;j++){
+      const d=fromRoad(X+i,Z+j)
+      if(d>0!==walk||Math.abs(d)<.3||limit(X+i,Z+j)>=0)return
+    }
+    for(let i=0;i<big;i++)for(let j=0;j<big;j++)done.add((X+i)*4096+Z+j)
+    const ring=[[X,Z],[X+big,Z],[X+big,Z+big],[X,Z+big]] as const
+    if(walk)fan(s,ring,lift)
+    else if(x< -149||openedAgustin&&z>-100)fan(road,ring)
+  }
   for(const {a,b} of walls)for(let x=Math.floor(Math.min(a.x,b.x))-8;x<Math.max(a.x,b.x)+8;x++)for(let z=Math.floor(Math.min(a.z,b.z))-8;z<Math.max(a.z,b.z)+8;z++){
     const k=x*4096+z
+    whole(x,z)
     if(done.has(k))continue
     done.add(k)
     if(limit(x+.5,z+.5)<1)cells(x,x+1,z,z+1,fromRoad,limit,(ring,part)=>{
-      if(part===0||part===3){if(x< -149)fan(road,ring,part?-.015:0)}
+      if(part===0||part===3){if(x< -149||openedAgustin&&z>-100)fan(road,ring,part?-.015:0)}
       if(part===1||part===2)fan(s,ring,lift)
     })
   }
+  if(openedAgustin)s.quad([[-173.9,-61.8],[-150.5,-61.8],[-173.9,-47.2],[-150.5,-47.2]],courtLevel-height(-162,-62.3)+lift)
   for(const c of closures)if(c.axis==='x')road.quad([[c.at-36,c.lo],[c.at+.1,c.lo],[c.at-36,c.hi],[c.at+.1,c.hi]],-.02)
   else road.quad([[c.lo,c.at-.1],[c.hi,c.at-.1],[c.lo,c.at+36],[c.hi,c.at+36]],-.02)
   return {walks:s.geometry(),road:road.geometry()}

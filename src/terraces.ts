@@ -1,6 +1,7 @@
 import {grade,gradeStart,gradeEnd} from './crossStreets/layout'
 import {BoxGeometry,BufferGeometry,Float32BufferAttribute,PlaneGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {openedAgustin} from './bolivar/mode'
 import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
 import {approaches,lane,laneHeight,laneRamp,streetLevel} from './passageLayout'
 import {openedGrau} from './grau/mode'
@@ -63,10 +64,12 @@ export function passagePaving(){
 export function cobbles(){
   // Bury the underlying road below both stepped runs. The flank
   // slabs tie back into the cobbles at the shop and rear wall lines.
-  const xs=[-150,gradeStart,passageGrade.start-1,passageGrade.start,passageGrade.end,passageGrade.end+1,gradeEnd,74,150]
+  const west=openedAgustin?[-66.5,-66]:[]
+  const xs=[-150,...west,gradeStart,passageGrade.start-1,passageGrade.start,passageGrade.end,passageGrade.end+1,gradeEnd,74,150]
   // Puente Grau lies past the old end (ENV_75).
-  const zs=[openedGrau?-630:-550,...district.crossings.map(c=>c.z).reverse(),-160,district.profile.blendStart,lane.shops,-123,-118,lane.rear,lane.rear+1.2,-74,-72,-56.2,150]
-  const road=grid(xs,zs,(x,z)=>z<=district.profile.blendStart
+  const zs=[openedGrau?-630:-550,...district.crossings.map(c=>c.z).reverse(),-160,district.profile.blendStart,lane.shops,-123,-118,lane.rear,lane.rear+1.2,-74,-72,-56.2,...(openedAgustin?[30,36]:[]),150]
+  // San Agustín falls towards the river. Its own ground begins at X −66.
+  const road=grid(xs,zs,(x,z)=>openedAgustin&&x<-66&&z>=-74&&z<=30?-.8:z<=district.profile.blendStart
     ?district.section(z).street+(z<district.profile.blendStart?grade(x):laneOffset(x)):streetLevel+westGrade(x,z)-(z>=-123&&z<=-118&&x>=passageGrade.start&&x<=passageGrade.end?.21:0))
   // Cut precisely the rectangle replaced by the Mercaderes slabs.
   const cell=(zs.indexOf(-72)*(xs.length-1)+xs.indexOf(74))*6

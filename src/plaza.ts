@@ -155,6 +155,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_83.
   const moral=west2?.casaDelMoral(sillar)
   if(moral)grid!.group.add(moral)
+  const agustin=west2?.churchOfSanAgustin(sillar)
+  if(agustin)grid!.group.add(agustin)
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]
