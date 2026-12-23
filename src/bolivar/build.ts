@@ -92,7 +92,9 @@ export function bolivarBuildings(source:MeshStandardMaterial){
     ...(openedAgustin?[
       {title:'Bolívar a San Agustín',has:(s:string)=>s==='bolivar-4'},
       {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',ends:past,extra:(m:Batch)=>enclose(m,lot,1.6)},
-      {title:'Calle San Agustín',has:(s:string)=>s==='agustin'||s==='agustin-villalba'||s==='sucre',ends:[...toRiver,...ends],extra:convento},
+      {title:'Calle San Agustín',has:(s:string)=>s==='agustin'},
+      // These do not show from the square.
+      {title:'San Agustín y Sucre',has:(s:string)=>s==='agustin-villalba'||s==='sucre',ends:[...toRiver,...ends],extra:convento},
     ]:[]),
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
 }

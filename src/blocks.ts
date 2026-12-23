@@ -35,8 +35,9 @@ const overCasa:Seen=(x,z)=>openedMoralWest&&x> -215&&z> -198
 const onBolivar:Seen=(x,z,y)=>openedBolivar&&x< -90&&z<(openedMoralWest?-140:openedUgarteWest?-250:-405)&&!overCasa(x,z,y)
 /** ENV_82. West of Santa Catalina. */
 const grid:Seen=x=>x< -44
-/** ENV_84. San Agustín opens on the plaza, and the tower stands above its roofs. */
+/** ENV_84. San Agustín opens on the square. Its far part shows only along the street, and the tower also over the arcades from the east side. */
 const fromPlaza:Seen=(x,z)=>x< -44||z> -112
+const alongAgustin:Seen=(x,z)=>x< -44||(z> -85&&z< -48)
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
@@ -48,7 +49,7 @@ const cross:Seen=(x,z,y)=>(!byRiver(x,z,y)||onUgarte(x,z,y))&&!inJerusalen(x,z,y
 const avenue:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
 
 /** The square and the streets south of it. San Francisco looks across the square to the church. */
-const southSide:Seen=(x,z)=>z> -60||(x>44&&x<72)
+const southSide:Seen=(x,z)=>z> -60||(x>(openedAgustin?34:44)&&x<72)
 
 const onMoral:Seen=(_x,z)=>Math.abs(z+185.3)<13
 const each=(street:string,seen:Seen):Block[]=>['stone','glass','signs'].map(kind=>({name:`${street} ${kind}`,seen}))
@@ -61,7 +62,7 @@ export const blocks:readonly Block[]=[
   {name:'ugarte-zela',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
   {name:'ugarte-zela glass',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
   {name:'Plaza San Francisco',seen:(x,z,y)=>avenue(x,z,y)&&(x<=92||z< -403)},
-  {name:'Calle Santa Catalina',sector:'santa-catalina',seen:(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x< -48||(z<= -129&&x<= -20))},
+  {name:'Calle Santa Catalina',sector:'santa-catalina',seen:(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x< -48||(openedAgustin&&x< -25&&z> -56)||(z<= -129&&x<= -20))},
   {name:'Moral · Ugarte · Zela',sector:'moral-ugarte-zela',seen:cross},
   {name:'Piloto norte',sector:'moral-ugarte-zela',seen:cross},
   // Seen from Mercaderes near its corner, along Moral and Ugarte, and from itself.
@@ -96,7 +97,8 @@ export const blocks:readonly Block[]=[
   ...each('Bolívar a San Agustín',grid),
   ...each('Villalba a San Agustín',grid),
   ...each('Calle San Agustín',fromPlaza),
-  {name:'Templo de San Agustín',seen:fromPlaza},
+  ...each('San Agustín y Sucre',alongAgustin),
+  {name:'Templo de San Agustín',seen:(x,z,y)=>alongAgustin(x,z,y)||(x>25&&z> -112)},
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430},

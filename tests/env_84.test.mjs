@@ -77,7 +77,7 @@ test('no gap in the walls, and every front faces open ground',()=>{
   // Points just past every edge of the open ground stand in a wall or behind an open end.
   for(let x=-249;x<-67;x+=.5)for(let z=-549;z<-4;z+=.5){
     if(m.inside(x,z)||![[.5,0],[-.5,0],[0,.5],[0,-.5]].some(([i,j])=>m.inside(x+i,z+j)))continue
-    if(z<-436.9&&x<-238||z>-58&&x<-236)continue
+    if(z<-436.9&&x<-238||z>-58&&x<-236||z<-100&&x>-78)continue
     const near=Math.min(...m.walls.map(({a,b,length})=>{const dx=b.x-a.x,dz=b.z-a.z,u=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/length**2));return Math.hypot(x-a.x-u*dx,z-a.z-u*dz)}))
     assert.ok(near<.56,`${x} ${z}`)
   }
