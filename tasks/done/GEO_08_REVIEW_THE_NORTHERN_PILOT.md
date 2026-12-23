@@ -21,4 +21,8 @@ Review the northern pilot for the [downtown pilot](../GEOGRAPHY.md). Reserve add
 
 22 December 2026, commit 9f90591. [Report](../evidence/GEO_08/README.md). Open `/?play&north=study` and switch with N. Eleven of the fourteen lots stand on the existing wall line, without the GEO_07 forecourts. Three stay out because photographs define the houses there. The default city is byte-identical.
 
-Both sectors pass the technical checks on WebGPU and WebGL 2. Adoption is on hold for Rodrigo's visual review and a physical phone. GEO_09 stays blocked until then. Follow the [verification rules](../GEOGRAPHY.md#verification).
+Both sectors pass the technical checks on WebGPU and WebGL 2. Adoption is on hold for Rodrigo's visual review and a physical phone. GEO_09 stays blocked until then.
+
+Rodrigo reviewed the pilot the same day, approved continuing and asked for more two-storey houses on Ugarte and Zela ([GEO_11](../in-progress/GEO_11_RAISE_THE_GENERATED_HOUSES.md)). A physical phone check is still open.
+
+Follow the [verification rules](../GEOGRAPHY.md#verification).

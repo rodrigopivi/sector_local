@@ -5,11 +5,13 @@ Depends on: GEO_08, CORE_05
 Priority: optional
 Owner: unassigned
 Writes: tools/geo/stream, tests/geo_09.test.mjs, tasks/evidence/GEO_09
-Blocked by: Coordinator must confirm GEO_08 pilot approval before integration.
+Blocked by: none
 
 ## Outcome
 
 Stream geographic sectors for the [downtown pilot](../GEOGRAPHY.md). Reserve additional shared or runtime paths before editing.
+
+Rodrigo approved the [GEO_08](../evidence/GEO_08/README.md) pilot on 22 December 2026. The approval covers continuing the work. The authored city stays the default.
 
 ## Acceptance
 

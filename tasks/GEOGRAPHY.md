@@ -13,11 +13,12 @@ Reconstruct the area from Plaza de Armas north to Zela along Santa Catalina and 
 | [GEO_05](done/GEO_05_GENERATE_CONNECTED_STREETS.md) | Generate connected streets | GEO_03, GEO_04 |
 | [GEO_06](done/GEO_06_DERIVE_BLOCKS_AND_PARCELS.md) | Derive blocks and parcels | GEO_05 |
 | [GEO_07](done/GEO_07_GENERATE_GRADED_BUILDING_FRONTAGES.md) | Generate graded building frontages | GEO_06, GEN_13, ENV_39 |
-| [GEO_08](todo/GEO_08_REVIEW_THE_NORTHERN_PILOT.md) | Review the northern pilot | GEO_07 |
+| [GEO_08](done/GEO_08_REVIEW_THE_NORTHERN_PILOT.md) | Review the northern pilot | GEO_07 |
+| [GEO_11](in-progress/GEO_11_RAISE_THE_GENERATED_HOUSES.md) | Raise the generated houses | GEO_08 |
 | [GEO_09](todo/GEO_09_STREAM_GEOGRAPHIC_SECTORS.md) | Stream geographic sectors | GEO_08, CORE_05 |
 | [GEO_10](todo/GEO_10_EXPAND_DOWNTOWN_BY_SECTOR.md) | Expand downtown by sector | GEO_09 |
 
-GEO_01–05 establish the northern pilot. GEO_06 identifies 14 proposed lots in the two closed blocks between Moral, Ugarte and Zela. GEO_07 fits procedural frontages to those lots offline. Review the deep setbacks and approach grades in GEO_08 and keep the 23 flagged source conflicts under review. Retain the authored city as the control. A completed study can recommend a hold. Only the coordinator releases adoption blockers after reviewing evidence.
+GEO_01–05 establish the northern pilot. GEO_06 identifies 14 proposed lots in the two closed blocks between Moral, Ugarte and Zela. GEO_07 fits procedural frontages to those lots offline. GEO_08 made eleven of them playable without setbacks behind an opt-in switch. Rodrigo approved the pilot on 22 December 2026. The authored city stays the default. Keep the 23 flagged source conflicts under review. Retain the authored city as the control. A completed study can recommend a hold. Only the coordinator releases adoption blockers after reviewing evidence.
 
 ## Future western expansion • Río Chili and Puente Grau
 
