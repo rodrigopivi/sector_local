@@ -1,5 +1,6 @@
 import {westGrade} from './elevations'
 import {openedMoran} from './moran/mode'
+import {openedAgustin} from './bolivar/mode'
 import { approaches, lane, setback } from './passageLayout'
 import { cathedralBlock } from './passage'
 import {Group, type Material, type MeshStandardMaterial} from 'three/webgpu'
@@ -40,7 +41,7 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
-      if(i!==1 || offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
+      if(i!==1 && !(openedAgustin&&i===0) || offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
       if(z<0 && offset===27)continue
       const width=z<0 && offset===15?z-15-setback:span
       front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true,offset===0?-sx*sz:0)
@@ -99,6 +100,8 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
       if(sign>0 || Math.abs(i)!==2 && Math.abs(i)!==3)terrace(i*24,sign*depth,0,-sign,h,seed)
       // Frame the continuation beyond Colón, clear of all four blocks.
       // General Morán runs through two of them on this side.
+      // San Agustín and the houses behind it take the place of these (ENV_84).
+      if(openedAgustin && sign<0 && i<=0)continue
       if(!(openedMoran && sign>0 && (i===2 || i===3)))terrace(sign>0 && (i===-3 || i===-2)?634:sign*depth,i*24,-sign,0,h,seed+3)
     }
   }

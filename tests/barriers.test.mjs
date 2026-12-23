@@ -19,7 +19,7 @@ test('all street closures match their visible rails and stop fast steps in eithe
   const group=roadBarriers()
   group.updateMatrixWorld()
   const expected=[
-    ['x',-65,-74,-55.8],['x',-64,43.3,57],['z',64,-56,-44.3],
+    ['x',-64,43.3,57],['z',64,-56,-44.3],
     // ENV_74: General Morán and San Juan de Dios are open. Three rails stand further out.
     // ENV_75: so are the streets to Puente Grau, with three more.
     // CORE_33: Moral's east end and Jerusalén's north end are open. Two rails stand further out.

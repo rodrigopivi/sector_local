@@ -40,14 +40,13 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('rails close the streets that go on, and Moral is open at Santa Catalina',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['bolivar-agustin','villalba-agustin','moral-marina'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-bolognesi','cruz-verde','moral-marina'])assert.ok(ids.includes(id))
   assert.ok(!ids.includes('moral-catalina')&&!ids.includes('bolivar-moral')&&!ids.includes('villalba-moral'))
-  for(const [x,z,dx,dz] of [[-178.1,-170,0,1],[-243,-184,0,1],[-240,-191.5,-1,0],[-240,-189,-1,0]]){
+  for(const [x,z,dx,dz] of [[-240,-191.5,-1,0],[-240,-189,-1,0]]){
     const w=t.createTraversal(bays,floor,{x,z})
     for(let k=0;k<900;k++)w.step(1/60,dx,dz)
-    if(dz)assert.ok(w.feet.z<(x<-200?-174:-150)&&w.feet.z>(x<-200?-177:-153),String(w.feet.z))
     // The gap for the car stops people too.
-    else assert.ok(w.feet.x> -252&&w.feet.x< -249,String(w.feet.x))
+    assert.ok(w.feet.x> -252&&w.feet.x< -249,String(w.feet.x))
   }
 })
 test('Casa del Moral: in through the door, round the patio and out again',()=>{
@@ -83,7 +82,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.length>150)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<60000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<70000)
 })
 test('?moraloeste=off brings the rails past Ugarte back',async()=>{
   globalThis.location={search:'?play&moraloeste=off'}

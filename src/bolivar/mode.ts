@@ -7,3 +7,5 @@ export const openedBolivar=openedVillalba&&placeOn('bolivar')
 export const openedUgarteWest=openedBolivar&&placeOn('ugarteoeste')
 /** ENV_83. The same three go on to Moral, with Casa del Moral on the corner. ?moraloeste=off ends them past Ugarte again. */
 export const openedMoralWest=openedUgarteWest&&placeOn('moraloeste')
+/** ENV_84. San Agustín from the plaza to Villalba, with its church. ?agustin=off ends Bolívar and Villalba past Moral again. */
+export const openedAgustin=openedMoralWest&&placeOn('agustin')

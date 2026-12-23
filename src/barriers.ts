@@ -10,7 +10,7 @@ import {openedGrau} from './grau/mode'
 import {closures as grauClosures} from './grau/layout'
 import {openedChili} from './chili/mode'
 import {closures as chiliClosures} from './chili/layout'
-import {openedBolivar} from './bolivar/mode'
+import {openedAgustin,openedBolivar} from './bolivar/mode'
 import {closures as bolivarClosures} from './bolivar/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
@@ -21,7 +21,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 // Street mouths behind the four corners, in plaza metres. Each row describes
 // the axis normal to the rail, its coordinate and the two ends along the rail.
 export const exits=[
-  {axis:'x',at:-65,lo:-74,hi:-55.8},
+  ...(openedAgustin?[]:[{axis:'x' as const,at:-65,lo:-74,hi:-55.8}]),
   ...marketRoute.closures.filter(e=>!(opened&&e===market.crossings[0]!.returns[0])&&!(openedMoran&&e===market.crossings[0]!.returns[1])),
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   ...(openedMoran?[thomas,...moranClosures]:[{axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66}] as const),
