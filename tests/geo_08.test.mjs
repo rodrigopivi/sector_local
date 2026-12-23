@@ -59,6 +59,14 @@ test('the same seed repeats and another seed changes the houses',()=>{
   assert.ok(bytes(study.pilot.group).equals(bytes(again.pilot.group)))
   assert.ok(!bytes(study.pilot.group).equals(bytes(city('study',43).pilot.group)))
 })
+test('Ugarte and Zela keep their two-storey houses, Moral and Santa Catalina stay as approved',()=>{
+  const floors=Object.fromEntries(study.pilot.houses.map(h=>[h.id,h.plan.floors]))
+  assert.deepEqual(floors,{
+    'moral-ugarte/moral/43239':2,'moral-ugarte/moral/54550':2,'moral-ugarte/moral/65861':2,'moral-ugarte/moral/82416':1,
+    'ugarte-zela/santa/34832':2,'ugarte-zela/santa/7190':1,
+    'moral-ugarte/ugarte/25100':2,'moral-ugarte/ugarte/63301':1,'ugarte-zela/ugarte/44813':2,
+    'ugarte-zela/zela/17127':1,'ugarte-zela/zela/25232':2})
+})
 test('every door meets its sidewalk and every wall reaches the ground',()=>{
   const ground=groundSampler()
   for(const h of study.pilot.houses){

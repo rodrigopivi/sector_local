@@ -57,7 +57,8 @@ export function crossBuildings(source:MeshStandardMaterial,pilot?:NorthPilot){
       if(!pilot?.take(`${l.id}/${f.side}/${j}`,{x,z,nx,nz,width:w},(px,y,pz)=>y+base(px,pz)+.064,(m,g,s,p)=>{
         facadeWriter(m,g,true,s)(p.x,p.z,nx,nz,p.width,h,seed,true,0,tint,p.width===w?f.frontage:undefined)
         m.box(p.x-4*nx,h/2-.15,p.z-4*nz,nx,nz,p.width,h,6,tint,'ashlar')
-      })){
+      // Keep the skyline of Ugarte and Zela. Moral was approved as it is.
+      },l.id==='moral'||h<6?1:2)){
         front(x,z,nx,nz,w,h,seed,true,0,tint,f.frontage)
         masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w,h,6,tint,'ashlar')
       }

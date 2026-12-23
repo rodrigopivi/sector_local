@@ -8,7 +8,8 @@ import {spawn} from 'node:child_process'
 import {mkdirSync} from 'node:fs'
 const [dist,out,...flags]=process.argv.slice(2),gl=flags.includes('webgl')
 export const views={moralE:[34,-187,8,-191],moralW:[-14,-186.5,16,-191],ugarteS:[-6,-306,-22,-302],ugarteN:[8,-309,-6,-314.5],
-  ugarteE:[30,-306,14,-302.4],zela:[-10,-430,-32,-425],santaA:[-57,-374,-49,-388],santaB:[-57,-402,-49,-416]}
+  ugarteE:[30,-306,14,-302.4],zela:[-10,-430,-32,-425],santaA:[-57,-374,-49,-388],santaB:[-57,-402,-49,-416],
+  ugarteW:[-34,-309.5,-4,-313],zelaE:[-40,-430.5,-14,-426]}
 mkdirSync(out,{recursive:true})
 const port=9200+Math.floor(Math.random()*400),server=spawn('node',['tasks/evidence/CORE_25/phone.mjs','serve',dist,out,String(port)])
 await new Promise(r=>server.stdout.once('data',r))
