@@ -9,11 +9,15 @@ const {catalinaWalks}=await load('santaCatalina/build')
 const {createTraversal}=await load('traversal')
 const {portalDimensions}=await load('portalStairs')
 const {passageClearance}=await load('rain')
+const {closures:grau}=await load('grau/layout')
 await server.close()
 const player=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
 
+// Santa Catalina goes on past Puente Grau (ENV_75).
+const far=grau.find(c=>c.id==='catalina-3').at
 test('walk past the monastery to west Zela and back without a height jump',()=>{
-  const p=player(-56,-120)
+  // The road's centre. The new kerbs stand further in than the old ones.
+  const p=player(-58,-120)
   for(const dir of [-1,1]){
     for(let i=0;i<4000;i++){
       const y=p.feet.y
@@ -21,7 +25,7 @@ test('walk past the monastery to west Zela and back without a height jump',()=>{
       assert.ok(Math.abs(y-p.feet.y)<.022)
       if(dir>0&&p.feet.z>=-120)break
     }
-    if(dir<0)assert.ok(Math.abs(p.feet.z-end-.68)<.001)
+    if(dir<0)assert.ok(Math.abs(p.feet.z-far-.68)<.001,'stopped at '+p.feet.z)
     else assert.ok(p.feet.z>=-120)
   }
   assert.equal(catalinaName(-62,portal),'Monasterio de Santa Catalina')

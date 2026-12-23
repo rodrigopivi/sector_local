@@ -290,7 +290,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
   const {blocks,galleries}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   // Flood the capsule configuration space at 10 cm, shrinking blockers to
   // allow for the worst-case distance between a point and its nearest sample.
-  const n=7100,center=1400,row=5100,grid=new Uint8Array(n*(row+1400))
+  const n=7100,center=1400,row=6100,grid=new Uint8Array(n*(row+1400))
   for(const {x,z,c,s,w,d} of blocks){
    const sx=Math.abs(c)*w+Math.abs(s)*d+1,sz=Math.abs(c)*d+Math.abs(s)*w+1
    for(let i=Math.floor((x-sx)*10);i<=(x+sx)*10;i++)for(let j=Math.floor((z-sz)*10);j<=(z+sz)*10;j++){

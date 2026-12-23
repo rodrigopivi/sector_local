@@ -56,6 +56,9 @@ export const blocks:readonly Block[]=[
   ...each('Zela este',(x,z)=>x>178||z< -340),
   ...each('General Morán',southSide),
   ...each('San Juan de Dios',(x,z)=>x>150||z>30),
+  ...each('San Francisco norte',(x,z)=>z< -415&&x<92),
+  ...each('Puente Grau',(x,z)=>(z< -415&&x<92)||x< -48),
+  ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
   {name:'La Compañía',seen:southSide},
   {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.

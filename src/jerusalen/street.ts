@@ -36,7 +36,7 @@ export type End=readonly [number,number,number,number,number,number]
 /** One set of buffers for each street lets the frustum reject the one behind the player. */
 export type Section<S extends string>={title:string,has:(street:S)=>boolean,ends?:readonly End[],extra?:(m:Batch)=>void}
 export function drawStreets<S extends string,W extends Line&{street:S}=Line&{street:S}>(source:MeshStandardMaterial,name:string,houses:readonly House<S>[],walls:readonly W[],
-  sections:readonly Section<S>[],/** Pavement, also asked just outside the outline. */level:(x:number,z:number)=>number,/** Road beside a wall. */street:(z:number)=>number,skip:(w:W)=>boolean=()=>false){
+  sections:readonly Section<S>[],/** Pavement, also asked just outside the outline. */level:(x:number,z:number)=>number,/** Road beside a wall. */street:(z:number,x:number)=>number,skip:(w:W)=>boolean=()=>false){
   const group=new Group(),lights:XZ[]=[]
   group.name=name
   const stone=source.clone()
@@ -82,13 +82,13 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
     add(parts,0,m=>{
       // Plain returns where one front stands forward of the next.
       for(const w of walls)if(w.length<shortest&&has(w.street)&&!skip(w)){
-        const {x,z,nx,nz,width}=middle(w),y=street(z)
+        const {x,z,nx,nz,width}=middle(w),y=street(z,x)
         m.box(x-.75*nx,y+2.4,z-.75*nz,nx,nz,width+.02,5.4,1.5,0xd9ccb5,'ashlar')
       }
       extra?.(m)
     })
     // Beyond the two rails the streets go on, so neither view ends in the open.
-    for(const [x,z,nx,nz,width,seed] of ends??[])add(parts,street(z)-.05,(m,g)=>
+    for(const [x,z,nx,nz,width,seed] of ends??[])add(parts,street(z,x)-.05,(m,g)=>
       facadeWriter(m,g,true)(x,z,nx,nz,width,7+seed%3,seed,false))
     for(const [kind,use] of [['stone',material],['glass',glass],['signs',lettering]] as const){
       if(!parts[kind].length||!use)continue

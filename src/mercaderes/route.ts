@@ -3,6 +3,8 @@ import {opened,sunatCorner} from '../jerusalen/mode'
 import {jerusalenFloor,jerusalenName} from '../jerusalen/layout'
 import {openedMoran} from '../moran/mode'
 import {moranFloor,moranName} from '../moran/layout'
+import {openedGrau} from '../grau/mode'
+import {grauFloor,grauName} from '../grau/layout'
 
 // Allow an extra north-side furniture band beyond the wide plaza return.
 const bay={north:5.6}
@@ -19,6 +21,10 @@ export function marketFloor(x:number,z:number){
     const y=moranFloor(x,z)
     if(y!==undefined)return y
   }
+  if(openedGrau){
+    const y=grauFloor(x,z)
+    if(y!==undefined)return y
+  }
   if(x<=seam.x||x>marketRoute.face)return undefined
   return marketRoute.floor(x,z)
 }
@@ -28,6 +34,8 @@ export function marketName(x:number,z:number){
   if(open)return open
   const south=openedMoran?moranName(x,z):undefined
   if(south)return south
+  const far=openedGrau?grauName(x,z):undefined
+  if(far)return far
   if(marketFloor(x,z)===undefined)return undefined
   const {junction:j,north,south:near}=market.section(x)
   if(j && z<north)return 'Calle '+j.north

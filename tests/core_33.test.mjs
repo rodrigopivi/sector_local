@@ -7,7 +7,7 @@ const {placeOn}=await load('/src/places.ts'),t=await load('/src/traversal.ts'),{
 await server.close()
 
 test('the new places are in the game, the story included, and each can be turned off',()=>{
-  for(const place of ['jerusalen','interiors','north','shop','ugarte','zela','moran']){
+  for(const place of ['jerusalen','interiors','north','shop','ugarte','zela','moran','grau']){
     for(const q of ['','?play','?campaign=opening',`?play&${place}`])assert.equal(placeOn(place,q),true,place+q)
     for(const q of [`?play&${place}=off`,'?pilot=hybrid'])assert.equal(placeOn(place,q),false,place+q)
   }

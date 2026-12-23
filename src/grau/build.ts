@@ -1,0 +1,79 @@
+// ENV_75 • The visible part of the loop by Puente Grau.
+//
+// The fronts stand on mapped lines where the map has any. Everything drawn on
+// them is invented with the GEO_07 rules until there are photographs. The
+// number of floors follows the map where it gives one.
+import type {MeshStandardMaterial} from 'three/webgpu'
+import {drawStreets,plot,surface,type End} from '../jerusalen/street'
+import {curbRun,fromRoad,height,inside,kerbs,mouth,outline,start,street,wallAt,walls} from './layout'
+
+type Wall=typeof walls[number]
+/** A plain wall round the church's grounds. */
+const plain=(w:Wall)=>w.street==='convent'
+const tall=(w:Wall)=>{
+  const x=(w.a.x+w.b.x)/2
+  if(w.street==='grau'&&w.side==='north'&&x>-52)return x<-32?2:1
+  return undefined
+}
+export const houses=plot('grau',walls,tall,plain)
+const ends:readonly End[]=[[-99,-560.45,0,1,34,6],[-99,-550.9,0,-1,34,11],[-116,-555.7,1,0,14,16],[41,-559.16,0,1,34,4],[41,-550.8,0,-1,34,9],[58,-555,-1,0,14,13]]
+const beyond:readonly End[]=[[-64.2,-591,1,0,34,3],[-51.8,-591,-1,0,34,8],[-58,-608,0,1,16,12]]
+
+export function grauBuildings(source:MeshStandardMaterial){
+  return drawStreets(source,'Calle Puente Grau',houses,walls,[
+    {title:'San Francisco norte',has:s=>s==='lane'||s==='convent',extra:m=>{
+      for(const w of walls)if(plain(w)){
+        const x=(w.a.x+w.b.x)/2,z=(w.a.z+w.b.z)/2,y=street(x,z)
+        m.box(x-.4*w.nx,y+2.15,z-.4*w.nz,w.nx,w.nz,w.length+.04,4.5,.8,0xd9ccb5,'ashlar')
+        m.box(x-.4*w.nx,y+4.48,z-.4*w.nz,w.nx,w.nz,w.length+.12,.22,1,0xc9bca6,'ashlar')
+        m.box(x-.39*w.nx,y+.35,z-.39*w.nz,w.nx,w.nz,w.length+.05,.8,.86,0x998b7a,'plinth')
+      }
+    }},
+    {title:'Puente Grau',has:s=>s==='grau',ends},
+    {title:'Santa Catalina norte',has:s=>s==='catalina'||s==='catalina-2',ends:beyond},
+  ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
+}
+
+const span=(from:number,to:number,step:number)=>{
+  const n=Math.ceil(Math.abs(to-from)/step)
+  return Array.from({length:n+1},(_,i)=>from+(to-from)*i/n)
+}
+const breaks=(axis:0|1,from:number,to:number,step:number,more:number[]=[])=>
+  [...new Set([...span(from,to,step),...[...outline.map(p=>p[axis]),...more].filter(t=>t>from&&t<to)])].sort((a,b)=>a-b)
+/** The ground falls between these two lines. */
+const folds=[-36,-2]
+/** The road is the cobbled ground of the city. Only the sidewalks and the lane are new. */
+export function grauPaving(){
+  const s=surface(height),lift=.006
+  const crossing={x0:-70,x1:-49,z0:-566,z1:-545}
+  // Lines a hair inside each front, so that every jog keeps its own width.
+  const rows=(axis:0|1,from:number,to:number,more:number[]=[])=>breaks(axis,from,to,2,more)
+  for(const [from,to,side] of [[-82,crossing.x0,'north'],[-82,crossing.x0,'south'],[crossing.x1,24,'north'],[crossing.x1,3.13,'south'],[10,24,'south']] as const){
+    const d=side==='north'?-1:1
+    s.strip(rows(0,from,to,folds).map(x=>{const k=kerbs[side](x),w=wallAt(side,x);return [[x,k],[x,k+d*curbRun],[x,w],[x,w+d*.5]]}),lift)
+  }
+  for(const [from,to] of [[-574,crossing.z0],[crossing.z1,start.catalina]] as const)for(const side of ['west','east'] as const){
+    const d=side==='west'?-1:1
+    s.strip(rows(1,from,to,[start.catalina-1.6]).map(z=>{const k=kerbs[side](z),w=wallAt(side,z);return [[k,z],[k+d*curbRun,z],[w,z],[w+d*.5,z]]}),lift)
+  }
+  // The lane, then the sidewalk of Puente Grau across its mouth.
+  const low=[mouth.x-mouth.low,mouth.x+mouth.low] as const
+  s.strip(rows(1,mouth.line,start.park,[mouth.from,mouth.to]).map(z=>{
+    const w=wallAt('west',z,true),e=wallAt('east',z,true)
+    return [[w-.5,z],[w,z],[Math.max(w+.05,low[0]),z],[low[1],z],[e,z],[e+.5,z]]
+  }),lift)
+  s.strip(rows(0,3.13,10,[...low]).map(x=>{const k=kerbs.south(x);return [[x,k],[x,k+curbRun],[x,mouth.line]]}),lift)
+  // The four corners of the crossing. Refine only where a kerb passes.
+  function cell(x:number,z:number,size:number){
+    const mid=fromRoad(x+size/2,z+size/2),corners=[[0,0],[1,0],[0,1],[1,1]] as const
+    if(size>.13&&Math.abs(mid)<size*.75+curbRun){
+      for(const [i,j] of corners)cell(x+i*size/2,z+j*size/2,size/2)
+      return
+    }
+    // The kerb begins in the middle of a cell. Keep every cell it touches.
+    if(corners.every(([i,j])=>fromRoad(x+i*size,z+j*size)<=0)||![[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!*size,z+j!*size)))return
+    s.quad([[x,z],[x+size,z],[x,z+size],[x+size,z+size]],lift)
+  }
+  for(let x=crossing.x0;x<crossing.x1;x++)for(let z=crossing.z0;z<crossing.z1;z++)cell(x,z,1)
+  return s.geometry()
+}

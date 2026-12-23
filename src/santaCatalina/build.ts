@@ -1,3 +1,4 @@
+import {openedGrau} from '../grau/mode'
 import {shopSigns} from '../santaCatalina/shops'
 import {BoxGeometry,BufferGeometry,CylinderGeometry,Float32BufferAttribute,Group,Mesh,
   MeshStandardMaterial,SphereGeometry,TorusGeometry} from 'three/webgpu'
@@ -350,7 +351,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
   // Recessed end elevations beyond the safety rails.
   for(const s of sides)if(s.sign<0)for(const c of s.gaps)
     box(s.limit+s.sign*5,4,c.z,1,0,2*half+12,8,2,0xddceb8,'ashlar')
-  box(-57,4,end-12,0,1,46,8,2,stoneTint,'ashlar')
+  if(!openedGrau)box(-57,4,end-12,0,1,46,8,2,stoneTint,'ashlar')
   for(const p of planters){
     for(let j=0;j<6;j++)box(p.x,.056+j*.11,p.z,1,0,1.55,.098,1.1,0x853e2b)
     box(p.x,.66,p.z,1,0,1.45,.04,1,0x30231f)

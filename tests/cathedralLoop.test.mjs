@@ -19,6 +19,12 @@ const {insideNave,passageName,lane}=await server.ssrLoadModule('/src/passageLayo
 const {catalinaName}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {districtName}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
+// The plan was made for the rail that ENV_75 took away. Look at it with Puente Grau closed.
+globalThis.location={search:'?grau=off'}
+const before=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
+const closed=await before.ssrLoadModule('/src/barriers.ts')
+await before.close()
+delete globalThis.location
 const player=([x,z])=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
 
 // The text that E or Explorar shows, as src/walk.ts composes it.
@@ -38,14 +44,14 @@ test('the door axes and rail stops agree with the Cathedral frame and the barric
       assert.ok(Math.hypot(w.x-point[0],w.z-point[1])<.01,'door '+d.local)
     }
   }
-  const rear=exits.filter(e=>e.axis==='z' && e.at<-100 && e.id!=='jerusalen-4')
+  const rear=closed.exits.filter(e=>e.axis==='z' && e.at<-100 && e.id!=='jerusalen-4')
   assert.equal(rear.length,1)
   for(const {outer,inner} of [STREETS.west]){
     const rail=rear.find(e=>e.lo===Math.min(outer,inner) && e.hi===Math.max(outer,inner))
     assert.ok(rail,'rail between '+outer+' and '+inner)
     // A step straight at the rail stops exactly at RAIL_STOP.
     const from={x:(outer+inner)/2,z:-494},to={x:from.x,z:-505}
-    const f=barrierLimit(from,to,radius)
+    const f=closed.barrierLimit(from,to,radius)
     assert.ok(Math.abs(from.z+(to.z-from.z)*f-RAIL_STOP)<.001)
   }
   assert.equal(barrierLimit({x:65,z:-124},{x:65,z:-135}),1)
@@ -112,7 +118,7 @@ for(const input of ['keyboard','touch'])for(const pace of PACES)for(const direct
   })
 }
 
-// All thirteen barricades, both ends, head on and into the corner, with jumps.
+// All barricades, both ends, head on and into the corner, with jumps.
 test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away',()=>{
   for(const {axis,at,lo,hi} of exits)for(const end of [lo,hi])for(const hz of [30,120]){
     const along=axis==='x'?'z':'x'
@@ -120,7 +126,8 @@ test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets 
     // the street centre, including at the south end of each crossing.
     const arm=axis==='z' && market.crossings.find(j=>j.x0===lo && j.x1===hi)
     const center=at< -20?-56.8:65
-    const side=arm?Math.sign(arm.z-at):axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1
+    // The rail east of San Francisco on Puente Grau is reached from the west.
+    const side=at===24?-1:arm?Math.sign(arm.z-at):axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1
     const inward=end===lo?1:-1
     for(const slant of [0,-1]){
       const start={[axis]:at+side*2.2,[along]:end+inward*(slant===0?.7:2.3)}
