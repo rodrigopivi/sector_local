@@ -13,12 +13,12 @@ Rodrigo asked on 23 December 2026 to connect Puente Bolognesi with San Juan de D
 
 ## Acceptance
 
-- [ ] Walk and ride the closed loops both ways without a step or a stop. Rails stand where streets go on.
-- [ ] Street lines come from the open map data. Heights meet every open street and are marked as estimates.
-- [ ] A switch gives the previous map, with the same hash.
-- [ ] Day, night and rain on both renderers. Paving without holes and drawing rules checked.
-- [ ] Report start-up time, memory, triangles and draws, and say what was not measured.
+- [x] Walk and ride the closed loops both ways without a step or a stop. Rails stand where streets go on.
+- [x] Street lines come from the open map data. Heights meet every open street and are marked as estimates.
+- [x] A switch gives the previous map, with the same hash.
+- [x] Day, night and rain on both renderers. Paving without holes and drawing rules checked.
+- [x] Report start-up time, memory, triangles and draws, and say what was not measured.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `bfe43b2`. Checks, measurements and limits are in [the evidence](../evidence/ENV_86/README.md). Next: ENV_87, La Marina to Puente Bolognesi.
