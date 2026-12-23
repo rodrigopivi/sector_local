@@ -333,6 +333,7 @@ for(const webgl of [false,true]){
         near(after.player.x,x,1e-4);near(after.player.z,z,1e-4)
         if(key==='catalina')near(after.player.y,-.598,.002)
         else if(key==='monasterio')near(after.player.y,-.037,.01)
+        else if(key==='marina')assert.ok(after.player.y< -10 && after.player.y> -14,key+' floor '+after.player.y)
         else assert.ok(after.player.y>-.05 && after.player.y<3,key+' floor '+after.player.y)
         assert.match(await page.locator('.aqp-debug output').innerText(),/trasladado/)
         const r=await api('go',key)

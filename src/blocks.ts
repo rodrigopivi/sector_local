@@ -72,6 +72,10 @@ export const blocks:readonly Block[]=[
   ...each('Bajada a La Marina',(x,z)=>x< -180&&z< -470),
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -470},
+  {name:'Río Chili',seen:(x,z)=>x< -180&&z< -470},
+  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -470},
+  {name:'Parque del Puente Grau',seen:river},
+  {name:'Riberas lejanas',seen:river},
   {name:'La Compañía',seen:southSide},
   {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.
