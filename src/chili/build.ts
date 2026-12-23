@@ -51,7 +51,7 @@ function clip(ring:Quad,value:(p:XZ)=>number,above:boolean){
   return out
 }
 /** One-metre squares, cut along the kerbs and the limit of the open ground: road, kerb and what lies behind it. */
-function cells(x0:number,x1:number,z0:number,z1:number,from:(x:number,z:number)=>number,limit:(x:number,z:number)=>number,draw:(ring:Quad,part:0|1|2|3)=>void,/** `limit` is a distance: whole squares beyond it need no closer look. */quick=false){
+export function cells(x0:number,x1:number,z0:number,z1:number,from:(x:number,z:number)=>number,limit:(x:number,z:number)=>number,draw:(ring:Quad,part:0|1|2|3)=>void,/** `limit` is a distance: whole squares beyond it need no closer look. */quick=false){
   function cell(x:number,z:number,size:number){
     const square:Quad=[[x,z],[x+size,z],[x+size,z+size],[x,z+size]],d=(p:XZ)=>from(p[0],p[1]),at=square.map(d)
     // Where two kerbs meet, one square is too coarse.

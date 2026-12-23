@@ -7,8 +7,8 @@ import {BufferGeometry,Group,Mesh,type Material,type MeshStandardMaterial} from 
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clamp01} from '../elevations'
 import {openedVillalba} from './mode'
-import {openedBolivar} from '../bolivar/mode'
-import {behind,street as cityLevel} from '../bolivar/layout'
+import {openedBolivar,openedUgarteWest} from '../bolivar/mode'
+import {behind,beyond,street as cityLevel} from '../bolivar/layout'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {avenueHeight,avenueStreet,land,near,outline,road,southEnd,toRiver,waterLevel,type Pair} from './layout'
 import {beside,brush,chance,earth,grove,hill,hillEnd,inside,lawn,mix,smooth,terrace,white,type Brush,type Grove,type Level} from './park'
@@ -65,11 +65,11 @@ function top(stone:MeshStandardMaterial,m:Brush,g:Grove){
 function city(m:Brush){
   // ENV_81. Clear of the new streets and their houses. The convent's grounds have no rows.
   const level:Level=openedBolivar?(x,z)=>cityLevel(x,z)-.12:()=>road-.03
-  const clear:Level|undefined=openedBolivar?(x,z)=>x>-172&&z>-484?-1:Math.min(behind(x,z)-7.6,z>-419?Math.min(Math.abs(x+175.6),Math.abs(x+243))-13:99):undefined
+  const clear:Level|undefined=openedBolivar?(x,z)=>x>-172&&z>-484&&z< -290?-1:Math.min(behind(x,z)-7.6,beyond(x,z)-13):undefined
   for(const [j,[x,left]] of ([[-241,true],[-223,false],[-216,true],[-198,false],[-191,true],[-158,false],[-152,true],[-134,false]] as const).entries())if(j||!openedVillalba)
-    terrace(m,[[x,j?-532:-509],[x,-344]],{seed:700+j*41,ground:level,...(clear?{clear}:{}),left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
-  m.ground([-252,-125,-541,-326],openedBolivar?7:21,()=>1,level,earth,'road')
-  if(openedVillalba)m.ground([-266,-252,-466,-400],openedBolivar?7:14,()=>1,level,earth,'road')
+    terrace(m,[[x,j?-532:-509],[x,openedUgarteWest?-228:-344]],{seed:700+j*41,ground:level,...(clear?{clear}:{}),left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
+  m.ground([-252,openedUgarteWest?-77:-125,-541,openedUgarteWest?-222:-326],openedBolivar?7:21,()=>1,level,earth,'road')
+  if(openedVillalba)m.ground([-266,-252,-466,openedUgarteWest?-277:-400],openedBolivar?7:14,()=>1,level,earth,'road')
 }
 
 // ---- La Marina to the south
