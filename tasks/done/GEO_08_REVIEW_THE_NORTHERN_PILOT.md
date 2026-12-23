@@ -23,6 +23,6 @@ Review the northern pilot for the [downtown pilot](../GEOGRAPHY.md). Reserve add
 
 Both sectors pass the technical checks on WebGPU and WebGL 2. Adoption is on hold for Rodrigo's visual review and a physical phone. GEO_09 stays blocked until then.
 
-Rodrigo reviewed the pilot the same day, approved continuing and asked for more two-storey houses on Ugarte and Zela ([GEO_11](../in-progress/GEO_11_RAISE_THE_GENERATED_HOUSES.md)). A physical phone check is still open.
+Rodrigo reviewed the pilot the same day, approved continuing and asked for more two-storey houses on Ugarte and Zela ([GEO_11](../done/GEO_11_RAISE_THE_GENERATED_HOUSES.md)). A physical phone check is still open.
 
 Follow the [verification rules](../GEOGRAPHY.md#verification).

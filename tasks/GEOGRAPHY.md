@@ -14,7 +14,7 @@ Reconstruct the area from Plaza de Armas north to Zela along Santa Catalina and 
 | [GEO_06](done/GEO_06_DERIVE_BLOCKS_AND_PARCELS.md) | Derive blocks and parcels | GEO_05 |
 | [GEO_07](done/GEO_07_GENERATE_GRADED_BUILDING_FRONTAGES.md) | Generate graded building frontages | GEO_06, GEN_13, ENV_39 |
 | [GEO_08](done/GEO_08_REVIEW_THE_NORTHERN_PILOT.md) | Review the northern pilot | GEO_07 |
-| [GEO_11](in-progress/GEO_11_RAISE_THE_GENERATED_HOUSES.md) | Raise the generated houses | GEO_08 |
+| [GEO_11](done/GEO_11_RAISE_THE_GENERATED_HOUSES.md) | Raise the generated houses | GEO_08 |
 | [GEO_09](todo/GEO_09_STREAM_GEOGRAPHIC_SECTORS.md) | Stream geographic sectors | GEO_08, CORE_05 |
 | [GEO_10](todo/GEO_10_EXPAND_DOWNTOWN_BY_SECTOR.md) | Expand downtown by sector | GEO_09 |
 

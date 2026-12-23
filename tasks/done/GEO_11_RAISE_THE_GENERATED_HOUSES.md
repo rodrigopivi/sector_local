@@ -13,9 +13,9 @@ Give the opt-in northern pilot more two-storey houses on Ugarte and Zela, which 
 
 ## Acceptance
 
-- [ ] Show matched views before and after on Ugarte and Zela, on both renderers, and compare the skyline with today's houses.
-- [ ] Keep seeds, collision and rollback exact. Confirm Moral and Santa Catalina are unchanged and record the added cost.
+- [x] Show matched views before and after on Ugarte and Zela, on both renderers, and compare the skyline with today's houses.
+- [x] Keep seeds, collision and rollback exact. Confirm Moral and Santa Catalina are unchanged and record the added cost.
 
 ## Evidence and handoff
 
-Pending. Record commands, comparisons and limits in tasks/evidence/GEO_11/README.md.
+22 December 2026, commit 82d080f. [Report](../evidence/GEO_11/README.md). One lot on each street now has two storeys. Moral and Santa Catalina are unchanged. No physical phone. Next is GEO_09.
