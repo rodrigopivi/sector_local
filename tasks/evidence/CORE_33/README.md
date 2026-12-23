@@ -18,11 +18,28 @@ Rodrigo asked on 22 December 2026 to bring the new places into the ordinary game
 
 ## Limitations
 
-- The story was started on the new map, not played to the end there.
 - Jerusalén's fronts are invented until the photographs arrive (ENV_71), and heights there are not measured.
 - If Jerusalén's code fails to download, the city does not start. The café and the northern houses fall back instead.
 - Nothing here was checked on a phone.
 
-## Pending
+## Cost, measured 23 December 2026
 
-Frame time, memory and start time with `cost.mjs`, on a quiet machine, once ENV_62, ART_22 and CORE_32 have landed.
+Main at 91413f5, on a quiet laptop, headless Chrome, nine views. "Off" is `?jerusalen=off&interiors=off&north=off`; "on" is plain `?play`. Order: off, on, on, off. Full tables in `cost.txt`, made with `cost.mjs`. The phone rows use phone settings on the laptop, not a phone.
+
+| | Off | On |
+|---|---:|---:|
+| Geometry in memory, WebGPU | 319.2 MB | 345.7 MB |
+| Slowest view, 95th percentile, desktop settings | 12.1 ms | 11.1 ms |
+| Slowest view, 95th percentile, phone settings, WebGPU | 10.9 ms | 10.45 ms |
+| Slowest view, 95th percentile, phone settings, WebGL 2 | 12.55 ms | 13.25 ms |
+| Start, desktop settings | 4.7 and 4.5 s | 4.8 and 5.0 s |
+| Start, phone settings, WebGPU | 5.3 and 5.4 s | 5.8 and 5.9 s |
+
+- Every view stays under the 16.7 ms of a 60 fps frame on this laptop.
+- Two equal runs differ by up to 49%, so this cannot show a difference between the maps smaller than that. It does not prove that there is none.
+- The new places add up to 13% more triangles in a view.
+- Start on WebGL 2 varied from 6.2 to 13.5 s and gives no comparison.
+
+## Shop, conversations and riding
+
+ENV_62, ART_22 and CORE_32 were merged on 22 December 2026 and the shop was opened for everyone. All test files on the build with shop and conversations: 1,064 passed, 0 failed, 7 skipped. Rodrigo played the map before those two joined, from a list with the café, the loop, the northern houses, night and rain, the bicycle and the story, and approved it.
