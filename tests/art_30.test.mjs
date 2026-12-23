@@ -13,7 +13,8 @@ const bin=readFileSync(new URL('../src/residents/residents.bin',import.meta.url)
 const data=M.parse(bin.buffer.slice(bin.byteOffset,bin.byteOffset+bin.byteLength))
 await server.close()
 
-const cast=P.crowdSimulation({market:true,west:true}).people.map(p=>p.look)
+// The first 130 are the crowd before Jerusalén opened. Its ten residents are appended.
+const cast=P.crowdSimulation({market:true,west:true}).people.map(p=>p.look).slice(0,130)
 const wear=W.castWardrobe(cast)
 const build=i=>{const {geometry}=P.residentMesh(data,wear.look(i));return wear.finish(i,geometry)}
 const same=(a,b)=>a.every((x,i)=>x===b[i])
@@ -120,7 +121,7 @@ test('the crowd in the game wears the finish, and so do the residents behind ?je
   let Q
   try{Q=await opened.ssrLoadModule('/src/pedestrians.ts')}finally{delete globalThis.location;await opened.close()}
   const more=Q.crowdSimulation(flags).people.map(p=>p.look)
-  assert.equal(cast.length,130);assert.equal(more.length,140)
+  assert.equal(more.length,140)
   // Appending people leaves everyone already in town as they were.
   const all=W.castWardrobe(more)
   cast.forEach((_,i)=>assert.deepEqual(all.look(i),wear.look(i)))

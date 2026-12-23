@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import {MeshStandardMaterial,Object3D,PerspectiveCamera,Raycaster,Scene,Texture,Vector3} from 'three/webgpu'
 import {createServer} from 'vite'
 
-// ENV_60: the cafe door behind ?interiors. Node has no address bar, so the
-// ordinary map is what loads, and each test opens the cafe itself.
+// ENV_60: the cafe door. The scene opens it, and no scene is built here, so
+// each test opens the cafe itself.
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 const load=p=>server.ssrLoadModule(p)
 const {interiors}=await load('/src/plaza.ts')
@@ -43,8 +43,8 @@ function session(cafe,x,z){
   return {player,go}
 }
 
-test('the ordinary map keeps its wall, and only the shop row changes with the cafe',t=>{
-  assert.equal(interiors,false);assert.equal(currentThreshold(),undefined)
+test('without the cafe the wall is whole, and only the shop row changes with it',t=>{
+  assert.equal(interiors,true);assert.equal(currentThreshold(),undefined)
   const before=collisionLayout(bays,6.8).blocks.map(b=>JSON.stringify(b)),ground=groundSampler()
   assert.ok(ground({x:10.5,z:-130})<0)
   const shut=createTraversal(bays,6.8,{x:10.5,z:-123.5})

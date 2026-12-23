@@ -5,6 +5,8 @@ import {createServer} from 'vite'
 import {MeshStandardMaterial,Texture} from 'three/webgpu'
 import pinned from '../tasks/evidence/GEN_02/reference.json' with {type:'json'}
 import pack from '../content/fixtures/gen31/mercaderes.json' with {type:'json'}
+// CORE_33: this file guards building code against a pinned older map, so load that map.
+globalThis.location={search:'?jerusalen=off&interiors=off&north=off'}
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
   optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_32/test-cache'})
