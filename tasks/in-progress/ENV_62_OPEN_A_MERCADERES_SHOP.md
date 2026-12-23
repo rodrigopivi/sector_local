@@ -13,7 +13,7 @@ Extend one documented shop bay into a walkable sales floor while preserving the 
 
 [City Immersion](../CITY_IMMERSION.md) · Interactive Architecture · Suggested for Codex. Use REF_10 shop sheet and ENV_58 comparisons as the starting point.
 
-Build behind `?interiors`, fictional and without real business names. ENV_60 and ENV_61 support one door only, so first let several places share the same code. Also stop the camera's height from switching on distant streets while someone is indoors (ENV_61 measured 8 million triangles looking steeply down).
+Build behind `?shop`, fictional and without real business names. ENV_60 and ENV_61 support one door only, so first let several places share the same code. Also spare distant streets while the camera is indoors: the sun redraws all its shadow maps when the camera moves, about 8 million triangles. Nothing may pop in the view through the door.
 
 CORE_33 holds `src/plaza.ts` and `src/walk.ts` for a short time. Changes there join after it lands.
 
