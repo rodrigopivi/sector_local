@@ -1,0 +1,26 @@
+<!doctype html><body style="margin:0;background:#000"><script type="module">
+// Study view of Casa del Moral. It uses the module as the game would and changes nothing in the game.
+// ?v=eye,target,vertical angle in the house's own metres  &gl WebGL 2  &night  &sun=x,y,z  &game the game's own sun
+import * as T from 'three/webgpu'
+import {surface} from '/src/surface.ts'
+import {fixtures} from '/src/fixtureLight.ts'
+import {house} from '/src/casaMoral/house.ts'
+import {stand,toPlaza,footprints} from '/src/casaMoral/site.ts'
+const q=new URLSearchParams(location.search),[px,py,pz,tx,ty,tz,fov]=(q.get('v')??'-13,1.7,12,-3,3,0,45').split(',').map(Number),night=q.has('night')
+const r=new T.WebGPURenderer({antialias:true,forceWebGL:q.has('gl')});await r.init();r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;document.body.append(r.domElement)
+const s=new T.Scene(),stone=await surface('sillar/','.png'),m=house(stone);s.add(m)
+// Light of the game: Amanecer and Noche in src/lighting.ts, without its haze, clouds and glow.
+s.background=new T.Color(night?0x1a2742:0x6d9fd3)
+const at=(x,y,z)=>{const [a,b]=toPlaza(x,z);return new T.Vector3(a,y,b)}
+const slab=(x0,x1,y,z0,z1,c)=>{const o=new T.Mesh(new T.BoxGeometry(x1-x0,.4,z1-z0),new T.MeshStandardMaterial({color:c,roughness:.95}));o.position.copy(at((x0+x1)/2,y-.2,(z0+z1)/2));o.rotation.y=stand.yaw;o.receiveShadow=true;s.add(o)}
+slab(-60,19.2,0,.02,2.1,0x5c5b5a);slab(-60,40,-.12,2.1,40,0x3c3a38);slab(16.7,40,-.12,-60,2.1,0x3c3a38)
+const sun=new T.DirectionalLight(night?0xb4cfff:0xffdfb8,night?.34:3.4),dir=q.has('game')?new T.Vector3(86,55,56):at(...(q.get('sun')??'-.45,1,.8').split(',').map(Number)).sub(at(0,0,0))
+sun.target.position.copy(at(0,2,-8));sun.position.copy(sun.target.position).addScaledVector(dir.normalize(),70);sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,far:160});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0003;sun.shadow.normalBias=.03
+s.add(sun,sun.target,new T.HemisphereLight(night?0xa1b7de:0xe6f3ff,night?0x968c89:0xffe9d7,night?.71:.89));fixtures.value=night?1:0
+if(q.has('solids'))for(const f of footprints){const o=new T.Mesh(new T.BoxGeometry(f.width,f.top,f.depth),new T.MeshBasicMaterial({color:0xff00ff,wireframe:true}));o.position.set(f.x,f.top/2,f.z);o.rotation.y=f.yaw;s.add(o)}
+const c=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.1,300);c.position.copy(at(px,py,pz));c.lookAt(at(tx,ty,tz))
+for(let i=0;i<5;i++){await r.renderAsync(s,c);await new Promise(requestAnimationFrame)}
+const g=m.geometry
+window.info={backend:r.backend.isWebGPUBackend?'WebGPU':'WebGL 2',triangles:g.index.count/3,vertices:g.attributes.position.count,meshes:1,bytes:[...Object.values(g.attributes),g.index].reduce((a,v)=>a+v.array.byteLength,0)};window.done=true
+</script>
