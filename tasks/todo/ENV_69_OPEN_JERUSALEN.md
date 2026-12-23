@@ -4,12 +4,14 @@ Milestone: A3
 Depends on: REF_15, QA_24
 Priority: optional
 Owner: unassigned
-Writes: src/jerusalen, src/streets.ts, src/barriers.ts, src/plaza.ts, src/traversal.ts, src/rainVisibility.ts, src/pedestrians.ts, tests/env_69.test.mjs, tasks/evidence/ENV_69
+Writes: src/jerusalen, src/streets.ts, src/barriers.ts, src/plaza.ts, src/traversal.ts, src/rainVisibility.ts, src/pedestrians.ts, src/mercaderes/layout.ts, src/sanFrancisco/layout.ts, src/sanFrancisco/route.ts, src/sanFrancisco/traffic.ts, src/sanFrancisco/frontages.ts, tests/env_69.test.mjs, tasks/evidence/ENV_69
 Blocked by: none
 
 ## Outcome
 
 Build the first connected Jerusalén segment from the approved study. Reuse shared street parts, measured grades, existing routes and provisional dimensions. Keep unsupported ends bounded.
+
+Rodrigo decided on 22 December 2026: open Mercaderes to Moral and the east end of Moral, and move the game's corner beside SUNAT out to the mapped line. Use the [photo walk](../evidence/REF_15/PHOTOS.md) when its pictures exist. Until then façades are invented and must be labelled so.
 
 [City Immersion](../CITY_IMMERSION.md) · Geographic Expansion · Suggested for Codex. Use REF_15 catalogue and QA_22 route protocol as the starting point.
 

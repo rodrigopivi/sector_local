@@ -8,7 +8,7 @@
 
 Jerusalén is the only candidate that ties together four dead ends the game already has: the north side of Mercaderes and the east ends of Moral, Ugarte and Zela. Each further block of about 220 m closes another round trip, so work can stop after any block without leaving a dead end.
 
-The weak point is photographs. I found no openly licensed street photo of that first block or of the Moral end. **Somebody needs to photograph both before the façades are designed.** San Agustín is the best photographed option, but it slopes and we have no heights for it.
+The weak point is photographs. The few openly licensed ones show only the ends of these blocks (corrected by [REF_15](../REF_15/README.md); this page first said there were none). **Somebody needs to photograph both before the façades are designed.** San Agustín is the best photographed option, but it slopes and we have no heights for it.
 
 ![Plan of today's streets and the candidates](plan.svg)
 
