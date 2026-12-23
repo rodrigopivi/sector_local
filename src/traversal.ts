@@ -3,6 +3,8 @@ import {links,linkFloor} from './crossStreets/layout'
 import {opened} from './jerusalen/mode'
 import {walls as jerusalenWalls} from './jerusalen/layout'
 import {openedMoran} from './moran/mode'
+import {openedGrau} from './grau/mode'
+import {walls as grauWalls} from './grau/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -224,6 +226,8 @@ export function collisionLayout(bays:Counts,floor:number){
     block({x:x-.8*inward,z:(from+to)/2},2,Math.abs(to-from)+.12)
   }
   if(opened)for(const {a,b,nx,nz,length,yaw} of jerusalenWalls)
+    block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
+  if(openedGrau)for(const {a,b,nx,nz,length,yaw} of grauWalls)
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
   if(openedMoran){
     for(const {a,b,nx,nz,length,yaw} of moranWalls)

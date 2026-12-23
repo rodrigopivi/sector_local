@@ -26,6 +26,7 @@ import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
 import {opened} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
+import {openedGrau} from './grau/mode'
 import {placeOn} from './places'
 import {sight} from './blocks'
 import {compact} from './compact'
@@ -116,9 +117,12 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_74. So do General Morán and La Compañía.
   const past=openedMoran?await import('./moran/build'):undefined
   const moran=past?.moranBuildings(sillar,garden.plantTrees)
+  // ENV_75. And the loop by Puente Grau.
+  const bridge=openedGrau?await import('./grau/build'):undefined
+  const grau=bridge?.grauBuildings(sillar)
   const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[])])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[])])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
@@ -134,6 +138,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const store=shop?.build(scene,market.group,sillar)
   if(jerusalen)scene.add(jerusalen.group)
   if(moran)scene.add(moran.group)
+  if(grau)scene.add(grau.group)
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]
@@ -144,7 +149,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
   // Well inside a room, the distant streets are neither drawn nor cast shadows.
-  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[])])
+  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[])])
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
     // them before distant draws without relaxing normal arcade culling.
@@ -193,7 +198,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       await work
     }
     const pending=new Set<Mesh>()
-    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
+    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.add(object)})
     const shown=(o:Object3D|null):boolean=>!o||(o.visible&&shown(o.parent))
     for(const object of pending){
@@ -217,6 +222,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     for(const g of walks)pavedSurface(g)
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
+  if(bridge)pavedSurface(bridge.grauPaving())
   pavedSurface(marketPaving())
   pavedSurface(routeWalks())
   pavedSurface(catalinaWalks())

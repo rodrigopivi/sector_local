@@ -1,5 +1,6 @@
 // REF_07, plaza metres. Retain station depths and the existing passage width.
 import {district} from '../sanFrancisco/contracts'
+import {openedGrau} from '../grau/mode'
 import {laneOffset,clamp01} from '../elevations'
 import {approaches} from '../passageLayout'
 
@@ -41,7 +42,8 @@ export function cornerRise(u:number,v:number){
 }
 export const closures=[
   ...sides.filter(s=>s.sign<0).flatMap(s=>s.gaps.map(({z},i)=>({id:i===0?'moral-catalina':'outer',axis:'x' as const,at:s.limit,lo:z-half,hi:z+half}))),
-  {axis:'z' as const,at:end,lo:west,hi:east},
+  // Santa Catalina goes on to Puente Grau (ENV_75).
+  ...(openedGrau?[]:[{axis:'z' as const,at:end,lo:west,hi:east}]),
 ]
 export const planters=Array.from({length:6},(_,i)=>({x:west+3.8,z:-135-i*7.6}))
 export const lamps=sides.flatMap(s=>s.runs.flatMap(({north,south})=>{
@@ -55,7 +57,7 @@ export function clearance(x:number,z:number){
     d=Math.max(d,Math.min((s.limit-x)*s.sign,(x-s.x)*s.sign+east-west,half-Math.abs(z-c.z)))
   const u=x-chamfer.x,v=chamfer.z-z
   d=Math.max(d,Math.min(half*2+v,u+east-west,(chamfer.cut-u-v)*Math.SQRT1_2))
-  return Math.min(d,z-end)
+  return openedGrau?(z<end?-1:d):Math.min(d,z-end)
 }
 export function catalinaName(x:number,z:number){
   if(x> -20||z>start)return
