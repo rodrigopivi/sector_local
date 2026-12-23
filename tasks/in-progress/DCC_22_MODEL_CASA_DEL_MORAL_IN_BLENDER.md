@@ -1,15 +1,15 @@
-# DCC_21 — Model the church of San Agustín in Blender
+# DCC_22 — Model Casa del Moral in Blender
 
 Milestone: A3
 Depends on: DCC_18, DCC_19
 Priority: optional
-Owner: unassigned
-Writes: assets-source/blender/architecture/sanAgustin, tools/blender/sanAgustin, src/sanAgustin, references/san-agustin, tests/dcc_21.test.mjs, tasks/evidence/DCC_21
+Owner: iris-c
+Writes: assets-source/blender/architecture/casaMoral, tools/blender/casaMoral, src/casaMoral, references/casa-del-moral, tests/dcc_22.test.mjs, tasks/evidence/DCC_22
 Blocked by: none
 
 ## Outcome
 
-The church of San Agustín on its street west of the plaza: the carved front, the tower and the side walls that can be seen, built by a script. The street itself is not open yet. The model waits as a module for the step that opens it. Asked for by Rodrigo on 23 December 2026.
+Casa del Moral at Moral and Simón Bolívar: the street front with its carved doorway and barred windows, the side wall and what can be seen of the first patio through the door, built by a script. The corner is not open yet. The model waits as a module for the step that opens it. Asked for by Rodrigo on 23 December 2026.
 
 ## Acceptance
 
