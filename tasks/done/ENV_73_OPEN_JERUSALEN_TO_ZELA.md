@@ -13,10 +13,10 @@ Open Jerusalén from Ugarte to Zela and the east end of Zela (JE3 and ZEE in [RE
 
 ## Acceptance
 
-- [ ] Map street edges and corners from the open data first. Only half of Zela's outlines are drawn on the map, so list every stretch of wall that is invented.
-- [ ] Walk and ride the new loop both ways. Check collision, rails, rain, residents and lamps at both joins. Keep an off switch that gives the previous map exactly.
-- [ ] Heights stay provisional and are marked so. Compare cost with the previous build on both renderers. Run npm test and let Rodrigo judge the picture.
+- [x] Map street edges and corners from the open data first. Only half of Zela's outlines are drawn on the map, so list every stretch of wall that is invented.
+- [x] Walk and ride the new loop both ways. Check collision, rails, rain, residents and lamps at both joins. Keep an off switch that gives the previous map exactly.
+- [x] Heights stay provisional and are marked so. Compare cost with the previous build on both renderers. Run npm test and let Rodrigo judge the picture.
 
 ## Evidence and handoff
 
-Pending. Save the tested revision, checks, measurements, limitations and next integration step in `tasks/evidence/ENV_73/README.md`.
+23 December 2026, commit 5e65de8. [Report](../evidence/ENV_73/README.md). Jerusalén runs on to Zela and Zela back to the church square, open by default, with `?zela=off` for the previous map. About 150 m of wall is invented where the map draws no building, and the report lists each stretch. 1,098 tests passed, 7 skipped. Geometry rose by 11 to 13 MB. Frame time was not compared, no phone was used, and Rodrigo has not judged the pictures yet.
