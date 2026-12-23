@@ -1,5 +1,6 @@
 import { heldPointer } from './heldPointer'
 import {portalMode} from './sanFrancisco/church'
+import {northMode,northEntry} from './northPilot/mode'
 import type {CameraAccess} from './generative/capabilities'
 import {needsRotation} from './orientation'
 import {localize,text} from './language'
@@ -340,7 +341,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       restore()
       return
     }
-    const entry=portalMode()?{x:69,z:-445}:spawn
+    const entry=portalMode()?{x:69,z:-445}:northMode()?northEntry:spawn
     player=createTraversal(estimates.bays,estimates.floor,encounter?.spawn??entry)
     if(encounter)player.setObstacles(encounter.obstacles)
     ride.attach(player.blocks)

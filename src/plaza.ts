@@ -1,4 +1,5 @@
 import {portalMode} from './sanFrancisco/church'
+import {northMode} from './northPilot/mode'
 import {furnish} from './mercaderes/furniture'
 import {lamps as marketLamps} from './mercaderes/route'
 import {marketPaving,marketBuildings} from './mercaderes/build'
@@ -78,8 +79,18 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const garden=await gardens(slabs)
   await stage?.(4)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
-  const west=buildCatalina(sillar,garden.plantTrees)
-  const cross=crossBuildings(sillar)
+  // GEO_08. The default city never loads the comparison.
+  const north=northMode()
+  const pilot=north&&await import('./northPilot/build').then(m=>m.northPilot(sillar,north)).catch(()=>{
+    document.body.dataset.north='fallback'
+    return undefined
+  })
+  const west=buildCatalina(sillar,garden.plantTrees,pilot)
+  const cross=crossBuildings(sillar,pilot)
+  if(pilot){
+    scene.add(pilot.finish())
+    pilot.listen(scene)
+  }
   const market=marketBuildings(sillar,stock)
   furnish(market.group,garden.kit,garden.plantTrees)
   const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights])
