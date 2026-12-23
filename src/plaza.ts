@@ -27,6 +27,7 @@ import { cathedral } from './cathedral'
 import {opened} from './jerusalen/mode'
 import {placeOn} from './places'
 import {sight} from './blocks'
+import {compact} from './compact'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import { groundSampler, openThreshold } from './traversal'
 import { parkedBicycles } from './vehicles/parking'
@@ -297,6 +298,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     }
   }
   pieces=sight(scene)
+  compact(scene)
   let rain:ReturnType<typeof import('./rain').createRain>|undefined
   // Replace the complete material at once. A rain toggle during download
   // must keep using the wet shader, including its new roughness sampler.
