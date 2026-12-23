@@ -7,7 +7,7 @@ import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layo
 import {openedChili,openedVillalba} from './chili/mode'
 import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
 import {openedAgustin,openedBolivar,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './bolivar/mode'
-import {clearance as bolivarClearance,bolivarFloor} from './bolivar/layout'
+import {clearance as bolivarClearance,bolivarFloor,roofed} from './bolivar/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
@@ -245,12 +245,12 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     ...(openedAgustin?[[-184,-172,-150,-73],[-248,-238,-174,-57],[-174,-66,-75,-56],[-238,-184,-74,-62],[-252,-248,-74,-63],[-188,-173,-73,-3],[-174,-151,-61.5,-47.5]] as const:[]),
     ...(openedCruzVerde?[[-262,-252,-74,-63],[-261,-241,-64,-30],[-272,-251,-30,0],[-278,-263,0,46]] as const:[]),
     ...(openedBolognesi?[[-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65]] as const:[]),
-    ...(openedMarina?[[-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-476,-287,47,60],[-550,-476,45,60]] as const:[])] as const){
+    ...(openedMarina?[[-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-446,-411,-68,-43],[-476,-287,47,60],[-550,-476,45,60]] as const:[])] as const){
     const n=Math.round((x1-x0)*(z1-z0)*3)
     for(let i=0;i<n;i++){
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(bolivarFloor(x,z)!==undefined&&bolivarClearance(x,z)!>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+      if(bolivarFloor(x,z)!==undefined&&!roofed(x,z)&&bolivarClearance(x,z)!>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
     }
   }
   const geo=new BufferGeometry()

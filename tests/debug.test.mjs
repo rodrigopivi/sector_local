@@ -324,8 +324,8 @@ for(const webgl of [false,true]){
       // ENV_46: place buttons move the player onto the walkable floor without
       // touching progression, as the Part buttons do.
       const places=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.aqp-debug [data-place]')].map(b=>[b.dataset.place,b.textContent])))
-      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco',catalina:'Calle Santa Catalina',monasterio:'Monasterio de Santa Catalina',compania:'La Compañía',jerusalen:'Calle Jerusalén',grau:'Calle Puente Grau',ayacucho:'Jerusalén y Puente Grau',puente:'Puente Grau',villalba:'Calle Villalba',marina:'Avenida La Marina',bolivar:'Zela y Simón Bolívar',ugarteoeste:'Ugarte y Simón Bolívar',casamoral:'Casa del Moral',agustin:'San Agustín',cruzverde:'Cruz Verde',bolognesi:'Calle Puente Bolognesi',marinasur:'La Marina sur',bajada:'Bajada Ugarte',puentebolognesi:'Puente Bolognesi',bici:'Bici'})
-      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440],catalina:[-56,-131],monasterio:[-54,-299],compania:[63,44],jerusalen:[187,-184.6],grau:[6.5,-554.5],ayacucho:[195.5,-557],puente:[-372,-555.5],marina:[-389.5,-512],bolivar:[-173.5,-487],ugarteoeste:[-173.5,-289],casamoral:[-156,-191.5],agustin:[-162,-68.5],cruzverde:[-252,-49.5],bolognesi:[-72,54.5],marinasur:[-489,20],bajada:[-252,-311],puentebolognesi:[-480,54.6],bici:[-26.45,-37.9]}
+      assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco',catalina:'Calle Santa Catalina',monasterio:'Monasterio de Santa Catalina',compania:'La Compañía',jerusalen:'Calle Jerusalén',grau:'Calle Puente Grau',ayacucho:'Jerusalén y Puente Grau',puente:'Puente Grau',villalba:'Calle Villalba',marina:'Avenida La Marina',bolivar:'Zela y Simón Bolívar',ugarteoeste:'Ugarte y Simón Bolívar',casamoral:'Casa del Moral',agustin:'San Agustín',cruzverde:'Cruz Verde',bolognesi:'Calle Puente Bolognesi',marinasur:'La Marina sur',bajada:'Bajada Ugarte',bajadamoral:'Bajada Moral',bajadaagustin:'Bajada San Agustín',estacion:'Estación de servicio',puentebolognesi:'Puente Bolognesi',bici:'Bici'})
+      const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440],catalina:[-56,-131],monasterio:[-54,-299],compania:[63,44],jerusalen:[187,-184.6],grau:[6.5,-554.5],ayacucho:[195.5,-557],puente:[-372,-555.5],marina:[-389.5,-512],bolivar:[-173.5,-487],ugarteoeste:[-173.5,-289],casamoral:[-156,-191.5],agustin:[-162,-68.5],cruzverde:[-252,-49.5],bolognesi:[-72,54.5],marinasur:[-489,20],bajada:[-252,-311],bajadamoral:[-252,-190.6],bajadaagustin:[-262,-68.8],estacion:[-416.5,-72.5],puentebolognesi:[-480,54.6],bici:[-26.45,-37.9]}
       for(const [key,[x,z]] of Object.entries(targets)){
         await page.click(`.aqp-debug [data-place="${key}"]`)
         const after=await api('state')
@@ -340,6 +340,8 @@ for(const webgl of [false,true]){
         else if(key==='bolognesi')near(after.player.y,-.044,.02)
         else if(key==='marinasur')near(after.player.y,-19.209,.02)
         else if(key==='puentebolognesi')near(after.player.y,-11.782,.02)
+        else if(key==='estacion')assert.ok(after.player.y< -12 && after.player.y> -19,key+' floor '+after.player.y)
+        else if(key==='bajadamoral'||key==='bajadaagustin')near(after.player.y,-.62,.35)
         else if(key==='marina')assert.ok(after.player.y< -10 && after.player.y> -14,key+' floor '+after.player.y)
         else assert.ok(after.player.y>-.05 && after.player.y<3,key+' floor '+after.player.y)
         assert.match(await page.locator('.aqp-debug output').innerText(),/trasladado/)

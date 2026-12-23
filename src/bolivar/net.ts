@@ -18,7 +18,7 @@ export function net<S extends string>(streets:readonly Line<S>[]){
     const a=knots[i]!,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz)
     return {id,a,b,length,tx:dx/length,tz:dz/length,first:i===0,last:i===knots.length-2,x0:Math.min(a.x,b.x),x1:Math.max(a.x,b.x),z0:Math.min(a.z,b.z),z1:Math.max(a.z,b.z),s:knots.slice(1,i+1).reduce((s,p,j)=>s+Math.hypot(p.x-knots[j]!.x,p.z-knots[j]!.z),0)}
   }))
-  const boxes=streets.map(({knots})=>{const x=knots.map(p=>p.x),z=knots.map(p=>p.z),m=12;return [Math.min(...x)-m,Math.max(...x)+m,Math.min(...z)-m,Math.max(...z)+m] as const})
+  const boxes=streets.map(({knots})=>{const x=knots.map(p=>p.x),z=knots.map(p=>p.z),wide=Math.max(...knots.map(p=>Math.max(p.half,p.other??0))),m=wide>12?wide+8:12;return [Math.min(...x)-m,Math.max(...x)+m,Math.min(...z)-m,Math.max(...z)+m] as const})
   const away={away:Infinity,d:Infinity,s:0,over:0,half:0,road:Infinity}
   /** Nearest place on a street. `over` is how far a point lies past either end. */
   function on(i:number,x:number,z:number){

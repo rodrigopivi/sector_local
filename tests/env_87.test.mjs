@@ -91,7 +91,8 @@ test('nobody leaves the open ground on any of the three levels',()=>{
       if(nearby(l,u,v).some(b=>{const a=u-b.x,e=v-b.z,p=b.c*a-b.s*e,q=b.s*a+b.c*e;return Math.hypot(Math.max(0,Math.abs(p)-b.w),Math.max(0,Math.abs(q)-b.d))<t.radius}))continue
       const h=c.chiliFloor(u,v,y)??m.bolivarFloor(u,v)
       assert.ok(h!==undefined,`out at ${u.toFixed(1)} ${v.toFixed(1)} from ${y.toFixed(1)}`)
-      assert.ok(Math.abs(h-y)<.25,`fall of ${(h-y).toFixed(2)} at ${u.toFixed(1)} ${v.toFixed(1)}`)
+      // ENV_88. Stepped sidewalks stand up to half a metre over the road.
+      assert.ok(Math.abs(h-y)<(plan.nearest(u,v,['ugarte','moral','agustin']).d<6?.6:.25),`fall of ${(h-y).toFixed(2)} at ${u.toFixed(1)} ${v.toFixed(1)}`)
       const k=key(u,v,tier(h));if(!seen.has(k)){seen.add(k);queue.push([u,v,h])}
     }
   }

@@ -83,11 +83,19 @@ function marinaAt(z:number){
 }
 /** Where each street begins to fall and where it reaches its lower level: metres along it. */
 const run=Object.fromEntries(steep.map(w=>[w,[w==='bolognesi'?8:w==='agustin'?24:9,long(w)-(w==='bolognesi'?1:7.5),w==='bolognesi'?bridgeLevel:marinaAt(ways[w].at(-1)![1])]])) as unknown as Record<typeof steep[number],readonly [number,number,number]>
+/** ENV_88. Moral and San Agustín are steep from Villalba on and run out gently to La Marina, as in Rodrigo's pictures:
+    metres along the street where that changes, and the share of the whole fall above it. */
+const knee:Partial<Record<Way,readonly [number,number]>>={moral:[96,.82],agustin:[140,.8]}
+/** From 0 at the top to 1 on La Marina. */
+function fallen(way:typeof steep[number],s:number){
+  const [a,b]=run[way],k=knee[way]
+  return k?k[1]*fall(s,a,k[0])+(1-k[1])*fall(s,k[0]-7,b):fall(s,a,b)
+}
 export const gradients=Object.fromEntries(steep.map(w=>{const [a,b,y]=run[w],top=base(...ways[w][0]!);return [w,(top-y)/(b-a-7)]})) as Record<typeof steep[number],number>
 /** Level of one street's road. */
 export function wayLevel(way:Way,x:number,z:number,s=along(way,x,z).s){
   if(way==='bridge')return bridgeLevel+deckHeight(toBridge(x,z).s)
-  const [a,b,y]=run[way],top=base(...ways[way][0]!),t=fall(s,a,b)
+  const y=run[way][2],top=base(...ways[way][0]!),t=fallen(way,s)
   return base(x,z)+(top-base(x,z))*clamp01(s/4)+(y-top)*t
 }
 /** The nearest of these streets. */
@@ -112,3 +120,72 @@ export const fromMouth=(x:number,z:number)=>{
 }
 /** Edge of the level city, north to south, past the houses of Villalba and Cruz Verde. */
 export const brink:readonly Pair[]=[[-252,-420],[-252,-402],[-258,-388],[-258,-86],[-262,-60],[-284,0],[-288,30],[-290,190]]
+
+// ---- ENV_88. Sidewalks with steps, after Rodrigo's pictures of the three climbs
+export type Climb='ugarte'|'moral'|'agustin'
+/** South or north of the road. */
+export type Flank='south'|'north'
+/** Where the sidewalks climb in steps. ESTIMATED from the pictures, in metres from Villalba. */
+export const stepped:Record<Climb,Record<Flank,readonly (readonly [number,number])[]>>={
+  ugarte:{south:[[11,62]],north:[[11,70]]},moral:{south:[[11,88]],north:[[11,84]]},agustin:{south:[[26,126]],north:[[26,122]]},
+}
+/** Height of one step, its depth, steps in one flight and the slope between flights. */
+export const stair={rise:.15,going:.3,steps:3,slope:.045} as const
+/** Highest and lowest stand of a stepped sidewalk above its usual height over the road. */
+const high=.34
+/** One level piece or ramp of a sidewalk: from, to, and its height over the usual sidewalk at both ends. */
+export type Tread={from:number,to:number,/** Levels, from the level of the road at the top of the street. */a:number,b:number}
+const levelAt=(way:Climb,s:number)=>base(...ways[way][0]!)+(run[way][2]-base(...ways[way][0]!))*fallen(way,s)
+export const treads=Object.fromEntries((['ugarte','moral','agustin'] as const).map(way=>[way,Object.fromEntries((['south','north'] as const).map(side=>{
+  const out:Tread[]=[]
+  for(const [from,to] of stepped[way][side]){
+    let s=from,y=levelAt(way,s)
+    for(;;){
+      // A gentle ramp until the road has fallen far enough below it, then one flight.
+      let e=s,h=y
+      while(h-levelAt(way,e)<high&&e<to){e+=.05;h=Math.max(levelAt(way,e),h-stair.slope*.05)}
+      out.push({from:s,to:e,a:y,b:h});s=e;y=h
+      if(e>=to)break
+      for(let i=0;i<stair.steps;i++){y-=stair.rise;out.push({from:s,to:s+stair.going,a:y,b:y});s+=stair.going}
+    }
+    // The last metres come back to the usual height.
+    out.push({from:s,to:s+4,a:y,b:levelAt(way,s+4)})
+  }
+  return [side,out]
+}))])) as unknown as Record<Climb,Record<Flank,readonly Tread[]>>
+/** Level a stepped sidewalk has in place of the road's beside it, without the kerb. */
+export function treadLevel(way:Climb,side:Flank,s:number){
+  const list=treads[way][side]
+  if(!list.length||s<=list[0]!.from||s>=list.at(-1)!.to)return
+  let lo=0,hi=list.length-1
+  while(lo<hi){const m=(lo+hi+1)>>1;if(list[m]!.from<=s)lo=m;else hi=m-1}
+  const t=list[lo]!
+  return t.a+(t.b-t.a)*clamp01((s-t.from)/(t.to-t.from))
+}
+/** A line beside the middle of a street, `u` metres south of it, by metres along the middle. */
+export function lane(way:Way,u:number){
+  const p=ways[way],at=p.map(([x,z],i)=>{
+    const f=pieces[way][Math.max(0,i-1)]!,g=pieces[way][Math.min(p.length-2,i)]!,a=[f.dx/f.l,f.dz/f.l] as const,b=[g.dx/g.l,g.dz/g.l] as const,k=u/(1+a[0]*b[0]+a[1]*b[1])
+    return [x+(a[1]+b[1])*k,z-(a[0]+b[0])*k] as const
+  })
+  return (s:number)=>{
+    const found=pieces[way].findIndex(q=>s<=q.s+q.l),i=found<0?pieces[way].length-1:found,q=pieces[way][i]!,t=(s-q.s)/q.l,a=at[i]!,b=at[i+1]!
+    return {x:a[0]+(b[0]-a[0])*t,z:a[1]+(b[1]-a[1])*t,tx:q.dx/q.l,tz:q.dz/q.l}
+  }
+}
+/** The other way round: metres along the middle and to the south of it, as lane() lays them out. Steps stay square to the street and whole through its bends. */
+export function placed(way:Way,x:number,z:number){
+  const p=pieces[way],lean=(q:Piece,r:Piece)=>{const a=(q.dx*r.dx+q.dz*r.dz)/q.l/r.l;return (q.dx*r.dz-q.dz*r.dx)/q.l/r.l/(1+a)}
+  let best={s:0,u:0},miss=Infinity
+  for(const [i,q] of p.entries()){
+    const f=((x-q.ax)*q.dx+(z-q.az)*q.dz)/q.l,u=((x-q.ax)*q.dz-(z-q.az)*q.dx)/q.l,from=i?-lean(p[i-1]!,q)*u:0,to=q.l+(i<p.length-1?lean(q,p[i+1]!)*u:0)
+    const t=(f-from)/(to-from),off=Math.max(0,-t,t-1)*q.l+(Math.abs(u)>9?99:0)
+    if(off<miss){miss=off;best={s:q.s+clamp01(t)*q.l,u}}
+  }
+  return best
+}
+/** Metres along a street at its bends. */
+export const bends=(way:Way)=>pieces[way].slice(1).map(q=>q.s)
+
+/** The forecourt of the service station on the corner of San Agustín and La Marina, a wide opening south of the street. ESTIMATED from the pictures. */
+export const station={from:[-424,-74],to:[-429.5,-43],half:12.5} as const
