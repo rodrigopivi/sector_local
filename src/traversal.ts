@@ -7,7 +7,7 @@ import {openedGrau} from './grau/mode'
 import {walls as grauWalls} from './grau/layout'
 import {openedChili} from './chili/mode'
 import {below,belowArch,soffit,solid} from './chili/layout'
-import {openedBolivar} from './bolivar/mode'
+import {openedBolivar,openedMarina} from './bolivar/mode'
 import {mercedCorner} from './bolivar/mode'
 import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel,railed,parapets} from './bolivar/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
@@ -590,7 +590,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
   Object.defineProperty(blocks,'arrange',{value:arrange})
   if(places.length||openedChili)Object.defineProperty(blocks,'overhead',{value(p:Point){
-    if(openedChili&&below(feet.y))return soffit(p.x,p.z)
+    // On the deck of Puente Bolognesi its arches are under the feet, though it lies lower than Puente Grau.
+    if(openedChili&&below(feet.y))return openedMarina&&p.z>0&&!belowArch(feet.y)?undefined:soffit(p.x,p.z)
     for(const place of allThresholds()){
       const y=place.overhead(p)
       if(y!==undefined)return y
