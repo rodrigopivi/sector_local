@@ -3,7 +3,7 @@ type Point={x:number,z:number}
 type Ear=Point & {rightX:number,rightZ:number,inside:boolean,rain:number}
 type Room={shelter:number,door:number,x:number,z:number}
 type Pigeon=Point & {state:string}
-// ENV_61. Set only with ?interiors: how closed in a place is, and its door.
+// ENV_61. Set unless ?interiors=off: how closed in a place is, and its door.
 let rooms:((p:Point)=>Room|undefined)|undefined
 export function hearRooms(next?:typeof rooms){rooms=next}
 

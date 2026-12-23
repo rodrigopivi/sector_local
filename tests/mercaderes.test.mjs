@@ -80,7 +80,9 @@ test('rain reaches open paving and stays away from the shops',()=>{
   for(let x=75;x<marketRoute.face;x+=.5){
     const s=market.section(x)
     assert.ok(passageClearance(x,s.z)>1)
-    if(!s.junction)for(const z of [s.north+.5,s.south-.5])assert.ok(passageClearance(x,z)<0)
+    // North of the street, the mouth of Jerusalén is wider than the south one.
+    const j=market.crossings[0],mouth=x>j.x1&&x<=j.north1
+    if(!s.junction&&!mouth)for(const z of [s.north+.5,s.south-.5])assert.ok(passageClearance(x,z)<0)
   }
 })
 
@@ -105,9 +107,10 @@ test('the full scenery builds and lights every block without querying beyond Col
   }
 })
 
-test('all six arms have wet paving, named returns, side walls and a retreat from each barrier',()=>{
+test('all five closed arms have wet paving, named returns, side walls and a retreat from each barrier',()=>{
   const mesh=new Mesh(marketPaving())
-  for(const j of market.crossings.slice(0,3))for(const d of [-1,1]){
+  // CORE_33: Jerusalén itself is open and has its own tests in env_69.
+  for(const j of market.crossings.slice(0,3))for(const d of j===market.crossings[0]?[1]:[-1,1]){
     const p=player(j.x,j.z)
     for(let i=0;i<50;i++)p.step(.1,0,d,true)
     near(p.feet.z,(d<0?j.z0:j.z1)-d*(.36+radius),.02)

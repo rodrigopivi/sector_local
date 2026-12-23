@@ -1,7 +1,7 @@
 // ENV_62. A small textile shop on Mercaderes behind ?shop: the knitwear
 // window and the door of one ENV_58 front (lot n03), with a sales floor behind
 // them. The shop is fictional. Its room, goods, patterns and every size inside
-// are invented. The window display is the one the ordinary map already has.
+// are invented. The window display is the one the street has without the shop.
 //
 // Everything is built in the local metres of layout.ts and set down once, so
 // the room follows the slight angle of the street.

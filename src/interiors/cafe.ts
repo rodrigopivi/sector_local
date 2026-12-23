@@ -1,4 +1,4 @@
-// ENV_61. Furniture, lamps and pictures of the pilot cafe behind ?interiors.
+// ENV_61. Furniture, lamps and pictures of the pilot cafe.
 // The place is fictional. Everything here is invented: the layout, the dishes
 // on the board, the pictures and every size. Tables, chairs and crockery are
 // the ones already standing in the passage, drawn again from the same buffers.

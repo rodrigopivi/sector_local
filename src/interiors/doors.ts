@@ -1,5 +1,5 @@
 // ENV_60. The first door that opens: the pilot cafe on Pasaje de la Catedral.
-// Loaded only behind ?interiors. This file has the bare room and its door;
+// Not loaded with ?interiors=off. This file has the bare room and its door;
 // ENV_61 furnishes it in cafe.ts and lights it in shelter.ts. Its room,
 // heights, finishes and leaves are invented, not surveyed.
 import {

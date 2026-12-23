@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {createServer} from 'vite'
 import {MeshStandardMaterial,Texture} from 'three/webgpu'
+// CORE_33: this file guards building code against a pinned older map, so load that map.
+globalThis.location={search:'?jerusalen=off&interiors=off&north=off'}
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
   optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_06/test-cache'})

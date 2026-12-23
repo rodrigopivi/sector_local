@@ -38,8 +38,8 @@ type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 export const cathedral=frontage('Cathedral')
 
 /**
- * ENV_60. One building part behind a door that opens. plaza.ts sets them only
- * with ?interiors, before anything asks for collision or floor heights.
+ * ENV_60. One building part behind a door that opens. plaza.ts sets them
+ * unless ?interiors=off, before anything asks for collision or floor heights.
  */
 export interface Threshold{
   /** Shown as the name of the place, and said to someone who arrives by bicycle. */

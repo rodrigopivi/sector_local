@@ -54,7 +54,7 @@ export function passageClearance(x:number,z:number){
     }
     const {edges}=district.section(z)
     let d=Math.min(x-edges[0],edges[3]-x)
-    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
+    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,opened&&c.id==='moral'?Infinity:c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
     return d-.45
   }
   if(z> -67)return -1
@@ -73,12 +73,14 @@ export function passageClearance(x:number,z:number){
   return open
 }
 
+/** Metres to the north rail of a crossing. Jerusalén has none once it is open. */
+const north1=(j:typeof market.crossings[number],z:number)=>opened&&j===market.crossings[0]?Infinity:z-j.z0
 function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
   // The opened corner is wider on its north side. Closed, both edges agree.
   const corner=market.crossings[0]!
-  const mouth=x>corner.x1&&x<=corner.north1?Math.min(corner.north1-x,z-corner.z0,south-z):-Infinity
+  const mouth=x>corner.x1&&x<=corner.north1?Math.min(corner.north1-x,north1(corner,z),south-z):-Infinity
   const lane=Math.max(Math.min(z-north,south-z),mouth)
-  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,z-j.z0,j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
+  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,north1(j,z),j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
@@ -183,7 +185,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     for(let i=0;i<n;i++){
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1)drop(x,z)
+      if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
     }
   }
   const geo=new BufferGeometry()

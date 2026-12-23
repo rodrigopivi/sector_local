@@ -16,6 +16,7 @@ const {approach,problems}=await load('/src/interiors/layout.ts')
 const {furnishedCafe}=await load('/src/interiors/cafe.ts')
 const {buildShop,openShop,shopGlow,shopPlan,shopShade,shopSite,walkIn}=await load('/src/interiors/shop.ts')
 const {activeGlow,cafeGlow,doorway,enter,indoors}=await load('/src/interiors/shelter.ts')
+const {placeOn,shopByDefault}=await load('/src/places.ts')
 const {createRain,clearance}=await load('/src/rain.ts')
 const {pavingVisibility}=await load('/src/rainVisibility.ts')
 await server.close()
@@ -52,6 +53,12 @@ function built(t,open){
   }
   return {shop,cafe,store,scene,hit}
 }
+
+test('the shop needs ?shop, and the older shop study keeps it shut',()=>{
+  assert.equal(placeOn('shop','?play'),shopByDefault)
+  for(const q of ['?shop','?play&shop'])assert.equal(placeOn('shop',q),true)
+  for(const q of ['?shop=off','?pilot&shop'])assert.equal(placeOn('shop',q),false)
+})
 
 test('the shop plan holds and its door meets the real street',t=>{
   assert.deepEqual(problems(shopPlan),[])
