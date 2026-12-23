@@ -3,20 +3,20 @@
 // on the board, the pictures and every size. Tables, chairs and crockery are
 // the ones already standing in the passage, drawn again from the same buffers.
 import {
-  BoxGeometry,BufferGeometry,CanvasTexture,Color,CylinderGeometry,DataTexture,Float32BufferAttribute,InstancedMesh,LatheGeometry,
+  BoxGeometry,BufferGeometry,CanvasTexture,Color,CylinderGeometry,DataTexture,InstancedMesh,
   Mesh,MeshBasicMaterial,MeshStandardNodeMaterial,Object3D,PlaneGeometry,RepeatWrapping,LinearFilter,LinearMipmapLinearFilter,
-  RedFormat,SphereGeometry,SRGBColorSpace,TorusGeometry,Vector2,Vector3,type Group,
+  SphereGeometry,SRGBColorSpace,TorusGeometry,type Group,
 } from 'three/webgpu'
-import {float,positionWorld,texture,uniform,vec2} from 'three/tsl'
+import {float,positionWorld,texture,vec2} from 'three/tsl'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {hearRooms} from '../ambience'
 import {currentThreshold} from '../traversal'
 import {chair} from '../passageLayout'
+import {bakeFloor,footShadow,kit,lit,type Kit} from './craft'
 import {barePlan,openCafe} from './doors'
 import {cafeSite,type Fixture,type Plan} from './layout'
 import {bounds,daylight,lamplight,lamps,lightPeople,vaultAt} from './shelter'
 export {buildCafe,openCafe} from './doors'
-export {doorImage,reveal,spill} from './shelter'
 
 const {x:X,y:Y,z:Z}=cafeSite
 const set={across:.82,long:1.9,top:1.1}
@@ -46,26 +46,6 @@ export const cafePlan:Plan={...barePlan,
 export const furnishedCafe=()=>openCafe(cafePlan)
 
 const wood=0x67402c,dark=0x563e30,green=0x36504b,iron=0x302b26,brass=0xb68849,cream=0xf0e4cb,stone=0xd9d0be,steel=0xa9aaa5
-function kit(){
-  const parts:BufferGeometry[]=[]
-  // Every shape here is indexed, and stays so: a third of the memory.
-  function add(g:BufferGeometry,x:number,y:number,z:number,tint:number,shade=1){
-    const c=new Color(tint).multiplyScalar(shade),n=g.getAttribute('position').count
-    g.deleteAttribute('uv')
-    const rgb=new Float32Array(n*3)
-    for(let i=0;i<n;i++)c.toArray(rgb,i*3)
-    parts.push(g.setAttribute('color',new Float32BufferAttribute(rgb,3)).translate(x,y,z))
-  }
-  return {add,
-    /** A box from its edges. */
-    box:(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number,tint:number,shade=1)=>
-      add(new BoxGeometry(x1-x0,y1-y0,z1-z0),(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,tint,shade),
-    /** A turned shape from [radius, height] pairs. */
-    turn:(x:number,y:number,z:number,line:readonly (readonly [number,number])[],tint:number,sides=12,shade=1)=>
-      add(new LatheGeometry(line.map(([r,h])=>new Vector2(r,h)),sides),x,y,z,tint,shade),
-    merge:()=>mergeGeometries(parts)}
-}
-type Kit=ReturnType<typeof kit>
 let seed=61
 const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 
@@ -336,45 +316,12 @@ function tiles(){
   return map
 }
 
-/**
- * How much light reaches each spot of the floor, 8 cm apart: a few rays to
- * the lamps and around, stopped by the furniture. It grounds tables and
- * chairs without shadow maps.
- */
-export function floorShade(){
-  const cell=.08,w=Math.ceil((bounds.x1-bounds.x0)/cell),h=Math.ceil((bounds.z1-bounds.z0)/cell),data=new Uint8Array(w*h)
-  const boxes=[[counter.x0,counter.x1,0,1.1,counter.z0,counter.z1],[shelf.x0,shelf.x1,0,2.4,shelf.z0,shelf.z1],
+/** Shade of the furniture on the floor. */
+export const floorShade=()=>bakeFloor({...bounds,floor:Y},lamps,
+  [[counter.x0,counter.x1,0,1.1,counter.z0,counter.z1],[shelf.x0,shelf.x1,0,2.4,shelf.z0,shelf.z1],
     ...plants.flatMap(([x,z])=>[[x-.2,x+.2,0,.42,z-.2,z+.2],[x-.26,x+.26,.6,.9,z-.26,z+.26]]),
     ...sets.flatMap(([x,z])=>[[x-.4,x+.4,.7,.76,z-.4,z+.4],[x-.17,x+.17,0,.07,z-.17,z+.17],
-      ...[-1,1].flatMap(s=>[[x-.21,x+.21,.42,.49,z+s*chair.offset-.21,z+s*chair.offset+.21],[x-.19,x+.19,.5,.95,z+s*.9-.03,z+s*.9+.03]])])]
-  const around=Array.from({length:14},(_,i)=>{const y=1-(i+.5)/16,r=Math.sqrt(1-y*y),a=i*2.39996;return [r*Math.cos(a),y,r*Math.sin(a)] as const})
-  const blocked=(x:number,z:number,dx:number,dy:number,dz:number,far:number)=>boxes.some(([x0,x1,y0,y1,z0,z1])=>{
-    let a=0,b=far
-    for(const [o,d,lo,hi] of [[x,dx,x0,x1],[.005,dy,y0,y1],[z,dz,z0,z1]] as number[][]){
-      if(Math.abs(d!)<1e-6){if(o!<lo! || o!>hi!)return false;continue}
-      const p=(lo!-o!)/d!,q=(hi!-o!)/d!
-      a=Math.max(a,Math.min(p,q));b=Math.min(b,Math.max(p,q))
-      if(a>=b)return false
-    }
-    return true
-  })
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-    const x=bounds.x0+(i+.5)*cell,z=bounds.z0+(j+.5)*cell
-    let lit=0,all=0
-    for(const l of lamps){
-      const dx=l.x-x,dy=l.y-Y,dz=l.z-z,d2=dx*dx+dy*dy+dz*dz,share=dy/Math.sqrt(d2)/(d2+.75)
-      if(d2>20)continue
-      all+=share*4
-      for(const [ox,oz] of [[-.11,-.05],[.05,-.11],[.11,.05],[-.05,.11]] as const)if(!blocked(x,z,dx+ox,dy,dz+oz,1))lit+=share
-    }
-    let open=0
-    for(const [dx,dy,dz] of around)if(!blocked(x,z,dx,dy,dz,1.6))open++
-    data[j*w+i]=Math.round(255*(.14+.52*lit/Math.max(all,1e-6)+.34*open/around.length))
-  }
-  const map=new DataTexture(data,w,h,RedFormat)
-  map.magFilter=map.minFilter=LinearFilter;map.unpackAlignment=1;map.needsUpdate=true
-  return map
-}
+      ...[-1,1].flatMap(s=>[[x-.21,x+.21,.42,.49,z+s*chair.offset-.21,z+s*chair.offset+.21],[x-.19,x+.19,.5,.95,z+s*.9-.03,z+s*.9+.03]])])])
 
 // The pane over the door belongs to the facade. Light it like the panes of
 // other lit houses, so that the cafe looks open from the street at night.
@@ -388,11 +335,6 @@ function lightFanlight(scene:Object3D){
 /** Put everything in the room. The terrace lends its table and crockery. */
 export function furnish(group:Group,terrace:Object3D,scene:Object3D){
   seed=61
-  const lit=(roughness:number,options:ConstructorParameters<typeof MeshStandardNodeMaterial>[0]={})=>{
-    const m=new MeshStandardNodeMaterial({vertexColors:true,roughness,...options})
-    m.emissiveNode=lamplight();m.aoNode=daylight
-    return m
-  }
   function put(name:string,geometry:BufferGeometry,material:Mesh['material']){
     const mesh=new Mesh(geometry,material)
     mesh.name='Café · '+name;mesh.receiveShadow=true
@@ -412,15 +354,7 @@ export function furnish(group:Group,terrace:Object3D,scene:Object3D){
   // The floor takes its tiles and its shade by position.
   const floor=group.getObjectByName('Café · piso') as Mesh<BufferGeometry,MeshStandardNodeMaterial>
   const p=positionWorld,shade=texture(floorShade(),vec2(p.x.sub(bounds.x0).div(bounds.x1-bounds.x0),p.z.sub(bounds.z0).div(bounds.z1-bounds.z0))).r
-  // The player's own shadow under so many lamps is a soft spot at the feet.
-  const feet=uniform(new Vector3()),off=p.xz.sub(feet.xz)
-  const underfoot=off.dot(off).add(feet.y.sub(Y).max(0).mul(.4)).smoothstep(.004,.13).mul(.5).add(.5)
-  let walker:Object3D|undefined
-  floor.onBeforeRender=()=>{
-    if(walker?.parent!==scene)walker=scene.children.find(o=>o.name==='Caminante')
-    if(walker)feet.value.copy(walker.position)
-    else feet.value.set(0,0,0)
-  }
+  const underfoot=footShadow(floor,scene,Y)
   const tiled=new MeshStandardNodeMaterial({roughness:.58,map:tiles()})
   tiled.emissiveNode=lamplight(shade.mul(underfoot));tiled.aoNode=daylight.mul(shade).mul(underfoot)
   floor.material.dispose();floor.material=tiled
@@ -449,6 +383,6 @@ export function furnish(group:Group,terrace:Object3D,scene:Object3D){
   again('Café y desayuno','servicio',([[0,1],[1,-1],[1,1],[4,1]] as const).map(([i,side])=>({x:sets[i][0],z:sets[i][1],turn:side*Math.PI/2})))
   lightFanlight(scene)
   lightPeople(scene)
-  hearRooms(p=>currentThreshold()?.acoustics?.(p))
+  hearRooms(p=>currentThreshold(p)?.acoustics?.(p))
   return group
 }

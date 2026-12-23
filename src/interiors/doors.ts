@@ -8,13 +8,13 @@ import {
 } from 'three/webgpu'
 import {float,fwidth,materialColor,uv,vec2} from 'three/tsl'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {cafe,cafeSite,carve,interior,outline,type Interior,type Plan} from './layout'
-import {daylight,doorway,indoors,lamplight,vault,vaultAt} from './shelter'
+import {cafe,cafeSite,interior,type Interior,type Plan,type Rect,type Site} from './layout'
+import {cafeGlow,daylight,indoors,lamplight,openTo,vaultAt,type Glow} from './shelter'
 import {streetBatch} from '../streetFacade'
 import type {Block,Threshold} from '../traversal'
 
 type XZ={x:number,z:number}
-type Maps=Pick<MeshStandardMaterial,'map'|'normalMap'|'roughnessMap'>
+export type Maps=Pick<MeshStandardMaterial,'map'|'normalMap'|'roughnessMap'>
 export type Person=XZ&{radius:number}
 
 /** Seconds from shut to open, and air kept between a moving leaf and a person. */
@@ -78,23 +78,28 @@ export function createDoor(place:Interior,id=ID){
   }
 }
 
-/** Everything the player code needs of the cafe. Nothing here draws. */
-export function openCafe(plan:Plan=barePlan){
-  const place=interior(plan,cafeSite),door=createDoor(place),landing=place.landing(ID)
+/** Everything the player code needs of a place with one street door. Nothing here draws. */
+export function openPlace({plan,site,glow,name,onFoot,overhead,window}:{
+  plan:Plan,site:Site,glow:Glow,name:string,onFoot:string
+  /** Height of a ceiling that is not flat. */
+  overhead?:(p:XZ)=>number
+  /** Local edges of a shop window. */
+  window?:Rect
+}){
+  const id=plan.openings[0]!.id,place=interior(plan,site),door=createDoor(place,id),landing=place.landing(id)
+  const flat=plan.rooms[0]!.ceiling!+site.y
   // Set once there is a scene: who else is about, and how to redraw the leaves.
   const live={crowd:():Person[]=>[],draw(){}}
   const threshold:Threshold={
-    cut:wall=>{
-      const {left,right,far,near}=outline(plan),{x,z}=cafeSite
-      return carve(wall,[{left:left+x,right:right+x,far:far+z,near:near+z}])
-    },
+    name,onFoot,landing,
+    cut:place.cut,
     blocks:[...place.walls,...door.blocks,...place.fixtures],
-    ground:place.ground,landing,
+    ground:place.ground,
     overhead(p){
       const y=place.overhead(p)
-      return y===vault.crown?vaultAt(p.x):y
+      return overhead && y===flat?overhead(p):y
     },
-    acoustics:p=>({shelter:indoors(p),door:door.amount,x:cafeSite.x,z:cafeSite.z}),
+    acoustics:p=>({shelter:indoors(p,glow),door:door.amount,x:site.x,z:site.z}),
     offer(feet){
       const {u,v}=place.local(feet)
       if(Math.abs(u)>1.3 || v>2 || v< -3.4)return
@@ -109,25 +114,28 @@ export function openCafe(plan:Plan=barePlan){
       return moved
     },
     get moving(){return door.moving},
+    ...(window?{window:place.block(window)}:{}),
   }
-  return {place,door,threshold,live}
+  return {place,door,threshold,live,glow}
 }
+export const openCafe=(plan:Plan=barePlan)=>openPlace({plan,site:cafeSite,glow:cafeGlow,name:'Café · Pasaje de la Catedral',
+  onFoot:'Al café se entra a pie. Frena y bájate de la bicicleta.',overhead:p=>vaultAt(p.x)})
 
 // Courses of dressed sillar, .42 m high and .84 m long, drawn as fine joints.
 type F=ReturnType<typeof float>
-function ashlar(){
+export function ashlar(){
   const at=uv().mul(vec2(3/.84,3/.42)),row=at.y.floor(),u=at.x.add(row.mod(2).mul(.5))
   const wide=fwidth(at).add(vec2(.011,.022)),edge=(v:F,w:F)=>v.fract().sub(.5).abs().smoothstep(float(.5).sub(w),.5)
   const tone=u.floor().mul(12.98).add(row.mul(78.2)).sin().mul(437.5).fract()
   return edge(float(u),wide.x).max(edge(float(at.y),wide.y)).mul(-.3).add(1).mul(tone.mul(.13).add(.9))
 }
-function finish(source:Maps){
+export function finish(source:Maps){
   const m=new MeshStandardNodeMaterial({map:source.map,normalMap:source.normalMap,roughnessMap:source.roughnessMap,vertexColors:true,metalness:0})
   m.emissiveNode=lamplight();m.aoNode=daylight
   return m
 }
 
-function box(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number,tint:number,span:number){
+export function box(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number,tint:number,span:number){
   const g=new BoxGeometry(x1-x0,y1-y0,z1-z0).translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)
   const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),c=new Color(tint),rgb:number[]=[]
   for(let i=0;i<p.count;i++){
@@ -206,7 +214,7 @@ export function buildCafe({place,door,live}:ReturnType<typeof openCafe>,scene:Ob
   frame.name='Café · travesaño'
   group.add(frame)
   function draw(){
-    doorway.value=door.amount
+    openTo(cafeGlow,door.amount)
     for(const {leaf,side} of pivots)leaf.rotation.y=-side*door.amount*Math.PI/2
   }
   draw()

@@ -6,7 +6,7 @@ import {cornerWrap,streetLevel} from '../passageLayout'
 import {clearWidth,seam} from './layout'
 import {market,runs,marketRoute} from './route'
 import {opened} from '../jerusalen/mode'
-import {customFront,parcels} from './frontages'
+import {customFront,parcels,type WalkIn} from './frontages'
 
 // Fill the cut in terraces.cobbles and extend the view past the rail.
 // Outside the street, the apron ends beneath the building backs.
@@ -40,7 +40,7 @@ export function marketPaving(){
 // or authored lot properties cross this boundary.
 export type DisplayStock={readonly parcel:typeof parcels[number],readonly seed:number}
 
-export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,first=blockOne){
+export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,first=blockOne,walkIn?:WalkIn){
   const lots=first===blockOne?parcels:[...first.parcels,...parcels.filter(p=>p.block!==1)]
   if(stock!==undefined){
     if(!lots.includes(stock.parcel)||stock.parcel.style!=='display')
@@ -80,7 +80,7 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
       if(lot.block!==index+1)continue
       const {x,z,nx,nz,width,h,seed,color}=lot
       const plan=first.plans.get(lot)
-      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed,plan))
+      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed,plan,walkIn?.parcel===lot?walkIn:undefined))
         front(x,z,nx,nz,width,h,seed,true,0,color,undefined,plan)
       if(lot.style!=='iron'){
         // Keep the buried mass behind the side street's door reveals.
@@ -89,7 +89,14 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
         const west=market.crossings.some(c=>(lot.side==='north'?c.north1:c.x1)===lot.start)?1.6:.035
         const east=j.x0===lot.end?1.6:.035
         const shift=Math.sign(nz)*(west-east)/2
-        masonry.box(x-nx*depth+nz*shift,h/2-.2,z-nz*depth-nx*shift,nx,nz,width-west-east,h,6,color,'ashlar')
+        const mass=(shift:number,y:number,width:number,height:number)=>
+          masonry.box(x-nx*depth+nz*shift,y,z-nz*depth-nx*shift,nx,nz,width,height,6,color,'ashlar')
+        if(walkIn?.parcel===lot){
+          // The room, its walls and its ceiling take the space in the lower part.
+          const l=west-width/2,r=width/2-east,from=walkIn.right+.35,top=walkIn.ceiling+.35
+          mass((l+r)/2,(top+h-.2)/2,r-l,h-.2-top)
+          mass((from+r)/2,top/2-.1,r-from,top+.2)
+        }else mass(shift,h/2-.2,width-west-east,h)
       }
       // Wrought iron lamp at the leading edge of the property.
       const u=width*.5-(plan?.lampInset??.72)

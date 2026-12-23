@@ -188,7 +188,7 @@ export function createRideControl(scene:Scene){
     const input=rider.phase==='riding'?controls:{drive:0,brake:0,steer:0}
     if(extra)blocks.push(extra)
     // ENV_60. The strip before an open door is for people on foot.
-    const line=currentThreshold()?.landing
+    const line=currentThreshold(vehicle.state)?.landing
     if(line)blocks.push(line)
     vehicle.step(dt,input)
     if(line && blocks.at(-1)===line)blocks.pop()
@@ -213,15 +213,16 @@ export function createRideControl(scene:Scene){
     actor.ride(dt,pose,reduced)
     return {feet:{x:s.x,y:s.y,z:s.z}}
   }
-  /** Whether the bicycle points at a door that is only for people on foot. */
+  /** What to say when the bicycle points at a door that is only for people on foot. */
   function atDoor(){
-    const line=currentThreshold()?.landing
-    if(!line || !active)return false
+    const place=active && currentThreshold(active.vehicle.state),line=place?.landing
+    if(!line || !active)return undefined
     const s=active.vehicle.state
-    return [.3,.9,1.5].some(d=>{
+    const there=[.3,.9,1.5].some(d=>{
       const x=s.x-Math.sin(s.yaw)*d-line.x,z=s.z-Math.cos(s.yaw)*d-line.z
       return Math.abs(line.c*x-line.s*z)<=line.w+.1 && Math.abs(line.s*x+line.c*z)<=line.d+.1
     })
+    return there?place.onFoot:undefined
   }
   const smooth=(t:number)=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
   function place(bike:Bike,s:Readonly<VehicleState>,pose:RiderPose,sx=0,sz=0){

@@ -103,16 +103,17 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   }
   // ENV_60. The ordinary map never loads the room behind the cafe door. Open
   // the floor and the walls before anything asks for them.
-  const indoors=interiors?await import('./interiors/cafe').catch(()=>{
+  const indoors=interiors?await import('./interiors').catch(()=>{
     document.body.dataset.interiors='fallback'
     return undefined
   }):undefined
   const cafe=indoors?.furnishedCafe()
-  openThreshold(cafe?.threshold)
+  const shop=await indoors?.askedShop()
+  openThreshold(cafe?.threshold,shop?.threshold)
   // ENV_69. The ordinary map never loads the open street.
   const open=opened?await import('./jerusalen/build'):undefined
   const jerusalen=open?.jerusalenBuildings(sillar)
-  const market=marketBuildings(sillar,stock)
+  const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
   const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[])])
   // ENV_61. The open cafe door lights the paving before it.
@@ -127,6 +128,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     front.emissiveNode=(front.emissiveNode as ReturnType<typeof passagePools>).add(indoors!.reveal())
     scene.add(room)
   }
+  const store=shop?.build(scene,market.group,sillar)
   if(jerusalen)scene.add(jerusalen.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
@@ -151,6 +153,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     // Inside the block, its own houses hide San Francisco.
     if(!preparing && x>174 && z< -84 && z> -168)avenue.group.visible=false
   }
+  // ENV_62. The nearest place has the light.
+  indoors?.watch(scene,camera,()=>preparing,store)
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
     // them before distant draws without relaxing normal arcade culling.
@@ -199,7 +203,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       await work
     }
     const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(room?[room]:[])])
+    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(room?[room]:[]),...(store?[store.room]:[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
     for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
