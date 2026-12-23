@@ -51,7 +51,7 @@ test('every type stays on its plot, off the road and clear of the ends, at any w
       const p=stone.getAttribute('position')
       for(let i=0;i<p.count;i++)if(p.getY(i)<2.5)assert.ok(p.getZ(i)<.45,label+' in the way')
       for(const g of [stone,glass])for(const a of ['position','normal'])for(const n of g.getAttribute(a).array)assert.ok(Number.isFinite(n),label)
-      assert.ok(triangles<12000,label+' '+triangles)
+      assert.ok(triangles<(style==='timber'?12500:12000),label+' '+triangles)
     }
   }
 })
@@ -61,8 +61,8 @@ test('the door stands where the sidewalk level is taken',()=>{
     assert.ok(Math.abs(at(h.plan.entry)-h.wall.width/2-h.door)<1e-9,h.id)
   }
 })
-test('a house costs less than the first houses did',()=>{
+test('a street costs less than with the first houses, the modelled balconies apart',()=>{
   const t=new Texture(),{group}=jerusalenBuildings(new MeshStandardMaterial({map:t,normalMap:t,roughnessMap:t}))
-  let n=0;group.traverse(o=>{if(o.geometry)n+=o.geometry.index.count/3})
+  let n=-houses.filter(h=>h.style==='timber').length*8000;group.traverse(o=>{if(o.geometry)n+=o.geometry.index.count/3})
   assert.ok(n/houses.length<141362/44,`${n} triangles`)
 })

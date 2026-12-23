@@ -11,8 +11,14 @@
 //
 // Sizes are read off the pictures by eye. Shop names are the game's own.
 import type {shopSigns} from '../santaCatalina/shops'
-import type {StreetBatch} from '../streetFacade'
+import type {Form,StreetBatch} from '../streetFacade'
+import kit from './balcony.json'
 import {band,cornice,elevation,plinth,writer,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
+
+/** DCC_14. The timber balcony modelled in Blender. ?balcony=old draws the plain one, for comparison. */
+export const modelledBalcony=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('balcony')!=='old'
+const parts=kit as unknown as Readonly<Record<'foot'|'cap'|'shaft'|'baluster'|'rib'|'rail'|'skirt'|'eaves'|'ceiling'|'scallop'|'tile',Form>>
+const honey=0x87553a,pale=0xcfa68c
 
 export type Style='pilaster'|'sillar'|'weathered'|'iron'|'hostel'|'timber'|'stucco'
 type Rule={
@@ -143,6 +149,49 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     return {from:.09,to:L-.09,v:reach-.09}
   }
 
+  /** The balcony of the photograph, from its modelled parts. The deck is at y. */
+  const timberBalcony=(y:number)=>{
+    const put=(part:Form,u:number,h:number,v:number,wide:number,tall:number,color:number,kind?:'upright'|'level'|'iron'|'plain')=>{
+      const p=W.world(u,h,v)
+      m.form(part,p.x,p.y,p.z,p.nx,p.nz,wide,tall,color,kind)
+    }
+    const from=.03,to=L-.03,span=to-from,v=1.02,ledge=y+.34,hand=y+.98
+    // Floor with its boards, skirt and the ribbed board over it.
+    W.piece(L/2,y-.18,.5,span-.02,.28,1,walnut)
+    put(parts.skirt,from,y-.36,v,span,1,honey,'level')
+    W.piece(L/2,y+.21,v-.03,span,.24,.05,honey)
+    for(const u of [from+.02,to-.02])W.piece(u,y-.01,.53,.04,.68,1.06,honey)
+    const ribs=Math.round(span/.065)
+    for(let i=0;i<ribs;i++)put(parts.rib,from+span*(i+.5)/ribs,y+.1,v-.005,1.15,.22,honey)
+    W.piece(L/2,ledge-.012,v,span,.024,.1,honey)
+    put(parts.rail,from,hand,v,span,1,honey,'level')
+    // Posts at even distances, with the iron bars between them.
+    const n=Math.max(2,Math.round(L/2.9)),posts=Array.from({length:n+1},(_,i)=>.12+(L-.24)*i/n)
+    for(const u of posts){
+      W.piece(u,y+.22,v,.19,.28,.18,honey)
+      put(parts.foot,u,y+.36,v,1,1,honey)
+      put(parts.shaft,u,y+.63,v,1,H-.24-y-.63,honey)
+      put(parts.cap,u,H-.24,v,1,1,honey)
+    }
+    for(let i=0;i<n;i++){
+      const a=posts[i]!+.09,b=posts[i+1]!-.09,k=Math.round((b-a)/.16)
+      for(let j=0;j<k;j++)put(parts.baluster,a+(b-a)*(j+.5)/k,ledge,v,1,hand-ledge,iron,'iron')
+    }
+    // Both ends turn back to the wall.
+    for(const u of [.12,L-.12]){
+      W.piece(u,hand+.05,v/2,.1,.08,v,honey)
+      for(let j=0;j<5;j++)put(parts.baluster,u,ledge,.12+j*.17,1,hand-ledge,iron,'iron')
+    }
+    // Boarded ceiling, mouldings, the pale cut board and the tiles.
+    put(parts.ceiling,from,H-.005,0,span,1,walnut,'level')
+    put(parts.eaves,from,H-.02,v+.1,span,1,walnut,'level')
+    W.piece(L/2,H+.08,.52,span,.16,1.3,shadow)
+    const teeth=Math.round(span/.32)
+    for(let i=0;i<teeth;i++)put(parts.scallop,from+span*i/teeth,H+.02,v+.075,span/teeth/.32,1,pale,'plain')
+    const tiles=Math.round((span+.02)/.2)
+    for(let i=0;i<tiles;i++)put(parts.tile,.02+(span+.02)*(i+.5)/tiles,H+.15,v-.25,1,1,0x4a3a34,'plain')
+    W.piece(L/2,H+.2,.35,span,.1,1.1,0x4a3a34)
+  }
   const fit=(openings:Opening[])=>{doors(openings);stock(openings)}
   switch(h.style){
     case 'pilaster':{
@@ -267,6 +316,7 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
         W.piece(o.u,o.top+.07,.05,o.w+.28,.14,.08,oak)
         for(const s of [-1,1])W.piece(o.u+s*(o.w/2+.07),(o.bottom+o.top)/2,.05,.14,o.top-o.bottom,.08,oak)
       }
+      if(modelledBalcony()){timberBalcony(split+.18);break}
       const y=split+.18,{from,to,v}=gallery(y,oak,.24,oak,1.1)
       W.piece(L/2,y-.3,.98,L-.03,.36,.1,oak)
       W.piece(L/2,y-.36,.5,L-.05,.2,.9,walnut)
