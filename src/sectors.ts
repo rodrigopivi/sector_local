@@ -1,4 +1,5 @@
 import {Box3,BufferAttribute,BufferGeometry,Mesh,type Object3D,type Scene,type WebGPURenderer} from 'three/webgpu'
+import {blocks} from './blocks'
 
 // GEO_09. Keeps the graphics memory of the streets within a budget. A street
 // that has not been drawn for a while gives its buffers back, and gets them
@@ -6,11 +7,8 @@ import {Box3,BufferAttribute,BufferGeometry,Mesh,type Object3D,type Scene,type W
 // all collision stay in ordinary memory. A street that is drawn too early for
 // that uploads at once, as on a first visit, so nothing can be missing.
 
-// Stable sector IDs, by the name of the group that holds each street.
-export const sectors:Readonly<Record<string,string>>={
-  'Calle Mercaderes':'mercaderes','Calle San Francisco':'san-francisco',
-  'Calle Santa Catalina':'santa-catalina','Moral · Ugarte · Zela':'moral-ugarte-zela',
-}
+// Stable sector IDs, by the name of the group that holds each street. CORE_34 keeps the list in blocks.ts.
+export const sectors:Readonly<Record<string,string>>=Object.fromEntries(blocks.flatMap(b=>b.sector?[[b.name,b.sector]]:[]))
 export const rules={
   /** Seconds without being drawn before a part may be released. */ idle:8,
   /** Nothing this close to the player is released, in metres. */ near:45,

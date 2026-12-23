@@ -58,7 +58,7 @@ test('anything shared or instanced is left alone',()=>{
   scene.add(new Mesh(a.children[0].geometry,material))
   b.add(new InstancedMesh(geometry(),material,2))
   const twin=geometry();twin.setAttribute('position',c.children[0].geometry.attributes.position);c.add(new Mesh(twin,material))
-  assert.deepEqual(streetParts(scene).map(p=>p.sector),[sectors[b.name],'moral-ugarte-zela'])
+  assert.deepEqual(streetParts(scene).map(p=>p.sector),[sectors[b.name],...Object.values(sectors).slice(3)])
 })
 
 test('a long walk back and forth keeps the budget, and ends where it began',()=>{

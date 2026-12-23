@@ -1,0 +1,71 @@
+// CORE_34. The one list of what the city is made of and from where each piece
+// can be seen. src/plaza.ts draws by it and src/sectors.ts keeps memory by it.
+// A new street adds its pieces here and nothing else.
+//
+// Rules hold for eyes near the ground. From higher than 8 m everything is
+// drawn. A piece that is hidden casts no shadow either, so a rule must also
+// leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
+export type Eye={readonly x:number,readonly y:number,readonly z:number}
+type Seen=(x:number,z:number,y:number)=>boolean
+export type Block={
+  /** Name of the group or mesh in the scene. */ name:string,
+  /** Share of the graphics memory it belongs to. Pieces without one always stay. */ sector?:string,
+  seen:Seen,
+}
+export const roof=8
+
+/** Between the houses of Jerusalén, clear of both corners. */
+const inJerusalen:Seen=(x,z)=>x>174&&z< -84&&z> -168
+/** On Moral, Ugarte or Zela, away from the two long streets that look down to the square. */
+const awayFromSquare:Seen=(x,z)=>z< -165&&(Math.abs(x)<44||x>92)
+/** The raised camera looks over the low houses between the two long streets. */
+const over=(z:number,y:number)=>y>3&&z<= -129
+/** The three cross streets see both long streets, and so does the back of the Cathedral. */
+const links=[-185.3,-308.7,-431.5]
+const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
+
+const square:Seen=(x,z,y)=>!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
+const cross:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&(z< -112||(x>86&&z< -168))
+const avenue:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
+
+export const blocks:readonly Block[]=[
+  {name:'Calle Mercaderes',sector:'mercaderes',seen:(x,z)=>((z< -45&&z> -112)||x>64)&&!(z< -168&&x<172)},
+  {name:'Calle San Francisco',sector:'san-francisco',seen:avenue},
+  // From the east end of Moral only the crossing shows, not the block of the church.
+  {name:'ugarte-zela',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
+  {name:'ugarte-zela glass',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
+  {name:'Plaza San Francisco',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
+  {name:'Calle Santa Catalina',sector:'santa-catalina',seen:(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x< -48||(z<= -129&&x<= -20))},
+  {name:'Moral · Ugarte · Zela',sector:'moral-ugarte-zela',seen:cross},
+  {name:'Piloto norte',sector:'moral-ugarte-zela',seen:cross},
+  // Seen from Mercaderes near its corner, along Moral and from itself.
+  {name:'Calle Jerusalén',sector:'jerusalen',seen:(x,z)=>x>86||Math.abs(z+185.3)<13},
+  {name:'Moral stone',seen:(x,z)=>!(z> -100&&x<178)},
+  {name:'Moral glass',seen:(x,z)=>!(z> -100&&x<178)},
+  {name:'Moral signs',seen:(x,z)=>!(z> -100&&x<178)},
+  // The blocks around the passage hide the café from everywhere else.
+  {name:'Café del pasaje',seen:(x,z)=>z< -100&&z> -140&&x> -50&&x<72},
+  {name:'Comedores del pasaje',seen:(x,z,y)=>(z> -190||y>3)&&Math.abs(x)<92},
+  ...['Jardines','Flores','Municipal','San Agustín','Pileta del Tuturutu','Bicicletas de la plaza'].map(name=>({name,seen:square})),
+]
+export const visible=(b:Block,{x,y,z}:Eye)=>y>roof||b.seen(x,z,y)
+
+type Node<N>={name:string,visible:boolean,children:N[]}
+/** Find the pieces once the city is built. Returns the step that shows or hides them. */
+export function sight<N extends Node<N>>(scene:{children:N[]}){
+  const found:{block:Block,node:N}[]=[],wanted=new Map(blocks.map(b=>[b.name,b]))
+  const look=(node:N,depth:number)=>{
+    const block=wanted.get(node.name)
+    if(block)found.push({block,node})
+    if(depth)for(const child of node.children)look(child,depth-1)
+  }
+  for(const child of scene.children)look(child,2)
+  // Two things under one name cannot share a rule. Draw both and say so.
+  const clash=found.filter(f=>found.some(o=>o!==f&&o.block===f.block))
+  if(clash.length){
+    console.warn('Piezas con el mismo nombre:',[...new Set(clash.map(f=>f.block.name))].join(', '))
+    for(const f of clash)found.splice(found.indexOf(f),1)
+  }
+  return {pieces:found.map(f=>f.node),
+    apply(eye:Eye,all=false){for(const {block,node} of found)node.visible=all||visible(block,eye)}}
+}
