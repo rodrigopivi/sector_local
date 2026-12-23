@@ -287,7 +287,7 @@ export function entryWidth(span:number,height:number,secondary:boolean){
 }
 
 export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=false,signs?:ReturnType<typeof shopSigns>,surfaceLintels=false){
-  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number,original?:{z:number,width:number},plan?:OpeningPlan){
+  return function front(x:number,z:number,nx:number,nz:number,width:number,h:number,seed:number,near:boolean,corner=0,wash?:number,original?:{z:number,width:number},plan?:OpeningPlan,walkIn=false){
     function piece(u:number,y:number,v:number,w:number,height:number,d:number,color:number,infill?:Infill,jambs=0,lightY=0){
       masonry.box(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,w,height,d,color,infill,jambs,lightY)
     }
@@ -326,7 +326,14 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
     // Keep the bevels seated on the backing and extend the reveals
     // to meet it. The old solid core was only 7 mm behind the joinery.
     const deep=wash!==undefined
-    piece(0,h/2,deep?-1.16:-.87,width,h,deep?.39:.988,tint)
+    // ENV_60. A door that opens needs a hole through the backing and the sill.
+    // Its leaves are drawn by the interior, under a fanlight that stays.
+    const hole=walkIn?{c:(Math.floor(count/2)+.5)*span-width/2,w:1.84+(seed%3)*.12,head:rise-.78}:undefined
+    const beside=hole?[[-width/2,hole.c-hole.w/2],[hole.c+hole.w/2,width/2]] as const:[]
+    if(hole){
+      for(const [a,b] of beside)piece((a+b)/2,h/2,-.87,b-a,h,.988,tint)
+      piece(hole.c,(h+hole.head)/2,-.87,hole.w,h-hole.head,.988,tint)
+    }else piece(0,h/2,deep?-1.16:-.87,width,h,deep?.39:.988,tint)
     if(deep){
       for(const sign of [-1,1])piece(sign*(width/2-.03),h/2,-.67,.06,h,.59,tint)
       piece(0,h-.1,-.67,width,.15,.59,tint)
@@ -385,7 +392,8 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       const standardWidth=level?1.28+(seed%3)*.18:1.84+(seed%3)*.12
       const sideEntry=level===0 && count>1 ? (seed+2)%count : -1
       course(base+head+.39,-.18,width,.78,.4,finish,'head')
-      course(base+sill/2,-.18,width,sill,.4,finish,'sill')
+      if(hole && !level)for(const [a,b] of beside)piece((a+b)/2,sill/2,-.18,b-a,sill,.4,finish)
+      else course(base+sill/2,-.18,width,sill,.4,finish,'sill')
       // Span the masonry between actual jambs so the smaller entry stays
       // centered under its window without leaving gaps at either end.
       const transom=base+head-.53
@@ -425,14 +433,17 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
         // the fanlight only, leaving the paired door panels opaque.
         // Replace unlit upper infill in place. At street level keep
         // the opaque backing below the fanlight and the far doors simple.
-        if(!shop && (lit || !level))piece(c,middle,-.329,w,head-sill,0,level?0x263134:0x30231f,undefined,0,lightY)
+        const gap=hole && !level && i===Math.floor(count/2)
+        // Only the fanlight keeps its dark backing over an open door.
+        const from=gap?transom:base+sill,tall=base+head-from
+        if(!shop && (lit || !level))piece(c,gap?from+tall/2:middle,-.329,w,gap?tall:head-sill,0,level?0x263134:0x30231f,undefined,0,lightY)
         if(!shop && (lit || level || near)){
           const depth=-.30
           const inset=lit || !level
           glazing.windowPane(x+nz*c+nx*depth,level?middle:transom+.265,z-nx*c+nz*depth,nx,nz,
             inset?w-.13:w,level?head-sill-(lit ? .12 : 0):.48,lit)
         }
-        if(!shop)piece(c,middle,-.274,.093,head-sill,0,frame,undefined,0,lightY)
+        if(!shop)piece(c,gap?from+tall/2:middle,-.274,.093,gap?tall:head-sill,0,frame,undefined,0,lightY)
         if(!shop)piece(c,transom,-.255,w,.105,0,frame,undefined,0,lightY)
         const balcony=near && !gallery && level===1 && (seed+i)%3!==1
         if(shop){
@@ -489,6 +500,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
           for(let j=-4;j<=4;j++)piece(c+j*w/9,(head+.86)/2,.16,.034,head-.86,.045,iron)
           for(const y of [1.03,1.73,head-.2])piece(c,y,.17,w+.05,.049,.059,iron)
         }else if(!level){
+          if(!gap){
           function fitting(u:number,y:number,v:number,width:number,height:number,tint:number){
             if(near)masonry.raised(x+nz*u+nx*v,y,z-nx*u+nz*v,nx,nz,width,height,tint,lightY)
             else piece(u,y,v,width,height,0,tint)
@@ -515,6 +527,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
               fitting(c+sign*w*.25,base+sill+t*dy,-.248,w*.31,dy*.31,frame)
             }
             piece(c+sign*.13,1.18,-.208,.06,.23,.08,0xbb9665)
+          }
           }
         }else{
           if(!balcony)piece(c,base+sill-.045,.115,w+.35,.135,near ? .37 : 0,trim)

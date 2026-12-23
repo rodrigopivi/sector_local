@@ -13,7 +13,7 @@ import { insideNave, passageName } from './passageLayout'
 import { travelHeading } from './turn'
 import { type Scene, type PerspectiveCamera } from 'three/webgpu'
 import { actionState, bindings, type Action } from './input'
-import { cathedral, createTraversal, type Block } from './traversal'
+import { cathedral, createTraversal, currentThreshold, radius, type Block } from './traversal'
 import { protagonist } from './protagonist'
 import { followCamera } from './follow'
 import { estimates } from './plaza'
@@ -77,6 +77,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       case 'Acércate al comerciante para saludar':return text(value,'Approach the shopkeeper to say hello')
       case 'Acércate de frente al comerciante.':return text(value,'Approach the shopkeeper from the front.')
       case 'Frena del todo para bajarte.':return text(value,'Stop completely to dismount.')
+      case 'Abrir puerta':return text(value,'Open door')
+      case 'Cerrar puerta':return text(value,'Close door')
+      case 'Da un paso atrás para que se abra la puerta.':return text(value,'Step back to let the door open.')
+      case 'La puerta se cerrará cuando te apartes.':return text(value,'The door will close once you step away.')
+      case 'Al café se entra a pie. Frena y bájate de la bicicleta.':return text(value,'Walk into the café. Stop and get off the bicycle.')
       case 'Catedral de Arequipa · Nave':return text(value,'Arequipa Cathedral · Nave')
       case 'Pileta · El Tuturutu corona la fuente':return text(value,'Fountain · El Tuturutu stands atop the fountain')
       case 'Acércate a la pileta y pulsa Explorar o la tecla E.':return text(value,'Approach the fountain and press Explore or E.')
@@ -119,6 +124,14 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
         return
       }
       if(encounter?.interact())return
+      // The door first. Bicycles stay out of its landing, so a step aside reaches one.
+      const door=currentThreshold()
+      if(door?.offer(player.feet)){
+        door.toggle()
+        changed=true
+        canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
+        return
+      }
       if(getOn()){
         canvas.dispatchEvent(new CustomEvent('plaza-action',{detail:{action,pressed}}))
         return
@@ -133,7 +146,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(action==='interact'){
         const {x,z}=player.feet
         const local=cathedral.local(player.feet)
-        const street=marketName(x,z)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
+        const street=(currentThreshold()?.ground(player.feet)===undefined?undefined:'Café · Pasaje de la Catedral')??marketName(x,z)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
         if(insideNave(local.x,local.z))announce('Catedral de Arequipa · Nave')
         else if(street)announce(street)
         else if(Math.max(Math.abs(x),Math.abs(z))<14)announce('Pileta · El Tuturutu corona la fuente')
@@ -277,11 +290,12 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     pause.querySelector('button')!.textContent=en?'Resume':'Continuar'
     explainControls(en)
     explore.textContent=ride.riding?text('Bajarse','Dismount'):text('Explorar','Explore')
-    if(prompting)showOffer(encounter?.prompt())
+    if(prompting)showOffer(offered?.label,offered?.hint)
     else if(noticeTime>0)notice.textContent=translated(message)
   })
-  function showOffer(offer?:string){
-    notice.textContent='E · '+(offer?translated(offer):text('Subir a la bicicleta','Ride bicycle'))
+  let offered:{label:string,hint?:string}|undefined
+  function showOffer(offer?:string,hint?:string){
+    notice.textContent='E · '+(offer?translated(offer):text('Subir a la bicicleta','Ride bicycle'))+(hint?' · '+translated(hint):'')
     noticeTime=Infinity
     prompting=true
     explore.textContent=offer?translated(offer):text('Subir','Ride')
@@ -442,8 +456,16 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     stick.style.setProperty('--y',stickY*30+'px')
   }
   const down=(action:Action)=>Number(actions.down(action))
+  // Leaves move after the player's own step, so they always see where he is.
+  function moveDoor(dt:number){
+    const door=currentThreshold()
+    if(!door?.moving || !door.step(dt,player?[{...player.feet,radius}]:[]))return false
+    changed=true
+    return true
+  }
   function advance(dt:number,vehicle?:Block){
-    if(!player || !rig || suspended)return false
+    if(!player)return moveDoor(dt)
+    if(!rig || suspended)return false
     if(noticeTime>0){
       noticeTime-=dt
       if(noticeTime<=0)notice.textContent=''
@@ -452,9 +474,13 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const forward=down('forward')-down('back')-stickY
     if(ride.riding)return pedal(dt,side,vehicle)
     // Offer the nearest parked bicycle.
-    const offer=encounter?.prompt()
+    const said=encounter?.prompt()
+    const next=said?{label:said}:currentThreshold()?.offer(player.feet)
+    const reworded=next?.hint!==offered?.hint
+    offered=next
+    const offer=next?.label
     const near=!!offer||(!encounter?.onFootOnly?.()&&!!ride.nearest(player.feet))
-    if(near && (!prompting||!noticeTime||explore.textContent!==(offer?translated(offer):text('Subir','Ride'))))showOffer(offer)
+    if(near && (!prompting||!noticeTime||reworded||explore.textContent!==(offer?translated(offer):text('Subir','Ride'))))showOffer(offer,next?.hint)
     else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent=text('Explorar','Explore')}
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
@@ -462,6 +488,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(vehicle)player.blocks.push(vehicle)
     player.step(dt,wishX,wishZ,actions.down('sprint'),jump)
     if(vehicle && player.blocks.at(-1)===vehicle)player.blocks.pop()
+    moveDoor(dt)
     jump=false
     const {x,y,z}=player.feet
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
@@ -490,6 +517,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     detail()
     return true
   }
+  let waved=false
   // Riding: the stick and keys drive the bicycle, not the walker.
   function pedal(dt:number,side:number,vehicle?:Block){
     if(!player || !rig || suspended)return false
@@ -497,6 +525,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
       steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
     const result=ride.step(dt,controls,actor,reduced.matches,vehicle)
+    moveDoor(dt)
+    // Say it once per arrival, not on every frame at the line.
+    const arrived=ride.atDoor()
+    if(arrived && !waved)announce('Al café se entra a pie. Frena y bájate de la bicicleta.')
+    waved=arrived
     jump=false
     if(result?.feet){
       Object.assign(player.feet,result.feet)

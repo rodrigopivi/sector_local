@@ -56,7 +56,7 @@ export function ageValue(years:number){
 
 // Everyday Arequipa clothing: muted tops with some brighter knits, dark or
 // earth-coloured trousers and skirts.
-const TOPS=[0x2f4a6d,0x7d2f2f,0xd8d2c4,0x3f5f3a,0x5a5560,0xc79a3c,0x2a2a2e,0x9a6b8f,0x4f7c8c,0xb4573a,0xe3dccb,0x6b4a35,
+export const TOPS:readonly number[]=[0x2f4a6d,0x7d2f2f,0xd8d2c4,0x3f5f3a,0x5a5560,0xc79a3c,0x2a2a2e,0x9a6b8f,0x4f7c8c,0xb4573a,0xe3dccb,0x6b4a35,
   0x8c2f3e,0x1f3b57,0x7a7f86,0xa88b5c]
 const BOTTOMS=[0x2c3446,0x3d3b38,0x1f2227,0x6a5d4d,0x4a5568,0x7a6a58,0x2b2f3a,0x3b4a63,0x5b4636]
 const HAIR_YOUNG=[0x15110f,0x1e1714,0x2a1d17,0x3b2a20]
@@ -69,7 +69,7 @@ const OUTFITS={
 }
 // Cropped sports tops and shorts are for younger women.
 const YOUNG_ONLY:Record<string,number>={female_sportsuit01:35,female_casualsuit02:45}
-const HAIR={
+export const HAIR={
   male:['short01','short02','short04'],
   female:['long01','ponytail01','ponytail01','short03'],
 }
