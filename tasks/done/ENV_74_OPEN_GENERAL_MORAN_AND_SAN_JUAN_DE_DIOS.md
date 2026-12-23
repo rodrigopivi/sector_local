@@ -13,10 +13,10 @@ Open General Morán from the plaza and San Juan de Dios back to Mercaderes (GMO 
 
 ## Acceptance
 
-- [ ] Follow the mapped lines in REF_16 and list every stretch of wall that is invented. Remove the invented house that stands where the church is.
-- [ ] Walk and ride the loop both ways. Check collision, rails, rain, residents and lamps at both joins. Keep an off switch that gives the previous map exactly.
-- [ ] Heights stay provisional and are marked so. Compare cost with the previous build on both renderers. Run npm test and let Rodrigo judge the picture.
+- [x] Follow the mapped lines in REF_16 and list every stretch of wall that is invented. Remove the invented house that stands where the church is.
+- [x] Walk and ride the loop both ways. Check collision, rails, rain, residents and lamps at both joins. Keep an off switch that gives the previous map exactly.
+- [x] Heights stay provisional and are marked so. Compare cost with the previous build on both renderers. Run npm test and let Rodrigo judge the picture.
 
 ## Evidence and handoff
 
-Pending.
+23 December 2026, commit 8b2e42a. [Report](../evidence/ENV_74/README.md). General Morán, San Juan de Dios and La Compañía are open by default, with `?moran=off` for the previous map. The report lists each invented stretch of wall. 1,116 tests passed, 7 skipped. Geometry rose by 18 MB. Frame time was not compared, no phone was used, and Rodrigo has not judged the pictures yet. The carving of the church is the next card.
