@@ -25,9 +25,10 @@ test('tower crown, opening, bell and single west shaft',()=>{
   assert.equal(group.children.length,3)
   assert.ok(Math.abs(new Box3().setFromObject(group).max.y-pavement-t.height)<.001)
   assert.ok(t.x<p.x)
-  assert.equal(ray(t.x+1.14,pavement+16,fz,0,0,-1),undefined)
-  assert.ok(ray(t.x,pavement+16,fz,0,0,-1).point.z>t.z)
-  assert.equal(ray(p.x,pavement+17,fz,0,0,-1),undefined)
+  // DCC_20: the arches are 2.24 m wide, after the telephoto view of the belfry.
+  assert.ok(!ray(t.x+.9,pavement+15.2,fz,0,0,-1))
+  assert.ok(ray(t.x,pavement+15.2,fz,0,0,-1).point.z>t.z)
+  assert.ok(!ray(p.x,pavement+17,fz,0,0,-1))
   assert.ok(ray(t.x,pavement+t.height-.5,fz,0,0,-1))
 })
 
@@ -48,7 +49,8 @@ test('four rises and the east ramp agree with downward mesh intersections',()=>{
 })
 
 test('both closed leaves stop the camera boom and player',()=>{
-  for(const u of [-1.3,-.4,.4,1.3]){
+  // DCC_20: 2.66 m wide between the brick jambs, as measured on the photograph.
+  for(const u of [-1.1,-.4,.4,1.1]){
     const x=p.x+u
     const distance=clearance({x,y:pavement+2,z:p.z+2},0,-1,3.5,1.2,blocks)
     assert.ok(distance>1 && distance<2)
