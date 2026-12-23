@@ -52,6 +52,8 @@ globalThis.location={search:'?play&jerusalen',href:'http://localhost/?play&jerus
 const second=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'})
 const load=p=>second.ssrLoadModule(p)
 const t=await load('/src/traversal.ts'),mode=await load('/src/jerusalen/mode.ts')
+// Jerusalén goes on to Puente Grau (ENV_76).
+const {grauFloor}=await load('/src/grau/layout.ts')
 const {crowdSimulation}=await load('/src/pedestrians.ts'),rain=await load('/src/rain.ts'),{createBicycle}=await load('/src/vehicles/bicycle.ts')
 delete globalThis.location
 test.after(()=>second.close())
@@ -85,7 +87,7 @@ test('open: nobody runs or jumps through a wall or a rail',()=>{
       const w=t.createTraversal(bays,floor,{x,z})
       for(let k=0;k<150;k++)w.step(1/20,Math.cos(a*Math.PI/4),Math.sin(a*Math.PI/4),true,k%25===0)
       const {x:u,z:v}=w.feet
-      assert.ok(j.inside(u,v)||u<91.3||v>-83,`${x} ${z} ${a}: ${u} ${v}`)
+      assert.ok(j.inside(u,v)||grauFloor(u,v)!==undefined||u<91.3||v>-83,`${x} ${z} ${a}: ${u} ${v}`)
     }
   }
 })

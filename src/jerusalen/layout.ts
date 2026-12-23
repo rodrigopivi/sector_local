@@ -11,6 +11,7 @@ import {district} from '../sanFrancisco/contracts'
 import {clamp01} from '../elevations'
 import {streetLevel} from '../passageLayout'
 import {openedNorth,openedZela,sunatCorner} from './mode'
+import {openedEast} from '../grau/mode'
 
 type Pair=readonly [number,number]
 export type XZ={x:number,z:number}
@@ -29,7 +30,9 @@ const end={x:208,z:openedZela?-445:-324}
 const sanJose={id:'san-jose',axis:'x',at:208,lo:-188.07,hi:-177.59} as const
 export const closures=openedNorth?[sanJose,
   {id:'santa-marta',axis:'x',at:end.x,lo:-311.59,hi:-300.24},
-  ...(openedZela?[{id:'melgar',axis:'x',at:end.x,lo:-435.57,hi:-422.1},{id:'jerusalen-4',axis:'z',at:end.z,lo:188.5,hi:198.12}] as const:
+  ...(openedZela?[{id:'melgar',axis:'x',at:end.x,lo:-435.57,hi:-422.1},
+    // Jerusalén goes on to Puente Grau (ENV_76).
+    ...(openedEast?[]:[{id:'jerusalen-4',axis:'z',at:end.z,lo:188.5,hi:198.12}] as const)] as const:
     [{id:'jerusalen-3',axis:'z',at:end.z,lo:185.6,hi:194.57}] as const),
 ] as const:[
   {id:'jerusalen-2',axis:'z',at:-202,lo:184.57,hi:189.99},sanJose,

@@ -13,7 +13,7 @@ test('the new block is open, and both old rails are gone',()=>{
   assert.equal(mode.openedZela,true)
   const ids=exits.map(e=>e.id)
   for(const id of ['jerusalen-3','zela-east'])assert.ok(!ids.includes(id),id)
-  for(const id of ['san-jose','santa-marta','melgar','jerusalen-4'])assert.ok(ids.includes(id),id)
+  for(const id of ['san-jose','santa-marta','melgar'])assert.ok(ids.includes(id),id)
 })
 test('the ground meets Zela at its old rail, and the outline closes',()=>{
   for(let z=-435.9;z<-427.5;z+=.1){
@@ -66,8 +66,9 @@ test('a bicycle rides the new loop both ways',()=>{
     assert.equal(i,path.length,`stopped at ${s.x} ${s.z}`)
   }
 })
-test('both new rails hold a sprint jump',()=>{
-  for(const [x,z,dx,dz] of [[200,-430,1,0],[193,-438,0,-1]]){
+// Jerusalén past Zela belongs to ENV_76.
+test('the new rail holds a sprint jump',()=>{
+  for(const [x,z,dx,dz] of [[200,-430,1,0]]){
     const w=t.createTraversal(bays,floor,{x,z})
     for(let k=0;k<120;k++)w.step(1/30,dx,dz,true,k%20===4)
     assert.ok(j.inside(w.feet.x,w.feet.z),`${w.feet.x} ${w.feet.z}`)

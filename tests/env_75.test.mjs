@@ -89,5 +89,5 @@ test('streets have names, houses their own line, and residents free ground',()=>
     const dx=x-b.x,dz=z-b.z,u=Math.abs(dx*b.c-dz*b.s)-b.w,v=Math.abs(dx*b.s+dz*b.c)-b.d
     assert.ok(Math.max(u,v)>.32,`${id} ${x} ${z}`)
   }
-  assert.ok(grauWalkers.length===7&&grauWalkers.every(w=>grauRoutes[w.route]))
+  assert.ok(grauWalkers.length===15&&grauWalkers.every(w=>grauRoutes[w.route]))
 })
