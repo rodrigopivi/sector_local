@@ -78,6 +78,8 @@ export const PLACES=Object.freeze({
     note:'Beside the river, below the bridge and facing it.'}),
   villalba:Object.freeze({label:'Calle Villalba',x:-245,z:-547,yaw:Math.PI,
     note:'Corner with Puente Grau, facing the arches.'}),
+  bolivar:Object.freeze({label:'Zela y Simón Bolívar',x:-173.5,z:-487,yaw:Math.PI/2,
+    note:'Corner of Zela and Simón Bolívar, facing Bolívar. The wall of the convent is behind.'}),
   bici:Object.freeze({label:'Bici',x:-26.45,z:-37.9,yaw:0,
     note:'Plaza de Armas, north walk: between two parked bicycles, both within reach (E to ride).'}),
 } as const)

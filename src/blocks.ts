@@ -5,6 +5,8 @@
 // Rules hold for eyes near the ground. From higher than 8 m everything is
 // drawn. A piece that is hidden casts no shadow either, so a rule must also
 // leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
+import {openedBolivar} from './bolivar/mode'
+
 export type Eye={readonly x:number,readonly y:number,readonly z:number}
 type Seen=(x:number,z:number,y:number)=>boolean
 export type Block={
@@ -27,8 +29,10 @@ const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
 /** On Puente Grau between the lane and Jerusalén only its own houses show, and those at its two ends. */
 const onGrau:Seen=(x,z,y)=>z< -540&&x>25&&x<180&&y<=3
 
+/** ENV_81. Between the houses of Zela west, Simón Bolívar and Villalba down to Zela. */
+const onBolivar:Seen=(x,z)=>openedBolivar&&x< -90&&z< -405
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
-const byRiver:Seen=(x,z,y)=>x< -100&&z<(x< -200?-430:-470)&&y<=3
+const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
 
 const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
@@ -68,9 +72,12 @@ export const blocks:readonly Block[]=[
   ...each('Puente Grau este',(x,z)=>z< -415||x>178),
   ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
-  ...each('Puente Grau oeste',river),
-  ...each('Bajada a La Marina',(x,z)=>x< -180&&z< -430),
+  ...each('Puente Grau oeste',(x,z,y)=>river(x,z,y)||(x< -44&&z< -440)),
+  ...each('Bajada a La Marina',(x,z)=>x< -160&&z< -405),
   ...each('Calle Villalba',river),
+  ...each('Zela oeste',(x,z)=>x< -44&&z< -400),
+  ...each('Simón Bolívar',(x,z)=>x< -44&&z< -400),
+  ...each('Zela a Villalba',(x,z)=>x< -44&&z< -400),
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430},

@@ -28,6 +28,7 @@ import {opened} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
 import {openedChili,openedVillalba} from './chili/mode'
+import {openedBolivar} from './bolivar/mode'
 import {placeOn} from './places'
 import {sight} from './blocks'
 import {compact} from './compact'
@@ -126,9 +127,12 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const chili=over?.[0].chiliBuildings(sillar)
   // ENV_80. The corner of Villalba.
   const corner=openedVillalba?(await import('./villalba/build')).villalba():undefined
+  // ENV_81. Zela west and the north of Simón Bolívar.
+  const west2=openedBolivar?await import('./bolivar/build'):undefined
+  const grid=west2?.bolivarBuildings(sillar)
   const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(corner?.lights??[])])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(corner?.lights??[]),...(grid?.lights??[])])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
@@ -147,6 +151,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   if(grau)scene.add(grau.group)
   const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
   if(chili)scene.add(chili.group,...riverside)
+  if(grid)scene.add(grid.group)
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]
@@ -157,7 +162,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
   // Well inside a room, the distant streets are neither drawn nor cast shadows.
-  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(chili?[chili.group,...riverside]:[])])
+  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(chili?[chili.group,...riverside]:[]),...(grid?[grid.group]:[])])
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
     // them before distant draws without relaxing normal arcade culling.
@@ -206,7 +211,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       await work
     }
     const pending=new Set<Mesh>()
-    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(chili?[chili.group,...riverside]:[]),...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
+    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(chili?[chili.group,...riverside]:[]),...(grid?[grid.group]:[]),...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.add(object)})
     const shown=(o:Object3D|null):boolean=>!o||(o.visible&&shown(o.parent))
     for(const object of pending){
@@ -237,6 +242,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   }
   if(over){
     const {walks,road:ground}=over[0].deckPaving()
+    pavedSurface(walks)
+    ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
+  }
+  if(west2){
+    const {walks,road:ground}=west2.bolivarPaving()
     pavedSurface(walks)
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }

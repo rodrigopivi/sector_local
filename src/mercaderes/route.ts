@@ -7,6 +7,8 @@ import {openedGrau} from '../grau/mode'
 import {grauFloor,grauName} from '../grau/layout'
 import {openedChili} from '../chili/mode'
 import {chiliFloor,chiliName} from '../chili/layout'
+import {openedBolivar} from '../bolivar/mode'
+import {bolivarFloor,bolivarName} from '../bolivar/layout'
 
 // Allow an extra north-side furniture band beyond the wide plaza return.
 const bay={north:5.6}
@@ -32,6 +34,10 @@ export function marketFloor(x:number,z:number,feet?:number){
     const y=chiliFloor(x,z,feet)
     if(y!==undefined)return y
   }
+  if(openedBolivar){
+    const y=bolivarFloor(x,z)
+    if(y!==undefined)return y
+  }
   if(x<=seam.x||x>marketRoute.face)return undefined
   return marketRoute.floor(x,z)
 }
@@ -45,6 +51,8 @@ export function marketName(x:number,z:number,feet?:number){
   if(far)return far
   const river=openedChili?chiliName(x,z,feet):undefined
   if(river)return river
+  const west=openedBolivar?bolivarName(x,z):undefined
+  if(west)return west
   if(marketFloor(x,z)===undefined)return undefined
   const {junction:j,north,south:near}=market.section(x)
   if(j && z<north)return 'Calle '+j.north

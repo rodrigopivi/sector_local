@@ -6,6 +6,8 @@ import {openedGrau,openedEast,mouthEast} from './grau/mode'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
 import {openedChili,openedVillalba} from './chili/mode'
 import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
+import {openedBolivar} from './bolivar/mode'
+import {clearance as bolivarClearance,bolivarFloor} from './bolivar/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
@@ -50,6 +52,10 @@ export function passageClearance(x:number,z:number){
   if(openedGrau&&inGrau(x,z))return grauClearance(x,z)-.45
   if(openedChili){
     const d=chiliClearance(x,z)
+    if(d!==undefined)return d-.45
+  }
+  if(openedBolivar){
+    const d=bolivarClearance(x,z)
     if(d!==undefined)return d-.45
   }
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
@@ -141,7 +147,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)??(openedChili?chiliFloor(x,z):undefined)
+    const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)??(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
     const offset=open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
@@ -228,6 +234,15 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),d=chiliClearance(x,z)
       if(d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05))drop(x,z)
+    }
+  }
+  // ENV_81. Zela west, Simón Bolívar and Villalba to Zela.
+  if(openedBolivar)for(const [x0,x1,z0,z1] of [[-172,-78,-494,-482],[-182,-170,-550,-419],[-238,-182,-437,-425],[-248,-238,-437,-419]] as const){
+    const n=Math.round((x1-x0)*(z1-z0)*3)
+    for(let i=0;i<n;i++){
+      if(i%256===0)yield
+      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
+      if(bolivarFloor(x,z)!==undefined&&bolivarClearance(x,z)!>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
     }
   }
   const geo=new BufferGeometry()

@@ -8,6 +8,7 @@ import {attribute,positionWorld,texture,vec2} from 'three/tsl'
 import {arcadeGrain} from '../arcadeFinish'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {openedVillalba} from './mode'
+import {openedBolivar} from '../bolivar/mode'
 import {cornerHouse,villalbaEnds} from '../villalba/build'
 import {levelFrom} from '../villalba/plan'
 import {flatEdge,loopEdge,mouthOfLoop,villalbaWalls,avenueFromRoad,avenueHeight,avenueStreet,deck,deckFromRoad,deckHeight,deckWalls,lines,marinaWalls,mouths,near,northEdge,northKerb,onAvenue,onDeck,road,southEdge,southEnd,southKerb,widths,type Line} from './layout'
@@ -16,13 +17,13 @@ const facing=[...deckWalls,...marinaWalls,...villalbaWalls].filter(w=>w.kind==='
 export const houses=plot('chili',facing)
 /** Side streets go on past their rails, so no view ends in the open. */
 const ends:readonly End[]=[[-171,-577.7,-1,0,34,3],[-180.8,-577.7,1,0,34,8],[-175.9,-595,0,1,14,12],
-  [-171.1,-532.7,-1,0,34,5],[-180.9,-532.7,1,0,34,9],[-176,-515,0,-1,14,13],
+  ...(openedBolivar?[]:[[-171.1,-532.7,-1,0,34,5],[-180.9,-532.7,1,0,34,9],[-176,-515,0,-1,14,13]] as const),
   ...(openedVillalba?[]:[[-242.3,-532.7,-1,0,34,4],[-252.1,-532.7,1,0,34,7],[-247.2,-515,0,-1,14,11]] as const)]
 export function chiliBuildings(source:MeshStandardMaterial){
   return drawStreets(source,'Calle Puente Grau oeste',houses,facing,[
     {title:'Puente Grau oeste',has:s=>s==='grau',ends},
     {title:'Bajada a La Marina',has:s=>s==='marina'},
-    ...(openedVillalba?[{title:'Calle Villalba',has:(s:string)=>s==='villalba',ends:villalbaEnds}]:[]),
+    ...(openedVillalba?[{title:'Calle Villalba',has:(s:string)=>s==='villalba',ends:openedBolivar?[]:villalbaEnds}]:[]),
   ],(x,z)=>onAvenue(x,z)&&!onDeck(x,z)?avenueHeight(x,z):road+.13,(z,x)=>z< -563&&x< -230&&x> -262?avenueStreet(x,z):road)
 }
 
@@ -94,9 +95,9 @@ export function deckPaving(){
       if(part===3)fan(g,ring,-.015)
       else if(part>0)fan(s,ring,lift)
     },true)
-    g.quad([[-248,-437],[-238.2,-437],[-248,-394],[-238.2,-394]],-.02)
+    if(!openedBolivar)g.quad([[-248,-437],[-238.2,-437],[-248,-394],[-238.2,-394]],-.02)
   }
-  for(const m of mouths){
+  for(const m of mouths)if(!(openedBolivar&&m.side>0)){
     const [n,f]=m.side<0?[-600,northEdge(m.x)+.3]:[southEdge(m.x)-.3,-510]
     g.quad([[m.x-5.2,n],[m.x+5.2,n],[m.x-5.2,f],[m.x+5.2,f]],-.012)
   }
