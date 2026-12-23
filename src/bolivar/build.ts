@@ -7,7 +7,7 @@ import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {house} from '../casaMoral/house'
 import {church as sanAgustin} from '../sanAgustin/church'
-import {openedAgustin,openedMoralWest,openedUgarteWest} from './mode'
+import {openedAgustin,openedCruzVerde,openedMoralWest,openedUgarteWest} from './mode'
 import {cells} from '../chili/build'
 import {behind,casa,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,height,inside,street,walls,type Wall} from './layout'
 
@@ -17,7 +17,8 @@ const [south,villalba]=closures
 /** Moral goes on down to the river. */
 const down:readonly End[]=[[-269,-195.7,0,1,34,6],[-269,-185.7,0,-1,34,9]]
 /** San Agustín too. */
-const toRiver:readonly End[]=[[-269,-73.6,0,1,34,3],[-269,-63.7,0,-1,34,7],[-287,-68.6,1,0,13,11]]
+const reach=openedCruzVerde?-10:0
+const toRiver:readonly End[]=[[-269+reach,-73.6,0,1,34,3],[-269+reach,-63.7,0,-1,34,7],[-287+reach,-68.6,1,0,13,11]]
 const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],...(openedUgarteWest?[[south.hi,south.at+17,-1,0,34,8]] as const:[]),[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
 const past:readonly End[]=[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
 /** Buildings of the convent on the map behind Bolívar and Ugarte. */
@@ -91,11 +92,12 @@ export function bolivarBuildings(source:MeshStandardMaterial){
     ]:[]),
     ...(openedAgustin?[
       {title:'Bolívar a San Agustín',has:(s:string)=>s==='bolivar-4'},
-      {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',ends:past,extra:(m:Batch)=>enclose(m,lot,1.6)},
+      {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',...(openedCruzVerde?{}:{ends:past}),extra:(m:Batch)=>enclose(m,lot,1.6)},
       {title:'Calle San Agustín',has:(s:string)=>s==='agustin'},
       // These do not show from the square.
       {title:'San Agustín y Sucre',has:(s:string)=>s==='agustin-villalba'||s==='sucre',ends:[...toRiver,...ends],extra:convento},
     ]:[]),
+    ...(openedCruzVerde?[{title:'Cruz Verde',has:(s:string)=>s==='cruzverde',ends:past}]:[]),
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
 }
 export const casaDelMoral=(source:MeshStandardMaterial)=>openedMoralWest?house(source,height):undefined
