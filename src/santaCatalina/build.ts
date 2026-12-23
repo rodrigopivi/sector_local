@@ -5,6 +5,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart,type Broadleaf} from '../broadleaf'
 import {district} from '../sanFrancisco/contracts'
 import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade'
+import type {NorthPilot} from '../northPilot/build'
 import {court,seats,flowerbed,chamfer,cornerRise,sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
 
 // Triangulate each curb diagonally along the intersection of its two slopes.
@@ -47,7 +48,7 @@ export function catalinaWalks(){
   return g
 }
 
-export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
+export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,pilot?:NorthPilot){
   const signs=shopSigns()
   const group=new Group(),stone=source.clone()
   group.name='Calle Santa Catalina'
@@ -76,10 +77,20 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf){
       const tint=moral&&s.sign>0?0xe89573:ugarte?0xe4ae4c:reyna?0xffecce:undefined
       const h=moral?9.1:ugarte?5.6:reyna?10.2:heights[seed%heights.length]!
       const cut=moral&&s.sign>0?chamfer.cut:0
-      front(s.x,z-cut/2,-s.sign,0,width-cut,h,seed,true,0,tint??[0xe7dac5,0xf7eada,0xd3bda6,0xead9ba][seed%4])
+      const wash=tint??[0xe7dac5,0xf7eada,0xd3bda6,0xead9ba][seed%4]
+      levels.push(roadY(z))
+      // The same rule as the vertex pass below, including shared wall ends.
+      const settle=(_x:number,y:number,pz:number)=>{
+        const lot=Math.min(count-1,Math.max(0,Math.floor((south-pz)/width)))
+        return y+(y<.15?roadY(pz):roadY(south-(lot+.5)*width)+.09)
+      }
+      if(!cut&&pilot?.take(`santa/${s.sign}/${i}/${j}`,{x:s.x,z,nx:-s.sign,nz:0,width},settle,(m,g,signs,p)=>{
+        facadeWriter(m,g,true,signs)(p.x,p.z,-s.sign,0,p.width,h,seed,true,0,wash)
+        m.box(p.x+s.sign*5,h/2-.1,p.z,-s.sign,0,p.width,h,8,tint??0xdecdb7,'ashlar')
+      }))continue
+      front(s.x,z-cut/2,-s.sign,0,width-cut,h,seed,true,0,wash)
       // A recessed backing closes differences in neighbouring roof heights.
       m.box(s.x+s.sign*5,h/2-.1,z-cut/2,-s.sign,0,width-cut,h,8,tint??0xdecdb7,'ashlar')
-      levels.push(roadY(z))
     }
     for(const dir of [-1,1]){
       const edge=dir===1?south:north

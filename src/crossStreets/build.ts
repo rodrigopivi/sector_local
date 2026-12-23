@@ -3,6 +3,7 @@ import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial} f
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {district} from '../sanFrancisco/contracts'
 import {links,gradeEnd,base} from './layout'
+import type {NorthPilot} from '../northPilot/build'
 
 // Keep the middle open for the shared wet cobbles. Sample the same grade,
 // ramp and kerb breakpoints as the feet, even on the tapered Zela approach.
@@ -39,7 +40,7 @@ export function crossWalks(){
 
 const washes=[0xe6dac8,0xd69a6e,0xe9dfd0,0xfff9eb,0xb8c4b7,0xeac57d,0xeadaca]
 const heights=[5.3,9.6,5.7,8.2,5.45,10.25,5.1]
-export function crossBuildings(source:MeshStandardMaterial){
+export function crossBuildings(source:MeshStandardMaterial,pilot?:NorthPilot){
   const signs=shopSigns()
   const group=new Group(),lights:{x:number,z:number}[]=[]
   group.name='Moral · Ugarte · Zela'
@@ -53,8 +54,13 @@ export function crossBuildings(source:MeshStandardMaterial){
       const {nx,nz,x,z,length:w,lot:j}=f
       const seed=index*19+j*3+f.side*5+11
       const h=heights[seed%heights.length]!,tint=washes[(seed+index)%washes.length]!
-      front(x,z,nx,nz,w,h,seed,true,0,tint,f.frontage)
-      masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w,h,6,tint,'ashlar')
+      if(!pilot?.take(`${l.id}/${f.side}/${j}`,{x,z,nx,nz,width:w},(px,y,pz)=>y+base(px,pz)+.064,(m,g,s,p)=>{
+        facadeWriter(m,g,true,s)(p.x,p.z,nx,nz,p.width,h,seed,true,0,tint,p.width===w?f.frontage:undefined)
+        m.box(p.x-4*nx,h/2-.15,p.z-4*nz,nx,nz,p.width,h,6,tint,'ashlar')
+      })){
+        front(x,z,nx,nz,w,h,seed,true,0,tint,f.frontage)
+        masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w,h,6,tint,'ashlar')
+      }
       // Projecting iron brackets, a tapered shade and a glazed lantern.
       if(j%2===index%2){
         const px=x+nz*(w/2-.6),pz=z-nx*(w/2-.6)
