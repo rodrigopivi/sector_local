@@ -7,7 +7,7 @@ import {BufferGeometry,Group,Mesh,type Material,type MeshStandardMaterial} from 
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clamp01} from '../elevations'
 import {openedVillalba} from './mode'
-import {openedAgustin,openedCruzVerde,openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
+import {openedAgustin,openedBolognesi,openedCruzVerde,openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {behind,beyond,street as cityLevel} from '../bolivar/layout'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {avenueHeight,avenueStreet,land,near,outline,road,southEnd,toRiver,waterLevel,type Pair} from './layout'
@@ -68,8 +68,8 @@ function city(m:Brush){
   const clear:Level|undefined=openedBolivar?(x,z)=>x>-172&&z>-484&&z< -290||openedMoralWest&&x>-182&&x< -128&&z> -188&&z< -141||openedAgustin&&x>-178&&x< -140&&z> -66&&z<16||openedAgustin&&x>-90&&z>-95?-1:Math.min(behind(x,z)-7.6,beyond(x,z)-13):undefined
   for(const [j,[x,left]] of ([[-241,true],[-223,false],[-216,true],[-198,false],[-191,true],[-158,false],[-152,true],[-134,false]] as const).entries())if(j||!openedVillalba)
     terrace(m,[[x,j?-532:-509],[x,openedAgustin?-28:openedMoralWest?-118:openedUgarteWest?-228:-344]],{seed:700+j*41,ground:level,...(clear?{clear}:{}),left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
-  m.ground([-252,openedUgarteWest?-77:-125,-541,openedCruzVerde?100:openedAgustin?30:openedMoralWest?-112:openedUgarteWest?-222:-326],openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:21,()=>1,level,earth,'road')
-  if(openedVillalba)m.ground([openedCruzVerde?-324:openedAgustin?-306:openedMoralWest?-294:-266,-252,-466,openedCruzVerde?100:openedAgustin?4:openedMoralWest?-130:openedUgarteWest?-277:-400],openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:14,()=>1,level,earth,'road')
+  m.ground([-252,openedUgarteWest?-77:-125,-541,openedBolognesi?134:openedCruzVerde?100:openedAgustin?30:openedMoralWest?-112:openedUgarteWest?-222:-326],openedBolognesi?45:openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:21,()=>1,level,earth,'road')
+  if(openedVillalba)m.ground([openedBolognesi?-340:openedCruzVerde?-324:openedAgustin?-306:openedMoralWest?-294:-266,-252,-466,openedBolognesi?134:openedCruzVerde?100:openedAgustin?4:openedMoralWest?-130:openedUgarteWest?-277:-400],openedBolognesi?45:openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:14,()=>1,level,earth,'road')
 }
 
 // ---- La Marina to the south

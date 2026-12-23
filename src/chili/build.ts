@@ -8,7 +8,7 @@ import {attribute,positionWorld,texture,vec2} from 'three/tsl'
 import {arcadeGrain} from '../arcadeFinish'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {openedVillalba} from './mode'
-import {openedBolivar} from '../bolivar/mode'
+import {openedBolivar,openedBolognesi} from '../bolivar/mode'
 import {cornerHouse,villalbaEnds} from '../villalba/build'
 import {levelFrom} from '../villalba/plan'
 import {flatEdge,loopEdge,mouthOfLoop,villalbaWalls,avenueFromRoad,avenueHeight,avenueStreet,deck,deckFromRoad,deckHeight,deckWalls,lines,marinaWalls,mouths,near,northEdge,northKerb,onAvenue,onDeck,road,southEdge,southEnd,southKerb,widths,type Line} from './layout'
@@ -58,6 +58,14 @@ export function cells(x0:number,x1:number,z0:number,z1:number,from:(x:number,z:n
     if(size>.13&&Math.min(...at)<kerbRun+.1&&Math.max(...at)>-.1&&Math.abs(d([x+size/2,z+size/2])-at.reduce((a,b)=>a+b)/4)>.03){
       for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]] as const)cell(x+i*size/2,z+j*size/2,size/2)
       return
+    }
+    // ENV_86. The same where a front steps back inside the square.
+    if(openedBolognesi&&size>.13){
+      const edge=square.map(p=>limit(p[0],p[1]))
+      if(Math.min(...edge)<.02&&Math.max(...edge)>-.02&&Math.abs(limit(x+size/2,z+size/2)-edge.reduce((a,b)=>a+b)/4)>.12){
+        for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]] as const)cell(x+i*size/2,z+j*size/2,size/2)
+        return
+      }
     }
     const ring=clip(square,p=>limit(p[0],p[1]),false)
     if(ring.length<3)return

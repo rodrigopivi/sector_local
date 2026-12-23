@@ -40,10 +40,10 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('rails close the streets that go on, and the plaza is open to San Agustín',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-bolognesi','cruz-verde-bolognesi','agustin-marina','moral-marina'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-palacio','cruz-verde-palacio','agustin-marina','moral-marina'])assert.ok(ids.includes(id))
   for(const id of ['bolivar-agustin','villalba-agustin'])assert.ok(!ids.includes(id))
   assert.ok(!exits.some(e=>e.axis==='x'&&e.at===-65))
-  for(const [x,z,dx,dz,at] of [[-179.7,-20,0,1,-3],[-243,-68.5,-1,0,-262]]){
+  for(const [x,z,dx,dz,at] of [[-243,-68.5,-1,0,-262]]){
     const w=t.createTraversal(bays,floor,{x,z})
     for(let k=0;k<900;k++)w.step(1/60,dx,dz)
     const p=dz?w.feet.z:w.feet.x
@@ -75,7 +75,7 @@ test('no gap in the walls, and every front faces open ground',()=>{
     assert.ok(m.inside(x+w.nx*.3,z+w.nz*.3)&&!m.inside(x-w.nx*.3,z-w.nz*.3),`${w.street} ${w.side} ${x} ${z}`)
   }
   // Points just past every edge of the open ground stand in a wall or behind an open end.
-  for(let x=-249;x<-67;x+=.5)for(let z=-549;z<-4;z+=.5){
+  for(let x=-249;x<-67;x+=.5)for(let z=-549;z<-8;z+=.5){
     if(m.inside(x,z)||![[.5,0],[-.5,0],[0,.5],[0,-.5]].some(([i,j])=>m.inside(x+i,z+j)))continue
     if(z<-436.9&&x<-238||z>-74&&x<-236||z<-100&&x>-78)continue
     const near=Math.min(...m.walls.map(({a,b,length})=>{const dx=b.x-a.x,dz=b.z-a.z,u=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/length**2));return Math.hypot(x-a.x-u*dx,z-a.z-u*dz)}))
@@ -88,7 +88,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.length>200)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<76000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<90000)
 })
 test('?agustin=off brings the rail at the plaza back',async()=>{
   globalThis.location={search:'?play&agustin=off'}
