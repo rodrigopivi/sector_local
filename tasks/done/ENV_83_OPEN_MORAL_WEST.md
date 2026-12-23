@@ -13,12 +13,12 @@ Third step of the way to Cruz Verde agreed with Rodrigo on 23 December 2026. Vil
 
 ## Acceptance
 
-- [ ] Walk and ride the closed loops both ways without a step or a stop. Rails stand where streets go on.
-- [ ] Street lines come from the open map data. Heights meet every open street and are marked as estimates.
-- [ ] A switch gives the previous map, with the same hash.
-- [ ] Day, night and rain on both renderers. Paving without holes and drawing rules checked.
-- [ ] Report start-up time, memory, triangles and draws, and say what was not measured.
+- [x] Walk and ride the closed loops both ways without a step or a stop. Rails stand where streets go on.
+- [x] Street lines come from the open map data. Heights meet every open street and are marked as estimates.
+- [x] A switch gives the previous map, with the same hash.
+- [x] Day, night and rain on both renderers. Paving without holes and drawing rules checked.
+- [x] Report start-up time, memory, triangles and draws, and say what was not measured.
 
 ## Evidence and handoff
 
-Pending.
+Done on 23 December 2026. `tasks/evidence/ENV_83/README.md`. 1,217 tests passed in one run with DCC_23. Not measured: frame time and phones. Memory at the end of the longest lap is 510 MB, or 457 MB with `&sectors`.
