@@ -76,6 +76,8 @@ export const PLACES=Object.freeze({
     note:'East end of the bridge over the Chili, facing the oval.'}),
   marina:Object.freeze({label:'Avenida La Marina',x:-389.5,z:-512,yaw:0,
     note:'Beside the river, below the bridge and facing it.'}),
+  villalba:Object.freeze({label:'Calle Villalba',x:-245,z:-547,yaw:Math.PI,
+    note:'Corner with Puente Grau, facing the arches.'}),
   bici:Object.freeze({label:'Bici',x:-26.45,z:-37.9,yaw:0,
     note:'Plaza de Armas, north walk: between two parked bicycles, both within reach (E to ride).'}),
 } as const)

@@ -28,7 +28,7 @@ const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
 const onGrau:Seen=(x,z,y)=>z< -540&&x>25&&x<180&&y<=3
 
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
-const byRiver:Seen=(x,z,y)=>x< -100&&z< -470&&y<=3
+const byRiver:Seen=(x,z,y)=>x< -100&&z<(x< -200?-430:-470)&&y<=3
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
 
 const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
@@ -69,11 +69,13 @@ export const blocks:readonly Block[]=[
   ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
   ...each('Puente Grau oeste',river),
-  ...each('Bajada a La Marina',(x,z)=>x< -180&&z< -470),
+  ...each('Bajada a La Marina',(x,z)=>x< -180&&z< -430),
+  ...each('Calle Villalba',river),
+  {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
-  {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -470},
-  {name:'Río Chili',seen:(x,z)=>x< -180&&z< -470},
-  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -470},
+  {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430},
+  {name:'Río Chili',seen:(x,z)=>x< -180&&z< -430},
+  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -430},
   {name:'Parque del Puente Grau',seen:river},
   {name:'Riberas lejanas',seen:river},
   {name:'La Compañía',seen:southSide},

@@ -43,7 +43,10 @@ test('the ground meets the plan along the open edges',()=>{
   for(const [line,level] of [[P.northSide,P.slope],[P.southSide,P.hill]]){
     const l=P.measure(line)
     for(let s=3;s<l-3;s+=6){
-      const a=P.along(line,s),x=a.x-a.tz*.9,z=a.z+a.tx*.9,y=level(x,z),got=under(x,z,y+1.4)
+      const a=P.along(line,s)
+      // ENV_80. The park road leaves here.
+      if(line===P.southSide&&a.z>L.mouthOfLoop[0][1]-1&&a.z<L.mouthOfLoop[1][1]+1)continue
+      const x=a.x-a.tz*.9,z=a.z+a.tx*.9,y=level(x,z),got=under(x,z,y+1.4)
       assert.ok(got!==undefined&&Math.abs(got-y)<.5,`${x.toFixed(1)} ${z.toFixed(1)}: ${got} against ${y}`)
       assert.ok(Math.abs(L.land(a.x,a.z)-L.avenueHeight(a.x,a.z))<.25,`${a.x} ${a.z}`)
     }

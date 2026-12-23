@@ -6,6 +6,7 @@
 import {BufferGeometry,Group,Mesh,type Material,type MeshStandardMaterial} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clamp01} from '../elevations'
+import {openedVillalba} from './mode'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {avenueHeight,avenueStreet,land,near,outline,road,southEnd,toRiver,waterLevel,type Pair} from './layout'
 import {beside,brush,chance,earth,grove,hill,hillEnd,inside,lawn,mix,smooth,terrace,white,type Brush,type Grove,type Level} from './park'
@@ -60,9 +61,10 @@ function top(stone:MeshStandardMaterial,m:Brush,g:Grove){
 
 // ---- The city behind the hillside
 function city(m:Brush){
-  for(const [j,[x,left]] of ([[-241,true],[-223,false],[-216,true],[-198,false],[-191,true],[-158,false],[-152,true],[-134,false]] as const).entries())
+  for(const [j,[x,left]] of ([[-241,true],[-223,false],[-216,true],[-198,false],[-191,true],[-158,false],[-152,true],[-134,false]] as const).entries())if(j||!openedVillalba)
     terrace(m,[[x,j?-532:-509],[x,-344]],{seed:700+j*41,ground:()=>road-.03,left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
   m.ground([-252,-125,-541,-326],21,()=>1,()=>road-.03,earth,'road')
+  if(openedVillalba)m.ground([-266,-252,-466,-400],14,()=>1,()=>road-.03,earth,'road')
 }
 
 // ---- La Marina to the south

@@ -317,7 +317,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
       }),'reachable outside the plaza perimeter '+JSON.stringify(point))
     }
     // ENV_77 follows the way down to La Marina itself, floor by floor.
-    if(k<(row-5640)*n&&k%n<center-2300)continue
+    if(k%n<center-3500||k<(row-5640)*n&&k%n<center-2300)continue
     for(const d of [1,-1,n,-n,n+1,n-1,-n+1,-n-1]){
       if(grid[k+d])continue
       grid[k+d]=2

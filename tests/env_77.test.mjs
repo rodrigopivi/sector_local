@@ -99,9 +99,10 @@ test('names tell the bridge from the road under it',()=>{
   assert.equal(marketName(-200,-555),'Calle Puente Grau')
 })
 test('slopes stay gentle along the roads',()=>{
-  for(const line of Object.values(m.lines))for(let i=1;i<line.length;i++){
+  // ENV_80. The road round the park has less room for the same climb.
+  for(const [name,line] of Object.entries(m.lines))for(let i=1;i<line.length;i++){
     const [a,b,c]=line[i-1],[d,e,f]=line[i]
-    assert.ok(Math.abs(f-c)/Math.hypot(d-a,e-b)<.067,`${d} ${e}`)
+    assert.ok(Math.abs(f-c)/Math.hypot(d-a,e-b)<(name==='loop'?.09:.067),`${d} ${e}`)
   }
 })
 test('residents keep to the sidewalks and never go under the bridge',()=>{

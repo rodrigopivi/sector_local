@@ -27,7 +27,7 @@ import { cathedral } from './cathedral'
 import {opened} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
-import {openedChili} from './chili/mode'
+import {openedChili,openedVillalba} from './chili/mode'
 import {placeOn} from './places'
 import {sight} from './blocks'
 import {compact} from './compact'
@@ -124,9 +124,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_77. Puente Grau over the river, and La Marina under it.
   const over=openedChili?await Promise.all([import('./chili/build'),import('./bridge/bridge'),import('./chili/layout'),import('./chili/water'),import('./chili/banks'),import('./chili/park'),import('./chili/far')]):undefined
   const chili=over?.[0].chiliBuildings(sillar)
+  // ENV_80. The corner of Villalba.
+  const corner=openedVillalba?(await import('./villalba/build')).villalba():undefined
   const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[])])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(corner?.lights??[])])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
@@ -143,7 +145,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   if(jerusalen)scene.add(jerusalen.group)
   if(moran)scene.add(moran.group)
   if(grau)scene.add(grau.group)
-  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar)]:[]
+  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
   if(chili)scene.add(chili.group,...riverside)
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
