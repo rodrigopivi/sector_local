@@ -13,7 +13,7 @@ type Part={material:string,smooth:boolean,position:number[],index:number[]}
 const stone=255,joinery=128,metal=192
 /** Tint, height of a course in centimetres, how dirty it gets, how pale its joints are, and the byte that tells the game's stone what it is. */
 const tints:Record<Finish,readonly [number,number,number,number,number]>={
-  wall:[0xe0dcd6,36,1,.75,stone],dressed:[0xe2dfde,0,.75,0,stone],carved:[0xdedad8,0,.6,0,stone],paving:[0x8c8b8b,24,.5,.9,stone],dark:[0x14120f,0,0,0,stone],
+  wall:[0xe0dcd6,36,1,.75,stone],dressed:[0xece6dc,0,.75,0,stone],carved:[0xece6dc,0,.6,0,stone],paving:[0x8c8b8b,24,.5,.9,stone],dark:[0x14120f,0,0,0,stone],
   iron:[0x202020,0,0,0,metal],wood:[0x2b1f1a,0,0,0,joinery],red:[0xc27450,0,.6,0,stone],white:[0xe6e2dc,0,.4,0,stone],plaster:[0x6b655e,0,.6,0,stone],
 }
 /** Block courses, pits and damp drawn in the shader, as on Santa Catalina (DCC_19). They cost no triangles. */

@@ -34,21 +34,26 @@ Photographs, from the top: `street` by Valentin Ramirez, `overview` by Pburka, `
 
 Still plain, as in DCC_22: the panels and bosses over the street windows, the spouts, the wall on Simón Bolívar, the front east of the first window, the back. Still a guess: night lamps, roof, passage vault, coping of the patio.
 
-## Wall colour in the shade
+## Stone colours in the shade
 
-The front faces north and is in shade all day. In the daylight of the game its plain wall looked blue-violet. The wall tint went from `0xd9dbde` to `0xe0dcd6`. No other colour changed for this.
+The front faces north and is in shade all day. In the daylight of the game its plain wall looked blue-violet, and the doorway was slightly darker than the wall. Both are now warmer and lighter, and **the doorway is a touch paler than the wall**.
 
-![The house in the game, wall before and now](shade.jpg)
-
-These are pictures of the unfinished ENV_83 game, copied with this module in it. Mean colour on screen in the first view, WebGPU (WebGL 2 gave the same):
-
-| | Red, green, blue | Brightness |
+| Finish in `house.ts` | Before | Now |
 |---|---|---|
-| Wall before | 110, 109, 118 | 110 |
-| Wall now | 119, 110, 108 | 112 |
-| Doorway, side posts, unchanged | 115, 106, 111 | 108 |
+| `wall` | `0xd9dbde` | `0xe0dcd6` |
+| `dressed`: doorway, window frames, spouts | `0xe2dfde` | `0xece6dc` |
+| `carved`: carving | `0xdedad8` | `0xece6dc` |
 
-**The doorway is not paler than the wall in the shade.** It was already slightly darker by this measure, and now looks a little violet beside the wall. That needs a change to the doorway tint, which was outside the request. In a trial, `0xece6dc` for `dressed` and `carved` gave 128, 116, 109.
+![The house in the game: before, now by day, now at night, on both renderers](shade.jpg)
+
+These are pictures of the unfinished ENV_83 game, copied with this module in it. Mean colour on screen by day in the first view, the same on WebGPU and WebGL 2:
+
+| | Red, green, blue before | Brightness before | Red, green, blue now | Brightness now |
+|---|---|---|---|---|
+| Wall | 110, 109, 118 | 110 | 119, 110, 108 | 112 |
+| Doorway, side posts | 115, 106, 111 | 108 | 128, 116, 109 | 118 |
+
+At night the lamps decide: the lit wall and the carving are bright, and the side posts stay darker between them, as before.
 
 ## The module
 
