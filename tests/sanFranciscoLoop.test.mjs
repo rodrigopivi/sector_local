@@ -22,23 +22,7 @@ for(const reverse of [false,true])for(const input of ['keyboard','touch'])for(co
   })
 }
 
-// CORE_33, ENV_72: Moral and Ugarte continue east to Jerusalén. The rails there are tested in env_69 and env_72.
-for(const end of district.closures.filter(e=>e.id.endsWith('-east')&&e.id!=='moral-east'&&e.id!=='ugarte-east')){
-  test(end.id+' holds a sprint jump and permits retreat across all lanes',()=>{
-    const sign=end.id.endsWith('east')?1:-1
-    for(const z of [end.lo+1,(end.lo+end.hi)/2-1.2,(end.lo+end.hi)/2,end.hi-1]){
-      const p=createTraversal(bays,floor,{x:end.at-3*sign,z})
-      for(let i=0;i<40;i++){
-        p.step(1/30,sign,0,true,i===4)
-        assert.ok((end.at-p.feet.x)*sign>=.679,'escaped '+end.id)
-      }
-      assert.ok((end.at-p.feet.x)*sign<.70,'missed rail '+z)
-      for(let i=0;i<20;i++)p.step(1/30,-sign,0,true)
-      assert.ok((end.at-p.feet.x)*sign>2)
-    }
-  })
-}
-
+// The three east ends are open. The rails past them are tested in env_69, env_72 and env_73.
 test('garden fence, Zela fence and closed church hold from the new treads',()=>{
   for(const [x,z,dx,dz,edge] of [[52,-448,1,0,55.2],[58,-448,-1,0,55.2],[60,-435,0,-1,-438.1],[69,-450,0,-1,-453.65]]){
     const p=createTraversal(bays,floor,{x,z})

@@ -3,7 +3,7 @@ import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade
 import {district,routeBase,districtFloor,gardenLevel,precinct,frontageCount,walls,type BuilderInput,type BuilderOutput} from './contracts'
 import {frontages as buildFrontages} from './frontages'
 import {buildChurch} from './church'
-import {opened,openedNorth} from '../jerusalen/mode'
+import {opened,openedNorth,openedZela} from '../jerusalen/mode'
 import {buildFurniture} from './furniture'
 import {buildPark,parkCircuit} from './park'
 import {streetLevel} from '../passageLayout'
@@ -89,7 +89,7 @@ function perimeter({stone,layout}:BuilderInput){
   seam.position.set(57.59,3.38,-126)
   group.add(seam)
   for(const c of layout.crossings)for(const end of c.closures){
-    if(end.at<c.zone.x0||(opened&&end.id==='moral-east')||(openedNorth&&end.id==='ugarte-east'))continue
+    if(end.at<c.zone.x0||(opened&&end.id==='moral-east')||(openedNorth&&end.id==='ugarte-east')||(openedZela&&end.id==='zela-east'))continue
     const backdrop=new Mesh(new BoxGeometry(1,8.1,16),stone)
     backdrop.position.set(end.at+6,4,c.z)
     group.add(backdrop)
