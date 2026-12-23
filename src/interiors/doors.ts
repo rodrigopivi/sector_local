@@ -1,14 +1,15 @@
 // ENV_60. The first door that opens: the pilot cafe on Pasaje de la Catedral.
-// Loaded only behind ?interiors. The plan is ENV_59's, left bare. Its room,
-// heights, lamps, finishes and leaves are invented, not surveyed.
+// Loaded only behind ?interiors. This file has the bare room and its door;
+// ENV_61 furnishes it in cafe.ts and lights it in shelter.ts. Its room,
+// heights, finishes and leaves are invented, not surveyed.
 import {
-  BoxGeometry,BufferGeometry,Color,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,MeshStandardNodeMaterial,
-  SphereGeometry,type Material,type MeshStandardMaterial,type Object3D,
+  BoxGeometry,BufferGeometry,Color,Float32BufferAttribute,Group,Mesh,MeshStandardNodeMaterial,PlaneGeometry,
+  type Material,type MeshStandardMaterial,type Object3D,
 } from 'three/webgpu'
-import {diffuseColor,normalWorld,positionWorld,vec3} from 'three/tsl'
+import {float,fwidth,materialColor,uv,vec2} from 'three/tsl'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cafe,cafeSite,carve,interior,outline,type Interior,type Plan} from './layout'
-import {fixtures} from '../fixtureLight'
+import {daylight,doorway,indoors,lamplight,vault,vaultAt} from './shelter'
 import {streetBatch} from '../streetFacade'
 import type {Block,Threshold} from '../traversal'
 
@@ -78,17 +79,22 @@ export function createDoor(place:Interior,id=ID){
 }
 
 /** Everything the player code needs of the cafe. Nothing here draws. */
-export function openCafe(){
-  const place=interior(barePlan,cafeSite),door=createDoor(place),landing=place.landing(ID)
+export function openCafe(plan:Plan=barePlan){
+  const place=interior(plan,cafeSite),door=createDoor(place),landing=place.landing(ID)
   // Set once there is a scene: who else is about, and how to redraw the leaves.
   const live={crowd:():Person[]=>[],draw(){}}
   const threshold:Threshold={
     cut:wall=>{
-      const {left,right,far,near}=outline(barePlan),{x,z}=cafeSite
+      const {left,right,far,near}=outline(plan),{x,z}=cafeSite
       return carve(wall,[{left:left+x,right:right+x,far:far+z,near:near+z}])
     },
-    blocks:[...place.walls,...door.blocks],
-    ground:place.ground,overhead:place.overhead,landing,
+    blocks:[...place.walls,...door.blocks,...place.fixtures],
+    ground:place.ground,landing,
+    overhead(p){
+      const y=place.overhead(p)
+      return y===vault.crown?vaultAt(p.x):y
+    },
+    acoustics:p=>({shelter:indoors(p),door:door.amount,x:cafeSite.x,z:cafeSite.z}),
     offer(feet){
       const {u,v}=place.local(feet)
       if(Math.abs(u)>1.3 || v>2 || v< -3.4)return
@@ -107,21 +113,17 @@ export function openCafe(){
   return {place,door,threshold,live}
 }
 
-// Two globes under the ceiling. Their light is computed on the room's own
-// surfaces, like the street lamps: a real light would touch every material.
-const lamps=[-128.4,-132.3].map(z=>({x:10.25,y:4.78,z}))
-function lamplight(){
-  const warm=vec3(1,.68,.4)
-  const pool=lamps.map(l=>{
-    const to=vec3(l.x,l.y,l.z).sub(positionWorld),d2=to.dot(to)
-    return normalWorld.dot(to.normalize()).max(0).mul(.8).add(.2).mul(d2.add(2.2).reciprocal())
-  }).reduce((a,b)=>a.add(b))
-  // By day the lamps only help. At night they are the light of the room.
-  return diffuseColor.rgb.mul(warm).mul(pool).mul(fixtures.mul(4.2).add(1.6))
+// Courses of dressed sillar, .42 m high and .84 m long, drawn as fine joints.
+type F=ReturnType<typeof float>
+function ashlar(){
+  const at=uv().mul(vec2(3/.84,3/.42)),row=at.y.floor(),u=at.x.add(row.mod(2).mul(.5))
+  const wide=fwidth(at).add(vec2(.011,.022)),edge=(v:F,w:F)=>v.fract().sub(.5).abs().smoothstep(float(.5).sub(w),.5)
+  const tone=u.floor().mul(12.98).add(row.mul(78.2)).sin().mul(437.5).fract()
+  return edge(float(u),wide.x).max(edge(float(at.y),wide.y)).mul(-.3).add(1).mul(tone.mul(.13).add(.9))
 }
 function finish(source:Maps){
   const m=new MeshStandardNodeMaterial({map:source.map,normalMap:source.normalMap,roughnessMap:source.roughnessMap,vertexColors:true,metalness:0})
-  m.emissiveNode=lamplight()
+  m.emissiveNode=lamplight();m.aoNode=daylight
   return m
 }
 
@@ -137,7 +139,18 @@ function box(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number,tint:nu
   return g.setAttribute('color',new Float32BufferAttribute(rgb,3))
 }
 
-/** The bare room, its lamps and the two leaves. */
+/** The shallow vault, seen from below. */
+function ceilingVault(x0:number,x1:number,z0:number,z1:number,tint:number){
+  const g=new PlaneGeometry(1,1,20,1),p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=g.getAttribute('uv'),c=new Color(tint),rgb:number[]=[]
+  for(let i=0;i<p.count;i++){
+    // Right to left along X, so that the faces look down.
+    const x=x1+(x0-x1)*(i%21)/20,z=i<21?z0:z1,e=.01,slope=(vaultAt(Math.min(x1,x+e))-vaultAt(Math.max(x0,x-e)))/(Math.min(x1,x+e)-Math.max(x0,x-e)),l=Math.hypot(1,slope)
+    p.setXYZ(i,x,vaultAt(x),z);n.setXYZ(i,slope/l,-1/l,0);uv.setXY(i,z/3,x/3);rgb.push(c.r,c.g,c.b)
+  }
+  return g.setAttribute('color',new Float32BufferAttribute(rgb,3))
+}
+
+/** The bare room and the two leaves. */
 export function buildCafe({place,door,live}:ReturnType<typeof openCafe>,scene:Object3D,stone:Maps,paving:Maps,facade:Material){
   const group=new Group()
   group.name='Café del pasaje'
@@ -153,16 +166,16 @@ export function buildCafe({place,door,live}:ReturnType<typeof openCafe>,scene:Ob
   // Back of the street wall around the opening, and the ceiling.
   shell.push(box(x0,a,y-.1,ceiling,z1,face,plaster,3),box(b,x1,y-.1,ceiling,z1,face,plaster,3),
     box(a,b,stoneHead,ceiling,z1,face,plaster,3),
-    box(x0-place.plan.wall,x1+place.plan.wall,ceiling,roof,z0-place.plan.wall,face,0xd9cbb2,3))
+    box(x0-place.plan.wall,x1+place.plan.wall,ceiling,roof,z0-place.plan.wall,face,0xd9cbb2,3),
+    ceilingVault(x0,x1,z0,face,0xe2d7c0))
   const walls=new Mesh(mergeGeometries(shell),finish(stone))
+  walls.material.colorNode=materialColor.mul(ashlar())
   walls.name='Café · muros'
   walls.castShadow=walls.receiveShadow=true
   const floor=new Mesh(mergeGeometries([box(x0,x1,y-.1,y,z0,z1,0xc9b9a4,5.6),box(a,b,y-.1,y,z1,z,0xe5dccd,5.6)]),finish(paving))
   floor.name='Café · piso'
   floor.receiveShadow=true
-  const bulbs=new Mesh(mergeGeometries(lamps.map(l=>new SphereGeometry(.13,16,10).translate(l.x,l.y,l.z))),new MeshBasicMaterial({color:0xffe2b0}))
-  bulbs.name='Café · lámparas'
-  group.add(walls,floor,bulbs)
+  group.add(walls,floor)
 
   // Each leaf is drawn around its own hinge, closed, in the facade's joinery.
   const wood=0x40494c,iron=0x292929,half=(opening.right-opening.left-opening.leaves!.thick)/2
@@ -193,6 +206,7 @@ export function buildCafe({place,door,live}:ReturnType<typeof openCafe>,scene:Ob
   frame.name='Café · travesaño'
   group.add(frame)
   function draw(){
+    doorway.value=door.amount
     for(const {leaf,side} of pivots)leaf.rotation.y=-side*door.amount*Math.PI/2
   }
   draw()
