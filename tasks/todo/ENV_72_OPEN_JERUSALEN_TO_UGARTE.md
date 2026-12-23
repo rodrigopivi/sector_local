@@ -1,0 +1,22 @@
+# ENV_72 — Open Jerusalén to Ugarte
+
+Milestone: A3
+Depends on: GEO_12, CORE_34, REF_15
+Priority: optional
+Owner: unassigned
+Writes: src/jerusalen, src/crossStreets, src/barriers.ts, src/traversal.ts, src/rain.ts, src/pedestrians.ts, src/plaza.ts, src/places.ts, references/expansion/jerusalen, tests/env_72.test.mjs, tasks/evidence/ENV_72
+Blocked by: none
+
+## Outcome
+
+Open Jerusalén from Moral to Ugarte and the east end of Ugarte (JE2 and UGE in [REF_11](../evidence/REF_11/README.md)): 221 m of new street and one more walking loop. Rodrigo approved it as the next part of the map on 23 December 2026.
+
+## Acceptance
+
+- [ ] Map street edges and corners from the open data first. The map shows only 5.4 m between buildings near (188, -204). Treat that as doubtful until a photograph shows it, and record the width used.
+- [ ] Walk and ride the new loop both ways. Check collision, rails, rain, residents and lamps at both joins. Keep an off switch that gives the previous map exactly.
+- [ ] Heights stay provisional and are marked so. Compare cost with the previous build on both renderers. Run npm test and let Rodrigo judge the picture.
+
+## Evidence and handoff
+
+Pending. Save the tested revision, checks, measurements, limitations and next integration step in `tasks/evidence/ENV_72/README.md`.
