@@ -7,6 +7,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import type {pedestrians} from '../pedestrians'
 import type {Block} from '../traversal'
 import {district} from './contracts'
+import {opened} from '../jerusalen/mode'
+import {trafficStart} from '../jerusalen/layout'
 
 type Crowd=Pick<ReturnType<typeof pedestrians>,'crossings'|'people'>
 type Point={x:number,z:number}
@@ -19,7 +21,7 @@ export function moralFlow({crossings,people}:Crowd){
   const c=crossings.list.find(c=>c.id==='moral')
   if(!c || c.traffic?.direction.x!==-1 || c.traffic.direction.z!==0)return
   const {road,conflict}=c
-  const z=road.z0+1.8,start=road.x1+9,end=westExit-9
+  const z=road.z0+1.8,start=(opened?trafficStart:road.x1)+9,end=westExit-9
   const box:Block={x:start,z,w:half,d:width,c:1,s:0,top:district.section(z).street+1.55}
   let active=false,held=false,delay=3,index=0,speed=0
   function hold(on:boolean){
@@ -189,7 +191,7 @@ export function moralTraffic(crowd:Crowd){
   // Recesses behind the playable rails mask arrivals at the map backdrops.
   const ends=batch()
   for(const s of [-1,1]){
-    const x=s===1?road.x1:westExit,y=base(x,z)
+    const x=s===1?(opened?trafficStart:road.x1):westExit,y=base(x,z)
     ends.box(x+s*3,y-.09,z,6,.17,4,0x48464a)
     for(const k of [-1,1])ends.box(x+s*3,y+1.4,z+k*1.85,6,2.8,.45,0xbcb0a2)
     ends.box(x+s*3,y+3.55,z,6,1.6,4.2,0xd7ccba)

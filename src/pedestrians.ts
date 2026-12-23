@@ -1,5 +1,7 @@
 import {marketRoutes,marketWalkers,marketSeats,shoppers} from './mercaderes/life'
 import {westRoutes,westWalkers} from './santaCatalina/walkers'
+import {opened} from './jerusalen/mode'
+import {jerusalenRoutes,jerusalenWalkers} from './jerusalen/walkers'
 import {cathedralLift} from './elevations'
 import {
   type BufferGeometry,
@@ -175,7 +177,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const random=seeded(seed),local=seeded(seed+101)
   const rnd=(p:Person)=>p.district?local():random()
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
-  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   const held=new Set<string>()
   const spots=market?[...BENCH_SPOTS,...marketSeats]:BENCH_SPOTS
   const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
@@ -355,6 +357,11 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       people.push(p)
     }
     for(const p of people.slice(startIndex))p.market=true
+  }
+  if(district && market && opened){
+    // Appended last, so everyone in the ordinary map keeps their looks and path.
+    const adults=looks(jerusalenWalkers.length*2,seed+1201).filter(l=>l.age>=18)
+    jerusalenWalkers.forEach((w,i)=>addWalker(w,adults[i]!,local))
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){

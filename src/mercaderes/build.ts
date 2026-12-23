@@ -5,6 +5,7 @@ import {shopSigns} from '../santaCatalina/shops'
 import {cornerWrap,streetLevel} from '../passageLayout'
 import {clearWidth,seam} from './layout'
 import {market,runs,marketRoute} from './route'
+import {opened} from '../jerusalen/mode'
 import {customFront,parcels} from './frontages'
 
 // Fill the cut in terraces.cobbles and extend the view past the rail.
@@ -85,7 +86,7 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
         // Keep the buried mass behind the side street's door reveals.
         // The slanted end cap would otherwise cover the first bay.
         const depth=lot.style==='bank'?5.55:4.2
-        const west=market.crossings.some(c=>c.x1===lot.start)?1.6:.035
+        const west=market.crossings.some(c=>(lot.side==='north'?c.north1:c.x1)===lot.start)?1.6:.035
         const east=j.x0===lot.end?1.6:.035
         const shift=Math.sign(nz)*(west-east)/2
         masonry.box(x-nx*depth+nz*shift,h/2-.2,z-nz*depth-nx*shift,nx,nz,width-west-east,h,6,color,'ashlar')
@@ -108,15 +109,16 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
     // frame views past the barriers, including both sides of Colón.
     for(const sign of [-1,1]){
       const side=sign===1?'north':'south'
-      for(const x of [j.x0,j.x1]){
-        const nx=x===j.x0?1:-1
+      for(const edge of [j.x0,j.x1]){
+        const nx=edge===j.x0?1:-1,x=edge===j.x1&&sign===1?j.north1:edge
         const start=market.section(j.terminal?Math.min(x,j.x):x)[side],end=sign===1?j.z0:j.z1
         const lot=lots.find(p=>p.side===side && (p.start===x || p.end===x))
         if(lot?.style!=='iron'){
           front(x,(start+end)/2,nx,0,Math.abs(end-start),lot?.h && lot.h>=6?Math.max(lot.h,7.4):lot?.h??9.2,
             (lot?.seed??8)+2,true,0,lot?.color??0xedd9b8)
         }
-        front(x,end-sign*17,nx,0,34,7.6,index+13,false)
+        // Jerusalén continues here once it is open.
+        if(!(opened&&index===0&&sign===1))front(x,end-sign*17,nx,0,34,7.6,index+13,false)
       }
       if(j.terminal)front(j.x1+31,market.section(j.x)[side],0,sign,62,9.6,sign+9,false)
     }
