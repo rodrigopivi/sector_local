@@ -163,17 +163,20 @@ export function streetBatch(detailed=false,glazing=false){
     for(let j=0;j<4;j++)indices.push(start+j,start+(j+1)%4,start+4)
   }
   /** A modelled part in the same draw, stretched along the wall and upwards. */
-  function form(part:Form,x:number,y:number,z:number,nx:number,nz:number,wide:number,tall:number,tint:number,kind:'upright'|'level'|'iron'|'plain'='upright'){
+  function form(part:Form,x:number,y:number,z:number,nx:number,nz:number,wide:number,tall:number,tint:number,kind:'upright'|'level'|'iron'|'plain'|'relief'='upright'){
     const first=xyz.length/3,{position:p,normal:n}=part
     color.setHex(tint)
-    const cut={upright:timber,level:crossGrain,iron:forged,plain:255}[kind]
+    const cut={upright:timber,level:crossGrain,iron:forged,plain:255,relief:timber}[kind]
     for(let i=0;i<p.length;i+=3){
       const u=p[i]!*wide,Y=y+p[i+1]!*tall,v=p[i+2]!
       const a=n[i]!/wide,c=n[i+1]!/tall,b=n[i+2]!,length=Math.hypot(a,b,c)
       const X=x+u*nz+v*nx,Z=z-u*nx+v*nz
       xyz.push(X,Y,Z)
       normals.push((a*nz+b*nx)/length,c/length,(-a*nx+b*nz)/length)
-      rgba.push(Math.round(color.r*255),Math.round(color.g*255),Math.round(color.b*255),255)
+      // Shallow panels vanish in shade, where light comes from everywhere. Give
+      // their edges the sky above and the street below, and the board its hollows.
+      const shade=kind!=='relief'?1:b<.9*length?.72+.5*c/length:v<.004?.8:1.1
+      rgba.push(...[color.r,color.g,color.b].map(q=>Math.min(255,Math.round(q*shade*255))),255)
       uv.push((Math.abs(a)>Math.abs(b)?v:u)/3+x*.23,(Math.abs(c)>.8*length?v:Y)/3+z*.13)
       if(detailed)finish.push(255,255,0,cut)
     }

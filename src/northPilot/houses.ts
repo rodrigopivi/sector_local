@@ -13,12 +13,16 @@
 import type {shopSigns} from '../santaCatalina/shops'
 import type {Form,StreetBatch} from '../streetFacade'
 import kit from './balcony.json'
+import doorKit from './doorway.json'
 import {band,cornice,elevation,plinth,writer,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
 
 /** DCC_14. The timber balcony modelled in Blender. ?balcony=old draws the plain one, for comparison. */
 export const modelledBalcony=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('balcony')!=='old'
 const parts=kit as unknown as Readonly<Record<'foot'|'cap'|'shaft'|'baluster'|'rib'|'rail'|'skirt'|'eaves'|'ceiling'|'scallop'|'tile',Form>>
 const honey=0x87553a,pale=0xcfa68c
+/** DCC_15. The doorways of references/doorways, modelled in Blender. ?doors=old draws the plain ones, for comparison. */
+export const modelledDoors=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('doors')!=='old'
+const doorParts=doorKit as unknown as Readonly<Record<'leafA'|'leafB'|'fluted'|'capA'|'capB'|'guardL'|'guardR',Form>>
 
 export type Style='pilaster'|'sillar'|'weathered'|'iron'|'hostel'|'timber'|'stucco'
 type Rule={
@@ -69,7 +73,20 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
   const joints=list.slice(1).map(i=>end+i*pitch)
   const base=(height:number,color:number,openings:Opening[])=>
     plinth(W,height,color,flush,openings.map(o=>o.bottom<.2?{...o,bottom:0}:o))
+  const modelled=modelledDoors()
+  const put=(part:Form,u:number,y:number,v:number,wide:number,tall:number,color:number,kind:'upright'|'level'|'iron'|'plain'|'relief'='upright')=>{
+    const p=W.world(u,y,v)
+    m.form(part,p.x,p.y,p.z,p.nx,p.nz,wide,tall,color,kind)
+  }
   const pilaster=(u:number,from:number,to:number,width:number,color:number,foot?:number)=>{
+    if(modelled&&(h.style==='pilaster'||h.style==='sillar')){
+      const flutes=h.style==='pilaster',wide=width/.38,cap=flutes?.34:.46
+      if(flutes)put(doorParts.fluted,u,from,.02,wide,to-cap-from,color,'plain')
+      else W.piece(u,(from+to-cap)/2,.055,width,to-cap-from,.11,color)
+      put(flutes?doorParts.capA:doorParts.capB,u,to-cap,.02,wide,1,color,'plain')
+      if(foot!==undefined)W.piece(u,from/2,.14,width+.1,from,.26,foot,'plinth')
+      return
+    }
     W.piece(u,(from+to)/2,.09,width,to-from,.14,color)
     W.piece(u,to-.09,.13,width+.14,.18,.24,color)
     W.piece(u,to-.3,.115,width+.07,.07,.19,color)
@@ -151,10 +168,6 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
 
   /** The balcony of the photograph, from its modelled parts. The deck is at y. */
   const timberBalcony=(y:number)=>{
-    const put=(part:Form,u:number,h:number,v:number,wide:number,tall:number,color:number,kind?:'upright'|'level'|'iron'|'plain')=>{
-      const p=W.world(u,h,v)
-      m.form(part,p.x,p.y,p.z,p.nx,p.nz,wide,tall,color,kind)
-    }
     const from=.03,to=L-.03,span=to-from,v=1.02,ledge=y+.34,hand=y+.98
     // Floor with its boards, skirt and the ribbed board over it.
     W.piece(L/2,y-.18,.5,span-.02,.28,1,walnut)
@@ -193,15 +206,25 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     W.piece(L/2,H+.2,.35,span,.1,1.1,0x4a3a34)
   }
   const fit=(openings:Opening[])=>{doors(openings);stock(openings)}
+  /** The doorway of the photograph: two leaves to the lintel, set back in the stone, and guard stones. */
+  const doorway=(o:Opening,leaf:Form,color:number)=>{
+    const tall=o.top-o.bottom
+    W.piece(o.u,o.bottom+tall/2,-.33,o.w,tall,0,shadow)
+    for(const s of [-1,1])put(leaf,o.u+s*o.w/4,o.bottom,-.3,o.w/2-.014,tall/3.1,color,'relief')
+    W.piece(o.u+.11,o.bottom+1.12,-.275,.05,.09,.03,iron)
+    put(doorParts.guardL,o.u-o.w/2,o.bottom-.06,.02,1,1,basalt,'plain')
+    put(doorParts.guardR,o.u+o.w/2,o.bottom-.06,.02,1,1,basalt,'plain')
+  }
   switch(h.style){
     case 'pilaster':{
       const low:Opening[]=list.map(i=>i===h.entry
-        ?{u:at(i),w:wide(2),bottom:step,top:3.5,kind:'door',surround:'none',lit:lit(i)}
+        ?{u:at(i),w:wide(2),bottom:step,top:3.5,kind:modelled?'blind':'door',surround:'none',lit:lit(i)}
         :{u:at(i),w:wide(1.45),bottom:1.1,top:3.45,kind:'window',grille:'cage',surround:'none',ledge:basalt,lit:lit(i)})
       for(const o of low)if(o.kind==='door')o.wood=timber
       elevation(W,[{y0:0,y1:H,openings:low}],tint,false,flush,r)
       base(.95,basalt,low)
       fit(low)
+      for(const o of low)if(o.kind==='blind')doorway(o,doorParts.leafA,[0x63382f,walnut][h.seed%2]!)
       const top=H-1.02
       for(const u of [.34,L-.34])pilaster(u,.95,top,.36,white,basalt)
       for(const u of joints)for(const s of [-1,1])pilaster(u+s*.37,.95,top,.34,white,basalt)
@@ -214,12 +237,13 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     }
     case 'sillar':{
       const low:Opening[]=list.map(i=>i===h.entry
-        ?{u:at(i),w:wide(2.1),bottom:step,top:3.5,kind:'door',surround:'moulded',lit:true}
+        ?{u:at(i),w:wide(2.1),bottom:step,top:3.5,kind:modelled?'blind':'door',surround:modelled?'none':'moulded',lit:true}
         :{u:at(i),w:wide(1.45),bottom:1,top:3.4,kind:'window',grille:'cage',surround:'none',lit:lit(i)})
       for(const o of low)if(o.kind==='door')o.wood=timber
       elevation(W,[{y0:0,y1:H,openings:low}],tint,true,flush,r)
       base(.8,basalt,low)
       fit(low)
+      for(const o of low)if(o.kind==='blind')doorway(o,doorParts.leafB,[honey,oak][h.seed%2]!)
       for(const u of [.32,...joints,L-.32])pilaster(u,.8,H-.45,.42,white,basalt)
       band(W,flush,3.86,.07,.14,.16,white)
       cornice(W,H,white,'moulded',flush)
