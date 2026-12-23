@@ -37,6 +37,33 @@ type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 export const cathedral=frontage('Cathedral')
 
+/** Edges of an upright wall block in world metres. */
+type Edges={left:number,right:number,far:number,near:number}
+/**
+ * ENV_60. One building part behind a door that opens. plaza.ts sets it only
+ * with ?interiors, before anything asks for collision or floor heights.
+ */
+export interface Threshold{
+  /** What is left of an older wall block around this building part. */
+  cut(wall:Edges):Edges[]
+  /** Walls and door leaves. The leaves move in place. */
+  readonly blocks:readonly Block[]
+  /** Floor and lowest thing overhead, or undefined outside. */
+  ground(p:Point):number|undefined
+  overhead(p:Point):number|undefined
+  /** Strip outside the door that bicycles stay out of. */
+  readonly landing:Block
+  /** What the interact action does from here, if anything. */
+  offer(feet:Point):{label:string,hint?:string}|undefined
+  toggle():void
+  /** Move the leaves clear of everyone. Returns whether they moved. */
+  step(dt:number,people:readonly (Point&{radius:number})[]):boolean
+  readonly moving:boolean
+}
+let threshold:Threshold|undefined
+export function openThreshold(next?:Threshold){threshold=next}
+export function currentThreshold(){return threshold}
+
 // Most points lie far from most rings. Residents ask for thousands of heights
 // when they choose a way, so rule those out by the ring's box first.
 const boxes=new WeakMap<number[][],readonly [number,number,number,number]>()
@@ -176,7 +203,9 @@ export function collisionLayout(bays:Counts,floor:number){
   for(const spot of posts)block(spot,.44,.44)
   for(const spot of terraceBlocks)block(spot,spot.width,spot.depth,spot.angle,spot.top+westGrade(spot.x,spot.z))
   for(const [l,r,f,n] of rearBlock)rect(l,r,f,n)
-  rect(lane.west,lane.east,-130,lane.shops+.23)
+  const shops={left:lane.west,right:lane.east,far:-130,near:lane.shops+.23}
+  for(const r of threshold?.cut(shops)??[shops])rect(r.left,r.right,r.far,r.near)
+  if(threshold)blocks.push(...threshold.blocks)
   for(const {x,z,outer} of approaches){
     const west=x<0
     rect(west?-77:x-.2,west?x+.2:86,z-15,z+.2)
@@ -277,6 +306,8 @@ export function groundSampler({bays,floor}=portalDimensions){
     return {...edge,stair:stairPlan(centers,pitch,floor)}
   })
   return function ground(p:Point):number|undefined{
+    const indoors=threshold?.ground(p)
+    if(indoors!==undefined)return indoors
     const routeY=districtFloor(p.x,p.z)
     if(routeY!==undefined)return routeY
     for(const edge of galleries){
@@ -310,6 +341,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
     stairPace=0
+    const indoors=threshold?.ground(p)
+    if(indoors!==undefined)return indoors
     const routeY=districtFloor(p.x,p.z)
     if(routeY!==undefined)return routeY
     // Switch the horizontal collision set halfway up each enclosed run.
@@ -478,5 +511,6 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The active collision floor can differ from the character's height on stairs.
   if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
+  if(threshold)Object.defineProperty(blocks,'overhead',{value:threshold.overhead})
   return {feet,step,stop,blocks,setObstacles,get airborne(){return !grounded},get pace(){return pace},get held(){return held}}
 }
