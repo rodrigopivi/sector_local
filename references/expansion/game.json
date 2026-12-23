@@ -1,0 +1,248 @@
+{
+ "note": "Snapshot of the game code. Distances in metres from the current closure along the candidate.",
+ "closures": [
+  {
+   "axis": "x",
+   "at": -65,
+   "lo": -74,
+   "hi": -55.8
+  },
+  {
+   "axis": "z",
+   "at": -82.1,
+   "lo": 180.4,
+   "hi": 189.8
+  },
+  {
+   "axis": "z",
+   "at": -48.5,
+   "lo": 180.4,
+   "hi": 189.8
+  },
+  {
+   "axis": "z",
+   "at": -80.9,
+   "lo": 303.2,
+   "hi": 313.6
+  },
+  {
+   "axis": "z",
+   "at": -47.3,
+   "lo": 303.2,
+   "hi": 313.6
+  },
+  {
+   "axis": "z",
+   "at": -80.7,
+   "lo": 426.8,
+   "hi": 437.2
+  },
+  {
+   "axis": "z",
+   "at": -47.1,
+   "lo": 426.8,
+   "hi": 437.2
+  },
+  {
+   "axis": "x",
+   "at": 549.1,
+   "lo": -67.94,
+   "hi": -58.34
+  },
+  {
+   "axis": "x",
+   "at": -64,
+   "lo": 43.3,
+   "hi": 57
+  },
+  {
+   "axis": "z",
+   "at": 64,
+   "lo": -56,
+   "hi": -44.3
+  },
+  {
+   "axis": "x",
+   "at": 74,
+   "lo": 48.3,
+   "hi": 58
+  },
+  {
+   "axis": "z",
+   "at": 64,
+   "lo": 58.4,
+   "hi": 66
+  },
+  {
+   "axis": "x",
+   "at": 90.12,
+   "lo": -189.8,
+   "hi": -180.8
+  },
+  {
+   "axis": "x",
+   "at": 91.22,
+   "lo": -312.3,
+   "hi": -303.3
+  },
+  {
+   "axis": "x",
+   "at": 92.85,
+   "lo": -436,
+   "hi": -427.4
+  },
+  {
+   "axis": "x",
+   "at": -77.6,
+   "lo": -190.7,
+   "hi": -179.7
+  },
+  {
+   "axis": "x",
+   "at": -77.6,
+   "lo": -293.9,
+   "hi": -282.9
+  },
+  {
+   "axis": "x",
+   "at": -77.6,
+   "lo": -495.1,
+   "hi": -484.1
+  },
+  {
+   "axis": "z",
+   "at": -501,
+   "lo": -63.6,
+   "hi": -50
+  }
+ ],
+ "park": {
+  "north": -483.9,
+  "west": 4.6,
+  "east": 82.84756097560975
+ },
+ "mercaderesEnd": 548.74,
+ "blocked": {
+  "JE1": [],
+  "JE2": [],
+  "JE3": [],
+  "JE4": [],
+  "MOE": [
+   {
+    "part": "San Francisco",
+    "from": 5.49,
+    "to": 6.5
+   }
+  ],
+  "UGE": [
+   {
+    "part": "San Francisco",
+    "from": 5.5,
+    "to": 6.5
+   }
+  ],
+  "ZEE": [
+   {
+    "part": "San Francisco",
+    "from": 5.48,
+    "to": 6.51
+   }
+  ],
+  "PSF": [
+   {
+    "part": "San Francisco",
+    "from": 0.3,
+    "to": 1.36
+   }
+  ],
+  "PGC": [],
+  "SCN": [
+   {
+    "part": "Santa Catalina",
+    "from": 10.98,
+    "to": 13.02
+   }
+  ],
+  "PGE": [],
+  "SAG": [
+   {
+    "part": "plaza corners and backdrop",
+    "from": 64.97,
+    "to": 66.38
+   }
+  ],
+  "BO1": [],
+  "MOW": [
+   {
+    "part": "Santa Catalina",
+    "from": 3.96,
+    "to": 6.05
+   }
+  ],
+  "BO2": [],
+  "UGW": [
+   {
+    "part": "Santa Catalina",
+    "from": 3.96,
+    "to": 6.04
+   }
+  ],
+  "BO3": [],
+  "ZEW": [
+   {
+    "part": "Santa Catalina",
+    "from": 3.97,
+    "to": 6.03
+   }
+  ],
+  "SUC": [],
+  "BGN": [
+   {
+    "part": "plaza corners and backdrop",
+    "from": 65.96,
+    "to": 67.39
+   }
+  ],
+  "LM1": [
+   {
+    "part": "plaza corners and backdrop",
+    "from": 7.99,
+    "to": 38
+   },
+   {
+    "part": "plaza corners and backdrop",
+    "from": 66.73,
+    "to": 68.14
+   }
+  ],
+  "LM2": [],
+  "LM3": [],
+  "AT1": [
+   {
+    "part": "plaza corners and backdrop",
+    "from": 0.33,
+    "to": 38.97
+   },
+   {
+    "part": "plaza corners and backdrop",
+    "from": 66.38,
+    "to": 67.85
+   }
+  ],
+  "AT2": [],
+  "AT3": [],
+  "PVC": [],
+  "COC": [],
+  "TRC": [],
+  "GMO": [
+   {
+    "part": "plaza corners and backdrop",
+    "from": 55.98,
+    "to": 57.5
+   }
+  ],
+  "SJ1": [],
+  "SJ2": [],
+  "PVE": []
+ }
+}
