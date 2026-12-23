@@ -8,7 +8,8 @@ import {attribute,positionWorld,texture,vec2} from 'three/tsl'
 import {arcadeGrain} from '../arcadeFinish'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {openedVillalba} from './mode'
-import {openedBolivar,openedBolognesi} from '../bolivar/mode'
+import {openedBolivar,openedBolognesi,openedMarina} from '../bolivar/mode'
+import {along as alongWay,half as wayHalf} from '../marina/plan'
 import {cornerHouse,villalbaEnds} from '../villalba/build'
 import {levelFrom} from '../villalba/plan'
 import {flatEdge,loopEdge,mouthOfLoop,villalbaWalls,avenueFromRoad,avenueHeight,avenueStreet,deck,deckFromRoad,deckHeight,deckWalls,lines,marinaWalls,mouths,near,northEdge,northKerb,onAvenue,onDeck,road,southEdge,southEnd,southKerb,widths,type Line} from './layout'
@@ -151,7 +152,13 @@ export function marina(){
   ribbon(W.map(q=>[at(q,half),at(q,0),at(q,-half),at(q,-half-kerbRun),at(q,-widths.river-.12)]),[paint.road,paint.road,paint.walk,paint.walk])
   // The park road leaves through a gap in this kerb.
   const gap=(q:{z:number})=>openedVillalba&&q.z>mouthOfLoop[0][1]-1.5&&q.z<mouthOfLoop[1][1]+1.5
-  const first=E.findIndex(gap),last=E.length-1-[...E].reverse().findIndex(gap),sides=first<0?[E]:[E.slice(0,first+1),E.slice(last)]
+  const first=E.findIndex(gap),last=E.length-1-[...E].reverse().findIndex(gap)
+  // ENV_87. And the three streets that come down from Villalba.
+  const mouths87=openedMarina?(['ugarte','moral','agustin'] as const).map(w=>{
+    const open=(q:typeof E[number])=>{const [x,z]=at(q,widths.park);return alongWay(w,x,z).d<wayHalf[w]+1.4}
+    return [E.findIndex(open),E.length-1-[...E].reverse().findIndex(open)] as const
+  }):[]
+  const cutsE=[...(first<0?[]:[[first,last] as const]),...mouths87],sides=[...cutsE.map(([a],i)=>E.slice(i?cutsE[i-1]![1]:0,a+1)),E.slice(cutsE.at(-1)?.[1]??0)]
   if(first<0)ribbon(E.map(q=>[at(q,widths.park+.2),at(q,half+kerbRun),at(q,half),at(q,0),at(q,-half)]),[paint.walk,paint.walk,paint.road,paint.road])
   else{
     for(const part of sides)ribbon(part.map(q=>[at(q,widths.park+.2),at(q,half+kerbRun),at(q,half)]),[paint.walk,paint.walk])
@@ -165,11 +172,19 @@ export function marina(){
       for(let i=2;i<ring.length;i++)triangle([ring[0]!,ring[i-1]!,ring[i]!],part===3,part===0?paint.road:paint.walk)
     },true)
   }
+  for(const [a,b] of mouths87){
+    const from=near('east',E[a]!.x,E[a]!.z).s,to=near('east',E[b]!.x,E[b]!.z).s,xs=[E[a]!.x,E[b]!.x],zs=[E[a]!.z,E[b]!.z]
+    const limit=(x:number,z:number)=>{const {d,s,side}=near('east',x,z);return Math.max(side>0?half-.03-d:9,d-widths.park-.06,from-s-.4,s-to-.4)}
+    cells(Math.floor(Math.min(...xs)),Math.ceil(Math.max(...xs))+8,Math.floor(Math.min(...zs))-6,Math.ceil(Math.max(...zs))+6,avenueFromRoad,limit,(ring,part)=>{
+      for(let i=2;i<ring.length;i++)triangle([ring[0]!,ring[i-1]!,ring[i]!],part===3,part===0?paint.road:paint.walk)
+    },true)
+  }
   // The grass between the roads, across from one kerb to the nearest point of the other.
+  const close=along('east',1)
   const rows=W.map(q=>{
     const a=at(q,half),k=at(q,half+kerbRun+.12)
     let best=E[0]!,d=Infinity
-    for(const e of along('east',1)){const [x,z]=at(e,-half),l=Math.hypot(x-a[0],z-a[1]);if(l<d){d=l;best=e}}
+    for(const e of close){const [x,z]=at(e,-half),l=Math.hypot(x-a[0],z-a[1]);if(l<d){d=l;best=e}}
     const c=at(best,-half-kerbRun-.12),b=at(best,-half)
     const mid=[.12,.3,.5,.7,.88].map(t=>[k[0]+(c[0]-k[0])*t,k[1]+(c[1]-k[1])*t] as const)
     return [a,at(q,half+kerbRun),k,...mid,c,at(best,-half-kerbRun),b]

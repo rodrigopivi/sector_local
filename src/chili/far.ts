@@ -7,10 +7,10 @@ import {BufferGeometry,Group,Mesh,type Material,type MeshStandardMaterial} from 
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {clamp01} from '../elevations'
 import {openedVillalba} from './mode'
-import {openedAgustin,openedBolognesi,openedCruzVerde,openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
+import {openedAgustin,openedBolognesi,openedCruzVerde,openedBolivar,openedMarina,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {behind,beyond,street as cityLevel} from '../bolivar/layout'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
-import {avenueHeight,avenueStreet,land,near,outline,road,southEnd,toRiver,waterLevel,type Pair} from './layout'
+import {avenueHeight,avenueStreet,land,near,outline,road,southEnd,toRiver,waterLevel,westTop,type Pair} from './layout'
 import {beside,brush,chance,earth,grove,hill,hillEnd,inside,lawn,mix,smooth,terrace,white,type Brush,type Grove,type Level} from './park'
 
 // ---- Fronts close enough to be seen in detail
@@ -69,7 +69,8 @@ function city(m:Brush){
   for(const [j,[x,left]] of ([[-241,true],[-223,false],[-216,true],[-198,false],[-191,true],[-158,false],[-152,true],[-134,false]] as const).entries())if(j||!openedVillalba)
     terrace(m,[[x,j?-532:-509],[x,openedAgustin?-28:openedMoralWest?-118:openedUgarteWest?-228:-344]],{seed:700+j*41,ground:level,...(clear?{clear}:{}),left:!left,deep:8.5,floors:s=>chance(s+.7)<.2?1:chance(s+.7)<.7?2:chance(s+.7)<.94?3:4})
   m.ground([-252,openedUgarteWest?-77:-125,-541,openedBolognesi?134:openedCruzVerde?100:openedAgustin?30:openedMoralWest?-112:openedUgarteWest?-222:-326],openedBolognesi?45:openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:21,()=>1,level,earth,'road')
-  if(openedVillalba)m.ground([openedBolognesi?-340:openedCruzVerde?-324:openedAgustin?-306:openedMoralWest?-294:-266,-252,-466,openedBolognesi?134:openedCruzVerde?100:openedAgustin?4:openedMoralWest?-130:openedUgarteWest?-277:-400],openedBolognesi?45:openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:14,()=>1,level,earth,'road')
+  if(openedMarina)m.ground([-266,-252,-466,-400.8],7,()=>1,level,earth,'road')
+  else if(openedVillalba)m.ground([openedBolognesi?-340:openedCruzVerde?-324:openedAgustin?-306:openedMoralWest?-294:-266,-252,-466,openedBolognesi?134:openedCruzVerde?100:openedAgustin?4:openedMoralWest?-130:openedUgarteWest?-277:-400],openedBolognesi?45:openedCruzVerde?32:openedAgustin?24:openedMoralWest?12:openedBolivar?7:14,()=>1,level,earth,'road')
 }
 
 // ---- La Marina to the south
@@ -130,9 +131,15 @@ function avenue(m:Brush,g:Grove){
 // ---- The west bank
 const oval={x:-503,z:-556,r:17}
 const fromOval=(x:number,z:number)=>Math.hypot(x-oval.x,z-oval.z)
+/** ENV_87. South of La Marina's old rail it comes down with the river. */
+export const southPlain:Level=(x,z)=>{
+  const {bank}=toRiver(x,z)
+  return bank<14.05&&z<149?land(x,z)-.3:mix(Math.min(land(x,z),westTop(z)),westTop(z),smooth((bank-14)/6))
+}
 /** The bank climbs to a plain. It is level with the bridge where the street reaches the oval. */
 export const plain:Level=(x,z)=>{
   if(z<-799)return valley(x,z)
+  if(openedMarina&&z>-400)return southPlain(x,z)
   const {bank}=toRiver(x,Math.min(z,-331)),y=land(x,z),s=Math.max(0,z+331)*.01
   const close=1-smooth((Math.min(fromOval(x,z)-24,Math.max(Math.abs(z+556)-9,-456-x>0?0:x+456))-3)/16)
   return (bank<14.05&&z>-801&&z<-339?y-.3:mix(y,road-.03,smooth((bank-23)/8)*close))-s
@@ -144,7 +151,7 @@ function westBank(m:Brush,g:Grove){
     const u=(x-oval.x)*Math.cos(a)+(z-oval.z)*Math.sin(a),v=(z-oval.z)*Math.cos(a)-(x-oval.x)*Math.sin(a);return u>oval.r&&u<95?3.6-Math.abs(v):-9}))
   const local:Level=(x,z)=>Math.min(x+572,-425-x,z+625,-487-z)
   m.ground([-575,-422,-628,-484],3,(x,z)=>Math.min(room(x,z),local(x,z)+.01),(x,z)=>plain(x,z)-(carriage(x,z)>0?.22:0),(x,z)=>fromOval(x,z)<34||Math.abs(z+556)<11&&x<-452?0x99938a:toRiver(x,z).bank<34?0x9b9a68:0x97925f,'road')
-  m.ground([-790,-250,-940,-290],10,(x,z)=>Math.min(room(x,z),-local(x,z)+12),(x,z)=>plain(x,z)-(local(x,z)>0?.35:0),(x,z)=>chance(Math.floor(x/38)*13+Math.floor(z/29)*5)<.3?0x828c5a:chance(Math.floor(x/38)*7+Math.floor(z/29)*11)<.5?0xa39a78:0xaaa08a,'grass')
+  m.ground([-790,-250,-940,openedMarina?-400:-290],10,(x,z)=>Math.min(room(x,z),-local(x,z)+12),(x,z)=>plain(x,z)-(local(x,z)>0?.35:0),(x,z)=>chance(Math.floor(x/38)*13+Math.floor(z/29)*5)<.3?0x828c5a:chance(Math.floor(x/38)*7+Math.floor(z/29)*11)<.5?0xa39a78:0xaaa08a,'grass')
   m.ground([-603,-452,-656,-456],1.5,(x,z)=>Math.min(carriage(x,z),fromOval(x,z)-oval.r+4,99),()=>road-.02,0x4b4a49,'road')
   // The round lawn has a white kerb.
   const ring=Array.from({length:41},(_,i):Pair=>[oval.x+(oval.r-4)*Math.cos(i*Math.PI/20),oval.z+(oval.r-4)*Math.sin(i*Math.PI/20)])
@@ -210,10 +217,10 @@ function upstream(m:Brush,g:Grove){
 export function far(stone:MeshStandardMaterial):Group{
   const root=new Group(),m=[brush(),brush(),brush(),brush(),brush()] as const,g=[grove(),grove(),grove(),grove()] as const
   root.name='Riberas lejanas'
-  westBank(m[0],g[0]);westTrees(m[0],g[0]);avenue(m[1],g[1]);upstream(m[2],g[2])
+  westBank(m[0],g[0]);westTrees(m[0],g[0]);if(!openedMarina)avenue(m[1],g[1]);upstream(m[2],g[2])
   const rise=top(stone,m[3],g[3]);city(m[4])
   root.add(m[0].mesh('Ribera oeste · terreno y casas inventadas'),g[0].mesh('Ribera oeste · árboles'),...fronts(stone,'Óvalo · fachadas inventadas',ovalFronts()),
-    m[1].mesh('La Marina sur · vías y casas inventadas'),g[1].mesh('La Marina sur · árboles'),m[2].mesh('Río arriba · campos y casas inventadas'),g[2].mesh('Río arriba · árboles'),
+    ...(openedMarina?[]:[m[1].mesh('La Marina sur · vías y casas inventadas'),g[1].mesh('La Marina sur · árboles')]),m[2].mesh('Río arriba · campos y casas inventadas'),g[2].mesh('Río arriba · árboles'),
     m[3].mesh('Subida · terreno y casas inventadas'),g[3].mesh('Subida · árboles'),...rise,m[4].mesh('Ciudad · casas inventadas'))
   return root
 }

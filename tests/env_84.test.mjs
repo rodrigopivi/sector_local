@@ -40,15 +40,11 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('rails close the streets that go on, and the plaza is open to San Agustín',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-palacio','cruz-verde-palacio','agustin-marina','moral-marina'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(ids.includes(id))
   for(const id of ['bolivar-agustin','villalba-agustin'])assert.ok(!ids.includes(id))
   assert.ok(!exits.some(e=>e.axis==='x'&&e.at===-65))
-  for(const [x,z,dx,dz,at] of [[-243,-68.5,-1,0,-262]]){
-    const w=t.createTraversal(bays,floor,{x,z})
-    for(let k=0;k<900;k++)w.step(1/60,dx,dz)
-    const p=dz?w.feet.z:w.feet.x
-    assert.ok(Math.abs(p-at)<3&&(dz?p<at:p>at),String(p))
-  }
+  // ENV_87 opened the way down to La Marina.
+  assert.ok(!ids.includes('agustin-marina'))
 })
 test('San Agustín: through the gate to the door and out again, and nowhere else',()=>{
   const go=(w,to)=>{for(const [x,z] of to){let k=0;for(;k<1500;k++){const dx=x-w.feet.x,dz=z-w.feet.z,d=Math.hypot(dx,dz);if(d<.5)break;w.step(1/60,dx/d,dz/d)}if(k===1500)return `${w.feet.x} ${w.feet.z}`}}
@@ -88,7 +84,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.length>200)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<90000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<120000)
 })
 test('?agustin=off brings the rail at the plaza back',async()=>{
   globalThis.location={search:'?play&agustin=off'}

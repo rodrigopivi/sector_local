@@ -7,11 +7,42 @@
 import {BufferGeometry,DataTexture,Float32BufferAttribute,LinearFilter,LinearMipmapLinearFilter,Mesh,MeshStandardNodeMaterial,RepeatWrapping} from 'three/webgpu'
 import {attribute,cameraViewMatrix,float,mix,positionWorld,cameraPosition,texture,time,uv,vec2,vec3,vec4} from 'three/tsl'
 import {dice,fromBridge,piers,stones} from './banks'
-import {river,toRiver,waterLevel} from './layout'
+import {river as whole,toRiver,waterLevel} from './layout'
+import {openedMarina} from '../bolivar/mode'
+import {river as south} from '../marina/plan'
+import {piers as arches} from '../puenteBolognesi/place'
 
 const tau=Math.PI*2
-/** Half the width of the sheet. Its edges lie under the banks. */
-const half=15
+function smooth(map:DataTexture){
+  map.wrapS=map.wrapT=RepeatWrapping
+  map.generateMipmaps=true
+  map.minFilter=LinearMipmapLinearFilter
+  map.magFilter=LinearFilter
+  map.anisotropy=8
+  map.needsUpdate=true
+  return map
+}
+/** Small waves that repeat: slope across (r), slope along (g) and height (b). */
+function waves(){
+  const n=256,rnd=dice(4078),data=new Uint8Array(n*n*4),x=new Float32Array(n*n),y=new Float32Array(n*n),z=new Float32Array(n*n)
+  for(let i=0;i<64;i++){
+    const f=2+30*(i/64)**1.5,a=rnd()*tau,kx=Math.round(f*Math.cos(a)*.75),ky=Math.round(f*Math.sin(a)*1.1),k=Math.hypot(kx,ky)
+    if(!k)continue
+    const size=k**-1.15,phase=rnd()*tau
+    for(let j=0;j<n*n;j++){
+      const t=(kx*(j%n)+ky*Math.floor(j/n))*tau/n+phase,c=Math.cos(t)*size
+      x[j]!+=kx*c;y[j]!+=ky*c;z[j]!+=Math.sin(t)*size
+    }
+  }
+  const spread=(v:Float32Array)=>Math.sqrt(v.reduce((s,a)=>s+a*a,0)/v.length)*3
+  const [a,b,c]=[spread(x),spread(y),spread(z)],byte=(t:number)=>127.5+127.5*Math.max(-1,Math.min(1,t))
+  for(let j=0;j<n*n;j++)data.set([byte(x[j]!/a),byte(y[j]!/b),byte(z[j]!/c),255],4*j)
+  return smooth(new DataTexture(data,n,n))
+}
+
+let ripples:DataTexture|undefined
+/** One sheet of water along a part of the river, `half` wide on each side of its middle. It starts at `begin`, or at the first point. */
+function reach(river:readonly (readonly [number,number,number])[],half:number,begin?:readonly [number,number]){
 // ---- Metres down the river (v) and across it (u, east positive)
 const path=(()=>{
   const lengths=[0]
@@ -42,7 +73,7 @@ function find(x:number,z:number){
 
 function geometry(){
   const pos:number[]=[],uvs:number[]=[],flow:number[]=[],index:number[]=[],across=[-1,-.55,0,.55,1],n=across.length
-  const from=find(-318,-800)[1],to=path.long-6,rows=Math.ceil((to-from)/5)
+  const from=begin?find(...begin)[1]:0,to=path.long-6,rows=Math.ceil((to-from)/5)
   for(let j=0;j<=rows;j++)for(const [i,k] of across.entries()){
     const u=k*half,v=from+(to-from)*j/rows,[x,z]=place(u,v)
     pos.push(x,waterLevel(z),z);uvs.push(u,v);flow.push(...station(v).flow)
@@ -54,15 +85,6 @@ function geometry(){
   return g
 }
 
-function smooth(map:DataTexture){
-  map.wrapS=map.wrapT=RepeatWrapping
-  map.generateMipmaps=true
-  map.minFilter=LinearMipmapLinearFilter
-  map.magFilter=LinearFilter
-  map.anisotropy=8
-  map.needsUpdate=true
-  return map
-}
 /** Where white water stands (r), how shallow it is (g) and how rough (b). */
 function chart(){
   const w=128,h=2048,white=new Float32Array(w*h),shallow=new Float32Array(w*h),rough=new Float32Array(w*h),rnd=dice(3078)
@@ -77,7 +99,7 @@ function chart(){
   const bump=(t:number)=>Math.max(0,1-t*t)**2
   // Broken crests: an arc open downstream, sharp above and ragged below. They come in reaches.
   const reach=(v:number)=>.5+.3*Math.sin(v/19+1)+.25*Math.sin(v/7.3)
-  const bridge=find(-415.5,-555.7)[1]
+  const bridge=begin?find(-415.5,-555.7)[1]:find(-532,53)[1]
   for(let i=0;i<5200;i++){
     const v=rnd()*path.long,u=(rnd()*2-1)*12
     if(rnd()>reach(v)+.15+.5*bump((v-bridge)/60))continue
@@ -85,7 +107,7 @@ function chart(){
     add(u,v,size*1.2,.5+size*.6,tail+size,(a,d)=>{const e=d-bend*a*a;return power*bump(a/size/1.2)*(e<0?bump(e/.4):bump(e/tail))})
     add(u,v,size*2.4,size*2,size*3,(a,d)=>bump(Math.hypot(a/2.4,(d-size*.5)/3)/size),rough)
   }
-  for(const s of stones)if(s.wet){
+  for(const s of stones)if(s.wet&&(!openedMarina||begin?s.z<-392:s.z>-408)){
     const [u,v]=find(s.x,s.z),r=s.r
     add(u,v,r*3,r*2.2,r*8,(a,d)=>{
       const ring=bump((Math.hypot(a,d*.9)-r*1.05)/(r*.55))*(d<r*.4?1:.55),open=Math.abs(Math.abs(a)-r*(.95+.16*Math.max(0,d)/r))
@@ -94,12 +116,17 @@ function chart(){
     add(u,v,r*2,r*2,r*3,(a,d)=>bump(Math.hypot(a,d)/r/2)*.8,shallow)
   }
   // The feet of the pillars part the current. Walk around each and leave foam.
-  for(const [a,b,deep] of piers)for(let t=-deep-.1;t<=deep+11;t+=.3)for(const s of [a-.1,b+.1]){
+  if(begin)for(const [a,b,deep] of piers)for(let t=-deep-.1;t<=deep+11;t+=.3)for(const s of [a-.1,b+.1]){
     const past=Math.max(0,t-deep),[x,z]=fromBridge(s+(s<a?1:-1)*-past*.1,t)
     if(toRiver(x,z).bank>.5)continue
     const [u,v]=find(x,z),fade=(1-past/11)*(.7+.3*rnd())
     add(u,v,1,.6,.8,(p,q)=>fade*bump(Math.hypot(p,q/.8)))
     if(Math.abs(t+deep)<.3)for(let q=a;q<=b;q+=.3){const [m,n]=find(...fromBridge(q,t));add(m,n,.8,1.1,.5,(c,d)=>bump(Math.hypot(c/.8,d/(d<0?1.1:.5))))}
+  }
+  // ENV_87. The same round the feet of Puente Bolognesi.
+  if(!begin)for(const p of arches)for(const [i,q] of p.foot.entries()){
+    const r=p.foot[(i+1)%p.foot.length]!,l=Math.hypot(r.x-q.x,r.z-q.z)
+    for(let t=0;t<l;t+=.35){const x=q.x+(r.x-q.x)*t/l,z=q.z+(r.z-q.z)*t/l;if(toRiver(x,z).bank<.5)for(const tail of [0,1.2,2.6,4.4]){const [u,v]=find(x,z);add(u,v+tail,.9,.6,.9,(c,d)=>(1-tail/6)*bump(Math.hypot(c/.9,d/.9)))}}
   }
   const data=new Uint8Array(w*h*4)
   for(let j=0;j<h;j++){
@@ -114,26 +141,10 @@ function chart(){
   }
   return smooth(new DataTexture(data,w,h))
 }
-/** Small waves that repeat: slope across (r), slope along (g) and height (b). */
-function waves(){
-  const n=256,rnd=dice(4078),data=new Uint8Array(n*n*4),x=new Float32Array(n*n),y=new Float32Array(n*n),z=new Float32Array(n*n)
-  for(let i=0;i<64;i++){
-    const f=2+30*(i/64)**1.5,a=rnd()*tau,kx=Math.round(f*Math.cos(a)*.75),ky=Math.round(f*Math.sin(a)*1.1),k=Math.hypot(kx,ky)
-    if(!k)continue
-    const size=k**-1.15,phase=rnd()*tau
-    for(let j=0;j<n*n;j++){
-      const t=(kx*(j%n)+ky*Math.floor(j/n))*tau/n+phase,c=Math.cos(t)*size
-      x[j]!+=kx*c;y[j]!+=ky*c;z[j]!+=Math.sin(t)*size
-    }
-  }
-  const spread=(v:Float32Array)=>Math.sqrt(v.reduce((s,a)=>s+a*a,0)/v.length)*3
-  const [a,b,c]=[spread(x),spread(y),spread(z)],byte=(t:number)=>127.5+127.5*Math.max(-1,Math.min(1,t))
-  for(let j=0;j<n*n;j++)data.set([byte(x[j]!/a),byte(y[j]!/b),byte(z[j]!/c),255],4*j)
-  return smooth(new DataTexture(data,n,n))
-}
-
-export function water({reduced=false}:{reduced?:boolean}={}):Mesh{
-  const m=new MeshStandardNodeMaterial({metalness:0}),p=uv(),ripple=waves(),clock=reduced?float(0):time
+ripples??=waves()
+const small=ripples
+return function sheet(reduced:boolean,name:string):Mesh{
+  const m=new MeshStandardNodeMaterial({metalness:0}),p=uv(),ripple=small,clock=reduced?float(0):time
   // Each layer runs down the river by whole repeats, so the numbers stay small.
   const layer=(wide:number,long:number,speed:number,shift:number)=>texture(ripple,vec2(p.x.div(wide).add(shift),p.y.div(long).sub(clock.mul(speed/long).fract())))
   const map=texture(chart(),vec2(p.x.div(2*half).add(.5),p.y.div(path.long)))
@@ -150,7 +161,15 @@ export function water({reduced=false}:{reduced?:boolean}={}):Mesh{
   m.roughnessNode=mix(.2,.85,foam)
   m.normalNode=cameraViewMatrix.mul(vec4(normal,0)).xyz.normalize()
   const mesh=new Mesh(geometry(),m)
-  mesh.name='Río Chili'
+  mesh.name=name
   mesh.receiveShadow=true
+  return mesh
+}
+}
+/** ENV_87. The river to Puente Bolognesi is a sheet of its own. */
+export function water({reduced=false}:{reduced?:boolean}={}):Mesh{
+  const north=openedMarina?whole.filter(p=>p[1]<-400).concat([[-411,-394,11]]):whole
+  const mesh=reach(north,15,[-318,-800])(reduced,'Río Chili')
+  if(openedMarina)mesh.add(reach(south,19)(reduced,'Río Chili · sur'))
   return mesh
 }

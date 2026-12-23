@@ -15,3 +15,5 @@ export const openedCruzVerde=openedAgustin&&placeOn('cruzverde')
 export const openedBolognesi=openedCruzVerde&&placeOn('bolognesi')
 /** Z of the house on the corner of the plaza and La Merced. Its mapped front stands 3 m further back than the first guess. */
 export const mercedCorner=openedBolognesi?59.9:57
+/** ENV_87. La Marina south to Puente Bolognesi, the bridge, and Ugarte, Moral and San Agustín down to the river. ?marinasur=off closes them again. */
+export const openedMarina=openedBolognesi&&openedVillalba&&placeOn('marinasur')

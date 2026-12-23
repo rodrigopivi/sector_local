@@ -9,7 +9,9 @@ import {clamp01} from '../elevations'
 import {base} from '../crossStreets/layout'
 import {arcade,climb,east as villalbaEast,fromVillalba,levelFrom,loopWidth,shift,thin,villalbaEnd,west as villalbaWest,westFronts} from '../villalba/plan'
 import {openedVillalba} from './mode'
-import {openedBolivar} from '../bolivar/mode'
+import {openedBolivar,openedMarina} from '../bolivar/mode'
+import {along as alongWay,bridgeLevel,brink,east as eastOn,fromMouth,half as wayHalf,river as riverOn,southEnd as southOn,wayLevel,ways,west as westOn} from '../marina/plan'
+import {depth as archDepth,openings,railing,range,soffit as archSoffit,stand,toBridge as toArch,toPlaza} from '../puenteBolognesi/place'
 
 export type Pair=readonly [number,number]
 /** x, z and height of the road there. */
@@ -39,9 +41,9 @@ export const lines={
   /** From the corner of Villalba north to the two roads of La Marina. */
   connector:[[-248.2,-555,V],[-247,-561.3,V],[-246,-569.3,V-.12],[-245.6,-580.1,V-.55],[-245.9,-590.5,V-.97],[-246.8,-599.4,V-1.33],[-250.2,-623.3,V-2.2],[-250.6,-630.2,V-2.2],[-250.1,-637.2,V-2.2],[-246.8,-650.6,V-2.2]],
   /** Road under the newer arch. */
-  east:[[-250.2,-623.3,V-2.2],[-261.5,-624.8,V-2.3],[-272.7,-626.2,V-3.05],[-297.5,-627.1,V-4.5],[-305.1,-624.8,V-4.95],[-316.1,-621.7,V-5.6],[-328.4,-616.4,V-6.4],[-341.8,-606.2,V-7.4],[-351.1,-594.5,V-8.35],[-358.2,-579.4,V-9.35],[-365.9,-555.5,V-10.7],[-370,-537,V-11.4],[-378,-510.5,V-12.45],[-378.9,-503,V-12.7],[-378.6,-498.8,V-12.8],[-377.2,-489.3,V-13.05],[-366.1,-402.5,V-14.8]],
+  east:[[-250.2,-623.3,V-2.2],[-261.5,-624.8,V-2.3],[-272.7,-626.2,V-3.05],[-297.5,-627.1,V-4.5],[-305.1,-624.8,V-4.95],[-316.1,-621.7,V-5.6],[-328.4,-616.4,V-6.4],[-341.8,-606.2,V-7.4],[-351.1,-594.5,V-8.35],[-358.2,-579.4,V-9.35],[-365.9,-555.5,V-10.7],[-370,-537,V-11.4],[-378,-510.5,V-12.45],[-378.9,-503,V-12.7],[-378.6,-498.8,V-12.8],[-377.2,-489.3,V-13.05],[-366.1,-402.5,V-14.8],...(openedMarina?eastOn.slice(1):[])],
   /** Road under the third stone arch, beside the river. */
-  west:[[-246.8,-650.6,V-2.2],[-259.8,-650,V-2.35],[-272.9,-649.4,V-3.2],[-289.4,-646.4,V-4.1],[-326.6,-637.5,V-6.2],[-341.1,-633.1,V-7],[-354.5,-627,V-7.8],[-367.3,-618,V-8.65],[-378.7,-606,V-9.55],[-387.2,-592.2,V-10.4],[-391.6,-581.2,V-11],[-394.7,-566.6,V-11.7],[-394.2,-555.5,V-12.1],[-394.6,-547,V-12.25],[-393.4,-532.1,V-12.45],[-386.9,-480.5,V-13.2],[-376.7,-400,V-14.8]],
+  west:[[-246.8,-650.6,V-2.2],[-259.8,-650,V-2.35],[-272.9,-649.4,V-3.2],[-289.4,-646.4,V-4.1],[-326.6,-637.5,V-6.2],[-341.1,-633.1,V-7],[-354.5,-627,V-7.8],[-367.3,-618,V-8.65],[-378.7,-606,V-9.55],[-387.2,-592.2,V-10.4],[-391.6,-581.2,V-11],[-394.7,-566.6,V-11.7],[-394.2,-555.5,V-12.1],[-394.6,-547,V-12.25],[-393.4,-532.1,V-12.45],[-386.9,-480.5,V-13.2],...(openedMarina?westOn:[[-376.7,-400,V-14.8]] as const)],
   /** ENV_80. From La Marina round Parque Héroes Navales up to Puente Grau. */
   loop:climb(V-12.78,V) as readonly Knot[],
 } as const satisfies Record<string,readonly Knot[]>
@@ -79,16 +81,22 @@ function pieces3(line:Line):Piece[]{
 
 // ---- The river
 /** x, z and half width of the water. It runs south. */
-export const river:readonly Knot[]=[[-300,-830,11],[-338.6,-771.3,11],[-393.2,-693.3,12],[-419,-649.2,12.5],[-419.5,-588.9,12.5],[-415.5,-555.7,12.4],[-411.8,-521.6,11],[-412.2,-462.9,11],[-410.6,-400.5,11],[-404,-330,11]]
+export const river:readonly Knot[]=[[-300,-830,11],[-338.6,-771.3,11],[-393.2,-693.3,12],[-419,-649.2,12.5],[-419.5,-588.9,12.5],[-415.5,-555.7,12.4],[-411.8,-521.6,11],[-412.2,-462.9,11],...(openedMarina?riverOn:[[-410.6,-400.5,11],[-404,-330,11]] as const)]
 /** Surface of the water, falling 1 in 100 to the south. */
 export const waterLevel=(z:number)=>road-16.9-(z+555.7)*.01
+const reaches=river.slice(1).map(([bx,bz,bw],i)=>{const [ax,az,aw]=river[i]!,dx=bx-ax,dz=bz-az;return {ax,az,aw,bw,dx,dz,l:Math.hypot(dx,dz),z0:Math.min(az,bz),z1:Math.max(az,bz)}})
+let lastReach=0
 export function toRiver(x:number,z:number){
-  let d=Infinity,half=12,west=false
-  for(let i=1;i<river.length;i++){
-    const [ax,az,aw]=river[i-1]!,[bx,bz,bw]=river[i]!,dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz)
+  let d=Infinity,half=12,west=false,won=lastReach
+  // The river is asked for hundreds of thousands of times. The piece that was nearest to the last point tells which are too far for this one.
+  const {ax,az,dx,dz,l}=reaches[lastReach]!,u=clamp01(((x-ax)*dx+(z-az)*dz)/l/l),far=Math.hypot(x-ax-u*dx,z-az-u*dz)+1e-6
+  for(let i=0;i<reaches.length;i++){
+    const {ax,az,aw,bw,dx,dz,l,z0,z1}=reaches[i]!
+    if(z0-z>far||z-z1>far)continue
     const t=clamp01(((x-ax)*dx+(z-az)*dz)/l/l),e=Math.hypot(x-ax-t*dx,z-az-t*dz)
-    if(e<d){d=e;half=aw+(bw-aw)*t;west=(x-ax)*dz-(z-az)*dx<0}
+    if(e<d){d=e;half=aw+(bw-aw)*t;west=(x-ax)*dz-(z-az)*dx<0;won=i}
   }
+  lastReach=won
   return {/** Metres from the edge of the water, negative in it. */bank:d-half,west}
 }
 
@@ -96,7 +104,7 @@ export function toRiver(x:number,z:number){
 /** Half the width of the road, and the open width beyond the centre line on each side. */
 export const widths={road:3.5,river:4.8,park:5.6,connector:6.3}
 /** South rail of La Marina. */
-export const southEnd=-482
+export const southEnd=openedMarina?southOn:-482
 function offset(line:Line,by:number):Pair[]{
   const p=lines[line] as readonly Knot[]
   return p.map(([x,z],i)=>{
@@ -144,6 +152,7 @@ export const pillars=[[-388.05,-372.4]] as const
 export const bridgeDepth=(x:number):Pair=>x>-374.7?[-563.6,-547.2]:[-560.6,-550.4]
 /** Lowest stone overhead on La Marina, or undefined in the open. */
 export function soffit(x:number,z:number){
+  if(openedMarina&&z>30){const y=archSoffit(x,z);return y===undefined?undefined:bridgeLevel+y}
   const [n,s]=bridgeDepth(x)
   if(z<n||z>s||x<-400||x>-358)return
   const arch=x<-380?[-393.6,5.55,-1.2,-6.3]:[-365.9,6.5,-1,-6.6],u=clamp01(1-((x-arch[0]!)/arch[1]!)**2)
@@ -176,17 +185,45 @@ export function avenueStreet(x:number,z:number){
   }
   return sum/all
 }
-export const avenueFromRoad=(x:number,z:number)=>Math.min(...three.map(l=>near(l,x,z).d-half(l)))
+export const avenueFromRoad=(x:number,z:number)=>Math.min(...three.map(l=>near(l,x,z).d-half(l)),...(openedMarina?[fromMouth(x,z)]:[]))
 export const avenueHeight=(x:number,z:number)=>avenueStreet(x,z)+kerb*clamp01(avenueFromRoad(x,z)/kerbRun)
 /** Both levels under and on the bridge. */
-export const overlap=(x:number,z:number)=>onDeck(x,z)&&onAvenue(x,z)
+export const overlap=(x:number,z:number)=>(onDeck(x,z)||onArch(x,z))&&onAvenue(x,z)
 
 // ---- Ground that nobody walks on
 const smooth=(t:number)=>{t=clamp01(t);return t*t*(3-2*t)}
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t
 const westBank=[[0,-.3],[5,2.6],[12,10.6],[24,16.6]] as const
+/** ENV_87. Along the mapped river the west bank grows steeper and lower, down to the end of Puente Bolognesi. */
+const sheer=[[0,-.3],[1.2,2],[4,11],[9,13.2],[24,16.6]] as const
+export const westTop=(z:number)=>road-.05-(road-.05-bridgeLevel-1.6)*clamp01((z+400)/430)
+function southLand(x:number,z:number){
+  const water=waterLevel(z),{bank,west}=toRiver(x,z)
+  if(bank<=0)return water-.3-.6*clamp01(-bank/4)
+  if(west)return Math.min(westTop(z),water+mix(between(bank,westBank,1),between(bank,sheer,1),smooth((z+200)/180)))
+  const W=near('west',x,z),E=near('east',x,z)
+  if(W.side<0){
+    const out=Math.max(0,W.d-widths.river)
+    return mix(water-.3+2.8*clamp01(bank/4),W.y-.25,clamp01((bank-4)/(Math.max(bank-4,0)+out+1)))
+  }
+  if(E.side<0)return avenueStreet(x,z)+.1
+  let i=1
+  while(i<brink.length-1&&brink[i]![1]<z)i++
+  const a=brink[i-1]!,b=brink[i]!,edge=a[0]+(b[0]-a[0])*clamp01((z-a[1])/(b[1]-a[1])),flat=base(x,z)-.12
+  if(x>=edge)return flat
+  // La Marina, the city and each street pull the ground to their own level.
+  let sum=(E.y+.1)/Math.max(.01,E.d-widths.park)+flat/(edge-x),all=1/Math.max(.01,E.d-widths.park)+1/(edge-x)
+  for(const way of ['ugarte','moral','agustin','bolognesi'] as const){
+    const p=ways[way]
+    if(z<Math.min(p[0]![1],p.at(-1)![1])-70||z>Math.max(p[0]![1],p.at(-1)![1])+70)continue
+    const {d,s}=alongWay(way,x,z),k=smooth((70-d)/40)/Math.max(.01,d-wayHalf[way])
+    sum+=k*(wayLevel(way,x,z,s)-.05);all+=k
+  }
+  return sum/all
+}
 /** Banks, park and slopes: an estimate that meets the streets at their edges. Not for walking. */
 export function land(x:number,z:number){
+  if(openedMarina&&z>-401)return southLand(x,z)
   const water=waterLevel(z),{bank,west}=toRiver(x,z)
   if(bank<=0)return water-.3-.6*clamp01(-bank/4)
   if(west)return Math.min(road-.05,water+between(bank,westBank,1))
@@ -261,7 +298,28 @@ export const deckWalls=[...sideOf('north'),...sideOf('south')]
 /** Roads that leave the top of the way down to the east. Closed. */
 export const roadsEast=[[-627.6,-618.8],[-655,-644]] as const
 /** The park side of La Marina, without the mouth of the park road. */
-const banksOf=(side:Side,line:Pair[]):Pair[][]=>side==='park'&&openedVillalba?[[...line.slice(0,mouthSouth.j),mouthSouth.at],[mouthNorth.at,...line.slice(mouthNorth.j)]]:[line]
+const banksOf=(side:Side,line:Pair[]):Pair[][]=>side==='park'&&openedVillalba?[...pastWays([...line.slice(0,mouthSouth.j),mouthSouth.at]),[mouthNorth.at,...line.slice(mouthNorth.j)]]:[line]
+/** ENV_87. The same line without the mouths of the streets that come down. */
+function pastWays(line:Pair[]):Pair[][]{
+  if(!openedMarina)return [line]
+  const free=(p:Pair)=>(['ugarte','moral','agustin'] as const).every(w=>alongWay(w,...p).d>=wayHalf[w]),out:Pair[][]=[]
+  let run:Pair[]=[line[0]!]
+  for(let i=1;i<line.length;i++){
+    const a=line[i-1]!,b=line[i]!,n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])),at=(t:number):Pair=>[mix(a[0],b[0],t),mix(a[1],b[1],t)]
+    for(let k=1;k<=n;k++){
+      const was=free(at((k-1)/n)),now=free(at(k/n))
+      if(was===now)continue
+      let lo=(k-1)/n,hi=k/n
+      for(let q=0;q<24;q++){const m=(lo+hi)/2;if(free(at(m))===was)lo=m;else hi=m}
+      if(was){run.push(at(lo));out.push(run);run=[]}else run=[at(hi)]
+    }
+    if(free(b))run.push(b)
+  }
+  if(run.length>1)out.push(run)
+  return out
+}
+/** ENV_87. The park side of La Marina south of the park road, between the mouths of the streets. South to north. */
+export const parkRuns:readonly (readonly Pair[])[]=openedMarina?pastWays([...banks.find(b=>b.side==='park')!.line.slice(0,mouthSouth.j),mouthSouth.at]):[]
 export const marinaWalls:Wall[]=banks.filter(b=>b.side!=='south').flatMap(b=>banksOf(b.side,b.line).map(line=>({side:b.side,line}))).flatMap(({side,line})=>line.slice(1).flatMap((q,i)=>{
   const p=line[i]!,cuts=side==='houses'?roadsEast.flat().filter(z=>(z-p[1])*(z-q[1])<0).sort((a,b)=>(a-b)*Math.sign(q[1]-p[1])):[]
   const points:Pair[]=[p,...cuts.map(z=>[p[0]+(q[0]-p[0])*(z-p[1])/(q[1]-p[1]),z] as const),q]
@@ -302,11 +360,31 @@ const villalbaSolids:Solid[]=openedVillalba?[
   ...villalbaWalls.filter(w=>w.kind==='edge').flatMap(w=>solids(w,()=>road)),
   ...arches.rows.flatMap(by=>Array.from({length:arches.n+1},(_,i):Solid=>{const [x,z]=arches.at(i,by);return {x,z,width:arches.size,depth:arches.size,yaw:-Math.atan2(arches.tz,arches.tx),top:Infinity}})),
 ]:[]
-/** Collision. `upper` holds only for feet on the bridge and `lower` only for feet on La Marina. */
+/** Pillars of Puente Bolognesi beside the two roads. They end under its deck. */
+const archSolids:Solid[]=openedMarina?openings.slice(2,5).map((o,i)=>{
+  const a=i<2?o.east:openings[4]!.east,b=i<2?openings[i+3]!.west:range.s[1],p=toPlaza((a+b)/2,0)
+  return {x:p.x,z:p.z,width:b-a,depth:2*archDepth,yaw:stand.yaw,top:bridgeLevel-.4}
+}):[]
+/** Walls of La Marina that pass below the deck. */
+const passes=(p:Solid)=>{
+  if(!openedMarina||p.z<20||p.z>90)return false
+  const {s,t}=toArch(p.x,p.z),reach=Math.hypot(p.width,p.depth)/2+.5
+  return s>range.s[0]-reach&&s<range.s[1]+reach&&Math.abs(t)<archDepth+reach
+}
+/** Collision. `arch` holds only for feet below Puente Bolognesi, `upper` holds only for feet on the bridge and `lower` only for feet on La Marina. */
 export const solid={
-  always:[...[...deckSolids,...marinaSolids].filter(p=>!crossing(p)),...villalbaSolids],
+  always:[...[...deckSolids,...marinaSolids].filter(p=>!crossing(p)&&!passes(p)),...villalbaSolids],
+  arch:[...archSolids,...marinaSolids.filter(passes)],
   upper:deckSolids.filter(crossing),
   lower:[...marinaSolids.filter(crossing),box2(-388.05,-374.7,-560.95,-550.7),box2(-374.75,-372.4,-564.1,-547),box2(-374.55,-373.2,-566,-545.2)],
+}
+/** ENV_87. Puente Bolognesi stands lower, so it has a border of its own between the two levels. */
+export const belowArch=(y:number|undefined)=>y!==undefined&&y<bridgeLevel-4
+/** On the deck of Puente Bolognesi, between its railings. */
+export function onArch(x:number,z:number){
+  if(!openedMarina||z<40||z>66||x>-476.3||x<-552)return false
+  const {s,t}=toArch(x,z)
+  return t>=-railing(s,-1)&&t<=railing(s,1)
 }
 /** Whether feet at this height are on La Marina. Eleven metres lie between the levels. */
 export const below=(y:number|undefined)=>y!==undefined&&y<road-6
@@ -327,6 +405,7 @@ export const closures=[
 
 /** Floor under these feet. Without a height, a point on the bridge means the bridge. */
 export function chiliFloor(x:number,z:number,y?:number){
+  if(openedMarina&&z>villalbaEnd&&x<-250)return onAvenue(x,z)&&!(onArch(x,z)&&!belowArch(y))?avenueHeight(x,z):undefined
   if(x>deck.east||x<-460||z<-660||z>(openedVillalba?villalbaEnd:-480))return
   if(onVillalba(x,z))return deckHeight(x,z)
   const up=onDeck(x,z)
@@ -334,6 +413,7 @@ export function chiliFloor(x:number,z:number,y?:number){
   return onAvenue(x,z)||onLoop(x,z)?avenueHeight(x,z):undefined
 }
 export function chiliName(x:number,z:number,y?:number){
+  if(onArch(x,z)&&!belowArch(y))return
   const up=onDeck(x,z)
   if(up&&!(below(y)&&onAvenue(x,z)))return x<-376?'Puente Grau':'Calle Puente Grau'
   if(onAvenue(x,z))return 'Avenida La Marina'

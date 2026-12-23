@@ -6,10 +6,10 @@ import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
 import {walls as grauWalls} from './grau/layout'
 import {openedChili} from './chili/mode'
-import {below,soffit,solid} from './chili/layout'
+import {below,belowArch,soffit,solid} from './chili/layout'
 import {openedBolivar} from './bolivar/mode'
 import {mercedCorner} from './bolivar/mode'
-import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel} from './bolivar/layout'
+import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel,railed,parapets} from './bolivar/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -237,8 +237,9 @@ export function collisionLayout(bays:Counts,floor:number){
   if(openedChili)for(const p of [...solid.always,...solid.upper])block(p,p.width,p.depth,p.yaw,p.top)
   for(const p of casaSolids)block(p,p.width,p.depth,p.yaw,p.top+casaLevel)
   for(const p of agustinSolids)block(p,p.width,p.depth,p.yaw,p.top+courtLevel)
-  if(openedBolivar)for(const {a,b,nx,nz,length,yaw} of bolivarWalls.filter(w=>!casa(w)&&!templo(w)))
+  if(openedBolivar)for(const {a,b,nx,nz,length,yaw} of bolivarWalls.filter(w=>!casa(w)&&!templo(w)&&!railed(w)))
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
+  for(const p of parapets)block(p,p.width,p.depth,p.yaw,p.top)
   if(openedMoran){
     for(const {a,b,nx,nz,length,yaw} of moranWalls)
       block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
@@ -392,8 +393,17 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   }
   // ENV_77. The parapets of the bridge do not reach down to La Marina, nor its
   // walls up to the bridge. Change them in place, as the galleries do.
-  let under=false,held77:Block[]=[]
+  let under=false,held77:Block[]=[],deep=false
+  const away:Block[]=[],arches:Block[]=solid.arch.map(p=>({x:p.x,z:p.z,top:p.top,c:Math.cos(p.yaw),s:Math.sin(p.yaw),w:p.width/2,d:p.depth/2}))
   function arrange(y:number){
+    if(parapets.length&&belowArch(y)!==deep){
+      // ENV_87. The railing of Puente Bolognesi above, its pillars below, the same way.
+      deep=!deep
+      if(deep)for(const p of parapets){const i=blocks.findIndex(b=>b.x===p.x&&b.z===p.z&&b.top===p.top);if(i>=0)away.push(...blocks.splice(i,1))}
+      else blocks.push(...away.splice(0))
+      if(deep)blocks.push(...arches)
+      else for(const b of arches){const i=blocks.indexOf(b);if(i>=0)blocks.splice(i,1)}
+    }
     if(!openedChili||below(y)===under)return
     under=!under
     const take=(under?solid.upper:solid.lower)

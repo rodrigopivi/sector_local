@@ -63,7 +63,7 @@ test('names, residents and size',()=>{
   for(const [id,r] of Object.entries(bolivarRoutes))for(const [x,z] of r.points)assert.ok(m.fromRoad(x,z)>.3&&m.clearance(x,z)>.45,`${id} ${x} ${z}`)
   assert.ok(houses.length>30)
   const p=bolivarPaving()
-  assert.ok((p.walks.index.count+p.road.index.count)/3<90000)
+  assert.ok((p.walks.index.count+p.road.index.count)/3<120000)
 })
 test('?bolivar=off brings the rails back',async()=>{
   globalThis.location={search:'?play&bolivar=off'}

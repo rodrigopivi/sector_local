@@ -75,6 +75,8 @@ test('nobody leaves the open ground, on either level',()=>{
         if(u>-60)continue
         // ENV_81. Bolívar and Zela go on from here, with a test of their own.
         if((u>-182&&u<-170&&v>-549.9)||(u>-249&&u<-237&&v>-437))continue
+        // ENV_87. South of the old rail tests/env_87.test.mjs goes on.
+        if(v>-440&&m.southEnd>-400)continue
         if(u>-83&&(v>-548||v<-563))continue
         if(barrierLimit({x,z},{x:u,z:v})<1)continue
         if(nearby(low,u,v).some(b=>{const a=u-b.x,c=v-b.z,p=b.c*a-b.s*c,q=b.s*a+b.c*c;return Math.hypot(Math.max(0,Math.abs(p)-b.w),Math.max(0,Math.abs(q)-b.d))<t.radius}))continue

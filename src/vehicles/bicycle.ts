@@ -153,9 +153,10 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     if(behind!==undefined && Math.abs(there-behind)>spec.steepest*spec.wheelbase+spec.kerb)return 'stairs'
     // Profile ahead of the leading tyre, every 10 cm from 30 cm behind its
     // contact to a metre ahead. A step is a rise of 3 cm within 30 cm (a
-    // bevelled kerb face); grades under 10 % never are, and the rideable
-    // routes have none steeper. More than a kerb's height over
-    // the whole profile is a flight, however low each tread.
+    // bevelled kerb face); grades under 10 % never are. More than a kerb's height over
+    // the whole profile is a flight, however low each tread, unless it
+    // nowhere rises 3 cm within 10 cm: that is a slope (ENV_87, the climbs
+    // from La Marina).
     const profile:number[]=[]
     for(let d=-.3;d<=1.0001;d+=.1){
       const y=at(d)
@@ -165,6 +166,9 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     let step=0
     for(let k=3;k<profile.length;k++)if(Math.abs(profile[k]!-profile[k-3]!)>Math.abs(step))step=profile[k]!-profile[k-3]!
     const rise=Math.max(...profile)-Math.min(...profile)
+    if(rise>.08){
+      if(profile.every((y,i)=>!i||Math.abs(y-profile[i-1]!)<.03))step=0
+    }
     if(Math.abs(step)>.03){
       if(rise>spec.kerb)return 'stairs'
       if(step>0 && Math.abs(state.speed)>spec.kerbSpeed)return 'kerb'
