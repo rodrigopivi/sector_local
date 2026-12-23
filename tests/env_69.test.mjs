@@ -24,7 +24,7 @@ test('the ground joins both ends of the closed map',()=>{
   }
 })
 test('no step is higher than a kerb and no slope steeper than the streets in the game',()=>{
-  for(let x=90.2;x<208;x+=.35)for(let z=-323.9;z<-82.2;z+=.35){
+  for(let x=90.2;x<208;x+=.35)for(let z=-444.9;z<-82.2;z+=.35){
     const h=j.jerusalenFloor(x,z)
     if(h===undefined)continue
     for(const [u,v] of [[x+.05,z],[x,z+.05]]){
@@ -79,7 +79,7 @@ test('open: both sidewalks and the road can be walked end to end, both ways',()=
   }
 })
 test('open: nobody runs or jumps through a wall or a rail',()=>{
-  for(let x=91;x<207;x+=6.9)for(let z=-322;z<-84;z+=6.9){
+  for(let x=91;x<207;x+=6.9)for(let z=-443;z<-84;z+=6.9){
     if(!j.inside(x,z)||j.clearance(x,z)<.5)continue
     for(let a=0;a<8;a++){
       const w=t.createTraversal(bays,floor,{x,z})
@@ -108,7 +108,7 @@ test('open: a bicycle rides Mercaderes to San Francisco and back',()=>{
 })
 test('open: residents walk the four new sidewalks clear of the walls',()=>{
   const sim=crowdSimulation({west:true,market:true}),mine=sim.people.filter(p=>p.route?.startsWith('jerusalen-'))
-  assert.equal(mine.length,18)
+  assert.equal(mine.length,26)
   for(let k=0;k<60*60;k++){
     sim.update(1/60)
     if(k%20===0)for(const p of mine){

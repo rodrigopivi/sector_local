@@ -1,6 +1,6 @@
 import {blockOne} from './generative/architecture/block'
 import {market,marketFloor,marketRoute} from './mercaderes/route'
-import {opened,openedNorth} from './jerusalen/mode'
+import {opened,openedNorth,openedZela} from './jerusalen/mode'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
 import {linkAt,links,linkFloor} from './crossStreets/layout'
@@ -54,7 +54,7 @@ export function passageClearance(x:number,z:number){
     }
     const {edges}=district.section(z)
     let d=Math.min(x-edges[0],edges[3]-x)
-    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,(opened&&c.id==='moral')||(openedNorth&&c.id==='ugarte')?Infinity:c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
+    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,(opened&&c.id==='moral')||(openedNorth&&c.id==='ugarte')||(openedZela&&c.id==='zela')?Infinity:c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
     return d-.45
   }
   if(z> -67)return -1
@@ -181,7 +181,8 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     }
   }
   if(opened)for(const [x0,x1,z0,z1] of [[180,197,openedNorth?-200:-202,-82],[90,180,-195,-176],[197,208,-189,-177],
-    ...(openedNorth?[[184,198,-324,-200],[91,184,-315,-302],[198,208,-312,-300]] as const:[])] as const){
+    ...(openedNorth?[[184,198,-324,-200],[91,184,-315,-302],[198,208,-312,-300]] as const:[]),
+    ...(openedZela?[[184,200,-445,-324],[93,184,-437,-421],[200,208,-437,-421]] as const:[])] as const){
     const n=Math.round((x1-x0)*(z1-z0)*3.8)
     for(let i=0;i<n;i++){
       if(i%256===0)yield

@@ -1,9 +1,10 @@
 /**
  * CORE_33. Places that joined the ordinary game, each with an off switch for
- * comparison: ?jerusalen=off, ?interiors=off, ?north=off, ?shop=off, ?ugarte=off (ENV_72). The older shop study
+ * comparison: ?jerusalen=off, ?interiors=off, ?north=off, ?shop=off, ?ugarte=off (ENV_72),
+ * ?zela=off (ENV_73). The older shop study
  * (?pilot) keeps the map it was built for.
  */
-export type Place='jerusalen'|'interiors'|'north'|'shop'|'ugarte'
+export type Place='jerusalen'|'interiors'|'north'|'shop'|'ugarte'|'zela'
 /** ENV_62, CORE_33. The textile shop on Mercaderes is open for everyone. ?shop=off closes it. */
 export const shopByDefault=true
 export function placeOn(place:Place,search=typeof location==='undefined'?'':location.search){

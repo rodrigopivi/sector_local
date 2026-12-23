@@ -15,7 +15,7 @@ export type Block={
 export const roof=8
 
 /** Between the houses of Jerusalén, on either side of Moral, clear of the corners. */
-const inJerusalen:Seen=(x,z)=>x>174&&((z< -84&&z> -168)||(z< -206&&z> -290))
+const inJerusalen:Seen=(x,z)=>x>174&&((z< -84&&z> -168)||(z< -206&&z> -290)||(z< -328&&z> -412))
 /** On Moral, Ugarte or Zela, away from the two long streets that look down to the square. */
 const awayFromSquare:Seen=(x,z)=>z< -165&&(Math.abs(x)<44||x>92)
 /** The raised camera looks over the low houses between the two long streets. */
@@ -38,17 +38,19 @@ export const blocks:readonly Block[]=[
   // and the church square shows from neither east end.
   {name:'ugarte-zela',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
   {name:'ugarte-zela glass',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
-  {name:'Plaza San Francisco',seen:(x,z,y)=>avenue(x,z,y)&&x<=92},
+  {name:'Plaza San Francisco',seen:(x,z,y)=>avenue(x,z,y)&&(x<=92||z< -403)},
   {name:'Calle Santa Catalina',sector:'santa-catalina',seen:(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x< -48||(z<= -129&&x<= -20))},
   {name:'Moral · Ugarte · Zela',sector:'moral-ugarte-zela',seen:cross},
   {name:'Piloto norte',sector:'moral-ugarte-zela',seen:cross},
   // Seen from Mercaderes near its corner, along Moral and Ugarte, and from itself.
-  {name:'Calle Jerusalén',sector:'jerusalen',seen:(x,z,y)=>x>86||onMoral(x,z,y)||Math.abs(z+308.7)<28},
-  // The blocks between Mercaderes, Moral and Ugarte hide each street from the others.
+  {name:'Calle Jerusalén',sector:'jerusalen',seen:(x,z,y)=>x>86||onMoral(x,z,y)||Math.abs(z+308.7)<28||z< -403},
+  // The blocks between Mercaderes, Moral, Ugarte and Zela hide each street from the others.
   ...each('Jerusalén',(x,z)=>!(z< -250&&x<178)),
   ...each('Moral',(x,z)=>!(z> -100&&x<178)&&!(z< -250&&x<178)),
-  ...each('Jerusalén norte',(x,z)=>x>178||z< -280||(z< -165&&(x>86||onMoral(x,z,0)))),
-  ...each('Ugarte este',(_x,z)=>z< -200),
+  ...each('Jerusalén norte',(x,z)=>(x>178||z< -280||(z< -165&&(x>86||onMoral(x,z,0))))&&!(z< -340&&x<178)),
+  ...each('Ugarte este',(x,z)=>z< -200&&!(z< -340&&x<178)),
+  ...each('Jerusalén a Zela',(x,z)=>x>178||z< -280),
+  ...each('Zela este',(x,z)=>x>178||z< -340),
   // The blocks around the passage hide the café from everywhere else.
   {name:'Café del pasaje',seen:(x,z)=>z< -100&&z> -140&&x> -50&&x<72},
   {name:'Comedores del pasaje',seen:(x,z,y)=>(z> -190||y>3)&&Math.abs(x)<92},

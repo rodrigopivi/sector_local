@@ -18,7 +18,7 @@ test('all street closures match their visible rails and stop fast steps in eithe
     ['x',-65,-74,-55.8],['x',-64,43.3,57],['z',64,-56,-44.3],
     ['x',74,48.3,58],['z',64,58.4,66],
     // CORE_33: Moral's east end and Jerusalén's north end are open. Two rails stand further out.
-    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'),...closures,...marketRoute.closures.filter(c=>c!==market.crossings[0].returns[0]),...beyond]
+    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'&&c.id!=='zela-east'),...closures,...marketRoute.closures.filter(c=>c!==market.crossings[0].returns[0]),...beyond]
       .map(c=>[c.axis,c.at,c.lo,c.hi])]
   assert.deepEqual(exits.map(c=>[c.axis,c.at,c.lo,c.hi]).sort(),expected.sort())
   assert.equal(group.children.length,expected.length)

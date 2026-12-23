@@ -2,7 +2,7 @@ import {market,marketRoute} from './mercaderes/route'
 import {closures as westClosures} from './santaCatalina/layout'
 import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
-import {opened,openedNorth} from './jerusalen/mode'
+import {opened,openedNorth,openedZela} from './jerusalen/mode'
 import {closures as jerusalenClosures} from './jerusalen/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
@@ -17,7 +17,7 @@ export const exits=[
   ...marketRoute.closures.filter(e=>!(opened&&e===market.crossings[0]!.returns[0])),
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   {axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66},
-  ...district.closures.filter(e=>e.id.endsWith('-east')&&!(opened&&e.id==='moral-east')&&!(openedNorth&&e.id==='ugarte-east')),...westClosures,
+  ...district.closures.filter(e=>e.id.endsWith('-east')&&!(opened&&e.id==='moral-east')&&!(openedNorth&&e.id==='ugarte-east')&&!(openedZela&&e.id==='zela-east')),...westClosures,
   ...(opened?jerusalenClosures:[]),
 ] as const
 const footDepth=.72
