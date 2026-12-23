@@ -261,9 +261,15 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     if(on && list && i<0)list.push(block)
     else if(!on && i>=0)list!.splice(i,1)
   }
+  /**
+   * CORE_30: they use the crowd's shaders, and start.ts hides the crowd while WebGL 2 prepares those.
+   * Drawn sooner, their shader has no buffers assigned yet and the driver drops the draw with an error.
+   * Only the picture waits. They already stand, walk and greet.
+   */
+  function draw() {actor.root.visible=shown && crowd.root.visible}
   function show(on:boolean) {
     if(on===shown)return
-    shown=on;actor.root.visible=on
+    shown=on;draw()
     const i=crowd.guests.indexOf(guest)
     if(on && i<0)crowd.guests.push(guest)
     else if(!on && i>=0)crowd.guests.splice(i,1)
@@ -292,6 +298,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
         show(true)
       }
       actor.mesh.visible=seen
+      draw()
       if(!player){solid(null);return}
       follow(player,dt)
       host=Math.abs((player.y??0)-p.y)<1.5?player:null
