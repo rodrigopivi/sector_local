@@ -28,7 +28,7 @@ import {opened} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
 import {openedChili,openedVillalba} from './chili/mode'
-import {openedBolivar} from './bolivar/mode'
+import {openedBolivar,openedMarina} from './bolivar/mode'
 import {placeOn} from './places'
 import {sight} from './blocks'
 import {compact} from './compact'
@@ -150,6 +150,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   if(moran)scene.add(moran.group)
   if(grau)scene.add(grau.group)
   const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
+  // ENV_87. La Marina south, and Puente Bolognesi.
+  if(openedMarina&&over){
+    const [south,arch,plan]=await Promise.all([import('./marina/build'),import('./puenteBolognesi/bridge'),import('./marina/plan')])
+    riverside.push(arch.bridge(sillar,plan.bridgeLevel),south.marinaSouth())
+  }
   if(chili)scene.add(chili.group,...riverside)
   if(grid)scene.add(grid.group)
   // ENV_83.

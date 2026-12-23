@@ -5,7 +5,7 @@
 // Rules hold for eyes near the ground. From higher than 8 m everything is
 // drawn. A piece that is hidden casts no shadow either, so a rule must also
 // leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
-import {openedAgustin,openedBolivar,openedBolognesi,openedMoralWest,openedUgarteWest} from './bolivar/mode'
+import {openedAgustin,openedBolivar,openedBolognesi,openedMarina,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 
 export type Eye={readonly x:number,readonly y:number,readonly z:number}
 type Seen=(x:number,z:number,y:number)=>boolean
@@ -42,6 +42,8 @@ const alongAgustin:Seen=(x,z)=>x< -44||(z> -85&&z< -48)
 const onBolognesi:Seen=(x,z)=>x< -44||z>0
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
+/** ENV_87. From the corners of Villalba and Cruz Verde down to the river. */
+const onSlope:Seen=x=>openedMarina&&x< -236
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
 
 const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
@@ -109,9 +111,15 @@ export const blocks:readonly Block[]=[
   {name:'Templo de San Agustín',seen:(x,z,y)=>alongAgustin(x,z,y)||(x>25&&z> -112)},
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
-  {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430},
-  {name:'Río Chili',seen:(x,z)=>x< -180&&z< -430},
-  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -430},
+  {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430||onSlope(x,z,0)},
+  {name:'Río Chili',seen:(x,z)=>x< -180&&z< -430||onSlope(x,z,0)},
+  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -430||onSlope(x,z,0)},
+  {name:'La Marina a Bolognesi',seen:river},
+  {name:'Puente Bolognesi',seen:onSlope},
+  ...each('Ugarte a La Marina',grid),
+  ...each('Moral a La Marina',grid),
+  ...each('San Agustín a La Marina',alongAgustin),
+  ...each('Bolognesi a su puente',onBolognesi),
   {name:'Parque del Puente Grau',seen:river},
   {name:'Riberas lejanas',seen:(x,z,y)=>river(x,z,y)||(openedBolognesi&&x< -20&&z>0)},
   // Its towers stand above the south side of the square.

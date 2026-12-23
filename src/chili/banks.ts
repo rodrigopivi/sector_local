@@ -14,9 +14,14 @@ import {tintedPart} from '../broadleaf'
 import {stand} from '../bridge/bridge'
 import {surface} from '../jerusalen/street'
 import {vegetation} from '../vegetation'
+import {openedMarina} from '../bolivar/mode'
+import {river as further} from '../marina/plan'
+import {toBridge as toArch} from '../puenteBolognesi/place'
 import {avenueHeight,banks as sides,land,lines,near,onAvenue,road,southEnd,toRiver,waterLevel,widths,type Pair} from './layout'
 
 type Value=ShaderNodeObject<Node>
+/** ENV_87. The bank goes on past Puente Bolognesi. */
+const beyond=150
 const range={north:-800,south:-340},mid=-555.7,reach=14,thick=.45
 /** Repeatable numbers from 0 to 1. */
 export function dice(seed:number){
@@ -35,7 +40,7 @@ export const fromBridge=(s:number,t:number):Pair=>[stand.x+s*cos+t*sin,stand.z-s
 /** Stone in the water, with the wider feet: s from, s to, half depth. */
 export const piers=[[-46.8,-34.7,5.1],[-24.87,-19.63,6.93],[-9.83,-4.63,6.93]] as const
 /** Nothing loose lies under the bridge or against its feet. */
-const clear=(x:number,z:number,r:number)=>Math.abs(toBridge(x,z)[1])>7.1+r
+const clear=(x:number,z:number,r:number)=>Math.abs(toBridge(x,z)[1])>7.1+r&&!(openedMarina&&Math.abs(toArch(x,z).t)<8+r)
 
 // ---- The river wall
 type Knot=readonly [number,number]
@@ -49,7 +54,7 @@ function shifted(points:readonly Knot[],by:number):Pair[]{
 /** Inner foot of the wall: the outline, then the same line beside the road past the south rail. */
 export const wallLine:readonly Pair[]=(()=>{
   const line=sides.find(b=>b.side==='river')!.line,west:readonly (readonly [number,number,number])[]=lines.west
-  const a=west.at(-2)!,b=west.at(-1)!,end=-345,on:Pair=[b[0]+(b[0]-a[0])*(end-b[1])/(b[1]-a[1]),end]
+  const a=west.at(-2)!,b=west.at(-1)!,end=openedMarina?beyond-5:-345,on:Pair=[b[0]+(b[0]-a[0])*(end-b[1])/(b[1]-a[1]),end]
   return [...line,...shifted([west.at(-3)!,a,on].map(p=>[p[0]!,p[1]!] as const),widths.river).filter(p=>p[1]>southEnd+.5)]
 })()
 const outside=shifted(wallLine,thick)
@@ -119,14 +124,14 @@ function concrete(stone:MeshStandardMaterial){
 const level=(z:Value)=>z.sub(mid).mul(-.01).add(road-16.9)
 /** X at a distance from the water on one side, in the row of a Z. */
 function edge(z:number,bank:number,west:boolean){
-  let inner=xAt([[-300,-830],[-338.6,-771.3],[-393.2,-693.3],[-419,-649.2],[-419.5,-588.9],[-415.5,mid],[-411.8,-521.6],[-412.2,-462.9],[-410.6,-400.5],[-404,-330]],z),outer=inner+(west?-60:60)
+  let inner=xAt([[-300,-830],[-338.6,-771.3],[-393.2,-693.3],[-419,-649.2],[-419.5,-588.9],[-415.5,mid],[-411.8,-521.6],[-412.2,-462.9],...(openedMarina?further.map(([x,z]):Pair=>[x,z]):[[-410.6,-400.5],[-404,-330]] as Pair[])],z),outer=inner+(west?-60:60)
   for(let i=0;i<40;i++){const x=(inner+outer)/2;if(toRiver(x,z).bank<bank)inner=x;else outer=x}
   return (inner+outer)/2
 }
 const wallStart=wallLine[0]![1]
 /** Where the east ground ends: in the middle of the wall, or 14 m from the water. */
 const eastEnd=(z:number)=>z<wallStart||z>wallLine.at(-1)![1]?edge(z,reach,false):(xAt(wallLine,z)+xAt(outside,z))/2
-const cuts=[{name:'norte',from:range.north,to:-630},{name:'puente',from:-630,to:-488},{name:'sur',from:-488,to:range.south}] as const
+const cuts=[{name:'norte',from:range.north,to:-630},{name:'puente',from:-630,to:-488},{name:'sur',from:-488,to:range.south},...(openedMarina?[{name:'Bolognesi',from:range.south,to:beyond}]:[])]
 function ground(from:number,to:number,step:number){
   const s=surface(land)
   const rows=(a:number,b:number)=>Array.from({length:Math.ceil((b-a)/step)+1},(_,i)=>Math.min(b,a+i*step))
@@ -195,7 +200,7 @@ function bed(){
 
 // ---- Boulders
 export type Stone={x:number,y:number,z:number,/** Mean radius. */r:number,wet:boolean}
-const wallGap=(x:number,z:number)=>z<wallStart?Infinity:near('west',x,z).side<0?near('west',x,z).d-widths.river-thick:z>-400?xAt(outside,z)-x:-1
+const wallGap=(x:number,z:number)=>z<wallStart?Infinity:near('west',x,z).side<0?near('west',x,z).d-widths.river-thick:z>(openedMarina?southEnd-1:-400)?xAt(outside,z)-x:-1
 /** Biggest first; each keeps most of its width free. */
 export const stones:readonly Stone[]=(()=>{
   const rnd=dice(1078),out:Stone[]=[],grid=new Map<string,Stone[]>(),key=(x:number,z:number)=>`${Math.floor(x/1.7)},${Math.floor(z/1.7)}`
@@ -225,6 +230,7 @@ export const stones:readonly Stone[]=(()=>{
   for(let i=0;i<26;i++){const [x,z]=fromBridge(-22+2.2*(rnd()-.5)*(1+i/26),14+8*(rnd()-.5));put(x,z,.16+.34*rnd()**2,.85)}
   heap(560,1.05,1.7,-629,-489,4);heap(1500,.66,1.05,-628,-489,5);heap(1500,.42,.66,-610,-500,4);heap(1300,.22,.42,-588,-520,3)
   heap(1500,.9,1.7,range.north,-630,4.5);heap(1700,.9,1.7,-487,range.south,5)
+  if(openedMarina){midstream(120,.8,1.7,range.south,beyond);heap(2600,.9,1.8,range.south,beyond,4)}
   return out
 })()
 /** A river stone: a ball with a few worn sides, open underneath. */
@@ -376,7 +382,7 @@ export function banks(stone:MeshStandardMaterial):Group{
     heapOf('Chili · cantos redondos',pebble(1,8),rock,middle,true),
     heapOf('Chili · cantos menudos',pebble(0,15),rock,small,true),
     heapOf('Chili · cantos norte',pebble(0,3),rock,stones.filter(s=>s.z<=-630),false),
-    heapOf('Chili · cantos sur',pebble(0,3),rock,stones.filter(s=>s.z>=-488),false))
+    heapOf('Chili · cantos sur',pebble(0,3),rock,stones.filter(s=>s.z>=-488&&s.z<range.south),false),...(openedMarina?[heapOf('Chili · cantos Bolognesi',pebble(0,3),rock,stones.filter(s=>s.z>=range.south),false)]:[]))
   const leaves=vegetation(leafMap(),.2)
   root.add(planted('Chili · matas',bush(),leaves,plants.filter(p=>!p.tree),.85),planted('Chili · arbolitos',sapling(),leaves,plants.filter(p=>p.tree),1.5))
   return root

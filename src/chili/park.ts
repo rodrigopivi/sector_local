@@ -11,6 +11,7 @@ import {clamp01} from '../elevations'
 import {fixtures} from '../fixtureLight'
 import {vegetation} from '../vegetation'
 import {loopWidth,villalbaEnd,west as villalbaWest} from '../villalba/plan'
+import {openedMarina} from '../bolivar/mode'
 import {openedVillalba} from './mode'
 import {avenueHeight,banks,land,lines,mouthOfLoop,near,northEdge,outerWall,outline,parkWall,road,southEdge,widths,within,type Pair} from './layout'
 
@@ -355,7 +356,13 @@ export type Grove=ReturnType<typeof grove>
 
 // ---- The park
 export const white=0xf3efe6,lawn=0x7a7e50,earth=0xa79b88,asphalt=0x55534f,lawnTint=lawn
-const edge=banks.find(b=>b.side==='park')!.line
+const edge=(()=>{
+  const line=banks.find(b=>b.side==='park')!.line
+  if(!openedMarina)return line
+  // ENV_87. From the old rail on, src/marina/build.ts has the wall.
+  const i=line.findIndex(p=>p[1]<= -482),a=line[i-1]!,b=line[i]!,t=(-482-a[1])/(b[1]-a[1])
+  return [[mix(a[0],b[0],t),-482] as Pair,...line.slice(i)]
+})()
 /** The inner edge of La Marina, from the bridge up to the corner of Villalba, and from the bridge down to the rail. */
 const cut=(z:number)=>{const i=edge.findIndex(p=>p[1]<z),a=edge[i-1]!,b=edge[i]!,t=(z-a[1])/(b[1]-a[1]);return {i,p:[mix(a[0],b[0],t),z] as Pair}}
 const above=cut(-563.7),over=cut(-547.1)
@@ -418,7 +425,7 @@ export function balustrade(m:Brush,path:readonly Pair[],level:Level,h:number,gap
   }
 }
 /** The limit of the walkable ground: a low white wall with posts. */
-function limit(m:Brush,path:readonly Pair[],level:Level,h=.62){
+export function limit(m:Brush,path:readonly Pair[],level:Level,h=.62){
   m.wall(path,(x,z)=>level(x,z)-.7,(x,z)=>level(x,z)+h,.24,white)
   const l=measure(path),n=Math.round(l/3.4),[end,side]=openedVillalba?[.45,.31]:[.2,.27]
   for(let i=0;i<=n;i++){const a=along(path,Math.min(l-end,Math.max(end,i/n*l)));pillar(m,a.x+a.tz*side,level(a.x,a.z)-.5,a.z-a.tx*side,a.tx,a.tz,.32,h+.68)}
