@@ -1,6 +1,6 @@
 # La Compañía references
 
-Open photographs from Wikimedia Commons, copied 960 to 1,280 pixels wide for study. They are not used as textures.
+Open photographs from Wikimedia Commons, copied 960 to 1,280 pixels wide for study. None is used directly as a texture. The relief of the front (`src/compania/relief.jpg`, DCC_17) is derived from the full-size original of `portal.jpg`.
 
 | Photograph | Author and licence | Useful for |
 |---|---|---|
