@@ -40,7 +40,7 @@ La Marina falls evenly towards the bridge. The city stays level as far as Villal
 - **Both ways:** four loops (Ugarte and Moral, Moral and San Agustín, under the bridge, over the bridge), walked and ridden in each direction without a step or a stop. No reachable point on any of the three levels leaves the open ground (30 cm grid). The rails stop a run (`tests/env_87.test.mjs`).
 - **Ground:** 564,806 points, 20 cm apart, avenue and streets together (`ground.mjs`). 153 have no ground, all at the edge of the deck under its railing. 1,310 differ from the walking height by more than 4 cm, by 13 cm at most, nearly all where the three streets meet the avenue.
 - **Drawing rules (CORE_34):** 296 views on WebGPU by day and 296 on WebGL 2 at night (`same.mjs`). The river bank was missing in two places. The rule was widened, that half repeated on both, and none differs.
-- **Tests:** TESTS
+- **Tests:** 1,273 passed (1,205 unit and 68 browser), 7 skipped, on the final code. Pictures, laps and drawing rules were taken shortly before two last changes: rain at the mouths of the streets, and the faster search for the nearest piece of the river.
 
 Limits changed in tests: the paving of these streets may now have 120,000 triangles instead of 90,000 (it has 117,310). The river to the bridge has a limit of its own, 45,000 (37,192), and so has the scenery beside the avenue, 95,000 (85,154). The limits of the older river and of the distant city stand.
 
@@ -57,11 +57,11 @@ One lap at phone settings on a Mac, headless Chrome, WebGPU (`loop.mjs`). The se
 
 ENV_86 ended at 477 MB, 572 MB and 520 MB. **Memory is the open risk for phones:** it has grown with every street, and no phone has tried this map.
 
-START
+Start-up, three runs each: 6.3 s, against 6.2 to 6.3 s for the previous map. The first version needed 8.9 s. For every point it looked at every piece of the river, which now has more of them. Pieces too far away are skipped now. 400,000 random points gave the same answers as before.
 
 ## Known limits
 
-La Marina has no street lamps, as on its northern part, so it is dark at night. Its road does not look wet in rain.
+La Marina has no street lamps, as on its northern part, so it is dark at night. Its road does not look wet in rain. After rain is switched on for the first time, about 15 s pass before it falls, against 12 s on the previous map (one run each, on a busy Mac). The time grows with the map.
 
 ## Not measured
 
