@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_73, DCC_16
 Priority: optional
 Owner: iris
-Writes: src/moran, src/compania, src/jerusalen, src/places.ts, src/blocks.ts, src/barriers.ts, src/streets.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/mercaderes, assets-source/blender/architecture/compania, tools/blender/compania, tests/env_74.test.mjs, tests/dcc_16.test.mjs, tests/env_73.test.mjs, tests/env_72.test.mjs, tests/env_69.test.mjs, tests/art_22.test.mjs, tests/art_30.test.mjs, tests/barriers.test.mjs, tests/traversal.test.mjs, tests/cathedralLoop.test.mjs, tests/core_33.test.mjs, tests/core_34.test.mjs, tasks/evidence/ENV_74
+Writes: src/moran, src/compania, src/jerusalen, src/places.ts, src/blocks.ts, src/barriers.ts, src/streets.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/mercaderes, assets-source/blender/architecture/compania, tools/blender/compania, tests/env_74.test.mjs, tests/dcc_16.test.mjs, tests/env_73.test.mjs, tests/env_72.test.mjs, tests/env_69.test.mjs, tests/art_22.test.mjs, tests/art_30.test.mjs, tests/barriers.test.mjs, tests/traversal.test.mjs, tests/cathedralLoop.test.mjs, tests/core_33.test.mjs, tests/core_34.test.mjs, tests/gen_02.test.mjs, tests/gen_06.test.mjs, tests/gen_07.test.mjs, tests/gen_32.test.mjs, tests/mercaderes.test.mjs, tests/facades.test.mjs, tests/streets.test.mjs, tasks/evidence/ENV_74
 Blocked by: none
 
 ## Outcome
