@@ -1,0 +1,10 @@
+{
+  "note": "Metres. s runs east along the bridge from the middle of the third stone arch. Levels are measured from the road on the bridge. Source and confidence of each value: tasks/evidence/REF_17/README.md",
+  "axis": {"origin": [-393.6, -555.9], "to": [-310.4, -555.1]},
+  "stoneArches": [[-34.7, -23.95], [-20.55, -9.75], [-5.55, 5.55]],
+  "roadArch": [21.2, 34.2],
+  "endPilasters": [-46.8, 16.8],
+  "width": {"outside": 10.05, "betweenParapets": 9.05, "parapet": 0.5},
+  "parapetHeight": 1.2,
+  "levels": {"road": 0, "crown": -1.2, "springing": -6.3, "shoulder": -13.6, "water": -16.9, "riverbed": -17.3, "laMarinaWest": -12.1, "laMarinaEast": -10.9}
+}
