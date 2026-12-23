@@ -9,7 +9,8 @@ export type {StreetBatch} from './streetFacade'
 // Metres, provisional. Keep the cross streets open past the ends of the portals.
 // Each tuple gives the inner corner and the height of its first parapet.
 const corners = [[approaches[0].x,approaches[0].z,9.3],[approaches[1].x,approaches[1].z,12.2],[-56,57,8.6],[66,58,10.4]] as const
-export function streets(source:MeshStandardMaterial){
+/** With walkIn, the middle door of the house from X 2 to 19 is a hole for the cafe (ENV_60). */
+export function streets(source:MeshStandardMaterial,walkIn=false){
   const root=new Group()
   const stone=source.clone()
   stone.vertexColors=true
@@ -59,7 +60,7 @@ export function streets(source:MeshStandardMaterial){
   cathedralBlock(masonry)
   for(const [a,b,h,seed] of [[-50,-34,6.1,2],[-34,-15,5.35,7],[-15,2,7.8,5],
     [2,19,5.6,3],[19,35,6.45,9],[35,48,8.8,6],[48,58,7.4,1]] as const)
-    front((a+b)/2,lane.shops,0,1,b-a,h,seed,true)
+    front((a+b)/2,lane.shops,0,1,b-a,h,seed,true,0,undefined,undefined,undefined,walkIn&&a===2)
   flush(wall)
   root.children.at(-1)!.name='Pasaje de la Catedral'
   masonry=batch()
@@ -69,13 +70,17 @@ export function streets(source:MeshStandardMaterial){
     // Split some 24 m runs into two narrower properties. Keep the setback
     // smaller than the wall depth so the returns always overlap.
     function terrace(x:number,z:number,nx:number,nz:number,h:number,seed:number){
+      // The cafe reaches back to Z −134.7, through the two rows behind it.
+      const back=walkIn && nz>0 && z=== -130
       if(seed%3===0){
+        if(back && x===24)z-=6
         front(x,z,nx,nz,24,h,seed,false)
         return
       }
       const step=seed%2 ? .76 : .42
       const next=seed%4===1 ? 5.05 : h>9 ? h-1.62 : h+2.14
       front(x-4.8*nz,z+4.8*nx,nx,nz,14.4,h,seed,false)
+      if(back && x===0)z-=6
       front(x+7.2*nz-step*nx,z-7.2*nx-step*nz,nx,nz,9.6,next,seed+2,false)
     }
     for(let i=-5;i<=5;i++){

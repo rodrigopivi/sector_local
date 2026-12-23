@@ -14,7 +14,7 @@ export const RIDE={boom:4.6,pitch:-.09,fov:65,fovGain:9,
   /** Seconds a manual orbit holds off trailing behind the bicycle. */
   hold:1.5}
 
-export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairClearance?:(x:number,z:number)=>number}){
+export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairClearance?:(x:number,z:number)=>number,overhead?:(p:{x:number,z:number})=>number|undefined}){
   const sight=aimCamera(camera,blocks)
   let yaw=0,pitch=-.15,distance=3.5,desired=3.5,reach=3.5
   let base:number|undefined
@@ -92,6 +92,12 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
         headroom=Math.min(headroom,MathUtils.smoothstep(gap,1.59,2.18))
       }
       height=MathUtils.lerp(canvas-target,height,headroom)
+    }
+    // ENV_60. Under a roof, keep the whole line of sight below the ceiling
+    // and the head of the door, wherever along it they are.
+    if(blocks.overhead)for(let i=1;i<=24;i++){
+      const t=i/24,roof=blocks.overhead({x:feet.x+x*reach*t,z:feet.z+z*reach*t})
+      if(roof!==undefined)height=Math.min(height,(roof-.3-target)/t)
     }
     camera.position.set(cx,target+height,cz)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
