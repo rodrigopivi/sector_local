@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_60, ART_24
 Priority: optional
 Owner: unassigned
-Writes: src/interiors/cafe.ts, src/interiors/shelter.ts, src/plaza.ts, src/passage.ts, src/traversal.ts, src/lighting.ts, src/rain.ts, src/rainVisibility.ts, src/ambience.ts, tests/env_61.test.mjs, tasks/evidence/ENV_61
+Writes: src/interiors/cafe.ts, src/interiors/shelter.ts, src/plaza.ts, src/passage.ts, src/traversal.ts, src/lighting.ts, src/rain.ts, src/rainVisibility.ts, src/ambience.ts, src/streets.ts, tests/env_61.test.mjs, tasks/evidence/ENV_61
 Blocked by: none
 
 ## Outcome

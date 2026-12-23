@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_63
 Priority: optional
 Owner: unassigned
-Writes: src/interiors/convent.ts, src/santaCatalina/layout.ts, src/santaCatalina/build.ts, src/traversal.ts, src/rainVisibility.ts, tests/env_64.test.mjs, tasks/evidence/ENV_64
+Writes: src/interiors/convent.ts, src/santaCatalina/layout.ts, src/santaCatalina/build.ts, src/traversal.ts, src/rainVisibility.ts, src/rain.ts, tests/env_64.test.mjs, tasks/evidence/ENV_64
 Blocked by: none
 
 ## Outcome
