@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEO_12, QA_32
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: assets-source/blender/architecture/kit, tools/blender/kit, src/northPilot, src/streetFacade.ts, src/jerusalen/build.ts, tests/dcc_14.test.mjs, tests/geo_12.test.mjs, tasks/evidence/DCC_14
 Blocked by: none
 
