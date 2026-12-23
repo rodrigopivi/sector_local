@@ -62,7 +62,7 @@ test('every wall has a face on the side that can be seen',()=>{
   for(let x=-18;x<16;x+=1.7)for(const z of [-3,-15,-28,-.3,-29.9])faces([x,40,z],[0,-1,0])
   for(let x=-11;x<8;x+=.7)for(const y of [.4,2,4,5.8]){faces([x,y,-15],[0,0,-1]);if(Math.abs(x)>1.4||y>3.5)faces([x,y,-15],[0,0,1])}
   for(let z=-22;z<-7;z+=1.3)for(const to of [1,-1])faces([0,4,z],[to,0,0])
-  for(const x of [-2.1,0,2.1])for(const y of [6.6,7])faces([x,y,-20],[0,0,1])
+  for(const x of [-2.1,0,2.1])for(const y of [6.6,6.9])faces([x,y,-20],[0,0,1])
 })
 test('no two front surfaces share a plane, which would flicker',()=>{
   for(let x=-18.97;x<16.5;x+=.1371)for(const y of [.71,2.13,2.61,3.31,3.93,4.31,5.03,5.41,6.13]){

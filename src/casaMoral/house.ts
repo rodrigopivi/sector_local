@@ -7,14 +7,14 @@ import {coursedStone} from '../streetFacade'
 import {stand} from './site'
 import data from './house.json'
 
-// DCC_22. Casa del Moral, built in Blender after open photographs.
+// DCC_22. Casa del Moral, built in Blender after photographs in the public domain (DCC_23).
 type Finish='wall'|'dressed'|'carved'|'paving'|'dark'|'iron'|'wood'|'red'|'white'|'plaster'
 type Part={material:string,smooth:boolean,position:number[],index:number[]}
 const stone=255,joinery=128,metal=192
 /** Tint, height of a course in centimetres, how dirty it gets, how pale its joints are, and the byte that tells the game's stone what it is. */
 const tints:Record<Finish,readonly [number,number,number,number,number]>={
-  wall:[0xd9dbde,36,1,.75,stone],dressed:[0xe2dfde,0,.75,0,stone],carved:[0xdedad8,0,.6,0,stone],paving:[0x8c8b8b,24,.5,.9,stone],dark:[0x14120f,0,0,0,stone],
-  iron:[0x202020,0,0,0,metal],wood:[0x2b1f1a,0,0,0,joinery],red:[0xbd6749,0,.6,0,stone],white:[0xe6e2dc,0,.4,0,stone],plaster:[0x6b655e,0,.6,0,stone],
+  wall:[0xe0dcd6,36,1,.75,stone],dressed:[0xece6dc,0,.75,0,stone],carved:[0xece6dc,0,.6,0,stone],paving:[0x8c8b8b,24,.5,.9,stone],dark:[0x14120f,0,0,0,stone],
+  iron:[0x202020,0,0,0,metal],wood:[0x2b1f1a,0,0,0,joinery],red:[0xc27450,0,.6,0,stone],white:[0xe6e2dc,0,.4,0,stone],plaster:[0x6b655e,0,.6,0,stone],
 }
 /** Block courses, pits and damp drawn in the shader, as on Santa Catalina (DCC_19). They cost no triangles. */
 function masonry(source:MeshStandardMaterial,floor:number){
@@ -52,7 +52,7 @@ function masonry(source:MeshStandardMaterial,floor:number){
   const beam=x.div(4.4).add(.5).fract().sub(.5).abs().mul(4.4),spread=up.max(0).mul(.34).add(.4)
   const foot=beam.div(spread).pow(2).negate().exp().mul(up.max(0).mul(-.36).exp()).mul(facing).mul(street)
   const crest=x.div(2.6).pow(2).negate().exp().mul(up.smoothstep(2.6,4.4)).mul(facing).mul(n.y.mul(-.8).add(.55).clamp(.1,1.2)).mul(street).mul(.62)
-  const lamp=vec3(x.add(.1),up.sub(2.45),z.add(2.6)).length().mul(-.62).exp().mul(z.smoothstep(-7.2,-6.6)).mul(z.smoothstep(-.5,-.9))
+  const lamp=vec3(x.add(.26),up.sub(2.45),z.add(2.6)).length().mul(-.62).exp().mul(z.smoothstep(-7.2,-6.6)).mul(z.smoothstep(-.5,-.9))
   const yard=z.smoothstep(-6.9,-6.7).oneMinus().mul(z.smoothstep(-24,-23.6)).mul(x.smoothstep(-12.2,-11.9)).mul(x.smoothstep(8.85,9.15).oneMinus()).mul(up.max(0).mul(-.34).exp()).mul(.42)
   const wash=shade.mul(vec3(1,.55,.2)).mul(foot.mul(1.5).add(crest).add(lamp.mul(1.1)).add(yard)).mul(fixtures)
   wall.emissiveNode=vec3(wall.emissiveNode!).add(masonry.select(wash,vec3(0,0,0)))
