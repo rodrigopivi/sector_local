@@ -113,7 +113,7 @@ export const blocks:readonly Block[]=[
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430||onSlope(x,z,0)},
   {name:'Río Chili',seen:(x,z)=>x< -180&&z< -430||onSlope(x,z,0)},
-  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -430||onSlope(x,z,0)},
+  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&(z< -430||openedMarina)},
   {name:'La Marina a Bolognesi',seen:river},
   {name:'Puente Bolognesi',seen:onSlope},
   ...each('Ugarte a La Marina',grid),

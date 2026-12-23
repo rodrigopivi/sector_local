@@ -206,7 +206,7 @@ test('spots keep off doors, and Santa Catalina offers its kerb side only',()=>{
 test('the residents of Jerusalén, General Morán, Puente Grau and La Marina are never asked, with the street open or closed',async()=>{
   // They are appended, and the street is part of the ordinary game (CORE_33).
   const open=P.crowdSimulation({...town,talk:true}),guests=open.people.slice(130)
-  assert.equal(guests.length,131)
+  assert.equal(guests.length,141)
   assert.ok(guests.every(p=>p.quiet && /^(jerusalen|moran|grau|chili|bolivar)/.test(p.route)) && open.people.slice(0,130).every(p=>!p.quiet))
   let walked=0
   for(let f=0;f<30*240;f++){
