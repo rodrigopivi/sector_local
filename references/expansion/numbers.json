@@ -1,0 +1,2447 @@
+{
+ "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+ "frame": "arequipa-fountain-v1, metres, X right, negative Z towards the Cathedral",
+ "inputs": {
+  "osm.json": "412675dbe3be8bdda1a30dd246257a2f326b3d51caed6762aacdd400ff962f0d",
+  "game.json": "e0c7bc03032c65143f6154abe524984600812f0ae6d5875990996cb127b4130d",
+  "photos.json": "44634d3c41935ed32554e3ec7739a9e23eee851fe57d42e3040c8c28833947e6"
+ },
+ "today": {
+  "metres": 2279,
+  "circuits": 5
+ },
+ "method": {
+  "stationEvery": 2,
+  "skipAtEnds": 8,
+  "lookSideways": 15
+ },
+ "segments": [
+  {
+   "id": "JE1",
+   "name": "Jerusalén 1",
+   "between": "Mercaderes to Moral",
+   "group": "jerusalen",
+   "from": "jerA",
+   "to": "jerB",
+   "mapped": 121,
+   "playable": 17.6,
+   "fresh": 103.5,
+   "attach": [
+    185.3,
+    -82.1
+   ],
+   "end": [
+    187.5,
+    -185.5
+   ],
+   "ways": [
+    426129060
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 121
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 91,
+   "wallToWall": {
+    "median": 12.2,
+    "min": 10.5,
+    "minAt": [
+     185,
+     -102
+    ],
+    "minBetween": [
+     478531171,
+     532796437
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "JE2",
+   "name": "Jerusalén 2",
+   "between": "Moral to Ugarte",
+   "group": "jerusalen",
+   "from": "jerB",
+   "to": "jerC",
+   "mapped": 122,
+   "playable": 0,
+   "fresh": 122,
+   "attach": [
+    187.5,
+    -185.5
+   ],
+   "end": [
+    189.9,
+    -307.5
+   ],
+   "ways": [
+    419750905
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 122
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 88,
+   "wallToWall": {
+    "median": 9.5,
+    "min": 5.4,
+    "minAt": [
+     188,
+     -204
+    ],
+    "minBetween": [
+     534024836,
+     405342480
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 2
+  },
+  {
+   "id": "JE3",
+   "name": "Jerusalén 3",
+   "between": "Ugarte to Zela",
+   "group": "jerusalen",
+   "from": "jerC",
+   "to": "jerD",
+   "mapped": 123,
+   "playable": 0,
+   "fresh": 123,
+   "attach": [
+    189.9,
+    -307.5
+   ],
+   "end": [
+    192.8,
+    -430.5
+   ],
+   "ways": [
+    419750905
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 123
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 72,
+   "wallToWall": {
+    "median": 10.1,
+    "min": 8.2,
+    "minAt": [
+     192,
+     -410
+    ],
+    "minBetween": [
+     532792546,
+     409183639
+    ]
+   },
+   "gaps": [
+    {
+     "side": "east",
+     "from": 18,
+     "to": 32,
+     "near": [
+      190,
+      -326
+     ]
+    },
+    {
+     "side": "east",
+     "from": 48,
+     "to": 60,
+     "near": [
+      191,
+      -356
+     ]
+    },
+    {
+     "side": "west",
+     "from": 22,
+     "to": 32,
+     "near": [
+      190,
+      -330
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 2
+  },
+  {
+   "id": "JE4",
+   "name": "Jerusalén 4",
+   "between": "Zela to Puente Grau",
+   "group": "jerusalen",
+   "from": "jerD",
+   "to": "jerE",
+   "mapped": 127.5,
+   "playable": 0,
+   "fresh": 127.5,
+   "attach": [
+    192.8,
+    -430.5
+   ],
+   "end": [
+    195.3,
+    -558
+   ],
+   "ways": [
+    110833747
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 127.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 71,
+   "wallToWall": {
+    "median": 11.3,
+    "min": 9.6,
+    "minAt": [
+     193,
+     -462
+    ],
+    "minBetween": [
+     409183641,
+     409183653
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 8,
+     "to": 30,
+     "near": [
+      193,
+      -438
+     ]
+    },
+    {
+     "side": "west",
+     "from": 84,
+     "to": 92,
+     "near": [
+      194,
+      -514
+     ]
+    },
+    {
+     "side": "west",
+     "from": 104,
+     "to": 118,
+     "near": [
+      195,
+      -534
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "MOE",
+   "name": "Moral east",
+   "between": "San Francisco to Jerusalén",
+   "group": "jerusalen",
+   "from": "morE",
+   "to": "jerB",
+   "mapped": 121.5,
+   "playable": 24.1,
+   "fresh": 97.4,
+   "attach": [
+    90.1,
+    -185.3
+   ],
+   "end": [
+    187.5,
+    -185.5
+   ],
+   "ways": [
+    23994451
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 121.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 95,
+   "wallToWall": {
+    "median": 16.3,
+    "min": 11.6,
+    "minAt": [
+     150,
+     -185
+    ],
+    "minBetween": [
+     402181806,
+     581706370
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "San Francisco",
+     "from": 5.49,
+     "to": 6.5
+    }
+   ],
+   "photos": 0
+  },
+  {
+   "id": "UGE",
+   "name": "Ugarte east",
+   "between": "San Francisco to Jerusalén",
+   "group": "jerusalen",
+   "from": "ugaE",
+   "to": "jerC",
+   "mapped": 122.8,
+   "playable": 24.1,
+   "fresh": 98.7,
+   "attach": [
+    91.2,
+    -307.8
+   ],
+   "end": [
+    189.9,
+    -307.5
+   ],
+   "ways": [
+    23798530
+   ],
+   "traffic": [
+    {
+     "mode": "one-way east",
+     "metres": 122.8
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 90,
+   "wallToWall": {
+    "median": 10.1,
+    "min": 8.5,
+    "minAt": [
+     161,
+     -308
+    ],
+    "minBetween": [
+     409181750,
+     409181501
+    ]
+   },
+   "gaps": [
+    {
+     "side": "north",
+     "from": 28,
+     "to": 38,
+     "near": [
+      119,
+      -308
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "San Francisco",
+     "from": 5.5,
+     "to": 6.5
+    }
+   ],
+   "photos": 3
+  },
+  {
+   "id": "ZEE",
+   "name": "Zela east",
+   "between": "San Francisco to Jerusalén",
+   "group": "jerusalen",
+   "from": "zelE",
+   "to": "jerD",
+   "mapped": 124,
+   "playable": 24.1,
+   "fresh": 99.9,
+   "attach": [
+    92.9,
+    -431.5
+   ],
+   "end": [
+    192.8,
+    -430.5
+   ],
+   "ways": [
+    110829876
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 124
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 49,
+   "wallToWall": {
+    "median": 12,
+    "min": 12,
+    "minAt": [
+     165,
+     -431
+    ],
+    "minBetween": [
+     409187507,
+     409183652
+    ]
+   },
+   "gaps": [
+    {
+     "side": "south",
+     "from": 36,
+     "to": 54,
+     "near": [
+      129,
+      -431
+     ]
+    },
+    {
+     "side": "north",
+     "from": 8,
+     "to": 36,
+     "near": [
+      101,
+      -431
+     ]
+    },
+    {
+     "side": "north",
+     "from": 74,
+     "to": 90,
+     "near": [
+      167,
+      -431
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "San Francisco",
+     "from": 5.48,
+     "to": 6.51
+    }
+   ],
+   "photos": 0
+  },
+  {
+   "id": "PSF",
+   "name": "Plaza San Francisco north",
+   "between": "Park to Puente Grau",
+   "group": "sanfrancisco",
+   "from": "zelP",
+   "to": "pgP",
+   "mapped": 122.3,
+   "playable": 51.3,
+   "fresh": 71,
+   "attach": [
+    4.2,
+    -483.9
+   ],
+   "end": [
+    3.6,
+    -554.9
+   ],
+   "ways": [
+    110817424
+   ],
+   "traffic": [
+    {
+     "mode": "on foot",
+     "metres": 122.3
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 54,
+   "wallToWall": {
+    "median": 9.4,
+    "min": 7,
+    "minAt": [
+     4,
+     -546
+    ],
+    "minBetween": [
+     532787196,
+     530381318
+    ]
+   },
+   "gaps": [
+    {
+     "side": "east",
+     "from": 8,
+     "to": 16,
+     "near": [
+      4,
+      -492
+     ]
+    },
+    {
+     "side": "west",
+     "from": 8,
+     "to": 40,
+     "near": [
+      4,
+      -492
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "San Francisco",
+     "from": 0.3,
+     "to": 1.36
+    }
+   ],
+   "photos": 0
+  },
+  {
+   "id": "PGC",
+   "name": "Puente Grau centre",
+   "between": "San Francisco to Santa Catalina",
+   "group": "sanfrancisco",
+   "from": "pgP",
+   "to": "pgC",
+   "mapped": 62,
+   "playable": 0,
+   "fresh": 62,
+   "attach": [
+    3.6,
+    -554.9
+   ],
+   "end": [
+    -58.4,
+    -555
+   ],
+   "ways": [
+    534153225
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 62
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 94,
+   "wallToWall": {
+    "median": 8.9,
+    "min": 8.7,
+    "minAt": [
+     -6,
+     -555
+    ],
+    "minBetween": [
+     938594413,
+     530381318
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 1
+  },
+  {
+   "id": "SCN",
+   "name": "Santa Catalina north",
+   "between": "Zela to Puente Grau",
+   "group": "sanfrancisco",
+   "from": "zelW",
+   "to": "pgC",
+   "mapped": 65.5,
+   "playable": 11.4,
+   "fresh": 54,
+   "attach": [
+    -57.8,
+    -501
+   ],
+   "end": [
+    -58.4,
+    -555
+   ],
+   "ways": [
+    354948232
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 65.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 85,
+   "wallToWall": {
+    "median": 9.4,
+    "min": 9.4,
+    "minAt": [
+     -58,
+     -525
+    ],
+    "minBetween": [
+     419749500,
+     419749501
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "Santa Catalina",
+     "from": 10.98,
+     "to": 13.02
+    }
+   ],
+   "photos": 1
+  },
+  {
+   "id": "PGE",
+   "name": "Puente Grau east",
+   "between": "San Francisco to Jerusalén",
+   "group": "sanfrancisco",
+   "from": "pgP",
+   "to": "jerE",
+   "mapped": 191.7,
+   "playable": 0,
+   "fresh": 191.7,
+   "attach": [
+    3.6,
+    -554.9
+   ],
+   "end": [
+    195.3,
+    -558
+   ],
+   "ways": [
+    534153225
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 191.7
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 89,
+   "wallToWall": {
+    "median": 9.7,
+    "min": 8.2,
+    "minAt": [
+     16,
+     -555
+    ],
+    "minBetween": [
+     532787196,
+     938594414
+    ]
+   },
+   "gaps": [
+    {
+     "side": "south",
+     "from": 46,
+     "to": 58,
+     "near": [
+      50,
+      -555
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "SAG",
+   "name": "San Agustín",
+   "between": "Plaza to Bolívar",
+   "group": "sanagustin",
+   "from": "NW",
+   "to": "bolA",
+   "mapped": 124,
+   "playable": 11.1,
+   "fresh": 113,
+   "attach": [
+    -65,
+    -66.1
+   ],
+   "end": [
+    -178,
+    -67
+   ],
+   "ways": [
+    409188558
+   ],
+   "traffic": [
+    {
+     "mode": "on foot",
+     "metres": 124
+    }
+   ],
+   "widthTag": [
+    "6"
+   ],
+   "gradient": "unknown",
+   "outlines": 95,
+   "wallToWall": {
+    "median": 11.8,
+    "min": 10.2,
+    "minAt": [
+     -151,
+     -67
+    ],
+    "minBetween": [
+     532787150,
+     247762432
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "San Agustín"
+   ],
+   "inGame": [
+    {
+     "part": "plaza corners and backdrop",
+     "from": 64.97,
+     "to": 66.38
+    }
+   ],
+   "photos": 4
+  },
+  {
+   "id": "BO1",
+   "name": "Bolívar 1",
+   "between": "San Agustín to Moral",
+   "group": "sanagustin",
+   "from": "bolA",
+   "to": "bolB",
+   "mapped": 121.5,
+   "playable": 0,
+   "fresh": 121.5,
+   "attach": [
+    -178,
+    -67
+   ],
+   "end": [
+    -176.9,
+    -188.5
+   ],
+   "ways": [
+    110831412
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 121.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 63,
+   "wallToWall": {
+    "median": 10.4,
+    "min": 9.9,
+    "minAt": [
+     -177,
+     -119
+    ],
+    "minBetween": [
+     532787158,
+     316147369
+    ]
+   },
+   "gaps": [
+    {
+     "side": "east",
+     "from": 42,
+     "to": 50,
+     "near": [
+      -178,
+      -109
+     ]
+    },
+    {
+     "side": "east",
+     "from": 74,
+     "to": 82,
+     "near": [
+      -177,
+      -141
+     ]
+    },
+    {
+     "side": "west",
+     "from": 8,
+     "to": 22,
+     "near": [
+      -178,
+      -75
+     ]
+    },
+    {
+     "side": "west",
+     "from": 74,
+     "to": 102,
+     "near": [
+      -177,
+      -141
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "San Agustín"
+   ],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "MOW",
+   "name": "Moral west",
+   "between": "Santa Catalina to Bolívar",
+   "group": "sanagustin",
+   "from": "morW",
+   "to": "bolB",
+   "mapped": 121.2,
+   "playable": 21.9,
+   "fresh": 99.3,
+   "attach": [
+    -77.6,
+    -185.6
+   ],
+   "end": [
+    -176.9,
+    -188.5
+   ],
+   "ways": [
+    23994451
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 121.2
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 98,
+   "wallToWall": {
+    "median": 12.3,
+    "min": 10.1,
+    "minAt": [
+     -120,
+     -187
+    ],
+    "minBetween": [
+     447327627,
+     532787180
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "Santa Catalina",
+     "from": 3.96,
+     "to": 6.05
+    }
+   ],
+   "photos": 1
+  },
+  {
+   "id": "BO2",
+   "name": "Bolívar 2",
+   "between": "Moral to Ugarte",
+   "group": "sanagustin",
+   "from": "bolB",
+   "to": "bolC",
+   "mapped": 103.1,
+   "playable": 0,
+   "fresh": 103.1,
+   "attach": [
+    -176.9,
+    -188.5
+   ],
+   "end": [
+    -175.9,
+    -291.6
+   ],
+   "ways": [
+    110831412
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 103.1
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 83,
+   "wallToWall": {
+    "median": 12.9,
+    "min": 12.1,
+    "minAt": [
+     -177,
+     -207
+    ],
+    "minBetween": [
+     419749499,
+     1322997383
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 44,
+     "to": 66,
+     "near": [
+      -176,
+      -233
+     ]
+    }
+   ],
+   "overlap": [
+    "1322997380+532787168",
+    "1322997380+611317060",
+    "1322997380+611317061"
+   ],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "UGW",
+   "name": "Ugarte west",
+   "between": "Santa Catalina to Bolívar",
+   "group": "sanagustin",
+   "from": "ugaW",
+   "to": "bolC",
+   "mapped": 120.6,
+   "playable": 22.2,
+   "fresh": 98.4,
+   "attach": [
+    -77.6,
+    -288.9
+   ],
+   "end": [
+    -175.9,
+    -291.6
+   ],
+   "ways": [
+    23552136
+   ],
+   "traffic": [
+    {
+     "mode": "one-way east",
+     "metres": 120.6
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 94,
+   "wallToWall": {
+    "median": 11.6,
+    "min": 6.9,
+    "minAt": [
+     -116,
+     -290
+    ],
+    "minBetween": [
+     432927921,
+     1464981146
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "Santa Catalina",
+     "from": 3.96,
+     "to": 6.04
+    }
+   ],
+   "photos": 0
+  },
+  {
+   "id": "BO3",
+   "name": "Bolívar 3",
+   "between": "Ugarte to Zela",
+   "group": "sanagustin",
+   "from": "bolC",
+   "to": "bolD",
+   "mapped": 195.5,
+   "playable": 0,
+   "fresh": 195.5,
+   "attach": [
+    -175.9,
+    -291.6
+   ],
+   "end": [
+    -177.2,
+    -487
+   ],
+   "ways": [
+    110831412
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 195.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 54,
+   "wallToWall": {
+    "median": 16.8,
+    "min": 11.2,
+    "minAt": [
+     -175,
+     -396
+    ],
+    "minBetween": [
+     403163797,
+     409188554
+    ]
+   },
+   "gaps": [
+    {
+     "side": "east",
+     "from": 42,
+     "to": 66,
+     "near": [
+      -176,
+      -334
+     ]
+    },
+    {
+     "side": "east",
+     "from": 110,
+     "to": 178,
+     "near": [
+      -175,
+      -402
+     ]
+    },
+    {
+     "side": "west",
+     "from": 52,
+     "to": 60,
+     "near": [
+      -176,
+      -344
+     ]
+    },
+    {
+     "side": "west",
+     "from": 106,
+     "to": 128,
+     "near": [
+      -175,
+      -398
+     ]
+    },
+    {
+     "side": "west",
+     "from": 134,
+     "to": 144,
+     "near": [
+      -175,
+      -426
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "ZEW",
+   "name": "Zela west",
+   "between": "Santa Catalina to Bolívar",
+   "group": "sanagustin",
+   "from": "zelW",
+   "to": "bolD",
+   "mapped": 119.5,
+   "playable": 19.9,
+   "fresh": 99.6,
+   "attach": [
+    -77.6,
+    -489.2
+   ],
+   "end": [
+    -177.2,
+    -487
+   ],
+   "ways": [
+    23552137
+   ],
+   "traffic": [
+    {
+     "mode": "two-way or untagged",
+     "metres": 119.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 35,
+   "wallToWall": {
+    "median": 21.3,
+    "min": 21.3,
+    "minAt": [
+     -126,
+     -488
+    ],
+    "minBetween": [
+     534151464,
+     432927925
+    ]
+   },
+   "gaps": [
+    {
+     "side": "north",
+     "from": 54,
+     "to": 72,
+     "near": [
+      -132,
+      -488
+     ]
+    },
+    {
+     "side": "north",
+     "from": 78,
+     "to": 86,
+     "near": [
+      -156,
+      -487
+     ]
+    },
+    {
+     "side": "south",
+     "from": 8,
+     "to": 46,
+     "near": [
+      -86,
+      -489
+     ]
+    },
+    {
+     "side": "south",
+     "from": 54,
+     "to": 82,
+     "near": [
+      -132,
+      -488
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "Santa Catalina",
+     "from": 3.97,
+     "to": 6.03
+    }
+   ],
+   "photos": 0
+  },
+  {
+   "id": "SUC",
+   "name": "Sucre",
+   "between": "San Agustín to Bolognesi",
+   "group": "sanagustin",
+   "from": "bolA",
+   "to": "sucS",
+   "mapped": 120.7,
+   "playable": 0,
+   "fresh": 120.7,
+   "attach": [
+    -178,
+    -67
+   ],
+   "end": [
+    -178.6,
+    53.6
+   ],
+   "ways": [
+    1289560220
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 120.7
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 90,
+   "wallToWall": {
+    "median": 11.4,
+    "min": 6.9,
+    "minAt": [
+     -178,
+     19
+    ],
+    "minBetween": [
+     534115299,
+     402179524
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 32,
+     "to": 42,
+     "near": [
+      -178,
+      -35
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "San Agustín"
+   ],
+   "inGame": [],
+   "photos": 1
+  },
+  {
+   "id": "BGN",
+   "name": "Bolognesi",
+   "between": "Plaza to Sucre",
+   "group": "sanagustin",
+   "from": "SW",
+   "to": "sucS",
+   "mapped": 123.5,
+   "playable": 8.9,
+   "fresh": 114.6,
+   "attach": [
+    -64,
+    55.3
+   ],
+   "end": [
+    -178.6,
+    53.6
+   ],
+   "ways": [
+    1289560219
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 123.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 85,
+   "wallToWall": {
+    "median": 9.5,
+    "min": 8,
+    "minAt": [
+     -170,
+     54
+    ],
+    "minBetween": [
+     402179524,
+     402181822
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "plaza corners and backdrop",
+     "from": 65.96,
+     "to": 67.39
+    }
+   ],
+   "photos": 1
+  },
+  {
+   "id": "LM1",
+   "name": "La Merced 1",
+   "between": "Plaza to Palacio Viejo",
+   "group": "lamerced",
+   "from": "SW",
+   "to": "merA",
+   "mapped": 119.5,
+   "playable": 8.5,
+   "fresh": 110.9,
+   "attach": [
+    -55,
+    64
+   ],
+   "end": [
+    -54.2,
+    174.9
+   ],
+   "ways": [
+    110821604
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 119.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 92,
+   "wallToWall": {
+    "median": 11.4,
+    "min": 10,
+    "minAt": [
+     -54,
+     148
+    ],
+    "minBetween": [
+     402184617,
+     402184627
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [
+    {
+     "part": "plaza corners and backdrop",
+     "from": 7.99,
+     "to": 38
+    },
+    {
+     "part": "plaza corners and backdrop",
+     "from": 66.73,
+     "to": 68.14
+    }
+   ],
+   "photos": 2
+  },
+  {
+   "id": "LM2",
+   "name": "La Merced 2",
+   "between": "Palacio Viejo to Consuelo",
+   "group": "lamerced",
+   "from": "merA",
+   "to": "merB",
+   "mapped": 124.2,
+   "playable": 0,
+   "fresh": 124.2,
+   "attach": [
+    -54.2,
+    174.9
+   ],
+   "end": [
+    -53.2,
+    299.1
+   ],
+   "ways": [
+    110821604
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 124.2
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 71,
+   "wallToWall": {
+    "median": 10.2,
+    "min": 8.7,
+    "minAt": [
+     -54,
+     217
+    ],
+    "minBetween": [
+     402184641,
+     402185206
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 28,
+     "to": 38,
+     "near": [
+      -54,
+      203
+     ]
+    },
+    {
+     "side": "west",
+     "from": 80,
+     "to": 116,
+     "near": [
+      -54,
+      255
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 2
+  },
+  {
+   "id": "LM3",
+   "name": "La Merced 3",
+   "between": "Consuelo to Tristán",
+   "group": "lamerced",
+   "from": "merB",
+   "to": "merC",
+   "mapped": 122.8,
+   "playable": 0,
+   "fresh": 122.8,
+   "attach": [
+    -53.2,
+    299.1
+   ],
+   "end": [
+    -53.1,
+    421.9
+   ],
+   "ways": [
+    110821604
+   ],
+   "traffic": [
+    {
+     "mode": "one-way south",
+     "metres": 122.8
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 82,
+   "wallToWall": {
+    "median": 11,
+    "min": 7.4,
+    "minAt": [
+     -53,
+     335
+    ],
+    "minBetween": [
+     328275883,
+     402186451
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 20,
+     "to": 32,
+     "near": [
+      -53,
+      319
+     ]
+    },
+    {
+     "side": "east",
+     "from": 68,
+     "to": 82,
+     "near": [
+      -53,
+      367
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "La Merced"
+   ],
+   "inGame": [],
+   "photos": 3
+  },
+  {
+   "id": "AT1",
+   "name": "Álvarez Thomas 1",
+   "between": "Plaza to Palacio Viejo",
+   "group": "alvarezthomas",
+   "from": "SE",
+   "to": "alvA",
+   "mapped": 125.4,
+   "playable": 10.5,
+   "fresh": 114.9,
+   "attach": [
+    64.8,
+    64
+   ],
+   "end": [
+    64.7,
+    178.8
+   ],
+   "ways": [
+    610050551,
+    533915136
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 125.4
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 89,
+   "wallToWall": {
+    "median": 6,
+    "min": 5.7,
+    "minAt": [
+     65,
+     72
+    ],
+    "minBetween": [
+     971504327,
+     328274153
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "La Compañía"
+   ],
+   "inGame": [
+    {
+     "part": "plaza corners and backdrop",
+     "from": 0.33,
+     "to": 38.97
+    },
+    {
+     "part": "plaza corners and backdrop",
+     "from": 66.38,
+     "to": 67.85
+    }
+   ],
+   "photos": 1
+  },
+  {
+   "id": "AT2",
+   "name": "Álvarez Thomas 2",
+   "between": "Palacio Viejo to Consuelo",
+   "group": "alvarezthomas",
+   "from": "alvA",
+   "to": "alvB",
+   "mapped": 120.7,
+   "playable": 0,
+   "fresh": 120.7,
+   "attach": [
+    64.7,
+    178.8
+   ],
+   "end": [
+    65.4,
+    299.5
+   ],
+   "ways": [
+    110830513
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 120.7
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 88,
+   "wallToWall": {
+    "median": 11.9,
+    "min": 9.9,
+    "minAt": [
+     65,
+     187
+    ],
+    "minBetween": [
+     409190471,
+     409190474
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 50,
+     "to": 66,
+     "near": [
+      65,
+      229
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "AT3",
+   "name": "Álvarez Thomas 3",
+   "between": "Consuelo to Tristán",
+   "group": "alvarezthomas",
+   "from": "alvB",
+   "to": "alvC",
+   "mapped": 123.4,
+   "playable": 0,
+   "fresh": 123.4,
+   "attach": [
+    65.4,
+    299.5
+   ],
+   "end": [
+    63.5,
+    422.8
+   ],
+   "ways": [
+    110830513
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 123.4
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 87,
+   "wallToWall": {
+    "median": 10.3,
+    "min": 9.5,
+    "minAt": [
+     65,
+     355
+    ],
+    "minBetween": [
+     437391826,
+     407610300
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 88,
+     "to": 98,
+     "near": [
+      64,
+      387
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "PVC",
+   "name": "Palacio Viejo centre",
+   "between": "La Merced to Álvarez Thomas",
+   "group": "link",
+   "from": "merA",
+   "to": "alvA",
+   "mapped": 119,
+   "playable": 0,
+   "fresh": 119,
+   "attach": [
+    -54.2,
+    174.9
+   ],
+   "end": [
+    64.7,
+    178.8
+   ],
+   "ways": [
+    533913536
+   ],
+   "traffic": [
+    {
+     "mode": "one-way east",
+     "metres": 119
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 84,
+   "wallToWall": {
+    "median": 8.3,
+    "min": 5.5,
+    "minAt": [
+     -24,
+     175
+    ],
+    "minBetween": [
+     402185211,
+     402184627
+    ]
+   },
+   "gaps": [
+    {
+     "side": "south",
+     "from": 32,
+     "to": 40,
+     "near": [
+      -22,
+      176
+     ]
+    },
+    {
+     "side": "north",
+     "from": 58,
+     "to": 66,
+     "near": [
+      4,
+      176
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "COC",
+   "name": "Consuelo centre",
+   "between": "La Merced to Álvarez Thomas",
+   "group": "link",
+   "from": "merB",
+   "to": "alvB",
+   "mapped": 118.6,
+   "playable": 0,
+   "fresh": 118.6,
+   "attach": [
+    -53.2,
+    299.1
+   ],
+   "end": [
+    65.4,
+    299.5
+   ],
+   "ways": [
+    354948230
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 118.6
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 89,
+   "wallToWall": {
+    "median": 11.6,
+    "min": 8.3,
+    "minAt": [
+     39,
+     300
+    ],
+    "minBetween": [
+     402186459,
+     437391832
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "TRC",
+   "name": "Tristán centre",
+   "between": "La Merced to Álvarez Thomas",
+   "group": "link",
+   "from": "merC",
+   "to": "alvC",
+   "mapped": 116.5,
+   "playable": 0,
+   "fresh": 116.5,
+   "attach": [
+    -53.1,
+    421.9
+   ],
+   "end": [
+    63.5,
+    422.8
+   ],
+   "ways": [
+    110845174
+   ],
+   "traffic": [
+    {
+     "mode": "one-way east",
+     "metres": 116.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 78,
+   "wallToWall": {
+    "median": 9.5,
+    "min": 6.4,
+    "minAt": [
+     15,
+     422
+    ],
+    "minBetween": [
+     534013431,
+     532816620
+    ]
+   },
+   "gaps": [
+    {
+     "side": "south",
+     "from": 88,
+     "to": 102,
+     "near": [
+      35,
+      423
+     ]
+    },
+    {
+     "side": "north",
+     "from": 38,
+     "to": 46,
+     "near": [
+      -15,
+      422
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 0
+  },
+  {
+   "id": "GMO",
+   "name": "General Morán",
+   "between": "Plaza to San Juan de Dios",
+   "group": "link",
+   "from": "SE",
+   "to": "sjdA",
+   "mapped": 118.1,
+   "playable": 8.9,
+   "fresh": 109.2,
+   "attach": [
+    74,
+    53.9
+   ],
+   "end": [
+    183.1,
+    58.9
+   ],
+   "ways": [
+    110809127,
+    1171478797
+   ],
+   "traffic": [
+    {
+     "mode": "one-way west",
+     "metres": 118.1
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 89,
+   "wallToWall": {
+    "median": 12.3,
+    "min": 9.4,
+    "minAt": [
+     166,
+     58
+    ],
+    "minBetween": [
+     402182931,
+     328425377
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "La Compañía"
+   ],
+   "inGame": [
+    {
+     "part": "plaza corners and backdrop",
+     "from": 55.98,
+     "to": 57.5
+    }
+   ],
+   "photos": 3
+  },
+  {
+   "id": "SJ1",
+   "name": "San Juan de Dios 1",
+   "between": "Mercaderes to General Morán",
+   "group": "link",
+   "from": "jerA",
+   "to": "sjdA",
+   "mapped": 123.5,
+   "playable": 16,
+   "fresh": 107.5,
+   "attach": [
+    184.9,
+    -48.5
+   ],
+   "end": [
+    183.1,
+    58.9
+   ],
+   "ways": [
+    110806496
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 123.5
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 89,
+   "wallToWall": {
+    "median": 8.2,
+    "min": 7.8,
+    "minAt": [
+     185,
+     -41
+    ],
+    "minBetween": [
+     402180459,
+     402525377
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 28,
+     "to": 38,
+     "near": [
+      184,
+      -21
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [],
+   "inGame": [],
+   "photos": 1
+  },
+  {
+   "id": "SJ2",
+   "name": "San Juan de Dios 2",
+   "between": "General Morán to Palacio Viejo",
+   "group": "link",
+   "from": "sjdA",
+   "to": "sjdB",
+   "mapped": 120.2,
+   "playable": 0,
+   "fresh": 120.2,
+   "attach": [
+    183.1,
+    58.9
+   ],
+   "end": [
+    179.9,
+    179.1
+   ],
+   "ways": [
+    110806496
+   ],
+   "traffic": [
+    {
+     "mode": "one-way north",
+     "metres": 120.2
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 71,
+   "wallToWall": {
+    "median": 12,
+    "min": 7,
+    "minAt": [
+     183,
+     89
+    ],
+    "minBetween": [
+     402182931,
+     419755711
+    ]
+   },
+   "gaps": [
+    {
+     "side": "west",
+     "from": 50,
+     "to": 72,
+     "near": [
+      182,
+      109
+     ]
+    },
+    {
+     "side": "east",
+     "from": 46,
+     "to": 78,
+     "near": [
+      182,
+      105
+     ]
+    }
+   ],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "San Juan de Dios"
+   ],
+   "inGame": [],
+   "photos": 1
+  },
+  {
+   "id": "PVE",
+   "name": "Palacio Viejo east",
+   "between": "Álvarez Thomas to San Juan de Dios",
+   "group": "link",
+   "from": "alvA",
+   "to": "sjdB",
+   "mapped": 115.3,
+   "playable": 0,
+   "fresh": 115.3,
+   "attach": [
+    64.7,
+    178.8
+   ],
+   "end": [
+    179.9,
+    179.1
+   ],
+   "ways": [
+    533915137,
+    1171478793
+   ],
+   "traffic": [
+    {
+     "mode": "one-way east",
+     "metres": 115.3
+    }
+   ],
+   "widthTag": [],
+   "gradient": "unknown",
+   "outlines": 95,
+   "wallToWall": {
+    "median": 11.1,
+    "min": 10,
+    "minAt": [
+     171,
+     179
+    ],
+    "minBetween": [
+     969967491,
+     445256018
+    ]
+   },
+   "gaps": [],
+   "overlap": [],
+   "inside": [],
+   "landmarks": [
+    "San Juan de Dios"
+   ],
+   "inGame": [],
+   "photos": 0
+  }
+ ],
+ "packages": [
+  {
+   "id": "J-first",
+   "name": "Jerusalén, first block with Moral east",
+   "segments": [
+    "JE1",
+    "MOE"
+   ],
+   "metres": 200.9,
+   "circuits": 1,
+   "metresPerCircuit": 201,
+   "shortestLoop": 486,
+   "newJunctions": 1,
+   "outlines": 93,
+   "photos": 0,
+   "streetsWithoutPhotos": [
+    "JE1",
+    "MOE"
+   ]
+  },
+  {
+   "id": "J-all",
+   "name": "Jerusalén to Zela with three links",
+   "segments": [
+    "JE1",
+    "MOE",
+    "JE2",
+    "UGE",
+    "JE3",
+    "ZEE"
+   ],
+   "metres": 644.5,
+   "circuits": 3,
+   "metresPerCircuit": 215,
+   "shortestLoop": 486,
+   "newJunctions": 3,
+   "outlines": 81,
+   "photos": 5,
+   "streetsWithoutPhotos": [
+    "JE1",
+    "MOE",
+    "ZEE"
+   ]
+  },
+  {
+   "id": "P-gap",
+   "name": "Around Plaza San Francisco by Puente Grau",
+   "segments": [
+    "PSF",
+    "PGC",
+    "SCN"
+   ],
+   "metres": 187,
+   "circuits": 1,
+   "metresPerCircuit": 187,
+   "shortestLoop": 370,
+   "newJunctions": 2,
+   "outlines": 76,
+   "photos": 1,
+   "streetsWithoutPhotos": [
+    "PSF"
+   ]
+  },
+  {
+   "id": "M-pair",
+   "name": "General Morán with San Juan de Dios",
+   "segments": [
+    "GMO",
+    "SJ1"
+   ],
+   "metres": 216.7,
+   "circuits": 1,
+   "metresPerCircuit": 217,
+   "shortestLoop": 488,
+   "newJunctions": 1,
+   "outlines": 89,
+   "photos": 3,
+   "streetsWithoutPhotos": []
+  },
+  {
+   "id": "S-first",
+   "name": "San Agustín, first block with Bolívar and Moral west",
+   "segments": [
+    "SAG",
+    "BO1",
+    "MOW"
+   ],
+   "metres": 333.8,
+   "circuits": 1,
+   "metresPerCircuit": 334,
+   "shortestLoop": 486,
+   "newJunctions": 2,
+   "outlines": 84,
+   "photos": 5,
+   "streetsWithoutPhotos": [
+    "BO1"
+   ]
+  },
+  {
+   "id": "S-all",
+   "name": "San Agustín and Bolívar to Zela",
+   "segments": [
+    "SAG",
+    "BO1",
+    "MOW",
+    "BO2",
+    "UGW",
+    "BO3",
+    "ZEW"
+   ],
+   "metres": 830.4,
+   "circuits": 3,
+   "metresPerCircuit": 277,
+   "shortestLoop": 448,
+   "newJunctions": 4,
+   "outlines": 72,
+   "photos": 5,
+   "streetsWithoutPhotos": [
+    "BO1",
+    "BO2",
+    "UGW",
+    "BO3",
+    "ZEW"
+   ]
+  },
+  {
+   "id": "S-south",
+   "name": "San Agustín with Sucre and Bolognesi",
+   "segments": [
+    "SAG",
+    "SUC",
+    "BGN"
+   ],
+   "metres": 348.3,
+   "circuits": 1,
+   "metresPerCircuit": 348,
+   "shortestLoop": 493,
+   "newJunctions": 2,
+   "outlines": 90,
+   "photos": 6,
+   "streetsWithoutPhotos": []
+  },
+  {
+   "id": "LA-first",
+   "name": "La Merced and Álvarez Thomas to Palacio Viejo",
+   "segments": [
+    "LM1",
+    "AT1",
+    "PVC"
+   ],
+   "metres": 344.8,
+   "circuits": 1,
+   "metresPerCircuit": 345,
+   "shortestLoop": 485,
+   "newJunctions": 2,
+   "outlines": 88,
+   "photos": 3,
+   "streetsWithoutPhotos": [
+    "PVC"
+   ]
+  },
+  {
+   "id": "LA-second",
+   "name": "La Merced and Álvarez Thomas to Consuelo",
+   "segments": [
+    "LM1",
+    "AT1",
+    "PVC",
+    "LM2",
+    "AT2",
+    "COC"
+   ],
+   "metres": 708.3,
+   "circuits": 2,
+   "metresPerCircuit": 354,
+   "shortestLoop": 482,
+   "newJunctions": 4,
+   "outlines": 85,
+   "photos": 5,
+   "streetsWithoutPhotos": [
+    "AT2",
+    "PVC",
+    "COC"
+   ]
+  },
+  {
+   "id": "L-alone",
+   "name": "La Merced alone to Consuelo",
+   "segments": [
+    "LM1",
+    "LM2"
+   ],
+   "metres": 235.1,
+   "circuits": 0,
+   "metresPerCircuit": null,
+   "shortestLoop": null,
+   "newJunctions": 2,
+   "outlines": 81,
+   "photos": 4,
+   "streetsWithoutPhotos": []
+  },
+  {
+   "id": "A-alone",
+   "name": "Álvarez Thomas alone to Consuelo",
+   "segments": [
+    "AT1",
+    "AT2"
+   ],
+   "metres": 235.6,
+   "circuits": 0,
+   "metresPerCircuit": null,
+   "shortestLoop": null,
+   "newJunctions": 2,
+   "outlines": 88,
+   "photos": 1,
+   "streetsWithoutPhotos": [
+    "AT2"
+   ]
+  }
+ ],
+ "order": [
+  {
+   "step": 1,
+   "segments": [
+    "JE1",
+    "MOE"
+   ],
+   "metres": 200.9,
+   "circuits": 1,
+   "shortestLoop": 486,
+   "totalMetres": 200.9,
+   "totalCircuits": 1
+  },
+  {
+   "step": 2,
+   "segments": [
+    "JE2",
+    "UGE"
+   ],
+   "metres": 220.7,
+   "circuits": 1,
+   "shortestLoop": 489,
+   "totalMetres": 421.6,
+   "totalCircuits": 2
+  },
+  {
+   "step": 3,
+   "segments": [
+    "JE3",
+    "ZEE"
+   ],
+   "metres": 222.9,
+   "circuits": 1,
+   "shortestLoop": 494,
+   "totalMetres": 644.5,
+   "totalCircuits": 3
+  },
+  {
+   "step": 4,
+   "segments": [
+    "PSF",
+    "PGC",
+    "SCN"
+   ],
+   "metres": 187,
+   "circuits": 1,
+   "shortestLoop": 370,
+   "totalMetres": 831.5,
+   "totalCircuits": 4
+  },
+  {
+   "step": 5,
+   "segments": [
+    "GMO",
+    "SJ1"
+   ],
+   "metres": 216.7,
+   "circuits": 1,
+   "shortestLoop": 488,
+   "totalMetres": 1048.2,
+   "totalCircuits": 5
+  },
+  {
+   "step": 6,
+   "segments": [
+    "SAG",
+    "BO1",
+    "MOW"
+   ],
+   "metres": 333.8,
+   "circuits": 1,
+   "shortestLoop": 486,
+   "totalMetres": 1382,
+   "totalCircuits": 6
+  },
+  {
+   "step": 7,
+   "segments": [
+    "LM1",
+    "AT1",
+    "PVC"
+   ],
+   "metres": 344.8,
+   "circuits": 1,
+   "shortestLoop": 485,
+   "totalMetres": 1726.8,
+   "totalCircuits": 7
+  }
+ ]
+}
