@@ -227,7 +227,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     for(let i=0;i<n;i++){
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),d=chiliClearance(x,z)
-      if(d!==undefined&&d>(z> -563&&z< -547&&!twoLevels(x,z)?1.1:.6))drop(x,z)
+      if(d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05))drop(x,z)
     }
   }
   const geo=new BufferGeometry()

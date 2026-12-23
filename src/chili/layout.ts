@@ -244,14 +244,15 @@ export const below=(y:number|undefined)=>y!==undefined&&y<road-6
 
 const marinaEnd=marinaWalls.filter(w=>w.kind!=='houses').flatMap(w=>[w.a,w.b]).filter(p=>Math.abs(p.z-southEnd)<.01).map(p=>p.x).sort((a,b)=>a-b)
 const flat=()=>road
+/** `side` is where the open ground lies along the axis. A flush rail stands in line with the houses. */
 export const closures=[
-  {id:'ovalo-grau',axis:'x',at:deck.west,lo:northEdge(deck.west),hi:southEdge(deck.west),level:flat},
-  {id:'bolivar-north',axis:'z',at:northEdge(-176),lo:gaps.north[0][0],hi:gaps.north[0][1],level:flat},
-  {id:'bolivar-south',axis:'z',at:southEdge(-176),lo:gaps.south[0][0],hi:gaps.south[0][1],level:flat},
-  {id:'villalba-south',axis:'z',at:southEdge(-247),lo:gaps.south[1][0],hi:gaps.south[1][1],level:flat},
-  {id:'marina-south',axis:'z',at:southEnd,lo:marinaEnd[0]!,hi:marinaEnd.at(-1)!,level:avenueStreet},
-  {id:'torre-south',axis:'x',at:-244,lo:roadsEast[0][0],hi:roadsEast[0][1],level:avenueStreet},
-  {id:'torre-north',axis:'x',at:-241.6,lo:roadsEast[1][0],hi:roadsEast[1][1],level:avenueStreet},
+  {id:'ovalo-grau',side:1,flush:false,axis:'x',at:deck.west,lo:northEdge(deck.west),hi:southEdge(deck.west),level:flat},
+  {id:'bolivar-north',side:1,flush:true,axis:'z',at:northEdge(-176),lo:gaps.north[0][0],hi:gaps.north[0][1],level:flat},
+  {id:'bolivar-south',side:-1,flush:true,axis:'z',at:southEdge(-176),lo:gaps.south[0][0],hi:gaps.south[0][1],level:flat},
+  {id:'villalba-south',side:-1,flush:true,axis:'z',at:southEdge(-247),lo:gaps.south[1][0],hi:gaps.south[1][1],level:flat},
+  {id:'marina-south',side:-1,flush:false,axis:'z',at:southEnd,lo:marinaEnd[0]!,hi:marinaEnd.at(-1)!,level:avenueStreet},
+  {id:'torre-south',side:-1,flush:true,axis:'x',at:-244,lo:roadsEast[0][0],hi:roadsEast[0][1],level:avenueStreet},
+  {id:'torre-north',side:-1,flush:true,axis:'x',at:-241.6,lo:roadsEast[1][0],hi:roadsEast[1][1],level:avenueStreet},
 ] as const
 
 /** Floor under these feet. Without a height, a point on the bridge means the bridge. */
@@ -268,10 +269,11 @@ export function chiliName(x:number,z:number,y?:number){
 }
 /** Metres to the nearest wall, for rain. Undefined off the open ground. */
 export function clearance(x:number,z:number){
-  if(onDeck(x,z))return Math.min(z-northEdge(x),southEdge(x)-z)
+  if(onDeck(x,z))return Math.min(x>mouthWest+.6&&x<mouthEast-.6?Infinity:z-northEdge(x),southEdge(x)-z)
   if(!onAvenue(x,z))return
   let best=Infinity
   for(const {a,length,nx,nz} of marinaWalls){
+    // Along the wall is (nz, −nx).
     const u=Math.min(length,Math.max(0,(x-a.x)*nz-(z-a.z)*nx))
     best=Math.min(best,Math.hypot(x-a.x-u*nz,z-a.z+u*nx))
   }

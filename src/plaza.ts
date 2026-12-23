@@ -122,7 +122,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const bridge=openedGrau?await import('./grau/build'):undefined
   const grau=bridge?.grauBuildings(sillar)
   // ENV_77. Puente Grau over the river, and La Marina under it.
-  const over=openedChili?await Promise.all([import('./chili/build'),import('./bridge/bridge'),import('./chili/layout')]):undefined
+  const over=openedChili?await Promise.all([import('./chili/build'),import('./bridge/bridge'),import('./chili/layout'),import('./chili/water'),import('./chili/banks'),import('./chili/park'),import('./chili/far')]):undefined
   const chili=over?.[0].chiliBuildings(sillar)
   const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
@@ -143,7 +143,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   if(jerusalen)scene.add(jerusalen.group)
   if(moran)scene.add(moran.group)
   if(grau)scene.add(grau.group)
-  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina()]:[]
+  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar)]:[]
   if(chili)scene.add(chili.group,...riverside)
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
