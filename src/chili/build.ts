@@ -44,15 +44,22 @@ function clip(ring:Quad,value:(p:XZ)=>number,above:boolean){
   return out
 }
 /** One-metre squares, cut along the kerbs and the limit of the open ground: road, kerb and what lies behind it. */
-function cells(x0:number,x1:number,z0:number,z1:number,from:(x:number,z:number)=>number,limit:(x:number,z:number)=>number,draw:(ring:Quad,part:0|1|2)=>void){
-  for(let x=x0;x<x1;x++)for(let z=z0;z<z1;z++){
-    let ring:Quad=[[x,z],[x+1,z],[x+1,z+1],[x,z+1]]
-    ring=clip(ring,p=>limit(p[0],p[1]),false)
-    if(ring.length<3)continue
-    const d=(p:XZ)=>from(p[0],p[1]),kerb=(p:XZ)=>d(p)-kerbRun
-    const low=clip(ring,d,false),high=clip(ring,d,true)
+function cells(x0:number,x1:number,z0:number,z1:number,from:(x:number,z:number)=>number,limit:(x:number,z:number)=>number,draw:(ring:Quad,part:0|1|2|3)=>void){
+  function cell(x:number,z:number,size:number){
+    const square:Quad=[[x,z],[x+size,z],[x+size,z+size],[x,z+size]],d=(p:XZ)=>from(p[0],p[1]),at=square.map(d)
+    // Where two kerbs meet, one square is too coarse.
+    if(size>.13&&Math.min(...at)<kerbRun+.1&&Math.max(...at)>-.1&&Math.abs(d([x+size/2,z+size/2])-at.reduce((a,b)=>a+b)/4)>.03){
+      for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]] as const)cell(x+i*size/2,z+j*size/2,size/2)
+      return
+    }
+    const ring=clip(square,p=>limit(p[0],p[1]),false)
+    if(ring.length<3)return
+    const low=clip(ring,d,false),high=clip(ring,d,true),kerb=(p:XZ)=>d(p)-kerbRun
+    // A base just under the road closes the hairlines between large and small squares.
+    if(size<1||high.length>2)draw(ring,3)
     for(const [part,r] of [[0,low],[1,clip(high,kerb,false)],[2,clip(high,kerb,true)]] as const)if(r.length>2)draw(r,part)
   }
+  for(let x=x0;x<x1;x++)for(let z=z0;z<z1;z++)cell(x,z,1)
 }
 /** The upper street, over the bridge. The city's cobbles reach X −150. */
 export function deckPaving(){
@@ -71,7 +78,8 @@ export function deckPaving(){
   const fan=(to:typeof s,ring:Quad,h=0)=>{for(let i=2;i<ring.length;i++)to.quad([ring[0]!,ring[i-1]!,ring[i]!,ring[i]!].map(p=>[p[0],p[1]]) as [number,number][],h)}
   for(const [a,b] of junctions)cells(a,b,-562,-548,deckFromRoad,(x,z)=>Math.max(northEdge(x)-z,z-southEdge(x))-.02,(ring,part)=>{
     if(part<2)fan(g,ring)
-    if(part>0)fan(s,ring,lift)
+    if(part===3)fan(g,ring,-.015)
+    else if(part>0)fan(s,ring,lift)
   })
   for(const m of mouths){
     const [n,f]=m.side<0?[-600,northEdge(m.x)+.3]:[southEdge(m.x)-.3,-510]
@@ -91,9 +99,9 @@ export function marina(){
     const up=(b[1]-a[1])*(c[0]-a[0])-(b[0]-a[0])*(c[1]-a[1])
     index.push(...(up>0?[n,n+1,n+2,n+1,n+3,n+2]:[n,n+2,n+1,n+1,n+2,n+3]))
   }
-  function triangle([a,b,c]:readonly [XZ,XZ,XZ],tint:Color){
+  function triangle([a,b,c]:readonly [XZ,XZ,XZ],low:boolean,tint:Color){
     const n=pos.length/3,up=(b[1]-a[1])*(c[0]-a[0])-(b[0]-a[0])*(c[1]-a[1])
-    for(const [x,z] of [a,b,c]){pos.push(x,avenueHeight(x,z),z);color.push(tint.r,tint.g,tint.b)}
+    for(const [x,z] of [a,b,c]){pos.push(x,low?avenueStreet(x,z)-.015:avenueHeight(x,z),z);color.push(tint.r,tint.g,tint.b)}
     index.push(...(up>0?[n,n+1,n+2]:[n,n+2,n+1]))
   }
   const ribbon=(rows:readonly (readonly (readonly [number,number])[])[],tints:readonly Color[],h=0,height=avenueHeight)=>{
@@ -115,7 +123,7 @@ export function marina(){
     return cut
   }
   const at=(q:{x:number,z:number,nx:number,nz:number},u:number)=>[q.x+q.nx*u,q.z+q.nz*u] as const
-  const half=widths.road,E=along('east',4),W=along('west',4)
+  const half=widths.road,E=along('east',2),W=along('west',2)
   ribbon(W.map(q=>[at(q,half),at(q,0),at(q,-half),at(q,-half-kerbRun),at(q,-widths.river-.12)]),[paint.road,paint.road,paint.walk,paint.walk])
   ribbon(E.map(q=>[at(q,widths.park+.2),at(q,half+kerbRun),at(q,half),at(q,0),at(q,-half)]),[paint.walk,paint.walk,paint.road,paint.road])
   // The grass between the roads, across from one kerb to the nearest point of the other.
@@ -128,14 +136,21 @@ export function marina(){
     return [a,at(q,half+kerbRun),k,...mid,c,at(best,-half-kerbRun),b]
   })
   ribbon(rows,[paint.walk,paint.walk,...Array.from({length:6},()=>paint.grass),paint.walk,paint.walk])
+  // A little more under each kerb, so the bends leave no gap.
+  for(const [line,u] of [['east',-half],['west',half]] as const)ribbon(along(line,2).map(q=>[at(q,u-.6),at(q,u+.6)]),[paint.walk],-.02,avenueStreet)
   // The way down and the top of both roads.
+  // As far as 30 cm behind each wall.
   const open=(x:number,z:number)=>{
-    const C=near('connector',x,z),E=near('east',x,z),W=near('west',x,z),out=Math.hypot(x+256.4,z+617.2)<4?.5:.15
-    return Math.max(northEdge(x)-.02<z?1:-1,Math.min(C.d-widths.connector-out,Math.max(E.side>0?E.d-widths.park-out:-9,W.side<0?W.d-widths.river-out:-9,x+250)))
+    let d=x<deck.west||z<northEdge(x)-1?99:Math.max(0,z-northEdge(x))
+    for(const {a,length,nx,nz} of marinaWalls){
+      const u=Math.min(length,Math.max(0,(x-a.x)*nz-(z-a.z)*nx))
+      d=Math.min(d,Math.hypot(x-a.x-u*nz,z-a.z+u*nx))
+    }
+    return Math.max(z-northEdge(x)-.02,(onAvenue(x,z)||x< -262?-d:d)-.3)
   }
   cells(-267,-236,-658,-560,avenueFromRoad,open,(ring,part)=>{
     const [x,z]=ring[0]!,grass=part===2&&x< -256.6&&near('east',x,z).side<0&&near('west',x,z).side>0&&avenueFromRoad(x,z)>.2
-    for(let i=2;i<ring.length;i++)triangle([ring[0]!,ring[i-1]!,ring[i]!],part===0?paint.road:grass?paint.grass:paint.walk)
+    for(let i=2;i<ring.length;i++)triangle([ring[0]!,ring[i-1]!,ring[i]!],part===3,part===0?paint.road:grass?paint.grass:paint.walk)
   })
   // Dashes in the middle of each road and a yellow line along its kerbs.
   for(const line of ['east','west'] as const){

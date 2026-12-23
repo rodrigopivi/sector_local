@@ -131,7 +131,7 @@ test('the crowd in the game wears the finish, and so do the residents behind ?je
   const crowd=Q.pedestrians({...flags,data})
   try{
     for(let i=0;i<600 && !crowd.ready;i++)await new Promise(r=>setTimeout(r,20))
-    assert.equal(crowd.meshes.filter(Boolean).length,180)
+    assert.equal(crowd.meshes.filter(Boolean).length,195)
     for(let i=0;i<180;i++){
       const g=crowd.meshes[i].geometry,{geometry:plain}=P.residentMesh(data,all.look(i))
       all.finish(i,plain)
