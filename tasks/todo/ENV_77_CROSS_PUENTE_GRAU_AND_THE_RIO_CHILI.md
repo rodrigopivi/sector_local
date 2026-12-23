@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: REF_17, DCC_18, ENV_75
 Priority: optional
 Owner: unassigned
-Writes: src/grau, src/jerusalen, src/crossStreets, src/terraces.ts, src/places.ts, src/blocks.ts, src/barriers.ts, src/streets.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/mercaderes, src/sanFrancisco, src/bridge, src/santaCatalina, src/lighting.ts, tests, tasks/evidence/ENV_77
+Writes: src/chili/layout.ts, src/chili/mode.ts, src/chili/build.ts, src/chili/walkers.ts, src/chili/levels.ts, src/bridge, src/grau, src/santaCatalina, src/sanFrancisco, src/crossStreets, src/terraces.ts, src/places.ts, src/blocks.ts, src/barriers.ts, src/streets.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/footPlant.ts, src/protagonist.ts, src/rideControl.ts, src/walk.ts, src/follow.ts, src/pedestrians.ts, src/residents, src/mercaderes, src/debug, src/lighting.ts, src/skyline.ts, README.md, tests/env_77.test.mjs, tests/env_75.test.mjs, tests/env_76.test.mjs, tasks/evidence/ENV_77
 Blocked by: none
 
 ## Outcome
