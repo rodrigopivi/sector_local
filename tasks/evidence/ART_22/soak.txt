@@ -1,3 +1,3 @@
-{"seed":11,"groups":31,"threeOrMore":1,"closest":0.46,"fastest":1.5,"onRoad":0,"wrongRoute":0,"longestStop":5.7,"longestStopBefore":6.1}
-{"seed":12,"groups":29,"threeOrMore":2,"closest":0.5,"fastest":1.47,"onRoad":0,"wrongRoute":0,"longestStop":6.2,"longestStopBefore":7.1}
-{"seed":13,"groups":32,"threeOrMore":1,"closest":0.5,"fastest":1.44,"onRoad":0,"wrongRoute":0,"longestStop":7.1,"longestStopBefore":6.6}
+{"seed":11,"groups":33,"threeOrMore":1,"closest":0.53,"fastest":1.49,"onRoad":0,"wrongRoute":0,"longestStop":6.3,"longestStopBefore":6.5}
+{"seed":12,"groups":31,"threeOrMore":1,"closest":0.53,"fastest":1.41,"onRoad":0,"wrongRoute":0,"longestStop":7,"longestStopBefore":7.3}
+{"seed":13,"groups":30,"threeOrMore":1,"closest":0.5,"fastest":1.49,"onRoad":0,"wrongRoute":0,"longestStop":6.9,"longestStopBefore":6.7}

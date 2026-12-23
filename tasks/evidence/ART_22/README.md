@@ -1,6 +1,6 @@
 # ART_22 · Street conversations, seen in the game
 
-22 December 2026 · on main 689c72c
+22 December 2026 · merged with main fc8c60d (140 residents)
 
 **Residents now stop, talk and walk on.** Pairs form by themselves on San Francisco, Santa Catalina and in the park. One trio talks on the first block of San Francisco. Frame times in the browser are still pending.
 
@@ -21,7 +21,7 @@
 | Seated people and shoppers | Same place and pose. On these streets and Mercaderes their idle glances come at other moments, because the walkers share one random sequence with them |
 | Three walkers of the trio | Two start on the cobbles instead of the sidewalks beside them. The third already started there |
 | Other walkers on San Francisco, Santa Catalina, the park and Mercaderes | Same people, looks, pace and rules. Their starting places are the same. Within seconds they choose other turns and pauses than before, for the same reason |
-| Greeter, and the ten residents behind `?jerusalen` | Never asked to stop. The ten share the random sequence too, so their turns also differ |
+| Greeter, and the ten residents of Jerusalén | Never asked to stop. The ten share the random sequence too, so their turns also differ |
 | Tour views | Nobody talks if the tour comes first |
 
 ## Checks
@@ -35,18 +35,27 @@
 | Tour freeze | Hands go down in 1.5 s, the pose then holds exactly, and the talk goes on afterwards |
 | Evacuation, return, player stepping in | Tested in mid-gesture. Hands come down without a jump, everyone gets away, and the restored crowd matches its start |
 | Reduced motion | Smaller gestures, no beats or folded arms, a third of the weight shift. The plan is the same |
-| Renderers | [Viewed](webgl2-night-reduced.jpg) by day on WebGPU and WebGL 2, on a wet night on WebGL 2, and with reduced motion on WebGPU. No console errors |
+| Renderers | [Viewed](webgl2-night-reduced.jpg) by day on WebGPU and WebGL 2, on a wet night on WebGL 2, and with reduced motion on WebGPU. No console errors. The trio was viewed again on both after the merge. The pictures here are from just before it |
 | Doors | San Francisco doorways are now listed and refused. Santa Catalina's are listed nowhere, so only its kerb side is offered |
-| Soak, 30 minutes over three seeds | [92 groups](soak.txt). Nobody on a carriageway, on the wrong route or closer than 0.46 m |
-| Tests | `tsc` clean. New file 8/8, ART_21 12/12. The 24 related test files pass 224/224. FULL |
+| Jerusalén | Tested for four minutes: its ten residents keep walking and are never asked. With `?jerusalen=off` the same trio meets |
+| Soak, 30 simulated minutes over three seeds, 140 residents | [94 groups](soak.txt). No talker on a carriageway, sent back to the wrong route, or closer than 0.5 m to anyone |
+| Tests | `tsc` clean. New file 8/8, ART_21 12/12. `npm test`: see below |
+
+`npm test` before merging main: 1,033 passed, 0 failed, 7 skipped. On the final merge, on a very busy machine: 1,046 passed, 4 failed, 7 skipped. The failures were browser tests in `capture`, `gen_34`, `riding.integration` and `sunrise`: three timeouts and one frame comparison. Run alone, all four files pass. `gen_34` first hung alone for nine minutes without using the processor, then passed. `sunrise` hung once in an earlier full run. A picture tool that does not load the game hung the same way, so Chrome on the busy machine is the likely cause, but this was not proven.
 
 ## Cost
 
-CPU time of one crowd update in Node on a shared laptop, 130 people at 60 Hz, middle of three runs:
+CPU time of one crowd update in Node on a shared laptop at 60 Hz, middle of three runs. Measured with 130 people before the merge, while the machine was fairly quiet:
 
-COST
+| Milliseconds | Mean, without | Mean, with | p95, without | p95, with | Worst, without | Worst, with |
+| --- | --- | --- | --- | --- | --- | --- |
+| Movement only | 1.05 | 1.00 | 1.24 | 1.32 | 1.61 | 3.33 |
+| Camera beside the trio | 1.13 | 1.14 | 1.35 | 1.37 | 1.71 | 3.19 |
+| Every resident posed | 1.56 | 1.59 | 2.06 | 2.12 | 2.46 | 3.67 |
 
-The worst update is the one where a group forms. **Browser frame times and phones are pending.** No asset was added.
+The average hardly changes. Single updates can take about 1.5 ms longer. One small arm change came after this table. A repeat with 140 people ran on a busy machine and is too noisy to use for more than the average: 1.79 without and 1.82 with, beside the trio.
+
+The build grows by 27 KB before compression. **Browser frame times and phones are pending.** No asset was added.
 
 ## Limits
 
