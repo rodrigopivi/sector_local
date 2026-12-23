@@ -3,6 +3,8 @@ import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade
 import {district,routeBase,districtFloor,gardenLevel,precinct,frontageCount,walls,type BuilderInput,type BuilderOutput} from './contracts'
 import {frontages as buildFrontages} from './frontages'
 import {buildChurch} from './church'
+import {oldLook} from './mode'
+import {mouthEast} from '../grau/mode'
 import {opened,openedNorth,openedZela} from '../jerusalen/mode'
 import {buildFurniture} from './furniture'
 import {buildPark,parkCircuit} from './park'
@@ -66,7 +68,15 @@ function perimeter({stone,layout}:BuilderInput){
   const masonry=streetBatch(true),panes=streetBatch(false,true)
   const front=facadeWriter(masonry,panes,true)
   let seed=35
-  for(const b of solids){
+  // The model draws the Third Order on the north, El Fierro on the west and the
+  // convent's wall on Zela (DCC_20). Their footprints stay as they were.
+  // With ?grau=off the north wall also closes the lane beside the Third Order.
+  const drawn=oldLook()?solids:solids.flatMap(b=>{
+    const start=b.x-b.width/2
+    if(b.z===north-.5&&start<mouthEast)return [{...b,x:(start+mouthEast)/2,width:mouthEast-start}]
+    return b.z===south-.5&&b.x<divide?[b]:[]
+  })
+  for(const b of drawn){
     const vertical=b.x===west-.5
     const span=vertical?b.depth:b.width
     const count=Math.ceil(span/14),w=span/count
