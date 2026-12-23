@@ -9,7 +9,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 after(()=>server.close())
 const load=p=>server.ssrLoadModule('/src/'+p)
 const {northPilot,part}=await load('northPilot/build.ts')
-const {northMode}=await load('northPilot/mode.ts')
+const {northMode,comparing}=await load('northPilot/mode.ts')
 const {crossBuildings}=await load('crossStreets/build.ts')
 const {buildCatalina}=await load('santaCatalina/build.ts')
 const {groundSampler,collisionLayout}=await load('traversal.ts')
@@ -104,9 +104,11 @@ test('cut houses and lots fill the whole wall',()=>{
   end(a,1).forEach((v,i)=>assert.ok(Math.abs(v-end(b,-1)[i])<1e-9))
   end(b,1).forEach((v,i)=>assert.ok(Math.abs(v-end(wall,1)[i])<1e-9))
 })
-test('only the explicit switch opens the comparison, never the campaign or pilot',()=>{
-  const ask=search=>{globalThis.location={search};try{return northMode()}finally{delete globalThis.location}}
-  assert.equal(ask('?play&north=study'),'study')
-  assert.equal(ask('?play&north=control'),'control')
-  for(const q of ['','?play','?play&north','?play&north=1','?campaign&north=study','?play&pilot=hybrid&north=study'])assert.equal(ask(q),undefined,q)
+test('the houses are in the ordinary game, and only the explicit switch opens the comparison',()=>{
+  const ask=(f,search)=>{globalThis.location={search};try{return f()}finally{delete globalThis.location}}
+  assert.equal(ask(northMode,'?play&north=control'),'control')
+  for(const q of ['','?play','?play&north','?campaign=opening','?play&north=study','?campaign&north=control'])assert.equal(ask(northMode,q),'study',q)
+  for(const q of ['?play&north=off','?play&pilot=hybrid','?play&pilot=hybrid&north=study'])assert.equal(ask(northMode,q),undefined,q)
+  assert.equal(ask(comparing,'?play&north=study'),'study')
+  for(const q of ['','?play','?play&north','?play&north=off','?campaign&north=study','?play&pilot=hybrid&north=study'])assert.equal(ask(comparing,q),undefined,q)
 })

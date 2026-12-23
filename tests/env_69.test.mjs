@@ -8,7 +8,7 @@ const {district}=await vite.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 const {streetLevel}=await vite.ssrLoadModule('/src/passageLayout.ts')
 test.after(()=>vite.close())
 
-test('the ordinary map stays closed',()=>assert.equal(opened,false))
+test('Jerusalén is part of the ordinary map',()=>assert.equal(opened,true))
 test('every wall faces open ground, with a house behind it',()=>{
   for(const w of j.walls){
     const x=(w.a.x+w.b.x)/2,z=(w.a.z+w.b.z)/2
@@ -118,6 +118,9 @@ test('open: residents walk the four new sidewalks clear of the walls',()=>{
   }
 })
 test('open: rain reaches the street, not the houses',()=>{
+  // No dry strip where the two old rails stood.
+  for(let x=86;x<95;x+=.1)assert.ok(rain.clearance(x,-185)>1,`Moral ${x}`)
+  for(let z=-86;z<-78;z+=.1)assert.ok(rain.clearance(186,z)>1&&rain.clearance(191.6,z)>.3,`Jerusalén ${z}`)
   for(const [x,z] of [[186,-100],[191.4,-76],[150,-185],[188,-184]])assert.ok(rain.clearance(x,z)>.5,`${x} ${z}`)
   for(const [x,z] of [[178,-100],[196,-100],[150,-174]])assert.ok(rain.clearance(x,z)<0,`${x} ${z}`)
 })
