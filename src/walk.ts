@@ -148,7 +148,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(action==='interact'){
         const {x,z}=player.feet
         const local=cathedral.local(player.feet)
-        const street=allThresholds().find(p=>p.ground(player!.feet)!==undefined)?.name??marketName(x,z)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
+        const street=allThresholds().find(p=>p.ground(player!.feet)!==undefined)?.name??marketName(x,z,player!.feet.y)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
         if(insideNave(local.x,local.z))announce('Catedral de Arequipa · Nave')
         else if(street)announce(street)
         else if(Math.max(Math.abs(x),Math.abs(z))<14)announce('Pileta · El Tuturutu corona la fuente')

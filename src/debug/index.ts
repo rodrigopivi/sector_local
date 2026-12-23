@@ -72,6 +72,10 @@ export const PLACES=Object.freeze({
     note:'End of San Francisco, facing Santa Catalina.'}),
   ayacucho:Object.freeze({label:'Jerusalén y Puente Grau',x:195.5,z:-557,yaw:Math.PI/2,
     note:'Corner with Ayacucho, facing San Francisco.'}),
+  puente:Object.freeze({label:'Puente Grau',x:-372,z:-555.5,yaw:Math.PI/2,
+    note:'East end of the bridge over the Chili, facing the oval.'}),
+  marina:Object.freeze({label:'Avenida La Marina',x:-389.5,z:-512,yaw:0,
+    note:'Beside the river, below the bridge and facing it.'}),
   bici:Object.freeze({label:'Bici',x:-26.45,z:-37.9,yaw:0,
     note:'Plaza de Armas, north walk: between two parked bicycles, both within reach (E to ride).'}),
 } as const)

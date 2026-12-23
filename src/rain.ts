@@ -4,6 +4,8 @@ import {opened,openedNorth,openedZela} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
 import {openedGrau,openedEast,mouthEast} from './grau/mode'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
+import {openedChili} from './chili/mode'
+import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
@@ -46,6 +48,10 @@ export function passageClearance(x:number,z:number){
   if(opened&&inJerusalen(x,z))return jerusalenClearance(x,z)-.45
   if(openedMoran&&inMoran(x,z))return moranClearance(x,z)-.45
   if(openedGrau&&inGrau(x,z))return grauClearance(x,z)-.45
+  if(openedChili){
+    const d=chiliClearance(x,z)
+    if(d!==undefined)return d-.45
+  }
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
     if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-(x<seam.x?1.25:blockOne.shelter)
     return marketClearance(market.section(x),z)
@@ -135,7 +141,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   const positions:number[]=[],params:number[]=[]
   function drop(x:number,z:number){
     const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)
+    const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)??(openedChili?chiliFloor(x,z):undefined)
     const offset=open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
     for(const tip of [0,1]){
       positions.push(x,phase,z)
@@ -213,6 +219,15 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
       if(inGrau(x,z)&&grauClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
+    }
+  }
+  // ENV_77. The upper street, then La Marina, dry for a little way round the bridge.
+  if(openedChili)for(const [x0,x1,z0,z1,often] of [[-452,-82,-563,-547,3.4],[-262,-240,-656,-562,3],[-400,-262,-656,-565,2.2],[-400,-358,-545,-482,2.6]] as const){
+    const n=Math.round((x1-x0)*(z1-z0)*often)
+    for(let i=0;i<n;i++){
+      if(i%256===0)yield
+      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),d=chiliClearance(x,z)
+      if(d!==undefined&&d>(z> -563&&z< -547&&!twoLevels(x,z)?1.1:.6))drop(x,z)
     }
   }
   const geo=new BufferGeometry()

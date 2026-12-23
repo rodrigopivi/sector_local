@@ -7,6 +7,8 @@ import {openedMoran} from './moran/mode'
 import {moranRoutes,moranWalkers} from './moran/walkers'
 import {openedGrau} from './grau/mode'
 import {grauRoutes,grauWalkers} from './grau/walkers'
+import {openedChili} from './chili/mode'
+import {chiliRoutes,chiliWalkers} from './chili/walkers'
 import {cathedralLift} from './elevations'
 import {
   type BufferGeometry,
@@ -232,7 +234,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const random=seeded(seed),local=seeded(seed+101)
   const rnd=(p:Person)=>p.district?local():random()
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
-  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{}),...(openedMoran?moranRoutes:{}),...(openedGrau?grauRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{}),...(openedMoran?moranRoutes:{}),...(openedChili?chiliRoutes:{}),...(openedGrau?grauRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   const held=new Set<string>()
   const spots=market?[...BENCH_SPOTS,...marketSeats]:BENCH_SPOTS
   const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
@@ -430,6 +432,10 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   if(district && market && openedGrau){
     const adults=looks(grauWalkers.length*2,seed+1401).filter(l=>l.age>=18)
     grauWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
+  }
+  if(district && market && openedChili){
+    const adults=looks(chiliWalkers.length*2,seed+1501).filter(l=>l.age>=18)
+    chiliWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){

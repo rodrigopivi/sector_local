@@ -89,12 +89,18 @@ def ring(s, odd):
 both(lambda s: ring(s, 0), 'ring-short', 'wedge')
 both(lambda s: ring(s, 1), 'ring-long', 'wedge-light')
 
+def block4(s, x0, x1, y0, y1):
+    """All four sides. The shared box leaves out the back."""
+    box(s, x0, x1, y0, y1, -half, half)
+    s.add([(x1, y0, -half), (x0, y0, -half), (x0, y1, -half), (x1, y1, -half)], [[0, 1, 2, 3]])
+
+
 # --- Pillars and abutments of dark stone, with a moulding where the arches begin
 s = Shape()
 for x0, x1 in piers:
-    box(s, x0, x1, shoulder, spring, -half, half)
+    block4(s, x0, x1, shoulder, spring)
 # West bank, its feet in the river.
-box(s, west, arches[0][0], bed, spring, -half, half)
+block4(s, west, arches[0][0], bed, spring)
 drain = [(7.05, foot), (9.75, foot), (9.75, -10.6)]+[(8.4+1.35*cos(pi*i/10), -10.6+1.2*sin(pi*i/10)) for i in range(1, 10)]+[(7.05, -10.6)]
 side = [(arches[2][1], foot), (east, foot), (east, spring), (arches[2][1], spring)]
 t = Shape()

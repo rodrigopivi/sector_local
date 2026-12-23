@@ -5,6 +5,8 @@ import {walls as jerusalenWalls} from './jerusalen/layout'
 import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
 import {walls as grauWalls} from './grau/layout'
+import {openedChili} from './chili/mode'
+import {below,soffit,solid} from './chili/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -35,7 +37,7 @@ const FULL_INPUT=.9
 // Metres before a flight where the cruise starts easing to the stair speed.
 const STAIR_BRAKE=1.6
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
-type Point={x:number,z:number}
+type Point={x:number,z:number,/** Height of the feet, where two floors lie one over the other (ENV_77). */y?:number|undefined}
 export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
 type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
@@ -117,7 +119,7 @@ function inside(p:Point,ring:number[][]){
   return hit
 }
 
-const districtFloor=(x:number,z:number)=>marketFloor(x,z)??linkFloor(x,z)??catalinaFloor(x,z)??eastFloor(x,z)
+const districtFloor=(x:number,z:number,feet?:number)=>marketFloor(x,z,feet)??linkFloor(x,z)??catalinaFloor(x,z)??eastFloor(x,z)
 
 export function collisionLayout(bays:Counts,floor:number){
   const blocks:Block[]=[]
@@ -229,6 +231,7 @@ export function collisionLayout(bays:Counts,floor:number){
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
   if(openedGrau)for(const {a,b,nx,nz,length,yaw} of grauWalls)
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
+  if(openedChili)for(const p of [...solid.always,...solid.upper])block(p,p.width,p.depth,p.yaw,p.top)
   if(openedMoran){
     for(const {a,b,nx,nz,length,yaw} of moranWalls)
       block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
@@ -351,7 +354,7 @@ export function groundSampler({bays,floor}=portalDimensions){
   return function ground(p:Point):number|undefined{
     const indoors=groundIndoors(p)
     if(indoors!==undefined)return indoors
-    const routeY=districtFloor(p.x,p.z)
+    const routeY=districtFloor(p.x,p.z,p.y)
     if(routeY!==undefined)return routeY
     for(const edge of galleries){
       const q=edge.local(p),s=edge.stair,offset=q.x-s.x
@@ -380,13 +383,26 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     obstacles=next
     if(level===0)blocks.push(...obstacles)
   }
+  // ENV_77. The parapets of the bridge do not reach down to La Marina, nor its
+  // walls up to the bridge. Change them in place, as the galleries do.
+  let under=false,held77:Block[]=[]
+  function arrange(y:number){
+    if(!openedChili||below(y)===under)return
+    under=!under
+    const take=(under?solid.upper:solid.lower)
+    if(!held77.length)held77=solid.lower.map(p=>({x:p.x,z:p.z,top:p.top,c:Math.cos(p.yaw),s:Math.sin(p.yaw),w:p.width/2,d:p.depth/2}))
+    const out=take.map(p=>blocks.findIndex(b=>b.x===p.x&&b.z===p.z&&b.w===p.width/2)).filter(i=>i>=0).sort((a,b)=>b-a)
+    const removed=out.map(i=>blocks.splice(i,1)[0]!)
+    blocks.push(...held77)
+    held77=removed
+  }
   let stairPace=0
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
     stairPace=0
     const indoors=groundIndoors(p)
     if(indoors!==undefined)return indoors
-    const routeY=districtFloor(p.x,p.z)
+    const routeY=districtFloor(p.x,p.z,p.y)
     if(routeY!==undefined)return routeY
     // Switch the horizontal collision set halfway up each enclosed run.
     // The two sets have identical side clearances there. Airborne height
@@ -516,6 +532,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
         left-=span
       }
       const ground=height(feet)
+      arrange(feet.y)
       if(grounded && Math.abs(ground-feet.y)<=.25)feet.y=ground
       else{
         feet.y+=velocity*h-6*h*h
@@ -529,9 +546,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The camera may be several metres uphill behind a descending player.
   // Sample the continuous incline above the noses to avoid camera bob.
   function stairClearance(x:number,z:number){
-    const market=marketFloor(x,z)
+    const market=marketFloor(x,z,feet.y)
     if(market!==undefined)return market
-    if(z< -127)return districtFloor(x,z)??-Infinity
+    if(z< -127)return districtFloor(x,z,feet.y)??-Infinity
     if(z< -49){
       const local=cathedral.local({x,z})
       const stair=outsideCathedral(local.x,local.z)??passageFloor({x,z})
@@ -554,7 +571,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The active collision floor can differ from the character's height on stairs.
   if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
-  if(places.length)Object.defineProperty(blocks,'overhead',{value(p:Point){
+  Object.defineProperty(blocks,'arrange',{value:arrange})
+  if(places.length||openedChili)Object.defineProperty(blocks,'overhead',{value(p:Point){
+    if(openedChili&&below(feet.y))return soffit(p.x,p.z)
     for(const place of allThresholds()){
       const y=place.overhead(p)
       if(y!==undefined)return y

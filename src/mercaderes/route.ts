@@ -5,6 +5,8 @@ import {openedMoran} from '../moran/mode'
 import {moranFloor,moranName} from '../moran/layout'
 import {openedGrau} from '../grau/mode'
 import {grauFloor,grauName} from '../grau/layout'
+import {openedChili} from '../chili/mode'
+import {chiliFloor,chiliName} from '../chili/layout'
 
 // Allow an extra north-side furniture band beyond the wide plaza return.
 const bay={north:5.6}
@@ -12,7 +14,8 @@ export const market=mercaderes({blocks:[bay,bay,bay,bay],...(opened?{northEast:s
 // End the floor at the physical face. The traversal capsule supplies its
 // own radius when it hits this rail, including during a sprint jump.
 export const marketRoute=market.stage('full',0)
-export function marketFloor(x:number,z:number){
+/** The height of the feet tells the bridge from the road under it (ENV_77). */
+export function marketFloor(x:number,z:number,feet?:number){
   if(opened){
     const y=jerusalenFloor(x,z)
     if(y!==undefined)return y
@@ -25,17 +28,23 @@ export function marketFloor(x:number,z:number){
     const y=grauFloor(x,z)
     if(y!==undefined)return y
   }
+  if(openedChili){
+    const y=chiliFloor(x,z,feet)
+    if(y!==undefined)return y
+  }
   if(x<=seam.x||x>marketRoute.face)return undefined
   return marketRoute.floor(x,z)
 }
 
-export function marketName(x:number,z:number){
+export function marketName(x:number,z:number,feet?:number){
   const open=opened?jerusalenName(x,z):undefined
   if(open)return open
   const south=openedMoran?moranName(x,z):undefined
   if(south)return south
   const far=openedGrau?grauName(x,z):undefined
   if(far)return far
+  const river=openedChili?chiliName(x,z,feet):undefined
+  if(river)return river
   if(marketFloor(x,z)===undefined)return undefined
   const {junction:j,north,south:near}=market.section(x)
   if(j && z<north)return 'Calle '+j.north

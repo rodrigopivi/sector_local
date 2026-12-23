@@ -27,6 +27,7 @@ test('three stone arches and the road arch are open from side to side',()=>{
   assert.equal(hit([(r0+r1)/2,-8,40],[0,0,-1],80).length,0)
 })
 test('walls, vaults and parapets face the viewer',()=>{
+  for(const x of [-7.6,-22.2,-38])for(const z of [40,-40])assert.ok(Math.abs(Math.abs(hit([x,-9,z],[0,0,-z])[0].point.z)-survey.width.outside/2)<.05,`${x} ${z}`)
   const faces=(from,to)=>{const h=hit(from,to)[0];return h.face.normal.dot(new Vector3(...to).normalize())<0}
   for(const [from,to] of [[[-22,-3,40],[0,0,-1]],[[-22,-3,-40],[0,0,1]],[[-22,-9,40],[0,0,-1]],[[0,-8,0],[0,1,0]],[[27.7,-8,3],[0,1,0]],[[27.7,-8,-3],[0,1,0]],[[-30,.6,0],[0,0,1]],[[-30,.6,0],[0,0,-1]],[[60,-6,40],[0,0,-1]]])assert.ok(faces(from,to),String(from))
 })

@@ -8,6 +8,8 @@ import {openedMoran} from './moran/mode'
 import {closures as moranClosures,thomas} from './moran/layout'
 import {openedGrau} from './grau/mode'
 import {closures as grauClosures} from './grau/layout'
+import {openedChili} from './chili/mode'
+import {closures as chiliClosures} from './chili/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
   MeshStandardMaterial, Vector3, type BufferGeometry,
@@ -22,7 +24,7 @@ export const exits=[
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   ...(openedMoran?[thomas,...moranClosures]:[{axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66}] as const),
   ...district.closures.filter(e=>e.id.endsWith('-east')&&!(opened&&e.id==='moral-east')&&!(openedNorth&&e.id==='ugarte-east')&&!(openedZela&&e.id==='zela-east')),...westClosures,
-  ...(opened?jerusalenClosures:[]),...(openedGrau?grauClosures:[]),
+  ...(opened?jerusalenClosures:[]),...(openedGrau?grauClosures.filter(e=>!(openedChili&&e.id==='puente-grau-west')):[]),...(openedChili?chiliClosures:[]),
 ] as const
 const footDepth=.72
 
@@ -95,7 +97,7 @@ export function roadBarriers(){
       const matrix=new Matrix4().makeRotationY(axis==='x'?Math.PI/2:0)
       matrix.scale(new Vector3(pitch/2,1,1))
       const x=axis==='x'?at:mid,z=axis==='x'?mid:at
-      matrix.setPosition(x,z< -127?district.section(z).street+.01+westGrade(x,z):westGrade(x,z),z)
+      matrix.setPosition(x,'level' in exit?exit.level(x,z)+.01:z< -127?district.section(z).street+.01+westGrade(x,z):westGrade(x,z),z)
       run.setMatrixAt(i,matrix)
     }
     run.receiveShadow=run.castShadow=true
