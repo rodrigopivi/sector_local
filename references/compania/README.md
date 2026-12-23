@@ -1,0 +1,14 @@
+# La Compañía references
+
+Open photographs from Wikimedia Commons, copied 960 to 1,280 pixels wide for study. They are not used as textures.
+
+| Photograph | Author and licence | Useful for |
+|---|---|---|
+| [![corner](corner.jpg)](corner.jpg) | Pavel Špindler • [Arequipa - Iglesia de la Compaňía - panoramio](https://commons.wikimedia.org/wiki/File:Arequipa_-_Iglesia_de_la_Compa%C5%88%C3%ADa_-_panoramio.jpg) • [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | Front, tower, side door, stepped wall, yard with its railing, and the start of General Morán |
+| [![front](front.jpg)](front.jpg) | DocSlyper • [Iglesia de la Compañía, Arequipa](https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Compa%C3%B1%C3%ADa,_Arequipa.jpg) • [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | Front and tower straight on, railing and gate piers |
+| [![portal](portal.jpg)](portal.jpg) | Unukorno • [Arequipa Iglesia de la Compania de Jesus](https://commons.wikimedia.org/wiki/File:Arequipa_Iglesia_de_la_Compania_de_Jesus.jpg) • [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | The carved front almost without perspective. Best for measuring |
+| [![raking](raking.jpg)](raking.jpg) | Whidalgo23 • [Iglesia de la Compañia- AREQUIPA](https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Compa%C3%B1ia-_AREQUIPA.jpg) • [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Depth of the front in low sun, the closed door, the gate |
+| [![grey](grey.jpg)](grey.jpg) | Pitxiquin • [Façana de l'Església de la Companyia de Jesús d'Arequipa](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_de_l%27Esgl%C3%A9sia_de_la_Companyia_de_Jes%C3%BAs_d%27Arequipa.jpg) • [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Front in even light |
+| [![moran](moran.jpg)](moran.jpg) | Pitxiquin • [Carrer General Morán d'Arequipa](https://commons.wikimedia.org/wiki/File:Carrer_General_Mor%C3%A1n_d%27Arequipa.jpg) • [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | The long wall on General Morán: arched shops below, narrow windows with iron balconies above. Orange trees in boxes |
+| [![arcade](arcade.jpg)](arcade.jpg) | PIERRE ANDRE LECLERCQ • [Arequipa, Porche de l'Église de la Compagnie de Jésus](https://commons.wikimedia.org/wiki/File:Arequipa,_Porche_de_l%27%C3%89glise_de_la_Compagnie_de_J%C3%A9sus.jpg) • [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | Tower beside the end of the Portal de la Municipalidad |
+| [![roof](roof.jpg)](roof.jpg) | Qhanaaru • [Iglesia de la Compañía (Arequipa) (99643)](https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Compa%C3%B1%C3%ADa_(Arequipa)_(99643).jpg) • [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | Back of the stepped wall, small domes, buttresses, tower from behind, first cloister |
