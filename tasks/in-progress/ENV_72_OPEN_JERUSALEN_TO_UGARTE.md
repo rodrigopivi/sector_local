@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEO_12, CORE_34, REF_15
 Priority: optional
 Owner: iris
-Writes: src/jerusalen, src/blocks.ts, src/mercaderes/route.ts, src/sanFrancisco, tests/env_69.test.mjs, tests/core_33.test.mjs, tests/core_34.test.mjs, tests/geo_12.test.mjs, src/crossStreets, src/barriers.ts, src/traversal.ts, src/rain.ts, src/pedestrians.ts, src/plaza.ts, src/places.ts, references/expansion/jerusalen, tests/env_72.test.mjs, tasks/evidence/ENV_72
+Writes: src/jerusalen, tests/barriers.test.mjs, tests/cathedralLoop.test.mjs, tests/sanFranciscoLoop.test.mjs, tests/art_22.test.mjs, src/blocks.ts, src/mercaderes/route.ts, src/sanFrancisco, tests/env_69.test.mjs, tests/core_33.test.mjs, tests/core_34.test.mjs, tests/geo_12.test.mjs, src/crossStreets, src/barriers.ts, src/traversal.ts, src/rain.ts, src/pedestrians.ts, src/plaza.ts, src/places.ts, references/expansion/jerusalen, tests/env_72.test.mjs, tasks/evidence/ENV_72
 Blocked by: none
 
 ## Outcome
