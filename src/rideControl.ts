@@ -38,7 +38,10 @@ const right=(yaw:number)=>({x:Math.cos(yaw),z:-Math.sin(yaw)})
 const sameBlock=(a:Block,b:Block)=>Math.abs(a.x-b.x)<1e-6 && Math.abs(a.z-b.z)<1e-6 && Math.abs(a.c-b.c)<1e-6 && Math.abs(a.s-b.s)<1e-6
 
 export function createRideControl(scene:Scene){
-  const ground=groundSampler()
+  const sample=groundSampler()
+  // ENV_77. The bicycle's own height tells the bridge from the road under it.
+  let level:number|undefined
+  const ground=(p:{x:number,z:number})=>sample({x:p.x,z:p.z,y:level})
   const material=bicycleMaterial()
   const bikes:Bike[]=parkedBicycles.map(spec=>{
     const home=parkedBlock(spec)
@@ -110,6 +113,7 @@ export function createRideControl(scene:Scene){
     // The player rides at the VEH_01 cruise and sprint targets. The walkway
     // limit is for a bicycle among pedestrians, and the plaza paving is
     // almost all walkway: applied everywhere, it capped sprinting at 13 km/h.
+    level=bike.y
     const vehicle=createBicycle({ground,blocks,start:{x:bike.x,z:bike.z,yaw:bike.yaw},walkways:false})
     const r=right(bike.yaw)
     const side=(feet.x-bike.x)*r.x+(feet.z-bike.z)*r.z>=0?1:-1
@@ -191,6 +195,8 @@ export function createRideControl(scene:Scene){
     const line=currentThreshold(vehicle.state)?.landing
     if(line)blocks.push(line)
     vehicle.step(dt,input)
+    level=vehicle.state.y
+    ;(blocks as Block[]&{arrange?:(y:number)=>void}).arrange?.(level)
     if(line && blocks.at(-1)===line)blocks.pop()
     if(extra && blocks.at(-1)===extra)blocks.pop()
     const s=vehicle.state

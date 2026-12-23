@@ -167,7 +167,9 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   occlusion.samples.value=8
   occlusion.radius.value=.54
   occlusion.thickness.value=.42
-  const shaded=color.mul(mix(1,occlusion.getTextureNode().r,.47))
+  // Its half-metre reach is lost in the depth steps of a long view, where it draws false grids.
+  const close=world.getViewZNode().negate().smoothstep(35,70).oneMinus()
+  const shaded=color.mul(mix(1,occlusion.getTextureNode().r,close.mul(.47)))
   post.outputNode=shaded.add(bloom(shaded,.115,.32,1.16))
   const controls=document.createElement('div')
   controls.className='lighting'

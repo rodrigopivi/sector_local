@@ -25,8 +25,8 @@ The ground, water and sky in these pictures are plain test shapes.
 
 | | |
 |---|---|
-| File | 476,583 bytes, 110,944 with gzip |
-| Triangles | 66,356 |
+| File | 476,631 bytes, 110,744 with gzip |
+| Triangles | 66,362 |
 | Vertex data in memory | 7.96 MB, the same in WebGPU and WebGL 2 |
 | Draws | 1, plus 1 for each shadow pass |
 
@@ -34,7 +34,9 @@ The vertex data is the size of the arrays sent to the graphics card, not a readi
 
 ## Checks
 
-- `node tools/blender/puenteGrau/build.mjs` builds twice with the pinned Blender. Both match the packaged file (SHA-256 `8379096e…c79d`).
+- `node tools/blender/puenteGrau/build.mjs` builds twice with the pinned Blender. Both match the packaged file (SHA-256 `d6f2d954…dcbcb1`).
 - `tests/dcc_18.test.mjs`: 5 passed. Arches open at the surveyed places, crown height within 3 cm, faces turned outwards, nothing standing on the road, lanterns using the value that the street lights at night.
 - Full suite: 1,142 passed, 0 failed, 7 skipped. The cap stones, lamp posts and tints were refined while it ran. After that the bridge tests and the type check were run again. No other code loads the model yet.
 - `node tasks/evidence/DCC_18/view.mjs` draws the views. Add `GL=1` for WebGL 2. It writes to `qa-output/DCC_18`, which must exist.
+
+ENV_77 added the north faces of the pillars, which were missing. The numbers above are for the corrected file.

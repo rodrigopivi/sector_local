@@ -11,6 +11,7 @@ const {market,marketRoute}=await server.ssrLoadModule('/src/mercaderes/route.ts'
 const {closures:beyond}=await server.ssrLoadModule('/src/jerusalen/layout.ts')
 const {closures:south,thomas}=await server.ssrLoadModule('/src/moran/layout.ts')
 const {closures:north}=await server.ssrLoadModule('/src/grau/layout.ts')
+const {closures:river}=await server.ssrLoadModule('/src/chili/layout.ts')
 await server.close()
 
 test('all street closures match their visible rails and stop fast steps in either direction',()=>{
@@ -21,12 +22,12 @@ test('all street closures match their visible rails and stop fast steps in eithe
     // ENV_74: General Morán and San Juan de Dios are open. Three rails stand further out.
     // ENV_75: so are the streets to Puente Grau, with three more.
     // CORE_33: Moral's east end and Jerusalén's north end are open. Two rails stand further out.
-    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'&&c.id!=='zela-east'),...closures,...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...beyond,thomas,...south,...north]
+    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'&&c.id!=='zela-east'),...closures,...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...beyond,thomas,...south,...north.filter(c=>c.id!=='puente-grau-west'),...river]
       .map(c=>[c.axis,c.at,c.lo,c.hi])]
   assert.deepEqual(exits.map(c=>[c.axis,c.at,c.lo,c.hi]).sort(),expected.sort())
   assert.equal(group.children.length,expected.length)
   assert.equal(barrierLimit({x:66,z:-65},{x:176,z:-65}),1)
-  for(const {axis,at,lo,hi} of exits){
+  for(const {axis,at,lo,hi,level} of exits){
     const along=axis==='x'?'z':'x'
     for(const direction of [-1,1]){
       const a=new Vector3(0,.94,0),b=a.clone()
@@ -34,7 +35,7 @@ test('all street closures match their visible rails and stop fast steps in eithe
       b[axis]=at+direction*12
       a[along]=b[along]=(lo+hi)/2+.2
       const z=axis==='z'?at:a.z
-      const y=z< -127?district.section(z).street+.01+westGrade(a.x,z):westGrade(a.x,z)
+      const y=level?level(axis==='x'?at:(lo+hi)/2+.2,axis==='z'?at:(lo+hi)/2+.2)+.01:z< -127?district.section(z).street+.01+westGrade(a.x,z):westGrade(a.x,z)
       a.y=b.y=.94+y
       const ray=new Raycaster(a,b.clone().sub(a).normalize(),0,9)
       assert.ok(ray.intersectObject(group,true).length)

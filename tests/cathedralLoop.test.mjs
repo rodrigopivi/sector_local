@@ -120,16 +120,17 @@ for(const input of ['keyboard','touch'])for(const pace of PACES)for(const direct
 
 // All barricades, both ends, head on and into the corner, with jumps.
 test('every barricade end holds a sprint and a jump at 30 and 120 Hz, then lets the player walk away',()=>{
-  for(const {axis,at,lo,hi} of exits)for(const end of [lo,hi])for(const hz of [30,120]){
+  for(const {axis,at,lo,hi,side:open,flush} of exits)for(const end of [lo,hi])for(const hz of [30,120]){
     const along=axis==='x'?'z':'x'
     // Both arms of Mercaderes are north of the plaza. Approach from
     // the street centre, including at the south end of each crossing.
     const arm=axis==='z' && market.crossings.find(j=>j.x0===lo && j.x1===hi)
     const center=at< -20?-56.8:65
     // The rail east of San Francisco on Puente Grau is reached from the west.
-    const side=at===24?-1:arm?Math.sign(arm.z-at):axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1
+    const side=open??(at===24?-1:arm?Math.sign(arm.z-at):axis==='x' && hi<-150?Math.sign(center-at):at<0?1:-1)
     const inward=end===lo?1:-1
-    for(const slant of [0,-1]){
+    // Beside a flush rail stands a house in the same line, not a corner.
+    for(const slant of flush?[0]:[0,-1]){
       const start={[axis]:at+side*2.2,[along]:end+inward*(slant===0?.7:2.3)}
       const p=player([start.x,start.z])
       assert.ok(Math.hypot(p.feet.x-start.x,p.feet.z-start.z)<1e-6)

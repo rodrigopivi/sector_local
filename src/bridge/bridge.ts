@@ -33,6 +33,9 @@ function masonry(stone:MeshStandardMaterial){
   wall.colorNode=info.w.greaterThan(.999).select(vec3(stone.color.r,stone.color.g,stone.color.b).mul(attribute('color','vec4').rgb).mul(shade),wall.colorNode!)
   return wall
 }
+/** Feet of the lamps, in plaza metres. */
+export const lamps=(data.places as [string,number,number,number][]).filter(p=>p[0]==='lamp-post').map(([,x,,z])=>
+  ({x:stand.x+x*Math.cos(stand.yaw)+z*Math.sin(stand.yaw),z:stand.z-x*Math.sin(stand.yaw)+z*Math.cos(stand.yaw)}))
 /** One mesh in the game's stone. The road and the ground are not part of it. */
 export function bridge(source:MeshStandardMaterial,level=0){
   const stone=source.clone()

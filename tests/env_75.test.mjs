@@ -12,7 +12,7 @@ const loop=[[9.5,-442],[9.2,-482],[7.6,-500],[6.6,-540],[6.5,-554.5],[-20,-554.5
 
 test('three new rails replace the one on Santa Catalina',()=>{
   const ids=exits.map(e=>e.id)
-  for(const {id} of m.closures)assert.ok(ids.includes(id),id)
+  for(const {id} of m.closures)assert.equal(ids.includes(id),id!=='puente-grau-west',id)
   assert.ok(!exits.some(e=>e.axis==='z'&&e.at===-501))
 })
 test('the outline closes, and every wall faces the street',()=>{
@@ -71,7 +71,7 @@ test('a bicycle rides the new streets both ways',()=>{
   }
 })
 test('rails and walls hold a sprint jump',()=>{
-  for(const [x,z,dx,dz] of [[-76,-555.5,-1,0],[18,-554.5,1,0],[-58,-568,0,-1],[8,-500,1,0],[8,-500,-1,0],[7,-552,0,-1],[-58,-520,1,0],[-58,-520,-1,0]]){
+  for(const [x,z,dx,dz] of [[18,-554.5,1,0],[-58,-568,0,-1],[8,-500,1,0],[8,-500,-1,0],[7,-552,0,-1],[-58,-520,1,0],[-58,-520,-1,0]]){
     const w=t.createTraversal(bays,floor,{x,z})
     for(let k=0;k<120;k++)w.step(1/30,dx,dz,true,k%20===4)
     assert.ok(m.inside(w.feet.x,w.feet.z),`${w.feet.x} ${w.feet.z}`)

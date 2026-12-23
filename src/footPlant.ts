@@ -17,7 +17,7 @@ export const sole={heel:.07,ball:-.1,toe:-.17,ankle:.099}
 export function footSupport(ground:GroundSampler,x:number,z:number,dirX:number,dirZ:number,rootY:number){
   let h:number[]=[],any=false
   for(const along of [sole.heel,sole.ball,sole.toe]){
-    const y=ground({x:x-dirX*along,z:z-dirZ*along})
+    const y=ground({x:x-dirX*along,z:z-dirZ*along,y:rootY})
     if(y!==undefined && Math.abs(y-rootY)<=.3){h.push(y);any=true}
     else h.push(NaN)
   }

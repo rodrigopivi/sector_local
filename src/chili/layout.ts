@@ -19,7 +19,7 @@ export const road=base(-82,-555)
 export const deck={east:-82,west:-452,z:-555.5}
 /** Half the open width of the upper street, wall to wall or parapet to parapet. */
 const upper:readonly (readonly [number,number,number])[]=[ // x, north, south
-  [-456,-562.45,-549.95],[-441.4,-562.4,-549.9],[-439.8,-560.9,-551.3],[-376.8,-560.05,-550.95],[-374.7,-563.4,-547.4],[-310.4,-563.1,-547.1],
+  [-456,-562.75,-550.25],[-441.4,-562.6,-550.1],[-439.8,-560.87,-551.82],[-376.8,-560.26,-551.21],[-374.7,-563.42,-548.02],[-310.4,-562.8,-547.4],
   [-305,-561.2,-549.4],[-256,-561,-549.6],[-240,-560.9,-549.4],[-190,-561,-549.6],[-82,-560.45,-550.9]]
 export function between(x:number,rows:readonly (readonly number[])[],k:number){
   let i=1
@@ -132,7 +132,7 @@ const kerb=.13,kerbRun=.14
 /** Side streets that open on the upper street. Closed at the wall. */
 export const mouths=[{x:-175.9,side:-1,half:2.8,name:'Calle Simón Bolívar'},{x:-176,side:1,half:2.8,name:'Calle Simón Bolívar'},{x:-247.2,side:1,half:2.8,name:'Calle Villalba'}] as const
 /** Kerbs of the upper street: X, north, south. The first row meets the old rail. */
-const kerbs:readonly (readonly [number,number,number])[]=[[-456,-559.6,-552.6],[-394,-559.4,-552.4],[-310,-558.7,-551.7],[-248,-558.5,-551.5],[-110,-558.2,-551.8],[-82,-558.2,-552.6]]
+const kerbs:readonly (readonly [number,number,number])[]=[[-456,-559.9,-553.1],[-440,-559.74,-552.94],[-376,-559.1,-552.35],[-310,-558.6,-551.6],[-248,-558.5,-551.5],[-110,-558.2,-551.8],[-82,-558.2,-552.6]]
 export const northKerb=(x:number)=>between(x,kerbs,1),southKerb=(x:number)=>between(x,kerbs,2)
 /** Metres from the roads onto the sidewalk. Zero or less on a road. */
 export function deckFromRoad(x:number,z:number){
@@ -180,4 +180,102 @@ export function land(x:number,z:number){
   let sum=(E.y+.1)/low,all=1/low
   sum+=(road-.05)/flat+(north?C.y-.05:road-.05)/side;all+=1/flat+1/side
   return sum/all
+}
+
+// ---- What stands along the open ground
+export type Kind='houses'|'parapet'|'edge'|'river'|'mouth'
+export type Wall={street:'grau'|'marina',kind:Kind,side:string,a:{x:number,z:number},b:{x:number,z:number},length:number,nx:number,nz:number,yaw:number}
+/** From a to b with the open ground on the side of the normal. */
+function wall(street:Wall['street'],kind:Kind,side:string,[ax,az]:Pair,[bx,bz]:Pair):Wall{
+  const dx=bx-ax,dz=bz-az,length=Math.hypot(dx,dz)
+  return {street,kind,side,a:{x:ax,z:az},b:{x:bx,z:bz},length,nx:-dz/length,nz:dx/length,yaw:-Math.atan2(dz,dx)}
+}
+/** Openings in the two sides of the upper street, wall to wall. Only the way down is open to walk. */
+export const gaps={north:[[-180.8,-171]],south:[[-180.9,-171.1],[-252.1,-242.3]]} as const
+export const wayDown:Pair=[mouthWest,mouthEast]
+const lastHouse=-256
+function sideOf(side:'north'|'south'){
+  const edge=side==='north'?northEdge:southEdge,holes=[...gaps[side],...(side==='north'?[wayDown]:[])]
+  const cuts=[...new Set([deck.west,deck.east,lastHouse,...upper.map(r=>r[0]),...holes.flat()])].filter(x=>x>=deck.west&&x<=deck.east).sort((a,b)=>a-b)
+  return cuts.slice(1).flatMap((x1,i)=>{
+    const x0=cuts[i]!,mid=(x0+x1)/2
+    if(side==='north'&&mid>mouthWest&&mid<mouthEast)return []
+    const kind:Kind=holes.some(([a,b])=>mid>a&&mid<b)?'mouth':mid>(side==='north'?mouthWest:lastHouse)?'houses':mid<-310.4?'parapet':'edge'
+    const p:Pair=[x0,edge(x0)],q:Pair=[x1,edge(x1)]
+    return [side==='north'?wall('grau',kind,side,p,q):wall('grau',kind,side,q,p)]
+  })
+}
+export const deckWalls=[...sideOf('north'),...sideOf('south')]
+/** Roads that leave the top of the way down to the east. Closed. */
+export const roadsEast=[[-627.6,-618.8],[-655,-644]] as const
+export const marinaWalls:Wall[]=banks.filter(b=>b.side!=='south').flatMap(({side,line})=>line.slice(1).flatMap((q,i)=>{
+  const p=line[i]!,cuts=side==='houses'?roadsEast.flat().filter(z=>(z-p[1])*(z-q[1])<0).sort((a,b)=>(a-b)*Math.sign(q[1]-p[1])):[]
+  const points:Pair[]=[p,...cuts.map(z=>[p[0]+(q[0]-p[0])*(z-p[1])/(q[1]-p[1]),z] as const),q]
+  return points.slice(1).map((b,k)=>{
+    const a=points[k]!,z=(a[1]+b[1])/2
+    const kind:Kind=side==='houses'&&roadsEast.some(([n,s])=>z>n&&z<s)?'mouth':side==='houses'||side==='north'?'houses':side==='river'?'river':'edge'
+    // The banks run with the open ground on their left.
+    return wall('marina',kind,side,b,a)
+  })
+}))
+type Solid={x:number,z:number,width:number,depth:number,yaw:number,top:number}
+const thick:Record<Kind,number>={houses:2,mouth:2,parapet:.5,edge:.5,river:.45}
+const rise:Record<Kind,number>={houses:Infinity,mouth:Infinity,parapet:1.2,edge:.95,river:.95}
+function solids(w:Wall,level:(x:number,z:number)=>number):Solid[]{
+  // Short pieces, so the top of each follows the slope.
+  const n=w.kind==='houses'||w.kind==='mouth'?1:Math.ceil(w.length/6),t=thick[w.kind],size=w.length/n
+  return Array.from({length:n},(_,i)=>{
+    const u=(i+.5)/n,x=w.a.x+(w.b.x-w.a.x)*u,z=w.a.z+(w.b.z-w.a.z)*u
+    return {x:x-t/2*w.nx,z:z-t/2*w.nz,width:size+.06,depth:t,yaw:w.yaw,top:level(x,z)+rise[w.kind]}
+  })
+}
+const box2=(l:number,r:number,n:number,s:number):Solid=>({x:(l+r)/2,z:(n+s)/2,width:r-l,depth:s-n,yaw:0,top:road-1})
+/** Where one level passes over the other, with room for the walls beside it. */
+const crossing=(p:Solid)=>p.x>-403&&p.x<-352&&p.z>-572&&p.z<-540
+const deckSolids=deckWalls.flatMap(w=>solids(w,()=>road)),marinaSolids=marinaWalls.flatMap(w=>solids(w,avenueStreet))
+/** Collision. `upper` holds only for feet on the bridge and `lower` only for feet on La Marina. */
+export const solid={
+  always:[...deckSolids,...marinaSolids].filter(p=>!crossing(p)),
+  upper:deckSolids.filter(crossing),
+  lower:[...marinaSolids.filter(crossing),box2(-388.05,-374.7,-560.95,-550.7),box2(-374.75,-372.4,-564.1,-547),box2(-374.55,-373.2,-566,-545.2)],
+}
+/** Whether feet at this height are on La Marina. Eleven metres lie between the levels. */
+export const below=(y:number|undefined)=>y!==undefined&&y<road-6
+
+const marinaEnd=marinaWalls.filter(w=>w.kind!=='houses').flatMap(w=>[w.a,w.b]).filter(p=>Math.abs(p.z-southEnd)<.01).map(p=>p.x).sort((a,b)=>a-b)
+const flat=()=>road
+/** `side` is where the open ground lies along the axis. A flush rail stands in line with the houses. */
+export const closures=[
+  {id:'ovalo-grau',side:1,flush:false,axis:'x',at:deck.west,lo:northEdge(deck.west),hi:southEdge(deck.west),level:flat},
+  {id:'bolivar-north',side:1,flush:true,axis:'z',at:northEdge(-176),lo:gaps.north[0][0],hi:gaps.north[0][1],level:flat},
+  {id:'bolivar-south',side:-1,flush:true,axis:'z',at:southEdge(-176),lo:gaps.south[0][0],hi:gaps.south[0][1],level:flat},
+  {id:'villalba-south',side:-1,flush:true,axis:'z',at:southEdge(-247),lo:gaps.south[1][0],hi:gaps.south[1][1],level:flat},
+  {id:'marina-south',side:-1,flush:false,axis:'z',at:southEnd,lo:marinaEnd[0]!,hi:marinaEnd.at(-1)!,level:avenueStreet},
+  {id:'torre-south',side:-1,flush:true,axis:'x',at:-244,lo:roadsEast[0][0],hi:roadsEast[0][1],level:avenueStreet},
+  {id:'torre-north',side:-1,flush:true,axis:'x',at:-241.9,lo:roadsEast[1][0],hi:roadsEast[1][1],level:avenueStreet},
+] as const
+
+/** Floor under these feet. Without a height, a point on the bridge means the bridge. */
+export function chiliFloor(x:number,z:number,y?:number){
+  if(x>deck.east||x<-460||z<-660||z>-480)return
+  const up=onDeck(x,z)
+  if(up&&!(below(y)&&onAvenue(x,z)))return deckHeight(x,z)
+  return onAvenue(x,z)?avenueHeight(x,z):undefined
+}
+export function chiliName(x:number,z:number,y?:number){
+  const up=onDeck(x,z)
+  if(up&&!(below(y)&&onAvenue(x,z)))return x<-376?'Puente Grau':'Calle Puente Grau'
+  return onAvenue(x,z)?'Avenida La Marina':undefined
+}
+/** Metres to the nearest wall, for rain. Undefined off the open ground. */
+export function clearance(x:number,z:number){
+  if(onDeck(x,z))return Math.min(x>mouthWest+.6&&x<mouthEast-.6?Infinity:z-northEdge(x),southEdge(x)-z)
+  if(!onAvenue(x,z))return
+  let best=Infinity
+  for(const {a,length,nx,nz} of marinaWalls){
+    // Along the wall is (nz, −nx).
+    const u=Math.min(length,Math.max(0,(x-a.x)*nz-(z-a.z)*nx))
+    best=Math.min(best,Math.hypot(x-a.x-u*nz,z-a.z+u*nx))
+  }
+  return best
 }

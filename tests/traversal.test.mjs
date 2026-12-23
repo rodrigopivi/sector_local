@@ -41,8 +41,8 @@ test('walk around the fountain, climb the central steps and return from the orga
   }
 })
 test('all road barriers stop the capsule including during a sprint jump',()=>{
-  for(const {axis,at,lo,hi} of exits){
-    const along=axis==='x'?'z':'x',s=axis==='x' && hi<-150?Math.sign(at-65):Math.sign(at)
+  for(const {axis,at,lo,hi,side} of exits){
+    const along=axis==='x'?'z':'x',s=side?-side:axis==='x' && hi<-150?Math.sign(at-65):Math.sign(at)
     for(const distance of [lo+1,(lo+hi)/2,hi-1]){
       const p=player({[axis]:at-s*2,[along]:distance})
       for(let i=0;i<12;i++)p.step(.1,axis==='x'?s:0,axis==='z'?s:0,true,i===0)
@@ -290,7 +290,7 @@ test('no connected gap around the building and barrier perimeter',()=>{
   const {blocks,galleries}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
   // Flood the capsule configuration space at 10 cm, shrinking blockers to
   // allow for the worst-case distance between a point and its nearest sample.
-  const n=7100,center=1400,row=6100,grid=new Uint8Array(n*(row+1400))
+  const n=10400,center=4700,row=6700,grid=new Uint8Array(n*(row+1400))
   for(const {x,z,c,s,w,d} of blocks){
    const sx=Math.abs(c)*w+Math.abs(s)*d+1,sz=Math.abs(c)*d+Math.abs(s)*w+1
    for(let i=Math.floor((x-sx)*10);i<=(x+sx)*10;i++)for(let j=Math.floor((z-sz)*10);j<=(z+sz)*10;j++){
@@ -316,6 +316,8 @@ test('no connected gap around the building and barrier perimeter',()=>{
         return z>=s.end && z<=s.front && Math.abs(x-s.x+s.lane)<s.lane/2
       }),'reachable outside the plaza perimeter '+JSON.stringify(point))
     }
+    // ENV_77 follows the way down to La Marina itself, floor by floor.
+    if(k<(row-5640)*n&&k%n<center-2300)continue
     for(const d of [1,-1,n,-n,n+1,n-1,-n+1,-n-1]){
       if(grid[k+d])continue
       grid[k+d]=2

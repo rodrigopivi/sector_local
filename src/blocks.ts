@@ -27,9 +27,13 @@ const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
 /** On Puente Grau between the lane and Jerusalén only its own houses show, and those at its two ends. */
 const onGrau:Seen=(x,z,y)=>z< -540&&x>25&&x<180&&y<=3
 
-const square:Seen=(x,z,y)=>!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
-const cross:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(z< -112||(x>86&&z< -168))
-const avenue:Seen=(x,z,y)=>!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
+/** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
+const byRiver:Seen=(x,z,y)=>x< -100&&z< -470&&y<=3
+const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
+
+const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
+const cross:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(z< -112||(x>86&&z< -168))
+const avenue:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
 
 /** The square and the streets south of it. San Francisco looks across the square to the church. */
 const southSide:Seen=(x,z)=>z> -60||(x>44&&x<72)
@@ -64,6 +68,14 @@ export const blocks:readonly Block[]=[
   ...each('Puente Grau este',(x,z)=>z< -415||x>178),
   ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
+  ...each('Puente Grau oeste',river),
+  ...each('Bajada a La Marina',(x,z)=>x< -180&&z< -470),
+  {name:'Puente Grau · arcos',seen:river},
+  {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -470},
+  {name:'Río Chili',seen:(x,z)=>x< -180&&z< -470},
+  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -470},
+  {name:'Parque del Puente Grau',seen:river},
+  {name:'Riberas lejanas',seen:river},
   {name:'La Compañía',seen:southSide},
   {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.

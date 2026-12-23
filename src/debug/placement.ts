@@ -1,4 +1,5 @@
 import {catalinaFloor} from '../santaCatalina/layout'
+import {marketFloor} from '../mercaderes/route'
 import { createTraversal, radius, type Block } from '../traversal'
 
 /** Bay counts and floor height passed to traversal, normally plaza.ts estimates. */
@@ -28,7 +29,7 @@ export function checkPlacement(spawn:{x:number,y:number,z:number},layout:Layout)
   const {x,y,z}=spawn
   if(![x,y,z].every(Number.isFinite))return {ok:false,reason:'invalid',detail:'non-finite coordinates'}
   // The west approach lies below the plaza datum. Still reject tunnel spawns.
-  if(y< -.02 && y<(catalinaFloor(x,z)??0)-.02)return {ok:false,reason:'below-ground',detail:'y '+y+' m is below the built pavement'}
+  if(y< -.02 && y<(catalinaFloor(x,z)??marketFloor(x,z,y)??0)-.02)return {ok:false,reason:'below-ground',detail:'y '+y+' m is below the built pavement'}
   const probe=createTraversal(layout.bays,layout.floor,{x,z})
   const gap=clearance(x,z,probe.blocks)
   if(gap<radius)return {ok:false,reason:'blocked',detail:'clearance '+gap.toFixed(3)+' m < radius '+radius+' m'}
