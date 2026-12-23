@@ -1,0 +1,109 @@
+{
+ "note": "Looked up 22 December 2026. Links only, no images stored. Rows E to H were found and set aside.",
+ "photos": [
+  {
+   "id": "A",
+   "segment": "MOE",
+   "shows": "Moral east seen from the block before San Francisco. Far side: orange two-storey corner with white shop cornices, a pink house with a covered timber balcony, a taller white building, then low houses with small balconies. Two lanes with a dashed divider, stone setts, yellow kerbs, tall poles",
+   "title": "Dodge in Arequipa",
+   "author": "Jklamo",
+   "licence": "CC BY-SA 4.0",
+   "taken": "2016-05-26",
+   "url": "https://commons.wikimedia.org/wiki/File:Dodge_in_Arequipa.jpg",
+   "looked": true,
+   "use": "free licence, study",
+   "direction": "east along Moral, position confirmed by the pharmacy sign on the mapped corner"
+  },
+  {
+   "id": "B",
+   "segment": "MOE",
+   "shows": "Archbishop’s palace on the plaza-side corner of Moral and San Francisco. Pink stone, two storeys, pointed windows, crenellated top. Left of it, along Moral: a side door, a low white wall, a blue framed building and an old one-storey house",
+   "title": "Palacio Arzobispal de Arequipa, Peru",
+   "author": "DocSlyper",
+   "licence": "CC BY-SA 2.0",
+   "taken": "2015-01-10",
+   "url": "https://commons.wikimedia.org/wiki/File:Palacio_Arzobispal_de_Arequipa,_Peru.jpg",
+   "looked": true,
+   "use": "free licence, study",
+   "direction": "from the crossing towards the plaza and Jerusalén"
+  },
+  {
+   "id": "C",
+   "segment": "JE1",
+   "shows": "SUNAT building on the east corner of Mercaderes and Jerusalén, white with dark glass, about three storeys. Jerusalén leaves on the left, with an ornate cream house after it",
+   "title": "Superintendencia Nacional de Administracion Tributaria - panoramio",
+   "author": "Christian Monzón Cárdenas",
+   "licence": "CC BY 3.0",
+   "taken": "2007-12-29",
+   "url": "https://commons.wikimedia.org/wiki/File:Superintendencia_Nacional_de_Administracion_Tributaria_-_panoramio.jpg",
+   "looked": true,
+   "use": "free licence, study. Old, check what changed",
+   "direction": "from the Mercaderes corner towards Moral"
+  },
+  {
+   "id": "D",
+   "segment": "MOE",
+   "shows": "The palace corner door, steps, lamps and window grilles",
+   "title": "Palacio Arzobispal de Arequipa",
+   "author": "monzon",
+   "licence": "CC BY-SA 3.0",
+   "taken": "2011-12-17",
+   "url": "https://commons.wikimedia.org/wiki/File:Palacio_Arzobispal_de_Arequipa.JPG",
+   "looked": true,
+   "use": "free licence, detail study",
+   "direction": "corner entrance"
+  },
+  {
+   "id": "E",
+   "segment": "neither",
+   "shows": "Titled Calle Moral, but it shows San Francisco from the Moral corner, looking to the plaza, before the street was closed to cars. The palace is on the left",
+   "title": "Calle Moral",
+   "author": "A.Davey",
+   "licence": "CC BY-NC-ND 2.0",
+   "taken": "unknown",
+   "url": "https://www.flickr.com/photos/40595948@N00/11467928934",
+   "looked": true,
+   "use": "look only, not a free licence",
+   "direction": "towards the plaza"
+  },
+  {
+   "id": "F",
+   "segment": "neither",
+   "shows": "A long white one-storey house with grilles and a red door. The plate says Jerusalén with a number that starts with 6, so it is a later block",
+   "title": "Calle Jerusalen, Arequipa",
+   "author": "A.Davey",
+   "licence": "CC BY-NC-ND 2.0",
+   "taken": "unknown",
+   "url": "https://www.flickr.com/photos/40595948@N00/10877099954",
+   "looked": true,
+   "use": "look only, not a free licence",
+   "direction": "unknown"
+  },
+  {
+   "id": "G",
+   "segment": "JE1",
+   "shows": "Old postcard of the corner of Mercaderes and Jerusalén. Which corner is not known, and the uploader’s rights are unclear",
+   "title": "PEROU arequipa esquina mercadores y jerusalen",
+   "author": "uploaded by Carlos Andrés Gamero Esparza",
+   "licence": "marked CC BY-NC-ND 2.0",
+   "taken": "about 1900, by its look",
+   "url": "https://www.flickr.com/photos/85000646@N02/40402271361",
+   "looked": true,
+   "use": "history only",
+   "direction": "unknown"
+  },
+  {
+   "id": "H",
+   "segment": "neither",
+   "shows": "Two frames titled Calle Morale that show Mercaderes with the Cathedral arch",
+   "title": "Calle Morale, Arequipa",
+   "author": "Steven Collis",
+   "licence": "CC BY-NC-ND 2.0",
+   "taken": "unknown",
+   "url": "https://www.flickr.com/photos/42723004@N07/44671609774",
+   "looked": true,
+   "use": "wrong street, do not use",
+   "direction": "along Mercaderes"
+  }
+ ]
+}
