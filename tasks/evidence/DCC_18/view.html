@@ -1,0 +1,16 @@
+<!doctype html><body style="margin:0;background:#000"><script type="module">
+import * as T from 'three/webgpu'
+import {bridge,stand} from '/src/bridge/bridge.ts'
+const q=new URLSearchParams(location.search),[px,py,pz,tx,ty,tz,fov]=q.get('v').split(',').map(Number)
+const r=new T.WebGPURenderer({antialias:true,forceWebGL:q.has('gl')});await r.init();r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;document.body.append(r.domElement)
+const s=new T.Scene();s.background=new T.Color(0x6f9fd0)
+const flat=(a,b,c)=>{const d=new Uint8Array(4*16).map((_,i)=>[a,b,c,255][i%4]),t=new T.DataTexture(d,4,4);t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t}
+const m=bridge(new T.MeshStandardMaterial({map:flat(225,220,210),normalMap:flat(128,128,255),roughnessMap:flat(230,230,230),roughness:1}))
+m.applyMatrix4(new T.Matrix4().makeTranslation(-stand.x,0,-stand.z));m.applyMatrix4(new T.Matrix4().makeRotationY(-stand.yaw));s.add(m)
+const g=(y,x0,x1,c)=>{const o=new T.Mesh(new T.BoxGeometry(x1-x0,.2,300),new T.MeshStandardMaterial({color:c}));o.position.set((x0+x1)/2,y-.1,0);o.receiveShadow=true;s.add(o)}
+g(-16.9,-36,-9,0x4a6a5c);g(-12.1,-6,14,0x555555);g(-10.9,14,40,0x4d4d4d);g(-8,-70,-40,0x7c8a55);g(-4,42,84,0x7c8a55)
+const road=new T.Mesh(new T.BoxGeometry(146,.3,9),new T.MeshStandardMaterial({color:0x44423e}));road.position.set(10,-.15,0);s.add(road)
+const sun=new T.DirectionalLight(0xfff0dd,3.2);sun.position.set(...(q.get('s')??'-30,60,70').split(',').map(Number));sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:300});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;s.add(sun,new T.HemisphereLight(0xbcd4ff,0x8a7f6a,1.3))
+const c=new T.PerspectiveCamera(fov||50,innerWidth/innerHeight,.1,600);c.position.set(px,py,pz);c.lookAt(tx,ty,tz)
+for(let i=0;i<4;i++){r.render(s,c);await new Promise(requestAnimationFrame)};window.info={triangles:r.info.render.triangles,calls:r.info.render.calls,bytes:Object.values(m.geometry.attributes).reduce((a,v)=>a+v.array.byteLength,0),backend:r.backend.isWebGPUBackend?'WebGPU':'WebGL 2'};window.done=true
+</script>
