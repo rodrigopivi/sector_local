@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_18
 Priority: optional
-Owner: unassigned
+Owner: iris-2
 Writes: references/puente-bolognesi, assets-source/blender/architecture/puenteBolognesi, tools/blender/puenteBolognesi, src/puenteBolognesi, tests/dcc_24.test.mjs, tasks/evidence/DCC_24
 Blocked by: none
 
