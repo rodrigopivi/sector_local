@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: REF_11
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: references/expansion/moran, references/compania, tasks/evidence/REF_16
 Blocked by: none
 
