@@ -9,7 +9,7 @@ import { createBicycle } from './vehicles/bicycle'
 import { bicycleMaterial, bicycleModel, showParked } from './vehicles/bicycleModel'
 import { KICKSTAND_LEAN, parkedBicycles, parkedBlock, type ParkedBicycle } from './vehicles/parking'
 import type { RideControls, Vehicle, VehicleState } from './vehicles/types'
-import { groundSampler, type Block } from './traversal'
+import { currentThreshold, groundSampler, type Block } from './traversal'
 import { besideOffset, createRider, type RiderPose } from './riding'
 import type { protagonist } from './protagonist'
 
@@ -187,7 +187,11 @@ export function createRideControl(scene:Scene){
     // During the clips the bars straighten and the bicycle stays put.
     const input=rider.phase==='riding'?controls:{drive:0,brake:0,steer:0}
     if(extra)blocks.push(extra)
+    // ENV_60. The strip before an open door is for people on foot.
+    const line=currentThreshold()?.landing
+    if(line)blocks.push(line)
     vehicle.step(dt,input)
+    if(line && blocks.at(-1)===line)blocks.pop()
     if(extra && blocks.at(-1)===extra)blocks.pop()
     const s=vehicle.state
     const pose=rider.update(dt,{state:s,reduced})
@@ -208,6 +212,16 @@ export function createRideControl(scene:Scene){
     }
     actor.ride(dt,pose,reduced)
     return {feet:{x:s.x,y:s.y,z:s.z}}
+  }
+  /** Whether the bicycle points at a door that is only for people on foot. */
+  function atDoor(){
+    const line=currentThreshold()?.landing
+    if(!line || !active)return false
+    const s=active.vehicle.state
+    return [.3,.9,1.5].some(d=>{
+      const x=s.x-Math.sin(s.yaw)*d-line.x,z=s.z-Math.cos(s.yaw)*d-line.z
+      return Math.abs(line.c*x-line.s*z)<=line.w+.1 && Math.abs(line.s*x+line.c*z)<=line.d+.1
+    })
   }
   const smooth=(t:number)=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
   function place(bike:Bike,s:Readonly<VehicleState>,pose:RiderPose,sx=0,sz=0){
@@ -231,7 +245,7 @@ export function createRideControl(scene:Scene){
     }
   }
 
-  return {attach,nearest,mount,dismount,forceOff,step,reset,
+  return {attach,nearest,atDoor,mount,dismount,forceOff,step,reset,
     get riding(){return !!active},
     get phase(){return active?.rider.phase??'off'},
     get state():Readonly<VehicleState>|undefined{return active?.vehicle.state},

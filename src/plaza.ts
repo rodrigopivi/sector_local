@@ -25,7 +25,7 @@ import { surface, streetPreview } from './surface'
 import { cathedral } from './cathedral'
 import {opened} from './jerusalen/mode'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import { groundSampler } from './traversal'
+import { groundSampler, openThreshold } from './traversal'
 import { parkedBicycles } from './vehicles/parking'
 import { parkedBicyclesMesh } from './vehicles/bicycleModel'
 import {
@@ -34,6 +34,13 @@ import {
   PerspectiveCamera, Scene, Shape, Vector2, type BufferGeometry, type Box3,
 } from 'three/webgpu'
 import plan from '../tasks/evidence/REF_01/plan.json'
+
+/** ENV_60. Opt in with ?play&interiors. The ordinary map keeps the cafe door shut. */
+export const interiors=(()=>{
+  if(typeof location==='undefined')return false
+  const q=new URLSearchParams(location.search)
+  return q.has('interiors')&&!q.has('campaign')&&!q.has('pilot')
+})()
 
 // Disposable bay estimates, never puzzle answers. Dimensions in metres.
 export const estimates = {
@@ -93,6 +100,14 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     scene.add(pilot.finish())
     pilot.listen(scene)
   }
+  // ENV_60. The ordinary map never loads the room behind the cafe door. Open
+  // the floor and the walls before anything asks for them.
+  const indoors=interiors?await import('./interiors/doors').catch(()=>{
+    document.body.dataset.interiors='fallback'
+    return undefined
+  }):undefined
+  const cafe=indoors?.openCafe()
+  openThreshold(cafe?.threshold)
   // ENV_69. The ordinary map never loads the open street.
   const open=opened?await import('./jerusalen/build'):undefined
   const jerusalen=open?.jerusalenBuildings(sillar)
@@ -102,7 +117,10 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   slabs.emissiveNode=pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
   const barriers=roadBarriers()
-  scene.add(market.group,streets(sillar),barriers,avenue.group,west.group,cross.group)
+  const town=streets(sillar,!!cafe)
+  scene.add(market.group,town,barriers,avenue.group,west.group,cross.group)
+  const room=cafe&&indoors!.buildCafe(cafe,scene,sillar,slabs,(town.getObjectByName('Pasaje de la Catedral') as Mesh).material as MeshStandardMaterial)
+  if(room)scene.add(room)
   if(jerusalen)scene.add(jerusalen.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
@@ -118,6 +136,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     const shared=preparing || links.some(l=>Math.abs(z-l.z)<13) || y>8 || (z< -54 && z> -129)
     avenue.group.visible=shared || x>48 || (z<=-129 && x> -20)
     west.group.visible=shared || x< -48 || (z<=-129 && x<=-20)
+    // The blocks around the passage hide the cafe from everywhere else.
+    if(room)room.visible=preparing || y>8 || (z< -100 && z> -140 && x> -50 && x<72)
     if(!jerusalen)return
     // Seen from Mercaderes near its corner, along Moral and from itself.
     jerusalen.group.visible=preparing || y>8 || x>86 || Math.abs(z+185.3)<13
@@ -173,7 +193,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       await work
     }
     const pending:{object:Mesh,group:Object3D}[]=[]
-    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[])])
+    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(room?[room]:[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.push({object,group})})
     for(const {object,group} of pending){
       await new Promise(requestAnimationFrame)
