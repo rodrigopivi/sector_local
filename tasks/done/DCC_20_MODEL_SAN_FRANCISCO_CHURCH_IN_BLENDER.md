@@ -13,11 +13,11 @@ The church of San Francisco and its immediate stone neighbours on the square as 
 
 ## Acceptance
 
-- [ ] The script rebuilds the same file with the pinned Blender. Unknown parts stay plain and are listed. No ornament is invented.
-- [ ] Compare with the open photographs from matching viewpoints, by day and at night, on both renderers.
-- [ ] The walkable outline, names, doors, collision, camera, rain and residents keep working. Every changed outline is listed with its reason.
-- [ ] Report bytes, triangles, draws and memory before and after, and say what was not measured.
+- [x] The script rebuilds the same file with the pinned Blender. Unknown parts stay plain and are listed. No ornament is invented.
+- [x] Compare with the open photographs from matching viewpoints, by day and at night, on both renderers.
+- [x] The walkable outline, names, doors, collision, camera, rain and residents keep working. Every changed outline is listed with its reason.
+- [x] Report bytes, triangles, draws and memory before and after, and say what was not measured.
 
 ## Evidence and handoff
 
-Pending.
+23 December 2026. [Report](../evidence/DCC_20/README.md). Church, Third Order front, the 1804 building and convent block accepted beside the photographs. `?sanfrancisco=old` shows the previous church. One invented arch and its footprint are gone. Not measured: frame time, phones.

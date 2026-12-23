@@ -13,12 +13,12 @@ Rodrigo marked the road south of Parque Héroes Navales that joins La Marina wit
 
 ## Acceptance
 
-- [ ] Walk and ride La Marina, the park road and the junction both ways without a step or a stop, and Villalba to its rail.
-- [ ] Street lines come from the open map data. Rodrigo's screenshots are looked at, never copied into the repository. Heights are marked as estimates and slopes listed.
-- [ ] The junction, the double row of arches, the white corner house and the curved park wall are recognisable against the screenshots.
-- [ ] `?villalba=off` gives the previous map, with the same hash.
-- [ ] Report memory, triangles and draws, and say what was not measured.
+- [x] Walk and ride La Marina, the park road and the junction both ways without a step or a stop, and Villalba to its rail.
+- [x] Street lines come from the open map data. Rodrigo's screenshots are looked at, never copied into the repository. Heights are marked as estimates and slopes listed.
+- [x] The junction, the double row of arches, the white corner house and the curved park wall are recognisable against the screenshots.
+- [x] `?villalba=off` gives the previous map, with the same hash.
+- [x] Report memory, triangles and draws, and say what was not measured.
 
 ## Evidence and handoff
 
-Pending.
+23 December 2026. [Report](../evidence/ENV_80/README.md). Park road, open corner and Calle Villalba to a rail before Zela, in the ordinary game. `?villalba=off` has the hash of the previous map. Steepest slope 8.6 %, estimated. Not measured: frame time, phones. The park road has no lamps.
