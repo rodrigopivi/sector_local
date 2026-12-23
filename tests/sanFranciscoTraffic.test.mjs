@@ -15,7 +15,9 @@ function setup(){
   const flow=moralFlow(sim)
   const {road,conflict}=sim.crossings.list.find(c=>c.id==='moral')
   const step=(n,player=clear)=>{for(let i=0;i<n;i++)flow.update(.05,player)}
-  return {sim,flow,road,conflict,step}
+  // CORE_33: cars come from San José, so let one drive up until the crossing waits for it.
+  const approach=()=>{let n=0;while(!sim.crossings.state('moral').held){step(1);assert.ok(++n<2000,'no car came')}return n}
+  return {sim,flow,road,conflict,step,approach}
 }
 
 test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no parked cars',()=>{
@@ -44,8 +46,8 @@ test('Moral only, decreasing X, hidden ends, repeatable variable gaps and no par
 })
 
 test('pause freezes a pass, tour and restart release holds, reduced motion suppresses new passes',()=>{
-  const {flow,sim,step}=setup()
-  step(160)
+  const {flow,sim,step,approach}=setup()
+  const drive=approach()
   const x=flow.vehicle.x
   assert.ok(sim.crossings.state('moral').held)
   flow.update(0,clear)
@@ -55,7 +57,7 @@ test('pause freezes a pass, tour and restart release holds, reduced motion suppr
   assert.ok(!sim.crossings.state('moral').held)
   for(let i=0;i<900;i++)flow.update(.1,clear,true)
   assert.equal(flow.vehicle,undefined)
-  step(160)
+  step(drive)
   assert.equal(flow.vehicle.x,x)
   for(let i=0;i<900;i++)flow.update(.1,clear,true)
   assert.equal(flow.vehicle,undefined)
@@ -66,7 +68,7 @@ test('player or crossing stroller keeps the car behind the sidewalk, then smooth
   const {flow,sim,step,conflict}=setup()
   const stroller=sim.people.find(p=>p.pushchair && p.district)
   Object.assign(stroller,{x:68,z:flow.z})
-  step(300)
+  step(900)
   assert.ok(flow.vehicle.x-flow.vehicle.w>conflict.x1)
   assert.equal(flow.speed,0)
   assert.ok(sim.crossings.state('moral').held)

@@ -22,7 +22,8 @@ for(const reverse of [false,true])for(const input of ['keyboard','touch'])for(co
   })
 }
 
-for(const end of district.closures.filter(e=>e.id.endsWith('-east'))){
+// CORE_33: Moral continues east to Jerusalén. Its rail there is tested in env_69.
+for(const end of district.closures.filter(e=>e.id.endsWith('-east')&&e.id!=='moral-east')){
   test(end.id+' holds a sprint jump and permits retreat across all lanes',()=>{
     const sign=end.id.endsWith('east')?1:-1
     for(const z of [end.lo+1,(end.lo+end.hi)/2-1.2,(end.lo+end.hi)/2,end.hi-1]){
