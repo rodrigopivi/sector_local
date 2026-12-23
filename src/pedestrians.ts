@@ -1,5 +1,6 @@
 import {marketRoutes,marketWalkers,marketSeats,shoppers} from './mercaderes/life'
 import {westRoutes,westWalkers} from './santaCatalina/walkers'
+import {compactGeometry} from './compact'
 import {opened} from './jerusalen/mode'
 import {jerusalenRoutes,jerusalenWalkers} from './jerusalen/walkers'
 import {cathedralLift} from './elevations'
@@ -1100,6 +1101,7 @@ export function pedestrians(options:Options={}){
   function add(i:number,data:M.Data){
     const {rig,geometry}=residentMesh(data,wear.look(i))
     wear.finish(i,geometry)
+    compactGeometry(geometry)
     const mesh=new SkinnedMesh(geometry,materials)
     mesh.name='resident'
     mesh.frustumCulled=false

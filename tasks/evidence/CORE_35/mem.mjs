@@ -1,0 +1,7 @@
+import {chromium} from 'playwright-core';import {spawn} from 'node:child_process'
+const [dist,gl]=process.argv.slice(2),port=9200+Math.floor(Math.random()*600),server=spawn('node',['tasks/evidence/CORE_25/phone.mjs','serve',dist,'qa-output/CORE_35/r',String(port)]);await new Promise(r=>server.stdout.once('data',r))
+const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu']})
+try{const p=await b.newPage({viewport:{width:844,height:390}});p.on('pageerror',e=>console.log('PAGE',e.message));p.on('console',m=>['error','warning'].includes(m.type())&&console.log('LOG',m.text().slice(0,200)));if(gl)await p.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
+const t=Date.now();await p.goto(`http://127.0.0.1:${port}/?play&quality=low`);await p.waitForFunction(()=>window.__game?.residents.ready,null,{timeout:80000,polling:50});const start=Date.now()-t
+console.log(dist.split('/').at(-1),gl??'webgpu','ready after',start,'ms',await p.evaluate(()=>{const seen=new Set(),kind={};let T=0;window.__game.scene.traverse(m=>{if(!m.geometry)return;for(let [k,a] of [['index',m.geometry.index],...Object.entries(m.geometry.attributes)]){a=a?.data??a;if(!a?.array||seen.has(a))continue;seen.add(a);T+=a.array.byteLength;const q=k+':'+a.array.constructor.name+a.itemSize;kind[q]=(kind[q]??0)+a.array.byteLength}})
+ return 'total '+(T/1e6).toFixed(1)+' MB | '+Object.entries(kind).sort((a,b)=>b[1]-a[1]).slice(0,11).map(([k,v])=>k+' '+(v/1e6).toFixed(1)).join(' | ')}))}finally{await b.close();server.kill()}

@@ -120,6 +120,7 @@ test('the crowd in the game wears the finish, and so do the residents behind ?je
   const opened=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
   let Q
   try{Q=await opened.ssrLoadModule('/src/pedestrians.ts')}finally{delete globalThis.location;await opened.close()}
+  const {compactGeometry}=await server.ssrLoadModule('/src/compact.ts')
   const more=Q.crowdSimulation(flags).people.map(p=>p.look)
   assert.equal(more.length,148)
   // Appending people leaves everyone already in town as they were.
@@ -132,6 +133,7 @@ test('the crowd in the game wears the finish, and so do the residents behind ?je
     for(let i=0;i<148;i++){
       const g=crowd.meshes[i].geometry,{geometry:plain}=P.residentMesh(data,all.look(i))
       all.finish(i,plain)
+      compactGeometry(plain)
       assert.ok(codes(g).size>=3,i+' has no finish')
       for(const k of ['position','normal','uv','color'])assert.ok(same(g.attributes[k].array,plain.attributes[k].array),i+' '+k)
       plain.dispose()
