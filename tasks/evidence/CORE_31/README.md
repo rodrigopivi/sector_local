@@ -30,7 +30,7 @@ The largest difference in medians is 62 ms, well inside the spread of either bui
 
 **Errors:** none in 44 WebGL 2 starts with the change, and no program was drawn before its buffers were assigned. Four more on the development server were also clean. The old build also had none here, because CORE_30 already covers the only case known in the game. The tests, not these starts, show the general fix working. Four WebGPU starts per build had no errors.
 
-**One small effect.** The plaza greeter now joins when his shaders are ready, instead of walking unseen until then. He appears at the same moment as before, 0.05 to 0.07 s after the crowd, but starts from his first place. With preparation slowed by 3 s he therefore reaches the player later.
+**The greeter does not wait.** With the shared wait in place, he first joined only once his shaders were ready, and so reached the player later after a slow preparation. `visitor.ts` no longer waits for that: he stands and walks at once, and only his picture is held back. A test covers a preparation that never ends.
 
 ## Tests
 
@@ -45,3 +45,9 @@ Repeat the starts with `node tasks/evidence/CORE_31/starts.mjs normal 24 <before
 
 - No physical phone was used.
 - A program that takes longer than 10 s to prepare is treated as before this change.
+
+## After the greeter change
+
+Twenty more WebGL 2 starts of the production build, ten slowed by 3 s: no error, and nothing drawn before its buffers. The start times in the table above were taken before this change.
+
+`npm test`, one run beside other jobs: 1,030 passed, 2 failed, 7 skipped of 1,039. Both failures were the bicycle CPU comparison (12.23 ms against a limit of 12.11, and 12.10 against 11.63). That file then passed 3 of 3 alone, twice. CORE_32 covers the test.

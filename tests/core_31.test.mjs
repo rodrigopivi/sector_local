@@ -150,3 +150,27 @@ test('WebGPU is left as it was',()=>{
   shareWaits(r)
   assert.equal(r._pipelines.getForRender,before)
 })
+
+test('the greeter starts his day while his shaders are still being prepared',async()=>{
+  const {readFileSync}=await import('node:fs'),vite=await (await import('vite')).createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},cacheDir:'qa-output/CORE_31/cache-visitor-'+process.pid,logLevel:'error'})
+  const load=path=>vite.ssrLoadModule(path),old=globalThis.fetch
+  const T=await load('three/webgpu'),P=await load('/src/pedestrians.ts'),V=await load('/src/cities/arequipa/visitor.ts'),M=await load('/src/residents/model.ts')
+  await vite.close()
+  const read=path=>new Uint8Array(readFileSync(new URL('../'+path,import.meta.url))).buffer
+  globalThis.fetch=async url=>({ok:true,arrayBuffer:async()=>read('content/fixtures/gen41/'+String(url).split('?')[0].split('/').pop())})
+  try{
+    const sim=P.crowdSimulation({west:false,market:false}),group=new T.Group(),camera=new T.PerspectiveCamera(60,1.6,.1,400),player={x:0,y:.055,z:35}
+    const crowd={...sim,root:group,meshes:[{material:[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]}]}
+    camera.position.set(0,1.8,39);camera.updateMatrixWorld()
+    let finish
+    const visit=await V.mountVisitors({scene:new T.Scene(),camera,crowd,data:M.parse(read('src/residents/residents.bin')),reduced:()=>false,compile:()=>new Promise(r=>{finish=r}),obstacles:()=>[]},V.members.slice(0,1))
+    const one=visit.list[0],tick=n=>{for(let i=0;i<n;i++){sim.update(1/60,player);visit.update(1/60,player)}}
+    tick(200)
+    assert.ok(one.shown && sim.guests.length===1,'present')
+    assert.equal(one.actor.root.visible,false)
+    finish();await new Promise(r=>setTimeout(r))
+    tick(1)
+    assert.equal(one.actor.root.visible,true)
+    await visit.dispose()
+  }finally{globalThis.fetch=old}
+})
