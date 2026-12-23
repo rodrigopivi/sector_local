@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENV_86, DCC_24
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/bolivar, src/streets.ts, src/terraces.ts, src/villalba, src/chili, src/santaCatalina, src/places.ts, src/blocks.ts, src/barriers.ts, src/rain.ts, src/plaza.ts, src/traversal.ts, src/pedestrians.ts, src/mercaderes, src/debug, src/fixtureLight.ts, README.md, tests/streets.test.mjs, tests/env_85.test.mjs, tests/env_86.test.mjs, tests/env_87.test.mjs, tests/env_82.test.mjs, tests/env_83.test.mjs, tests/env_84.test.mjs, tests/env_77.test.mjs, tests/env_80.test.mjs, tests/env_81.test.mjs, tests/art_22.test.mjs, tests/art_30.test.mjs, tests/barriers.test.mjs, tests/debug.test.mjs, tests/traversal.test.mjs, tests/rain.test.mjs, tests/santaCatalina.test.mjs, tasks/evidence/ENV_87, src/marina, src/grau, src/bridge, tests/env_78.test.mjs, tests/env_79.test.mjs, src/puenteBolognesi, src/vehicles, src/sanFrancisco/traffic.ts, tests/dcc_24.test.mjs, tests/bicycle.test.mjs, tests/sanFranciscoTraffic.test.mjs, tests/facades.test.mjs
 Blocked by: none
 
