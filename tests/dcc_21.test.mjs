@@ -67,7 +67,7 @@ test('solids cover what a walker meets, and the way in stays free',()=>{
   for(const s of all)assert.deepEqual(Object.keys(s),['x','z','width','depth','yaw','top'])
 })
 test('one draw inside its budget, and the forecourt can be left out',()=>{
-  assert.ok(mesh.geometry.index.count/3<30000)
+  assert.ok(mesh.geometry.index.count/3<32000)
   assert.ok(readFileSync(new URL('../src/sanAgustin/church.json',import.meta.url)).length<600000)
   assert.ok(!Array.isArray(mesh.material))
   const bare=church(stone(),{forecourt:false}).geometry.getAttribute('position')

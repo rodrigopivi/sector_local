@@ -9,13 +9,13 @@ import data from './church.json'
 
 // DCC_21. The church of San Agustín, built in Blender after open photographs.
 type Finish='wall'|'dressed'|'field'|'carving'|'aged'|'blue'|'cream'|'net'|'red'|'tin'|'dark'|'iron'|'wood'
-type Part={material:string,smooth:boolean,position:number[],index:number[]}
+type Part={material:string,smooth:boolean,position:number[],index:number[],open?:string}
 const stone=255,joinery=128,metal=192
 /** Tint, height of a course in centimetres, how dirty it gets, how pale its joints are, and the byte that tells the game's stone what it is. */
 const tints:Record<Finish,readonly [number,number,number,number,number]>={
-  wall:[0xdfd6c9,37,1,.9,stone],dressed:[0xdcd3c5,0,.85,0,stone],
+  wall:[0xe8e6e1,37,1,1,stone],dressed:[0xeae8e4,0,.8,0,stone],
   // A quarter of a pale joint without a course asks for the uneven shade between carved forms.
-  field:[0xd2c8ba,0,.7,.25,stone],carving:[0xe2d9cb,0,.6,0,stone],aged:[0xcbc1b3,0,1,0,stone],
+  field:[0xe5e1d9,0,.7,.25,stone],carving:[0xf0ede6,0,.5,0,stone],aged:[0xc9c6c2,0,1,0,stone],
   blue:[0xc3c9cc,0,.35,0,stone],cream:[0xe3dccb,0,.35,0,stone],
   // A pale joint without a course asks for the painted net of the dome.
   net:[0xc3c9cc,0,.35,1,stone],
@@ -39,14 +39,14 @@ function masonry(source:MeshStandardMaterial){
     const reach=a.mul(311.1).fract().sub(few).max(0).mul(.55)
     return from.smoothstep(reach.mul(.55),reach.add(.001)).oneMinus().mul(reach.greaterThan(.03).select(1,0)).mul(pixel.smoothstep(size*.12,size*.5).oneMinus())
   }
-  const pits=pit(.105,.42).max(pit(.047,.5)).mul(tone.mul(1.1).add(.25).min(1)).mul(.6).mul(dirt).mul(coursed)
+  const pits=pit(.105,.42).max(pit(.047,.5)).mul(tone.mul(1.1).add(.25).min(1)).mul(.42).mul(dirt).mul(coursed)
   const tide=texture(arcadeGrain,vec2(metres.x.mul(.011),.37)).r
   const height=mix(metres.y,line.add(.5).mul(course),coursed),edge=tide.mul(1.7).add(other.mul(.4)).sub(.1)
   const damp=height.sub(edge).smoothstep(-.7,.6).oneMinus().mul(normalWorldGeometry.y.smoothstep(.5,.8).oneMinus())
-  const blocks=mix(float(1),tone.sub(.5).mul(.24).add(1),near.mul(coursed)).mul(mix(float(1),mix(float(.55),float(1.5),pale),seam.mul(near).mul(coursed)))
-  const worn=mix(float(1),grain.mul(.3).add(.85).mul(cloud.mul(.6).add(.7)).mul(damp.mul(.5).oneMinus()),dirt)
+  const blocks=mix(float(1),tone.sub(.5).mul(.17).add(1),near.mul(coursed)).mul(mix(float(1),mix(float(.55),float(1.32),pale),seam.mul(near).mul(coursed)))
+  const worn=mix(float(1),grain.mul(.22).add(.91).mul(cloud.mul(.22).add(.89)).mul(damp.mul(.4).oneMinus()),dirt)
   // Sillar is grey, cream or faintly pink from block to block.
-  const warm=mix(vec3(1,1,1),mix(vec3(.96,.99,1.04),vec3(1.05,.99,.93),other),near.mul(coursed))
+  const warm=mix(vec3(1,1,1),mix(vec3(.98,1,1.02),vec3(1.02,.995,.97),other),near.mul(coursed))
   // The painted net on the dome: crossed white lines on the blue ground.
   const turn=uv().x.mul(3),climb=uv().y.mul(3),slant=(v:typeof turn)=>v.fract().sub(.5).abs().mul(2)
   const cord=slant(turn.add(climb)).max(slant(turn.sub(climb))),net=pale.greaterThan(.5).and(info.z.lessThan(.01)).select(1,0)
@@ -54,8 +54,11 @@ function masonry(source:MeshStandardMaterial){
   // Carving too small to model leaves an uneven shade on the ground of the panels. It has no pattern.
   const field=pale.greaterThan(.1).and(pale.lessThan(.5)).and(info.z.lessThan(.01)).select(1,0)
   const nook=texture(arcadeGrain,metres.mul(.083)).r.mul(.65).add(texture(arcadeGrain,metres.mul(.19).add(.37)).r.mul(.35)).smoothstep(.25,.75)
-  const cut=mix(float(1),mix(float(.58),float(1),nook),field)
+  const cut=mix(float(1),mix(float(.86),float(1),nook),field)
   const shade=vec3(source.color.r,source.color.g,source.color.b).mul(attribute('color','vec4').rgb).mul(blocks.mul(worn).mul(pits.oneMinus())).mul(warm).mul(painted).mul(cut)
+  // How open each corner is to the sky, measured on the model by the Blender script.
+  const open=attribute('color','vec4').a
+  wall.aoNode=open.mul(.8).add(.2)
   const ours=info.w.greaterThan(.999)
   wall.colorNode=ours.select(shade,wall.colorNode!)
   // Warm lamps in the pavement of Calle Sucre light the tower and the long wall from below.
@@ -65,7 +68,7 @@ function masonry(source:MeshStandardMaterial){
   const outside=p.x.smoothstep(stand.x-11.5,stand.x-11.2).oneMinus()
   const sucre=n.x.negate().smoothstep(.2,.8).mul(outside).mul(pool).mul(up.mul(-.15).exp())
   const corner=n.z.negate().smoothstep(-.2,.8).mul(p.x.smoothstep(stand.x-12,stand.x+2).oneMinus().mul(.4).add(.13)).mul(up.mul(-.13).exp())
-  const wash=shade.mul(vec3(1,.55,.2)).mul(sucre.mul(1.3).add(corner)).mul(fixtures)
+  const wash=shade.mul(vec3(1,.55,.2)).mul(sucre.mul(1.3).add(corner)).mul(open).mul(fixtures)
   wall.emissiveNode=vec3(wall.emissiveNode!).add(ours.select(wash,vec3(0,0,0)))
   return wall
 }
@@ -88,7 +91,8 @@ export function church(source:MeshStandardMaterial,{height=()=>0,forecourt=true}
   const pieces=Object.entries(data.parts as Record<string,Part>).filter(([name])=>forecourt||!name.startsWith('yard-')).flatMap(([name,part])=>
     (spots.get(name)??[new Matrix4()]).map(at=>{
       // A mirrored half needs its corners in the other order.
-      const index=at.determinant()<0?part.index.flatMap((_,i,all)=>i%3?[]:[all[i]!,all[i+2]!,all[i+1]!]):part.index
+      const flip=at.determinant()<0,corner=(i:number)=>flip&&i%3?i+(i%3===1?1:-1):i
+      const index=flip?part.index.map((_,i,all)=>all[corner(i)]!):part.index
       const indexed=new BufferGeometry()
       indexed.setAttribute('position',new BufferAttribute(Float32Array.from(part.position,v=>v/1000),3)).setIndex(index).applyMatrix4(at)
       const q=indexed.getAttribute('position')
@@ -101,7 +105,7 @@ export function church(source:MeshStandardMaterial,{height=()=>0,forecourt=true}
       const p=flat.getAttribute('position'),n=flat.getAttribute('normal'),count=p.count
       const rgba=new Uint8Array(count*4),info=new Uint8Array(count*4),uvs=new Float32Array(count*2),joined=cut===stone
       for(let i=0;i<count;i++){
-        rgba.set([color.r,color.g,color.b,255].map(Math.round),i*4)
+        rgba.set([color.r,color.g,color.b,part.open?(part.open.charCodeAt(corner(i))-40)*5.1:255].map(Math.round),i*4)
         info.set([joined?dirt*255:255,joined?pale*255:255,course,cut],i*4)
         const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
         if(part.material==='net'){

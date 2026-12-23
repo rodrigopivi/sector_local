@@ -17,7 +17,7 @@ export const footprints:readonly Solid[]=[
   // Nave and side rooms up to the end of the long wall, then the narrower end.
   solid(-10.8,11.65,-44.65,-3,8.35),solid(-6.4,6,-58.2,-44.65,12.8),
   // Pedestals of the carved front, on both sides of the main door.
-  solid(2.1,5.38,0,1.05,6.2),solid(-5.38,-2.1,0,1.05,6.2),
+  solid(2.1,5.38,0,1.2,6.2),solid(-5.38,-2.1,0,1.2,6.2),
   // Pedestals of the side doorway on Calle Sucre.
   solid(11.65,12.35,-19.65,-18.25,5.7),solid(11.65,12.35,-14.95,-13.55,5.7),
 ]

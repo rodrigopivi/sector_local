@@ -13,7 +13,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'compania'))
-from shape import Shape, arch, band, cos, grid, pi, plate, put, reveal, sin, sweep, teeth, turned, write  # noqa: E402
+from mathutils import Vector  # noqa: E402
+from mathutils.bvhtree import BVHTree  # noqa: E402
+from shape import Shape, arch, band, cos, grid, parts, pi, places, plate, put, reveal, sin, sweep, teeth, turned, write  # noqa: E402
 
 foot = -.15
 west, east, side = 12.05, -10.8, 11.65   # tower face, east end of the front, long wall
@@ -48,6 +50,73 @@ def four(s, make, cx, cz):
     make(t)
     for c, d in ((1, 0), (0, 1), (-1, 0), (0, -1)):
         s.add([(cx+c*x+d*z, y, cz-d*x+c*z) for x, y, z in t.points], t.faces)
+
+
+def fine(t, size):
+    """Split long edges in half, so that the shade of hollows has corners to lie on."""
+    s, todo = Shape(), []
+    for f in t.faces:
+        todo += [[t.points[f[0]], t.points[f[i]], t.points[f[i+1]]] for i in range(1, len(f)-1)]
+    while todo:
+        q = todo.pop()
+        d = [sum((u-v)**2 for u, v in zip(q[i], q[(i+1) % 3])) for i in range(3)]
+        i = d.index(max(d))
+        if d[i] <= size*size:
+            s.add(q, [[0, 1, 2]])
+            continue
+        a, b, c = q[i], q[(i+1) % 3], q[(i+2) % 3]
+        m = tuple((u+v)/2 for u, v in zip(a, b))
+        todo += [[a, m, c], [m, b, c]]
+    return s
+
+
+def hollows():
+    """How open each corner is to the sky and the street, from the geometry alone.
+    Rays of 2.5 m over the half sphere. Stored as one character for each corner of a triangle."""
+    spots = {}
+    for name, x, y, z, a, b, c in places:
+        spots.setdefault(name, []).append((x, y, z, a, b, c))
+    soup, tris = [], []
+    for name, part in parts.items():
+        if name.startswith('yard-'):
+            continue
+        q = part['position']
+        for x, y, z, a, b, c in spots.get(name, [(0, 0, 0, 1, 1, 1)]):
+            n = len(soup)
+            soup += [Vector((x+a*q[i]/1000, y+b*q[i+1]/1000, z+c*q[i+2]/1000)) for i in range(0, len(q), 3)]
+            tris += [[n+i for i in part['index'][k:k+3]] for k in range(0, len(part['index']), 3)]
+    tree = BVHTree.FromPolygons(soup, tris)
+    count, reach = 48, 2.5
+    rays = [(((i+.5)/count)**.5, 2*pi*((i*.618034) % 1)) for i in range(count)]
+    for name, part in parts.items():
+        if not name.startswith(('half-', 'middle', 'column', 'drum', 'capital', 'abacus', 'pendant')):
+            continue
+        x, y, z, a, b, c = spots.get(name, [(0, 0, 0, 1, 1, 1)])[0]
+        q, index = part['position'], part['index']
+        v = [Vector((x+a*q[i]/1000, y+b*q[i+1]/1000, z+c*q[i+2]/1000)) for i in range(0, len(q), 3)]
+        faces = [index[k:k+3] for k in range(0, len(index), 3)]
+        normal = [(v[j]-v[i]).cross(v[k]-v[i]) for i, j, k in faces]
+        soft = [Vector((0, 0, 0)) for _ in v]
+        for f, n in zip(faces, normal):
+            for i in f:
+                soft[i] += n
+        seen, text = {}, ''
+        for f, n in zip(faces, normal):
+            middle = (v[f[0]]+v[f[1]]+v[f[2]])/3
+            for i in f:
+                d = (soft[i] if part['smooth'] else n).normalized()
+                key = (i, *(round(o, 2) for o in d), *(() if part['smooth'] else (round(o, 1) for o in middle-v[i])))
+                if key not in seen:
+                    side = d.cross(Vector((0, 1, 0)) if abs(d.y) < .9 else Vector((1, 0, 0))).normalized()
+                    up, start, shut = d.cross(side), v[i]+(middle-v[i])*.06+d*.012, 0
+                    for u, turned_by in rays:
+                        way = side*(u*cos(turned_by))+up*(u*sin(turned_by))+d*(1-u*u)**.5
+                        far = tree.ray_cast(start, way, reach)[3]
+                        if far is not None:
+                            shut += 1-far/reach
+                    seen[key] = chr(40+round(50*(1-shut/count)))
+                text += seen[key]
+        part['open'] = text
 
 
 # --- Simplified carving: ribbons with a ridge, curls, leaves and flowers -------------
@@ -188,7 +257,7 @@ block(wood, -1.32, 1.32, 3.06, 3.16, -.72, -.65)
 block(trim, -2.1, 2.1, foot, .03, 0, .75)
 
 # --- Carved front, west half ----------------------------------------------------------
-a, f, g = Shape(), Shape(), Shape()     # dressed stone, carved ground, carving
+a, f, g, k = Shape(), Shape(), Shape(), Shape()     # dressed stone, carved ground, carving, walls behind the columns
 # Jamb, arch and hood.
 hole = [(1.32, foot), (2.1, foot), (2.1, 2.86), (1.32, 2.86)]
 plate(f, .1, hole)
@@ -224,17 +293,17 @@ sprig(g, 1.95, 4.32, 1.9, .36, .06)
 sprig(g, 1.32, 5.12, .5, .22, .06, n=3)
 # Pilaster strips behind the columns, the niche between them.
 for x in (2.62, 4.86):
-    block(a, x-.42, x+.42, 1.1, 5.5, 0, .13)
-    block(a, x-.4, x+.4, foot, 1.1, 0, .92)
-    block(a, x-.52, x+.52, foot, .02, 0, 1.02)
+    block(k, x-.36, x+.36, 1.1, 5.5, 0, .13)
+    block(a, x-.4, x+.4, foot, 1.1, 0, 1.06)
+    block(a, x-.5, x+.5, foot, .02, 0, 1.16)
     frame = [(x-.27, .06), (x+.27, .06), (x+.27, .98), (x-.27, .98)]
-    plate(f, .93, frame)
+    plate(f, 1.09, frame)
     for u0, u1, v0, v1 in ((-.33, -.27, .0, 1.04), (.27, .33, .0, 1.04), (-.27, .27, .0, .06), (-.27, .27, .98, 1.04)):
-        block(a, x+u0, x+u1, v0, v1, .9, .97)
+        block(a, x+u0, x+u1, v0, v1, 1.03, 1.12)
     for i in range(12):
         b = 2*pi*i/12
-        leaf(g, x+.05*cos(b), .52+.05*sin(b), b, min(.21/max(.2, abs(cos(b))), .4), .055, .93, .045)
-    flower(g, x, .52, .1, .95, 6, .05)
+        leaf(g, x+.05*cos(b), .52+.05*sin(b), b, min(.21/max(.2, abs(cos(b))), .4), .055, 1.09, .06)
+    flower(g, x, .52, .1, 1.11, 6, .06)
 plate(f, .1, [(3.02, foot), (4.46, foot), (4.46, 1.1), (3.02, 1.1)])
 ribbon(g, [(3.74+.46*cos(2*pi*i/16), .55+.46*sin(2*pi*i/16)) for i in range(17)], .1, .045, .06)
 flower(g, 3.74, .55, .2, .1, 9)
@@ -242,11 +311,11 @@ for m in (-1, 1):
     curl(g, 3.74+m*.5, .16, .12, pi/2, m, .1, n=8)
     sprig(g, 3.74+m*.36, .9, pi/2-m*.6, .22, .1, n=3)
 hole = arch(.6, 2.3, 3.75, 12, x=3.72)
-plate(a, .1, [(3.04, 1.1), (4.44, 1.1), (4.44, 5.0), (3.04, 5.0)], hole)
-reveal(a, hole[:2]+hole[2:], -.35, .1)
-plate(walls, -.35, [(x, y) for x, y in hole])
-plate(walls, -.35, [(-x, y) for x, y in hole][::-1])
-shell(a, 3.72, 3.78, .59, .4, .1)
+plate(k, .1, [(3.04, 1.1), (4.44, 1.1), (4.44, 5.0), (3.04, 5.0)], hole)
+reveal(a, hole, -.6, .1)
+plate(walls, -.6, hole)
+plate(walls, -.6, [(-x, y) for x, y in hole][::-1])
+shell(a, 3.72, 3.78, .59, .62, .1)
 band(a, 3.72, 3.75, -pi/2, pi/2, 14, [(.6, .1), (.6, .16), (.7, .16), (.72, .1)], False)
 sprig(g, 3.72, 4.47, pi/2, .26, .16, n=5)
 for m in (-1, 1):
@@ -259,17 +328,19 @@ for m in (-1, 1):
     curl(g, 3.72+m*.46, 1.9, .14, 0 if m < 0 else pi, m, .1, n=8)
     curl(g, 3.72+m*.26, 1.55, .12, pi/2, -m, .1, n=8)
 # Mouldings that step forward over each column.
-steps = [(2.2, 0), (2.2, .92), (3.04, .92), (3.04, .12), (4.44, .12), (4.44, .92), (5.28, .92), (5.28, 0)]
+steps = [(2.2, 0), (2.2, 1.06), (3.04, 1.06), (3.04, .12), (4.44, .12), (4.44, 1.06), (5.28, 1.06), (5.28, 0)]
 sweep(a, steps, [(1.1, 0), (1.14, .06), (1.2, .06), (1.26, .14), (1.35, .16), (1.38, .06), (1.4, -.3)])
-heads = [(2.05, 0), (2.05, .12), (2.24, .12), (2.24, .84), (3.0, .84), (3.0, .12), (4.48, .12), (4.48, .84), (5.24, .84), (5.24, 0)]
-sweep(a, heads, [(4.78, 0), (4.84, .05), (4.9, .05), (4.94, .12), (5.02, .14), (5.06, .02), (5.08, -.15)])
+heads = [(2.05, 0), (2.05, .12), (2.26, .12), (2.26, 1.04), (2.98, 1.04), (2.98, .12), (4.5, .12), (4.5, 1.04), (5.22, 1.04), (5.22, 0)]
+sweep(a, heads, [(4.78, 0), (4.84, .05), (4.9, .05), (4.94, .15), (5.02, .19), (5.06, .04), (5.08, -.15)])
+for x in (2.62, 4.86):
+    a.add([(x-.36, 4.78, 0), (x+.36, 4.78, 0), (x+.36, 4.78, 1.04), (x-.36, 4.78, 1.04)], [[0, 1, 2, 3]])
 teeth(a, heads[1:-1], 4.84, 4.9, .04, .09, .13)
-frieze = [(2.3, .06), (2.3, .74), (2.94, .74), (2.94, .1), (4.54, .1), (4.54, .74), (5.18, .74), (5.18, 0)]
+frieze = [(2.3, .06), (2.3, .94), (2.94, .94), (2.94, .1), (4.54, .1), (4.54, .94), (5.18, .94), (5.18, 0)]
 sweep(f, frieze, [(5.06, 0), (5.5, 0)])
 for x in (2.62, 4.86):
-    sprig(g, x, 5.1, pi/2, .36, .75)
+    sprig(g, x, 5.1, pi/2, .36, .95, .07)
 block(a, 3.4, 4.08, 5.16, 5.42, .1, .16)
-corona = [(.42, 0), (.42, .16), (2.22, .16), (2.22, .72), (3.02, .72), (3.02, .16), (4.46, .16), (4.46, .72), (5.3, .72), (5.3, 0)]
+corona = [(.42, 0), (.42, .16), (2.22, .16), (2.22, .92), (3.02, .92), (3.02, .16), (4.46, .16), (4.46, .92), (5.3, .92), (5.3, 0)]
 sweep(a, corona, [(5.48, -.06), (5.5, .04), (5.6, .06), (5.62, .02), (5.76, .04), (5.8, .14), (5.92, .16), (5.94, .28), (6.03, .36), (6.06, .5), (6.14, .52), (6.17, .4), (6.2, -.15)])
 a.add([(x, 6.2, z-.15 if z > .2 else z) for x, z in corona], [[2, 3, 4, 5], [6, 7, 8, 9], [0, 1, 8, 9]])
 teeth(a, corona[1:-1], 5.8, 5.9, .13, .22, .15)
@@ -284,16 +355,16 @@ curl(g, 6.2, 5.62, .16, pi, -1, 0, n=9)
 
 # --- Upper storey, west half ------------------------------------------------------------
 for x in (2.62, 4.95):
-    block(a, x-.42, x+.42, 6.2, 6.95, 0, .74 if x < 4 else .84)
-    sprig(g, x, 6.28, pi/2, .5, .74 if x < 4 else .84, n=5)
+    block(a, x-.42, x+.42, 6.2, 6.95, 0, .86 if x < 4 else .92)
+    sprig(g, x, 6.28, pi/2, .5, .86 if x < 4 else .92, n=5)
     for m in (-1, 1):
-        curl(g, x+m*.22, 6.4, .12, -pi/2, -m, .74 if x < 4 else .84, n=8)
+        curl(g, x+m*.22, 6.4, .12, -pi/2, -m, .86 if x < 4 else .92, n=8)
 plate(f, .1, [(3.04, 6.2), (4.53, 6.2), (4.53, 6.95), (3.04, 6.95)])
 for m in (-1, 1):
     curl(g, 3.78+m*.42, 6.55, .16, pi if m < 0 else 0, m, .1, n=9, tail=(3.78, 6.7))
     sprig(g, 3.78+m*.18, 6.3, pi/2-m*.4, .3, .1, n=3)
-ledge = [(2.2, 0), (2.2, .74), (3.04, .74), (3.04, .1), (4.53, .1), (4.53, .84), (5.37, .84), (5.37, 0)]
-sweep(a, ledge, [(6.95, 0), (6.99, .05), (7.06, .05), (7.1, .12), (7.2, .14), (7.24, .04), (7.26, -.3)])
+ledge = [(2.2, 0), (2.2, .86), (3.04, .86), (3.04, .1), (4.53, .1), (4.53, .92), (5.37, .92), (5.37, 0)]
+sweep(a, ledge, [(6.95, 0), (6.99, .05), (7.06, .05), (7.1, .14), (7.2, .18), (7.24, .04), (7.26, -.3)])
 # Carved field beside the inner column: a tall stem with curls, and a narrower one.
 plate(f, .08, [(2.2, 7.2), (4.85, 7.2), (4.85, 10.72), (2.2, 10.72)])
 s0 = 3.52
@@ -312,12 +383,12 @@ grid(a, [[(x, y, z) for x in (3.0, 4.95)] for y, z in ((10.7, .08), (10.74, .16)
 a.add([(4.95, y, z) for y, z in ((10.7, 0), (10.7, .08), (10.82, .16), (11.02, .12), (11.16, .3), (11.18, 0))], [[1, 0, 5, 4, 3, 2]])
 teeth(a, [(3.05, .12), (4.9, .12)], 10.9, 11.0, 0, .07, .16)
 # Pier behind the inner column, its mouldings, and the cap above the roof line.
-block(a, 2.2, 3.04, 7.2, 10.55, 0, .14)
-pier = [(2.24, 0), (2.24, .62), (3.0, .62), (3.0, 0)]
-sweep(a, pier, [(10.42, -.05), (10.46, .03), (10.56, .05), (10.6, .12), (10.7, .12), (10.72, 0), (10.74, -.06), (11.1, -.06), (11.14, .02), (11.24, .06), (11.3, .02), (11.4, .06), (11.46, .2), (11.56, .22), (11.6, .1), (11.64, -.08), (12.34, -.08), (12.38, .02), (12.5, .06), (12.54, .16), (12.64, .16), (12.68, .02), (12.68, -.3)])
-a.add([(2.3, 12.68, -.3), (2.3, 12.68, .4), (2.94, 12.68, .4), (2.94, 12.68, -.3)], [[0, 1, 2, 3]])
+block(k, 2.26, 2.98, 7.2, 10.55, 0, .14)
+pier = [(2.24, 0), (2.24, .8), (3.0, .8), (3.0, 0)]
+sweep(a, pier, [(10.42, -.05), (10.46, .03), (10.56, .05), (10.6, .12), (10.7, .12), (10.72, 0), (10.74, -.06), (11.1, -.06), (11.14, .02), (11.24, .06), (11.3, .02), (11.4, .06), (11.46, .25), (11.56, .29), (11.6, .1), (11.64, -.08), (12.34, -.08), (12.38, .02), (12.5, .06), (12.54, .16), (12.64, .16), (12.68, .02), (12.68, -.3)])
+a.add([(2.3, 12.68, -.3), (2.3, 12.68, .55), (2.94, 12.68, .55), (2.94, 12.68, -.3)], [[0, 1, 2, 3]])
 block(a, 2.24, 3.0, 12.2, 12.68, -.35, .1)
-flower(g, 2.62, 10.93, .15, .57, 7)
+flower(g, 2.62, 10.93, .15, .75, 7)
 # Between pilaster and pier: two carved fields and a moulding.
 plate(f, .06, [(1.0, 9.6), (2.24, 9.6), (2.24, 11.3), (0, 11.3), (0, 10.9), *[(1.24*sin(pi/2*i/8), 9.65+1.24*cos(pi/2*i/8)) for i in range(1, 7)]])
 grid(a, [[(1.05, y, z), (2.24, y, z)] for y, z in ((10.24, .06), (10.28, .16), (10.36, .16), (10.4, .22), (10.48, .22), (10.5, .06))])
@@ -384,26 +455,50 @@ grid(spout, [[(o[0]+r*c*.9, o[1]+r*d, o[2]-r*c*.42) for c, d in ring] for o, r i
 a.add(spout.points, spout.faces)
 sweep(a, [(5.28, 0), (5.28, .05), (5.5, .05), (5.5, 0)], [(6.2, 0), (7.2, 0), (7.22, -.05)])
 a.save('half-dressed', 'dressed')
-f.save('half-field', 'field')
+fine(k, .5).save('half-behind', 'dressed')
+fine(f, .62).save('half-field', 'field')
 g.save('half-carving', 'carving')
-for name in ('half-dressed', 'half-field', 'half-carving'):
+for name in ('half-dressed', 'half-behind', 'half-field', 'half-carving'):
     put(name, 0, 0, 0)
     put(name, 0, 0, 0, -1, 1, 1)
 
-# Columns. The lower part of each shaft is carved in reality and is a plain drum here.
-low_col = [(1.38, .38), (1.46, .4), (1.52, .36), (1.56, .3), (1.62, .33), (1.68, .32), (1.72, .25)]
-turned('column', [*low_col, (2.94, .25), (2.97, .28), (3.06, .28), (3.09, .22), (4.2, .185), (4.24, .22), (4.3, .22), (4.33, .19)], 14, 'dressed', True)
-turned('drum', [(1.72, .262), (1.9, .27), (1.94, .262), (2.94, .262)], 14, 'field', True)
-turned('capital', [(4.32, .2), (4.46, .3), (4.48, .22), (4.62, .37), (4.65, .27), (4.76, .41), (4.79, .34)], 12, 'carving', shift=lambda k, i: (.03*(i % 2), -.05*(i % 2), 0))
-turned('column-high', [(7.24, .36), (7.32, .37), (7.38, .32), (7.42, .28), (7.5, .3), (7.55, .24), (8.68, .24), (8.72, .27), (8.8, .27), (8.83, .23), (8.96, .23), (9.0, .19), (10.02, .16), (10.05, .2), (10.1, .2), (10.12, .17)], 14, 'dressed', True)
-turned('drum-high', [(7.55, .25), (7.8, .26), (8.12, .25), (8.4, .28), (8.68, .25)], 14, 'field', True)
-turned('capital-high', [(10.1, .17), (10.22, .28), (10.25, .2), (10.36, .33), (10.39, .24), (10.44, .33)], 12, 'carving', shift=lambda k, i: (.03*(i % 2), -.05*(i % 2), 0))
+# Columns. The vines on the lower part of each shaft are three rows of plain leaves here.
+low_col = [(1.38, .4), (1.46, .42), (1.52, .38), (1.56, .31), (1.62, .35), (1.68, .34), (1.72, .26)]
+turned('column', [*low_col, (2.94, .26), (2.97, .31), (3.06, .31), (3.09, .235), (4.2, .205), (4.24, .25), (4.3, .25), (4.33, .2)], 14, 'dressed', True)
+turned('column-high', [(7.24, .38), (7.32, .4), (7.38, .34), (7.42, .29), (7.5, .32), (7.55, .24), (8.68, .24), (8.72, .29), (8.8, .29), (8.83, .24), (8.96, .24), (9.0, .2), (10.02, .175), (10.05, .22), (10.1, .22), (10.12, .18)], 14, 'dressed', True)
+
+
+def round_leaves(s, rows):
+    """Leaves standing on a round shaft: foot, height, radius at the foot, at the tip, width, how many, first angle."""
+    for y, h, r0, r1, w, n, a0 in rows:
+        for i in range(n):
+            a = a0+2*pi*i/n
+            t = Shape()
+            t.add([(r*sin(a+b), y+v, r*cos(a+b)) for b, v, r in ((0, 0, r0), (w, .55*h, r0+(r1-r0)*.35), (0, h, r1), (-w, .55*h, r0+(r1-r0)*.35), (0, .5*h, r0+(r1-r0)*.35+.045))], [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]])
+            look(s, t, (sin(a), 0, cos(a)))
+            if r1 > r0+.05:
+                # The tips curl away from the bell, so their backs can be seen.
+                t.faces = [[0, 1, 2, 3]]
+                look(s, t, (-sin(a), 0, -cos(a)))
+
+
+for name, rows in (('drum', [(1.78, .38, .262, .27, .3, 7, 0), (2.14, .4, .262, .27, .3, 7, pi/7), (2.5, .4, .262, .27, .3, 7, 0)]),
+                   ('drum-high', [(7.6, .34, .242, .25, .3, 7, 0), (7.94, .36, .242, .25, .3, 7, pi/7), (8.28, .36, .242, .25, .3, 7, 0)])):
+    s = Shape()
+    round_leaves(s, rows)
+    s.save(name, 'carving')
+for name, y, h, r0, wide in (('capital', 4.31, .47, .2, .36), ('capital-high', 10.1, .34, .18, .32)):
+    turned(name+'-bell', [(y, r0), (y+.5*h, r0+.02), (y+.82*h, wide-.04)], 12, 'field', True)
+    s = Shape()
+    round_leaves(s, [(y, .5*h, r0+.01, r0+.13, .33, 8, 0), (y+.32*h, .55*h, r0+.02, wide+.05, .3, 8, pi/8)])
+    s.save(name, 'carving')
+    turned('abacus' if name == 'capital' else 'abacus-high', [(y+.8*h, .05), (y+.8*h+.001, wide-.05), (y+.86*h, wide), (y+h, wide), (y+h+.01, .05)], 4, turn=pi/4)
 for m in (-1, 1):
     for x in (2.62, 4.86):
-        for name in ('column', 'drum', 'capital'):
-            put(name, m*x, 0, .52)
-    for name in ('column-high', 'drum-high', 'capital-high'):
-        put(name, m*2.62, 0, .4)
+        for name in ('column', 'drum', 'capital-bell', 'capital', 'abacus'):
+            put(name, m*x, 0, .64)
+    for name in ('column-high', 'drum-high', 'capital-high-bell', 'capital-high', 'abacus-high'):
+        put(name, m*2.62, 0, .47)
 
 # --- Middle of the carved front ----------------------------------------------------------
 mid, cut = Shape(), Shape()
@@ -422,7 +517,7 @@ sweep(mid, rim, [(6.9, -.5), (6.95, -.18), (7.04, -.08), (7.08, 0), (7.12, .03),
 teeth(mid, rim, 7.15, 7.38, .02, .1, .2)
 mid.add([(x, 7.45, z) for x, z in rim], [list(range(6))])
 # Niche with the shell. The two small side figures are plain arched panels.
-z = -1.0
+z = -1.4
 for m in (-1, 1):
     t = Shape()
     t.add([(m*.98, 7.45, 0), (m*.62, 7.45, z), (m*.62, 9.65, z), (m*.98, 9.65, 0)], [[0, 1, 2, 3]])
@@ -445,7 +540,7 @@ for x in (-.19, .19):
     block(wood, x-.03, x+.03, 7.6, 9.3, z-.25, z-.2)
 mid.add([(-.98, 7.45, 0), (.98, 7.45, 0), (.62, 7.45, z), (-.62, 7.45, z)], [[0, 1, 2, 3]])
 mid.add([(-.98, 9.65, 0), (.98, 9.65, 0), (.62, 9.65, z), (-.62, 9.65, z)], [[3, 2, 1, 0]])
-shell(mid, 0, 9.64, .97, 1.0, .06, 26, 5)
+shell(mid, 0, 9.64, .97, 1.4, .06, 26, 5)
 mid.save('middle', 'dressed')
 cut.save('middle-carving', 'carving')
 
@@ -534,10 +629,11 @@ look(red, t, (0, 1, 0))
 # Round roof of the nave. Its low side windows are left out.
 n = 14
 line = [(-.2-6.2*cos(pi*i/n), 8.9+3.9*sin(pi*i/n)**.9) for i in range(n+1)]
+# Its south end is rounded off, as seen from Calle Sucre.
 t = Shape()
-grid(t, [[(x, y, -3) for x, y in line], [(x, y, rear) for x, y in line]])
+round_off = [(-3, 1)]+[(rear+6.2*(1-sin(pi/2*i/6)), max(.02, cos(pi/2*i/6))) for i in range(7)]
+grid(t, [[(-.2+(x+.2)*q, 8.9+(y-8.9)*q, z) for x, y in line] for z, q in round_off])
 t.save('vault', 'tin', True)
-tin.add([(x, y, rear) for x, y in line], [list(range(n+1))])
 tin.add([(x, y, -3) for x, y in line], [list(range(n+1))[::-1]])
 tin.add([(6.0, 8.9, -3), (6.0, 8.9, rear), (-6.4, 8.9, rear), (-6.4, 8.9, -3)], [[0, 1, 2, 3]])
 
@@ -658,4 +754,5 @@ for i in range(n):
     put('yard-bar', edge, .1, .35+1.5*(i+.5)/n, 1, 1.18, 1)
 block(bars, edge-.04, edge+.04, foot, 2.4, 1.82, 1.9)
 bars.save('yard-rail', 'iron')
+hollows()
 write('church.json')
