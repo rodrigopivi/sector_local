@@ -13,7 +13,7 @@ import { insideNave, passageName } from './passageLayout'
 import { travelHeading } from './turn'
 import { type Scene, type PerspectiveCamera } from 'three/webgpu'
 import { actionState, bindings, type Action } from './input'
-import { cathedral, createTraversal, currentThreshold, radius, type Block } from './traversal'
+import { allThresholds, cathedral, createTraversal, currentThreshold, radius, type Block } from './traversal'
 import { protagonist } from './protagonist'
 import { followCamera } from './follow'
 import { estimates } from './plaza'
@@ -82,6 +82,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       case 'Da un paso atrás para que se abra la puerta.':return text(value,'Step back to let the door open.')
       case 'La puerta se cerrará cuando te apartes.':return text(value,'The door will close once you step away.')
       case 'Al café se entra a pie. Frena y bájate de la bicicleta.':return text(value,'Walk into the café. Stop and get off the bicycle.')
+      case 'A la tienda se entra a pie. Frena y bájate de la bicicleta.':return text(value,'Walk into the shop. Stop and get off the bicycle.')
+      case 'Tienda de tejidos · Calle Mercaderes':return text(value,'Textile shop · Calle Mercaderes')
       case 'Catedral de Arequipa · Nave':return text(value,'Arequipa Cathedral · Nave')
       case 'Pileta · El Tuturutu corona la fuente':return text(value,'Fountain · El Tuturutu stands atop the fountain')
       case 'Acércate a la pileta y pulsa Explorar o la tecla E.':return text(value,'Approach the fountain and press Explore or E.')
@@ -125,7 +127,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       }
       if(encounter?.interact())return
       // The door first. Bicycles stay out of its landing, so a step aside reaches one.
-      const door=currentThreshold()
+      const door=currentThreshold(player.feet)
       if(door?.offer(player.feet)){
         door.toggle()
         changed=true
@@ -146,7 +148,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       if(action==='interact'){
         const {x,z}=player.feet
         const local=cathedral.local(player.feet)
-        const street=(currentThreshold()?.ground(player.feet)===undefined?undefined:'Café · Pasaje de la Catedral')??marketName(x,z)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
+        const street=allThresholds().find(p=>p.ground(player!.feet)!==undefined)?.name??marketName(x,z)??linkAt(x,z)?.name??catalinaName(x,z)??districtName(x,z)??passageName(x,z)
         if(insideNave(local.x,local.z))announce('Catedral de Arequipa · Nave')
         else if(street)announce(street)
         else if(Math.max(Math.abs(x),Math.abs(z))<14)announce('Pileta · El Tuturutu corona la fuente')
@@ -458,8 +460,10 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const down=(action:Action)=>Number(actions.down(action))
   // Leaves move after the player's own step, so they always see where he is.
   function moveDoor(dt:number){
-    const door=currentThreshold()
-    if(!door?.moving || !door.step(dt,player?[{...player.feet,radius}]:[]))return false
+    let moved=false
+    for(const door of allThresholds())
+      if(door.moving && door.step(dt,player?[{...player.feet,radius}]:[]))moved=true
+    if(!moved)return false
     changed=true
     return true
   }
@@ -475,7 +479,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(ride.riding)return pedal(dt,side,vehicle)
     // Offer the nearest parked bicycle.
     const said=encounter?.prompt()
-    const next=said?{label:said}:currentThreshold()?.offer(player.feet)
+    const next=said?{label:said}:currentThreshold(player.feet)?.offer(player.feet)
     const reworded=next?.hint!==offered?.hint
     offered=next
     const offer=next?.label
@@ -528,8 +532,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     moveDoor(dt)
     // Say it once per arrival, not on every frame at the line.
     const arrived=ride.atDoor()
-    if(arrived && !waved)announce('Al café se entra a pie. Frena y bájate de la bicicleta.')
-    waved=arrived
+    if(arrived && !waved)announce(arrived)
+    waved=!!arrived
     jump=false
     if(result?.feet){
       Object.assign(player.feet,result.feet)

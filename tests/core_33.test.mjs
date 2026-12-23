@@ -6,8 +6,8 @@ const load=p=>server.ssrLoadModule(p)
 const {placeOn}=await load('/src/places.ts'),t=await load('/src/traversal.ts'),{furnishedCafe}=await load('/src/interiors/cafe.ts'),{portalDimensions:{bays,floor}}=await load('/src/portalStairs.ts')
 await server.close()
 
-test('the three places are in the game, the story included, and each can be turned off',()=>{
-  for(const place of ['jerusalen','interiors','north']){
+test('the new places are in the game, the story included, and each can be turned off',()=>{
+  for(const place of ['jerusalen','interiors','north','shop']){
     for(const q of ['','?play','?campaign=opening',`?play&${place}`])assert.equal(placeOn(place,q),true,place+q)
     for(const q of [`?play&${place}=off`,'?pilot=hybrid'])assert.equal(placeOn(place,q),false,place+q)
   }

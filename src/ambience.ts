@@ -3,7 +3,7 @@ type Point={x:number,z:number}
 type Ear=Point & {rightX:number,rightZ:number,inside:boolean,rain:number}
 type Room={shelter:number,door:number,x:number,z:number}
 type Pigeon=Point & {state:string}
-// ENV_61. Set only with ?interiors: how closed in a place is, and its door.
+// ENV_61. Set unless ?interiors=off: how closed in a place is, and its door.
 let rooms:((p:Point)=>Room|undefined)|undefined
 export function hearRooms(next?:typeof rooms){rooms=next}
 
@@ -137,9 +137,11 @@ export function soundscape(ctx:BaseAudioContext,tower:Point){
   }
   // ENV_61. The cafe door: a latch and a dry creak on opening, a thud on
   // closing. It is heard past the walls, so it skips the outdoor filter.
-  let doorPan:StereoPannerNode|undefined,doorOut:GainNode|undefined,wasOpen:number|undefined
+  let doorPan:StereoPannerNode|undefined,doorOut:GainNode|undefined,wasOpen:number|undefined,wasAt:number|undefined
   function behindDoor(t:number,ear:Ear,room:Room){
-    const before=wasOpen,now=wasOpen=room.door
+    // ENV_62. With several doors, another one coming nearer makes no sound.
+    const before=wasAt===room.x?wasOpen:undefined,now=wasOpen=room.door
+    wasAt=room.x
     if(before===undefined || before===now || (before>0 && before<1 && now>0 && now<1))return
     doorPan??=pan(master);doorOut??=gain(doorPan,0)
     const mix=spatial(ear,room,4)

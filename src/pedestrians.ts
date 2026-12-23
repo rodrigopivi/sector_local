@@ -20,6 +20,11 @@ import { diningSeats, type DiningSeat, lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
 import { footSupport, groundSampler } from './footPlant'
+import { createConversations, TALK, type Pose, type Release, type Spot, type Street, type Zone } from './life/conversations'
+import { createTalker, hang } from './life/gestures'
+import { districtNavigation } from './sanFrancisco/route'
+import { district as districtLayout } from './sanFrancisco/contracts'
+import * as catalina from './santaCatalina/layout'
 import { BENCH_SITTERS, BENCH_SPOTS, CROSSINGS, DISTRICT_ROUTES, DISTRICT_STANDING, DISTRICT_WALKERS, crossingState, ground, inside } from './sanFrancisco/walkers'
 
 // Residents of the plaza (ART_10, realistic bodies from ART_14). Distances in metres, Y up, REF_01 frame.
@@ -132,6 +137,11 @@ export function measure(route:Route){
 }
 
 export interface Person{
+  readonly id:string
+  /** Set while the conversation planner moves this resident (ART_22). */
+  talk?:Pose|undefined
+  /** Never asked into a conversation. */
+  quiet?:boolean
   dining?:DiningSeat
   guardian?:Person
   /** A San Francisco resident, driven by its own random stream. */
@@ -169,10 +179,49 @@ export function cartDistance(p:Person,x:number,z:number){
   return Math.hypot(dx+t*s,dz+t*c)
 }
 
+// ---------- Street conversations (ART_22) ----------
+
+/** Carriageways, street doors and entrances. Nobody stops to talk there. */
+export function quietZones():Zone[]{
+  const {church}=districtLayout,walk=2.65
+  const box=(kind:Zone['kind'],x0:number,x1:number,z0:number,z1:number):Zone=>({kind,x0,x1,z0,z1})
+  return [
+    ...CROSSINGS.map(({road:r})=>box('crossing',r.x0,r.x1,r.z0,r.z1)),
+    ...catalina.sides.flatMap(s=>s.gaps.map(g=>{
+      const kerb=s.x-s.sign*walk
+      return box('crossing',Math.min(kerb,s.limit),Math.max(kerb,s.limit),g.z-catalina.half,g.z+catalina.half)
+    })),
+    // 1.1 m either side of each door and 1.5 m in front of it.
+    ...districtNavigation().doorways.map(d=>box('threshold',d.x-1.1+Math.min(0,d.nx*.4),d.x+1.1+Math.max(0,d.nx*.4),d.z-1.1+Math.min(0,d.nz*.4),d.z+1.1+Math.max(0,d.nz*.4))),
+    box('threshold',church.portal.x-3,church.portal.x+3,church.portal.z-1,church.portal.z+4),
+    box('threshold',catalina.court.near,catalina.sides[0]!.x+1.5,catalina.portal-2.5,catalina.portal+2.5),
+  ]
+}
+/** Every 4 m along San Francisco, the park and Santa Catalina, just clear of the walking lane. */
+export function talkSpots(routes:Readonly<Record<string,Route & {total:number}>>):Spot[]{
+  const out:Spot[]=[]
+  for(const [route,r] of Object.entries(routes)){
+    // Doors on Santa Catalina are not listed anywhere, so offer its kerb side only.
+    const kerb=/^catalina-west|^convent-wall/.test(route)?[1]:/^catalina-/.test(route)?[-1]:/^(sf-(left|right|centre)-\d|park-)/.test(route)?[-1,1]:[]
+    for(let d=4;d<=r.total-4;d+=4)for(const side of kerb)out.push({id:route+'@'+d+(side<0?'L':'R'),route,distance:d,offset:side*((r.maxSide??.9)+TALK.pass+.06)})
+  }
+  return out
+}
+/**
+ * One staged trio. Chance never brings three people together where there is room,
+ * so three San Francisco walkers start on the first block's cobbles instead of
+ * beside it. Keys are places in DISTRICT_WALKERS.
+ */
+const MEETING:Readonly<Record<number,{route:string,at:number,dir:1|-1}>>={0:{route:'sf-centre-1',at:.52,dir:1},1:{route:'sf-centre-1',at:.79,dir:-1},12:{route:'sf-centre-1',at:.86,dir:-1}}
+const MEETING_SPOTS=['sf-centre-1@36R','sf-centre-1@36L','sf-centre-1@40R','sf-centre-1@40L','sf-centre-1@32R','sf-centre-1@32L']
+
 /** Minimum distance kept from the player, and the walker look-ahead. */
 export const PERSONAL=.62,AHEAD=2.2
 
-export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=false,market=false}:{market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
+export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=false,market=false,talk=false}:{
+  /** Let walkers on San Francisco, Santa Catalina and in the park stop to talk. */
+  talk?:boolean,
+  market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Include the San Francisco residents. The plaza crowd behaves identically either way. */
   district?:boolean}={}){
   const random=seeded(seed),local=seeded(seed+101)
@@ -242,7 +291,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const people:Person[]=[]
   const guests:Guest[]=[]
   let everyone:readonly (Person|Guest)[]=people
-  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0,r=random):Person=>({role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
+  const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0,r=random):Person=>({id:'resident.'+people.length,role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+r()*20,phase:r()*TAU,sway:.13+r()*.12,head:0,headTarget:0,headTimer:r()*4,
     leaving:false,gone:false,leave:0,stand:0,sitting:0,stall:0,gait:createGait()})
   let k=0
@@ -276,6 +325,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     p.pushchair=colour
     p.cruise*=.81
   }
+  let meeting:readonly string[]=[]
   // Both companions remain in the simulation for avoidance and evacuation.
   const companions=new Map<Person,Person>()
   // San Francisco residents follow everyone above, so plaza indices and
@@ -287,9 +337,12 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       return pool.splice(i<0?0:i,1)[0]!
     }
     const adult=(l:Look)=>l.age>=18
-    const walkers=DISTRICT_WALKERS.map(w=>{
+    const met:Person[]=[]
+    const walkers=DISTRICT_WALKERS.map((usual,i)=>{
+      const w=talk && MEETING[i]?{...usual,...MEETING[i]}:usual
       const look=take(w.pushchair?l=>adult(l) && l.sex===0 && l.age<50:w.child?l=>l.age>=25 && l.age<60:adult)
       const p=addWalker(w,look,local)
+      if(talk && MEETING[i])met.push(p)
       if(w.pushchair){p.pushchair=w.pushchair;p.cruise*=.81}
       if(w.child || w.partner)p.cruise*=.85
       return p
@@ -317,6 +370,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       companions.set(lead,c)
       people.push(c)
     })
+    meeting=met.map(p=>p.id)
     // Keep every walking pace distinct from the plaza and from each other.
     for(const p of people)if(p.district && p.role==='walk')
       while(people.some(o=>o!==p && o.role==='walk' && Math.abs(o.cruise-p.cruise)<.0012))p.cruise+=.0013
@@ -362,7 +416,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   if(district && market && opened){
     // Appended last, so everyone in the ordinary map keeps their looks and path.
     const adults=looks(jerusalenWalkers.length*2,seed+1201).filter(l=>l.age>=18)
-    jerusalenWalkers.forEach((w,i)=>addWalker(w,adults[i]!,local))
+    jerusalenWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){
@@ -376,6 +430,36 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     return !everyone.some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
   }
   const start=people.map(p=>({...p,gait:p.gait}))
+  const byId=new Map(people.map(p=>[p.id,p]))
+  const talks=talk && district?createConversations({
+    routes,spots:talkSpots(routes),zones:quietZones(),clear:(x,z)=>clearance(x,z,blocks),ground,
+    seats:[...SEATS.map((s,i)=>({id:'crowd.'+i,x:s.x,z:s.z})),...spots.map((s,i)=>({id:seatId(i),x:s.x,z:s.z}))],
+    holder:id=>places.holder(id),
+  } satisfies Street,{seed:seed+10,limit:3,staged:{spots:MEETING_SPOTS,members:meeting}}):undefined
+  /** How fast conversations run. The tour brings them to rest as it does the walkers. */
+  let tempo=1
+  function giveBack(q:Release){
+    const p=byId.get(q.id)!
+    p.talk=undefined
+    p.x=q.x;p.z=q.z;p.yaw=q.yaw;p.speed=p.travel=q.speed
+    p.headTarget=0;p.headTimer=1.5
+    if(q.distance!==undefined){p.distance=q.distance;p.wait=p.blocked=p.stall=0;p.pause=Math.min(0,p.pause)}
+  }
+  function converse(step:number,player:Player|null,still:boolean){
+    if(!talks)return
+    tempo+=((still?0:1)-tempo)*(1-Math.exp(-step*(still?5:2.2)))
+    if(still && tempo<.004)tempo=0
+    // Someone upstairs is not in the street.
+    const near=player?.y!==undefined && Math.abs(player.y-ground(player.x,player.z))>2?null:player
+    const {poses,released}=talks.update(step*tempo,people,near,!still)
+    for(const q of released)giveBack(q)
+    for(const [id,q] of poses){
+      const p=byId.get(id)!
+      p.talk=q
+      p.x=q.x;p.z=q.z;p.yaw=q.yaw;p.speed=p.travel=q.speed*tempo
+      p.head+=(q.head-p.head)*(1-Math.exp(-step*tempo*9))
+    }
+  }
 
   // Walkers keep to the right of their direction of travel, so people heading
   // opposite ways on one path pass on different sides.
@@ -670,6 +754,11 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       // An upstairs player can share a footprint with an arcade visitor.
       const nearby=player?.y!==undefined && Math.abs(player.y-p.y)>2?null:player
       p.phase+=step
+      if(p.talk){
+        const y=ground(p.x,p.z)
+        p.y=Math.abs(y-p.y)<.3?p.y+(y-p.y)*(1-Math.exp(-step/.09)):y
+        continue
+      }
       if(p.guardian)accompany(p,step,still)
       else if(p.rest)rest(p,step,still)
       else if(p.role==='walk')walk(p,step,nearby,still)
@@ -710,12 +799,14 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
         if(p.leave>12 || (p.leave>1.5 && visible && !visible(p)))p.gone=true
       }
     }
+    converse(step,player,still)
     holdSeats()
     return true
   }
   /** Send everyone away. Walkers head out along their route, others stand and leave. */
   function evacuate(){
     let n=0
+    talks?.evacuate().forEach(giveBack)
     for(const p of people){
       if(p.gone || p.leaving)continue
       p.leaving=true;p.leave=0;n++
@@ -735,8 +826,10 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     people.forEach((p,i)=>{
       const s=start[i]!
       Object.assign(p,{...s,gait:createGait()})
-      p.rest=undefined;p.curb=undefined
+      p.rest=undefined;p.curb=undefined;p.talk=undefined
     })
+    talks?.restore()
+    tempo=1
     holdSeats()
   }
   /**
@@ -759,7 +852,9 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     },
   }
   holdSeats()
-  return {people,places,guests,update,evacuate,restore,get cleared(){return people.every(p=>p.gone)},routes,blocks,crossings}
+  return {people,places,guests,update,evacuate,restore,get cleared(){return people.every(p=>p.gone)},routes,blocks,crossings,
+    /** Conversations under way. */
+    get talking(){return talks?.active??[]}}
 }
 
 // ---------- Rendering ----------
@@ -777,7 +872,7 @@ type Limb={s:number,thigh:Bone,shin:Bone,foot:Bone,arm:Bone,elbow:Bone,forearm:n
  * touches it, in forearm space with the forearm turned palm down.
  */
 type Lap={seat:Vector3,palm:Vector3,twist:Quaternion}
-interface Rig{lap?:[Lap,Lap],root:Bone,hips:Bone,chest:Bone,head:Bone,bones:Bone[],limbs:Limb[],leg:{thigh:number,shin:number,ankle:number}}
+interface Rig{lap?:[Lap,Lap],hang?:[number,number],root:Bone,hips:Bone,chest:Bone,head:Bone,bones:Bone[],limbs:Limb[],leg:{thigh:number,shin:number,ankle:number}}
 const DOWN=new Vector3(0,-1,0)
 
 /** Bones at the joints of one body, oriented along its rest limbs. */
@@ -950,6 +1045,8 @@ export interface Options{
   /** Leave time for the game while people arrive, nearest first. */
   paced?:()=>boolean,
   market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
+  /** Street conversations. On unless false. */
+  talk?:boolean,
   /** Borrow parsed bodies once the first mesh can lend its atlas materials. */
   onShared?:(data:M.Data|undefined)=>void
   /** Baked body data. Without it the browser fetches residents.bin. */
@@ -962,7 +1059,7 @@ export interface Options{
  * shadows ground them.
  */
 export function pedestrians(options:Options={}){
-  const sim=crowdSimulation(options)
+  const sim=crowdSimulation({...options,talk:options.talk??true})
   const n=sim.people.length
   const root=new Group()
   root.name='Residentes'
@@ -997,6 +1094,9 @@ export function pedestrians(options:Options={}){
   let watched=false
   const mix=(a:number,b:number,t:number)=>a+(b-a)*t
   let still=false,settled=0
+  /** Body language of those who are talking or have just stopped. */
+  const talkers=new Map<number,ReturnType<typeof createTalker>>()
+  const support=(x:number,z:number,dirX:number,dirZ:number,y:number)=>footSupport(surface,x,z,dirX,dirZ,y)
   function add(i:number,data:M.Data){
     const {rig,geometry}=residentMesh(data,wear.look(i))
     wear.finish(i,geometry)
@@ -1025,7 +1125,7 @@ export function pedestrians(options:Options={}){
     const speed=p.role==='walk'?p.travel:p.speed
     const body=p.gait.update(dt,walking?speed/k:0,false,low,0)
     if(!rig)return
-    if(skip){stale[i]=true;return}
+    if(skip){stale[i]=true;talkers.get(i)?.skip();return}
     stale[i]=false
     lifts[0]=lifts[1]=pitches[0]=pitches[1]=0
     if(p.district && seated<1 && !p.pushchair && (!watched || eye.distanceToSquared(spot.set(p.x,p.y,p.z))<1600)){
@@ -1045,7 +1145,7 @@ export function pedestrians(options:Options={}){
     const transfer=body.feet[0]!.lift-body.feet[1]!.lift
     const weight=walking && !still?Math.min(1,speed)*(low?.32:1):0
     const sway=weight*transfer*.27
-    rig.hips.rotation.y=-stride*.083*weight
+    rig.hips.rotation.set(0,-stride*.083*weight,0)
     const shift=walking || still?0:Math.sin(p.phase*p.sway*TAU)*(low?.008:.02)
     // Standing or walking: the gait drives hips, chest and legs as for the protagonist.
     // Seated hips rest just above the seat top, measured from the floor.
@@ -1116,6 +1216,9 @@ export function pedestrians(options:Options={}){
         restHand(rig,rig.lap[j]!,j,t*t*(3-2*t))
       }
     }
+    if(p.talk && !talkers.has(i))talkers.set(i,createTalker(p,rig.hang??=hang(rig,rig.bones,meshes[i]!.geometry)))
+    const talker=talkers.get(i)
+    if(talker && !talker.apply(rig,{dt,low,still,feet:body.feet,support}))talkers.delete(i)
     rig.root.updateMatrixWorld(true)
   }
   function write(i:number,p:typeof sim.people[number],visible:(p:Person)=>boolean){
@@ -1216,7 +1319,9 @@ export function pedestrians(options:Options={}){
     evacuate:sim.evacuate,
     /** San Francisco crossing occupancy and holds for ART_19 (see crowdSimulation). */
     crossings:sim.crossings,
-    restore(){sim.restore();draw(0)},
+    restore(){sim.restore();talkers.clear();draw(0)},
+    /** Conversations under way, for tests and review. */
+    get talking(){return sim.talking},
     get cleared(){return sim.cleared},
     /** Advance and redraw. The camera hides leaving residents only once out of view. */
     update(dt:number,player:Player|null,camera?:PerspectiveCamera){

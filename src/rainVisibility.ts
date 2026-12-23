@@ -3,7 +3,7 @@ import type { Threshold } from './traversal'
 
 // Work in Cathedral coordinates. Only the plaza slabs use the planar mirror.
 // A ray from the nave to those slabs must pass through one of the three doors.
-export function pavingVisibility(frame:Matrix4,doorway:()=>Threshold|undefined=()=>undefined){
+export function pavingVisibility(frame:Matrix4,doorway:(eye:Vector3)=>Threshold|undefined=()=>undefined){
   const inverse=frame.clone().invert()
   const eye=new Vector3(),clip=new Matrix4(),frustum=new Frustum()
   const opening=new Box3()
@@ -21,23 +21,27 @@ export function pavingVisibility(frame:Matrix4,doorway:()=>Threshold|undefined=(
     opening.max.set(eye.x+hi*far,eye.y+.1,.7)
     return frustum.intersectsBox(opening)
   }
-  // ENV_61. From inside the cafe, wet slabs show only through its open door.
-  function hiddenByCafe(camera:PerspectiveCamera){
-    const cafe=doorway()
-    if(!cafe?.acoustics)return false
+  // ENV_61. From inside a room, wet slabs show only through its open door or
+  // its shop window. Doors face the street within a few degrees of +Z.
+  function hiddenByRoom(camera:PerspectiveCamera){
     eye.setFromMatrixPosition(camera.matrixWorld)
-    const {shelter,door}=cafe.acoustics(eye)
+    const place=doorway(eye)
+    if(!place?.acoustics)return false
+    const {shelter,door}=place.acoustics(eye)
     if(shelter<1)return false
-    if(!door)return true
-    const {x,z,w,d}=cafe.landing
-    opening.min.set(x-w-.1,-.1,z-d-.6)
-    opening.max.set(x+w+.1,eye.y+.1,z-d+.1)
+    if(!door && !place.window)return true
     clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     frustum.setFromProjectionMatrix(clip,camera.coordinateSystem)
-    return !frustum.intersectsBox(opening)
+    return ![door?place.landing:undefined,place.window].some(b=>{
+      if(!b)return false
+      const {x,z,w,d,s}=b,turn=Math.abs(s)
+      opening.min.set(x-w-d*turn-.1,-.1,z-d-w*turn-.6)
+      opening.max.set(x+w+d*turn+.1,eye.y+.1,z-d+w*turn+.1)
+      return frustum.intersectsBox(opening)
+    })
   }
   return (camera:PerspectiveCamera)=>{
-    if(hiddenByCafe(camera))return false
+    if(hiddenByRoom(camera))return false
     eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(inverse)
     // Outside the enclosed nave, close to doors, or above the modeled
     // sightlines, always retain the pass. This also covers elevated studies.

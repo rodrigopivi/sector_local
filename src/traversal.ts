@@ -37,15 +37,16 @@ type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 export const cathedral=frontage('Cathedral')
 
-/** Edges of an upright wall block in world metres. */
-type Edges={left:number,right:number,far:number,near:number}
 /**
- * ENV_60. One building part behind a door that opens. plaza.ts sets it only
- * with ?interiors, before anything asks for collision or floor heights.
+ * ENV_60. One building part behind a door that opens. plaza.ts sets them
+ * unless ?interiors=off, before anything asks for collision or floor heights.
  */
 export interface Threshold{
+  /** Shown as the name of the place, and said to someone who arrives by bicycle. */
+  readonly name:string
+  readonly onFoot:string
   /** What is left of an older wall block around this building part. */
-  cut(wall:Edges):Edges[]
+  cut(wall:Block):Block[]
   /** Walls and door leaves. The leaves move in place. */
   readonly blocks:readonly Block[]
   /** Floor and lowest thing overhead, or undefined outside. */
@@ -61,10 +62,33 @@ export interface Threshold{
   readonly moving:boolean
   /** For the ear: 0 in the street to 1 inside, how far the door is open, and where it is. */
   acoustics?(p:Point):{shelter:number,door:number,x:number,z:number}
+  /** A shop window that can be looked through from inside, as a strip on the ground. */
+  readonly window?:Block
 }
-let threshold:Threshold|undefined
-export function openThreshold(next?:Threshold){threshold=next}
-export function currentThreshold(){return threshold}
+let places:readonly (Threshold|undefined)[]=[]
+/** ENV_62. Any number of places. Their ground must not overlap. */
+export function openThreshold(...next:(Threshold|undefined)[]){places=next.filter(p=>p)}
+export function allThresholds(){return places as readonly Threshold[]}
+/** The place whose door is nearest. Without a point, the first one. */
+export function currentThreshold(p?:Point):Threshold|undefined{
+  let best=places[0]
+  if(p && places.length>1){
+    let distance=Infinity
+    for(const place of places){
+      const d=(place!.landing.x-p.x)**2+(place!.landing.z-p.z)**2
+      if(d<distance){distance=d;best=place}
+    }
+  }
+  return best
+}
+
+function groundIndoors(p:Point){
+  for(const place of places){
+    const y=place!.ground(p)
+    if(y!==undefined)return y
+  }
+  return undefined
+}
 
 // Most points lie far from most rings. Residents ask for thousands of heights
 // when they choose a way, so rule those out by the ring's box first.
@@ -95,6 +119,10 @@ export function collisionLayout(bays:Counts,floor:number){
   const blocks:Block[]=[]
   function block({x,z}:Point,width:number,depth:number,yaw=0,top=Infinity){
     blocks.push({x,z,top,c:Math.cos(yaw),s:Math.sin(yaw),w:width/2,d:depth/2})
+  }
+  // Open the last wall where a place that can be entered stands in it.
+  function carveOut(){
+    for(const place of allThresholds())blocks.push(...place.cut(blocks.pop()!))
   }
   const galleries=Object.keys(bays).map(key=>{
     const name=key as keyof Counts
@@ -187,6 +215,7 @@ export function collisionLayout(bays:Counts,floor:number){
     // Allow 20 cm for projecting stone and ironwork. Overlap ends inside
     // the backing to seal each change of angle.
     block({x:(a.x+b.x)/2-.8*nx,z:(a.z+b.z)/2-.8*nz},length+.12,2,yaw)
+    carveOut()
   }
   for(const {x,from,to} of marketRoute.returnWalls){
     const inward=market.crossings.some(j=>j.x0===x)?1:-1
@@ -205,9 +234,9 @@ export function collisionLayout(bays:Counts,floor:number){
   for(const spot of posts)block(spot,.44,.44)
   for(const spot of terraceBlocks)block(spot,spot.width,spot.depth,spot.angle,spot.top+westGrade(spot.x,spot.z))
   for(const [l,r,f,n] of rearBlock)rect(l,r,f,n)
-  const shops={left:lane.west,right:lane.east,far:-130,near:lane.shops+.23}
-  for(const r of threshold?.cut(shops)??[shops])rect(r.left,r.right,r.far,r.near)
-  if(threshold)blocks.push(...threshold.blocks)
+  rect(lane.west,lane.east,-130,lane.shops+.23)
+  carveOut()
+  for(const place of allThresholds())blocks.push(...place.blocks)
   for(const {x,z,outer} of approaches){
     const west=x<0
     rect(west?-77:x-.2,west?x+.2:86,z-15,z+.2)
@@ -308,7 +337,7 @@ export function groundSampler({bays,floor}=portalDimensions){
     return {...edge,stair:stairPlan(centers,pitch,floor)}
   })
   return function ground(p:Point):number|undefined{
-    const indoors=threshold?.ground(p)
+    const indoors=groundIndoors(p)
     if(indoors!==undefined)return indoors
     const routeY=districtFloor(p.x,p.z)
     if(routeY!==undefined)return routeY
@@ -343,7 +372,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   let level=0,building:typeof galleries[number]|undefined
   function height(p:Point){
     stairPace=0
-    const indoors=threshold?.ground(p)
+    const indoors=groundIndoors(p)
     if(indoors!==undefined)return indoors
     const routeY=districtFloor(p.x,p.z)
     if(routeY!==undefined)return routeY
@@ -513,6 +542,12 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // The active collision floor can differ from the character's height on stairs.
   if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
-  if(threshold)Object.defineProperty(blocks,'overhead',{value:threshold.overhead})
+  if(places.length)Object.defineProperty(blocks,'overhead',{value(p:Point){
+    for(const place of allThresholds()){
+      const y=place.overhead(p)
+      if(y!==undefined)return y
+    }
+    return undefined
+  }})
   return {feet,step,stop,blocks,setObstacles,get airborne(){return !grounded},get pace(){return pace},get held(){return held}}
 }
