@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: GEO_08, CORE_05
 Priority: optional
-Owner: unassigned
-Writes: tools/geo/stream, tests/geo_09.test.mjs, tasks/evidence/GEO_09
+Owner: iris
+Writes: tools/geo/stream, tests/geo_09.test.mjs, tasks/evidence/GEO_09, src/sectors.ts, src/cities/arequipa/start.ts
 Blocked by: none
 
 ## Outcome
