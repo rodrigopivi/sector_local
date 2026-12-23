@@ -1,6 +1,6 @@
 # Calle Santa Catalina • Arequipa
 
-Downloaded 18 December 2026 from Wikimedia Commons for offline visual study. All images are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Copies are resized or Commons previews, with no other edits. None ship in the game.
+Downloaded 18 December 2026 from Wikimedia Commons for offline visual study. The first list is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Copies are resized or Commons previews, with no other edits. None ship in the game.
 
 - [skyline](skyline.jpg) • Draceane • [Arequipa, calle Santa Catalina, 2023 (02).jpg](https://commons.wikimedia.org/wiki/File%3AArequipa%2C_calle_Santa_Catalina%2C_2023_%2802%29.jpg)
 - [reyna-zela](reyna-zela.jpg) • Draceane • [Arequipa, hostal la Reyna, c. Sta. Catalina con c. Zela, 2023.jpg](https://commons.wikimedia.org/wiki/File%3AArequipa%2C_hostal_la_Reyna%2C_c._Sta._Catalina_con_c._Zela%2C_2023.jpg)
@@ -17,3 +17,15 @@ Downloaded 18 December 2026 from Wikimedia Commons for offline visual study. All
 - [dome](dome.jpg) • Pitxiquin • [Pared de Santa Catalina des del carrer de Santa Catalina d'Arequipa.jpg](https://commons.wikimedia.org/wiki/File%3APared_de_Santa_Catalina_des_del_carrer_de_Santa_Catalina_d%27Arequipa.jpg)
 - [coping](coping.jpg) • Pitxiquin • [Pared del Monestir de Santa Catalina d'Arequipa des del Carrer Santa Catalina02.jpg](https://commons.wikimedia.org/wiki/File%3APared_del_Monestir_de_Santa_Catalina_d%27Arequipa_des_del_Carrer_Santa_Catalina02.jpg)
 - [trees](trees.jpg) • Liv0017 • [Vista de la calle Santa Catalina.jpg](https://commons.wikimedia.org/wiki/File%3AVista_de_la_calle_Santa_Catalina.jpg)
+
+Added 23 December 2026 for DCC_19, also from Wikimedia Commons, resized to 960 pixels at most. [Licences](https://creativecommons.org/licenses/) as given on each page.
+
+- [corner](corner.jpg) • Frans-Banja Mulder • CC BY 3.0 • [Arequipa, Monasterio de Santa Catalina - panoramio - Frans-Banja Mulder.jpg](https://commons.wikimedia.org/wiki/File:Arequipa,_Monasterio_de_Santa_Catalina_-_panoramio_-_Frans-Banja_Mulder.jpg)
+- [dome-north](dome-north.jpg) • Christian Monzón Cárdenas • CC BY-SA 3.0 • [Centro, Santa Catalina, Arequipa.jpg](https://commons.wikimedia.org/wiki/File:Centro,_Santa_Catalina,_Arequipa.jpg)
+- [dome-west](dome-west.jpg) • FotosATP-Pe • CC BY-SA 4.0 • [Construcciones del monasterio de Santa catalina - Arequipa - ARE096 - 03082009.jpg](https://commons.wikimedia.org/wiki/File:Construcciones_del_monasterio_de_Santa_catalina_-_Arequipa_-_ARE096_-_03082009.jpg)
+- [roof](roof.jpg) • Pierre André Leclercq • CC BY-SA 4.0 • [Arequipa, l'Église de la Compagnie de Jésus.jpg](https://commons.wikimedia.org/wiki/File:Arequipa,_l%27%C3%89glise_de_la_Compagnie_de_J%C3%A9sus.jpg). The title names another church. The picture shows Santa Catalina.
+- [bay](bay.jpg) • Pitxiquin • CC BY-SA 4.0 • [Dones vestides a la manera tradicional al costat de Santa Catalina, Arequipa.jpg](https://commons.wikimedia.org/wiki/File:Dones_vestides_a_la_manera_tradicional_al_costat_de_Santa_Catalina,_Arequipa.jpg)
+- [north-wall](north-wall.jpg) • Pitxiquin • CC BY-SA 4.0 • [Pared del Monestir de Santa Catalina d'Arequipa des del Carrer Santa Catalina.jpg](https://commons.wikimedia.org/wiki/File:Pared_del_Monestir_de_Santa_Catalina_d%27Arequipa_des_del_Carrer_Santa_Catalina.jpg)
+- [nave-north](nave-north.jpg) • Pitxiquin • CC BY-SA 4.0 • [Pared del monestir de Santa Catalina des del carrer Santa Catalina.jpg](https://commons.wikimedia.org/wiki/File:Pared_del_monestir_de_Santa_Catalina_des_del_carrer_Santa_Catalina.jpg)
+- [corner-north](corner-north.jpg) • Pitxiquin • CC BY-SA 4.0 • [Pared del monestir de Santa Catalina des del carrer Santa Catalina02.jpg](https://commons.wikimedia.org/wiki/File:Pared_del_monestir_de_Santa_Catalina_des_del_carrer_Santa_Catalina02.jpg)
+- [night](night.jpg) • Edwin Fernandez Puertas • CC BY-SA 4.0 • [ARE-096 Monasterio Santa Catalina.jpg](https://commons.wikimedia.org/wiki/File:ARE-096_Monasterio_Santa_Catalina.jpg)
