@@ -1096,7 +1096,9 @@ export function pedestrians(options:Options={}){
   const wear=castWardrobe(sim.people.map(p=>p.look))
   const map=shadowTexture()
   const shadow=new InstancedMesh(new CircleGeometry(.42,16).rotateX(-Math.PI/2),
-    new MeshBasicMaterial({color:0x000000,transparent:true,opacity:map?1:.22,depthWrite:false,...(map?{map}:{})}),n)
+    new MeshBasicMaterial({color:0x000000,transparent:true,opacity:map?1:.22,depthWrite:false,...(map?{map}:{})}),n>240?Math.max(n,1001):n)
+  // Three r180 puts up to 1000 copies in one uniform block, and WebGL 2 may allow only 256. Room for 1001 makes them attributes (ENV_86).
+  shadow.count=n
   shadow.name='shadows'
   shadow.frustumCulled=false
   shadow.renderOrder=1

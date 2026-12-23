@@ -1,6 +1,6 @@
 import type {Route} from '../pedestrians'
 import {ground} from '../sanFrancisco/walkers'
-import {openedAgustin,openedCruzVerde,openedMoralWest,openedUgarteWest} from './mode'
+import {openedAgustin,openedBolognesi,openedCruzVerde,openedMoralWest,openedUgarteWest} from './mode'
 import {sidewalk,type Street} from './layout'
 
 export const bolivarRoutes:Record<string,Route>={}
@@ -17,6 +17,7 @@ for(const [id,side,from,to,starts] of [
   ...(openedAgustin?[['bolivar','right',374,470,[.3,.75]],['bolivar','left',410,470,[.5]],['villalba-2','left',264,356,[.35]],['villalba-2','right',264,356,[.7]],
     ['agustin','left',18,82,[.2,.7]],['agustin','right',18,104,[.35,.8]],['agustin','left',88,106,[.5]],['agustin-villalba','left',14,58,[.3]],['agustin-villalba','right',10,58,[.6]],['sucre','left',10,56,[.5]],['sucre','right',10,56,[.25]]] as const:[]),
   ...(openedCruzVerde?[['cruzverde','left',12,112,[.25,.7]],['cruzverde','right',12,112,[.45,.9]]] as const:[]),
+  ...(openedBolognesi?[['bolognesi','left',16,106,[.2,.6]],['bolognesi','right',20,106,[.35,.8]],['bolognesi-2','left',10,88,[.3,.75]],['bolognesi-2','right',12,88,[.5]],['sucre','left',78,112,[.5]],['sucre','right',80,108,[.4]]] as const:[]),
 ] as [Street,'left'|'right',number,number,number[]][]){
   const route=`bolivar-${id}-${side}-${from}`
   bolivarRoutes[route]={points:sidewalk(id,side,from,to),loop:false,y:0,ground,district:true,maxSide:.12}

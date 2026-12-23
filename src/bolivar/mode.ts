@@ -11,3 +11,7 @@ export const openedMoralWest=openedUgarteWest&&placeOn('moraloeste')
 export const openedAgustin=openedMoralWest&&placeOn('agustin')
 /** ENV_85. Villalba goes on past San Agustín as Cruz Verde, up to Francisco Bolognesi. ?cruzverde=off ends it at San Agustín again. */
 export const openedCruzVerde=openedAgustin&&placeOn('cruzverde')
+/** ENV_86. Calle Puente Bolognesi from the plaza past Sucre to Cruz Verde, and both streets down to it. ?bolognesi=off closes them again. */
+export const openedBolognesi=openedCruzVerde&&placeOn('bolognesi')
+/** Z of the house on the corner of the plaza and La Merced. Its mapped front stands 3 m further back than the first guess. */
+export const mercedCorner=openedBolognesi?59.9:57

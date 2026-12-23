@@ -38,7 +38,7 @@ test('street door and window returns meet their surrounds without coincident fac
 })
 
 test('all four corner ledges have one underside and cover the projecting corner',()=>{
-  const corners=[...approaches.map(a=>[a.x,a.z]),[-56,57],[66,58]]
+  const corners=[...approaches.map(a=>[a.x,a.z]),[-56,59.9],[66,58]]
   for(const [i,[x,z]] of corners.entries()){
     const rise=[4.65,12.2/3,4.3,5.2][i]
     for(const [dx,dz] of [[-.081,-.067],[.12,.14],[.09,-.19]]){

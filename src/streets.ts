@@ -1,6 +1,6 @@
 import {westGrade} from './elevations'
 import {openedMoran} from './moran/mode'
-import {openedAgustin} from './bolivar/mode'
+import {mercedCorner,openedAgustin,openedBolognesi} from './bolivar/mode'
 import { approaches, lane, setback } from './passageLayout'
 import { cathedralBlock } from './passage'
 import {Group, type Material, type MeshStandardMaterial} from 'three/webgpu'
@@ -10,7 +10,7 @@ export type {StreetBatch} from './streetFacade'
 
 // Metres, provisional. Keep the cross streets open past the ends of the portals.
 // Each tuple gives the inner corner and the height of its first parapet.
-const corners = [[approaches[0].x,approaches[0].z,9.3],[approaches[1].x,approaches[1].z,12.2],[-56,57,8.6],[66,58,10.4]] as const
+const corners = [[approaches[0].x,approaches[0].z,9.3],[approaches[1].x,approaches[1].z,12.2],[-56,mercedCorner,8.6],[66,58,10.4]] as const
 /** With walkIn, the middle door of the house from X 2 to 19 is a hole for the cafe (ENV_60). */
 export function streets(source:MeshStandardMaterial,walkIn=false){
   const root=new Group()
@@ -41,7 +41,7 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
-      if(i!==1 && !(openedAgustin&&i===0) || offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
+      if(i!==1 && !(openedAgustin&&i===0) && !(openedBolognesi&&i===2) || offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
       if(z<0 && offset===27)continue
       const width=z<0 && offset===15?z-15-setback:span
       front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true,offset===0?-sx*sz:0)
@@ -101,7 +101,7 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
       // Frame the continuation beyond Colón, clear of all four blocks.
       // General Morán runs through two of them on this side.
       // San Agustín and the houses behind it take the place of these (ENV_84).
-      if(openedAgustin && sign<0 && i<=0)continue
+      if(openedAgustin && sign<0 && (i<=0 || openedBolognesi))continue
       if(!(openedMoran && sign>0 && (i===2 || i===3)))terrace(sign>0 && (i===-3 || i===-2)?634:sign*depth,i*24,-sign,0,h,seed+3)
     }
   }

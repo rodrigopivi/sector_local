@@ -8,6 +8,7 @@ import {walls as grauWalls} from './grau/layout'
 import {openedChili} from './chili/mode'
 import {below,soffit,solid} from './chili/layout'
 import {openedBolivar} from './bolivar/mode'
+import {mercedCorner} from './bolivar/mode'
 import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel} from './bolivar/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
@@ -264,7 +265,7 @@ export function collisionLayout(bays:Counts,floor:number){
     rect(west?-77:outer-.2,west?outer+.2:86,-130,setback+.2)
   }
   // La Compañía takes the place of the second invented corner (ENV_74).
-  for(const [x,z] of openedMoran?[[-56,57]] as const:[[-56,57],[66,58]] as const)
+  for(const [x,z] of openedMoran?[[-56,mercedCorner]] as const:[[-56,mercedCorner],[66,58]] as const)
     block({x:x+Math.sign(x)*10,z:z+Math.sign(z)*10},20.4,20.4)
 
   // Keep the same array for the follow camera and collider overlays.

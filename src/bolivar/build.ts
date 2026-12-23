@@ -5,14 +5,20 @@
 // there are plain blocks.
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
+import {design} from '../northPilot/build'
 import {house} from '../casaMoral/house'
 import {church as sanAgustin} from '../sanAgustin/church'
-import {openedAgustin,openedCruzVerde,openedMoralWest,openedUgarteWest} from './mode'
+import {openedAgustin,openedBolognesi,openedCruzVerde,openedMoralWest,openedUgarteWest} from './mode'
 import {cells} from '../chili/build'
 import {behind,casa,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,height,inside,street,walls,type Wall} from './layout'
 
 const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)
 export const houses=plot('bolivar',walls,()=>undefined,plain)
+// ENV_86. This key keeps equal shop signs at least 25 m apart from Bolognesi to San Agustín.
+const last=houses.slice(0,0)
+for(const [i,h] of houses.entries())if(openedBolognesi&&/^(bolognesi|sucre-2|cruzverde-2)/.test(h.street)){
+  last.push(houses[i]={...h,...design(h.id+'k',h.wall.width,42,h.plan.floors,last.slice(-2),h.plan.floors)})
+}
 const [south,villalba]=closures
 /** Moral goes on down to the river. */
 const down:readonly End[]=[[-269,-195.7,0,1,34,6],[-269,-185.7,0,-1,34,9]]
@@ -21,6 +27,8 @@ const reach=openedCruzVerde?-10:0
 const toRiver:readonly End[]=[[-269+reach,-73.6,0,1,34,3],[-269+reach,-63.7,0,-1,34,7],[-287+reach,-68.6,1,0,13,11]]
 const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],...(openedUgarteWest?[[south.hi,south.at+17,-1,0,34,8]] as const:[]),[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
 const past:readonly End[]=[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
+/** Bolognesi goes on to its bridge. */
+const toBridge:readonly End[]=[[-304,49,0,1,34,6],[-304,58,0,-1,34,4],[-322,53.5,1,0,12,10]]
 /** Buildings of the convent on the map behind Bolívar and Ugarte. */
 const back=[[-160.2,-394.5,19,9],[-158,-381.5,11,15],[-166,-365,6,13],[-155.5,-368.5,8,6],[-154,-360.5,11,6],[-151,-343.5,16,9],[-157,-328,14,8],[-153,-309,17,16],[-162.5,-307,4,18],[-126,-297.8,30,3.6]] as const
 /** Buildings of the convent on the map: middle, width and depth. */
@@ -95,9 +103,14 @@ export function bolivarBuildings(source:MeshStandardMaterial){
       {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',...(openedCruzVerde?{}:{ends:past}),extra:(m:Batch)=>enclose(m,lot,1.6)},
       {title:'Calle San Agustín',has:(s:string)=>s==='agustin'},
       // These do not show from the square.
-      {title:'San Agustín y Sucre',has:(s:string)=>s==='agustin-villalba'||s==='sucre',ends:[...toRiver,...ends],extra:convento},
+      {title:'San Agustín y Sucre',has:(s:string)=>s==='agustin-villalba'||s==='sucre',ends:[...toRiver,...(openedBolognesi?[]:ends)],extra:convento},
     ]:[]),
-    ...(openedCruzVerde?[{title:'Cruz Verde',has:(s:string)=>s==='cruzverde',ends:past}]:[]),
+    ...(openedCruzVerde?[{title:'Cruz Verde',has:(s:string)=>s==='cruzverde',...(openedBolognesi?{}:{ends:past})}]:[]),
+    ...(openedBolognesi?[
+      {title:'Bolognesi a Sucre',has:(s:string)=>s==='bolognesi'},
+      {title:'Sucre a Bolognesi',has:(s:string)=>s==='sucre-2',ends},
+      {title:'Bolognesi a Cruz Verde',has:(s:string)=>s==='bolognesi-2'||s==='cruzverde-2',ends:[...past,...toBridge]},
+    ]:[]),
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
 }
 export const casaDelMoral=(source:MeshStandardMaterial)=>openedMoralWest?house(source,height):undefined

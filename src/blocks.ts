@@ -5,7 +5,7 @@
 // Rules hold for eyes near the ground. From higher than 8 m everything is
 // drawn. A piece that is hidden casts no shadow either, so a rule must also
 // leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
-import {openedAgustin,openedBolivar,openedMoralWest,openedUgarteWest} from './bolivar/mode'
+import {openedAgustin,openedBolivar,openedBolognesi,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 
 export type Eye={readonly x:number,readonly y:number,readonly z:number}
 type Seen=(x:number,z:number,y:number)=>boolean
@@ -38,6 +38,8 @@ const grid:Seen=x=>x< -44
 /** ENV_84. San Agustín opens on the square. Its far part shows only along the street, and the tower also over the arcades from the east side. */
 const fromPlaza:Seen=(x,z)=>x< -44||z> -112
 const alongAgustin:Seen=(x,z)=>x< -44||(z> -85&&z< -48)
+/** ENV_86. The street runs on from the south side of the square and from General Morán. */
+const onBolognesi:Seen=(x,z)=>x< -44||z>0
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
@@ -46,7 +48,9 @@ const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< 
 /** Ugarte runs straight on to the west. */
 const onUgarte:Seen=(x,z)=>openedUgarteWest&&(Math.abs(z+289)<13&&x> -186||openedMoralWest&&Math.abs(z+188)<13)
 const cross:Seen=(x,z,y)=>(!byRiver(x,z,y)||onUgarte(x,z,y))&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(z< -112||(x>86&&z< -168))
-const avenue:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
+/** San Francisco also shows from the south side of the square, just west of its line. */
+const southEast:Seen=(x,z)=>openedBolognesi&&x>38&&x<60&&z>40
+const avenue:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||southEast(x,z,y)||(z<= -129&&x> -20))
 
 /** The square and the streets south of it. San Francisco looks across the square to the church. */
 const southSide:Seen=(x,z)=>z> -60||(x>(openedAgustin?34:44)&&x<72)
@@ -73,12 +77,12 @@ export const blocks:readonly Block[]=[
   ...each('Jerusalén norte',(x,z)=>(x>178||z< -280||(z< -165&&(x>86||onMoral(x,z,0))))&&!(z< -340&&x<178)),
   ...each('Ugarte este',(x,z)=>z< -200&&!(z< -340&&x<178)),
   ...each('Jerusalén a Zela',(x,z)=>x>178||z< -280),
-  ...each('Zela este',(x,z)=>x>178||z< -340),
+  ...each('Zela este',(x,z,y)=>x>178||z< -340||southEast(x,z,y)),
   ...each('General Morán',southSide),
   ...each('San Juan de Dios',(x,z)=>x>150||z>30),
   ...each('San Francisco norte',(x,z)=>(z< -415&&x<92)||z< -530),
   ...each('Puente Grau',(x,z)=>(z< -415&&x<92)||x< -48||z< -530),
-  ...each('Puente Grau este',(x,z)=>z< -415||x>178),
+  ...each('Puente Grau este',(x,z,y)=>z< -415||x>178||southEast(x,z,y)),
   ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
   ...each('Puente Grau oeste',(x,z,y)=>river(x,z,y)||(x< -44&&z< -440)),
@@ -99,6 +103,9 @@ export const blocks:readonly Block[]=[
   ...each('Calle San Agustín',fromPlaza),
   ...each('San Agustín y Sucre',alongAgustin),
   ...each('Cruz Verde',alongAgustin),
+  ...each('Bolognesi a Sucre',onBolognesi),
+  ...each('Sucre a Bolognesi',onBolognesi),
+  ...each('Bolognesi a Cruz Verde',onBolognesi),
   {name:'Templo de San Agustín',seen:(x,z,y)=>alongAgustin(x,z,y)||(x>25&&z> -112)},
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
@@ -106,7 +113,7 @@ export const blocks:readonly Block[]=[
   {name:'Río Chili',seen:(x,z)=>x< -180&&z< -430},
   {name:'Riberas del Chili',seen:(x,z)=>x< -180&&z< -430},
   {name:'Parque del Puente Grau',seen:river},
-  {name:'Riberas lejanas',seen:river},
+  {name:'Riberas lejanas',seen:(x,z,y)=>river(x,z,y)||(openedBolognesi&&x< -20&&z>0)},
   // Its towers stand above the south side of the square.
   {name:'La Compañía',seen:(x,z,y)=>southSide(x,z,y)||(openedAgustin&&z> -85&&x> -66&&x<72)},
   {name:'Claustros de La Compañía',seen:southSide},
