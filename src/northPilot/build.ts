@@ -11,6 +11,7 @@ import {shopSigns} from '../santaCatalina/shops'
 import {stream} from '../generative/identity'
 import {linkFloor} from '../crossStreets/layout'
 import {catalinaFloor} from '../santaCatalina/layout'
+import {drawHouse,layoutOf,rules,styles,type Style} from './houses'
 import data from './lots.json'
 
 export type Lot=typeof data.lots[number]
@@ -34,8 +35,30 @@ const washes=[0xede3d2,0xd9ac65,0xe2b295,0xf5efdf]
 /**
  * The GEO_07 rules for one lot, on its wall width without a forecourt.
  * least: storeys of the house it replaces, so a row does not lose its skyline.
+ * GEO_12: most houses then take a type and a colour after the photographs.
+ * near: houses beside this one. It looks like none of them.
+ * most: storeys at most, for a house that has to stay low.
  */
-export function design(id:string,width:number,worldSeed:number,least=1){
+export function design(id:string,width:number,worldSeed:number,least=1,near:readonly {style?:Style|undefined,wash:number}[]=[],most=2){
+  const old=plain(id,width,worldSeed,least)
+  const rng=stream({generatorVersion:1,worldSeed,packId:'geo.north',recordId:id,feature:'style'})
+  // The first look stays in use for one house in five.
+  const kept=old.plan.floors<=most&&near.every(h=>h.style)&&rng.range(0,1)<.2
+  const open=styles.filter(s=>rules[s].floors===Math.min(most,old.plan.floors)&&width>=rules[s].least&&near.every(h=>h.style!==s))
+  const turn=rng.int(1000),shade=rng.int(1000),up=rng.range(0,1),seat=rng.int(1000)
+  if(kept||!open.length)return {...old,style:undefined}
+  const style=open[turn%open.length]!,{washes,height}=rules[style]
+  const free=washes.filter(w=>near.every(h=>h.wash!==w))
+  const {bays,at}=layoutOf(style,width),entry=seat%bays
+  return {...old,style,wash:(free.length?free:washes)[shade%(free.length||washes.length)]!,height:height[0]+(height[1]-height[0])*up,
+    door:at(entry)-width/2,plan:{...old.plan,floors:rules[style].floors,bays,entry,gallery:style==='iron'||style==='timber'}}
+}
+/** Draw a designed house on its wall, at level zero. */
+export function drawDesign(m:StreetBatch,g:StreetBatch,s:Signs,wall:Wall,{style,height,wash,seed,plan}:ReturnType<typeof design>){
+  if(style)drawHouse(m,g,s,wall,{style,height,wash,seed,entry:plan.entry})
+  else facadeWriter(m,g,true,s,true)(wall.x,wall.z,wall.nx,wall.nz,wall.width,height,seed,true,0,wash,undefined,plan)
+}
+function plain(id:string,width:number,worldSeed:number,least:number){
   const rng=stream({generatorVersion:1,worldSeed,packId:'geo.north',recordId:id,feature:'frontage'})
   const family=rng.pick(families)
   const floors=Math.max(least,family==='shop'?1:2),bays=Math.max(1,Math.floor(width/2.9)),entry=rng.int(bays)
@@ -81,7 +104,7 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     const to=wall.width-lot.to<.01?wall.width:lot.to
     for(const [a,b] of [[0,lot.from],[to,wall.width]] as const)
       if(b>a)add(study,level,(m,g,s)=>draw(m,g,s,part(wall,a,b)))
-    const own=part(wall,lot.from,to),spec=design(lot.id,own.width,worldSeed,least)
+    const own=part(wall,lot.from,to),spec=design(lot.id,own.width,worldSeed,least,houses.slice(-1))
     const street=(u:number)=>{
       const x=own.x+own.nz*u+own.nx*.02,z=own.z-own.nx*u+own.nz*.02,y=sidewalk(x,z)
       if(y===undefined)throw Error('No sidewalk before '+lot.id)
@@ -91,8 +114,8 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     const threshold=street(spec.door)+.06,base=threshold-.12
     const low=Math.min(street(-own.width/2),street(own.width/2))-base-.3
     add(study,(_x,y)=>y+base,(m,g,s)=>{
-      const {nx,nz,x,z,width}=own,{height,wash,seed,plan}=spec
-      facadeWriter(m,g,true,s,true)(x,z,nx,nz,width,height,seed,true,0,wash,undefined,plan)
+      const {nx,nz,x,z,width}=own,{height,wash}=spec
+      drawDesign(m,g,s,own,spec)
       m.box(x-4*nx,height/2-.15,z-4*nz,nx,nz,width,height,6,wash,'ashlar')
       // Foundation down to the lower end of the street, flush with the plinth.
       if(low<0)m.box(x-.41*nx,low/2,z-.41*nz,nx,nz,width,-low,1.18,0x998b7a)

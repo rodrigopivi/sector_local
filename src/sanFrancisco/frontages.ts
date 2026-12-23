@@ -156,7 +156,7 @@ export function parcels(layout:BuilderInput['layout']):Parcel[]{
 // Local writer for one wall. u along the wall from a, v out into the street.
 // Alternate facets of one wall sit 3 mm out and 2 mm up, so members that
 // meet at a slight angle never share a plane in the wedge where they cross.
-function writer(m:StreetBatch,g:StreetBatch,w:Wall,base:number,shift=0){
+export function writer(m:StreetBatch,g:StreetBatch,w:Wall,base:number,shift=0){
   const {a,n}=w
   const along={x:n.z,z:-n.x}
   const at=(u:number,v:number)=>({x:a.x+along.x*u+n.x*(v+.003*shift),z:a.z+along.z*u+n.z*(v+.003*shift)})
@@ -185,7 +185,7 @@ function writer(m:StreetBatch,g:StreetBatch,w:Wall,base:number,shift=0){
     length:w.length,
   }
 }
-type Writer=ReturnType<typeof writer>
+export type Writer=ReturnType<typeof writer>
 // Doorways at street level, collected while a district builds (for tests).
 let doorways:ReturnType<Writer['world']>[]|undefined
 /** An open, glazed shop front at street level: residents may stop to look in. */
@@ -193,8 +193,8 @@ export type Display=ReturnType<Writer['world']> & {w:number}
 let displays:Display[]|undefined
 
 type Kind='door'|'window'|'shop'|'french'|'blind'
-type Opening={u:number,w:number,bottom:number,top:number,kind:Kind,head?:'flat'|'arch'|'point',grille?:'flush'|'cage'|'ornate'|'lattice'|'gate'|undefined,
-  surround?:'carved'|'moulded'|'plain'|'pediment'|'none',shutter?:boolean,lit?:boolean,balcony?:'iron'|'ornate'|'stone'|'timber'|'carved'|undefined}
+export type Opening={u:number,w:number,bottom:number,top:number,kind:Kind,head?:'flat'|'arch'|'point',grille?:'flush'|'cage'|'ornate'|'lattice'|'gate'|undefined,
+  surround?:'carved'|'moulded'|'plain'|'pediment'|'none',shutter?:boolean,lit?:boolean,/** Blocks in a curved head. */ blocks?:number,/** Colour of the window ledge. */ ledge?:number,/** Colour of the joinery. */ wood?:number,balcony?:'iron'|'ornate'|'stone'|'timber'|'carved'|undefined}
 type Band={y0:number,y1:number,openings:Opening[]}
 
 // Ends of a facade: 'corner' runs projecting courses past the edge onto the
@@ -202,14 +202,14 @@ type Band={y0:number,y1:number,openings:Opening[]}
 // 'joint' joins two facets of one house along a bending wall line: courses
 // run a centimetre into the next facet's, burying both end faces.
 type End='flush'|'corner'|'return'|'joint'
-type Ends={start:End,end:End,inset:number}
+export type Ends={start:End,end:End,inset:number}
 
 /**
  * Build one elevation: a backing slab, piers between openings and fills
  * above and below them, so no two front faces share a plane. Sillar walls
  * use coursed infill. Painted walls use plain stone under their wash.
  */
-function elevation(W:Writer,bands:Band[],tint:number,stone:boolean,ends:Ends,r:()=>number){
+export function elevation(W:Writer,bands:Band[],tint:number,stone:boolean,ends:Ends,r:()=>number){
   const L=W.length,s0=ends.start==='return'?ends.inset:0,s1=L-(ends.end==='return'?ends.inset:0)
   for(const band of bands){
     const {y0,y1}=band,mid=(y0+y1)/2,h=y1-y0
@@ -238,13 +238,13 @@ function opening(W:Writer,o:Opening,tint:number,stone:boolean,r:()=>number){
   const {u,w,bottom,top}=o,h=top-bottom,mid=(bottom+top)/2
   // ENV_46: only a lit, unshuttered shop window is worth a pause.
   if(o.kind==='shop' && !o.shutter && bottom<1.2)displays?.push({...W.world(u,0,0),w})
-  const wood=[oak,walnut,teal,slate][Math.floor(r()*4)]!
+  const drawn=[oak,walnut,teal,slate][Math.floor(r()*4)]!,wood=o.wood??drawn
   // Arched and pointed heads: stepped blocks narrow the opening toward the crown.
   let spring=top
   if(o.head==='arch' || o.head==='point'){
     const rise=o.head==='arch'?Math.min(w/2,h*.3):Math.min(w*.75,h*.35)
     spring=top-rise
-    const steps=o.head==='arch'?5:6
+    const steps=o.blocks??(o.head==='arch'?5:6)
     for(let k=0;k<steps;k++){
       const y=spring+rise*(k+.5)/steps,t=(k+.5)/steps
       const half=o.head==='arch'?w/2*Math.sqrt(1-t*t):w/2*(1-Math.pow(t,1.35))
@@ -312,8 +312,9 @@ function opening(W:Writer,o:Opening,tint:number,stone:boolean,r:()=>number){
   // Projecting sill on stone corbels under windows.
   if(o.kind==='window' && o.bottom>.4){
     // The ledge stands 3 cm proud of the fill below the opening.
-    W.piece(u,bottom-.04,.2,w+.36,.14,.36,stone?tint:trim)
-    if(o.grille==='cage')for(const sgn of [-1,1])W.piece(u+sgn*(w/2+.05),bottom-.26,.16,.16,.3,.24,stone?tint:trim)
+    const ledge=o.ledge??(stone?tint:trim)
+    W.piece(u,bottom-.04,.2,w+.36,.14,.36,ledge)
+    if(o.grille==='cage')for(const sgn of [-1,1])W.piece(u+sgn*(w/2+.05),bottom-.26,.16,.16,.3,.24,ledge)
   }
   if(o.grille && o.kind!=='door' && o.kind!=='shop')grille(W,u,mid,o.grille==='cage'?.3:.04,w+(o.grille==='cage'?.22:0),h+(o.grille==='cage'?.08:-.06),o.grille)
   if(o.balcony)balcony(W,u,bottom,w,o.balcony,stone?tint:trim)
@@ -397,11 +398,11 @@ function extent(L:number,ends:Ends,proj:number,back=0){
   const b=ends.end==='corner'?L+proj:ends.end==='return'?L-r:ends.end==='joint'?L+.01:L-.012
   return [a,b] as const
 }
-function band(W:Writer,ends:Ends,y:number,v:number,height:number,depth:number,tint:number){
+export function band(W:Writer,ends:Ends,y:number,v:number,height:number,depth:number,tint:number){
   const [a,b]=extent(W.length,ends,v+depth/2,depth/2-v)
   W.piece((a+b)/2,y,v,b-a,height,depth,tint)
 }
-function cornice(W:Writer,h:number,tint:number,kind:'flat'|'moulded'|'balustrade'|'eaves'|'crenel',ends:Ends){
+export function cornice(W:Writer,h:number,tint:number,kind:'flat'|'moulded'|'balustrade'|'eaves'|'crenel',ends:Ends){
   const ext=(proj:number,back=0)=>extent(W.length,ends,proj,back)
   const run=(y:number,v:number,height:number,depth:number,color:number)=>{
     const [a,b]=ext(v+depth/2,depth/2-v)
@@ -442,7 +443,7 @@ function cornice(W:Writer,h:number,tint:number,kind:'flat'|'moulded'|'balustrade
 
 // The base course stops at each doorway and shop front that reaches it,
 // so no door opens onto a wall.
-function plinth(W:Writer,height:number,color:number,ends:Ends,openings:readonly Opening[]=[]){
+export function plinth(W:Writer,height:number,color:number,ends:Ends,openings:readonly Opening[]=[]){
   const [a,b]=extent(W.length,ends,.18)
   const cuts=openings.filter(o=>o.bottom<=.01).map(o=>[o.u-o.w/2-.03,o.u+o.w/2+.03] as const).sort((p,q)=>p[0]-q[0])
   for(const [l,r] of cuts)doorways?.push(W.world((l+r)/2,0,0))
