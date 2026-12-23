@@ -55,7 +55,10 @@ async function session(t,{webgl=false,touch=false}={}){
   if(webgl)await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
   if(EXTRA)await page.addInitScript(slowRide,EXTRA)
   await page.goto(`http://127.0.0.1:${port}/?play&walkAudit`)
-  const playing=()=>page.waitForFunction(()=>window.__aqpDebug?.state().walking && document.querySelector('canvas').dataset.paving!=='streaming',null,{timeout:180000})
+  const playing=()=>page.waitForFunction(()=>window.__aqpDebug?.state().walking && document.querySelector('canvas').dataset.paving!=='streaming',null,{timeout:180000}).catch(async error=>{
+    const seen=await page.evaluate(()=>JSON.stringify({walking:window.__aqpDebug?.state().walking,canvas:{...document.querySelector('canvas')?.dataset}}))
+    throw new Error('the game did not start: '+seen+' '+errors.join(' | '),{cause:error})
+  })
   await playing()
   const api=(fn,arg)=>page.evaluate(([fn,arg])=>window.__aqpDebug[fn](arg),[fn,arg])
   // Record the bicycle every animation frame.
@@ -184,12 +187,25 @@ for(const webgl of [false,true]){
       await move()
       return api('perf')
     }
-    // Out and back, to end within reach of the bicycle.
-    const onFoot=()=>measured(async()=>{
-      for(const key of ['KeyW','KeyS']){
-        await page.keyboard.down(key);await page.waitForTimeout(600);await page.keyboard.up(key)
+    // Out 1.2 m and back, to end within reach of the bicycle. The page itself
+    // presses the keys: on a busy machine a key released from here comes late,
+    // and the walker is metres away by then.
+    const onFoot=()=>measured(()=>page.evaluate(()=>new Promise((resolve,reject)=>{
+      const press=(type,code)=>window.dispatchEvent(new KeyboardEvent(type,{code,bubbles:true}))
+      const feet=()=>window.__aqpDebug.state().player,from=feet(),until=performance.now()+15000
+      let back=false,nearest=Infinity
+      press('keydown','KeyW')
+      const step=()=>{
+        const p=feet(),d=Math.hypot(p.x-from.x,p.z-from.z)
+        if(performance.now()>until){press('keyup',back?'KeyS':'KeyW');reject(new Error('walked only '+d));return}
+        if(!back && d>1.2){back=true;press('keyup','KeyW');press('keydown','KeyS')}
+        else if(back && (d<.3 || d>nearest+.05)){press('keyup','KeyS');resolve();return}
+        // Inertia carries the walker a little further out after the turn.
+        if(back)nearest=d>1.2?Infinity:Math.min(nearest,d)
+        requestAnimationFrame(step)
       }
-    })
+      requestAnimationFrame(step)
+    })))
     const sets=[]
     for(let over=true;over && sets.length<3;){
       if(sets.length){
@@ -208,7 +224,9 @@ for(const webgl of [false,true]){
       await stop()
       const rounds=[]
       for(let before=await onFoot();rounds.length<5;){
-        assert.ok(await api('mount'),'back on the bicycle in round '+rounds.length)
+        // A passer-by or a bench can keep the walker from coming back. The
+        // set ends there, and counts only with three rounds or more.
+        if(!await api('mount'))break
         await seated()
         await page.keyboard.down('KeyW')
         await page.waitForTimeout(200)
@@ -223,16 +241,22 @@ for(const webgl of [false,true]){
           note:`${speed.toFixed(1)} m/s cpu ${foot('cpuMeanMs').toFixed(2)}>${riding.cpuMeanMs.toFixed(2)}`})
         before=next
       }
-      const [cpu,interval,draws]=['cpu','interval','draws'].map(k=>median(rounds.map(r=>r[k])))
+      const [cpu,interval,draws]=['cpu','interval','draws'].map(k=>rounds.length<3?Infinity:median(rounds.map(r=>r[k])))
       sets.push(`cpu x${cpu.toFixed(3)} interval x${interval.toFixed(3)} draws +${draws} (${rounds.map(r=>r.note+' x'+r.cpu.toFixed(2)).join(', ')})`)
       console.log('# riding against walking: '+sets.at(-1))
-      // Measured: 1.0 to 1.16 times the walking cost (CORE_32). Seven bicycle
+      // Measured: 0.98 to 1.18 times the walking cost (CORE_32). Seven bicycle
       // parts, each in the colour and shadow passes.
       over=cpu>1.25 || interval>1.1 || draws>40
       if(over && sets.length===3)assert.fail('a frame costs too much riding (limits: cpu x1.25, interval x1.1, draws +40), three sets: '+sets.join(' | '))
     }
     // A teleport while riding parks the bicycle and puts the rider on foot.
-    assert.ok(await api('mount'))
+    // Beside the stands again if the last walk ended out of reach.
+    if(!await api('mount')){
+      await page.reload()
+      await playing()
+      assert.equal((await api('go','bici')).placed,true)
+      assert.ok(await api('mount'),'mount before the teleport')
+    }
     await page.waitForTimeout(300)
     assert.equal((await api('go','plaza')).placed,true)
     assert.equal(await bike(),null)
