@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 1070" width="1190" height="1070" role="img" aria-labelledby="t s">
+<title id="t">Pilot café plan, Pasaje de la Catedral</title>
+<desc id="s">Fictional room of 6.20 by 7.95 metres behind the door at X 10.5, Z minus 125.</desc>
+<style>
+svg{background:#fbf8f2;font-family:Helvetica,Arial,sans-serif;fill:#2b2723}
+.stone{fill:#cfc3ae}.wall{fill:#7d6f60}.floor{fill:#fff;stroke:#b9ab97;stroke-width:1}.lane{fill:#ece5d8}
+.mapped{fill:none;stroke:#2f6f8f;stroke-width:2.5;stroke-dasharray:9 5}
+.far{fill:#c8503c;fill-opacity:.17;stroke:#c8503c;stroke-width:1.5;stroke-dasharray:4 4}
+.wood{fill:#d9b98a;stroke:#8a6a3f;stroke-width:1}.out{fill:#ddd3c0;stroke:#9c8f7a;stroke-width:1}
+.shut{stroke:#a3342a;stroke-width:4;fill:none}.leaf{stroke:#5b3b22;stroke-width:5}.sweep{fill:none;stroke:#5b3b22;stroke-width:1;stroke-dasharray:3 3}
+.service{fill:#3d8b5f}.walk{fill:none;stroke:#3d8b5f;stroke-width:3;stroke-dasharray:2 6;stroke-linecap:round}
+.dim{stroke:#2b2723;stroke-width:1.2}.arrow{fill:none;stroke:#2b2723;stroke-width:1.6}
+text{font-size:14px}.d{font-size:13px;font-weight:600}.s{font-size:13px;fill:#574d42}.n{font-size:13px;font-weight:600}.b{font-size:15px;font-weight:600}
+.h{font-size:15px;font-weight:700}.p{font-size:14px}.title{font-size:23px;font-weight:700}
+</style>
+<rect width="1190" height="1070" fill="#fbf8f2"/>
+<text class="title" x="30" y="40">Pilot café, plan</text>
+<text class="p" x="30" y="64">A fictional café behind an existing door of Pasaje de la Catedral. Metres. Map lines © OpenStreetMap contributors.</text>
+<clipPath id="c"><rect x="30" y="104.4" width="849.4" height="930"/></clipPath>
+<rect class="stone" x="30" y="699.6" width="849.4" height="86.8"/>
+<rect class="floor" x="425.6" y="699.6" width="114.1" height="86.8"/>
+<rect class="wall" x="253.2" y="185" width="427.8" height="514.6"/>
+<rect class="floor" x="274.9" y="206.7" width="384.4" height="492.9"/>
+<rect class="lane" x="30" y="786.4" width="849.4" height="235.6"/>
+<path class="mapped" clip-path="url(#c)" d="M-292.9 451.8L-311.7 839.8L1327.4 910.5L1345.4 533.8L666.6 504.8L681.1 203.9L266.6 186.1L252.7 475.2L-292.9 451.8"/>
+<rect class="far" x="30" y="344.7" width="849.4" height="136"/>
+<line class="shut" x1="30" y1="785.2" x2="100.1" y2="785.2"/>
+<text class="s" x="61" y="774" text-anchor="middle">shut</text>
+<line class="shut" x1="216.6" y1="785.2" x2="327" y2="785.2"/>
+<text class="s" x="271.8" y="774" text-anchor="middle">shut</text>
+<line class="shut" x1="638.2" y1="785.2" x2="748.6" y2="785.2"/>
+<text class="s" x="693.4" y="774" text-anchor="middle">shut</text>
+<rect class="out" x="101.9" y="865.1" width="129" height="71.9"/>
+<rect class="out" x="312.7" y="865.1" width="129" height="71.9"/>
+<rect class="out" x="734.3" y="865.1" width="129" height="71.9"/>
+<text class="s" x="166.4" y="905.4" text-anchor="middle">table</text>
+<text class="s" x="377.2" y="905.4" text-anchor="middle">table</text>
+<text class="s" x="798.8" y="905.4" text-anchor="middle">table</text>
+<path class="sweep" d="M482.6 767.8A57 57 0 0 1 425.6 710.8"/>
+<line class="leaf" x1="427.4" y1="767.8" x2="427.4" y2="710.8"/>
+<path class="sweep" d="M482.6 767.8A57 57 0 0 0 539.6 710.8"/>
+<line class="leaf" x1="537.8" y1="767.8" x2="537.8" y2="710.8"/>
+<rect class="wood" x="553.9" y="206.7" width="37.2" height="331.7"/>
+<rect class="wood" x="640.7" y="271.8" width="18.6" height="266.6"/>
+<line class="shut" x1="591.1" y1="195.8" x2="640.7" y2="195.8"/>
+<rect class="wood" x="278" y="563.2" width="49.6" height="49.6"/>
+<circle class="wood" cx="302.8" cy="544.6" r="13"/>
+<circle class="wood" cx="302.8" cy="631.4" r="13"/>
+<text class="n" x="302.8" y="593" text-anchor="middle">1</text>
+<rect class="wood" x="278" y="433" width="49.6" height="49.6"/>
+<circle class="wood" cx="302.8" cy="414.4" r="13"/>
+<circle class="wood" cx="302.8" cy="501.2" r="13"/>
+<text class="n" x="302.8" y="462.8" text-anchor="middle">2</text>
+<rect class="wood" x="278" y="302.8" width="49.6" height="49.6"/>
+<circle class="wood" cx="302.8" cy="284.2" r="13"/>
+<circle class="wood" cx="302.8" cy="371" r="13"/>
+<text class="n" x="302.8" y="332.6" text-anchor="middle">3</text>
+<rect class="wood" x="402" y="433" width="49.6" height="49.6"/>
+<circle class="wood" cx="426.8" cy="414.4" r="13"/>
+<circle class="wood" cx="426.8" cy="501.2" r="13"/>
+<text class="n" x="426.8" y="462.8" text-anchor="middle">4</text>
+<rect class="wood" x="402" y="302.8" width="49.6" height="49.6"/>
+<circle class="wood" cx="426.8" cy="284.2" r="13"/>
+<circle class="wood" cx="426.8" cy="371" r="13"/>
+<text class="n" x="426.8" y="332.6" text-anchor="middle">5</text>
+<circle class="service" cx="526" cy="495" r="9.9"/>
+<path class="walk" d="M482.6 1003.4L482.6 637.6L516.7 516.7"/>
+<line class="dim" x1="274.9" y1="168.3" x2="659.3" y2="168.3"/>
+<line class="dim" x1="274.9" y1="162.7" x2="274.9" y2="173.8"/>
+<line class="dim" x1="659.3" y1="162.7" x2="659.3" y2="173.8"/>
+<text class="d" x="467.1" y="162.1" text-anchor="middle">6.20</text>
+<line class="dim" x1="236.5" y1="206.7" x2="236.5" y2="699.6"/>
+<line class="dim" x1="230.9" y1="206.7" x2="242" y2="206.7"/>
+<line class="dim" x1="230.9" y1="699.6" x2="242" y2="699.6"/>
+<text class="d" x="230.3" y="457.5" text-anchor="end">7.95</text>
+<line class="dim" x1="236.5" y1="699.6" x2="236.5" y2="786.4"/>
+<line class="dim" x1="230.9" y1="699.6" x2="242" y2="699.6"/>
+<line class="dim" x1="230.9" y1="786.4" x2="242" y2="786.4"/>
+<text class="d" x="230.3" y="747.3" text-anchor="end">1.40</text>
+<line class="dim" x1="328.2" y1="392.7" x2="401.4" y2="392.7"/>
+<line class="dim" x1="328.2" y1="387.1" x2="328.2" y2="398.3"/>
+<line class="dim" x1="401.4" y1="387.1" x2="401.4" y2="398.3"/>
+<text class="d" x="364.8" y="386.5" text-anchor="middle">1.18</text>
+<line class="dim" x1="452.2" y1="392.7" x2="553.9" y2="392.7"/>
+<line class="dim" x1="452.2" y1="387.1" x2="452.2" y2="398.3"/>
+<line class="dim" x1="553.9" y1="387.1" x2="553.9" y2="398.3"/>
+<text class="d" x="503.1" y="386.5" text-anchor="middle">1.64</text>
+<line class="dim" x1="591.1" y1="392.7" x2="640.7" y2="392.7"/>
+<line class="dim" x1="591.1" y1="387.1" x2="591.1" y2="398.3"/>
+<line class="dim" x1="640.7" y1="387.1" x2="640.7" y2="398.3"/>
+<text class="d" x="615.9" y="386.5" text-anchor="middle">0.80</text>
+<line class="dim" x1="328.2" y1="619" x2="553.9" y2="619"/>
+<line class="dim" x1="328.2" y1="613.4" x2="328.2" y2="624.6"/>
+<line class="dim" x1="553.9" y1="613.4" x2="553.9" y2="624.6"/>
+<text class="d" x="441.1" y="635.7" text-anchor="middle">3.64</text>
+<line class="dim" x1="425.6" y1="803.8" x2="539.6" y2="803.8"/>
+<line class="dim" x1="425.6" y1="798.2" x2="425.6" y2="809.3"/>
+<line class="dim" x1="539.6" y1="798.2" x2="539.6" y2="809.3"/>
+<text class="d" x="482.6" y="820.5" text-anchor="middle"></text>
+<text class="d" x="420.6" y="806.2" text-anchor="end">1.84</text>
+<line class="dim" x1="441.7" y1="956.9" x2="734.3" y2="956.9"/>
+<line class="dim" x1="441.7" y1="951.3" x2="441.7" y2="962.5"/>
+<line class="dim" x1="734.3" y1="951.3" x2="734.3" y2="962.5"/>
+<text class="d" x="588" y="973.6" text-anchor="middle">4.72</text>
+<text class="s" x="411.3" y="668.6" text-anchor="middle">Landing, kept clear</text>
+<text class="s" x="377.2" y="231.5" text-anchor="middle">Public area, fictional room</text>
+<text class="s" transform="translate(572.5 315.2) rotate(-90)" text-anchor="middle" dy="4">Counter</text>
+<text class="s" transform="translate(650 327.6) rotate(-90)" text-anchor="middle" dy="4">Shelves</text>
+<text class="s" x="138.5" y="420.6" text-anchor="middle">Background</text>
+<text class="s" x="138.5" y="439.2" text-anchor="middle">houses today</text>
+<text class="b" x="650" y="1006.5" text-anchor="start">Pasaje de la Catedral</text>
+<text class="s" x="45.5" y="749.2" text-anchor="start">Today’s front, solid</text>
+<text class="h" x="905" y="112">How sure</text>
+<rect class="stone" x="905" y="124" width="24" height="14"/>
+<text class="p" x="939" y="136">Today’s front, from the game</text>
+<rect class="mapped" x="905" y="148" width="24" height="14"/>
+<text class="p" x="939" y="160">Mapped building outline</text>
+<rect class="floor" x="905" y="172" width="24" height="14"/>
+<text class="p" x="939" y="184">Proposed, fictional</text>
+<rect class="far" x="905" y="196" width="24" height="14"/>
+<text class="p" x="939" y="208">Scenery to move first</text>
+<text class="h" x="905" y="244">Door</text>
+<text class="p" x="905" y="268">X 10.50, Z −125.00</text>
+<text class="p" x="905" y="288">Faces the Cathedral (+Z)</text>
+<text class="p" x="905" y="308">Two leaves of 0.92 m, opening</text>
+<text class="p" x="905" y="328">inward inside the thick wall</text>
+<text class="h" x="905" y="360">Heights, metres</text>
+<text class="p" x="905" y="384">Passage floor 0.035 (game)</text>
+<text class="p" x="905" y="404">Room floor 0.12 (proposed),</text>
+<text class="p" x="905" y="424">level with today’s door sill</text>
+<text class="p" x="905" y="444">Ceiling 5.00 (proposed)</text>
+<text class="p" x="905" y="464">Nothing here is measured</text>
+<text class="h" x="905" y="496">Room</text>
+<text class="p" x="905" y="520">49.3 m², 5 tables, 10 seats</text>
+<text class="p" x="905" y="540">Narrowest public aisle 1.18 m</text>
+<text class="p" x="905" y="560">Player is 0.64 m wide</text>
+<text class="h" x="905" y="592">Marks</text>
+<circle class="service" cx="917" cy="611" r="9"/><text class="p" x="939" y="616">Waiter’s service point</text>
+<line class="shut" x1="905" y1="635" x2="929" y2="635"/><text class="p" x="939" y="640">Door that stays shut</text>
+<line class="walk" x1="905" y1="659" x2="929" y2="659"/><text class="p" x="939" y="664">Way in and out</text>
+<line class="dim" x1="30" y1="1044" x2="154" y2="1044"/><text class="d" x="164" y="1048">2 m</text>
+<path class="arrow" d="M280 1052v-26m-6 9l6 -9l6 9"/><text class="d" x="294" y="1048">away from the plaza (−Z)</text>
+</svg>
