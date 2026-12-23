@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_30
 Priority: optional
 Owner: iris-3
-Writes: src/renderer.ts, tests/core_31.test.mjs, tasks/evidence/CORE_31
+Writes: src/renderer.ts, src/cities/arequipa/visitor.ts, tests/core_31.test.mjs, tasks/evidence/CORE_31
 Blocked by: none
 
 ## Outcome
