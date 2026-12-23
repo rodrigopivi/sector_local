@@ -112,3 +112,29 @@ test('materials keep one shared detail texture, also in the copies that story ch
   assert.deepEqual(pixels,W.detailPixels())
   W.disposeWardrobe();W.disposeWardrobe()
 })
+
+test('the crowd in the game wears the finish, and so do the residents behind ?jerusalen',async()=>{
+  const flags={market:true,west:true}
+  globalThis.location={search:'?play&jerusalen'}
+  const opened=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+  let Q
+  try{Q=await opened.ssrLoadModule('/src/pedestrians.ts')}finally{delete globalThis.location;await opened.close()}
+  const more=Q.crowdSimulation(flags).people.map(p=>p.look)
+  assert.equal(cast.length,130);assert.equal(more.length,140)
+  // Appending people leaves everyone already in town as they were.
+  const all=W.castWardrobe(more)
+  cast.forEach((_,i)=>assert.deepEqual(all.look(i),wear.look(i)))
+  const crowd=Q.pedestrians({...flags,data})
+  try{
+    for(let i=0;i<600 && !crowd.ready;i++)await new Promise(r=>setTimeout(r,20))
+    assert.equal(crowd.meshes.filter(Boolean).length,140)
+    for(let i=0;i<140;i++){
+      const g=crowd.meshes[i].geometry,{geometry:plain}=P.residentMesh(data,all.look(i))
+      all.finish(i,plain)
+      assert.ok(codes(g).size>=3,i+' has no finish')
+      for(const k of ['position','normal','uv','color'])assert.ok(same(g.attributes[k].array,plain.attributes[k].array),i+' '+k)
+      plain.dispose()
+    }
+    assert.ok(crowd.meshes[139].material.every(m=>m.normalNode?.isNode))
+  }finally{crowd.dispose()}
+})
