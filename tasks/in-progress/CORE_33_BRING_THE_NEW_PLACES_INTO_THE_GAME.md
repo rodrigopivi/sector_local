@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_61, ENV_69, GEO_11, ART_30
 Priority: optional
 Owner: iris
-Writes: src/plaza.ts, src/places.ts, src/jerusalen/mode.ts, src/northPilot, src/walk.ts, README.md, tests/core_33.test.mjs, src/rain.ts, tests/art_30.test.mjs, tests/barriers.test.mjs, tests/cathedralLoop.test.mjs, tests/debug.test.mjs, tests/env_60.test.mjs, tests/env_69.test.mjs, tests/gen_02.test.mjs, tests/gen_06.test.mjs, tests/gen_07.test.mjs, tests/gen_13.test.mjs, tests/gen_32.test.mjs, tests/geo_08.test.mjs, tests/mercaderes.test.mjs, tests/rain.test.mjs, tests/sanFranciscoLoop.test.mjs, tests/sanFranciscoTraffic.test.mjs, tasks/evidence/CORE_33
+Writes: README.md, tests/core_33.test.mjs, tasks/evidence/CORE_33
 Blocked by: none
 
 ## Outcome
