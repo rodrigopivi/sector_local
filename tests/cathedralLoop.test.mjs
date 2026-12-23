@@ -38,7 +38,7 @@ test('the door axes and rail stops agree with the Cathedral frame and the barric
       assert.ok(Math.hypot(w.x-point[0],w.z-point[1])<.01,'door '+d.local)
     }
   }
-  const rear=exits.filter(e=>e.axis==='z' && e.at<-100 && e.id!=='jerusalen-2')
+  const rear=exits.filter(e=>e.axis==='z' && e.at<-100 && e.id!=='jerusalen-3')
   assert.equal(rear.length,1)
   for(const {outer,inner} of [STREETS.west]){
     const rail=rear.find(e=>e.lo===Math.min(outer,inner) && e.hi===Math.max(outer,inner))

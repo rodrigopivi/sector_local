@@ -9,7 +9,8 @@ import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade
 import {shopSigns} from '../santaCatalina/shops'
 import {district} from '../sanFrancisco/contracts'
 import {design,drawDesign,part} from '../northPilot/build'
-import {cycle,fromRoad,height,inside,kerbs,outline,start,street,wallAt,walls,type XZ} from './layout'
+import {openedNorth} from './mode'
+import {cycle,fromRoad,height,inside,kerbs,outline,start,street,ugarteStart,wallAt,walls,type XZ} from './layout'
 
 /** Fronts shorter than this are the returns between two houses. */
 const shortest=3.4
@@ -49,10 +50,13 @@ export function jerusalenBuildings(source:MeshStandardMaterial){
       if(geometry?.getAttribute('position').count)parts[kind].push(geometry.translate(0,level,0))
     }
   }
-  // Two sets of buffers let the frustum reject the street behind the player.
-  for(const moral of [false,true]){
+  // One set of buffers for each street lets the frustum reject the one behind the player.
+  const sections=openedNorth?['Jerusalén','Moral','Jerusalén norte','Ugarte este']:['Jerusalén','Moral']
+  const section=(s:typeof walls[number]['street'])=>s==='moral'?1:s==='ugarte'?3:openedNorth&&s!=='jerusalen'&&s!=='san-jose'?2:0
+  for(const [index,title] of sections.entries()){
+    const first=index===0
     const parts:Parts={stone:[],glass:[],signs:[]}
-    for(const [i,h] of houses.filter(h=>(h.street==='moral')===moral).entries()){
+    for(const [i,h] of houses.filter(h=>section(h.street)===index).entries()){
       const {x,z,nx,nz,width}=h.wall
       const at=(u:number)=>{
         const px=x+nz*u+nx*.1,pz=z-nx*u+nz*.1
@@ -79,21 +83,21 @@ export function jerusalenBuildings(source:MeshStandardMaterial){
     }
     add(parts,0,m=>{
       // Plain returns where one front stands forward of the next.
-      for(const w of walls)if(w.length<shortest&&(w.street==='moral')===moral){
+      for(const w of walls)if(w.length<shortest&&section(w.street)===index){
         const {x,z,nx,nz,width}=middle(w),y=street(z)
         m.box(x-.75*nx,y+2.4,z-.75*nz,nx,nz,width+.02,5.4,1.5,0xd9ccb5,'ashlar')
       }
-      if(moral)return
+      if(!first)return
       for(let z=start.z-1;z>-174;z-=1.5)for(const side of [-1,1])
         m.box(cycle.x(z)+side*cycle.width/2,street(z)+.004,z,0,1,.075,.024,.88,0xede2c3)
     })
     // Beyond the two rails the streets go on, so neither view ends in the open.
-    if(!moral)for(const [x,z,nx,nz,width,seed] of beyond)add(parts,street(z)-.05,(m,g)=>
+    for(const [x,z,nx,nz,width,seed] of beyond[index]??[])add(parts,street(z)-.05,(m,g)=>
       facadeWriter(m,g,true)(x,z,nx,nz,width,7+seed%3,seed,false))
     for(const [kind,use] of [['stone',material],['glass',glass],['signs',lettering]] as const){
       if(!parts[kind].length||!use)continue
       const mesh=new Mesh(mergeGeometries(parts[kind]),use)
-      mesh.name=`${moral?'Moral':'Jerusalén'} ${kind}`
+      mesh.name=`${title} ${kind}`
       mesh.receiveShadow=true
       mesh.castShadow=kind!=='signs'
       group.add(mesh)
@@ -101,10 +105,12 @@ export function jerusalenBuildings(source:MeshStandardMaterial){
   }
   return {group,lights}
 }
-const beyond:readonly (readonly [number,number,number,number,number,number])[]=[
-  [184.57,-219,1,0,34,3],[189.99,-219,-1,0,34,8],[187.3,-236,0,1,12,13],
-  [225,-177.59,0,-1,34,5],[225,-188.07,0,1,34,10],[242,-182.8,-1,0,14,15],
-]
+type End=readonly [number,number,number,number,number,number]
+const sanJose:readonly End[]=[[225,-177.59,0,-1,34,5],[225,-188.07,0,1,34,10],[242,-182.8,-1,0,14,15]]
+const beyond:Readonly<Record<number,readonly End[]>>=openedNorth?{0:sanJose,2:[
+  [185.6,-341,1,0,34,3],[194.57,-341,-1,0,34,8],[190,-358,0,1,14,13],
+  [225,-300.24,0,-1,34,6],[225,-311.59,0,1,34,11],[242,-306,-1,0,14,16],
+]}:{0:[[184.57,-219,1,0,34,3],[189.99,-219,-1,0,34,8],[187.3,-236,0,1,12,13],...sanJose]}
 
 function surface(){
   const pos:number[]=[],indices:number[]=[]
@@ -130,6 +136,8 @@ function surface(){
 }
 /** Where the two straight sidewalks end and the crossing begins. */
 const mouth={x:180.5,z:-174}
+/** The straight part of Jerusalén between Moral and Ugarte. */
+const gap={near:-196,far:-296}
 const {curbRun}=district.profile
 const span=(from:number,to:number,step:number)=>{
   const n=Math.ceil(Math.abs(to-from)/step)
@@ -169,9 +177,32 @@ export function jerusalenPaving(){
     if(!near)return
     ;(mid>0?walks:road).quad([[x,z],[x+size,z],[x,z+size],[x+size,z+size]])
   }
-  for(let x=mouth.x;x<208.4;x++)for(let z=-203;z<mouth.z;z++)cell(x,z,1)
+  for(let x=mouth.x;x<208.4;x++)for(let z=openedNorth?gap.near:-203;z<mouth.z;z++)cell(x,z,1)
+  if(openedNorth){
+    // ENV_72. The same again: two straight streets and one crossing.
+    const zs=breaks(1,gap.near,gap.far,2),xs=breaks(0,ugarteStart,mouth.x+2,2)
+    for(const side of ['west','east'] as const){
+      const s=side==='west'?-1:1
+      walks.strip(zs.map(z=>{
+        const k=kerbs[side](z),w=wallAt(side,z,true)
+        return [[k,z],[k+s*curbRun,z],[w,z],[w+s*.5,z]]
+      }))
+    }
+    for(const side of ['far','plaza'] as const){
+      const s=side==='far'?-1:1
+      walks.strip(xs.map(x=>{
+        const k=(side==='far'?kerbs.north2:kerbs.south2)(x),w=wallAt(side,x,true)
+        return [[x,k],[x,k+s*curbRun],[x,w],[x,w+s*.5]]
+      }))
+    }
+    road.strip(zs.map(z=>[[kerbs.west(z),z],[kerbs.east(z),z]]))
+    road.strip(xs.filter(x=>x>=150).concat(150).sort((a,b)=>a-b).map(x=>[[x,kerbs.north2(x)],[x,kerbs.south2(x)]]))
+    for(let x=mouth.x+2;x<208.4;x++)for(let z=-325;z<gap.far;z++)cell(x,z,1)
+  }
   // Ground under the views past the rails.
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)
-  flat(183,192,-240,-201);flat(207,246,-190,-175)
+  if(openedNorth){flat(184,196,-362,-323);flat(207,246,-313,-298)}
+  else flat(183,192,-240,-201)
+  flat(207,246,-190,-175)
   return {walks:walks.geometry(),road:road.geometry()}
 }
