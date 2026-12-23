@@ -97,7 +97,8 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
     // and the head of the door, wherever along it they are.
     if(blocks.overhead)for(let i=1;i<=24;i++){
       const t=i/24,roof=blocks.overhead({x:feet.x+x*reach*t,z:feet.z+z*reach*t})
-      if(roof!==undefined)height=Math.min(height,(roof-.3-target)/t)
+      // Stone under the feet is no ceiling.
+      if(roof!==undefined&&roof>feet.y)height=Math.min(height,(roof-.3-target)/t)
     }
     camera.position.set(cx,target+height,cz)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
