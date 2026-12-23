@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEO_11, ENV_69
 Priority: optional
 Owner: iris
-Writes: src/northPilot, src/streetFacade.ts, src/jerusalen/build.ts, tests/geo_12.test.mjs, tests/geo_08.test.mjs, tests/env_69.test.mjs, tasks/evidence/GEO_12
+Writes: src/northPilot, src/sanFrancisco/frontages.ts, src/streetFacade.ts, src/jerusalen/build.ts, tests/geo_12.test.mjs, tests/geo_08.test.mjs, tests/env_69.test.mjs, tasks/evidence/GEO_12
 Blocked by: none
 
 ## Outcome
