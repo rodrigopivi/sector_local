@@ -1,7 +1,11 @@
 // Original Web Audio synthesis. No recordings, network requests or scene RNG.
 type Point={x:number,z:number}
 type Ear=Point & {rightX:number,rightZ:number,inside:boolean,rain:number}
+type Room={shelter:number,door:number,x:number,z:number}
 type Pigeon=Point & {state:string}
+// ENV_61. Set only with ?interiors: how closed in a place is, and its door.
+let rooms:((p:Point)=>Room|undefined)|undefined
+export function hearRooms(next?:typeof rooms){rooms=next}
 
 export function spatial(ear:Ear,source:Point,radius:number){
   const x=source.x-ear.x,z=source.z-ear.z,d=Math.hypot(x,z)
@@ -131,6 +135,32 @@ export function soundscape(ctx:BaseAudioContext,tower:Point){
     }
     v.next=at+.14+random()*1.12
   }
+  // ENV_61. The cafe door: a latch and a dry creak on opening, a thud on
+  // closing. It is heard past the walls, so it skips the outdoor filter.
+  let doorPan:StereoPannerNode|undefined,doorOut:GainNode|undefined,wasOpen:number|undefined
+  function behindDoor(t:number,ear:Ear,room:Room){
+    const before=wasOpen,now=wasOpen=room.door
+    if(before===undefined || before===now || (before>0 && before<1 && now>0 && now<1))return
+    doorPan??=pan(master);doorOut??=gain(doorPan,0)
+    const mix=spatial(ear,room,4)
+    doorPan.pan.setValueAtTime(mix.pan,t)
+    doorOut.gain.setValueAtTime(mix.level*.9,t)
+    const knock=(at:number,hz:number,level:number,life:number)=>band(doorOut!,hz,1.1,level,at,life*5).setTargetAtTime(0,at,life)
+    if(now===0 || now===1){
+      // Shut, both leaves meet the frame. Open, they only touch the wall.
+      const force=now===0?1:.3
+      tone(doorOut,t,96,.5*force,.22,62);knock(t,240,.75*force,.035)
+      if(now===0){knock(t+.05,2300,.3,.009);knock(t+.085,1700,.22,.011)}
+      return
+    }
+    if(before===0){knock(t,2600,.34,.008);knock(t+.06,1500,.3,.012)}
+    // Dry wood on old hinges: a train of tiny ticks that slows as it goes.
+    const from=t+.12,count=26
+    for(let i=0;i<count;i++){
+      const s=i/count,at=from+1.02*s**1.25+random()*.012
+      knock(at,before===0?520+330*Math.sin(s*2.6)+random()*60:760-260*s+random()*60,(.11+.19*Math.sin(s*Math.PI))*(.6+.4*random()),.011)
+    }
+  }
   let nextRain=0
   let nextBell=ctx.currentTime+4,nextDrop=0,nextWings=0
   const airborne=new WeakSet<Pigeon>()
@@ -138,8 +168,12 @@ export function soundscape(ctx:BaseAudioContext,tower:Point){
     const t=ctx.currentTime
     const smooth=(p:AudioParam,v:number)=>p.setTargetAtTime(v,t,.11)
     const pool=spatial(ear,{x:0,z:0},16),towerMix=spatial(ear,tower,85)
-    smooth(outside.gain,ear.inside?.26:1)
-    smooth(air.frequency,ear.inside?720:15000)
+    const room=rooms?.(ear)
+    if(room)behindDoor(t,ear,room)
+    // ENV_61. Walls keep the high notes out, and an open door lets some in.
+    const shut=room?room.shelter*(1-.72*room.door/(1+.05*((ear.x-room.x)**2+(ear.z-room.z)**2))):0
+    smooth(outside.gain,ear.inside?.26:1-.66*shut)
+    smooth(air.frequency,ear.inside?720:shut?15000*(620/15000)**shut:15000)
     smooth(water.gain,pool.level)
     smooth(waterPan.pan,pool.pan)
     smooth(bells.gain,towerMix.level)

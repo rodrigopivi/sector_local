@@ -1,8 +1,9 @@
 import { Box3, Frustum, Matrix4, Vector3, type PerspectiveCamera } from 'three/webgpu'
+import type { Threshold } from './traversal'
 
 // Work in Cathedral coordinates. Only the plaza slabs use the planar mirror.
 // A ray from the nave to those slabs must pass through one of the three doors.
-export function pavingVisibility(frame:Matrix4){
+export function pavingVisibility(frame:Matrix4,doorway:()=>Threshold|undefined=()=>undefined){
   const inverse=frame.clone().invert()
   const eye=new Vector3(),clip=new Matrix4(),frustum=new Frustum()
   const opening=new Box3()
@@ -20,7 +21,23 @@ export function pavingVisibility(frame:Matrix4){
     opening.max.set(eye.x+hi*far,eye.y+.1,.7)
     return frustum.intersectsBox(opening)
   }
+  // ENV_61. From inside the cafe, wet slabs show only through its open door.
+  function hiddenByCafe(camera:PerspectiveCamera){
+    const cafe=doorway()
+    if(!cafe?.acoustics)return false
+    eye.setFromMatrixPosition(camera.matrixWorld)
+    const {shelter,door}=cafe.acoustics(eye)
+    if(shelter<1)return false
+    if(!door)return true
+    const {x,z,w,d}=cafe.landing
+    opening.min.set(x-w-.1,-.1,z-d-.6)
+    opening.max.set(x+w+.1,eye.y+.1,z-d+.1)
+    clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    frustum.setFromProjectionMatrix(clip,camera.coordinateSystem)
+    return !frustum.intersectsBox(opening)
+  }
   return (camera:PerspectiveCamera)=>{
+    if(hiddenByCafe(camera))return false
     eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(inverse)
     // Outside the enclosed nave, close to doors, or above the modeled
     // sightlines, always retain the pass. This also covers elevated studies.

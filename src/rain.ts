@@ -8,6 +8,7 @@ import {courtClearance,catalinaFloor,clearance as westClearance,end as westEnd} 
 import {stageMirror} from './renderer'
 import {walkingSurface} from './sanFrancisco/route'
 import {westGrade} from './elevations'
+import {currentThreshold} from './traversal'
 import { district, naveX, precinct } from './sanFrancisco/contracts'
 import {
   BufferGeometry, DataTexture, LinearFilter, RedFormat, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
@@ -53,7 +54,7 @@ export function passageClearance(x:number,z:number){
     }
     const {edges}=district.section(z)
     let d=Math.min(x-edges[0],edges[3]-x)
-    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
+    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,opened&&c.id==='moral'?Infinity:c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
     return d-.45
   }
   if(z> -67)return -1
@@ -72,12 +73,14 @@ export function passageClearance(x:number,z:number){
   return open
 }
 
+/** Metres to the north rail of a crossing. Jerusalén has none once it is open. */
+const north1=(j:typeof market.crossings[number],z:number)=>opened&&j===market.crossings[0]?Infinity:z-j.z0
 function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
   // The opened corner is wider on its north side. Closed, both edges agree.
   const corner=market.crossings[0]!
-  const mouth=x>corner.x1&&x<=corner.north1?Math.min(corner.north1-x,z-corner.z0,south-z):-Infinity
+  const mouth=x>corner.x1&&x<=corner.north1?Math.min(corner.north1-x,north1(corner,z),south-z):-Infinity
   const lane=Math.max(Math.min(z-north,south-z),mouth)
-  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,z-j.z0,j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
+  return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,north1(j,z),j.z1-z):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
@@ -182,7 +185,7 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     for(let i=0;i<n;i++){
       if(i%256===0)yield
       const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1)drop(x,z)
+      if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
     }
   }
   const geo=new BufferGeometry()
@@ -230,7 +233,9 @@ function immediateResources(){
 }
 
 export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mesh,detailed:boolean,
-  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4},prepared=immediateResources()){
+  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4},prepared=immediateResources(),
+  /** ENV_61. The lit cafe doorway in wet slabs, where nothing reflects the scene. */
+  doorImage?:ReturnType<typeof passagePools>){
   const {clock,strength,drops,mask}=prepared
   const wetness=elapsed()
   const surfaces:Mesh[]=[]
@@ -304,6 +309,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const ripple=strength.mul(crest).mul(age.oneMinus()).mul(near).mul(film).mul(glimmer)
   const glint=vec3(.082,.123,.17).mul(ripple)
   wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(warm.mul(film))
+  if(doorImage && !detailed)wet.emissiveNode=vec3(wet.emissiveNode).add(doorImage.mul(film))
   let mirrorEye:Camera|undefined
   if(detailed){
     const mirror=reflector({resolutionScale:.36,bounces:false})
@@ -321,7 +327,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   }
   let preparing=false
   if(detailed && view){
-    const visible=pavingVisibility(view.cathedralFrame)
+    const visible=pavingVisibility(view.cathedralFrame,currentThreshold)
     const previous=scene.onBeforeRender
     // Select the material before Three builds its render list. Leave shadow
     // and mirror cameras alone, including nested renders of the same scene.
@@ -383,6 +389,13 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     if(!target && !wetness.value && !strength.value)bind(false)
   }
   function audible(x:number,z:number){
+    // ENV_61. Under the cafe roof the rain is heard through the door.
+    const room=currentThreshold()?.acoustics?.({x,z})
+    if(room?.shelter){
+      const street=.18+.82*Math.max(0,Math.min(1,clearance(x,Math.max(z,room.z))+.3))
+      const through=.16+.62*room.door/(1+.09*((x-room.x)**2+(z-room.z)**2))
+      return strength.value*(street+(through-street)*room.shelter)
+    }
     return strength.value*(.18+.82*Math.max(0,Math.min(1,clearance(x,z)+.3)))
   }
   return {prepare,enable,replaceRoad,animate,audible,get amounts(){return [strength.value,wetness.value]}}
