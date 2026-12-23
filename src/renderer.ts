@@ -33,6 +33,7 @@ function configure(renderer: WebGPURenderer) {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
   finishDraws(renderer)
+  shareWaits(renderer)
   return renderer
 }
 
@@ -60,6 +61,38 @@ export function finishDraws(renderer:WebGPURenderer){
     }catch(error){
       if(!failures.has(renderer))failures.set(renderer,error)
     }
+  }
+}
+
+type Pipelines={getForRender(object:Draw,promises?:Promise<void>[]|null):object}
+
+// CORE_31 • In Three r180, compileAsync waits only for the shader programs it
+// starts itself. On WebGL 2, an object whose program another one is still
+// preparing was reported ready at once, and its first draw failed. Hand it the
+// same wait. Relies on renderer._pipelines.getForRender(object,promises), which
+// adds a promise when it starts a program and returns a cached one silently.
+// The wait always ends, after limit ms at the latest, even if the other
+// object's preparation breaks. The draw then goes ahead as it did before.
+export function shareWaits(renderer:WebGPURenderer,limit=10000){
+  const pipelines=(renderer as unknown as {_pipelines?:Pipelines|null})._pipelines
+  if((renderer.backend as unknown as Backend).isWebGPUBackend || !pipelines)return
+  const getForRender=pipelines.getForRender,pending=new Map<object,Promise<void>>()
+  pipelines.getForRender=function(object,promises=null){
+    const before=promises?.length??0,pipeline=getForRender.call(pipelines,object,promises)
+    if(!promises)return pipeline
+    const started=promises.length>before?promises.at(-1):undefined
+    if(started){
+      const wait=new Promise<void>(resolve=>{
+        const done=()=>{clearTimeout(timer);pending.delete(pipeline);resolve()}
+        const timer=setTimeout(done,limit)
+        started.then(done,done)
+      })
+      pending.set(pipeline,wait)
+    }else{
+      const wait=pending.get(pipeline)
+      if(wait && !promises.includes(wait))promises.push(wait)
+    }
+    return pipeline
   }
 }
 

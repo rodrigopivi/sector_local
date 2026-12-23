@@ -266,7 +266,8 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
    * Drawn sooner, their shader has no buffers assigned yet and the driver drops the draw with an error.
    * Only the picture waits. They already stand, walk and greet.
    */
-  function draw() {actor.root.visible=shown && crowd.root.visible}
+  let prepared=false
+  function draw() {actor.root.visible=shown && prepared && crowd.root.visible}
   function show(on:boolean) {
     if(on===shown)return
     shown=on;draw()
@@ -276,8 +277,10 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
   }
   actor.root.visible=false
   world.add(actor.root)
-  try{actor.root.visible=true;const work=compile([actor.mesh]);actor.root.visible=false;await work}
-  catch(error){console.warn('Preparación del visitante',error)}
+  // CORE_31: do not wait here. He starts his day at once and draw() holds back the picture.
+  const warm=(error?:unknown)=>{prepared=true;if(error)console.warn('Preparación del visitante',error)}
+  try{actor.root.visible=true;const work=compile([actor.mesh]);actor.root.visible=false;work.then(()=>warm(),warm)}
+  catch(error){actor.root.visible=false;warm(error)}
   return {
     visitor,actor,block,
     /** Call after the crowd has moved. */
