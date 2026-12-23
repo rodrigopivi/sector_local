@@ -100,7 +100,9 @@ function perimeter({stone,layout}:BuilderInput){
 export const districtPaths=[...district.paths,{id:'park-circuit',label:'Circuito del parque',
   samples:parkCircuit.map(([x,z])=>({x,z,width:2.5}))}]
 
-type Navigation=Pick<BuilderOutput,'solids'|'height'|'seats'|'lights'|'displays'>
+type Navigation=Pick<BuilderOutput,'solids'|'height'|'seats'|'lights'|'displays'>&{
+  /** Street doors on the frontages, with the direction they face. */
+  doorways:ReturnType<typeof buildFrontages>['doorways']}
 let navigation:Navigation|undefined
 
 export function buildDistrict(input:BuilderInput){
@@ -118,7 +120,8 @@ export function buildDistrict(input:BuilderInput){
     height:temple.height!,
     lights:[...furniture.lights!,...garden.lights!],
     seats:garden.seats!,
-    displays:streets.displays
+    displays:streets.displays,
+    doorways:streets.doorways
   }
   if(input.layout===district)navigation=data
   return {group,...data}
