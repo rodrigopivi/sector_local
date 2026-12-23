@@ -9,11 +9,21 @@ import type {Block} from '../traversal'
 import {district} from './contracts'
 import {opened} from '../jerusalen/mode'
 import {trafficStart} from '../jerusalen/layout'
+import {openedMoralWest} from '../bolivar/mode'
+import {moralEnd,moralLine} from '../bolivar/layout'
 
 type Crowd=Pick<ReturnType<typeof pedestrians>,'crossings'|'people'>
 type Point={x:number,z:number}
 const half=2.14,width=.98,cruise=4.4
 const palette=[0x99352c,0xbfc7cd,0x324c62,0xe3ded2]
+
+/** ENV_83. The car leaves at the last rail of Moral and follows the bends west of Santa Catalina. */
+const exit=openedMoralWest?moralEnd:westExit
+const laneAt=(x:number,z:number)=>{
+  if(!openedMoralWest||x>westExit)return z
+  const t=Math.min(1,(westExit-x)/25)
+  return z+(moralLine(x)-1.3-z)*t*t*(3-2*t)
+}
 
 // REF_06 way 23994451. X decreases, so the driver's right is north (-Z).
 // A single car owns the lane. No wall clock, spawning queue or random stream.
@@ -21,7 +31,7 @@ export function moralFlow({crossings,people}:Crowd){
   const c=crossings.list.find(c=>c.id==='moral')
   if(!c || c.traffic?.direction.x!==-1 || c.traffic.direction.z!==0)return
   const {road,conflict}=c
-  const z=road.z0+1.8,start=(opened?trafficStart:road.x1)+9,end=westExit-9
+  const z=road.z0+1.8,start=(opened?trafficStart:road.x1)+9,end=exit-9
   const box:Block={x:start,z,w:half,d:width,c:1,s:0,top:district.section(z).street+1.55}
   let active=false,held=false,delay=3,index=0,speed=0
   function hold(on:boolean){
@@ -30,7 +40,7 @@ export function moralFlow({crossings,people}:Crowd){
   }
   function reset(){
     hold(false)
-    active=false;delay=3;index=0;speed=0;box.x=start
+    active=false;delay=3;index=0;speed=0;box.x=start;box.z=z
   }
   function update(dt:number,player:Point|null,reduced=false){
     if(!player){reset();return}
@@ -40,14 +50,14 @@ export function moralFlow({crossings,people}:Crowd){
       if(reduced)return
       delay-=t
       if(delay>0)return
-      active=true;box.x=start;speed=cruise
+      active=true;box.x=start;box.z=z;speed=cruise
     }
     const front=box.x-half,rear=box.x+half
     const entering=front>=conflict.x1
     const playerCrossing=player.x>=conflict.x0-.6 && player.x<=conflict.x1+.6 &&
       player.z>=road.z0-.5 && player.z<=road.z1+.5
     // Don't keep a queue of walkers waiting for a player inspecting the car.
-    const ahead=player.x<box.x && Math.abs(player.z-z)<width+.65
+    const ahead=player.x<box.x && Math.abs(player.z-laneAt(player.x,z))<width+.65
     const blocked=playerCrossing || (ahead && player.x>conflict.x1)
     hold(front<conflict.x1+6 && rear>conflict.x0-.6 && !(entering && blocked))
     let room=Infinity
@@ -59,17 +69,20 @@ export function moralFlow({crossings,people}:Crowd){
     if(ahead)room=Math.min(room,front-player.x-.85)
     for(const p of people){
       if(!p.district || p.gone || p.x>=box.x)continue
-      if(Math.abs(p.z-z)<width+.48 || (p.pushchair && Math.abs(p.z-z)<width+1.32)){
+      const aside=Math.abs(p.z-laneAt(p.x,z))
+      if(aside<width+.48 || (p.pushchair && aside<width+1.32)){
         room=Math.min(room,front-p.x-.85)
       }
     }
     const target=Math.min(cruise,Math.sqrt(2*3*Math.max(0,room-.05)))
     speed=Math.max(0,Math.min(speed+2.3*t,Math.max(speed-4*t,target),room/t))
     box.x-=speed*t
-    box.top=base(box.x,z)+1.55
+    box.z=laneAt(box.x,z)
+    box.top=base(box.x,box.z)+1.55
     if(box.x<=end){
       hold(false);active=false;speed=0
-      delay=[17,26,13,22][index%4]!
+      // The way to Villalba takes longer, so the pauses are shorter.
+      delay=(openedMoralWest?[8,15,5,12]:[17,26,13,22])[index%4]!
       index++
     }
   }
@@ -191,7 +204,7 @@ export function moralTraffic(crowd:Crowd){
   // Recesses behind the playable rails mask arrivals at the map backdrops.
   const ends=batch()
   for(const s of [-1,1]){
-    const x=s===1?(opened?trafficStart:road.x1):westExit,y=base(x,z)
+    const x=s===1?(opened?trafficStart:road.x1):exit,z=laneAt(x,flow.z),y=base(x,z)
     ends.box(x+s*3,y-.09,z,6,.17,4,0x48464a)
     for(const k of [-1,1])ends.box(x+s*3,y+1.4,z+k*1.85,6,2.8,.45,0xbcb0a2)
     ends.box(x+s*3,y+3.55,z,6,1.6,4.2,0xd7ccba)
@@ -210,7 +223,8 @@ export function moralTraffic(crowd:Crowd){
     const b=flow.vehicle
     car.root.visible=!!b
     if(!b)return
-    car.root.position.set(b.x,base(b.x,z),z)
+    car.root.position.set(b.x,base(b.x,b.z),b.z)
+    car.root.rotation.y=Math.atan2(laneAt(b.x-1.35,z)-laneAt(b.x+1.35,z),2.7)
     car.root.rotation.z=Math.atan2(grade(b.x+1.35)-grade(b.x-1.35),2.7)
     car.paint.material.color.setHex(flow.paint)
     car.front.rotation.z=car.back.rotation.z=-b.x/.322

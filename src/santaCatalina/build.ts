@@ -8,7 +8,7 @@ import {district} from '../sanFrancisco/contracts'
 import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade'
 import type {NorthPilot} from '../northPilot/build'
 import {oldConvent} from './mode'
-import {openedBolivar,openedUgarteWest} from '../bolivar/mode'
+import {openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {convent as modelled} from './convent'
 import {court,seats,flowerbed,chamfer,cornerRise,sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
 
@@ -367,7 +367,7 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
   }
   // Recessed end elevations beyond the safety rails.
   // Next to the convent they stop at its wall and stay out of the patio.
-  for(const s of sides)if(s.sign<0)for(const [i,c] of s.gaps.entries())if(!(openedBolivar&&i===2)&&!(openedUgarteWest&&i===1)){
+  for(const s of sides)if(s.sign<0)for(const [i,c] of s.gaps.entries())if(!(openedBolivar&&i===2)&&!(openedUgarteWest&&i===1)&&!(openedMoralWest&&i===0)){
     const reach=half+6,south=c.z+(i===2&&!oldConvent?half+.6:reach),north=c.z-(i===1&&!oldConvent?half+.6:reach)
     box(s.limit+s.sign*5,4,(south+north)/2,1,0,south-north,8,2,0xddceb8,'ashlar')
   }

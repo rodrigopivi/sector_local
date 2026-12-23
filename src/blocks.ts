@@ -5,7 +5,7 @@
 // Rules hold for eyes near the ground. From higher than 8 m everything is
 // drawn. A piece that is hidden casts no shadow either, so a rule must also
 // leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
-import {openedBolivar,openedUgarteWest} from './bolivar/mode'
+import {openedBolivar,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 
 export type Eye={readonly x:number,readonly y:number,readonly z:number}
 type Seen=(x:number,z:number,y:number)=>boolean
@@ -29,8 +29,10 @@ const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
 /** On Puente Grau between the lane and Jerusalén only its own houses show, and those at its two ends. */
 const onGrau:Seen=(x,z,y)=>z< -540&&x>25&&x<180&&y<=3
 
+/** ENV_83. Casa del Moral has one low storey, and the city shows above it. */
+const overCasa:Seen=(x,z)=>openedMoralWest&&x> -215&&z> -198
 /** ENV_81. Between the houses of Zela west, Simón Bolívar and Villalba down to Zela. */
-const onBolivar:Seen=(x,z)=>openedBolivar&&x< -90&&z<(openedUgarteWest?-250:-405)
+const onBolivar:Seen=(x,z,y)=>openedBolivar&&x< -90&&z<(openedMoralWest?-140:openedUgarteWest?-250:-405)&&!overCasa(x,z,y)
 /** ENV_82. West of Santa Catalina. */
 const grid:Seen=x=>x< -44
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
@@ -39,7 +41,7 @@ const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
 
 const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
 /** Ugarte runs straight on to the west. */
-const onUgarte:Seen=(x,z)=>openedUgarteWest&&Math.abs(z+289)<13&&x> -186
+const onUgarte:Seen=(x,z)=>openedUgarteWest&&(Math.abs(z+289)<13&&x> -186||openedMoralWest&&Math.abs(z+188)<13)
 const cross:Seen=(x,z,y)=>(!byRiver(x,z,y)||onUgarte(x,z,y))&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(z< -112||(x>86&&z< -168))
 const avenue:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||(z<= -129&&x> -20))
 
@@ -77,7 +79,7 @@ export const blocks:readonly Block[]=[
   ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
   ...each('Puente Grau oeste',(x,z,y)=>river(x,z,y)||(x< -44&&z< -440)),
-  ...each('Bajada a La Marina',(x,z)=>x< -160&&z<(openedUgarteWest?-290:-405)),
+  ...each('Bajada a La Marina',(x,z)=>x< -160&&z<(openedMoralWest?-262:openedUgarteWest?-290:-405)),
   ...each('Calle Villalba',river),
   ...each('Zela oeste',grid),
   ...each('Simón Bolívar',grid),
@@ -85,6 +87,10 @@ export const blocks:readonly Block[]=[
   ...each('Bolívar a Ugarte',grid),
   ...each('Villalba a Ugarte',grid),
   ...each('Ugarte oeste',grid),
+  ...each('Bolívar a Moral',grid),
+  ...each('Villalba a Moral',grid),
+  ...each('Moral oeste',grid),
+  {name:'Casa del Moral',seen:grid},
   {name:'Portal de Villalba',seen:river},
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430},
@@ -96,7 +102,7 @@ export const blocks:readonly Block[]=[
   {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.
   {name:'Café del pasaje',seen:(x,z)=>z< -100&&z> -140&&x> -50&&x<72},
-  {name:'Comedores del pasaje',seen:(x,z,y)=>(z> -190||y>3)&&Math.abs(x)<92},
+  {name:'Comedores del pasaje',seen:(x,z,y)=>(z>(openedMoralWest?-250:-190)||y>3)&&Math.abs(x)<92},
   ...['Jardines','Flores','Municipal','San Agustín','Pileta del Tuturutu','Bicicletas de la plaza'].map(name=>({name,seen:square})),
 ]
 export const visible=(b:Block,{x,y,z}:Eye)=>y>roof||b.seen(x,z,y)

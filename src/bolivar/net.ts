@@ -6,7 +6,7 @@
 import {clamp01} from '../elevations'
 
 export type Pair=readonly [number,number]
-export type Knot={x:number,z:number,/** Middle to front. */half:number,/** Middle to kerb. */road:number,/** Middle of the road beside the middle of the street, to the left. */off?:number}
+export type Knot={x:number,z:number,/** Middle to front. */half:number,/** The same to the right, where it differs. */other?:number,/** Middle to kerb. */road:number,/** Middle of the road beside the middle of the street, to the left. */off?:number}
 export type Side='left'|'right'
 export type Line<S extends string>={id:S,name:string,knots:readonly Knot[]}
 export type Wall<S extends string>={street:S,side:Side,a:{x:number,z:number},b:{x:number,z:number},length:number,nx:number,nz:number,yaw:number}
@@ -27,7 +27,7 @@ export function net<S extends string>(streets:readonly Line<S>[]){
     let best=away
     for(const {a,b,length,tx,tz,first,last,s} of pieces[i]!){
       const u=(x-a.x)*tx+(z-a.z)*tz,t=clamp01(u/length),d=(x-a.x)*tz-(z-a.z)*tx,away=Math.hypot(d,u-t*length)
-      if(away<best.away)best={away,d,s:s+t*length,over:first&&u<0?-u:last&&u>length?u-length:0,half:mix(a.half,b.half,t),
+      if(away<best.away)best={away,d,s:s+t*length,over:first&&u<0?-u:last&&u>length?u-length:0,half:d<0?mix(a.other??a.half,b.other??b.half,t):mix(a.half,b.half,t),
         road:Math.abs(d-mix(a.off??0,b.off??0,t))-mix(a.road,b.road,t)}
     }
     return best
@@ -48,7 +48,7 @@ export function net<S extends string>(streets:readonly Line<S>[]){
   function fronts(i:number,side:Side):Wall<S>[]{
     const {id,knots}=streets[i]!,k=side==='left'?1:-1,list=pieces[i]!
     const line=knots.map((p,j):Pair=>{
-      const u=list[Math.max(0,j-1)]!,v=list[Math.min(list.length-1,j)]!,m=p.half*k/(1+u.tx*v.tx+u.tz*v.tz)
+      const u=list[Math.max(0,j-1)]!,v=list[Math.min(list.length-1,j)]!,m=(k<0?p.other??p.half:p.half)*k/(1+u.tx*v.tx+u.tz*v.tz)
       return [p.x+(u.tz+v.tz)*m,p.z-(u.tx+v.tx)*m]
     })
     const free=(x:number,z:number)=>all.every(o=>o===i||room(o,x,z)<=1e-5),out:Wall<S>[]=[]
@@ -92,7 +92,7 @@ export function net<S extends string>(streets:readonly Line<S>[]){
     const i=streets.findIndex(s=>s.id===id),k=side==='left'?1:-1,n=Math.ceil(Math.abs(to-from)/step)
     return Array.from({length:n+1},(_,q):Pair=>{
       const s=mix(from,to,q/n),p=[...pieces[i]!].reverse().find(p=>p.s<=s)??pieces[i]![0]!,t=clamp01((s-p.s)/p.length)
-      const half=mix(p.a.half,p.b.half,t),kerb=mix(p.a.road,p.b.road,t)+k*mix(p.a.off??0,p.b.off??0,t),d=k*(kerb+Math.min(1.15,(half-kerb)/2))
+      const half=k<0?mix(p.a.other??p.a.half,p.b.other??p.b.half,t):mix(p.a.half,p.b.half,t),kerb=mix(p.a.road,p.b.road,t)+k*mix(p.a.off??0,p.b.off??0,t),d=k*(kerb+Math.min(1.15,(half-kerb)/2))
       return [mix(p.a.x,p.b.x,t)+p.tz*d,mix(p.a.z,p.b.z,t)-p.tx*d]
     })
   }

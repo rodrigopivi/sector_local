@@ -1,8 +1,10 @@
-"""DCC_22. Casa del Moral, after references/casa-del-moral.
+"""DCC_22 and DCC_23. Casa del Moral, after references/casa-del-moral.
 
 Original geometry. The photographs are not used as textures. The outline of the house and
 of its patio come from OpenStreetMap. Everything on the street front was worked out from
-four photographs at once, with the eye at 1.6 m and the west corner on the mapped one.
+three photographs in the public domain, solved together with the eye at 1.6 m: street.jpg and
+arms.jpg by Valentin Ramirez, 2007, and overview.jpg by Pburka, 2009. Parts that none of the
+three shows are plain or left out.
 
 Metres. x runs along Calle Moral to the west, which is to the right for someone who looks at
 the front, from the axis of the door. y is up from the threshold and z out to the street.
@@ -14,13 +16,13 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 sys.path[:0] = [str(here), str(here.parent/'compania')]
 from carving import ONE, PAIR  # noqa: E402
-from shape import Shape, Vector, band, cos, grid, math, pi, plate, put, reveal, rim, sin, sweep, teeth, tessellate_polygon, turned, write  # noqa: E402
+from shape import Shape, Vector, cos, grid, math, pi, plate, put, reveal, rim, sin, sweep, teeth, tessellate_polygon, turned, write  # noqa: E402
 
 foot = -1.5                                  # under the lowest pavement a sloping street may have
 west, east, back = 16.66, -19.14, -30.2       # the mapped outline
 top = 6.25
 yard = (-11.7, 8.65, -6.75, -23.1)            # patio: east, west, near, far
-gate_x, gate_r, spring = -.4, 1.42, 2.1       # arch between the entrance and the patio
+gate_x, gate_r, spring = -.4, 1.42, 2.18      # arch between the entrance and the patio
 
 walls, trim, carved, relief, dark, iron, wood, red, white, paving, plaster = (Shape() for _ in range(11))
 
@@ -107,14 +109,14 @@ def flower(name, r, petals, h=.05, leaves=True):
 
 # --- Walls of the house -----------------------------------------------------------------
 windows = {                                   # centre: opening, lintel mouldings, grille
-    'one': dict(x=-8.85, w=.66, y0=.33, y1=2.2, gw=.98, g0=.16, g1=2.54, low=2.95, high=3.86, cap=(.62, 1.24, 1.98), half=1.36, sill=False),
-    'two': dict(x=6.1, w=.55, y0=.86, y1=2.36, gw=.87, g0=.8, g1=2.64, low=3.5, high=4.5, cap=(.68, 1.14, 2.8), half=1.22, sill=True),
-    'three': dict(x=9.05, w=.55, y0=.86, y1=2.36, gw=.87, g0=.8, g1=2.64, low=3.5, high=4.5, cap=(.68, 1.14, 2.8), half=1.22, sill=True),
-    'four': dict(x=14.35, w=.55, y0=.45, y1=2.25, gw=.8, g0=.42, g1=2.6, low=2.75, high=3.52, cap=(.52, 1.05, 2.02), half=1.12, sill=True),
+    'one': dict(x=-8.82, w=.68, y0=.29, y1=2.18, gw=.98, g0=.15, g1=2.54, low=2.87, high=3.75, cap=(.64, 1.22, 1.97), half=1.38, sill=False),
+    'two': dict(x=6.22, w=.5, y0=.7, y1=2.4, gw=.9, g0=.66, g1=2.64, low=3.56, high=4.52, cap=(.66, 1.1, 2.77), half=1.32, sill=True),
+    'three': dict(x=9.27, w=.5, y0=.7, y1=2.4, gw=.88, g0=.66, g1=2.66, low=3.55, high=4.5, cap=(.66, 1.1, 2.76), half=1.32, sill=True),
+    'four': dict(x=14.28, w=.55, y0=.48, y1=2.16, gw=.8, g0=.44, g1=2.48, low=2.58, high=3.42, cap=(.52, 1.02, 1.92), half=1.12, sill=True),
 }
 door = rect(-1.72, 1.72, foot, 4.44)          # the stones of the doorway close this
 holes = [rect(v['x']-v['w'], v['x']+v['w'], v['y0'], v['y1']) for v in windows.values()]
-lower = [(-10.15, -6.17), (6.0, 10.3), (10.95, 14.95)]
+lower = [(-9.98, -6.05), (6.0, 10.3), (10.95, 14.95)]
 edge = 5.72                                  # a shallow step runs along the parapet between the spouts
 plate(walls, 0, [(east, foot), (west, foot), (west, edge), (east, edge)], door, *holes)
 cuts = [east, *[x for a in lower for x in a], west]
@@ -152,66 +154,66 @@ sweep(trim, [(15.92, 0), (15.92, .12), (west+.12, .12), (west+.12, -.62), (west,
       [(foot, .06), (.42, .06), (.48, 0), (4.3, 0), (4.34, .07), (4.44, .08), (4.48, .16), (4.6, .18), (4.62, -.12)])
 
 # --- Doorway ----------------------------------------------------------------------------
-lintel = 3.14
+lintel = 3.13
 jamb = 1.16
 for m in (-1, 1):
-    plan = [(jamb, -.9), (jamb, .1), (1.7, .1), (1.7, .06), (1.78, .06), (1.78, .22), (2.24, .22), (2.24, 0)]
+    plan = [(jamb, -.9), (jamb, .1), (1.66, .1), (1.66, .06), (1.76, .06), (1.76, .22), (2.23, .22), (2.23, 0)]
     plan = plan if m > 0 else [(-x, z) for x, z in plan[::-1]]
     sweep(trim, plan, [(foot, 0), (2.62, 0)])
     # Plinth under the outer pilaster only.
-    sweep(trim, returns(*sorted((m*1.74, m*2.28)), 0, .26), [(foot, .1), (.1, .1), (.13, .06), (.2, .05), (.26, -.04)])
+    sweep(trim, returns(*sorted((m*1.72, m*2.27)), 0, .26), [(foot, .1), (.1, .1), (.13, .06), (.2, .05), (.26, -.04)])
     cap = [(2.6, 0), (2.62, .05), (2.7, .07), (2.74, .02), (2.84, .04), (2.88, .1), (3.02, .15), (3.12, .19), (3.16, .19), (3.16, -.1)]
     sweep(trim, plan, cap)
     teeth(carved, plan, 2.9, 3.03, .06, .175, .085)
     # Upper pilaster with its two carved fields.
-    x0, x1 = sorted((m*1.76, m*2.24))
+    x0, x1 = sorted((m*1.81, m*2.29))
     sweep(trim, returns(x0, x1, 0, .16), [(3.14, 0), (4.24, 0)])
-    put('daisy', m*2.0, 4.0, .16, .21, .21, 1)
-    put('daisy', m*2.0, 3.52, .16, .19, .19, 1)
+    put('daisy', m*2.05, 4.02, .16, .21, .21, 1)
+    put('daisy', m*2.05, 3.48, .16, .19, .19, 1)
     for a in (-1, 1):
-        tube(relief, .055, .16, .05, [(m*2.0+a*.03, 3.72), (m*2.0+a*.12, 3.78), (m*2.0+a*.18, 3.72)])
-        tube(relief, .055, .16, .05, [(m*2.0+a*.02, 3.32), (m*2.0+a*.13, 3.27), (m*2.0+a*.17, 3.2), (m*2.0+a*.09, 3.19)])
+        tube(relief, .055, .16, .05, [(m*2.05+a*.03, 3.68), (m*2.05+a*.1, 3.79), (m*2.05+a*.18, 3.7)])
+        tube(relief, .055, .16, .05, [(m*2.05+a*.02, 3.32), (m*2.05+a*.13, 3.27), (m*2.05+a*.17, 3.2), (m*2.05+a*.09, 3.19)])
     # Moulding over it. It stops short of the bracket in the middle.
-    plan = [(.74, .05), (.74, .1), (1.72, .1), (1.72, .16), (2.24, .16), (2.24, 0)]
+    plan = [(.73, .05), (.73, .1), (1.75, .1), (1.75, .16), (2.29, .16), (2.29, 0)]
     plan = plan if m > 0 else [(-x, z) for x, z in plan[::-1]]
     sweep(trim, plan, [(4.2, -.04), (4.21, .04), (4.28, .07), (4.31, .1), (4.36, .11), (4.4, .19), (4.46, .22), (4.48, .2), (4.5, -.06)])
     teeth(carved, plan, 4.215, 4.285, .03, .085, .06)
     teeth(carved, plan, 4.375, 4.455, .1, .225, .075)
     for k in range(4):
-        put('daisy' if k % 2 else 'rosette', m*(.59+k*.31), 3.985, .08, .148, .19, 1)
+        put('daisy' if k % 2 else 'rosette', m*(.555+k*.33), 4.015, .08, .155, .2, 1)
 
 plate(trim, .08, [(-1.72, lintel), (1.72, lintel), (1.72, 4.46), (-1.72, 4.46)])
 trim.add([(-1.72, lintel, -.9), (1.72, lintel, -.9), (1.72, lintel, .08), (-1.72, lintel, .08)], [[0, 1, 2, 3]])
 # Bracket: steps that shrink downwards, then six rows of small blocks.
-steps = [(3.78, .24, .2), (3.86, .27, .24), (3.88, .31, .28), (3.95, .32, .3), (3.97, .36, .34), (4.05, .37, .36), (4.07, .42, .4),
-         (4.17, .43, .42), (4.19, .46, .46), (4.25, .46, .46), (4.27, .5, .5), (4.38, .51, .52), (4.4, .56, .56), (4.46, .57, .57)]
+steps = [(3.76, .24, .2), (3.83, .27, .24), (3.85, .31, .28), (3.91, .32, .3), (3.93, .36, .34), (4.0, .37, .36), (4.02, .42, .4),
+         (4.11, .43, .42), (4.13, .46, .46), (4.19, .46, .46), (4.21, .5, .5), (4.32, .51, .52), (4.34, .56, .56), (4.4, .57, .57)]
 grid(trim, [[(-h, y, .06), (-h, y, .08+d), (h, y, .08+d), (h, y, .06)] for y, h, d in steps])
-trim.add([(-.57, 4.46, .06), (-.57, 4.46, .65), (.57, 4.46, .65), (.57, 4.46, .06)], [[0, 1, 2, 3]])
-teeth(carved, returns(-.5, .5, 0, .57), 4.285, 4.385, -.02, .075, .08)
-grid(trim, [[(-h, y, .06), (-h, y, .08+d), (h, y, .08+d), (h, y, .06)] for y, h, d in ((3.15, .13, .09), (3.8, .23, .17))])
-trim.add([(-.13, 3.15, .06), (.13, 3.15, .06), (.13, 3.15, .17), (-.13, 3.15, .17)], [[0, 1, 2, 3]])
+trim.add([(-.57, 4.4, .06), (-.57, 4.4, .65), (.57, 4.4, .65), (.57, 4.4, .06)], [[0, 1, 2, 3]])
+teeth(carved, returns(-.5, .5, 0, .57), 4.225, 4.325, -.02, .075, .08)
+grid(trim, [[(-h, y, .06), (-h, y, .08+d), (h, y, .08+d), (h, y, .06)] for y, h, d in ((3.15, .16, .09), (3.78, .22, .17))])
+trim.add([(-.16, 3.15, .06), (.16, 3.15, .06), (.16, 3.15, .17), (-.16, 3.15, .17)], [[0, 1, 2, 3]])
 for k in range(6):
     y = 3.17+k*.102
-    h, d = .13+.1*(y-3.15)/.65, .17+.08*(y-3.15)/.65
+    h, d = .16+.06*(y-3.15)/.63, .17+.08*(y-3.15)/.65
     for j in range(5):
         a = -h+2*h*j/5
-        o = .045 if (j+k) % 2 else .012
+        o = .075 if (j+k) % 2 else .035
         block(carved, a+.004, a+2*h/5-.004, y, y+.092, d-.02, d+o)
 # Small head on the edge of the bracket.
-disc(relief, .6, .15, (0, 4.4), .085, .11, 10)
-disc(relief, .7, .1, (0, 4.38), .02, .045, 6)
+disc(relief, .6, .15, (0, 4.34), .085, .11, 10)
+disc(relief, .7, .1, (0, 4.32), .02, .045, 6)
 for m in (-1, 1):
-    disc(relief, .6, .1, (m*.12, 4.45), .07, .05, 8)
-    disc(relief, .7, .055, (m*.034, 4.425), .016, .012, 6)
+    disc(relief, .6, .1, (m*.12, 4.39), .07, .05, 8)
+    disc(relief, .7, .055, (m*.034, 4.365), .016, .012, 6)
 
 # Tympanum and the hood over it.
-cy, r = 4.79, 1.77
+cy, r = 4.89, 1.755
 n = 26
 half = [(r*cos(pi*k/n), cy+r*sin(pi*k/n)) for k in range(n+1)]
 plate(trim, .02, [(-r, 4.44), (r, 4.44), *half])
 for kind, *rest in PAIR+ONE:
     copies = (1, -1) if (kind, *rest) in PAIR else (1,)
-    rest[1 if kind == 'tube' else 0] *= 1.25
+    rest[1 if kind == 'tube' else 0] *= 1.2
     for m in copies:
         if kind == 'puff':
             puff(relief, .02, rest[0], [(m*x, y) for x, y in rest[1]])
@@ -221,10 +223,10 @@ for kind, *rest in PAIR+ONE:
             disc(relief, .02, rest[0], (m*rest[1][0], rest[1][1]), rest[2], rest[3])
 
 # The hood follows the arch, then turns out into two sloping ears. It is open at the top.
-gap = math.radians(20)
-base = [(r*sin(a), cy+r*cos(a)) for a in (gap+(math.radians(75)-gap)*k/12 for k in range(13))]
-base += [(2.42, 4.6)]
-profile = [(-.02, 0), (-.02, .1), (.04, .13), (.08, .22), (.18, .25), (.22, .33), (.32, .37), (.36, .47), (.48, .52), (.53, .5), (.53, -.05)]
+gap = math.radians(21.5)
+base = [(r*sin(a), cy+r*cos(a)) for a in (gap+(math.radians(78)-gap)*k/12 for k in range(13))]
+base += [(2.37, 4.69)]
+profile = [(-.02, 0), (-.02, .1), (.04, .13), (.08, .22), (.16, .25), (.19, .33), (.27, .37), (.31, .47), (.41, .52), (.45, .5), (.45, -.05)]
 
 
 def along(m):
@@ -251,7 +253,7 @@ for m in (-1, 1):
         cap = [(x+o*u, y+o*v, z) for o, z in profile]+[(x, y, -.05)]
         trim.add(cap, [list(range(len(cap)))[::-1 if (k == 0) == (m > 0) else 1]])
     # Leaves along its two carved bands.
-    for o0, o1, z, h, step in ((.09, .175, .235, .035, .075), (.37, .475, .49, .04, .08)):
+    for o0, o1, z, h, step in ((.085, .158, .235, .035, .075), (.315, .405, .49, .04, .08)):
         for (x0, y0, u0, v0), (x1, y1, u1, v1) in zip(row, row[1:]):
             d = math.hypot(x1+o1*u1-x0-o1*u0, y1+o1*v1-y0-o1*v0)
             for j in range(count := max(1, round(d/step))):
@@ -265,28 +267,28 @@ for m in (-1, 1):
                 carved.add([(a, b, z-.03) for a, b in q]+[(a, b, z+h) for a, b in mid],
                            [[4, 5, 6, 7]]+[[i, (i+1) % 4, 4+(i+1) % 4, 4+i] for i in range(4)])
     # Stone between the ear and the moulding below, with a simple leaf.
-    s = [(1.7, 4.44), (2.26, 4.44), (2.26, 4.78), (1.78, 5.12), (1.7, 5.12)]
+    s = [(1.7, 4.44), (2.27, 4.44), (2.27, 4.84), (1.8, 5.22), (1.7, 5.22)]
     s = s if m > 0 else [(-x, y) for x, y in s[::-1]]
     plate(trim, .16, s)
-    ring = [(m*2.26, 4.44), (m*2.26, 4.78)]
+    ring = [(m*2.27, 4.44), (m*2.27, 4.84)]
     trim.add([(x, y, z) for z in (0, .16) for x, y in ring], [[0, 1, 3, 2][::-m]])
-    trim.add([(m*1.7, y, z) for z in (.0, .16) for y in (4.44, 5.12)], [[0, 1, 3, 2][::m]])
+    trim.add([(m*1.7, y, z) for z in (.0, .16) for y in (4.44, 5.22)], [[0, 1, 3, 2][::m]])
     tube(relief, .09, .16, .05, [(m*1.84, 4.56), (m*1.95, 4.72), (m*1.86, 4.88)])
     tube(relief, .09, .16, .05, [(m*2.18, 4.56), (m*2.06, 4.66), (m*1.95, 4.82)])
     # Scrolls beside the open top. They point to the street.
     for z0, z1, q in ((-.35, .34, .135),):
-        c = (m*.53, 6.97)
+        c = (m*.52, 7.0)
         turn = [(c[0]+q*cos(2*pi*k/12), c[1]+q*sin(2*pi*k/12)) for k in range(12)]
         grid(trim, [[(x, y, z) for x, y in turn[::-1]] for z in (z0, z1)][::-1], True)
         trim.add([(x, y, z1) for x, y in turn], [list(range(12))])
         disc(relief, z1, .04, c, .1, .1, 10)
         disc(relief, z1, .08, c, .045, .045, 8)
-    puff(relief, .02, .1, [(m*.3, 6.64), (m*.3, 6.86), (m*.66, 6.74), (m*.66, 6.44)])
+    puff(relief, .02, .1, [(m*.27, 6.63), (m*.27, 6.86), (m*.66, 6.74), (m*.66, 6.52)])
     put('rosette', m*.47, 6.68, .1, .135, .135, 1)
 
 # Block in the middle with a face under a shell.
-block(trim, -.28, .28, 6.56, 7.14, -.4, .16)
-block(trim, -.33, .33, 7.12, 7.2, -.45, .2)
+block(trim, -.26, .26, 6.56, 7.14, -.4, .16)
+block(trim, -.31, .31, 7.12, 7.2, -.45, .2)
 disc(relief, .16, .06, (0, 6.76), .08, .11, 10)
 for a in (-60, -36, -12, 12, 36, 60):
     a = math.radians(a)
@@ -294,7 +296,7 @@ for a in (-60, -36, -12, 12, 36, 60):
 for m in (-1, 1):
     tube(relief, .06, .16, .04, [(m*.1, 6.62), (m*.2, 6.64), (m*.24, 6.74), (m*.17, 6.78)])
 # Stone behind the doorway: a round-topped mass that rises above the wall.
-R = 2.2
+R = 2.13
 mass = [(R*cos(pi*k/20), cy+R*sin(pi*k/20)) for k in range(21)]
 mass = [(1.7, cy), *[(x, y) for x, y in mass if abs(x) < 2.15], (-1.7, cy)]
 plate(trim, 0, mass)
@@ -304,11 +306,11 @@ trim.add([(x, y, -1.05) for x, y, _ in t.points], [q[::-1] for q in t.faces])
 ring = mass[1:-1]
 grid(trim, [[(x, y, 0) for x, y in ring[::-1]], [(x, y, -1.05) for x, y in ring[::-1]]])
 for m in (-1, 1):
-    x0, x1 = sorted((m*1.8, m*2.46))
+    x0, x1 = sorted((m*1.89, m*2.43))
     block(trim, x0, x1, 5.3, 6.42, -.72, .1)
     block(trim, x0-.04, x1+.04, 6.4, 6.47, -.76, .14)
-    put('finial', m*2.13, 6.46, -.3, 1)
-put('finial', 0, 7.19, -.12, 1.08)
+    put('finial', m*2.1, 6.46, -.14, .92)
+put('finial', 0, 7.19, -.1, 1.05)
 turned('finial', [(0, .27), (.04, .27), (.06, .2), (.16, .2), (.18, .25), (.22, .25), (.24, .17), (.3, .2), (.4, .22), (.44, .17), (.45, .09), (.52, .11), (.58, .04)], 4, 'dressed', turn=pi/4)
 flower('daisy', 1, 12, .06)
 flower('rosette', 1, 7, .06)
@@ -348,7 +350,7 @@ for k in range(10):
     block(iron, gate_x+gate_r+.1, gate_x+gate_r+.125, .06, 2.12, z-.012, z+.012)
 # Lantern under a small crown of straps.
 s = Shape()
-lx, lz = -.1, -2.6
+lx, lz = -.26, -2.6
 for y0, y1, r0, r1 in ((2.2, 2.26, .1, .17), (2.26, 2.55, .17, .21), (2.55, 2.68, .23, .12)):
     grid(s, [[(lx+q*sin(2*pi*k/6), y, lz+q*cos(2*pi*k/6)) for k in range(6)] for y, q in ((y0, r0), (y1, r1))], True)
 s.add([(lx+.1*sin(2*pi*k/6), 2.2, lz+.1*cos(2*pi*k/6)) for k in range(6)], [list(range(6))[::-1]])
@@ -369,14 +371,14 @@ tall = 5.75
 
 
 def patio_window(x):
-    w, y0, y1 = .68, .79, 2.6
+    w, y0, y1 = .6, .6, 2.45
     h = rect(x-w, x+w, y0, y1)
-    face = rect(x-.98, x+.98, .7, 3.2)
+    face = rect(x-.98, x+.98, .5, 2.95)
     plate(white, .06, face, h)
     rim(white, face, 0, .06)
     reveal(white, h, -.35, .06)
     plate(dark, -.34, h)
-    for y, q in ((3.16, [(0, 0), (.03, .05), (.09, .06), (.12, .13), (.18, .15), (.2, -.05)]), (.58, [(0, 0), (.02, .08), (.12, .08), (.14, -.05)])):
+    for y, q in ((2.91, [(0, 0), (.03, .05), (.09, .06), (.12, .13), (.18, .15), (.2, -.05)]), (.38, [(0, 0), (.02, .08), (.12, .08), (.14, -.05)])):
         sweep(white, returns(x-1.02, x+1.02, 0, .06), [(y+a, b) for a, b in q])
     for m in (-1, 1):
         sweep(white, returns(*sorted((x+m*w, x+m*1.0)), .0, .07), [(2.52, 0), (2.55, .05), (2.62, .06), (2.66, .1), (2.7, -.05)])
@@ -397,8 +399,8 @@ def cage(s, x, half, y0, y1, z0, z1, n, m):
         block(s, x+q*half-.01, x+q*half+.01, y0, y1, a-.01, a+.01)
 
 
-centres = (-3.35, .4)
-holes = [rect(x-.9, x+.9, .75, 3.15) for x in centres]
+centres = (-3.6, .6)
+holes = [rect(x-.9, x+.9, .55, 2.9) for x in centres]
 plate(red, f, rect(e, w, foot, tall), *holes)
 a, b = len(white.points), len(dark.points)
 for x in centres:
@@ -406,21 +408,13 @@ for x in centres:
 white.points[a:] = [(x, y, z+f) for x, y, z in white.points[a:]]
 dark.points[b:] = [(x, y, z+f) for x, y, z in dark.points[b:]]
 for x in centres:
-    cage(iron, x, .74, .84, 2.72, f, f+.2, 9, 5)
-# The other three sides, plain, and the arch of the entrance seen from the patio.
+    cage(iron, x, .66, .64, 2.55, f, f+.2, 9, 5)
+# The other three sides. No free photograph shows them, so the arch has no mouldings here.
 red.add([(e, foot, f), (e, foot, n_yard), (e, tall, n_yard), (e, tall, f)], [[1, 0, 3, 2]])
 red.add([(w, foot, n_yard), (w, foot, f), (w, tall, f), (w, tall, n_yard)], [[1, 0, 3, 2]])
 t = Shape()
 plate(t, 0, [(e, foot), (gate_x-gate_r, foot), *arch_in[::-1], (gate_x+gate_r, foot), (w, foot), (w, tall), (e, tall)])
 red.add([(x, y, n_yard) for x, y, _ in t.points], [q[::-1] for q in t.faces])
-t = Shape()
-band(t, -gate_x, spring, -pi/2, pi/2, 20, [(gate_r, 0), (gate_r, .07), (gate_r+.3, .07), (gate_r+.3, 0)])
-for m in (-1, 1):
-    x0, x1 = sorted((-gate_x+m*gate_r, -gate_x+m*(gate_r+.3)))
-    sweep(t, returns(x0, x1, 0, .07), [(foot, 0), (spring-.12, 0), (spring-.1, .06), (spring, .1), (spring+.02, -.02)])
-block(t, -gate_x-.45, -gate_x+.45, 3.95, 4.95, -.02, .1)      # carved shield, plain here
-sweep(t, returns(-gate_x-.55, -gate_x+.55, 0, .1), [(4.92, 0), (4.97, .06), (5.08, .12), (5.1, -.1)])
-white.add([(-x, y, n_yard-z) for x, y, z in t.points], t.faces)
 # Pale coping all round.
 plan = [(e, n_yard), (w, n_yard), (w, f), (e, f)]
 sweep(white, plan, [(tall-.02, 0), (tall+.02, .08), (tall+.12, .1), (tall+.14, -.35), (5.2, -.35)], True)
@@ -455,7 +449,7 @@ for v in windows.values():
                      [[4, 5, 1, 0], [5, 6, 2, 1], [6, 7, 3, 2], [7, 6, 5, 4]])
 
 # Rain spouts: a stone channel on a block. Their carving is plain here.
-for x, y in ((-10.6, 5.76), (-5.15, 5.74), (-3.22, 5.0), (3.22, 5.0), (5.45, 5.74), (10.62, 5.72), (15.2, 5.72)):
+for x, y in ((-10.45, 5.78), (-5.15, 5.74), (-3.23, 4.98), (3.23, 4.98), (5.4, 5.7), (10.7, 5.68), (15.3, 5.66)):
     block(trim, x-.2, x+.2, y, y+.14, -.02, .6)
     for m in (-1, 1):
         block(trim, x+m*.15-.05, x+m*.15+.05, y+.13, y+.3, -.02, .62)

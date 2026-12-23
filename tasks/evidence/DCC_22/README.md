@@ -1,5 +1,7 @@
 # DCC_22 evidence • Casa del Moral in Blender
 
+**Later change:** [DCC_23](../DCC_23/README.md) placed the carving and the sizes again, from photographs in the public domain only. It also made the wall and the doorway warmer and lighter. The pictures, colours, sources, sizes and file numbers below describe the version of DCC_22.
+
 **The house is ready as a module and waits for the step that opens its corner. Nothing in the game uses it yet.** Its doorway and the arrangement of its street front follow the photographs. The carving is simplified. The side wall and the eastern 8 m of the front are plain, because no open photograph shows them.
 
 ![Photographs next to the model, by day and at night, on both renderers](compare.jpg)
