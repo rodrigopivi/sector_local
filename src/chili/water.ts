@@ -77,10 +77,11 @@ function chart(){
   const bump=(t:number)=>Math.max(0,1-t*t)**2
   // Broken crests: an arc open downstream, sharp above and ragged below. They come in reaches.
   const reach=(v:number)=>.5+.3*Math.sin(v/19+1)+.25*Math.sin(v/7.3)
-  for(let i=0;i<3000;i++){
+  const bridge=find(-415.5,-555.7)[1]
+  for(let i=0;i<5200;i++){
     const v=rnd()*path.long,u=(rnd()*2-1)*12
-    if(rnd()>reach(v)+.15)continue
-    const size=.35+1.1*rnd()**2.2,tail=size*(1+1.6*rnd()),bend=(rnd()-.3)*.6/size,power=.45+.55*rnd()
+    if(rnd()>reach(v)+.15+.5*bump((v-bridge)/60))continue
+    const size=.28+.95*rnd()**2.4,tail=size*(1.1+2*rnd()),bend=(rnd()-.4)*.9/size,power=.3+.7*rnd()**1.5
     add(u,v,size*1.2,.5+size*.6,tail+size,(a,d)=>{const e=d-bend*a*a;return power*bump(a/size/1.2)*(e<0?bump(e/.4):bump(e/tail))})
     add(u,v,size*2.4,size*2,size*3,(a,d)=>bump(Math.hypot(a/2.4,(d-size*.5)/3)/size),rough)
   }
@@ -96,8 +97,8 @@ function chart(){
   for(const [a,b,deep] of piers)for(let t=-deep-.1;t<=deep+11;t+=.3)for(const s of [a-.1,b+.1]){
     const past=Math.max(0,t-deep),[x,z]=fromBridge(s+(s<a?1:-1)*-past*.1,t)
     if(toRiver(x,z).bank>.5)continue
-    const [u,v]=find(x,z),fade=(1-past/11)*(.55+.45*rnd())
-    add(u,v,.7,.5,.6,(p,q)=>fade*bump(Math.hypot(p/.7,q/.6)))
+    const [u,v]=find(x,z),fade=(1-past/11)*(.7+.3*rnd())
+    add(u,v,1,.6,.8,(p,q)=>fade*bump(Math.hypot(p,q/.8)))
     if(Math.abs(t+deep)<.3)for(let q=a;q<=b;q+=.3){const [m,n]=find(...fromBridge(q,t));add(m,n,.8,1.1,.5,(c,d)=>bump(Math.hypot(c/.8,d/(d<0?1.1:.5))))}
   }
   const data=new Uint8Array(w*h*4)
@@ -105,7 +106,7 @@ function chart(){
     const lap=.4+.35*Math.sin(j*.13)+.35*Math.sin(j*.047+2)
     for(let i=0;i<w;i++){
       const k=j*w+i,[x,z]=place((i+.5)/w*2*half-half,(j+.5)/h*path.long),{bank}=toRiver(x,z),shore=Math.max(0,1-Math.abs(bank-.25)/1.1)
-      data[4*k]=255*Math.min(1,Math.max(white[k]!,shore*lap*.75))
+      data[4*k]=255*Math.min(1,Math.max(white[k]!,shore*lap*.7))
       data[4*k+1]=255*Math.min(1,Math.max(shallow[k]!,1-Math.min(1,Math.max(0,-bank)/3.2)))
       data[4*k+2]=255*Math.min(1,rough[k]!)
       data[4*k+3]=255
@@ -138,11 +139,13 @@ export function water({reduced=false}:{reduced?:boolean}={}):Mesh{
   const map=texture(chart(),vec2(p.x.div(2*half).add(.5),p.y.div(path.long)))
   const swell=layer(7.3,9.7,1.5,0),chop=layer(2.9,3.7,2.1,.37),fizz=layer(1.13,1.9,1.7,.71)
   const slope=swell.rg.sub(.5).mul(.34).add(chop.rg.sub(.5).mul(.42)).add(fizz.rg.sub(.5).mul(.26)).mul(map.b.mul(1.1).add(.55))
-  const froth=chop.b.mul(.5).add(fizz.b.mul(.5)),foam=map.r.add(froth.sub(.5).mul(1.1)).smoothstep(.36,.78).mul(map.r.smoothstep(.04,.3))
+  // The ripples tear the standing breaks into strands. Loose caps ride on the biggest of them.
+  const froth=chop.b.mul(.4).add(fizz.b.mul(.6)).sub(.5),caps=chop.b.mul(.6).add(swell.b.mul(.4)).smoothstep(.68,.92).mul(map.b.mul(.4).add(.08))
+  const foam=map.r.mul(.66).add(froth.mul(1.7)).smoothstep(.25,.72).mul(map.r.smoothstep(.02,.35)).add(caps).clamp(0,1)
   const flow=attribute('flow','vec2'),out=vec2(flow.y,flow.x.negate()),tilt=out.mul(slope.x).add(flow.mul(slope.y))
   const normal=vec3(tilt.x.negate(),1,tilt.y.negate()).normalize(),eye=cameraPosition.sub(positionWorld).normalize()
-  const fresnel=normal.dot(eye).clamp(0,1).oneMinus().pow(4).mul(.9).add(.05)
-  const deep=mix(vec3(.022,.042,.034),vec3(.075,.085,.05),map.g).mul(swell.b.mul(.7).add(.65)),sky=vec3(.36,.45,.52)
+  const fresnel=normal.dot(eye).clamp(0,1).oneMinus().pow(4).mul(.66).add(.04)
+  const deep=mix(vec3(.024,.054,.033),vec3(.078,.1,.045),map.g).mul(swell.b.mul(.7).add(.65)),sky=vec3(.27,.37,.38)
   m.colorNode=mix(mix(deep,sky,fresnel),vec3(.78,.81,.8),foam.mul(.92))
   m.roughnessNode=mix(.2,.85,foam)
   m.normalNode=cameraViewMatrix.mul(vec4(normal,0)).xyz.normalize()

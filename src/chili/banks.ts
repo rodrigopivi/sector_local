@@ -141,27 +141,32 @@ function ground(from:number,to:number,step:number){
     const [a,b]=[stops[i-1]!,stops[i]!],middle=(a+b)/2,open=middle<wallStart||middle>wallLine.at(-1)![1]
     s.strip(rows(a,b).map(z=>east(z,open?edge(z,reach,false):(xAt(wallLine,z)+xAt(outside,z))/2)))
   }
-  return s.geometry()
+  // Measure the stones along the slope, or they stretch on a steep bank.
+  const g=s.geometry(),p=g.getAttribute('position'),map=g.getAttribute('uv')
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),z=p.getZ(i),rise=p.getY(i)-waterLevel(z)
+    map.setXY(i,(toRiver(x,z).west?x-rise*.75:x+rise*.45)/5,z/5)
+  }
+  return g
 }
-/** Rounded stones seen from above, 5 m wide: slope, tone and height. */
+/** Rounded stones seen from above, 5 m wide, lying over each other: slope, tone and height. */
 function pebbles(){
-  const n=512,cells=15,rnd=dice(78),data=new Uint8Array(n*n*4),height=new Float32Array(n*n)
-  const seeds=Array.from({length:cells*cells},()=>[rnd(),rnd(),.72+.6*rnd(),rnd()] as const)
+  const n=512,cells=16,rnd=dice(78),data=new Uint8Array(n*n*4),height=new Float32Array(n*n)
+  const seeds=Array.from({length:cells*cells*2},(_,i)=>{const r=i%2?.3+.2*rnd():.42+.42*rnd()**2;return [rnd(),rnd(),r,rnd(),.75+.5*rnd(),(rnd()-.5)*.5-(i%2?.18:0)] as const})
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const x=i/n*cells,y=j/n*cells,cx=Math.floor(x),cy=Math.floor(y)
-    let a=9,b=9,tone=0
-    for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){
-      const [p,q,w,t]=seeds[((cy+v+cells)%cells)*cells+(cx+u+cells)%cells]!,d=Math.hypot(cx+u+p-x,cy+v+q-y)*w
-      if(d<a){b=a;a=d;tone=t}else if(d<b)b=d
+    let top=-.35,tone=0
+    for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++)for(let c=0;c<2;c++){
+      const [p,q,r,t,long,lift]=seeds[(((cy+v+cells)%cells)*cells+(cx+u+cells)%cells)*2+c]!
+      const d=(((cx+u+p-x)*long)**2+((cy+v+q-y)/long)**2)/r/r
+      if(d<1){const h=lift*.5+Math.sqrt(1-d)*r*1.1;if(h>top){top=h;tone=t}}
     }
-    const k=j*n+i,rim=Math.min(1,(b-a)*2.4)
-    height[k]=Math.sqrt(1-(1-rim)**2)
-    data[4*k+2]=255*tone
+    height[j*n+i]=Math.max(0,Math.min(1,(top+.35)/1.1));data[4*(j*n+i)+2]=255*tone
   }
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const at=(x:number,y:number)=>height[((y+n)%n)*n+(x+n)%n]!,k=j*n+i
-    data[4*k]=127.5+Math.max(-1,Math.min(1,(at(i-2,j)-at(i+2,j))*1.7))*127
-    data[4*k+1]=127.5+Math.max(-1,Math.min(1,(at(i,j-2)-at(i,j+2))*1.7))*127
+    data[4*k]=127.5+Math.max(-1,Math.min(1,(at(i-1,j)-at(i+1,j))*4.5))*127
+    data[4*k+1]=127.5+Math.max(-1,Math.min(1,(at(i,j-1)-at(i,j+1))*4.5))*127
     data[4*k+3]=255*height[k]!
   }
   const map=new DataTexture(data,n,n)
@@ -177,8 +182,8 @@ function pebbles(){
 function bed(){
   const m=new MeshStandardNodeMaterial({metalness:0}),p=positionWorld,above=p.y.sub(level(p.z))
   const cloud=texture(arcadeGrain,p.xz.mul(.0009)).r,fine=texture(arcadeGrain,p.xz.mul(.031)).r,tuft=texture(arcadeGrain,p.xz.mul(.0071)).r
-  const cell=texture(pebbles(),p.xz.mul(.2)),stony=above.add(cloud.mul(4)).sub(tuft.mul(1.6)).smoothstep(4.6,7.4).oneMinus()
-  const rock=mix(vec3(.2,.185,.17),vec3(.4,.36,.33),cell.b).mul(cell.a.mul(.85).add(.15)),dust=mix(vec3(.27,.23,.17),vec3(.37,.32,.25),fine)
+  const cell=texture(pebbles(),uv()),stony=above.add(cloud.mul(4)).sub(tuft.mul(1.6)).smoothstep(4.6,7.4).oneMinus()
+  const rock=mix(vec3(.23,.21,.195),vec3(.45,.41,.375),cell.b).mul(cell.a.smoothstep(.12,.72).mul(.9).add(.1)),dust=mix(vec3(.27,.23,.17),vec3(.37,.32,.25),fine)
   const grass=mix(vec3(.11,.135,.045),vec3(.24,.235,.1),fine),wild=tuft.mul(.7).add(cloud.mul(.5)).smoothstep(.45,.75)
   const wet=above.add(fine.mul(.25)).smoothstep(.15,.6).oneMinus()
   m.colorNode=mix(mix(dust,grass,wild),rock,stony).mul(fine.mul(.24).add(.86)).mul(wet.mul(-.55).add(1))
@@ -199,14 +204,14 @@ export const stones:readonly Stone[]=(()=>{
     if(bank>(west?reach-r:80)||!clear(x,z,r)||onAvenue(x,z))return
     if(!west&&bank>0&&wallGap(x,z)<r*1.15)return
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of grid.get(key(x+i*1.7,z+j*1.7))??[])if(Math.hypot(o.x-x,o.z-z)<(o.r+r)*pack)return
-    const wet=bank<0,stone={x,z,r,wet,y:wet?waterLevel(z)-r*(.05+.3*rnd()):land(x,z)+r*(.18+.25*rnd())},k=key(x,z)
+    const wet=bank<0,stone={x,z,r,wet,y:wet?waterLevel(z)-r*(.05+.3*rnd()):land(x,z)+r*(.02+.28*rnd())},k=key(x,z)
     out.push(stone);grid.set(k,[...grid.get(k)??[],stone])
   }
   /** Along both edges, thinning away from the water. */
   function heap(tries:number,a:number,b:number,from:number,to:number,fall:number){
     for(let i=0;i<tries;i++){
       const z=from+(to-from)*rnd(),west=rnd()<.5,bank=.1-fall*Math.log(1-rnd()*.96),r=(a+(b-a)*rnd()**1.6)/2
-      put(edge(z,bank,west),z,r,.8)
+      put(edge(z,bank,west),z,r,.74)
     }
   }
   function midstream(count:number,a:number,b:number,from:number,to:number){
@@ -218,8 +223,8 @@ export const stones:readonly Stone[]=(()=>{
   midstream(60,.5,1.5,-625,-490);midstream(40,.8,1.6,range.north,-630);midstream(46,.8,1.6,-488,range.south)
   // The gravel bar below the middle pillar, as in the 2025 photograph.
   for(let i=0;i<26;i++){const [x,z]=fromBridge(-22+2.2*(rnd()-.5)*(1+i/26),14+8*(rnd()-.5));put(x,z,.16+.34*rnd()**2,.85)}
-  heap(420,1.05,1.6,-628,-490,5);heap(900,.7,1.05,-625,-492,5);heap(1200,.4,.7,-605,-505,4);heap(500,.2,.4,-585,-528,3)
-  heap(1100,.9,1.6,range.north,-630,4.5);heap(1300,.9,1.6,-486,range.south,5)
+  heap(560,1.05,1.7,-629,-489,4);heap(1500,.66,1.05,-628,-489,5);heap(1500,.42,.66,-610,-500,4);heap(1300,.22,.42,-588,-520,3)
+  heap(1500,.9,1.7,range.north,-630,4.5);heap(1700,.9,1.7,-487,range.south,5)
   return out
 })()
 /** A river stone: a ball with a few worn sides, open underneath. */
@@ -235,20 +240,26 @@ function pebble(detail:number,seed:number){
   }
   g.computeVertexNormals()
   const index=Array.from(g.index!.array),keep:number[]=[]
-  for(let i=0;i<index.length;i+=3)if([0,1,2].some(k=>p.getY(index[i+k]!)>-.42))keep.push(...index.slice(i,i+3))
+  for(let i=0;i<index.length;i+=3)if([0,1,2].some(k=>p.getY(index[i+k]!)>-.28))keep.push(...index.slice(i,i+3))
   return g.setIndex(keep)
 }
 function boulderFinish(){
   const m=new MeshStandardNodeMaterial({metalness:0}),p=positionWorld
   const plane=vec2(p.x.add(p.y.mul(.63)),p.z.add(p.y.mul(.71))),speck=texture(arcadeGrain,plane.mul(.21)).r,blotch=texture(arcadeGrain,plane.mul(.017)).r
-  const wet=p.y.sub(level(p.z)).add(blotch.mul(.2)).smoothstep(.08,.42).oneMinus(),seat=positionGeometry.y.smoothstep(-.45,.4).mul(.62).add(.38)
+  const wet=p.y.sub(level(p.z)).add(blotch.mul(.2)).smoothstep(.08,.42).oneMinus(),seat=positionGeometry.y.smoothstep(-.3,.45).mul(.62).add(.38)
   m.colorNode=vec3(speck.mul(.42).add(blotch.mul(.5)).add(.54)).mul(seat).mul(wet.mul(-.55).add(1))
   m.roughnessNode=wet.mul(-.5).add(.92)
   return m
 }
 const hues=[0x9c948c,0xa89a92,0x8d8781,0xb3a8a0,0x9f8a82,0x7a7572,0xaca59d,0x94857c,0xb59f8e,0x868380]
+/** Three r180 puts up to 1000 instances in one uniform block, and WebGL 2 may allow only 256. Longer lists reserve 1001, which makes them attributes. */
+function copies(geometry:BufferGeometry,finish:Material,count:number){
+  const mesh=new InstancedMesh(geometry,finish,count>240?Math.max(count,1001):count)
+  mesh.count=count
+  return mesh
+}
 function heapOf(name:string,geometry:BufferGeometry,finish:Material,list:readonly Stone[],shadow:boolean){
-  const mesh=new InstancedMesh(geometry,finish,list.length),pose=new Object3D(),tint=new Color(),rnd=dice(name.length*97+list.length)
+  const mesh=copies(geometry,finish,list.length),pose=new Object3D(),tint=new Color(),rnd=dice(name.length*97+list.length)
   list.forEach(({x,y,z,r},i)=>{
     pose.position.set(x,y,z)
     pose.rotation.set((rnd()-.5)*.6,rnd()*7,(rnd()-.5)*.6)
@@ -270,14 +281,16 @@ export const plants:readonly Plant[]=(()=>{
   const rnd=dice(2078),out:Plant[]=[]
   function put(x:number,z:number,r:number,tree=false){
     const {bank,west}=toRiver(x,z)
-    if(!clear(x,z,r)||onAvenue(x,z)||bank>0&&!west&&wallGap(x,z)<r+.05||out.some(o=>Math.hypot(o.x-x,o.z-z)<(o.r+r)*.55))return
+    if(!clear(x,z,r)||onAvenue(x,z)||bank>0&&!west&&wallGap(x,z)<r+.05||out.some(o=>Math.hypot(o.x-x,o.z-z)<(o.r+r)*.42))return
     out.push({x,z,r,tree,y:Math.max(land(x,z),waterLevel(z)-.05)-.06})
   }
   const row=(n:number,west:boolean,a:number,b:number,z0:number,z1:number,r0:number,r1:number,tree=false)=>{
     for(let i=0;i<n;i++){const z=z0+(z1-z0)*rnd();put(edge(z,a+(b-a)*rnd(),west),z,r0+(r1-r0)*rnd(),tree)}
   }
-  row(3,true,5,11,-600,-566,1.5,1.9,true);row(4,true,5,11,-545,-505,1.4,1.9,true);row(3,false,2,3.4,-546,-505,1.2,1.6,true);row(3,false,2,4,-612,-570,1.1,1.5,true)
-  row(34,true,2.4,12.5,-604,-564,.8,1.6);row(38,true,3,12.5,-547,-496,.8,1.5);row(16,false,1.8,5,-616,-564,.5,1);row(16,false,1.8,7,-546,-494,.5,.95)
+  row(4,true,4,11,-604,-566,1.5,1.9,true);row(5,true,5,11,-545,-500,1.4,1.9,true);row(5,false,1.8,3.2,-546,-505,1,1.4,true);row(4,false,2,4,-616,-568,1.1,1.5,true)
+  row(70,true,1.6,13,-606,-563,.9,2.1);row(80,true,2.5,13,-548,-498,.9,2);row(26,false,1.6,5,-618,-564,.5,1);row(26,false,1.6,7,-546,-492,.5,.95)
+  // Bushes hang over the water beside the west pillar.
+  for(let i=0;i<9;i++){const side=i%3?1:-1,[x,z]=fromBridge(-35.6-1.1*(i%4),side*(9.2+1.5*Math.floor(i/3)+.6*rnd()));put(x,z,1.2+.5*rnd())}
   for(const [s,t,r] of [[-22.3,11.8,.8],[-21.2,13.4,.95],[-22.6,15.2,.7]] as const){const [x,z]=fromBridge(s,t);put(x,z,r)}
   return out
 })()
@@ -290,15 +303,15 @@ function foliage(list:BufferGeometry[],n:number,center:Vector3,r:number,size:num
     aim.position.set(0,0,0)
     aim.lookAt(out.clone().add(new Vector3(rnd()-.5,rnd()*.5,rnd()-.5)))
     aim.rotateZ(rnd()*6)
-    const s=size*(.8+.4*rnd()),card=new PlaneGeometry(s,s,2,1),p=card.getAttribute('position')
-    for(let k=0;k<p.count;k++)p.setZ(k,-Math.abs(p.getX(k))*.35)
-    card.computeVertexNormals()
-    list.push(tintedPart(card.applyQuaternion(aim.quaternion),center.x+out.x*r*.62,center.y+out.y*r*.62,center.z+out.z*r*.62,tints[i%tints.length]!))
+    const s=size*(.7+.6*rnd()),soft=out.clone().add(new Vector3(0,.5,0)).normalize(),card=new PlaneGeometry(s,s).applyQuaternion(aim.quaternion),normal=card.getAttribute('normal')
+    // One soft normal for the card, so that a bush is shaded as a ball.
+    for(let k=0;k<4;k++)normal.setXYZ(k,soft.x,soft.y,soft.z)
+    list.push(tintedPart(card,center.x+out.x*r*.62,center.y+out.y*r*.62,center.z+out.z*r*.62,tints[i%tints.length]!))
   }
 }
 function bush(){
   const parts:BufferGeometry[]=[]
-  foliage(parts,17,new Vector3(0,.12,0),1,.95,5,[0x7f9440,0x5f7a30,0x93a24c,0x6c8436])
+  foliage(parts,30,new Vector3(0,.12,0),1.05,.72,5,[0xb9d25f,0x92b04a,0xd2de72,0x9fbd52,0xc2c268])
   return mergeGeometries(parts)!
 }
 /** A young tree with several thin stems. The middle of the leaf picture is solid and serves as bark. */
@@ -313,13 +326,13 @@ function sapling(){
   for(let i=0;i<4;i++){
     const a=i*1.9,knee=new Vector3(.16*Math.cos(a),.75+.1*i,.16*Math.sin(a)),tip=new Vector3((.4+.07*i)*Math.cos(a),1.35+.24*i,(.4+.07*i)*Math.sin(a))
     stem(new Vector3(.04*Math.cos(a),-.1,.04*Math.sin(a)),knee,.045);stem(knee,tip,.028)
-    foliage(parts,8,tip.add(new Vector3(0,-.12,0)),.55,.62,20+i,[0x8ba04a,0x74903c,0xa1ae58,0x647f35])
-    foliage(parts,3,knee,.4,.45,40+i,[0x8ba04a,0x647f35])
+    foliage(parts,30,tip.add(new Vector3(0,-.12,0)),.62,.34,20+i,[0xb6cc5c,0x98b34a,0xcbd772,0x86a344])
+    foliage(parts,14,knee,.55,.32,40+i,[0xb6cc5c,0x86a344])
   }
   return mergeGeometries(parts)!
 }
 function planted(name:string,geometry:BufferGeometry,finish:Material,list:readonly Plant[],scale:number){
-  const mesh=new InstancedMesh(geometry,finish,list.length),pose=new Object3D(),tint=new Color(),rnd=dice(list.length+7)
+  const mesh=copies(geometry,finish,list.length),pose=new Object3D(),tint=new Color(),rnd=dice(list.length+7)
   list.forEach(({x,y,z,r},i)=>{
     pose.position.set(x,y,z)
     pose.rotation.y=rnd()*7
@@ -354,11 +367,14 @@ export function banks(stone:MeshStandardMaterial):Group{
   wall.name='Chili · muro de La Marina'
   wall.castShadow=wall.receiveShadow=true
   root.add(wall)
-  const here=stones.filter(s=>s.z>-630&&s.z<-488),small=here.filter(s=>s.r<=.44)
+  // The finest shape only where somebody can come close: beside the avenue near the bridge.
+  const here=stones.filter(s=>s.z>-630&&s.z<-488),off=(s:Stone)=>Math.abs(s.z-mid),east=(s:Stone)=>s.x>-412
+  const large=here.filter(s=>s.r>.4&&east(s)&&off(s)<52),rest=here.filter(s=>!large.includes(s))
+  const middle=rest.filter(s=>s.r>(east(s)?.29:.41)&&off(s)<58),small=rest.filter(s=>!middle.includes(s))
   root.add(
-    heapOf('Chili · cantos grandes',pebble(2,3),rock,here.filter(s=>s.r>.44),true),
-    heapOf('Chili · cantos redondos',pebble(1,8),rock,small.filter((_,i)=>i%2===0),true),
-    heapOf('Chili · cantos planos',pebble(1,15),rock,small.filter((_,i)=>i%2===1),true),
+    heapOf('Chili · cantos grandes',pebble(2,3),rock,large,true),
+    heapOf('Chili · cantos redondos',pebble(1,8),rock,middle,true),
+    heapOf('Chili · cantos menudos',pebble(0,15),rock,small,true),
     heapOf('Chili · cantos norte',pebble(0,3),rock,stones.filter(s=>s.z<=-630),false),
     heapOf('Chili · cantos sur',pebble(0,3),rock,stones.filter(s=>s.z>=-488),false))
   const leaves=vegetation(leafMap(),.2)
