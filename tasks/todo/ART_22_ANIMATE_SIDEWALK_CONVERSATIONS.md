@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ART_21
 Priority: optional
 Owner: unassigned
-Writes: src/pedestrians.ts, src/life/gestures.ts, tests/art_22.test.mjs, tasks/evidence/ART_22
+Writes: src/pedestrians.ts, src/life/gestures.ts, src/life/conversations.ts, src/sanFrancisco/route.ts, tests/art_22.test.mjs, tasks/evidence/ART_22
 Blocked by: none
 
 ## Outcome
@@ -12,6 +12,8 @@ Blocked by: none
 Connect the planner to existing residents on San Francisco and Santa Catalina. Give speakers and listeners distinct gaze, weight and hand motion.
 
 [City Immersion](../CITY_IMMERSION.md) · Living City · Suggested for Codex. Use ART_15 diner gestures and ART_18 walkers as the starting point.
+
+Follow the integration steps in the [ART_21 report](../evidence/ART_21/README.md). Stage one trio on the San Francisco cobbles, because chance never forms one there. Start after ART_30 has released `src/pedestrians.ts`.
 
 ## Acceptance
 
