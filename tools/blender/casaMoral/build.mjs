@@ -11,7 +11,7 @@ const at=p=>fileURLToPath(new URL(p,import.meta.url)),hash=b=>createHash('sha256
 const kits=['house'],recipe=name=>at(`../../../assets-source/blender/architecture/casaMoral/${name}.py`),target=name=>at(`../../../src/casaMoral/${name}.json`)
 const pin=JSON.parse(readFileSync(at('../bootstrap/pin.json'))),binary=process.env.BLENDER_BIN??'/Applications/Blender.app/Contents/MacOS/Blender'
 if(hash(readFileSync(binary))!==pin.executableSha256)throw Error('Blender executable mismatch. Expected '+pin.release)
-const scratch=at('../../../qa-output/DCC_22');mkdirSync(scratch,{recursive:true})
+const scratch=at('../../../qa-output/DCC_23');mkdirSync(scratch,{recursive:true})
 function build(name){
   const dir=mkdtempSync(join(scratch,'build-')),env={HOME:dir,TMPDIR:dir,PATH:'/usr/bin:/bin',PYTHONDONTWRITEBYTECODE:'1',BLENDER_USER_RESOURCES:join(dir,'user'),LC_ALL:'C'}
   const run=spawnSync(binary,['--background','--factory-startup','--disable-autoexec','--offline-mode','--python-exit-code','7','--python',recipe(name),'--',dir],{cwd:dir,env,encoding:'utf8',timeout:90000})
