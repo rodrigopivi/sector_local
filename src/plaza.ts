@@ -14,6 +14,7 @@ import { cathedralLift } from './elevations'
 import {cobbles,cathedralPaving,passagePaving,parkPaving} from './terraces'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
+import type { MeshStandardNodeMaterial } from 'three/webgpu'
 import { districtPools, passagePools, pathPools } from './fixtureLight'
 import { municipalFlag } from './municipalFlag'
 import { slabPaving, slabSpan, weathered } from './stone'
@@ -102,11 +103,11 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   }
   // ENV_60. The ordinary map never loads the room behind the cafe door. Open
   // the floor and the walls before anything asks for them.
-  const indoors=interiors?await import('./interiors/doors').catch(()=>{
+  const indoors=interiors?await import('./interiors/cafe').catch(()=>{
     document.body.dataset.interiors='fallback'
     return undefined
   }):undefined
-  const cafe=indoors?.openCafe()
+  const cafe=indoors?.furnishedCafe()
   openThreshold(cafe?.threshold)
   // ENV_69. The ordinary map never loads the open street.
   const open=opened?await import('./jerusalen/build'):undefined
@@ -114,13 +115,18 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const market=marketBuildings(sillar,stock)
   furnish(market.group,garden.kit,garden.plantTrees)
   const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[])])
-  slabs.emissiveNode=pathPools().add(pools)
+  // ENV_61. The open cafe door lights the paving before it.
+  slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
   const barriers=roadBarriers()
   const town=streets(sillar,!!cafe)
   scene.add(market.group,town,barriers,avenue.group,west.group,cross.group)
-  const room=cafe&&indoors!.buildCafe(cafe,scene,sillar,slabs,(town.getObjectByName('Pasaje de la Catedral') as Mesh).material as MeshStandardMaterial)
-  if(room)scene.add(room)
+  const front=(town.getObjectByName('Pasaje de la Catedral') as Mesh).material as MeshStandardNodeMaterial
+  const room=cafe&&indoors!.buildCafe(cafe,scene,sillar,slabs,front)
+  if(room){
+    front.emissiveNode=(front.emissiveNode as ReturnType<typeof passagePools>).add(indoors!.reveal())
+    scene.add(room)
+  }
   if(jerusalen)scene.add(jerusalen.group)
   // At pedestrian height the Cathedral and the eastern arcade hide the
   // entire district from the square. Keep the Flores axis, approach and
@@ -218,7 +224,9 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   pavedSurface(parkPaving())
   pavedSurface(passagePaving())
   pavedSurface(sidewalkPaving())
-  scene.add(passageDining())
+  const terrace=passageDining()
+  scene.add(terrace)
+  if(room)indoors!.furnish(room,terrace,scene)
   scene.add(garden.root)
   // ART_20: bicycles on the kerbside furniture rows, one draw.
   const floor=groundSampler()
@@ -323,7 +331,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   async function loadRain(compile?:(objects:Object3D[])=>Promise<void>){
     const {createRain,prepareRain}=await import('./rain')
     const prepared=await prepareRain()
-    rain=createRain(scene,slabs,street,detailed,{camera,cathedralFrame},prepared)
+    rain=createRain(scene,slabs,street,detailed,{camera,cathedralFrame},prepared,indoors?.doorImage())
     rain.animate(seconds)
     if(compile)ready=rain.prepare(compile).catch(error=>console.warn('Preparación de lluvia',error))
   }
