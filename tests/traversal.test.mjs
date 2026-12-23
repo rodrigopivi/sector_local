@@ -131,8 +131,8 @@ test('both lateral Cathedral entrances allow returning through the gates',()=>{
 })
 
 test('diagonal sprints into the four street corners leave a clear return',()=>{
-  // The fourth is the railing of La Compañía beside its rail (ENV_74).
-  for(const [x,z] of [[-61.9,-74],[71.6,-72],[-56,57],[78,64]]){
+  // The third is the rail of La Merced, now that Bolognesi is open (ENV_86). The fourth is the railing of La Compañía beside its rail (ENV_74).
+  for(const [x,z] of [[-61.9,-74],[71.6,-72],[-56,64],[78,64]]){
     const sx=Math.sign(x),sz=Math.sign(z)
     const start={x:x-sx*4,z:z-sz*4}
     const p=player(start)

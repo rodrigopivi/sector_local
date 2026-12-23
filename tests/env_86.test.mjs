@@ -53,6 +53,12 @@ test('both sidewalks lead from the plaza to Cruz Verde, and rails close the stre
     assert.ok(Math.abs(p-at)<3&&(dz?p<at:p>at),String(p))
   }
 })
+test('the short return behind the church stops a walker',()=>{
+  const w=t.createTraversal(bays,floor,{x:-175.4,z:-4})
+  for(let k=0;k<300;k++)w.step(1/60,0,1,true)
+  assert.ok(w.feet.z<-2||w.feet.x<-175.9,`${w.feet.x} ${w.feet.z}`)
+  assert.notEqual(t.groundSampler()(w.feet),undefined)
+})
 test('Bolognesi falls from the plaza without a step',()=>{
   const g=t.groundSampler()
   let y=g({x:-60,z:54})
