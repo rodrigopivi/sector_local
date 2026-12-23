@@ -1,0 +1,25 @@
+{
+  "note": "Metres. s runs east along the bridge from the middle of arch 4, the one over the western road of La Marina. Levels are measured from the road at the EAST end of the bridge (s 27.89), where the street from the plaza arrives. The bridge itself rises towards the west, see deck. Source and confidence of each value: README.md",
+  "axis": {"origin": [-504.3, 53.09], "to": [-476.4, 54.77]},
+  "ends": [-47.11, 27.89],
+  "riverArches": [[-45.44, -37.41], [-32.43, -24.35], [-19.22, -10.33]],
+  "roadArches": [[-4.49, 4.49], [10.29, 19.34]],
+  "walkArch": [24.84, 27.14],
+  "crowns": [-1.05, -1.05, -1.05, -0.67, -0.82, -4.27],
+  "springings": [-5.07, -5.09, -5.5, -5.16, -5.35, -5.42],
+  "brickArch": 2,
+  "width": {"outside": 9.15, "betweenRailings": 9.0, "roadway": 5.5, "sidewalk": 1.75, "masonry": 8.45},
+  "towers": {"south": [[-24.35, -19.22], [-10.33, -4.49]], "beyondWall": 1.35, "railingBeyond": 1.6},
+  "deck": [[-47.11, 1.75], [-46.0, 1.72], [-28.2, 1.24], [-10.5, 0.43], [-4.0, 0.25], [9.4, 0.15], [27.89, 0]],
+  "sidewalkHeight": 0.15,
+  "railingHeight": 1.05,
+  "lamps": {"s": [-46.0, -28.2, -10.5, 9.4, 27.4], "top": 4.65},
+  "levels": {"road": 0, "laMarinaWest": -7.9, "laMarinaEast": -7.9, "riverWallTop": -6.4, "water": -11.4, "riverbed": -12.3},
+  "riverWall": -8.3,
+  "approach": {
+    "note": "ESTIMATES. y is measured from the street at the corner of the plaza (X -55, Z 55). Bridge road east end is y -16.0, error about 3 m. Points are plaza metres [X, Z, y].",
+    "calleBolognesi": [[-55, 55, 0], [-124, 54, -3.6], [-179, 54, -6.3], [-273, 54, -10.7], [-390, 52.8, -14.2], [-477.5, 54.7, -16.0]],
+    "laMarina": [[-453, -87, -22.4], [-472, -25, -23.0], [-489, 41, -23.8], [-489, 54, -23.9], [-487, 92, -24.5]],
+    "laMarinaWestRoad": [[-469, -107, -22.1], [-491, -31, -22.9], [-504.5, 53, -23.9], [-504, 80, -24.3]]
+  }
+}
