@@ -22,7 +22,7 @@ The pictures come from a test page with the bridge, plain ground and the key, sk
 - Geometry and instances: 0.65 MB. Three generated textures: about 3 MB with their smaller copies (calculated, not measured).
 - Shadows draw the wall, the three near groups of stones, the bushes and the small trees again. The far stones cast none.
 - Building both modules takes about 0.5 s on the Mac used here, before the first frame.
-- In 0.7 s the moving water changed 71% of the pixels in the lower part of the view, and 0% with reduced motion, on both renderers.
+- In 0.7 s the moving water changed about 69% of the pixels in the lower part of the view, and 0% with reduced motion, on both renderers.
 - `tests/env_78.test.mjs` checks every corner of every stone and leaf against the avenue, the bridge and its pillars, the wall against the outline, the ground against `land()`, repeatability and the budget.
 
 ## Estimated and invented

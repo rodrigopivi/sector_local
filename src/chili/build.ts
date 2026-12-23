@@ -130,7 +130,7 @@ export function marina(){
   ribbon(rows,[paint.walk,paint.walk,...Array.from({length:6},()=>paint.grass),paint.walk,paint.walk])
   // The way down and the top of both roads.
   const open=(x:number,z:number)=>{
-    const C=near('connector',x,z),E=near('east',x,z),W=near('west',x,z),out=.15
+    const C=near('connector',x,z),E=near('east',x,z),W=near('west',x,z),out=Math.hypot(x+256.4,z+617.2)<4?.5:.15
     return Math.max(northEdge(x)-.02<z?1:-1,Math.min(C.d-widths.connector-out,Math.max(E.side>0?E.d-widths.park-out:-9,W.side<0?W.d-widths.river-out:-9,x+250)))
   }
   cells(-267,-236,-658,-560,avenueFromRoad,open,(ring,part)=>{

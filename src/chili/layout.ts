@@ -252,7 +252,7 @@ export const closures=[
   {id:'villalba-south',side:-1,flush:true,axis:'z',at:southEdge(-247),lo:gaps.south[1][0],hi:gaps.south[1][1],level:flat},
   {id:'marina-south',side:-1,flush:false,axis:'z',at:southEnd,lo:marinaEnd[0]!,hi:marinaEnd.at(-1)!,level:avenueStreet},
   {id:'torre-south',side:-1,flush:true,axis:'x',at:-244,lo:roadsEast[0][0],hi:roadsEast[0][1],level:avenueStreet},
-  {id:'torre-north',side:-1,flush:true,axis:'x',at:-241.6,lo:roadsEast[1][0],hi:roadsEast[1][1],level:avenueStreet},
+  {id:'torre-north',side:-1,flush:true,axis:'x',at:-241.9,lo:roadsEast[1][0],hi:roadsEast[1][1],level:avenueStreet},
 ] as const
 
 /** Floor under these feet. Without a height, a point on the bridge means the bridge. */
