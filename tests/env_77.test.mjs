@@ -73,6 +73,8 @@ test('nobody leaves the open ground, on either level',()=>{
       for(const [i,j] of [[1,0],[-1,0],[0,1],[0,-1]]){
         const u=x+i*step,v=z+j*step
         if(u>-60)continue
+        // ENV_81. Bolívar and Zela go on from here, with a test of their own.
+        if((u>-182&&u<-170&&v>-549.9)||(u>-249&&u<-237&&v>-437))continue
         if(u>-83&&(v>-548||v<-563))continue
         if(barrierLimit({x,z},{x:u,z:v})<1)continue
         if(nearby(low,u,v).some(b=>{const a=u-b.x,c=v-b.z,p=b.c*a-b.s*c,q=b.s*a+b.c*c;return Math.hypot(Math.max(0,Math.abs(p)-b.w),Math.max(0,Math.abs(q)-b.d))<t.radius}))continue
@@ -90,7 +92,7 @@ test('nobody leaves the open ground, on either level',()=>{
 })
 test('rails stand at the ends and the old one is gone',()=>{
   const ids=exits.map(e=>e.id)
-  for(const c of m.closures)assert.ok(ids.includes(c.id),c.id)
+  for(const c of m.closures)assert.equal(ids.includes(c.id),c.id!=='bolivar-south'&&c.id!=='villalba-zela',c.id)
   assert.ok(!ids.includes('puente-grau-west'))
 })
 test('names tell the bridge from the road under it',()=>{

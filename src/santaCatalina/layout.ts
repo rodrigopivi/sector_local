@@ -1,6 +1,7 @@
 // REF_07, plaza metres. Retain station depths and the existing passage width.
 import {district} from '../sanFrancisco/contracts'
 import {openedGrau} from '../grau/mode'
+import {openedBolivar} from '../bolivar/mode'
 import {laneOffset,clamp01} from '../elevations'
 import {approaches} from '../passageLayout'
 
@@ -41,7 +42,7 @@ export function cornerRise(u:number,v:number){
   return district.profile.curbHeight*clamp01(u/1.8+v/1.6)+.01*clamp01(v/1.6)
 }
 export const closures=[
-  ...sides.filter(s=>s.sign<0).flatMap(s=>s.gaps.map(({z},i)=>({id:i===0?'moral-catalina':'outer',axis:'x' as const,at:s.limit,lo:z-half,hi:z+half}))),
+  ...sides.filter(s=>s.sign<0).flatMap(s=>s.gaps.map(({z},i)=>({id:i===0?'moral-catalina':'outer',axis:'x' as const,at:s.limit,lo:z-half,hi:z+half})).filter((_,i)=>!(openedBolivar&&i===2))),
   // Santa Catalina goes on to Puente Grau (ENV_75).
   ...(openedGrau?[]:[{axis:'z' as const,at:end,lo:west,hi:east}]),
 ]

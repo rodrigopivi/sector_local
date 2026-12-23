@@ -9,6 +9,7 @@ import {clamp01} from '../elevations'
 import {base} from '../crossStreets/layout'
 import {arcade,climb,east as villalbaEast,fromVillalba,levelFrom,loopWidth,shift,thin,villalbaEnd,west as villalbaWest,westFronts} from '../villalba/plan'
 import {openedVillalba} from './mode'
+import {openedBolivar} from '../bolivar/mode'
 
 export type Pair=readonly [number,number]
 /** x, z and height of the road there. */
@@ -216,6 +217,8 @@ function wall(street:Wall['street'],kind:Kind,side:string,[ax,az]:Pair,[bx,bz]:P
 }
 /** Openings in the two sides of the upper street, wall to wall. Only the way down is open to walk. */
 export const gaps:Record<'north'|'south',readonly Pair[]>={north:[[-180.8,-171]],south:openedVillalba?[[-180.9,-171.1]]:[[-180.9,-171.1],[-252.1,-242.3]]}
+/** ENV_81. The mouth of Simón Bolívar is open. */
+const onBolivar=(x:number)=>openedBolivar&&x>-180.9&&x< -171.1
 export const wayDown:Pair=[mouthWest,mouthEast]
 const lastHouse=-256
 /** Where two broken lines cross, and the piece of each. */
@@ -248,6 +251,7 @@ function sideOf(side:'north'|'south'){
     const x0=cuts[i]!,mid=(x0+x1)/2
     if(side==='north'&&mid>mouthWest&&mid<mouthEast)return []
     if(side==='south'&&mid>southMouth[0]&&mid<southMouth[1])return []
+    if(side==='south'&&onBolivar(mid))return []
     const kind:Kind=holes.some(([a,b])=>mid>a&&mid<b)?'mouth':mid>(side==='north'?mouthWest:lastHouse)?'houses':mid<-310.4?'parapet':'edge'
     const p:Pair=[x0,edge(x0)],q:Pair=[x1,edge(x1)]
     return [side==='north'?wall('grau',kind,side,p,q):wall('grau',kind,side,q,p)]
@@ -355,7 +359,7 @@ export const mouthOfLoop=[mouthNorth.at,mouthSouth.at] as const
 const cornerWalls=[...villalbaWalls,...loopWalls,...deckWalls.filter(w=>w.side==='south'&&w.a.x<-215)],lowWalls=[...marinaWalls,...loopWalls]
 /** Metres to the nearest wall, for rain. Undefined off the open ground. */
 export function clearance(x:number,z:number){
-  if(onDeck(x,z)&&!(openedVillalba&&x>southMouth[0]-6&&x<southMouth[1]+6))return Math.min(x>mouthWest+.6&&x<mouthEast-.6?Infinity:z-northEdge(x),southEdge(x)-z)
+  if(onDeck(x,z)&&!(openedVillalba&&x>southMouth[0]-6&&x<southMouth[1]+6))return Math.min(x>mouthWest+.6&&x<mouthEast-.6?Infinity:z-northEdge(x),onBolivar(x)?Infinity:southEdge(x)-z)
   const flat=onVillalba(x,z)||openedVillalba&&onDeck(x,z)
   if(!flat&&!onAvenue(x,z)&&!onLoop(x,z))return
   let best=flat&&onDeck(x,z)&&!(x>mouthWest+.6&&x<mouthEast-.6)?z-northEdge(x):Infinity

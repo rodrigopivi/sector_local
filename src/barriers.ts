@@ -10,6 +10,8 @@ import {openedGrau} from './grau/mode'
 import {closures as grauClosures} from './grau/layout'
 import {openedChili} from './chili/mode'
 import {closures as chiliClosures} from './chili/layout'
+import {openedBolivar} from './bolivar/mode'
+import {closures as bolivarClosures} from './bolivar/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
   MeshStandardMaterial, Vector3, type BufferGeometry,
@@ -24,7 +26,7 @@ export const exits=[
   {axis:'x',at:-64,lo:43.3,hi:57},{axis:'z',at:64,lo:-56,hi:-44.3},
   ...(openedMoran?[thomas,...moranClosures]:[{axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66}] as const),
   ...district.closures.filter(e=>e.id.endsWith('-east')&&!(opened&&e.id==='moral-east')&&!(openedNorth&&e.id==='ugarte-east')&&!(openedZela&&e.id==='zela-east')),...westClosures,
-  ...(opened?jerusalenClosures:[]),...(openedGrau?grauClosures.filter(e=>!(openedChili&&e.id==='puente-grau-west')):[]),...(openedChili?chiliClosures:[]),
+  ...(opened?jerusalenClosures:[]),...(openedGrau?grauClosures.filter(e=>!(openedChili&&e.id==='puente-grau-west')):[]),...(openedChili?chiliClosures.filter(e=>!(openedBolivar&&(e.id==='bolivar-south'||e.id==='villalba-zela'))):[]),...(openedBolivar?bolivarClosures:[]),
 ] as const
 const footDepth=.72
 
