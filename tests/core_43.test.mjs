@@ -48,3 +48,12 @@ test('the mirror of the wet ground stays under the eye all the way down to La Ma
     assert.ok(seen>200&&lowest<-2,`${z}: ${seen} ${lowest}`)
   }
 })
+
+test('?detail= turns the change of detail off, both ways, or moves it',async()=>{
+  const {detailLimits}=await server.ssrLoadModule('/src/houseParts.ts')
+  assert.deepEqual(detailLimits('?play'),{})
+  assert.deepEqual(detailLimits('?play&detail=nonsense'),{})
+  assert.equal(detailLimits('?detail=full').near,Infinity)
+  assert.ok(detailLimits('?detail=simple').near<0)
+  assert.equal(detailLimits('?detail=12').near,12)
+})

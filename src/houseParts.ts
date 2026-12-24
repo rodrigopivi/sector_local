@@ -27,6 +27,14 @@ export const sharedParts=(search=typeof location==='undefined'?'':location.searc
  * `slack` keeps a house from changing back and forth.
  * CORE_43. At 12 m the change was seen while walking: flat bars of the simple grilles vanish along the street. At 30 m Rodrigo still saw houses change. */
 export const far={near:50,from:80,least:.25,slack:1.5}
+/** For comparison: ?detail=full never changes, ?detail=simple shows no full part, ?detail=12 changes at 12 m. */
+export function detailLimits(search:string){
+  const asked=new URLSearchParams(search).get('detail'),metres=Number(asked)
+  if(asked==='full')return {near:Infinity,from:Infinity}
+  if(asked==='simple')return {near:-1,from:80}
+  return asked&&metres>0?{near:metres,from:Math.max(80,metres+30)}:{}
+}
+if(typeof location!=='undefined')Object.assign(far,detailLimits(location.search))
 
 const quads=6,corners=quads*4,texels=corners*2,width=1024
 /** Room for 1,134 pieces. The parts of DCC_06, DCC_14 and DCC_15 take 1,076 if all are used. */

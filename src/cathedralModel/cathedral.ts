@@ -1,3 +1,4 @@
+import {far} from '../houseParts'
 import {BufferAttribute,BufferGeometry,Color,Group,InstancedMesh,Matrix4,Mesh,Quaternion,Vector3,type Camera,type MeshStandardMaterial} from 'three/webgpu'
 import {mergeGeometries,mergeVertices,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js'
 import {attribute,float,max,mix,modelWorldMatrixInverse,normalWorldGeometry,positionWorld,texture,uv,vec2,vec3,vec4} from 'three/tsl'
@@ -129,10 +130,11 @@ export function cathedralModel(source:MeshStandardMaterial){
   add(distant)
   const eye=new Vector3()
   /** Dentils narrower than a pixel only flicker, so they rest from afar. */
+  const all=far.near===Infinity,none=far.near<0
   function updateDetail(camera:Camera){
     root.worldToLocal(eye.copy(camera.position))
-    for(const {mesh,reach} of fading)mesh.visible=Math.abs(eye.z)<reach
-    distant.visible=Math.abs(eye.z)>capitalReach
+    for(const {mesh,reach} of fading)mesh.visible=all||!none&&Math.abs(eye.z)<reach
+    distant.visible=none||!all&&Math.abs(eye.z)>capitalReach
     close.visible=!distant.visible
   }
   return {root,updateDetail}
