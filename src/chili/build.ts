@@ -166,8 +166,8 @@ export function marina(){
   // Dashes in the middle of each road and a yellow line along its kerbs.
   for(const line of ['east','west'] as const){
     const p=along(line,1)
-    for(let i=2;i+3<p.length;i+=8)ribbon(p.slice(i,i+4).map(q=>[at(q,-.06),at(q,.06)]),[paint.line],.012)
-    for(const u of [-half+.22,half-.22])for(const part of line==='east'&&u>0&&openedVillalba?sides:[along(line,4)])ribbon(part.map(q=>[at(q,u-.05),at(q,u+.05)]),[paint.edge],.01)
+    for(let i=2;i+3<p.length;i+=8)ribbon(p.slice(i,i+4).map(q=>[at(q,-.06),at(q,.06)]),[paint.line],.018)
+    for(const u of [-half+.22,half-.22])for(const part of line==='east'&&u>0&&openedVillalba?sides:[along(line,4)])ribbon(part.map(q=>[at(q,u-.05),at(q,u+.05)]),[paint.edge],.018)
   }
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(pos,3)).setAttribute('color',new Float32BufferAttribute(color,3)).setIndex(index)

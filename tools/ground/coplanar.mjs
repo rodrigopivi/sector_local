@@ -122,11 +122,13 @@ try{
         const s=dot(f,q)/det;return s>.004&&s<1.2
       }
       const shows=({at,n})=>{
+        // Two centimetres out, since the place is rounded to one.
+        const from=at.map((v,k)=>v+n[k]*.02)
         const a=Math.abs(n[1])>.7?[1,0,0]:[0,1,0],t=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]],w=[n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]
         return [[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>{
           const d=n.map((v,k)=>v+i*t[k]+j*w[k]),l=Math.hypot(...d),e=d.map(v=>v/l)
           const near=new Set([...cell(at),...cell(at.map((v,k)=>v+e[k]*.6)),...cell(at.map((v,k)=>v+e[k]*1.2))].map(c=>c[0]))
-          for(const T of near)if(meets(at,e,T))return false
+          for(const T of near)if(meets(from,e,T))return false
           return true
         })
       }

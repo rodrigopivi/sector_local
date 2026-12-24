@@ -55,3 +55,14 @@ test('nothing stands in the mouth of Cruz Verde',async()=>{
   const {lane,half}=await load('/src/marina/plan.ts'),p=lane('agustin',half.agustin)(from)
   assert.ok(p.x<=Math.max(south.a.x,south.b.x)+.15,`${p.x}`)
 })
+test('no house without width stands at the mouth of the lane by the church',async()=>{
+  const {MeshStandardMaterial,Texture}=await import('three/webgpu'),{buildDistrict}=await load('/src/sanFrancisco/route.ts'),{district}=await load('/src/sanFrancisco/contracts.ts'),{mouthEast}=await load('/src/grau/mode.ts')
+  const {group}=buildDistrict({layout:district,stone:new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})})
+  let near=0
+  group.traverse(o=>{
+    if(!o.isMesh||o.isInstancedMesh||/Templo/.test(o.name))return
+    const p=o.geometry.attributes.position
+    for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i)-mouthEast)<.02&&p.getZ(i)<-483&&p.getZ(i)>-486&&p.getY(i)>1.6)near++
+  })
+  assert.equal(near,0)
+})

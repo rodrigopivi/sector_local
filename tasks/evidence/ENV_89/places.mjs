@@ -1,7 +1,7 @@
 // The places in Rodrigo's screenshots of 23 December 2026, from about the same side.
 // Number of the picture in order of time: eye X, Y, Z, then the point looked at.
 export const places={
- '01-puente-grau':[-372,2,-552.5,-377,.8,-561.5],'02-puente-grau':[-377,2.2,-553.5,-374,.4,-562],
+ '01-puente-grau':[-436,2.8,-551.5,-441,.7,-561],'02-puente-grau':[-377,2.2,-553.5,-374,.4,-562],
  '03-convent':[-57.5,2.2,-372,-63.8,3,-386],'04-entrance':[-58.5,1.8,-301,-64.5,1.6,-303.2],'05-entrance':[-59.6,1.7,-307.5,-64.2,2.6,-303],
  '06-corner':[-52,3,-300,-49,0,-306],'08-passage':[-57,3.6,-137,-57,0,-120],'09-arcade':[-60,3,-47,-60,0,-60],'10-cathedral':[-52,4.6,-49,-44,.6,-57.5],
  '14-crossing':[-176,6,-546,-176,0,-556],'16-church-square':[8.2,4.2,-490,12.4,2,-481.5],'18-crossing':[66,7,-172,66,0,-186],

@@ -79,7 +79,8 @@ function perimeter({stone,layout}:BuilderInput){
   // With ?grau=off the north wall also closes the lane beside the Third Order.
   const drawn=oldLook()?solids:solids.flatMap(b=>{
     const start=b.x-b.width/2
-    if(b.z===north-.5&&start<mouthEast)return [{...b,x:(start+mouthEast)/2,width:mouthEast-start}]
+    // Rounding once left a house without width here, a sheet on the wall of the lane (ENV_89).
+    if(b.z===north-.5&&start<mouthEast-.01)return [{...b,x:(start+mouthEast)/2,width:mouthEast-start}]
     return b.z===south-.5&&b.x<divide?[b]:[]
   })
   for(const b of drawn){

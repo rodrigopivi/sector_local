@@ -105,8 +105,9 @@ export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
         part(box(.006,.018,.018),s*width/2,y,t*(depth/2-.065),steel)
       }
     }
-    part(box(width,.026,.072),0,.697,s*(depth-.072)/2,0x793226)
-    part(box(.072,.026,depth-.145),s*(width-.072)/2,.697,0,0x793226)
+    // The cap stands 3 mm out, so it does not share the face of the boards (ENV_89).
+    part(box(width+.006,.026,.075),0,.697,s*(depth-.069)/2,0x793226)
+    part(box(.075,.026,depth-.145),s*(width-.069)/2,.697,0,0x793226)
   }
   repeat('Jardineras',boxes)
   plantTrees?.(group,trees)
