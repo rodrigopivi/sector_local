@@ -89,7 +89,7 @@ New: arches are cut clean instead of in steps. Of the dark windows every other o
 
 ## Mercaderes moves too
 
-Mercaderes is drawn by the same wall writer, so its fronts get the same corrections. Three tests compare its buffers with a pinned copy from GEN_02 and fail until that copy is made again: `gen_02`, `gen_06` and `gen_32`. Its lots, lights, collision and floor are equal; only vertex buffers and triangle counts differ (339,190 to 338,746 triangles). [repin.mjs](repin.mjs) writes the new copy; with it all three pass. It is not part of this change, because the file belongs to GEN_02.
+Mercaderes is drawn by the same wall writer, so its fronts get the same corrections. Three tests compare its buffers with a pinned copy from GEN_02: `gen_02`, `gen_06` and `gen_32`. [repin.mjs](repin.mjs) wrote that copy again. Its lots, lights, collision and floor are equal; only vertex buffers and triangle counts differ (339,190 to 338,746 triangles).
 
 ## Limits
 
