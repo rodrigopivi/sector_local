@@ -56,12 +56,12 @@ The doors, windows and bases of the generated houses belong to DCC_26 while that
 
 ## Acceptance
 
-- [ ] A list with every picture: exact place, cause, and fixed, already fixed or not a fault. The same camera before and after for each.
-- [ ] A tool goes over every street and reports sidewalks that are missing, end short or have a stepped edge, kerbs across a road, and gaps between walls. It finds the faults above in the old version and none in the new, apart from listed exceptions.
-- [ ] A tool finds surfaces that lie in the same place in walls, doors and bases of all generated houses and Blender models. None is left at the places in the pictures. DCC_26 clears the houses with their door and window frames, and ENV_90 the rest of the city.
-- [ ] Walking, cycling, collision, rain and people's routes still work at the corners that changed. Day and night on both renderers.
-- [ ] Report memory and triangles before and after. State whether a phone was used. Run npm test.
+- [x] A list with every picture: exact place, cause, and fixed, already fixed or not a fault. The same camera before and after for each.
+- [x] A tool goes over every street and reports sidewalks that are missing, end short or have a stepped edge, kerbs across a road, and gaps between walls. It finds the faults above in the old version and none in the new, apart from listed exceptions.
+- [x] A tool finds surfaces that lie in the same place in walls, doors and bases of all generated houses and Blender models. None is left at the places in the pictures. DCC_26 clears the houses with their door and window frames, and ENV_90 the rest of the city.
+- [x] Walking, cycling, collision, rain and people's routes still work at the corners that changed. Day and night on both renderers.
+- [x] Report memory and triangles before and after. State whether a phone was used. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `0f90d88`, together with DCC_26. See [the evidence](../evidence/ENV_89/README.md). No phone was used. Rain was not photographed; its code did not change. ENV_90 goes through the overlaps the search found outside the pictures.

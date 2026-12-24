@@ -18,7 +18,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 ## Order set by Rodrigo on 23 December 2026
 
 1. At the same time: CORE_39 releases every street, CORE_40 shares repeated house parts, DCC_06 models the kit and DCC_09 models the Cathedral. Copied parts would raise memory, so sharing comes before the kit goes on the houses.
-2. DCC_26 puts the kit on the houses, and DCC_27 the Cathedral in the square.
+2. DCC_26 puts the kit on the houses (done), and DCC_27 the Cathedral in the square. ENV_90 clears the overlaps that ENV_89 found.
 3. GEN_54 describes houses in data files, then GEN_55 streets. DCC_07 adds more house types.
 4. DCC_25 models the arcades.
 
@@ -41,7 +41,7 @@ The phone test of 24 December 2026 can change the order.
 | [DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) | QA_32, GEN_39, GEN_41 | Verify rig and animation interchange |
 | [DCC_12](todo/DCC_12_VERIFY_VEHICLE_AND_PROP_INTERCHANGE.md) | QA_32, VEH_04, GEN_08 | Verify vehicle and prop interchange |
 | [DCC_25](todo/DCC_25_MODEL_THE_ARCADES_IN_BLENDER.md) | DCC_27, CORE_40 | Model the arcades of the square |
-| [DCC_26](todo/DCC_26_PUT_THE_KIT_ON_THE_HOUSES.md) | DCC_06, CORE_39, CORE_40 | Put the kit on the houses |
+| [DCC_26](done/DCC_26_PUT_THE_KIT_ON_THE_HOUSES.md) | DCC_06, CORE_39, CORE_40 | Put the kit on the houses |
 | [DCC_27](todo/DCC_27_PUT_THE_NEW_CATHEDRAL_IN_THE_SQUARE.md) | DCC_09, CORE_39 | Put the new Cathedral in the square |
 | [DCC_13](done/DCC_13_AUTOMATE_MATCHED_ASSET_REVIEWS.md) | DCC_03, QA_28 | Automate matched asset reviews |
 | [QA_32](todo/QA_32_DECIDE_BLENDER_PIPELINE_ADOPTION.md) | DCC_08 | Decide Blender pipeline adoption |
