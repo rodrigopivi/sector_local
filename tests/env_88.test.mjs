@@ -73,3 +73,15 @@ test('the drawn ground lies where feet stand',()=>{
   }
   assert.ok(n>1500&&far<n*.01,`${far} of ${n}`)
 })
+test('a passing car that is near while the level changes leaves nothing behind',()=>{
+  // As the walk loop does: the car joins the walls for one step, then goes.
+  const from=plan.lane('agustin',0)(150),w=walker(from.x,from.z),n=w.blocks.length,car={x:from.x+30,z:from.z,top:2,c:1,s:0,w:1,d:2};let last=true
+  for(const y of [-.6,-11,-19,-3]){
+    w.feet.y=y;w.blocks.push(car);w.step(1/60,0,0)
+    last&&=w.blocks.at(-1)===car
+    const i=w.blocks.lastIndexOf(car);assert.ok(i>=0);w.blocks.splice(i,1)
+    assert.ok(!w.blocks.includes(car))
+  }
+  assert.ok(!last,'taking only the last wall away would have been enough')
+  w.blocks.arrange(0);const m0=w.blocks.length;w.blocks.arrange(-19);w.blocks.arrange(0);assert.equal(w.blocks.length,m0);assert.ok(n>0)
+})

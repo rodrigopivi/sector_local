@@ -197,8 +197,8 @@ export function createRideControl(scene:Scene){
     vehicle.step(dt,input)
     level=vehicle.state.y
     ;(blocks as Block[]&{arrange?:(y:number)=>void}).arrange?.(level)
-    if(line && blocks.at(-1)===line)blocks.pop()
-    if(extra && blocks.at(-1)===extra)blocks.pop()
+    // A change of level adds walls after these two.
+    for(const b of [line,extra])if(b){const i=blocks.lastIndexOf(b);if(i>=0)blocks.splice(i,1)}
     const s=vehicle.state
     const pose=rider.update(dt,{state:s,reduced})
     if(!pose)return {off:park()}
