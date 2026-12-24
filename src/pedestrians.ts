@@ -14,7 +14,7 @@ import {bolivarRoutes,bolivarWalkers} from './bolivar/walkers'
 import {cathedralLift} from './elevations'
 import {
   BufferGeometry,
-  Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
+  Bone, type BufferAttribute, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
   Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
 } from 'three/webgpu'
 import { stroller, grip } from './residents/stroller'
@@ -1130,12 +1130,15 @@ export function pedestrians(options:Options={}){
   const support=(x:number,z:number,dirX:number,dirZ:number,y:number)=>footSupport(surface,x,z,dirX,dirZ,y)
   // Three r180 never lets go of a mesh that was drawn with a shared material.
   // So the meshes and their bone buffers are used again for the next person.
-  const spare:SkinnedMesh[]=[]
+  // CORE_41. Three also keeps the vertex format of the first drawing. Read with the wrong one,
+  // the colours of a person shine like a lamp, so a mesh only goes to somebody with the same format.
+  const spare=new Map<string,SkinnedMesh[]>()
+  const format=(g:BufferGeometry)=>Object.keys(g.attributes).sort().map(name=>{const a=g.getAttribute(name) as BufferAttribute;return name+a.array.constructor.name+a.itemSize+a.normalized}).join()
   function add(i:number,data:M.Data){
     const {rig,geometry}=residentMesh(data,wear.look(i))
     wear.finish(i,geometry)
     compactGeometry(geometry)
-    const used=spare.pop()
+    const used=spare.get(format(geometry))?.pop()
     const mesh=used??new SkinnedMesh(geometry,materials)
     mesh.name='resident'
     mesh.frustumCulled=false
@@ -1159,7 +1162,7 @@ export function pedestrians(options:Options={}){
     pose(sim.people[i]!,i,0)
   }
   function drop(i:number){
-    const mesh=meshes[i]!
+    const mesh=meshes[i]!,kind=format(mesh.geometry)
     root.remove(mesh)
     options.onDrop?.(mesh.geometry)
     mesh.geometry.dispose()
@@ -1169,7 +1172,8 @@ export function pedestrians(options:Options={}){
     // Do not hold on to the arrays while the mesh waits.
     mesh.geometry=nobody
     rigs[i]=meshes[i]=undefined
-    spare.push(mesh)
+    if(!spare.has(kind))spare.set(kind,[])
+    spare.get(kind)!.push(mesh)
   }
   const nobody=new BufferGeometry()
   let stock:M.Data|undefined
@@ -1472,7 +1476,7 @@ export function pedestrians(options:Options={}){
       map?.dispose()
       ;(shadow.material as MeshBasicMaterial).dispose()
       shadow.dispose()
-      for(const mesh of [...meshes,...spare])mesh?.skeleton.dispose()
+      for(const mesh of [...meshes,...[...spare.values()].flat()])mesh?.skeleton.dispose()
     },
   }
 }
