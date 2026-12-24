@@ -206,15 +206,11 @@ both(lambda s: [block(s, x, half-.18) for x in posts]+[block(s, west_end+4.6*i, 
 both(lambda s: [block(s, x, wide_east-.3, .8, .7, 1.16) for x in city], 'pedestals', 'white')
 
 
-# The first rail begins inside the last pilaster, so no gap stays open between them (ENV_89).
-slant = ((turn_east-east)**2+(wide_east-half)**2)**.5
-first = (east-.75*(turn_east-east)/slant, half-.75*(wide_east-half)/slant)
-
-
+# The first rail starts inside the last pilaster and bends as it leaves it, so no gap stays open (ENV_89).
 def rails(s):
-    for a, b in zip([first, *[(x, wide_east) for x in city]], [(x, wide_east) for x in city]):
-        sweep(s, [a, b], [(0, -.04), (.2, -.04), (.24, -.12), (.24, -.5), (0, -.5)])
-        sweep(s, [a, b], [(.84, -.38), (.84, -.14), (.88, -.06), (.98, -.04), (1.03, -.12), (1.03, -.44), (.98, -.52), (.88, -.5), (.84, -.38)])
+    for run in [[(east-.5, half), (east, half), (city[0], wide_east)], *[[(a, wide_east), (b, wide_east)] for a, b in zip(city, city[1:])]]:
+        sweep(s, run, [(0, -.04), (.2, -.04), (.24, -.12), (.24, -.5), (0, -.5)])
+        sweep(s, run, [(.84, -.38), (.84, -.14), (.88, -.06), (.98, -.04), (1.03, -.12), (1.03, -.44), (.98, -.52), (.88, -.5), (.84, -.38)])
 
 
 both(rails, 'balustrade', 'white')

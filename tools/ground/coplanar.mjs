@@ -1,18 +1,19 @@
 // Finds faces that look the same way and lie in the same place, which flicker.
-//   node tools/ground/coplanar.mjs DIST [box=x0,x1,z0,z1] [min=0.01] [near=0.0015] [top=60]
+//   node tools/ground/coplanar.mjs DIST [box=x0,x1,z0,z1] [min=0.01] [near=0.0015] [top=60] [hidden: also what no eye can see]
 // DIST is a build with the test hook (tasks/evidence/CORE_25/phone.mjs build).
+// Shared house parts are placed by the graphics card, so the game is asked to build every house in full.
 // It reads the finished city, so it covers generated houses, Blender models and paving alike.
 import {chromium} from 'playwright-core'
 import {spawn} from 'node:child_process'
 import {writeFileSync} from 'node:fs'
 const [dist,...flags]=process.argv.slice(2),flag=(n,d)=>flags.find(f=>f.startsWith(n+'='))?.slice(n.length+1)??d
-const box=flag('box')?.split(',').map(Number),min=Number(flag('min',.01)),top=Number(flag('top',60)),out=flag('out'),near=Number(flag('near',.0015))
+const box=flag('box')?.split(',').map(Number),min=Number(flag('min',.01)),top=Number(flag('top',60)),out=flag('out'),near=Number(flag('near',.0015)),every=flags.includes('hidden')
 const port=9200+Math.floor(Math.random()*600),server=spawn('node',['tasks/evidence/CORE_25/phone.mjs','serve',dist,'qa-output/ground',String(port)])
 await new Promise(r=>server.stdout.once('data',r))
 const browser=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu']})
 try{
   const page=await browser.newPage({viewport:{width:320,height:200}})
-  await page.goto(`http://127.0.0.1:${port}/?play&sectors=off${flag('query','')}`)
+  await page.goto(`http://127.0.0.1:${port}/?play&sectors=off&parts=baked${flag('query','')}`)
   await page.waitForFunction(()=>window.__game?.walk.feet,null,{timeout:90000})
   // Pieces out of sight from the ground are hidden (src/blocks.ts). From above the roofs all are drawn.
   await page.evaluate(()=>{window.__frame=c=>{c.position.set(0,90,.01);c.lookAt(0,0,0);c.updateMatrixWorld();return true}})
@@ -40,7 +41,7 @@ try{
   })
   const found={triangles:0,spots:[]}
   for(const region of regions){
-    const r=await page.evaluate(({region:[x0,x1,z0,z1],min,near})=>{
+    const r=await page.evaluate(({region:[x0,x1,z0,z1],min,near,every})=>{
       const NEAR=near,SIZE=3,cells=new Map();let triangles=0
       for(const {o,label,at,sphere} of __meshes)for(const e of at){
         const s=Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]))*sphere.radius,{x,y,z}=sphere.center
@@ -50,9 +51,11 @@ try{
         const flip=e[0]*(e[5]*e[10]-e[6]*e[9])-e[4]*(e[1]*e[10]-e[2]*e[9])+e[8]*(e[1]*e[6]-e[2]*e[5])<0
         const point=i=>{const x=p.getX(i),y=p.getY(i),z=p.getZ(i);return [e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14]]}
         for(let t=r.start;t+2<to;t+=3){
-          const ia=ix?ix.getX(t):t,A=point(ia)
+          // Raw numbers: an index marked as normalized reads as a fraction through getX.
+          const ia=ix?ix.array[t]:t,A=point(ia)
+          if(!A.every(Number.isFinite))throw Error(label+' has a corner nowhere')
           if(A[0]<x0-30||A[0]>x1+30||A[2]<z0-30||A[2]>z1+30)continue
-          let B=point(ix?ix.getX(t+1):t+1),C=point(ix?ix.getX(t+2):t+2);if(flip)[B,C]=[C,B]
+          let B=point(ix?ix.array[t+1]:t+1),C=point(ix?ix.array[t+2]:t+2);if(flip)[B,C]=[C,B]
           const lo=[0,1,2].map(k=>Math.min(A[k],B[k],C[k])),hi=[0,1,2].map(k=>Math.max(A[k],B[k],C[k]))
           if(hi[0]<x0||lo[0]>x1||hi[2]<z0||lo[2]>z1)continue
           const u=B.map((v,k)=>v-A[k]),v=C.map((w,k)=>w-A[k]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)
@@ -60,7 +63,7 @@ try{
           for(let k=0;k<3;k++)n[k]/=l
           triangles++
           const tint=(c?[c.getX(ia),c.getY(ia),c.getZ(ia)]:[1,1,1]).map(v=>Math.round(v*99)).join('/')+(f?'~'+Math.round(f.getZ(ia)*255):'')
-          const T={A,B,C,n,label,tint,lo,hi,uv:w?[ia,ix?ix.getX(t+1):t+1,ix?ix.getX(t+2):t+2].map(i=>[w.getX(i),w.getY(i)]):undefined}
+          const T={A,B,C,n,label,tint,lo,hi,uv:w?[ia,ix?ix.array[t+1]:t+1,ix?ix.array[t+2]:t+2].map(i=>[w.getX(i),w.getY(i)]):undefined}
           if(flip&&T.uv)T.uv=[T.uv[0],T.uv[2],T.uv[1]]
           const from=lo.map((v,k)=>Math.floor((k===0?Math.max(v,x0):k===2?Math.max(v,z0):v)/SIZE)),till=hi.map((v,k)=>Math.floor((k===0?Math.min(v,x1-.001):k===2?Math.min(v,z1-.001):v)/SIZE))
           for(let i=from[0];i<=till[0];i++)for(let j=from[1];j<=till[1];j++)for(let k=from[2];k<=till[2];k++){
@@ -91,9 +94,9 @@ try{
         for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length&&list[j][1]-list[i][1]<NEAR+.0105;j++){
           const S=list[i][0],T=list[j][0]
           const same=S.label===T.label&&S.tint===T.tint
-          if(same&&!S.uv)continue
+          if(same&&!(S.uv&&T.uv))continue
           if(S.n[0]*T.n[0]+S.n[1]*T.n[1]+S.n[2]*T.n[2]<(NEAR>.002?.999:.99995))continue
-          if(S.lo[0]>T.hi[0]||T.lo[0]>S.hi[0]||S.lo[1]>T.hi[1]||T.lo[1]>S.hi[1]||S.lo[2]>T.hi[2]||T.lo[2]>S.hi[2])continue
+          if([0,1,2].some(k=>S.lo[k]>T.hi[k]+NEAR||T.lo[k]>S.hi[k]+NEAR))continue
           const a=S.n.map(Math.abs),k=a[0]>=a[1]&&a[0]>=a[2]?0:a[1]>=a[2]?1:2,p=(k+1)%3,q=(k+2)%3,turn=S.n[k]<0
           const flat=t=>{const o=[t.A,t.B,t.C].map(v=>[v[p],v[q]]);return turn?o.reverse():o}
           let poly=flat(S);const other=flat(T)
@@ -109,35 +112,39 @@ try{
           // Two layers of one stone show only where their courses do not match.
           if(same){const a=texture(S,c),b=texture(T,c);if(!a||!b||a.every((v,i)=>{const d=Math.abs(v-b[i])%1;return Math.min(d,1-d)<.01}))continue}
           const name=[S.label,T.label].sort().join(' | '),id=name+[S.tint,T.tint].sort()+key+S.n.map(v=>v.toFixed(1)),old=spots.get(id)
-          if(old)old.size+=size;else spots.set(id,{who:name,tints:[S.tint,T.tint].sort().join(' '),at:c.map(v=>+v.toFixed(2)),n:S.n.map(v=>+v.toFixed(2)),size})
+          if(old)old.size+=size;else spots.set(id,{who:name,tints:[S.tint,T.tint].sort().join(' '),exact:c,at:c.map(v=>+v.toFixed(2)),n:S.n.map(v=>+v.toFixed(2)),size})
         }
       }
-      // A place shows when a line of 1.2 m leaves it, straight or aslant, without meeting another face.
+      // A place shows when a line leaves it, straight or aslant, with 1.2 m of free air before it.
+      // If the first face it meets within 12 m is seen from behind, the place lies inside something solid.
       const cell=p=>cells.get(p.map(v=>Math.floor(v/SIZE)).join())??[]
       const meets=(o,d,{A,B,C})=>{
         const e=B.map((v,k)=>v-A[k]),f=C.map((v,k)=>v-A[k]),x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
-        const p=x(d,f),det=dot(e,p);if(Math.abs(det)<1e-9)return false
-        const t=o.map((v,k)=>v-A[k]),u=dot(t,p)/det;if(u<0||u>1)return false
-        const q=x(t,e),v=dot(d,q)/det;if(v<0||u+v>1)return false
-        const s=dot(f,q)/det;return s>.004&&s<1.2
+        const p=x(d,f),det=dot(e,p);if(Math.abs(det)<1e-9)return
+        const t=o.map((v,k)=>v-A[k]),u=dot(t,p)/det;if(u<0||u>1)return
+        const q=x(t,e),v=dot(d,q)/det;if(v<0||u+v>1)return
+        // A wall that touches this one from the other side covers it, so it counts from the place itself.
+        const s=dot(f,q)/det,front=dot(d,x(e,f))<0;if(s>(front?-.002:.004)&&s<12)return {s,front}
       }
-      const shows=({at,n})=>{
-        // Two centimetres out, since the place is rounded to one.
-        const from=at.map((v,k)=>v+n[k]*.02)
+      const shows=({exact:at,n})=>{
+        const from=at
         const a=Math.abs(n[1])>.7?[1,0,0]:[0,1,0],t=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]],w=[n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]
         return [[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>{
           const d=n.map((v,k)=>v+i*t[k]+j*w[k]),l=Math.hypot(...d),e=d.map(v=>v/l)
-          const near=new Set([...cell(at),...cell(at.map((v,k)=>v+e[k]*.6)),...cell(at.map((v,k)=>v+e[k]*1.2))].map(c=>c[0]))
-          for(const T of near)if(meets(from,e,T))return false
-          return true
+          // Undersides are often left out, so a line that goes down from a wall says nothing.
+          if(Math.abs(n[1])<.7&&e[1]<-.5)return false
+          const near=new Set();let first
+          for(let s=0;s<=12;s+=.6)for(const [T] of cell(at.map((v,k)=>v+e[k]*s)))near.add(T)
+          for(const T of near){const hit=meets(from,e,T);if(hit&&(!first||hit.s<first.s))first=hit}
+          return !first||first.front&&first.s>1.2
         })
       }
-      return {triangles,spots:[...spots.values()].filter(s=>s.size>=min&&s.n[1]>-.5&&shows(s))}
-    },{region,min,near})
+      return {triangles,spots:[...spots.values()].filter(s=>s.size>=min&&(every||s.n[1]>-.5&&shows(s))).map(({exact,...s})=>s)}
+    },{region,min,near,every})
     found.triangles+=r.triangles;found.spots.push(...r.spots)
   }
   found.spots.sort((a,b)=>b.size-a.size)
-  const skipped=await page.evaluate(()=>Object.entries(__skipped).map(([k,v])=>`${k}: ${v.length} (${[...new Set(v)].slice(0,8).join(', ')})`))
+  const skipped=await page.evaluate(()=>Object.entries(__skipped).map(([k,v])=>`${k}: ${v.length} (${[...new Set(v)].join(', ')})`))
   console.log('Left out: '+skipped.join('; '))
   const kinds=new Map()
   for(const s of found.spots){const k=s.who;const o=kinds.get(k)??{count:0,size:0,first:s};o.count++;o.size+=s.size;kinds.set(k,o)}

@@ -258,8 +258,9 @@ export function drawClimb(batch:Batch,paint:Brush,way:Climb){
         }
       }
     }
-    // The base stands out at a free end as well, so it does not share the plane of the wall (ENV_89).
-    const row=fronts[way][side],first=(f:Front)=>f===row[0]?.04:0,last=(f:Front)=>f===row.at(-1)||f.to>=end?.04:0
+    // Beside a front without a base it stands out at the end as well, so it does not share the plane of the wall (ENV_89).
+    const row=fronts[way][side],bare=(f:Front|undefined)=>!f||f.kind==='wall'&&!!f.gate||f.base===undefined
+    const first=(f:Front)=>bare(row[row.indexOf(f)-1])?.04:0,last=(f:Front)=>f.to>=end||bare(row[row.indexOf(f)+1])?.04:0
     for(const f of row){
       const from=f.from,to=Math.min(f.to,end)
       if(to-from<.3)continue

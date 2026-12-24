@@ -44,7 +44,20 @@ The screenshots are of 23 December, 12:48 to 19:42. They stay outside the reposi
 
 `tools/ground/coplanar.mjs` reads the finished city and lists faces that lie in the same place, look the same way and can be seen.
 
-OVERLAPS
+It was tried on the old version first. It finds the corner of San Agustín and the wall ends on the Moral climb there. In the new version the corner of San Agustín is gone from the list, and the free end on Moral is gone in part. It does not find the pier at the convent, where both faces are one stone, so a clean list is no proof for faces of equal colour.
+
+**The rest of the city is not clean.** On the new version, before the house parts of DCC_26, it lists 6,055 places with 1,600 m². Not all of them flicker: some have almost the same colour, some are roofs nobody can walk above, some stand where nobody can go. Largest groups:
+
+| Where | m² | Note |
+|---|---:|---|
+| Cathedral and nave | about 230 | DCC_27 replaces the model |
+| Arcades of the square: Municipal, Flores, San Agustín | about 370 | Side faces with clearly different colours |
+| Bank and houses beyond the bridges | about 400 | Mostly invented ground and houses in the distance |
+| Calle Santa Catalina | about 60 | Side faces |
+| Arches of Villalba | about 40 | Side faces |
+| Generated houses | about 150 | DCC_26 corrects the houses |
+
+ENV_90 goes through that list.
 
 ## Side effects
 
@@ -54,4 +67,19 @@ OVERLAPS
 
 ## Checks
 
-CHECKS
+Everything ran in headless Chrome on a laptop. **No phone was used.**
+
+- The cameras of `places.mjs` were photographed by day and at night, on WebGPU and WebGL 2, and looked at by eye. Rain was not photographed. Flicker in motion was not filmed.
+- The lap of CORE_39 through all streets, phone settings, one run each:
+
+| | WebGPU before | WebGPU after | WebGL 2 before | WebGL 2 after |
+|---|---:|---:|---:|---:|
+| Geometry on the card at start / peak / end (MB) | 189 / 257 / 242 | 187 / 251 / 239 | 183 / 248 / 233 | 180 / 244 / 232 |
+| Triangles, median / 95th percentile (million) | 2.97 / 5.99 | 2.95 / 5.96 | 2.96 / 5.98 | 2.95 / 5.96 |
+| Draws, median / 95th percentile | 213 / 385 | 213 / 383 | 212 / 382 | 212 / 384 |
+| Frame, median / 99th percentile (ms) | 33.3 / 39.9 | 33.3 / 39.9 | 33.3 / 39.8 | 33.3 / 39.9 |
+
+Frames are capped at 30 a second here, so the frame time only shows that the limit held. On WebGL 2 one frame took 336 ms; the version before had one of that size too.
+
+- Unit tests, before the last change to the climbs: 1,277, of which 1,270 pass, 7 are skipped and none fails.
+- Browser tests: 68 of 68 pass. They ran before the last changes to the rail of Puente Grau and to the climbs. Both suites run again on the version that joins this card with DCC_26.
