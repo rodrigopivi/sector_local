@@ -19,6 +19,8 @@ export function buildNave(){
     const g=shape.index?shape.toNonIndexed():shape
     g.translate(x,y,z)
     const p=g.getAttribute('position'),n=g.getAttribute('normal')
+    // The front aisle's vault runs into the façade. End it inside the inner face, which hides it, not in the street.
+    for(let i=0;i<p.count;i++)if(p.getZ(i)>11.4&&p.getY(i)>1)p.setZ(i,11.4)
     const color=new Color(hex),rgb=new Float32Array(p.count*3)
     for(let i=0;i<p.count;i++){
       const u=p.getX(i),v=p.getY(i),w=p.getZ(i)

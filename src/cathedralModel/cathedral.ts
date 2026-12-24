@@ -60,7 +60,8 @@ function masonry(source:MeshStandardMaterial){
   const front=local.z.greaterThan(-1).select(1,0).mul(n.y.smoothstep(.5,.9).oneMinus())
   // The second row stands on the middle cornice. The arches have no such ledge, and tall columns pass it, so it comes in softly.
   const ledge=local.y.smoothstep(9.6,10.7).mul(local.z.smoothstep(1.7,2).oneMinus())
-  const storeys=rise(.2,.3).mul(local.y.smoothstep(8.2,9.8).oneMinus().max(local.z.smoothstep(1.7,2))).add(rise(9.7,.36).mul(ledge).mul(local.y.lessThan(16.8).select(1,0))).add(rise(16.9,.45).mul(.8))
+  // Below the platform the light of the first row dies away towards the ground.
+  const storeys=local.y.sub(.2).max(0).mul(-.3).exp().mul(local.y.smoothstep(-1.1,.35)).mul(local.y.smoothstep(8.2,9.8).oneMinus().max(local.z.smoothstep(1.7,2))).add(rise(9.7,.36).mul(ledge).mul(local.y.lessThan(16.8).select(1,0))).add(rise(16.9,.45).mul(.8))
   const tower=rise(16.9,.16).mul(.55).add(rise(32.3,.22).mul(.7)).mul(local.z.lessThan(2.2).select(1,0))
   const glow=vec3(1,.62,.3).mul(storeys.mul(pool).mul(front).mul(1.25)).add(mix(vec3(1,.6,.28),vec3(.75,.88,1),local.y.smoothstep(24,30)).mul(tower))
   wall.emissiveNode=vec3(wall.emissiveNode!).add(ours.select(shade.mul(glow).mul(open).mul(fixtures),vec3(0,0,0)))
