@@ -1,7 +1,7 @@
 # ENV_91 — Light La Marina and wet its road
 
 Milestone: A3
-Depends on: CORE_43
+Depends on: CORE_43, MOD_20
 Priority: optional
 Owner: unassigned
 Writes: src/marina, src/rain.ts, src/fixtureLight.ts, tests/env_91.test.mjs, tasks/evidence/ENV_91

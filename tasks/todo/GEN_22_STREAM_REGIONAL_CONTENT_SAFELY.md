@@ -1,7 +1,7 @@
 # GEN_22 — Stream regional content safely
 
 Milestone: A3
-Depends on: GEN_21
+Depends on: GEN_21, ENG_10
 Priority: optional
 Owner: unassigned
 Writes: src/generative/streaming, src/generative/session.ts, src/generative/resources.ts, src/main.ts, src/plaza.ts, content/regions, tests/gen_22.test.mjs, tasks/evidence/GEN_22

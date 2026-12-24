@@ -1,7 +1,7 @@
 # GEN_54 — Describe houses in data files
 
 Milestone: A3
-Depends on: CORE_40
+Depends on: CORE_40, MOD_02
 Priority: optional
 Owner: unassigned
 Writes: content/houses, content/schema/houses.v1.schema.json, src/generative/architecture, src/northPilot/build.ts, src/jerusalen/street.ts, tools/houses, tests/gen_54.test.mjs, tasks/evidence/GEN_54

@@ -1,7 +1,7 @@
 # GEN_24 — Edit a scene visually
 
 Milestone: A3
-Depends on: GEN_23, GEN_21
+Depends on: GEN_23, GEN_21, ENG_12
 Priority: optional
 Owner: unassigned
 Writes: tools/generative/editor, tests/gen_24.test.mjs, tasks/evidence/GEN_24
