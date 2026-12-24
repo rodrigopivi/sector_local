@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_09, CORE_39
 Priority: optional
-Owner: iris
+Owner: unassigned
 Writes: src/cathedral.ts, src/cathedralModel, src/plaza.ts, src/blocks.ts, src/nave.ts, tests/dcc_27.test.mjs, tasks/evidence/DCC_27
 Blocked by: none
 
