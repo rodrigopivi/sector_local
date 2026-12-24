@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_89, DCC_26
 Priority: optional
 Owner: iris
-Writes: src/arcadeBuilding.ts, src/barriers.ts, src/jerusalen/street.ts, src/northPilot, src/chili, src/puenteBolognesi, src/portales.ts, src/santaCatalina, src/villalba, src/sanAgustin, src/marina, src/bolivar, src/bridge, src/crossStreets, src/sanFrancisco, src/interiors/doors.ts, tools/ground, tests/env_90.test.mjs, tasks/evidence/ENV_90
+Writes: src/arcadeBuilding.ts, src/barriers.ts, src/streets.ts, assets-source/blender/architecture/puenteBolognesi, src/jerusalen/street.ts, src/northPilot, src/chili, src/puenteBolognesi, src/portales.ts, src/santaCatalina, src/villalba, src/sanAgustin, src/marina, src/bolivar, src/bridge, src/crossStreets, src/sanFrancisco, src/interiors/doors.ts, tools/ground, tests/env_90.test.mjs, tasks/evidence/ENV_90
 Blocked by: none
 
 ## Outcome
