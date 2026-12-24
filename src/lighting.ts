@@ -5,13 +5,14 @@ import {
   Color, DataTexture, DirectionalLight, Fog,
   HemisphereLight, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   PointLight, PostProcessing, RedFormat, RepeatWrapping, UniformArrayNode, Vector3,
-  type Light, type Object3D, type OrthographicCamera, type PerspectiveCamera, type Scene, type WebGPURenderer,
+  Vector2, type Light, type Object3D, type OrthographicCamera, type PerspectiveCamera, type RenderTarget, type Scene, type WebGPURenderer,
 } from 'three/webgpu'
-import { getShadowMaterial, mix, pass, positionWorldDirection, texture, uniform } from 'three/tsl'
+import { cross, float, getShadowMaterial, getViewPosition, ivec2, mix, pass, positionWorldDirection, sample, texture, textureLoad, uniform, vec2 } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
 import { drawFrame } from './renderer'
+import { preferred } from './quality'
 import { gradualDraws } from './gradualDraws'
 import { shadowHold, type Box } from './shadowHold'
 
@@ -113,6 +114,26 @@ export class PlazaShadows extends CSMShadowNode {
   }
 }
 
+/** The normals of getNormalFromDepth in Three r180, with the size of the picture handed over. It asks the
+ * card for the size in a way that WebGPU refuses for a picture with several samples per pixel. */
+function flatNormals(depth:ReturnType<ReturnType<typeof pass>['getTextureNode']>,target:RenderTarget,camera:PerspectiveCamera){
+  const size=uniform(new Vector2(1,1)).onRenderUpdate(function(){this.value.set(target.width,target.height)})
+  const back=uniform(camera.projectionMatrixInverse)
+  return sample(at=>{
+    const p=ivec2(vec2(at).mul(size)).toVar(),near=(x:number,y:number)=>textureLoad(depth.value,p.add(ivec2(x,y))).r.toVar()
+    const here=near(0,0),place=(x:number,y:number,d:typeof here)=>getViewPosition(vec2(at).add(vec2(x,y).div(size)),d,back)
+    const middle=place(0,0,here).toVar()
+    // On each axis take the side that continues the surface, so edges stay sharp.
+    const slope=(x:number,y:number)=>{
+      const a1=near(-x,-y),b1=near(x,y),bend=(one:typeof here,two:typeof here)=>float(2).mul(one).sub(two).sub(here).abs()
+      return bend(a1,near(-2*x,-2*y)).lessThan(bend(b1,near(2*x,2*y)))
+        .select(middle.sub(place(-x,-y,a1)),place(x,y,b1).sub(middle))
+    }
+    // Rows count downwards, so up is minus one.
+    return cross(slope(1,0),slope(0,-1)).normalize()
+  })
+}
+
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
                            reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean,gradual?:boolean)=>Promise<void>,
                            keepShadows:()=>boolean=()=>false){
@@ -158,11 +179,17 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     }
   })
   const post=new PostProcessing(renderer)
-  const world=pass(scene,camera,{samples:0})
+  // CORE_43. Without this, bars thinner than a pixel appear and vanish at every step. Phones and low quality go without,
+  // to save memory. It is chosen once, at the start.
+  const asked=new URLSearchParams(location.search)
+  const smooth=!matchMedia('(pointer: coarse)').matches&&preferred(asked.get('quality'))!=='low'&&asked.get('edges')!=='off'
+  const world=pass(scene,camera,{samples:smooth?4:0})
   const color=world.getTextureNode('output')
-  // Three r180 reconstructs normals from depth when no normal attachment is supplied.
+  // Three r180 reconstructs normals from depth when no normal attachment is supplied. On WebGPU its way
+  // of asking for the size fails on a smoothed picture, so then flatNormals does the same sums.
+  const depth=world.getTextureNode('depth'),facing=smooth?flatNormals(depth,world.renderTarget,camera):null
   // @ts-expect-error The bundled declaration omits the nullable normal input.
-  const occlusion=ao(world.getTextureNode('depth'),null,camera)
+  const occlusion=ao(depth,facing,camera)
   occlusion.resolutionScale=.5
   occlusion.samples.value=8
   occlusion.radius.value=.54

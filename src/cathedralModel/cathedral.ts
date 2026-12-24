@@ -1,3 +1,4 @@
+import {far} from '../houseParts'
 import {BufferAttribute,BufferGeometry,Color,Group,InstancedMesh,Matrix4,Mesh,Quaternion,Vector3,type Camera,type MeshStandardMaterial} from 'three/webgpu'
 import {mergeGeometries,mergeVertices,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js'
 import {attribute,float,max,mix,modelWorldMatrixInverse,normalWorldGeometry,positionWorld,texture,uv,vec2,vec3,vec4} from 'three/tsl'
@@ -97,7 +98,7 @@ function shape(name:string,where:Matrix4=new Matrix4()){
 /** Parts drawn as shared copies: name and how far away they are still drawn, in metres. All others join one mesh, which saves draws. */
 export const shared:Readonly<Record<string,number>>={capital:Infinity,'capital-small':Infinity,'column-low':Infinity,'column-high':Infinity,'column-belfry':Infinity,dentil:110,rail:Infinity}
 /** Beyond this distance from the front the great capitals are drawn in the lighter shape. */
-export const capitalReach=55
+export const capitalReach=80
 /** The whole outside, standing on the platform like the group of src/cathedral.ts. It holds no nave. */
 export function cathedralModel(source:MeshStandardMaterial){
   const root=new Group(),stoneOf=source.clone()
@@ -129,10 +130,11 @@ export function cathedralModel(source:MeshStandardMaterial){
   add(distant)
   const eye=new Vector3()
   /** Dentils narrower than a pixel only flicker, so they rest from afar. */
+  const all=far.near===Infinity,none=far.near<0
   function updateDetail(camera:Camera){
     root.worldToLocal(eye.copy(camera.position))
-    for(const {mesh,reach} of fading)mesh.visible=Math.abs(eye.z)<reach
-    distant.visible=Math.abs(eye.z)>capitalReach
+    for(const {mesh,reach} of fading)mesh.visible=all||!none&&Math.abs(eye.z)<reach
+    distant.visible=none||!all&&Math.abs(eye.z)>capitalReach
     close.visible=!distant.visible
   }
   return {root,updateDetail}

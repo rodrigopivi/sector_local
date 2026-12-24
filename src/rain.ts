@@ -105,6 +105,31 @@ function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.sec
   return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,north1(j,z),south1(j,z)):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
+/** CORE_43. Open ground that the coverage map below does not reach: every edge is [axis, dry, wet], and all edges of an area must hold.
+ * Without its area here, a new street gets rain but stays dry. tests/core_43.test.mjs compares both over the whole city. */
+export const openAreas:readonly (readonly (readonly ['x'|'z',number,number])[])[]=[
+  [['z',-126.5,-127]],
+  // South of the map, only the open streets have paving past the plaza's corner.
+  ...(openedMoran?[[['x',66,74],['z',-49.5,-48.5]],[['x',64,66],['z',57,57.9]]] as const:[]),
+  // The streets west of the plaza, down to La Marina, and the first steps of Bolognesi.
+  ...(openedBolivar?[[['x',-66.5,-67]],[['x',-57,-58],['z',42.8,43.3]]] as const:[]),
+]
+
+/** CORE_43. Where the mirror of the wet paving lies for an eye at this place: height and rise per metre along x and z.
+ * Fixed at the level of the plaza it went out at once when the camera came below it, on the way down to La Marina. */
+export function mirrorPlane(x:number,z:number){
+  const level=(x:number,z:number)=>(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
+  const around=[[0,0],[4,0],[-4,0],[0,4],[0,-4]].map(([a,b])=>level(x+a!,z+b!)),here=around[0]
+  if(here===undefined)return {y:.072,x:0,z:0}
+  const rise=(a?:number,b?:number)=>{
+    if(a===undefined||b===undefined)return 0
+    // A kerb between the two is no slope.
+    const g=(a-b)/8,much=Math.min(1,Math.max(0,(Math.abs(g)-.025)/.035))
+    return g*much
+  }
+  return {y:here+.072,x:rise(around[1],around[2]),z:rise(around[3],around[4])}
+}
+
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
 function passageMask(){
@@ -249,9 +274,11 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
   const column=p.x.min(173).add(67).mul(10).add(p.x.sub(173).max(0).mul(4))
   const coverage=texture(mask,vec2(column.div(3920),p.y.add(129).div(86))).r
-  const exposure=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
-    // South of the mask, only the open streets have paving past the plaza's corner.
-    .max(openedMoran?p.x.smoothstep(66,74).mul(p.y.smoothstep(-49.5,-48.5)):float(0))
+  const areas=openAreas.map(edges=>edges.map(([axis,dry,wet])=>{
+    const v=axis==='x'?p.x:p.y
+    return float(1).mul(dry<wet?v.smoothstep(dry,wet):v.negate().smoothstep(-dry,-wet))
+  }).reduce((a,b)=>a.mul(b)))
+  const exposure=distance.smoothstep(0,.92).max(coverage).max(areas.reduce((a,b)=>float(1).mul(a.max(b))))
   const exposed=exposure.mul(wetness)
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){
@@ -314,13 +341,27 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const glint=vec3(.082,.123,.17).mul(ripple)
   wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(warm.mul(film))
   if(doorImage && !detailed)wet.emissiveNode=vec3(wet.emissiveNode).add(doorImage.mul(film))
-  let mirrorEye:Camera|undefined
+  let mirrorEye:Camera|undefined,lay:((dt:number)=>void)|undefined
   if(detailed){
     const mirror=reflector({resolutionScale:.36,bounces:false})
     if(view)mirrorEye=mirror.reflector.getVirtualCamera(view.camera)
     mirror.target.rotation.x=-Math.PI/2
     mirror.target.position.y=.072
     scene.add(mirror.target)
+    if(view){
+      const now={y:.072,x:0,z:0},from=new Vector3(),facing=new Vector3(0,0,1),upward=new Vector3()
+      lay=dt=>{
+        from.setFromMatrixPosition(view.camera.matrixWorld)
+        const next=mirrorPlane(from.x,from.z)
+        // Glide over small changes of the street, jump with the player.
+        const k=Math.abs(next.y-now.y)>1?1:1-Math.exp(-dt*6)
+        for(const key of ['y','x','z'] as const)now[key]+=(next[key]-now[key])*k
+        // The plane passes the height `y` under the eye and rises with the street.
+        mirror.target.position.set(from.x,now.y,from.z)
+        mirror.target.quaternion.setFromUnitVectors(facing,upward.set(-now.x,1,-now.z).normalize())
+        mirror.target.updateMatrixWorld()
+      }
+    }
     const slope=texture(slabs.normalMap!,uv()).xy.sub(.5)
     const jitter=slope.mul(vec2(.16,.47)).add(vec2(0,ripple.mul(.04)))
     mirror.uvNode=screenUV.flipX().add(jitter).clamp(.001,.999)
@@ -391,6 +432,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     const dt=Math.min(.1,Math.max(0,seconds-clock.value))
     clock.value=seconds
     if(!drops.visible)return
+    lay?.(dt)
     if(view)field.step(eye.setFromMatrixPosition(view.camera.matrixWorld),4)
     const approach=(v:number,duration:number)=>v+Math.sign(target-v)*Math.min(Math.abs(target-v),dt/duration)
     strength.value=approach(strength.value,1.2)
