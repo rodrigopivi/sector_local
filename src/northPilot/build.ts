@@ -119,7 +119,8 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     add(study,(_x,y)=>y+base,(m,g,s)=>{
       const {nx,nz,x,z,width}=own,{height,wash}=spec
       drawDesign(m,g,s,own,spec)
-      m.box(x-4*nx,height/2-.15,z-4*nz,nx,nz,width,height,6,wash,'ashlar')
+      // The mass ends 1 cm short, out of the plane of the wall behind the windows (ENV_90).
+      m.box(x-4*nx,height/2-.15,z-4*nz,nx,nz,width-.02,height,6,wash,'ashlar')
       // Foundation down to the lower end of the street, flush with the plinth. It stays with the stone of the wall.
       if(low<0)m.box(x-.41*nx,low/2,z-.41*nz,nx,nz,width,-low,1.18,0x998b7a,'surround')
     },base)

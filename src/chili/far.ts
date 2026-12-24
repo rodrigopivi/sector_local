@@ -18,11 +18,12 @@ type Front={x:number,z:number,nx:number,nz:number,width:number,h:number,seed:num
 let cut:Material|undefined,panes:Material|undefined
 function fronts(source:MeshStandardMaterial,name:string,list:readonly Front[]){
   const parts:BufferGeometry[][]=[[],[]],none=undefined as unknown as Material
-  for(const {x,z,nx,nz,width,h,seed,y,low} of list){
+  for(const [i,{x,z,nx,nz,width,h,seed,y,low}] of list.entries()){
+    const less=.02*(i%3) // Where the masses of two fronts cross, their tops differ (ENV_90).
     const m=streetBatch(true),g=streetBatch(false,true)
     facadeWriter(m,g,true)(x,z,nx,nz,width,h,seed,false)
-    m.box(x-4.2*nx,h/2-.15,z-4.2*nz,nx,nz,width-.02,h,6,0xd9ccb5,'ashlar')
-    m.box(x-3.6*nx,(low-y)/2,z-3.6*nz,nx,nz,width,y-low,7.2,0xa39788)
+    m.box(x-4.2*nx,h/2-.15-less,z-4.2*nz,nx,nz,width-.02,h,6,0xd9ccb5,'ashlar')
+    m.box(x-3.63*nx,(low-y)/2-less/2,z-3.63*nz,nx,nz,width-.04,y-low-less,7.2,0xa39788)
     parts[0]!.push(m.mesh(none).geometry.translate(0,y,0));parts[1]!.push(g.mesh(none).geometry.translate(0,y,0))
   }
   if(!cut){const stone=source.clone();stone.vertexColors=true;cut=coursedStone(stone);panes=windowGlass()}
@@ -43,7 +44,8 @@ const topGround:Level=(x,z)=>{
 }
 function top(stone:MeshStandardMaterial,m:Brush,g:Grove){
   const free=inside(outline)
-  m.ground([-247,-129,-722,-568],2.5,(x,z)=>Math.min(-free(x,z)-.02,x+244.2,Math.abs(z+636)<21?99:x+240.5,z< -655.8?x+240.5:99),(x,z)=>x< -242&&Math.abs(z+636)<21?avenueHeight(x,z)-.03:topGround(x,z),(x,z)=>roads.some(r=>Math.abs(z-r.z)<r.half-1.2)?0x4b4a49:0x99938a,'road')
+  m.ground([-247,-129,-722,-568],2.5,(x,z)=>Math.min(-free(x,z)-.02,x+244.2,Math.abs(z+636)<21?99:x+240.5,z< -655.8?x+240.5:99),(x,z)=>x< -242&&Math.abs(z+636)<21?avenueHeight(x,z)-.03:topGround(x,z)-(x>-152?.03:0), // ENV_90: past the last fronts the ground of Puente Grau lies over it.
+    (x,z)=>roads.some(r=>Math.abs(z-r.z)<r.half-1.2)?0x4b4a49:0x99938a,'road')
   const list:Front[]=[]
   for(const [i,r] of roads.entries())for(const s of [-1,1])for(let k=0,x=i?s<0?-240.2:-239:-240.6;x<-184;k++){
     const width=9.4+3.2*chance(i*9+k*3+s),mid=x+width/2,z=r.z+s*r.half,y=climb(mid),seed=Math.floor(90*chance(i*31+k*7+s*3+2))
@@ -56,7 +58,7 @@ function top(stone:MeshStandardMaterial,m:Brush,g:Grove){
   for(const r of roads)list.push({x:-176,z:r.z,nx:-1,nz:0,width:15,h:7.8,seed:Math.round(-r.z)%17,y:road-.05,low:road-.6})
   const level=()=>road
   for(const [j,[z,left]] of ([[-606,true],[-596,false],[-580,true],[-667,true],[-677,false],[-694,true],[-704,false]] as const).entries())
-    terrace(m,[[-231,z],[-132,z]],{seed:400+j*37,ground:level,left,deep:9,clear:x=>Math.abs(x+176)-9})
+    terrace(m,[[-231-j*.03,z],[-132,z]],{seed:400+j*37,ground:level,left,deep:9,clear:x=>Math.abs(x+176)-9})
   for(let i=0;i<9;i++)g.tree(i%3?'round':'conifer',-226+i*10.5,road,i%2?-588:-686,7+5*chance(i+31),i+500,true)
   return fronts(stone,'Subida · fachadas inventadas',list)
 }

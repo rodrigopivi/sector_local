@@ -1,5 +1,6 @@
 // Finds faces that look the same way and lie in the same place, which flicker.
 //   node tools/ground/coplanar.mjs DIST [box=x0,x1,z0,z1] [min=0.01] [near=0.0015] [top=60] [hidden: also what no eye can see]
+//   node tools/ground/coplanar.mjs DIST at=x,y,z [at=...]   lists the faces that pass within 2 cm of a place
 // DIST is a build with the test hook (tasks/evidence/CORE_25/phone.mjs build).
 // Shared house parts are placed by the graphics card, so the game is asked to build every house in full.
 // It reads the finished city, so it covers generated houses, Blender models and paving alike.
@@ -7,7 +8,7 @@ import {chromium} from 'playwright-core'
 import {spawn} from 'node:child_process'
 import {writeFileSync} from 'node:fs'
 const [dist,...flags]=process.argv.slice(2),flag=(n,d)=>flags.find(f=>f.startsWith(n+'='))?.slice(n.length+1)??d
-const box=flag('box')?.split(',').map(Number),min=Number(flag('min',.01)),top=Number(flag('top',60)),out=flag('out'),near=Number(flag('near',.0015)),every=flags.includes('hidden')
+const box=flag('box')?.split(',').map(Number),min=Number(flag('min',.01)),top=Number(flag('top',60)),out=flag('out'),near=Number(flag('near',.0015)),every=flags.includes('hidden'),spots=flags.filter(f=>f.startsWith('at=')).map(f=>f.slice(3).split(',').map(Number))
 const port=9200+Math.floor(Math.random()*600),server=spawn('node',['tasks/evidence/CORE_25/phone.mjs','serve',dist,'qa-output/ground',String(port)])
 await new Promise(r=>server.stdout.once('data',r))
 const browser=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu']})
@@ -20,7 +21,8 @@ try{
   await page.waitForTimeout(1500)
   const regions=[],side=60
   const [X0,X1,Z0,Z1]=box??[-620,260,-640,200]
-  for(let x=X0;x<X1;x+=side)for(let z=Z0;z<Z1;z+=side)regions.push([x,Math.min(X1,x+side),z,Math.min(Z1,z+side)])
+  if(spots.length)regions.push(...spots.map(([x,,z])=>[x-1,x+1,z-1,z+1]))
+  else for(let x=X0;x<X1;x+=side)for(let z=Z0;z<Z1;z+=side)regions.push([x,Math.min(X1,x+side),z,Math.min(Z1,z+side)])
   await page.evaluate(()=>{
     const scene=__game.scene;scene.updateMatrixWorld(true)
     const meshes=[],skipped={}
@@ -40,8 +42,8 @@ try{
     window.__meshes=meshes;window.__skipped=skipped
   })
   const found={triangles:0,spots:[]}
-  for(const region of regions){
-    const r=await page.evaluate(({region:[x0,x1,z0,z1],min,near,every})=>{
+  for(const [i,region] of regions.entries()){
+    const r=await page.evaluate(({region:[x0,x1,z0,z1],min,near,every,spot})=>{
       const NEAR=near,SIZE=3,cells=new Map();let triangles=0
       for(const {o,label,at,sphere} of __meshes)for(const e of at){
         const s=Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]))*sphere.radius,{x,y,z}=sphere.center
@@ -72,6 +74,15 @@ try{
             const key=i+','+j+','+k;let cell=cells.get(key);if(!cell)cells.set(key,cell=[]);cell.push([T,off])
           }
         }
+      }
+      if(spot){
+        const here=new Set()
+        for(const l of cells.values())for(const [T] of l){
+          const off=T.n.reduce((a,v,k)=>a+v*(spot[k]-T.A[k]),0)
+          if(Math.abs(off)>.02||T.lo.some((v,k)=>v>spot[k]+.02||T.hi[k]<spot[k]-.02))continue
+          here.add(`${T.label} ${T.tint} facing ${T.n.map(v=>+v.toFixed(2))} ${(-off*1000).toFixed(1)} mm out, x ${T.lo[0].toFixed(3)} to ${T.hi[0].toFixed(3)}, y ${T.lo[1].toFixed(2)} to ${T.hi[1].toFixed(2)}, z ${T.lo[2].toFixed(3)} to ${T.hi[2].toFixed(3)}`)
+        }
+        return {here:[...here].sort()}
       }
       const clip=(poly,ax,ay,bx,by)=>{
         const out=[],side=([x,y])=>(bx-ax)*(y-ay)-(by-ay)*(x-ax)
@@ -140,7 +151,8 @@ try{
         })
       }
       return {triangles,spots:[...spots.values()].filter(s=>s.size>=min&&(every||s.n[1]>-.5&&shows(s))).map(({exact,...s})=>s)}
-    },{region,min,near,every})
+    },{region,min,near,every,spot:spots[i]})
+    if(r.here){console.log(`at ${spots[i]}`);for(const l of r.here)console.log('  '+l);continue}
     found.triangles+=r.triangles;found.spots.push(...r.spots)
   }
   found.spots.sort((a,b)=>b.size-a.size)

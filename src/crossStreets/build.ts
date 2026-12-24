@@ -56,11 +56,11 @@ export function crossBuildings(source:MeshStandardMaterial,pilot?:NorthPilot){
       const h=heights[seed%heights.length]!,tint=washes[(seed+index)%washes.length]!
       if(!pilot?.take(`${l.id}/${f.side}/${j}`,{x,z,nx,nz,width:w},(px,y,pz)=>y+base(px,pz)+.064,(m,g,s,p)=>{
         facadeWriter(m,g,true,s)(p.x,p.z,nx,nz,p.width,h,seed,true,0,tint,p.width===w?f.frontage:undefined)
-        m.box(p.x-4*nx,h/2-.15,p.z-4*nz,nx,nz,p.width,h,6,tint,'ashlar')
+        m.box(p.x-4*nx,h/2-.15,p.z-4*nz,nx,nz,p.width-.02,h,6,tint,'ashlar')
       // Keep the skyline of Ugarte and Zela. Moral was approved as it is.
       },l.id==='moral'||h<6?1:2)){
         front(x,z,nx,nz,w,h,seed,true,0,tint,f.frontage)
-        masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w,h,6,tint,'ashlar')
+        masonry.box(x-4*nx,h/2-.15,z-4*nz,nx,nz,w-.02,h,6,tint,'ashlar') // Out of the plane of the wall behind the windows (ENV_90).
       }
       // Projecting iron brackets, a tapered shade and a glazed lantern.
       if(j%2===index%2){

@@ -34,7 +34,8 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
       // La Compañía stands here (ENV_74). Keep only the far west side of Álvarez Thomas.
       const inner=x-10*sx,end=z+sz*28
       front(inner-7*sx,end,0,-sz,14,11.8-i*.65,i+5,true)
-      front(inner,end+10*sz,sx,0,20,11.8-i*.65,i+7,true)
+      // It ends where the first house of the street begins (ENV_90).
+      front(inner,end+9*sz,sx,0,18,11.8-i*.65,i+7,true)
       flush(wall)
       return
     }

@@ -18,19 +18,23 @@ export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,flo
   const count=Math.round(depth/4),pitch=depth/count
   // Cut only the rising flight from each plate. The other side
   // of the well remains solid at that elevation.
-  stone(0,-.12,mid,length,.4,depth,0xb7ae9f)
+  // The plates end 2 cm inside the outer walls. Ending in their plane, the edge
+  // of each plate flickered as a dark band round the building (ENV_90).
+  const inner=half-.02,edge0=rear+.02
+  stone(0,-.12,(edge0+frontage)/2,2*inner,.4,frontage-edge0,0xb7ae9f)
   const {front,back,lane}=stair
   for(const y of [floor,roof]){
     const x=stair.x+(y===floor?-lane:lane)
     const plate=(a:number,b:number,c:number,d:number)=>
       stone((a+b)/2,y-.12,(c+d)/2,b-a,.4,d-c,0xb7ae9f)
-    plate(-half,x-lane/2,rear,frontage)
-    plate(x+lane/2,half,rear,frontage)
-    plate(x-lane/2,x+lane/2,rear,back)
+    plate(-inner,x-lane/2,edge0,frontage)
+    plate(x+lane/2,inner,edge0,frontage)
+    plate(x-lane/2,x+lane/2,edge0,back)
     plate(x-lane/2,x+lane/2,front,frontage)
   }
-  stone(0,floor,rear+.18,length,roof,.36,tint)
-  stone(0,roof+.38,rear+.16,length,.62,.32,tint)
+  // The rear wall runs between the side walls, which show their own ends (ENV_90).
+  stone(0,floor,rear+.18,length-1.16,roof,.36,tint)
+  stone(0,roof+.38,rear+.16,length-.68,.62,.32,tint)
   stone(0,roof+.73,rear+.16,length+.14,.12,.46,trim)
   for(const sign of sides){
     const edge=sign*half
@@ -56,7 +60,8 @@ export function arcadeBuilding(name:keyof typeof buildingDepth,length:number,flo
       const axis=z+(i===0?-.36:i===count ? .36:0)
       // Project the leading pilaster past the storefront. Its end cap
       // previously occupied the same plane as the front of the last bay.
-      wall(axis+(i===0?.035:0),floor,.04,i===0?.79:end?.72:.38,roof,.18,trim)
+      // The last one stands out behind the rear wall in the same way.
+      wall(axis+(i===0?.035:i===count?-.035:0),floor,.04,end?.79:.38,roof,.18,trim)
       wall(axis,.53,.11,end ? .85:.57,.88,.28,base)
       for(const y of [floor,roof]){
         wall(axis,y-.61,.12,end ? .86:.58,.24,.32,trim)
