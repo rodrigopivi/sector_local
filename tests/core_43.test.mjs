@@ -31,3 +31,20 @@ test('ground gets wet wherever rain falls',async()=>{
   assert.ok(rained>5000)
   assert.deepEqual(dry.slice(0,40),[],`${dry.length} dry places of ${rained}`)
 })
+
+test('the mirror of the wet ground stays under the eye all the way down to La Marina',async()=>{
+  const {mirrorPlane}=await server.ssrLoadModule('/src/rain.ts'),{bolivarFloor}=await server.ssrLoadModule('/src/bolivar/layout.ts'),{chiliFloor}=await server.ssrLoadModule('/src/chili/layout.ts')
+  assert.deepEqual(mirrorPlane(0,0),{y:.072,x:0,z:0})
+  for(const z of [-310,-190,-69,53.6]){
+    let last,seen=0,lowest=0
+    for(let x=-75;x>-335;x-=.25){
+      const floor=chiliFloor(x,z)??bolivarFloor(x,z)
+      if(floor===undefined){last=undefined;continue}
+      const p=mirrorPlane(x,z);seen++;lowest=Math.min(lowest,p.y)
+      assert.ok(p.y<floor+.3&&p.y>floor-.3,`${x} ${z}: mirror ${p.y}, floor ${floor}`)
+      if(last!==undefined)assert.ok(Math.abs(p.y-last)<.2,`${x} ${z} jumps from ${last} to ${p.y}`)
+      last=p.y
+    }
+    assert.ok(seen>200&&lowest<-2,`${z}: ${seen} ${lowest}`)
+  }
+})

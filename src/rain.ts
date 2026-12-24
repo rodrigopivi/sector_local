@@ -115,6 +115,21 @@ export const openAreas:readonly (readonly (readonly ['x'|'z',number,number])[])[
   ...(openedBolivar?[[['x',-66.5,-67]],[['x',-57,-58],['z',42.8,43.3]]] as const:[]),
 ]
 
+/** CORE_43. Where the mirror of the wet paving lies for an eye at this place: height and rise per metre along x and z.
+ * Fixed at the level of the plaza it went out at once when the camera came below it, on the way down to La Marina. */
+export function mirrorPlane(x:number,z:number){
+  const level=(x:number,z:number)=>(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
+  const around=[[0,0],[4,0],[-4,0],[0,4],[0,-4]].map(([a,b])=>level(x+a!,z+b!)),here=around[0]
+  if(here===undefined)return {y:.072,x:0,z:0}
+  const rise=(a?:number,b?:number)=>{
+    if(a===undefined||b===undefined)return 0
+    // A kerb between the two is no slope.
+    const g=(a-b)/8,much=Math.min(1,Math.max(0,(Math.abs(g)-.025)/.035))
+    return g*much
+  }
+  return {y:here+.072,x:rise(around[1],around[2]),z:rise(around[3],around[4])}
+}
+
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
 function passageMask(){
@@ -326,13 +341,27 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const glint=vec3(.082,.123,.17).mul(ripple)
   wet.emissiveNode=glint.add(slabs.emissiveNode??pathPools()).add(warm.mul(film))
   if(doorImage && !detailed)wet.emissiveNode=vec3(wet.emissiveNode).add(doorImage.mul(film))
-  let mirrorEye:Camera|undefined
+  let mirrorEye:Camera|undefined,lay:((dt:number)=>void)|undefined
   if(detailed){
     const mirror=reflector({resolutionScale:.36,bounces:false})
     if(view)mirrorEye=mirror.reflector.getVirtualCamera(view.camera)
     mirror.target.rotation.x=-Math.PI/2
     mirror.target.position.y=.072
     scene.add(mirror.target)
+    if(view){
+      const now={y:.072,x:0,z:0},from=new Vector3(),facing=new Vector3(0,0,1),upward=new Vector3()
+      lay=dt=>{
+        from.setFromMatrixPosition(view.camera.matrixWorld)
+        const next=mirrorPlane(from.x,from.z)
+        // Glide over small changes of the street, jump with the player.
+        const k=Math.abs(next.y-now.y)>1?1:1-Math.exp(-dt*6)
+        for(const key of ['y','x','z'] as const)now[key]+=(next[key]-now[key])*k
+        // The plane passes the height `y` under the eye and rises with the street.
+        mirror.target.position.set(from.x,now.y,from.z)
+        mirror.target.quaternion.setFromUnitVectors(facing,upward.set(-now.x,1,-now.z).normalize())
+        mirror.target.updateMatrixWorld()
+      }
+    }
     const slope=texture(slabs.normalMap!,uv()).xy.sub(.5)
     const jitter=slope.mul(vec2(.16,.47)).add(vec2(0,ripple.mul(.04)))
     mirror.uvNode=screenUV.flipX().add(jitter).clamp(.001,.999)
@@ -403,6 +432,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     const dt=Math.min(.1,Math.max(0,seconds-clock.value))
     clock.value=seconds
     if(!drops.visible)return
+    lay?.(dt)
     if(view)field.step(eye.setFromMatrixPosition(view.camera.matrixWorld),4)
     const approach=(v:number,duration:number)=>v+Math.sign(target-v)*Math.min(Math.abs(target-v),dt/duration)
     strength.value=approach(strength.value,1.2)
