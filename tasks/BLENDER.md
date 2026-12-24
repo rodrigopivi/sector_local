@@ -33,7 +33,7 @@ The phone test of 24 December 2026 can change the order.
 | [DCC_03](done/DCC_03_EXPORT_AND_VALIDATE_GLB_ASSETS.md) | DCC_01, DCC_02 | Export and validate GLB assets |
 | [DCC_04](done/DCC_04_BAKE_AND_COMPRESS_ARCHITECTURAL_MATERIALS.md) | DCC_03, ART_05 | Bake and compress architectural materials |
 | [DCC_05](done/DCC_05_VALIDATE_DETAIL_LEVELS_AND_COLLISION_PROXIES.md) | DCC_03, ENV_42 | Validate detail levels and collision proxies |
-| [DCC_06](todo/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
+| [DCC_06](done/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
 | [DCC_07](todo/DCC_07_GENERATE_MODULAR_COLONIAL_FACADES.md) | DCC_06, GEN_13 | Generate modular colonial facades |
 | [DCC_08](done/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SZ_01 | Prototype the San Francisco church portal |
 | [DCC_09](todo/DCC_09_REFINE_CATHEDRAL_ARCHITECTURAL_DETAILS.md) | DCC_06, ENV_10, ENV_13 | Refine Cathedral architectural details |

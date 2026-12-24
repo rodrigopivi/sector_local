@@ -1,0 +1,40 @@
+<!doctype html><body style="margin:0;background:#000"><script type="module">
+// Study scenes for the house parts. It uses the game's own wall writer, stone and light and changes nothing in the game.
+// ?scene=windows|…  &old today's parts  &far simple versions  &gl WebGL 2  &night  &v=eye,target,fov
+import * as T from 'three/webgpu'
+import {surface} from '/src/surface.ts'
+import {fixtures} from '/src/fixtureLight.ts'
+import {coursedStone,streetBatch,windowGlass} from '/src/streetFacade.ts'
+import {partGeometry,parts,slots} from '/src/houseKit/index.ts'
+import {scenes} from './scenes.mjs'
+import {filling} from './kit.mjs'
+const q=new URLSearchParams(location.search),night=q.has('night')
+const r=new T.WebGPURenderer({antialias:true,forceWebGL:q.has('gl')});await r.init();r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;document.body.append(r.domElement)
+const s=new T.Scene();s.background=new T.Color(night?0x1a2742:0x8fb3da)
+const m=streetBatch(true),g=streetBatch(false,true),copies=new Map()
+/** One copy of a part: u along the wall, y up, v out, stretch, tint, turn about y. */
+const put=(name,x,y,z,sx,sy,color,turn=0,sz=1)=>{if(!copies.has(name))copies.set(name,[]);copies.get(name).push({x,y,z,sx,sy,sz,color,turn})}
+const info=scenes[q.get('scene')??'windows']({m,g,put:filling(put),old:q.has('old'),parts})
+const source=(await surface('sillar/','.png')).clone();source.vertexColors=true
+const stone=coursedStone(source),level=q.has('far')?'far':'near'
+const wall=m.mesh(stone),glass=g.mesh(windowGlass());wall.castShadow=wall.receiveShadow=true;s.add(wall,glass)
+let triangles=0,bytes=0,count=0
+for(const [name,list] of copies){
+  const geo=partGeometry(name,level),n=geo.attributes.position.count,f=new Uint8Array(4*n).map((_,i)=>[255,255,0,slots[parts[name].slot].finish][i%4])
+  geo.setAttribute('stoneFinish',new T.Uint8BufferAttribute(f,4,true))
+  const o=new T.InstancedMesh(geo,stone,list.length),e=new T.Matrix4(),t=new T.Quaternion()
+  for(const [i,c] of list.entries()){e.compose(new T.Vector3(c.x,c.y,c.z),t.setFromAxisAngle(new T.Vector3(0,1,0),c.turn),new T.Vector3(c.sx,c.sy,c.sz));o.setMatrixAt(i,e);o.setColorAt(i,new T.Color(c.color))}
+  o.castShadow=o.receiveShadow=true;o.frustumCulled=false;s.add(o)
+  triangles+=geo.index.count/3*list.length;count+=list.length;bytes+=[...Object.values(geo.attributes),geo.index].reduce((a,v)=>a+v.array.byteLength,0)
+}
+const ground=new T.Mesh(new T.PlaneGeometry(200,90),new T.MeshStandardMaterial({color:0x5c5b5a,roughness:.95}));ground.rotation.x=-Math.PI/2;ground.position.z=14;if(info.slope)ground.rotation.set(-Math.PI/2,Math.atan(info.slope)*-1,0);ground.receiveShadow=true;s.add(ground)
+const sun=new T.DirectionalLight(night?0xb4cfff:0xffdfb8,night?.34:3.4);sun.position.set(...(q.get('sun')??'-22,34,30').split(',').map(Number));sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,far:120});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0003;sun.shadow.normalBias=.02
+const [px,py,pz,tx,ty,tz,fov]=(q.get('v')??info.view).split(',').map(Number)
+sun.position.x+=tx;sun.target.position.set(tx,2,0)
+s.add(sun,sun.target,new T.HemisphereLight(night?0xa1b7de:0xe6f3ff,night?0x968c89:0xffe9d7,night?.71:.89));fixtures.value=night?1:0
+if(night)for(const x of [tx-3.5,tx+3.5]){const l=new T.PointLight(0xffb070,38,14,2);l.position.set(x,4.2,3.2);s.add(l)}
+const c=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.1,300);c.position.set(px,py,pz);c.lookAt(tx,ty,tz)
+for(let i=0;i<5;i++){await r.renderAsync(s,c);await new Promise(requestAnimationFrame)}
+window.info={backend:r.backend.isWebGPUBackend?'WebGPU':'WebGL 2',wall:wall.geometry.index.count/3,copies:count,kinds:copies.size,partTriangles:triangles,partBytes:bytes,calls:r.info.render.drawCalls};window.done=true
+</script>

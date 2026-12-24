@@ -1,0 +1,4 @@
+<!doctype html><style>body{margin:0;background:#1d1d1d;color:#eee;font:17px sans-serif}div.r{display:flex;gap:6px;margin:6px}figure{margin:0}img{display:block;height:var(--h)}figcaption{padding:4px 2px}</style><script type="module">
+// Puts pictures side by side. ?rows=[[height,[path,label],…],…]
+for(const [h,...list] of JSON.parse(new URLSearchParams(location.search).get('rows'))){const r=document.createElement('div');r.className='r';r.style.setProperty('--h',h+'px');for(const [src,label] of list){const f=document.createElement('figure'),i=new Image(),c=document.createElement('figcaption');i.src=src;c.textContent=label;f.append(i,c);r.append(f)}document.body.append(r)}
+</script>

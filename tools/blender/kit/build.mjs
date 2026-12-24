@@ -1,4 +1,4 @@
-// DCC_14, DCC_15. Builds the street kit twice with the pinned Blender and compares.
+// DCC_14, DCC_15, DCC_06. Builds the street kit twice with the pinned Blender and compares.
 //   BLENDER_BIN=… node tools/blender/kit/build.mjs          check the packaged file
 //   BLENDER_BIN=… node tools/blender/kit/build.mjs --write  replace it
 import {spawnSync} from 'node:child_process'
@@ -8,7 +8,7 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const at=p=>fileURLToPath(new URL(p,import.meta.url)),hash=b=>createHash('sha256').update(b).digest('hex')
-const kits=['balcony','doorway'],recipe=name=>at(`../../../assets-source/blender/architecture/kit/${name}.py`),target=name=>at(`../../../src/northPilot/${name}.json`)
+const kits=['balcony','doorway','house'],recipe=name=>at(`../../../assets-source/blender/architecture/kit/${name}.py`),target=name=>at(name==='house'?'../../../src/houseKit/parts.json':`../../../src/northPilot/${name}.json`)
 const pin=JSON.parse(readFileSync(at('../bootstrap/pin.json'))),binary=process.env.BLENDER_BIN??'/Applications/Blender.app/Contents/MacOS/Blender'
 if(hash(readFileSync(binary))!==pin.executableSha256)throw Error('Blender executable mismatch. Expected '+pin.release)
 const scratch=at('../../../qa-output/DCC_14');mkdirSync(scratch,{recursive:true})
