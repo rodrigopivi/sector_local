@@ -63,6 +63,6 @@ test('the door stands where the sidewalk level is taken',()=>{
 })
 test('a street costs less than with the first houses, the modelled balconies apart',()=>{
   const t=new Texture(),{group}=jerusalenBuildings(new MeshStandardMaterial({map:t,normalMap:t,roughnessMap:t}))
-  let n=-houses.filter(h=>h.style==='timber').length*8000;group.traverse(o=>{if(o.geometry)n+=o.geometry.index.count/3})
+  let n=-houses.filter(h=>h.style==='timber').length*8000;group.traverse(o=>{if(o.geometry)n+=o.geometry.index.count/3*(o.geometry.instanceCount??1)})
   assert.ok(n/houses.length<141362/44,`${n} triangles`)
 })

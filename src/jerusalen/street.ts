@@ -3,6 +3,7 @@
 import {BufferGeometry,Float32BufferAttribute,Group,Mesh,type Material,type MeshStandardMaterial} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
+import {houseParts,partNodes,sharedParts} from '../houseParts'
 import {shopSigns} from '../santaCatalina/shops'
 import {design,drawDesign,part} from '../northPilot/build'
 
@@ -42,11 +43,15 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
   const stone=source.clone()
   stone.vertexColors=true
   const material=coursedStone(stone),glass=windowGlass()
+  // CORE_40. The houses share one copy of their repeated parts.
+  const share=sharedParts()
+  let joinery:Material|undefined
   let lettering:Material|undefined
   // Draw at level zero, then lift to the street. One house, one doorstep.
-  function add(parts:Parts,level:number,draw:(m:Batch,g:Batch,s:ReturnType<typeof shopSigns>)=>void){
-    const m=streetBatch(true),g=streetBatch(false,true),s=shopSigns()
+  function add(parts:Parts,shared:ReturnType<typeof houseParts>|undefined,level:number,draw:(m:Batch,g:Batch,s:ReturnType<typeof shopSigns>)=>void){
+    const m=streetBatch(true,false,shared),g=streetBatch(false,true),s=shopSigns()
     draw(m,g,s)
+    shared?.lift(level)
     const sign=s.build(()=>0)
     lettering??=sign?.material as Material|undefined
     for(const [kind,geometry] of [['stone',m.mesh(nothing).geometry],['glass',g.mesh(nothing).geometry],['signs',sign?.geometry]] as const){
@@ -54,7 +59,7 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
     }
   }
   for(const {title,has,ends,extra} of sections){
-    const parts:Parts={stone:[],glass:[],signs:[]}
+    const parts:Parts={stone:[],glass:[],signs:[]},shared=share?houseParts():undefined
     for(const [i,h] of houses.filter(h=>has(h.street)).entries()){
       const {x,z,nx,nz,width}=h.wall
       const at=(u:number)=>{
@@ -62,7 +67,7 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
       }
       // The sill is 12 cm above the base of the wall, 6 cm above the sidewalk.
       const base=at(h.door)-.06
-      add(parts,base,(m,g,s)=>{
+      add(parts,shared,base,(m,g,s)=>{
         drawDesign(m,g,s,h.wall,h)
         // Hold the mass back at the ends of a front, clear of the windows round the corner.
         const l=h.left?1.6:0,e=h.right?1.6:0,shift=(l-e)/2
@@ -79,7 +84,7 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
         lights.push({x:x+u*nz+nx,z:z-u*nx+nz})
       })
     }
-    add(parts,0,m=>{
+    add(parts,shared,0,m=>{
       // Plain returns where one front stands forward of the next.
       for(const w of walls)if(w.length<shortest&&has(w.street)&&!skip(w)){
         const {x,z,nx,nz,width}=middle(w),y=street(z,x)
@@ -88,7 +93,7 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
       extra?.(m)
     })
     // Beyond the two rails the streets go on, so neither view ends in the open.
-    for(const [x,z,nx,nz,width,seed] of ends??[])add(parts,street(z,x)-.05,(m,g)=>
+    for(const [x,z,nx,nz,width,seed] of ends??[])add(parts,shared,street(z,x)-.05,(m,g)=>
       facadeWriter(m,g,true)(x,z,nx,nz,width,7+seed%3,seed,false))
     for(const [kind,use] of [['stone',material],['glass',glass],['signs',lettering]] as const){
       if(!parts[kind].length||!use)continue
@@ -97,6 +102,12 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
       mesh.receiveShadow=true
       mesh.castShadow=kind!=='signs'
       group.add(mesh)
+      if(kind!=='stone'||!shared?.count)continue
+      // A child of the stone, so the rules of blocks.ts show and hide it too.
+      const fittings=shared.mesh(joinery??=coursedStone(stone,partNodes()))
+      fittings.name=`${title} parts`
+      fittings.castShadow=fittings.receiveShadow=true
+      mesh.add(fittings)
     }
   }
   return {group,lights}
