@@ -94,13 +94,13 @@ test('from afar a house leaves out small parts only, and the sun keeps the choic
 })
 test('each house shows its full parts only while the player is near it',()=>{
   const simple={position:[0,0,0,1,0,0,1,1,0],normal:[0,0,1,0,0,1,0,0,1],index:[0,1,2]},part={...cube,simple},k=houseParts()
-  for(const x of [0,80]){k.place(part,x,1,0,0,1,1,1,1,1,1,1,255,ways.form);k.lift(0)}
+  for(const x of [0,120]){k.place(part,x,1,0,0,1,1,1,1,1,1,1,255,ways.form);k.lift(0)}
   const m=k.mesh(undefined),faces=x=>shown(m.geometry).filter(f=>Math.abs(f[0][0]-x)<2).length
-  look(m,40);assert.deepEqual([faces(0),faces(80)],[1,1])
-  look(m,2);assert.deepEqual([faces(0),faces(80)],[12,1])
-  look(m,78);assert.deepEqual([faces(0),faces(80)],[1,12])
+  look(m,60);assert.deepEqual([faces(0),faces(120)],[1,1])
+  look(m,2);assert.deepEqual([faces(0),faces(120)],[12,1])
+  look(m,118);assert.deepEqual([faces(0),faces(120)],[1,12])
   // It does not change back and forth at the edge.
-  const edge=80-Math.SQRT1_2-far.near,seen=[.5,-.5,.5,far.slack+.5].map(d=>{look(m,edge+d);return faces(80)})
+  const edge=120-Math.SQRT1_2-far.near,seen=[.5,-.5,.5,far.slack+.5].map(d=>{look(m,edge+d);return faces(120)})
   assert.deepEqual(seen,[12,1,1,12])
   assert.ok(m.geometry.attributes.partIndex.array.length>=m.geometry.instanceCount)
 })
