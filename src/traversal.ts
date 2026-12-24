@@ -9,6 +9,7 @@ import {openedChili} from './chili/mode'
 import {below,belowArch,soffit,solid} from './chili/layout'
 import {openedBolivar,openedMarina} from './bolivar/mode'
 import {mercedCorner} from './bolivar/mode'
+import {cornerFloor} from './paving/plazaCorners'
 import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel,railed,parapets,stationSolids} from './bolivar/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
@@ -18,7 +19,7 @@ import { stairPlan, frontage, portalDimensions } from './portalStairs'
 import { buildingDepth, frontage as shopFront } from './arcadeBuilding'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { bayLayout } from './bays'
-import { cornerHeight, corners, panelWidth, gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, cornerWrap, mouthCobbles, mouthEnd, naveRear, rearBlock, setback } from './passageLayout'
+import { cornerHeight, corners, forecourtLevel, panelWidth, gates, posts, sidewalks, sidewalkHeight, terraceBlocks, approaches, lane, laneHeight, laneRamp, cornerWrap, mouthCobbles, mouthEnd, naveRear, rearBlock, setback } from './passageLayout'
 import { exits } from './barriers'
 import { parkedBicycles, parkedBlock } from './vehicles/parking'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
@@ -315,6 +316,8 @@ export function passageFloor(p:Point){
   if(cobbles!==undefined)return cobbles
   const corner=cornerWrap(p.x,p.z)
   if(corner!==undefined)return corner
+  const plazaCorner=cornerFloor(p.x,p.z)
+  if(plazaCorner!==undefined)return plazaCorner
   if(p.z<=lane.rear+laneRamp && p.z>=lane.shops-laneRamp)return laneHeight(p.z)+passageOffset(p.x,p.z)
   if(p.z<=-74 && p.z>=-127 && p.x<-49)return -.01+westGrade(p.x,p.z)
   return undefined
@@ -343,7 +346,7 @@ function plazaHeight(p:Point,galleries:ReturnType<typeof frontage>[]){
     const q=edge.local(p)
     if(Math.abs(q.x)<=edge.length/2+.4 && q.z>=-5.8 && q.z<1.82)return .101
   }
-  if(inside(p,plan.forecourt[391465238]))return .12
+  if(inside(p,plan.forecourt[391465238]))return forecourtLevel
   for(const {inner,join,start,end} of corners){
     if(p.z>=start && p.z<=end && (p.x-inner)*(p.x-join)<=0)
       return cornerHeight(end,p.z)

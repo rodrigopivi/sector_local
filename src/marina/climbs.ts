@@ -197,7 +197,8 @@ const fronts:Record<Climb,Record<Flank,readonly Front[]>>={
   },
   agustin:{
     south:[
-      {kind:'wall',from:4.6,to:20,high:5,tint:stone,stone:true,base:0xa79b87},
+      // Cruz Verde opens here up to its corner at 9.2 m (ENV_89).
+      {kind:'wall',from:9.2,to:20,high:5,tint:stone,stone:true,base:0xa79b87},
       {kind:'house',from:20,to:42,high:5.4,tint:white,stone:true,rows:[[3.4,2.4,1.3,5.4]],doors:[[16,1.1,2.2,dark,true]],cap:0xe2dccd},
       {kind:'house',from:42,to:64,high:6.2,tint:0xded8cc,rows:[[1.5,1.1,1.3,3.7,true],[4.2,1.6,1.2,3.7]],doors:[[2.4,1.1,2.2,wood],[13.6,1.1,2.2,wood]]},
       {kind:'house',from:64,to:72,high:5.6,tint:stone,stone:true,doors:[[4,3.4,3.9,iron,true]]},
@@ -270,7 +271,7 @@ export function drawClimb(batch:Batch,paint:Brush,way:Climb){
           continue
         }
         lean(from,to,-1.6,f.high,.45,0,f.tint,f.stone?'ashlar':undefined)
-        if(f.base!==undefined)lean(from,to,-.3,.75,.5,.03,f.base,f.stone?'ashlar':undefined)
+        if(f.base!==undefined)lean(f===fronts[way][side][0]?from-.04:from,to,-.3,.75,.54,.07,f.base,f.stone?'ashlar':undefined)
         if(f.cap!==undefined)lean(from,to,f.high,f.high+.14,.6,.06,f.cap)
         if(f.piers)for(let s=from+f.piers;s<to-.5;s+=f.piers)lean(s-.2,s+.2,-.3,f.high+.05,.5,.12,f.tint)
         continue

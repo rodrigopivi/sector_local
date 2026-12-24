@@ -10,46 +10,37 @@ import type {NorthPilot} from '../northPilot/build'
 import {oldConvent} from './mode'
 import {openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {convent as modelled} from './convent'
-import {court,seats,flowerbed,chamfer,cornerRise,sides,roadY,portal,curb,bevel,ramp,rise,lamps,planters,end,arm,half} from './layout'
+import {cells,fan} from '../paving/cells'
+import {surface} from '../jerusalen/street'
+import {court,seats,flowerbed,chamfer,sides,roadY,portal,curb,bevel,ramp,fromRoad,pavingY,start,curbAt,easing,lamps,planters,end,arm,half} from './layout'
 
-// Triangulate each curb diagonally along the intersection of its two slopes.
+/** ENV_89. Long strips between the crossings, and corners cut along their curved kerbs. */
 export function catalinaWalks(){
-  const pos:number[]=[],indices:number[]=[]
-  for(const s of sides)for(const {north,south} of s.runs){
-    const cuts=[south,south-ramp,north+ramp,north,...district.crossings.map(c=>c.z)
-      .filter(z=>z>north&&z<south)].sort((a,b)=>b-a)
-    for(const [i,z] of cuts.entries()){
-      const along=Math.min(south-z,z-north)
-      for(const d of [0,curb-bevel,curb]){
-        const k=pos.length/3
-        pos.push(s.x-s.sign*d,roadY(z)+rise(d,along),z)
-        if(!i||!d)continue
-        const tris=z>=south-ramp?[[k-4,k-3,k-1],[k-3,k,k-1]]:[[k-4,k-3,k],[k-4,k,k-1]]
-        for(const tri of tris)if(tri.some(j=>pos[3*j+1]!>roadY(pos[3*j+2]!)+.00001))
-          indices.push(...(s.sign>0?tri.reverse():tri))
-      }
+  const paving=surface(pavingY),reach=8
+  for(const s of sides){
+    const wall=s.x,line=(z:number)=>wall-s.sign*curbAt(s.sign,z)
+    const bounds=[start,...s.gaps.flatMap(c=>[Math.ceil(c.z+reach),Math.floor(c.z-reach)]),end]
+    for(let i=0;i<bounds.length;i+=2){
+      const near=bounds[i]!,far=bounds[i+1]!
+      const cuts=[near,far,start-3,...Array.from({length:easing},(_,k)=>start-k-1),end+ramp,...district.crossings.map(c=>c.z)].filter(z=>z<=near&&z>=far)
+      paving.strip([...new Set(cuts)].sort((a,b)=>b-a).map(z=>[[line(z),z],[line(z)+s.sign*bevel,z],[wall,z]]))
+    }
+    for(const c of s.gaps){
+      const x0=s.sign<0?-77:Math.floor(wall-curb),x1=s.sign<0?Math.ceil(wall+curb):wall
+      const beyond=(x:number,z:number)=>s.sign>0?x-wall:Math.min(wall-x,Math.abs(z-c.z)-half)
+      cells(x0,x1,Math.floor(c.z-reach),Math.ceil(c.z+reach),fromRoad,beyond,(ring,part)=>{
+        if(part===1||part===2)fan(paving,ring)
+      },false,bevel)
     }
   }
-  // Break the apron at the two ramp creases used by cornerRise.
+  // The open corner before the diagonal entrance on Moral.
   const {x,z,cut}=chamfer
-  const start=pos.length/3
-  for(const [u,v] of [[0,0],[1.8,0],[cut,0],[cut-1.6,1.6],[0,1.6],[0,cut]] as const)
-    pos.push(x+u,roadY(z-v)+cornerRise(u,v),z-v)
-  for(const i of [0,1,4,1,2,3,1,3,4,4,3,5])indices.push(start+i)
+  paving.quad([[x,z],[x+cut,z],[x,z-cut],[x,z-cut]])
   for(const [a,b,w] of [[court.far,court.near,court.half],[court.near,court.mouth,1.8]] as const){
     const cuts=district.crossings.map(c=>c.z).filter(z=>Math.abs(z-portal)<w)
-    for(const z of [portal-w,...cuts.sort((a,b)=>a-b),portal+w]){
-      const i=pos.length/3
-      for(const u of [a,b])pos.push(u,roadY(z)+.105,z)
-      if(z>portal-w)indices.push(i-2,i,i-1,i-1,i,i+1)
-    }
+    paving.strip([portal-w,...cuts.sort((a,b)=>a-b),portal+w].map(z=>[[a,z],[b,z]]))
   }
-  const g=new BufferGeometry()
-  g.setAttribute('position',new Float32BufferAttribute(pos,3))
-  g.setAttribute('uv',new Float32BufferAttribute(new Float32Array(pos.length/3*2),2))
-  g.setIndex(indices)
-  g.computeVertexNormals()
-  return g
+  return paving.geometry()
 }
 
 export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,pilot?:NorthPilot){
@@ -148,7 +139,11 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
   const stoneTint=0xb8aa97,cap=0xdbcbb3,iron=0x292929
   for(const s of sides)for(const r of s.runs){
     const length=r.south-r.north-2*ramp
-    box(s.x-s.sign*(curb-bevel-.055),.107,(r.south+r.north)/2,1,0,length,.007,.11,0xd3a045)
+    {
+      // The paint starts where the kerb runs straight.
+      const skip=r.south===start?easing:0
+      box(s.x-s.sign*(curb-bevel-.055),.107,(r.south-skip+r.north)/2,1,0,length-skip,.007,.11,0xd3a045)
+    }
   }
   const west=sides[0]!,x=west.x
   const enc=west.runs[2]!

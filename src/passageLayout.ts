@@ -1,3 +1,4 @@
+import {openedAgustin} from './bolivar/mode'
 import {laneOffset,westGrade} from './elevations'
 // REF_05, X/Z metres. Straightened building lines and a provisional gate axis.
 // The lane runs between the Cathedral block and the restaurant frontage.
@@ -5,6 +6,8 @@ export const lane={west:-50,east:58,rear:-116.5,shops:-125,gate:6,level:.035}
 // Both ends blend into street cobbles over 60 cm, including beyond the turn.
 export const laneRamp=.6
 export const streetLevel=-.01
+/** The slab before the Cathedral, 4 mm over the sidewalks it meets, so its rim is no kerb across them (ENV_89). */
+export const forecourtLevel=.089
 export function laneHeight(z:number){
   const edge=Math.min(z-lane.shops,lane.rear-z)
   if(edge>=0)return lane.level
@@ -45,23 +48,24 @@ export function cornerHeight(end:number,z:number){
 // Calle San Francisco keeps its street and both sidewalks through the
 // passage mouth (ENV_41). Its far sidewalk stays raised and drops flush at
 // the district's first section. The near one carries the passage threshold
-// to a low curb. Santa Catalina keeps the paved crossing.
+// to a low curb. Calle Santa Catalina does the same, but its sidewalks go on
+// without coming down (ENV_89).
 export const mouthEnd=-127
 export const sidewalks=approaches.flatMap(({x,z,outer,inner},i)=>{
-  const side=Math.sign(x),through=i===1
+  const side=Math.sign(x),on=i===0
   return [
-    {wall:outer,edge:x-side*2.1,end:z,start:through?mouthEnd:lane.rear,through,mouth:false,wrap:true},
-    {wall:inner,edge:inner+side*2.1,end:corners[i]!.end,start:through?mouthEnd:lane.rear,through:false,mouth:through,wrap:false},
+    {wall:outer,edge:x-side*2.1,end:z,start:mouthEnd,through:true,mouth:false,wrap:true,on},
+    {wall:inner,edge:inner+side*2.1,end:corners[i]!.end,start:mouthEnd,through:false,mouth:true,wrap:false,on},
   ]
 })
 export type Sidewalk=typeof sidewalks[number]
 export const curb=.22
-export function sidewalkHeight({wall,edge,end,through,mouth,wrap}:Sidewalk,x:number,z:number){
+export function sidewalkHeight({wall,edge,end,through,mouth,wrap,on}:Sidewalk,x:number,z:number){
   const across=Math.min(1,Math.max(0,(x-edge)*Math.sign(wall-edge)/curb))
   // Outer walks turn the plaza corner (cornerWrap) instead of ramping down.
   const toEnd=wrap?1:(end-z)/1.25
   if(through){
-    const rise=Math.min(1,toEnd,(z-mouthEnd)/1.25)
+    const rise=on?1:Math.min(1,toEnd,(z-mouthEnd)/1.25)
     return streetLevel+westGrade(x,z)+across*Math.max(0,rise)*.095
   }
   const rise=Math.min(1,toEnd,(z-lane.rear)/1.2)
@@ -69,7 +73,9 @@ export function sidewalkHeight({wall,edge,end,through,mouth,wrap}:Sidewalk,x:num
   // South of the shops it eases from lane level to the district's flush
   // start over two metres, never lying flat on the cobbles.
   const threshold=z<lane.shops?streetLevel+(lane.level-streetLevel)*Math.max(0,(z-mouthEnd)/(lane.shops-mouthEnd)):laneHeight(z)
-  if(mouth)return streetLevel+westGrade(x,z)+across*(threshold-streetLevel+Math.max(0,rise)*.095)
+  const low=threshold-streetLevel
+  if(on&&z<lane.shops)return streetLevel+westGrade(x,z)+across*(low+(.095-low)*Math.min(1,(lane.shops-z)/(lane.shops-mouthEnd)))
+  if(mouth)return streetLevel+westGrade(x,z)+across*(low+Math.max(0,rise)*.095)
   return laneHeight(z)+westGrade(x,z)+across*Math.max(0,rise)*.095
 }
 /**
@@ -83,23 +89,28 @@ export const cornerWraps=approaches.map(({x,z,outer},i)=>{
   // East: the corner building's street face stands at X 71.4. West: −61.7.
   const face=i===1?71.4:-61.7
   const edge=x-Math.sign(x)*2.1
-  return {x:face,z,side,width:Math.abs(edge-face),exit:i===1?74:-65,outer}
+  // San Agustín's sidewalk is wider. The kerb moves out to it along the face (ENV_89).
+  return {x:face,z,side,width:Math.abs(edge-face),exit:i===1?74:openedAgustin?-66:-65,grow:i===0&&openedAgustin?1.34:0,outer}
 })
 export function cornerWrap(x:number,z:number){
   for(const w of cornerWraps){
     const u=(x-w.x)*w.side,v=z-w.z,back=Math.abs(w.exit-w.x)
-    if(v<0 || u<-back || u>w.width || v>w.width)continue
+    const t=Math.min(1,Math.max(0,-u/back)),width=w.width+w.grow*t*t*(3-2*t)
+    if(v<0 || u<-back || u>width || v>width)continue
     const d=u<0?v:Math.hypot(u,v)
-    if(d>w.width)continue
-    return streetLevel+westGrade(x,z)+.095*Math.min(1,Math.max(0,(w.width-d)/curb))
+    if(d>width)continue
+    return streetLevel+westGrade(x,z)+.095*Math.min(1,Math.max(0,(width-d)/curb))
   }
   return undefined
 }
-/** Cobbles of Calle San Francisco between its curbs in the passage mouth. */
+/** Cobbles of both streets between their curbs in the passage mouths. */
 export function mouthCobbles(x:number,z:number){
-  const [far,near]=[sidewalks[2]!,sidewalks[3]!]
-  if(z<mouthEnd || z>lane.rear+laneRamp || x<=near.edge || x>=far.edge)return undefined
-  return streetLevel+westGrade(x,z)
+  if(z<mouthEnd || z>lane.rear+laneRamp)return undefined
+  for(const i of [0,2]){
+    const a=sidewalks[i]!.edge,b=sidewalks[i+1]!.edge
+    if(x>Math.min(a,b) && x<Math.max(a,b))return streetLevel+westGrade(x,z)
+  }
+  return undefined
 }
 
 // Pairs of chairs face along the lane. Shop-side groups align with the

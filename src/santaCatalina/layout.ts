@@ -3,6 +3,7 @@ import {district} from '../sanFrancisco/contracts'
 import {openedGrau} from '../grau/mode'
 import {openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {laneOffset,clamp01} from '../elevations'
+import {rounded} from '../paving/corner'
 import {approaches} from '../passageLayout'
 
 export const start=district.profile.blendStart,end=-501,half=5.5,arm=14
@@ -38,9 +39,6 @@ export const sides=[-1,1].map(sign=>{
 })
 // REF_07 moral.jpg. The diagonal entrance faces southwest across Moral.
 export const chamfer={x:east,z:sides[1]!.runs[1]!.south,cut:2.6}
-export function cornerRise(u:number,v:number){
-  return district.profile.curbHeight*clamp01(u/1.8+v/1.6)+.01*clamp01(v/1.6)
-}
 export const closures=[
   ...sides.filter(s=>s.sign<0).flatMap(s=>s.gaps.map(({z},i)=>({id:i===0?'moral-catalina':'outer',axis:'x' as const,at:s.limit,lo:z-half,hi:z+half})).filter((_,i)=>!(openedBolivar&&i===2)&&!(openedUgarteWest&&i===1)&&!(openedMoralWest&&i===0))),
   // Santa Catalina goes on to Puente Grau (ENV_75).
@@ -66,21 +64,37 @@ export function catalinaName(x:number,z:number){
   return crossings.find(c=>Math.abs(z-c.z)<=half)?.name??'Calle Santa Catalina'
 }
 export const roadY=(z:number)=>district.section(z).street+laneOffset(west)
-export const curb=2.65,bevel=.26,ramp=1.6
-export function rise(distance:number,along:number){
-  return .105*Math.min(clamp01((curb-distance)/bevel),clamp01(along/ramp))
+export const curb=2.65,bevel=district.profile.curbRun,ramp=1.6
+const high=.105
+/** Half the road of each cross street, as that street draws it farther on. */
+const roadHalf=(side:number,name:string)=>side<0?2.9:half-district.profile.cross[name.slice(6) as 'Moral'|'Ugarte'|'Zela'].walk
+/** Beside the plaza the western sidewalk is wider and the eastern one narrower. */
+export const easing=10
+export function curbAt(sign:number,z:number){
+  const t=clamp01((z-start+easing)/easing)
+  return curb+((sign<0?3.8:2.1)-curb)*t*t*(3-2*t)
+}
+/** ENV_89. Metres from the road onto the sidewalk, zero or less on the road. The kerbs turn every corner in a curve. */
+export function fromRoad(x:number,z:number){
+  let best=-Infinity
+  for(const s of sides){
+    const a=(x-s.x)*s.sign+curbAt(s.sign,z)
+    let b=Infinity
+    for(const c of s.gaps)b=Math.min(b,Math.abs(z-c.z)-roadHalf(s.sign,c.name))
+    best=Math.max(best,rounded(a,b,2))
+  }
+  return best
+}
+/** Height of the paving, also a little way outside it. Every sidewalk goes on without a ramp from one street to the next. */
+export function pavingY(x:number,z:number){
+  const y=roadY(z),side=z<start-ramp&&x< -64&&Math.abs(z-portal)>court.half+.5?clamp01((-64-x)/(arm-.4)):0
+  // The western arms rise to the kerbs of the streets beyond them, and the plaza's are 1 cm lower.
+  const top=y+(high+side*.025-.01*clamp01((z-start+3)/3))*clamp01(fromRoad(x,z)/bevel)
+  return openedGrau?top:y+(top-y)*clamp01((z-end)/ramp)
 }
 export function catalinaFloor(x:number,z:number){
   if(courtClearance(x,z)>=0 || (x>=court.near&&x<=west&&Math.abs(z-portal)<=court.throat))
-    return roadY(z)+.105
+    return roadY(z)+high
   if(x> -20||z>start||clearance(x,z)<0)return
-  const y=roadY(z)
-  if(x>=chamfer.x && z<=chamfer.z && x-chamfer.x+chamfer.z-z<=chamfer.cut)
-    return y+cornerRise(x-chamfer.x,chamfer.z-z)
-  for(const s of sides){
-    const d=(s.x-x)*s.sign
-    if(d>=0&&d<curb)for(const r of s.runs)
-      if(z<=r.south&&z>=r.north)return y+rise(d,Math.min(r.south-z,z-r.north))
-  }
-  return y
+  return pavingY(x,z)
 }

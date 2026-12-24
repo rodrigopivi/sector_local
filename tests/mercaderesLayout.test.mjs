@@ -41,8 +41,9 @@ test('The complete asymmetric plaza return survives the join and fades out over 
     const z=-72+i/100
     const start=plaza({x:73.999,z})
     assert.equal(floor(74,z),undefined)
-    near(floor(74.000001,z),start)
-    near(floor(75.5,z),(start-.01)/2)
+    near(floor(74.000001,z),start,1e-4)
+    // The kerb of the plaza's corner may start within a hair of this line (ENV_89).
+    near(floor(75.5,z),(start-.01)/2,1e-4)
     near(floor(77,z),-.01)
   }
   near(floor(74.000001,-71),.085)

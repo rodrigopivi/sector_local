@@ -8,6 +8,7 @@ import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {compania} from '../compania/church'
 import {streetLevel} from '../passageLayout'
 import type {Broadleaf} from '../broadleaf'
+import {cells,fan} from '../paving/cells'
 import {curbRun,fromRoad,height,inside,kerbs,outline,planters,start,street,wallAt,walls,yard} from './layout'
 
 type Wall=typeof walls[number]
@@ -68,17 +69,12 @@ export function moranPaving(){
   road.strip(breaks(0,150,mouth.x,2).map(x=>[[x,kerbs.north(x)],[x,kerbs.south(x)]]),.004)
   // Mercaderes' flat apron lies below the first metres. Stay just above it.
   road.strip(zs.map(z=>[[kerbs.west(z),z],[kerbs.east(z),z]]),.004)
-  // The crossing and both closed arms. Refine only where a kerb passes.
-  function cell(x:number,z:number,size:number){
-    const mid=fromRoad(x+size/2,z+size/2)
-    if(size>.13&&Math.abs(mid)<size*.75+curbRun){
-      for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]] as const)cell(x+i*size/2,z+j*size/2,size/2)
-      return
-    }
-    if(![[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!*size,z+j!*size)))return
-    ;(mid>0?walks:road).quad([[x,z],[x+size,z],[x,z+size],[x+size,z+size]],.004)
+  // The crossing and both closed arms, cut along the kerbs.
+  function cell(x:number,z:number){
+    if(![[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!,z+j!)))return
+    cells(x,x+1,z,z+1,fromRoad,()=>-1,(ring,part)=>fan(part===0||part===3?road:walks,ring,part===3?-.011:.004),false,curbRun)
   }
-  for(let x=mouth.x;x<208.4;x++)for(let z=mouth.z;z<76.4;z++)cell(x,z,1)
+  for(let x=mouth.x;x<208.4;x++)for(let z=mouth.z;z<76.4;z++)cell(x,z)
   // The yard behind the railing, level with the sidewalk.
   const yardFloor=surface(()=>streetLevel+.13)
   yardFloor.quad([[yard.x+.2,yard.z+.4],[97.2,62.9],[yard.x+.2,76],[97.6,76.5]])

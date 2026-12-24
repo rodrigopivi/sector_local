@@ -5,6 +5,7 @@
 // number of floors follows the map where it gives one.
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
+import {cells,fan} from '../paving/cells'
 import {curbRun,fromRoad,height,inside,kerbs,mouth,outline,start,street,tejada,wallAt,walls} from './layout'
 import {openedEast} from './mode'
 import {openedChili} from '../chili/mode'
@@ -71,22 +72,16 @@ export function grauPaving(){
     return [[w-.5,z],[w,z],[Math.max(w+.05,low[0]),z],[low[1],z],[e,z],[e+.5,z]]
   }),lift)
   s.strip(rows(0,3.13,10,[...low]).map(x=>{const k=kerbs.south(x);return [[x,k],[x,k+curbRun],[x,mouth.line]]}),lift)
-  // The four corners of the crossing. Refine only where a kerb passes.
+  // The four corners of the crossing, cut along the kerbs. The city's own cobbles lie in the road, but not at Jerusalén.
   const under=.25
-  function cell(x:number,z:number,size:number,cobbled=false){
-    const mid=fromRoad(x+size/2,z+size/2),corners=[[0,0],[1,0],[0,1],[1,1]] as const
-    if(size>.13&&Math.abs(mid)<size*.75+curbRun){
-      for(const [i,j] of corners)cell(x+i*size/2,z+j*size/2,size/2,cobbled)
-      return
-    }
-    const near=[[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!*size,z+j!*size))
-    if(!near)return
-    if(cobbled&&corners.some(([i,j])=>fromRoad(x+i*size,z+j*size)<=under))road.quad([[x,z],[x+size,z],[x,z+size],[x+size,z+size]])
-    // The kerb begins in the middle of a cell. Keep every cell it touches.
-    if(corners.every(([i,j])=>fromRoad(x+i*size,z+j*size)<=0))return
-    s.quad([[x,z],[x+size,z],[x,z+size],[x+size,z+size]],lift)
+  function cell(x:number,z:number,cobbled=false){
+    if(![[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!,z+j!)))return
+    cells(x,x+1,z,z+1,fromRoad,()=>-1,(ring,part)=>{
+      if(part===1||part===2)fan(s,ring,lift)
+      else if(cobbled)fan(road,ring,part?-.015:0)
+    },false,curbRun)
   }
-  for(let x=crossing.x0;x<crossing.x1;x++)for(let z=crossing.z0;z<crossing.z1;z++)cell(x,z,1)
+  for(let x=crossing.x0;x<crossing.x1;x++)for(let z=crossing.z0;z<crossing.z1;z++)cell(x,z)
   if(!openedEast)return {walks:s.geometry(),road:undefined}
   // The sidewalk across Tejada, and Tejada itself, level like the lane.
   const low2=[tejada.x-tejada.low,tejada.x+tejada.low],edges=[tejada.x-tejada.high,tejada.x+tejada.high]
@@ -101,7 +96,7 @@ export function grauPaving(){
   // The road runs on a little under each kerb, so no gap shows between them.
   road.strip(zs.map(z=>[[kerbs.west2(z)-under,z],[kerbs.east2(z)+under,z]]))
   road.strip(rows(0,150,187).map(x=>[[x,kerbs.north(x)-under],[x,kerbs.south(x)+under]]))
-  for(let x=187;x<212.4;x++)for(let z=-573;z<-532;z++)cell(x,z,1,true)
+  for(let x=187;x<212.4;x++)for(let z=-573;z<-532;z++)cell(x,z,true)
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)
   flat(191,206,-610,-571);flat(211,250,-565,-549)
   return {walks:s.geometry(),road:road.geometry()}

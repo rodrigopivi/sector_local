@@ -121,7 +121,8 @@ grid(walls, [[(x, y, gate-1.0) for x, y in inside], [(x, y, gate) for x, y in in
 # Stones of the arch, then its moulding, on piers with capitals.
 band(trim, 0, spring, -pi/2, pi/2, 28, [(r, gate-.02), (r, gate+.05), (2.16, gate+.05), (2.17, gate+.1), (2.24, gate+.1), (2.26, gate+.16), (2.36, gate+.2), (2.46, gate+.12), (2.46, gate)])
 for m in (-1, 1):
-    x0, x1 = sorted((m*r, m*2.42))
+    # 2 cm inside the arch, or its stone and the pier share one face (ENV_89).
+    x0, x1 = sorted((m*(r-.02), m*2.42))
     p = [(x0, gate-.3), (x0, gate+.12), (x1, gate+.12), (x1, gate)] if m > 0 else [(x0, gate), (x0, gate+.12), (x1, gate+.12), (x1, gate-.3)]
     sweep(trim, p, [(foot, .05), (.3, .05), (.34, 0), (2.34, 0), (2.36, .05), (2.42, .05), (2.45, 0), (2.52, .02), (2.58, .1), (2.66, .13), (2.72, .13), (2.72, -.1)])
 # Cornice that carries the relief arch, breaking forward over the corbel.
@@ -129,7 +130,11 @@ line = [(-2.6, gate), (-2.6, gate+.02), (-.5, gate+.02), (-.5, gate+.2), (.5, ga
 sweep(trim, line, [(5.26, 0), (5.3, .07), (5.38, .09), (5.4, .16), (5.5, .2), (5.54, .26), (5.62, .26), (5.62, -.02)])
 sweep(trim, [(-.42, gate), (-.42, gate+.02), (.42, gate+.02), (.42, gate)], [(4.42, -.34), (4.46, -.2), (4.56, -.16), (4.86, -.1), (4.9, -.02), (4.98, 0), (5.02, .1), (5.14, .16), (5.26, .2)])
 prow = Shape()
-prism(prow, -.17, .17, [(gate, 4.36), (gate+.1, 4.42), (gate+.16, 4.6), (gate+.24, 4.95), (gate, 4.95)], gate-.01)
+prow_profile = [(gate, 4.36), (gate+.1, 4.42), (gate+.16, 4.6), (gate+.24, 4.95), (gate, 4.95)]
+prism(prow, -.17, .17, prow_profile, None, False, False)
+# Its own ends: those of prism() reach the ground and hung in the arch as a thin line (ENV_89).
+side(prow, -.17, prow_profile, False)
+side(prow, .17, prow_profile, True)
 trim.add(prow.points, prow.faces)
 band(trim, 0, hood, -pi/2, pi/2, 32, [(1.94, gate-.01), (1.94, gate+.08), (2.02, gate+.1), (2.04, gate+.2), (2.18, gate+.24), (2.2, gate+.36), (2.34, gate+.42), (2.47, gate+.34), (2.47, gate-.02)])
 # What is left of two flat strips beside the figure. Rough in reality.
@@ -394,6 +399,8 @@ def long_wall(x0, x1, top):
 
 long_wall(low, step, 6.55)
 long_wall(step, last, 6.05)
+# The south end stands 30 cm in front of the rooms beside it (ENV_89).
+side(walls, low, [(-.2, foot), (-.25, 4.4), (-.12, 4.56), (-.92, 5.35), (-.96, 6.39), (-1.05, 6.52), (-1.2, 6.55), (-1.55, 6.55), (-1.7, 6.45), (-1.7, foot)], False)
 side(walls, step, [(-.92, 5.35), (-.96, 6.39), (-1.05, 6.52), (-1.2, 6.55), (-1.55, 6.55), (-1.7, 6.4), (-1.7, 5.35)])
 side(walls, last, [(-.2, foot), (-.25, 4.4), (-.12, 4.56), (-.92, 5.35), (-.96, 5.89), (-1.05, 6.02), (-1.2, 6.05), (-1.55, 6.05), (-1.7, 5.95), (-1.7, foot)])
 # The higher panel, near the corner of Zela, and a blocked half round.

@@ -5,6 +5,7 @@
 // https://www.openstreetmap.org/copyright). They are mapped, not surveyed.
 // Kerbs, sidewalk widths, closures and all heights are provisional. This file
 // is plain data: no rendering, collision objects or player state.
+import {cornerFloor} from '../paving/plazaCorners'
 import {clamp01} from '../elevations'
 import {streetLevel} from '../passageLayout'
 import {stand} from '../compania/stand'
@@ -116,8 +117,9 @@ const curbHeight=.13
 export const curbRun=.14
 export const street=()=>streetLevel
 export function height(x:number,z:number){
-  // Neither the plaza's corner nor Mercaderes has a raised sidewalk. Ease up from them.
-  const ramp=Math.min(clamp01((x-start.x-1.5)/3),clamp01((z-start.z)/2),z>58?clamp01((x-79)/3):1)
+  // Mercaderes has no raised sidewalk. Ease up from it. The kerbs of the plaza are 3.5 cm lower.
+  const low=(from:number)=>.731+.269*clamp01((x-from)/3),ramp=Math.min(clamp01((z-start.z)/2),low(z>57?yard.x:start.x))
+  if(x<yard.x&&z>57)return cornerFloor(x,z)??streetLevel
   return streetLevel+curbHeight*clamp01(fromRoad(x,z)/curbRun)*ramp
 }
 export function moranFloor(x:number,z:number){

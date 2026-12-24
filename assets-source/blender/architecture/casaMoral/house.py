@@ -108,11 +108,12 @@ def flower(name, r, petals, h=.05, leaves=True):
 
 
 # --- Walls of the house -----------------------------------------------------------------
+# The openings nearly fill their grilles, as in street.jpg (ENV_89).
 windows = {                                   # centre: opening, lintel mouldings, grille
-    'one': dict(x=-8.82, w=.68, y0=.29, y1=2.18, gw=.98, g0=.15, g1=2.54, low=2.87, high=3.75, cap=(.64, 1.22, 1.97), half=1.38, sill=False),
-    'two': dict(x=6.22, w=.5, y0=.7, y1=2.4, gw=.9, g0=.66, g1=2.64, low=3.56, high=4.52, cap=(.66, 1.1, 2.77), half=1.32, sill=True),
-    'three': dict(x=9.27, w=.5, y0=.7, y1=2.4, gw=.88, g0=.66, g1=2.66, low=3.55, high=4.5, cap=(.66, 1.1, 2.76), half=1.32, sill=True),
-    'four': dict(x=14.28, w=.55, y0=.48, y1=2.16, gw=.8, g0=.44, g1=2.48, low=2.58, high=3.42, cap=(.52, 1.02, 1.92), half=1.12, sill=True),
+    'one': dict(x=-8.82, w=.88, y0=.26, y1=2.43, gw=.98, g0=.15, g1=2.54, low=2.87, high=3.75, cap=(.93, 1.22, 1.97), half=1.38, sill=False),
+    'two': dict(x=6.22, w=.8, y0=.7, y1=2.54, gw=.9, g0=.66, g1=2.64, low=3.56, high=4.52, cap=(.66, 1.1, 2.77), half=1.32, sill=True),
+    'three': dict(x=9.27, w=.78, y0=.7, y1=2.56, gw=.88, g0=.66, g1=2.66, low=3.55, high=4.5, cap=(.66, 1.1, 2.76), half=1.32, sill=True),
+    'four': dict(x=14.28, w=.7, y0=.48, y1=2.38, gw=.8, g0=.44, g1=2.48, low=2.58, high=3.42, cap=(.74, 1.02, 1.92), half=1.12, sill=True),
 }
 door = rect(-1.72, 1.72, foot, 4.44)          # the stones of the doorway close this
 holes = [rect(v['x']-v['w'], v['x']+v['w'], v['y0'], v['y1']) for v in windows.values()]
@@ -182,7 +183,8 @@ for m in (-1, 1):
     for k in range(4):
         put('daisy' if k % 2 else 'rosette', m*(.555+k*.33), 4.015, .08, .155, .2, 1)
 
-plate(trim, .08, [(-1.72, lintel), (1.72, lintel), (1.72, 4.46), (-1.72, 4.46)])
+# Reaches behind the carved pilasters. Any narrower and the sky shows beside them.
+plate(trim, .08, [(-1.84, lintel), (1.84, lintel), (1.84, 4.46), (-1.84, 4.46)])
 trim.add([(-1.72, lintel, -.9), (1.72, lintel, -.9), (1.72, lintel, .08), (-1.72, lintel, .08)], [[0, 1, 2, 3]])
 # Bracket: steps that shrink downwards, then six rows of small blocks.
 steps = [(3.76, .24, .2), (3.83, .27, .24), (3.85, .31, .28), (3.91, .32, .3), (3.93, .36, .34), (4.0, .37, .36), (4.02, .42, .4),

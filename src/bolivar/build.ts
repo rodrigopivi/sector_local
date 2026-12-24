@@ -9,12 +9,13 @@ import {design} from '../northPilot/build'
 import {house} from '../casaMoral/house'
 import {church as sanAgustin} from '../sanAgustin/church'
 import {openedAgustin,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './mode'
-import {cells} from '../chili/build'
+import {cells,fan} from '../paving/cells'
 import {brush} from '../chili/park'
 import {near,widths} from '../chili/layout'
 import {climbLamps,climbWalks,drawClimb,own} from '../marina/climbs'
 import {along} from '../marina/plan'
-import {behind,casa,climbing,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,gardenWall,height,inside,railed,street,walls,type Wall} from './layout'
+import {villalbaEnd} from '../villalba/plan'
+import {behind,casa,climbing,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,gardenWall,height,inside,railed,start,street,walls,type Wall} from './layout'
 
 const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)||railed(w)
 export const houses=plot('bolivar',walls,()=>undefined,plain)
@@ -149,10 +150,6 @@ export const churchOfSanAgustin=(source:MeshStandardMaterial)=>openedAgustin?san
 /** One-metre squares cut along the kerbs and the fronts. The city's own cobbles reach X −150. */
 export function bolivarPaving(){
   const s=surface(height),road=surface(street),lift=.006
-  // Four corners in one square, the rest as a square with two corners in one place.
-  const fan=(to:typeof s,ring:readonly (readonly [number,number])[],h=0)=>{
-    for(let i=2;i<ring.length;i+=2)to.quad([ring[0]!,ring[i-1]!,ring[i+1]??ring[i]!,ring[i]!].map(p=>[p[0],p[1]]) as [number,number][],h)
-  }
   // The paving of the bridge ends at its railing, and that of the streets where La Marina's own begins.
   const edge=(x:number,z:number)=>openedMarina&&x<-344?Math.max(behind(x,z)-(x<-476.3&&z>0?-.04:.35),z<0?widths.park-.04-near('east',x,z).d:-9):Math.max(behind(x,z)-.35,openedAgustin&&z>-100?x+66:x+77)
   /** ENV_88. The climbs have ground of their own from 8 m past Villalba on. */
@@ -163,7 +160,9 @@ export function bolivarPaving(){
     const {d,s}=along(way,x,z)
     return own(x,z,s,d,way)
   }
-  const limit=(x:number,z:number)=>Math.max(edge(x,z),taken(x,z))
+  /** ENV_89. The two streets that begin at paving of another street end there, without a kerb across the road. */
+  const begins=(x:number,z:number)=>z<-500?start.grau-z:x<-236&&x>-250&&z<-425?villalbaEnd-z:-9
+  const limit=(x:number,z:number)=>Math.max(edge(x,z),taken(x,z),begins(x,z))
   const done=new Set<number>(),tried=new Set<number>(),big=2
   /** Four squares in one where neither a kerb nor a front comes near. The ground is almost flat over 2 m. */
   const whole=(x:number,z:number)=>{

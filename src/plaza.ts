@@ -11,7 +11,9 @@ import { buildDistrict, routeWalks } from './sanFrancisco/route'
 import { passageDining, sidewalkPaving } from './passageDining'
 import { portalDimensions } from './portalStairs'
 import { cathedralLift } from './elevations'
+import {plazaCornerPaving} from './paving/plazaCornersMesh'
 import {cobbles,cathedralPaving,passagePaving,parkPaving} from './terraces'
+import {forecourtLevel} from './passageLayout'
 import { roadBarriers } from './barriers'
 import { streets } from './streets'
 import type { MeshStandardNodeMaterial } from 'three/webgpu'
@@ -268,6 +270,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   pavedSurface(parkPaving())
   pavedSurface(passagePaving())
   pavedSurface(sidewalkPaving())
+  pavedSurface(plazaCornerPaving())
   const terrace=passageDining()
   terrace.name='Comedores del pasaje'
   scene.add(terrace)
@@ -280,7 +283,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   bicycles.name='Bicicletas de la plaza'
   scene.add(bicycles)
   const path=new Shape(plan.forecourt[391465238].map(([x,z])=>new Vector2(x,-z!)))
-  pavedSurface(new ExtrudeGeometry(path,{depth:.12,bevelEnabled:false}).rotateX(-Math.PI/2))
+  pavedSurface(new ExtrudeGeometry(path,{depth:forecourtLevel,bevelEnabled:false}).rotateX(-Math.PI/2))
   for (const points of Object.values(plan.lawns)) {
     for (let i=1;i<points.length;i++) {
       const [x,z] = points[i-1]! as [number,number]

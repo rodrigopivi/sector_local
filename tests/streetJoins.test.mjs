@@ -49,8 +49,8 @@ test('Calle San Francisco keeps its cobbles, curbs and sidewalks through the pas
   }
   // The far sidewalk drops flush to meet the district's first section.
   assert.ok(Math.abs(ground({x:71.5,z:mouthEnd+.01})-ground({x:71.5,z:mouthEnd-.01}))<.003)
-  // Santa Catalina still crosses on the passage paving.
-  assert.equal(passageFloor({x:-56,z:-120.7}),lane.level+passageOffset(-56,-120.7))
+  // Santa Catalina goes through on its cobbles too (ENV_89).
+  assert.equal(passageFloor({x:-56,z:-120.7}),streetLevel+passageOffset(-56,-120.7))
 })
 
 test('the Cathedral floor stays under the platform and its end footings reach the plaza',()=>{

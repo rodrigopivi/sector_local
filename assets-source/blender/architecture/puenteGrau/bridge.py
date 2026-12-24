@@ -172,19 +172,27 @@ both(cornice, 'cornice', 'pale')
 thick, tall = data['width']['parapet'], data['parapetHeight']
 
 
-def solid(s, a, b):
+def solid(s, line):
+    """The parapet along a line of points. The bends are mitred, so no wedge stays open between two stretches (ENV_89)."""
     profile = [(0, 0), (tall-.24, 0), (tall-.22, .04), (tall-.13, .05), (tall-.03, -.08), (tall, -.25), (tall-.03, -.42), (tall-.13, -.55), (tall-.22, -.54), (tall-.24, -.5), (0, -.5)]
     # Each cap stone is rounded along its length too.
-    d = ((b[0]-a[0])**2+(b[1]-a[1])**2)**.5
-    k, start = 4*max(1, round(d/1.05)), len(s.points)
-    sweep(s, [(a[0]+(b[0]-a[0])*i/k, a[1]+(b[1]-a[1])*i/k) for i in range(k+1)], profile)
+    plan, lift = [line[0]], [0]
+    for a, b in zip(line, line[1:]):
+        k = 4*max(1, round(((b[0]-a[0])**2+(b[1]-a[1])**2)**.5/1.05))
+        plan += [(a[0]+(b[0]-a[0])*i/k, a[1]+(b[1]-a[1])*i/k) for i in range(1, k+1)]
+        lift += [i % 4 for i in range(1, k+1)]
+    start = len(s.points)
+    sweep(s, plan, profile)
     for i in range(start, len(s.points)):
         x, y, z = s.points[i]
         if y > tall-.2:
-            s.points[i] = (x, y+(.05, .01, -.05, .01)[(i-start) % (k+1) % 4]-.02, z)
+            s.points[i] = (x, y+(.05, .01, -.05, .01)[lift[(i-start) % len(plan)]]-.02, z)
+    # The city end shows between the last pilaster and the railing.
+    x, z = line[-1]
+    s.add([(x, y, z+o) for y, o in profile], [list(range(len(profile)))[::-1]])
 
 
-both(lambda s: [solid(s, a, b) for a, b in (((west, half), (east, half)), ((turn_west, wide_west), (west, half)), ((west_end, wide_west), (turn_west, wide_west)))], 'parapet', 'cap')
+both(lambda s: solid(s, [(west_end, wide_west), (turn_west, wide_west), (west, half), (east, half)]), 'parapet', 'cap')
 
 
 def block(s, x, z, w=1.0, d=.86, top=tall+.16):

@@ -1,3 +1,4 @@
+import {trimmer} from './paving/trim'
 import {laneOffset,westGrade} from './elevations'
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry, DoubleSide, Float32BufferAttribute,
@@ -27,18 +28,27 @@ export function sidewalkPaving(){
   // Outer walks turn each plaza corner with a rounded curb (ENV_43).
   const wraps=cornerWraps.map(w=>{
     const back=Math.abs(w.exit-w.x),step=.1
-    const us=Math.ceil((back+w.width+.1)/step),vs=Math.ceil((w.width+.1)/step)
+    const us=Math.ceil((back+w.width+.1)/step),deep=w.width+w.grow+.1,vs=Math.ceil(deep/step)
     const g=new PlaneGeometry(1,1,us,vs)
     const pos=g.getAttribute('position')
     for(let j=0;j<=vs;j++)for(let i=0;i<=us;i++){
       // Keep X increasing along each row so every face points up.
       const k=w.side>0?i:us-i
-      const u=-back+k*(back+w.width+.1)/us,v=j*(w.width+.1)/vs
+      const u=-back+k*(back+w.width+.1)/us,v=j*deep/vs
       const x=w.x+u*w.side,z=w.z+v
       pos.setXYZ(j*(us+1)+i,x,cornerWrap(x,z)??streetLevel+westGrade(x,z),z)
     }
-    g.computeVertexNormals()
-    return trimFlush(g)
+    // Cut the grid exactly along the kerb (ENV_89).
+    const points=[...pos.array],kept:number[]=[],from=g.getIndex()!
+    const road=(x:number,z:number)=>streetLevel+westGrade(x,z)
+    const add=trimmer(points,kept,(x,z)=>(cornerWrap(x,z)??road(x,z))-road(x,z),road)
+    for(let t=0;t<from.count;t+=3)add([from.getX(t),from.getX(t+1),from.getX(t+2)])
+    const whole=new BufferGeometry()
+    whole.setAttribute('position',new Float32BufferAttribute(points,3))
+    whole.setAttribute('uv',new Float32BufferAttribute(new Float32Array(points.length/3*2),2))
+    whole.setIndex(kept)
+    whole.computeVertexNormals()
+    return whole
   })
   const returns=corners.map(({inner,join,start,end})=>{
     const g=new PlaneGeometry(1,1,1,2)
@@ -49,7 +59,7 @@ export function sidewalkPaving(){
     g.computeVertexNormals()
     return g
   })
-  return mergeGeometries(sidewalks.map(walk=>{
+  return mergeGeometries(sidewalks.map((walk):BufferGeometry=>{
     const {edge,wall,end}=walk
     const xs=[edge,edge+Math.sign(wall-edge)*curb,wall].sort((a,b)=>a-b)
     // San Francisco's sidewalks continue through the passage mouth (ENV_41).

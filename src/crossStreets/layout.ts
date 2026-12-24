@@ -51,9 +51,11 @@ export const links=district.crossings.map((c,index)=>{
   function height(x:number,z:number){
     const north=z-edge(x,-1),south=edge(x,1)-z
     const lip=clamp01(Math.max(widthAt(x,-1)-north,widthAt(x,1)-south)/district.profile.curbRun)
-    // Match the lowered walk beside the park fence at the west end of Zela.
-    const park=c.cross==='Zela'?clamp01((z-edge(x,-1))/.8):1
-    return base(x,z)+district.profile.curbHeight*lip*park*clamp01((x-start)/1.8)
+    // Santa Catalina's kerbs are 1 cm higher (ENV_89).
+    const top=district.profile.curbHeight+.01*(1-clamp01((x-start)/1.8))
+    // Over its last 6 m Zela comes down to the lowered walk beside the park fence.
+    const park=c.cross==='Zela'?1-(1-clamp01((z-edge(x,-1))/.8))*clamp01((x-right+6)/6):1
+    return base(x,z)+top*lip*park
   }
   const faces=sides.flatMap(s=>s.lots)
   return {start,left,right,walk,widthAt,sides,edge,height,clearance,faces,name:c.name,z:c.z,id:c.id}

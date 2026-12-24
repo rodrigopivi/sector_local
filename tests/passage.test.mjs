@@ -6,7 +6,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 const {createTraversal,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {exits}=await server.ssrLoadModule('/src/barriers.ts')
 const {passageOffset,westGrade,passageDrop}=await server.ssrLoadModule('/src/elevations.ts')
-const {lane,cornerHeight,gates,wing,corners,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName}=await server.ssrLoadModule('/src/passageLayout.ts')
+const {lane,cornerHeight,gates,wing,corners,sidewalks,tables,terraceBlocks,approaches,insideNave,passageName,cornerWraps}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {followCamera}=await server.ssrLoadModule('/src/follow.ts')
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
 const {portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts')
@@ -35,9 +35,8 @@ test('both streets open and the paving rises smoothly at sprint speed',()=>{
       if(p.feet.z>-127)mouth=Math.max(mouth,p.feet.y)
       assert.ok(Math.abs(y-p.feet.y)<.021)
     }
-    // Santa Catalina crosses the passage paving. Calle San Francisco keeps
-    // its cobbles through the mouth (ENV_41) and climbs only with its grade.
-    if(outer<0)assert.equal(highest,Math.max(player((outer+inner)/2,-113).feet.y,lane.level-passageDrop))
+    // Both streets keep their cobbles through the mouth (ENV_41, ENV_89) and follow only their grade.
+    if(outer<0)assert.equal(highest,player((outer+inner)/2,-113).feet.y)
     else{assert.equal(mouth,-.01);assert.equal(highest,p.feet.y)}
     assert.ok(Math.abs(p.feet.y-(-.01+.003*(-127-p.feet.z)-(outer<0?passageDrop:0)))<1e-6)
     assert.ok(p.feet.z< -130)
@@ -111,6 +110,8 @@ test('both sidewalks on both streets match visual heights and ramp into each cro
     const actual=player(v.getX(i),v.getZ(i)).feet.y
     // The inside ends of the corner returns tuck below the existing higher slabs.
     const buried=corners.some(c=>v.getX(i)===c.join)
+    // San Agustín's own paving starts on the line where the west corner ends.
+    if(v.getX(i)===cornerWraps[0].exit)continue
     if(buried)assert.ok(actual>=v.getY(i)-.001)
     else assert.ok(Math.abs(actual-v.getY(i))<.001,'paving mismatch at '+i)
   }

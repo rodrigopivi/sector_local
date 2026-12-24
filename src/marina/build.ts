@@ -5,7 +5,7 @@
 // Roads and the river follow the map (© OpenStreetMap contributors, ODbL).
 // Every building and tree is INVENTED and all heights are estimates.
 import {Group} from 'three/webgpu'
-import {behind} from '../bolivar/layout'
+import {behind,street} from '../bolivar/layout'
 import {avenueHeight,avenueStreet,land,lines,near,parkRuns,southEnd,toRiver,widths,type Line,type Pair} from '../chili/layout'
 import {beside,brush,chance,earth,grove,inside,limit,mix,terrace,type Brush,type Grove,type Level} from '../chili/park'
 import {southPlain} from '../chili/far'
@@ -27,6 +27,9 @@ function hillside(m:Brush,g:Grove){
   const free:Level=(x,z)=>{const E=near('east',x,z);return Math.min(E.side>0?E.d-widths.park-.02:-1,behind(x,z)-.25,-251.8-x)}
   m.ground([-500,-251,north,-90],4,free,land,(x,z)=>lot(x,z)>0&&chance(Math.floor(x/9)*7+Math.floor(z/8)*3)<.4?0x9b9a68:earth,'road')
   m.ground([-500,-251,-90,last+12],5,free,land,earth,'road')
+  // The big squares cut off sharp corners. A band of earth under every edge closes what they leave open (ENV_89).
+  const wide=1.5,band:Level=(x,z)=>{const E=near('east',x,z);return Math.min(E.side>0?E.d-widths.park+wide:-1,behind(x,z)+wide,-251.8-x,6-free(x,z))}
+  m.ground([-500,-251,north,last+12],3.2,band,(x,z)=>Math.min(land(x,z),behind(x,z)<.3?street(x,z):Infinity,near('east',x,z).d<widths.park+.3?avenueStreet(x,z):Infinity)-.2,earth,'road')
   // Rows that face the river, one above the other. The houses of the streets stand up to 8 m deep.
   const edge=(z:number)=>xAt(brink.map(([x,z])=>[x,z]),z)
   const clear:Level=(x,z)=>Math.min(behind(x,z)-8.6,edge(z)-1-x,free(x,z)-1,-lot(x,z)-1,z<north+1?-1:1)

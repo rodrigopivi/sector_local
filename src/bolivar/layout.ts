@@ -215,7 +215,7 @@ function climb(x:number,z:number){
   return road+up*open*((treadLevel(way,u>0?'south':'north',row)??road)-road+curb)
 }
 const climbBox=Object.fromEntries(climbs.map(w=>{const z=ways[w].map(p=>p[1]);return [w,[Math.min(...z)-6,Math.max(...z)+6]]})) as unknown as Record<typeof climbs[number],readonly [number,number]>
-export const height=(x:number,z:number)=>climb(x,z)??street(x,z)+curb*clamp01(fromRoad(x,z)/curbRun)*(openedAgustin&&z>-100?clamp01((start.plaza-x)/1.6):x>-90?clamp01((start.catalina-x)/1.6):1)
+export const height=(x:number,z:number)=>climb(x,z)??street(x,z)+curb*clamp01(fromRoad(x,z)/curbRun)*(openedAgustin&&z>-100?.731+.269*clamp01((start.plaza-x)/1.6):1)
 /** ENV_84. The church's forecourt is level with the sidewalk before its gate. */
 export const inCourt=(x:number,z:number)=>openedAgustin&&x> -173.8&&x< -150.6&&z> -61.9&&z< -47.2
 export const courtLevel=height(churchDoor.x,-62.3)

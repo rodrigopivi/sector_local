@@ -5,6 +5,7 @@
 // count or sign here is evidence.
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {district} from '../sanFrancisco/contracts'
+import {cells,fan} from '../paving/cells'
 import {drawStreets,plot,surface,type End} from './street'
 import {openedNorth,openedZela} from './mode'
 import {openedEast} from '../grau/mode'
@@ -65,18 +66,12 @@ export function jerusalenPaving(){
   // Mercaderes' flat apron lies below the first metres. Stay just above it.
   road.strip(zs.map(z=>[[kerbs.west(z),z],[kerbs.east(z),z]]),.004)
   road.strip(xs.filter(x=>x>=150).concat(150).sort((a,b)=>a-b).map(x=>[[x,kerbs.north(x)],[x,kerbs.south(x)]]))
-  // The crossing and both closed arms. Refine only where a kerb passes.
-  function cell(x:number,z:number,size:number){
-    const mid=fromRoad(x+size/2,z+size/2)
-    if(size>.13&&Math.abs(mid)<size*.75+curbRun){
-      for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]] as const)cell(x+i*size/2,z+j*size/2,size/2)
-      return
-    }
-    const near=[[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!*size,z+j!*size))
-    if(!near)return
-    ;(mid>0?walks:road).quad([[x,z],[x+size,z],[x,z+size],[x+size,z+size]])
+  // The crossing and both closed arms, one square metre at a time, cut along the kerbs.
+  function cell(x:number,z:number){
+    if(![[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!,z+j!)))return
+    cells(x,x+1,z,z+1,fromRoad,()=>-1,(ring,part)=>fan(part===0||part===3?road:walks,ring,part===3?-.015:0),false,curbRun)
   }
-  for(let x=mouth.x;x<208.4;x++)for(let z=openedNorth?gap.near:-203;z<mouth.z;z++)cell(x,z,1)
+  for(let x=mouth.x;x<208.4;x++)for(let z=openedNorth?gap.near:-203;z<mouth.z;z++)cell(x,z)
   /** The same again for a later block: two straight streets. */
   function block(number:BlockNumber,zs:number[],xs:number[],far:(x:number)=>number,plaza:(x:number)=>number){
     for(const side of ['west','east'] as const){
@@ -99,12 +94,12 @@ export function jerusalenPaving(){
   if(openedNorth){
     // ENV_72. Each block ends in one crossing.
     block(1,breaks(1,gap.near,gap.far,2),breaks(0,ugarteStart,mouth.x+2,2),kerbs.north2,kerbs.south2)
-    for(let x=mouth.x+2;x<208.4;x++)for(let z=-325;z<gap.far;z++)cell(x,z,1)
+    for(let x=mouth.x+2;x<208.4;x++)for(let z=-325;z<gap.far;z++)cell(x,z)
   }
   if(openedZela){
     // ENV_73. Jerusalén stands 5 m further east at Zela.
     block(2,breaks(1,gap2.near,gap2.far,2),breaks(0,zelaStart,mouth.x+5,2),kerbs.north3,kerbs.south3)
-    for(let x=mouth.x+5;x<208.4;x++)for(let z=-446;z<gap2.far;z++)cell(x,z,1)
+    for(let x=mouth.x+5;x<208.4;x++)for(let z=-446;z<gap2.far;z++)cell(x,z)
   }
   // Ground under the views past the rails.
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)

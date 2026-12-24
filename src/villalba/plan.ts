@@ -6,6 +6,7 @@
 // ODbL 1.0, https://www.openstreetmap.org/copyright), read on 23 December 2026.
 // Widths, kerbs and ALL HEIGHTS ARE ESTIMATES. Plain data, no rendering.
 import {clamp01} from '../elevations'
+import {rounded} from '../paving/corner'
 
 type Pair=readonly [number,number]
 /** From the northbound road of La Marina round the park to Puente Grau. The first two points square it to La Marina. */
@@ -77,10 +78,12 @@ export function villalbaKerbs(z:number){
   return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t] as const
 }
 /** The wide corner itself is all road. */
-const corner={x:-254.6,z:-549.4,r:10.6}
+const corner={x:-254.6,z:-549.4,r:11.8},islandEnd=-538
 /** Metres from Villalba and the corner onto a sidewalk. Zero or less on the road. */
 export function fromVillalba(x:number,z:number){
   const [w,e]=villalbaKerbs(z)
+  // The walk under the arches ends in a rounded head at the wide corner (ENV_89).
+  if(x<w&&x> -258)return rounded(w-x,rounded(z-islandEnd,x+256.7,1.6),1.6)
   return Math.min(Math.max(w-x,x-e),Math.hypot(x-corner.x,z-corner.z)-corner.r)
 }
 /** Fronts on the east side, from Puente Grau to the rail. */

@@ -50,8 +50,12 @@ export const naveStart=-466.07
 export function routeBase(x:number,z:number){
   if(z>profile.blendStart)return
   if(z<south && x>=west && x<=east && z>=(x<naveX?north:front))return gardenLevel
-  const h=district.height(x,z)
-  if(h===undefined || z>=south+.8)return h
+  const open=district.height(x,z)
+  if(open===undefined)return
+  // The street ends here, so Zela's north sidewalk runs straight across it (ENV_89).
+  const end=(south+profile.cross.Zela.walk-z)/profile.curbRun
+  const h=end>0?Math.max(open,district.section(z).street+profile.curbHeight*Math.min(1,end)):open
+  if(z>=south+.8)return h
   return gardenLevel+(h-gardenLevel)*(z-south)/.8
 }
 export function districtFloor(x:number,z:number){

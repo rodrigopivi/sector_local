@@ -38,8 +38,8 @@ export async function generate(){
       const [n,a,b,s]=edges(x)
       if(x<link.start||x>link.right||z<n-1e-8||z>s+1e-8)return
       const lip=clamp(Math.max(a-z,z-b)/profile.curbRun)
-      const park=junction.cross==='Zela'?clamp((z-n)/.8):1
-      const y=terrain(x,z)+profile.curbHeight*lip*park*clamp((x-link.start)/1.8)
+      const park=junction.cross==='Zela'?1-(1-clamp((z-n)/.8))*clamp((x-link.right+6)/6):1
+      const y=terrain(x,z)+(profile.curbHeight+.01*(1-clamp((x-link.start)/1.8)))*lip*park
       // The garden has a raised base. Taper to its actual boundary elevation.
       const blend=clamp(x-link.right+1)
       if(!blend||park===1)return y
@@ -86,18 +86,13 @@ export async function generate(){
     })
     streets.push({id,axis,rows})
   }
-  const westEdges=[outer.x,outer.x+west.curb,inner.x-west.curb,inner.x]
-  const breaks=west.sides.flatMap(s=>s.runs.flatMap(r=>[...steps(r.north,r.north+west.ramp,.1),...steps(r.south-west.ramp,r.south,.1)]))
-  strip('santa','z',[...steps(west.end,west.start,1),...breaks,...stations.flatMap(s=>offsets(s.edges(s.start),profile.curbRun)),...grid.z,west.portal,...west.crossings.map(c=>c.z)],
+  // ENV_89. The kerbs ease in beside the plaza and turn every corner in a curve.
+  const turns=west.sides.flatMap(s=>s.gaps.map(c=>({...c,side:s})))
+  const nearTurn=(z,side)=>turns.some(c=>c.side===side&&Math.abs(z-c.z)<8)
+  strip('santa','z',[...steps(west.end,west.start,1),...steps(west.start-west.easing,west.start,.25),west.start-3,...turns.flatMap(c=>steps(c.z-8,c.z+8,.1)),...stations.flatMap(s=>offsets(s.edges(s.start),profile.curbRun)),...grid.z,west.portal,...west.crossings.map(c=>c.z)],
     z=>{
-      const extra=[]
-      for(const side of west.sides){
-        const run=side.runs.find(r=>z>=r.north&&z<=r.south)
-        if(!run)continue
-        const ramp=clamp(Math.min(run.south-z,z-run.north)/west.ramp)
-        extra.push(side.x-side.sign*(west.curb-ramp*west.bevel))
-      }
-      return {edges:westEdges,run:west.bevel,extra}
+      const extra=west.sides.filter(s=>nearTurn(z,s)).flatMap(s=>steps(...[s.x,s.x-s.sign*(west.curb+.05)].sort((a,b)=>a-b),.08))
+      return {edges:[outer.x,outer.x+west.curbAt(-1,z),inner.x-west.curbAt(1,z),inner.x],run:west.bevel,extra}
     })
   const eastCuts=stations.flatMap(s=>{
     const c=s.junction

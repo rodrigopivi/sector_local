@@ -9,12 +9,18 @@ import {opened,openedNorth,openedZela} from '../jerusalen/mode'
 import {buildFurniture} from './furniture'
 import {buildPark,parkCircuit} from './park'
 import {streetLevel} from '../passageLayout'
+import {trimmer} from '../paving/trim'
 
 // Indexed strips follow the moving curbs. Subdivide at every ramp and
 // intersection, leaving the original wet cobbles visible at zero rise.
 export function routeWalks(){
   const pos:number[]=[],indices:number[]=[]
   const {crossings,profile,section}=district
+  // A point on a wall can round to just outside the street.
+  const level=(x:number,z:number)=>routeBase(x,z)??routeBase(x-1e-4,z)??routeBase(x+1e-4,z)??streetLevel
+  const add=trimmer(pos,indices,(x,z)=>level(x,z)-section(z).street,(_x,z)=>section(z).street)
+  // The cuts add points, so they wait until every row is laid.
+  const tris:[number,number,number][]=[]
   function strip(near:number,far:number,step:number,columns:(z:number)=>number[]){
     const rows=Math.ceil((near-far)/step)
     for(let j=0;j<=rows;j++){
@@ -22,11 +28,9 @@ export function routeWalks(){
       const xs=columns(z)
       for(const [i,x] of xs.entries()){
         const b=pos.length/3,a=b-xs.length
-        pos.push(x,routeBase(x,z)??streetLevel,z)
+        pos.push(x,level(x,z),z)
         if(!i||!j)continue
-        for(const tri of [[a-1,a,b],[a-1,b,b-1]]){
-          if(tri.some(k=>pos[k*3+1]!>section(pos[k*3+2]!).street+.00001))indices.push(...tri)
-        }
+        tris.push([a-1,a,b],[a-1,b,b-1])
       }
     }
   }
@@ -37,6 +41,7 @@ export function routeWalks(){
     const near=cuts[i-1]!,far=cuts[i]!,mid=(near+far)/2
     const junction=crossings.find(c=>mid<=c.zone.z1&&mid>=c.zone.z0)
     const rounded=crossings.some(c=>mid<=c.zone.z1+2&&mid>=c.zone.z0-2)
+    if(mid<end+profile.cross.Zela.walk)strip(near,far,.1,z=>{const [,l,r]=section(z).edges;return [l,(l+r)/2,r]})
     for(const left of [true,false]){
       const side=left?-1:1
       strip(near,far,rounded ? .1 : mid>start-profile.blendLength ? .5 : 2,z=>{
@@ -51,6 +56,7 @@ export function routeWalks(){
       })
     }
   }
+  tris.forEach(add)
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(pos,3))
   g.setAttribute('uv',new Float32BufferAttribute(new Float32Array(pos.length/3*2),2))

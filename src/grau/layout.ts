@@ -147,9 +147,9 @@ export function height(x:number,z:number){
     const old=district.profile,t=clamp01((start.jerusalen-z)/3),d=fromRoad(x,z)
     return y+old.curbHeight*clamp01(d/old.curbRun)*(1-t)+curbHeight*clamp01(d/curbRun)*t
   }
-  // The old end of Santa Catalina has lowered kerbs.
+  // The old kerbs of Santa Catalina are 2.5 cm lower.
   const rise=x>-1&&x<20&&z>-555?.004+(curbHeight-.004)*flank(x):curbHeight
-  return y+rise*clamp01(fromRoad(x,z)/curbRun)*(x>100?1:clamp01((start.catalina-z)/1.6))
+  return y+rise*clamp01(fromRoad(x,z)/curbRun)*(x>100?1:1-.19*(1-clamp01((start.catalina-z)/1.6)))
 }
 export function grauFloor(x:number,z:number){
   return inside(x,z)?height(x,z):undefined

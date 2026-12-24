@@ -145,7 +145,7 @@ const zelaKerb=(shift:number)=>(openedZela?[[-446,190.8],[-436,190.6],[-422,190.
 const west=table([...zelaKerb(0),...(openedNorth?[[-313,187.3],[-302,188.95],[-280,188.8],[-261,188.1],[-242.6,187.5],[-232,187.15],[-212,186.5],[-204,185.35]] as Pair[]:[]),[-202,185.35],[-190,185.2],[-177,185.45],[-148,183.85],[-112,183.2],[start.z,182.6]])
 const east=table([...zelaKerb(4.8),...(openedNorth?[[-313,192.1],[-302,193.75],[-280,193.6],[-261,192.9],[-242.6,192.3],[-232,191.95],[-212,191.3],[-204,189.25]] as Pair[]:[]),[-202,189.25],[-188.5,189.2],[-177,190.65],[-148,189.05],[-112,188.4],[start.z,187.8]])
 const {z0:roadFar,z1:roadNear}=moral.road
-const north=table([[start.x,roadFar],[start.x+2.4,-187.9],[start.x+10,-187.8],[188,-187.8],[198,-187.35],[208,-187.35]])
+const north=table([[start.x,roadFar],[start.x+2.4,-187.9],[start.x+10,-187.8],[184,-187.8],[190,-186.95],[198,-186.5],[208,-186.5]])
 const south=table([[start.x,roadNear],[start.x+10,-181.8],[208,-181.8]])
 const {z0:ugarteFar,z1:ugarteNear}=ugarte.road
 const north2=table([[ugarteStart,ugarteFar],[ugarteStart+10,-310.6],[167,-310.5],[208,-310.1]])

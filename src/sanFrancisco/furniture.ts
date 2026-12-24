@@ -133,7 +133,7 @@ export const buildFurniture:DistrictBuilder=({layout,plantTrees})=>{
   repeat('Drenaje',gutter)
   for(let i=0;i<5;i++)part(box(.098,.004,.19-.008*i),0,0,i*.2-.4,i===2?0xbf9350:0xe4ac4c)
   repeat('Sardinel',paint)
-  for(let i=0;i<12;i++)part(box(.135,.005,.31+.05*Math.sin(i)),i*.14-.77,0,0,i%4?0xe1ded1:0xaaa899)
+  for(let i=0;i<12;i++)part(box(.1402,.005,.36),i*.14-.77,0,0,i%4?0xe1ded1:0xd2cfc2)
   repeat('Cruces',stripes)
   return {group,solids,lights,cameraBlockers}
 }

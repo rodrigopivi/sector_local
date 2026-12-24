@@ -5,6 +5,7 @@
 // https://www.openstreetmap.org/copyright). The bridge follows REF_17.
 // Widths, kerbs, closures, slopes and ALL HEIGHTS ARE ESTIMATES. This file is
 // plain data: no rendering, collision objects or player state.
+import {rounded} from '../paving/corner'
 import {clamp01} from '../elevations'
 import {base} from '../crossStreets/layout'
 import {arcade,climb,east as villalbaEast,fromVillalba,levelFrom,loopWidth,shift,thin,villalbaEnd,west as villalbaWest,westFronts} from '../villalba/plan'
@@ -169,7 +170,7 @@ export const northKerb=(x:number)=>between(x,kerbs,1),southKerb=(x:number)=>betw
 /** Metres from the roads onto the sidewalk. Zero or less on a road. */
 export function deckFromRoad(x:number,z:number){
   let d=Math.max(northKerb(x)-z,z-southKerb(x))
-  for(const m of mouths)if((z+555)*m.side>0)d=Math.min(d,Math.abs(x-m.x)-m.half)
+  for(const m of mouths)if((z+555)*m.side>0)d=rounded(d,Math.abs(x-m.x)-m.half,1.8)
   if(openedVillalba&&z>-555&&x< -230&&x>-285)d=Math.min(d,near('loop',x,z).d-loopWidth.road,fromVillalba(x,z))
   return z< -555?Math.min(d,near('connector',x,z).d-widths.road):d
 }
