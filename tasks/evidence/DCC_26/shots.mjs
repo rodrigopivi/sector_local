@@ -23,7 +23,7 @@ try{
   p.on('pageerror',e=>console.log('PAGE',e.message));p.on('console',m=>['error','warning'].includes(m.type())&&console.log('LOG',m.text().slice(0,600)))
   if(flags.includes('webgl'))await p.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
   await p.goto(`http://127.0.0.1:${port}/?play&quality=high${query}`);await p.waitForFunction(()=>window.__game?.residents.ready,null,{timeout:80000})
-  if(flags.includes('night'))await p.getByText('Noche',{exact:true}).first().click();await p.waitForTimeout(1500);if(flags.includes('rain'))await p.getByText('Lluvia',{exact:true}).first().click();await p.waitForTimeout(5000)
+  if(flags.includes('night'))await p.getByText('Noche',{exact:true}).first().click();await p.waitForTimeout(1500);if(flags.includes('rain'))await p.getByText('Lluvia',{exact:true}).first().click();await p.waitForTimeout(flags.includes('rain')?12000:5000)
   const r=await p.evaluate(async V=>{const g=window.__game,cv=g.renderer.domElement,c=document.createElement('canvas');c.width=cv.clientWidth;c.height=cv.clientHeight;const x=c.getContext('2d'),out={}
     for(const o of g.scene.children)if(/Residentes|pigeons|Resident|Caminante|Palomas/i.test(o.name))o.traverse(m=>m.layers.mask=0)
     const real=g.lighting.render;g.lighting.render=()=>{}
