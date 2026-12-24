@@ -55,7 +55,7 @@ function masonry(source:MeshStandardMaterial){
   const ours=info.w.greaterThan(.999)
   wall.colorNode=ours.select(shade,wall.colorNode!)
   // Night: warm lamps stand on the platform and on each cornice and light the storey above them.
-  // The lanterns of the towers are colder. Read from the open night photographs.
+  // Read from the open night photographs.
   const rise=(from:number,fall:number)=>local.y.sub(from).max(0).mul(-fall).exp().mul(local.y.greaterThan(from).select(1,0))
   const pool=local.x.div(4.3).fract().sub(.5).abs().mul(2).pow(2).mul(.75).add(.25)
   const front=local.z.greaterThan(-1).select(1,0).mul(n.y.smoothstep(.5,.9).oneMinus())
@@ -63,8 +63,15 @@ function masonry(source:MeshStandardMaterial){
   const ledge=local.y.smoothstep(9.6,10.7).mul(local.z.smoothstep(1.7,2).oneMinus())
   // Below the platform the light of the first row dies away towards the ground.
   const storeys=local.y.sub(.2).max(0).mul(-.3).exp().mul(local.y.smoothstep(-1.1,.35)).mul(local.y.smoothstep(8.2,9.8).oneMinus().max(local.z.smoothstep(1.7,2))).add(rise(9.7,.36).mul(ledge).mul(local.y.lessThan(16.8).select(1,0))).add(rise(16.9,.45).mul(.8))
-  const tower=rise(16.9,.16).mul(.55).add(rise(32.3,.22).mul(.7)).mul(local.z.lessThan(2.2).select(1,0))
-  const glow=vec3(1,.62,.3).mul(storeys.mul(pool).mul(front).mul(1.25)).add(mix(vec3(1,.6,.28),vec3(.75,.88,1),local.y.smoothstep(24,30)).mul(tower))
+  // Towers: amber lamps inside the belfry and the lantern, small white ones at the feet of their columns.
+  // The drum between them gets little and the spire none.
+  const q=local.xz.sub(vec2(local.x.lessThan(-1.4).select(-27.1,24.3),-3.2)),around=q.length(),inward=n.xz.dot(q.div(around.max(.1))).negate()
+  const belfry=q.x.abs().max(q.y.abs()).lessThan(3.7).select(1,0).mul(local.y.greaterThan(17).select(1,0)).mul(local.y.lessThan(23).select(1,0))
+  const lantern=around.lessThan(2.26).select(1,0).mul(local.y.greaterThan(32.3).select(1,0)).mul(local.y.lessThan(36.4).select(1,0))
+  const within=belfry.add(lantern).mul(inward.smoothstep(-.35,.3)).mul(1.5)
+  const about=around.smoothstep(6.4,7).oneMinus().mul(n.y.smoothstep(.5,.9).oneMinus())
+  const feet=rise(18.2,.75).mul(.55).add(rise(24.8,.6).mul(.22)).add(rise(32.4,.95).mul(1.05)).mul(about).mul(local.y.smoothstep(37,37.6).oneMinus())
+  const glow=vec3(1,.62,.3).mul(storeys.mul(pool).mul(front).mul(1.25)).add(vec3(1,.36,.04).mul(within)).add(vec3(1,.84,.64).mul(feet))
   wall.emissiveNode=vec3(wall.emissiveNode!).add(ours.select(shade.mul(glow).mul(open).mul(fixtures),vec3(0,0,0)))
   return wall
 }

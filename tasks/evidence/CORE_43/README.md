@@ -12,12 +12,15 @@ Rodrigo saw house details change when walking or riding towards them, houses fla
 | Grilles and railings flash | The city was drawn with one sample per pixel | Four samples per pixel on computers. Phones and low quality go without |
 | Dry streets west of the plaza | The wet materials did not know those streets | `openAreas` in `src/rain.ts`. A test compares rain and wet ground over the whole city |
 | Reflection goes out on the way down | The mirror lay at the level of the plaza and stops when the camera is below it | The mirror follows the height and slope of the street |
+| The Cathedral's towers glow cold white at night, with a hard edge under the lantern | The material lit the whole lantern and spire evenly with cold light. `references/cathedral/night.jpg` shows amber inside, small white lamps at the feet of the columns and a dark spire | Lit like the photograph in `src/cathedralModel/cathedral.ts` |
 
 ![Bolognesi without smoothing, with it on WebGPU, and on WebGL 2](edges.jpg)
 
 ![Moral on the way down, after the change](descent.jpg)
 
 ![One grille about 15 m away, simple and full](grille.jpg)
+
+![The towers at night after the change, WebGL 2 and WebGPU](towers.jpg)
 
 ## Measured, laptop only
 
