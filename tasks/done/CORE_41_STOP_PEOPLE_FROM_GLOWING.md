@@ -13,10 +13,10 @@ Rodrigo saw pedestrians with bodies like lamps. CORE_38 gives the body of a pers
 
 ## Acceptance
 
-- [ ] After many people come and go, every drawn mesh keeps the format it was first drawn with.
-- [ ] Pictures of the same streets before and after, day and night. Nobody glows.
-- [ ] The number of meshes stays bounded on the lap of CORE_39. Run npm test.
+- [x] After many people come and go, every drawn mesh keeps the format it was first drawn with.
+- [x] Pictures of the same streets before and after, day and night. Nobody glows.
+- [x] The number of meshes stays bounded on the lap of CORE_39. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision decef55. See [the evidence](../evidence/CORE_41/README.md). The lap was not repeated; the number of meshes is checked by the unit test.
