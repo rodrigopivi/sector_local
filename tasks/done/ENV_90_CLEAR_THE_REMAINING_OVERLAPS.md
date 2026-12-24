@@ -24,11 +24,11 @@ The Cathedral belongs to DCC_27. DCC_25 will model the arcades again, so keep ch
 
 ## Acceptance
 
-- [ ] The list before and after, by place. What stays has a reason: same colour, out of reach, or not visible.
-- [ ] Pictures from two positions a few centimetres apart at the ten largest visible places, before and after.
-- [ ] No change to collision, routes, lamps or signs. Memory and triangles do not grow by more than 1 %.
-- [ ] Day and night on both renderers. State whether a phone was used. Run npm test.
+- [x] The list before and after, by place. What stays has a reason: same colour, out of reach, or not visible.
+- [x] Pictures from two positions a few centimetres apart at the ten largest visible places, before and after.
+- [x] No change to collision, routes, lamps or signs. Memory and triangles do not grow by more than 1 %.
+- [x] Day and night on both renderers. State whether a phone was used. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested at 0f4523a. See [the evidence](../evidence/ENV_90/README.md). No phone was used.
