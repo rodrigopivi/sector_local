@@ -395,7 +395,9 @@ for(const webgl of [false,true]){
         await page.waitForTimeout(300)
         const baseline=(await api('perf')).geometries
         await page.click('.aqp-debug [data-tool="colliders"]')
-        assert.equal((await api('state')).colliders.count,BLOCKS.length)
+        // Each of the four visitors is an obstacle too while standing near the player.
+        const more=(await api('state')).colliders.count-BLOCKS.length
+        assert.ok(more>=0&&more<=4,`${more} blocks more than the layout`)
         const shown=await counts(baseline+2)
         await page.click('.aqp-debug [data-tool="colliders"]')
         clean=await counts(baseline) && shown
