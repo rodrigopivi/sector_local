@@ -1,7 +1,7 @@
 # DCC_07 — Generate modular colonial facades
 
 Milestone: A3
-Depends on: DCC_06, GEN_13
+Depends on: DCC_06, GEN_13, GEN_54
 Priority: optional
 Owner: unassigned
 Writes: assets-source/blender/architecture/facades, tools/blender/facades, tests/dcc_07.test.mjs, tasks/evidence/DCC_07
@@ -9,7 +9,7 @@ Blocked by: none
 
 ## Outcome
 
-Use Geometry Nodes offline to supply reusable variants to GEN_13. Keep parcel placement in the city builder.
+Add house types beyond today's seven, made from the kit (DCC_06) and chosen by the rules or by the house files (GEN_54). Base each type on photographs of real houses, Rodrigo's first. Keep parcel placement in the city builder.
 
 Follow the [Blender workflow](../BLENDER.md). Reserve any additional integration files before editing shared consumers.
 

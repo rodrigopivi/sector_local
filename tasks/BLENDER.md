@@ -15,6 +15,15 @@ Can a detailed San Francisco Church portal improve the pedestrian view enough to
 
 All cards are optional for the campaign. QA_32 is mandatory for adopting this pipeline. The coordinator removes the explicit blockers on DCC_06, DCC_11 and DCC_12 only for approved uses. A completed review alone does not authorize deployment. Keep SZ_01 and GEN_34 on their current assignments.
 
+## Order set by Rodrigo on 23 December 2026
+
+1. CORE_39 releases every street. CORE_40 shares repeated house parts, because copied parts would raise memory.
+2. DCC_06 builds the kit of parts and puts it on all generated houses.
+3. GEN_54 describes houses in data files, then GEN_55 streets. DCC_07 adds more house types.
+4. DCC_09 rebuilds the outside of the Cathedral, then DCC_25 the arcades.
+
+The phone test of 24 December 2026 can change the order.
+
 ## Work index
 
 | Card | Direct dependencies | Outcome |
@@ -31,6 +40,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 | [DCC_10](todo/DCC_10_BUILD_SANTA_CATALINA_CLOISTER_MODULES.md) | DCC_06, ENV_47, REF_07 | Build Santa Catalina cloister modules |
 | [DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) | QA_32, GEN_39, GEN_41 | Verify rig and animation interchange |
 | [DCC_12](todo/DCC_12_VERIFY_VEHICLE_AND_PROP_INTERCHANGE.md) | QA_32, VEH_04, GEN_08 | Verify vehicle and prop interchange |
+| [DCC_25](todo/DCC_25_MODEL_THE_ARCADES_IN_BLENDER.md) | DCC_09, CORE_40 | Model the arcades of the square |
 | [DCC_13](done/DCC_13_AUTOMATE_MATCHED_ASSET_REVIEWS.md) | DCC_03, QA_28 | Automate matched asset reviews |
 | [QA_32](todo/QA_32_DECIDE_BLENDER_PIPELINE_ADOPTION.md) | DCC_08 | Decide Blender pipeline adoption |
 

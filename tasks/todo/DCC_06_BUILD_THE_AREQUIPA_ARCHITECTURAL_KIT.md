@@ -1,23 +1,24 @@
 # DCC_06 — Build the Arequipa architectural kit
 
 Milestone: A3
-Depends on: QA_32, ENV_39
+Depends on: QA_32, ENV_39, CORE_40
 Priority: optional
 Owner: unassigned
-Writes: assets-source/blender/architecture/kit, tools/blender/kit, tests/dcc_06.test.mjs, tasks/evidence/DCC_06
-Blocked by: QA_32 must approve the relevant workflow before the coordinator releases this card.
+Writes: assets-source/blender/architecture/kit, tools/blender/kit, src/northPilot, tests/dcc_06.test.mjs, tasks/evidence/DCC_06
+Blocked by: none
 
 ## Outcome
 
-Extract reusable modules from accepted portal work for DCC_07, DCC_09 and DCC_10. Preserve unique landmark identities.
+Rodrigo asked for this kit on 23 December 2026. QA_32 passed the workflow for building parts without textures. Model the parts that the seven house types repeat, after open photographs, and use them on all of them: barred window, shutters, plain and arched stone surround, wooden door, shop front, iron gallery, cornice, roof balustrade, corner and pilaster. The timber balcony (DCC_14) and two doorways (DCC_15) already exist. Parts are shared copies (CORE_40).
 
-Follow the [Blender workflow](../BLENDER.md). Reserve any additional integration files before editing shared consumers.
+Follow the [Blender workflow](../BLENDER.md). Invent no ornament. Reserve any additional integration files before editing shared consumers.
 
 ## Acceptance
 
-- [ ] Provide an arch, carved surround, door, barred window and balcony with documented sockets, material slots and size ranges. Reuse ENV_39 dimensions where applicable.
-- [ ] Assemble two dissimilar street bays on a grade. Inspect corners, seams, doorway widths, repeated wear and scale against references. Keep provisional dimensions adjustable.
-- [ ] Compare shared geometry and atlas reuse against unique exports. Document batching, variation costs and which parts require individual authoring.
+- [ ] Each part names its photograph and licence, says what is seen and what is estimated, and gives its size range and colours. Two builds in the pinned Blender are equal.
+- [ ] Each part has a full and a simple version with a triangle budget set before modelling.
+- [ ] All seven house types use the kit. Compare photograph, before and after for each type, by day and at night in rain, on both renderers. Check corners, slopes and door widths.
+- [ ] Memory in the page and on the graphics card is no higher than before the kit on the same lap. Report draws and frame time.
 
 ## Evidence and handoff
 
