@@ -13,12 +13,12 @@ Rodrigo gave pictures of the three climbs on 23 December 2026. The streets get t
 
 ## Acceptance
 
-- [ ] Walk the road and both sidewalks of each climb in both directions. Ride the roads. Residents use the steps.
-- [ ] The service station can be entered on foot, and nobody leaves the open ground.
-- [ ] Day, night and rain on both renderers.
-- [ ] Report start-up time, memory and triangles against ENV_87.
-- [ ] The switch `?marinasur=off` still gives the map before ENV_87.
+- [x] Walk the road and both sidewalks of each climb in both directions. Ride the roads. Residents use the steps.
+- [x] The service station can be entered on foot, and nobody leaves the open ground.
+- [x] Day, night and rain on both renderers.
+- [x] Report start-up time, memory and triangles against ENV_87.
+- [x] The switch `?marinasur=off` still gives the map before ENV_87.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `cafab6c`, last test change and evidence `2958cb2`. See [the evidence](../evidence/ENV_88/README.md). Rodrigo tried it on 23 December 2026: good enough to merge, with improvements round La Marina to follow later. Open: memory on phones, lamps on La Marina, the wait before the first rain, and one repeat of the riding test on a quiet Mac.
