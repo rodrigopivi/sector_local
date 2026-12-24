@@ -32,9 +32,9 @@ export interface Target {readonly id:string,readonly x:number,readonly y:number,
 type Point={readonly x:number,readonly y:number,readonly z:number}
 
 /** Borrow the loaded crowd's atlases (pedestrians() output) and the parsed body data. */
-export function sharedFrom(crowd:{readonly meshes:readonly (SkinnedMesh|undefined)[],readonly root:Object3D},data:M.Data):Shared|undefined {
-  const mesh=crowd.meshes.find(m=>m)
-  const materials=mesh?.material
+export function sharedFrom(crowd:{readonly meshes:readonly (SkinnedMesh|undefined)[],readonly root:Object3D,readonly materials?:readonly Material[]},data:M.Data):Shared|undefined {
+  // Nobody may be near when they are asked for (CORE_38).
+  const materials=crowd.materials??crowd.meshes.find(m=>m)?.material
   if(!Array.isArray(materials) || materials.length<2)return
   const shadow=(crowd.root.getObjectByName('shadows') as Mesh|undefined)?.material
   return {data,materials:[materials[0]!,materials[1]!],...shadow && !Array.isArray(shadow)?{shadow}:{}}

@@ -7,7 +7,7 @@ import { insideNave } from '../../passageLayout'
 import { advanceWind } from '../../vegetation'
 import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
-import { WebGPUCoordinateSystem, type Light, type Object3D } from 'three/webgpu'
+import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
 import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
 import { plazaScene } from '../../plaza'
@@ -198,16 +198,29 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
   let warming:Promise<void>|undefined
+  // WebGL 2 keeps deleted buffers for as long as a vertex array names them.
+  let dropBuffers:((geometry:BufferGeometry)=>void)|undefined
+  if(renderer.coordinateSystem!==WebGPUCoordinateSystem)void import('../../sectors').then(({dropVertexArrays})=>{
+    const backend=renderer.backend as unknown as Parameters<typeof dropVertexArrays>[0]
+    const held=(renderer as unknown as {_attributes:{has(a:unknown):boolean}})._attributes
+    dropBuffers=geometry=>{
+      const parts=[geometry.index,...Object.values(geometry.attributes)] as (BufferAttribute|null)[]
+      dropVertexArrays(backend,new Set(parts.flatMap(a=>a&&held.has(a)?[String(backend.get(a).id)]:[])))
+    }
+  }).catch(error=>console.warn('Memoria de los peatones',error))
   let residentData:import('../../residents/model').Data|undefined
   const residents=pedestrians({
     west:true,market:true,paced:()=>touch.matches,
+    // People show up to 110 m away.
+    keep:{make:140,drop:170},
+    onDrop:geometry=>dropBuffers?.(geometry),
     onShared:shared=>{
       if(!pilot)residentData=shared
       pilot?.onShared(shared)
       // Let parallel GL shader compilation finish before the first pair
       // of resident materials enters a live draw. Never gate movement.
       if(!shared||pilot||renderer.coordinateSystem===WebGPUCoordinateSystem)return
-      const first=residents.meshes[0]
+      const first=residents.meshes.find(Boolean)
       if(!first)return
       warming=warmResidents(first)
     },
