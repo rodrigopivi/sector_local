@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_38
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/pedestrians.ts, tests/core_41.test.mjs, tasks/evidence/CORE_41
 Blocked by: none
 
