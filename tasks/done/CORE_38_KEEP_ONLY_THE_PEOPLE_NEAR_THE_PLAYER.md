@@ -13,11 +13,11 @@ All 271 residents have a body of their own from the start, 188 MB of shapes in o
 
 ## Acceptance
 
-- [ ] Nobody appears or vanishes in view while walking, cycling at full speed or looking round. A jump fills the new place in a moment.
-- [ ] Report memory in the page and on the graphics card at the start and after the long lap, before and after, and the longest frames while bodies are made.
-- [ ] A person who comes back looks the same. The visitors, traffic, conversations and the evacuation work as before.
-- [ ] State that no phone was used. Run npm test.
+- [x] Nobody appears or vanishes in view while walking, cycling at full speed or looking round. A jump fills the new place in a moment.
+- [x] Report memory in the page and on the graphics card at the start and after the long lap, before and after, and the longest frames while bodies are made.
+- [x] A person who comes back looks the same. The visitors, traffic, conversations and the evacuation work as before.
+- [x] State that no phone was used. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `1c03595`. See [the evidence](../evidence/CORE_38/README.md). No phone was used.
