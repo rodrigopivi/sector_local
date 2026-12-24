@@ -7,6 +7,7 @@
 import {DirectionalLight,Group,Mesh,type BufferGeometry,type Material,type MeshStandardMaterial,type Scene} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {coursedStone,facadeWriter,streetBatch,windowGlass,type StreetBatch} from '../streetFacade'
+import {houseParts,partNodes,sharedParts,type Parts} from '../houseParts'
 import {shopSigns} from '../santaCatalina/shops'
 import {stream} from '../generative/identity'
 import {linkFloor} from '../crossStreets/layout'
@@ -22,7 +23,7 @@ type Draw=(masonry:StreetBatch,glass:StreetBatch,signs:Signs,wall:Wall)=>void
 /** World height of a point the writer placed at y above the wall base. */
 type Level=(x:number,y:number,z:number)=>number
 const kinds=['stone','glass','signs'] as const
-type Side={[K in typeof kinds[number]]:BufferGeometry[]}
+type Side={[K in typeof kinds[number]]:BufferGeometry[]}&{/** One copy of the repeated parts, for houses that stand level. */ shared?:Parts|undefined}
 
 /** A part of a wall, from and to counted from its left end. */
 export function part(w:Wall,from:number,to:number):Wall{
@@ -78,13 +79,15 @@ const sidewalk=(x:number,z:number)=>linkFloor(x,z)??catalinaFloor(x,z)
 
 export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',worldSeed=42){
   const waiting=new Map(data.lots.map(l=>[l.house,l]))
-  const make=():Side=>({stone:[],glass:[],signs:[]})
-  const sectors=new Map(data.lots.map(l=>[l.sector,{control:make(),study:make()}]))
+  const make=(shared?:Parts):Side=>({stone:[],glass:[],signs:[],shared})
+  const sectors=new Map(data.lots.map(l=>[l.sector,{control:make(),study:make(sharedParts()?houseParts():undefined)}]))
   const houses:(ReturnType<typeof design>&{id:string,sector:string,wall:Wall,threshold:number,base:number})[]=[]
-  function add(side:Side,level:Level,draw:(m:StreetBatch,g:StreetBatch,s:Signs)=>void){
-    const m=streetBatch(true),g=streetBatch(false,true),s=shopSigns()
+  /** `level` follows the slope at every point. A house with a doorstep of its own gives `base` and shares its parts (DCC_26). */
+  function add(side:Side,level:Level,draw:(m:StreetBatch,g:StreetBatch,s:Signs)=>void,base?:number){
+    const m=streetBatch(true,false,base===undefined?undefined:side.shared),g=streetBatch(false,true),s=shopSigns()
     draw(m,g,s)
-    const geometries:[keyof Side,BufferGeometry|undefined][]=[['stone',m.mesh(undefined as unknown as Material).geometry],
+    if(base!==undefined)side.shared?.lift(base)
+    const geometries:[typeof kinds[number],BufferGeometry|undefined][]=[['stone',m.mesh(undefined as unknown as Material).geometry],
       ['glass',g.mesh(undefined as unknown as Material).geometry],['signs',s.build(()=>0)?.geometry]]
     for(const [kind,geometry] of geometries){
       const p=geometry?.getAttribute('position')
@@ -117,9 +120,9 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
       const {nx,nz,x,z,width}=own,{height,wash}=spec
       drawDesign(m,g,s,own,spec)
       m.box(x-4*nx,height/2-.15,z-4*nz,nx,nz,width,height,6,wash,'ashlar')
-      // Foundation down to the lower end of the street, flush with the plinth.
-      if(low<0)m.box(x-.41*nx,low/2,z-.41*nz,nx,nz,width,-low,1.18,0x998b7a)
-    })
+      // Foundation down to the lower end of the street, flush with the plinth. It stays with the stone of the wall.
+      if(low<0)m.box(x-.41*nx,low/2,z-.41*nz,nx,nz,width,-low,1.18,0x998b7a,'surround')
+    },base)
     houses.push({...spec,id:lot.id,sector:lot.sector,wall:own,threshold,base})
     return true
   }
@@ -131,6 +134,7 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     const source=stone.clone()
     source.vertexColors=true
     const materials:{stone:Material,glass:Material,signs?:Material}={stone:coursedStone(source),glass:windowGlass()}
+    let joinery:Material|undefined
     const sign=shopSigns()
     if(typeof document!=='undefined'){
       sign.add(0,0,0,0,1,1,0)
@@ -144,6 +148,12 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
       mesh.receiveShadow=true
       mesh.castShadow=kind!=='signs'
       versions[version].add(mesh)
+      const {shared}=sides[version]
+      if(kind!=='stone'||!shared?.count)continue
+      const fittings=shared.mesh(joinery??=coursedStone(source,partNodes()))
+      fittings.name=`${sector} ${version} parts`
+      fittings.castShadow=fittings.receiveShadow=true
+      mesh.add(fittings)
     }
     group.add(versions.control,versions.study)
     show(mode)

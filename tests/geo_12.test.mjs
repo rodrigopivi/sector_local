@@ -51,7 +51,8 @@ test('every type stays on its plot, off the road and clear of the ends, at any w
       const p=stone.getAttribute('position')
       for(let i=0;i<p.count;i++)if(p.getY(i)<2.5)assert.ok(p.getZ(i)<.45,label+' in the way')
       for(const g of [stone,glass])for(const a of ['position','normal'])for(const n of g.getAttribute(a).array)assert.ok(Number.isFinite(n),label)
-      assert.ok(triangles<(style==='timber'?12500:12000),label+' '+triangles)
+      // Full parts, which only the houses next to the player show.
+      assert.ok(triangles<17000,label+' '+triangles)
     }
   }
 })

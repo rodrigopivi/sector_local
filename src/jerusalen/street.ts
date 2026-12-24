@@ -38,7 +38,7 @@ export type End=readonly [number,number,number,number,number,number]
 export type Section<S extends string>={title:string,has:(street:S)=>boolean,ends?:readonly End[],extra?:(m:Batch)=>void}
 export function drawStreets<S extends string,W extends Line&{street:S}=Line&{street:S}>(source:MeshStandardMaterial,name:string,houses:readonly House<S>[],walls:readonly W[],
   sections:readonly Section<S>[],/** Pavement, also asked just outside the outline. */level:(x:number,z:number)=>number,/** Road beside a wall. */street:(z:number,x:number)=>number,skip:(w:W)=>boolean=()=>false){
-  const group=new Group(),lights:XZ[]=[]
+  const group=new Group(),lights:XZ[]=[],/** Foot of each front, for checks. */ feet:(Wall&{y:number})[]=[]
   group.name=name
   const stone=source.clone()
   stone.vertexColors=true
@@ -67,6 +67,7 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
       }
       // The sill is 12 cm above the base of the wall, 6 cm above the sidewalk.
       const base=at(h.door)-.06
+      feet.push({...h.wall,y:base})
       add(parts,shared,base,(m,g,s)=>{
         drawDesign(m,g,s,h.wall,h)
         // Hold the mass back at the ends of a front, clear of the windows round the corner.
@@ -76,11 +77,13 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
         if(low<0)m.box(x-.41*nx,low/2,z-.41*nz,nx,nz,width,-low,1.18,0x998b7a)
         if(i%2)return
         const u=width/2-.6
+        // Where the boards of a gallery end at the height of the arm, it passes a little higher.
+        const boards=h.height/h.plan.floors+.585,arm=!h.style&&Math.abs(boards-3.9325)<.012?3.985:3.96
         const lamp=(v:number,y:number,w:number,tall:number,d:number,tint=0x292929)=>
           m.box(x+u*nz+v*nx,y,z-u*nx+v*nz,nx,nz,w,tall,d,tint)
-        lamp(.15,3.78,.12,.52,.21);lamp(.58,3.96,.058,.055,1);lamp(1,3.79,.045,.32,.045)
+        lamp(.15,3.78,.12,.52,.21);lamp(.58,arm,.058,.055,1);lamp(1,3.79,.045,.32,.045)
         lamp(1,3.58,.44,.105,.44);lamp(1,3.65,.29,.08,.29);lamp(1,3.31,.28,.45,.28,0xffdda2);lamp(1,3.06,.36,.08,.36)
-        for(const e of [-.15,.15])m.box(x+(u+e)*nz+nx,3.3,z-(u+e)*nx+nz,nx,nz,.033,.44,.33,0x292929)
+        for(const e of [-.15,.15])m.box(x+(u+e)*nz+nx,3.3,z-(u+e)*nx+nz,nx,nz,.033,.46,.33,0x292929)
         lights.push({x:x+u*nz+nx,z:z-u*nx+nz})
       })
     }
@@ -110,6 +113,7 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
       mesh.add(fittings)
     }
   }
+  group.userData.feet=feet
   return {group,lights}
 }
 export function surface(height:(x:number,z:number)=>number){

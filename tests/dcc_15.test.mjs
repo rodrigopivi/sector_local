@@ -41,7 +41,7 @@ test('the doorway fits every width, height and bay, and stays on the plot',()=>{
 test('only the two stone types change, and ?doors=old draws the plain doors',()=>{
   assert.equal(modelledDoors('?play'),true);assert.equal(modelledDoors('?play&doors=old'),false)
   for(const style of Object.keys(rules)){
-    const now=drawn(style),old=drawn(style,'?doors=old'),same=now.index.count===old.index.count
+    const now=drawn(style,'?kit=off'),old=drawn(style,'?kit=off&doors=old'),same=now.index.count===old.index.count
     assert.equal(same,!['pilaster','sillar'].includes(style),style)
   }
 })
