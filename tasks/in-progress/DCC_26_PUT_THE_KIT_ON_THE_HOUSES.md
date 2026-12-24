@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: DCC_06, CORE_39, CORE_40
 Priority: optional
 Owner: iris-3
-Writes: src/houseKit, src/houseParts.ts, src/streetFacade.ts, src/northPilot, src/jerusalen/street.ts, tests/dcc_26.test.mjs, tests/dcc_06.test.mjs, tests/dcc_14.test.mjs, tests/dcc_15.test.mjs, tests/core_40.test.mjs, tests/geo_12.test.mjs, tasks/evidence/DCC_26
+Writes: src/houseKit, src/houseParts.ts, src/streetFacade.ts, src/northPilot, src/jerusalen/street.ts, tests/dcc_26.test.mjs, tests/dcc_06.test.mjs, tests/dcc_14.test.mjs, tests/dcc_15.test.mjs, tests/core_40.test.mjs, tests/geo_12.test.mjs, tasks/evidence/GEN_02/reference.json, tasks/evidence/DCC_26
 Blocked by: none
 
 ## Outcome
