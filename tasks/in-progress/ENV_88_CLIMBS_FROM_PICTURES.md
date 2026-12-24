@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_87, CORE_36
 Priority: optional
 Owner: iris
-Writes: src/bolivar, src/marina, src/chili, src/plaza.ts, src/rain.ts, src/traversal.ts, src/walk.ts, src/blocks.ts, src/debug, src/fixtureLight.ts, src/sanFrancisco/traffic.ts, README.md, tests/env_87.test.mjs, tests/env_88.test.mjs, tests/env_86.test.mjs, tests/env_85.test.mjs, tests/env_84.test.mjs, tests/env_83.test.mjs, tests/env_82.test.mjs, tests/env_81.test.mjs, tests/art_22.test.mjs, tests/art_30.test.mjs, tests/debug.test.mjs, tests/facades.test.mjs, tests/sanFranciscoTraffic.test.mjs, tasks/evidence/ENV_88
+Writes: src/bolivar, src/marina, src/chili, src/plaza.ts, src/rain.ts, src/traversal.ts, src/walk.ts, src/rideControl.ts, src/blocks.ts, src/debug, src/fixtureLight.ts, src/sanFrancisco/traffic.ts, README.md, tests/env_87.test.mjs, tests/env_88.test.mjs, tests/env_86.test.mjs, tests/env_85.test.mjs, tests/env_84.test.mjs, tests/env_83.test.mjs, tests/env_82.test.mjs, tests/env_81.test.mjs, tests/art_22.test.mjs, tests/art_30.test.mjs, tests/debug.test.mjs, tests/facades.test.mjs, tests/sanFranciscoTraffic.test.mjs, tasks/evidence/ENV_88
 Blocked by: none
 
 ## Outcome
