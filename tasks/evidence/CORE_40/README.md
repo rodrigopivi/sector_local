@@ -97,7 +97,15 @@ The worst single views are in the west, where many streets show at once: 456 to 
 - Balconies and doorways on Jerusalén were measured first, alone: 8 to 21 more draws in a view and no clear change in time. One desktop view read 9.5 → 16.7 ms then, and 15.8 → 15.3 in the later run.
 - Ready to play: 10.6 s against 10.8 to 11.0 on WebGPU, two runs each. WebGL 2 varied too much between runs to say.
 
+## Tests
+
+`tests/core_40.test.mjs`: every triangle, normal, colour and picture coordinate of a shared house matches the baked one, for each house type; the cutting keeps every triangle; the bounds hold everything; small parts go from afar only. It repeats the sums of the shader in plain code, so the pictures check the shader itself. `tests/geo_12.test.mjs` now counts shared parts too.
+
+Unit tests: 1,244 run, 1,237 passed, 0 failed, 0 cancelled, 7 skipped. Four browser files (start-up budget, plaza, CORE_31, traversal): 26 passed, 0 failed. The other browser tests were not run.
+
 ## Limits
+
+- After the laps, the night pictures and the timings, one fix was made: the callback that leaves out small parts kept 21 MB of building lists alive in the page. Memory, the day pictures on WebGL 2 and all tests were repeated after it. The rest was not.
 
 - **No phone was used.** A phone may feel the extra draws, or the reads in the vertex shader, more than this laptop does. Try `?parts=baked` against the ordinary game on one.
 - Frame time at night and in rain was not measured.
