@@ -7,8 +7,12 @@ import {blocks} from './blocks'
 // all collision stay in ordinary memory. A street that is drawn too early for
 // that uploads at once, as on a first visit, so nothing can be missing.
 
-// Stable sector IDs, by the name of the group that holds each street. CORE_34 keeps the list in blocks.ts.
-export const sectors:Readonly<Record<string,string>>=Object.fromEntries(blocks.flatMap(b=>b.sector?[[b.name,b.sector]]:[]))
+// CORE_39. Every piece of the city takes part, and pieces the rules of
+// blocks.ts hide go first: turning round cannot bring those back.
+
+// Stable sector IDs, by the name of the piece in the scene. CORE_34 keeps the list in blocks.ts.
+// The stone, glass and signs of one street belong together.
+export const sectors:Readonly<Record<string,string>>=Object.fromEntries(blocks.map(b=>[b.name,b.sector??b.name.replace(/ (stone|glass|signs)$/,'')]))
 export const rules={
   /** Seconds without being drawn before a part may be released. */ idle:8,
   /** Nothing this close to the player is released, in metres. */ near:45,
@@ -17,12 +21,12 @@ export const rules={
 }
 type Area={min:{x:number,z:number},max:{x:number,z:number}}
 type Point={x:number,z:number}
-export type Part={sector:string,box:Area,bytes:number,resident:boolean,drawn:number}
+export type Part={sector:string,box:Area,bytes:number,resident:boolean,drawn:number,/** The rules leave it out where the player stands. */ hidden?:boolean}
 
 export const distance=({min,max}:Area,p:Point)=>
   Math.hypot(Math.max(min.x-p.x,0,p.x-max.x),Math.max(min.z-p.z,0,p.z-max.z))
 
-/** What to release, farthest first, and what to bring back, nearest first. */
+/** What to release, hidden pieces and then the farthest first, and what to bring back, nearest first. */
 export function plan<P extends Part>(parts:readonly P[],feet:Point,speed:Point,now:number,budget:number){
   const line=[0,.25,.5,.75,1].map(t=>({x:feet.x+speed.x*rules.ahead*t,z:feet.z+speed.z*rules.ahead*t}))
   const soon=(p:P)=>line.some(at=>distance(p.box,at)<rules.reach)
@@ -33,7 +37,8 @@ export function plan<P extends Part>(parts:readonly P[],feet:Point,speed:Point,n
   // Make room for what is coming before it arrives.
   let wanted=total+load.reduce((sum,p)=>sum+p.bytes,0)
   const release:P[]=[]
-  for(const p of parts.filter(p=>p.resident&&now-p.drawn>=rules.idle&&distance(p.box,feet)>rules.near&&!soon(p)).sort(far)){
+  const first=(a:P,b:P)=>Number(!!b.hidden)-Number(!!a.hidden)||far(a,b)
+  for(const p of parts.filter(p=>p.resident&&now-p.drawn>=rules.idle&&distance(p.box,feet)>rules.near&&!soon(p)).sort(first)){
     if(wanted<=budget)break
     release.push(p);wanted-=p.bytes
   }
@@ -115,7 +120,11 @@ export function streamSectors(renderer:WebGPURenderer,scene:Scene,budget:number,
   let parts=streetParts(scene),now=0,next=0,last:Point|undefined,queue:Street[]=[]
   let released=0,loaded=0,peak=0
   const speed={x:0,z:0}
-  for(const part of parts)for(const mesh of part.meshes)mesh.onBeforeRender=()=>{part.drawn=now}
+  for(const part of parts)for(const mesh of part.meshes){
+    const before=mesh.onBeforeRender
+    mesh.onBeforeRender=function(...args){part.drawn=now;before.apply(this,args)}
+  }
+  const shown=(o:Object3D|null):boolean=>!o||(o.visible&&shown(o.parent))
   // WebGL 2 never uploads what a material does not read, so part of it counts.
   const held=(p:Street)=>all(p.geometry).reduce((sum,a)=>sum+(buffers.has(a)?a.array.byteLength:0),0)
   function release(part:Street){
@@ -162,7 +171,7 @@ export function streamSectors(renderer:WebGPURenderer,scene:Scene,budget:number,
         next=now+.5
         // Someone else replaced it. Leave it alone from now on.
         parts=parts.filter(p=>p.meshes.every(m=>m.geometry===p.geometry))
-        for(const p of parts)p.resident=held(p)>0
+        for(const p of parts){p.resident=held(p)>0;p.hidden=!p.meshes.some(shown)}
         const todo=plan(parts,feet,speed,now,budget)
         for(const p of todo.release)release(p)
         // Finish what is half sent.

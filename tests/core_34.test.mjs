@@ -10,7 +10,8 @@ const node=(name,...children)=>({name,visible:true,children})
 
 test('each piece is listed once, and every street is in the memory budget',()=>{
   assert.equal(new Set(blocks.map(b=>b.name)).size,blocks.length)
-  assert.deepEqual(new Set(Object.values(sectors)),new Set(['mercaderes','san-francisco','santa-catalina','moral-ugarte-zela','jerusalen']))
+  assert.deepEqual(Object.keys(sectors),blocks.map(b=>b.name))
+  for(const id of ['mercaderes','san-francisco','santa-catalina','moral-ugarte-zela','jerusalen'])assert.ok(Object.values(sectors).includes(id),id)
   assert.equal(sectors['Calle Jerusalén'],'jerusalen')
 })
 test('you always see the street you stand in',()=>{
