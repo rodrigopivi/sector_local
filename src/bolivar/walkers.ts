@@ -18,7 +18,7 @@ for(const [id,side,from,to,starts] of [
     ['agustin','left',18,82,[.2,.7]],['agustin','right',18,104,[.35,.8]],['agustin','left',88,106,[.5]],['agustin-villalba','left',14,58,[.3]],['agustin-villalba','right',10,58,[.6]],['sucre','left',10,56,[.5]],['sucre','right',10,56,[.25]]] as const:[]),
   ...(openedCruzVerde?[['cruzverde','left',12,112,[.25,.7]],['cruzverde','right',12,112,[.45,.9]]] as const:[]),
   ...(openedBolognesi?[['bolognesi','left',16,106,[.2,.6]],['bolognesi','right',20,106,[.35,.8]],['bolognesi-2','left',10,88,[.3,.75]],['bolognesi-2','right',12,88,[.5]],['sucre','left',78,112,[.5]],['sucre','right',80,108,[.4]]] as const:[]),
-  ...(openedMarina?[['ugarte-marina','left',12,92,[.3,.8]],['ugarte-marina','right',12,92,[.55]],['moral-marina','right',12,122,[.4]],['agustin-marina','left',14,185,[.25,.7]],['bolognesi-3','left',8,180,[.2,.65]],['bolognesi-3','right',8,180,[.4,.85]]] as const:[]),
+  ...(openedMarina?[['ugarte-marina','left',12,92,[.3,.8]],['ugarte-marina','right',12,92,[.55]],['moral-marina','right',12,122,[.4]],['agustin-marina','left',14,162,[.25,.7]],['bolognesi-3','left',8,180,[.2,.65]],['bolognesi-3','right',8,180,[.4,.85]]] as const:[]),
 ] as [Street,'left'|'right',number,number,number[]][]){
   const route=`bolivar-${id}-${side}-${from}`
   bolivarRoutes[route]={points:sidewalk(id,side,from,to),loop:false,y:0,ground,district:true,maxSide:.12}

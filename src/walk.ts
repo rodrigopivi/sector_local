@@ -491,7 +491,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const wishX=side*c-forward*s,wishZ=-side*s-forward*c
     if(vehicle)player.blocks.push(vehicle)
     player.step(dt,wishX,wishZ,actions.down('sprint'),jump)
-    if(vehicle && player.blocks.at(-1)===vehicle)player.blocks.pop()
+    // Changing level inside a step adds walls after the vehicle, so it is not always the last one.
+    const parked=vehicle?player.blocks.lastIndexOf(vehicle):-1
+    if(parked>=0)player.blocks.splice(parked,1)
     moveDoor(dt)
     jump=false
     const {x,y,z}=player.feet

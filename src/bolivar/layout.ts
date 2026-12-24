@@ -18,11 +18,11 @@ import {footprints,passage,patio,stand,toHouse} from '../casaMoral/site'
 import {footprints as churchSolids,railings,stand as churchDoor,type Solid} from '../sanAgustin/place'
 import {mercedCorner,openedAgustin,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './mode'
 import {avenueStreet,near,onAvenue,widths} from '../chili/layout'
-import {along,carriage,farRail,half as wide,nearest,wayLevel,ways,type Way} from '../marina/plan'
+import {along,carriage,farRail,half as wide,nearest,placed,station,treadLevel,wayLevel,ways,type Way} from '../marina/plan'
 import {bays,range,toBridge,toPlaza} from '../puenteBolognesi/place'
 import {net,type Knot,type Line,type Wall as Front} from './net'
 
-export type Street='bolivar'|'zela-convento'|'zela-villalba'|'villalba-2'|'bolivar-2'|'villalba-3'|'ugarte-convento'|'ugarte-villalba'|'bolivar-3'|'villalba-4'|'moral-casa'|'moral-villalba'|'bolivar-4'|'villalba-5'|'agustin'|'agustin-villalba'|'sucre'|'cruzverde'|'sucre-2'|'cruzverde-2'|'bolognesi'|'bolognesi-2'|'ugarte-marina'|'moral-marina'|'agustin-marina'|'bolognesi-3'|'puente'
+export type Street='bolivar'|'zela-convento'|'zela-villalba'|'villalba-2'|'bolivar-2'|'villalba-3'|'ugarte-convento'|'ugarte-villalba'|'bolivar-3'|'villalba-4'|'moral-casa'|'moral-villalba'|'bolivar-4'|'villalba-5'|'agustin'|'agustin-villalba'|'sucre'|'cruzverde'|'sucre-2'|'cruzverde-2'|'bolognesi'|'bolognesi-2'|'ugarte-marina'|'moral-marina'|'agustin-marina'|'bolognesi-3'|'puente'|'estacion'
 /** Where the new ground begins, at Santa Catalina and Puente Grau. */
 export const start={catalina:-77.6,plaza:-66,grau:-549.95}
 const zela=-419
@@ -93,7 +93,9 @@ const lines:readonly Line<Street>[]=[
   ...(openedCruzVerde?[{id:'cruzverde',name:'Calle Cruz Verde',knots:cruzVerde}] as const:[]),
   ...(openedBolognesi?[{id:'bolognesi',name:'Calle Puente Bolognesi',knots:bolognesi[0]!},{id:'bolognesi-2',name:'Calle Puente Bolognesi',knots:bolognesi[1]!}] as const:[]),
   ...(openedMarina?[{id:'ugarte-marina',name:'Calle Ugarte',knots:towards('ugarte')},{id:'moral-marina',name:'Calle Moral',knots:towards('moral')},{id:'agustin-marina',name:'Calle San Agustín',knots:towards('agustin')},
-    {id:'bolognesi-3',name:'Calle Puente Bolognesi',knots:towards('bolognesi')},{id:'puente',name:'Puente Bolognesi',knots:bridgeKnots}] as const:[]),
+    {id:'bolognesi-3',name:'Calle Puente Bolognesi',knots:towards('bolognesi')},{id:'puente',name:'Puente Bolognesi',knots:bridgeKnots},
+    // ENV_88. The forecourt is one short, wide street without sidewalks.
+    {id:'estacion',name:'Estación de servicio',knots:[station.from,station.to].map(([x,z])=>({x,z,half:station.half,road:station.half}))}] as const:[]),
 ]
 const grid=net(lines)
 /** South of Zela each street has buffers of its own, so the view can leave them out. */
@@ -148,7 +150,9 @@ export type Wall=Front<Street>
 export const mouth=(w:Wall)=>w.street==='bolognesi'&&(w.a.x+w.b.x)/2>(w.side==='left'?-71:-73.4)||w.street==='agustin'&&(w.a.x+w.b.x)/2>(w.side==='left'?-73.4:-77.1)
 export const church=(w:Wall)=>w.street==='sucre'&&w.side==='left'||w.street==='agustin'&&w.side==='left'&&(w.a.x+w.b.x)/2< -150.6
 /** The map draws a large empty lot west of Villalba between Moral and San Agustín. */
-export const lot=(w:Wall)=>gardenWall(w)||openedMarina&&(w.street==='moral-marina'&&w.side==='left'||w.street==='agustin-marina'&&w.side==='right')||w.street==='villalba-5'&&w.side==='right'&&(w.a.z+w.b.z)/2<-70
+/** ENV_88. The three climbs have fronts of their own, drawn after pictures. */
+export const climbing=(w:Wall)=>openedMarina&&/-marina$|^estacion$/.test(w.street)
+export const lot=(w:Wall)=>climbing(w)||w.street==='villalba-5'&&w.side==='right'&&(w.a.z+w.b.z)/2<-70
 /** The railing of the bridge. It does not stand on La Marina. */
 export const railed=(w:Wall)=>w.street==='puente'
 const far=(x:number,z:number)=>openedMarina&&x<-244?z>65||z<-551||x<farRail:openedBolognesi&&z>-45?z>65||x<bolognesiEnd||x>(z>40?start.plaza:-172):x>(openedAgustin&&z>-100?start.plaza:-76)||x<(openedCruzVerde&&z>-100?z>-63?-290:agustinEnd:openedMoralWest&&z>-200?moralEnd:-250)||z< -551||z>(openedCruzVerde&&x< -238?end.villalba:openedAgustin?x< -210?x< -248.2||x> -237?-60:end.villalba:x< -172?end.bolivar:-52:x< -210?openedMoralWest&&x< -238&&x> -248?end.villalba:openedMoralWest?-180:end.villalba:x< -168?end.bolivar:openedMoralWest?-178:-280)
@@ -169,13 +173,24 @@ export const beyond=(x:number,z:number)=>Math.min(z>end.bolivar?Math.abs(x+(open
 export const convent=(w:Wall)=>w.street==='zela-convento'&&w.nz<0||w.street==='ugarte-convento'&&w.nz>0||(w.street==='bolivar'||w.street==='bolivar-2')&&w.nx<0&&(w.a.z+w.b.z)/2>-484&&(w.a.z+w.b.z)/2<-292
 /** The map has no heights. The ground keeps the level the game has west of Santa Catalina: 5 cm lower past Zela than on Puente Grau, and 60 cm lower at Ugarte. */
 const level=(x:number,z:number)=>openedAgustin&&x>-172&&z>-85?base(x,z)+(-.01-base(x,z))*clamp01((x+172)/(start.plaza+172)):base(x,z)
+const court={long:Math.hypot(station.to[0]-station.from[0],station.to[1]-station.from[1])}
+/** Metres to the west of the middle of the forecourt, and south from the middle of San Agustín. */
+export function toForecourt(x:number,z:number){
+  const tx=(station.to[0]-station.from[0])/court.long,tz=(station.to[1]-station.from[1])/court.long,dx=x-station.from[0],dz=z-station.from[1]
+  return {side:-dx*tz+dz*tx,out:dx*tx+dz*tz}
+}
+const onForecourt=(x:number,z:number)=>{
+  if(x>-405||x<-450||z>-38||z<-80)return false
+  const {side,out}=toForecourt(x,z)
+  return Math.abs(side)<station.half+2&&out>-2&&out<court.long+2
+}
 const downTo=['ugarte','moral','agustin','bolognesi','bridge'] as const
 /** ENV_87. West of Villalba and Cruz Verde each street falls evenly to La Marina and meets its level across the whole mouth. Between two streets the nearest one counts. */
 export const street=(x:number,z:number)=>{
   if(!openedMarina||x>-252)return level(x,z)
-  const {way,d,s}=nearest(x,z,downTo)
+  const {way,d,s}=onForecourt(x,z)?{way:'agustin' as const,...along('agustin',x,z)}:nearest(x,z,downTo)
   // Cruz Verde and its corners stay level.
-  if(way!=='bridge'&&(d>30||s<1))return level(x,z)
+  if(way!=='bridge'&&(d>(onForecourt(x,z)?45:30)||s<1))return level(x,z)
   const y=wayLevel(way,x,z,s)
   if(way==='bolognesi'||way==='bridge')return y
   const end=ways[way].at(-1)!,near=Math.hypot(x-end[0],z-end[1])
@@ -184,7 +199,23 @@ export const street=(x:number,z:number)=>{
   return y+(avenueStreet(x,z)-y)*t*t*(3-2*t)
 }
 export const curb=.13,curbRun=.14
-export const height=(x:number,z:number)=>street(x,z)+curb*clamp01(fromRoad(x,z)/curbRun)*(openedAgustin&&z>-100?clamp01((start.plaza-x)/1.6):x>-90?clamp01((start.catalina-x)/1.6):1)
+const climbs=['ugarte','moral','agustin'] as const
+/** ENV_88. Level on the three climbs, where some sidewalks rise in steps. Undefined elsewhere. */
+function climb(x:number,z:number){
+  if(!openedMarina||x>-250||z>-40||z<-330)return
+  const way=climbs.find(w=>z>climbBox[w][0]&&z<climbBox[w][1])
+  if(!way)return
+  const {d,s}=along(way,x,z)
+  if(s<8||d>wide[way]+.6)return
+  const road=street(x,z)
+  if(d<=carriage[way])return road
+  const {s:row,u}=placed(way,x,z),up=clamp01((d-carriage[way])/curbRun)
+  // The kerb drops along the forecourt, so cars get in.
+  const open=way==='agustin'&&u>0?clamp01((Math.abs(toForecourt(x,z).side)-station.half)/1.5):1
+  return road+up*open*((treadLevel(way,u>0?'south':'north',row)??road)-road+curb)
+}
+const climbBox=Object.fromEntries(climbs.map(w=>{const z=ways[w].map(p=>p[1]);return [w,[Math.min(...z)-6,Math.max(...z)+6]]})) as unknown as Record<typeof climbs[number],readonly [number,number]>
+export const height=(x:number,z:number)=>climb(x,z)??street(x,z)+curb*clamp01(fromRoad(x,z)/curbRun)*(openedAgustin&&z>-100?clamp01((start.plaza-x)/1.6):x>-90?clamp01((start.catalina-x)/1.6):1)
 /** ENV_84. The church's forecourt is level with the sidewalk before its gate. */
 export const inCourt=(x:number,z:number)=>openedAgustin&&x> -173.8&&x< -150.6&&z> -61.9&&z< -47.2
 export const courtLevel=height(churchDoor.x,-62.3)
@@ -210,6 +241,22 @@ export const parapets:readonly Solid[]=walls.filter(railed).map(({a,b,nx,nz,leng
   const x=(a.x+b.x)/2,z=(a.z+b.z)/2
   return {x:x-.25*nx,z:z-.25*nz,width:length+.04,depth:.5,yaw,top:height(x+nx*.2,z+nz*.2)+1.3}
 })
+/** ENV_88. What stands in the forecourt: middle by metres west and south of its line, width and depth along it, and height. The canopy hangs clear of heads. */
+export const forecourt={end:court.long,canopy:{side:-3,out:19,width:9,deep:13,low:4.6,high:5.4},
+  things:[{id:'post',side:-3,out:14.6,width:.42,deep:.42,top:4.7},{id:'post',side:-3,out:23.4,width:.42,deep:.42,top:4.7},
+    ...[[-3,16.6],[-3,21.4]].map(([side,out])=>({id:'pump',side:side!,out:out!,width:.62,deep:1.05,top:1.95})),{id:'planter',side:-2.6,out:6.6,width:8.5,deep:1.5,top:.55}]} as const
+export const fromForecourt=(side:number,out:number)=>{
+  const tx=(station.to[0]-station.from[0])/court.long,tz=(station.to[1]-station.from[1])/court.long
+  return {x:station.from[0]+out*tx-side*tz,z:station.from[1]+out*tz+side*tx,nx:tx,nz:tz}
+}
+export const stationSolids:readonly Solid[]=openedMarina?[...forecourt.things.map(t=>({...fromForecourt(t.side,t.out),width:t.width,depth:t.deep,top:t.top})),{...fromForecourt(0,court.long+.2),width:station.half*2+1,depth:.6,top:3}]
+  .map(({x,z,nx,nz,width,depth,top})=>({x,z,width,depth,yaw:Math.atan2(nx,nz),top:top+street(x,z)})):[]
+/** Under the canopy no rain falls. */
+export const roofed=(x:number,z:number)=>{
+  if(!openedMarina||x>-405||x<-450||z>-38||z<-80)return false
+  const {side,out}=toForecourt(x,z),c=forecourt.canopy
+  return Math.abs(side-c.side)<c.width/2+.2&&Math.abs(out-c.out)<c.deep/2+.2
+}
 export const bolivarFloor=(x:number,z:number)=>inside(x,z)?height(x,z):inCasa(x,z)?casaLevel:inCourt(x,z)?courtLevel:undefined
 /** Places on the bridge, over the bank and La Marina. */
 export const onBridge=(x:number,z:number)=>openedMarina&&x<-476.4&&z>40&&z<62&&inside(x,z)

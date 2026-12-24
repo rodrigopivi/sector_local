@@ -9,6 +9,7 @@ import {behind} from '../bolivar/layout'
 import {avenueHeight,avenueStreet,land,lines,near,parkRuns,southEnd,toRiver,widths,type Line,type Pair} from '../chili/layout'
 import {beside,brush,chance,earth,grove,inside,limit,mix,terrace,type Brush,type Grove,type Level} from '../chili/park'
 import {southPlain} from '../chili/far'
+import {kerbs} from './climbs'
 import {bridgeLevel,brink,ways} from './plan'
 export {bridgeLevel}
 
@@ -104,7 +105,7 @@ function westSide(m:Brush,g:Grove){
 export function marinaSouth():Group{
   const root=new Group(),m=[brush(),brush()] as const,g=[grove(),grove()] as const
   root.name='La Marina a Bolognesi'
-  hillside(m[0],g[0]);walls(m[0]);median(g[0]);beyond(m[0],g[0]);westSide(m[1],g[1])
+  hillside(m[0],g[0]);kerbs(m[0]);walls(m[0]);median(g[0]);beyond(m[0],g[0]);westSide(m[1],g[1])
   root.add(m[0].mesh('Ladera de La Marina · casas inventadas',true),g[0].mesh('Ladera de La Marina · árboles',true),m[1].mesh('Orilla oeste · casas inventadas'),g[1].mesh('Orilla oeste · árboles'))
   return root
 }

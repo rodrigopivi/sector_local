@@ -68,10 +68,10 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     batches.get(shape)!.push({matrix:local.matrix.clone().premultiply(origin.matrix),color:new Color(tint)})
   }
   const slabs=slabPaving()
-  function pavedSurface(g:BufferGeometry){
+  function pavedSurface(g:BufferGeometry,/** The geometry brings its own measure. */own=false){
     const p=g.getAttribute('position'),uv=g.getAttribute('uv')
     const normal=g.getAttribute('normal')
-    for(let i=0;i<p.count;i++){
+    if(!own)for(let i=0;i<p.count;i++){
       const x=p.getX(i),z=p.getZ(i)
       if(Math.abs(normal.getY(i))>.7)uv.setXY(i,x/slabSpan,z/slabSpan)
       else uv.setXY(i,(normal.getZ(i)*x-normal.getX(i)*z)/slabSpan,p.getY(i)/slabSpan)
@@ -256,8 +256,9 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
   if(west2){
-    const {walks,road:ground}=west2.bolivarPaving()
+    const {walks,road:ground,climbs}=west2.bolivarPaving()
     pavedSurface(walks)
+    if(climbs)pavedSurface(climbs,true)
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
   pavedSurface(marketPaving())

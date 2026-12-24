@@ -10,8 +10,11 @@ import {house} from '../casaMoral/house'
 import {church as sanAgustin} from '../sanAgustin/church'
 import {openedAgustin,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './mode'
 import {cells} from '../chili/build'
+import {brush} from '../chili/park'
 import {near,widths} from '../chili/layout'
-import {behind,casa,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,gardenWall,height,inside,railed,street,walls,type Wall} from './layout'
+import {climbLamps,climbWalks,drawClimb,own} from '../marina/climbs'
+import {along} from '../marina/plan'
+import {behind,casa,climbing,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,gardenWall,height,inside,railed,street,walls,type Wall} from './layout'
 
 const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)||railed(w)
 export const houses=plot('bolivar',walls,()=>undefined,plain)
@@ -96,7 +99,8 @@ function convento(m:Batch){
 }
 
 export function bolivarBuildings(source:MeshStandardMaterial){
-  return drawStreets(source,'Calle Simón Bolívar',houses,walls,[
+  const paint={ugarte:brush(),moral:brush(),agustin:brush()}
+  const drawn=drawStreets(source,'Calle Simón Bolívar',houses,walls,[
     {title:'Zela oeste',has:s=>s==='zela-convento',extra:m=>{
       enclose(m,w=>w.street==='zela-convento'||w.street==='bolivar')
       if(!openedUgarteWest)m.box(south.hi+.4,street(south.hi,south.at)+2.1,south.at+18,-1,0,36,4.5,.8,0xc9bfae,'ashlar')
@@ -128,12 +132,16 @@ export function bolivarBuildings(source:MeshStandardMaterial){
       {title:'Bolognesi a Cruz Verde',has:(s:string)=>s==='bolognesi-2'||s==='cruzverde-2',ends:[...past,...(openedMarina?[]:toBridge)]},
     ]:[]),
     ...(openedMarina?[
-      {title:'Ugarte a La Marina',has:(s:string)=>s==='ugarte-marina',ends:lookouts('ugarte-marina'),extra:(m:Batch)=>{footings(m,'ugarte-marina');enclose(m,w=>w.street==='ugarte-marina',1.6)}},
-      {title:'Moral a La Marina',has:(s:string)=>s==='moral-marina',ends:lookouts('moral-marina').slice(1),extra:(m:Batch)=>{footings(m,'moral-marina');enclose(m,w=>w.street==='moral-marina',1.6)}},
-      {title:'San Agustín a La Marina',has:(s:string)=>s==='agustin-marina',ends:lookouts('agustin-marina').slice(0,1),extra:(m:Batch)=>{footings(m,'agustin-marina');enclose(m,w=>w.street==='agustin-marina',1.6)}},
+      {title:'Ugarte a La Marina',has:(s:string)=>s==='ugarte-marina',extra:(m:Batch)=>drawClimb(m,paint.ugarte,'ugarte')},
+      {title:'Moral a La Marina',has:(s:string)=>s==='moral-marina',extra:(m:Batch)=>drawClimb(m,paint.moral,'moral')},
+      {title:'San Agustín a La Marina',has:(s:string)=>s==='agustin-marina',extra:(m:Batch)=>drawClimb(m,paint.agustin,'agustin')},
       {title:'Bolognesi a su puente',has:(s:string)=>s==='bolognesi-3',ends:lookouts('bolognesi-3'),extra:(m:Batch)=>footings(m,'bolognesi-3')},
     ]:[]),
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
+  // ENV_88. Lamp posts of the climbs and the lamps under the canopy.
+  // Named like the glass of the other streets, so the same drawing rule covers it.
+  if(openedMarina)for(const [way,title] of [['ugarte','Ugarte'],['moral','Moral'],['agustin','San Agustín']] as const)drawn.group.add(paint[way].mesh(`${title} a La Marina glass`,true))
+  return openedMarina?{...drawn,lights:[...drawn.lights,...climbLamps()]}:drawn
 }
 export const casaDelMoral=(source:MeshStandardMaterial)=>openedMoralWest?house(source,height):undefined
 export const churchOfSanAgustin=(source:MeshStandardMaterial)=>openedAgustin?sanAgustin(source,{height:(x,z)=>inCourt(x,z)?courtLevel:height(x,z)}):undefined
@@ -146,7 +154,16 @@ export function bolivarPaving(){
     for(let i=2;i<ring.length;i+=2)to.quad([ring[0]!,ring[i-1]!,ring[i+1]??ring[i]!,ring[i]!].map(p=>[p[0],p[1]]) as [number,number][],h)
   }
   // The paving of the bridge ends at its railing, and that of the streets where La Marina's own begins.
-  const limit=(x:number,z:number)=>openedMarina&&x<-344?Math.max(behind(x,z)-(x<-476.3&&z>0?-.04:.35),z<0?widths.park-.04-near('east',x,z).d:-9):Math.max(behind(x,z)-.35,openedAgustin&&z>-100?x+66:x+77)
+  const edge=(x:number,z:number)=>openedMarina&&x<-344?Math.max(behind(x,z)-(x<-476.3&&z>0?-.04:.35),z<0?widths.park-.04-near('east',x,z).d:-9):Math.max(behind(x,z)-.35,openedAgustin&&z>-100?x+66:x+77)
+  /** ENV_88. The climbs have ground of their own from 8 m past Villalba on. */
+  const taken=(x:number,z:number)=>{
+    if(!openedMarina||x>-249||z>-37||z<-325)return -9
+    const way=z<-280?'ugarte':z<-150&&z>-215?'moral':z>-98?'agustin':undefined
+    if(!way)return -9
+    const {d,s}=along(way,x,z)
+    return own(x,z,s,d,way)
+  }
+  const limit=(x:number,z:number)=>Math.max(edge(x,z),taken(x,z))
   const done=new Set<number>(),tried=new Set<number>(),big=2
   /** Four squares in one where neither a kerb nor a front comes near. The ground is almost flat over 2 m. */
   const whole=(x:number,z:number)=>{
@@ -179,5 +196,5 @@ export function bolivarPaving(){
   if(openedAgustin)s.quad([[-173.9,-61.8],[-150.5,-61.8],[-173.9,-47.2],[-150.5,-47.2]],courtLevel-height(-162,-62.3)+lift)
   for(const c of closures)if(c.axis==='x')road.quad([[c.at-36,c.lo],[c.at+.1,c.lo],[c.at-36,c.hi],[c.at+.1,c.hi]],-.02)
   else road.quad([[c.lo,c.at-.1],[c.hi,c.at-.1],[c.lo,c.at+36],[c.hi,c.at+36]],-.02)
-  return {walks:s.geometry(),road:road.geometry()}
+  return {walks:s.geometry(),road:road.geometry(),climbs:openedMarina?climbWalks():undefined}
 }
