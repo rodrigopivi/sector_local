@@ -122,7 +122,8 @@ test('both sidewalks on both streets match visual heights and ramp into each cro
       for(let i=0;i<300;i++){
         const prev=p.feet.y
         p.step(1/30,0,dir,true)
-        assert.ok(Math.abs(prev-p.feet.y)<.023,JSON.stringify([x,prev,p.feet]))
+        // The sidewalks by the Cathedral end at a kerb (ENV_89).
+        assert.ok(Math.abs(prev-p.feet.y)<(Math.abs(p.feet.z-end)<.6?.1:.023),JSON.stringify([x,prev,p.feet]))
         assert.ok(Math.abs(p.feet.x-x)<.001)
         if(p.feet.z<end-2 && p.feet.z>lane.rear+2)assert.ok(Math.abs(p.feet.y-.085-westGrade(x,p.feet.z))<1e-6)
         if(dir>0?p.feet.z>end+.5:p.feet.z<lane.rear-.5)break

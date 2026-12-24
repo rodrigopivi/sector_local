@@ -19,8 +19,11 @@ function slab(left:number,right:number,back:number,front:number,top:number,depth
   return new BoxGeometry(right-left,depth,front-back).translate((left+right)/2,top-depth/2,(back+front)/2)
 }
 export function cathedralPaving(){
-  const parts:BufferGeometry[]=[...basilicaSteps,...lowerSteps].map(({left,right,back,front,top})=>
-    slab(left,right,back,front,top,top<.3?.27:apron.rise+.016))
+  // The corner pedestals end on the riser of the fourth step and on the sides of the sixth.
+  // Those faces draw back 2 cm, behind the pedestals (ENV_89).
+  const tuck=(i:number,step:number)=>i===step?.02:0
+  const parts:BufferGeometry[]=[...basilicaSteps,...lowerSteps].map(({left,right,back,front,top},i)=>
+    slab(left+tuck(i,5),right-tuck(i,5),back,front-tuck(i,3),top,top<.3?.27:apron.rise+.016))
   // Split the two ramp corners on the crease of the approach.
   const east=grid([45,47.4,50.6],[0,3,12,15],eastHeight)
   east.setIndex([0,3,1,3,4,1,1,4,2,4,5,2,3,6,4,6,7,4,4,7,5,7,8,5,6,9,7,9,10,7,7,10,11,7,11,8])

@@ -258,7 +258,9 @@ export function drawClimb(batch:Batch,paint:Brush,way:Climb){
         }
       }
     }
-    for(const f of fronts[way][side]){
+    // The base stands out at a free end as well, so it does not share the plane of the wall (ENV_89).
+    const row=fronts[way][side],first=(f:Front)=>f===row[0]?.04:0,last=(f:Front)=>f===row.at(-1)||f.to>=end?.04:0
+    for(const f of row){
       const from=f.from,to=Math.min(f.to,end)
       if(to-from<.3)continue
       if(f.kind==='wall'){
@@ -271,7 +273,7 @@ export function drawClimb(batch:Batch,paint:Brush,way:Climb){
           continue
         }
         lean(from,to,-1.6,f.high,.45,0,f.tint,f.stone?'ashlar':undefined)
-        if(f.base!==undefined)lean(f===fronts[way][side][0]?from-.04:from,to,-.3,.75,.54,.07,f.base,f.stone?'ashlar':undefined)
+        if(f.base!==undefined)lean(from-first(f),to+last(f),-.3,.75,.54,.07,f.base,f.stone?'ashlar':undefined)
         if(f.cap!==undefined)lean(from,to,f.high,f.high+.14,.6,.06,f.cap)
         if(f.piers)for(let s=from+f.piers;s<to-.5;s+=f.piers)lean(s-.2,s+.2,-.3,f.high+.05,.5,.12,f.tint)
         continue
@@ -292,7 +294,7 @@ export function drawClimb(batch:Batch,paint:Brush,way:Climb){
         m.box(p.x+tx*(s+e)/2-nx*(deep/2+.35),(low+top)/2-.12,p.z+tz*(s+e)/2-nz*(deep/2+.35),nx,nz,e-s,top-low-.2,deep-.7,f.sides??f.tint,kind)
         if(f.cap!==undefined)m.box(X-.36*nx,top+.09,Z-.36*nz,nx,nz,l+.06,.18,1,f.cap)
         if(f.tiles)m.box(p.x+tx*(s+e)/2-nx*(deep/2-.1),top+.28,p.z+tz*(s+e)/2-nz*(deep/2-.1),nx,nz,e-s+.5,.24,deep+.8,0x9a5b43)
-        if(f.base!==undefined)lean(a,b,-.3,.85,.9,.05,f.base,kind)
+        if(f.base!==undefined)lean(i===1?a-first(f):a,i===cuts.length-1?b+last(f):b,-.3,.85,.9,.05,f.base,kind)
         if(f.piers!==undefined)for(let s=0;s<=l;s+=3.75)m.box(p.x+tx*Math.min(l-.16,Math.max(.16,s))-.3*nx,(low+top)/2,p.z+tz*Math.min(l-.16,Math.max(.16,s))-.3*nz,nx,nz,.32,top-low,.8,f.piers)
         const put=(s:number,Y:number,w:number,h:number,d:number,out:number,tint:number)=>m.box(p.x+tx*(s-a)+nx*out,Y,p.z+tz*(s-a)+nz*out,nx,nz,w,h,d,tint)
         const doors=(f.doors??[]).map(([s,w,h,t,arch])=>({s:from+s,w,h,t,arch})).filter(d=>d.s-d.w/2>a&&d.s+d.w/2<b)

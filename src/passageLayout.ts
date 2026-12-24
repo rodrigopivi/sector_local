@@ -1,5 +1,6 @@
 import {openedAgustin} from './bolivar/mode'
 import {laneOffset,westGrade} from './elevations'
+import {rounded} from './paving/corner'
 // REF_05, X/Z metres. Straightened building lines and a provisional gate axis.
 // The lane runs between the Cathedral block and the restaurant frontage.
 export const lane={west:-50,east:58,rear:-116.5,shops:-125,gate:6,level:.035}
@@ -42,8 +43,9 @@ export const rearBlock=[
 export const corners=approaches.map(({inner,z},i)=>({
   inner,start:z,end:i===0?-53.3:-53.2,join:i===0?-39:48
 }))
+export const curb=.22
 export function cornerHeight(end:number,z:number){
-  return streetLevel+.095*Math.min(1,Math.max(0,(end-z)/1.25))
+  return streetLevel+.095*Math.min(1,Math.max(0,(end-z)/curb))
 }
 // Calle San Francisco keeps its street and both sidewalks through the
 // passage mouth (ENV_41). Its far sidewalk stays raised and drops flush at
@@ -59,7 +61,6 @@ export const sidewalks=approaches.flatMap(({x,z,outer,inner},i)=>{
   ]
 })
 export type Sidewalk=typeof sidewalks[number]
-export const curb=.22
 export function sidewalkHeight({wall,edge,end,through,mouth,wrap,on}:Sidewalk,x:number,z:number){
   const across=Math.min(1,Math.max(0,(x-edge)*Math.sign(wall-edge)/curb))
   // Outer walks turn the plaza corner (cornerWrap) instead of ramping down.
@@ -68,15 +69,16 @@ export function sidewalkHeight({wall,edge,end,through,mouth,wrap,on}:Sidewalk,x:
     const rise=on?1:Math.min(1,toEnd,(z-mouthEnd)/1.25)
     return streetLevel+westGrade(x,z)+across*Math.max(0,rise)*.095
   }
-  const rise=Math.min(1,toEnd,(z-lane.rear)/1.2)
+  // By the Cathedral the kerb turns the corner in a curve (ENV_89).
+  const rise=Math.min(1,(z-lane.rear)/1.2),turn=Math.min(1,Math.max(0,rounded((x-edge)*Math.sign(wall-edge),end-z,1.6)/curb))
   // The threshold side meets the cobbles at a curb instead of across them.
   // South of the shops it eases from lane level to the district's flush
   // start over two metres, never lying flat on the cobbles.
   const threshold=z<lane.shops?streetLevel+(lane.level-streetLevel)*Math.max(0,(z-mouthEnd)/(lane.shops-mouthEnd)):laneHeight(z)
   const low=threshold-streetLevel
   if(on&&z<lane.shops)return streetLevel+westGrade(x,z)+across*(low+(.095-low)*Math.min(1,(lane.shops-z)/(lane.shops-mouthEnd)))
-  if(mouth)return streetLevel+westGrade(x,z)+across*(low+Math.max(0,rise)*.095)
-  return laneHeight(z)+westGrade(x,z)+across*Math.max(0,rise)*.095
+  if(mouth)return streetLevel+westGrade(x,z)+across*low+turn*Math.max(0,rise)*.095
+  return laneHeight(z)+westGrade(x,z)+turn*Math.max(0,rise)*.095
 }
 /**
  * Plaza corners (ENV_43). Each outer sidewalk turns the corner building

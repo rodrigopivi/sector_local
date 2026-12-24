@@ -46,7 +46,7 @@ try{
         const s=Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]))*sphere.radius,{x,y,z}=sphere.center
         const cx=e[0]*x+e[4]*y+e[8]*z+e[12],cz=e[2]*x+e[6]*y+e[10]*z+e[14]
         if(cx+s<x0||cx-s>x1||cz+s<z0||cz-s>z1)continue
-        const g=o.geometry,p=g.getAttribute('position'),ix=g.index,c=g.getAttribute('color'),f=g.getAttribute('stoneFinish'),r=g.drawRange,to=Math.min(ix?ix.count:p.count,r.start+r.count)
+        const g=o.geometry,p=g.getAttribute('position'),ix=g.index,c=g.getAttribute('color'),f=g.getAttribute('stoneFinish'),w=o.material.map?g.getAttribute('uv'):undefined,r=g.drawRange,to=Math.min(ix?ix.count:p.count,r.start+r.count)
         const flip=e[0]*(e[5]*e[10]-e[6]*e[9])-e[4]*(e[1]*e[10]-e[2]*e[9])+e[8]*(e[1]*e[6]-e[2]*e[5])<0
         const point=i=>{const x=p.getX(i),y=p.getY(i),z=p.getZ(i);return [e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14]]}
         for(let t=r.start;t+2<to;t+=3){
@@ -60,7 +60,8 @@ try{
           for(let k=0;k<3;k++)n[k]/=l
           triangles++
           const tint=(c?[c.getX(ia),c.getY(ia),c.getZ(ia)]:[1,1,1]).map(v=>Math.round(v*99)).join('/')+(f?'~'+Math.round(f.getZ(ia)*255):'')
-          const T={A,B,C,n,label,tint,lo,hi}
+          const T={A,B,C,n,label,tint,lo,hi,uv:w?[ia,ix?ix.getX(t+1):t+1,ix?ix.getX(t+2):t+2].map(i=>[w.getX(i),w.getY(i)]):undefined}
+          if(flip&&T.uv)T.uv=[T.uv[0],T.uv[2],T.uv[1]]
           const from=lo.map((v,k)=>Math.floor((k===0?Math.max(v,x0):k===2?Math.max(v,z0):v)/SIZE)),till=hi.map((v,k)=>Math.floor((k===0?Math.min(v,x1-.001):k===2?Math.min(v,z1-.001):v)/SIZE))
           for(let i=from[0];i<=till[0];i++)for(let j=from[1];j<=till[1];j++)for(let k=from[2];k<=till[2];k++){
             const m=[(i+.5)*SIZE,(j+.5)*SIZE,(k+.5)*SIZE],off=n[0]*(m[0]-A[0])+n[1]*(m[1]-A[1])+n[2]*(m[2]-A[2])
@@ -75,6 +76,13 @@ try{
         return out
       }
       const area=p=>{let s=0;for(let i=1;i+1<p.length;i++)s+=(p[i][0]-p[0][0])*(p[i+1][1]-p[0][1])-(p[i][1]-p[0][1])*(p[i+1][0]-p[0][0]);return s/2}
+      const texture=({A,B,C,uv},c)=>{
+        const sub=(a,b)=>a.map((v,k)=>v-b[k]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+        const u=sub(B,A),v=sub(C,A),w=sub(c,A),uu=dot(u,u),vv=dot(v,v),q=dot(u,v),wu=dot(w,u),wv=dot(w,v),d=uu*vv-q*q
+        if(!d)return
+        const s=(vv*wu-q*wv)/d,t=(uu*wv-q*wu)/d
+        return uv[0].map((o,k)=>o+s*(uv[1][k]-o)+t*(uv[2][k]-o))
+      }
       const spots=new Map()
       for(const [key,list] of cells){
         if(list.length<2)continue
@@ -82,7 +90,8 @@ try{
         list.sort((a,b)=>a[1]-b[1])
         for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length&&list[j][1]-list[i][1]<NEAR+.0105;j++){
           const S=list[i][0],T=list[j][0]
-          if(S.label===T.label&&S.tint===T.tint)continue
+          const same=S.label===T.label&&S.tint===T.tint
+          if(same&&!S.uv)continue
           if(S.n[0]*T.n[0]+S.n[1]*T.n[1]+S.n[2]*T.n[2]<(NEAR>.002?.999:.99995))continue
           if(S.lo[0]>T.hi[0]||T.lo[0]>S.hi[0]||S.lo[1]>T.hi[1]||T.lo[1]>S.hi[1]||S.lo[2]>T.hi[2]||T.lo[2]>S.hi[2])continue
           const a=S.n.map(Math.abs),k=a[0]>=a[1]&&a[0]>=a[2]?0:a[1]>=a[2]?1:2,p=(k+1)%3,q=(k+2)%3,turn=S.n[k]<0
@@ -97,11 +106,31 @@ try{
           const depth=t=>t.A[k]-(t.n[p]*(c[p]-t.A[p])+t.n[q]*(c[q]-t.A[q]))/t.n[k]
           c[k]=depth(S)
           if(c[k]<low[k]||c[k]>=low[k]+SIZE||Math.abs(depth(T)-c[k])*a[k]>NEAR)continue
+          // Two layers of one stone show only where their courses do not match.
+          if(same){const a=texture(S,c),b=texture(T,c);if(!a||!b||a.every((v,i)=>{const d=Math.abs(v-b[i])%1;return Math.min(d,1-d)<.01}))continue}
           const name=[S.label,T.label].sort().join(' | '),id=name+[S.tint,T.tint].sort()+key+S.n.map(v=>v.toFixed(1)),old=spots.get(id)
           if(old)old.size+=size;else spots.set(id,{who:name,tints:[S.tint,T.tint].sort().join(' '),at:c.map(v=>+v.toFixed(2)),n:S.n.map(v=>+v.toFixed(2)),size})
         }
       }
-      return {triangles,spots:[...spots.values()].filter(s=>s.size>=min)}
+      // A place shows when a line of 1.2 m leaves it, straight or aslant, without meeting another face.
+      const cell=p=>cells.get(p.map(v=>Math.floor(v/SIZE)).join())??[]
+      const meets=(o,d,{A,B,C})=>{
+        const e=B.map((v,k)=>v-A[k]),f=C.map((v,k)=>v-A[k]),x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+        const p=x(d,f),det=dot(e,p);if(Math.abs(det)<1e-9)return false
+        const t=o.map((v,k)=>v-A[k]),u=dot(t,p)/det;if(u<0||u>1)return false
+        const q=x(t,e),v=dot(d,q)/det;if(v<0||u+v>1)return false
+        const s=dot(f,q)/det;return s>.004&&s<1.2
+      }
+      const shows=({at,n})=>{
+        const a=Math.abs(n[1])>.7?[1,0,0]:[0,1,0],t=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]],w=[n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]
+        return [[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>{
+          const d=n.map((v,k)=>v+i*t[k]+j*w[k]),l=Math.hypot(...d),e=d.map(v=>v/l)
+          const near=new Set([...cell(at),...cell(at.map((v,k)=>v+e[k]*.6)),...cell(at.map((v,k)=>v+e[k]*1.2))].map(c=>c[0]))
+          for(const T of near)if(meets(at,e,T))return false
+          return true
+        })
+      }
+      return {triangles,spots:[...spots.values()].filter(s=>s.size>=min&&s.n[1]>-.5&&shows(s))}
     },{region,min,near})
     found.triangles+=r.triangles;found.spots.push(...r.spots)
   }

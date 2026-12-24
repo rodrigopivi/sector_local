@@ -161,7 +161,8 @@ test('flights of steps stop the bicycle at the foot, never on a riser',()=>{
     }
     assert.equal(bike.state.stopped,'stairs')
     assert.equal(bike.state.speed,0)
-    assert.ok(bike.state.y<.05,JSON.stringify(bike.state))
+    // Over the kerb of the forecourt (ENV_89), but not on a step.
+    assert.ok(bike.state.y<.1,JSON.stringify(bike.state))
     assert.ok(worst<=BICYCLE.kerb)
     // Backing away with a foot down is possible.
     const z=bike.state.z

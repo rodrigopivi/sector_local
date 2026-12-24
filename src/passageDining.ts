@@ -22,6 +22,21 @@ function trimFlush(g:PlaneGeometry){
   g.setIndex(keep)
   return g
 }
+/** Metres before the end of an inner sidewalk where its corner starts. */
+const turn=2
+const road=(x:number,z:number)=>streetLevel+westGrade(x,z)
+/** Cut a fine grid exactly along its kerb (ENV_89). */
+function trimmed(g:BufferGeometry,height:(x:number,z:number)=>number){
+  const points=[...g.getAttribute('position').array],kept:number[]=[],from=g.getIndex()!
+  const add=trimmer(points,kept,(x,z)=>height(x,z)-road(x,z),road)
+  for(let t=0;t<from.count;t+=3)add([from.getX(t),from.getX(t+1),from.getX(t+2)])
+  const whole=new BufferGeometry()
+  whole.setAttribute('position',new Float32BufferAttribute(points,3))
+  whole.setAttribute('uv',new Float32BufferAttribute(new Float32Array(points.length/3*2),2))
+  whole.setIndex(kept)
+  whole.computeVertexNormals()
+  return whole
+}
 // A broad slab and a chamfer along the road. Keep the ramp stations identical
 // to the ground solver, including the transition onto the higher lane paving.
 export function sidewalkPaving(){
@@ -38,22 +53,12 @@ export function sidewalkPaving(){
       const x=w.x+u*w.side,z=w.z+v
       pos.setXYZ(j*(us+1)+i,x,cornerWrap(x,z)??streetLevel+westGrade(x,z),z)
     }
-    // Cut the grid exactly along the kerb (ENV_89).
-    const points=[...pos.array],kept:number[]=[],from=g.getIndex()!
-    const road=(x:number,z:number)=>streetLevel+westGrade(x,z)
-    const add=trimmer(points,kept,(x,z)=>(cornerWrap(x,z)??road(x,z))-road(x,z),road)
-    for(let t=0;t<from.count;t+=3)add([from.getX(t),from.getX(t+1),from.getX(t+2)])
-    const whole=new BufferGeometry()
-    whole.setAttribute('position',new Float32BufferAttribute(points,3))
-    whole.setAttribute('uv',new Float32BufferAttribute(new Float32Array(points.length/3*2),2))
-    whole.setIndex(kept)
-    whole.computeVertexNormals()
-    return whole
+    return trimmed(g,(x,z)=>cornerWrap(x,z)??road(x,z))
   })
   const returns=corners.map(({inner,join,start,end})=>{
     const g=new PlaneGeometry(1,1,1,2)
     const xs=[inner,join].sort((a,b)=>a-b)
-    const zs=[start,end-1.25,end]
+    const zs=[start,end-curb,end]
     zs.forEach((z,j)=>xs.forEach((x,i)=>
       g.getAttribute('position').setXYZ(j*2+i,x,cornerHeight(end,z),z)))
     g.computeVertexNormals()
@@ -64,13 +69,21 @@ export function sidewalkPaving(){
     const xs=[edge,edge+Math.sign(wall-edge)*curb,wall].sort((a,b)=>a-b)
     // San Francisco's sidewalks continue through the passage mouth (ENV_41).
     const mouth=walk.start<lane.rear?[walk.start,walk.start+1.25,lane.shops-laneRamp,lane.shops]:[]
-    const zs=[...new Set([...mouth,lane.rear,lane.rear+laneRamp,lane.rear+1.2,...(-74<end-1.25?[-74]:[]),end-1.25,end])].sort((a,b)=>a-b)
+    const zs=[...new Set([...mouth,lane.rear,lane.rear+laneRamp,lane.rear+1.2,...(-74<end-turn?[-74]:[]),...(walk.wrap?[end-1.25,end]:[end-turn])])].sort((a,b)=>a-b)
     const g=new PlaneGeometry(1,1,xs.length-1,zs.length-1)
     const pos=g.getAttribute('position')
     zs.forEach((z,j)=>xs.forEach((x,i)=>pos.setXYZ(j*xs.length+i,x,sidewalkHeight(walk,x,z),z)))
     g.computeVertexNormals()
     return walk.start<lane.rear?trimFlush(g):g
-  }).concat(returns,wraps))
+  }).concat(returns,wraps,sidewalks.filter(w=>!w.wrap).map(walk=>{
+    const {edge,wall,end}=walk,columns=Math.ceil(Math.abs(wall-edge)/.1),rows=Math.round(turn/.1)
+    const g=new PlaneGeometry(1,1,columns,rows),pos=g.getAttribute('position'),x0=Math.min(edge,wall),wide=Math.abs(wall-edge)
+    for(let j=0;j<=rows;j++)for(let i=0;i<=columns;i++){
+      const x=x0+wide*i/columns,z=end-turn+turn*j/rows
+      pos.setXYZ(j*(columns+1)+i,x,sidewalkHeight(walk,x,z),z)
+    }
+    return trimmed(g,(x,z)=>sidewalkHeight(walk,x,z))
+  })))
 }
 
 type Spot={x:number,z:number,angle:number,size?:number}
