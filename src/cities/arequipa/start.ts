@@ -1,5 +1,6 @@
 import {loading,fallback} from '../../loading'
 import {pixelCap,qualityPolicy,pavingStream} from '../../quality'
+import {detailFor} from '../../houseParts'
 import {localize,text} from '../../language'
 import { ambience } from '../../ambience'
 import { cathedral, groundSampler } from '../../traversal'
@@ -143,6 +144,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   const policy=qualityPolicy(walk.quality,touch.matches)
   const data=renderer.domElement.dataset
   data.quality=policy.tier
+  detailFor(policy.tier,touch.matches)
   let resize=()=>{}
   const stream=pavingStream(async()=>{
     const {detailedPaving}=await import('../../textureLoader')
@@ -160,6 +162,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     if(policy.mode!==walk.quality){
       policy.select(walk.quality)
       data.quality=policy.tier
+      detailFor(policy.tier,touch.matches)
       void stream(policy.tier==='high')
     }
     resize()
@@ -350,6 +353,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     if(dt!==undefined) {
       if(policy.observe(dt,!!walk.feet&&residents.ready&&data.paving==='high')){
         data.quality=policy.tier
+        detailFor(policy.tier,touch.matches)
         void stream(false)
         resize()
       }

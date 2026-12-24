@@ -57,3 +57,10 @@ test('?detail= turns the change of detail off, both ways, or moves it',async()=>
   assert.ok(detailLimits('?detail=simple').near<0)
   assert.equal(detailLimits('?detail=12').near,12)
 })
+
+test('each quality has its own distance',async()=>{
+  const {detailFor,far}=await server.ssrLoadModule('/src/houseParts.ts'),was={...far}
+  const at=(tier,touch)=>{detailFor(tier,touch);assert.ok(far.from>far.near);return far.near}
+  assert.deepEqual([at('high',false),at('medium',false),at('low',false),at('high',true)],[120,50,30,30])
+  Object.assign(far,was)
+})

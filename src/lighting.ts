@@ -12,6 +12,7 @@ import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
 import { drawFrame } from './renderer'
+import { preferred } from './quality'
 import { gradualDraws } from './gradualDraws'
 import { shadowHold, type Box } from './shadowHold'
 
@@ -178,8 +179,10 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     }
   })
   const post=new PostProcessing(renderer)
-  // CORE_43. Without this, bars thinner than a pixel appear and vanish at every step. Phones go without, to save memory.
-  const smooth=!matchMedia('(pointer: coarse)').matches&&new URLSearchParams(location.search).get('edges')!=='off'
+  // CORE_43. Without this, bars thinner than a pixel appear and vanish at every step. Phones and low quality go without,
+  // to save memory. It is chosen once, at the start.
+  const asked=new URLSearchParams(location.search)
+  const smooth=!matchMedia('(pointer: coarse)').matches&&preferred(asked.get('quality'))!=='low'&&asked.get('edges')!=='off'
   const world=pass(scene,camera,{samples:smooth?4:0})
   const color=world.getTextureNode('output')
   // Three r180 reconstructs normals from depth when no normal attachment is supplied. On WebGPU its way
