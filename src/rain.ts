@@ -105,6 +105,16 @@ function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.sec
   return Math.max(lane,j?Math.min(x-j.x0,j.x1-x,north1(j,z),south1(j,z)):-Infinity)-(x<blockOne.crossing?blockOne.shelter:1.25)
 }
 
+/** CORE_43. Open ground that the coverage map below does not reach: every edge is [axis, dry, wet], and all edges of an area must hold.
+ * Without its area here, a new street gets rain but stays dry. tests/core_43.test.mjs compares both over the whole city. */
+export const openAreas:readonly (readonly (readonly ['x'|'z',number,number])[])[]=[
+  [['z',-126.5,-127]],
+  // South of the map, only the open streets have paving past the plaza's corner.
+  ...(openedMoran?[[['x',66,74],['z',-49.5,-48.5]],[['x',64,66],['z',57,57.9]]] as const:[]),
+  // The streets west of the plaza, down to La Marina, and the first steps of Bolognesi.
+  ...(openedBolivar?[[['x',-66.5,-67]],[['x',-57,-58],['z',42.8,43.3]]] as const:[]),
+]
+
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
 function passageMask(){
@@ -249,9 +259,11 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   const distance=eaves.map(edge=>p.dot(vec2(edge.nx,edge.nz)).add(edge.d).max(-100)).reduce((a,b)=>a.min(b))
   const column=p.x.min(173).add(67).mul(10).add(p.x.sub(173).max(0).mul(4))
   const coverage=texture(mask,vec2(column.div(3920),p.y.add(129).div(86))).r
-  const exposure=distance.smoothstep(0,.92).max(coverage).max(p.y.negate().smoothstep(126.5,127))
-    // South of the mask, only the open streets have paving past the plaza's corner.
-    .max(openedMoran?p.x.smoothstep(66,74).mul(p.y.smoothstep(-49.5,-48.5)):float(0))
+  const areas=openAreas.map(edges=>edges.map(([axis,dry,wet])=>{
+    const v=axis==='x'?p.x:p.y
+    return float(1).mul(dry<wet?v.smoothstep(dry,wet):v.negate().smoothstep(-dry,-wet))
+  }).reduce((a,b)=>a.mul(b)))
+  const exposure=distance.smoothstep(0,.92).max(coverage).max(areas.reduce((a,b)=>float(1).mul(a.max(b))))
   const exposed=exposure.mul(wetness)
   // In r180 a node material clone omits the standard material texture slots.
   function rainStone(source:MeshStandardNodeMaterial){

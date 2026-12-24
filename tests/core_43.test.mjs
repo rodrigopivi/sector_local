@@ -15,3 +15,19 @@ test('a house shows its full parts long before the player reaches it',async()=>{
   assert.ok(full>simple)
   assert.equal(at(70),simple);assert.equal(at(47),full)
 })
+
+test('ground gets wet wherever rain falls',async()=>{
+  const {eaves,openAreas,passageClearance}=await server.ssrLoadModule('/src/rain.ts')
+  const step=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)}
+  // The same sum as the wet materials. The coverage map reaches from x -67 and from z -129 to -43.
+  const wet=(x,z,open,plaza)=>Math.max(step(0,.92,plaza),x>=-67&&z>=-129&&z<=-43?Math.min(1,Math.max(0,(open-.08)/.41)):0,
+    ...openAreas.map(edges=>edges.reduce((m,[axis,dry,full])=>m*step(dry,full,axis==='x'?x:z),1)))
+  const dry=[];let rained=0
+  for(let z=-650;z<=66;z+=1.5)for(let x=-560;x<=330;x+=1.5){
+    const open=passageClearance(x,z),plaza=Math.min(...eaves.map(e=>x*e.nx+z*e.nz+e.d))
+    if(Math.max(open,plaza)<1)continue
+    rained++;if(wet(x,z,open,plaza)<.9)dry.push([x,z])
+  }
+  assert.ok(rained>5000)
+  assert.deepEqual(dry.slice(0,40),[],`${dry.length} dry places of ${rained}`)
+})
