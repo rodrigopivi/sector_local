@@ -13,10 +13,10 @@ Replace the outside built by code with the model of DCC_09. Keep `?cathedral=old
 
 ## Acceptance
 
-- [ ] Rodrigo has seen the comparison pictures of DCC_09 and agrees.
-- [ ] The nave, doors, platform, stairs, collision, camera, lamps, rain and pigeons work as before.
-- [ ] It holds less memory than the old outside on the same views. Run npm test.
+- [x] Rodrigo has seen the comparison pictures of DCC_09 and agrees.
+- [x] The nave, doors, platform, stairs, collision, camera, lamps, rain and pigeons work as before.
+- [x] It holds less memory than the old outside on the same views. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision 14abcfa. See [the evidence](../evidence/DCC_27/README.md). One timed browser test fails in the full run; its cause is older and goes to CORE_42.
