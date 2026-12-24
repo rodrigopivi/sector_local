@@ -99,7 +99,8 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
         // Out of the planes of the front round the corner and of the street that goes on (ENV_90).
         const clear=gallery?0:.03
         front(s.x+s.sign*((arm+cut)/2+clear),edge-dir*clear/2,0,dir,arm-cut,gallery?9.1:6.7,21+i+dir,true,gallery?0:-s.sign*dir,
-          gallery?0xe89573:0xe2d0b5)
+          // Each shop keeps the trade and sign it had before the front moved.
+          gallery?0xe89573:0xe2d0b5,{z:edge-s.sign*clear/3,width:arm-cut})
         if(gallery){
           const x=s.x+cut/2,z=edge-cut/2,n=Math.SQRT1_2
           front(x,z,-n,n,cut*Math.SQRT2,9.1,18,true,0,0xe89573)
