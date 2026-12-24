@@ -20,7 +20,7 @@ The pictures show whoever is near at that moment, so the people differ between t
 - In the browser, on the default renderer, a script counted residents whose mesh had changed format. Before: up to 13 near one street. Now: none in six streets, day and night.
 - The number of meshes stays bounded: at most one set per format. The unit test checks it. The long lap of CORE_39 was not repeated for this change.
 - Unit tests: 1,291, of them 1,284 pass and 7 are skipped. Browser tests: 67 of 68 passed in the full run.
-- The other one, the timed key press in `tests/gen_34.test.mjs`, measured 0.10 m and asks for 0.3 m. It failed twice in this branch (full run and once alone) and once in the branch of DCC_27, always on WebGL 2 in the first visit with a broken encounter. Run in turns with the version before this change, it passed 5 of 5 times here and 5 of 5 there (7 of 7 with two earlier runs). Both versions stop for about 0.4 to 0.6 seconds at that moment, and the shortest walks were 0.56 m and 0.63 m. So the limit is close and depends on the moment. The test was not changed.
+- The other one, the timed key press in `tests/gen_34.test.mjs`, measured 0.10 m and asks for 0.3 m. It failed once in this branch (full run) and twice in the branch of DCC_27, which has the old people code (full run and once alone), always on WebGL 2 in the first visit with a broken encounter. Run in turns with the version before this change, it passed 5 of 5 times here and 5 of 5 there (7 of 7 with two earlier runs). Both versions stop for about 0.4 to 0.6 seconds at that moment, and the shortest walks were 0.56 m and 0.63 m. So the limit is close and depends on the moment. The test was not changed.
 - WebGL 2 was not photographed for this change.
 
 Laptop only. No phone was used.
