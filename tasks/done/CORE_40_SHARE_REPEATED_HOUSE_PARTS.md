@@ -13,11 +13,11 @@ About 650 generated houses each hold their own copy of every door, window, grill
 
 ## Acceptance
 
-- [ ] The same views before and after look the same, by day and at night in rain, on both renderers. Tints and lit windows still differ from house to house.
-- [ ] Report memory in the page and on the graphics card, draws, triangles and frame time before and after, on one street first. Stop and report if draws or frame time get clearly worse.
-- [ ] Parts have a simpler version, or none, far away. Say what CORE_39 needs so that shared parts give their memory back too.
-- [ ] State what a phone was or was not used for. Run npm test.
+- [x] The same views before and after look the same, by day and at night in rain, on both renderers. Tints and lit windows still differ from house to house.
+- [x] Report memory in the page and on the graphics card, draws, triangles and frame time before and after, on one street first. Stop and report if draws or frame time get clearly worse.
+- [x] Parts have a simpler version, or none, far away. Say what CORE_39 needs so that shared parts give their memory back too.
+- [x] State what a phone was or was not used for. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `44cce45`. See [the evidence](../evidence/CORE_40/README.md). No phone was used.

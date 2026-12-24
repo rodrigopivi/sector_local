@@ -13,10 +13,10 @@ Only the five oldest streets give their graphics memory back, and only with `?se
 
 ## Acceptance
 
-- [ ] Nothing is missing or arrives late in view while walking, cycling, turning round or jumping, on both renderers.
-- [ ] Report graphics memory at the start, at the peak and at the end of the long lap, with and without it, and the longest frames.
-- [ ] If it fails, the city is drawn as before. State that no phone was used. Run npm test.
+- [x] Nothing is missing or arrives late in view while walking, cycling, turning round or jumping, on both renderers.
+- [x] Report graphics memory at the start, at the peak and at the end of the long lap, with and without it, and the longest frames.
+- [x] If it fails, the city is drawn as before. State that no phone was used. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `8d9bcac`. See [the evidence](../evidence/CORE_39/README.md). No phone was used.
