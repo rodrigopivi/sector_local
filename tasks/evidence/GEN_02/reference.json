@@ -1,12 +1,12 @@
 {
- "revision": "4acb08b12aecca894095c5e8b36de4c781a3982e",
+ "revision": "8f3ea85f70aa86c0217521888c87571147825676",
  "fixture": {
   "path": "content/fixtures/gen01/mercaderes.json",
   "sha256": "812c80756f9cb83ddc1b256b609ce93290f7a1d793f923d49db997b752248976"
  },
  "tree": {
-  "src": "e0dec6977ca24e4ac211254faeac4c4dcf551c95",
-  "content": "7642cbdbadda7a0ad9eafbf815b29bf67cb7ea19"
+  "src": "d6dca820cc5bfe0515b3ef9372ce5533eed4aadf",
+  "content": "813013aae9fc5e66d85d6ec9163ee35cb14043c4"
  },
  "node": "v22.19.0",
  "reference": {
@@ -19,50 +19,50 @@
    {
     "name": "",
     "material": "MeshStandardNodeMaterial",
-    "vertices": 155749,
-    "triangles": 83594,
+    "vertices": 155293,
+    "triangles": 83366,
     "buffers": {
      "position": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1868988,
-      "sha256": "10e10fd57acf0875ef6366a8d13bec9ad397b81eb13946cf774036824a59efb3"
+      "bytes": 1863516,
+      "sha256": "4b2a1e7d72c9bf232962aae2e48700bf7ead08ee734dac56596855b8d3b6f62c"
      },
      "normal": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1868988,
-      "sha256": "52720e851c4cd96ccd85a8e089b052669cc10018cf34e2c642ee02c11e902a47"
+      "bytes": 1863516,
+      "sha256": "03ddd111b7f711cc8c4415c72955e1a2ae4a04ae777dc35c349221e1c3f20b39"
      },
      "color": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 622996,
-      "sha256": "e294b52ce29e9645ad29f8eff3794fb132365d277a4ccd53a292aa11f62e3afa"
+      "bytes": 621172,
+      "sha256": "c38782c57f85bb86fc9150ab8defd6a758ed6b22b72f517bf5da130164fc09e8"
      },
      "uv": {
       "type": "Float32Array",
       "size": 2,
       "normalized": false,
-      "bytes": 1245992,
-      "sha256": "744cfaa5752ffe261a5d6ed5c73d97f8105da8f6498461796fe102e84bd52051"
+      "bytes": 1242344,
+      "sha256": "d7815b1a198040902e239b5b7c49192d2f67dc3b47a32080055101c1579efe02"
      },
      "stoneFinish": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 622996,
-      "sha256": "cda2f52bbb0296936799d914462e41a7533da84c630fa50c915cc77402fceb5b"
+      "bytes": 621172,
+      "sha256": "105d1bb19b65dd3b0dcc40994cbd915a840fcf4deb51acb73d58b47bab11f121"
      },
      "index": {
       "type": "Uint32Array",
       "size": 1,
       "normalized": false,
-      "bytes": 1003128,
-      "sha256": "610e0bb0055fc4084d22fec0c9a03b7b92dbe393e3eb9287cc6368e1e1a07197"
+      "bytes": 1000392,
+      "sha256": "1308723f29cf6ae742831a6058372fda8a678161c8da96af89e18e9ce75a5f08"
      }
     }
    },
@@ -112,50 +112,50 @@
    {
     "name": "",
     "material": "MeshStandardNodeMaterial",
-    "vertices": 166564,
-    "triangles": 88532,
+    "vertices": 166488,
+    "triangles": 88494,
     "buffers": {
      "position": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1998768,
-      "sha256": "249e85a05d4f546e9352596cbba106907e16947dd0420abfedd67c748787f344"
+      "bytes": 1997856,
+      "sha256": "4d5ade68608604ee8ab98b4c0e4f08e45e24ab12e9c18fb4facdcc27e62ab766"
      },
      "normal": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1998768,
-      "sha256": "749d47fb7ff530643ea20f8ba982b87dce4722c9bff690984b42c5e4b9fc7bb1"
+      "bytes": 1997856,
+      "sha256": "ef601c6b16b39627579ec9da2afb0c23cdb704a3f560c714c16454f1b57189c6"
      },
      "color": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 666256,
-      "sha256": "fffefc7f77835954a06eac5f586c86d5e78165fe9fb284a5977cc138e6af8f74"
+      "bytes": 665952,
+      "sha256": "d573bb6ddf6fed7d0bf297c52d94163342c7419d22c217248e5bcfb20ed5c4c9"
      },
      "uv": {
       "type": "Float32Array",
       "size": 2,
       "normalized": false,
-      "bytes": 1332512,
-      "sha256": "aba7d8d0c2923aece4bcd1c99ba8af0bb1d716367739d870e572d2cfcd9e37cf"
+      "bytes": 1331904,
+      "sha256": "b39c884127630e38404a15a6d0d3a3c697209b8d0e53cc2b21fea4b412f2f004"
      },
      "stoneFinish": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 666256,
-      "sha256": "e2b0fc27ad457e3a5fb0fffc13383a072036ba3fa3bf3029d114e3ebfd9bb3ac"
+      "bytes": 665952,
+      "sha256": "2c7c278e75f912cf1e256c06fb2772523d1c0e268336b9d7fe0624766e6127da"
      },
      "index": {
       "type": "Uint32Array",
       "size": 1,
       "normalized": false,
-      "bytes": 1062384,
-      "sha256": "f2642602ea7da71f883081afe81e2ed7882cb8635223193e75bfe1af5d7e9c10"
+      "bytes": 1061928,
+      "sha256": "8313224ee20a305fb4ddc7b8a0d9875bf44d22355069bd17839c63b2fb92e39c"
      }
     }
    },
@@ -205,50 +205,50 @@
    {
     "name": "",
     "material": "MeshStandardNodeMaterial",
-    "vertices": 150285,
-    "triangles": 80982,
+    "vertices": 150141,
+    "triangles": 80910,
     "buffers": {
      "position": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1803420,
-      "sha256": "9444999cdfa89bf6bf710426ae6a9c5f8a99366601a64910dc581953a3f21ad2"
+      "bytes": 1801692,
+      "sha256": "3a425c402620b5ac6d7812ad98ad232ef33f42116aeb4185c23d4fb4890553f6"
      },
      "normal": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1803420,
-      "sha256": "b5a0501898c5286eefa23562ad900dd003b449e08909b79b7b8f919d9cd2bed9"
+      "bytes": 1801692,
+      "sha256": "6ef545fa3c3403c83bcc8ae4cbb09bcd027213c54cb28baa7279eb425610d771"
      },
      "color": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 601140,
-      "sha256": "ac83097bde073062499e7fa513621a75d6f94044b110e5ffb9b7e121489c9eca"
+      "bytes": 600564,
+      "sha256": "93a63aa3d64ddf37ef6b2edaa294fc8b53cfd9d11b9d92ebe7b491098fab1ba3"
      },
      "uv": {
       "type": "Float32Array",
       "size": 2,
       "normalized": false,
-      "bytes": 1202280,
-      "sha256": "c7b65fa73c2e7c3f398d9a57d9bea7c1c8c5af19760b9498aea4fcabb64f9f5f"
+      "bytes": 1201128,
+      "sha256": "b80f3d56893454f9e2483faa26b4f33fdb228b470edaa909a84c02aed967db56"
      },
      "stoneFinish": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 601140,
-      "sha256": "0f8a049734e625aec6459db06d43fa01ac08999900735d538512f8071cf6f108"
+      "bytes": 600564,
+      "sha256": "1c62500928a5b7f5964a47758c27f92cfd3e1b11c5646e0746dfe7ae4d885557"
      },
      "index": {
       "type": "Uint32Array",
       "size": 1,
       "normalized": false,
-      "bytes": 971784,
-      "sha256": "775ded2b332d65a3050ed4abad83c14f23c265a6edcf5c4b67aa8d4861f6a3c8"
+      "bytes": 970920,
+      "sha256": "0b7de4c5e3f64f8235e4206cab8ce95b9ffa41699cc36bf59b262fcb1ef01bd6"
      }
     }
    },
@@ -298,50 +298,50 @@
    {
     "name": "",
     "material": "MeshStandardNodeMaterial",
-    "vertices": 157451,
-    "triangles": 84490,
+    "vertices": 157239,
+    "triangles": 84384,
     "buffers": {
      "position": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1889412,
-      "sha256": "1912207658d7803b9350aaa6eb1c423b119e78e2f0956e9c8cb9b42a825aa11e"
+      "bytes": 1886868,
+      "sha256": "4b9de5d8c1bbe5b1148e0d368b5492f19867d41c1c2cf3aca0cb397395ae6e07"
      },
      "normal": {
       "type": "Float32Array",
       "size": 3,
       "normalized": false,
-      "bytes": 1889412,
-      "sha256": "af201cc7bb39ab6004aff70bd65dc42af43070be564e4d2a43f5f5511b147f66"
+      "bytes": 1886868,
+      "sha256": "fc48a629c57605752de02c34d5d0f38f6bad4bc8a6c88fbfe4dadb910e4c9c87"
      },
      "color": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 629804,
-      "sha256": "7f2e4f1b41e5c28fb786ebebfd21fcfd3746c97c49c2c7dad3a0de3a93219649"
+      "bytes": 628956,
+      "sha256": "394616986fdc64ebb6d6dc57cdff4ed46508c2bbff674e035d73b06dd3535647"
      },
      "uv": {
       "type": "Float32Array",
       "size": 2,
       "normalized": false,
-      "bytes": 1259608,
-      "sha256": "e5364cef950bd8dee3d1d1ee16c18f8316857567db07c013610859698ef6fe11"
+      "bytes": 1257912,
+      "sha256": "9812cf991ddef27546990e09a260422b1f70ca36babe65a6311a801726aed159"
      },
      "stoneFinish": {
       "type": "Uint8Array",
       "size": 4,
       "normalized": true,
-      "bytes": 629804,
-      "sha256": "5545596973a75c90e7ffbf1155b3af08c8eeae0dbedd28517548db8afc829335"
+      "bytes": 628956,
+      "sha256": "682dd8fb9d4d458fa207e1245280a90b74e111f2eba4520e7649c8678253cea7"
      },
      "index": {
       "type": "Uint32Array",
       "size": 1,
       "normalized": false,
-      "bytes": 1013880,
-      "sha256": "e0c868a57f8af20c6e59fa63200d37c3797a4ecf46d4707bdf040ec491b6f98c"
+      "bytes": 1012608,
+      "sha256": "c446b49a73cc21918c20bf9473b167d048a46abfd5ca612fcfe2d163c0332f40"
      }
     }
    },
@@ -389,8 +389,8 @@
     }
    }
   ],
-  "bufferBytes": 29364576,
-  "triangles": 339190,
+  "bufferBytes": 29323728,
+  "triangles": 338746,
   "lights": {
    "count": 54,
    "sha256": "8435bd04960f5bfc6d8e284c7bbbc871edac8c6c8ef3f8a2153d359a821106dc"

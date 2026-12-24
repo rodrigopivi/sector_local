@@ -1,7 +1,7 @@
 // DCC_06 • Parts of the seven house types, modelled in Blender after open photographs.
 //
-// Nothing in the game uses them yet. DCC_26 places them as shared copies: one
-// geometry per part, moved, turned, stretched and tinted by each copy.
+// fronts.ts places them on the generated houses as shared copies: one geometry
+// per part, moved, turned, stretched and tinted by each copy (DCC_26).
 // Local metres: x along the wall, y up, z out of the wall. z=0 is the wall face.
 // Rebuild with tools/blender/kit/build.mjs. Photographs: references/house-parts.
 import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute,Uint16BufferAttribute} from 'three/webgpu'

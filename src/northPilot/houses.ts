@@ -14,15 +14,32 @@ import type {shopSigns} from '../santaCatalina/shops'
 import type {Form,StreetBatch} from '../streetFacade'
 import kit from './balcony.json'
 import doorKit from './doorway.json'
+import {cube} from '../houseParts'
+import {kitFront,kitHouses} from '../houseKit/fronts'
 import {band,cornice,elevation,plinth,writer,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
 
 /** DCC_14. The timber balcony modelled in Blender. ?balcony=old draws the plain one, for comparison. */
 export const modelledBalcony=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('balcony')!=='old'
-const parts=kit as unknown as Readonly<Record<'foot'|'cap'|'shaft'|'baluster'|'rib'|'rail'|'skirt'|'eaves'|'ceiling'|'scallop'|'tile',Form>>
+/** What is left of a thin part across the street: the faces that look out, without the smallest mouldings (DCC_26). */
+const faces=(part:Form,least:number):Form=>{
+  const p=part.position,index:number[]=[]
+  for(let t=0;t<part.index.length;t+=3){
+    const [a,b,c]=[part.index[t]!,part.index[t+1]!,part.index[t+2]!]
+    const area=((p[3*b]!-p[3*a]!)*(p[3*c+1]!-p[3*a+1]!)-(p[3*c]!-p[3*a]!)*(p[3*b+1]!-p[3*a+1]!))/2
+    if(part.normal[3*a+2]!>.95&&area>least)index.push(a,b,c)
+  }
+  return {position:part.position,normal:part.normal,index}
+}
+const balcony=kit as unknown as Readonly<Record<'foot'|'cap'|'shaft'|'baluster'|'rib'|'rail'|'skirt'|'eaves'|'ceiling'|'scallop'|'tile',Form>>
+/** A square bar as wide as the turned one of the photograph. */
+const bar:Form={...cube,position:cube.position.map((v,i)=>i%3===0?v*.034:i%3===1?v+.5:v*.03+.006)}
+const parts={...balcony,baluster:{...balcony.baluster,simple:bar},scallop:{...balcony.scallop,simple:faces(balcony.scallop,3e-4)}}
 const honey=0x87553a,pale=0xcfa68c
 /** DCC_15. The doorways of references/doorways, modelled in Blender. ?doors=old draws the plain ones, for comparison. */
 export const modelledDoors=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('doors')!=='old'
-const doorParts=doorKit as unknown as Readonly<Record<'leafA'|'leafB'|'fluted'|'capA'|'capB'|'guardL'|'guardR',Form>>
+const modelledParts=doorKit as unknown as Readonly<Record<'leafA'|'leafB'|'fluted'|'capA'|'capB'|'guardL'|'guardR',Form>>
+const doorParts={...modelledParts,leafA:{...modelledParts.leafA,simple:faces(modelledParts.leafA,12e-4)},
+  leafB:{...modelledParts.leafB,simple:faces(modelledParts.leafB,12e-4)}}
 
 export type Style='pilaster'|'sillar'|'weathered'|'iron'|'hostel'|'timber'|'stucco'
 type Rule={
@@ -129,27 +146,33 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     }
   }
   /** Goods on shelves in an open shop front, before a dark back. */
-  const stock=(openings:Opening[])=>{
+  const stock=(openings:Opening[],arch?:number)=>{
     const colors=[0x944d35,0xc49a5e,0x46706b,0xcfbc94,0x7d4a58,0xb87542]
     for(const [k,o] of openings.entries())if(o.kind==='shop'){
-      const rise=o.head==='arch'?Math.min(o.w/2,(o.top-o.bottom)*.3):0,top=o.top-rise
+      const rise=arch??(o.head==='arch'?Math.min(o.w/2,(o.top-o.bottom)*.3):0),top=o.top-rise
       const from=o.bottom+.72,w=o.w-.14,rows=Math.max(2,Math.floor((top-from)/.56)),kind=trade(o.u)%3
-      W.piece(o.u,(from+top)/2,-.32,w,top-from,0,shadow)
-      W.piece(o.u,top-.05,-.2,w,.05,.1,0xffdda2)
+      // Behind an iron front the shelves are shallow: its bars need the room before them.
+      const v=arch?-.287:-.2,deep=arch?.5:1
+      if(arch){
+        W.piece(o.u,(o.bottom+from)/2,-.3,o.w,from-o.bottom,0,h.seed%2?0x36504b:oak)
+        W.piece(o.u,(from+top)/2,-.329,o.w,top-from,0,shadow)
+        W.pane(o.u,top+rise/2,-.3,o.w,rise,!!o.lit)
+      }else W.piece(o.u,(from+top)/2,-.32,w,top-from,0,shadow)
+      W.piece(o.u,top-.05,v,w,.05,.1*deep,0xffdda2)
       for(let row=0;row<rows;row++){
         const y=from+.02+row*(top-from-.1)/rows,n=Math.max(4,Math.round(w/[.085,.34,.2][kind]!))
-        W.piece(o.u,y,-.2,w,.04,.22,oak)
+        W.piece(o.u,y,v,w,.04,arch?.082:.22,oak)
         for(let i=0;i<n;i++){
           const id=i*5+row*3+k+h.seed,u=o.u-w/2+w*(i+.5)/n
-          if(kind===0)W.piece(u,y+.14+.02*(id%3),-.2,w/n-.012,.24+.04*(id%3),.16,colors[id%6]!)
-          else if(kind===1)for(let t=0;t<=id%3;t++)W.piece(u,y+.075+t*.105,-.2,w/n-.06,.095,.17,colors[(id+t)%6]!)
+          if(kind===0)W.piece(u,y+.14+.02*(id%3),v,w/n-.012,.24+.04*(id%3),.16*(arch?.4:1),colors[id%6]!)
+          else if(kind===1)for(let t=0;t<=id%3;t++)W.piece(u,y+.075+t*.105,v,w/n-.06,.095,.17*(arch?.4:1),colors[(id+t)%6]!)
           else{
-            W.piece(u,y+.12,-.2,.12,.2,.12,colors[id%6]!)
-            W.piece(u,y+.25,-.2,.08,.06,.08,walnut)
+            W.piece(u,y+.12,v,.12,.2,.12*deep,colors[id%6]!)
+            W.piece(u,y+.25,v,.08,.06,.08*deep,walnut)
           }
         }
       }
-      for(const s of [-1,0,1])W.piece(o.u+s*(o.w/2-.04),(from+top)/2,-.07,.055,top-from,.06,walnut)
+      if(!arch)for(const s of [-1,0,1])W.piece(o.u+s*(o.w/2-.04),(from+top)/2,-.07,.055,top-from,.06,walnut)
     }
   }
   /** Long balcony: floor, posts and eaves. The rail is the caller's. */
@@ -192,15 +215,15 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     }
     // Both ends turn back to the wall.
     for(const u of [.12,L-.12]){
-      W.piece(u,hand+.05,v/2,.1,.08,v,honey)
+      W.piece(u,hand+.05,v/2,.08,.08,v,honey)
       for(let j=0;j<5;j++)put(parts.baluster,u,ledge,.12+j*.17,1,hand-ledge,iron,'iron')
     }
     // Boarded ceiling, mouldings, the pale cut board and the tiles.
     put(parts.ceiling,from,H-.005,0,span,1,walnut,'level')
     put(parts.eaves,from,H-.02,v+.1,span,1,walnut,'level')
-    W.piece(L/2,H+.08,.52,span,.16,1.3,shadow)
+    W.piece(L/2,H+.085,.52,span,.13,1.3,shadow)
     const teeth=Math.round(span/.32)
-    for(let i=0;i<teeth;i++)put(parts.scallop,from+span*i/teeth,H+.02,v+.075,span/teeth/.32,1,pale,'plain')
+    for(let i=0;i<teeth;i++)put(parts.scallop,from+span*i/teeth,H+.02,v+.08,span/teeth/.32,1,pale,'plain')
     const tiles=Math.round((span+.02)/.2)
     for(let i=0;i<tiles;i++)put(parts.tile,.02+(span+.02)*(i+.5)/tiles,H+.15,v-.25,1,1,0x4a3a34,'plain')
     W.piece(L/2,H+.2,.35,span,.1,1.1,0x4a3a34)
@@ -214,6 +237,37 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     W.piece(o.u+.11,o.bottom+1.12,-.275,.05,.09,.03,iron)
     put(doorParts.guardL,o.u-o.w/2,o.bottom-.06,.02,1,1,basalt,'plain')
     put(doorParts.guardR,o.u+o.w/2,o.bottom-.06,.02,1,1,basalt,'plain')
+  }
+  const terrace=()=>{
+    if(h.seed%2){
+      // A roof terrace behind a plain iron rail, over a part of the front.
+      const to=L*.55
+      for(const y of [.55,1])W.piece((.4+to)/2,H+y,-.1,to-.4,.04,.04,iron)
+      for(let u=.4;u<=to+.01;u+=(to-.4)/Math.round((to-.4)/.45))W.piece(u,H+.6,-.1,.03,.85,.03,iron)
+    }
+  }
+  const crown=()=>{
+    // The parapet rises in a low curve over the entrance.
+    const half=Math.min(pitch*.6,at(h.entry)-.1,L-at(h.entry)-.1),n=9,rise=.62
+    W.piece(L/2,H+.345,-.02,L-.036,.69,.34,tint)
+    W.piece(L/2,H+.73,.02,L-.012,.09,.46,white)
+    const reach=(k:number)=>k<n?half*Math.sqrt(1-(k/n)**2):0
+    for(let k=0;k<n;k++){
+      const y=H+.775+(k+.5)*rise/n
+      W.piece(at(h.entry),y,-.02,2*reach(k),rise/n,.34,tint)
+      // A white edge on the part the next course leaves open.
+      for(const s of k===n-1?[0]:[-1,1]){
+        const wide=k===n-1?2*reach(k)+.024:reach(k)-reach(k+1)+.05
+        W.piece(at(h.entry)+s*(reach(k)-wide/2+(s?.012:0)),y+rise/n*.6,.02,wide,rise/n+.03,.46,white)
+      }
+    }
+  }
+  // The switches for the older balcony and doors compare the older houses.
+  if(kitHouses()&&modelled&&modelledBalcony()){
+    const leaf:Readonly<Record<'pilaster'|'sillar',readonly [Form,number]>>={pilaster:[doorParts.leafA,[0x63382f,walnut][h.seed%2]!],sillar:[doorParts.leafB,[honey,oak][h.seed%2]!]}
+    kitFront(h.style,{m,W,L,H,tint,seed:h.seed,entry:h.entry,bays,pitch,at,wide,lit,timber,joints,r,base,stock,board,lantern,balusters,timberBalcony,terrace,crown,
+      doorway:o=>doorway(o,...leaf[h.style==='sillar'?'sillar':'pilaster'])})
+    return
   }
   switch(h.style){
     case 'pilaster':{
@@ -262,12 +316,7 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
       for(const u of [.3,L-.3])W.piece(u,H/2,.09,.5,H-.05,.16,tint,'ashlar')
       band(W,flush,H-.72,.09,.13,.2,tint)
       cornice(W,H,tint,'flat',flush)
-      if(h.seed%2){
-        // A roof terrace behind a plain iron rail, over a part of the front.
-        const to=L*.55
-        for(const y of [.55,1])W.piece((.4+to)/2,H+y,-.1,to-.4,.04,.04,iron)
-        for(let u=.4;u<=to+.01;u+=(to-.4)/Math.round((to-.4)/.45))W.piece(u,H+.6,-.1,.03,.85,.03,iron)
-      }
+      terrace()
       break
     }
     case 'iron':{
@@ -337,8 +386,8 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
       fit(low)
       for(const o of high){
         // Broad timber frames around the balcony doors.
-        W.piece(o.u,o.top+.07,.05,o.w+.28,.14,.08,oak)
-        for(const s of [-1,1])W.piece(o.u+s*(o.w/2+.07),(o.bottom+o.top)/2,.05,.14,o.top-o.bottom,.08,oak)
+        W.piece(o.u,o.top+.082,.06,o.w+.304,.14,.08,oak)
+        for(const s of [-1,1])W.piece(o.u+s*(o.w/2+.082),(o.bottom+o.top)/2+.006,.06,.14,o.top-o.bottom+.01,.08,oak)
       }
       if(modelledBalcony()){timberBalcony(split+.18);break}
       const y=split+.18,{from,to,v}=gallery(y,oak,.24,oak,1.1)
@@ -382,20 +431,7 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
       }
       for(const o of low)if(o.kind==='shop')board(o.u,3.62,Math.min(o.w,2.1))
       cornice(W,H,white,'moulded',flush)
-      // The parapet rises in a low curve over the entrance.
-      const half=Math.min(pitch*.6,at(middle)-.1,L-at(middle)-.1),n=9,rise=.62
-      W.piece(L/2,H+.46,-.02,L-.024,.46,.34,tint)
-      W.piece(L/2,H+.73,.02,L-.012,.09,.46,white)
-      const reach=(k:number)=>k<n?half*Math.sqrt(1-(k/n)**2):0
-      for(let k=0;k<n;k++){
-        const y=H+.775+(k+.5)*rise/n
-        W.piece(at(middle),y,-.02,2*reach(k),rise/n,.34,tint)
-        // A white edge on the part the next course leaves open.
-        for(const s of k===n-1?[0]:[-1,1]){
-          const wide=k===n-1?2*reach(k):reach(k)-reach(k+1)+.05
-          W.piece(at(middle)+s*(reach(k)-wide/2),y+rise/n*.6,.02,wide,rise/n+.03,.46,white)
-        }
-      }
+      crown()
       break
     }
   }

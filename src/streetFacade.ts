@@ -47,6 +47,10 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
       tint===0xffdda2 ? lantern : metal ? forged : wood ? (w>h && tint!==0x30231f ? crossGrain : timber) : 255,ways.box)
     const geometry=d?unit:pane
     const {position,normal}=geometry.attributes
+    // The finish byte of a course above an opening counts away from its top. In a tall one it ran
+    // on through the numbers that mean lamp, wood and iron, which drew a white line at night. So
+    // the front stops counting half a metre down, where the shading has long ended (DCC_26).
+    const cut=detailed && infill==='head' && h>.76 ? .5/h : 0
     // Both primitives use four vertices and six indices per flat face.
     // Infill backs and buried horizontal joins are hidden by adjoining stone.
     for(let face=0;face<position!.count;face+=4){
@@ -58,10 +62,14 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
       if(normal!.getX(face) && (infill==='head' || infill==='sill'))continue
       if(ny>0 && infill==='head')continue
       if(ny<0 && (infill==='sill' || infill==='plinth'))continue
+      const fronts=cut && normal!.getZ(face)>0 ? 2 : 1
+      for(let part=0;part<fronts;part++){
       for(let i=face;i<face+4;i++){
         const u=position!.getX(i)*w, v=position!.getZ(i)*d
+        // The lower edge of the upper strip, and the upper edge of the rest.
+        const high=fronts===1 ? position!.getY(i) : (position!.getY(i)>0)===(part===0) ? part?-.5:.5 : .5-cut
         const a=normal!.getX(i), b=normal!.getZ(i)-ny*slope
-        const X=x+u*nz+v*nx,Y=y+position!.getY(i)*h+slope*v,Z=z-u*nx+v*nz
+        const X=x+u*nz+v*nx,Y=y+high*h+slope*v,Z=z-u*nx+v*nz
         xyz.push(X,Y,Z)
         const length=slope?Math.hypot(a,b,ny):1
         normals.push((a*nz+b*nx)/length,ny/length,(-a*nx+b*nz)/length)
@@ -74,7 +82,7 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
             // upper ledge lighter where it projects beyond the door trim.
             shade=Y<y ? .32+.23*exposure : .74+.23*exposure
           }else if(v<0)shade=.42
-          else if(infill==='head' && Y>y)shade=.36+.28*exposure
+          else if(infill==='head')shade=1+(.28*exposure-.64)*(high+.5)
           else if(infill==='pier')shade=Y<1 ? .60+.26*exposure : .84+.16*exposure
           else if(infill==='sill' && Y>y)shade=.66+.24*exposure
         }
@@ -92,7 +100,7 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
           const front=b>0 && infill==='pier'
           const left=front && (jambs&1) ? Math.round((w/2+u)*50) : 255
           const right=front && (jambs&2) ? Math.round((w/2-u)*50) : 255
-          const top=b>0 && infill==='head' ? Math.round((y+h/2-Y)*50) : 255
+          const top=b>0 && infill==='head' && !part ? Math.round((y+h/2-Y)*50) : 255
           // Joint strength also distinguishes the three cuts of stone.
           const strength=!infill || ny ? 0 : infill==='plinth' ? 255
             : infill==='surround' ? (h>w ? 190 : 0) : 112
@@ -105,6 +113,33 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
       const offset=face/4*6
       for(let i=offset;i<offset+6;i++)indices.push(start+geometry.index!.getX(i)-face)
       start+=4
+      }
+    }
+  }
+  /** What fills the corners above a round or low arch, between the crown and the springing line `rise` below it.
+   * The curve is cut clean. y is the springing line, z the face of the wall. */
+  function arch(x:number,y:number,z:number,nx:number,nz:number,w:number,rise:number,d:number,tint:number,stone:boolean,steps=20){
+    color.setHex(tint)
+    const r=(w*w/4+rise*rise)/2/rise,round=rise>=w/2-1e-3
+    const at=(i:number)=>{
+      // Even steps along the curve, so that the ends of a round arch stay smooth.
+      const reach=round?Math.PI/2:Math.asin(w/2/r),a=reach*(2*i/steps-1),R=round?w/2:r
+      return [R*Math.sin(a),Math.max(0,R*Math.cos(a)-(R-rise)),Math.sin(a),Math.cos(a)] as const
+    }
+    const add=(u:number,Y:number,v:number,a:number,c:number,b:number,shade:number,strength:number)=>{
+      const X=x+u*nz+v*nx,Z=z-u*nx+v*nz
+      xyz.push(X,y+Y,Z);normals.push(a*nz+b*nx,c,-a*nx+b*nz)
+      rgba.push(Math.round(color.r*shade*255),Math.round(color.g*shade*255),Math.round(color.b*shade*255),255)
+      uv.push((b?u:v)/3+x*.23,(y+Y)/3+z*.13)
+      if(detailed)finish.push(255,255,strength,255)
+    }
+    for(let i=0;i<steps;i++){
+      const p=at(i),q=at(i+1),front=xyz.length/3
+      for(const [u,Y] of [[p[0],p[1]],[q[0],q[1]],[q[0],rise],[p[0],rise]] as const)add(u,Y,0,0,0,1,1,stone?112:0)
+      indices.push(front,front+1,front+2,front,front+2,front+3)
+      // The underside, dark towards the back like every reveal.
+      for(const [e,v] of [[p,0],[p,-d],[q,-d],[q,0]] as const)add(e[0],e[1],v,-e[2],-e[3],0,v?.42:.9,0)
+      indices.push(front+4,front+5,front+6,front+4,front+6,front+7)
     }
   }
   function windowPane(x:number,y:number,z:number,nx:number,nz:number,w:number,h:number,lit:boolean){
@@ -181,7 +216,7 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
       normals.push((a*nz+b*nx)/length,c/length,(-a*nx+b*nz)/length)
       // Shallow panels vanish in shade, where light comes from everywhere. Give
       // their edges the sky above and the street below, and the board its hollows.
-      const shade=kind!=='relief'?1:b<.9*length?.72+.5*c/length:v<.004?.8:1.1
+      const shade=kind!=='relief'?part.shade?.[i/3]??1:b<.9*length?.72+.5*c/length:v<.004?.8:1.1
       rgba.push(...[color.r,color.g,color.b].map(q=>Math.min(255,Math.round(q*shade*255))),255)
       uv.push((Math.abs(a)>Math.abs(b)?v:u)/3+x*.23,(Math.abs(c)>.8*length?v:Y)/3+z*.13)
       if(detailed)finish.push(255,255,0,cut)
@@ -198,7 +233,7 @@ export function streetBatch(detailed=false,glazing=false,shared?:Parts){
     g.setIndex(indices)
     return new Mesh(g,material)
   }
-  return {box,raised,windowPane,petal,form,mesh}
+  return {box,raised,windowPane,petal,form,arch,mesh}
 }
 
 // Keep courses continuous across separate piers, lintels and corner returns.
@@ -347,7 +382,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
     function windowBox(c:number,y:number,v:number,id:number){
       piece(c,y,v,1.18,.23,.23,0x92482e)
       piece(c,y+.102,v,1.22,.062,.27,0xb9643e)
-      for(const side of [-1,1])piece(c+side*.38,y-.08,v-.1,.048,.1,.44,iron)
+      for(const side of [-1,1])piece(c+side*.35,y-.08,v-.1,.048,.1,.46,iron)
       for(let j=0;j<9;j++){
         const u=c+(j-4)*.135,a=id*1.7+j*2.4
         const top=y+.12+.062*Math.sin(a)
@@ -382,7 +417,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       piece(hole.c,(h+hole.head)/2,-.87,hole.w,h-hole.head,.988,tint)
     }else piece(0,h/2,deep?-1.16:-.87,width,h,deep?.39:.988,tint)
     if(deep){
-      for(const sign of [-1,1])piece(sign*(width/2-.03),h/2,-.67,.06,h,.59,tint)
+      for(const sign of [-1,1])piece(sign*(width/2-.03),h/2,-.675,.06,h,.58,tint)
       piece(0,h-.1,-.67,width,.15,.59,tint)
     }
     // Plain stone parapets alternate with projecting two-course cornices.
@@ -392,7 +427,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
     if(!near && !plain && seed%2){
       for(const side of [-1,1]){
         const end=side*(width/2-.27)
-        piece(end,h+.18,-.13,.5,.48,.57,tint)
+        piece(end,h+.187,-.13,.5,.466,.57,tint)
         piece(end,h+.45,-.13,.65,.12,.72,trim)
       }
     }
@@ -402,7 +437,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
     if(historic){
       if(seed%3!==1)for(let j=0;j<=count;j++){
         const u=(j-count/2)*span+(j===0?.23:j===count?-.23:0)
-        piece(u,h/2,.087,.29,h,.18,trim,'surround')
+        piece(u,h/2,.082,.29,h,.165,trim,'surround')
         for(const y of [.35,rise-.48,h-.42]){
           piece(u,y,.135,.43,.19,.26,trim,'ashlar')
           piece(u,y+.13,.16,.5,.07,.31,trim)
@@ -415,17 +450,21 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
       }
       if(gallery){
         const deck=rise+.68
-        piece(0,deck,.51,width,.19,1.05,0x563e30)
+        piece(0,deck,.516,width,.19,.988,0x563e30)
         piece(0,deck+1,.98,width,.09,.1,0x563e30)
         piece(0,deck+.19,.98,width,.06,.08,iron)
         piece(0,h+.19,.56,width,.15,1.26,0x30231f)
         for(let j=0;j<=count;j++){
           const u=(j-count/2)*(width-.2)/count
-          piece(u,(h+deck)/2,.98,.095,h-deck,.095,0x563e30)
+          piece(u,(h+deck)/2,.98,.12,h-deck,.12,0x563e30)
           piece(u,deck-.26,.43,.13,.34,.78,0x563e30)
         }
         const n=Math.floor(width/.155)
-        for(let i=0;i<n;i++)piece((i+.5-n/2)*width/n,deck+.57,.98,.038,.86,.043,iron)
+        for(let i=0;i<n;i++){
+          // None beside a post, where both would show the same edge.
+          const u=(i+.5-n/2)*width/n,post=(Math.round((u/(width-.2)+.5)*count)/count-.5)*(width-.2)
+          if(Math.abs(u-post)>.09)piece(u,deck+.57,.98,.038,.86,.043,iron)
+        }
       }
     }
     const plinthHeight=.49+.065*(seed%4)
@@ -469,8 +508,9 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
           const lip=near ? .025 : 0
           const start=i===0 ? -width/2-(corner<0 && nx===0?.18:0) : previousRight-lip
           const end=i===count ? width/2+(corner>0 && nx===0?.18:0) : left+lip
-          piece((start+end)/2,plinthHeight/2,near ? .09 : .07,end-start,
-            plinthHeight,near ? .18 : 0,plinthColor,'plinth')
+          // It starts just before the wall, whose end lies in the same plane.
+          piece((start+end)/2,plinthHeight/2,near ? .101 : .07,end-start,
+            plinthHeight,near ? .158 : 0,plinthColor,'plinth')
         }
         if(i===count)break
         previousRight=c+w/2
@@ -527,7 +567,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
               const u=c+(k+.5-n/2)*pitch,tone=colors[(k*5+row+seed)%6]!
               if(trade===0){
                 piece(u,y+.02+height/2,v,pitch-.009,height,.24,tone)
-                piece(u,y+.096,v+.122,pitch-.024,.018,.012,trim)
+                piece(u,y+.096,v+.126,pitch-.024,.018,.014,trim)
               }else if(trade===1){
                 for(let t=0;t<3;t++){
                   piece(u,y+.08+t*.112,v,pitch-.046,.104,.30,colors[(k+row+2*t)%6]!)
@@ -535,7 +575,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
                 }
               }else{
                 piece(u,y+.028+height*.34,v,.15,height*.68,.15,tone)
-                piece(u,y+.028+height*.34,v+.076,.132,.095,.012,trim)
+                piece(u,y+.028+height*.34,v+.081,.132,.095,.012,trim)
                 piece(u,y+.028+height*.8,v,.068,height*.27,.07,0x563e30)
               }
             }
@@ -563,7 +603,7 @@ export function facadeWriter(masonry:StreetBatch,glazing:StreetBatch,flushEnds=f
             for(const sign of [-1,1]){
               const u=c+sign*(w/2+.08)
               piece(u,head-.1,.11,.32,.18,.25,trim)
-              piece(u,.365,.122,.29,.73,.28,0xaa9681,'plinth')
+              piece(u,.365,.112,.29,.73,.28,0xaa9681,'plinth')
               for(const y of [.94,1.62,2.30])if(y<head-.28)
                 piece(u,y,.14,.19,.065,.09,0xd2bfa4)
             }
