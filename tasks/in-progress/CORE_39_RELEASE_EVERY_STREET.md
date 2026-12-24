@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_38
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/sectors.ts, src/blocks.ts, src/cities/arequipa/start.ts, tests/core_39.test.mjs, tests/geo_09.test.mjs, tests/core_34.test.mjs, tasks/evidence/CORE_39
 Blocked by: none
 
