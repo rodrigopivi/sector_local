@@ -325,12 +325,12 @@ async function start({renderer,status,spawn,params}:CityContext) {
     do await new Promise(resolve=>setTimeout(resolve,300))
     while(!residents.ready&&data.residents!=='failed')
   }
-  // GEO_09, on request only: ?sectors, or ?sectors=40 for a budget in MB.
+  // GEO_09, CORE_39: ?sectors=60 sets another budget in MB, ?sectors=off keeps everything.
   let streaming:ReturnType<typeof import('../../sectors').streamSectors>|undefined
-  if(params.has('sectors')){
+  if(params.get('sectors')!=='off'){
     try{
       const {streamSectors}=await import('../../sectors')
-      streaming=streamSectors(renderer,scene,(Number(params.get('sectors'))||40)*1e6,text=>{data.sectors=text})
+      streaming=streamSectors(renderer,scene,(Number(params.get('sectors'))||80)*1e6,text=>{data.sectors=text})
     }catch(error){console.warn('Memoria de las calles',error);data.sectors='failed'}
   }
   let marketStarted=false
