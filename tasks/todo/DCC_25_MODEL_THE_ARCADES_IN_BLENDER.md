@@ -1,7 +1,7 @@
 # DCC_25 — Model the arcades of the square in Blender
 
 Milestone: A3
-Depends on: DCC_09, CORE_40
+Depends on: DCC_27, CORE_40
 Priority: optional
 Owner: unassigned
 Writes: assets-source/blender/architecture/arcades, tools/blender/arcades, src/arcades, src/arcadeBuilding.ts, src/portales.ts, src/arcadeFinish.ts, tests/dcc_25.test.mjs, tasks/evidence/DCC_25

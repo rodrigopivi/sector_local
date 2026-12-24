@@ -1,15 +1,15 @@
 # DCC_09 — Refine Cathedral architectural details
 
 Milestone: A3
-Depends on: DCC_06, ENV_10, ENV_13
+Depends on: ENV_10, ENV_13
 Priority: optional
-Owner: unassigned
-Writes: assets-source/blender/architecture/cathedral, tools/blender/cathedral, tests/dcc_09.test.mjs, tasks/evidence/DCC_09
+Owner: iris-4
+Writes: assets-source/blender/architecture/cathedral, tools/blender/cathedral, src/cathedralModel, references/cathedral, tests/dcc_09.test.mjs, tasks/evidence/DCC_09
 Blocked by: none
 
 ## Outcome
 
-Replace the outside of the Cathedral, now built by code with heights estimated by eye, with a model made in Blender. It is the heaviest building: about 81 MB of shapes. Begin with one entrance bay and one carved capital. Go on to the whole front, towers and sides only if they look better and the whole is on course to be lighter. The nave, the platform, the doors and all collision stay.
+Replace the outside of the Cathedral, now built by code with heights estimated by eye, with a model made in Blender. It is the heaviest building: about 81 MB of shapes. Begin with one entrance bay and one carved capital. Go on to the whole front, towers and sides only if they look better and the whole is on course to be lighter. The nave, the platform, the doors and all collision stay. This card makes the model as a module in `src/cathedralModel` and compares it in a test scene. DCC_27 puts it in the square.
 
 Follow the [Blender workflow](../BLENDER.md). Reserve any additional integration files before editing shared consumers.
 

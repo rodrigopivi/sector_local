@@ -1,7 +1,7 @@
 # DCC_07 — Generate modular colonial facades
 
 Milestone: A3
-Depends on: DCC_06, GEN_13, GEN_54
+Depends on: DCC_26, GEN_13, GEN_54
 Priority: optional
 Owner: unassigned
 Writes: assets-source/blender/architecture/facades, tools/blender/facades, tests/dcc_07.test.mjs, tasks/evidence/DCC_07
