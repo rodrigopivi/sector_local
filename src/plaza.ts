@@ -380,10 +380,10 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   }
   async function loadRain(compile?:(objects:Object3D[])=>Promise<void>){
     const {createRain,prepareRain}=await import('./rain')
-    const prepared=await prepareRain()
+    const prepared=await prepareRain(camera.position)
     rain=createRain(scene,slabs,street,detailed,{camera,cathedralFrame},prepared,indoors?.doorImage())
     rain.animate(seconds)
-    if(compile)ready=rain.prepare(compile).catch(error=>console.warn('Preparación de lluvia',error))
+    ready=rain.prepare(compile).catch(error=>console.warn('Preparación de lluvia',error))
   }
   const mode=portalMode()
   let updatePortal:(()=>void)|undefined
