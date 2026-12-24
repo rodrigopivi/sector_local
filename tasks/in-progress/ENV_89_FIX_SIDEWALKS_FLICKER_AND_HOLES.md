@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: CORE_39
 Priority: optional
-Owner: unassigned
-Writes: unplanned
+Owner: iris
+Writes: src/plaza.ts, src/terraces.ts, src/stone.ts, src/traversal.ts, src/portales.ts, src/arcades, src/passageLayout.ts, src/passageDining.ts, src/crossStreets, src/sanFrancisco, src/santaCatalina, src/mercaderes, src/jerusalen/layout.ts, src/jerusalen/build.ts, src/moran, src/grau, src/bolivar, src/chili, src/villalba, src/marina, src/casaMoral, src/sanAgustin, src/bridge, src/paving, assets-source/blender/architecture/casaMoral, assets-source/blender/architecture/santaCatalina, assets-source/blender/architecture/puenteGrau, tools/blender/casaMoral, tools/blender/santaCatalina, tools/blender/puenteGrau, tools/ground, tests/env_89.test.mjs, tasks/evidence/ENV_89
 Blocked by: none
 
 ## Outcome
@@ -51,6 +51,8 @@ The places below are guesses from the pictures. Confirm each with its coordinate
 | 7.23.13 | Hole in the ground between two low walls | Service station |
 | 7.42.05 | A wall stands alone in front of the corner house | San Agustín at its last corner |
 | 12.50.35, 12.51.00 | A thin white line hangs in the arch | Convent of Santa Catalina, entrance |
+
+The doors, windows and bases of the generated houses belong to DCC_26 while that card is open, and the front of the Cathedral to DCC_27.
 
 ## Acceptance
 
