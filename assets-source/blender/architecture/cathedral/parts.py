@@ -97,6 +97,8 @@ def leaf(r0, y0, y1, half, curl, cols, rows):
     if cols > 2:
         k = len(out)
         s.add(out[k-2]+out[k-1], [[i, cols+1+i, cols+2+i, i+1] for i in range(cols)])
+    if cols < 4:
+        return s
     # Close the tip from below.
     tip = out[-1]
     s.add(tip+[(0, tip[cols//2][1]-.12*(y1-y0), r0+.02)], [[cols+1, i+1, i] for i in range(cols)])
@@ -125,25 +127,25 @@ def capital(fine):
     """Composite capital: two rows of eight leaves, egg moulding, four paired volutes on the
     diagonals, hollow-sided abacus with a flower on each side. Neck radius 1, 2.3 high."""
     s = Shape()
-    n = 20 if fine else 8
-    lathe(s, [(-.02, .96), (.03, 1.14), (.12, 1.18), (.2, 1.12), (.22, .99), (.9, 1.0), (1.32, 1.12)] if fine else [(-.02, .96), (.08, 1.18), (.2, 1.0), (1.32, 1.12)], n)
-    cols, rows = (4, 5) if fine else (2, 2)
+    n = 16 if fine else 8
+    lathe(s, [(-.02, .96), (.03, 1.14), (.12, 1.18), (.2, 1.12), (.22, .99), (1.32, 1.12)] if fine else [(-.02, .96), (.08, 1.18), (.2, 1.0), (1.32, 1.12)], n)
+    cols, rows = (4, 4) if fine else (2, 2)
     for i in range(8):
         moved(s, leaf(1.0, .22, .84, .43, .17, cols, rows), yaw=2*pi*(i+.5)/8)
         moved(s, leaf(1.03, .3, 1.36, .42, .24, cols, rows), yaw=2*pi*i/8)
-    eggs = 24 if fine else 8
+    eggs = 16 if fine else 8
     lathe(s, [(1.3, 1.12), (1.38, 1.32), (1.5, 1.42), (1.62, 1.34), (1.66, 1.2)] if fine else [(1.3, 1.12), (1.46, 1.42), (1.66, 1.2)], eggs, wave=(lambda k, i: .035*(-1)**i if 0 < k < 4 else 0) if fine else None)
     for k in range(4):
         d = pi/4+k*pi/2
         for m in (1, -1):
             # Each corner has two scrolls that meet on the diagonal and look to its two sides.
-            t = spiral(.46, .3, 15 if fine else 9, 1.6, m, 3 if fine else 0)
+            t = spiral(.46, .3, 12 if fine else 9, 1.5, m, 3 if fine else 0)
             a = d-m*pi/4+m*.42
             moved(s, t, 1.4*sin(d)-m*.02, 1.72, 1.4*cos(d), a)
         put_flower = flower(6, .3, .16) if fine else Shape().add([(-.28, 0, 0), (0, -.28, 0), (.28, 0, 0), (0, .28, 0), (0, 0, .2)], [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]])
         moved(s, put_flower, 1.36*sin(k*pi/2), 2.05, 1.36*cos(k*pi/2), k*pi/2)
     ring = []
-    side = 4 if fine else 1
+    side = 3 if fine else 1
     for k in range(4):
         a, b = pi/4+k*pi/2, pi/4+(k+1)*pi/2
         p, q = (1.92*sin(a), 1.92*cos(a)), (1.92*sin(b), 1.92*cos(b))
@@ -153,7 +155,7 @@ def capital(fine):
             x, z = p[0]+(q[0]-p[0])*f, p[1]+(q[1]-p[1])*f
             g = (1-bow/(x*x+z*z)**.5)
             ring.append((x*g, z*g))
-    levels = [(1.86, .9), (1.98, .93), (2.0, 1.), (2.14, 1.), (2.2, 1.06), (2.3, 1.08)] if fine else [(1.9, .92), (2.05, 1.), (2.3, 1.06)]
+    levels = [(1.86, .9), (1.99, .93), (2.0, 1.), (2.14, 1.), (2.22, 1.08), (2.3, 1.08)] if fine else [(1.9, .92), (2.05, 1.), (2.3, 1.06)]
     grid(s, [[(x*g, y, z*g) for x, z in ring] for y, g in levels], True)
     m = len(ring)
     s.add([(x*levels[0][1], levels[0][0], z*levels[0][1]) for x, z in ring], [list(range(m))[::-1]])
@@ -161,10 +163,13 @@ def capital(fine):
     return s
 
 
-def shaft(r, top, high, n, joints=True):
+def shaft(r, top, high, n, plain=False):
     """Attic base on a square foot, then a shaft that narrows upwards. y 0 is the pedestal."""
     s, b = Shape(), 1.32*r
     block(s, -b, b, 0, .3*r, -b, b, back=True, under=False)
+    if plain:
+        lathe(s, [(.3*r, 1.3*r), (.45*r, 1.36*r), (.6*r, 1.16*r), (.8*r, 1.12*r), (.95*r, 1.18*r), (1.1*r, r), (high*.6, top+(r-top)*.6), (high, top)], n)
+        return s
     lathe(s, [(.3*r, 1.3*r), (.42*r, 1.36*r), (.58*r, 1.3*r), (.62*r, 1.16*r), (.78*r, 1.12*r), (.82*r, 1.2*r), (.96*r, 1.18*r), (1.0*r, 1.06*r), (1.15*r, r), (high*.35, r*.995), (high*.7, top+(r-top)*.52), (high, top)], n)
     return s
 

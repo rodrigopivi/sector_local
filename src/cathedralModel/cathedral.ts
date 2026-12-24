@@ -18,7 +18,7 @@ const stone=255,joinery=128,metal=192
 /** Tint, height of a course in centimetres, how dirty it gets, how strong its upright joints are, and the byte that tells the game's stone what it is. */
 const tints:Record<Finish,readonly [number,number,number,number,number]>={
   wall:[0xdddad4,46,1,1,stone],dressed:[0xe6e3dc,0,.8,0,stone],drum:[0xe2dfd8,64,1,0,stone],carving:[0xece9e2,0,.6,0,stone],
-  cream:[0xe9ead8,0,.3,0,stone],creamcut:[0xeeefdf,0,.3,0,stone],dark:[0x15140f,0,0,0,stone],base:[0x8d8a86,0,1,0,stone],
+  cream:[0xebeadf,0,.3,0,stone],creamcut:[0xf0efe5,0,.3,0,stone],dark:[0x15140f,0,0,0,stone],base:[0x8d8a86,0,1,0,stone],
   roof:[0xb9b3a8,0,1,0,stone],spire:[0xd3dccb,0,.35,0,stone],copper:[0x6f9d90,0,.5,0,stone],bronze:[0x3a2f28,0,.2,0,stone],
   iron:[0x1f2224,0,0,0,metal],wood:[0xa56a35,0,0,0,joinery],
 }
@@ -92,7 +92,9 @@ function shape(name:string,where:Matrix4=new Matrix4()){
   return flat.setAttribute('normal',new BufferAttribute(normals,4,true)).setAttribute('color',new BufferAttribute(rgba,4,true)).setAttribute('stoneFinish',new BufferAttribute(info,4,true)).setAttribute('uv',new BufferAttribute(uvs,2))
 }
 /** Parts drawn as shared copies: name and how far away they are still drawn, in metres. All others join one mesh, which saves draws. */
-export const shared:Readonly<Record<string,number>>={capital:Infinity,'capital-small':Infinity,dentil:110,flower:Infinity,rail:Infinity}
+export const shared:Readonly<Record<string,number>>={capital:Infinity,'capital-small':Infinity,'column-low':Infinity,'column-high':Infinity,'column-belfry':Infinity,dentil:110,rail:Infinity}
+/** Beyond this distance from the front the great capitals are drawn in the lighter shape. */
+export const capitalReach=55
 /** The whole outside, standing on the platform like the group of src/cathedral.ts. It holds no nave. */
 export function cathedralModel(source:MeshStandardMaterial){
   const root=new Group(),stoneOf=source.clone()
@@ -114,11 +116,21 @@ export function cathedralModel(source:MeshStandardMaterial){
     add(mesh)
     if(reach<Infinity){mesh.castShadow=false;fading.push({mesh,reach})}
   }
+  // From afar the great capitals borrow the lighter shape of the small ones, at no extra memory.
+  const close=root.getObjectByName('capital') as InstancedMesh,plain=root.getObjectByName('capital-small') as InstancedMesh
+  const distant=new InstancedMesh(plain.geometry,material,close.count)
+  distant.instanceMatrix=close.instanceMatrix
+  distant.name='capital-far'
+  distant.visible=false
+  distant.boundingSphere=close.boundingSphere
+  add(distant)
   const eye=new Vector3()
   /** Dentils narrower than a pixel only flicker, so they rest from afar. */
   function updateDetail(camera:Camera){
     root.worldToLocal(eye.copy(camera.position))
     for(const {mesh,reach} of fading)mesh.visible=Math.abs(eye.z)<reach
+    distant.visible=Math.abs(eye.z)>capitalReach
+    close.visible=!distant.visible
   }
   return {root,updateDetail}
 }
