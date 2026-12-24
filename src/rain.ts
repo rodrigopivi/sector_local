@@ -19,14 +19,15 @@ import {westGrade} from './elevations'
 import {currentThreshold} from './traversal'
 import { district, naveX, precinct } from './sanFrancisco/contracts'
 import {
-  BufferGeometry, DataTexture, LinearFilter, RedFormat, Float32BufferAttribute, LineBasicNodeMaterial, LineSegments, Mesh,
-  MeshStandardNodeMaterial, type Camera, type Scene, type Matrix4, type PerspectiveCamera,
+  DataTexture, LinearFilter, RedFormat, LineBasicNodeMaterial, LineSegments, Mesh,
+  MeshStandardNodeMaterial, Vector3, type Camera, type Scene, type Matrix4, type PerspectiveCamera,
 } from 'three/webgpu'
 import {
   attribute, cameraPosition, float, materialColor, materialRoughness, mix,
   mx_noise_float, normalWorld, positionGeometry, positionWorld, reflector, screenUV, texture,
   uniform, uv, vec2, vec3,
 } from 'three/tsl'
+import {rainfall,type Shower} from './rainfall'
 import { pavingVisibility } from './rainVisibility'
 import plan from '../tasks/evidence/REF_01/plan.json'
 import { lamps } from './gardenLayout'
@@ -106,7 +107,7 @@ function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.sec
 
 // A lazy ten-centimetre coverage map avoids looping over every umbrella
 // per fragment. A black border keeps texture clamping dry everywhere else.
-function* passageMask(){
+function passageMask(){
   // Pack the extension at four columns per metre after X 173. Keep
   // the plaza's original precision within a 4096-wide texture.
   const w=3920,h=860,data=new Uint8Array(w*h)
@@ -114,20 +115,22 @@ function* passageMask(){
     const x=173+(i+.5)/4
     return x<=marketRoute.face?market.section(x):undefined
   })
-  for(let j=2;j<h;j++){
-    yield
-    for(let i=0;i<w;i++){
-      const z=(j+.5)/10-129
-      const section=east[i-2400]
-      const x=173+(i-2400+.5)/4
-      const d=i<2400?passageClearance((i+.5)/10-67,z):opened&&inJerusalen(x,z)?jerusalenClearance(x,z)-.45:section?marketClearance(section,z):-1
-      data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
-    }
-  }
   const map=new DataTexture(data,w,h,RedFormat)
   map.minFilter=map.magFilter=LinearFilter
-  map.needsUpdate=true
-  return map
+  function* fill(){
+    for(let j=2;j<h;j++){
+      yield
+      for(let i=0;i<w;i++){
+        const z=(j+.5)/10-129
+        const section=east[i-2400]
+        const x=173+(i-2400+.5)/4
+        const d=i<2400?passageClearance((i+.5)/10-67,z):opened&&inJerusalen(x,z)?jerusalenClearance(x,z)-.45:section?marketClearance(section,z):-1
+        data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
+      }
+    }
+    map.needsUpdate=true
+  }
+  return {map,rows:fill()}
 }
 
 function plazaClearance(x:number,z:number){
@@ -140,104 +143,52 @@ export function clearance(x:number,z:number){
   return Math.max(plazaClearance(x,z),passageClearance(x,z))
 }
 
-// Seed each pair of endpoints once. Both move at the same terminal velocity,
-// so recycling a drop cannot stretch it across the scene.
-function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof elapsed>){
-  let seed=417
-  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
-  const positions:number[]=[],params:number[]=[]
-  function drop(x:number,z:number){
-    const phase=random(),speed=5.7+random()*2.2,length=.062+random()*.135
-    const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)??(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
-    const offset=open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
-    for(const tip of [0,1]){
-      positions.push(x,phase,z)
-      params.push(speed,tip*length,tip,offset)
-    }
-  }
-  // Preserve the original seeded shower and sample the extension separately.
-  for(let i=0;i<42000;i++){
-    if(i%256===0)yield
-    const x=random()*125-58,z=random()*134-74
-    if(plazaClearance(x,z)>=1.2)drop(x,z)
-  }
-  for(let i=0;i<30000;i++){
-    if(i%256===0)yield
-    const x=random()*138-64,z=random()*60-127
-    let clear=true
+/** The ground under a drop. */
+export function rainFloor(x:number,z:number){
+  const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)??(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
+  return open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
+}
+
+/** Every place where rain falls. Together they cover the open city. */
+export function showers(){
+  const list:Shower[]=[]
+  const add=(x0:number,x1:number,z0:number,z1:number,often:number,falls:Shower['falls'])=>{list.push({x0,x1,z0,z1,often,falls})}
+  // The farthest point of the slanted streak is just over one metre away.
+  const streak=(x:number,z:number)=>passageClearance(x-.972,z+.2592)>.1
+  add(-58,67,-74,60,2.5,(x,z)=>plazaClearance(x,z)>=1.2)
+  add(-64,74,-127,-67,3.6,(x,z)=>{
     // Check the whole wind-slanted streak with spare clearance between samples.
     for(let j=0;j<=8;j++){
       const h=j*16.2/8
-      if(passageClearance(x-h*.06,z+h*.016)<.08){clear=false;break}
+      if(passageClearance(x-h*.06,z+h*.016)<.08)return false
     }
-    if(clear)drop(x,z)
-  }
-  for(let i=0;i<20000;i++){
-    if(i%256===0)yield
-    const z=-127-random()*357
-    const x=z<precinct.south?random()*84:district.section(z).axis+(random()-.5)*21
-    // The farthest point of the slanted streak is just over one metre away.
-    if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-  }
-  for(let i=0;i<17000;i++){
-    if(i%256===0)yield
-    const z=-127+random()*(westEnd+127),x=-86+random()*52
-    if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-  }
-  for(const l of links)for(let i=0;i<(l.right-l.left)*18;i++){
-    if(i%256===0)yield
-    const x=l.left+random()*(l.right-l.left),z=l.z+random()*11-5.5
-    if(passageClearance(x,z)>1.1 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-  }
-  for(let i=0;i<22000;i++){
-    if(i%256===0)yield
-    const x=67+random()*(marketRoute.face-67),z=seam.north+random()*(seam.south-seam.north)
-    if((x>=74 || z> -67) && passageClearance(x,z)>.42 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-  }
-  for(const j of market.crossings.slice(0,3)){
-    for(let i=0;i<850;i++){
-      if(i%256===0)yield
-      const x=j.x0+random()*(j.x1-j.x0),z=j.z0+random()*(j.z1-j.z0)
-      if(Math.abs(z-j.z)>4 && passageClearance(x,z)>.42 && passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-    }
-  }
+    return true
+  })
+  const open=(x:number,z:number)=>passageClearance(x,z)>1.1&&streak(x,z)
+  add(0,84,-484,precinct.south,.67,open)
+  let west=Infinity,east=-Infinity
+  for(let z=precinct.south;z<= -127;z+=.5){const {axis}=district.section(z);west=Math.min(west,axis-10.5);east=Math.max(east,axis+10.5)}
+  add(west,east,precinct.south,-127,2.67,(x,z)=>Math.abs(x-district.section(z).axis)<10.5&&open(x,z))
+  add(-86,-34,Math.min(westEnd,-127),Math.max(westEnd,-127),17000/52/Math.abs(westEnd+127),open)
+  for(const l of links)add(l.left,l.right,l.z-5.5,l.z+5.5,1.64,open)
+  const shop=(x:number,z:number)=>passageClearance(x,z)>.42&&streak(x,z)
+  add(67,marketRoute.face,seam.north,seam.south,22000/(marketRoute.face-67)/(seam.south-seam.north),(x,z)=>(x>=74||z> -67)&&shop(x,z))
+  for(const j of market.crossings.slice(0,3))add(j.x0,j.x1,j.z0,j.z1,850/(j.x1-j.x0)/(j.z1-j.z0),(x,z)=>Math.abs(z-j.z)>4&&shop(x,z))
   if(opened)for(const [x0,x1,z0,z1] of [[180,197,openedNorth?-200:-202,-82],[90,180,-195,-176],[197,208,-189,-177],
     ...(openedNorth?[[184,198,-324,-200],[91,184,-315,-302],[198,208,-312,-300]] as const:[]),
-    ...(openedZela?[[184,200,-445,-324],[93,184,-437,-421],[200,208,-437,-421]] as const:[])] as const){
-    const n=Math.round((x1-x0)*(z1-z0)*3.8)
-    for(let i=0;i<n;i++){
-      if(i%256===0)yield
-      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-    }
-  }
-  if(openedMoran)for(const [x0,x1,z0,z1] of [[70,178,48,64],[177,191,-48,78],[191,208,58,65]] as const){
-    const n=Math.round((x1-x0)*(z1-z0)*3.8)
-    for(let i=0;i<n;i++){
-      if(i%256===0)yield
-      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(inMoran(x,z)&&moranClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-    }
-  }
+    ...(openedZela?[[184,200,-445,-324],[93,184,-437,-421],[200,208,-437,-421]] as const:[])] as const)
+    add(x0,x1,z0,z1,3.8,(x,z)=>inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1&&streak(x,z))
+  if(openedMoran)for(const [x0,x1,z0,z1] of [[70,178,48,64],[177,191,-48,78],[191,208,58,65]] as const)
+    add(x0,x1,z0,z1,3.8,(x,z)=>inMoran(x,z)&&moranClearance(x,z)>1.1&&streak(x,z))
   if(openedGrau)for(const [x0,x1,z0,z1] of [[3,11.5,-551,-484],[-66,-49,-574,-501],[-82,-66,-561,-550],[-49,24,-561,-550],
-    ...(openedEast?[[24,188,-562,-549],[55,63,-566,-562],[188,207,-572,-445],[207,212,-563,-551]] as const:[])] as const){
-    const n=Math.round((x1-x0)*(z1-z0)*3.8)
-    for(let i=0;i<n;i++){
-      if(i%256===0)yield
-      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(inGrau(x,z)&&grauClearance(x,z)>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-    }
-  }
+    ...(openedEast?[[24,188,-562,-549],[55,63,-566,-562],[188,207,-572,-445],[207,212,-563,-551]] as const:[])] as const)
+    add(x0,x1,z0,z1,3.8,(x,z)=>inGrau(x,z)&&grauClearance(x,z)>1.1&&streak(x,z))
   // ENV_77. The upper street, then La Marina, dry for a little way round the bridge.
   if(openedChili)for(const [x0,x1,z0,z1,often] of [[-452,-82,-563,-547,3.4],[-262,-240,-656,-562,3],[-400,-262,-656,-565,2.2],[-400,-358,-545,-482,2.6],...(openedVillalba?[[-374,-255,-531,-476,2.6],[-280,-235,-551,-437,3]] as const:[]),
-    ...(openedMarina?[[-400,-346,-482,-400,1.8],[-400,-346,-400,-320,1.8],[-420,-346,-320,-240,1.8],[-446,-366,-240,-160,1.6],[-470,-396,-160,-90,1.6],[-500,-438,-90,-20,1.8],[-515,-466,-20,90,1.8]] as const:[])] as const){
-    const n=Math.round((x1-x0)*(z1-z0)*often)
-    for(let i=0;i<n;i++){
-      if(i%256===0)yield
-      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0),d=chiliClearance(x,z)
-      if(d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&!(z>0&&twoLevels(x,z))&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05))drop(x,z)
-    }
-  }
+    ...(openedMarina?[[-400,-346,-482,-400,1.8],[-400,-346,-400,-320,1.8],[-420,-346,-320,-240,1.8],[-446,-366,-240,-160,1.6],[-470,-396,-160,-90,1.6],[-500,-438,-90,-20,1.8],[-515,-466,-20,90,1.8]] as const:[])] as const)add(x0,x1,z0,z1,often,(x,z)=>{
+    const d=chiliClearance(x,z)
+    return d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&!(z>0&&twoLevels(x,z))&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05)
+  })
   // ENV_81. Zela west, Simón Bolívar and Villalba to Zela.
   if(openedBolivar)for(const [x0,x1,z0,z1] of [[-172,-78,-494,-482],[-182,-170,-550,-419],[-238,-182,-437,-425],[-248,-238,-437,-419],
     ...(openedUgarteWest?[[-183,-169,-419,-272],[-248,-237,-419,-297],[-169,-78,-296,-282],[-237,-183,-317,-305]] as const:[]),
@@ -245,17 +196,13 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
     ...(openedAgustin?[[-184,-172,-150,-73],[-248,-238,-174,-57],[-174,-66,-75,-56],[-238,-184,-74,-62],[-252,-248,-74,-63],[-188,-173,-73,-3],[-174,-151,-61.5,-47.5]] as const:[]),
     ...(openedCruzVerde?[[-262,-252,-74,-63],[-261,-241,-64,-30],[-272,-251,-30,0],[-278,-263,0,46]] as const:[]),
     ...(openedBolognesi?[[-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65]] as const:[]),
-    ...(openedMarina?[[-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-446,-411,-68,-43],[-476,-287,47,60],[-550,-476,45,60]] as const:[])] as const){
-    const n=Math.round((x1-x0)*(z1-z0)*3)
-    for(let i=0;i<n;i++){
-      if(i%256===0)yield
-      const x=x0+random()*(x1-x0),z=z0+random()*(z1-z0)
-      if(bolivarFloor(x,z)!==undefined&&!roofed(x,z)&&bolivarClearance(x,z)!>1.1&&passageClearance(x-.972,z+.2592)>.1)drop(x,z)
-    }
-  }
-  const geo=new BufferGeometry()
-  geo.setAttribute('position',new Float32BufferAttribute(positions,3))
-  geo.setAttribute('drop',new Float32BufferAttribute(params,4))
+    ...(openedMarina?[[-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-446,-411,-68,-43],[-476,-287,47,60],[-550,-476,45,60]] as const:[])] as const)
+    add(x0,x1,z0,z1,3,(x,z)=>bolivarFloor(x,z)!==undefined&&!roofed(x,z)&&bolivarClearance(x,z)!>1.1&&streak(x,z))
+  return list
+}
+
+function shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof elapsed>){
+  const field=rainfall(showers(),rainFloor),geo=field.geometry
   const mat=new LineBasicNodeMaterial({transparent:true,depthWrite:false})
   const d=attribute('drop','vec4'),p=positionGeometry
   const h=p.y.sub(clock.mul(d.x).div(16)).fract().mul(16).add(d.y)
@@ -268,40 +215,30 @@ function* shower(clock:ReturnType<typeof elapsed>,strength:ReturnType<typeof ela
   drops.name='Lluvia'
   drops.frustumCulled=false
   drops.renderOrder=4
-  return drops
+  return {drops,field}
 }
 
 function elapsed(){return uniform(0)}
 
-function* resources(){
+function resources(){
   const clock=elapsed(),strength=elapsed()
-  const drops=yield* shower(clock,strength)
-  const mask=yield* passageMask()
-  return {clock,strength,drops,mask}
+  const {drops,field}=shower(clock,strength),{map,rows}=passageMask()
+  return {clock,strength,drops,field,mask:map,rows}
 }
+const frame=()=>new Promise(requestAnimationFrame)
 
-// Keep the deterministic sampling sequence but yield between small batches.
-export async function prepareRain(){
-  const source=resources()
-  let deadline=performance.now()+4
-  for(let step=source.next();;step=source.next()){
-    if(step.done)return step.value
-    if(performance.now()>=deadline){
-      await new Promise(requestAnimationFrame)
-      deadline=performance.now()+4
-    }
-  }
-}
-function immediateResources(){
-  const source=resources()
-  for(let step=source.next();;step=source.next())if(step.done)return step.value
+/** Enough to let it rain at this place. The shelter map, which only wet ground needs, follows in prepare(). */
+export async function prepareRain(at:{x:number,z:number}){
+  const made=resources()
+  while(!made.field.step(at,8))await frame()
+  return made
 }
 
 export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mesh,detailed:boolean,
-  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4},prepared=immediateResources(),
+  view?:{camera:PerspectiveCamera,cathedralFrame:Matrix4},prepared=resources(),
   /** ENV_61. The lit cafe doorway in wet slabs, where nothing reflects the scene. */
   doorImage?:ReturnType<typeof passagePools>){
-  const {clock,strength,drops,mask}=prepared
+  const {clock,strength,drops,field,mask,rows}=prepared
   const wetness=elapsed()
   const surfaces:Mesh[]=[]
   scene.traverse(obj=>{if(obj instanceof Mesh&&obj.material===slabs)surfaces.push(obj)})
@@ -413,10 +350,13 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
   }
   // Drops can fall while the hidden reflection is prepared. Do not bind
   // wet ground until the complete reflected scene is available.
-  async function prepare(compile:(objects:(Mesh|LineSegments)[])=>Promise<void>){
+  async function prepare(compile?:(objects:(Mesh|LineSegments)[])=>Promise<void>){
     preparing=true
-    const batch=mirrorEye && stageMirror(mirrorEye)
+    let batch:ReturnType<typeof stageMirror>|undefined
     try{
+      for(let end=performance.now()+4;!rows.next().done;)if(performance.now()>=end){await frame();end=performance.now()+4}
+      if(!compile)return
+      batch=mirrorEye && stageMirror(mirrorEye)
       for(const mesh of [drops,street,...surfaces]){
         do{
           await new Promise(requestAnimationFrame)
@@ -441,6 +381,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     }
   }
   let target=0
+  const eye=new Vector3()
   function enable(active:boolean,gradual=false){
     target=active?1:0
     if(!gradual)strength.value=wetness.value=target
@@ -450,6 +391,7 @@ export function createRain(scene:Scene,slabs:MeshStandardNodeMaterial,street:Mes
     const dt=Math.min(.1,Math.max(0,seconds-clock.value))
     clock.value=seconds
     if(!drops.visible)return
+    if(view)field.step(eye.setFromMatrixPosition(view.camera.matrixWorld),4)
     const approach=(v:number,duration:number)=>v+Math.sign(target-v)*Math.min(Math.abs(target-v),dt/duration)
     strength.value=approach(strength.value,1.2)
     if(!preparing)wetness.value=approach(wetness.value,3)
