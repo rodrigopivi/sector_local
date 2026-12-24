@@ -25,7 +25,7 @@ import { gardens } from './gardens'
 import { fountain } from './fountain'
 import { portales } from './portales'
 import { surface, streetPreview } from './surface'
-import { cathedral } from './cathedral'
+import {basilica as newBasilica} from './cathedralModel/basilica'
 import {opened} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
@@ -310,7 +310,9 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     origin.updateMatrix()
     const length=Math.hypot(u-x,v-z)
     if(name==='Cathedral') {
-      const basilica=cathedral(length,estimates.towerSpacing,sillar.clone())
+      // DCC_27. The outside made in Blender. ?cathedral=old brings back the one built by code.
+      const old=typeof location!=='undefined'&&new URLSearchParams(location.search).get('cathedral')==='old'
+      const basilica=old?(await import('./cathedral')).cathedral(length,estimates.towerSpacing,sillar.clone()):newBasilica(sillar)
       cathedralFrame.copy(origin.matrix).setPosition(origin.position.x,cathedralLift,origin.position.z)
       basilica.root.applyMatrix4(cathedralFrame)
       scene.add(basilica.root)
