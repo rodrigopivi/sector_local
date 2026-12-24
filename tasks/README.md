@@ -10,6 +10,8 @@ After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separa
 
 The optional [Blender workflow](BLENDER.md) begins with DCC_01 and DCC_02. These can proceed independently when owners are available. QA_32 reviews the San Francisco portal before wider adoption.
 
+[Speed, memory and steady pictures](OPTIMIZATION.md) keeps the state of the optimizations, their measurements and the next steps. Paused since 24 December 2026.
+
 The [GEO roadmap](GEOGRAPHY.md) starts with GEO_01, a source audit for the northern downtown pilot. It can proceed independently of QA_32.
 
 ## Start a session

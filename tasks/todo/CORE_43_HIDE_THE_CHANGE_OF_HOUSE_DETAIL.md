@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_26, DCC_27
 Priority: optional
-Owner: iris
+Owner: unassigned
 Writes: src/cities/arequipa/start.ts, src/lighting.ts, src/rain.ts, src/houseParts.ts, src/houseKit, src/cathedralModel/cathedral.ts, tests/core_43.test.mjs, tests/dcc_26.test.mjs, tests/core_40.test.mjs, tasks/evidence/CORE_43
 Blocked by: none
 
@@ -25,4 +25,4 @@ On the walk from Puente Bolognesi to the plaza he also saw houses flash, and dry
 
 ## Evidence and handoff
 
-Pending.
+Paused on 24 December 2026 at Rodrigo's request. The code is merged in main (`dc2bca23`) and Rodrigo tested it by hand. The full tests and the lap on both renderers have not been run on it, so the boxes stay open. See the [evidence](../evidence/CORE_43/README.md) and the [state of the optimizations](../OPTIMIZATION.md).
