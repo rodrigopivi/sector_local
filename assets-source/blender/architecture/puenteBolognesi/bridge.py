@@ -179,7 +179,8 @@ for plan in feet.values():
     loop_solid(s, grown(plan, .4), deep, ledge)
 box(s, p3[0]-1.1, p3[0]-.3, deep, ledge+.6, -half-.3, half+.3)
 s.add([(x, y, -half-.3) for x, y in ((p3[0]-1.1, deep), (p3[0]-1.1, ledge+.6), (p3[0]-.3, ledge+.6), (p3[0]-.3, deep))], [[0, 1, 2, 3]])
-box(s, west, arches[0][0]+.5, deep, ledge, -half, half)
+# The foot of the west end stands out 4 cm, clear of the planes of the wall (ENV_90).
+box(s, west-.04, arches[0][0]+.5, deep, ledge, -half-.04, half+.04)
 s.save('feet', 'concrete')
 
 # Low cones on the south side of two pillars.

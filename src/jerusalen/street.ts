@@ -72,7 +72,8 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
         drawDesign(m,g,s,h.wall,h)
         // Hold the mass back at the ends of a front, clear of the windows round the corner.
         const l=h.left?1.6:0,e=h.right?1.6:0,shift=(l-e)/2
-        m.box(x-4*nx+nz*shift,h.height/2-.15,z-4*nz-nx*shift,nx,nz,width-l-e,h.height,6,h.wash,'ashlar')
+        // The mass ends 1 cm short, out of the plane of the wall behind the windows (ENV_90).
+        m.box(x-4*nx+nz*shift,h.height/2-.15,z-4*nz-nx*shift,nx,nz,width-l-e-.02,h.height,6,h.wash,'ashlar')
         const low=Math.min(at(-width/2),at(width/2))-base-.3
         if(low<0)m.box(x-.41*nx,low/2,z-.41*nz,nx,nz,width,-low,1.18,0x998b7a)
         if(i%2)return

@@ -77,7 +77,7 @@ export function roadBarriers(){
   }
   box(0,.45,0,1.96,.085,.092,white)
   box(0,.94,0,1.98,.26,.095,white)
-  for(let i=-2;i<=2;i++)box(.37*i,.94,0,.177,.259,.101,red,-.56)
+  for(let i=-2;i<=2;i++)box(.37*i,.94,0,.177,.27,.101,red,-.56)
   const panel=mergeGeometries(parts)
   const finish=new MeshStandardMaterial({vertexColors:true,roughness:.62})
   const root=new Group()

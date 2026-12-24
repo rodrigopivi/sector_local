@@ -48,7 +48,7 @@ function enclose(m:Batch,has:(w:Wall)=>boolean,down=0){
       const t=(i+.5)/n,x=w.a.x+(w.b.x-w.a.x)*t,z=w.a.z+(w.b.z-w.a.z)*t,y=street(x,z)-down
       m.box(x-.4*w.nx,y+2.1,z-.4*w.nz,w.nx,w.nz,size+.04,4.5,.8,0xc9bfae,'ashlar')
       m.box(x-.4*w.nx,y+4.42,z-.4*w.nz,w.nx,w.nz,size+(n>1?.02:.1),.2,1,0xb9ae9b,'ashlar')
-      m.box(x-.39*w.nx,y+down+.3,z-.39*w.nz,w.nx,w.nz,size+.05,.8,.86,0x998b7a,'plinth')
+      m.box(x-.39*w.nx,y+down+.3,z-.39*w.nz,w.nx,w.nz,size+.09,.8,.86+.024*(i%2),0x998b7a,'plinth')
     }
   }
 }

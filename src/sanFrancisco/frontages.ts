@@ -276,7 +276,7 @@ function opening(W:Writer,o:Opening,tint:number,stone:boolean,r:()=>number){
   }else{
     // Windows and French doors: a glass light behind a timber frame.
     W.pane(u,mid,-.3,w-.1,h-.08,lit)
-    W.piece(u,mid,-.274,.08,h,0,wood)
+    W.piece(u,mid,-.26,.08,h,0,wood)
     if(o.kind==='french')W.piece(u,bottom+.5,-.27,w,.08,0,wood)
     else W.piece(u,bottom+h*.62,-.27,w,.07,0,wood)
     if(o.shutter)for(const sgn of [-1,1])W.raised(u+sgn*(w*.75+.04),mid,.06,w/2,h-.1,wood)

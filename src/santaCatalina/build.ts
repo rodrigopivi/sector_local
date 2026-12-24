@@ -81,11 +81,12 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
       }
       if(!cut&&pilot?.take(`santa/${s.sign}/${i}/${j}`,{x:s.x,z,nx:-s.sign,nz:0,width},settle,(m,g,signs,p)=>{
         facadeWriter(m,g,true,signs)(p.x,p.z,-s.sign,0,p.width,h,seed,true,0,wash)
-        m.box(p.x+s.sign*5,h/2-.1,p.z,-s.sign,0,p.width,h,8,tint??0xdecdb7,'ashlar')
+        m.box(p.x+s.sign*5,h/2-.1,p.z,-s.sign,0,p.width-.02,h,8,tint??0xdecdb7,'ashlar')
       }))continue
       front(s.x,z-cut/2,-s.sign,0,width-cut,h,seed,true,0,wash)
       // A recessed backing closes differences in neighbouring roof heights.
-      m.box(s.x+s.sign*5,h/2-.1,z-cut/2,-s.sign,0,width-cut,h,8,tint??0xdecdb7,'ashlar')
+      // The mass ends 1 cm short, out of the plane of the wall behind the windows (ENV_90).
+      m.box(s.x+s.sign*5,h/2-.1,z-cut/2,-s.sign,0,width-cut-.02,h,8,tint??0xdecdb7,'ashlar')
     }
     for(const dir of [-1,1]){
       const edge=dir===1?south:north
@@ -95,8 +96,11 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
       else{
         const gallery=i===1&&dir===1&&s.sign>0
         const cut=gallery?chamfer.cut:0
-        front(s.x+s.sign*(arm+cut)/2,edge,0,dir,arm-cut,gallery?9.1:6.7,21+i+dir,true,gallery?0:-s.sign*dir,
-          gallery?0xe89573:0xe2d0b5)
+        // Out of the planes of the front round the corner and of the street that goes on (ENV_90).
+        const clear=gallery?0:.03
+        front(s.x+s.sign*((arm+cut)/2+clear),edge-dir*clear/2,0,dir,arm-cut,gallery?9.1:6.7,21+i+dir,true,gallery?0:-s.sign*dir,
+          // Each shop keeps the trade and sign it had before the front moved.
+          gallery?0xe89573:0xe2d0b5,{z:edge-s.sign*clear/3,width:arm-cut})
         if(gallery){
           const x=s.x+cut/2,z=edge-cut/2,n=Math.SQRT1_2
           front(x,z,-n,n,cut*Math.SQRT2,9.1,18,true,0,0xe89573)

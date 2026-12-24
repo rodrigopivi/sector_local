@@ -26,7 +26,7 @@ const lot=inside([...ways.moral.slice(0,-1),[-388,-200],[-420,-153],[-440,-104],
 function hillside(m:Brush,g:Grove){
   const free:Level=(x,z)=>{const E=near('east',x,z);return Math.min(E.side>0?E.d-widths.park-.02:-1,behind(x,z)-.25,-251.8-x)}
   m.ground([-500,-251,north,-90],4,free,land,(x,z)=>lot(x,z)>0&&chance(Math.floor(x/9)*7+Math.floor(z/8)*3)<.4?0x9b9a68:earth,'road')
-  m.ground([-500,-251,-90,last+12],5,free,land,earth,'road')
+  m.ground([-500,-251,-90,last+12],5,free,(x,z)=>land(x,z)-.02,earth,'road') // Below the end of the first grid, which reaches a metre further (ENV_90).
   // The big squares cut off sharp corners. A band of earth under every edge closes what they leave open (ENV_89).
   const wide=1.5,band:Level=(x,z)=>{const E=near('east',x,z);return Math.min(E.side>0?E.d-widths.park+wide:-1,behind(x,z)+wide,-251.8-x,6-free(x,z))}
   m.ground([-500,-251,north,last+12],3.2,band,(x,z)=>Math.min(land(x,z),behind(x,z)<.3?street(x,z):Infinity,near('east',x,z).d<widths.park+.3?avenueStreet(x,z):Infinity)-.2,earth,'road')

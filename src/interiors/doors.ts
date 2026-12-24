@@ -170,7 +170,7 @@ export function buildCafe({place,door,live}:ReturnType<typeof openCafe>,scene:Ob
   // Side and back walls, straight from the plan. The two pieces beside the
   // door are the facade's own masonry.
   for(const w of place.walls)if(w.z+w.d<z1+.01)
-    shell.push(box(w.x-w.w,w.x+w.w,y-.1,roof,w.z-w.d,w.z+w.d,plaster,3))
+    shell.push(box(w.x-w.w,w.x+w.w,y-.1,ceiling,w.z-w.d,w.z+w.d,plaster,3))
   // Back of the street wall around the opening, and the ceiling.
   shell.push(box(x0,a,y-.1,ceiling,z1,face,plaster,3),box(b,x1,y-.1,ceiling,z1,face,plaster,3),
     box(a,b,stoneHead,ceiling,z1,face,plaster,3),

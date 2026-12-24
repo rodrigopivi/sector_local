@@ -56,9 +56,9 @@ function whiteHouse(m:Brush){
     const nx=k?-tz:tz,nz=k?tx:-tx
     const px=(s:number)=>corner[0]+tx*s,pz=(s:number)=>corner[1]+tz*s
     m.block(px(l/2)-nx*2.5,y-.3,pz(l/2)-nz*2.5,nx,nz,l,h+.3,5,white)
-    m.block(px(l/2)-nx*2.46,y-.3,pz(l/2)-nz*2.46,nx,nz,l+.08,1.05,5.08,black)
-    m.block(px(l/2)-nx*2.4,y+h-.3,pz(l/2)-nz*2.4,nx,nz,l+.2,.2,5.2,white)
-    m.block(px(l/2)-nx*2.3,y+h-.1,pz(l/2)-nz*2.3,nx,nz,l+.4,.16,5.4,0xdedad0)
+    m.block(px(l/2)-nx*2.5,y-.3,pz(l/2)-nz*2.5,nx,nz,l+.08,1.05,5.16,black)
+    m.block(px(l/2)-nx*2.5,y+h-.3,pz(l/2)-nz*2.5,nx,nz,l+.2,.2,5.4,white)
+    m.block(px(l/2)-nx*2.5,y+h-.1,pz(l/2)-nz*2.5,nx,nz,l+.4,.16,5.8,0xdedad0)
     for(const [s,kind] of holes){
       const x=px(s),z=pz(s),out=(d:number)=>[x+nx*d,z+nz*d] as const
       const box=(d:number,Y:number,w:number,tall:number,deep:number,tint:number,look:'wall'|'glass'|'lit'='wall')=>{const [a,b]=out(d);m.block(a,y+Y,b,nx,nz,w,tall,deep,tint,look)}
