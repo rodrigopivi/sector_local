@@ -2,19 +2,19 @@ import type {OpeningPlan} from './generative/architecture/block'
 import type {shopSigns} from './santaCatalina/shops'
 import {
   BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Mesh, PlaneGeometry,
-  MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, Uint16BufferAttribute, type Material,
+  MeshStandardMaterial, MeshStandardNodeMaterial, Uint8BufferAttribute, Uint16BufferAttribute, type Material, type Texture,
 } from 'three/webgpu'
-import { attribute, cameraPosition, diffuseColor, materialEmissive, uv, float, normalWorldGeometry, materialNormal, mix, normalViewGeometry, positionWorld, texture, vec2, vec3 } from 'three/tsl'
+import { attribute, cameraPosition, context, diffuseColor, materialEmissive, uv, float, normalWorldGeometry, materialNormal, mix, normalViewGeometry, positionView, positionWorld, texture, vec2, vec3 } from 'three/tsl'
 import { arcadeGrain } from './arcadeFinish'
 import { fixtures } from './fixtureLight'
 import { weathered } from './stone'
+import { cube, ways, type Form, type PartNodes, type Parts } from './houseParts'
 
 const washes=[0xeee4d4,0xd6b18a,0xfff9eb,0xbcb8aa,0xe0c3a5,0xe4ddd0]
 const trim=0xfff6e5, iron=0x292929
 const unit=new BoxGeometry()
 const pane=new PlaneGeometry()
-/** A part modelled in Blender (DCC_14): local metres, x along the wall, y up, z out. */
-export type Form={position:readonly number[],normal:readonly number[],index:readonly number[]}
+export type {Form} from './houseParts'
 export type StreetBatch=ReturnType<typeof streetBatch>
 type Infill='ashlar'|'pier'|'head'|'sill'|'plinth'|'surround'
 // The fourth finish byte stores a ledge distance (0–39 or 255) on
@@ -31,7 +31,8 @@ function spill(y:number,lightY:number){
 
 // Bake in street coordinates. Use world-scale UVs even on the narrow reveals.
 // Only the outward face is needed for glazing and thin joinery.
-export function streetBatch(detailed=false,glazing=false){
+// With `shared`, repeated parts are placed there once each instead (CORE_40).
+export function streetBatch(detailed=false,glazing=false,shared?:Parts){
   const finish:number[]=[]
   const xyz:number[]=[], rgba:number[]=[], normals:number[]=[], uv:number[]=[], indices:number[]=[]
   const color=new Color()
@@ -40,6 +41,10 @@ export function streetBatch(detailed=false,glazing=false){
     color.setHex(tint)
     const metal=tint===iron
     const wood=joinery.includes(tint) || tint===0x30231f
+    // Plain boxes are the commonest part of all. Cut stone keeps its own, because
+    // its shading follows the opening beside it, and so does wood under a lit fanlight.
+    if(shared && d && !infill && !slope && !lightY)return shared.place(cube,x,y,z,nx,nz,w,h,d,color.r,color.g,color.b,
+      tint===0xffdda2 ? lantern : metal ? forged : wood ? (w>h && tint!==0x30231f ? crossGrain : timber) : 255,ways.box)
     const geometry=d?unit:pane
     const {position,normal}=geometry.attributes
     // Both primitives use four vertices and six indices per flat face.
@@ -167,6 +172,7 @@ export function streetBatch(detailed=false,glazing=false){
     const first=xyz.length/3,{position:p,normal:n}=part
     color.setHex(tint)
     const cut={upright:timber,level:crossGrain,iron:forged,plain:255,relief:timber}[kind]
+    if(shared)return shared.place(part,x,y,z,nx,nz,wide,tall,1,color.r,color.g,color.b,cut,kind==='relief'?ways.relief:ways.form)
     for(let i=0;i<p.length;i+=3){
       const u=p[i]!*wide,Y=y+p[i+1]!*tall,v=p[i+2]!
       const a=n[i]!/wide,c=n[i+1]!/tall,b=n[i+2]!,length=Math.hypot(a,b,c)
@@ -197,9 +203,10 @@ export function streetBatch(detailed=false,glazing=false){
 
 // Keep courses continuous across separate piers, lintels and corner returns.
 // The dimensions are provisional. Fade narrow seams before they alias.
-export function coursedStone(source:MeshStandardMaterial){
+// `parts` draws the shared parts of houseParts.ts with the same finish.
+export function coursedStone(source:MeshStandardMaterial,parts?:PartNodes){
   const wall=weathered(source)
-  const finish=attribute('stoneFinish','vec4')
+  const finish=parts?parts.finish:attribute('stoneFinish','vec4')
   const p=positionWorld
   const across=p.x.add(p.z)
   // Uprights have only bed joints. The low base is a single course.
@@ -239,7 +246,7 @@ export function coursedStone(source:MeshStandardMaterial){
   // Sample stone maps outside divergent branches to preserve derivatives.
   const mask=fitted.select(1,0)
   wall.colorNode=mix(masonry,metal.select(metalTone,wood),mask)
-  wall.normalNode=mix(materialNormal,normalViewGeometry,mask)
+  wall.normalNode=mix(parts?carved(source.normalMap!,parts.uv,wall.normalScale):materialNormal,normalViewGeometry,mask)
   wall.roughnessNode=mix(wall.roughnessNode!,metal.select(grain.mul(.19).add(.39),fibers.mul(.16).add(.56)),mask)
   wall.metalnessNode=metal.select(.54,0)
   // Warm indirect light stays inside the opening. A weaker street
@@ -250,7 +257,25 @@ export function coursedStone(source:MeshStandardMaterial){
   const edge=normalWorldGeometry.y.max(0).mul(.28).add(.045)
   const bounce=diffuseColor.rgb.mul(pool.add(fitted.select(.065,0)))
   wall.emissiveNode=bounce.add(metal.select(edge.mul(.16),0)).add(tag.sub(lantern).abs().lessThan(.5).select(3,0)).mul(vec3(1,.57,.26)).mul(fixtures)
+  if(parts){
+    // These parts have neither picture coordinates nor colours of their own.
+    const getUV=()=>parts.uv
+    wall.positionNode=parts.position
+    wall.vertexColors=false
+    wall.colorNode=vec3(context(wall.colorNode,{getUV})).mul(parts.colour)
+    wall.roughnessNode=context(wall.roughnessNode,{getUV})
+    if(source.aoMap)wall.aoNode=texture(source.aoMap,parts.uv).r
+  }
   return wall
+}
+/** Three's own normal mapping reads the picture coordinates of the mesh. The same sums with others. */
+function carved(map:Texture,st:PartNodes['uv'],{x,y}:{x:number,y:number}){
+  const q0=positionView.dFdx(),q1=positionView.dFdy(),a=st.dFdx(),b=st.dFdy(),n=normalViewGeometry
+  const p1=q1.cross(n),p0=n.cross(q0)
+  const T=p1.mul(a.x).add(p0.mul(b.x)),B=p1.mul(a.y).add(p0.mul(b.y))
+  const most=T.dot(T).max(B.dot(B)),scale=most.equal(0).select(0,most.inverseSqrt())
+  const bump=texture(map,st).xyz.mul(2).sub(1)
+  return T.mul(scale).mul(bump.x.mul(x)).add(B.mul(scale).mul(bump.y.mul(y))).add(n.mul(bump.z)).normalize()
 }
 
 // A shallow recess behind the pane. Project the sightline onto a warm
