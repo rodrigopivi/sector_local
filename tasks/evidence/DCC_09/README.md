@@ -86,6 +86,10 @@ node tasks/evidence/DCC_09/study.mjs shoot DIST OUT [night] [webgl] [old] [only=
 node tasks/evidence/DCC_09/compare.mjs SHOTS
 ```
 
+## Tests
+
+The ten tests of `tests/dcc_09.test.mjs` pass. The full unit run gave 1,248 tests: 1,236 passed, 4 failed, 0 cancelled, 8 skipped. The four failures were all in `tests/capture.test.mjs`, which opens a built `dist` that this worktree did not have. After `npm run build` that file passed, 7 of 7. The full run was not repeated.
+
 ## What DCC_27 must change
 
 1. Split `buildNave()` out of `cathedral()` in `src/cathedral.ts`; the new model holds no nave.
