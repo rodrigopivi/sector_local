@@ -24,8 +24,9 @@ type Way=typeof ways[keyof typeof ways]
 export const sharedParts=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('parts')!=='baked'
 
 /** Metres from a house. Up to `near` it shows full parts, beyond `from` nothing smaller than `least` in every direction.
- * `slack` keeps a house from changing back and forth. */
-export const far={near:12,from:50,least:.25,slack:1.5}
+ * `slack` keeps a house from changing back and forth.
+ * CORE_43. At 12 m the change was seen while walking: flat bars of the simple grilles vanish along the street. At 30 m it is not. */
+export const far={near:30,from:50,least:.25,slack:1.5}
 
 const quads=6,corners=quads*4,texels=corners*2,width=1024
 /** Room for 1,134 pieces. The parts of DCC_06, DCC_14 and DCC_15 take 1,076 if all are used. */

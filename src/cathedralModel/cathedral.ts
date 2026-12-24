@@ -97,7 +97,7 @@ function shape(name:string,where:Matrix4=new Matrix4()){
 /** Parts drawn as shared copies: name and how far away they are still drawn, in metres. All others join one mesh, which saves draws. */
 export const shared:Readonly<Record<string,number>>={capital:Infinity,'capital-small':Infinity,'column-low':Infinity,'column-high':Infinity,'column-belfry':Infinity,dentil:110,rail:Infinity}
 /** Beyond this distance from the front the great capitals are drawn in the lighter shape. */
-export const capitalReach=55
+export const capitalReach=80
 /** The whole outside, standing on the platform like the group of src/cathedral.ts. It holds no nave. */
 export function cathedralModel(source:MeshStandardMaterial){
   const root=new Group(),stoneOf=source.clone()
