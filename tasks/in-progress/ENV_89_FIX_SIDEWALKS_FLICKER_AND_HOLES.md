@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_39
 Priority: optional
 Owner: iris
-Writes: src/plaza.ts, src/terraces.ts, src/stone.ts, src/traversal.ts, src/portales.ts, src/arcades, src/passageLayout.ts, src/passageDining.ts, src/crossStreets, src/sanFrancisco, src/santaCatalina, src/mercaderes, src/jerusalen/layout.ts, src/jerusalen/build.ts, src/moran, src/grau, src/bolivar, src/chili, src/villalba, src/marina, src/casaMoral, src/sanAgustin, src/bridge, src/paving, assets-source/blender/architecture/casaMoral, assets-source/blender/architecture/santaCatalina, assets-source/blender/architecture/puenteGrau, tools/blender/casaMoral, tools/blender/santaCatalina, tools/blender/puenteGrau, tools/ground, tests/env_89.test.mjs, tasks/evidence/ENV_89
+Writes: src/plaza.ts, src/terraces.ts, src/stone.ts, src/traversal.ts, src/portales.ts, src/arcades, src/passageLayout.ts, src/passageDining.ts, src/crossStreets, src/sanFrancisco, src/santaCatalina, src/mercaderes, src/jerusalen/layout.ts, src/jerusalen/build.ts, src/moran, src/grau, src/bolivar, src/chili, src/villalba, src/marina, src/casaMoral, src/sanAgustin, src/bridge, src/paving, assets-source/blender/architecture/casaMoral, assets-source/blender/architecture/santaCatalina, assets-source/blender/architecture/puenteGrau, tools/blender/casaMoral, tools/blender/santaCatalina, tools/blender/puenteGrau, tools/ground, tools/geo/streets, tests/env_89.test.mjs, tests/geo_05.test.mjs, tests/passage.test.mjs, tests/santaCatalina.test.mjs, tests/streetJoins.test.mjs, tests/mercaderesLayout.test.mjs, tests/crossStreets.test.mjs, tests/bicycle.test.mjs, tasks/evidence/ENV_89
 Blocked by: none
 
 ## Outcome
@@ -58,7 +58,7 @@ The doors, windows and bases of the generated houses belong to DCC_26 while that
 
 - [ ] A list with every picture: exact place, cause, and fixed, already fixed or not a fault. The same camera before and after for each.
 - [ ] A tool goes over every street and reports sidewalks that are missing, end short or have a stepped edge, kerbs across a road, and gaps between walls. It finds the faults above in the old version and none in the new, apart from listed exceptions.
-- [ ] A tool finds surfaces that lie in the same place in walls, doors and bases of all generated houses and Blender models. None is left that shows within 30 m. Look especially at door and window frames.
+- [ ] A tool finds surfaces that lie in the same place in walls, doors and bases of all generated houses and Blender models. None is left at the places in the pictures. DCC_26 clears the houses with their door and window frames, and ENV_90 the rest of the city.
 - [ ] Walking, cycling, collision, rain and people's routes still work at the corners that changed. Day and night on both renderers.
 - [ ] Report memory and triangles before and after. State whether a phone was used. Run npm test.
 

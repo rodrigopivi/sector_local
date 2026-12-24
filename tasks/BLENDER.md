@@ -36,7 +36,7 @@ The phone test of 24 December 2026 can change the order.
 | [DCC_06](done/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
 | [DCC_07](todo/DCC_07_GENERATE_MODULAR_COLONIAL_FACADES.md) | DCC_06, GEN_13 | Generate modular colonial facades |
 | [DCC_08](done/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SZ_01 | Prototype the San Francisco church portal |
-| [DCC_09](todo/DCC_09_REFINE_CATHEDRAL_ARCHITECTURAL_DETAILS.md) | DCC_06, ENV_10, ENV_13 | Refine Cathedral architectural details |
+| [DCC_09](done/DCC_09_REFINE_CATHEDRAL_ARCHITECTURAL_DETAILS.md) | DCC_06, ENV_10, ENV_13 | Refine Cathedral architectural details |
 | [DCC_10](todo/DCC_10_BUILD_SANTA_CATALINA_CLOISTER_MODULES.md) | DCC_06, ENV_47, REF_07 | Build Santa Catalina cloister modules |
 | [DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) | QA_32, GEN_39, GEN_41 | Verify rig and animation interchange |
 | [DCC_12](todo/DCC_12_VERIFY_VEHICLE_AND_PROP_INTERCHANGE.md) | QA_32, VEH_04, GEN_08 | Verify vehicle and prop interchange |
