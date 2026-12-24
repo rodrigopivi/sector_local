@@ -13,10 +13,10 @@ Before the first drop falls, the game places drops over the whole city, a little
 
 ## Acceptance
 
-- [ ] The first drops fall within about 2 s of the button on a laptop, on both renderers, in the square and by the river. Report the time before and after.
-- [ ] Rain covers the same places as before, none under a roof, and none missing while walking, cycling or jumping to another place.
-- [ ] Report the memory of the drops and the longest frame while it starts. State that no phone was used. Run npm test.
+- [x] The first drops fall within about 2 s of the button on a laptop, on both renderers, in the square and by the river. Report the time before and after.
+- [x] Rain covers the same places as before, none under a roof, and none missing while walking, cycling or jumping to another place.
+- [x] Report the memory of the drops and the longest frame while it starts. State that no phone was used. Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Tested revision `a6b7728`. See [the evidence](../evidence/CORE_37/README.md). No phone was used.
