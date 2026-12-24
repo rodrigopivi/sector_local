@@ -13,7 +13,7 @@ import {openedBolivar} from './bolivar/mode'
 import {bolivarRoutes,bolivarWalkers} from './bolivar/walkers'
 import {cathedralLift} from './elevations'
 import {
-  type BufferGeometry,
+  BufferGeometry,
   Bone, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
   Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
 } from 'three/webgpu'
@@ -1076,7 +1076,11 @@ export interface Options{
   onShared?:(data:M.Data|undefined)=>void
   /** Baked body data. Without it the browser fetches residents.bin. */
   data?:M.Data
-  onLoad?:(status:'ready'|'failed')=>void}
+  onLoad?:(status:'ready'|'failed')=>void
+  /** CORE_38. Only people within `make` metres of the camera have a body, and lose it past `drop`. Without it everybody keeps one. */
+  keep?:{make:number,drop:number}
+  /** Called just before the shapes of a person are given back. */
+  onDrop?:(geometry:BufferGeometry)=>void}
 
 /**
  * Residents: two draw calls each (face and clothing atlases), skinned to
@@ -1124,17 +1128,26 @@ export function pedestrians(options:Options={}){
   /** Body language of those who are talking or have just stopped. */
   const talkers=new Map<number,ReturnType<typeof createTalker>>()
   const support=(x:number,z:number,dirX:number,dirZ:number,y:number)=>footSupport(surface,x,z,dirX,dirZ,y)
+  // Three r180 never lets go of a mesh that was drawn with a shared material.
+  // So the meshes and their bone buffers are used again for the next person.
+  const spare:SkinnedMesh[]=[]
   function add(i:number,data:M.Data){
     const {rig,geometry}=residentMesh(data,wear.look(i))
     wear.finish(i,geometry)
     compactGeometry(geometry)
-    const mesh=new SkinnedMesh(geometry,materials)
+    const used=spare.pop()
+    const mesh=used??new SkinnedMesh(geometry,materials)
     mesh.name='resident'
     mesh.frustumCulled=false
     mesh.castShadow=false
     mesh.receiveShadow=true
     mesh.add(rig.root)
-    mesh.bind(new Skeleton(rig.bones),new Matrix4())
+    if(used){
+      used.geometry=geometry
+      used.skeleton.bones=rig.bones
+      used.skeleton.boneInverses=[]
+      used.skeleton.calculateInverses()
+    }else mesh.bind(new Skeleton(rig.bones),new Matrix4())
     const p=sim.people[i]!
     if(p.pushchair){
       const cart=stroller(p.look.height,p.pushchair)
@@ -1144,6 +1157,52 @@ export function pedestrians(options:Options={}){
     rigs[i]=rig;meshes[i]=mesh
     root.add(mesh)
     pose(sim.people[i]!,i,0)
+  }
+  function drop(i:number){
+    const mesh=meshes[i]!
+    root.remove(mesh)
+    options.onDrop?.(mesh.geometry)
+    mesh.geometry.dispose()
+    carts.get(i)?.dispose()
+    carts.delete(i);talkers.delete(i)
+    mesh.clear()
+    // Do not hold on to the arrays while the mesh waits.
+    mesh.geometry=nobody
+    rigs[i]=meshes[i]=undefined
+    spare.push(mesh)
+  }
+  const nobody=new BufferGeometry()
+  let stock:M.Data|undefined
+  const away=(i:number)=>{const p=sim.people[i]!;return eye.distanceTo(spot.set(p.x,p.y,p.z))}
+  /** The nearest person who should have a body and has none. */
+  function missing(){
+    let best=-1,least=options.keep?.make??Infinity
+    for(let i=0;i<n;i++){
+      if(meshes[i]||sim.people[i]!.gone)continue
+      const d=away(i)
+      if(d<least){least=d;best=i}
+    }
+    return {i:best,d:least}
+  }
+  let rest=0
+  /** One body in a frame, and then as long a pause as it took. After a jump, those in view come faster. */
+  function follow(){
+    if(!stock||!options.keep)return false
+    for(let i=0;i<n;i++)if(meshes[i]&&away(i)>options.keep.drop)drop(i)
+    const began=performance.now()
+    if(began<rest)return false
+    let changed=false
+    for(;;){
+      const {i,d}=missing()
+      if(i<0)break
+      add(i,stock)
+      write(i,sim.people[i]!,view)
+      changed=true
+      const now=performance.now()
+      if(d>options.keep.make*.8||now-began>10){rest=options.paced?.()?now+now-began:0;break}
+    }
+    if(changed)shadow.instanceMatrix.needsUpdate=true
+    return changed
   }
   function pose(p:typeof sim.people[number],i:number,dt:number,skip=false){
     const rig=rigs[i]
@@ -1295,8 +1354,17 @@ export function pedestrians(options:Options={}){
       // as each short batch took, or it stutters until the last one stands
       // there. Elsewhere the order is fixed, so that captures repeat exactly.
       const paced=options.paced?.()??false
-      const waiting=Array.from({length:n},(_,i)=>i),away=(i:number)=>eye.distanceToSquared(spot.set(sim.people[i]!.x,sim.people[i]!.y,sim.people[i]!.z))
+      const waiting=Array.from({length:n},(_,i)=>i)
       let began=performance.now()
+      let shared=false
+      if(options.keep){
+        // The game may wait for one body before its first frame, and only that
+        // frame tells where the player is.
+        add(0,data)
+        options.onShared?.(data)
+        shared=true
+        while(!watched&&!signal.aborted)await nextFrame()
+      }
       while(waiting.length){
         const spent=performance.now()-began
         if(!paced && waiting.length<n)await new Promise(resolve=>setTimeout(resolve,0))
@@ -1309,12 +1377,18 @@ export function pedestrians(options:Options={}){
         if(signal.aborted)return
         let next=0
         if(paced && watched && waiting.length<n)for(let k=1;k<waiting.length;k++)if(away(waiting[k]!)<away(waiting[next]!))next=k
-        const i=waiting.splice(next,1)[0]!
+        let i=waiting.splice(next,1)[0]!
+        if(options.keep){
+          i=missing().i
+          if(i<0)break
+        }
         add(i,data)
-        if(i===0)options.onShared?.(data)
+        if(!shared)options.onShared?.(data)
+        shared=true
         write(i,sim.people[i]!,view)
         shadow.instanceMatrix.needsUpdate=true
       }
+      stock=data
       complete()
     }catch(error){
       if(signal.aborted)return
@@ -1324,7 +1398,8 @@ export function pedestrians(options:Options={}){
     }
   }
   if(options.data){
-    for(let i=0;i<n;i++)add(i,options.data)
+    if(options.keep)stock=options.data
+    else for(let i=0;i<n;i++)add(i,options.data)
     options.onShared?.(options.data)
     complete()
   }else if(typeof document!=='undefined'){
@@ -1343,6 +1418,8 @@ export function pedestrians(options:Options={}){
     blocks:sim.blocks,
     rigs,
     meshes,
+    /** Face and clothing. They stay while people come and go. */
+    materials,
     get ready(){return ready},
     evacuate:sim.evacuate,
     /** San Francisco crossing occupancy and holds for ART_19 (see crowdSimulation). */
@@ -1364,6 +1441,7 @@ export function pedestrians(options:Options={}){
           frustum.intersectsSphere(sphere.set(point,1.2))
         eye.copy(camera.position);watched=true
       }
+      const arrived=follow()
       // Without a walking player (the guided tour) residents settle into a
       // standing or seated pose within 1.5 s and then hold it, so tour views
       // repeat exactly. Evacuation always runs to completion.
@@ -1377,11 +1455,11 @@ export function pedestrians(options:Options={}){
           mesh.visible=!p.gone && view(p)
           if(mesh.visible && stale[i])pose(p,i,0)
         })
-        return false
+        return arrived
       }
       const moving=sim.update(dt,player,visible,still)
       if(moving)draw(Math.min(Math.max(dt,0),.1))
-      return moving
+      return moving||arrived
     },
     dispose(){
       controller.abort()
@@ -1394,7 +1472,7 @@ export function pedestrians(options:Options={}){
       map?.dispose()
       ;(shadow.material as MeshBasicMaterial).dispose()
       shadow.dispose()
-      for(const mesh of meshes)mesh?.skeleton.dispose()
+      for(const mesh of [...meshes,...spare])mesh?.skeleton.dispose()
     },
   }
 }
