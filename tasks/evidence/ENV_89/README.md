@@ -44,7 +44,7 @@ The screenshots are of 23 December, 12:48 to 19:42. They stay outside the reposi
 
 `tools/ground/coplanar.mjs` reads the finished city and lists faces that lie in the same place, look the same way and can be seen.
 
-It was tried on the old version first. It finds the corner of San Agustín and the wall ends on the Moral climb there. In the new version the corner of San Agustín is gone from the list, and the free end on Moral is gone in part. It does not find the pier at the convent, where both faces are one stone, so a clean list is no proof for faces of equal colour.
+It was tried on the old version first. It finds the corner of San Agustín and the wall ends on the Moral climb there. In the new version the corner of San Agustín is gone from the list. One wall end on Moral stays in it, at (−263, −185): it lies inside the house next to it, which is longer than the 12 m the search looked along. It does not find the pier at the convent, where both faces are one stone, so a clean list is no proof for faces of equal colour.
 
 **The rest of the city is not clean.** On the new version, before the house parts of DCC_26, it lists 6,055 places with 1,600 m². Not all of them flicker: some have almost the same colour, some are roofs nobody can walk above, some stand where nobody can go. Largest groups:
 

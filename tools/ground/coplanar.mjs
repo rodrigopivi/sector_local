@@ -116,7 +116,7 @@ try{
         }
       }
       // A place shows when a line leaves it, straight or aslant, with 1.2 m of free air before it.
-      // If the first face it meets within 12 m is seen from behind, the place lies inside something solid.
+      // If the first face it meets within 20 m is seen from behind, the place lies inside something solid.
       const cell=p=>cells.get(p.map(v=>Math.floor(v/SIZE)).join())??[]
       const meets=(o,d,{A,B,C})=>{
         const e=B.map((v,k)=>v-A[k]),f=C.map((v,k)=>v-A[k]),x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
@@ -124,7 +124,7 @@ try{
         const t=o.map((v,k)=>v-A[k]),u=dot(t,p)/det;if(u<0||u>1)return
         const q=x(t,e),v=dot(d,q)/det;if(v<0||u+v>1)return
         // A wall that touches this one from the other side covers it, so it counts from the place itself.
-        const s=dot(f,q)/det,front=dot(d,x(e,f))<0;if(s>(front?-.002:.004)&&s<12)return {s,front}
+        const s=dot(f,q)/det,front=dot(d,x(e,f))<0;if(s>(front?-.002:.004)&&s<20)return {s,front}
       }
       const shows=({exact:at,n})=>{
         const from=at
@@ -134,7 +134,7 @@ try{
           // Undersides are often left out, so a line that goes down from a wall says nothing.
           if(Math.abs(n[1])<.7&&e[1]<-.5)return false
           const near=new Set();let first
-          for(let s=0;s<=12;s+=.6)for(const [T] of cell(at.map((v,k)=>v+e[k]*s)))near.add(T)
+          for(let s=0;s<=20;s+=.6)for(const [T] of cell(at.map((v,k)=>v+e[k]*s)))near.add(T)
           for(const T of near){const hit=meets(from,e,T);if(hit&&(!first||hit.s<first.s))first=hit}
           return !first||first.front&&first.s>1.2
         })
