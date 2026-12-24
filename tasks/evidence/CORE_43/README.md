@@ -1,47 +1,45 @@
-# CORE_43 • Hide the change of house detail
+# CORE_43 • Flashing houses, dry streets and a reflection that went out
 
-24 December 2026
+24 December 2026. **The card is still open: the full tests and the long lap have not been run on this version.** Rodrigo asked to skip them for now and tests by hand.
 
-Rodrigo saw buildings change some details when walking or running towards them.
+Rodrigo saw house details change when walking or riding towards them, houses flash on the way from Puente Bolognesi to the plaza, dry ground there in the rain, and a reflection that vanished on the way down to La Marina.
 
-**Cause.** A house with Blender parts drew its simple parts beyond 12 m and changed all of them at once at that point. The bars of the simple window grilles are flat, so they vanish or merge into odd shapes when seen along the street, which is how a player walks. At 12 m that is plain to see.
+## Causes and changes
 
-![The same window at about 15 m, simple and full](grille.jpg)
+| Seen | Cause | Change |
+|---|---|---|
+| Details change nearby | A house changed all its parts at 12 m. The bars of the simple grilles are flat and vanish along the street | Full parts to 120 m on high quality, 50 m on medium, 30 m on low quality and phones. The Cathedral's large capitals change at 80 m, not 55 m |
+| Grilles and railings flash | The city was drawn with one sample per pixel | Four samples per pixel on computers. Phones and low quality go without |
+| Dry streets west of the plaza | The wet materials did not know those streets | `openAreas` in `src/rain.ts`. A test compares rain and wet ground over the whole city |
+| Reflection goes out on the way down | The mirror lay at the level of the plaza and stops when the camera is below it | The mirror follows the height and slope of the street |
 
-**Change.** Houses now change at 30 m. The large column tops of the Cathedral change at 80 m from its front, not 55 m. All qualities use the same distances. Nothing new is loaded: both versions were already in memory.
+![Bolognesi without smoothing, with it on WebGPU, and on WebGL 2](edges.jpg)
 
-## How visible is the change
+![Moral on the way down, after the change](descent.jpg)
 
-Share of the picture that differs when the houses in the next 8 m change, 1280 × 720, WebGPU, high quality, from the middle of the street. `pops.mjs` measures it.
+![One grille about 15 m away, simple and full](grille.jpg)
 
-| View | At 12 m | 20 m | 30 m | 40 m |
-|---|---:|---:|---:|---:|
-| Ugarte | 0.41 % | 0.18 % | 0.00 % | 0.03 % |
-| Bolívar | 0.26 % | 0.03 % | 0.01 % | 0.01 % |
-| Jerusalén | 0.18 % | 0.14 % | 0.07 % | 0.05 % |
-| San Agustín | 0.00 % | 0.03 % | 0.06 % | 0.02 % |
-| Zela, Cruz Verde, north | 0.00 % | to 0.08 % | to 0.02 % | to 0.01 % |
+## Measured, laptop only
 
-Jerusalén differs by 0.05 % between two pictures of the same thing. The view of Moral moved by itself (1 %) and cannot be used. The second change, at 50 m, was at most 0.03 %, so it stays.
+- **Blinking** of the houses ahead on Bolognesi (`blink.mjs`): 31,357 without smoothing, 11,340 with it on WebGPU, 11,125 on WebGL 2.
+- **Frames per second** (`speed.mjs`, detail at 30 m, camera standing still, limit of 60): 56 to 59 for the version before, 58 to 60 with and without smoothing. The version with 120 m was not measured.
+- **Triangles** in ten views against 12 m: 50 m adds 0 to 12 %, 120 m adds 2 to 41 % with about 10 % in the middle, always full adds 5 to 83 %.
+- **Lap of CORE_39** on WebGPU, phone settings, with detail at 30 m: triangles 2.89 to 2.98 M (median), peak memory 229 and 224 MB, no frame over 100 ms. WebGL 2 was not run.
+- **Memory of smoothing**, calculated and not measured: 44 bytes per pixel, about 150 MB at 2592 × 1293.
 
-Cathedral, column tops: 0.27 % at 40 m, 0.16 % at 55 m, about 0.1 % at 70 m. From 70 m on, the picture itself moves by up to 0.4 %, so larger distances are not certain. `cathedral.mjs` measures it.
+`pops.mjs` measures the change of one house at walking pace. It found under 0.1 % of the picture in most streets at 30 m, and Rodrigo still saw the change at 50 m when riding. So it does not tell what a player notices at speed.
 
-## Cost
+## Not done
 
-@LAP@
+- Full unit and browser tests, and the lap on both renderers.
+- A phone.
+- The road of La Marina has its own asphalt and stays dry.
 
-## Tests
+## Compare
 
-@TESTS@
+`?detail=full`, `?detail=simple`, `?detail=12` (any metres), `?edges=off`.
 
-## Not changed
-
-- Rooms of open shops appear at 48 m. This was not measured.
-- No phone was used.
-
-## Repeat
-
-`pops.mjs` needs a build where `far` of `src/houseParts.ts` can be changed. Add this line to the end of that file for the build only:
+`pops.mjs` needs a build where `far` of `src/houseParts.ts` can be changed. Add this line to the end of that file for that build only:
 
 ```
 if(typeof window!=='undefined')(window as unknown as {__far:unknown}).__far=far
