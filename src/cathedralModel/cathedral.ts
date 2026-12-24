@@ -17,10 +17,10 @@ export const places=data.places as Place[]
 const stone=255,joinery=128,metal=192
 /** Tint, height of a course in centimetres, how dirty it gets, how strong its upright joints are, and the byte that tells the game's stone what it is. */
 const tints:Record<Finish,readonly [number,number,number,number,number]>={
-  wall:[0xdddad4,46,1,1,stone],dressed:[0xe6e3dc,0,.8,0,stone],drum:[0xe2dfd8,64,1,0,stone],carving:[0xece9e2,0,.6,0,stone],
-  cream:[0xebeadf,0,.3,0,stone],creamcut:[0xf0efe5,0,.3,0,stone],dark:[0x15140f,0,0,0,stone],base:[0x8d8a86,0,1,0,stone],
-  roof:[0xb9b3a8,0,1,0,stone],spire:[0xd3dccb,0,.35,0,stone],copper:[0x6f9d90,0,.5,0,stone],bronze:[0x3a2f28,0,.2,0,stone],
-  iron:[0x1f2224,0,0,0,metal],wood:[0xa56a35,0,0,0,joinery],
+  wall:[0xd6d3cd,46,1,1,stone],dressed:[0xe6e3dc,0,.8,0,stone],drum:[0xe2dfd8,64,1,0,stone],carving:[0xece9e2,0,.6,0,stone],
+  cream:[0xebeadf,0,.3,0,stone],creamcut:[0xf0efe5,0,.3,0,stone],dark:[0x15140f,0,0,0,stone],base:[0xa9a6a2,0,1,0,stone],
+  roof:[0xb9b3a8,0,1,0,stone],spire:[0xd9dcd3,0,.35,0,stone],copper:[0x6f9d90,0,.5,0,stone],bronze:[0x64564b,0,.2,0,stone],
+  iron:[0x1f2224,0,0,0,metal],wood:[0x70502f,0,0,0,joinery],
 }
 /** Courses, pits, damp and the lamps of the night, drawn in the shader. They cost no triangles. */
 function masonry(source:MeshStandardMaterial){
@@ -43,7 +43,7 @@ function masonry(source:MeshStandardMaterial){
   const pits=pit(.085,.45).max(pit(.04,.5)).mul(tone.mul(1.1).add(.25).min(1)).mul(.42).mul(dirt).mul(coursed)
   const local=modelWorldMatrixInverse.mul(vec4(positionWorld,1)).xyz,n=normalWorldGeometry
   const damp=local.y.sub(grain.mul(.7)).smoothstep(.2,1.9).oneMinus().mul(n.y.smoothstep(.5,.8).oneMinus())
-  const blocks=mix(float(1),tone.sub(.5).mul(.17).add(1),near.mul(coursed)).mul(mix(float(1),mix(float(.6),float(1.16),upright),seam.mul(near).mul(coursed)))
+  const blocks=mix(float(1),tone.sub(.5).mul(.27).add(1),near.mul(coursed)).mul(mix(float(1),mix(float(.6),float(1.16),upright),seam.mul(near).mul(coursed)))
   // Rain runs down from the ledges, and lichen darkens what looks up.
   const streak=texture(arcadeGrain,vec2(metres.x.mul(.11),metres.y.mul(.006))).r.smoothstep(.45,.95).mul(n.y.abs().smoothstep(.3,.6).oneMinus())
   const worn=mix(float(1),grain.mul(.22).add(.91).mul(cloud.mul(.2).add(.9)).mul(damp.mul(.34).oneMinus()).mul(streak.mul(.16).oneMinus()).mul(n.y.smoothstep(.4,.9).mul(.2).oneMinus()),dirt)
@@ -56,11 +56,13 @@ function masonry(source:MeshStandardMaterial){
   // Night: warm lamps stand on the platform and on each cornice and light the storey above them.
   // The lanterns of the towers are colder. Read from the open night photographs.
   const rise=(from:number,fall:number)=>local.y.sub(from).max(0).mul(-fall).exp().mul(local.y.greaterThan(from).select(1,0))
-  const pool=local.x.div(4.3).fract().sub(.5).abs().mul(2).pow(2).mul(.55).add(.45)
+  const pool=local.x.div(4.3).fract().sub(.5).abs().mul(2).pow(2).mul(.75).add(.25)
   const front=local.z.greaterThan(-1).select(1,0).mul(n.y.smoothstep(.5,.9).oneMinus())
-  const storeys=rise(.2,.26).mul(local.y.lessThan(9.6).select(1,0)).add(rise(9.7,.3).mul(local.y.lessThan(16.8).select(1,0))).add(rise(16.9,.45).mul(.8))
+  // The second row stands on the middle cornice. The arches have no such ledge, and tall columns pass it, so it comes in softly.
+  const ledge=local.y.smoothstep(9.6,10.7).mul(local.z.smoothstep(1.7,2).oneMinus())
+  const storeys=rise(.2,.3).mul(local.y.smoothstep(8.2,9.8).oneMinus().max(local.z.smoothstep(1.7,2))).add(rise(9.7,.36).mul(ledge).mul(local.y.lessThan(16.8).select(1,0))).add(rise(16.9,.45).mul(.8))
   const tower=rise(16.9,.16).mul(.55).add(rise(32.3,.22).mul(.7)).mul(local.z.lessThan(2.2).select(1,0))
-  const glow=vec3(1,.56,.22).mul(storeys.mul(pool).mul(front).mul(1.15)).add(mix(vec3(1,.6,.28),vec3(.75,.88,1),local.y.smoothstep(24,30)).mul(tower))
+  const glow=vec3(1,.62,.3).mul(storeys.mul(pool).mul(front).mul(1.25)).add(mix(vec3(1,.6,.28),vec3(.75,.88,1),local.y.smoothstep(24,30)).mul(tower))
   wall.emissiveNode=vec3(wall.emissiveNode!).add(ours.select(shade.mul(glow).mul(open).mul(fixtures),vec3(0,0,0)))
   return wall
 }

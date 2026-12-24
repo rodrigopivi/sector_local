@@ -59,7 +59,7 @@ try{
     if(has('night'))await page.getByText('Noche',{exact:true}).first().click()
     if(has('old'))await page.evaluate(()=>window.__game.study.show(false))
     await page.addStyleTag({content:'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}'})
-    await page.waitForTimeout(3000)
+    await page.waitForTimeout(has('night')?18000:3000)
     for(const [name,view] of Object.entries(views)){
       if(only&&!only.includes(name))continue
       await page.setViewportSize({width:view.size[0],height:view.size[1]})

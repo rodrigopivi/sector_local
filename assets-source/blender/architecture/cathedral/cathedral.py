@@ -310,7 +310,7 @@ def curved(x, half, y, zw, rise):
     r = (half*half+rise*rise)/(2*rise)
     a = [(-half+2*half*i/12) for i in range(13)]
     path = [(x+u, y+(r*r-u*u)**.5-(r-rise)) for u in a]
-    plate(cream, zw+.2, path[::-1]+[(x-half, y-.001)] if False else [(x-half, y-.02), (x+half, y-.02)]+path[::-1][1:-1])
+    plate(cream, zw+.2, [(x-half, y-.02), (x+half, y-.02)]+path[::-1][1:-1])
     rake(cream, path, [(-.05, zw+.2), (-.05, zw+.3), (.05, zw+.36), (.06, zw+.46), (.2, zw+.5), (.21, zw)])
 
 
@@ -525,8 +525,7 @@ def shell():
     # Terrace: flat, with the long low swell of the vault under it.
     w, e = side_x-.15, end_x
     roofs.add([(-w, roof_y, rear), (-w, roof_y, -6.65), (w, roof_y, -6.65), (w, roof_y, rear), (-e, roof_y, -6.65), (-e, roof_y, -.5), (e, roof_y, -.5), (e, roof_y, -6.65)], [[0, 1, 2, 3], [4, 5, 6, 7]])
-    grid(roofs, [[(x, roof_y-.02+q*.95*sin(pi*i/12), -4.6-15.5*i/12) for x, q in ((-43, 0), (-41, 1), (41, 1), (43, 0))] for i in range(13)][::-1] if False else
-         [[(x, roof_y-.02+q*.95*sin(pi*i/12), -4.6-15.5*i/12) for x, q in ((-43, 0), (-41, 1), (41, 1), (43, 0))] for i in range(13)])
+    grid(roofs, [[(x, roof_y-.02+q*.95*sin(pi*i/12), -4.6-15.5*i/12) for x, q in ((-43, 0), (-41, 1), (41, 1), (43, 0))] for i in range(13)])
     wall.add([(-e, top_y-.05, -.5), (e, top_y-.05, -.5), (e, roof_y, -.5), (-e, roof_y, -.5)], [[0, 1, 2, 3]])
     # Deck behind the cornice.
     roofs.add([(-e, top_y+.005, -.52), (-e, top_y+.005, .1), (e, top_y+.005, .1), (e, top_y+.005, -.52)], [[0, 1, 2, 3]])
