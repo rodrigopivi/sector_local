@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: DCC_26, DCC_27
 Priority: optional
 Owner: iris
-Writes: src/lighting.ts, src/rain.ts, src/houseParts.ts, src/houseKit, src/cathedralModel/cathedral.ts, tests/core_43.test.mjs, tests/dcc_26.test.mjs, tests/core_40.test.mjs, tasks/evidence/CORE_43
+Writes: src/cities/arequipa/start.ts, src/lighting.ts, src/rain.ts, src/houseParts.ts, src/houseKit, src/cathedralModel/cathedral.ts, tests/core_43.test.mjs, tests/dcc_26.test.mjs, tests/core_40.test.mjs, tasks/evidence/CORE_43
 Blocked by: none
 
 ## Outcome
