@@ -81,5 +81,7 @@ Everything ran in headless Chrome on a laptop. **No phone was used.**
 
 Frames are capped at 30 a second here, so the frame time only shows that the limit held. On WebGL 2 one frame took 336 ms; the version before had one of that size too.
 
-- Unit tests, before the last change to the climbs: 1,277, of which 1,270 pass, 7 are skipped and none fails.
-- Browser tests: 68 of 68 pass. They ran before the last changes to the rail of Puente Grau and to the climbs. Both suites run again on the version that joins this card with DCC_26.
+The version that joins this card with DCC_26, WebGPU, same lap: 186 / 245 / 233 MB, 2.96 / 6.00 million triangles, 214 / 386 draws, 33.3 / 40.1 ms and no frame over 100 ms. The geometry count leaves out 4.6 MB of house parts that DCC_26 keeps in pictures.
+
+- Unit tests on that version: 1,287, of which 1,280 pass, 7 are skipped and none fails.
+- Browser tests on that version: 68 pass and none fails.
