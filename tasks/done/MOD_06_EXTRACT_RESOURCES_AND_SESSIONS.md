@@ -15,12 +15,12 @@ Part of the [modularization roadmap](../MODULARIZATION.md).
 
 ## Acceptance
 
-- [ ] Test duplicate loads, failed mounts, cancellation, repeated teardown and shared ownership.
-- [ ] Release each owned resource once.
-- [ ] Record the origin and licence of everything that moved. No Arequipa data, photos, characters or story in the package.
-- [ ] Remove the old copy when its last user has moved.
-- [ ] Run npm test.
+- [x] Test duplicate loads, failed mounts, cancellation, repeated teardown and shared ownership.
+- [x] Release each owned resource once.
+- [x] Record the origin and licence of everything that moved. No Arequipa data, photos, characters or story in the package.
+- [x] Remove the old copy when its last user has moved.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+24 December 2026, tested on `821ed8f`. [What was made and checks](../evidence/MOD_06/README.md).
