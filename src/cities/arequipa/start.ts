@@ -26,25 +26,8 @@ export const entry:CityEntry={catalog:installed,ground:groundSampler,start}
 
 async function start({renderer,status,spawn,params}:CityContext) {
   document.body.classList.add('plaza')
-  const study = params.has('sunrise')
-  const link=document.createElement('a')
-  link.className='switch'
-  link.href=study?'./':'?sunrise'
-  localize(en=>{
-    link.textContent=study?'← Plaza':en?'Study →':'Estudio →'
-    document.querySelector('main p')!.textContent=en?'Arequipa · Peru':'Arequipa · Perú'
-  })
-  document.body.append(link)
+  localize(en=>{document.querySelector('main p')!.textContent=en?'Arequipa · Peru':'Arequipa · Perú'})
   whenLost(renderer,()=>fallback(text('El dispositivo detuvo los gráficos. Recarga para seguir jugando.','Your device stopped the graphics. Reload to keep playing.')))
-  if(study) {
-    status.textContent=text('Cargando materiales…','Loading materials…')
-    const {showStudy}=await import('../../sunrise')
-    try { await showStudy(renderer) } catch(error) {
-      console.error(error)
-      status.textContent=text('No se pudo cargar el estudio. Vuelve a la plaza o recarga la página.','Study unavailable. Return to the plaza or reload the page.')
-    }
-    return
-  }
   // GEN_34: a failed pack or mount leaves ordinary walking play with a bilingual note.
   // The note waits for walking play, so its reading time starts once the scene is visible.
   let failure:{error:unknown,stage:Stage}|undefined
@@ -65,8 +48,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   }
   await stage(2)
   status.textContent=text('Cargando la plaza…','Loading the plaza…')
-  const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
-    params.get('reflections')!=='low'
+  const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
   const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock,stage).catch(error=>{
     console.error(error)

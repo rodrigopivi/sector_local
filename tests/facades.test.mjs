@@ -11,7 +11,7 @@ const {portales}=await server.ssrLoadModule('/src/portales.ts')
 const {frontage,stairPlan}=await server.ssrLoadModule('/src/portalStairs.ts')
 const {lane,approaches}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {bayLayout}=await server.ssrLoadModule('/src/bays.ts')
-const {cathedral}=await server.ssrLoadModule('/src/cathedral.ts')
+const {basilica}=await server.ssrLoadModule('/src/cathedralModel/basilica.ts')
 await server.close()
 delete globalThis.location
 const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
@@ -115,14 +115,15 @@ test('street plinths, restaurant ends and rear doorway have unique exterior face
 
 test('both Cathedral side arches support every projecting column down to pavement',()=>{
   const length=frontage('Cathedral').length
-  const {root}=cathedral(length,52,stone)
+  const {root}=basilica(stone)
   root.updateMatrixWorld()
   for(const s of [-1,1])for(const a of [-1,1])for(const b of [-1,1])for(const c of [-1,1]){
     const z=7.65-s*(a*6.05+b*.82)
     const x=s*(length/2-.6+c*3)
-    for(const y of [.19,.61,.78]){
+    // The square lies 1.02 m below the platform. The pads of the Blender model stand .70 to .74 m from these points.
+    for(const y of [-.99,-.3,.19,.61,.78]){
       const hit=depths(root,[x,y,z],[-s*c,0,0])[0]
-      assert.ok(hit<.68,'missing footing at '+[x,y,z]+' distance '+hit)
+      assert.ok(hit<.74,'missing footing at '+[x,y,z]+' distance '+hit)
     }
   }
 })

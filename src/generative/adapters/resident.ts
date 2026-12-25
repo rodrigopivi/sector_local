@@ -20,14 +20,6 @@ export interface DressEntry {
   readonly outfit:string,readonly shoes:string,readonly hat:string|null,readonly hair:string|null
   readonly style:Style,readonly top:string,readonly bottom:string,readonly hairColour?:string
 }
-export interface Casting {
-  /** Portrait and build. Without a cast the face stream picks a fitting adult portrait. */
-  readonly cast?:Cast
-  /** Registered outfit key → dress. */
-  readonly wardrobe:{readonly [key:string]:DressEntry}
-  /** Registered key worn when the requested dress does not fit this body. */
-  readonly fallback?:string
-}
 export interface ResidentSpec {
   readonly id:string
   readonly identity:Identity

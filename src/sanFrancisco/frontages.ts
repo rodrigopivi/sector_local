@@ -467,7 +467,6 @@ function rhythm(L:number,bay:number,ends:Ends,margin=1.1){
 function build(W:Writer,p:Parcel,ends:Ends,onReturn:boolean){
   const r=rng(p.seed*31+(onReturn?7:0)+W.length*1000|0)
   const L=W.length,H=p.height,v=p.variant
-  const stone=p.family==='sillar' || p.family==='terrace'
   const tint=p.family==='modern'?grey:p.wash
   const lamp=(u:number,y:number)=>{
     W.piece(u,y,.19,.05,.05,.38,iron)

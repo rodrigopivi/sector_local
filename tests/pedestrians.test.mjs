@@ -9,7 +9,6 @@ const {lane,chair,diningSeats,terraceBlocks}=await server.ssrLoadModule('/src/pa
 const R=await server.ssrLoadModule('/src/pedestrians.ts')
 const {createTraversal,collisionLayout,cathedral}=await server.ssrLoadModule('/src/traversal.ts')
 const {HOMES,flockSimulation}=await server.ssrLoadModule('/src/pigeons.ts')
-const {DEFAULT_SPAWNS}=await server.ssrLoadModule('/src/progression/index.ts')
 const L=await server.ssrLoadModule('/src/residentLooks.ts')
 const M=await server.ssrLoadModule('/src/residents/model.ts')
 const {BufferGeometry}=await import('three/webgpu')
@@ -21,7 +20,8 @@ await server.close()
 const BAYS={Flores:15,Municipal:15,'San Agustín':15}
 const {blocks,galleries}=collisionLayout(BAYS,6.8)
 const floor=(x,z)=>createTraversal(BAYS,6.8,{x,z}).feet.y
-const vendor=DEFAULT_SPAWNS[2]
+// Kept clear since CORE_04: the bay of the Municipal arcade meant for the bookseller.
+const vendor={x:7.1,z:59.15}
 const run=(sim,seconds,player=()=>null,hz=60)=>{for(let i=0;i<seconds*hz;i++)sim.update(1/hz,player(i/hz))}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 

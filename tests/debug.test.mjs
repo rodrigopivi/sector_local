@@ -13,10 +13,8 @@ const {godMode}=await ssr.ssrLoadModule('/src/debug/god.ts')
 const {checkPlacement,clearance}=await ssr.ssrLoadModule('/src/debug/placement.ts')
 const {colliderCorners,colliderEdges,colliderOverlay,WALL_HEIGHT}=await ssr.ssrLoadModule('/src/debug/colliders.ts')
 const {registerWalk,walkHook}=await ssr.ssrLoadModule('/src/debug/hooks.ts')
-const {memoryStorage}=await ssr.ssrLoadModule('/src/debug/storage.ts')
 const {collisionLayout,createTraversal,radius}=await ssr.ssrLoadModule('/src/traversal.ts')
 const {portalDimensions:LAYOUT}=await ssr.ssrLoadModule('/src/portalStairs.ts')
-const P=await ssr.ssrLoadModule('/src/progression/index.ts')
 const {Group,BufferGeometry}=await import('three/webgpu')
 // CORE_33: the ordinary game opens the café and the shop, which cut the walls and add furniture.
 const {openThreshold}=await ssr.ssrLoadModule('/src/traversal.ts')
@@ -24,7 +22,8 @@ openThreshold((await ssr.ssrLoadModule('/src/interiors/cafe.ts')).furnishedCafe(
 await ssr.close()
 
 const BLOCKS=collisionLayout(LAYOUT.bays,LAYOUT.floor).blocks
-const PLAYER_KEY='sector-zone-arequipa/progression'
+// A save of the older story (CORE_04). Nothing reads it any more, and the toolkit must leave it alone.
+const PLAYER_KEY='sector-zone-arequipa/progression',PLAYER_SAVE='{"schema":"sector-zone-arequipa/progression","version":1,"part":3,"inventory":["manuscript"],"seals":{"fountain":"held","arcades":"held","cathedral":"held"}}'
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<=tolerance,a+' vs '+b)
 const freePort=()=>new Promise((resolve,reject)=>{
   const s=listen().once('error',reject).listen(0,'127.0.0.1',()=>{const {port}=s.address();s.close(()=>resolve(port))})
@@ -71,14 +70,15 @@ test('god mode is only a flag until a damage gate attaches',()=>{
   assert.deepEqual(god.status(),{enabled:true,protecting:false,gates:[]})
 })
 
-test('placement accepts built Part spawns and refuses tunnels, colliders and wrong floors',()=>{
-  for(const part of [1,2,3,4]){
-    const r=checkPlacement(P.DEFAULT_SPAWNS[part],LAYOUT)
-    assert.ok(r.ok,'Part '+part+' '+JSON.stringify(r))
-    near(r.y,P.DEFAULT_SPAWNS[part].y,1e-9)
+test('placement accepts built places and refuses tunnels, colliders and wrong floors',()=>{
+  // The south path, the Municipal arcade, an aisle of the nave and the platform before the main door.
+  for(const spot of [{x:0,y:.055,z:35},{x:7.1,y:.101,z:59.15},{x:-19.68,y:1.45,z:-84.97},{x:5.84,y:1.13,z:-66.3}]){
+    const r=checkPlacement(spot,LAYOUT)
+    assert.ok(r.ok,JSON.stringify([spot,r]))
+    near(r.y,spot.y,1e-9)
     assert.ok(r.clearance>=radius)
   }
-  assert.equal(checkPlacement(P.DEFAULT_SPAWNS[5],LAYOUT).reason,'below-ground')
+  assert.equal(checkPlacement({x:6,y:-8,z:-100},LAYOUT).reason,'below-ground')
   assert.equal(checkPlacement({x:0,y:.055,z:0},LAYOUT).reason,'blocked','fountain basin chain')
   assert.equal(checkPlacement({x:0,y:.43,z:35},LAYOUT).reason,'off-floor')
   assert.equal(checkPlacement({x:NaN,y:0,z:0},LAYOUT).reason,'invalid')
@@ -151,14 +151,7 @@ test('overlay follows the live floor in both directions without rebuilding every
   }
 })
 
-test('debug progression storage is memory only and isolated from the player key',()=>{
-  const storage=memoryStorage()
-  const session=P.createProgression({storage,config:{storageKey:'sector-zone-arequipa/progression/debug'}})
-  for(const part of [3,5,2])session.jumpTo(part)
-  session.newGame();session.jumpTo(4)
-  assert.equal(storage.size,1)
-  assert.equal(storage.getItem(PLAYER_KEY),null)
-  assert.equal(JSON.parse(storage.getItem('sector-zone-arequipa/progression/debug')).part,4)
+test('the walk registers its hook',()=>{
   const hook={player:undefined,release(){},place:()=>({x:0,y:0,z:0})}
   registerWalk(hook)
   assert.equal(walkHook(),hook)
@@ -259,7 +252,7 @@ async function devSession(t,{webgl=false,touch=false}={}){
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.addInitScript(trackListeners)
-  await page.addInitScript(([key,value])=>{if(localStorage.getItem(key)===null)localStorage.setItem(key,value)},[PLAYER_KEY,P.encodeCheckpoint(3)])
+  await page.addInitScript(([key,value])=>{if(localStorage.getItem(key)===null)localStorage.setItem(key,value)},[PLAYER_KEY,PLAYER_SAVE])
   if(webgl)await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
   await page.goto(`http://127.0.0.1:${port}/?play&walkAudit`)
   await page.waitForFunction(()=>window.__aqpDebug?.state().walking && document.querySelector('canvas').dataset.paving!=='streaming',null,{timeout:180000})
@@ -278,7 +271,7 @@ async function settle(where,page){
 }
 
 for(const webgl of [false,true]){
-  test(`debug menu, Part jumps, tools and hooks on ${webgl?'WebGL 2 fallback':'default renderer'}`,async t=>{
+  test(`debug menu, places, tools and hooks on ${webgl?'WebGL 2 fallback':'default renderer'}`,async t=>{
     const {page,errors,api,where,moved}=await devSession(t,{webgl})
     const storage=()=>page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())+JSON.stringify(Object.entries(sessionStorage).sort()))
     const saved=await storage()
@@ -310,26 +303,13 @@ for(const webgl of [false,true]){
       assert.deepEqual(await page.evaluate(()=>window.__actions),[])
       assert.deepEqual(await page.evaluate(()=>[document.pointerLockElement,document.querySelector('.walk-pause').open]),[null,false])
 
-      // Part jumps through the menu buttons.
-      for(const part of [1,2,3,4,5]){
-        await page.click(`.aqp-debug [data-part="${part}"]`)
-        const s=await api('state')
-        assert.equal(s.progression.part,part)
-        assert.equal(s.location.placeable,part<5)
-        const spawn=P.DEFAULT_SPAWNS[part<5?part:4]
-        near(s.player.yaw,spawn.yaw,1e-4)
-        near(s.player.x,spawn.x,1e-4);near(s.player.z,spawn.z,1e-4);near(s.player.y,spawn.y,1e-4)
-      }
-      assert.match(await page.locator('.aqp-debug .state').innerText(),/no disponible · Túneles sin construir/)
-      // ENV_46: place buttons move the player onto the walkable floor without
-      // touching progression, as the Part buttons do.
+      // ENV_46: place buttons move the player onto the walkable floor.
       const places=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.aqp-debug [data-place]')].map(b=>[b.dataset.place,b.textContent])))
       assert.deepEqual(places,{pasaje:'Pasaje de la Catedral',calle:'Calle San Francisco',plaza:'Plaza San Francisco',catalina:'Calle Santa Catalina',monasterio:'Monasterio de Santa Catalina',compania:'La Compañía',jerusalen:'Calle Jerusalén',grau:'Calle Puente Grau',ayacucho:'Jerusalén y Puente Grau',puente:'Puente Grau',villalba:'Calle Villalba',marina:'Avenida La Marina',bolivar:'Zela y Simón Bolívar',ugarteoeste:'Ugarte y Simón Bolívar',casamoral:'Casa del Moral',agustin:'San Agustín',cruzverde:'Cruz Verde',bolognesi:'Calle Puente Bolognesi',marinasur:'La Marina sur',bajada:'Bajada Ugarte',bajadamoral:'Bajada Moral',bajadaagustin:'Bajada San Agustín',estacion:'Estación de servicio',puentebolognesi:'Puente Bolognesi',bici:'Bici'})
       const targets={pasaje:[0,-120.75],calle:[67.7,-200],plaza:[44,-440],catalina:[-56,-131],monasterio:[-54,-299],compania:[63,44],jerusalen:[187,-184.6],grau:[6.5,-554.5],ayacucho:[195.5,-557],puente:[-372,-555.5],marina:[-389.5,-512],bolivar:[-173.5,-487],ugarteoeste:[-173.5,-289],casamoral:[-156,-191.5],agustin:[-162,-68.5],cruzverde:[-252,-49.5],bolognesi:[-72,54.5],marinasur:[-489,20],bajada:[-252,-311],bajadamoral:[-252,-190.6],bajadaagustin:[-262,-68.8],estacion:[-416.5,-72.5],puentebolognesi:[-480,54.6],bici:[-26.45,-37.9]}
       for(const [key,[x,z]] of Object.entries(targets)){
         await page.click(`.aqp-debug [data-place="${key}"]`)
         const after=await api('state')
-        assert.equal(after.progression.part,5)
         near(after.player.x,x,1e-4);near(after.player.z,z,1e-4)
         if(key==='catalina')near(after.player.y,-.598,.002)
         else if(key==='monasterio')near(after.player.y,-.037,.01)
@@ -349,15 +329,10 @@ for(const webgl of [false,true]){
         assert.equal(r.placed,true,JSON.stringify(r))
         near(r.placement.y,after.player.y,.01)
       }
-      await page.click('.aqp-debug [data-act="retry"]')
-      assert.equal((await api('state')).progression.part,5)
-      await page.click('.aqp-debug [data-act="reset"]')
+      // Back to the south path, where the walk begins.
+      await page.evaluate(async()=>(await import('/src/debug/hooks.ts')).walkHook().place(0,35,-.06))
       let s=await api('state')
-      assert.deepEqual([s.progression.part,s.progression.objective,s.player.x,s.player.z],[1,'find-vendor',0,35])
-      // Validated story events reach the debug session only.
-      assert.equal((await api('dispatch',{type:'vendor-found'})).status,'applied')
-      assert.equal((await api('dispatch',{type:'vendor-found'})).status,'duplicate')
-      assert.equal((await api('dispatch',{type:'keydown',key:'e'})).reason,'malformed')
+      assert.deepEqual([s.player.x,s.player.z],[0,35])
 
       // God mode flag, then a fake gate.
       await page.click('.aqp-debug [data-tool="god"]')
@@ -436,14 +411,14 @@ for(const webgl of [false,true]){
     await page.keyboard.press('KeyP')
     assert.equal((await api('state')).paused,false)
 
-    // Repeatable inspection: the same jump gives the same state.
-    const a=await page.evaluate(()=>{window.__aqpDebug.jump(3);return JSON.stringify(window.__aqpDebug.state())})
-    const b=await page.evaluate(()=>{window.__aqpDebug.reset();window.__aqpDebug.jump(3);return JSON.stringify(window.__aqpDebug.state())})
+    // Repeatable inspection: the same place gives the same state.
+    const a=await page.evaluate(()=>{window.__aqpDebug.go('agustin');return JSON.stringify(window.__aqpDebug.state())})
+    const b=await page.evaluate(()=>{window.__aqpDebug.go('bici');window.__aqpDebug.go('agustin');return JSON.stringify(window.__aqpDebug.state())})
     assert.equal(a,b)
     const counts=await api('counts')
     assert.deepEqual([counts.opened,counts.closed],[4,4])
     assert.ok(counts.keysBlocked>=6 && counts.pointersBlocked>=2,JSON.stringify(counts))
-    assert.equal(await storage(),saved,'player checkpoint and storage untouched')
+    assert.equal(await storage(),saved,'older save and storage untouched')
 
     // Dispose removes exactly the toolkit's own listeners, DOM and global.
     await page.evaluate(()=>window.__aqpDebug.dispose())
@@ -484,7 +459,7 @@ test('touch joystick and reduced motion keep working, and the open menu blocks t
     assert.equal(await api('open'),true)
     assert.ok(await drag()<1e-6,'joystick blocked while the menu is open')
     assert.equal(await api('close'),false)
-    const r=await api('jump',round?3:2)
+    const r=await api('go',round?'pasaje':'calle')
     assert.equal(r.placed,true)
   }
   await page.evaluate(()=>window.__aqpDebug.setPerf(true))

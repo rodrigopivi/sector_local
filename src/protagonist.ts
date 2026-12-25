@@ -294,7 +294,7 @@ export function protagonist(){
   const ground=groundSampler()
   const planted=[NaN,NaN],liftoff=[0,0],landing=[NaN,NaN],swung=[NaN,NaN]
   let settle=0,crouch=0,mapped=false,riding=false
-  function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number,hold?:Pair<HandTarget>){
+  function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
     if(riding){
       // Back on foot: forget the ride's lean and the walk's old contacts.
       riding=false
@@ -483,8 +483,6 @@ export function protagonist(){
       elbow.rotation.z=-s*.22
       elbow.rotation.x=elbowX+loose.elbow
     }
-    // Pushing the bicycle: hands on the grip and saddle over the walk.
-    if(hold)for(const [i,h] of hold.entries())reachFor(i,h)
     return settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0 || sway.active
   }
   const _target=new Vector3(),_pole=new Vector3(),_inverse=new Matrix4(),_q=new Quaternion(),_r=new Quaternion()

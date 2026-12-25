@@ -1,6 +1,6 @@
 import {
   Bone, Float32BufferAttribute, MathUtils, Skeleton, SkinnedMesh, Sphere,
-  Uint16BufferAttribute, Vector3, type BufferGeometry, type Material,
+  Uint16BufferAttribute, type BufferGeometry, type Material,
 } from 'three/webgpu'
 
 // Geometry is authored in knee coordinates, with the ankle below zero.

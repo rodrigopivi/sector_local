@@ -4,16 +4,14 @@ import {createServer} from 'vite'
 const vite=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 after(()=>vite.close())
 const load=p=>vite.ssrLoadModule('/src/'+p)
-const {default:kit}=await load('northPilot/balcony.json'),{modelledBalcony,drawHouse}=await load('northPilot/houses.ts')
+const {default:kit}=await load('northPilot/balcony.json'),{drawHouse,styles}=await load('northPilot/houses.ts')
 const {streetBatch}=await load('streetFacade.ts'),{shopSigns}=await load('santaCatalina/shops.ts')
 const box=p=>[0,1,2].map(a=>{const v=p.position.filter((_,i)=>i%3===a);return [Math.min(...v),Math.max(...v)]})
-function drawn(search,width=10.5,height=8.2){
-  globalThis.location={search}
-  try{
-    const m=streetBatch(true),g=streetBatch(false,true)
-    drawHouse(m,g,shopSigns(),{x:0,z:0,nx:0,nz:1,width},{style:'timber',height,wash:0xeae5da,seed:5,entry:0})
-    return m.mesh(undefined).geometry
-  }finally{delete globalThis.location}
+function drawn(width=10.5,height=8.2,style='timber',/** Told of every modelled part. */ seen=()=>{}){
+  const m=streetBatch(true),g=streetBatch(false,true),{form}=m
+  m.form=(part,...rest)=>{seen(part);return form(part,...rest)}
+  drawHouse(m,g,shopSigns(),{x:0,z:0,nx:0,nz:1,width},{style,height,wash:0xeae5da,seed:5,entry:0})
+  return m.mesh(undefined).geometry
 }
 
 test('every part has whole triangles, unit normals that match them, and its stated size',()=>{
@@ -36,7 +34,7 @@ test('the cut board repeats without a seam',()=>{
 })
 test('the balcony fits any width and height of its houses, inside the plot and above the street',()=>{
   for(const width of [6,7.68,10.5,13.6])for(const height of [7.9,8.7]){
-    const g=drawn('',width,height);g.computeBoundingBox()
+    const g=drawn(width,height);g.computeBoundingBox()
     const {min,max}=g.boundingBox
     assert.ok(min.x>=-width/2-.02&&max.x<=width/2+.02&&max.z<1.4,`${width}`)
     const p=g.getAttribute('position')
@@ -45,7 +43,10 @@ test('the balcony fits any width and height of its houses, inside the plot and a
     assert.ok(p.count<65536)
   }
 })
-test('?balcony=old draws the plain balcony',()=>{
-  assert.equal(modelledBalcony('?play'),true);assert.equal(modelledBalcony('?play&balcony=old'),false)
-  assert.ok(drawn('?balcony=old').index.count<drawn('').index.count)
+test('timber houses always have every part of the balcony, and no other type has any',()=>{
+  for(const style of styles){
+    const used=new Set()
+    drawn(10.5,8.2,style,part=>{for(const [name,p] of Object.entries(kit))if(part.position===p.position)used.add(name)})
+    assert.deepEqual([...used].sort(),style==='timber'?Object.keys(kit).sort():[],style)
+  }
 })

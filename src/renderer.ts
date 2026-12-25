@@ -10,7 +10,7 @@ export async function createRenderer(canvas: HTMLCanvasElement) {
   // The city is drawn to a texture and copied to the canvas, so smoothing the
   // canvas edges changes nothing there. Save phones its memory.
   const antialias = !matchMedia('(pointer: coarse)').matches
-  const renderer = new WebGPURenderer({ canvas, forceWebGL, antialias, trackTimestamp: new URLSearchParams(location.search).has('measure') })
+  const renderer = new WebGPURenderer({ canvas, forceWebGL, antialias })
   // Three retries on WebGL 2 if adapter or device acquisition fails.
   try {
     await renderer.init()

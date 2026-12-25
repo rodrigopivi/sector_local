@@ -1,10 +1,10 @@
-// GEO_08 • Playable comparison of the generated northern lots.
+// GEO_08 • The generated northern lots, part of the ordinary game (CORE_33).
 //
 // Eleven lots from GEO_06 replace parts of eleven houses. The generated walls
 // stand on the existing wall line, so streets, collision, camera, residents
 // and saves stay as they are. The house a lot cuts keeps its look on the
-// remaining width. Both versions are built once and only visibility changes.
-import {DirectionalLight,Group,Mesh,type BufferGeometry,type Material,type MeshStandardMaterial,type Scene} from 'three/webgpu'
+// remaining width.
+import {Group,Mesh,type BufferGeometry,type Material,type MeshStandardMaterial} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {coursedStone,facadeWriter,streetBatch,windowGlass,type StreetBatch} from '../streetFacade'
 import {houseParts,partNodes,sharedParts,type Parts} from '../houseParts'
@@ -15,7 +15,6 @@ import {catalinaFloor} from '../santaCatalina/layout'
 import {drawHouse,layoutOf,rules,styles,type Style} from './houses'
 import data from './lots.json'
 
-export type Lot=typeof data.lots[number]
 type Wall={x:number,z:number,nx:number,nz:number,width:number}
 type Signs=ReturnType<typeof shopSigns>
 /** Draw the existing house on a wall that may be narrower than its own. */
@@ -77,10 +76,10 @@ function plain(id:string,width:number,worldSeed:number,least:number){
 }
 const sidewalk=(x:number,z:number)=>linkFloor(x,z)??catalinaFloor(x,z)
 
-export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',worldSeed=42){
+export function northPilot(stone:MeshStandardMaterial,worldSeed=42){
   const waiting=new Map(data.lots.map(l=>[l.house,l]))
-  const make=(shared?:Parts):Side=>({stone:[],glass:[],signs:[],shared})
-  const sectors=new Map(data.lots.map(l=>[l.sector,{control:make(),study:make(sharedParts()?houseParts():undefined)}]))
+  const make=():Side=>({stone:[],glass:[],signs:[],shared:sharedParts()?houseParts():undefined})
+  const sectors=new Map(data.lots.map(l=>[l.sector,make()]))
   const houses:(ReturnType<typeof design>&{id:string,sector:string,wall:Wall,threshold:number,base:number})[]=[]
   /** `level` follows the slope at every point. A house with a doorstep of its own gives `base` and shares its parts (DCC_26). */
   function add(side:Side,level:Level,draw:(m:StreetBatch,g:StreetBatch,s:Signs)=>void,base?:number){
@@ -101,12 +100,11 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     const lot=waiting.get(house)
     if(!lot)return false
     waiting.delete(house)
-    const {control,study}=sectors.get(lot.sector)!
-    add(control,level,(m,g,s)=>draw(m,g,s,wall))
+    const side=sectors.get(lot.sector)!
     // The table rounds to a millimetre. Close the wall at its real end.
     const to=wall.width-lot.to<.01?wall.width:lot.to
     for(const [a,b] of [[0,lot.from],[to,wall.width]] as const)
-      if(b>a)add(study,level,(m,g,s)=>draw(m,g,s,part(wall,a,b)))
+      if(b>a)add(side,level,(m,g,s)=>draw(m,g,s,part(wall,a,b)))
     const own=part(wall,lot.from,to),spec=design(lot.id,own.width,worldSeed,least,houses.slice(-1))
     const street=(u:number)=>{
       const x=own.x+own.nz*u+own.nx*.02,z=own.z-own.nx*u+own.nz*.02,y=sidewalk(x,z)
@@ -116,7 +114,7 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     // The door sill is 12 cm above the base of the wall, 6 cm above the street.
     const threshold=street(spec.door)+.06,base=threshold-.12
     const low=Math.min(street(-own.width/2),street(own.width/2))-base-.3
-    add(study,(_x,y)=>y+base,(m,g,s)=>{
+    add(side,(_x,y)=>y+base,(m,g,s)=>{
       const {nx,nz,x,z,width}=own,{height,wash}=spec
       drawDesign(m,g,s,own,spec)
       // The mass ends 1 cm short, out of the plane of the wall behind the windows (ENV_90).
@@ -127,7 +125,7 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
     houses.push({...spec,id:lot.id,sector:lot.sector,wall:own,threshold,base})
     return true
   }
-  const group=new Group(),versions={control:new Group(),study:new Group()}
+  const group=new Group()
   group.name='Piloto norte'
   /** Call once every street is built. */
   function finish(){
@@ -141,41 +139,23 @@ export function northPilot(stone:MeshStandardMaterial,mode:'study'|'control',wor
       sign.add(0,0,0,0,1,1,0)
       materials.signs=sign.build(()=>0)!.material as Material
     }
-    for(const [sector,sides] of sectors)for(const version of ['control','study'] as const)for(const kind of kinds){
-      const parts=sides[version][kind],material=materials[kind]
+    for(const [sector,side] of sectors)for(const kind of kinds){
+      const parts=side[kind],material=materials[kind]
       if(!parts.length||!material)continue
       const mesh=new Mesh(mergeGeometries(parts),material)
-      mesh.name=`${sector} ${version} ${kind}`
+      mesh.name=`Piloto ${sector} ${kind}`
       mesh.receiveShadow=true
       mesh.castShadow=kind!=='signs'
-      versions[version].add(mesh)
-      const {shared}=sides[version]
+      group.add(mesh)
+      const {shared}=side
       if(kind!=='stone'||!shared?.count)continue
       const fittings=shared.mesh(joinery??=coursedStone(source,partNodes()))
-      fittings.name=`${sector} ${version} parts`
+      fittings.name=`Piloto ${sector} parts`
       fittings.castShadow=fittings.receiveShadow=true
       mesh.add(fittings)
     }
-    group.add(versions.control,versions.study)
-    show(mode)
     return group
   }
-  let shown=mode
-  function show(next:'study'|'control',scene?:Scene){
-    shown=next
-    versions.study.visible=next==='study'
-    versions.control.visible=next==='control'
-    if(typeof document!=='undefined')document.body.dataset.north=next
-    scene?.traverse(light=>{
-      if(light instanceof DirectionalLight)light.shadow.needsUpdate=true
-    })
-  }
-  /** Key N switches between the two versions in place. */
-  function listen(scene:Scene){
-    window.addEventListener('keydown',e=>{
-      if(e.code==='KeyN'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)show(shown==='study'?'control':'study',scene)
-    })
-  }
-  return {take,finish,show,listen,houses,group}
+  return {take,finish,houses,group}
 }
 export type NorthPilot=ReturnType<typeof northPilot>

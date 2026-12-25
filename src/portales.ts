@@ -6,7 +6,7 @@ import { arcadePools } from './fixtureLight'
 import { arcadeTile, cutBlock, weathered } from './stone'
 import {
   BoxGeometry, CanvasTexture, Color, CylinderGeometry, ExtrudeGeometry, Float32BufferAttribute,
-  Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, MeshStandardNodeMaterial, PlaneGeometry, RingGeometry, Shape,
+  Group, InstancedMesh, Matrix4, MeshStandardMaterial, MeshStandardNodeMaterial, PlaneGeometry, RingGeometry, Shape,
   SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3, type BufferGeometry, type PerspectiveCamera,
 } from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'

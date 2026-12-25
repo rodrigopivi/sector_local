@@ -8,7 +8,7 @@ import {Mesh,MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 const {cathedral:frame,groundSampler,passageFloor}=await load('traversal')
-const {cathedral}=await load('cathedral')
+const {basilica}=await load('cathedralModel/basilica')
 const {cobbles,cathedralPaving,passagePaving}=await load('terraces')
 const {sidewalkPaving}=await load('passageDining')
 const {lane,sidewalks,streetLevel,mouthEnd,cornerWraps,cornerWrap}=await load('passageLayout')
@@ -54,7 +54,7 @@ test('Calle San Francisco keeps its cobbles, curbs and sidewalks through the pas
 })
 
 test('the Cathedral floor stays under the platform and its end footings reach the plaza',()=>{
-  const {root}=cathedral(frame.length,52,stone)
+  const {root}=basilica(stone)
   root.position.y=cathedralLift
   root.updateMatrixWorld(true)
   const deck=basilicaSteps[0]
@@ -71,10 +71,12 @@ test('the Cathedral floor stays under the platform and its end footings reach th
     assert.ok(!hits[1] || hits[1].point.z<deck.front-.05,'model face on the top riser')
   }
   // Under each end-arch footing, past the platform edge, solid stone
-  // reaches the plaza instead of stopping above the lower treads.
-  for(const s of [-1,1])for(const z of [1.6,13.7])for(const u of [46.6,47.5]){
-    const hit=new Raycaster(new Vector3(s*u,-.3,z),new Vector3(0,1,0)).intersectObject(root,true)[0]
-    assert.ok(hit && hit.point.y<.02,`footing floats at ${s*u},${z}: ${hit?.point.y}`)
+  // reaches the plaza instead of stopping above the lower treads. The model
+  // has no underside, so measure its two sides 2 cm above the square.
+  for(const s of [-1,1])for(const z of [1.6,13.7]){
+    const side=(from,to)=>new Raycaster(new Vector3(s*from,.02,z),new Vector3(s*to,0,0),0,8).intersectObject(root,true)[0]?.point.x*s
+    const outer=side(51,-1),inner=side(42,1)
+    assert.ok(outer>47.5 && outer<48.3 && inner<46.6,`footing floats at ${s},${z}: ${inner} to ${outer}`)
   }
 })
 

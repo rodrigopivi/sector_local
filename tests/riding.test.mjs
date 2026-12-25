@@ -11,7 +11,7 @@ const {createBicycle}=await server.ssrLoadModule('/src/vehicles/bicycle.ts')
 const {RIG,poseMatrices}=await server.ssrLoadModule('/src/vehicles/bicycleModel.ts')
 const three=await server.ssrLoadModule('three/webgpu')
 await server.close()
-const {createRider,pedal,grip,BODY,SEAT,mountPose,besideOffset,pushHold,TIMING}=riding
+const {createRider,pedal,grip,BODY,SEAT,mountPose,besideOffset,TIMING}=riding
 
 const open=()=>createBicycle({ground:()=>0,blocks:[],start:{x:0,z:0,yaw:0},walkways:false,surface:()=>'paving'})
 const V=(a)=>new three.Vector3(...a)
@@ -378,20 +378,6 @@ test('hair and drawcords sway with the riding speed (ANIM_07), less with reduced
   const full=sway(false),calm=sway(true)
   assert.ok(full>.01,'hair moved '+full)
   assert.ok(calm<full,'reduced '+calm+' of '+full)
-})
-
-test('pushing the bicycle: the walker keeps to the side, a hand on the grip and one on the saddle',()=>{
-  const actor=protagonist()
-  for(const side of [-1,1]){
-    const {at,hands}=pushHold(side)
-    assert.ok(Math.abs(at[0])>.35,'beside the frame')
-    for(let i=0;i<30;i++)actor.pose(1/60,1.2,false,false,0,hands)
-    actor.root.updateMatrixWorld(true)
-    for(const [i,h] of hands.entries()){
-      const d=handOf(actor,i).distanceTo(V(h.at))
-      assert.ok(d<.02,`side ${side} hand ${i} ${d.toFixed(3)} m from its hold`)
-    }
-  }
 })
 
 test('the ride pose is fully specified: it never reads walking state',()=>{

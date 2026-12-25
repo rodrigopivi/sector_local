@@ -1,10 +1,8 @@
-import {portalMode} from './sanFrancisco/church'
-import {comparing,northMode} from './northPilot/mode'
+import {northOn} from './northPilot/mode'
 import {furnish} from './mercaderes/furniture'
 import {lamps as marketLamps} from './mercaderes/route'
 import {marketPaving,marketBuildings} from './mercaderes/build'
 import {crossWalks,crossBuildings} from './crossStreets/build'
-import {links} from './crossStreets/layout'
 import {buildCatalina,catalinaWalks} from './santaCatalina/build'
 import { district } from './sanFrancisco/contracts'
 import { buildDistrict, routeWalks } from './sanFrancisco/route'
@@ -50,7 +48,7 @@ export const interiors=placeOn('interiors')
 
 // Disposable bay estimates, never puzzle answers. Dimensions in metres.
 export const estimates = {
-  ...portalDimensions, towerSpacing: 52, statueYaw: -.52,
+  ...portalDimensions, statueYaw: -.52,
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()
@@ -95,17 +93,13 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   await stage?.(4)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   // GEO_08, CORE_33. Generated houses in the north. They load apart from the city.
-  const north=northMode()
-  const pilot=north&&await import('./northPilot/build').then(m=>m.northPilot(sillar,north)).catch(()=>{
+  const pilot=northOn()?await import('./northPilot/build').then(m=>m.northPilot(sillar)).catch(()=>{
     document.body.dataset.north='fallback'
     return undefined
-  })
+  }):undefined
   const west=buildCatalina(sillar,garden.plantTrees,pilot)
   const cross=crossBuildings(sillar,pilot)
-  if(pilot){
-    scene.add(pilot.finish())
-    if(comparing())pilot.listen(scene)
-  }
+  if(pilot)scene.add(pilot.finish())
   // ENV_60. The room behind the cafe door loads apart from the city. Open
   // the floor and the walls before anything asks for them.
   const indoors=interiors?await import('./interiors').catch(()=>{
@@ -310,9 +304,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     origin.updateMatrix()
     const length=Math.hypot(u-x,v-z)
     if(name==='Cathedral') {
-      // DCC_27. The outside made in Blender. ?cathedral=old brings back the one built by code.
-      const old=typeof location!=='undefined'&&new URLSearchParams(location.search).get('cathedral')==='old'
-      const basilica=old?(await import('./cathedral')).cathedral(length,estimates.towerSpacing,sillar.clone()):newBasilica(sillar)
+      // DCC_27. The outside made in Blender.
+      const basilica=newBasilica(sillar)
       cathedralFrame.copy(origin.matrix).setPosition(origin.position.x,cathedralLift,origin.position.z)
       basilica.root.applyMatrix4(cathedralFrame)
       scene.add(basilica.root)
@@ -390,15 +383,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     rain.animate(seconds)
     ready=rain.prepare(compile).catch(error=>console.warn('Preparación de lluvia',error))
   }
-  const mode=portalMode()
-  let updatePortal:(()=>void)|undefined
-  if(mode){
-    void import('./sanFrancisco/portalStudy').then(({installPortal})=>{
-      updatePortal=installPortal(scene,camera,mode)
-    }).catch(()=>{document.body.dataset.portal='fallback'})
-  }
   function animate(time:number){
-    updatePortal?.()
     seconds=time
     pileta.animate(time)
     rain?.animate(time)

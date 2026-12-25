@@ -53,10 +53,8 @@ export function installSwitcher(ids:readonly string[],initial:string,params:URLS
     frame.style.cssText='position:fixed;inset:44px 0 0;width:100%;height:calc(100dvh - 44px);border:0;visibility:hidden'
     // Never forward switcher flags, pilot IDs or arbitrary URLs into a candidate.
     const query=new URLSearchParams({city:id,play:'',walkAudit:'',cityFrame:''})
-    for(const key of ['quality','reflections']){
-      const value=params.get(key)
-      if(value)query.set(key,value)
-    }
+    const quality=params.get('quality')
+    if(quality)query.set('quality',quality)
     frame.src='?'+query
     try{
       const ticket=await session.prepare({id,frame},[async(_,scope)=>{

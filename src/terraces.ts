@@ -1,9 +1,9 @@
 import {grade,gradeStart,gradeEnd} from './crossStreets/layout'
-import {BoxGeometry,BufferGeometry,Float32BufferAttribute,PlaneGeometry} from 'three/webgpu'
+import {BoxGeometry,BufferGeometry,PlaneGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {openedAgustin,openedBolognesi} from './bolivar/mode'
 import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
-import {approaches,lane,laneHeight,laneRamp,streetLevel} from './passageLayout'
+import {lane,laneHeight,laneRamp,streetLevel} from './passageLayout'
 import {openedGrau} from './grau/mode'
 import {district,precinct,naveX} from './sanFrancisco/contracts'
 

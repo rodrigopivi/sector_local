@@ -3,13 +3,11 @@
 // Bays, floors, heights, doors, colours, lamps and lit windows are those of
 // src/northPilot/houses.ts, which calls this. What the kit has no part for stays
 // as it is there: shop goods, flat shop fronts, lanterns, the raised curve of the
-// stucco front and the balconies of the hostel. ?kit=off draws the older houses.
+// stucco front and the balconies of the hostel.
 import {ShapeUtils,Vector2} from 'three/webgpu'
 import {parts,partGeometry,repeat,type Level,type PartName} from './index'
 import type {Form,StreetBatch} from '../streetFacade'
-import {cornice,elevation,plinth,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
-
-export const kitHouses=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('kit')!=='off'
+import {cornice,elevation,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
 
 const forms=new Map<PartName,Form>()
 /** Parts laid end to end. Faces between two lengths are never seen, so they are left out and endCaps closes the run. */
@@ -70,7 +68,7 @@ export function endCaps(name:PartName){
 }
 
 const iron=0x292929,basalt=0x4b4846,white=0xfbf6ec,black=0x30231f,terracotta=0xb5694a,post=0x3a2b28
-const oak=0x67402c,walnut=0x563e30,pale=0xe0d8c9
+const oak=0x67402c,pale=0xe0d8c9
 /** After zela and catalina. */
 const shutters=[0x5b4032,0x5c2626,0x5a2f22]
 const flush:Ends={start:'flush',end:'flush',inset:0}
@@ -81,7 +79,7 @@ const step=.12
 
 export type Tools={
   m:StreetBatch,W:Writer,L:number,H:number,tint:number,seed:number,entry:number,bays:number,pitch:number,at:(i:number)=>number
-  wide:(want:number)=>number,lit:(i:number)=>boolean,/** Colour of the street door of the older houses. */ timber:number,joints:readonly number[],r:()=>number
+  wide:(want:number)=>number,lit:(i:number)=>boolean,/** Colour of the street door. */ timber:number,joints:readonly number[],r:()=>number
   base:(height:number,color:number,openings:Opening[])=>void
   stock:(openings:Opening[],/** Height of the low arch, for goods behind an iron front. */ arch?:number)=>void
   board:(u:number,y:number,width:number)=>void,lantern:(u:number,y:number)=>void

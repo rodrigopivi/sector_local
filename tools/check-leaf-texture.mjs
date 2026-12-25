@@ -11,11 +11,11 @@
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { decodePng } from './capture.mjs'
-import { diffImages, pixelHash, sha256 } from './webgl-drift.mjs'
 
 // The runtime file is a byte copy of the QA_12 leaf A raster.
 export const LEAF = {
@@ -32,6 +32,43 @@ export const REFERENCES = {
 }
 // vegetation() sets alphaTest .34: three discards fragments with alpha < .34.
 export const ALPHA_TEST = 0.34
+
+export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
+// Image hash over size, channels and decoded pixels.
+export function pixelHash(image) {
+  return sha256(Buffer.concat([Buffer.from(`${image.width}x${image.height}x${image.channels}:`), image.data]))
+}
+
+// Exact difference between two decoded images. pixels and channels count
+// RGB like tools/capture.mjs; maxByChannel also covers alpha. box is
+// [x0, y0, x1, y1] inclusive. tiles counts changed pixels on a 160 x 90 grid
+// (8 x 8 tiles at 1280 x 720) to locate the affected regions.
+export function diffImages(a, b, tile = [160, 90]) {
+  if (a.width !== b.width || a.height !== b.height) return { size: [[a.width, a.height], [b.width, b.height]] }
+  let pixels = 0, channels = 0, max = 0, x0 = a.width, y0 = a.height, x1 = -1, y1 = -1
+  const maxByChannel = [0, 0, 0, 0], tiles = new Map()
+  for (let i = 0; i < a.width * a.height; i++) {
+    let changed = 0
+    for (let c = 0; c < 4; c++) {
+      const va = c < a.channels ? a.data[i * a.channels + c] : 255
+      const vb = c < b.channels ? b.data[i * b.channels + c] : 255
+      const d = Math.abs(va - vb)
+      if (!d) continue
+      maxByChannel[c] = Math.max(maxByChannel[c], d)
+      if (c < 3) { changed++; max = Math.max(max, d) }
+    }
+    if (!changed) continue
+    pixels++; channels += changed
+    const x = i % a.width, y = Math.floor(i / a.width)
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y)
+    const key = Math.floor(x / tile[0]) + ',' + Math.floor(y / tile[1])
+    tiles.set(key, (tiles.get(key) ?? 0) + 1)
+  }
+  return {
+    pixels, channels, max, maxByChannel, box: pixels ? [x0, y0, x1, y1] : null,
+    tiles: [...tiles].sort((p, q) => q[1] - p[1]).map(([k, n]) => { const [x, y] = k.split(',').map(Number); return { x: x * tile[0], y: y * tile[1], pixels: n } }),
+  }
+}
 
 export const rawHash = image => sha256(image.data)
 
@@ -233,7 +270,7 @@ export async function uploads(env = process.env) {
 export const MOODS = [{ name: 'dawn', light: 'Amanecer', rain: false }, { name: 'night-rain', light: 'Noche', rain: true }]
 export const VIEWS = ['Catedral', 'Pileta', 'Flores', 'Apertura']
 
-// Same frozen state as tools/webgl-drift.mjs default settings.
+// The frozen state of the QA_12 study: fixed date, clock and random seed.
 function freeze({ webgl }) {
   if (webgl) Object.defineProperty(navigator, 'gpu', { value: undefined })
   let s = 419

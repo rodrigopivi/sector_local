@@ -61,10 +61,10 @@ export type Profile={
   spacing:number,
 }
 
-const [A,,C]=Object.values(ref.provisional.profilesWestToEast) as [Edges,Edges,Edges]
+const [,,C]=Object.values(ref.provisional.profilesWestToEast) as [Edges,Edges,Edges]
 const eastApproach=approaches[1]
 
-/** Default profile. A and C come from REF_06. The rest is provisional. */
+/** Default profile. C comes from REF_06. The rest is provisional. */
 export const defaultProfile:Profile={
   // The existing section must equal passageLayout's east approach.
   start:[lane.east,lane.east+2.1,eastApproach.x-2.1,eastApproach.outer],

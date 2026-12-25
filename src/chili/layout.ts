@@ -147,8 +147,6 @@ export function within(x:number,z:number,ring:readonly Pair[]){
 }
 const box=[Math.min(...outline.map(p=>p[0])),Math.max(...outline.map(p=>p[0])),Math.min(...outline.map(p=>p[1])),Math.max(...outline.map(p=>p[1]))] as const
 export const onAvenue=(x:number,z:number)=>x>box[0]&&x<box[1]&&z>box[2]&&z<=box[3]&&within(x,z,outline)
-/** Under the bridge only the two arches are open. Solid from X to X, for the whole width of the bridge. */
-export const pillars=[[-388.05,-372.4]] as const
 /** Depth of the bridge at an X, wall to wall. */
 export const bridgeDepth=(x:number):Pair=>x>-374.7?[-563.6,-547.2]:[-560.6,-550.4]
 /** Lowest stone overhead on La Marina, or undefined in the open. */

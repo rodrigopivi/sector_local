@@ -87,7 +87,6 @@ const allRoutes = lightingOnly ? [
 ] : [
   ['', ['Apertura', 'Catedral', 'San Agustín', 'Flores', 'Municipalidad', 'Pileta', 'Galería', 'Esquina', 'Fachada', 'Campanario', 'Pórtico', 'Vista alta', 'Calle Flores', 'Galería municipal', 'Bandera', 'Bóvedas', 'Tuturutu', 'Trompeta', 'Cascadas', 'Jardines', 'Paseo', 'Alameda', 'Misti', 'Chachani', 'Pichu Pichu', 'Ingreso', 'Nave', 'Altar', 'Órgano', 'Arco oeste', 'Torre', 'Puerta oeste', 'Puerta este', 'Soportales', 'Torre y pileta']],
   ['lighting', ['Tarde', 'Ocaso', 'Erupción', 'Noche'].flatMap(mood => ['Apertura', 'Pórtico', 'Nave', 'Órgano', 'Pileta', 'Catedral', 'Torre y pileta', 'Bóvedas'].map(pose => mood + '-' + pose))],
-  ['?sunrise', ['Portal', 'Piedra', 'Galería', 'Conjunto', 'Fachada']],
 ]
 const routes = allRoutes.map(([query, poses]) => [query, only ? poses.filter(pose => only.includes(pose)) : poses])
   .filter(([query, poses]) => !query || poses.length)
@@ -127,21 +126,15 @@ async function showPose({ pose, query }) {
     if (b.getAttribute('aria-pressed') !== 'true') throw Error(mood)
     pose = view
   }
-  if (query === '?sunrise') {
-    const button = [...document.querySelectorAll('nav button')].find(b => b.textContent === pose)
-    button.click()
-    if (button.getAttribute('aria-pressed') !== 'true') throw Error(pose)
-  } else {
-    const s = document.querySelector('select')
-    s.selectedIndex = [...s.options].findIndex(o => o.text === pose)
-    if (s.selectedIndex < 0) throw Error(pose)
-    s.dispatchEvent(new Event('change'))
-    // The frozen animation loop only draws once. Present a second
-    // stationary frame after postprocessing has settled.
-    await window.nextPaint()
-    await window.nextPaint()
-    s.dispatchEvent(new Event('change'))
-  }
+  const s = document.querySelector('select')
+  s.selectedIndex = [...s.options].findIndex(o => o.text === pose)
+  if (s.selectedIndex < 0) throw Error(pose)
+  s.dispatchEvent(new Event('change'))
+  // The frozen animation loop only draws once. Present a second
+  // stationary frame after postprocessing has settled.
+  await window.nextPaint()
+  await window.nextPaint()
+  s.dispatchEvent(new Event('change'))
   const t1 = await window.nextPaint()
   const t2 = await window.nextPaint()
   await window.nextPaint()
@@ -153,9 +146,8 @@ async function showPose({ pose, query }) {
 }
 
 // Draw the selected pose again without moving the camera or advancing time.
-async function redraw(query) {
-  if (query === '?sunrise') document.querySelector('nav button[aria-pressed="true"]').click()
-  else document.querySelector('select').dispatchEvent(new Event('change'))
+async function redraw() {
+  document.querySelector('select').dispatchEvent(new Event('change'))
   for (let i = 0; i < 4; i++) await window.nextPaint()
 }
 
@@ -214,7 +206,7 @@ async function main() {
             break
           }
           for (const pose of poses) {
-            const key = (query === 'lighting' ? 'light' : query ? 'study' : 'plaza') + '-' + pose
+            const key = (query === 'lighting' ? 'light' : 'plaza') + '-' + pose
             // Test-only perturbations of the captured canvas: a single transient
             // frame in run 1, or a persistent drift in the last run.
             const flicker = inject === 'flicker' && run === 1 && !frames.length
@@ -223,7 +215,7 @@ async function main() {
             const shots = []
             let verdict
             for (let i = 0; i < maxRenders; i++) {
-              if (i) await page.evaluate(redraw, query)
+              if (i) await page.evaluate(redraw)
               if ((flicker && !i) || drift) await page.evaluate(() => { document.querySelector('canvas').style.filter = 'brightness(1.04)' })
               const bytes = await page.screenshot()
               if (flicker || drift) await page.evaluate(() => { document.querySelector('canvas').style.filter = '' })

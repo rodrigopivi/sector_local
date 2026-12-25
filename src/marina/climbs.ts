@@ -151,7 +151,7 @@ type House={kind:'house',from:number,to:number,/** Over the street at its upper 
   /** Doors: metres from the upper end, width, height, colour, arched. */
   doors?:readonly (readonly [number,number,number,number,boolean?])[],cap?:number,deep?:number,/** Bare brick on the sides. */sides?:number,tiles?:boolean,piers?:number}
 type Front=Wall|House
-const cream=0xe9e2d2,white=0xf6f3ea,stone=0xe3d9c6,salmon=0xc9736b,grey=0xb9b7b2,brick=0xa9775f,dark=0x3a3734,wood=0x6b3324,iron=0x292929,glass=0x2f3437,blue=0x6d8fae,ochre=0xc08a3a
+const cream=0xe9e2d2,white=0xf6f3ea,stone=0xe3d9c6,salmon=0xc9736b,grey=0xb9b7b2,brick=0xa9775f,dark=0x3a3734,wood=0x6b3324,iron=0x292929,glass=0x2f3437,ochre=0xc08a3a
 const fronts:Record<Climb,Record<Flank,readonly Front[]>>={
   ugarte:{
     south:[

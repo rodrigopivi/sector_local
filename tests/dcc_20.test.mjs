@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'})
@@ -66,18 +67,14 @@ test('every front stays on the line where the game stops the player',()=>{
     assert.ok(!(p.getX(i)>-13.8&&p.getX(i)<13.5&&p.getZ(i)>.8),`${x} ${y} ${z}`)
   }
 })
-test('old and new look share their footprints and heights',()=>{
-  const now=buildChurch({layout,stone})
-  globalThis.location={search:'?sanfrancisco=old'}
-  let before
-  try{before=buildChurch({layout,stone})}finally{delete globalThis.location}
-  // Only the invented arch right of the front is gone.
-  const gone=before.solids.filter(p=>!now.solids.some(q=>JSON.stringify(q)===JSON.stringify(p)))
-  assert.deepEqual(gone.map(p=>[p.width,p.depth]),[[3.4,.3]])
-  assert.deepEqual(before.solids.filter(p=>p!==gone[0]),now.solids)
-  for(let x=56;x<82;x+=.7)for(let z=-483;z<-438;z+=.7)assert.equal(now.height(x,z),before.height(x,z))
+test('footprints and heights are those of the church before it',()=>{
+  const now=buildChurch({layout,stone}),digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0,16),heights=[]
+  for(let x=56;x<82;x+=.7)for(let z=-483;z<-438;z+=.7)heights.push(now.height(x,z)??null)
+  // Taken from the older church before MOD_20 removed it, without the invented arch right of its front.
+  assert.equal(now.solids.length,23)
+  assert.equal(digest(now.solids),'037769c089609da4')
+  assert.equal(digest(heights),'e9fe4869350a4c72')
   assert.ok(now.group.getObjectByName('Templo de San Francisco'))
-  assert.equal(before.group.getObjectByName('Templo de San Francisco'),undefined)
 })
 test('the file stays within its budget',()=>{
   assert.ok(readFileSync('src/sanFrancisco/church.json').length<600000)

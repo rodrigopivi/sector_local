@@ -5,8 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import { decodePng } from '../tools/capture.mjs'
-import { LEAF, REFERENCES, coverage, flipRows, rawHash, texelDiff, verifyAsset } from '../tools/check-leaf-texture.mjs'
-import { sha256 } from '../tools/webgl-drift.mjs'
+import { LEAF, REFERENCES, coverage, flipRows, rawHash, sha256, texelDiff, verifyAsset } from '../tools/check-leaf-texture.mjs'
 
 const leaf = () => decodePng(readFileSync(LEAF.file))
 const copy = image => ({ ...image, data: Buffer.from(image.data) })

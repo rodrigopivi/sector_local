@@ -16,7 +16,7 @@ import {bakeFloor,footShadow,kit,lit,type Kit} from './craft'
 import {barePlan,openCafe} from './doors'
 import {cafeSite,type Fixture,type Plan} from './layout'
 import {bounds,daylight,lamplight,lamps,lightPeople,vaultAt} from './shelter'
-export {buildCafe,openCafe} from './doors'
+export {buildCafe} from './doors'
 
 const {x:X,y:Y,z:Z}=cafeSite
 const set={across:.82,long:1.9,top:1.1}

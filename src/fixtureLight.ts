@@ -1,7 +1,7 @@
 import {openedChili} from './chili/mode'
 import {openedCruzVerde,openedMarina} from './bolivar/mode'
 import {DataTexture,LinearFilter,RedFormat} from 'three/webgpu'
-import { texture,vec2,cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionLocal, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
+import { texture,vec2,cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
 import { brackets, postXs, postZ, sideStations } from './passageLayout'
 import { lamps } from './gardenLayout'
 
@@ -19,19 +19,6 @@ export function arcadePools(pitch:number,floor:number,first:number,last:number){
   const floorBounce=offset.y.smoothstep(-5.2,-3).oneMinus().mul(1.3).add(1)
   const falloff=floorBounce.mul(r2.add(2).reciprocal().mul(2.9)).mul(r2.smoothstep(29,53).oneMinus())
   return diffuseColor.rgb.mul(warm).mul(falloff).mul(fixtures)
-}
-
-export function towerPools(spacing:number){
-  const p=positionLocal
-  const x=p.x.abs().sub(spacing/2).abs()
-  const lower=vec3(x.sub(3.3),p.y.sub(20.7).mul(.57),p.z.sub(1.8))
-  const upper=vec3(x.sub(1.8),p.y.sub(34.6).mul(.72),p.z.add(.2))
-  const warmLight=lower.dot(lower).add(.84).reciprocal().mul(1.93)
-    .add(upper.dot(upper).add(.96).reciprocal().mul(1.16))
-  const bell=vec3(x,p.y.sub(23.4),p.z.add(3.3))
-  const cool=bell.dot(bell).add(.95).reciprocal().mul(5.3)
-  const light=warm.mul(warmLight).add(vec3(.19,.68,1).mul(cool))
-  return diffuseColor.rgb.mul(light).mul(fixtures).mul(p.y.smoothstep(13,19))
 }
 
 // Four quadrants share three sets of lampposts. Compare squared distances

@@ -14,17 +14,18 @@ nav { position:fixed;bottom:30px;left:50%;transform:translateX(-50%);display:fle
 nav span { color:#d2c9ba }
 select { font:inherit;background:transparent;color:white;border:none;padding:7px }
 input { accent-color:#ffd297;width:min(30vw,220px) }
+/* On its own layer, so that a repaint of the panel never changes the edge of the focus ring (MOD_20). */
+nav input { will-change:transform }
 @media(max-width:620px) { nav span,.plaza footer { display:none } nav {gap:8px} }
 .plaza main { text-shadow:0 0 12px #fff8e9 }
 .plaza main p { letter-spacing:.17em }
-.switch {position:fixed;left:24px;bottom:30px;background:#14232df2;color:#fff2da;border-radius:8px;padding:12px;text-decoration:none;font:14px system-ui}
 nav button {background:none;border:0;color:#fff2da;cursor:pointer;font:inherit;padding:6px}
 nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
-@media(max-width:870px){.switch{bottom:94px} nav:has(button){gap:0;max-width:94vw;overflow-x:auto;padding:7px;font-size:12px}}
+@media(max-width:870px){nav:has(button){gap:0;max-width:94vw;overflow-x:auto;padding:7px;font-size:12px}}
 .lighting {position:fixed;left:50%;transform:translateX(-50%);bottom:102px;background:#14232def;border-radius:24px;padding:4px;display:flex}
 .lighting button {color:#fff2da;background:none;border:0;padding:8px 13px;border-radius:20px;cursor:pointer;font:13px system-ui}
 .lighting button[aria-pressed=true]{background:#ffda9e;color:#172c38}
-@media(max-width:870px){.plaza:has(.lighting) .switch{bottom:158px;left:12px}.lighting button{padding:7px 9px;font-size:12px}}
+@media(max-width:870px){.lighting button{padding:7px 9px;font-size:12px}}
 .plaza:has(.lighting) main {color:#fff5df;text-shadow:0 1px 4px #101c2a,0 0 14px #14232d99}
 
 @media(max-width:390px){.lighting button{padding:8px 5px;font-size:11px}}
@@ -37,7 +38,7 @@ html[data-mobile] :is(.lighting,.weather){display:none}
 @media(max-width:870px){.weather{left:auto;right:12px;bottom:158px}}
 
 .walk-toggle,.walk-hud button {position:fixed;bottom:30px;right:24px;background:#ffda9e;color:#182334;border:0;border-radius:9px;padding:12px 18px;font:600 14px system-ui;cursor:pointer}
-.walk-hud,.walking nav,.walking .switch,.walking main,.walking footer {display:none}
+.walk-hud,.walking nav,.walking main,.walking footer {display:none}
 .walking .walk-hud {display:block}
 .walk-hud span {position:fixed;left:24px;bottom:30px;background:#14232def;border-radius:9px;padding:12px 16px;font:13px system-ui}
 .walk-hud button {display:none;touch-action:none;user-select:none}
