@@ -61,6 +61,10 @@ Largest movement in one frame, in 606 films: the 202 places, each with the camer
 
 **Who else reads that place.** Collision, parking, the doors and the teleport use the bicycle's own place, which is unchanged. Residents, traffic, birds, street loading, door leaves, sound and the map pin ask where the player is, and now get a place nearer to the body.
 
+## Tests
+
+Full `npm test` on `e06fae1`: 1,429 of 1,436 pass, 7 skipped, none fail. `tests/anim_11.test.mjs` tries all 202 places.
+
 ## Not measured
 
 Phones, and how it looks in motion to a person. The numbers are for 60 frames a second.
