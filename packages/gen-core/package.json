@@ -1,0 +1,12 @@
+{
+  "name": "gen-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stable identities, seeded choices and checked definitions for generated worlds. Not published.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
