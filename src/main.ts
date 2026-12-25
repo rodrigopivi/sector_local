@@ -2,8 +2,7 @@ import {loading,loaded,failed} from './loading'
 import {requireLandscape} from './orientation'
 import {setLanguage,text} from './language'
 import './style.css'
-import {createRenderer,displayScene} from './renderer'
-import {calibrationScene} from './calibration'
+import {createRenderer} from './renderer'
 import {prepareCity,type CityLoader} from './generative/city/start'
 import {readSettings} from './settings'
 
@@ -24,28 +23,22 @@ async function start(){
     installSwitcher([...cities.keys()],id,params)
     return
   }
-  const progress=!params.has('calibration')&&!params.has('sunrise')
-  if(progress)loading(0)
-  const city=params.has('calibration')?undefined:await prepareCity(cities,id).catch(error=>{
+  loading(0)
+  const city=await prepareCity(cities,id).catch(error=>{
     status.textContent=text('No se pudo cargar la ciudad. Comprueba el enlace o recarga la página.','City unavailable. Check the link or reload the page.')
     throw error
   })
-  if(progress)loading(1)
+  loading(1)
   const renderer=await createRenderer(document.querySelector('canvas')!).catch(error=>{
     status.textContent=text('Se necesita WebGL 2 o WebGPU para mostrar la escena.','WebGL 2 or WebGPU is required to display this scene.')
     throw error
   })
-  if(!city){
-    const {scene,camera,frame}=calibrationScene()
-    status.textContent=text('Materiales · ','Materials · ')+displayScene(renderer,scene,camera,frame)
-    return
-  }
   if(import.meta.env.DEV&&params.has('cityFrame')){
     window.frameElement?.addEventListener('city-retire',()=>renderer.dispose(),{once:true})
   }
   try{
     await city.start({renderer,status,params,spawn:city.spawn,locate:city.locate})
-    if(progress)loaded()
+    loaded()
     document.body.dataset.city=id
     if(import.meta.env.DEV&&params.has('cityFrame')){
       await new Promise(requestAnimationFrame)
@@ -62,6 +55,6 @@ start().catch(error=>{
   if(import.meta.env.DEV&&new URLSearchParams(location.search).has('cityFrame')){
     window.frameElement?.dispatchEvent(new Event('city-error'))
   }
-  if(!new URLSearchParams(location.search).has('calibration'))failed()
+  failed()
   console.warn(error)
 })

@@ -34,7 +34,7 @@ The shared clip library being prepared for residents includes a walk and a sitti
 
 The default scene is a scale study of Plaza de Armas with the [Cathedral exterior](tasks/evidence/ENV_03/README.md). Inspect the [three portales](tasks/evidence/ENV_04/README.md) from Calle Flores, Galería municipal, Bandera and Bóvedas. Select a view, drag the scene to look around and move the slider to approach the fountain on five guided routes. Choose **Ingreso** and move the slider right to enter the [Cathedral](tasks/evidence/ENV_08/README.md) and turn toward the organ. Slide left to retrace the path. The 29 fixed views include Nave, Altar and Órgano. In the guided tour the camera follows surveyed paths without player physics. Inspect the [animated fountain](tasks/evidence/ENV_05/README.md) from Pileta, Cascadas, Tuturutu and Trompeta. Choose Jardines, Paseo or Alameda to inspect the [gardens](tasks/evidence/ENV_06/README.md). Bay counts, heights, planting positions and the trumpet bearing are provisional. Choose Chachani, Misti or Pichu Pichu for [elevated skyline views](tasks/evidence/ENV_07/README.md).
 
-Append `?calibration` for the CORE_02 material test. Both scenes prefer WebGPU with WebGL 2 fallback. One unit is one metre. The layout uses [OpenStreetMap contributor data under ODbL](https://www.openstreetmap.org/copyright). See the [survey](tasks/evidence/REF_01/README.md).
+The game prefers WebGPU with WebGL 2 fallback. One unit is one metre. The layout uses [OpenStreetMap contributor data under ODbL](https://www.openstreetmap.org/copyright). See the [survey](tasks/evidence/REF_01/README.md).
 
 ## Local development
 
@@ -113,15 +113,9 @@ Select **Amanecer**, **Tarde**, **Ocaso**, **Erupción** or **Noche** above the 
 
 Toggle **Lluvia** in **Tarde**, **Ocaso**, **Erupción** or **Noche**. Rain loads on demand and stays on between these presets. **Amanecer** restores dry weather. Choose **Catedral** for reflections or open the preview with `/?weatherAudit` to inspect the barriers at the four street corners. [Compare the night lighting, weather and barriers](tasks/evidence/ENV_18/index.html) or review the [cost and shelter checks](tasks/evidence/FX_04/README.md). Story triggers and audio remain pending.
 
-## Sunrise study
-
-Select **Estudio →** in the plaza or append `?sunrise` to the local URL. Choose Portal, Piedra, Galería, Conjunto or Fachada to inspect the isolated architectural sample. The study loads about 21.8 MB of textures and HDR lighting on demand. Use **← Plaza** to return.
-
-Run `SUN_DIR=tasks/evidence/ENV_02 npm test` to refresh the five screenshots and print the headless GPU measurements. The `?sunrise&measure` route requests renderer timestamps when supported. Empty timings indicate that the browser did not supply them.
-
 ## Reproducible visual review
 
-Run `QA_DIR=/tmp/aqp-review npm run qa` with Google Chrome installed. Omit QA_DIR to write to the ignored qa-output folder. Historical evidence stays unchanged. Two fresh pages per viewport (desktop 1280 × 720 and compact 800 × 450, DPR 1) exercise 35 dawn views, 32 additional lighting comparisons and five study poses against the production build. These are capture sizes, independent of future game quality settings.
+Run `QA_DIR=/tmp/aqp-review npm run qa` with Google Chrome installed. Omit QA_DIR to write to the ignored qa-output folder. Historical evidence stays unchanged. Two fresh pages per viewport (desktop 1280 × 720 and compact 800 × 450, DPR 1) exercise 35 dawn views and 32 additional lighting comparisons against the production build. These are capture sizes, independent of future game quality settings.
 
 The harness freezes the date, animation timestamps, performance clock and random seed. It hides the HUD and requests reduced motion. After the initial render sequence, two consecutive identical screenshots settle the pose. Any disagreement raises the requirement to three consecutive identical screenshots. The default limit is eight captures. Each page settles independently. An unstable pose or a single differing settled PNG hash across pages fails the run.
 

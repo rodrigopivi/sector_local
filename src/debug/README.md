@@ -2,8 +2,6 @@
 
 These tools exist only on the Vite development server (`npm run dev`). Production builds do not contain them. `src/main.ts` loads `./debug` inside `if(import.meta.env.DEV){…}`, and `src/walk.ts` registers its hook inside `if(import.meta.env.DEV)registerWalk(…)`. Vite replaces `import.meta.env.DEV` with `false` in `vite build`, and Rollup then removes both blocks, the dynamic import and this whole directory. The QA_04 evidence shows the production output is byte-identical to the base commit.
 
-The toolkit loads only for the plaza view. The `?calibration` and `?sunrise` views do not load it.
-
 ## Menu
 
 Press the **backtick** key (`` ` ``, `Backquote`) to open or close the menu. **Esc** also closes it. Both work only without Ctrl, Alt or Meta. The menu is in Spanish:
