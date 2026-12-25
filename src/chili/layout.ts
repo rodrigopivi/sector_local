@@ -8,6 +8,7 @@
 import {rounded} from '../paving/corner'
 import {clamp01} from '../elevations'
 import {base} from '../crossStreets/layout'
+import {nearestSegments} from '../engine/spatial/nearest'
 import {arcade,climb,east as villalbaEast,fromVillalba,levelFrom,loopWidth,shift,thin,villalbaEnd,west as villalbaWest,westFronts} from '../villalba/plan'
 import {openedVillalba} from './mode'
 import {openedBolivar,openedMarina} from '../bolivar/mode'
@@ -56,28 +57,26 @@ export function near(line:Line,x:number,z:number){
   const last=lately[line]
   if(last&&last.x===x&&last.z===z)return last.best
   const best={d:Infinity,y:0,s:0,side:1}
-  for(const {ax,az,ay,by,dx,dz,l,s,x0,x1,z0,z1} of pieces3(line)){
-    // Too far away to be the nearest piece.
-    const ex=x<x0?x0-x:x>x1?x-x1:0,ez=z<z0?z0-z:z>z1?z-z1:0
-    if(ex>best.d||ez>best.d||ex*ex+ez*ez>best.d*best.d+1e-6)continue
+  for(const {ax,az,ay,by,dx,dz,l,s} of nearby(line)(x,z)){
     const t=clamp01(((x-ax)*dx+(z-az)*dz)/l/l),d=Math.hypot(x-ax-t*dx,z-az-t*dz)
     if(d<best.d){best.d=d;best.y=ay+(by-ay)*t;best.s=s+t*l;best.side=(x-ax)*dz-(z-az)*dx>=0?1:-1}
   }
   lately[line]={x,z,best}
   return best
 }
-type Piece={ax:number,az:number,ay:number,by:number,dx:number,dz:number,l:number,s:number,x0:number,x1:number,z0:number,z1:number}
-const known:Partial<Record<Line,Piece[]>>={}
-function pieces3(line:Line):Piece[]{
+type Piece={ax:number,az:number,ay:number,by:number,dx:number,dz:number,l:number,s:number}
+const known:Partial<Record<Line,(x:number,z:number)=>readonly Piece[]>>={}
+/** The few pieces of a line that can be nearest to a point. */
+function nearby(line:Line){
   const have=known[line]
   if(have)return have
   const points:readonly Knot[]=lines[line],list:Piece[]=[]
   let s=0
   for(let i=1;i<points.length;i++){
     const [ax,az,ay]=points[i-1]!,[bx,bz,by]=points[i]!,dx=bx-ax,dz=bz-az,l=Math.hypot(dx,dz)
-    list.push({ax,az,ay,by,dx,dz,l,s,x0:Math.min(ax,bx),x1:Math.max(ax,bx),z0:Math.min(az,bz),z1:Math.max(az,bz)});s+=l
+    list.push({ax,az,ay,by,dx,dz,l,s});s+=l
   }
-  return known[line]=list
+  return known[line]=nearestSegments(list,p=>({ax:p.ax,az:p.az,bx:p.ax+p.dx,bz:p.az+p.dz}))
 }
 
 // ---- The river
