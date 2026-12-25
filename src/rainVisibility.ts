@@ -8,7 +8,7 @@ export function pavingVisibility(frame:Matrix4,doorway:(eye:Vector3)=>Threshold|
   const eye=new Vector3(),clip=new Matrix4(),frustum=new Frustum()
   const opening=new Box3()
   function throughDoor(center:number){
-    // cathedral.ts models open leaves extending one radius into the nave.
+    // Leave room for open leaves extending one radius into the nave.
     // Intersect horizontal ray slopes at the leaves and outer jambs.
     // Allow spare width and ignore trim, steps and the curved lintel.
     const radius=center===0?2.41:2.02

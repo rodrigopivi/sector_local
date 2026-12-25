@@ -50,7 +50,7 @@ export const interiors=placeOn('interiors')
 
 // Disposable bay estimates, never puzzle answers. Dimensions in metres.
 export const estimates = {
-  ...portalDimensions, towerSpacing: 52, statueYaw: -.52,
+  ...portalDimensions, statueYaw: -.52,
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()
@@ -310,9 +310,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     origin.updateMatrix()
     const length=Math.hypot(u-x,v-z)
     if(name==='Cathedral') {
-      // DCC_27. The outside made in Blender. ?cathedral=old brings back the one built by code.
-      const old=typeof location!=='undefined'&&new URLSearchParams(location.search).get('cathedral')==='old'
-      const basilica=old?(await import('./cathedral')).cathedral(length,estimates.towerSpacing,sillar.clone()):newBasilica(sillar)
+      // DCC_27. The outside made in Blender.
+      const basilica=newBasilica(sillar)
       cathedralFrame.copy(origin.matrix).setPosition(origin.position.x,cathedralLift,origin.position.z)
       basilica.root.applyMatrix4(cathedralFrame)
       scene.add(basilica.root)

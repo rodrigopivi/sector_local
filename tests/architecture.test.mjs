@@ -17,9 +17,9 @@ function check(root,origin,direction,range){
 test('closed side gates leave the high arches, three front thresholds and galleries open',async t=>{
   const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
   t.after(()=>server.close())
-  const {cathedral}=await server.ssrLoadModule('/src/cathedral.ts')
+  const {basilica}=await server.ssrLoadModule('/src/cathedralModel/basilica.ts')
   const {portales}=await server.ssrLoadModule('/src/portales.ts')
-  const {root}=cathedral(length(fronts.Cathedral),52,stone)
+  const {root}=basilica(stone)
   root.updateMatrixWorld()
   for(const x of [-38,0,38]){
     for(const dx of [-.9,0,.9])for(const y of [.52,1.65,2.33]){

@@ -8,7 +8,7 @@ import {coursedStone} from '../streetFacade'
 import data from './cathedral.json'
 
 // DCC_09. The outside of the Cathedral, built in Blender after open photographs.
-// Frame of src/cathedral.ts: x along the front, y up from the platform, z towards the square.
+// Frame of the platform: x along the front, y up from the platform, z towards the square.
 type Finish='wall'|'dressed'|'drum'|'carving'|'cream'|'creamcut'|'dark'|'iron'|'wood'|'base'|'roof'|'spire'|'copper'|'bronze'
 export type Part={material:string,smooth?:boolean,position:number[],index:number[],open?:string}
 /** Part, place in metres, scale, and degrees to the right seen from above. */
@@ -106,7 +106,7 @@ function shape(name:string,where:Matrix4=new Matrix4()){
 export const shared:Readonly<Record<string,number>>={capital:Infinity,'capital-small':Infinity,'column-low':Infinity,'column-high':Infinity,'column-belfry':Infinity,dentil:110,rail:Infinity}
 /** Beyond this distance from the front the great capitals are drawn in the lighter shape. */
 export const capitalReach=80
-/** The whole outside, standing on the platform like the group of src/cathedral.ts. It holds no nave. */
+/** The whole outside, standing on the platform at the origin. It holds no nave. */
 export function cathedralModel(source:MeshStandardMaterial){
   const root=new Group(),stoneOf=source.clone()
   root.name='Basílica Catedral de Arequipa'

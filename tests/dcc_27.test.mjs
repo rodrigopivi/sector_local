@@ -37,10 +37,10 @@ test('the floor stays under the platform and the end footings reach the square',
   }
   root.position.y=0;root.updateMatrixWorld(true)
 })
-test('the game uses it, and ?cathedral=old brings back the other',()=>{
+test('the game always uses it',()=>{
   const plaza=readFileSync(new URL('../src/plaza.ts',import.meta.url),'utf8')
-  assert.match(plaza,/get\('cathedral'\)==='old'/)
-  assert.doesNotMatch(plaza,/import \{ ?cathedral ?\}/)
+  assert.match(plaza,/const basilica=newBasilica\(sillar\)/)
+  assert.doesNotMatch(plaza,/get\('cathedral'\)|\.\/cathedral'/)
   assert.ok(frame.length>92&&frame.length<93)
 })
 
