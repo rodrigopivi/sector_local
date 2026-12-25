@@ -1,0 +1,494 @@
+{
+ "cathedral": [
+  {
+   "name": "ships",
+   "triangles": 228546,
+   "draws": 8,
+   "bytes": 5982296,
+   "ms": 482,
+   "json": 957057,
+   "gzip": 217229
+  },
+  {
+   "name": "2 mm",
+   "triangles": 221036,
+   "draws": 8,
+   "bytes": 5967920,
+   "ms": 482,
+   "json": 950486,
+   "gzip": 216158,
+   "most_mm": 65.9,
+   "where": "rail",
+   "overLimit": 3,
+   "newBorderEdges": ""
+  },
+  {
+   "name": "5 mm",
+   "triangles": 218640,
+   "draws": 8,
+   "bytes": 5932580,
+   "ms": 501,
+   "json": 943207,
+   "gzip": 215783,
+   "most_mm": 65.9,
+   "where": "rail",
+   "overLimit": 6,
+   "newBorderEdges": ""
+  },
+  {
+   "name": "10 mm",
+   "triangles": 206648,
+   "draws": 8,
+   "bytes": 5750804,
+   "ms": 436,
+   "json": 906698,
+   "gzip": 208367,
+   "most_mm": 65.9,
+   "where": "rail",
+   "overLimit": 17,
+   "newBorderEdges": ""
+  },
+  {
+   "name": "10 mm, borders kept",
+   "triangles": 212708,
+   "draws": 8,
+   "bytes": 5838032,
+   "ms": 441,
+   "json": 927045,
+   "gzip": 211479,
+   "most_mm": 65.9,
+   "where": "rail",
+   "overLimit": 4,
+   "newBorderEdges": ""
+  },
+  {
+   "name": "10 mm, checked",
+   "triangles": 217411,
+   "draws": 8,
+   "bytes": 5843420,
+   "ms": 437,
+   "json": 939990,
+   "gzip": 214444,
+   "most_mm": 20,
+   "where": "roofs",
+   "overLimit": 8,
+   "newBorderEdges": ""
+  },
+  {
+   "name": "20 mm",
+   "triangles": 193145,
+   "draws": 8,
+   "bytes": 5173808,
+   "ms": 382,
+   "json": 817428,
+   "gzip": 187489,
+   "most_mm": 65.3,
+   "where": "clock",
+   "overLimit": 23,
+   "newBorderEdges": ""
+  },
+  {
+   "name": "20 mm, checked",
+   "triangles": 214349,
+   "draws": 8,
+   "bytes": 5417060,
+   "ms": 444,
+   "json": 917798,
+   "gzip": 211163,
+   "most_mm": 39.8,
+   "where": "frond",
+   "overLimit": 15,
+   "newBorderEdges": ""
+  }
+ ],
+ "pointAt30m_mm": 40.9,
+ "iron": [
+  {
+   "n": "grille",
+   "name": "full",
+   "triangles": 1956,
+   "pieces": 171,
+   "changeSeen": 0,
+   "alongStreet": 0,
+   "alongStreetArea": 100,
+   "gone_mm": 0,
+   "added_mm": 0
+  },
+  {
+   "n": "grille",
+   "name": "far, by hand",
+   "triangles": 212,
+   "pieces": 18,
+   "changeSeen": 73,
+   "alongStreet": 69,
+   "alongStreetArea": 37,
+   "gone_mm": 134.9,
+   "added_mm": 54
+  },
+  {
+   "n": "grille",
+   "name": "far, meshoptimizer ×1",
+   "triangles": 212,
+   "pieces": 19,
+   "changeSeen": 56,
+   "alongStreet": 33,
+   "alongStreetArea": 77,
+   "gone_mm": 185.6,
+   "added_mm": 38.7
+  },
+  {
+   "n": "grille",
+   "name": "far, meshoptimizer ×2",
+   "triangles": 424,
+   "pieces": 38,
+   "changeSeen": 43,
+   "alongStreet": 23,
+   "alongStreetArea": 87,
+   "gone_mm": 104.8,
+   "added_mm": 27.7
+  },
+  {
+   "n": "grille",
+   "name": "far, meshoptimizer ×3",
+   "triangles": 636,
+   "pieces": 61,
+   "changeSeen": 32,
+   "alongStreet": 18,
+   "alongStreetArea": 91,
+   "gone_mm": 30.8,
+   "added_mm": 19.5
+  },
+  {
+   "n": "grille",
+   "name": "far, meshoptimizer ×4",
+   "triangles": 848,
+   "pieces": 80,
+   "changeSeen": 18,
+   "alongStreet": 10,
+   "alongStreetArea": 96,
+   "gone_mm": 18.4,
+   "added_mm": 12.8
+  },
+  {
+   "n": "cage",
+   "name": "full",
+   "triangles": 884,
+   "pieces": 74,
+   "changeSeen": 0,
+   "alongStreet": 0,
+   "alongStreetArea": 100,
+   "gone_mm": 0,
+   "added_mm": 0
+  },
+  {
+   "n": "cage",
+   "name": "far, by hand",
+   "triangles": 54,
+   "pieces": 5,
+   "changeSeen": 45,
+   "alongStreet": 65,
+   "alongStreetArea": 59,
+   "gone_mm": 51.8,
+   "added_mm": 20.7
+  },
+  {
+   "n": "cage",
+   "name": "far, meshoptimizer ×1",
+   "triangles": 276,
+   "pieces": 23,
+   "changeSeen": 5,
+   "alongStreet": 2,
+   "alongStreetArea": 98,
+   "gone_mm": 38.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cage",
+   "name": "far, meshoptimizer ×2",
+   "triangles": 276,
+   "pieces": 23,
+   "changeSeen": 5,
+   "alongStreet": 2,
+   "alongStreetArea": 98,
+   "gone_mm": 38.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cage",
+   "name": "far, meshoptimizer ×3",
+   "triangles": 276,
+   "pieces": 23,
+   "changeSeen": 5,
+   "alongStreet": 2,
+   "alongStreetArea": 98,
+   "gone_mm": 38.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cage",
+   "name": "far, meshoptimizer ×4",
+   "triangles": 276,
+   "pieces": 23,
+   "changeSeen": 5,
+   "alongStreet": 2,
+   "alongStreetArea": 98,
+   "gone_mm": 38.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cageLoops",
+   "name": "full",
+   "triangles": 926,
+   "pieces": 78,
+   "changeSeen": 0,
+   "alongStreet": 0,
+   "alongStreetArea": 100,
+   "gone_mm": 0,
+   "added_mm": 0
+  },
+  {
+   "n": "cageLoops",
+   "name": "far, by hand",
+   "triangles": 54,
+   "pieces": 5,
+   "changeSeen": 48,
+   "alongStreet": 65,
+   "alongStreetArea": 58,
+   "gone_mm": 54.6,
+   "added_mm": 28.6
+  },
+  {
+   "n": "cageLoops",
+   "name": "far, meshoptimizer ×1",
+   "triangles": 246,
+   "pieces": 21,
+   "changeSeen": 14,
+   "alongStreet": 5,
+   "alongStreetArea": 95,
+   "gone_mm": 66.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cageLoops",
+   "name": "far, meshoptimizer ×2",
+   "triangles": 246,
+   "pieces": 21,
+   "changeSeen": 14,
+   "alongStreet": 5,
+   "alongStreetArea": 95,
+   "gone_mm": 66.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cageLoops",
+   "name": "far, meshoptimizer ×3",
+   "triangles": 246,
+   "pieces": 21,
+   "changeSeen": 14,
+   "alongStreet": 5,
+   "alongStreetArea": 95,
+   "gone_mm": 66.4,
+   "added_mm": 0
+  },
+  {
+   "n": "cageLoops",
+   "name": "far, meshoptimizer ×4",
+   "triangles": 246,
+   "pieces": 21,
+   "changeSeen": 14,
+   "alongStreet": 5,
+   "alongStreetArea": 95,
+   "gone_mm": 66.4,
+   "added_mm": 0
+  },
+  {
+   "n": "railWheel",
+   "name": "full",
+   "triangles": 538,
+   "pieces": 46,
+   "changeSeen": 0,
+   "alongStreet": 0,
+   "alongStreetArea": 100,
+   "gone_mm": 0,
+   "added_mm": 0
+  },
+  {
+   "n": "railWheel",
+   "name": "far, by hand",
+   "triangles": 126,
+   "pieces": 11,
+   "changeSeen": 43,
+   "alongStreet": 46,
+   "alongStreetArea": 63,
+   "gone_mm": 89.6,
+   "added_mm": 35.9
+  },
+  {
+   "n": "railWheel",
+   "name": "far, meshoptimizer ×1",
+   "triangles": 126,
+   "pieces": 12,
+   "changeSeen": 31,
+   "alongStreet": 24,
+   "alongStreetArea": 81,
+   "gone_mm": 62.6,
+   "added_mm": 24.5
+  },
+  {
+   "n": "railWheel",
+   "name": "far, meshoptimizer ×2",
+   "triangles": 252,
+   "pieces": 22,
+   "changeSeen": 10,
+   "alongStreet": 8,
+   "alongStreetArea": 96,
+   "gone_mm": 7.2,
+   "added_mm": 5.9
+  },
+  {
+   "n": "railWheel",
+   "name": "far, meshoptimizer ×3",
+   "triangles": 378,
+   "pieces": 33,
+   "changeSeen": 5,
+   "alongStreet": 3,
+   "alongStreetArea": 101,
+   "gone_mm": 1.8,
+   "added_mm": 2.4
+  },
+  {
+   "n": "railWheel",
+   "name": "far, meshoptimizer ×4",
+   "triangles": 504,
+   "pieces": 44,
+   "changeSeen": 0,
+   "alongStreet": 0,
+   "alongStreetArea": 100,
+   "gone_mm": 0,
+   "added_mm": 0
+  },
+  {
+   "n": "transomGrille",
+   "name": "full",
+   "triangles": 148,
+   "pieces": 13,
+   "changeSeen": 0,
+   "alongStreet": 0,
+   "alongStreetArea": 100,
+   "gone_mm": 0,
+   "added_mm": 0
+  },
+  {
+   "n": "transomGrille",
+   "name": "far, by hand",
+   "triangles": 12,
+   "pieces": 1,
+   "changeSeen": 94,
+   "alongStreet": 91,
+   "alongStreetArea": 50,
+   "gone_mm": 150.2,
+   "added_mm": 80.5
+  },
+  {
+   "n": "transomGrille",
+   "name": "far, meshoptimizer ×1",
+   "triangles": 12,
+   "pieces": 1,
+   "changeSeen": 155,
+   "alongStreet": 124,
+   "alongStreetArea": 130,
+   "gone_mm": 109.5,
+   "added_mm": 69.2
+  },
+  {
+   "n": "transomGrille",
+   "name": "far, meshoptimizer ×2",
+   "triangles": 24,
+   "pieces": 3,
+   "changeSeen": 89,
+   "alongStreet": 72,
+   "alongStreetArea": 62,
+   "gone_mm": 111.7,
+   "added_mm": 32.9
+  },
+  {
+   "n": "transomGrille",
+   "name": "far, meshoptimizer ×3",
+   "triangles": 36,
+   "pieces": 3,
+   "changeSeen": 62,
+   "alongStreet": 57,
+   "alongStreetArea": 67,
+   "gone_mm": 92.8,
+   "added_mm": 21.9
+  },
+  {
+   "n": "transomGrille",
+   "name": "far, meshoptimizer ×4",
+   "triangles": 48,
+   "pieces": 5,
+   "changeSeen": 46,
+   "alongStreet": 50,
+   "alongStreetArea": 66,
+   "gone_mm": 45.7,
+   "added_mm": 16
+  }
+ ],
+ "grilleFile": {
+  "before": {
+   "raw": 304287,
+   "gzip": 93400,
+   "brotli": 61524
+  },
+  "after": {
+   "raw": 316627,
+   "gzip": 95461,
+   "brotli": 62476
+  }
+ },
+ "capital": [
+  {
+   "name": "small capital, ships",
+   "triangles": 412,
+   "changeSeenAt80m": 5.4
+  },
+  {
+   "name": "meshoptimizer",
+   "triangles": 407,
+   "changeSeenAt80m": 5.4
+  }
+ ],
+ "storage": [
+  {
+   "name": "JSON, ships",
+   "raw": 848995,
+   "gzip": 206952,
+   "brotli": 130885,
+   "decode_ms": 1.27
+  },
+  {
+   "name": "meshoptimizer format",
+   "raw": 199461,
+   "gzip": 63934,
+   "brotli": 56944,
+   "decode_ms": 0.33
+  },
+  {
+   "name": "its decoder",
+   "raw": 24848,
+   "gzip": 6499,
+   "brotli": 5754
+  },
+  {
+   "name": "differences in 16 bits, no library",
+   "raw": 436771,
+   "gzip": 58860,
+   "brotli": 42083,
+   "decode_ms": 0.46
+  }
+ ],
+ "sources": {
+  "cathedral": "6c9107738841",
+  "parts": "04942221d5ca"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "bytes": [
+  261417530,
+  261278654
+ ],
+ "cathedral": {
+  "steps": {
+   "old": {
+    "draws": 427,
+    "triangles": 9004530
+   },
+   "new": {
+    "draws": 427,
+    "triangles": 8961538
+   },
+   "change": {
+    "changed": 0.136,
+    "mean": 0.165
+   },
+   "noise": {
+    "changed": 0,
+    "mean": 0
+   }
+  },
+  "front": {
+   "old": {
+    "draws": 419,
+    "triangles": 8486417
+   },
+   "new": {
+    "draws": 419,
+    "triangles": 8445489
+   },
+   "change": {
+    "changed": 1.376,
+    "mean": 1.093
+   },
+   "noise": {
+    "changed": 0.855,
+    "mean": 0.661
+   }
+  },
+  "side": {
+   "old": {
+    "draws": 537,
+    "triangles": 10053760
+   },
+   "new": {
+    "draws": 537,
+    "triangles": 10010768
+   },
+   "change": {
+    "changed": 0.15,
+    "mean": 0.14
+   },
+   "noise": {
+    "changed": 0.025,
+    "mean": 0.015
+   }
+  },
+  "square": {
+   "old": {
+    "draws": 496,
+    "triangles": 9237222
+   },
+   "new": {
+    "draws": 496,
+    "triangles": 9199390
+   },
+   "change": {
+    "changed": 2.315,
+    "mean": 1.626
+   },
+   "noise": {
+    "changed": 1.626,
+    "mean": 1.138
+   }
+  }
+ }
+}
