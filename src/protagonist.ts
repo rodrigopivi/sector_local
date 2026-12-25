@@ -294,6 +294,8 @@ export function protagonist(){
   const ground=groundSampler()
   const planted=[NaN,NaN],liftoff=[0,0],landing=[NaN,NaN],swung=[NaN,NaN]
   let settle=0,crouch=0,mapped=false,riding=false
+  // Share left of the arms that held a rifle (ANIM_12).
+  let braced=false,loosen=0
   function pose(dt:number,speed:number,air:boolean,reduced:boolean,heading?:number){
     if(riding){
       // Back on foot: forget the ride's lean and the walk's old contacts.
@@ -483,7 +485,12 @@ export function protagonist(){
       elbow.rotation.z=-s*.22
       elbow.rotation.x=elbowX+loose.elbow
     }
-    return settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0 || sway.active
+    const loosening=loosen>0
+    if(loosening){
+      loosen=reduced?0:Math.max(0,loosen-dt/.2)
+      turnTo(before,smooth(loosen),upper)
+    }
+    return loosening || settling || gait.active || turn.active || air || rest.changed || settle!==0 || crouch!==0 || sway.active
   }
   const _target=new Vector3(),_pole=new Vector3(),_inverse=new Matrix4(),_q=new Quaternion(),_r=new Quaternion()
   const _qLoose=new Quaternion(),_e=new Euler()
@@ -512,13 +519,17 @@ export function protagonist(){
     p.at.copy(hips.position)
     for(const [i,b] of bones.entries())p.turns[i]!.copy(b.quaternion)
   }
+  const upper=[chest,head,...limbs.flatMap(l=>[l.arm,l.elbow])]
+  function turnTo(p:typeof before,share:number,only=bones){
+    for(const [i,b] of bones.entries())if(only.includes(b))b.quaternion.slerp(p.turns[i]!,share)
+    // Walking never sets this angle, so leave none behind.
+    for(const {elbow} of limbs)elbow.rotation.y=0
+  }
   function approach(p:typeof before,share:number){
     // The rider's pelvis has its own place beside the bicycle: take the height and the sway only.
     hips.position.x+=p.at.x*share
     hips.position.y=mix(hips.position.y,p.at.y,share)
-    for(const [i,b] of bones.entries())b.quaternion.slerp(p.turns[i]!,share)
-    // Walking never sets this angle, so leave none behind.
-    for(const {elbow} of limbs)elbow.rotation.y=0
+    turnTo(p,share)
   }
   /**
    * Ride pose (ANIM_09). The caller puts the root on the bicycle's ground
@@ -572,6 +583,7 @@ export function protagonist(){
   function reset(){
     remember(before)
     kept=1
+    loosen=0
     sway.reset()
     gait.reset()
     turn.reset()
@@ -587,6 +599,9 @@ export function protagonist(){
     striding=0
     previousY=undefined
     remember(stance)
+    // The rifle has gone: let the arms down from where they held it.
+    loosen=Number(braced)
+    braced=false
   }
   reset()
   function resetFacing(yaw=0){
@@ -595,13 +610,15 @@ export function protagonist(){
     root.rotation.y=yaw
   }
   // Layer a braced upper body over the current stride without moving the feet.
-  function brace({hands,raised,side,kick,pitch}:{hands:Pair<HandTarget>,raised:number,side:number,kick:number,pitch:number}){
-    chest.rotation.x+=raised*(-.13+Math.max(-.35,Math.min(.27,pitch*.32)))+.043*kick
-    chest.rotation.y-=side*(.18+.22*raised)
-    chest.rotation.z-=side*.065*raised
-    head.rotation.x+=.104*raised
-    head.rotation.y+=side*(.18+.22*raised)
-    head.rotation.z-=side*.16*raised
+  // hold is how far the arms have taken the rifle.
+  function brace({hands,raised,side,kick,pitch,hold}:{hands:Pair<HandTarget>,raised:number,side:number,kick:number,pitch:number,hold:number}){
+    braced=true
+    chest.rotation.x+=hold*(raised*(-.13+Math.max(-.35,Math.min(.27,pitch*.32)))+.043*kick)
+    chest.rotation.y-=hold*side*(.18+.22*raised)
+    chest.rotation.z-=hold*side*.065*raised
+    head.rotation.x+=hold*.104*raised
+    head.rotation.y+=hold*side*(.18+.22*raised)
+    head.rotation.z-=hold*side*.16*raised
     for(const [i,h] of hands.entries())reachFor(i,h)
   }
   return {root,pose,ride,brace,reset:import.meta.env.DEV?resetFacing:reset,
