@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_07
 Priority: optional
-Owner: unassigned
+Owner: mason
 Writes: src/cathedralModel, tools/blender, tests/core_50.test.mjs, tasks/evidence/CORE_50
 Blocked by: none
 
