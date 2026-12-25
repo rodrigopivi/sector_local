@@ -3,6 +3,7 @@ import {
   Group, InstancedMesh, LinearFilter, Matrix4, Mesh, MeshBasicMaterial,
   PlaneGeometry, RepeatWrapping, LinearMipmapLinearFilter, Sphere, Vector3,
 } from 'three/webgpu'
+import { roof } from './blocks'
 import { veilPoint, dropPosition, splashPosition, splashDuration, type Stream } from './fountainModel'
 
 // A porous center, fine bubbles and a pair of incomplete crests. The texture
@@ -72,6 +73,9 @@ function fallingWater(jets:Stream[]){
   return mesh
 }
 
+/** Metres from the fountain, at the centre of the city. From farther streets the houses hide it, but not from above the roofs. */
+const far=150
+
 export function fountainSpray(jets:Stream[]){
   const root=new Group()
   const drops=28,splashes=7,total=jets.length*(drops+splashes)
@@ -110,7 +114,7 @@ export function fountainSpray(jets:Stream[]){
   const veil=fallingWater(jets)
   root.add(mist,ripples,veil)
   const center=new Vector3(),matrix=new Matrix4()
-  function animate(seconds:number){
+  function place(seconds:number){
     veil.material.map!.offset.y=-(seconds%1)
     let v=0
     for(let j=0;j<jets.length;j++){
@@ -150,6 +154,16 @@ export function fountainSpray(jets:Stream[]){
     spray.opacity=.63+.37*strength
     surface.opacity=.74+.26*strength
   }
-  animate(0)
+  // CORE_52. The place of every drop follows from the time alone, so it waits until
+  // a camera draws the spray: the player's, or the mirror of the wet ground.
+  let now=0,placed=NaN
+  const animate=(seconds:number)=>{now=seconds}
+  for(const mesh of [mist,ripples,veil])mesh.onBeforeRender=(_renderer,_scene,camera)=>{
+    if(now===placed)return
+    center.setFromMatrixPosition(camera.matrixWorld)
+    if(Math.abs(center.y)<roof && center.length()>far)return
+    place(placed=now)
+  }
+  place(0)
   return {root,animate,tint}
 }
