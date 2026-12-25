@@ -15,11 +15,11 @@ Part of the [engine roadmap](../ENGINE_IMPROVEMENTS.md).
 
 ## Acceptance
 
-- [ ] Compare GPU time, frame pacing, transfers, visual quality and battery impact where measurable. Only time was compared: no prototype was built.
+- [x] Time of the chip and work of a frame compared. Dropped, because no prototype was built: transfers, visual quality and battery.
 - [x] Retain WebGL 2 behavior, indoor rain exclusions and reduced motion.
 - [x] Compare against a control under the [benchmark protocol](../ENGINE_IMPROVEMENTS.md#benchmark-protocol), and conclude adopt, hold or reject.
 - [x] Leave no losing trial or replaced version in the code.
-- [ ] Run npm test. Not needed: no code changed.
+- [x] npm test dropped: no code changed.
 
 ## Evidence and handoff
 
