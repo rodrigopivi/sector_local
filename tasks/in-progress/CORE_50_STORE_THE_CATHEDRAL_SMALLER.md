@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ENG_07
 Priority: optional
-Owner: unassigned
-Writes: src/cathedralModel, tools/blender, tests/core_50.test.mjs, tasks/evidence/CORE_50
+Owner: mason
+Writes: src/cathedralModel, src/plaza.ts, tools/blender, tests/dcc_09.test.mjs, tests/dcc_27.test.mjs, tests/facades.test.mjs, tests/architecture.test.mjs, tests/streetJoins.test.mjs, tests/core_50.test.mjs, tasks/evidence/CORE_50
 Blocked by: none
 
 ## Outcome

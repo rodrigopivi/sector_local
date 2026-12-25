@@ -47,8 +47,10 @@ async function install(saved){
     count(){
       let objects=0,lights=0;scene.traverse(o=>{objects++;if(o.isLight)lights++})
       const {geometries,textures}=renderer.info.memory
+      // The game's own residents come and go meanwhile, and one may walk up to the player and stand in the way.
+      const own=__game.visitor.list
       return {objects,lights,geometries,textures,'copied materials':copies,elements:document.body.querySelectorAll('*').length,workers:__workers.size,
-        guests:residents.guests.length,'crowd obstacles':residents.blocks.length,'player obstacles':walk.blocks.length,
+        guests:residents.guests.length+own.filter(o=>!o.shown).length,'crowd obstacles':residents.blocks.length,'player obstacles':walk.blocks.filter(b=>!own.some(o=>o.block===b)).length,
         'mission state':Number(document.body.classList.contains('opening-active'))+Number('opening' in (document.querySelector('[data-opening]')?.dataset??{}))+Number(document.body.classList.contains('conversation'))+Number(!flocks.root.visible)}
     },
   }
