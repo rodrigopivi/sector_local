@@ -8,7 +8,7 @@ import { insideNave } from '../../passageLayout'
 import { advanceWind } from '../../vegetation'
 import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
-import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Mesh, type Object3D } from 'three/webgpu'
+import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
 import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
 import { plazaScene } from '../../plaza'
@@ -20,6 +20,7 @@ import { pedestrians } from '../../pedestrians'
 import { reportFailure, startsWalking, type Stage } from '../../generative/launchRecovery'
 
 import {installed} from './browserCity'
+import { arrive } from '../../gradualDraws'
 import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
 
@@ -201,39 +202,34 @@ async function start({renderer,status,spawn,params}:CityContext) {
     keep:{make:140,drop:170},
     onDrop:geometry=>dropBuffers?.(geometry),
     onShared:shared=>{
-      pilot?.onShared(shared)
-      const first=residents.meshes.find(Boolean)
-      if(!shared||pilot||!first)return
-      warming=warmResidents(first).then(()=>{residentData=shared})
+      warming=(shared?handOverPictures():Promise.resolve()).then(()=>{
+        pilot?.onShared(shared)
+        if(!pilot)residentData=shared
+      })
     },
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{
       if(status==='ready'&&warming){
-        void warming.then(()=>{data.residents='ready'})
+        void warming.then(everybody).then(()=>{data.residents='ready'})
         return
       }
       data.residents=status
       if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
     },
   })
-  // CORE_42. The first person needs two large pictures and two materials. Each
-  // gets a frame of its own, and the driver ends its shaders beside the game.
-  // Nobody is drawn before that. Movement never waits.
-  async function warmResidents(first:Mesh){
-    const next=()=>new Promise(resolve=>requestAnimationFrame(resolve)),groups=first.geometry.groups
+  // CORE_42. The two large pictures of the residents go to the graphics chip in
+  // a frame each, before anybody is drawn with them. Movement never waits.
+  async function handOverPictures(){
     residents.root.visible=false
     try{
-      for(const {map} of residents.materials)if(map){await next();handOver(renderer,map)}
-      for(const group of groups){
-        await next()
-        let work
-        try{first.geometry.groups=[group];residents.root.visible=true;work=compile([first])}
-        finally{first.geometry.groups=groups;residents.root.visible=false}
-        await work
+      for(const {map} of residents.materials)if(map){
+        await new Promise(requestAnimationFrame)
+        handOver(renderer,map)
       }
-    }catch(error){console.warn('Preparación de peatones',error)}
+    }catch(error){console.warn('Imágenes de los peatones',error)}
     finally{residents.root.visible=true}
   }
+  const everybody=arrive(residents.root)
   scene.add(residents.root)
   const traffic=moralTraffic(residents)
   if(traffic)scene.add(traffic.root)
@@ -251,9 +247,8 @@ async function start({renderer,status,spawn,params}:CityContext) {
   async function inviteVisitor(shared:NonNullable<typeof residentData>){
     try{
       visitor=await (await import('./visitor')).mountVisitors({scene,camera,crowd:residents,data:shared,
-        // His materials share the crowd's pipeline. Three r180 stops when a draw
-        // meets a WebGPU pipeline still being prepared, so only GL warms it.
-        compile:renderer.coordinateSystem===WebGPUCoordinateSystem?()=>Promise.resolve():compile,
+        // They appear like the crowd, once their materials are ready.
+        compile:async objects=>{for(const {parent} of objects)if(parent)arrive(parent)},
         reduced:()=>reducedMotion.matches,obstacles:()=>walk.blocks,ready:()=>residents.ready})
       if(evacuated)visitor.leave()
       if(import.meta.env.DEV)Object.assign(window,{__visitor:visitor.list[0],__visitors:visitor.list})

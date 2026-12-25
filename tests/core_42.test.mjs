@@ -1,6 +1,7 @@
 // CORE_42. The pictures of the residents are decoded beside the game and handed over one by one.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {arrive,gradualDraws} from '../src/gradualDraws.ts'
 import {createServer} from 'vite'
 
 const vite=await createServer({configFile:false,server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
@@ -35,4 +36,31 @@ test('the copy in ordinary memory is freed after the graphics chip has the pictu
   assert.equal(image.closed,1)
   // An image element has nothing to free.
   handOver({initTexture(){}},{image:{}})
+})
+
+// People who arrive are drawn whole, on every device, and never with a half finished pipeline.
+function stage(){
+  const items=new Map(),state=new Map(),log=[],scene={},view={}
+  const renderer={_compilationPromises:null,_currentRenderContext:{},
+    _objects:{get(o,m){const k=o.name+m.name;if(!items.has(k))items.set(k,{pipeline:null});return items.get(k)}},
+    _renderObjectDirect(o,m){const item=this._objects.get(o,m);if(item.pipeline&&!state.get(item.pipeline)?.pipeline)throw Error('unfinished '+o.name+m.name);item.pipeline??=done();log.push(o.name+m.name)},
+    _createObjectPipeline(o,m){state.set(this._objects.get(o,m).pipeline={name:o.name+m.name},{})},
+    backend:{isWebGPUBackend:true,get:p=>state.get(p)??{}}}
+  const done=()=>{const p={};state.set(p,{pipeline:{}});return p}
+  const gradual=gradualDraws(renderer,scene,c=>c===view?-1:undefined,()=>0)
+  const root={name:'root',parent:scene},body={name:'body',parent:root},bag={name:'bag',parent:{parent:body}},wall={name:'wall',parent:scene}
+  const face={name:' face'},cloth={name:' cloth'},parts=[[wall,cloth],[body,face],[body,cloth],[bag,cloth]]
+  return {root,finish:name=>{for(const [p,d] of state)if(p.name===name)d.pipeline={}},
+    frame(){gradual.frame(false);for(const [o,m] of parts)renderer._handleObjectFunction(o,m,scene,view,{},null,null,undefined);return log.splice(0)}}
+}
+test('somebody who arrives is drawn whole, and nothing else is held back',async()=>{
+  const s=stage(),end=arrive(s.root);let over=false
+  assert.deepEqual(s.frame(),['wall cloth'])
+  s.finish('body face');s.finish('body cloth');s.frame()
+  assert.deepEqual(s.frame(),['wall cloth'],'the bag is still missing')
+  void end().then(()=>{over=true})
+  s.frame();await null;assert.equal(over,false,'not everybody is there yet')
+  s.finish('bag cloth');s.frame()
+  assert.deepEqual(s.frame(),['wall cloth','body face','body cloth','bag cloth'])
+  s.frame();await null;assert.equal(over,true)
 })
