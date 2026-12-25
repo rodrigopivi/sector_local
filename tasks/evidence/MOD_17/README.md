@@ -48,7 +48,7 @@ Tested commit: `a21d98e`. The commit after it adds only this page.
 
 ## Not verified
 
-- **The workflow has never run.** It names `actions/checkout@v4` and `actions/setup-node@v4` from memory. Neither was downloaded or looked up. Tags can be moved, so fix them to a commit before relying on them.
+- **The workflow has never run.** Its two actions are fixed to the commits of their release 4.4.0, looked up on GitHub.
 - `npm ci` in the workflow downloads the tools of the whole project. That is the only network use.
 - Everything ran on one Mac with Node 22.19. Whether Linux gives the same last digits is not known. The first run of the workflow will tell.
 - No browser or worker loaded the packed files.

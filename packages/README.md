@@ -1,6 +1,6 @@
 # Packages
 
-Parts of the engine that know nothing of the game. They are private npm workspaces of this repository. Nothing here is published, and the licence is an open decision of Rodrigo (MOD_18).
+Parts of the engine that know nothing of the game. They are private npm workspaces of this repository. Nothing here is published, and the licence is an open decision of the owner (MOD_18).
 
 | Package | For |
 |---|---|
