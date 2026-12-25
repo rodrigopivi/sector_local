@@ -245,8 +245,8 @@ async function rendererInfo(page) {
 }
 
 // One scenario in a fresh browser context: cold load to first control, then
-// idle, rain on demand, the study route and a warm reload in the same context.
-export async function measure(browser, url, { name, viewport, webgl = false, study = true }) {
+// idle, rain on demand and a warm reload in the same context.
+export async function measure(browser, url, { name, viewport, webgl = false }) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' })
   const page = await context.newPage()
   const errors = []
@@ -285,16 +285,6 @@ export async function measure(browser, url, { name, viewport, webgl = false, stu
       await quiet(page, recorder)
     } else notes.push('No rain control found')
 
-    let studyRoute = null
-    const link = page.locator('a.switch')
-    if (study && await link.count()) {
-      await mark('study')
-      await link.click()
-      await page.waitForSelector('canvas[data-backend]', { timeout: 180000 })
-      await quiet(page, recorder)
-      studyRoute = { url: page.url() }
-    }
-
     phases.push({ name: 'warm', start: recorder.monotonic(await pageNow(page)) })
     await page.goto(url, { waitUntil: 'commit' })
     const warm = await control(page, recorder)
@@ -313,14 +303,13 @@ export async function measure(browser, url, { name, viewport, webgl = false, stu
       delete entry.marker
     }
     const coldPhase = report.cold
-    if (studyRoute) studyRoute.transfer = report.study.transfer
     // The default view must stay dry: rain code loads only after Lluvia.
     const rainUrls = requests.filter(r => /\/rain-[^/]*\.js$/.test(r.url))
     return {
       name, viewport, requestedRenderer: webgl ? 'WebGL 2 (navigator.gpu removed)' : 'WebGPU', backend, renderer,
       cache: {
         cold: 'New browser context, Network.clearBrowserCache, service workers blocked, cache enabled',
-        warm: 'Same context reloaded after the rain and study phases; memory and disk cache allowed',
+        warm: 'Same context reloaded after the rain phase; memory and disk cache allowed',
       },
       control: {
         definition: DEFINITION, ms: at(cold.mono), views: cold.views, buttons: cold.buttons,
@@ -332,7 +321,6 @@ export async function measure(browser, url, { name, viewport, webgl = false, stu
         ...rain,
         modules: rainUrls.map(r => ({ url: r.url, transfer: r.transfer, decoded: r.decoded, phase: r.phase })),
       },
-      study: studyRoute,
       phases: report,
       repeats: repeats(requests),
       requests: requests.map(r => ({

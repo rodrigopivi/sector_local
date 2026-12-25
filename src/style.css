@@ -19,9 +19,6 @@ nav input { will-change:transform }
 @media(max-width:620px) { nav span,.plaza footer { display:none } nav {gap:8px} }
 .plaza main { text-shadow:0 0 12px #fff8e9 }
 .plaza main p { letter-spacing:.17em }
-nav button {background:none;border:0;color:#fff2da;cursor:pointer;font:inherit;padding:6px}
-nav button[aria-pressed=true] {color:#ffcb85;box-shadow:0 2px #ffcb85}
-@media(max-width:870px){nav:has(button){gap:0;max-width:94vw;overflow-x:auto;padding:7px;font-size:12px}}
 .lighting {position:fixed;left:50%;transform:translateX(-50%);bottom:102px;background:#14232def;border-radius:24px;padding:4px;display:flex}
 .lighting button {color:#fff2da;background:none;border:0;padding:8px 13px;border-radius:20px;cursor:pointer;font:13px system-ui}
 .lighting button[aria-pressed=true]{background:#ffda9e;color:#172c38}
