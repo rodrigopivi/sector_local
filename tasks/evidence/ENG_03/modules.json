@@ -1,0 +1,173 @@
+{
+ "modules": {
+  "nearest-simd.wasm": {
+   "raw": 1451,
+   "gzip": 903,
+   "brotli": 863,
+   "first": {
+    "n": 7,
+    "median": 1.27,
+    "p95": 1.4,
+    "p99": 1.4,
+    "worst": 1.4
+   },
+   "wrongType": {
+    "n": 7,
+    "median": 1.355,
+    "p95": 1.465,
+    "p99": 1.465,
+    "worst": 1.465
+   },
+   "secondVisit": {
+    "n": 7,
+    "median": 0.875,
+    "p95": 0.905,
+    "p99": 0.905,
+    "worst": 0.905
+   },
+   "handOver": {
+    "n": 7,
+    "median": 0.08,
+    "p95": 0.095,
+    "p99": 0.095,
+    "worst": 0.095
+   },
+   "inWorker": {
+    "n": 7,
+    "median": 0.855,
+    "p95": 0.945,
+    "p99": 0.945,
+    "worst": 0.945
+   }
+  },
+  "recast-navigation.wasm.wasm": {
+   "raw": 340097,
+   "gzip": 131797,
+   "brotli": 105092,
+   "first": {
+    "n": 7,
+    "median": 2.065,
+    "p95": 2.175,
+    "p99": 2.175,
+    "worst": 2.175
+   },
+   "wrongType": {
+    "n": 7,
+    "median": 2.27,
+    "p95": 2.35,
+    "p99": 2.35,
+    "worst": 2.35
+   },
+   "secondVisit": {
+    "n": 7,
+    "median": 1.66,
+    "p95": 1.78,
+    "p99": 1.78,
+    "worst": 1.78
+   },
+   "handOver": {
+    "n": 7,
+    "median": 0.14,
+    "p95": 0.165,
+    "p99": 0.165,
+    "worst": 0.165
+   },
+   "inWorker": {
+    "n": 7,
+    "median": 1.32,
+    "p95": 1.445,
+    "p99": 1.445,
+    "worst": 1.445
+   }
+  },
+  "rapier_wasm3d_bg.wasm": {
+   "raw": 3082103,
+   "gzip": 1175669,
+   "brotli": 852125,
+   "first": {
+    "n": 7,
+    "median": 6.185,
+    "p95": 6.41,
+    "p99": 6.41,
+    "worst": 6.41
+   },
+   "wrongType": {
+    "n": 7,
+    "median": 9.255,
+    "p95": 9.64,
+    "p99": 9.64,
+    "worst": 9.64
+   },
+   "secondVisit": {
+    "n": 7,
+    "median": 5.205,
+    "p95": 5.745,
+    "p99": 5.745,
+    "worst": 5.745
+   },
+   "handOver": {
+    "n": 7,
+    "median": 0.135,
+    "p95": 0.14,
+    "p99": 0.14,
+    "worst": 0.14
+   },
+   "inWorker": {
+    "n": 7,
+    "median": 4.465,
+    "p95": 4.72,
+    "p99": 4.72,
+    "worst": 4.72
+   }
+  },
+  "jolt-physics.wasm.wasm": {
+   "raw": 2027832,
+   "gzip": 753161,
+   "brotli": 511895,
+   "first": {
+    "n": 7,
+    "median": 5.34,
+    "p95": 5.665,
+    "p99": 5.665,
+    "worst": 5.665
+   },
+   "wrongType": {
+    "n": 7,
+    "median": 6.37,
+    "p95": 6.41,
+    "p99": 6.41,
+    "worst": 6.41
+   },
+   "secondVisit": {
+    "n": 7,
+    "median": 4.45,
+    "p95": 5.24,
+    "p99": 5.24,
+    "worst": 5.24
+   },
+   "handOver": {
+    "n": 7,
+    "median": 0.34,
+    "p95": 0.355,
+    "p99": 0.355,
+    "worst": 0.355
+   },
+   "inWorker": {
+    "n": 7,
+    "median": 3.6,
+    "p95": 3.63,
+    "p99": 3.63,
+    "worst": 3.63
+   }
+  }
+ },
+ "about": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 100,
+  "load": 1.74,
+  "thermal": "none",
+  "playing": false
+ }
+}

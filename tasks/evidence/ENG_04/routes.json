@@ -1,0 +1,260 @@
+{
+ "files": {
+  "grid": {
+   "raw": 509026,
+   "gzip": 11058,
+   "brotli": 6083,
+   "squares": 254513,
+   "bakeMs": 243.8
+  },
+  "recast": {
+   "raw": 82856,
+   "gzip": 30868,
+   "brotli": 23133,
+   "polygons": 468,
+   "triangles": 1261876,
+   "sampleMs": 654.1,
+   "bakeMs": 293
+  },
+  "graph": {
+   "points": 2437,
+   "links": 2357
+  }
+ },
+ "questions": {
+  "street to bench": {
+   "authored": {
+    "length": 132.4,
+    "step": 0.007,
+    "room": 0.43,
+    "road": 12.1,
+    "turns": 307,
+    "off": 0,
+    "points": 40,
+    "ms": 3.3
+   },
+   "today": {
+    "length": 137.3,
+    "step": 0.022,
+    "room": 0.43,
+    "road": 6.8,
+    "turns": 279,
+    "off": 0,
+    "points": 52,
+    "ms": 45.2
+   },
+   "grid": {
+    "length": 125.6,
+    "step": 0.017,
+    "room": 0.43,
+    "road": 6.6,
+    "turns": 186,
+    "off": 0,
+    "points": 7,
+    "ms": 10.3
+   },
+   "recast": {
+    "length": 124.7,
+    "step": 0.014,
+    "room": 0.43,
+    "road": 8,
+    "turns": 90,
+    "off": 0,
+    "points": 6,
+    "ms": 0.8
+   }
+  },
+  "other pavement to bench": {
+   "authored": {
+    "length": 145.4,
+    "step": 0.007,
+    "room": 0.43,
+    "road": 12.1,
+    "turns": 367,
+    "off": 0,
+    "points": 42,
+    "ms": 0.9
+   },
+   "today": {
+    "length": 136.8,
+    "step": 0.014,
+    "room": 0.43,
+    "road": 6.5,
+    "turns": 162,
+    "off": 0,
+    "points": 43,
+    "ms": 47.7
+   },
+   "grid": {
+    "length": 131.5,
+    "step": 0.018,
+    "room": 0.43,
+    "road": 6.3,
+    "turns": 238,
+    "off": 0,
+    "points": 9,
+    "ms": 5.5
+   },
+   "recast": {
+    "length": 126.3,
+    "step": 0.014,
+    "room": 0.43,
+    "road": 8,
+    "turns": 83,
+    "off": 0,
+    "points": 7,
+    "ms": 0.2
+   }
+  },
+  "street to church door": {
+   "authored": {
+    "length": 53.3,
+    "step": 0.15,
+    "room": 1.05,
+    "road": 5.5,
+    "turns": 208,
+    "off": 0,
+    "points": 17,
+    "ms": 0.7
+   },
+   "today": {
+    "none": true,
+    "ms": 67.3
+   },
+   "grid": {
+    "length": 47.7,
+    "step": 0.15,
+    "room": 0.46,
+    "road": 5.4,
+    "turns": 48,
+    "off": 0,
+    "points": 5,
+    "ms": 1.4
+   },
+   "recast": {
+    "length": 47.1,
+    "step": 0.15,
+    "room": 0.69,
+    "road": 5.4,
+    "turns": 6,
+    "off": 0,
+    "points": 4,
+    "ms": 0.1
+   }
+  },
+  "atrium to bench": {
+   "authored": {
+    "length": 61.2,
+    "step": 0.15,
+    "room": 0.43,
+    "road": 0,
+    "turns": 306,
+    "off": 0,
+    "points": 9,
+    "ms": 0.6
+   },
+   "today": {
+    "none": true,
+    "ms": 5.5
+   },
+   "grid": {
+    "length": 50.6,
+    "step": 0.15,
+    "room": 0.43,
+    "road": 0,
+    "turns": 44,
+    "off": 0,
+    "points": 5,
+    "ms": 0.7
+   },
+   "recast": {
+    "length": 50.6,
+    "step": 0.15,
+    "room": 0.43,
+    "road": 0,
+    "turns": 45,
+    "off": 0,
+    "points": 6,
+    "ms": 0
+   }
+  },
+  "across the park": {
+   "authored": {
+    "length": 43.6,
+    "step": 0,
+    "room": 2.5,
+    "road": 0,
+    "turns": 180,
+    "off": 0,
+    "points": 5,
+    "ms": 0.4
+   },
+   "today": {
+    "length": 35.4,
+    "step": 0,
+    "room": 0.54,
+    "road": 0,
+    "turns": 196,
+    "off": 0,
+    "points": 32,
+    "ms": 2.3
+   },
+   "grid": {
+    "length": 35.4,
+    "step": 0,
+    "room": 0.47,
+    "road": 0,
+    "turns": 149,
+    "off": 0,
+    "points": 6,
+    "ms": 0.3
+   },
+   "recast": {
+    "length": 35.4,
+    "step": 0,
+    "room": 0.66,
+    "road": 0,
+    "turns": 71,
+    "off": 0,
+    "points": 5,
+    "ms": 0.2
+   }
+  },
+  "into a flower bed": {
+   "authored": {
+    "none": true,
+    "ms": 0.3
+   },
+   "today": {
+    "none": true,
+    "ms": 0.1
+   },
+   "grid": {
+    "none": true,
+    "ms": 0
+   },
+   "recast": {
+    "none": true,
+    "ms": 0
+   }
+  },
+  "inside a house": {
+   "authored": {
+    "none": true,
+    "ms": 0.3
+   },
+   "today": {
+    "none": true,
+    "ms": 66.1
+   },
+   "grid": {
+    "none": true,
+    "ms": 12.1
+   },
+   "recast": {
+    "none": true,
+    "ms": 0.1
+   }
+  }
+ }
+}
