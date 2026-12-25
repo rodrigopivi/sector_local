@@ -59,3 +59,7 @@ No phone, no other browser than Chrome, no memory. Old scripts in `ENG_07` and `
 ## Tests
 
 `npm test` on `40e64e6`: 1,457 tests, 1,450 pass, 0 fail, 7 are skipped. `tests/core_50.test.mjs` compares the numbers with a sum of the former file, writes the packaged files again, and tries cut and damaged ones. The five older tests of the Cathedral prove what they did and read the file from disk.
+
+## Added after the merge
+
+The pinned Blender 4.5.18 was found on this Mac after all. `node tools/blender/cathedral/build.mjs` ran at `33dfd23`: two builds are equal, and equal to the packaged definition and shapes (228,546 triangles). What this page says about the export not being run is settled.
