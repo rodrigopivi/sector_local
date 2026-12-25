@@ -9,3 +9,5 @@ export {plane,readAsciiGrid,readGeoJson,type MapLine,type Plane,type PlaneOption
 export {buildStreets,reachable,type Corner,type Crossing,type Edge,type EdgeEnd,type Face,type Path,type PathNode,type Street,type StreetPlan} from './streets.ts'
 export {areaOfArea,overlap,ringArea,simple,type Area} from './areas.ts'
 export {cutLots,formBlocks,type Block,type BlockSide,type Conflict,type CutLot,type CutOptions,type Lots,type Reserved,type SetLot} from './blocks.ts'
+export {checkStyle,designHouse,type Catalogue,type HouseDesign,type HouseInput,type HouseRule,type Opening,type OpeningKind,type OpeningRule,type Range,type Style} from './houses.ts'
+export {placeHouse,wallsOf,type Doorway,type PlaceOptions,type PlacedHouse,type Wall} from './frontage.ts'
