@@ -1,57 +1,96 @@
 # CORE_42: the pause at the first step
 
-Status: the code is ready. The final timings and pictures are still missing (see "Not done yet").
+**Result.** The pause caused by the arriving residents is gone on both renderers: no frame over 100 ms in ten starts each,
+and first control does not come later. **On a first visit the card's goal is not met.** When the graphics driver
+has never seen the shaders of the game, WebGPU stands still for about 9.4 s right after the player "can walk", before and after
+this change. WebGL 2 improves from 772–1034 ms to 270–324 ms.
 
-## Cause
+"Main" is commit 9b683c3 with ENG_06. "New" is this branch. Apple M4 Max on the charger, Chrome 159 headless, nobody playing, 25 December 2026.
 
-ENG_01 named the first part: the two large pictures of the residents (faces, 3072 x 3072, and clothes, 2048 x 2048)
-went to the graphics chip in one frame, and were decoded there on the main thread.
+## Causes
 
-A second part showed up here. The game prepared the materials of one resident before drawing, but residents
-do not all store their colours in the same format, and packs, scarves, pushchairs and the plaza visitor have materials
-of their own. Each of these was still built in the middle of a frame. In one start on WebGL 2 the game waited
-148 ms for a scarf and 164 ms and 68 ms for a pushchair.
+1. Two large pictures (faces 3072 x 3072, clothes 2048 x 2048) went to the chip in one frame and were decoded there on the main thread (ENG_01).
+2. Only one body was prepared. Residents use two colour formats, and packs, scarves, pushchairs and the visitor have
+   materials of their own. Each was built in the middle of a frame. On WebGL 2 a scarf cost 148 ms and a pushchair 164 ms in one start.
+3. The rest of the city. The first drawn frames ask WebGPU for 410 pipelines at once, 271 of them for shadows.
+   The page goes on and reports control, but the graphics process still works through them, and no
+   frame comes out. If the driver has them in its store this is short. If not, it lasts seconds. This change does not touch it.
 
 ## Change
 
-- `src/residents/atlas.ts`: the pictures are decoded beside the game with `createImageBitmap`, without changing
-  colours or transparency. Each goes to the chip in a frame of its own, before anybody is drawn. The copy in ordinary memory is then freed.
-- `src/gradualDraws.ts`: phones already build new materials a few per frame and draw an object when it is ready. People who
-  arrive now use the same path on every device. A person is drawn only when body, clothes and everything
-  they carry are ready.
-- `src/cities/arequipa/start.ts`: uses both for the crowd and the plaza visitors. The old preparation of one body is gone.
-  `residents=ready` is reported when nobody is held back any more.
-- The line in `src/pedestrians.ts` that loads the pictures with the new helper is not in this branch yet. That file is reserved by
-  ENG_06. Until then the pictures are still decoded on the main thread.
+- `src/residents/atlas.ts`, used by `src/pedestrians.ts`: `createImageBitmap` decodes the pictures beside the game. Colours and transparency are
+  not converted. Each picture goes to the chip in its own frame and its copy in ordinary memory is freed.
+- `src/gradualDraws.ts`: phones already build new materials a few per frame and draw when ready. People who arrive use the same path
+  on every device. A person is drawn only when body, clothes and all they carry are ready.
+- `src/cities/arequipa/start.ts`: uses both. `residents=ready` waits until nobody is held back.
 
-Compressed KTX2 pictures were not tried. No new file, tool or licence was added.
+No switch, new asset, tool or licence. KTX2 was not tried, because the simpler option was enough for the pictures.
 
-## Measurements so far
+## Longest frame in the first two seconds of walking
 
-`tools/engine/profile/step.mjs`, four starts each, Apple M4 Max, in a copy that has the `src/pedestrians.ts` line too.
-Longest frame in ms.
+`step.mjs`, ten starts each, main and new in turns of five.
 
-| Build | Renderer | Power | Median | Worst | Starts over 200 ms |
-| --- | --- | --- | --- | --- | --- |
-| Before (ENG_01, ten starts) | WebGPU | see ENG_01 | 168 | 171 | 0 of 10 |
-| Before (ENG_01, ten starts) | WebGL 2 | see ENG_01 | 273 | 338 | 10 of 10 |
-| Pictures and one body only | WebGPU | charger | 100 | 102 | 0 of 4 |
-| Pictures and one body only | WebGL 2 | charger | 338 | 771 | 4 of 4 |
-| This version | WebGPU | **battery, does not count** | 66 | 967 | 1 of 4 |
-| This version | WebGL 2 | **battery, does not count** | 80 | 191 | 0 of 4 |
+| | Main median | Main worst | Over 200 ms | New median | New worst | Over 200 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| WebGPU | 164.5 ms | 1303 ms | 1 of 10 | 74.5 ms | 83 ms | 0 of 10 |
+| WebGL 2 | 266.5 ms | 349 ms | 10 of 10 | 86 ms | 89 ms | 0 of 10 |
 
-The start with 967 ms had a second frame of 592 ms. The main thread worked only 29 ms and 11 ms in the draw of those two frames,
-and the cause is not known. ENG_01 saw the same kind of thing before this change: 817 and 1653 ms in the first two starts without the profiler. It must be looked for again on the charger. The 191 ms on WebGL 2 is
-the first frame of the walk: the driver prepares the player's face (161 ms).
+The 1303 ms on main fell in the first WebGPU start after a series on WebGL 2. New always ran right after main in this series,
+so the driver probably had its shaders ready. This table does not show that such a frame is gone.
 
-## Checks
+## First visit
 
-- `tests/core_42.test.mjs`: 4 tests. `tests/core_29`, `core_38` and `core_41` also pass.
-- Type check passes with and without the `src/pedestrians.ts` line.
+`record.mjs ... fresh` adds an invisible amount to every shader, different in each start, so the driver knows none. Three starts each.
 
-## Not done yet
+| | Main longest | New longest |
+| --- | --- | --- |
+| WebGPU | 10339, 9313, 9332 ms | 9363, 9374, 9429 ms |
+| WebGL 2 | 1034, 772, 785 ms | 324, 270, 320 ms |
 
-- Ten starts of `step.mjs` and `start.mjs` on both renderers, on the charger, before and after.
-- Three runs of `tests/gen_34.test.mjs`, and the other browser tests of residents.
-- Pictures of residents near and far, day and night, on both renderers. `same.mjs` in this folder makes and compares them; it has not completed a run.
-- Memory on a phone.
+On WebGPU the player moves 0.00 to 0.05 m in 700 ms, on both builds. On WebGL 2 two frames over 200 ms remain in new: 205 to 227 ms for the player's face
+(material `Rostro`) in the first frame of the walk, and 270 to 324 ms about one second later, when the page works only 9 to 10 ms and the driver links programs.
+
+## The long WebGPU frame, recorded
+
+- 967 ms (new, on battery, 24 December) and 1303 ms (main): the graphics process was inside one WebGPU command flush for 950 and 1285 ms, while
+  the page was mostly idle.
+- `recorded-main.json`: main, in the scene of the test "player moves". The player walked 0.31 m of the usual 0.7 to 1.0 m, and a frame of 1364 ms followed.
+- The same scene with `fresh`: the player stands still in 3 of 3 starts on main and 3 of 3 on new (limit 0.2 m).
+
+Proven: an unknown set of shaders is enough to make "player moves" fail, on both builds. Without `fresh` it did not fail in 18 starts on main and 18 on new,
+so the failures seen on 24 December were not caught themselves. They are not fixed by this card.
+
+## First control
+
+`start.mjs`, ten starts each, two groups of five. Medians of each group.
+
+| | Main control | New control | Main residents ready | New residents ready |
+| --- | --- | --- | --- | --- |
+| WebGPU | 5459, 5428 ms | 5461, 5428 ms | 6499, 6458 ms | 6475, 6453 ms |
+| WebGL 2 | 6104, 6093 ms | 6106, 6102 ms | 7496, 7455 ms | 7444, 7436 ms |
+
+The slowest WebGL 2 start was 6427 ms in new and 6170 ms in main. New ran first in each pair, and both of its slow starts were the first of their group.
+
+## Pictures
+
+`same.mjs` compares four seated residents, near and far, by day and by night. Old left, new right: `webgpu-day.jpg`, `webgl-night.jpg`. In the middle of the 16 near pictures
+(face and body) no colour value differs by more than 1, except in one picture, where 0.02 % of the points differ by up to 9.
+Whole pictures differ as much as main differs from itself, because trees and flags move.
+
+## Tests
+
+- `tests/gen_34.test.mjs`: 5 of 6 full runs pass, with the limits unchanged. The third run failed in its first visit, plain `?play` on WebGPU
+  (walked less than 0.3 m or not at all). It was the first WebGPU start after `fresh` recordings. That fits cause 3, but the test records no frames, so it is
+  not proven. Three more runs in a row, with nothing in between, passed.
+- `core_31` and `debug`: 19 of 19. `gen_07`, `gen_50` to `gen_53`, `pedestrians`, `core_29`, `core_38`, `core_41`, `core_42`: 86 of 86.
+
+## Not verified
+
+- No real phone. The picture copies are freed, but memory on a phone was not measured.
+- Residents while they arrive were not filmed. For a few frames a shadow may be on the ground before its person.
+- `step.mjs` counts only frames that have ended, so it can miss a stall longer than its recording. `record.mjs` waits for the end.
+
+## Next
+
+The first visit needs a card of its own: fewer shadow pipelines, or preparing the city's pipelines beside the loading, before control is reported.
+Until then the timed walking tests can fail whenever the driver's store has been emptied.
