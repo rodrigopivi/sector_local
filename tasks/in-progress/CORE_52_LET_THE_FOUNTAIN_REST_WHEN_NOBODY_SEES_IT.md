@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_22
 Priority: optional
-Owner: unassigned
+Owner: mason
 Writes: src/fountain.ts, src/fountainSpray.ts, tests/core_52.test.mjs, tasks/evidence/CORE_52
 Blocked by: none
 

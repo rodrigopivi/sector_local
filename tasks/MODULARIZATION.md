@@ -4,7 +4,7 @@
 >
 > **Clean core.** MOD_19 lists dead code and finished experiments and MOD_20 removes them, before the libraries are extracted. Each extraction also removes its old copy and its temporary exports when the last user has moved.
 
-**Proposed • MOD_01–MOD_18 • Repository baseline `1f8f230`**
+**Completed on 25 December 2026 • MOD_01–MOD_22 • Repository baseline `1f8f230`**
 
 [Companion roadmap — Engine improvements](ENGINE_IMPROVEMENTS.md)
 
