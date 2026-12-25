@@ -65,4 +65,4 @@ No phone, no browser and no frame. Nobody walks these long ways in the game, so 
 
 ## Tests
 
-TESTS
+`npm test` on `f8e7a6a`: 1,466 tests, 1,459 pass, 0 fail, 7 are skipped. `tests/gen_56.test.mjs` has four: the defaults refuse what they refused, the options find and refuse the right goals, dear ground is left aside, and 4,000 straight lines get the same answer as a check of every step.
