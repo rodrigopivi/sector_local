@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {chromium} from 'playwright-core'
+import {chromium} from '../tools/chrome.mjs'
 import {createServer,preview} from 'vite'
 
 // GEN_34: an unavailable encounter must leave ordinary walking play.

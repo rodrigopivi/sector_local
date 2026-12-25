@@ -1,7 +1,7 @@
 // Shared by the scripts of this folder: a local server, a browser with the probe, the state of the machine and source maps.
 import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs'
 import {cpus} from 'node:os';import {execFileSync} from 'node:child_process';import {SourceMap} from 'node:module';import {extname,join,normalize,resolve,sep,basename,dirname} from 'node:path'
-import {chromium} from 'playwright-core';import {shorten} from './sum.mjs'
+import {chromium} from '../../chrome.mjs';import {shorten} from './sum.mjs'
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.svg':'image/svg+xml'}
 export async function serve(dist){
   const root=resolve(dist),server=createServer(async(q,s)=>{
