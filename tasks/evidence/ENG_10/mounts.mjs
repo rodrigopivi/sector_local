@@ -1,6 +1,6 @@
 // Mounts missions and residents again and again in the running game and counts what stays behind.
 //   node tasks/evidence/ENG_10/mounts.mjs [ROOT=.] [webgl] [times=20]      ROOT may be an older version of the game
-import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';import {resolve} from 'node:path';import {chromium} from 'playwright-core'
+import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';import {resolve} from 'node:path';import {chromium} from '../../../tools/chrome.mjs'
 import {expose} from '../../../tools/engine/profile/build.mjs'
 
 /** Runs in the page. Each case mounts once and gives everything back, as far as the version under test can. */
