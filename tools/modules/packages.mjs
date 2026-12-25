@@ -11,5 +11,3 @@ export function packages(root){
     return {name:manifest.name,dir,manifest,entries:Object.fromEntries(Object.entries(manifest.exports??{}).map(([at,file])=>[manifest.name+at.slice(1),join(dir,file)]))}
   }).sort((a,b)=>a.name<b.name?-1:1)
 }
-/** For Vite. Whole names only, so that a file inside a package is not reachable by its path. */
-export const aliases=root=>packages(root).flatMap(p=>Object.entries(p.entries)).map(([name,replacement])=>({find:new RegExp('^'+name.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'$'),replacement}))
