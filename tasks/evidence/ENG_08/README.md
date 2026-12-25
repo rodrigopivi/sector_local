@@ -45,6 +45,10 @@ With the worker's file refused the game starts on both renderers, says so in the
 
 ENG_03 was not used, because no WASM was compared.
 
+## Tests
+
+Together with CORE_49 at `c786f1a`: unit tests 1347 pass, 7 skipped, none fails. Browser tests 52 of 52.
+
 ## Not measured
 
 Phones. A phone with few processor cores may gain less.
