@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {bind} from './contract.mjs'
-import {SceneSession} from '../../../src/generative/session.ts'
+import {SceneSession} from 'gen-core'
 import {ResourceRegistry} from '../../../src/generative/resources.ts'
 
 const path=name=>fileURLToPath(new URL(name,import.meta.url))
