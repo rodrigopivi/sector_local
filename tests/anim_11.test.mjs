@@ -44,3 +44,14 @@ test('getting on cut short leaves nothing of the ride in the walk',()=>{
     own.forEach((b,i)=>b.quaternion.toArray().forEach((v,k)=>assert.ok(Math.abs(v-after[i+1][k])<1e-6,`cut at ${cut}, joint ${i}`)))
   }
 })
+test('the camera goes over from the player to the bicycle and back, and has the bicycle in between',()=>{
+  for(const bike of game.parkedBicycles)for(const at of places(game,bike)){
+    const s=stage(game,at,bike.yaw),none={drive:0,brake:0,steer:0},say=`${bike.id} from ${at.a}° at ${at.r} m`;let was={...s.feet}
+    assert.ok(s.ride.mount(s.feet,s.actor))
+    const next=()=>{const out=s.ride.step(1/60,none,s.actor,false),to=out.feet??out.off;assert.ok(Math.hypot(to.x-was.x,to.z-was.z)<.2,say);was=to;return out}
+    for(let i=1;i<=75;i++){next();if(i>=15){near(was.x,s.ride.state.x,say);near(was.z,s.ride.state.z,say)}}
+    s.ride.dismount()
+    for(let i=1;i<=33;i++){next();near(was.x,s.ride.state.x,say);near(was.z,s.ride.state.z,say)}
+    let i=33;while(!next().off)assert.ok(++i<50,say)
+  }
+})

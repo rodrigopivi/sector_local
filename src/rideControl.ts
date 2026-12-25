@@ -52,7 +52,7 @@ export function createRideControl(scene:Scene){
   })
   for(const b of bikes)b.y=ground(b)??.055
   let blocks:Block[]=[]
-  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,turn:number,shift:{x:number,z:number},clock:number,tilt:number,swing:number}|undefined
+  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,seen:{x:number,z:number},turn:number,shift:{x:number,z:number},clock:number,tilt:number,swing:number}|undefined
 
   function parkedMesh(id:string){
     let found:Object3D|undefined
@@ -131,7 +131,7 @@ export function createRideControl(scene:Scene){
     // rider out to there through the mount clip instead of jumping.
     const shift={x:bike.x-vehicle.state.x,z:bike.z-vehicle.state.z}
     active={bike,vehicle,rider,from:{x:feet.x-at.x,y:feet.y-vehicle.state.y,z:feet.z-at.z},
-      turn:wrap(actor.root.rotation.y-bike.yaw),shift,clock:0,tilt:0,swing:0}
+      seen:{x:feet.x-vehicle.state.x,z:feet.z-vehicle.state.z},turn:wrap(actor.root.rotation.y-bike.yaw),shift,clock:0,tilt:0,swing:0}
     if(!bike.moved)setHomeVisible(bike,false)
     ensureModel(bike)
     actor.reset()
@@ -149,7 +149,7 @@ export function createRideControl(scene:Scene){
       active.rider.mount(-rider.side as -1|1)
       const tilt=active.tilt-active.rider.update(TIMING.mount,{state:s,reduced:true})!.roll
       // The feet change places: ease that and the bicycle's tilt as in getting on.
-      Object.assign(active,{from:{x:0,y:0,z:0},turn:0,swing:tilt,clock:0})
+      Object.assign(active,{from:{x:0,y:0,z:0},seen:{x:0,z:0},turn:0,swing:tilt,clock:0})
     }
     if(!active.rider.dismount())return 'moving'
     // Hold the bicycle still for the clip.
@@ -170,6 +170,11 @@ export function createRideControl(scene:Scene){
     })
     return {spot,clear}
   }
+  /** The side of the clip; otherwise wherever beside() finds room. */
+  function exit(vehicle:Vehicle,side:-1|1){
+    const {spot,clear}=landing(vehicle,side)
+    return clear?spot:vehicle.beside()??spot
+  }
 
   /** Leave the bicycle where it is, on its kickstand. Returns where the walker stands. */
   function park(){
@@ -180,10 +185,8 @@ export function createRideControl(scene:Scene){
     bike.moved=true
     blocks.push(bike.block)
     standModel(bike)
-    // The side of the clip; otherwise wherever beside() finds room.
-    const {spot,clear}=landing(vehicle,rider.side),free=vehicle.beside()
+    const at=exit(vehicle,rider.side)
     active=undefined
-    const at=clear?spot:free??spot
     return {x:at.x,y:ground(at)??s.y,z:at.z,yaw:s.yaw}
   }
 
@@ -242,7 +245,9 @@ export function createRideControl(scene:Scene){
       actor.root.position.z+=(a.z-b.z)*x+(a.x-b.x)*z
     }
     actor.ride(dt,pose,reduced,k,settle)
-    return {feet:{x:s.x,y:s.y,z:s.z}}
+    // The camera and the world go over from the player to the bicycle, and back.
+    const to=settle?exit(vehicle,rider.side):s
+    return {feet:{x:s.x+active.seen.x*k+(to.x-s.x)*settle,y:s.y,z:s.z+active.seen.z*k+(to.z-s.z)*settle}}
   }
   /** What to say when the bicycle points at a door that is only for people on foot. */
   function atDoor(){
