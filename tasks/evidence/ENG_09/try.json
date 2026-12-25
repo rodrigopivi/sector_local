@@ -1,0 +1,118 @@
+{
+ "stand": {
+  "game": { "move": 0.6, "where": "handR", "kink": 0, "turn": 0.2, "hips": 0, "low": -0.2, "slide": 0},
+  "carry": { "move": 0.6, "where": "handR", "kink": 0, "turn": 0.2, "hips": 0, "low": -0.2, "slide": 0, "endFromGame": 0},
+  "graph": { "move": 0.6, "where": "handR", "kink": 0, "turn": 0.2, "hips": 0, "low": -0.2, "slide": 0, "endFromGame": 0}
+ },
+ "stand (reduced motion)": {
+  "game": { "move": 0, "where": "", "kink": 0, "turn": 0, "hips": 0, "low": 0, "slide": 0},
+  "carry": { "move": 0, "where": "", "kink": 0, "turn": 0, "hips": 0, "low": 0, "slide": 0, "endFromGame": 0},
+  "graph": { "move": 0, "where": "", "kink": 0, "turn": 0, "hips": 0, "low": 0, "slide": 0, "endFromGame": 0}
+ },
+ "walk, run, stop": {
+  "game": { "move": 261.2, "where": "handL", "kink": 90.7, "turn": 28.5, "hips": 29.3, "low": -0.2, "slide": 302.9},
+  "carry": { "move": 261.2, "where": "handL", "kink": 90.7, "turn": 28.5, "hips": 29.3, "low": -0.2, "slide": 302.9, "endFromGame": 0},
+  "graph": { "move": 261.2, "where": "handL", "kink": 90.7, "turn": 28.5, "hips": 29.3, "low": -0.2, "slide": 302.9, "endFromGame": 0}
+ },
+ "walk, run, stop (reduced motion)": {
+  "game": { "move": 260.7, "where": "handL", "kink": 90, "turn": 26.5, "hips": 20.9, "low": 0, "slide": 302.9},
+  "carry": { "move": 260.7, "where": "handL", "kink": 90, "turn": 26.5, "hips": 20.9, "low": 0, "slide": 302.9, "endFromGame": 0},
+  "graph": { "move": 260.7, "where": "handL", "kink": 90, "turn": 26.5, "hips": 20.9, "low": 0, "slide": 302.9, "endFromGame": 0}
+ },
+ "mount, looking along the bicycle": {
+  "game": { "move": 160.4, "where": "footR", "kink": 119.1, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1120.9},
+  "turned": { "move": 160.4, "where": "footR", "kink": 119.1, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1120.9, "endFromGame": 0},
+  "carry": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1022.3, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1022.3, "endFromGame": 0}
+ },
+ "mount, looking along the bicycle (reduced motion)": {
+  "game": { "move": 160.4, "where": "footR", "kink": 127.4, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1120.9},
+  "turned": { "move": 160.4, "where": "footR", "kink": 127.4, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1120.9, "endFromGame": 0},
+  "carry": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1022.3, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1022.3, "endFromGame": 0}
+ },
+ "mount, looking at the bicycle": {
+  "game": { "move": 333.9, "where": "handR", "kink": 334.6, "turn": 90, "hips": 42.1, "low": -33.6, "slide": 1232.1},
+  "turned": { "move": 160.4, "where": "footR", "kink": 138.9, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1135.3, "endFromGame": 0},
+  "carry": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1213.5, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1213.5, "endFromGame": 0}
+ },
+ "mount, looking at the bicycle (reduced motion)": {
+  "game": { "move": 329, "where": "handR", "kink": 329.2, "turn": 90, "hips": 42.1, "low": -33.6, "slide": 1232.1},
+  "turned": { "move": 160.4, "where": "footR", "kink": 148.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1135.3, "endFromGame": 0},
+  "carry": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1213.5, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1213.5, "endFromGame": 0}
+ },
+ "mount, looking away from it": {
+  "game": { "move": 317.2, "where": "handL", "kink": 343.1, "turn": 90, "hips": 42.1, "low": -33.6, "slide": 1139.4},
+  "turned": { "move": 160.4, "where": "footR", "kink": 126.1, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1156.6, "endFromGame": 0},
+  "carry": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1073.9, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1073.9, "endFromGame": 0}
+ },
+ "mount, looking away from it (reduced motion)": {
+  "game": { "move": 316.3, "where": "handL", "kink": 344.5, "turn": 90, "hips": 42.1, "low": -33.6, "slide": 1139.4},
+  "turned": { "move": 160.4, "where": "footR", "kink": 125.9, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1156.6, "endFromGame": 0},
+  "carry": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1073.9, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 73.2, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 1073.9, "endFromGame": 0}
+ },
+ "get off, then stand": {
+  "game": { "move": 160.4, "where": "footR", "kink": 130.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 845.6},
+  "carry": { "move": 160.4, "where": "footR", "kink": 130.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 845.6, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 130.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 845.6, "endFromGame": 0}
+ },
+ "get off, then stand (reduced motion)": {
+  "game": { "move": 160.4, "where": "footR", "kink": 130.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 845.6},
+  "carry": { "move": 160.4, "where": "footR", "kink": 130.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 845.6, "endFromGame": 0},
+  "graph": { "move": 160.4, "where": "footR", "kink": 130.8, "turn": 34.8, "hips": 42.1, "low": -33.6, "slide": 845.6, "endFromGame": 0}
+ },
+ "mount cut short": {
+  "game": { "move": 1359.4, "where": "footR", "kink": 1482.5, "turn": 87, "hips": 11.9, "low": -16.7, "slide": 546.9},
+  "carry": { "move": 160.4, "where": "footR", "kink": 151.2, "turn": 13.5, "hips": 8.7, "low": -16.7, "slide": 340.9, "endFromGame": 0},
+  "graph": { "move": 192.1, "where": "footR", "kink": 152.3, "turn": 13.5, "hips": 10.5, "low": -16.7, "slide": 301.5, "endFromGame": 0}
+ },
+ "mount cut short (reduced motion)": {
+  "game": { "move": 1359.6, "where": "footR", "kink": 1482.6, "turn": 87.5, "hips": 12.9, "low": -16.7, "slide": 546.7},
+  "carry": { "move": 160.4, "where": "footR", "kink": 151.2, "turn": 13.5, "hips": 8.7, "low": -16.7, "slide": 340.8, "endFromGame": 0},
+  "graph": { "move": 192, "where": "footR", "kink": 152.3, "turn": 13.5, "hips": 10.4, "low": -16.7, "slide": 301.4, "endFromGame": 0}
+ },
+ "rifle given and taken away": {
+  "game": { "move": 403.5, "where": "handR", "kink": 403.5, "turn": 82, "hips": 0, "low": -0.2, "slide": 0},
+  "carry": { "move": 45.1, "where": "handR", "kink": 8.1, "turn": 8.5, "hips": 0, "low": -0.2, "slide": 0, "endFromGame": 0},
+  "graph": { "move": 54.7, "where": "handR", "kink": 12.4, "turn": 10.2, "hips": 0, "low": -0.2, "slide": 0, "endFromGame": 0}
+ },
+ "rifle given and taken away (reduced motion)": {
+  "game": { "move": 399.7, "where": "handL", "kink": 399.7, "turn": 80.9, "hips": 0, "low": 0, "slide": 0},
+  "carry": { "move": 44.6, "where": "handR", "kink": 8.1, "turn": 8.4, "hips": 0, "low": 0, "slide": 0, "endFromGame": 0},
+  "graph": { "move": 54, "where": "handR", "kink": 12.2, "turn": 10.1, "hips": 0, "low": 0, "slide": 0, "endFromGame": 0}
+ },
+ "aim, walk aiming, lower": {
+  "game": { "move": 146.7, "where": "handL", "kink": 143, "turn": 41, "hips": 17.2, "low": -0.1, "slide": 9.7, "grip": 0, "bore": 0.19},
+  "carry": { "move": 146.7, "where": "handL", "kink": 143, "turn": 41, "hips": 17.2, "low": -0.1, "slide": 9.7, "endFromGame": 0, "grip": 0, "bore": 0.19},
+  "graph": { "move": 146.7, "where": "handL", "kink": 143, "turn": 40.5, "hips": 17.2, "low": -0.1, "slide": 9.7, "endFromGame": 4.4, "grip": 0, "bore": 0.19}
+ },
+ "aim, walk aiming, lower (reduced motion)": {
+  "game": { "move": 617.3, "where": "handL", "kink": 620.6, "turn": 94.9, "hips": 17.9, "low": 0, "slide": 9.7, "grip": 0, "bore": 0},
+  "carry": { "move": 617.3, "where": "handL", "kink": 620.6, "turn": 94.9, "hips": 17.9, "low": 0, "slide": 9.7, "endFromGame": 0, "grip": 0, "bore": 0},
+  "graph": { "move": 616.9, "where": "handL", "kink": 620.6, "turn": 94.6, "hips": 17.9, "low": 0, "slide": 9.7, "endFromGame": 1.8, "grip": 0, "bore": 0.01}
+ },
+ "shot while aiming": {
+  "game": { "move": 41.2, "where": "handL", "kink": 52.5, "turn": 3.7, "hips": 0, "low": -0.1, "slide": 0, "grip": 0, "bore": 3.42},
+  "carry": { "move": 41.2, "where": "handL", "kink": 52.5, "turn": 3.7, "hips": 0, "low": -0.1, "slide": 0, "endFromGame": 0, "grip": 0, "bore": 3.42},
+  "graph": { "move": 41.2, "where": "handL", "kink": 52.5, "turn": 3.9, "hips": 0, "low": -0.1, "slide": 0, "endFromGame": 7.5, "grip": 0, "bore": 3.42}
+ },
+ "shot while aiming (reduced motion)": {
+  "game": { "move": 0, "where": "", "kink": 0, "turn": 0, "hips": 0, "low": 0, "slide": 0, "grip": 0, "bore": 0},
+  "carry": { "move": 0, "where": "", "kink": 0, "turn": 0, "hips": 0, "low": 0, "slide": 0, "endFromGame": 0, "grip": 0, "bore": 0},
+  "graph": { "move": 0, "where": "", "kink": 0, "turn": 0, "hips": 0, "low": 0, "slide": 0, "endFromGame": 7.4, "grip": 0, "bore": 0}
+ },
+ "struck while running with the rifle": {
+  "game": { "move": 411.2, "where": "handL", "kink": 548.7, "turn": 80.9, "hips": 18.8, "low": -49.9, "slide": 9.1},
+  "carry": { "move": 148.3, "where": "footR", "kink": 135.4, "turn": 21.9, "hips": 18.8, "low": -0.2, "slide": 51.4, "endFromGame": 0},
+  "graph": { "move": 148.3, "where": "footR", "kink": 135.4, "turn": 21.6, "hips": 18.8, "low": -4.7, "slide": 51.4, "endFromGame": 5.9}
+ },
+ "struck while running with the rifle (reduced motion)": {
+  "game": { "move": 408, "where": "handL", "kink": 547.8, "turn": 80.9, "hips": 21.6, "low": -49.9, "slide": 9.1},
+  "carry": { "move": 147.9, "where": "footR", "kink": 135.9, "turn": 24.5, "hips": 21.6, "low": 0, "slide": 53.9, "endFromGame": 0},
+  "graph": { "move": 147.9, "where": "footR", "kink": 135.9, "turn": 24.5, "hips": 21.6, "low": -4.7, "slide": 53.9, "endFromGame": 1.8}
+ }
+}

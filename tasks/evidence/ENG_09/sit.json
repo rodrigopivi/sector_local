@@ -1,0 +1,30 @@
+{
+ "sit and rise": {
+  "game": { "hips": 8.6, "hand": 11, "kink": 7.9, "turn": 8.8, "slip": 2.1, "sole": 3.9, "lowestAboveSeat": -5.6, "endHeight": 909.8},
+  "graph": { "hips": 8.6, "hand": 13.8, "kink": 4.4, "turn": 6, "slip": 2.1, "sole": 3.9, "lowestAboveSeat": -5.6, "endHeight": 909.8}
+ },
+ "rise after 0.2 s": {
+  "game": { "hips": 3, "hand": 9.9, "kink": 3.3, "turn": 5.1, "slip": 0.4, "sole": 3.9, "lowestAboveSeat": null, "endHeight": 909.8},
+  "graph": { "hips": 2.4, "hand": 12.4, "kink": 5.6, "turn": 6, "slip": 0.4, "sole": 3.9, "lowestAboveSeat": null, "endHeight": 909.8}
+ },
+ "rise after 0.5 s": {
+  "game": { "hips": 8.1, "hand": 10.8, "kink": 14.9, "turn": 5.1, "slip": 1.7, "sole": 3.9, "lowestAboveSeat": 260.5, "endHeight": 909.8},
+  "graph": { "hips": 8.1, "hand": 12.4, "kink": 14.7, "turn": 6, "slip": 1.5, "sole": 3.9, "lowestAboveSeat": 269, "endHeight": 909.8}
+ },
+ "rise after 1 s": {
+  "game": { "hips": 8.6, "hand": 10.8, "kink": 7.3, "turn": 5.1, "slip": 1.9, "sole": 3.9, "lowestAboveSeat": 76.4, "endHeight": 909.8},
+  "graph": { "hips": 8.6, "hand": 12.8, "kink": 14.9, "turn": 6, "slip": 1.8, "sole": 3.9, "lowestAboveSeat": 80.5, "endHeight": 909.8}
+ },
+ "rise after 1.5 s": {
+  "game": { "hips": 8.6, "hand": 10.8, "kink": 6.5, "turn": 5.1, "slip": 2.1, "sole": 3.9, "lowestAboveSeat": 7.9, "endHeight": 909.8},
+  "graph": { "hips": 8.6, "hand": 12.8, "kink": 11.5, "turn": 6, "slip": 2.1, "sole": 3.9, "lowestAboveSeat": 9.5, "endHeight": 909.8}
+ },
+ "rise after 2.2 s": {
+  "game": { "hips": 8.6, "hand": 11, "kink": 8.3, "turn": 9.2, "slip": 2.1, "sole": 3.9, "lowestAboveSeat": -2.1, "endHeight": 909.8},
+  "graph": { "hips": 8.6, "hand": 13.7, "kink": 3.4, "turn": 6, "slip": 2.1, "sole": 3.9, "lowestAboveSeat": -2.1, "endHeight": 909.8}
+ },
+ "rise after 1 s, sit again at 1.4 s": {
+  "game": { "hips": 8.6, "hand": 10.8, "kink": 7.3, "turn": 5.1, "slip": 1.9, "sole": 3.9, "lowestAboveSeat": 76.4, "endHeight": 909.8},
+  "graph": { "hips": 8.6, "hand": 10.7, "kink": 18.7, "turn": 2.4, "slip": 2.1, "sole": 3.7, "lowestAboveSeat": -5.5, "endHeight": 692.2}
+ }
+}
