@@ -23,6 +23,7 @@ import { cornerHeight, corners, forecourtLevel, panelWidth, gates, posts, sidewa
 import { exits } from './barriers'
 import { parkedBicycles, parkedBlock } from './vehicles/parking'
 import { benches, lamps, palms, planters, trees } from './gardenLayout'
+import { createGrid } from './engine/spatial/grid'
 
 export const spawn={x:0,z:35}
 export const radius=.32
@@ -383,7 +384,7 @@ export function groundSampler({bays,floor}=portalDimensions){
 }
 
 export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
-  const {blocks,galleries,select}=collisionLayout(bays,floor)
+  const {blocks,galleries,select}=collisionLayout(bays,floor),grid=createGrid<Block>()
   // Gallery transitions rebuild blocks in place. Reinsert session obstacles
   // only on returning to ground level, preserving the array held by the rig.
   let obstacles:readonly Block[]=[]
@@ -407,6 +408,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       else blocks.push(...away.splice(0))
       if(deep)blocks.push(...arches)
       else for(const b of arches){const i=blocks.indexOf(b);if(i>=0)blocks.splice(i,1)}
+      grid.update(blocks)
     }
     if(!openedChili||below(y)===under)return
     under=!under
@@ -416,6 +418,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     const removed=out.map(i=>blocks.splice(i,1)[0]!)
     blocks.push(...held77)
     held77=removed
+    grid.update(blocks)
   }
   let stairPace=0
   let level=0,building:typeof galleries[number]|undefined
@@ -447,6 +450,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
             building=level?edge:undefined
             select(edge,level)
             if(level===0)blocks.push(...obstacles)
+            grid.update(blocks)
           }
           return .08+(upper?floor:0)+s.ramp(depth)
         }
@@ -475,8 +479,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     const oldX=feet.x,oldZ=feet.z
     feet.x+=dx;feet.z+=dz
     for(let pass=0;pass<5;pass++){
-      let contact=false
-      for(const b of blocks){
+      let contact=false,near=grid.near(feet.x,feet.z)
+      for(let i=0;i<near.length;i++){
+        const b=near[i]!
         const x=feet.x-b.x,z=feet.z-b.z
         const u=b.c*x-b.s*z,v=b.s*x+b.c*z
         if(Math.abs(u)>=b.w+radius || Math.abs(v)>=b.d+radius)continue
@@ -496,6 +501,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
         // Numerical residue at a head-on corner must not build into drift.
         if(vx*vx+vz*vz<1e-16)stop()
         contact=true
+        // Pushed into another cell: go on there, behind the same block.
+        const next=grid.near(feet.x,feet.z)
+        if(next!==near){near=next;i=near.indexOf(b)}
       }
       if(!contact)return
     }
@@ -533,6 +541,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
     if(jump && grounded){velocity=4.6;grounded=false}
     // Integrate at most 6.7 cm per step, even on slow frames.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*120)
+    // Doors, vehicles and missions change the blocks between two steps.
+    if(steps)grid.update(blocks)
     const amount=Math.hypot(x,z),input=Math.max(1,amount)
     // Releasing, easing off or reversing the input starts the walk again.
     const full=amount>=FULL_INPUT
