@@ -1,0 +1,239 @@
+{
+ "about": "MOD_16. Where every packed file comes from. Facts, not legal advice. tools/modules/rights.mjs reads this and refuses a packed file without an entry.",
+ "terms": "No licence chosen. Nobody outside may copy or pass on these files until the owner decides (MOD_18).",
+ "methods": {
+  "fnv1a": {
+   "what": "FNV-1a, 32 bits, by Fowler, Noll and Vo",
+   "terms": "CC0, no rights reserved",
+   "source": "http://www.isthe.com/chongo/tech/comp/fnv/index.html",
+   "checked": "Read on 25 December 2026"
+  },
+  "murmur3": {
+   "what": "Last mixing step of MurmurHash3, by Austin Appleby",
+   "terms": "Public domain, copyright disclaimed",
+   "source": "https://github.com/aappleby/smhasher/blob/master/src/MurmurHash3.cpp",
+   "checked": "Read on 25 December 2026"
+  },
+  "splitmix": {
+   "what": "SplitMix in 32 bits, with the two factors of MurmurHash3",
+   "terms": "The 64-bit code by Sebastiano Vigna is given to the public domain. Where the 32-bit form comes from is not recorded. A public one with the same factors and another first shift is marked public domain",
+   "source": "https://prng.di.unimi.it/splitmix64.c and https://github.com/bryc/code/blob/master/jshash/PRNGs.md",
+   "checked": "Read on 25 December 2026"
+  },
+  "sfc32": {
+   "what": "SFC32 from PractRand, by Chris Doty-Humphrey",
+   "terms": "Public domain",
+   "source": "https://pracrand.sourceforge.net/license.txt",
+   "checked": "Read on 25 December 2026"
+  },
+  "degree": {
+   "what": "Usual series for the length of a degree on the WGS 84 ellipsoid",
+   "terms": "Published formula. Terms not looked up",
+   "source": "",
+   "checked": "Not checked"
+  },
+  "clipping": {
+   "what": "Clipping of polygons, Sutherland and Hodgman, 1974",
+   "terms": "Published method. Terms not looked up",
+   "source": "",
+   "checked": "Not checked"
+  },
+  "newell": {
+   "what": "Newell's method for the normal of a polygon",
+   "terms": "Published method. Terms not looked up",
+   "source": "",
+   "checked": "Not checked"
+  }
+ },
+ "dependencies": {},
+ "packages": {
+  "gen-core": {
+   "package.json": {
+    "from": "Written in this package (MOD_03)",
+    "commits": ["3a0b234"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "README.md": {
+    "from": "Written in this package (MOD_03 to MOD_15)",
+    "commits": ["3a0b234"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "example/ferry.json": {
+    "from": "Written in this package (MOD_08, invented)",
+    "commits": ["5dca440"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "example/ferry.mjs": {
+    "from": "Written in this package (MOD_08, invented)",
+    "commits": ["5dca440"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/index.ts": {
+    "from": "Written in this package (MOD_03)",
+    "commits": ["3a0b234"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/globals.d.ts": {
+    "from": "Written in this package (MOD_04)",
+    "commits": ["3f75855"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/identity.ts": {
+    "from": "src/generative/identity.ts (GEN_04), moved by MOD_04",
+    "commits": ["c2c34f8", "3f75855"],
+    "made": "owner of the repository, with an assistant named in the commit",
+    "methods": ["fnv1a", "murmur3", "splitmix", "sfc32"]
+   },
+   "src/document.ts": {
+    "from": "src/generative/validate.ts (GEN_03), moved by MOD_05",
+    "commits": ["8020c5e", "526dc43"],
+    "made": "owner of the repository. GEN_03 with an assistant named only on the card (codex), not in the commit, MOD_05 with an assistant named in the commit"
+   },
+   "src/schema.ts": {
+    "from": "src/generative/validate.ts (GEN_03), moved by MOD_05",
+    "commits": ["8020c5e", "526dc43"],
+    "made": "owner of the repository. GEN_03 with an assistant named only on the card (codex), not in the commit, MOD_05 with an assistant named in the commit"
+   },
+   "src/references.ts": {
+    "from": "src/generative/validate.ts (GEN_03), moved by MOD_05",
+    "commits": ["8020c5e", "526dc43"],
+    "made": "owner of the repository. GEN_03 with an assistant named only on the card (codex), not in the commit, MOD_05 with an assistant named in the commit"
+   },
+   "src/families.ts": {
+    "from": "src/generative/resolve.ts (GEN_04), moved by MOD_05",
+    "commits": ["c2c34f8", "05d647b", "526dc43"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/records.ts": {
+    "from": "Written in this package (MOD_15), after the deleted sketch of MOD_02",
+    "commits": ["cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/resources.ts": {
+    "from": "src/generative/resources.ts (GEN_05), moved by MOD_06",
+    "commits": ["34977ba", "6cce7e7"],
+    "made": "owner of the repository. GEN_05 with an assistant named only on the card (codex), not in the commit, MOD_06 with an assistant named in the commit"
+   },
+   "src/session.ts": {
+    "from": "src/generative/session.ts (GEN_05), moved by MOD_06",
+    "commits": ["34977ba", "6cce7e7"],
+    "made": "owner of the repository. GEN_05 with an assistant named only on the card (codex), not in the commit, MOD_06 with an assistant named in the commit"
+   },
+   "src/sequence.ts": {
+    "from": "Written in this package (MOD_07), after the rules of src/generative/mission (GEN_20)",
+    "commits": ["413f2e8", "e2d6945"],
+    "made": "owner of the repository. GEN_20 with an assistant named only on the card (codex), not in the commit, MOD_07 with an assistant named in the commit"
+   }
+  },
+  "world-builder": {
+   "package.json": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "README.md": {
+    "from": "Written in this package (MOD_09 to MOD_15)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "example/pack.json": {
+    "from": "Written in this package (MOD_15, invented)",
+    "commits": ["cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "example/streets.json": {
+    "from": "Written in this package (MOD_15, invented)",
+    "commits": ["cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "example/houses.json": {
+    "from": "Written in this package (MOD_15, invented)",
+    "commits": ["cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "example/town.mjs": {
+    "from": "Written in this package (MOD_15, invented)",
+    "commits": ["cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/index.ts": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/units.ts": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/frames.ts": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/line.ts": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/floors.ts": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/sectors.ts": {
+    "from": "Written in this package (MOD_09)",
+    "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/terrain.ts": {
+    "from": "Written in this package (MOD_10)",
+    "commits": ["ee97dd7"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/maps.ts": {
+    "from": "Written in this package (MOD_10)",
+    "commits": ["ee97dd7"],
+    "made": "owner of the repository, with an assistant named in the commit",
+    "methods": ["degree"]
+   },
+   "src/streets.ts": {
+    "from": "Written in this package (MOD_11)",
+    "commits": ["0c9a0ba"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/areas.ts": {
+    "from": "Written in this package (MOD_12)",
+    "commits": ["d292b9f"],
+    "made": "owner of the repository, with an assistant named in the commit",
+    "methods": ["clipping"]
+   },
+   "src/blocks.ts": {
+    "from": "Written in this package (MOD_12), after the rules of GEO_06 without its map data",
+    "commits": ["d292b9f", "cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/houses.ts": {
+    "from": "Written in this package (MOD_13), after the rules of GEO_07 and GEN_13",
+    "commits": ["b78d284"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/frontage.ts": {
+    "from": "Written in this package (MOD_13), after the rules of GEO_07 and GEN_13",
+    "commits": ["b78d284", "cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "src/shapes.ts": {
+    "from": "Written in this package (MOD_14)",
+    "commits": ["6664dca"],
+    "made": "owner of the repository, with an assistant named in the commit",
+    "methods": ["newell"]
+   },
+   "src/world.ts": {
+    "from": "Written in this package (MOD_15)",
+    "commits": ["cebecd4"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   }
+  }
+ }
+}
