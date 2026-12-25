@@ -36,7 +36,7 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
   const begun=new WeakSet<Object3D>()
   const missing=new Set<Place>()
   const shown=new WeakSet<Object3D>(),whole=new Set<Object3D>(),lacking=new Set<Object3D>()
-  let on=false,spent=0
+  let on=false,all=false,spent=0
   const ready=(pipeline:object|null|undefined)=>{
     if(!pipeline)return false
     const data=r.backend.get(pipeline)
@@ -53,7 +53,8 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
       return direct.call(this,object,material,from,camera,...rest)
     }
     const person=newcomer(object),wait=person || (on && at!==undefined)
-    if(!wait && !begun.has(object))return show()
+    // finishDraws in renderer.ts completes a material that is not finished.
+    if(all || !wait && !begun.has(object))return show()
     const [lights,,clipping,pass]=rest
     const item=this._objects.get(object,material,from,camera,lights,this._currentRenderContext,clipping,pass)
     if(!item.pipeline && !wait)return show()
@@ -76,9 +77,9 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
   }
   r._handleObjectFunction=r._renderObjectDirect=draw
   return {
-    /** Begin a frame. Without gradual, everything in view is drawn at once. */
-    frame(gradual:boolean){
-      on=gradual;spent=0;missing.clear()
+    /** Begin a frame. Without gradual, everything but newcomers is drawn at once. With complete, newcomers too. */
+    frame(gradual:boolean,complete=false){
+      on=gradual;all=complete;spent=0;missing.clear()
       for(const person of whole)if(!lacking.has(person))shown.add(person)
       const waiting=new Set([...whole,...lacking].map(person=>person.parent))
       whole.clear();lacking.clear()

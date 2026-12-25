@@ -386,7 +386,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
         }
       }
     }
-    gradual.frame(keep&&walked&&change!==true)
+    gradual.frame(keep&&walked&&change!==true,change===true)
     walked||=change==='moving'
     redo=true
     drawFrame(renderer,camera,()=>post.render())

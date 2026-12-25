@@ -51,7 +51,7 @@ function stage(){
   const root={name:'root',parent:scene},body={name:'body',parent:root},bag={name:'bag',parent:{parent:body}},wall={name:'wall',parent:scene}
   const face={name:' face'},cloth={name:' cloth'},parts=[[wall,cloth],[body,face],[body,cloth],[bag,cloth]]
   return {root,finish:name=>{for(const [p,d] of state)if(p.name===name)d.pipeline={}},
-    frame(){gradual.frame(false);for(const [o,m] of parts)renderer._handleObjectFunction(o,m,scene,view,{},null,null,undefined);return log.splice(0)}}
+    frame(complete){gradual.frame(false,complete);for(const [o,m] of parts)renderer._handleObjectFunction(o,m,scene,view,{},null,null,undefined);return log.splice(0)}}
 }
 test('somebody who arrives is drawn whole, and nothing else is held back',async()=>{
   const s=stage(),end=arrive(s.root);let over=false
@@ -63,4 +63,11 @@ test('somebody who arrives is drawn whole, and nothing else is held back',async(
   s.finish('bag cloth');s.frame()
   assert.deepEqual(s.frame(),['wall cloth','body face','body cloth','bag cloth'])
   s.frame();await null;assert.equal(over,true)
+})
+test('a complete redraw leaves nobody out',()=>{
+  const s=stage();arrive(s.root)
+  assert.deepEqual(s.frame(),['wall cloth'])
+  for(const name of ['body face','body cloth','bag cloth'])s.finish(name)
+  assert.deepEqual(s.frame(true),['wall cloth','body face','body cloth','bag cloth'])
+  assert.deepEqual(s.frame(),['wall cloth','body face','body cloth','bag cloth'],'and they stay')
 })

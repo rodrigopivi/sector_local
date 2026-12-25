@@ -210,7 +210,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{
       if(status==='ready'&&warming){
-        void warming.then(everybody).then(()=>{data.residents='ready'})
+        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{data.residents='ready'})
         return
       }
       data.residents=status
@@ -230,6 +230,8 @@ async function start({renderer,status,spawn,params}:CityContext) {
     finally{residents.root.visible=true}
   }
   const everybody=arrive(residents.root)
+  // A picture that stands still draws no frames in which people could arrive.
+  async function still(){for(let i=0;i<120;i++)await new Promise(requestAnimationFrame)}
   scene.add(residents.root)
   const traffic=moralTraffic(residents)
   if(traffic)scene.add(traffic.root)
