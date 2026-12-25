@@ -503,13 +503,34 @@ export function protagonist(){
     const x=elbow.rotation.x,z=elbow.rotation.z
     elbow.rotation.set(x+(bend-x)*h.weight,0,z*(1-h.weight))
   }
+  // Poses to ease from and to when getting on and off a bicycle (ANIM_11).
+  const bones=[hips,chest,head,...limbs.flatMap(l=>[l.thigh,l.knee,l.shin,l.foot,l.arm,l.elbow])]
+  const snapshot=()=>({at:new Vector3(),turns:bones.map(()=>new Quaternion())})
+  const before=snapshot(),stance=snapshot()
+  let kept=1
+  function remember(p:typeof before){
+    p.at.copy(hips.position)
+    for(const [i,b] of bones.entries())p.turns[i]!.copy(b.quaternion)
+  }
+  function approach(p:typeof before,share:number){
+    // The rider's pelvis has its own place beside the bicycle: take the height and the sway only.
+    hips.position.x+=p.at.x*share
+    hips.position.y=mix(hips.position.y,p.at.y,share)
+    for(const [i,b] of bones.entries())b.quaternion.slerp(p.turns[i]!,share)
+    // Walking never sets this angle, so leave none behind.
+    for(const {elbow} of limbs)elbow.rotation.y=0
+  }
   /**
    * Ride pose (ANIM_09). The caller puts the root on the bicycle's ground
    * point with its yaw; the rider supplies pitch, roll and every joint, so
    * feet stay on the pedals and hands on the grips while the bicycle leans.
+   * keep is the share left of the pose before, settle the share of the plain
+   * stance that follows (ANIM_11).
    */
-  function ride(dt:number,r:RiderPose,reduced:boolean){
+  function ride(dt:number,r:RiderPose,reduced:boolean,keep=0,settle=0){
     riding=true
+    if(keep>kept)remember(before)
+    kept=keep
     const yaw=root.rotation.y
     root.rotation.set(r.pitch,yaw,-r.roll)
     // Keep the turn state facing the bicycle, so walking resumes facing it.
@@ -544,9 +565,13 @@ export function protagonist(){
       elbow.rotation.set(.25,0,-s*.22)
       reachFor(i,r.hands[i]!)
     }
+    if(keep)approach(before,keep)
+    if(settle)approach(stance,settle)
     return true
   }
   function reset(){
+    remember(before)
+    kept=1
     sway.reset()
     gait.reset()
     turn.reset()
@@ -561,6 +586,7 @@ export function protagonist(){
     stepping=0
     striding=0
     previousY=undefined
+    remember(stance)
   }
   reset()
   function resetFacing(yaw=0){

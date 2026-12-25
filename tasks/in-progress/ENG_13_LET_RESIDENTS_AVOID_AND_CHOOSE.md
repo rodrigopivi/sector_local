@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_04, ENG_06, ENG_10
 Priority: optional
-Owner: unassigned
+Owner: mason
 Writes: src/engine/navigation, src/pedestrians.ts, tests/eng_13.test.mjs, tasks/evidence/ENG_13
 Blocked by: none
 

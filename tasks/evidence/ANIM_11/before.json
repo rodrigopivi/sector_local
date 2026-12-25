@@ -1,0 +1,74 @@
+[
+ {
+  "kind": "standing",
+  "trials": 1616,
+  "first": {
+   "move": 396.1,
+   "turn": 180
+  },
+  "on": {
+   "move": 199.7,
+   "turn": 34.8
+  },
+  "last": {
+   "move": 1427.9,
+   "turn": 23.5
+  },
+  "off": {
+   "move": 160.4,
+   "turn": 34.8
+  },
+  "lowest": [
+   -24.8,
+   -24.8
+  ]
+ },
+ {
+  "kind": "reduced motion",
+  "trials": 606,
+  "first": {
+   "move": 380.3,
+   "turn": 120
+  },
+  "on": {
+   "move": 199.7,
+   "turn": 34.8
+  },
+  "last": {
+   "move": 1427.9,
+   "turn": 23.5
+  },
+  "off": {
+   "move": 160.4,
+   "turn": 34.8
+  },
+  "lowest": [
+   -24.8,
+   -24.8
+  ]
+ },
+ {
+  "kind": "running past",
+  "trials": 606,
+  "first": {
+   "move": 785.9,
+   "turn": 120
+  },
+  "on": {
+   "move": 199.7,
+   "turn": 34.8
+  },
+  "last": {
+   "move": 1427.9,
+   "turn": 23.5
+  },
+  "off": {
+   "move": 160.4,
+   "turn": 34.8
+  },
+  "lowest": [
+   -24.8,
+   -24.8
+  ]
+ }
+]
