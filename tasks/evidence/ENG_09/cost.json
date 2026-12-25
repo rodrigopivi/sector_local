@@ -1,0 +1,42 @@
+{
+ "standing": {
+  "game": {
+   "median": 9.78,
+   "p95": 10.3,
+   "worst": 11.04,
+   "batches": 200
+  },
+  "carry": {
+   "median": 10.95,
+   "p95": 12.06,
+   "worst": 24.99,
+   "batches": 200
+  },
+  "graph": {
+   "median": 11.47,
+   "p95": 12.31,
+   "worst": 13.48,
+   "batches": 200
+  }
+ },
+ "walking with the rifle raised": {
+  "game": {
+   "median": 17.32,
+   "p95": 18.05,
+   "worst": 22.03,
+   "batches": 200
+  },
+  "carry": {
+   "median": 19.62,
+   "p95": 20.15,
+   "worst": 20.68,
+   "batches": 200
+  },
+  "graph": {
+   "median": 20.41,
+   "p95": 21.16,
+   "worst": 22.38,
+   "batches": 200
+  }
+ }
+}
