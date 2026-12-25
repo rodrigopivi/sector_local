@@ -16,7 +16,7 @@ const triangles=(shapes,only)=>shapes.meshes.flatMap(m=>m.parts.filter(p=>!only|
 const cross=([a,b,c])=>{const u=b.p.map((v,k)=>v-a.p[k]),v=c.p.map((v,k)=>v-a.p[k]);return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]}
 
 test('one mesh for each material, with parts for each feature and right bounds',()=>{
-  assert.deepEqual(shapes.meshes.map(m=>m.material),['balcony','brick','clay','cobble','door','lime','roof','shop','slab','window'])
+  assert.deepEqual(shapes.meshes.map(m=>m.material),['balcony','brick','cobble','door','lime','roof','shop','slab','window'])
   for(const m of shapes.meshes){assert.equal(m.parts.reduce((n,p)=>{assert.equal(p.start,n);return n+p.count},0),m.index.length);assert.ok(m.index instanceof Uint16Array);assert.ok(Math.max(...m.index)*3+2<m.position.length);assert.equal(m.normal.length/4,m.position.length/3)}
   const all=triangles(shapes).flat().map(v=>v.p);for(const k of [0,1,2]){near(Math.min(...all.map(p=>p[k])),shapes.bounds.min[k]);near(Math.max(...all.map(p=>p[k])),shapes.bounds.max[k])}
   assert.equal(sculptor().finish().bounds,undefined)

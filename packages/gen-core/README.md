@@ -80,6 +80,10 @@ Until a first version is published, everything may change. From then on:
 
 The repository uses the TypeScript sources. `node tools/modules/pack.mjs gen-core OUT` makes the file others would install, with JavaScript and types.
 
+## Packs of records
+
+`readPack(head,files,kinds)` reads a pack spread over several parsed JSON files. Every record has a `kind` and an `id`. The core knows no kind: a library or a game passes its own list, with a rule for each field and the records each one needs. All mistakes come back together, each with its file and place. A pack with a mistake is not returned.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -87,6 +91,7 @@ The repository uses the TypeScript sources. `node tools/modules/pack.mjs gen-cor
 | `src/index.ts`, `src/globals.d.ts` | Written here | Own work |
 | `src/identity.ts` | `src/generative/identity.ts` of the game (GEN_04) | Own work, written from published recipes: FNV-1a, the final mix of MurmurHash3, SplitMix32 and SFC32. MOD_16 checks their terms and whether any line was taken over, before anything is published |
 | `src/document.ts`, `src/schema.ts`, `src/references.ts` | `src/generative/validate.ts` of the game (GEN_01) | Own work |
+| `src/records.ts` | The sketch of MOD_02, written anew on `src/schema.ts` (MOD_15) | Own work |
 | `src/families.ts` | `src/generative/resolve.ts` of the game (GEN_04) | Own work |
 | `src/resources.ts`, `src/session.ts` | `src/generative/` of the game (GEN_05) | Own work |
 | `src/sequence.ts` | The idea and the rules of `src/generative/mission/bridge.ts` and `graph.ts` of the game (SZ_02), written anew | Own work |
