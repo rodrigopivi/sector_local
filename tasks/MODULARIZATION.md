@@ -92,6 +92,7 @@ The future Av. La Marina, Río Chili and Puente Grau expansion informs the geome
 | MOD_16 | 08, 15 | Inspect every packed file, transitive dependency, generated output and fixture. Record source, rights, redistribution conditions and attribution. Exclude unapproved maps, photos, character assets, proprietary game content and secrets. Track provenance from MOD_01 onward. |
 | MOD_17 | 16 | Establish package-specific CI, semantic versioning, changelogs and compatibility examples. Test clean consumer installs from local tarballs and a dry-run release. Verify the file allowlist and dependency graph. |
 | MOD_18 | 17 | Present separate release recommendations for Core and World Builder. Include licensing options, repository strategy, maintenance responsibility, support policy and unresolved risks. Obtain explicit owner approval before changing visibility, licensing or publishing. |
+| MOD_22 | 07, 21 | Remove `?pilot`, `&night` and the eighteen switches that close streets, while no other card changes `src`. |
 
 ## Integration and rollback
 
