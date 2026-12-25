@@ -4,6 +4,7 @@
 // the turn so tan(lean) = v²/(g·R). Pedal force comes from rider power,
 // limited by crank force at low speed; rolling and air drag set the coast
 // down. Pure arithmetic: no renderer, so tools and tests can run it.
+import {createGrid} from '../engine/spatial/grid'
 import {radius as walkerRadius,type Block} from '../traversal'
 import {SURFACES,surfaceAt} from './surface'
 import type {Ground,Point,RideControls,Stop,Surface,Vehicle,VehicleSpec,VehicleState} from './types'
@@ -76,6 +77,8 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   const state:VehicleState={x:start.x,y:0,z:start.z,yaw:start.yaw??0,speed:0,steer:0,bars:0,lean:0,pitch:0,
     wheel:0,crank:0,cadence:0,standing:false,footDown:true,surface:'paving',bump:0,stopped:null,impact:0}
   let travelled=0,shock=0,holding=0
+  // The discs reach 30 cm, less than the grid's half metre.
+  const grid=createGrid<Block>()
   // Out of the saddle while sprinting up to speed; sits again near the
   // target, with hysteresis so the rider does not bob in and out (VEH_03).
   let rising=false
@@ -99,7 +102,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   }
 
   function solid(p:Point){
-    for(const b of blocks){
+    for(const b of grid.near(p.x,p.z)){
       const dx=p.x-b.x,dz=p.z-b.z
       if(Math.abs(b.c*dx-b.s*dz)<=b.w && Math.abs(b.s*dx+b.c*dz)<=b.d)return true
     }
@@ -111,7 +114,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     let nx=0,nz=0,depth=0
     for(const sign of [1,-1]){
       const c=contact(x,z,state.yaw,sign)
-      for(const b of blocks){
+      for(const b of grid.near(c.x,c.z)){
         const dx=c.x-b.x,dz=c.z-b.z
         const u=b.c*dx-b.s*dz,v=b.s*dx+b.c*dz
         const r=spec.halfWidth
@@ -291,11 +294,13 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   function step(dt:number,controls:RideControls){
     // Fixed 240 Hz substeps keep 30 and 60 Hz frames on the same path.
     const time=clamp(dt,0,.15),steps=Math.ceil(time*240-1e-9)
+    grid.update(blocks)
     for(let i=0;i<steps;i++)substep(time/steps,controls)
   }
   function place(x:number,z:number,yaw:number){
     Object.assign(state,{x,z,yaw,speed:0,steer:0,bars:0,lean:0,cadence:0,standing:false,footDown:true,bump:0,stopped:null,impact:0})
     shock=0;holding=0;rising=false
+    grid.update(blocks)
     // Never start inside a wall: step out along the contact normal.
     for(let i=0;i<8;i++){
       const hit=push(state.x,state.z)
@@ -309,13 +314,14 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
       w:spec.halfWidth,d:half+spec.wheelRadius}
   }
   function beside(clearance=.32){
+    grid.update(blocks)
     const r={x:Math.cos(state.yaw),z:-Math.sin(state.yaw)}
-    const off=spec.halfWidth+clearance+.08
+    const off=spec.halfWidth+clearance+.08,room=clearance*1.5
     for(const side of [1,-1] as const){
       const p={x:state.x+r.x*off*side,z:state.z+r.z*off*side}
       const y=ground(p)
       if(y===undefined || Math.abs(y-state.y)>spec.kerb)continue
-      const clear=blocks.every(b=>{
+      const clear=grid.region(p.x-room,p.z-room,p.x+room,p.z+room,[]).every(b=>{
         const dx=p.x-b.x,dz=p.z-b.z
         return Math.abs(b.c*dx-b.s*dz)>b.w+clearance || Math.abs(b.s*dx+b.c*dz)>b.d+clearance
       })

@@ -4,6 +4,7 @@
 // corners and kerbs follow from the lines, so two streets that touch need no
 // extra drawing. Plain numbers, no rendering.
 import {clamp01} from '../elevations'
+import {nearestSegments} from '../engine/spatial/nearest'
 
 export type Pair=readonly [number,number]
 export type Knot={x:number,z:number,/** Middle to front. */half:number,/** The same to the right, where it differs. */other?:number,/** Middle to kerb. */road:number,/** Middle of the road beside the middle of the street, to the left. */off?:number}
@@ -16,8 +17,8 @@ const radius=2
 export function net<S extends string>(streets:readonly Line<S>[]){
   const pieces=streets.map(({id,knots})=>knots.slice(1).map((b,i)=>{
     const a=knots[i]!,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz)
-    return {id,a,b,length,tx:dx/length,tz:dz/length,first:i===0,last:i===knots.length-2,x0:Math.min(a.x,b.x),x1:Math.max(a.x,b.x),z0:Math.min(a.z,b.z),z1:Math.max(a.z,b.z),s:knots.slice(1,i+1).reduce((s,p,j)=>s+Math.hypot(p.x-knots[j]!.x,p.z-knots[j]!.z),0)}
-  }))
+    return {id,a,b,length,tx:dx/length,tz:dz/length,first:i===0,last:i===knots.length-2,s:knots.slice(1,i+1).reduce((s,p,j)=>s+Math.hypot(p.x-knots[j]!.x,p.z-knots[j]!.z),0)}
+  })),nearby=pieces.map(list=>nearestSegments(list,({a,b})=>({ax:a.x,az:a.z,bx:b.x,bz:b.z})))
   const boxes=streets.map(({knots})=>{const x=knots.map(p=>p.x),z=knots.map(p=>p.z),wide=Math.max(...knots.map(p=>Math.max(p.half,p.other??0))),m=wide>12?wide+8:12;return [Math.min(...x)-m,Math.max(...x)+m,Math.min(...z)-m,Math.max(...z)+m] as const})
   const away={away:Infinity,d:Infinity,s:0,over:0,half:0,road:Infinity}
   /** Nearest place on a street. `over` is how far a point lies past either end. */
@@ -25,8 +26,7 @@ export function net<S extends string>(streets:readonly Line<S>[]){
     const [w,e,n,s]=boxes[i]!
     if(x<w||x>e||z<n||z>s)return away
     let best=away
-    for(const {a,b,length,tx,tz,first,last,s,x0,x1,z0,z1} of pieces[i]!){
-      if(x0-x>best.away||x-x1>best.away||z0-z>best.away||z-z1>best.away)continue
+    for(const {a,b,length,tx,tz,first,last,s} of nearby[i]!(x,z)){
       const u=(x-a.x)*tx+(z-a.z)*tz,t=clamp01(u/length),d=(x-a.x)*tz-(z-a.z)*tx,away=Math.hypot(d,u-t*length)
       if(away<best.away)best={away,d,s:s+t*length,over:first&&u<0?-u:last&&u>length?u-length:0,half:d<0?mix(a.other??a.half,b.other??b.half,t):mix(a.half,b.half,t),
         road:Math.abs(d-mix(a.off??0,b.off??0,t))-mix(a.road,b.road,t)}
