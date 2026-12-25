@@ -1,5 +1,8 @@
 // Success advances in authored order. Alternatives converge at the next stage.
-// Only explicit, bounded retry edges can go backwards.
+// Only explicit, bounded retry edges can go backwards. The stages themselves
+// are checked and walked by gen-core. This file knows what a campaign is.
+import {checkStages,freeze} from 'gen-core'
+
 type Flags = Readonly<Record<string, string>>
 type Stage = {
   id: string
@@ -56,13 +59,9 @@ function flags(value: Flags) {
     Object.entries(value).every(([key, v]) => id(key) && id(v)), 'effects')
 }
 
-export function freeze<T>(value: T): T {
-  if (value && typeof value === 'object') {
-    Object.values(value).forEach(freeze)
-    Object.freeze(value)
-  }
-  return value
-}
+/** Dialogue may be skipped. Everything else ends on its own events. */
+export const steps = (m: Mission) => m.stages.map(({id, events, targets, retry, dialogue}) => ({
+  id, events: dialogue ? [...events, 'skip'] : events, ...(targets && {targets}), ...(retry && {retry})}))
 
 export function compileCampaign(input: unknown): Campaign {
   const c = structuredClone(input) as Campaign
@@ -85,10 +84,8 @@ export function compileCampaign(input: unknown): Campaign {
     check(Array.isArray(m.stages) && m.stages.length && ids(m.stages.map(s => s.id)), 'stages')
     if (m.objectiveType === 'DESTROY_N') check(m.stages.some((s: Stage) => s.targets?.length), 'counter')
     if (m.objectiveType === 'WAYPOINT_CHASE') check(m.stages.some((s: Stage) => s.events.length > 1), 'chase')
-    const seen = new Set<string>()
     for (const s of m.stages) {
       fields(s, 'id events effects dialogue access targets retry')
-      seen.add(s.id)
       check(ids(s.events) && s.events.length && !s.events.includes('skip'), 'events')
       if (s.access !== undefined) check(ids(s.access), 'access')
       if (s.effects !== undefined) flags(s.effects)
@@ -97,10 +94,10 @@ export function compileCampaign(input: unknown): Campaign {
       const r = s.retry
       if (r !== undefined) {
         fields(r, 'event to max')
-        check(id(r.event) && !s.events.includes(r.event) && r.event !== 'skip' && seen.has(r.to) &&
-          Number.isInteger(r.max) && r.max > 0 && r.max <= 32, 'retry')
+        check(id(r.event) && r.event !== 'skip' && r.max <= 32, 'retry')
       }
     }
+    checkStages(steps(m), '/missions/' + m.id + '/stages')
   }
   return freeze(c)
 }

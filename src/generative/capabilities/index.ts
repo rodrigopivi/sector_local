@@ -1,4 +1,5 @@
-import {freeze, type Campaign} from '../mission/graph.ts'
+import {freeze} from 'gen-core'
+import {type Campaign} from '../mission/graph.ts'
 import type {CampaignView} from '../mission/bridge.ts'
 import {blend, checkClimate, type Climate} from './climate.ts'
 
