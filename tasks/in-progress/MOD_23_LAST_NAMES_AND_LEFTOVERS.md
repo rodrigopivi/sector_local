@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_22
 Priority: optional
-Owner: unassigned
+Owner: mason
 Writes: src/houseParts.ts, src/marina/plan.ts, src/sanFrancisco/route.ts, src/residents, src/cities/arequipa, src/engine/adapters/shapes.ts, tests, tasks/evidence/DCC_26/repin.mjs, tasks/evidence/MOD_23
 Blocked by: none
 
