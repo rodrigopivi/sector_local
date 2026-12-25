@@ -46,16 +46,23 @@ for(const webgl of [false,true])test('instanced objects of one material share on
       renderer._objects.get=function(...a){const item=get.apply(this,a);(items.get(item)??items.set(item,[]).get(item)).push(item.getAttributes());return item}
       for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)
       renderer._objects.get=get
+      // A change of the sky reaches every object, not only the first of each text.
+      const nodes=renderer._nodes,needs=nodes.needsRefresh,asked=[[],[]];let turn=0
+      nodes.needsRefresh=function(item){const yes=needs.call(this,item);if(item.object.isInstancedMesh&&item.geometry.hasAttribute('instanceX')&&item.context.camera!==null)asked[turn].push(yes);return yes}
+      await new Promise(requestAnimationFrame);const sky=scene.environmentIntensity;turn=1;scene.environmentIntensity=sky*.5;__game.camera.updateMatrixWorld();await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)
+      nodes.needsRefresh=needs;scene.environmentIntensity=sky
+      const half=asked[1].slice(0,asked[1].length>>1)
       const still=[];scene.traverse(o=>{if(o.isInstancedMesh&&o.geometry.hasAttribute('instanceX'))still.push(o)})
       // Every mesh of the barriers, drawn or not, has one material and one text.
       const texts=new Map();for(const item of items.keys())if(item.object.geometry.hasAttribute('instanceX')){const k=item.material.uuid+item.object.receiveShadow+item.context.id+Object.keys(item.geometry.attributes);(texts.get(k)??texts.set(k,new Set()).get(k)).add(item.getNodeBuilderState())}
-      return {backend:renderer.domElement.dataset.backend,still:still.length,texts:[...texts.values()].map(s=>s.size),drawn:[...items.values()].filter(l=>l.length>1).length,anew:[...items].filter(([,l])=>new Set(l).size>1).map(([i])=>i.object.name+' '+Object.keys(i.geometry.attributes))}
+      return {sky:[asked[0].filter(Boolean).length,asked[0].length,half.filter(Boolean).length,half.length],backend:renderer.domElement.dataset.backend,still:still.length,texts:[...texts.values()].map(s=>s.size),drawn:[...items.values()].filter(l=>l.length>1).length,anew:[...items].filter(([,l])=>new Set(l).size>1).map(([i])=>i.object.name+' '+Object.keys(i.geometry.attributes))}
     })
     console.log('# '+JSON.stringify({...seen,texts:seen.texts.length}))
     if(webgl)assert.equal(seen.backend,'WebGL 2')
     assert.ok(seen.still>30&&seen.drawn>50)
     assert.ok(seen.texts.length>3&&seen.texts.every(n=>n===1),JSON.stringify(seen.texts))
     assert.deepEqual(seen.anew,[])
+    assert.ok(seen.sky[2]>=.9*seen.sky[3]&&seen.sky[0]<seen.sky[1],JSON.stringify(seen.sky))
     assert.deepEqual(errors,[])
   }finally{await browser.close();await site.close()}
 })

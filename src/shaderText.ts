@@ -1,5 +1,5 @@
 import {
-  InstancedInterleavedBuffer, InstancedMesh, InstanceNode, InterleavedBufferAttribute, BufferGeometry, Node, NodeBuilder, StaticDrawUsage,
+  InstancedInterleavedBuffer, InstancedMesh, InstanceNode, InterleavedBufferAttribute, BufferGeometry, Node, NodeBuilder, NodeMaterialObserver, StaticDrawUsage,
   type BufferAttribute, type Object3D, type WebGPURenderer,
 } from 'three/webgpu'
 import {attribute,mat4} from 'three/tsl'
@@ -79,7 +79,12 @@ export function shareInstances(root:Object3D){
     const columns=new InstancedInterleavedBuffer(from.array as Float32Array,16,1)
     // Whoever changes a transform tells the mesh, as before.
     Object.defineProperty(columns,'version',{get:()=>from.version})
-    COLUMNS.forEach((name,i)=>shape.setAttribute(name,Object.assign(new InterleavedBufferAttribute(columns,4,i*4),{id:columns.uuid+i})))
+    COLUMNS.forEach((name,i)=>{
+      const column=Object.assign(new InterleavedBufferAttribute(columns,4,i*4),{id:columns.uuid+i})
+      // Three looks here for changes.
+      Object.defineProperty(column,'version',{get:()=>from.version})
+      shape.setAttribute(name,column)
+    })
     if(instanceColor)shape.setAttribute(TINT,instanceColor)
     mesh.geometry=shape
     // Three tells instanced meshes apart by this name when it looks for a text. With another shape the mesh is on its own again.
@@ -88,6 +93,18 @@ export function shareInstances(root:Object3D){
     shared++
   })
   return shared
+}
+
+// In each picture Three hands new values to the first object of a text, and to the others only if they have changed. It overlooks the
+// strength of the light of the sky, so when the time of day changed some objects kept the light of before.
+type Watch={getRenderObjectData(item:object):{sky?:number}}
+const equals=NodeMaterialObserver.prototype.equals
+NodeMaterialObserver.prototype.equals=function(this:NodeMaterialObserver,...rest){
+  const same=equals.apply(this,rest),item=rest[0] as unknown as {scene:{environmentIntensity:number}}
+  const data=(this as unknown as Watch).getRenderObjectData(item),sky=item.scene.environmentIntensity
+  if(data.sky===sky)return same
+  data.sky=sky
+  return false
 }
 
 // 3. Three remembers the version of each attribute but compares it with the id. They differ, so it listed the attributes of every
