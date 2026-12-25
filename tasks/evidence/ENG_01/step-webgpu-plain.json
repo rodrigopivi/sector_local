@@ -1,0 +1,19 @@
+{
+ "what": "first step",
+ "info": {"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":5.07,"thermal":"none","playing":false},
+ "starts": 10,
+ "longest": {"n":10,"median":163,"p95":1653,"p99":1653,"worst":1653,"mean":377.4,"over200":2,"over480":2},
+ "walked": {"n":10,"median":1.25,"p95":1.29,"p99":1.29,"worst":1.29,"mean":1.03},
+ "list": [
+  {"from":-38,"walked":0.02,"longest":1653,"over100":1,"over200":1},
+  {"from":-91,"walked":0.23,"longest":817,"over100":3,"over200":3},
+  {"from":-92,"walked":1.25,"longest":166,"over100":1,"over200":0},
+  {"from":-92,"walked":1.29,"longest":165,"over100":1,"over200":0},
+  {"from":-96,"walked":1.25,"longest":156,"over100":1,"over200":0},
+  {"from":-100,"walked":1.25,"longest":163,"over100":1,"over200":0},
+  {"from":-95,"walked":1.22,"longest":168,"over100":1,"over200":0},
+  {"from":-103,"walked":1.28,"longest":162,"over100":1,"over200":0},
+  {"from":-92,"walked":1.25,"longest":161,"over100":1,"over200":0},
+  {"from":-93,"walked":1.24,"longest":163,"over100":1,"over200":0}
+ ]
+}

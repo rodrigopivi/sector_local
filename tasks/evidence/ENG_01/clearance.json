@@ -1,0 +1,12 @@
+{
+ "what": "nearest obstacle",
+ "info": {"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":2.84,"thermal":"none","playing":false},
+ "people": 271,
+ "obstacles": 1743,
+ "peopleWithin": {"50":12,"110":29,"140":38,"170":63},
+ "microsecondsPerQuestion": {"all":8.985,"grid":0.074},
+ "buildMs": 1,
+ "questions": 5420,
+ "differentAnswers": 0,
+ "disturbed": 0
+}
