@@ -84,6 +84,14 @@ Whole pictures differ as much as main differs from itself, because trees and fla
   not proven. Three more runs in a row, with nothing in between, passed.
 - `core_31` and `debug`: 19 of 19. `gen_07`, `gen_50` to `gen_53`, `pedestrians`, `core_29`, `core_38`, `core_41`, `core_42`: 86 of 86.
 
+## Review by Iris
+
+The first full run failed four times in `tests/capture.test.mjs`. That tool freezes the clock, so the game draws one frame, nobody ever arrives and `residents=ready` never comes.
+Now a complete redraw (`render(true)`) shows everybody at once, and `residents=ready` waits at most 120 frames of the browser for people to arrive.
+After it, on commit `5234605`: unit tests 1330 pass, 7 skipped, none fails. Browser tests 51 of 52. The one failure is "player moves" in `tests/debug.test.mjs`, the fault of cause 3, which main has too.
+`tests/gen_34.test.mjs` passed in both full runs. Five more starts of that commit, longest frame in ms: WebGPU 900, 68, 76, 81, 68; WebGL 2 196, 76, 75, 78, 73.
+The long first start on WebGPU came right after the test run, with the driver's store changed. It is cause 3 again, now [CORE_49](../../todo/CORE_49_PREPARE_THE_FIRST_VISIT.md).
+
 ## Not verified
 
 - No real phone. The picture copies are freed, but memory on a phone was not measured.
