@@ -8,7 +8,7 @@ import { insideNave } from '../../passageLayout'
 import { advanceWind } from '../../vegetation'
 import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
-import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Object3D } from 'three/webgpu'
+import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Mesh, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
 import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
 import { plazaScene } from '../../plaza'
@@ -20,6 +20,7 @@ import { pedestrians } from '../../pedestrians'
 import { reportFailure, startsWalking, type Stage } from '../../generative/launchRecovery'
 
 import {installed} from './browserCity'
+import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
 
 export const entry:CityEntry={catalog:installed,ground:groundSampler,start}
@@ -200,14 +201,10 @@ async function start({renderer,status,spawn,params}:CityContext) {
     keep:{make:140,drop:170},
     onDrop:geometry=>dropBuffers?.(geometry),
     onShared:shared=>{
-      if(!pilot)residentData=shared
       pilot?.onShared(shared)
-      // Let parallel GL shader compilation finish before the first pair
-      // of resident materials enters a live draw. Never gate movement.
-      if(!shared||pilot||renderer.coordinateSystem===WebGPUCoordinateSystem)return
       const first=residents.meshes.find(Boolean)
-      if(!first)return
-      warming=warmResidents(first)
+      if(!shared||pilot||!first)return
+      warming=warmResidents(first).then(()=>{residentData=shared})
     },
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{
@@ -219,11 +216,21 @@ async function start({renderer,status,spawn,params}:CityContext) {
       if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
     },
   })
-  async function warmResidents(first:Object3D){
+  // CORE_42. The first person needs two large pictures and two materials. Each
+  // gets a frame of its own, and the driver ends its shaders beside the game.
+  // Nobody is drawn before that. Movement never waits.
+  async function warmResidents(first:Mesh){
+    const next=()=>new Promise(resolve=>requestAnimationFrame(resolve)),groups=first.geometry.groups
+    residents.root.visible=false
     try{
-      const work=compile([first])
-      residents.root.visible=false
-      await work
+      for(const {map} of residents.materials)if(map){await next();handOver(renderer,map)}
+      for(const group of groups){
+        await next()
+        let work
+        try{first.geometry.groups=[group];residents.root.visible=true;work=compile([first])}
+        finally{first.geometry.groups=groups;residents.root.visible=false}
+        await work
+      }
     }catch(error){console.warn('Preparación de peatones',error)}
     finally{residents.root.visible=true}
   }
