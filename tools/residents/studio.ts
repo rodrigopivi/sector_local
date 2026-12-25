@@ -11,7 +11,7 @@ import * as M from '../../src/residents/model'
 const canvas=document.querySelector('canvas')!,menu=document.querySelector('select')!
 const code=document.querySelector('textarea')!,turn=document.querySelector('footer input') as HTMLInputElement
 const el=(id:string)=>document.getElementById(id)!
-const renderer=await createRenderer(canvas)
+const renderer=await createRenderer(canvas,true)
 const camera=new PerspectiveCamera(28,1,.02,12),scene=new Scene()
 scene.background=new Color(0xe5dfd5)
 scene.add(new HemisphereLight(0xfffaff,0xaca39a,1.65))
