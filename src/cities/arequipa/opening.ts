@@ -7,9 +7,11 @@ import profiles from '../../../content/cities/arequipa/profiles/campaign.json'
 import {campaign} from '../../generative/mission/bridge'
 import {compileCampaign} from '../../generative/mission/graph'
 import {type CameraAccess,attach,bindProfiles,capabilities} from '../../generative/capabilities'
-import {localize,text} from '../../language'
+import {text} from '../../language'
 import type {setupWalk} from '../../walk'
 import type {lightPlaza} from '../../lighting'
+import {mount} from '../../engine/scenes/mount'
+import type {Preparation} from 'gen-core'
 
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
 type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
@@ -70,13 +72,19 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
   return {game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
 }
 
-export function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
+export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
+  const opening=await mount(scope=>session.id==='M01'?
+    mountPlaza(walk,session,host,scope,()=>void opening.dispose()):mountPreview(walk,session,host,scope))
+  return opening
+}
+
+function mountPreview(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,scope:Preparation){
   const {id,anchor,completed,checkpoint}=session
-  if(id==='M01')return mountPlaza(walk,session,host)
   const pin=waypoint(host.scene,host.camera,session)
+  scope.defer(pin.dispose)
   const replay=completed.includes(id)
   const touch=matchMedia('(pointer: coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const card=document.createElement('section')
@@ -131,11 +139,17 @@ export function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting
     if(session.active)leave()
     else enter()
   }
-  walk.install({spawn:anchor,obstacles:[],prompt:()=>'',interact:enter,leave,cameraAccess:()=>session.cameraAccess,onFootOnly:()=>session.active})
+  scope.defer(walk.install({spawn:anchor,obstacles:[],prompt:()=>'',interact:enter,leave,cameraAccess:()=>session.cameraAccess,onFootOnly:()=>session.active}))
+  scope.defer(()=>{
+    leave()
+    document.body.classList.remove('opening-active')
+  })
   window.addEventListener('keydown',e=>{
     if(e.code==='KeyQ'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&session.active&&!walk.paused)leave()
-  })
+  },{signal:scope.signal})
   document.body.append(card)
-  localize(draw)
+  scope.defer(()=>card.remove())
+  document.addEventListener('game-language',draw,{signal:scope.signal})
+  draw()
   return {birds:undefined,update:(_dt:number,_nearby:Threat|null)=>{pin.update(walk.feet,walk.paused);draw()}}
 }
