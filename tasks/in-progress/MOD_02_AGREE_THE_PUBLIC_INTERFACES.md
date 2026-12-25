@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_01
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tasks/MODULARIZATION.md, tools/modules/sketch, tests/mod_02.test.mjs, tasks/evidence/MOD_02
 Blocked by: none
 
