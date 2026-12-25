@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: CORE_43
 Priority: optional
-Owner: unassigned
+Owner: profiler
 Writes: tools/engine/profile, tests/eng_01.test.mjs, tasks/evidence/ENG_01
 Blocked by: none
 
