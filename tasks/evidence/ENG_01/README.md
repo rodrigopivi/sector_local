@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| Machine | Laptop, Apple M4 Max, 48 GB, macOS 15.6.1, on its charger, no heat warning |
+| Machine | Laptop, Apple M4 Max, 48 GB, macOS 15.6.1, on its charger, no heat warning. **Correction, 24 December:** `start-webgpu-dev.json` and `step-pictures-webgl.json` were recorded on battery, at 100 %. Do not compare them closely with the others |
 | Browser | Chrome 159.0.8154.113, **headless**, 1440 × 900 at 2 pixels per point |
 | Build | Production build with source maps, served from the same machine. One run of the development server |
 | Quality | High, unless a table says otherwise |
