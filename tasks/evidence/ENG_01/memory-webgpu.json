@@ -1,0 +1,37 @@
+{
+ "what": "memory",
+ "quality": "high",
+ "info": {"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":2.56,"thermal":"none","playing":false},
+ "rounds": 1,
+ "start": {
+  "heapMB": 57,
+  "arraysMB": 323,
+  "nodes": 534,
+  "pageProcessMB": 626,
+  "chipProcessMB": 2654,
+  "texturesMB": 831,
+  "smoothingMB": 415,
+  "buffersMB": 128,
+  "peakMB": 959,
+  "sceneShapesMB": 257,
+  "shapesOnCardMB": 127,
+  "textures": 67,
+  "geometries": 249
+ },
+ "after": {
+  "heapMB": 71,
+  "arraysMB": 447,
+  "nodes": 534,
+  "pageProcessMB": 770,
+  "chipProcessMB": 3178,
+  "texturesMB": 841,
+  "smoothingMB": 415,
+  "buffersMB": 211,
+  "peakMB": 1059,
+  "sceneShapesMB": 274,
+  "shapesOnCardMB": 208,
+  "textures": 74,
+  "geometries": 484
+ },
+ "disturbed": 0
+}

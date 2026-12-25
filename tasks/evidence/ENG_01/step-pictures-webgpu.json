@@ -1,0 +1,175 @@
+{
+ "what": "first step",
+ "info": {"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":2.49,"thermal":"none","playing":false},
+ "starts": 3,
+ "longest": {"n":3,"median":164,"p95":166,"p99":166,"worst":166,"mean":164.67,"over200":0,"over480":0},
+ "walked": {"n":3,"median":1.24,"p95":1.25,"p99":1.25,"worst":1.25,"mean":1.22},
+ "list": [
+  {
+   "from": -98,
+   "walked": 1.18,
+   "longest": 166,
+   "over100": 1,
+   "over200": 0,
+   "pictures": [[196,55,"3072×3072 rgba8unorm-srgb HTMLImageElement"],[267,34,"2048×2048 rgba8unorm-srgb HTMLImageElement"]],
+   "frames": [
+    {
+     "after": 150,
+     "gap": 166,
+     "work": 140,
+     "busy": 166,
+     "idle": 0,
+     "collecting": 2,
+     "kinds": [
+      ["pictures to the card",88.38,53.1],
+      ["materials: write shader text",43.09,25.9],
+      ["people",10.87,6.5],
+      ["drawing: the rest",7.97,4.8],
+      ["people: build bodies and clothes",6.49,3.9],
+      ["(program)",3.09,1.9]
+     ],
+     "functions": [["browser:o.<computed>",88.38,53.1],["three/build/three.webgpu.js:build@1792",4.49,2.7],["src/pedestrians.ts:walk@516",3.77,2.3]]
+    },
+    {
+     "after": 610,
+     "gap": 77,
+     "work": 68,
+     "busy": 77,
+     "idle": 0,
+     "collecting": 1,
+     "kinds": [
+      ["materials: write shader text",48.51,63.3],
+      ["people",9.29,12.1],
+      ["people: build bodies and clothes",7.11,9.3],
+      ["drawing: the rest",5.62,7.3],
+      ["(program)",3.37,4.4],
+      ["water and rain",0.76,1]
+     ],
+     "functions": [
+      ["three/build/three.webgpu.js:build@1792",5.25,6.8],
+      ["three/build/three.webgpu.js:addSequentialNode@47058",5.22,6.8],
+      ["three/build/three.webgpu.js:build@2350",4.49,5.9]
+     ]
+    },
+    {
+     "after": 316,
+     "gap": 61,
+     "work": 48,
+     "busy": 62,
+     "idle": 0,
+     "collecting": 2,
+     "kinds": [
+      ["materials: write shader text",29.23,47.4],
+      ["people: build bodies and clothes",9.48,15.4],
+      ["people",8.66,14],
+      ["drawing: the rest",7.27,11.8],
+      ["(program)",1.75,2.8],
+      ["(garbage collector)",1.52,2.5]
+     ],
+     "functions": [
+      ["three/build/three.webgpu.js:addSequentialNode@47058",3.73,6],
+      ["src/pedestrians.ts:clearance@118",3,4.9],
+      ["three/build/three.webgpu.js:addNode@47039",2.28,3.7]
+     ]
+    }
+   ]
+  },
+  {
+   "from": -93,
+   "walked": 1.25,
+   "longest": 164,
+   "over100": 1,
+   "over200": 0,
+   "pictures": [[191,54,"3072×3072 rgba8unorm-srgb HTMLImageElement"],[262,33,"2048×2048 rgba8unorm-srgb HTMLImageElement"]],
+   "frames": [
+    {
+     "after": 145,
+     "gap": 164,
+     "work": 139,
+     "busy": 163,
+     "idle": 1,
+     "collecting": 1,
+     "kinds": [
+      ["pictures to the card",87.51,53.7],
+      ["materials: write shader text",41.65,25.6],
+      ["people",10.76,6.6],
+      ["people: build bodies and clothes",7.89,4.8],
+      ["drawing: the rest",5.9,3.6],
+      ["(program)",5.61,3.4]
+     ],
+     "functions": [["browser:o.<computed>",86.51,53.1],["(program):(program)",5.61,3.4],["three/build/three.webgpu.js:addNode@47039",5.17,3.2]]
+    },
+    {
+     "after": 608,
+     "gap": 76,
+     "work": 69,
+     "busy": 76,
+     "idle": 0,
+     "collecting": 1,
+     "kinds": [
+      ["materials: write shader text",50.52,66.5],
+      ["people",7.91,10.4],
+      ["people: build bodies and clothes",6.29,8.3],
+      ["drawing: the rest",5.55,7.3],
+      ["(program)",2.72,3.6],
+      ["materials: programs and pipelines",1.5,2]
+     ],
+     "functions": [
+      ["three/build/three.webgpu.js:addSequentialNode@47058",7.97,10.5],
+      ["three/build/three.webgpu.js:build@1792",4.51,5.9],
+      ["three/build/three.webgpu.js:getNodeChildren@724",3.75,4.9]
+     ]
+    },
+    {
+     "after": 309,
+     "gap": 60,
+     "work": 48,
+     "busy": 60,
+     "idle": 0,
+     "collecting": 1,
+     "kinds": [
+      ["materials: write shader text",29,48.4],
+      ["people",9.31,15.5],
+      ["people: build bodies and clothes",8.59,14.3],
+      ["drawing: the rest",7.02,11.7],
+      ["(program)",1.72,2.9],
+      ["shapes to the card",1.21,2]
+     ],
+     "functions": [
+      ["three/build/three.webgpu.js:build@1792",3,5],
+      ["three/build/three.webgpu.js:constructor@1205",2.27,3.8],
+      ["three/build/three.webgpu.js:getTypeLength@47856",2.25,3.8]
+     ]
+    }
+   ]
+  },
+  {
+   "from": -93,
+   "walked": 1.24,
+   "longest": 164,
+   "over100": 1,
+   "over200": 0,
+   "pictures": [[192,52,"3072×3072 rgba8unorm-srgb HTMLImageElement"],[260,33,"2048×2048 rgba8unorm-srgb HTMLImageElement"]],
+   "frames": [
+    {
+     "after": 145,
+     "gap": 164,
+     "work": 138,
+     "busy": 164,
+     "idle": 0,
+     "collecting": 2,
+     "kinds": [
+      ["pictures to the card",85.61,52.2],
+      ["materials: write shader text",42.19,25.7],
+      ["people",9.9,6],
+      ["drawing: the rest",9.07,5.5],
+      ["people: build bodies and clothes",7.55,4.6],
+      ["(program)",4.31,2.6]
+     ],
+     "functions": [["browser:o.<computed>",85.61,52.2],["three/build/three.webgpu.js:getNodeChildren@724",4.5,2.7],["(program):(program)",4.31,2.6]]
+    }
+   ]
+  }
+ ],
+ "disturbed": 0
+}

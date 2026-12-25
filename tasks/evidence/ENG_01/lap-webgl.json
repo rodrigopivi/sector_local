@@ -1,0 +1,256 @@
+{
+ "what": "lap",
+ "legs": "0-10",
+ "info": {"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":1.97,"thermal":"none","playing":false},
+ "runs": {
+  "before": [
+   {
+    "backend": "WebGL 2",
+    "n": 1479,
+    "median": 33.3,
+    "p95": 38.2,
+    "p99": 41.4,
+    "worst": 343.5,
+    "mean": 33.75,
+    "over50": 6,
+    "over100": 3,
+    "over200": 1,
+    "triangles": 2.13,
+    "long": [
+     {"gap":344,"x":83,"z":-65,"leg":2,"linked":7,"firstDrawn":2},
+     {"gap":118,"x":-191,"z":-431,"leg":10,"linked":6,"firstDrawn":2},
+     {"gap":169,"x":-194,"z":-431,"leg":10,"linked":5,"firstDrawn":4}
+    ]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1482,
+    "median": 33.3,
+    "p95": 38.2,
+    "p99": 40.6,
+    "worst": 175.2,
+    "mean": 33.55,
+    "over50": 3,
+    "over100": 2,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": [{"gap":174,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6},{"gap":175,"x":-194,"z":-431,"leg":10,"linked":6,"firstDrawn":4}]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.3,
+    "p95": 38.1,
+    "p99": 40.1,
+    "worst": 50.3,
+    "mean": 33.33,
+    "over50": 2,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1480,
+    "median": 33.3,
+    "p95": 38.1,
+    "p99": 41.6,
+    "worst": 180.3,
+    "mean": 33.64,
+    "over50": 5,
+    "over100": 3,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": [
+     {"gap":180,"x":70,"z":-63,"leg":1,"linked":6,"firstDrawn":4},
+     {"gap":171,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6},
+     {"gap":180,"x":-194,"z":-431,"leg":10,"linked":6,"firstDrawn":4}
+    ]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.4,
+    "p95": 38.2,
+    "p99": 40.4,
+    "worst": 52.1,
+    "mean": 33.33,
+    "over50": 1,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1482,
+    "median": 33.3,
+    "p95": 38.2,
+    "p99": 40.1,
+    "worst": 180.6,
+    "mean": 33.55,
+    "over50": 4,
+    "over100": 2,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": [{"gap":173,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6},{"gap":181,"x":-194,"z":-431,"leg":10,"linked":6,"firstDrawn":4}]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.3,
+    "p95": 38,
+    "p99": 40.4,
+    "worst": 50.9,
+    "mean": 33.33,
+    "over50": 1,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1482,
+    "median": 33.4,
+    "p95": 38.2,
+    "p99": 40.6,
+    "worst": 177.6,
+    "mean": 33.54,
+    "over50": 5,
+    "over100": 2,
+    "over200": 0,
+    "triangles": 2.16,
+    "long": [{"gap":178,"x":70,"z":-63,"leg":1,"linked":6,"firstDrawn":4},{"gap":171,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6}]
+   }
+  ],
+  "now": [
+   {
+    "backend": "WebGL 2",
+    "n": 1480,
+    "median": 33.3,
+    "p95": 38.3,
+    "p99": 40.3,
+    "worst": 344.7,
+    "mean": 33.66,
+    "over50": 5,
+    "over100": 2,
+    "over200": 1,
+    "triangles": 2.15,
+    "long": [{"gap":345,"x":83,"z":-65,"leg":2,"linked":7,"firstDrawn":3},{"gap":106,"x":-77,"z":-489,"leg":8,"linked":4,"firstDrawn":2}]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.4,
+    "p95": 38.2,
+    "p99": 40.2,
+    "worst": 50.5,
+    "mean": 33.33,
+    "over50": 1,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.17,
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1480,
+    "median": 33.4,
+    "p95": 38.3,
+    "p99": 40.5,
+    "worst": 175.5,
+    "mean": 33.61,
+    "over50": 4,
+    "over100": 3,
+    "over200": 0,
+    "triangles": 2.15,
+    "long": [
+     {"gap":145,"x":70,"z":-63,"leg":1,"linked":6,"firstDrawn":4},
+     {"gap":172,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6},
+     {"gap":176,"x":-194,"z":-431,"leg":10,"linked":6,"firstDrawn":4}
+    ]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.4,
+    "p95": 38.2,
+    "p99": 40.3,
+    "worst": 50.3,
+    "mean": 33.33,
+    "over50": 1,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.17,
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1482,
+    "median": 33.4,
+    "p95": 38.4,
+    "p99": 41.7,
+    "worst": 176,
+    "mean": 33.55,
+    "over50": 3,
+    "over100": 2,
+    "over200": 0,
+    "triangles": 2.17,
+    "long": [{"gap":173,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6},{"gap":176,"x":-194,"z":-431,"leg":10,"linked":6,"firstDrawn":4}]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.4,
+    "p95": 38.3,
+    "p99": 40.6,
+    "worst": 50.4,
+    "mean": 33.33,
+    "over50": 1,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.17,
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1480,
+    "median": 33.4,
+    "p95": 38.1,
+    "p99": 40.4,
+    "worst": 180.1,
+    "mean": 33.64,
+    "over50": 4,
+    "over100": 3,
+    "over200": 0,
+    "triangles": 2.15,
+    "long": [
+     {"gap":179,"x":70,"z":-63,"leg":1,"linked":6,"firstDrawn":4},
+     {"gap":171,"x":82,"z":-65,"leg":2,"linked":7,"firstDrawn":6},
+     {"gap":180,"x":-194,"z":-431,"leg":10,"linked":6,"firstDrawn":4}
+    ]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 1487,
+    "median": 33.3,
+    "p95": 38.1,
+    "p99": 40.4,
+    "worst": 50.7,
+    "mean": 33.33,
+    "over50": 1,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.17,
+    "long": []
+   }
+  ]
+ },
+ "compare": {
+  "over100": {"pairs":8,"up":3,"down":5,"same":0,"median":-2,"p":0.727},
+  "worst": {"pairs":8,"up":4,"down":4,"same":0,"median":-124.7,"p":1},
+  "p99": {"pairs":8,"up":3,"down":4,"same":1,"median":-0.2,"p":1}
+ }
+}
