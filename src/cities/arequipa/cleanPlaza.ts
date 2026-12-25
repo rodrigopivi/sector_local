@@ -1,7 +1,7 @@
 import {airRifle} from '../../airRifle'
 import {waypoint} from './waypoint'
 import {Vector3,type PerspectiveCamera,type Scene} from 'three/webgpu'
-import {localize,text as tr} from '../../language'
+import {text as tr} from '../../language'
 import {HOMES,PAVING,pigeons,type Threat} from '../../pigeons'
 import {groundSampler} from '../../traversal'
 import {createResident,ownShared,sharedFrom,type Resident} from '../../residents/pilot'
@@ -11,6 +11,7 @@ import type {Data} from '../../residents/model'
 import type {pedestrians} from '../../pedestrians'
 import type {setupWalk} from '../../walk'
 import type {openingSession} from './opening'
+import type {Preparation} from 'gen-core'
 import {flockObjective} from './flock'
 import {clear,observe,pavingHit,tuning,type Witness} from './sightlines'
 
@@ -25,17 +26,23 @@ const staff=[
 ]
 const obstacles=staff.map(({x,z})=>({x,z,w:.27,d:.27,c:1,s:0,top:1.85}))
 
-export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost){
+export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,scope:Preparation,retire:()=>void){
   const {camera,scene,residents}=host
   const {game,service,anchor}=session
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const pin=waypoint(scene,camera,session)
+  scope.defer(pin.dispose)
   let rifle:ReturnType<typeof airRifle>|undefined
   const ground=groundSampler()
   const replay=session.completed.includes('M01')
   const actors:Resident[]=[]
-  let casting=false,retired=false
+  let casting=false
   let assetsOwned:ReturnType<typeof ownShared>|undefined
+  // They are cast later, once the crowd has loaded.
+  scope.defer(()=>{
+    for(const actor of actors)actor.dispose()
+    assetsOwned?.dispose()
+  })
   function stage(){
     const data=host.data()
     if(!data||casting)return
@@ -83,6 +90,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     return pin
   })
   document.body.append(hud)
+  scope.defer(()=>hud.remove())
   let flock:ReturnType<typeof pigeons>|undefined
   let act:ReturnType<typeof flockObjective>|undefined
   let token:object|undefined,sequence=0,queued=false
@@ -265,20 +273,13 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       tr('Administración de la Catedral · Las palomas dañan el sillar. Despeja los cuatro grupos sin asustar a los turistas.','Cathedral administrator · Pigeons are damaging the stone. Clear all four groups without scaring tourists.')
   }
   function interact(){
-    if(walk.paused||!walk.feet||session.active||retired)return false
+    if(walk.paused||!walk.feet||session.active||scope.signal.aborted)return false
     if(done){
       if(game.read().status==='saved'){
         const url=new URL(location.href)
         url.searchParams.delete('replay')
         location.assign(url)
-      }else{
-        retired=true
-        pin.dispose()
-        hud.remove()
-        uninstall()
-        for(const actor of actors)actor.dispose()
-        assetsOwned?.dispose()
-      }
+      }else retire()
       return true
     }
     if(declined&&session.near()){declined=false;draw();return true}
@@ -298,20 +299,24 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   decline.onclick=()=>{decline.blur();cancel()}
   weapon.onclick=()=>{weapon.blur();toggle()}
   fire.onclick=()=>{fire.blur();shoot()}
-  const uninstall=walk.install({spawn:anchor,obstacles,prompt:()=>'',interact,leave,scatter:shoot,
-    cameraAccess:()=>session.cameraAccess,onFootOnly:()=>session.active})
+  scope.defer(walk.install({spawn:anchor,obstacles,prompt:()=>'',interact,leave,scatter:shoot,
+    cameraAccess:()=>session.cameraAccess,onFootOnly:()=>session.active}))
+  // An attempt under way ends first, while the walk still has its controls.
+  scope.defer(leave)
+  const {signal}=scope
   window.addEventListener('keydown',e=>{
     if(!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
     if(e.code==='KeyQ')cancel()
     if(e.code==='KeyZ')shoot()
     if(e.code==='KeyB')toggle()
-  })
-  window.addEventListener('blur',()=>{queued=false})
-  document.addEventListener('visibilitychange',()=>{queued=false})
-  localize(draw)
+  },{signal})
+  window.addEventListener('blur',()=>{queued=false},{signal})
+  document.addEventListener('visibilitychange',()=>{queued=false},{signal})
+  document.addEventListener('game-language',draw,{signal})
+  draw()
   let elapsed=0
   function update(dt:number,nearby:Threat|null){
-    if(retired)return
+    if(signal.aborted)return
     pin.update(walk.feet,done||walk.paused)
     hud.hidden=!walk.feet
     for(const actor of actors)actor.root.visible=!!walk.feet
