@@ -14,7 +14,7 @@ import { bloom } from './bloom'
 import { drawFrame, drawnToTheEnd } from './renderer'
 import { preferred } from './quality'
 import { gradualDraws } from './gradualDraws'
-import { shadowHold, type Box } from './shadowHold'
+import { life, phoneLife, shadowHold, type Box } from './shadowHold'
 
 const moods=[
   {label:'Amanecer',top:0x528dc6,horizon:0xcadcf1,cloud:.16,sun:0xffdfb8,key:3.4,sky:0xe6f3ff,fill:.89,
@@ -136,7 +136,7 @@ function flatNormals(depth:ReturnType<ReturnType<typeof pass>['getTextureNode']>
 
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
                            reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean,gradual?:boolean)=>Promise<void>,
-                           keepShadows:()=>boolean=()=>false){
+                           onPhone:()=>boolean=()=>false){
   const sun=new DirectionalLight(),fill=new HemisphereLight()
   sun.position.set(86,55,56)
   leafSun.value.copy(sun.position).normalize()
@@ -359,18 +359,17 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   function paint(change:boolean|'moving'){
     // A failed frame may have left a shadow map half drawn.
     if(redo)change=true
-    const keep=keepShadows()
-    if(change===true || !keep)hold.reset()
+    const phone=onPhone()
+    if(change===true)hold.reset()
     const cameraChanged=!!change
     // Blend the longer vista in along the east approach only.
     const {x,z}=camera.position
     const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(Math.abs(x)-40)/17))
     fog.far=localFar+(640-localFar)*corridor
     if(cameraChanged)camera.updateMatrixWorld()
-    if((cameraChanged||keep) && cascades.camera){
+    if(cascades.camera){
       cascades.updateFrustums()
-      const boxes=keep?cascades.slices():[]
-      const draw=keep?hold.pick(cameraChanged,boxes):cascades.lights.map((_,i)=>i)
+      const boxes=cascades.slices(),draw=hold.pick(cameraChanged,boxes,phone?phoneLife:life)
       // r180 positions cascade lights after the scene matrix pass. Sync both
       // matrices before caching so a new view never uses the previous view's shadows.
       ;(cascades as unknown as {updateBefore():void}).updateBefore()
@@ -380,15 +379,13 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
         light.target.updateMatrixWorld()
         if(!light.shadow)continue
         light.shadow.needsUpdate=true
-        if(keep){
-          const {right:half,far}=light.shadow.camera as OrthographicCamera
-          const at=light.position.clone().applyMatrix4(toSun)
-          // The far layer can be deeper than its map. Allow it some drift.
-          hold.drawn(i,{x:at.x,y:at.y,half,top:at.z,depth:Math.max(far,at.z-boxes[i]!.z0+40)})
-        }
+        const {right:half,far}=light.shadow.camera as OrthographicCamera
+        const at=light.position.clone().applyMatrix4(toSun)
+        // The far layer can be deeper than its map. Allow it some drift.
+        hold.drawn(i,{x:at.x,y:at.y,half,top:at.z,depth:Math.max(far,at.z-boxes[i]!.z0+40)})
       }
     }
-    gradual.frame(keep&&walked&&change!==true,change===true)
+    gradual.frame(phone&&walked&&change!==true,change===true)
     walked||=change==='moving'
     redo=true
     drawFrame(renderer,camera,()=>post.render())

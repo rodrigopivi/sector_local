@@ -7,7 +7,9 @@ export type Cover={x:number,y:number,half:number,top:number,depth:number}
 // Longest life of a kept layer in moving frames, so passing cars do not leave
 // their shadows behind for long. The nearest layer holds the player's own
 // shadow and is drawn in every one.
-const life=[1,8,30]
+export const phoneLife:readonly number[]=[1,8,30]
+// CORE_46. A computer shows people and cars farther out, so their shadows may lag less.
+export const life:readonly number[]=[1,2,4]
 // A caster this far above the view, toward the sun, must still be in the map.
 const above=130
 
@@ -23,7 +25,7 @@ export function shadowHold(){
     // This layer lacks something. Draw it again in the next frame.
     forget(i:number){delete held[i]},
     drawn(i:number,cover:Cover){held[i]={...cover,age:0,behind:false}},
-    pick(moving:boolean,boxes:Box[]){
+    pick(moving:boolean,boxes:Box[],life=phoneLife){
       const draw:number[]=[]
       let aged:number|undefined
       boxes.forEach((box,i)=>{
