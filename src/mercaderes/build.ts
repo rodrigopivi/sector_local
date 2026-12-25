@@ -37,18 +37,8 @@ export function marketPaving(){
   return g
 }
 
-// The adapter selects an existing parcel by reference. No replacement geometry
-// or authored lot properties cross this boundary.
-export type DisplayStock={readonly parcel:typeof parcels[number],readonly seed:number}
-
-export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,first=blockOne,walkIn?:WalkIn){
+export function marketBuildings(source:MeshStandardMaterial,first=blockOne,walkIn?:WalkIn){
   const lots=first===blockOne?parcels:[...first.parcels,...parcels.filter(p=>p.block!==1)]
-  if(stock!==undefined){
-    if(!lots.includes(stock.parcel)||stock.parcel.style!=='display')
-      throw Error('Stock requires an existing display parcel')
-    if(!Number.isInteger(stock.seed)||stock.seed<0||stock.seed>0xffffffff)
-      throw RangeError('Stock seed must be a uint32')
-  }
   const group=new Group(),lights:{x:number,z:number}[]=[]
   group.name='Calle Mercaderes'
   const signs=shopSigns()
@@ -81,7 +71,7 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
       if(lot.block!==index+1)continue
       const {x,z,nx,nz,width,h,seed,color}=lot
       const plan=first.plans.get(lot)
-      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed,plan,walkIn?.parcel===lot?walkIn:undefined))
+      if(!customFront(masonry,panes,lot,signs,plan,walkIn?.parcel===lot?walkIn:undefined))
         front(x,z,nx,nz,width,h,seed,true,0,color,undefined,plan)
       if(lot.style!=='iron'){
         // Keep the buried mass behind the side street's door reveals.

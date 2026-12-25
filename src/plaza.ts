@@ -53,7 +53,7 @@ export const estimates = {
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()
-export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marketBuildings>[1],stage?:(n:number)=>Promise<void>) {
+export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<void>) {
   const scene = new Scene()
   const camera = new PerspectiveCamera(56,1,.25,42000)
   // Batch each shared shape, including differently colored instances.
@@ -131,7 +131,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   const grid=west2?.bolivarBuildings(sillar)
   // ENV_87. La Marina south, and Puente Bolognesi.
   const [arch,south]=openedMarina&&over?await Promise.all([import('./puenteBolognesi/bridge'),import('./marina/build')]):[]
-  const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
+  const market=marketBuildings(sillar,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
   const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(arch?.lamps??[]),...(corner?.lights??[]),...(grid?.lights??[])])
   // ENV_61. The open cafe door lights the paving before it.

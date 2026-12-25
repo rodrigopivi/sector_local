@@ -1,9 +1,0 @@
-{
-  "kind": "camera",
-  "id": "shot.keeper",
-  "mode": "ots",
-  "target": "keeper.pilot.gaze",
-  "fovDegrees": 57,
-  "blendSeconds": 0.4,
-  "fallback": "follow"
-}

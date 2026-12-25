@@ -163,7 +163,7 @@ function bank(m:StreetBatch,g:StreetBatch,f:Face){
 
 // A continuous recessed shop row or a low row of painted folding shutters.
 // Keep the first entrance clear regardless of the width of the last bay.
-function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan,walkIn?:WalkIn){
+function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,plan?:OpeningPlan,walkIn?:WalkIn){
   const {box,pane}=frame(m,g,f)
   const {width:w,h,seed,color}=f,closed=f.style==='shutters'
   const n=plan?.bays??Math.max(2,Math.round(w/4.1)),pitch=w/n
@@ -205,7 +205,7 @@ function shops(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:Return
       // half of the front, behind that trade's own stall riser and bars.
       const lit=(seed+i)%3!==0
       if(!through)pane(u,1.55,-.46,d,2.31,lit)
-      dress(m,f,u,d,tradeOf(seed,i,n,entry),windowSeed(stockSeed,f.x,i),(i+seed)%2?-1:1,lit,through)
+      dress(m,f,u,d,tradeOf(seed,i,n,entry),windowSeed(seed,f.x,i),(i+seed)%2?-1:1,lit,through)
       box(u,2.61,-.22,d-.25,.043,.07,0xffdda2)
     }
     if(closed)for(let j=-3;j<=3;j++)box(u+j*d/8,3.1,-.29,.032,.67,.046,iron)
@@ -354,11 +354,11 @@ function stucco(m:StreetBatch,g:StreetBatch,f:Face){
   }
 }
 
-export function customFront(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,stockSeed=f.seed,plan?:OpeningPlan,walkIn?:WalkIn){
+export function customFront(m:StreetBatch,g:StreetBatch,f:typeof parcels[number],signs:ReturnType<typeof shopSigns>,plan?:OpeningPlan,walkIn?:WalkIn){
   switch(f.style){
     case 'bank':bank(m,g,f);return true
     case 'iron':balconyCorner(m,g,f);return true
-    case 'display':case 'shutters':shops(m,g,f,signs,stockSeed,plan,walkIn);return true
+    case 'display':case 'shutters':shops(m,g,f,signs,plan,walkIn);return true
     case 'peach':stucco(m,g,f);return false
     default:return false
   }

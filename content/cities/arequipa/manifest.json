@@ -7,14 +7,10 @@
   "anchors": [
     {"id":"start","x":0,"z":35}
   ],
-  "parcels": ["market.north.pilot"],
+  "parcels": [],
   "climates": ["sunrise"],
   "factions": [],
   "capabilities": ["INTERACT"],
-  "resources": ["stone","keeper.standard","keeper.market","subtitles"],
-  "variants": [
-    {"id":"mercaderes","pack":"pilot.mercaderes","revision":2},
-    {"id":"night","pack":"pilot.mercaderes","revision":2},
-    {"id":"portales","pack":"pilot.mercaderes","revision":3}
-  ]
+  "resources": [],
+  "variants": []
 }

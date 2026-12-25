@@ -3,7 +3,7 @@ import * as M from './model'
 import {residentMesh} from '../pedestrians'
 import {createGait} from '../gait'
 import {createIdle} from '../idle'
-import type {ResidentSpec} from '../generative/adapters/resident'
+import type {Look} from '../residentLooks'
 
 // GEN_07 • One authored resident on the shared resident body, rig and
 // atlases. The crowd's two materials (face and clothing atlas) are borrowed,
@@ -20,6 +20,16 @@ import type {ResidentSpec} from '../generative/adapters/resident'
 // Any request may arrive mid-turn or mid-step: springs carry velocity over
 // and a lifted foot always finishes its step.
 
+export interface ResidentSpec {
+  readonly id:string
+  /** Feet on the ground, facing −Z at yaw 0. */
+  readonly transform:{readonly x:number,readonly y:number,readonly z:number,readonly yaw:number}
+  readonly look:Look
+  readonly gesture:'none'|'nod'|'wave'
+  readonly idleLook:boolean
+  /** uint32 seed of the resident's own idle stream. */
+  readonly seeds:{readonly idle:number}
+}
 export interface Shared {
   readonly data:M.Data
   /** The crowd's materials: [face atlas, clothing atlas]. Borrowed, never disposed. */
@@ -86,9 +96,7 @@ export interface Resident {
   readonly id:string
   readonly root:Group
   readonly mesh:SkinnedMesh
-  /** Rest eye height above the authored gaze anchor in metres (negative: below), or null without one. */
-  readonly eyeOffset:number|null
-  /** Eye midpoint of the posed head, named <id>.gaze like the authored anchor. */
+  /** Eye midpoint of the posed head, named <id>.gaze. */
   gaze():Target
   /** Look and, when needed, turn toward a world point. null returns to the authored facing. */
   attend(point:Point|null):void
@@ -123,7 +131,6 @@ export function createResident(spec:ResidentSpec,shared:Shared,options:{reduced?
   marker.name=spec.id+'.gaze'
   marker.position.copy(eye).sub(M.joint(body,'neck'))
   rig.head.add(marker)
-  const eyeOffset=spec.gaze?transform.y+eye.y*k-spec.gaze.y:null
 
   const root=new Group()
   root.name='Resident '+spec.id
@@ -342,7 +349,7 @@ export function createResident(spec:ResidentSpec,shared:Shared,options:{reduced?
   let disposed=false
   const v=new Vector3()
   return {
-    id:spec.id,root,mesh,eyeOffset,
+    id:spec.id,root,mesh,
     gaze(){
       marker.getWorldPosition(v)
       return {id:marker.name,x:v.x,y:v.y,z:v.z}

@@ -30,7 +30,7 @@ export interface Encounter {
 }
 
 export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,detail:()=>void,refresh:()=>void,resize:()=>void,onPause:(paused:boolean)=>void,spawn:Encounter['spawn'],onDebugJump?:()=>void){
-  let encounter:Encounter|undefined,suspended=false
+  let encounter:Encounter|undefined
   const toggle=document.createElement('button')
   toggle.className='walk-toggle'
   toggle.textContent='Caminar'
@@ -62,7 +62,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const notice=hud.querySelector('output')!
   const params=new URLSearchParams(location.search)
   const audit=params.has('walkAudit')
-  const lab=params.get('camera')==='lab'&&params.has('play')&&!params.has('campaign')&&!params.has('pilot')
+  const lab=params.get('camera')==='lab'&&params.has('play')&&!params.has('campaign')
   const near=camera.near
   let noticeTime=0
   let message=''
@@ -163,7 +163,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   let changed=false
   function orbit(dx:number,dy:number){
     if(!rig)return false
-    if(pause.open||suspended)return true
+    if(pause.open)return true
     const speed=settings.sensitivity/100
     rig.orbit(dx*speed,dy*speed)
     changed=true
@@ -201,7 +201,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const magnify=views.querySelector<HTMLButtonElement>('.view-zoom')!
   const aim=views.querySelector<HTMLButtonElement>('.view-aim')!
   function toggleAim(){
-    if(!rig||pause.open||suspended||needsRotation()||ride.riding)return
+    if(!rig||pause.open||needsRotation()||ride.riding)return
     rig.sight.toggleAim()
     drawSight()
     changed=true
@@ -212,7 +212,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   magnify.onclick=()=>{
     magnify.blur()
-    if(!rig||pause.open||suspended||needsRotation()||rig.sight.mode==='third')return
+    if(!rig||pause.open||needsRotation()||rig.sight.mode==='third')return
     rig.sight.toggleZoom()
     zoomLabel()
     changed=true
@@ -241,7 +241,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     drawSight()
   }
   function switchSight(side:boolean){
-    if(!rig||pause.open||suspended||needsRotation()||ride.riding||rig.sight.access==='none')return
+    if(!rig||pause.open||needsRotation()||ride.riding||rig.sight.access==='none')return
     if(side)rig.sight.swap()
     else rig.sight.cycle()
     drawSight()
@@ -325,7 +325,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(locked())orbit(e.movementX,e.movementY)
   })
   canvas.addEventListener('wheel',e=>{
-    if(!rig || suspended || pause.open || e.ctrlKey)return
+    if(!rig || pause.open || e.ctrlKey)return
     e.preventDefault()
     rig.zoom(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))
     if(rig.sight.mode!=='third')zoomLabel()
@@ -397,7 +397,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   pause.querySelector('button')!.onclick=togglePause
   pause.oncancel=e=>{e.preventDefault();togglePause()}
   window.addEventListener('keydown',e=>{
-    if(!player || suspended || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
+    if(!player || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return
     if(e.code==='KeyP'){e.preventDefault();togglePause();return}
     if(pause.open)return
     if(e.code==='KeyG'){toggleAim();return}
@@ -415,7 +415,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   })
   window.addEventListener('keyup',e=>actions.release(e.code))
   canvas.addEventListener('mousedown',e=>{
-    if(!player || pause.open || suspended || (!locked()&&!(e.button===2&&rig?.sight.access!=='none')))return
+    if(!player || pause.open || (!locked()&&!(e.button===2&&rig?.sight.access!=='none')))return
     const code='Mouse'+e.button
     const action=bindings[code as keyof typeof bindings]
     if(action)actions.press(code,action)
@@ -466,7 +466,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   function advance(dt:number,vehicle?:Block){
     if(!player)return moveDoor(dt)
-    if(!rig || suspended)return false
+    if(!rig)return false
     if(noticeTime>0){
       noticeTime-=dt
       if(noticeTime<=0)notice.textContent=''
@@ -523,7 +523,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   let waved=false
   // Riding: the stick and keys drive the bicycle, not the walker.
   function pedal(dt:number,side:number,vehicle?:Block){
-    if(!player || !rig || suspended)return false
+    if(!player || !rig)return false
     const clamp=(v:number)=>Math.min(1,Math.max(0,v))
     const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
       steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
@@ -602,25 +602,10 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       player?.setObstacles([])
     }
   }
-  function suspend(){
-    suspended=true
-    document.body.classList.add('conversation')
-    prompting=false
-    notice.textContent=''
-    explore.textContent=text('Explorar','Explore')
-    clear()
-    if(locked())document.exitPointerLock()
-    return ()=>{
-      document.body.classList.remove('conversation')
-      clear()
-      suspended=false
-      changed=true
-    }
-  }
   // Retain the original traversal and camera rig at the safe entry point.
   // The temporary walk shares the rendered character, never a second actor.
   function beginAttempt(){
-    if(!player||!rig||player.airborne||ride.riding||pause.open||suspended)throw Error('Unsafe entry')
+    if(!player||!rig||player.airborne||ride.riding||pause.open)throw Error('Unsafe entry')
     const previous=player,view=rig
     const next=createTraversal(estimates.bays,estimates.floor,player.feet)
     next.blocks.splice(0,next.blocks.length,...previous.blocks)
@@ -643,7 +628,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return !suspended&&rig?.sight.mode==='ots'},beginAttempt,install,suspend,announce,get blocks(){return player?.blocks},
+  return {get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

@@ -18,7 +18,7 @@ const {portalDimensions}=await load('portalStairs')
 await server.close()
 const data=()=>JSON.parse(readFileSync(new URL('../content/districts/mercaderes/block-01.json',import.meta.url)))
 const material=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
-const build=first=>marketBuildings(material,undefined,first)
+const build=first=>marketBuildings(material,first)
 const base=build()
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.001,a+' vs '+b)
 

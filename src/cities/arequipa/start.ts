@@ -18,7 +18,6 @@ import { setupTour } from '../../tour'
 import { pigeons, type Threat } from '../../pigeons'
 import { moralTraffic } from '../../sanFrancisco/traffic'
 import { pedestrians } from '../../pedestrians'
-import { reportFailure, startsWalking, type Stage } from '../../generative/launchRecovery'
 
 import {installed} from './browserCity'
 import { arrive } from '../../gradualDraws'
@@ -31,19 +30,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
   document.body.classList.add('plaza')
   localize(en=>{document.querySelector('main p')!.textContent=en?'Arequipa · Peru':'Arequipa · Perú'})
   whenLost(renderer,()=>fallback(text('El dispositivo detuvo los gráficos. Recarga para seguir jugando.','Your device stopped the graphics. Reload to keep playing.')))
-  // GEN_34: a failed pack or mount leaves ordinary walking play with a bilingual note.
-  // The note waits for walking play, so its reading time starts once the scene is visible.
-  let failure:{error:unknown,stage:Stage}|undefined
-  function pilotError(error:unknown,stage:Stage){
-    console.warn('Mercaderes',error)
-    failure={error,stage}
-    if(params.has('walkAudit'))renderer.domElement.dataset.encounter='failed-'+stage
-  }
-  let pilot:Awaited<ReturnType<typeof import('../../generative/pilot').pilot>>|undefined
-  if(params.has('pilot')){
-    try{pilot=await (await import('../../generative/pilot')).pilot(params.get('pilot')!,params.has('night'))}
-    catch(error){pilotError(error,'load')}
-  }
   async function stage(n:number){
     loading(n)
     // Give the browser a paint opportunity between synchronous builders.
@@ -53,7 +39,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   status.textContent=text('Cargando la plaza…','Loading the plaza…')
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock,stage).catch(error=>{
+  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,stage).catch(error=>{
     console.error(error)
     status.textContent=text('No se pudo cargar la plaza. Recarga la página para volver a intentarlo.','Plaza unavailable. Reload the page to retry.')
     throw error
@@ -180,8 +166,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     onDrop:geometry=>dropBuffers?.(geometry),
     onShared:shared=>{
       warming=(shared?handOverPictures():Promise.resolve()).then(()=>{
-        pilot?.onShared(shared)
-        if(!pilot)residentData=shared
+        residentData=shared
       })
     },
     reduced:()=>reducedMotion.matches,
@@ -222,7 +207,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   renderer.domElement.addEventListener('residents-return',()=>residents.restore())
   // GEN_51, GEN_53: residents with the motion adopted in QA_31. The first loads
   // beside the crowd, to be there from the start (GEN_52). The others follow. Any failure leaves
-  // the city as it is. The campaign and the shop encounter run without it.
+  // the city as it is. The campaign runs without it.
   let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitors>>|undefined,evacuated=false
   async function inviteVisitor(shared:NonNullable<typeof residentData>){
     try{
@@ -241,14 +226,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     lastX=near.x;lastZ=near.z
     return {x:near.x,z:near.z,speed}
   }
-  let encounter:Awaited<ReturnType<NonNullable<typeof pilot>['mount']>>|undefined
-  if(pilot){
-    try{
-      encounter=await pilot.mount({scene,camera,walk,crowd:residents,lighting,reduced:()=>reducedMotion.matches,compile})
-    }catch(error){pilotError(error,'mount')}
-    if(encounter&&params.has('walkAudit'))renderer.domElement.dataset.encounter='active'
-  }
-  const requested=params.get('campaign')==='opening'&&!params.has('pilot')
+  const requested=params.get('campaign')==='opening'
   let session:Awaited<ReturnType<typeof import('./opening').mountOpening>>['scene']|undefined
   if(requested){
     try{
@@ -259,10 +237,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       fallback(text('Campaña no disponible.','Campaign unavailable.'))
     }
   }
-  // With ?pilot, a failed encounter starts at the ordinary ?play spawn.
-  if((requested||startsWalking(params,!!encounter))&&!walk.feet)walk.toggleWalk()
-  if(failure)reportFailure(document,failure.error,failure.stage)
-  if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
+  if((requested||params.has('play'))&&!walk.feet)walk.toggleWalk()
 
   // CORE_49. The page says that the player walks only when the game runs, at the end of this function.
   document.body.classList.remove('walking')
@@ -352,7 +327,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // Development captures can keep the tour lively with a distant stand-in player.
       residents.update(dt,walk.feet??(import.meta.env.DEV && (window as {__residentsLive?:boolean}).__residentsLive?{x:1e4,z:1e4}:null),camera)
       session?.update(dt,nearby)
-      if(!pilot&&!requested&&residentData&&walk.feet){
+      if(!requested&&residentData&&walk.feet){
         void inviteVisitor(residentData)
         residentData=undefined
       }
@@ -361,12 +336,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
       advanceWind(dt,reducedMotion.matches)
       lighting.advance(dt)
       animate((ms-pausedMs)/1000)
-      const framing=encounter?.update(dt)
       if(streaming){
         try{streaming.update(dt,walk.feet??null)}
         catch(error){console.warn('Memoria de las calles',error);data.sectors='failed';streaming=undefined}
       }
-      lighting.render(moved||framing?'moving':false)
+      lighting.render(moved?'moving':false)
       drawn()
       // Tour presets can jump directly into a draw whose WebGPU pipeline is
       // still being compiled. Warm both streets from the walking spawn only.

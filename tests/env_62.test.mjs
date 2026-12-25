@@ -36,7 +36,7 @@ function opened(t,open=true){
 }
 function built(t,open){
   const {shop,cafe}=opened(t,open),map=new Texture(),stone=new MeshStandardMaterial({map,normalMap:map,roughnessMap:map})
-  const market=marketBuildings(stone,undefined,undefined,walkIn),scene=new Scene(),[masonry,panes]=market.group.children
+  const market=marketBuildings(stone,undefined,walkIn),scene=new Scene(),[masonry,panes]=market.group.children
   const store=buildShop(shop,scene,stone,masonry.material,panes.material)
   scene.add(store.front,store.room);store.show(true)
   // Rays only need the part of the street around the shop.
@@ -139,7 +139,7 @@ test('goods go on behind the glass, the open door shows the shop, and nothing ga
 
 test('the rest of the front and all other fronts stay as they are',()=>{
   const map=new Texture(),stone=new MeshStandardMaterial({map,normalMap:map,roughnessMap:map})
-  const a=marketBuildings(stone),b=marketBuildings(stone,undefined,undefined,walkIn)
+  const a=marketBuildings(stone),b=marketBuildings(stone,undefined,walkIn)
   assert.deepEqual(a.lights,b.lights)
   const list=g=>{const p=g.geometry.getAttribute('position'),out=new Map();for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();out.set(k,(out.get(k)??0)+1)}return out}
   a.group.children.forEach((mesh,i)=>{
