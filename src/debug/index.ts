@@ -1,6 +1,6 @@
 // Development-only toolkit (QA_04). main.ts imports this module behind
 // import.meta.env.DEV, so production builds contain none of it. See README.md.
-import type { Scene, WebGPURenderer } from 'three/webgpu'
+import type { Camera, Scene, WebGPURenderer } from 'three/webgpu'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
 import { collisionLayout, createTraversal } from '../traversal'
 import { estimates } from '../plaza'
@@ -12,6 +12,7 @@ import { checkPlacement, type Placement } from './placement'
 import { frameStats } from './stats'
 import { createProfile, type ProfileReport } from './profile'
 import { PLACEMENT_REASONS } from './labels'
+import { createEditor, type Editor } from './editor'
 
 export const API_VERSION=2
 
@@ -40,6 +41,13 @@ const STYLE=`
 .aqp-debug label{display:flex;align-items:center;gap:6px;margin:3px 0;white-space:nowrap}
 .aqp-debug input{width:auto;margin:0}
 .aqp-debug small{display:block;opacity:.7}
+.aqp-debug .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.aqp-debug .editor{min-width:0}
+.aqp-debug .fields input,.aqp-debug .fields select{flex:1;min-width:0;font:inherit;color:inherit;background:#2b3038;border:1px solid #4a515c;border-radius:4px}
+.aqp-debug .fields :disabled,.aqp-debug button:disabled{opacity:.4}
+.aqp-debug textarea{box-sizing:border-box;width:100%;font:10px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:inherit;background:#1b1f26;border:1px solid #4a515c}
+.aqp-debug-stage{position:fixed;z-index:48;top:0;left:0;width:100%;height:100dvh}
+.aqp-debug-stage[hidden]{display:none}
 .aqp-debug .warn{color:#ffb020}
 .aqp-debug output{display:block;min-height:1.4em;margin-top:4px;color:#ffd166}
 .aqp-debug-hud{position:fixed;z-index:49;top:72px;right:12px;text-align:left;padding:6px 8px;border-radius:6px;background:rgba(14,16,20,.82);
@@ -129,6 +137,8 @@ export interface DebugApi{
   setProfile(on:boolean):boolean
   profile():ProfileReport&{frames:ReturnType<ReturnType<typeof frameStats>['detail']>,/** Mean cost of the view itself, in ms per frame. */ownMs:number,visible:boolean}
   attachDamageGate(gate:DamageGate):()=>void
+  /** Edits to parked bicycles, with undo and a patch to take out (ENG_12). */
+  readonly edit:Editor
   counts():Record<string,number>
   beforeRender():void
   frame(now:number,cost:number):void
@@ -184,6 +194,7 @@ export function installDebug(context:DebugContext):DebugApi{
       <label><input type="checkbox" data-tool="perf"> Rendimiento (FPS)</label>
       <label><input type="checkbox" data-tool="profile"> Perfil</label>
       <label><input type="checkbox" data-tool="colliders"> Colisionadores</label><small class="colliders"></small>
+      <label><input type="checkbox" data-tool="edit"> Editar</label>
     </fieldset>
     <output aria-live="polite"></output>`
   const hud=document.createElement('div')
@@ -197,6 +208,10 @@ export function installDebug(context:DebugContext):DebugApi{
   const godNote=panel.querySelector<HTMLElement>('.god')!
   const colliderNote=panel.querySelector<HTMLElement>('.colliders')!
   const tool=(name:string)=>panel.querySelector<HTMLInputElement>(`[data-tool="${name}"]`)!
+  const editor=createEditor({scene,turned:render,camera:(window as unknown as {__camera:Camera}).__camera,dev,say,
+    blocks:()=>dev.player?.blocks??layoutBlocks,
+    moved(){if(colliders.visible){colliders.hide();colliders.show()}}})
+  output.before(editor.panel)
   let previousFocus:Element|null=null
 
   function say(text:string){output.textContent=text}
@@ -217,6 +232,7 @@ export function installDebug(context:DebugContext):DebugApi{
     tool('perf').checked=perfVisible
     tool('profile').checked=profileVisible
     tool('colliders').checked=colliders.visible
+    tool('edit').checked=editor.on
     colliderNote.textContent=colliders.visible?colliders.count+' bloques de traversal.ts (solo visual).':''
   }
 
@@ -277,6 +293,7 @@ export function installDebug(context:DebugContext):DebugApi{
     if(document.pointerLockElement)document.exitPointerLock()
     previousFocus=document.activeElement
     panel.hidden=false
+    editor.show(true)
     counts.opened++
     render()
     panel.querySelector<HTMLButtonElement>('[data-place]')!.focus()
@@ -285,6 +302,7 @@ export function installDebug(context:DebugContext):DebugApi{
   function close(){
     if(!isOpen())return false
     panel.hidden=true
+    editor.show(false)
     counts.closed++
     dev.release()
     if(panel.contains(document.activeElement))(document.activeElement as HTMLElement).blur()
@@ -305,6 +323,7 @@ export function installDebug(context:DebugContext):DebugApi{
     if(input.dataset.tool==='perf')setPerf(input.checked)
     if(input.dataset.tool==='profile')setProfile(input.checked)
     if(input.dataset.tool==='colliders')setColliders(input.checked)
+    if(input.dataset.tool==='edit')void editor.set(input.checked)
   },{signal})
   // Keys aimed at the menu stop here, so the game's window listeners never see them.
   panel.addEventListener('keydown',e=>{if(e.code!=='Backquote')e.stopPropagation()},{signal})
@@ -318,13 +337,18 @@ export function installDebug(context:DebugContext):DebugApi{
       return
     }
     if(!isOpen())return
+    if(e.code==='KeyZ' && (e.ctrlKey||e.metaKey) && editor.on && !(e.target as Element).matches?.('input,textarea')){
+      e.preventDefault();e.stopImmediatePropagation()
+      if(e.shiftKey)editor.redo();else editor.undo()
+      return
+    }
     if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}
     if(!panel.contains(e.target as Node)){e.stopImmediatePropagation();counts.keysBlocked++}
   },{capture:true,signal})
   // Key releases always reach the game so nothing stays held.
   for(const type of ['pointerdown','mousedown','click','dblclick','auxclick','contextmenu','wheel','touchstart'] as const){
     window.addEventListener(type,e=>{
-      if(!isOpen() || panel.contains(e.target as Node))return
+      if(!isOpen() || panel.contains(e.target as Node) || editor.owns(e.target))return
       e.stopImmediatePropagation()
       if(type==='wheel' || type==='contextmenu')e.preventDefault()
       counts.pointersBlocked++
@@ -386,12 +410,13 @@ export function installDebug(context:DebugContext):DebugApi{
   }
   /** Turn every tool off and close the menu. */
   function defaults(){
-    close();setGod(false);setPerf(false);setProfile(false);setColliders(false);say('')
+    close();setGod(false);setPerf(false);setProfile(false);setColliders(false);void editor.set(false);say('')
     return state()
   }
   function dispose(){
     controller.abort()
     colliders.hide()
+    void editor.set(false)
     god.set(false)
     panel.remove();hud.remove();style.remove()
     if(window.__aqpDebug===api)delete window.__aqpDebug
@@ -409,7 +434,8 @@ export function installDebug(context:DebugContext):DebugApi{
     setGod,setPerf,setColliders,setProfile,profile:profileReport,
     attachDamageGate:(gate:DamageGate)=>{const detach=god.attach(gate);render();return ()=>{detach();render()}},
     counts:()=>({...counts}),
-    beforeRender(){if(colliders.visible)colliders.show()},
+    edit:editor,
+    beforeRender(){editor.follow();if(colliders.visible)colliders.show()},
     frame,dispose,
   })
   window.__aqpDebug=api
