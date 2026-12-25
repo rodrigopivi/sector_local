@@ -1,0 +1,25 @@
+# Checks the packages. It releases nothing and needs no secret.
+name: Packages
+on:
+  push:
+    paths: ['packages/**', 'tools/modules/**']
+  pull_request:
+    paths: ['packages/**', 'tools/modules/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The check asks the whole history for names of contributors, which must not be packed.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install tsc --noEmit -p packages
+      - run: node tools/modules/check.mjs

@@ -58,6 +58,11 @@
     "commits": ["3a0b234"],
     "made": "owner of the repository, with an assistant named in the commit"
    },
+   "CHANGELOG.md": {
+    "from": "Written in this package (MOD_17)",
+    "commits": ["PENDING"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
    "example/ferry.json": {
     "from": "Written in this package (MOD_08, invented)",
     "commits": ["5dca440"],
@@ -134,6 +139,11 @@
    "README.md": {
     "from": "Written in this package (MOD_09 to MOD_15)",
     "commits": ["69c82af"],
+    "made": "owner of the repository, with an assistant named in the commit"
+   },
+   "CHANGELOG.md": {
+    "from": "Written in this package (MOD_17)",
+    "commits": ["PENDING"],
     "made": "owner of the repository, with an assistant named in the commit"
    },
    "example/pack.json": {

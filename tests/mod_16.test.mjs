@@ -10,7 +10,7 @@ import {rights} from '../tools/modules/rights.mjs'
 const origins=JSON.parse(readFileSync('tools/modules/origins.json','utf8'))
 const git=(args,cwd='.')=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','ignore']})
 
-test('both ways to pack give only files with an origin, and nothing forbidden',()=>{
+test('the folder and the packed file hold only files with an origin, and nothing forbidden',()=>{
   const {files,dependencies,problems}=rights(resolve('.'))
   assert.deepEqual(problems,[])
   for(const p of ['gen-core','world-builder'])for(const way of ['folder','built'])assert.ok(files.some(f=>f.package===p&&f.way===way),p+' '+way)

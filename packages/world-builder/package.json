@@ -9,6 +9,14 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "files": [
+    "dist",
+    "example",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "prepack": "node ../../tools/modules/pack.mjs --refuse"
+  },
   "dependencies": {
     "gen-core": "0.0.0"
   }
