@@ -76,6 +76,17 @@ Laptop (Apple M4 Max, on its charger), Chrome headless, 1440 × 900 at twice the
 
 All differences are noise. Starts with `start.mjs` of [ENG_08](../ENG_08/start.mjs), which takes the two builds in turns ([WebGPU](start-webgpu.json), [WebGL 2](start-webgl.json)). Frames with `tools/engine/profile/frames.mjs`, 6 s per scene and run ([all](frames.json)).
 
+## Tests
+
+Full `npm test` at `55cbc80`, with main at `9d411d0` merged: 1,432 tests, 1,424 pass, 7 skipped, **1 fails**: `plaza viewpoints and approaches`, 33 different pictures of 35.
+
+- The likely cause is the test, not this change. It starts photographing before the game has drawn anything. In copies of the test under load, 1 of 18 runs had two equal pictures, the first two views. With a wait for the residents it was 0 of 18. That is few failures, so it is a strong hint and no proof. Main itself was not run this way.
+- The page of that test never walks, so it mounts neither the missions nor the residents of this card.
+- The same test stops at that point, so its later checks did not run on the merged state. Before the merge it passed 3 of 3 alone on this branch.
+- The full run before the merge (`64cf769`) also had one failure, the same test with its old limit of 10 s. QA_33 raised it.
+
+The counts and timings above were taken before the merge. The game code of this card did not change after them, and `tests/eng_10.test.mjs` passed again on the merged state.
+
 ## For the next cards
 
 - **ENG_12**: one `mount` per placement. To change one, mount the new one and then dispose the old. Tested with invented placements: add, replace, undo, remove, neighbours untouched.
