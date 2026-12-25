@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_16
 Priority: optional
 Owner: keeper
-Writes: packages, tools/modules, .github/workflows/packages.yml, tests/mod_17.test.mjs, tasks/evidence/MOD_17
+Writes: packages, tools/modules, .github/workflows/packages.yml, tests/mod_17.test.mjs, tests/mod_08.test.mjs, tests/mod_16.test.mjs, tasks/evidence/MOD_17
 Blocked by: none
 
 ## Outcome
