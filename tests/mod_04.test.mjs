@@ -9,7 +9,7 @@ const core=await server.ssrLoadModule('gen-core'),game=await server.ssrLoadModul
 const {vectors}=JSON.parse(readFileSync('content/fixtures/gen04/vectors.json','utf8'))
 const key={generatorVersion:1,worldSeed:7,packId:'town',recordId:'house.3',feature:'door'}
 
-test('the package shows only what it promises',()=>assert.deepEqual(Object.keys(core).sort(),['IdentityError','hash32','identity','streams']))
+test('the package shows only what it promises',()=>assert.deepEqual(Object.keys(core).sort(),['IdentityError','PackError','canonical','checkOverride','checkShape','fail','familyTable','freeze','hash32','identity','layer','parseDocument','pointer','references','streams']))
 test('with the label of the game the package gives the published numbers',()=>{
   const ours=core.streams('aqp-stream/1')
   assert.ok(vectors.length)

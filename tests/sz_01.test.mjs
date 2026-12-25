@@ -269,7 +269,7 @@ test('city session browser build includes only shared code and the pack schema',
   const chunks=[result].flat().flatMap(r=>r.output).filter(c=>c.type==='chunk')
   assert.equal(chunks.length,1)
   for(const file of Object.keys(chunks[0].modules))
-    assert.ok(file.includes('/src/generative/')||file.endsWith('/content/schema/pack.v1.schema.json'),file)
+    assert.ok(file.includes('/src/generative/')||file.includes('/packages/gen-core/src/')||file.endsWith('/content/schema/pack.v1.schema.json'),file)
   assert.deepEqual(chunks[0].imports,[])
   assert.deepEqual(chunks[0].dynamicImports,[])
   assert.doesNotMatch(chunks[0].code,/arequipa|mercaderes|harbor|dockworkers/i)

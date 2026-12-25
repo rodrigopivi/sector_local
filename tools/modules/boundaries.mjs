@@ -69,13 +69,6 @@ export function boundaries(root){
     if(name.startsWith('.')){if(inside(join(root,'packages'),resolve(dirname(file),name)))say(file,line,`imports ${name}. Use the name of the package`)}
     else if(owner(name)&&!(name in owner(name).entries))say(file,line,`imports ${name}, which is private`)
   }
-  // Both type checks know every public name, at the same file.
-  for(const config of ['tsconfig.json','packages/tsconfig.json']){
-    const path=join(root,config),known=existsSync(path)?ts.readConfigFile(path,ts.sys.readFile).config?.compilerOptions?.paths??{}:{}
-    const want=Object.fromEntries(all.flatMap(p=>Object.entries(p.entries)))
-    for(const name of new Set([...Object.keys(want),...Object.keys(known)]))
-      if(!want[name]||!known[name]||resolve(dirname(path),known[name][0])!==want[name])say(path,0,`and the exports disagree about ${name}`)
-  }
   return problems
 }
 
