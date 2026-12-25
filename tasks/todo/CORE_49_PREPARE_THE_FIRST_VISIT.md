@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_42
 Priority: optional
 Owner: unassigned
-Writes: src/renderer.ts, src/lighting.ts, src/gradualDraws.ts, src/cities/arequipa/start.ts, tests/core_49.test.mjs, tasks/evidence/CORE_49
+Writes: src/renderer.ts, src/lighting.ts, src/gradualDraws.ts, src/cities/arequipa/start.ts, tests/core_49.test.mjs, tests/core_42.test.mjs, tasks/evidence/CORE_49
 Blocked by: none
 
 ## Outcome
