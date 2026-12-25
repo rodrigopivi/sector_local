@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ANIM_11
 Priority: optional
-Owner: unassigned
+Owner: warden
 Writes: src/follow.ts, tests/riding.integration.test.mjs, tests/core_51.test.mjs, tasks/evidence/CORE_51
 Blocked by: none
 
