@@ -1,0 +1,409 @@
+{
+ "questions": {
+  "authored": {
+   "found": 271,
+   "each": {
+    "n": 1355,
+    "median": 0.307,
+    "p95": 0.384,
+    "p99": 0.443,
+    "worst": 0.661
+   },
+   "all": {
+    "n": 5,
+    "median": 85.583,
+    "p95": 89.946,
+    "p99": 89.946,
+    "worst": 89.946
+   },
+   "worstStep": 0.15,
+   "leastRoom": 0.5,
+   "off": 0,
+   "length": 61.4,
+   "road": 3.4
+  },
+  "today": {
+   "found": 222,
+   "each": {
+    "n": 542,
+    "median": 2.894,
+    "p95": 43.497,
+    "p99": 46.829,
+    "worst": 51.445
+   },
+   "all": {
+    "n": 2,
+    "median": 2510.852,
+    "p95": 2521.103,
+    "p99": 2521.103,
+    "worst": 2521.103
+   },
+   "worstStep": 0.15,
+   "leastRoom": 0.43,
+   "off": 0,
+   "length": 52.8,
+   "road": 2.4
+  },
+  "grid": {
+   "found": 271,
+   "each": {
+    "n": 1355,
+    "median": 0.418,
+    "p95": 4.701,
+    "p99": 5.325,
+    "worst": 6.551
+   },
+   "all": {
+    "n": 5,
+    "median": 335.761,
+    "p95": 336.705,
+    "p99": 336.705,
+    "worst": 336.705
+   },
+   "worstStep": 0.15,
+   "leastRoom": 0.31,
+   "off": 0,
+   "length": 51.4,
+   "road": 1.7
+  },
+  "recast": {
+   "found": 271,
+   "each": {
+    "n": 1355,
+    "median": 0.01,
+    "p95": 0.029,
+    "p99": 0.037,
+    "worst": 0.356
+   },
+   "all": {
+    "n": 5,
+    "median": 3.565,
+    "p95": 4.177,
+    "p99": 4.177,
+    "worst": 4.177
+   },
+   "worstStep": 0.15,
+   "leastRoom": 0.35,
+   "off": 0,
+   "length": 51.5,
+   "road": 2.1
+  }
+ },
+ "closed": {
+  "person on the pavement": {
+   "authored": {
+    "length": 226.1,
+    "gap": 5.48,
+    "ms": 1.32
+   },
+   "today": {
+    "length": 138.1,
+    "gap": 3,
+    "ms": 31.66
+   },
+   "grid": {
+    "length": 126.9,
+    "gap": 0.13,
+    "ms": 11.21
+   },
+   "recast, polygons closed": {
+    "length": 127.6,
+    "gap": 2.91,
+    "ms": 0.26,
+    "polygons": 1
+   },
+   "recast, built again": {
+    "length": 125.8,
+    "gap": 0.53,
+    "ms": 207.96
+   }
+  },
+  "works on the pavement": {
+   "authored": {
+    "length": 226.1,
+    "gap": 3.83,
+    "ms": 0.76
+   },
+   "today": {
+    "length": 138.1,
+    "gap": 1.35,
+    "ms": 30.53
+   },
+   "grid": {
+    "length": 128.1,
+    "gap": 1.29,
+    "ms": 10.96
+   },
+   "recast, polygons closed": {
+    "length": 127.6,
+    "gap": 1.26,
+    "ms": 0.11,
+    "polygons": 4
+   },
+   "recast, built again": {
+    "length": 127.6,
+    "gap": 1.26,
+    "ms": 214.76
+   }
+  },
+  "gate of the church closed": {
+   "authored": {
+    "none": true,
+    "ms": 0.93
+   },
+   "today": {
+    "none": true,
+    "ms": 44.59
+   },
+   "grid": {
+    "length": 61.3,
+    "gap": 5.92,
+    "ms": 8.69
+   },
+   "recast, polygons closed": {
+    "none": true,
+    "ms": 0.15,
+    "polygons": 13
+   },
+   "recast, built again": {
+    "length": 59.6,
+    "gap": 5.61,
+    "ms": 205.97
+   }
+  },
+  "both ways to the church closed": {
+   "authored": {
+    "none": true,
+    "ms": 1.04
+   },
+   "today": {
+    "none": true,
+    "ms": 41.3
+   },
+   "grid": {
+    "none": true,
+    "ms": 11.8
+   },
+   "recast, polygons closed": {
+    "none": true,
+    "ms": 0.11,
+    "polygons": 18
+   },
+   "recast, built again": {
+    "none": true,
+    "ms": 232.83
+   }
+  },
+  "everything round the bench closed": {
+   "authored": {
+    "none": true,
+    "ms": 0.46
+   },
+   "today": {
+    "none": true,
+    "ms": 0.06
+   },
+   "grid": {
+    "none": true,
+    "ms": 0.04
+   },
+   "recast, polygons closed": {
+    "none": true,
+    "ms": 0.04,
+    "polygons": 9
+   },
+   "recast, built again": {
+    "none": true,
+    "ms": 201.83
+   }
+  }
+ },
+ "slopes": {
+  "20 degrees": {
+   "today": false,
+   "grid": true,
+   "recast": true
+  },
+  "30 degrees": {
+   "today": false,
+   "grid": true,
+   "recast": true
+  },
+  "40 degrees": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  },
+  "44 degrees": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  },
+  "46 degrees": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  },
+  "50 degrees": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  },
+  "60 degrees": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  },
+  "kerb 0.1": {
+   "today": false,
+   "grid": true,
+   "recast": true
+  },
+  "kerb 0.15": {
+   "today": false,
+   "grid": true,
+   "recast": true
+  },
+  "kerb 0.18": {
+   "today": false,
+   "grid": true,
+   "recast": true
+  },
+  "kerb 0.22": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  },
+  "kerb 0.3": {
+   "today": false,
+   "grid": false,
+   "recast": false
+  }
+ },
+ "bench": {
+  "0 authored": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "0 today": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "0 grid": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "0 recast": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0.2
+  },
+  "3 authored": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "3 today": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "3 grid": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "3 recast": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0.2
+  },
+  "7 authored": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "7 today": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "7 grid": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "7 recast": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0.25
+  },
+  "11 authored": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "11 today": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "11 grid": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0
+  },
+  "11 recast": {
+   "place": 0,
+   "turn": 0,
+   "height": 0,
+   "lastPiece": 0.25
+  }
+ },
+ "crowd": {
+  "detour": {
+   "people": 271,
+   "ms": {
+    "n": 6600,
+    "median": 0.577,
+    "p95": 0.649,
+    "p99": 0.723,
+    "worst": 0.802
+   },
+   "arrived": 659,
+   "standingTenSeconds": 0,
+   "leastBetweenTwo": 0.57,
+   "pairsCloserThan42cm": 0,
+   "leastRoom": 0.38
+  },
+  "ours": {
+   "people": 271,
+   "ms": {
+    "n": 6600,
+    "median": 3.609,
+    "p95": 3.89,
+    "p99": 6.024,
+    "worst": 8.457
+   }
+  },
+  "heap": 67108864
+ }
+}
