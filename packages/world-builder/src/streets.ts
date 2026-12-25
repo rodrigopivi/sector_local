@@ -38,8 +38,10 @@ export interface Path {
 /** The line where the public ground ends and lots begin. */
 export interface Edge {readonly id:string,readonly street:string,readonly side:'left'|'right',readonly points:readonly XYZ[]}
 export interface Crossing {readonly id:string,readonly at:XYZ,readonly streets:readonly string[]
-  /** Where the edges of two neighbours meet: the outer corners, turning left. */
-  readonly corners:readonly {readonly between:readonly [string,string],readonly at:XYZ}[]}
+  /** Where the edges of two neighbours meet: the outer corners, turning left. An edge begins (0) or ends (1) there. */
+  readonly corners:readonly Corner[]}
+export interface Corner {readonly at:XYZ,readonly leaves:EdgeEnd,readonly arrives:EdgeEnd}
+export interface EdgeEnd {readonly edge:string,readonly end:0|1}
 export interface StreetPlan {
   readonly floors:readonly Floor[]
   readonly faces:readonly Face[]
@@ -192,7 +194,7 @@ export function buildStreets(streets:readonly Street[]):StreetPlan {
   for (const {at:[cx,cz,cy],arms} of meets) {
     const streets_=[...new Set(arms.map(a=>a.part.street.id))].sort(),base=streets_.join('+'),again=names.get(base)??0,id=again?`${base}@${again}`:base
     names.set(base,again+1)
-    const centre:XYZ=[cx,cy,cz],ring:XYZ[]=[],corners:{between:readonly [string,string],at:XYZ}[]=[],{surface}=arms.reduce((a,b)=>b.road>a.road?b:a).part.street
+    const centre:XYZ=[cx,cy,cz],ring:XYZ[]=[],corners:Corner[]=[],{surface}=arms.reduce((a,b)=>b.road>a.road?b:a).part.street
     const level=(a:Arm,t:number)=>a.part.line.at(a.end?a.part.line.length-Math.max(0,t):Math.max(0,t)).y
     arms.forEach((a,i)=>{
       const b=arms[(i+1)%arms.length]!,p=ends.get(a)!,q=ends.get(b)!,k=meet(a,b,a.road,b.road),o=meet(a,b,a.left,b.right)
@@ -200,7 +202,7 @@ export function buildStreets(streets:readonly Street[]):StreetPlan {
       const outside:XYZ=[cx+o.x,(level(a,o.t)+level(b,o.u))/2+up,cz+o.z]
       // Beside a lane without a sidewalk the corner comes down to the road and ends on its rim.
       ring.push(p.kerbRight,p.kerbLeft,...!wa && o.t>k.t?[outside]:[],inner,...!wb && o.u>k.u?[outside]:[])
-      corners.push({between:[a.part.id,b.part.id],at:snapPoint(outside)})
+      corners.push({at:snapPoint(outside),leaves:{edge:a.part.id+(a.end?'/right':'/left'),end:a.end},arrives:{edge:b.part.id+(b.end?'/left':'/right'),end:b.end}})
       if (wa || wb) {
         const paving=(wa?a:b).part.street,name=`${id}/corner/${i}`,surface=paving.walkSurface??paving.surface
         if (wa) quad(floors,name,surface,inner,p.kerbLeft,p.outerLeft,outside)

@@ -43,6 +43,15 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 - Stairs take the whole width of a street. `reachable` finds what one can get to, also without stairs, above a width or below a slope.
 - Refused, with the place: streets that meet at less than 15°, parts too short for their crossings, stairs in a bend or in a crossing.
 
+## Blocks and lots
+
+`formBlocks(plan)` finds every area closed in by streets. `cutLots(block,{reserved,set})` puts lots along its sides.
+
+- Landmarks, ways in and known buildings are `reserved`: no generated lot touches them.
+- A lot an author has `set` comes before the generated ones. One that leaves the block or takes ground from something else is refused, with its place, source and rival.
+- Known things that disagree with each other or with a street are listed as `conflicts`. Nothing is cut to fit.
+- A corner belongs to the side that comes first. Change the order of `sides` to change it.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -50,3 +59,5 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 | `src/index.ts`, `src/units.ts`, `src/frames.ts`, `src/line.ts`, `src/floors.ts`, `src/sectors.ts` | Written here (MOD_09), after the conventions of the game | Own work |
 | `src/terrain.ts`, `src/maps.ts` | Written here (MOD_10). The length of a degree uses the usual series for the WGS 84 ellipsoid | Own work |
 | `src/streets.ts` | Written here (MOD_11) | Own work |
+| `src/areas.ts` | Written here (MOD_12). Clipping after Sutherland and Hodgman (1974) | Own work |
+| `src/blocks.ts` | Written here (MOD_12), with the rules of GEO_06 for free fronts, widths and depths | Own work |
