@@ -1,0 +1,164 @@
+{
+ "what": "start-up, medians in ms",
+ "info": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 90,
+  "load": 2.88,
+  "thermal": "none",
+  "playing": false
+ },
+ "sum": {
+  "page": {
+   "control": 5865,
+   "streets": 2639,
+   "waited": 0,
+   "page": 400,
+   "longest": 2219
+  },
+  "worker": {
+   "control": 5513,
+   "streets": 2276,
+   "waited": 0,
+   "page": 28,
+   "longest": 1974
+  }
+ },
+ "runs": {
+  "page": [
+   {
+    "control": 5855.200000286102,
+    "streets": 2634.6000003814697,
+    "ground": {
+     "worker": false,
+     "waited": 0,
+     "page": 401.90000009536743
+    },
+    "longest": 2219,
+    "residents": 6907.599999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5865.300000190735,
+    "streets": 2639.800000190735,
+    "ground": {
+     "worker": false,
+     "waited": 0,
+     "page": 401.5
+    },
+    "longest": 2218,
+    "residents": 6914.099999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5873.099999904633,
+    "streets": 2638.699999809265,
+    "ground": {
+     "worker": false,
+     "waited": 0,
+     "page": 398.5
+    },
+    "longest": 2223,
+    "residents": 6944.599999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5875.599999904633,
+    "streets": 2655.800000190735,
+    "ground": {
+     "worker": false,
+     "waited": 0,
+     "page": 399.59999990463257
+    },
+    "longest": 2234,
+    "residents": 6946,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5857.299999713898,
+    "streets": 2629,
+    "ground": {
+     "worker": false,
+     "waited": 0,
+     "page": 398.90000009536743
+    },
+    "longest": 2212,
+    "residents": 6903.5,
+    "power": "charger",
+    "errors": []
+   }
+  ],
+  "worker": [
+   {
+    "control": 5498.900000095367,
+    "streets": 2275.800000190735,
+    "ground": {
+     "worker": true,
+     "waited": 0,
+     "page": 27.699999809265137
+    },
+    "longest": 1974,
+    "residents": 6539.400000095367,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5508,
+    "streets": 2276.1000003814697,
+    "ground": {
+     "worker": true,
+     "waited": 0,
+     "page": 27.600000381469727
+    },
+    "longest": 1974,
+    "residents": 6549.300000190735,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5519.400000095367,
+    "streets": 2287.800000190735,
+    "ground": {
+     "worker": true,
+     "waited": 0,
+     "page": 27.59999990463257
+    },
+    "longest": 1978,
+    "residents": 6561.599999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5515,
+    "streets": 2276.6000003814697,
+    "ground": {
+     "worker": true,
+     "waited": 0,
+     "page": 27.59999990463257
+    },
+    "longest": 1973,
+    "residents": 6554.099999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5512.5,
+    "streets": 2274,
+    "ground": {
+     "worker": true,
+     "waited": 0,
+     "page": 27.699999809265137
+    },
+    "longest": 1981,
+    "residents": 6573.200000286102,
+    "power": "charger",
+    "errors": []
+   }
+  ]
+ }
+}
