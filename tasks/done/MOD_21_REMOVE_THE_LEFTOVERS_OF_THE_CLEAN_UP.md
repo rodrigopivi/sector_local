@@ -13,10 +13,10 @@ MOD_20 found small things outside its paths: three doorway parts nobody uses wit
 
 ## Acceptance
 
-- [ ] The Blender check of the kit passes.
-- [ ] The start page looks the same.
-- [ ] Run npm test.
+- [x] The Blender check of the kit passes.
+- [x] The start page looks the same.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+25 December 2026, tested at `b767857`; after it only a comment and a link changed (`3ca9e1e`: types and the doorway tests pass). [Evidence](../evidence/MOD_21/README.md). npm test: 1388 pass, 7 skipped, one failed: `plaza` waited 10 s in vain for its first picture. Alone it passed 4 of 4 on this build and 4 of 4 before the change, so a slow start under load is likely, but not proven. Phones were not measured.
