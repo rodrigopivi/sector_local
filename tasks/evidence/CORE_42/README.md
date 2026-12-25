@@ -90,7 +90,7 @@ The first full run failed four times in `tests/capture.test.mjs`. That tool free
 Now a complete redraw (`render(true)`) shows everybody at once, and `residents=ready` waits at most 120 frames of the browser for people to arrive.
 After it, on commit `5234605`: unit tests 1330 pass, 7 skipped, none fails. Browser tests 51 of 52. The one failure is "player moves" in `tests/debug.test.mjs`, the fault of cause 3, which main has too.
 `tests/gen_34.test.mjs` passed in both full runs. Five more starts of that commit, longest frame in ms: WebGPU 900, 68, 76, 81, 68; WebGL 2 196, 76, 75, 78, 73.
-The long first start on WebGPU came right after the test run, with the driver's store changed. It is cause 3 again, now [CORE_49](../../todo/CORE_49_PREPARE_THE_FIRST_VISIT.md).
+The long first start on WebGPU came right after the test run, with the driver's store changed. It is cause 3 again, now [CORE_49](../../done/CORE_49_PREPARE_THE_FIRST_VISIT.md).
 
 ## Not verified
 
