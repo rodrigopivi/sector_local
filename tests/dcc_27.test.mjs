@@ -3,12 +3,14 @@ import {after,test} from 'node:test'
 import assert from 'node:assert/strict'
 import {MeshStandardMaterial,Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
 import {readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true}})
 after(()=>server.close())
 const load=p=>server.ssrLoadModule(p)
+const {named}=await load('/src/cathedralModel/cathedral.ts'),{unpack}=await load('/src/cathedralModel/packed.ts')
 const {basilica}=await load('/src/cathedralModel/basilica.ts'),{cathedral:frame}=await load('/src/traversal.ts'),{cathedralPaving}=await load('/src/terraces.ts'),{cathedralLift,basilicaSteps}=await load('/src/elevations.ts')
-const {root}=basilica(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}))
+const {root}=basilica(new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()}),unpack(named,new Uint8Array(gunzipSync(readFileSync('src/cathedralModel/cathedral.bin'))).buffer))
 root.updateMatrixWorld(true)
 const hits=(from,to,far=Infinity,list=[root])=>new Raycaster(new Vector3(...from),new Vector3(...to),0,far).intersectObjects(list,true)
 const clear=(from,to,far)=>{const h=hits(from,to,far);assert.equal(h.length,0,`from ${from} at ${h[0]?.point.toArray()}`)}
@@ -39,7 +41,7 @@ test('the floor stays under the platform and the end footings reach the square',
 })
 test('the game always uses it',()=>{
   const plaza=readFileSync(new URL('../src/plaza.ts',import.meta.url),'utf8')
-  assert.match(plaza,/const basilica=newBasilica\(sillar\)/)
+  assert.match(plaza,/const basilica=newBasilica\(sillar,parts\)/)
   assert.doesNotMatch(plaza,/get\('cathedral'\)|\.\/cathedral'/)
   assert.ok(frame.length>92&&frame.length<93)
 })

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { createServer } from 'vite'
 import { MeshStandardMaterial, Raycaster, Texture, Vector3 } from 'three/webgpu'
 
@@ -18,8 +19,9 @@ test('closed side gates leave the high arches, three front thresholds and galler
   const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
   t.after(()=>server.close())
   const {basilica}=await server.ssrLoadModule('/src/cathedralModel/basilica.ts')
+  const {named}=await server.ssrLoadModule('/src/cathedralModel/cathedral.ts'),{unpack}=await server.ssrLoadModule('/src/cathedralModel/packed.ts')
   const {portales}=await server.ssrLoadModule('/src/portales.ts')
-  const {root}=basilica(stone)
+  const {root}=basilica(stone,unpack(named,new Uint8Array(gunzipSync(readFileSync('src/cathedralModel/cathedral.bin'))).buffer))
   root.updateMatrixWorld()
   for(const x of [-38,0,38]){
     for(const dx of [-.9,0,.9])for(const y of [.52,1.65,2.33]){
