@@ -1,0 +1,352 @@
+{
+ "webgpu": {
+  "info": {
+   "browser": "Chrome 159.0.8154.113 headless",
+   "cpu": "Apple M4 Max",
+   "power": "charger",
+   "battery": 100,
+   "load": 2.07,
+   "thermal": "none",
+   "playing": false
+  },
+  "disturbed": 0,
+  "errors": [],
+  "scenes": {
+   "standing, plaza": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 5.7,
+      "p95": 7.6,
+      "p99": 8,
+      "worst": 9,
+      "mean": 6.01,
+      "over8.3": 2,
+      "over16.7": 0
+     },
+     "medians": [5.8, 5.7, 5.7, 5.6, 5.8],
+     "worst": 9.4,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 5.7,
+      "p95": 7.6,
+      "p99": 8,
+      "worst": 9.2,
+      "mean": 5.98,
+      "over8.3": 2,
+      "over16.7": 0
+     },
+     "medians": [5.7, 5.8, 5.7, 5.8, 5.6],
+     "worst": 9.5,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "walking, plaza": {
+    "main": {
+     "work": {
+      "n": 361,
+      "median": 7.7,
+      "p95": 8.2,
+      "p99": 11.5,
+      "worst": 12.4,
+      "mean": 7.78,
+      "over8.3": 14,
+      "over16.7": 0
+     },
+     "medians": [7.8, 7.7, 7.7, 7.7, 7.8],
+     "worst": 12.6,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 7.7,
+      "p95": 8.2,
+      "p99": 11.6,
+      "worst": 12.1,
+      "mean": 7.74,
+      "over8.3": 14,
+      "over16.7": 0
+     },
+     "medians": [7.7, 8.3, 7.6, 7.7, 7.7],
+     "worst": 13.4,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "standing, Jerusalén": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 5.4,
+      "p95": 6.4,
+      "p99": 6.8,
+      "worst": 8.1,
+      "mean": 5.52,
+      "over8.3": 0,
+      "over16.7": 0
+     },
+     "medians": [5.5, 5.4, 5.5, 5.4, 5.4],
+     "worst": 8.2,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 5.4,
+      "p95": 6.4,
+      "p99": 6.9,
+      "worst": 8.2,
+      "mean": 5.49,
+      "over8.3": 0,
+      "over16.7": 0
+     },
+     "medians": [5.4, 5.4, 5.4, 5.5, 5.3],
+     "worst": 8.7,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "walking, Jerusalén": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 6.2,
+      "p95": 6.7,
+      "p99": 7.5,
+      "worst": 13.3,
+      "mean": 6.29,
+      "over8.3": 2,
+      "over16.7": 0
+     },
+     "medians": [6.3, 6.2, 6.2, 6.2, 6.2],
+     "worst": 13.8,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 6.2,
+      "p95": 6.7,
+      "p99": 7.2,
+      "worst": 13.4,
+      "mean": 6.28,
+      "over8.3": 2,
+      "over16.7": 0
+     },
+     "medians": [6.2, 6.3, 6.2, 6.2, 6.1],
+     "worst": 13.8,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "riding, plaza": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 7.5,
+      "p95": 8.1,
+      "p99": 12.5,
+      "worst": 24.4,
+      "mean": 7.67,
+      "over8.3": 11,
+      "over16.7": 1
+     },
+     "medians": [7.5, 7.5, 7.6, 7.5, 7.5],
+     "worst": 25,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 7.5,
+      "p95": 8.1,
+      "p99": 12.4,
+      "worst": 24,
+      "mean": 7.58,
+      "over8.3": 11,
+      "over16.7": 1
+     },
+     "medians": [7.6, 7.5, 7.5, 7.4, 7.4],
+     "worst": 24.4,
+     "over": [null, null, null, null, null]
+    }
+   }
+  }
+ },
+ "webgl": {
+  "info": {
+   "browser": "Chrome 159.0.8154.113 headless",
+   "cpu": "Apple M4 Max",
+   "power": "charger",
+   "battery": 100,
+   "load": 2.65,
+   "thermal": "none",
+   "playing": false
+  },
+  "disturbed": 0,
+  "errors": [],
+  "scenes": {
+   "standing, plaza": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 5.8,
+      "p95": 7.7,
+      "p99": 8.7,
+      "worst": 10.4,
+      "mean": 6.16,
+      "over8.3": 5,
+      "over16.7": 0
+     },
+     "medians": [5.8, 5.8, 5.8, 5.8, 5.8],
+     "worst": 12,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 5.8,
+      "p95": 7.7,
+      "p99": 8.7,
+      "worst": 10.3,
+      "mean": 6.07,
+      "over8.3": 4,
+      "over16.7": 0
+     },
+     "medians": [5.8, 5.8, 5.9, 5.7, 5.8],
+     "worst": 11.7,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "walking, plaza": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 7.5,
+      "p95": 10.3,
+      "p99": 11.9,
+      "worst": 12.9,
+      "mean": 7.72,
+      "over8.3": 32,
+      "over16.7": 0
+     },
+     "medians": [7.5, 7.6, 7.5, 7.5, 7.5],
+     "worst": 15.2,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 7.5,
+      "p95": 10.8,
+      "p99": 11.8,
+      "worst": 12.7,
+      "mean": 7.74,
+      "over8.3": 26,
+      "over16.7": 0
+     },
+     "medians": [7.6, 7.5, 7.5, 7.5, 7.4],
+     "worst": 16.7,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "standing, Jerusalén": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 5.5,
+      "p95": 6.6,
+      "p99": 8.5,
+      "worst": 12.9,
+      "mean": 5.68,
+      "over8.3": 4,
+      "over16.7": 0
+     },
+     "medians": [5.5, 5.6, 5.5, 5.5, 5.6],
+     "worst": 13.5,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 5.5,
+      "p95": 6.5,
+      "p99": 8.3,
+      "worst": 11.8,
+      "mean": 5.65,
+      "over8.3": 3,
+      "over16.7": 0
+     },
+     "medians": [5.5, 5.5, 5.5, 5.6, 5.5],
+     "worst": 14.4,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "walking, Jerusalén": {
+    "main": {
+     "work": {
+      "n": 360,
+      "median": 6.4,
+      "p95": 7,
+      "p99": 12.3,
+      "worst": 13,
+      "mean": 6.54,
+      "over8.3": 8,
+      "over16.7": 0
+     },
+     "medians": [6.4, 6.4, 6.4, 6.3, 6.4],
+     "worst": 13.4,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 360,
+      "median": 6.4,
+      "p95": 7,
+      "p99": 12.2,
+      "worst": 13.3,
+      "mean": 6.53,
+      "over8.3": 8,
+      "over16.7": 0
+     },
+     "medians": [6.4, 6.5, 6.4, 6.4, 6.4],
+     "worst": 16.4,
+     "over": [null, null, null, null, null]
+    }
+   },
+   "riding, plaza": {
+    "main": {
+     "work": {
+      "n": 359,
+      "median": 7.3,
+      "p95": 8.4,
+      "p99": 11.9,
+      "worst": 36.9,
+      "mean": 7.48,
+      "over8.3": 20,
+      "over16.7": 1
+     },
+     "medians": [7.3, 7.3, 7.3, 7.3, 7.3],
+     "worst": 176.5,
+     "over": [null, null, null, null, null]
+    },
+    "now": {
+     "work": {
+      "n": 359,
+      "median": 7.3,
+      "p95": 8.3,
+      "p99": 11.9,
+      "worst": 36.5,
+      "mean": 7.49,
+      "over8.3": 16,
+      "over16.7": 1
+     },
+     "medians": [7.2, 7.3, 7.3, 7.3, 7.3],
+     "worst": 38.8,
+     "over": [null, null, null, null, null]
+    }
+   }
+  }
+ }
+}

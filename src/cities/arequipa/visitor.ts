@@ -8,13 +8,13 @@ import {createNavigation} from '../../residents/navigation'
 import {gardenPlaces} from '../../residents/places'
 import {createVisitor} from '../../residents/visitor'
 import type {Data} from '../../residents/model'
-import {SceneSession} from 'gen-core'
+import {mount} from '../../engine/scenes/mount'
+import type {Preparation} from 'gen-core'
 import type {ResolvedScene} from '../../generative/resolve'
 import {clipRegistry,libraryKey} from '../../generative/motion/actions/library'
-import {prepareMotion,type Performer} from '../../generative/motion/actions/resident'
+import {prepareMotion} from '../../generative/motion/actions/resident'
 import {createContact} from '../../generative/motion/contact/resident'
 import {createSitting} from '../../generative/motion/seating/resident'
-import type {Clip} from '../../../tools/generative/clips/clip.mjs'
 import library from '../../../content/fixtures/gen41/library.json?url'
 
 // GEN_51 • Casts residents for the plaza with the motion QA_31 adopted.
@@ -118,21 +118,21 @@ const APART=6
  * The others follow one at a time, and one who cannot be loaded stays away.
  */
 export async function mountVisitors(hosts:Hosts,cast:readonly Member[]=members) {
-  let time=0,last=-APART,disposed=false,away=false
+  let time=0,last=-APART,away=false
+  const end=new AbortController(),{signal}=end
   const company:Company={town:plaza(),turn(){if(time-last<APART)return false;last=time;return true}}
   type One=Awaited<ReturnType<typeof mountVisitor>>
-  const list:One[]=[await mountVisitor(hosts,cast[0],company)]
+  const list:One[]=[await mountVisitor(hosts,cast[0],company,signal)]
   const complete=(async()=>{
     for(const member of cast.slice(1)){
       do await new Promise(resolve=>setTimeout(resolve,hosts.ready?250:0))
-      while(!disposed && hosts.ready?.()===false)
-      if(disposed)return
+      while(!signal.aborted && hosts.ready?.()===false)
+      if(signal.aborted)return
       try{
-        const one=await mountVisitor(hosts,member,company)
-        if(disposed)return void await one.dispose()
+        const one=await mountVisitor(hosts,member,company,signal)
         if(away)one.leave()
         list.push(one)
-      }catch(error){console.warn(member.id,error)}
+      }catch(error){if(!signal.aborted)console.warn(member.id,error)}
     }
   })()
   return {
@@ -140,17 +140,22 @@ export async function mountVisitors(hosts:Hosts,cast:readonly Member[]=members) 
     update(dt:number,player:{x:number,y?:number,z:number}|null){time+=dt;for(const one of list)one.update(dt,player)},
     leave(){away=true;for(const one of list)one.leave()},
     restore(){away=false;for(const one of list)one.restore()},
-    async dispose(){disposed=true;await complete;await Promise.all(list.map(one=>one.dispose()))},
+    async dispose(){end.abort();await complete;await Promise.all(list.map(one=>one.dispose()))},
   }
 }
-export async function mountVisitor({scene:world,camera,crowd,data,reduced,compile,obstacles}:Hosts,member=members[0]!,company?:Company) {
+export async function mountVisitor(hosts:Hosts,member=members[0]!,company?:Company,parent?:AbortSignal) {
+  const {scene,dispose}=await mount(scope=>createGreeter(hosts,member,company,scope),parent)
+  return Object.assign(scene,{dispose})
+}
+async function createGreeter({scene:world,camera,crowd,data,reduced,compile,obstacles}:Hosts,member:Member,company:Company|undefined,scope:Preparation) {
   const {id:ID,seeds}=member,home=member.home
   const lent=sharedFrom(crowd,data)
   if(!lent)throw Error('The crowd is not ready')
-  const session=new SceneSession<{performer?:Performer,sit?:Clip}>(),box:{performer?:Performer,sit?:Clip}={}
   const own=ownShared(lent)
+  scope.defer(own.dispose)
   const look=member.look(seeded(seeds.body))
   const actor=createResident({id:ID,look,transform:{x:0,y:0,z:0,yaw:0},gaze:null,gesture:'wave',idleLook:true,seeds} as Parameters<typeof createResident>[0],own.shared,{reduced})
+  scope.defer(actor.dispose)
   const {ground,clear,level,navigation,paving}=company?.town??plaza()
   /** Ahead of the player, a little to one side, so that they do not hide him from the camera. */
   let host:{x:number,z:number}|null=null
@@ -171,23 +176,19 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     }
     return best
   }
-  let near=true,disposed=false,shown=false,left=0,away=false
-  const ticket=await session.prepare(box,[async(b,scope)=>{
-    scope.defer(()=>{actor.dispose();own.dispose()})
-    const m=await prepareMotion(motion(ID),scene(ID,seeds),registry,scope)
-    const [reason]=m.fallbacks.values()
-    if(reason)throw Error(reason)
-    b.performer=m.bind(actor,{reduced})
-    const sit=(await scope.use(registry,libraryKey(LIBRARY as {id:string,version:1}))).clip('rest.sit')
-    if(!sit)throw Error('The library has no usable rest.sit')
-    b.sit=sit
-  }])
-  ticket.activate()
+  let near=true,shown=false,left=0,away=false
+  const m=await prepareMotion(motion(ID),scene(ID,seeds),registry,scope)
+  const [reason]=m.fallbacks.values()
+  if(reason)throw Error(reason)
+  const performer=m.bind(actor,{reduced})
+  const sit=(await scope.use(registry,libraryKey(LIBRARY as {id:string,version:1}))).clip('rest.sit')
+  if(!sit)throw Error('The library has no usable rest.sit')
   const bone=(name:string)=>actor.mesh.skeleton.bones.find(b=>b.name===name)!
-  const contact=createContact(actor,{ground,enabled:()=>near}),sitting=createSitting(actor,box.sit!)
-  const visitor=createVisitor({actor,performer:box.performer!,contact,sitting,navigation,ground,clear,places:crowd.places,seats:gardenPlaces,
+  const contact=createContact(actor,{ground,enabled:()=>near}),sitting=createSitting(actor,sit)
+  const visitor=createVisitor({actor,performer,contact,sitting,navigation,ground,clear,places:crowd.places,seats:gardenPlaces,
     build:{leg:(bone('shinL').position.length()+bone('footL').position.length())*bone('root').scale.y,stature:look.height},
     stops,start:entries[0]!,speed:member.speed,...member.host?{meet}:{},...company?{turn:company.turn}:{},seen:onScreen,random:seeded(seeds.idle),walk:'visitor.walk',greet:'visitor.greet'})
+  scope.defer(visitor.release)
   const guest={x:0,z:0,yaw:0,speed:0,role:'walk' as 'walk'|'sit',gone:false}
   // Solid for the player only, and low, so that the camera looks over it.
   const block:Block={x:0,z:0,w:.2,d:.2,c:1,s:0,top:0}
@@ -275,6 +276,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     if(on && i<0)crowd.guests.push(guest)
     else if(!on && i>=0)crowd.guests.splice(i,1)
   }
+  scope.defer(()=>{show(false);solid(null)})
   actor.root.visible=false
   world.add(actor.root)
   // CORE_31: do not wait here. He starts his day at once and draw() holds back the picture.
@@ -285,7 +287,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     visitor,actor,block,
     /** Call after the crowd has moved. */
     update(dt:number,player:{x:number,y?:number,z:number}|null) {
-      if(disposed || away)return
+      if(scope.signal.aborted || away)return
       const p=actor.root.position
       matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(matrix)
       const seen=inView(p)
@@ -325,14 +327,7 @@ export async function mountVisitor({scene:world,camera,crowd,data,reduced,compil
     },
     leave(){if(shown)visitor.leave();else away=true},
     /** Start again out of sight, as the crowd does after an evacuation. */
-    restore(){if(disposed)return;show(false);solid(null);visitor.reset();left=0;away=false;moves=MOVES},
+    restore(){if(scope.signal.aborted)return;show(false);solid(null);visitor.reset();left=0;away=false;moves=MOVES},
     get shown(){return shown},
-    async dispose() {
-      if(disposed)return
-      disposed=true
-      show(false);solid(null)
-      visitor.release()
-      await session.dispose()
-    },
   }
 }
