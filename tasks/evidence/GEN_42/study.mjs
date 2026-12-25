@@ -8,9 +8,9 @@ import {apng} from '../../../tools/generative/clips/study.mjs'
 
 const out=process.argv[2];if(!out)throw Error('usage: study.mjs OUT')
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_42/study-cache',logLevel:'error'})
-const load=p=>server.ssrLoadModule('/src/'+p+'.ts'),T=await server.ssrLoadModule('three/webgpu')
+const load=p=>server.ssrLoadModule(p==='gen-core'?p:'/src/'+p+'.ts'),T=await server.ssrLoadModule('three/webgpu')
 const [{validatePack},{resolvePack},{marketFloor},{bindResident},{createResident},{SceneSession},M,{clipRegistry},{prepareMotion}]=await Promise.all(
-  ['generative/validate','generative/resolve','mercaderes/route','generative/adapters/resident','residents/pilot','generative/session','residents/model','generative/motion/actions/library','generative/motion/actions/resident'].map(load))
+  ['generative/validate','generative/resolve','mercaderes/route','generative/adapters/resident','residents/pilot','gen-core','residents/model','generative/motion/actions/library','generative/motion/actions/resident'].map(load))
 await server.close()
 const read=p=>JSON.parse(readFileSync(p,'utf8')),doc=read('content/fixtures/gen42/motion.json')
 const pack=validatePack(readFileSync('content/fixtures/gen31/mercaderes.json','utf8'),read('content/fixtures/gen03/cities.json')[0])

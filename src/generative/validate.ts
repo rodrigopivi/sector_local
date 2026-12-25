@@ -1,3 +1,4 @@
+import {PackError,canonical,checkShape,fail,parseDocument as parse,references as referenceTable,type Schema} from 'gen-core'
 import schema from '../../content/schema/pack.v1.schema.json' with {type:'json'}
 import type {Pack, Mission, Resource, Step} from './contracts'
 
@@ -19,129 +20,15 @@ export interface CityPolicy {
   })[]
 }
 
-export class PackError extends Error {
-  readonly code: string
-  readonly at: string
-  constructor(code:string, at:string, detail:string) {
-    super(detail)
-    this.code = code
-    this.at = at
-  }
-}
+export {PackError}
+/** The text of a pack as a value. */
+export const parseDocument=(text:string):unknown=>parse(text,maxPackBytes)
 
-function fail(code:string, at:string, detail:string):never {
-  throw new PackError(code,at,detail)
-}
-
-const field = (path:string,key:string) => path+'/'+key.replaceAll('~','~0').replaceAll('/','~1')
-
-// JSON.parse checks grammar but discards duplicate members. Walk the original
-// tokens once after successful parsing so escaped aliases cannot shadow fields.
-export function parseDocument(text:string):unknown {
-  if (text.length>maxPackBytes || new TextEncoder().encode(text).length>maxPackBytes)
-    fail('limit','','Pack exceeds 1 MiB')
-  let value:unknown
-  try { value=JSON.parse(text) }
-  catch (e) { fail('json','',String(e)) }
-  const token=/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:"]+/g
-  function next() { return token.exec(text)![0] }
-  function visit(start:string,path:string,depth:number) {
-    if (depth>32) fail('limit',path,'Excessive nesting')
-    if (start!=='{' && start!=='[') return
-    const keys=new Set<string>()
-    let key=next(), index=0
-    if (key==='}' || key===']') return
-    do {
-      if (start==='{') {
-        const name:string=JSON.parse(key)
-        const at=field(path,name)
-        if (keys.has(name)) fail('duplicate',at,'Duplicate JSON member')
-        keys.add(name)
-        next() // colon
-        visit(next(),at,depth+1)
-      } else visit(key,path+'/'+index++,depth+1)
-      if (next()!==',') return
-      key=next()
-    } while (true)
-  }
-  visit(next(),'',0)
-  return value
-}
-
-// Closed subset emitted by content/schema/define.mjs for v1.
-type Rule = {
-  $ref?:string, const?:unknown, enum?:unknown[], oneOf?:Rule[],
-  properties?:Record<string,Rule>, required?:string[], type?:string,
-  items?:Rule, minItems?:number, maxItems?:number, uniqueItems?:boolean,
-  minLength?:number, maxLength?:number, pattern?:string, minimum?:number, maximum?:number
-}
-const defs:Record<string,Rule>=schema.$defs
-const resolve = (r:Rule) => r.$ref ? defs[r.$ref.slice('#/$defs/'.length)]! : r
-function shape(rule:Rule,v:unknown,p=''):void {
-  const r=resolve(rule)
-  if ('const' in r) {
-    if (v!==r.const) fail('schema',p,'Expected '+JSON.stringify(r.const))
-    return
-  }
-  if (r.enum) {
-    if (!r.enum.includes(v)) fail('schema',p,'Expected one of '+r.enum.join(', '))
-    return
-  }
-  if (r.oneOf) {
-    const options=r.oneOf.map(resolve)
-    if (options.some(o=>o.const===null)) {
-      if (v!==null) shape(options[0]!,v,p)
-      return
-    }
-    if (!v || typeof v!=='object' || Array.isArray(v)) fail('schema',p,'Expected object')
-    for (const tag of ['kind','type','frame','on','finish']) {
-      if (!options.some(o=>o.properties?.[tag]) || !Object.hasOwn(v,tag)) continue
-      const match=options.find(o=>o.properties?.[tag]?.const===(v as Record<string,unknown>)[tag])
-      if (!match) fail('schema',p+'/'+tag,'Unknown variant')
-      return shape(match,v,p)
-    }
-    const tag=Object.keys(options[0]!.properties!).find(k=>'const' in options[0]!.properties![k]!)
-    fail('schema',p+'/'+tag,'Missing variant')
-  }
-  switch (r.type) {
-    case 'object':
-      if (!v || typeof v!=='object' || Array.isArray(v)) fail('schema',p,'Expected object')
-      for (const k of r.required!) if (!Object.hasOwn(v,k)) fail('schema',field(p,k),'Required')
-      for (const [k,item] of Object.entries(v)) {
-        if (!Object.hasOwn(r.properties!,k)) fail('schema',field(p,k),'Unknown field')
-        shape(r.properties![k]!,item,field(p,k))
-      }
-      return
-    case 'array':
-      if (!Array.isArray(v) || v.length<r.minItems! || v.length>r.maxItems!)
-        fail('schema',p,'Expected array length '+r.minItems+'..'+r.maxItems)
-      if (r.uniqueItems && new Set(v).size!==v.length) fail('schema',p,'Repeated entry')
-      v.forEach((x,i)=>shape(r.items!,x,p+'/'+i))
-      return
-    case 'string':
-      if (typeof v!=='string' || [...v].length<r.minLength! || [...v].length>r.maxLength! ||
-          (r.pattern && !new RegExp(r.pattern).test(v))) fail('schema',p,'Invalid text, ID or path')
-      return
-    case 'number':
-    case 'integer':
-      if (typeof v!=='number' || !Number.isFinite(v) || v<r.minimum! || v>r.maximum! ||
-          (r.type==='integer' && !Number.isInteger(v)))
-        fail('schema',p,'Expected '+r.type+' in '+r.minimum+'..'+r.maximum)
-      return
-    default: throw Error('Unhandled v1 schema rule')
-  }
-}
+/** Fields that tell variants apart, in the order they are tried. */
+const tags=['kind','type','frame','on','finish']
 
 function references(pack:Pack) {
-  const index = new Map<string,string>()
-  function declare(id:string,kind:string,at:string) {
-    if (index.has(id)) fail('duplicate',at,'ID already declared')
-    index.set(id,kind)
-  }
-  function need(id:string,at:string,...kinds:string[]) {
-    if (!index.has(id)) fail('missing',at,'Unknown ID')
-    if (!kinds.includes(index.get(id)!)) fail('kind',at,'Wrong reference type')
-  }
+  const {declare,need,hang,acyclic} = referenceTable()
   const c = pack.catalog
   for (const key of ['player','follow'] as const) declare(c[key],key,'/catalog/'+key)
   for (const key of ['flags','climates','factions'] as const)
@@ -152,19 +39,18 @@ function references(pack:Pack) {
   pack.records.forEach((r,i)=>{
     if (r.kind==='dialogue') r.lines.forEach((l,j)=>declare(l.id,'line','/records/'+i+'/lines/'+j+'/id'))
   })
-  const parents = new Map<string,[string,string]>()
   c.anchors.forEach((a,i)=>{
     if (a.frame==='local') {
       const path='/catalog/anchors/'+i+'/owner'
       need(a.owner,path,'frontage','resident','bicycle')
-      parents.set(a.id,[a.owner,path])
+      hang(a.id,a.owner,path)
     }
   })
   pack.records.forEach((r,i)=>{
     const p='/records/'+i+'/'
     if ('anchor' in r) {
       need(r.anchor,p+'anchor','anchor')
-      parents.set(r.id,[r.anchor,p+'anchor'])
+      hang(r.id,r.anchor,p+'anchor')
     }
     switch(r.kind) {
       case 'frontage': need(r.finish,p+'finish','material'); break
@@ -193,16 +79,7 @@ function references(pack:Pack) {
         mission(r,p,need)
     }
   })
-  for (const {id} of pack.records) {
-    const seen = new Set([id])
-    let cursor = id
-    while (parents.has(cursor)) {
-      const [parent,path] = parents.get(cursor)!
-      if (seen.has(parent)) fail('cycle',path,'Recursive reference')
-      seen.add(parent)
-      cursor=parent
-    }
-  }
+  acyclic(pack.records.map(r=>r.id))
 }
 
 function mission(r:Mission,p:string,need:(id:string,at:string,...kinds:string[])=>void) {
@@ -285,19 +162,10 @@ function authorize(pack:Pack,city:CityPolicy) {
   })
 }
 
-function canonical(v:unknown):unknown {
-  if (Array.isArray(v)) return Object.freeze(v.map(canonical))
-  if (v && typeof v==='object') {
-    const entries=Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0)
-    return Object.freeze(Object.fromEntries(entries.map(([k,x])=>[k,canonical(x)])))
-  }
-  return v
-}
-
 /** Host must still verify local bytes and prepare adapters before activation. */
 export function validatePack(text:string,city:CityPolicy):Pack {
   const raw=parseDocument(text)
-  shape(schema,raw)
+  checkShape(schema as unknown as Schema,tags,raw)
   const pack=raw as Pack
   references(pack)
   authorize(pack,city)
@@ -306,5 +174,5 @@ export function validatePack(text:string,city:CityPolicy):Pack {
   return canonical({...pack,records:[...pack.records].sort(byId),catalog:{...c,
     anchors:[...c.anchors].sort(byId),resources:[...c.resources].sort(byId),
     flags:[...c.flags].sort(),factions:[...c.factions].sort(),climates:[...c.climates].sort()
-  }}) as Pack
+  }})
 }

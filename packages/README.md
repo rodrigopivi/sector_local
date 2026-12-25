@@ -5,6 +5,7 @@ Parts of the engine that know nothing of the game. They are private npm workspac
 | Package | For |
 |---|---|
 | [gen-core](gen-core/README.md) | Identities, seeds, records, checks |
+| [world-builder](world-builder/README.md) | Streets, blocks and houses as plain arrays |
 
 ## Rules
 
@@ -18,12 +19,9 @@ Parts of the engine that know nothing of the game. They are private npm workspac
 
 ## How the name is found
 
-`vite.config.js` and `tsconfig.json` point each name at the folder in the same checkout. npm also links the packages into `node_modules`, but worktrees here share one `node_modules`, and that link would lead all of them to one copy.
-
-A script in plain Node uses Vite's `ssrLoadModule`, as the tests do.
+npm links each package into `node_modules` when it installs. Node, Vite and TypeScript then all read the same `package.json`. **Run `npm ci` in every worktree.** It takes about a second. A `node_modules` shared between worktrees cannot work: its link leads to one copy.
 
 ## Adding one
 
 1. Make `packages/NAME` with `package.json`, `README.md` and `src/index.ts`.
-2. Add the name to `paths` in `tsconfig.json` and `packages/tsconfig.json`.
-3. Run `npm install --package-lock-only`, then the check.
+2. Run `npm install`, then the check.

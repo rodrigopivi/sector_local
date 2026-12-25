@@ -1,5 +1,7 @@
 # MOD_02 — The public interfaces and the common format
 
+**Later:** MOD_15 deleted the sketch. `packages/gen-core` and `packages/world-builder` replace it.
+
 24 December 2026. A design with a small working proof. No game file moved. The proof is in `tools/modules/sketch/`: `core.ts`, `world.ts`, `game.ts` and the invented street `hill-street.json`. It is not a library yet. MOD_04 to MOD_15 build the real ones and then delete it.
 
 ![One JSON, two seeds: an invented street of boxes](street.jpg)

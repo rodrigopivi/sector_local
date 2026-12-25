@@ -1,5 +1,5 @@
 import type {Ground,installCity} from './manifest.ts'
-import {SceneSession,type Preparation} from '../session.ts'
+import {SceneSession,type Preparation} from 'gen-core'
 import {PackError} from '../validate.ts'
 
 type Catalog=ReturnType<typeof installCity>
