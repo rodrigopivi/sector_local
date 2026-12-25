@@ -191,7 +191,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
         void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{crowd=true;return running}).then(()=>{data.residents='ready'})
         return
       }
-      crowd=status!=='loading'
+      crowd=true
       data.residents=status
       if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
     },
