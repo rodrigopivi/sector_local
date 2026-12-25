@@ -24,7 +24,7 @@ test('the packed file works alone, with the same result, in plain Node and for t
   npm(['install','--offline','--ignore-scripts','--no-audit','--no-fund',file])
   const at=join(dir,'node_modules/gen-core')
   assert.deepEqual(readdirSync(join(dir,'node_modules')).filter(f=>!f.startsWith('.')),['gen-core'])
-  assert.deepEqual(readdirSync(at).sort(),['README.md','dist','example','package.json'])
+  assert.deepEqual(readdirSync(at).sort(),['CHANGELOG.md','README.md','dist','example','package.json'])
   const all=readdirSync(at,{recursive:true}).filter(f=>/\.(js|ts|json|mjs)$/.test(f)).map(f=>readFileSync(join(at,f),'utf8')).join('\n')
   assert.doesNotMatch(all,/arequipa|aqp|\/Users\/|from ['"]three/i)
   // No page and no network exist here. Any use of them would throw.

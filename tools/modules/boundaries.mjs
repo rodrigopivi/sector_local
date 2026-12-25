@@ -1,9 +1,9 @@
 // MOD_03. Checks that the packages stay apart from the game. Reads only.
-//   node tools/modules/boundaries.mjs [ROOT]
+//   node tools/modules/boundaries.mjs [ROOT]     without ROOT it looks at its own checkout, wherever it is started
 import ts from 'typescript'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {dirname,join,relative,resolve,sep} from 'node:path'
-import {pathToFileURL} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
 import {packages} from './packages.mjs'
 
 const files=(dir,test)=>existsSync(dir)?readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name==='node_modules'?[]:e.isDirectory()?files(join(dir,e.name),test):test.test(e.name)?[join(dir,e.name)]:[]):[]
@@ -73,7 +73,7 @@ export function boundaries(root){
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const problems=boundaries(resolve(process.argv[2]??'.'))
+  const problems=boundaries(resolve(process.argv[2]??join(dirname(fileURLToPath(import.meta.url)),'../..')))
   for(const p of problems)console.log(p)
   console.log(problems.length?problems.length+' problems':'The packages stay apart from the game.')
   process.exitCode=problems.length?1:0

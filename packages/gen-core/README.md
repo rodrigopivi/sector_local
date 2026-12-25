@@ -2,7 +2,9 @@
 
 Stable identities, seeded choices and checked definitions for generated worlds. It knows no kind of thing by itself and has no dependency.
 
-Private: not published and not licensed yet. The design is in [MOD_02](../../tasks/evidence/MOD_02/README.md). Rules for every package are in [packages](../README.md).
+It needs a runtime with `TextEncoder`, `AbortController` and the language of 2022. Node 22 is tested. It uses no page, network, clock or file.
+
+With TypeScript, set `moduleResolution` to `nodenext` or `bundler`. The types name `AbortSignal`, so add `dom` to `lib` or install the types of Node.
 
 ## Seeded choices
 
@@ -66,33 +68,42 @@ The state is plain JSON and never changes in place. Stopping halfway means forge
 
 ## Example
 
-[ferry.mjs](example/ferry.mjs) reads [a small definition](example/ferry.json), checks it, fills in what the author left out, loads and releases models, plays a quest with a second try, saves halfway and goes on.
+[ferry.mjs](example/ferry.mjs) reads [a small definition](example/ferry.json), checks it, fills in what the author left out, loads and releases models, plays a quest with a second try, saves halfway and goes on. Copy both files into your project, then:
 
-## What stays the same
-
-Until a first version is published, everything may change. From then on:
-
-- **Results are part of the interface.** The same key text gives the same numbers in every 1.x version. A change of `hash32`, of the draws or of the key is a new major version.
-- **Saved states** of `advance` made by 1.x can be read by every later 1.x. `resume` refuses those that no longer fit the stages.
-- **Mistakes:** `code` and `at` of a `PackError` stay. The text of the message is for people and may change.
-- **Public is only what `src/index.ts` exports.** A new optional field or a new export is a minor version.
-- It needs a runtime with `TextEncoder`, `AbortController` and the language of 2022. No page, network, clock or file is used.
-
-The repository uses the TypeScript sources. `node tools/modules/pack.mjs gen-core OUT` makes the file others would install, with JavaScript and types.
+```js
+import {readFileSync} from 'node:fs'
+import {play} from './ferry.mjs'
+console.log((await play(readFileSync('ferry.json','utf8'))).log)
+```
 
 ## Packs of records
 
 `readPack(head,files,kinds)` reads a pack spread over several parsed JSON files. Every record has a `kind` and an `id`. The core knows no kind: a library or a game passes its own list, with a rule for each field and the records each one needs. All mistakes come back together, each with its file and place. A pack with a mistake is not returned.
 
-## Origin of the code
+## Versions
 
-| File | From | Licence |
+`MAJOR.MINOR.PATCH`. **The same input gives the same result** until the first number changes. Before 1.0.0 the second number does that work, so 0.2.0 may break what 0.1.0 did. [CHANGELOG.md](CHANGELOG.md) names every such change.
+
+- **Numbers.** The same label and key give the same draws. `hash32`, the draws and the text of the key belong to this promise.
+- **Saved states** of `advance` can be read by every later version with the same first number. `resume` refuses those that no longer fit the stages.
+- **Mistakes.** `code` and `at` of a `PackError` stay. The text of the message is for people and may change.
+- **Public** is only what `gen-core` itself exports.
+
+## Origin and licence
+
+Written for this project by its owner, with AI assistants. No code was copied from elsewhere, as far as the records show.
+
+**No licence is chosen yet, and the package is not published.** Until then nobody has permission to use or share it.
+
+A source file `src/NAME.ts` becomes `dist/NAME.js` and `dist/NAME.d.ts`.
+
+| Source | What it holds | Known methods |
 |---|---|---|
-| `src/index.ts`, `src/globals.d.ts` | Written here | Own work |
-| `src/identity.ts` | `src/generative/identity.ts` of the game (GEN_04) | Own work, written from published recipes: FNV-1a, the final mix of MurmurHash3, SplitMix32 and SFC32. MOD_16 checks their terms and whether any line was taken over, before anything is published |
-| `src/document.ts`, `src/schema.ts`, `src/references.ts` | `src/generative/validate.ts` of the game (GEN_01) | Own work |
-| `src/records.ts` | The sketch of MOD_02, written anew on `src/schema.ts` (MOD_15) | Own work |
-| `src/families.ts` | `src/generative/resolve.ts` of the game (GEN_04) | Own work |
-| `src/resources.ts`, `src/session.ts` | `src/generative/` of the game (GEN_05) | Own work |
-| `src/sequence.ts` | The idea and the rules of `src/generative/mission/bridge.ts` and `graph.ts` of the game (SZ_02), written anew | Own work |
-| `example/` | Written here (MOD_08), invented content | Own work |
+| `src/index.ts`, `src/globals.d.ts` | What is public, and types of the runtime. `globals` is not packed | |
+| `src/identity.ts` | Identities and seeded draws | FNV-1a (Fowler, Noll, Vo), the last step of MurmurHash3 (Austin Appleby), SplitMix in 32 bits, SFC32 (Chris Doty-Humphrey) |
+| `src/document.ts`, `src/schema.ts`, `src/references.ts` | Reading and checking | A small part of JSON Schema |
+| `src/families.ts` | Defaults and overrides | |
+| `src/records.ts` | Packs of several files | |
+| `src/resources.ts`, `src/session.ts` | Loading and swapping | |
+| `src/sequence.ts` | Stages | |
+| `example/` | Invented content | |

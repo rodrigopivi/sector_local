@@ -1,0 +1,200 @@
+{
+ "run": {
+  "draws": [
+   {
+    "key": "old/1\u00001\u00007\u0000town\u0000house.3\u0000door\u0000-",
+    "next": [
+     4045891657,
+     4266941028,
+     2325628442
+    ],
+    "float": 0.9543518926948309,
+    "range": 0.5691477041691542,
+    "int": 7,
+    "pick": "b"
+   },
+   {
+    "key": "old/1\u00002\u00004294967295\u0000town\u0000house.3\u0000door\u00000",
+    "next": [
+     4130976904,
+     1871456073,
+     1445432037
+    ],
+    "float": 0.3793424984905869,
+    "range": 1.2923393214587122,
+    "int": 99,
+    "pick": "b"
+   },
+   {
+    "key": "old/1\u00001\u00000\u0000küste\u0000möwe\u0000ruf\u0000-",
+    "next": [
+     1311209762,
+     2964425262,
+     2010470529
+    ],
+    "float": 0.14895955962128937,
+    "range": 3.6563003077171743,
+    "int": 17,
+    "pick": "b"
+   }
+  ],
+  "hash": [
+   2872998923,
+   444641715,
+   3682924960
+  ],
+  "identity": {
+   "stable": "[\"town\",\"shops\",\"baker\"]",
+   "revision": "[\"town\",\"shops\",3,\"baker\"]"
+  },
+  "records": [
+   {
+    "kind": "boat",
+    "id": "blue",
+    "name": "[\"river\",\"blue\"]",
+    "length": 4,
+    "colour": "blue",
+    "wear": 0.12212256784550846
+   },
+   {
+    "kind": "person",
+    "id": "ferryman",
+    "name": "[\"river\",\"ferryman\"]",
+    "in": "blue",
+    "height": 1.8375458208844064
+   },
+   {
+    "kind": "quest",
+    "id": "crossing",
+    "stages": [
+     {
+      "id": "ask",
+      "events": [
+       "yes",
+       "no"
+      ],
+      "next": {
+       "no": null
+      }
+     },
+     {
+      "id": "gather",
+      "events": [
+       "take"
+      ],
+      "targets": [
+       "rope",
+       "oar"
+      ]
+     },
+     {
+      "id": "cross",
+      "events": [
+       "land"
+      ],
+      "retry": {
+       "event": "sink",
+       "to": "gather",
+       "max": 2
+      }
+     }
+    ]
+   }
+  ],
+  "played": {
+   "log": [
+    "loaded boat and person",
+    "yes next",
+    "take rope part",
+    "take oar next",
+    "sink back",
+    "take oar part",
+    "take rope next",
+    "land end",
+    "left over 0"
+   ],
+   "scene": [
+    {
+     "kind": "boat",
+     "id": "blue",
+     "name": "[\"river\",\"blue\"]",
+     "length": 4,
+     "colour": "blue",
+     "wear": 0.12212256784550846,
+     "model": "boat"
+    },
+    {
+     "kind": "person",
+     "id": "ferryman",
+     "name": "[\"river\",\"ferryman\"]",
+     "in": "blue",
+     "height": 1.8375458208844064,
+     "model": "person"
+    }
+   ],
+   "ended": true
+  },
+  "back": [
+   {
+    "at": "gather",
+    "done": [
+     {
+      "id": "ask",
+      "event": "yes"
+     }
+    ],
+    "targets": [],
+    "retries": {
+     "cross": 1
+    }
+   },
+   "back"
+  ],
+  "mistakes": [
+   [
+    true,
+    "duplicate",
+    "/a"
+   ],
+   [
+    true,
+    "json",
+    ""
+   ],
+   [
+    true,
+    "missing",
+    "/records/1/in"
+   ],
+   [
+    true,
+    "schema",
+    "/records/0/sails"
+   ],
+   [
+    true,
+    "missing",
+    "/records/2/stages/2/retry/to"
+   ]
+  ]
+ },
+ "use": {
+  "said": [
+   "next",
+   "part",
+   "back",
+   "next",
+   "part",
+   "end"
+  ],
+  "ended": null,
+  "params": {
+   "length": 5
+  },
+  "scene": [
+   "boat.bin"
+  ],
+  "live": 0,
+  "x": 0.12154031451791525
+ }
+}

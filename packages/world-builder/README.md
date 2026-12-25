@@ -1,8 +1,6 @@
 # world-builder
 
-Streets, blocks and houses from definitions, as plain arrays of numbers. It draws nothing and knows no city. It needs only [gen-core](../gen-core/README.md).
-
-Private: not published and not licensed yet.
+Streets, blocks and houses from definitions, as plain arrays of numbers. It draws nothing and knows no city. It needs only the package `gen-core`. Node 22 is tested.
 
 ## A town from JSON
 
@@ -13,7 +11,7 @@ const {pack,diagnostics}=readPack(head,{'streets.json':streets,'houses.json':hou
 const {world}=buildWorld(pack)
 ```
 
-[example/](example) has a small invented town: `node packages/world-builder/example/town.mjs [SEED]`.
+[example/](example) has a small invented town: `node node_modules/world-builder/example/town.mjs [SEED]`.
 
 | Record | Says |
 |---|---|
@@ -93,15 +91,33 @@ A `Style` is data: storeys, sizes of doors, windows and shop windows, walls. `de
 
 The caller owns the arrays. `postMessage(shapes,buffersOf(shapes))` moves them to another thread without a copy. Materials are only names. The package draws nothing.
 
-## Origin of the code
+## Versions
 
-| File | From | Licence |
+`MAJOR.MINOR.PATCH`. **The same input gives the same result** until the first number changes. Before 1.0.0 the second number does that work, so 0.2.0 may break what 0.1.0 did. [CHANGELOG.md](CHANGELOG.md) names every such change.
+
+- **Worlds.** The same files give the same lots, houses, doors and shapes, in any order of the records.
+- **`generator`** in the head of a pack is part of every choice. Another number draws the town anew, so leave it alone in a town that is in use.
+- **Names of lots, houses, openings and floors** stay, because saved games and decisions of authors point to them.
+- **A pack that was accepted** stays accepted. `code` and `at` of a mistake stay. Its text may change.
+- **Public** is only what `world-builder` itself exports.
+
+## Origin and licence
+
+Written for this project by its owner, with AI assistants. No code was copied from elsewhere, as far as the records show. It holds no map data.
+
+**No licence is chosen yet, and the package is not published.** Until then nobody has permission to use or share it.
+
+A source file `src/NAME.ts` becomes `dist/NAME.js` and `dist/NAME.d.ts`.
+
+| Source | What it holds | Known methods |
 |---|---|---|
-| `src/index.ts`, `src/units.ts`, `src/frames.ts`, `src/line.ts`, `src/floors.ts`, `src/sectors.ts` | Written here (MOD_09), after the conventions of the game | Own work |
-| `src/terrain.ts`, `src/maps.ts` | Written here (MOD_10). The length of a degree uses the usual series for the WGS 84 ellipsoid | Own work |
-| `src/streets.ts` | Written here (MOD_11) | Own work |
-| `src/areas.ts` | Written here (MOD_12). Clipping after Sutherland and Hodgman (1974) | Own work |
-| `src/blocks.ts` | Written here (MOD_12), with the rules of GEO_06 for free fronts, widths and depths | Own work |
-| `src/houses.ts`, `src/frontage.ts` | Written here (MOD_13), after the rules of GEO_07 and GEN_13 for bays, main doors and level thresholds | Own work |
-| `src/shapes.ts` | Written here (MOD_14). Normals after Newell's method | Own work |
-| `src/world.ts`, `example/` | Written here (MOD_15), invented content | Own work |
+| `src/index.ts` | What is public | |
+| `src/units.ts`, `src/frames.ts`, `src/line.ts`, `src/floors.ts`, `src/sectors.ts` | Units, places, street lines, floors, sectors | |
+| `src/terrain.ts`, `src/maps.ts` | Ground and map readers | Series for the length of a degree on the WGS 84 ellipsoid |
+| `src/streets.ts` | Streets, crossings, stairs, paths | |
+| `src/areas.ts` | Areas and their overlap | Clipping after Sutherland and Hodgman (1974) |
+| `src/blocks.ts` | Blocks and lots | |
+| `src/houses.ts`, `src/frontage.ts` | Openings, and houses on falling streets | |
+| `src/shapes.ts` | Finished shapes | Normals after Newell |
+| `src/world.ts` | A world from records | |
+| `example/` | Invented content | |
