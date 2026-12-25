@@ -51,10 +51,10 @@ Object.assign(Node.prototype,{getChildren(this:Record<string,unknown>){
 const COLUMNS=['instanceX','instanceY','instanceZ','instanceW'] as const
 const TINT='instanceTint'
 const setup=InstanceNode.prototype.setup
-InstanceNode.prototype.setup=function(this:InstanceNode&{instanceMatrixNode:unknown,instanceColorNode:unknown},b){
+InstanceNode.prototype.setup=function(this:InstanceNode&{instanceMatrixNode:Node|null,instanceColorNode:Node|null},b){
   const shape=(b as unknown as {geometry?:BufferGeometry|null}).geometry
   if(shape?.hasAttribute(COLUMNS[0])){
-    this.instanceMatrixNode??=(mat4 as (...columns:unknown[])=>unknown)(...COLUMNS.map(name=>attribute(name,'vec4')))
+    this.instanceMatrixNode??=(mat4 as (...columns:unknown[])=>Node)(...COLUMNS.map(name=>attribute(name,'vec4')))
     if(shape.hasAttribute(TINT))this.instanceColorNode??=attribute(TINT,'vec3')
   }
   return setup.call(this,b)
