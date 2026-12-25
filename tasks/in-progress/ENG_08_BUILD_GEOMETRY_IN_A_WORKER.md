@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ENG_02, MOD_02
 Priority: optional
-Owner: unassigned
-Writes: src/engine/geometry, tests/eng_08.test.mjs, tasks/evidence/ENG_08
+Owner: iris
+Writes: src/engine/geometry, src/chili/build.ts, src/chili/avenue.ts, src/bolivar/cutting.ts, src/bolivar/ground.worker.ts, src/paving, src/plaza.ts, tests/eng_08.test.mjs, tasks/evidence/ENG_08
 Blocked by: none
 
 ## Outcome
