@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_08, MOD_15
 Priority: optional
-Owner: unassigned
+Owner: keeper
 Writes: tools/modules, tests/mod_16.test.mjs, tasks/evidence/MOD_16
 Blocked by: none
 
