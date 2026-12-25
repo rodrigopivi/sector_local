@@ -1,7 +1,8 @@
 import {
-  ACESFilmicToneMapping, ColorManagement, Frustum, StaticDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, Box3, type Camera, type Object3D, PCFShadowMap, SRGBColorSpace,
+  ACESFilmicToneMapping, ColorManagement, Frustum, InstancedMesh, Matrix4, Box3, type Camera, type Object3D, PCFShadowMap, SRGBColorSpace,
   RendererUtils, WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
 } from 'three/webgpu'
+import { rememberAttributes } from './shaderText'
 
 ColorManagement.enabled = true
 
@@ -33,6 +34,7 @@ function configure(renderer: WebGPURenderer) {
   renderer.shadowMap.type = PCFShadowMap
   finishDraws(renderer)
   shareWaits(renderer)
+  rememberAttributes(renderer)
   return renderer
 }
 
@@ -241,22 +243,6 @@ export function cullArcades(renderer:WebGPURenderer,eye:PerspectiveCamera,bounds
     }
     renderer.renderObject(...args)
   })
-}
-
-// Three r180 emits separate uniform arrays for up to 1000 transforms.
-// Larger buffers use vertex attributes and share a program across batch sizes.
-export function shareInstancePrograms(scene: Object3D) {
-  let extraBytes = 0
-  scene.traverse(mesh => {
-    if (!(mesh instanceof InstancedMesh)) return
-    const source = mesh.instanceMatrix
-    if (source.usage !== StaticDrawUsage || source.count > 1000 || !source.count) return
-    const data = new Float32Array(1001 * 16)
-    data.set(source.array)
-    extraBytes += data.byteLength - source.array.byteLength
-    mesh.instanceMatrix = new InstancedBufferAttribute(data, 16).setUsage(source.usage)
-  })
-  return extraBytes
 }
 
 // Compile a small set of draws against the real pass, lights and camera.
