@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process'
 import {createServer} from 'vite'
 import {installCity,manifestBytes} from '../src/generative/city/manifest.ts'
 import {prepareCity} from "../src/generative/city/start.ts"
-import {SceneSession} from '../src/generative/session.ts'
+import {SceneSession} from 'gen-core'
 import {ResourceRegistry} from '../src/generative/resources.ts'
 import {maxPackBytes,validatePack} from '../src/generative/validate.ts'
 
@@ -166,7 +166,7 @@ test('the browser bundle for shared greeting services has no city builders or pi
   const chunks=[result].flat().flatMap(r=>r.output).filter(c=>c.type==='chunk')
   const modules=chunks.flatMap(c=>Object.keys(c.modules))
   assert.ok(modules.some(m=>m.endsWith('/city/clearance.ts')))
-  for(const file of modules)assert.ok(file.includes('/src/generative/'),file)
+  for(const file of modules)assert.ok(file.includes('/src/generative/')||file.includes('/packages/gen-core/src/'),file)
   for(const chunk of chunks)assert.doesNotMatch(chunk.code,/arequipa|mercaderes|keeper\.pilot|shot\.keeper/i)
 })
 

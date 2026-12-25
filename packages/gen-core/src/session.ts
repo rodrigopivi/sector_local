@@ -1,11 +1,12 @@
-import type {ResourceKey,ResourceRegistry} from './resources'
+// Preparing a scene beside the one in use, and swapping them in one step.
+import type {ResourceRegistry} from './resources.ts'
 
 type Cleanup=()=>void
 export interface Preparation {
   readonly signal:AbortSignal
   /** Register each attempt's own undo operations, including listener removal. */
   defer(cleanup:Cleanup):void
-  use<T>(registry:ResourceRegistry<T>,key:ResourceKey):Promise<T>
+  use<K extends object,T>(registry:ResourceRegistry<K,T>,key:K):Promise<T>
 }
 export type Pass<T>=(candidate:T,scope:Preparation)=>Promise<void>
 export interface Ticket {
@@ -34,7 +35,7 @@ class Attempt<T> implements Preparation {
     this.undo.push(cleanup)
   }
 
-  use<R>(registry:ResourceRegistry<R>,key:ResourceKey):Promise<R> {
+  use<K extends object,R>(registry:ResourceRegistry<K,R>,key:K):Promise<R> {
     if (!this.open) throw Error('Preparation already settled')
     this.signal.throwIfAborted()
     const value=registry.acquire(key).then(lease=>{

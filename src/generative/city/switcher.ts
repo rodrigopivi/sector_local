@@ -1,4 +1,4 @@
-import {SceneSession} from '../session'
+import {SceneSession} from 'gen-core'
 
 // One persistent host. A document owns each world's global controls, animation
 // loops and renderer. Only the activated document may receive player input.

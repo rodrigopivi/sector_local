@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {getEventListeners} from 'node:events'
 import {ResourceRegistry} from '../src/generative/resources.ts'
-import {SceneSession} from '../src/generative/session.ts'
+import {SceneSession} from 'gen-core'
 
 const key={scope:'city',city:'arequipa',kind:'material',key:'stone',version:1,variant:'standard'}
 const owned=(value,dispose=()=>{})=>({ownership:'owned',value,dispose})
