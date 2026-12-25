@@ -10,7 +10,7 @@ import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
 import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
-import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
+import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades, drawnToTheEnd } from '../../renderer'
 import { plazaScene } from '../../plaza'
 import { setupWalk } from '../../walk'
 import { setupTour } from '../../tour'
@@ -286,7 +286,17 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
-  await lighting.prepare()
+  // CORE_49. A driver that took this long knows nothing of the game yet, and the crowd would stop the first steps.
+  // Let it arrive behind the loading card too, for 4 s at most. Later visits do not wait.
+  if(await lighting.prepare()>2000){
+    const start=performance.now()
+    while(!/ready|failed/.test(data.residents!)&&performance.now()-start<4000){
+      await new Promise(requestAnimationFrame)
+      residents.update(1/60,walk.feet??null,camera)
+      lighting.render()
+    }
+    await drawnToTheEnd(renderer)
+  }
   data.paving=policy.tier==='high'?'streaming':'low'
   requestAnimationFrame(()=>{void stream(policy.tier==='high')})
   const makePacer=()=>framePacer(touch.matches?30:60)
