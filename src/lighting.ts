@@ -367,7 +367,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     const corridor=Math.min(1,Math.max(0,(-z-72)/36),Math.max(0,(Math.abs(x)-40)/17))
     fog.far=localFar+(640-localFar)*corridor
     if(cameraChanged)camera.updateMatrixWorld()
-    if(cascades.camera){
+    if(cascades.camera && (cameraChanged || !hold.rested(cascades.lights.length))){
       cascades.updateFrustums()
       const boxes=cascades.slices(),draw=hold.pick(cameraChanged,boxes,phone?phoneLife:life)
       // r180 positions cascade lights after the scene matrix pass. Sync both

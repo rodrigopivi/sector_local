@@ -21,5 +21,6 @@ test('phones keep them longer, as before',()=>{assert.deepEqual(phoneLife,[1,8,3
 test('when the view stands still again, both catch up at once and then rest',()=>{
   const hold=shadowHold();for(let f=0;f<2;f++)for(const i of hold.pick(true,boxes,life))hold.drawn(i,cover)
   const seen=[];for(let f=0;f<4;f++){const l=hold.pick(false,boxes,life);seen.push(l);l.forEach(i=>hold.drawn(i,cover))}
-  assert.deepEqual(seen.flat().toSorted(),[1,2]);assert.deepEqual(seen[3],[])
+  assert.deepEqual(seen.flat().toSorted(),[1,2]);assert.deepEqual(seen[3],[]);assert.ok(hold.rested(3))
+  hold.forget(1);assert.ok(!hold.rested(3));hold.drawn(1,cover);assert.ok(hold.rested(3));hold.pick(true,boxes,life);assert.ok(!hold.rested(3));hold.reset();assert.ok(!hold.rested(3))
 })

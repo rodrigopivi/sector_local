@@ -22,6 +22,11 @@ export function shadowHold(){
   return {
     // Every layer has just been drawn, or has to be.
     reset(){held=[]},
+    // The view stands still and every layer has caught up with it.
+    rested(layers:number){
+      for(let i=0;i<layers;i++)if(held[i]?.behind!==false)return false
+      return true
+    },
     // This layer lacks something. Draw it again in the next frame.
     forget(i:number){delete held[i]},
     drawn(i:number,cover:Cover){held[i]={...cover,age:0,behind:false}},
