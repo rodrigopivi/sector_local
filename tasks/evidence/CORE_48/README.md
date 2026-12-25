@@ -69,7 +69,7 @@ Everything: [results.json](results.json).
 
 `tests/core_48.test.mjs`: the answers of Three before and after are equal; in the running game each material of shared instances has one text, no attributes are listed twice, and a change of the sky reaches every object, on both renderers. `tests/firstView.test.mjs` now tests `shareInstances`.
 
-At `b4a573d`: 1,390 unit tests pass, 7 skipped, 0 failed; 67 of 68 browser tests pass. The one failure is the standstill described above. After its repair and after merging GEN_56 and ANIM_12, all unit tests and the browser tests named in the card ran again.
+At `b4a573d`: 1,390 unit tests pass, 7 skipped, 0 failed; 67 of 68 browser tests pass. The one failure is the standstill described above. At `c0045c6`, after its repair and with GEN_56 and ANIM_12 merged: 1,465 of 1,472 tests pass, 7 skipped, 0 failed.
 
 `tests/gen_34.test.mjs` failed in two full runs of the day because a walk of 0.7 s by the clock may not exceed 2.5 m. Measured in the page, 44 walks of that test went at the same 2.2 m/s: on a busy machine the key was only let go later. In the next full run it had not moved at all after 0.7 s. The test now holds the key until the player has walked, and checks the speed by the page's own clock. This also settles QA_34.
 
