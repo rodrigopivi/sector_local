@@ -1,4 +1,3 @@
-import {portalMode} from './sanFrancisco/church'
 import {northOn} from './northPilot/mode'
 import {furnish} from './mercaderes/furniture'
 import {lamps as marketLamps} from './mercaderes/route'
@@ -385,15 +384,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     rain.animate(seconds)
     ready=rain.prepare(compile).catch(error=>console.warn('Preparación de lluvia',error))
   }
-  const mode=portalMode()
-  let updatePortal:(()=>void)|undefined
-  if(mode){
-    void import('./sanFrancisco/portalStudy').then(({installPortal})=>{
-      updatePortal=installPortal(scene,camera,mode)
-    }).catch(()=>{document.body.dataset.portal='fallback'})
-  }
   function animate(time:number){
-    updatePortal?.()
     seconds=time
     pileta.animate(time)
     rain?.animate(time)

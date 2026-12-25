@@ -3,7 +3,6 @@ import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade
 import {district,routeBase,districtFloor,gardenLevel,precinct,frontageCount,walls,type BuilderInput,type BuilderOutput} from './contracts'
 import {frontages as buildFrontages} from './frontages'
 import {buildChurch} from './church'
-import {oldLook} from './mode'
 import {mouthEast} from '../grau/mode'
 import {opened,openedNorth,openedZela} from '../jerusalen/mode'
 import {buildFurniture} from './furniture'
@@ -77,7 +76,7 @@ function perimeter({stone,layout}:BuilderInput){
   // The model draws the Third Order on the north, El Fierro on the west and the
   // convent's wall on Zela (DCC_20). Their footprints stay as they were.
   // With ?grau=off the north wall also closes the lane beside the Third Order.
-  const drawn=oldLook()?solids:solids.flatMap(b=>{
+  const drawn=solids.flatMap(b=>{
     const start=b.x-b.width/2
     // Rounding once left a house without width here, a sheet on the wall of the lane (ENV_89).
     if(b.z===north-.5&&start<mouthEast-.01)return [{...b,x:(start+mouthEast)/2,width:mouthEast-start}]

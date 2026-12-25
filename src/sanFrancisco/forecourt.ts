@@ -5,10 +5,10 @@ import {atriumLift} from '../elevations'
 import {atriumEdge,precinct,gardenRails,naveX,naveStart,chapelZ,type Solid} from './contracts'
 import type {SanFranciscoLayout} from './layout'
 
-// DCC_20. What the present church and the older one share: apron, steps, ramp,
-// rails, the walkable height and every footprint. Moved here from church.ts
-// so that the way you walk does not depend on which building is drawn.
-export const rise=.48
+// DCC_20. Apron, steps, ramp, rails, the walkable height and every footprint.
+// Apart from church.ts, so that the way you walk does not depend on the
+// building that is drawn.
+const rise=.48
 export function churchFrame(layout:SanFranciscoLayout){
   const {portal,fence}=layout.church
   const X=portal.x,Z=portal.z,Y=layout.section(fence.z).street+.004+atriumLift
