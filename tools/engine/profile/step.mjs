@@ -1,5 +1,5 @@
 // The pause at the first step (CORE_42). Presses W as soon as the player can walk and names what ran in the longest frames.
-//   node tools/engine/profile/step.mjs DIST [webgl] [starts=10] [like=gen_34] [plain] [query=cathedral=old] [cold=OTHERDIST]
+//   node tools/engine/profile/step.mjs DIST [webgl] [starts=10] [like=gen_34] [plain] [query=detail=simple] [cold=OTHERDIST]
 import {calmly,forget,serve,launch,open,quiet,origin,cpu,sources,save,about} from './open.mjs';import {events,spread,sumProfile,largest,round} from './sum.mjs'
 const [dist='qa-output/ENG_01/dist',...f]=process.argv.slice(2),flag=(n,d)=>f.find(x=>x.startsWith(n+'='))?.slice(n.length+1)??d
 const webgl=f.includes('webgl'),plain=f.includes('plain'),test=flag('like')==='gen_34',tag=flag('query'),cold=flag('cold')

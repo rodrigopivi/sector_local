@@ -4,6 +4,8 @@ import {resolve} from 'node:path';import {pathToFileURL} from 'node:url'
 export function expose(){
   const swap=(c,a,b)=>{if(!c.includes(a))throw Error('missing '+a);return c.replace(a,b)}
   return {name:'measure',enforce:'pre',transform(c,id){
+    // ?measure asks Three for the times of the graphics chip. The game itself has no such switch.
+    if(/src\/renderer\.ts$/.test(id)&&!c.includes('trackTimestamp'))return {code:swap(c,'forceWebGL, antialias }',"forceWebGL, antialias, trackTimestamp:new URLSearchParams(location.search).has('measure') }"),map:null}
     if(!/arequipa\/start\.ts$/.test(id))return
     // ?cap=off draws as often as it can. The clock of the game then follows the real one.
     c=swap(c,'framePacer(touch.matches?30:60)',"(new URLSearchParams(location.search).get('cap')==='off'?((p:any)=>({step(ms:number){const d=p===undefined?0:(ms-p)/1000;p=ms;return d},reset(){p=undefined}}))(undefined):framePacer(touch.matches?30:60))")
