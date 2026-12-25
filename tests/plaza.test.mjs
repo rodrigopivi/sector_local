@@ -15,6 +15,8 @@ test('plaza viewpoints and approaches', async t => {
   await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
   // A driver that does not know the shaders yet takes about 11 s alone (CORE_49), and other tests run beside this one.
   await page.waitForSelector('canvas[data-backend]',{timeout:60000})
+  // Nothing is drawn before all is prepared (CORE_49). Two views chosen earlier than that gave the same picture.
+  await page.waitForSelector('canvas[data-residents="ready"]',{timeout:60000})
   const selector=page.locator('select')
   const slider=page.locator('input')
   const seen=new Set()
