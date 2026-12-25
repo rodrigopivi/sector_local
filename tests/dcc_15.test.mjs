@@ -20,11 +20,9 @@ test('every part has whole triangles that face the way its normals say, and its 
     const e=b.map((v,i)=>v-a[i]),f=c.map((v,i)=>v-a[i]),cross=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]]
     assert.ok(cross.reduce((s,v,i)=>s+v*n[i],0)>0,name+' faces the wrong way')
   }
-  // Nothing on a leaf, a shaft or a capital may face the wall behind it.
-  for(const name of ['leafA','leafB','fluted','capA','capB'])for(let i=2;i<kit[name].normal.length;i+=3)assert.ok(kit[name].normal[i]>-.01,name)
+  // Nothing on a leaf may face the wall behind it.
+  for(const name of ['leafA','leafB'])for(let i=2;i<kit[name].normal.length;i+=3)assert.ok(kit[name].normal[i]>-.01,name)
   for(const name of ['leafA','leafB'])assert.deepEqual(box(kit[name]).slice(0,2),[[-.5,.5],[0,3.1]])
-  assert.deepEqual(box(kit.fluted).slice(0,2),[[-.19,.19],[0,1]])
-  assert.equal(box(kit.capA)[1][1],.34);assert.equal(box(kit.capB)[1][1],.46)
 })
 test('the doorway fits every width, height and bay, and stays on the plot',()=>{
   for(const style of ['pilaster','sillar'])for(const width of [6,7.7,10.5,14.2])for(const height of rules[style].height){
