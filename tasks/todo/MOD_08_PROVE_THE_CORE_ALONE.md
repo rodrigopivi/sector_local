@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_04, MOD_05, MOD_06, MOD_07
 Priority: optional
 Owner: unassigned
-Writes: packages/gen-core, tests/mod_08.test.mjs, tasks/evidence/MOD_08
+Writes: packages/gen-core, tests/mod_08.test.mjs, tasks/evidence/MOD_08, tools/modules
 Blocked by: none
 
 ## Outcome
