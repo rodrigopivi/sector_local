@@ -45,8 +45,6 @@ export const BICYCLE={
   gear:52/14,
   /** Paving speed limit near pedestrians, metres per second (about 13 km/h). */
   walkway:3.6,
-  /** Pushing the bicycle on foot, metres per second. */
-  push:1.3,
   /** Highest step a wheel may climb, and the speed above which it stops the bike. */
   kerb:.125,kerbSpeed:2.5,
   /** Steepest climb over the wheelbase before it counts as a flight of steps. */

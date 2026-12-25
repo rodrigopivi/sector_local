@@ -484,20 +484,3 @@ export function createRider(){
   }
 }
 export type Rider=ReturnType<typeof createRider>
-
-/**
- * Pushing the bicycle on foot: the walker keeps to one side of the frame,
- * the outer hand on the near grip and the inner hand on the saddle. Returns where
- * the walker's root stands in the bicycle frame, and hand targets in the
- * walker's frame (which faces the same way).
- */
-export function pushHold(side:-1|1,steer=0){
-  const at:V3=[side*.42,0,.06]
-  const near=grip(side,steer),saddle:V3=[side*.05,SADDLE_TOP+.03,.36]
-  const local=(p:V3):V3=>[p[0]-at[0],p[1],p[2]-at[2]]
-  const hands=[LOOSE,LOOSE] as Pair<HandTarget>
-  // The hand nearest the bicycle takes the saddle; the outer hand the grip.
-  hands[side<0?0:1]={at:local(near),weight:1,pole:[side*.6,-.4,.6]}
-  hands[side<0?1:0]={at:local(saddle),weight:1,pole:[-side*.4,-.5,.5]}
-  return {at,hands}
-}
