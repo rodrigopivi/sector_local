@@ -47,7 +47,7 @@ The [engine roadmap](ENGINE_IMPROVEMENTS.md) leads.
 2. [CORE_42](done/CORE_42_FIND_THE_PAUSE_AT_THE_FIRST_STEP.md): the pause at the first step. Its cause is known.
 3. [CORE_49](done/CORE_49_PREPARE_THE_FIRST_VISIT.md): on a first visit WebGPU stands still for about 9 s after the player "can walk". Found by CORE_42.
 4. [CORE_47](done/CORE_47_STOP_SMOOTHING_THE_CANVAS_TWICE.md): perhaps 166 MB for one setting.
-5. [CORE_45](todo/CORE_45_MOVE_FAR_PEOPLE_LESS_OFTEN.md) and [CORE_46](todo/CORE_46_REDRAW_FAR_SHADOWS_LESS_OFTEN.md): far people and far shadows.
+5. [CORE_45](done/CORE_45_MOVE_FAR_PEOPLE_LESS_OFTEN.md) and [CORE_46](todo/CORE_46_REDRAW_FAR_SHADOWS_LESS_OFTEN.md): far people and far shadows.
 6. [CORE_48](todo/CORE_48_WRITE_LESS_SHADER_TEXT.md): a quarter of the start. Then ENG_02 and ENG_08 for building the streets.
 7. [CORE_44](todo/CORE_44_MEASURE_DETAIL_AND_SMOOTHING.md): only the phone is missing.
 8. [ENV_91](todo/ENV_91_LIGHT_LA_MARINA_AND_WET_ITS_ROAD.md), [GEN_54](todo/GEN_54_DESCRIBE_HOUSES_IN_DATA.md), then [DCC_25](todo/DCC_25_MODEL_THE_ARCADES_IN_BLENDER.md).
