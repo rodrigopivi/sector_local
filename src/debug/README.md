@@ -10,7 +10,7 @@ Press the **backtick** key (`` ` ``, `Backquote`) to open or close the menu. **E
 | --- | --- |
 | Lugares | Move to **Pasaje de la Catedral**, **Calle Santa Catalina**, **Monasterio de Santa Catalina**, **Calle San Francisco**, **Plaza San Francisco** or **Bici** (between the two parked bicycles on the Plaza de Armas north walk, both in reach of **E**) after a placement check. A teleport while riding parks the bicycle where it stands and puts the protagonist on foot first. |
 | Estado | A **Bicicleta** row. On foot it names a bicycle within reach. While riding it shows the phase, speed in km/h, cadence in rpm and the surface. |
-| Herramientas | **Modo dios**, **Rendimiento (FPS)** and **Colisionadores**. |
+| Herramientas | **Modo dios**, **Rendimiento (FPS)**, **Perfil** and **Colisionadores**. |
 
 While the menu is open:
 
@@ -55,6 +55,17 @@ Without changing `tick()`, the DEV block in `main.ts` wraps `walk.advance` and `
 - While riding, a `bici` line adds speed, cadence and surface.
 - The draw-call and triangle counts are what Three's `renderer.info.render` reports for its most recent pass. They are not a full-frame total.
 
+## Profile
+
+ENG_11. **Perfil** adds a second block to the overlay. It records nothing while it is off.
+
+- Frame times over the last 1,200 frames: p50, p95, p99, and how many were longer than 17.5, 34, 50 and 100 ms.
+- Prepared materials, geometries, textures and JavaScript memory, with the change per minute once half a minute has passed. Memory goes up and down with garbage collection, so read it over minutes. Only Chrome reports it.
+- Streets in memory of the graphics chip, from what `streamSectors` reports.
+- Obstacles within 5 m of the player, of all there are.
+- Anything else that joins with `watch(name, read)` from `./profile`, such as the `stats` of a worker queue. Guard the call with `import.meta.env.DEV`.
+- The mean cost of the overlay itself.
+
 ## Collider overlay
 
 Colliders are drawn as `LineSegments` box edges. The live `player.blocks` are used while walking. Otherwise the overlay uses `collisionLayout(estimates.bays, estimates.floor).blocks`, the same function `createTraversal` uses. Corners use the traversal transform: a local corner (u, v) is at (x + c·u + s·v, z + c·v − s·u).
@@ -79,6 +90,8 @@ The API exists only in development. Every method runs synchronously.
 | `dismount()` | `'ok'` (getting off), `'moving'` (brake first: under 0.6 m/s, off the saddle with a foot down), or `'none'` (not riding). |
 | `bikeState()` | `null` on foot, otherwise `{bike, phase, x, y, z, yaw, speed, steer, lean, cadence, standing, footDown, surface, stopped}`; `phase` is `mounting`, `riding` or `dismounting`, `speed` is m/s and `cadence` rpm. |
 | `setGod(on)` / `setPerf(on)` / `setColliders(on)` | Turn a tool on or off. |
+| `setProfile(on)` | Turns the profile on or off. |
+| `profile()` | The numbers of the profile as an object, also `visible` and `ownMs`. |
 | `attachDamageGate(gate)` | Returns `detach`. |
 | `defaults()` | Closes the menu and turns every tool off. |
 | `counts()` | `{opened, closed, teleports, keysBlocked, pointersBlocked}`. |

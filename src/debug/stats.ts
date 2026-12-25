@@ -48,5 +48,12 @@ export function frameStats(capacity=240){
   }
   /** Forget history, for example after a pause, so a gap is not counted as one slow frame. */
   function reset(){count=0;next=0;last=undefined}
-  return {record,summary,reset}
+  /** Any percentiles of the intervals, and how many were longer than each budget. */
+  function detail(budgets:readonly number[]){
+    if(!count)return {frames:0,p50Ms:0,p95Ms:0,p99Ms:0,over:budgets.map(()=>0)}
+    const over=budgets.map(()=>0)
+    for(let i=0;i<count;i++)budgets.forEach((b,k)=>{if(intervals[i]!>b)over[k]!++})
+    return {frames:count,p50Ms:percentile(intervals,.5),p95Ms:percentile(intervals,.95),p99Ms:percentile(intervals,.99),over}
+  }
+  return {record,summary,detail,reset}
 }
