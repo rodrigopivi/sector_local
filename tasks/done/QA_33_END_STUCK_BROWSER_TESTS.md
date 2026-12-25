@@ -13,10 +13,10 @@ On 25 December 2026 `tests/capture.test.mjs` waited 19 minutes for a Chrome that
 
 ## Acceptance
 
-- [ ] Every browser test ends by itself, with a message that says what it waited for, and closes its Chrome.
-- [ ] No limit is so short that a loaded machine fails. Say how each was chosen.
-- [ ] Run npm test.
+- [x] Every browser test ends by itself, with a message that says what it waited for, and closes its Chrome.
+- [x] No limit is so short that a loaded machine fails. Say how each was chosen.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+25 December 2026, tested at `a282710`. [Evidence](../evidence/QA_33/README.md). Unit tests 1356 pass, 7 skipped; browser tests 58 of 58.
