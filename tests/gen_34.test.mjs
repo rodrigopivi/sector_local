@@ -147,7 +147,8 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
         const log=window.__walk=[];let last=at()
         const look=ms=>{const f=at();if(f[0]!==last[0]||f[2]!==last[2])log.push([ms,Math.hypot(f[0]-last[0],f[2]-last[2])]);last=f;requestAnimationFrame(look)}
         requestAnimationFrame(look)})
-      await page.keyboard.down('w');await page.waitForTimeout(700);await page.keyboard.up('w')
+      // The first start of a browser can stand still for a second, so hold the key until the walk is seen.
+      await page.keyboard.down('w');await page.waitForFunction(()=>window.__walk.reduce((m,x)=>m+x[1],0)>.6,null,{timeout:15000}).catch(()=>{});await page.keyboard.up('w')
       // Metres per second before the player starts to run, which takes two seconds of walking.
       pace=await page.evaluate(()=>{const l=window.__walk.filter(([ms],_,all)=>ms<all[0][0]+1500)
         return l.length>1?l.slice(1).reduce((m,x)=>m+x[1],0)/(l.at(-1)[0]-l[0][0])*1000:0})
