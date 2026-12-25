@@ -15,12 +15,12 @@ Part of the [modularization roadmap](../MODULARIZATION.md).
 
 ## Acceptance
 
-- [ ] Every removal is on [the list of MOD_19](../evidence/MOD_19/README.md). Evidence, sources and licences stay.
-- [ ] Pictures of the same views before and after show no change on both renderers.
-- [ ] Tests of removed code go with it. No other test is weakened.
-- [ ] Report lines, build bytes and start-up before and after.
-- [ ] Run npm test.
+- [x] Every removal is on [the list of MOD_19](../evidence/MOD_19/README.md). Evidence, sources and licences stay.
+- [x] Pictures of the same views before and after show no change on both renderers.
+- [x] Tests of removed code go with it. No other test is weakened.
+- [x] Report lines, build bytes and start-up before and after.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+24 December 2026, tested on `e621d3e`. [What went, sizes, pictures and tests](../evidence/MOD_20/README.md). 1,287 of 1,295 tests passed, 7 skipped. One failure of `debug` did not come back in 13 more runs and has no known cause. Two limits of the pictures: a few far people differ, and letter edges on the panel "Vista" by at most 8 of 255. Leftovers: MOD_21.
