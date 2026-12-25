@@ -64,6 +64,22 @@ const saved=JSON.stringify(state)              // later: resume(stages,JSON.pars
 
 The state is plain JSON and never changes in place. Stopping halfway means forgetting it, or going back to a saved one.
 
+## Example
+
+[ferry.mjs](example/ferry.mjs) reads [a small definition](example/ferry.json), checks it, fills in what the author left out, loads and releases models, plays a quest with a second try, saves halfway and goes on.
+
+## What stays the same
+
+Until a first version is published, everything may change. From then on:
+
+- **Results are part of the interface.** The same key text gives the same numbers in every 1.x version. A change of `hash32`, of the draws or of the key is a new major version.
+- **Saved states** of `advance` made by 1.x can be read by every later 1.x. `resume` refuses those that no longer fit the stages.
+- **Mistakes:** `code` and `at` of a `PackError` stay. The text of the message is for people and may change.
+- **Public is only what `src/index.ts` exports.** A new optional field or a new export is a minor version.
+- It needs a runtime with `TextEncoder`, `AbortController` and the language of 2022. No page, network, clock or file is used.
+
+The repository uses the TypeScript sources. `node tools/modules/pack.mjs gen-core OUT` makes the file others would install, with JavaScript and types.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -74,3 +90,4 @@ The state is plain JSON and never changes in place. Stopping halfway means forge
 | `src/families.ts` | `src/generative/resolve.ts` of the game (GEN_04) | Own work |
 | `src/resources.ts`, `src/session.ts` | `src/generative/` of the game (GEN_05) | Own work |
 | `src/sequence.ts` | The idea and the rules of `src/generative/mission/bridge.ts` and `graph.ts` of the game (SZ_02), written anew | Own work |
+| `example/` | Written here (MOD_08), invented content | Own work |
