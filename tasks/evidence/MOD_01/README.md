@@ -2,7 +2,7 @@
 
 Baseline `d86bbd2c`, 24 December 2026. Made with `node tools/modules/map.mjs`. It reads the code, changes nothing and takes about 2 seconds. Add `--out FILE` for the whole map as JSON, about 0.9 MB. The map is not stored here because it can be made again at any time. The first list for the clean-up is in [dead-code.md](dead-code.md).
 
-**Start-up time and the cost of a scene were not measured here.** The coordinator measures them. No browser was opened.
+The mapping opened no browser. The coordinator added the start-up and scene figures below.
 
 ## In short
 
@@ -223,6 +223,17 @@ Largest pieces of code:
 
 These bytes are what lies on the server, not what one visit downloads.
 
+## Start-up and scene cost
+
+Added by the coordinator on 24 December 2026. Laptop, M4 Max, on its charger. **First figures only: ENG_01 measures them properly.**
+
+| What | Result | How |
+|---|---|---|
+| Start until the residents are ready | about 7.0 s of work on the main thread, 3.6 s of it building the plaza and streets | One run, development server, with the cost of the profiler |
+| Walking in the plaza | about 10 ms of work per frame, 5.3 ms of it for the residents | One run of 12 s, the same |
+| Long walk, WebGPU, phone settings | 3.02 M triangles, 217 draws (median), 227 MB of geometry at most | [CORE_43](../CORE_43/README.md), limited to 30 fps |
+| Long walk, WebGL 2, phone settings | 3.02 M triangles, 217 draws (median), 219 MB of geometry at most | The same |
+
 ## Limits of the script
 
 - It calls an export used when in doubt. A test that loads a file by path counts as a user of every export whose name appears in the test.
@@ -232,4 +243,4 @@ These bytes are what lies on the server, not what one visit downloads.
 
 ## Checks
 
-`node --test tests/mod_01.test.mjs`: 7 passed, 0 failed, 0.2 s. Type check and one build passed. The full `npm test` was not run, because timed tests were running on this computer.
+`node --test tests/mod_01.test.mjs`: 7 passed, 0 failed, 0.2 s. Type check and one build passed. The full suite ran on the same game code for CORE_43: 1,294 unit tests passed and 67 of 68 browser tests, with the known pause of CORE_42.
