@@ -102,10 +102,11 @@ for(const webgl of [false,true]){
     await page.waitForFunction(()=>document.querySelector('.walk-hud output').textContent.includes('Subir a la bicicleta'))
     assert.equal(await page.locator('.walk-hud .explore').textContent(),'Subir')
     await page.keyboard.press('KeyE')
-    let b=await bike()
-    assert.ok(b && b.phase==='mounting','mounting '+JSON.stringify(b))
-    const id=b.bike
     await page.waitForFunction(()=>window.__aqpDebug.bikeState()?.phase==='riding',null,{timeout:5000})
+    // CORE_51. Getting on lasts 0.8 s, which a busy machine can spend before it answers. The page's own record misses nothing.
+    let b=(await samples())[0]
+    assert.equal(b.phase,'mounting','mounting '+JSON.stringify(b))
+    const id=b.bike
     assert.equal(await page.evaluate(()=>document.body.classList.contains('riding')),true)
     assert.match(await page.locator('.walk-hud span').innerText(),/W pedalear/)
     assert.equal(await notice(),'','the get-on prompt clears')

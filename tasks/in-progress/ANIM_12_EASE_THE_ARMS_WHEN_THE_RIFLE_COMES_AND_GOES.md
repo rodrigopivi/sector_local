@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ENG_09
 Priority: optional
-Owner: unassigned
-Writes: tests/anim_12.test.mjs, tasks/evidence/ANIM_12
+Owner: warden
+Writes: src/protagonist.ts, src/airRifle.ts, tests/anim_12.test.mjs, tasks/evidence/ANIM_12
 Blocked by: none
 
 ## Outcome
