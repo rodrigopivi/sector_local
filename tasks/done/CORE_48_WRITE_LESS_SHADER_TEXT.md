@@ -13,11 +13,11 @@ Blocked by: none
 
 ## Acceptance
 
-- [ ] A list of all materials with the time each costs.
-- [ ] The same pictures on both renderers.
-- [ ] Start-up before and after, ten starts each.
-- [ ] Run npm test.
+- [x] A list of all materials with the time each costs.
+- [x] The same pictures on both renderers.
+- [x] Start-up before and after, ten starts each.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+25 December 2026, tested at `c0045c6`: 1465 pass, 7 skipped, 0 failed. [Evidence](../evidence/CORE_48/README.md). The player can walk 1.1 s sooner on a laptop: 5.2 to 4.1 s on WebGPU, about 5.4 to 4.3 s on WebGL 2. 176 shader texts instead of 488. Pictures are equal but for rounding at edges on WebGPU. It also repairs a fault of the game: the fountain's basin and other instanced things kept the light of an earlier time of day. Phones and a first visit were not measured.

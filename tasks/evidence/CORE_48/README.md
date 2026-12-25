@@ -71,7 +71,7 @@ Everything: [results.json](results.json).
 
 At `b4a573d`: 1,390 unit tests pass, 7 skipped, 0 failed; 67 of 68 browser tests pass. The one failure is the standstill described above. At `c0045c6`, after its repair and with GEN_56 and ANIM_12 merged: 1,465 of 1,472 tests pass, 7 skipped, 0 failed.
 
-`tests/gen_34.test.mjs` failed in two full runs of the day because a walk of 0.7 s by the clock may not exceed 2.5 m. Measured in the page, 44 walks of that test went at the same 2.2 m/s: on a busy machine the key was only let go later. In the next full run it had not moved at all after 0.7 s. The test now holds the key until the player has walked, and checks the speed by the page's own clock. This also settles QA_34.
+`tests/gen_34.test.mjs` failed in two full runs of the day because a walk of 0.7 s by the clock may not exceed 2.5 m. Measured in the page, 44 walks of that test went at the same 2.2 m/s: on a busy machine the key was only let go later. In the next full run it had not moved at all after 0.7 s. The test now holds the key until the player has walked, and checks the speed by the page's own clock.
 
 Was that standstill new? Three browsers at once started the game 24 times in each of three series, WebGL 2, old and new in turns. Frames over 0.25 s came only in the first start of a series: in 3 of 3 with the old version (0.40, 0.40, 0.47 s) and in 1 of 3 with the new (0.37 s). An earlier series of the new version had one of 1.03 s. The first step after pressing the key comes after about 180 to 200 ms instead of 220 on WebGL 2, and 100 instead of 155 on WebGPU.
 

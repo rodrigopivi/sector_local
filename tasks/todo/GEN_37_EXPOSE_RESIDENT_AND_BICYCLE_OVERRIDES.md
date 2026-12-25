@@ -10,6 +10,8 @@ Blocked by: none
 
 QA_28 B6. Use the GEN_04 scenario resolver for authored resident and display bicycle variations. Coordinate the packaging and pilot host changes with GEN_36. Keep gameplay bicycle handling unchanged.
 
+MOD_22 removes the study and `src/generative/resolve.ts`, which this card names. Its evidence lists what went and the last commit that has it. Plan this card anew before it starts.
+
 ## Acceptance
 
 - [ ] Document and test one validated data path for lean, steer, gesture, heightM and idleLook. Reject unknown properties and invalid ranges at the authored field. Demonstrate the night preset through the same path.

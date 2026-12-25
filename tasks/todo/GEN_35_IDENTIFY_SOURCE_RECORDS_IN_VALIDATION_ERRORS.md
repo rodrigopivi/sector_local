@@ -10,6 +10,8 @@ Blocked by: none
 
 QA_28 B4. Make compiler, resolver and adapter diagnostics point back to the source before normalization. Reproduce with uppercase paint on bike.pilot in `content/pilot/index.json`. Sorting currently reports record zero for the third authored record.
 
+MOD_22 removes the study and `src/generative/resolve.ts`, which this card names. Its evidence lists what went and the last commit that has it. Plan this card anew before it starts.
+
 ## Acceptance
 
 - [ ] Report file, record or resource ID, field and reason. Preserve machine-readable error codes. Use original file indices where an ID is missing, invalid or ambiguous.
