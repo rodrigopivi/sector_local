@@ -286,7 +286,9 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
-  // CORE_49. A driver that took this long knows nothing of the game yet, and the crowd would stop the first steps.
+  // CORE_49. The page says that the player walks only when it is so.
+  document.body.classList.remove('walking')
+  // A driver that took this long knows nothing of the game yet, and the crowd would stop the first steps.
   // Let it arrive behind the loading card too, for 4 s at most. Later visits do not wait.
   if(await lighting.prepare()>2000){
     const start=performance.now()
@@ -297,6 +299,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }
     await drawnToTheEnd(renderer)
   }
+  document.body.classList.toggle('walking',!!walk.feet)
   data.paving=policy.tier==='high'?'streaming':'low'
   requestAnimationFrame(()=>{void stream(policy.tier==='high')})
   const makePacer=()=>framePacer(touch.matches?30:60)

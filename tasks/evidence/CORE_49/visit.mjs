@@ -1,8 +1,8 @@
 // A first visit: walks 2 s as soon as the player can, turns once on the spot in 4 s, and lists the frames held up.
-//   node tasks/evidence/CORE_49/visit.mjs OUT RUNS DIST... [webgl] [known]      (builds in turns, from tools/engine/profile/build.mjs)
+//   node tasks/evidence/CORE_49/visit.mjs OUT RUNS DIST... [webgpu|webgl] [known]      (builds in turns, from tools/engine/profile/build.mjs)
 // Every shader gets an addition far too small to see, different in each start, so that the driver knows none of them. known: leaves them as they are.
 import {writeFileSync} from 'node:fs';import {basename} from 'node:path';import {serve,launch,open,calmly,machine,about} from '../../../tools/engine/profile/open.mjs'
-const f=process.argv.slice(2),webgl=f.includes('webgl'),known=f.includes('known'),[out,runs,...dists]=f.filter(x=>x!=='webgl'&&x!=='known')
+const f=process.argv.slice(2),webgl=f.includes('webgl'),known=f.includes('known'),[out,runs,...dists]=f.filter(x=>!['webgpu','webgl','known'].includes(x))
 const change=k=>{
   const D=self.GPUDevice?.prototype,G=self.WebGL2RenderingContext?.prototype,seen=window.__changed=[0,0]
   const turn=(s,...rules)=>{let t=s;for(const [a,b] of rules)t=t.replace(a,b);seen[t===s?1:0]++;return t}
