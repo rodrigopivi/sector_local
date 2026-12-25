@@ -1,0 +1,123 @@
+{
+ "what": "lap",
+ "legs": "all",
+ "info": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 100,
+  "load": 3.91,
+  "thermal": "none",
+  "playing": false
+ },
+ "runs": {
+  "before": [
+   {
+    "backend": "WebGL 2",
+    "n": 9896,
+    "median": 33.3,
+    "p95": 37.9,
+    "p99": 40.1,
+    "worst": 353.6,
+    "mean": 33.38,
+    "over50": 9,
+    "over100": 2,
+    "over200": 1,
+    "triangles": 2.96,
+    "errors": [],
+    "long": [
+     {
+      "gap": 354,
+      "x": 83,
+      "z": -65,
+      "leg": 2,
+      "linked": 7,
+      "firstDrawn": 3
+     },
+     {
+      "gap": 101,
+      "x": -78,
+      "z": -489,
+      "leg": 8,
+      "linked": 4,
+      "firstDrawn": 2
+     }
+    ]
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 9903,
+    "median": 33.3,
+    "p95": 37.7,
+    "p99": 40.3,
+    "worst": 57.2,
+    "mean": 33.33,
+    "over50": 3,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.96,
+    "errors": [],
+    "long": []
+   }
+  ],
+  "now": [
+   {
+    "backend": "WebGL 2",
+    "n": 9903,
+    "median": 33.3,
+    "p95": 38.4,
+    "p99": 41,
+    "worst": 58.3,
+    "mean": 33.33,
+    "over50": 4,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.96,
+    "errors": [],
+    "long": []
+   },
+   {
+    "backend": "WebGL 2",
+    "n": 9903,
+    "median": 33.3,
+    "p95": 38.3,
+    "p99": 41.2,
+    "worst": 58.8,
+    "mean": 33.33,
+    "over50": 2,
+    "over100": 0,
+    "over200": 0,
+    "triangles": 2.96,
+    "errors": [],
+    "long": []
+   }
+  ]
+ },
+ "compare": {
+  "over100": {
+   "pairs": 2,
+   "up": 0,
+   "down": 1,
+   "same": 1,
+   "median": -2,
+   "p": 1
+  },
+  "worst": {
+   "pairs": 2,
+   "up": 1,
+   "down": 1,
+   "same": 0,
+   "median": -295.3,
+   "p": 1
+  },
+  "p99": {
+   "pairs": 2,
+   "up": 2,
+   "down": 0,
+   "same": 0,
+   "median": 0.9,
+   "p": 0.5
+  }
+ },
+ "disturbed": 0
+}
