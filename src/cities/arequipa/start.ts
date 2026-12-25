@@ -155,30 +155,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     scale:()=>walk.scale,pixelCap:()=>pixelCap(policy.tier,touch.matches),bind:fn=>{resize=fn},
   })
   localize(en=>status.textContent=(en?'Preview · ':'Maqueta · ')+backend)
-  // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
-  if(import.meta.env.DEV){
-    try{
-      const {installDebug}=await import('../../debug')
-      const debug=installDebug({renderer,scene,walk})
-      // Time each rendered frame from walk.advance to the end of lighting.render without touching tick().
-      const advance=walk.advance,render=lighting.render
-      let begin:number|undefined
-      walk.advance=(dt,vehicle)=>{begin=performance.now();return advance(dt,vehicle)}
-      lighting.render=changed=>{
-        if(jumpQueued){
-          if(compiling||begin===undefined)return
-          jumpQueued=false
-          changed=true
-        }
-        debug.beforeRender()
-        render(changed)
-        if(begin===undefined)return
-        const end=performance.now()
-        debug.frame(end,end-begin)
-        begin=undefined
-      }
-    }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
-  }
   let lastX:number|undefined,lastZ=0
   // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
   // their distance from the player. An 'evacuate' event on the canvas clears
@@ -286,7 +262,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
-  // CORE_49. The page says that the player walks only when it is so.
+  // CORE_49. The page says that the player walks only when the game runs, at the end of this function.
   document.body.classList.remove('walking')
   // A driver that took this long knows nothing of the game yet, and the crowd would stop the first steps.
   // Let it arrive behind the loading card too, for 4 s at most. Later visits do not wait.
@@ -299,7 +275,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }
     await drawnToTheEnd(renderer)
   }
-  document.body.classList.toggle('walking',!!walk.feet)
   data.paving=policy.tier==='high'?'streaming':'low'
   requestAnimationFrame(()=>{void stream(policy.tier==='high')})
   const makePacer=()=>framePacer(touch.matches?30:60)
@@ -402,5 +377,30 @@ async function start({renderer,status,spawn,params}:CityContext) {
         rain:rainLevel(x,z)},session?.birds??flocks.birds,walk.volume)
     }
   }
+  // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
+  if(import.meta.env.DEV){
+    try{
+      const {installDebug}=await import('../../debug')
+      const debug=installDebug({renderer,scene,walk})
+      // Time each rendered frame from walk.advance to the end of lighting.render without touching tick().
+      const advance=walk.advance,render=lighting.render
+      let begin:number|undefined
+      walk.advance=(dt,vehicle)=>{begin=performance.now();return advance(dt,vehicle)}
+      lighting.render=changed=>{
+        if(jumpQueued){
+          if(compiling||begin===undefined)return
+          jumpQueued=false
+          changed=true
+        }
+        debug.beforeRender()
+        render(changed)
+        if(begin===undefined)return
+        const end=performance.now()
+        debug.frame(end,end-begin)
+        begin=undefined
+      }
+    }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
+  }
+  document.body.classList.toggle('walking',!!walk.feet)
   keepDrawing(tick,()=>fallback(text('La imagen se detuvo.','The picture has stopped.')))
 }
