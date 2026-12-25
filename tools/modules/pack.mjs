@@ -17,7 +17,8 @@ export function pack(name,out,root=ROOT){
   const stage=mkdtempSync(join(tmpdir(),'pack-'))
   try{
     const config=ts.getParsedCommandLineOfConfigFile(join(root,'packages/tsconfig.json'),{noEmit:false,declaration:true,rootDir:join(p.dir,'src'),outDir:join(stage,'dist'),rewriteRelativeImportExtensions:true},{...ts.sys,onUnRecoverableConfigFileDiagnostic(d){throw Error(ts.flattenDiagnosticMessageText(d.messageText,'\n'))}})
-    const program=ts.createProgram(config.fileNames.filter(f=>f.startsWith(join(p.dir,'src'))),config.options),done=program.emit()
+    // Another package may be imported. It has a file of its own, so only this one is written.
+    const program=ts.createProgram(config.fileNames.filter(f=>f.startsWith(join(p.dir,'src'))||f.endsWith('.d.ts')),config.options),done={diagnostics:program.getSourceFiles().filter(f=>f.fileName.startsWith(join(p.dir,'src'))&&!f.isDeclarationFile).flatMap(f=>program.emit(f).diagnostics)}
     const wrong=[...ts.getPreEmitDiagnostics(program),...done.diagnostics]
     if(wrong.length)throw Error(ts.formatDiagnostics(wrong,{getCanonicalFileName:f=>f,getCurrentDirectory:()=>root,getNewLine:()=>'\n'}))
     const js=file=>file.replace(/^\.\/src\//,'./dist/').replace(/\.ts$/,'')

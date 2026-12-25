@@ -8,7 +8,7 @@ const arcade={id:'arcade',floors:[2,3],storey:[3.6,4.2],bay:[3,3.8],least:8,door
 const catalogue={styles:[cottage,arcade],seed:11,generator:1,pack:'hill'}
 const s=(id,line)=>({id,line,road:6,walks:[2,2],surface:'cobble'})
 // 7 % along two streets, level along the others, and one that bends.
-const plan=buildStreets([s('a',[[0,0,10],[70,0,14.9]]),s('b',[[70,0,14.9],[70,-60,14.9]]),s('c',[[0,-60,10],[30,-64,12],[70,-60,14.9]]),s('d',[[0,0,10],[0,-60,10]])]),[block]=formBlocks(plan),{lots}=cutLots(block)
+const plan=buildStreets([s('a',[[0,0,10],[70,0,14.9]]),s('b',[[70,0,14.9],[70,-60,14.9]]),s('c',[[0,-60,10],[34,-64,12.3],[70,-60,14.9]]),s('d',[[0,0,10],[0,-60,10]])]),[block]=formBlocks(plan),{lots}=cutLots(block)
 const houses=lots.map(l=>({l,h:placeHouse(l,designHouse({id:l.id,walls:wallsOf(l)},catalogue))}))
 
 test('every door can be reached from the sidewalk with a small step, and floors are level',()=>{

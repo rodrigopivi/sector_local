@@ -12,3 +12,4 @@ export {cutLots,formBlocks,type Block,type BlockSide,type Conflict,type CutLot,t
 export {checkStyle,designHouse,type Catalogue,type HouseDesign,type HouseInput,type HouseRule,type Opening,type OpeningKind,type OpeningRule,type Range,type Style} from './houses.ts'
 export {placeHouse,wallsOf,type Doorway,type PlaceOptions,type PlacedHouse,type Wall} from './frontage.ts'
 export {buffersOf,sculptor,shapeHouse,shapeStreets,type Box,type HouseLook,type Mesh,type Part,type Sculptor,type Shapes} from './shapes.ts'
+export {buildWorld,worldKinds,type Anchor,type World,type WorldOptions} from './world.ts'

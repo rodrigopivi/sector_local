@@ -7,3 +7,4 @@ export {checkOverride,familyTable,freeze,layer,type Family as AnyFamily,type Lay
 export {ResourceLoadError,ResourceRegistry,type Lease,type Loaded} from './resources.ts'
 export {SceneSession,type Pass,type Preparation,type Ticket} from './session.ts'
 export {advance,begin,checkStages,resume,type Outcome,type Progress,type Stage} from './sequence.ts'
+export {collect,isRecordId,readPack,type Diagnostic,type Entry,type Kind,type Pack,type PackHead,type PackRecord} from './records.ts'

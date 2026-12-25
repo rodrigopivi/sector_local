@@ -35,6 +35,13 @@ const sound=(block,lots,reserved=[])=>lots.forEach((l,i)=>{
 test('lots fill the sides, never touch each other and never leave the block',()=>{
   for(const b of blocks){const {lots,conflicts}=cutLots(b);assert.ok(lots.length>12,String(lots.length));assert.deepEqual(conflicts,[]);sound(b,lots);assert.equal(new Set(lots.map(l=>l.id)).size,lots.length);assert.deepEqual(cutLots(b).lots,lots);for(const l of lots)assert.ok(l.to-l.from>=6)}
 })
+test('no lot is lost at a bend, whichever way it turns',()=>{
+  for(const z of [-88,-72]){
+    const [b]=formBlocks(buildStreets([s('low',[[0,0,0],[80,0,0]]),s('up',[[0,-80,0],[37,z,0],[80,-80,0]]),s('l',[[0,0,0],[0,-80,0]]),s('r',[[80,0,0],[80,-80,0]])])),{lots}=cutLots(b,{depths:[14]}),up=lots.filter(l=>l.side.startsWith('up')).sort((a,c)=>a.from-c.from)
+    sound(b,lots);up.slice(1).forEach((l,i)=>near(l.from,up[i].to));assert.ok(up.some(l=>l.front.length>2));// The first corner belongs to the side before, 14 m deep. From there to the last corner nothing is empty.
+    const side=b.sides.find(e=>e.id.startsWith('up')).points,length=side.slice(1).reduce((n,p,i)=>n+Math.hypot(p[0]-side[i][0],p[2]-side[i][2]),0);assert.ok(up[0].from<18);near(up.at(-1).to,length,1e-6)
+  }
+})
 const chapel={id:'chapel',kind:'landmark',source:'survey 4',ring:[[-55,-30],[-55,-12],[-40,-12],[-40,-30]]},way={id:'yard way',kind:'access',source:'map 7',ring:[[-30,-20],[-30,-5],[-26,-5],[-26,-20]]}
 test('landmarks and ways in stay free, and a set lot comes first',()=>{
   const south=left.sides.find(e=>e.id.startsWith('south')),set=[{id:'inn',side:south.id,from:30,to:47,depth:12,source:'photo 12'}],{lots,conflicts}=cutLots(left,{reserved:[chapel,way],set})
