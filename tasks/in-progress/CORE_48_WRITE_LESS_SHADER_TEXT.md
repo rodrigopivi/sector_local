@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_01, MOD_20
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: tests/core_48.test.mjs, tasks/evidence/CORE_48
 Blocked by: none
 
