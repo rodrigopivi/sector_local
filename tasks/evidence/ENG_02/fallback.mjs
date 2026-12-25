@@ -10,7 +10,7 @@ for(const webgl of [false,true])for(const way of ['worker','refused']){
     const {page}=await open(b,'about:blank',{webgl,ready:false}),warnings=[];page.on('console',m=>/worker/i.test(m.text())&&warnings.push(m.text().slice(0,90)))
     if(way==='refused')await page.route('**/ground.worker*',r=>r.abort())
     await page.goto(site.url+'?play&quality=high',{waitUntil:'commit'});await page.waitForFunction(()=>window.__game?.walk.feet&&window.__game.residents.ready,null,{timeout:120000})
-    const ground=await page.evaluate(async()=>{const o={};for(const m of __game.scene.children)if(m.isMesh&&m.geometry.attributes.position.count>5e4){const h=[];for(const a of [m.geometry.attributes.position,m.geometry.attributes.normal,m.geometry.index])h.push([...new Uint8Array(await crypto.subtle.digest('SHA-1',a.array))].slice(0,6).map(x=>x.toString(16).padStart(2,'0')).join(''));o[m.geometry.attributes.position.count]=h}return o})
+    const ground=await page.evaluate(async()=>{const o={};for(const m of __game.scene.children)if(m.isMesh&&m.geometry.attributes.position.count>5e4){const h=[];for(const a of [m.geometry.attributes.position,m.geometry.attributes.normal,m.geometry.index])if(a)h.push([...new Uint8Array(await crypto.subtle.digest('SHA-1',a.array))].slice(0,6).map(x=>x.toString(16).padStart(2,'0')).join(''));o[m.geometry.attributes.position.count]=h}return o})
     result[(webgl?'webgl ':'webgpu ')+way]={ground,warnings,workers:page.workers().filter(w=>/ground/.test(w.url())).length}
   }finally{await b.close()}
 }
