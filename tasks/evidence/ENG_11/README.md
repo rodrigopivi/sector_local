@@ -17,7 +17,11 @@ No cost shows. The view measures itself: 0.007 ms per frame. The first stretch i
 
 ## Not in ordinary play
 
-The production build holds none of its words or names. While it is off it records nothing.
+The production build holds none of its words or names. While it is off it records nothing. With and without this card, the production build is the same byte for byte.
+
+## A test that fails now and then
+
+`production bundle and runtime contain no debug toolkit` failed in 3 of 11 runs tonight, each time at its last line, `player moves`: the page walks for half a second and gets less than 20 cm far. Because the two builds are identical, this card is not the reason. Five runs and eight more on main passed, so its rate is not known. In 16 recorded starts the player walked about a metre, with single pauses of 170 to 200 ms, so only a pause of about 0.4 s or more can make it fail. That is the kind of pause CORE_42 works on, but no failing run has been recorded yet.
 
 ## Limits
 
