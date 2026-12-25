@@ -160,7 +160,9 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // their distance from the player. An 'evacuate' event on the canvas clears
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
-  let warming:Promise<void>|undefined
+  let warming:Promise<void>|undefined,crowd=false,run=()=>{}
+  // Resolved when the loading card may go.
+  const running=new Promise<void>(resolve=>{run=resolve})
   // WebGL 2 keeps deleted buffers for as long as a vertex array names them.
   let dropBuffers:((geometry:BufferGeometry)=>void)|undefined
   if(renderer.coordinateSystem!==WebGPUCoordinateSystem)void import('../../sectors').then(({dropVertexArrays})=>{
@@ -186,9 +188,10 @@ async function start({renderer,status,spawn,params}:CityContext) {
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{
       if(status==='ready'&&warming){
-        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{data.residents='ready'})
+        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{crowd=true;return running}).then(()=>{data.residents='ready'})
         return
       }
+      crowd=status!=='loading'
       data.residents=status
       if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
     },
@@ -268,7 +271,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // Let it arrive behind the loading card too, for 4 s at most. Later visits do not wait.
   if(await lighting.prepare()>2000){
     const start=performance.now()
-    while(!/ready|failed/.test(data.residents!)&&performance.now()-start<4000){
+    while(!crowd&&performance.now()-start<4000){
       await new Promise(requestAnimationFrame)
       residents.update(1/60,walk.feet??null,camera)
       lighting.render()
@@ -402,5 +405,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
   }
   document.body.classList.toggle('walking',!!walk.feet)
+  run()
   keepDrawing(tick,()=>fallback(text('La imagen se detuvo.','The picture has stopped.')))
 }
