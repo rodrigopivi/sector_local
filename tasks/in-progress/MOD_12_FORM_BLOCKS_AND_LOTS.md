@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_11
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: packages/world-builder, tests/mod_12.test.mjs, tasks/evidence/MOD_12
 Blocked by: none
 
