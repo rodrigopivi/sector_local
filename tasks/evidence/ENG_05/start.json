@@ -1,0 +1,159 @@
+{
+ "files": {
+  "jolt.js": {
+   "raw": 4260,
+   "gzip": 2000,
+   "brotli": 1856
+  },
+  "jolt-physics.wasm.js": {
+   "raw": 935777,
+   "gzip": 134541,
+   "brotli": 91799
+  },
+  "jolt-physics.wasm-compat.js": {
+   "raw": 3570415,
+   "gzip": 941583,
+   "brotli": 651811
+  },
+  "jolt-physics.wasm.wasm": {
+   "raw": 2027832,
+   "gzip": 753161,
+   "brotli": 511895
+  },
+  "page.js": {
+   "raw": 6001,
+   "gzip": 2953,
+   "brotli": 2691
+  },
+  "plain.js": {
+   "raw": 1657,
+   "gzip": 892,
+   "brotli": 834
+  },
+  "rapier.js": {
+   "raw": 4336924,
+   "gzip": 1644347,
+   "brotli": 1196473
+  }
+ },
+ "about": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 100,
+  "load": 1.7,
+  "thermal": "none",
+  "playing": false
+ },
+ "plain": {
+  "load": {
+   "n": 7,
+   "median": 1.1,
+   "p95": 1.23,
+   "p99": 1.23,
+   "worst": 1.23
+  },
+  "open": {
+   "n": 7,
+   "median": 0.07,
+   "p95": 0.075,
+   "p99": 0.075,
+   "worst": 0.075
+  },
+  "first": {
+   "n": 7,
+   "median": 0.18,
+   "p95": 0.205,
+   "p99": 0.205,
+   "worst": 0.205
+  },
+  "worst": {
+   "n": 7,
+   "median": 0.265,
+   "p95": 0.29,
+   "p99": 0.29,
+   "worst": 0.29
+  },
+  "z": {
+   "n": 7,
+   "median": 23.29,
+   "p95": 23.29,
+   "p99": 23.29,
+   "worst": 23.29
+  }
+ },
+ "rapier": {
+  "load": {
+   "n": 7,
+   "median": 20.48,
+   "p95": 20.99,
+   "p99": 20.99,
+   "worst": 20.99
+  },
+  "open": {
+   "n": 7,
+   "median": 24.16,
+   "p95": 24.55,
+   "p99": 24.55,
+   "worst": 24.55
+  },
+  "first": {
+   "n": 7,
+   "median": 1.815,
+   "p95": 1.91,
+   "p99": 1.91,
+   "worst": 1.91
+  },
+  "worst": {
+   "n": 7,
+   "median": 1.25,
+   "p95": 1.315,
+   "p99": 1.315,
+   "worst": 1.315
+  },
+  "z": {
+   "n": 7,
+   "median": 20.35,
+   "p95": 20.35,
+   "p99": 20.35,
+   "worst": 20.35
+  }
+ },
+ "jolt": {
+  "load": {
+   "n": 7,
+   "median": 35.96,
+   "p95": 36.55,
+   "p99": 36.55,
+   "worst": 36.55
+  },
+  "open": {
+   "n": 7,
+   "median": 1.95,
+   "p95": 2.13,
+   "p99": 2.13,
+   "worst": 2.13
+  },
+  "first": {
+   "n": 7,
+   "median": 1.525,
+   "p95": 1.6,
+   "p99": 1.6,
+   "worst": 1.6
+  },
+  "worst": {
+   "n": 7,
+   "median": 0.73,
+   "p95": 0.75,
+   "p99": 0.75,
+   "worst": 0.75
+  },
+  "z": {
+   "n": 7,
+   "median": 20.12,
+   "p95": 20.12,
+   "p99": 20.12,
+   "worst": 20.12
+  }
+ }
+}
