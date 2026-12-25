@@ -48,6 +48,22 @@ ticket.activate()   // one step: the old scene goes, with everything it alone he
 - Two scenes that ask for the same thing share one load. It is freed once, when nobody holds it.
 - A failed or cancelled preparation undoes its own steps and leaves the scene in use alone.
 
+## Stages
+
+```ts
+import {advance,begin,checkStages,resume} from 'gen-core'
+const stages=[
+  {id:'ask',events:['yes','no'],next:{no:null}},
+  {id:'find',events:['take'],targets:['rope','sail'],retry:{event:'lost',to:'ask',max:2}},
+]
+checkStages(stages)
+let state=begin(stages),what
+;[state,what]=advance(stages,state,'yes')      // what: 'next'
+const saved=JSON.stringify(state)              // later: resume(stages,JSON.parse(saved))
+```
+
+The state is plain JSON and never changes in place. Stopping halfway means forgetting it, or going back to a saved one.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -57,3 +73,4 @@ ticket.activate()   // one step: the old scene goes, with everything it alone he
 | `src/document.ts`, `src/schema.ts`, `src/references.ts` | `src/generative/validate.ts` of the game (GEN_01) | Own work |
 | `src/families.ts` | `src/generative/resolve.ts` of the game (GEN_04) | Own work |
 | `src/resources.ts`, `src/session.ts` | `src/generative/` of the game (GEN_05) | Own work |
+| `src/sequence.ts` | The idea and the rules of `src/generative/mission/bridge.ts` and `graph.ts` of the game (SZ_02), written anew | Own work |

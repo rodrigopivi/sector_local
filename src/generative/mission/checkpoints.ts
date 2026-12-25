@@ -1,4 +1,5 @@
-import { freeze, type Campaign } from './graph.ts'
+import { freeze } from 'gen-core'
+import type { Campaign } from './graph.ts'
 
 export type Completion = Readonly<{id: string, clean: boolean, evidence: readonly string[], pressure: number}>
 export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>
