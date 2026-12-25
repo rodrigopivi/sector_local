@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright-core'
+import { chromium } from '../tools/chrome.mjs'
 import { preview } from 'vite'
 
 test('plaza viewpoints and approaches', async t => {
@@ -13,7 +13,8 @@ test('plaza viewpoints and approaches', async t => {
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error'||/Invalid ShaderModule|Error while parsing|Invalid RenderPipeline/.test(m.text())) errors.push(m.text())})
   await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
-  await page.waitForSelector('canvas[data-backend]',{timeout:10000})
+  // A driver that does not know the shaders yet takes about 11 s alone (CORE_49), and other tests run beside this one.
+  await page.waitForSelector('canvas[data-backend]',{timeout:60000})
   const selector=page.locator('select')
   const slider=page.locator('input')
   const seen=new Set()

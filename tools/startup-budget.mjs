@@ -9,7 +9,7 @@
 // body bytes. An in-page observer timestamps the first usable control. The
 // report is written to STARTUP_DIR/startup-budget.json; the process exits 1
 // when a cold run exceeds STARTUP_LIMIT bytes through first control.
-import { chromium } from 'playwright-core'
+import { chromium } from './chrome.mjs'
 import { build, preview } from 'vite'
 import { execFileSync } from 'node:child_process'
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises'

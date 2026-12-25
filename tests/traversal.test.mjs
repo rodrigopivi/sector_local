@@ -143,7 +143,7 @@ test('diagonal sprints into the four street corners leave a clear return',()=>{
 })
 
 test('Caminar accepts keyboard and touch, releases input and restores the guided tour',async t=>{
-  const {chromium}=await import('playwright-core')
+  const {chromium}=await import('../tools/chrome.mjs')
   const {preview}=await import('vite')
   const site=await preview({preview:{host:'127.0.0.1',port:0}})
   t.after(()=>site.close())

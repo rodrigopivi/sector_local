@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, rmSync } from 'node:fs'
 import { createServer as listen } from 'node:net'
-import { chromium } from 'playwright-core'
+import { chromium } from '../tools/chrome.mjs'
 import { execFileSync } from 'node:child_process'
 import { createServer, preview } from 'vite'
 

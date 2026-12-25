@@ -13,10 +13,10 @@ Blocked by: none
 
 ## Acceptance
 
-- [ ] The same pictures on both renderers, day, night and rain.
-- [ ] Memory measured before and after.
-- [ ] Run npm test.
+- [x] The same pictures on both renderers, day, night and rain.
+- [x] Memory measured before and after.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+25 December 2026, tested at `3c93db2`. [Evidence](../evidence/CORE_47/README.md). 90 of 90 pictures identical, 166 MB less graphics memory on computers. Browser tests 54 of 54, unit tests 1349 pass, 7 skipped, and `capture`, whose Chrome hung, passes 7 of 7 alone. Phones were not measured; nothing changes there.

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer as listen } from 'node:net'
-import { chromium } from 'playwright-core'
+import { chromium } from '../tools/chrome.mjs'
 import { createServer } from 'vite'
 
 // CORE_13: riding a parked bicycle in the browser, on both renderers, with

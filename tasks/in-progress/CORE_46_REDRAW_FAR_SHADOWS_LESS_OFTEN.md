@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_01, MOD_20
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: src/lighting.ts, src/shadowHold.ts, tests/core_46.test.mjs, tasks/evidence/CORE_46
 Blocked by: none
 

@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_01
 Priority: optional
-Owner: unassigned
+Owner: mason
 Writes: src/engine/animation, tests/eng_09.test.mjs, tasks/evidence/ENG_09
 Blocked by: none
 

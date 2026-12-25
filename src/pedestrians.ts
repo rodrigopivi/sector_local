@@ -244,12 +244,15 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{}),...(openedMoran?moranRoutes:{}),...(openedChili?chiliRoutes:{}),...(openedBolivar?bolivarRoutes:{}),...(openedGrau?grauRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   const held=new Set<string>()
   const spots=market?[...BENCH_SPOTS,...marketSeats]:BENCH_SPOTS
-  const seatTaken=(spot:number)=>people.some(o=>!o.gone && (o.rest?.spot===spot ||
-    (o.route!==undefined && routes[o.route]!.seat===spot && o.dir>0) || (o.role==='sit' && o.district &&
-    Math.hypot(o.x-spots[spot]!.x,o.z-spots[spot]!.z)<.2)))
+  /** On this seat, or on the way to it. */
+  const takes=(o:Person,spot:number)=>o.rest?.spot===spot ||
+    (o.route!==undefined && routes[o.route]!.seat===spot && o.dir>0) || (o.role==='sit' && o.district===true &&
+    Math.hypot(o.x-spots[spot]!.x,o.z-spots[spot]!.z)<.2)
+  const seatTaken=(spot:number)=>people.some(o=>!o.gone && takes(o,spot))
   // GEN_51: the crowd holds its seats in the record every resident uses.
   const seatId=(spot:number)=>'street.'+spot
   const places=createPlaces([...gardenPlaces,...SEATS.map((s,i)=>placeAt('crowd.'+i,s)),...spots.map((s,i)=>placeAt(seatId(i),s))])
+  const seatIds=spots.map((_,i)=>seatId(i))
   const holds=new Map<string,Reservation>()
   function hold(id:string,taken:boolean){
     const own=holds.get(id)
@@ -258,7 +261,9 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   }
   function holdSeats(){
     SEATS.forEach((s,i)=>{const p=people[WALKERS.length+i]!;hold('crowd.'+i,!p.gone && Math.hypot(p.x-s.x,p.z-s.z)<.3)})
-    spots.forEach((_,i)=>hold(seatId(i),seatTaken(i)))
+    // Most people are on their way and nowhere near a seat.
+    const some=people.filter(o=>!o.gone && (o.rest || o.role==='sit' || o.route!==undefined && routes[o.route]!.seat!==undefined))
+    spots.forEach((_,i)=>hold(seatIds[i]!,some.some(o=>takes(o,i))))
   }
   const lent=(spot:number)=>{const who=places.holder(seatId(spot));return who!==null && who!=='crowd'}
   // Continue through a shared junction onto another path when possible.
@@ -305,6 +310,28 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const people:Person[]=[]
   const guests:Guest[]=[]
   let everyone:readonly (Person|Guest)[]=people
+  // CORE_45. Who is within REACH of whom, once per step, in the order of the list. Nobody looks farther than
+  // 2.2 m or moves more than a metre in a step, so asking these few gives the same answer as asking everyone.
+  const REACH=5,around:(Person|Guest)[][]=[],index=new Map<Person,number>()
+  let xs=new Float64Array(0),zs=xs
+  const near=(p:Person)=>around[index.get(p)!]!
+  function gather(){
+    const n=everyone.length
+    if(xs.length<n){xs=new Float64Array(n);zs=new Float64Array(n)}
+    for(let i=0;i<n;i++){
+      const o=everyone[i]!
+      // NaN is near nobody.
+      xs[i]=o.gone?NaN:o.x;zs[i]=o.z
+      if(around[i])around[i]!.length=0
+      else around[i]=[]
+    }
+    for(let i=1;i<n;i++){
+      const x=xs[i]!,z=zs[i]!
+      for(let j=0;j<i;j++)if(Math.abs(xs[j]!-x)<REACH && Math.abs(zs[j]!-z)<REACH){
+        around[i]!.push(everyone[j]!);around[j]!.push(everyone[i]!)
+      }
+    }
+  }
   const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0,r=random):Person=>({id:'resident.'+people.length,role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+r()*20,phase:r()*TAU,sway:.13+r()*.12,head:0,headTarget:0,headTimer:r()*4,
     leaving:false,gone:false,leave:0,stand:0,sitting:0,stall:0,gait:createGait()})
@@ -450,15 +477,17 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){
-    return carts.every(cart=>cart===p || cart.gone || cartDistance(cart,x,z)>=.51)
+    // A pushchair reaches less than 2 m from who pushes it.
+    return carts.every(cart=>cart===p || cart.gone || Math.abs(cart.x-x)>3 || Math.abs(cart.z-z)>3 || cartDistance(cart,x,z)>=.51)
   }
   function spaceAhead(cart:Person){
     for(const d of [.6,.92,1.22]){
       const x=cart.x-Math.sin(cart.yaw)*d,z=cart.z-Math.cos(cart.yaw)*d
       if(gap(x,z)<.36 || !freeOfCarts(cart,x,z))return false
     }
-    return !everyone.some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
+    return !near(cart).some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
   }
+  people.forEach((p,i)=>index.set(p,i))
   const start=people.map(p=>({...p,gait:p.gait}))
   const byId=new Map(people.map(p=>[p.id,p]))
   const talks=talk && district?createConversations({
@@ -508,7 +537,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     let x=p.x+dx*scale,z=p.z+dz*scale
     // Crossing paths can share a corner. Slide around the other walker
     // while keeping the same per-frame travel limit.
-    for(const o of everyone){
+    for(const o of near(p)){
       if(o===p || o.gone || o.role!=='walk')continue
       const ax=x-o.x,az=z-o.z,d2=ax*ax+az*az
       if(d2>=.5*.5 || d2===0)continue
@@ -545,7 +574,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     }
     // Other walkers: follow someone going our way, step right for someone
     // coming the other way, and wait for anyone crossing in front.
-    for(const o of everyone){
+    for(const o of near(p)){
       if(o===p || 'guardian' in o && o.guardian===p || o.gone || o.role!=='walk')continue
       const dx=o.x-p.x,dz=o.z-p.z,ahead=dx*fx+dz*fz,across=Math.abs(dx*fz-dz*fx)
       if(ahead<=0 || ahead>1.6 || across>.75)continue
@@ -586,7 +615,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     if(p.pushchair){
       // Reserve braking space for the hood and front wheels.
       if(player && Math.hypot(p.x+fx*1.15-player.x,p.z+fz*1.15-player.z)<1.5)target=0
-      for(const o of everyone){
+      for(const o of near(p)){
         if(o===p || o.gone || o.role!=='walk')continue
         const dx=o.x-p.x,dz=o.z-p.z,d=dx*fx+dz*fz
         if(d>0 && d<2.05 && Math.abs(dx*fz-dz*fx)<.59){
@@ -718,7 +747,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       const u=a.x+c*side+s*behind,v=a.z-s*side+c*behind
       const score=Math.hypot(u-p.x,v-p.z)+(.72-side)*.38
       if(score>=best || gap(u,v)<.32)continue
-      if(everyone.some(o=>o!==p && o!==a && !o.gone && Math.hypot(u-o.x,v-o.z)<.54))continue
+      if(near(a).some(o=>o!==p && o!==a && !o.gone && Math.hypot(u-o.x,v-o.z)<.54))continue
       best=score;x=u;z=v
     }
     const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
@@ -726,7 +755,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     p.travel=p.speed=0
     if(step>.00001){
       const u=p.x+dx*step/d,v=p.z+dz*step/d
-      if(gap(u,v)>=.3 && freeOfCarts(p,u,v) && !everyone.some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
+      if(gap(u,v)>=.3 && freeOfCarts(p,u,v) && !near(p).some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
         p.x=u;p.z=v;p.travel=p.speed=step/dt
       }
     }
@@ -781,6 +810,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     // Missions and doors change the blocks between two steps.
     grid.update(blocks)
     everyone=guests.length?[...people,...guests]:people
+    gather()
     for(const p of people){
       if(p.gone)continue
       // An upstairs player can share a footprint with an arcade visitor.
