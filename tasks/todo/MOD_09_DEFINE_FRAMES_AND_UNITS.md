@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_02, MOD_04
 Priority: optional
 Owner: unassigned
-Writes: packages/world-builder, tests/mod_09.test.mjs, tasks/evidence/MOD_09
+Writes: packages/world-builder, tests/mod_09.test.mjs, tasks/evidence/MOD_09, package-lock.json, packages/README.md
 Blocked by: none
 
 ## Outcome

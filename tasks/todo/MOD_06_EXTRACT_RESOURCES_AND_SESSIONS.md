@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_05
 Priority: optional
 Owner: unassigned
-Writes: packages/gen-core, src/generative/resources.ts, src/generative/session.ts, tests/mod_06.test.mjs, tasks/evidence/MOD_06
+Writes: packages/gen-core, src/generative/resources.ts, src/generative/session.ts, tests/mod_06.test.mjs, tasks/evidence/MOD_06, src/cities/arequipa/visitor.ts, src/generative/city/encounter.ts, src/generative/city/switcher.ts, src/generative/city/session.ts, src/generative/motion/actions/library.ts, src/generative/motion/actions/resident.ts, tests/gen_05.test.mjs, tests/gen_42.test.mjs, tests/sz_01.test.mjs, tests/mod_04.test.mjs, tasks/evidence/GEN_42, tasks/evidence/GEN_43, tasks/evidence/GEN_44, tasks/evidence/SZ_15
 Blocked by: none
 
 ## Outcome
