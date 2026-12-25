@@ -17,7 +17,8 @@ async function visit(query){
   await page.addInitScript(s=>{for(const [k,v] of Object.entries(s))localStorage.setItem(k,v)},saved)
   await page.goto(site.resolvedUrls.local[0]+query+'&quality=low')
   await page.waitForFunction(()=>window.__game?.residents.ready,null,{timeout:120000})
-  const seen=await page.evaluate(()=>{
+  const seen=await page.evaluate(async()=>{
+    for(let i=0;i<10;i++)await new Promise(requestAnimationFrame)
     const {scene,walk,residents}=__game
     return {walking:!!walk.feet,feet:walk.feet&&[walk.feet.x,walk.feet.z].map(Math.round),groups:scene.children.map(o=>o.name),people:residents.root.children.length,saved:localStorage.getItem('sector-zone.old')}
   })
