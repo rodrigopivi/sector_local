@@ -14,10 +14,30 @@ export const RIDE={boom:4.6,pitch:-.09,fov:65,fovGain:9,
   /** Seconds a manual orbit holds off trailing behind the bicycle. */
   hold:1.5}
 
+/** CORE_51. Half sizes in metres. Posts, trunks and bicycles are slim and short, benches and tables no longer than a seat. */
+const slim=.6,short=.9,seat=1.1
+const free=new WeakMap<Block,boolean>()
+function apart(a:Block,b:Block){
+  const x=b.x-a.x,z=b.z-a.z
+  const half=(k:Block,u:number,v:number)=>Math.abs(k.c*u-k.s*v)*k.w+Math.abs(k.s*u+k.c*v)*k.d
+  return [[a.c,-a.s],[a.s,a.c],[b.c,-b.s],[b.s,b.c]].some(([u,v])=>Math.abs(x*u!+z*v!)>half(a,u!,v!)+half(b,u!,v!)+.05)
+}
+/** Is this thin, or lower than `eye`, and no piece of a wall? */
+function slight(b:Block,eye:number,blocks:Block[]){
+  const long=Math.max(b.w,b.d)
+  if(long>seat || (b.top>eye && (long>=short || Math.min(b.w,b.d)>slim)))return false
+  let alone=free.get(b)
+  if(alone===undefined)free.set(b,alone=blocks.every(o=>Math.max(o.w,o.d)<=seat || apart(b,o)))
+  return alone
+}
+
 export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairClearance?:(x:number,z:number)=>number,overhead?:(p:{x:number,z:number})=>number|undefined}){
   const sight=aimCamera(camera,blocks)
   let yaw=0,pitch=-.15,distance=3.5,desired=3.5,reach=3.5
   let base:number|undefined
+  /** Seconds that the player has stood still, on foot, behind something slight. */
+  let covered=0,lastX=0,lastZ=0
+  const firm:Block[]=[],posts:Block[]=[]
   let riding:{speed:number,heading:number}|undefined,ridden=0,held=0,widened=false
   function orbit(x:number,y:number){
     yaw-=x*.005*sight.sensitivity
@@ -70,10 +90,33 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
     base=base===undefined || reduced ? feet.y : MathUtils.damp(base,feet.y,13,dt)
     if(Math.abs(base-feet.y)<.001)base=feet.y
     const target=base+aim
-    const limit=clearance(feet,x,z,distance*Math.cos(pitch),target+Math.min(0,rise),blocks)
-    // Retract immediately and ease outward after the obstruction clears.
-    reach=limit<reach || reduced ? limit : MathUtils.damp(reach,limit,9,dt)
-    if(Math.abs(reach-limit)<.001)reach=limit
+    const whole=distance*Math.cos(pitch),low=target+Math.min(0,rise)
+    let limit=clearance(feet,x,z,whole,low,blocks),goal=limit,cover=false
+    if(limit<whole){
+      firm.length=posts.length=0
+      for(const b of blocks){
+        const far=whole+b.w+b.d+.3
+        if(Math.abs(b.x-feet.x)<far && Math.abs(b.z-feet.z)<far)(slight(b,target,blocks)?posts:firm).push(b)
+      }
+      limit=goal=clearance(feet,x,z,whole,low,firm)
+      // CORE_51. Look past slight things. Come in front of one only where the camera
+      // would stand in it, or once the player has stood still behind it for a second.
+      for(let i=0;i<posts.length;i++){
+        const b=posts[i]!,front=clearance(feet,x,z,goal,low,[b])
+        if(front===goal)continue
+        const at={x:feet.x+x*goal,y:0,z:feet.z+z*goal},within=clearance(at,-x,-z,goal,low,[b])===0
+        if(b.top>target)cover=true
+        if(within || b.top>target && covered>1){goal=front;i=-1}
+      }
+    }
+    if(!cover || riding)covered=0
+    else if(covered>1 || (feet.x===lastX && feet.z===lastZ))covered+=dt
+    else covered=0
+    lastX=feet.x;lastZ=feet.z
+    // Retract from a wall immediately. Ease outward, and in front of slight things,
+    // more slowly when nothing else moves.
+    reach=reduced?goal:Math.min(limit,MathUtils.damp(reach,goal,goal>reach?9:covered>1?6:12,dt))
+    if(Math.abs(reach-goal)<.001)reach=goal
     // Look down over the shoulders in tight spaces instead of entering the head.
     const close=1-MathUtils.smoothstep(reach,.25,Math.min(2.15,distance*.85))
     const cx=feet.x+x*reach,cz=feet.z+z*reach
