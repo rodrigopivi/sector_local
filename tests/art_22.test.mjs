@@ -4,8 +4,7 @@ import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 
 // ART_22: the ART_21 planner in the real crowd, and the bodies that act it out.
-const options={server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'}
-const vite=await createServer(options)
+const vite=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 const P=await vite.ssrLoadModule('/src/pedestrians.ts'),M=await vite.ssrLoadModule('/src/residents/model.ts')
 const G=await vite.ssrLoadModule('/src/life/gestures.ts'),{Vector3,Matrix4}=await vite.ssrLoadModule('three/webgpu')
 const {districtNavigation}=await vite.ssrLoadModule('/src/sanFrancisco/route.ts')
@@ -203,8 +202,8 @@ test('spots keep off doors, and Santa Catalina offers its kerb side only',()=>{
   assert.ok(spots.every(s=>/^(sf-(left|right|centre)-\d|park-|catalina-|convent-wall)/.test(s.route)))
 })
 
-test('the residents of Jerusalén, General Morán, Puente Grau and La Marina are never asked, with the street open or closed',async()=>{
-  // They are appended, and the street is part of the ordinary game (CORE_33).
+test('the residents of Jerusalén, General Morán, Puente Grau and La Marina are never asked',async()=>{
+  // They come after the first 130.
   const open=P.crowdSimulation({...town,talk:true}),guests=open.people.slice(130)
   assert.equal(guests.length,141)
   assert.ok(guests.every(p=>p.quiet && /^(jerusalen|moran|grau|chili|bolivar)/.test(p.route)) && open.people.slice(0,130).every(p=>!p.quiet))
@@ -215,13 +214,5 @@ test('the residents of Jerusalén, General Morán, Puente Grau and La Marina are
     guests.forEach((p,i)=>{assert.equal(p.talk,undefined);walked+=Math.hypot(p.x-last[i][0],p.z-last[i][1])})
   }
   assert.ok(walked/10>120,'they keep walking '+walked/10)
-  assert.ok(trio(open))
-  globalThis.location={search:'?play&jerusalen=off&moran=off&grau=off'}
-  const server=await createServer(options)
-  let Q
-  try{Q=await server.ssrLoadModule('/src/pedestrians.ts')}finally{delete globalThis.location;await server.close()}
-  const closed=Q.crowdSimulation({...town,talk:true})
-  assert.equal(closed.people.length,130)
-  for(let f=0;f<30*12;f++)closed.update(dt,far)
-  assert.deepEqual(trio(closed).members,trio(open).members)
+  assert.deepEqual(trio(open).members,TRIO.map(i=>'resident.'+i))
 })

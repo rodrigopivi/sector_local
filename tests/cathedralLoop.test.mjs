@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 import {
-  ACCESS, DOORS, GATE, PACES, RAIL_STOP, REF_VIEWS, SPEED, START, STREETS, TOUCH_WALK,
+  ACCESS, DOORS, GATE, PACES, REF_VIEWS, SPEED, START, STREETS, TOUCH_WALK,
   keysCommand, loop, simulate, steer, wish,
 } from '../tools/cathedralLoop.mjs'
 
@@ -19,12 +19,6 @@ const {insideNave,passageName,lane}=await server.ssrLoadModule('/src/passageLayo
 const {catalinaName}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {districtName}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 await server.close()
-// The plan was made for the rail that ENV_75 took away. Look at it with Puente Grau closed.
-globalThis.location={search:'?grau=off'}
-const before=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
-const closed=await before.ssrLoadModule('/src/barriers.ts')
-await before.close()
-delete globalThis.location
 const player=([x,z])=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
 
 // The text that E or Explorar shows, as src/walk.ts composes it.
@@ -44,15 +38,14 @@ test('the door axes and rail stops agree with the Cathedral frame and the barric
       assert.ok(Math.hypot(w.x-point[0],w.z-point[1])<.01,'door '+d.local)
     }
   }
-  const rear=closed.exits.filter(e=>e.axis==='z' && e.at<-100 && e.id!=='jerusalen-4')
-  assert.equal(rear.length,1)
-  for(const {outer,inner} of [STREETS.west]){
-    const rail=rear.find(e=>e.lo===Math.min(outer,inner) && e.hi===Math.max(outer,inner))
-    assert.ok(rail,'rail between '+outer+' and '+inner)
-    // A step straight at the rail stops exactly at RAIL_STOP.
-    const from={x:(outer+inner)/2,z:-494},to={x:from.x,z:-505}
-    const f=closed.barrierLimit(from,to,radius)
-    assert.ok(Math.abs(from.z+(to.z-from.z)*f-RAIL_STOP)<.001)
+  // Puente Grau is open (ENV_75). The rails in the north stand where the streets end.
+  const rear=exits.filter(e=>e.axis==='z' && e.at<-100 && e.id!=='jerusalen-4')
+  assert.deepEqual(rear.map(e=>e.id),['tejada','jerusalen-5','catalina-3','bolivar-north'])
+  for(const {id,at,lo,hi} of rear){
+    // A step straight at the rail stops .68 m before it.
+    const from={x:(lo+hi)/2,z:at+7},to={x:from.x,z:at-4}
+    const f=barrierLimit(from,to,radius)
+    assert.ok(Math.abs(from.z+(to.z-from.z)*f-(at+.68))<.001,id)
   }
   assert.equal(barrierLimit({x:65,z:-124},{x:65,z:-135}),1)
   assert.equal(GATE.rear,lane.rear)

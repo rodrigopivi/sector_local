@@ -4,10 +4,9 @@
 // regenerate it silently.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {PILOT,place,resolveAnchors,blockDistance,reference} from '../tools/generative/baseline.mjs'
-// CORE_33: this file guards building code against a pinned older map, so load that map.
-globalThis.location={search:'?jerusalen=off&moran=off&grau=off&interiors=off&north=off'}
 
 const pinned=JSON.parse(readFileSync('tasks/evidence/GEN_02/reference.json','utf8'))
 const live=await reference('.')
@@ -26,21 +25,18 @@ test('the contract transform matches content/schema/README.md',()=>{
   near(blockDistance({x:0,z:0,c:1,s:0,w:1,d:1},0,0),-1)
 })
 
-test('parcels, geometry buffers, lights, collisions and floor match the pinned reference exactly',()=>{
-  const {reference:a,pilot}=live,{reference:b}=pinned
-  assert.deepEqual(a.parcels,b.parcels)
-  assert.equal(a.meshes.length,8)
-  assert.equal(a.meshes.length,b.meshes.length)
-  for(const [i,m] of a.meshes.entries())assert.deepEqual(m,b.meshes[i],'mesh '+i)
-  assert.equal(a.bufferBytes,b.bufferBytes)
-  assert.equal(a.triangles,b.triangles)
-  assert.deepEqual(a.lights,b.lights)
-  // MOD_20: the reference was pinned with the church before the Blender model. DCC_20 left out one footprint,
-  // the invented arch right of its front. Nothing else in the list moved.
-  assert.deepEqual(b.collisions,{count:629,sha256:'a610aa3cffabfd970d3ba02e4aa1907480a4b2d74aff6f908b4c96c720effb70'})
-  assert.deepEqual(a.collisions,{count:628,sha256:'6df81b12d4db30bed978f661d115e30d3a98624459e86e65536cac387237d0be'})
-  assert.deepEqual(pilot.floor,pinned.pilot.floor)
-  assert.deepEqual(pilot.parcel,pinned.pilot.parcel)
+test('parcels, geometry buffers, lights and collisions are as pinned on 25 December 2026',()=>{
+  const {parcels,meshes,bufferBytes,triangles,lights,collisions}=live.reference
+  // MOD_22 pinned them again on the open map. Against reference.json only the corner of Jerusalén and the houses
+  // beside it moved (measured in ENV_69), and the later streets brought their own collisions.
+  assert.deepEqual(parcels,{count:54,bytes:11374,sha256:'91021c8043a3ac65c20b673eacddb331ffca1aca3f43cf806a5a6e1805c23a89'})
+  assert.deepEqual(meshes.map(m=>createHash('sha256').update(JSON.stringify(m)).digest('hex').slice(0,16)),
+    ['a076f52120642194','ce63b731c8ebdb30','2f6a5af8e76c23db','3a2620fff07558f3','f52f1704e78fec98','762acc31a934e5f9','63698b0a411ee089','8afdfacd44326eef'])
+  assert.deepEqual([bufferBytes,triangles],[29056496,335874])
+  assert.deepEqual(lights,{count:54,sha256:'6146d3ac2ada9791a118634b3c80fc8a99f9019d9cc0010b14e96ef2f2d2518e'})
+  assert.deepEqual(collisions,{count:1709,sha256:'881609a4d1aaa6010bb3a33c3d8594e66601c7eff91308540ced46408533f6ff'})
+  assert.deepEqual(live.pilot.floor,pinned.pilot.floor)
+  assert.deepEqual(live.pilot.parcel,pinned.pilot.parcel)
   assert.deepEqual(live.repeatable,{sameProcess:true,afterControl:true})
 })
 

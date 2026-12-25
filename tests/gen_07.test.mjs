@@ -6,8 +6,6 @@ import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {createServer} from 'vite'
-// CORE_33: this file guards building code against a pinned older map, so load that map.
-globalThis.location={search:'?jerusalen=off&moran=off&grau=off&interiors=off&north=off'}
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},
   optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_07/test-cache',logLevel:'error'})
@@ -177,7 +175,8 @@ test('existing pedestrians are unchanged (fingerprints from 18e42f2)',()=>{
      "469c7f706cfb6899e44f8b0d670597c1441a3b977590e82b7530f18c1d59db52",
      "9e753544b80c391035e7d1f516d7dcd6f8033ed91178b60f198bc08e880032fa",
      "b502dd5fa498b45004ef2f0e9278d82613740c1e2a209b717ee42c4bbcd5b9ac"]}
-  const crowd=P.crowdSimulation({market:true,west:true}).people.map(p=>p.look)
+  // The streets opened later added their people after these (ENV_69 to ENV_87).
+  const crowd=P.crowdSimulation({market:true,west:true}).people.slice(0,pinned.people).map(p=>p.look)
   assert.equal(crowd.length,pinned.people)
   assert.equal(sha(JSON.stringify(L.looks(130,10))),pinned.looks)
   assert.equal(sha(JSON.stringify(crowd)),pinned.crowd)
