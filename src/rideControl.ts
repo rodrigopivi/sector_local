@@ -10,7 +10,7 @@ import { bicycleMaterial, bicycleModel, showParked } from './vehicles/bicycleMod
 import { KICKSTAND_LEAN, parkedBicycles, parkedBlock, type ParkedBicycle } from './vehicles/parking'
 import type { RideControls, Vehicle, VehicleState } from './vehicles/types'
 import { currentThreshold, groundSampler, type Block } from './traversal'
-import { besideOffset, createRider, type RiderPose } from './riding'
+import { besideOffset, createRider, TIMING, type RiderPose } from './riding'
 import type { protagonist } from './protagonist'
 
 type Actor=ReturnType<typeof protagonist>
@@ -23,6 +23,8 @@ export const REACH=1.6
  * covers walking the bicycle backwards with the brake held.
  */
 const STOPPED=.6
+/** Seconds to ease into getting on, and out of getting off (ANIM_11). */
+const EASE=.25
 
 interface Bike{
   spec:ParkedBicycle
@@ -35,6 +37,7 @@ interface Bike{
 }
 
 const right=(yaw:number)=>({x:Math.cos(yaw),z:-Math.sin(yaw)})
+const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 const sameBlock=(a:Block,b:Block)=>Math.abs(a.x-b.x)<1e-6 && Math.abs(a.z-b.z)<1e-6 && Math.abs(a.c-b.c)<1e-6 && Math.abs(a.s-b.s)<1e-6
 
 export function createRideControl(scene:Scene){
@@ -49,7 +52,7 @@ export function createRideControl(scene:Scene){
   })
   for(const b of bikes)b.y=ground(b)??.055
   let blocks:Block[]=[]
-  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,shift:{x:number,z:number},clock:number}|undefined
+  let active:{bike:Bike,vehicle:Vehicle,rider:ReturnType<typeof createRider>,from:Feet,turn:number,shift:{x:number,z:number},clock:number,tilt:number,swing:number}|undefined
 
   function parkedMesh(id:string){
     let found:Object3D|undefined
@@ -127,7 +130,8 @@ export function createRideControl(scene:Scene){
     // collider; the vehicle steps it clear (VEH_02). Roll the bicycle and the
     // rider out to there through the mount clip instead of jumping.
     const shift={x:bike.x-vehicle.state.x,z:bike.z-vehicle.state.z}
-    active={bike,vehicle,rider,from:{x:feet.x-at.x,y:feet.y-vehicle.state.y,z:feet.z-at.z},shift,clock:0}
+    active={bike,vehicle,rider,from:{x:feet.x-at.x,y:feet.y-vehicle.state.y,z:feet.z-at.z},
+      turn:wrap(actor.root.rotation.y-bike.yaw),shift,clock:0,tilt:0,swing:0}
     if(!bike.moved)setHomeVisible(bike,false)
     ensureModel(bike)
     actor.reset()
@@ -139,10 +143,32 @@ export function createRideControl(scene:Scene){
     if(!active || active.rider.phase!=='riding')return 'none'
     const {vehicle,rider}=active,s=vehicle.state
     if(Math.abs(s.speed)>STOPPED || rider.seated>0)return 'moving'
-    if(!rider.dismount())return 'moving'
+    // Get off on the other side of the frame if something stands on this one.
+    if(!landing(vehicle,rider.side).clear && landing(vehicle,-rider.side as -1|1).clear){
+      active.rider=createRider()
+      active.rider.mount(-rider.side as -1|1)
+      const tilt=active.tilt-active.rider.update(TIMING.mount,{state:s,reduced:true})!.roll
+      // The feet change places: ease that and the bicycle's tilt as in getting on.
+      Object.assign(active,{from:{x:0,y:0,z:0},turn:0,swing:tilt,clock:0})
+    }
+    if(!active.rider.dismount())return 'moving'
     // Hold the bicycle still for the clip.
     vehicle.place(s.x,s.z,s.yaw)
     return 'ok'
+  }
+
+  /** Where the clip leaves the walker on one side, and whether there is room. */
+  function landing(vehicle:Vehicle,side:-1|1){
+    const s=vehicle.state,r=right(s.yaw),off=besideOffset()
+    const spot={x:s.x+r.x*side*off,z:s.z+r.z*side*off}
+    // Step off there if a walker can stand (a kerb up to the walker's own
+    // step height is fine).
+    const level=ground(spot)
+    const clear=level!==undefined && Math.abs(level-s.y)<=.25 && blocks.every(b=>{
+      const dx=spot.x-b.x,dz=spot.z-b.z,u=dx*b.c-dz*b.s,v=dx*b.s+dz*b.c
+      return Math.abs(u)>b.w+.3 || Math.abs(v)>b.d+.3 || s.y>=b.top
+    })
+    return {spot,clear}
   }
 
   /** Leave the bicycle where it is, on its kickstand. Returns where the walker stands. */
@@ -154,17 +180,8 @@ export function createRideControl(scene:Scene){
     bike.moved=true
     blocks.push(bike.block)
     standModel(bike)
-    const side=rider.side,r=right(s.yaw),off=besideOffset()
-    const spot={x:s.x+r.x*side*off,z:s.z+r.z*side*off}
-    // Prefer the dismount side; fall back to wherever beside() finds room.
-    const free=vehicle.beside()
-    // Step off where the clip ends if a walker can stand there (a kerb up to
-    // the walker's own step height is fine); otherwise wherever beside() finds room.
-    const level=ground(spot)
-    const clear=level!==undefined && Math.abs(level-s.y)<=.25 && blocks.every(b=>{
-      const dx=spot.x-b.x,dz=spot.z-b.z,u=dx*b.c-dz*b.s,v=dx*b.s+dz*b.c
-      return Math.abs(u)>b.w+.3 || Math.abs(v)>b.d+.3 || s.y>=b.top
-    })
+    // The side of the clip; otherwise wherever beside() finds room.
+    const {spot,clear}=landing(vehicle,rider.side),free=vehicle.beside()
     active=undefined
     const at=clear?spot:free??spot
     return {x:at.x,y:ground(at)??s.y,z:at.z,yaw:s.yaw}
@@ -203,20 +220,28 @@ export function createRideControl(scene:Scene){
     const pose=rider.update(dt,{state:s,reduced})
     if(!pose)return {off:park()}
     active.clock+=dt
+    // Ease from the pose before, where the player stood and the way they faced,
+    // over 0.25 s. At the end of getting off, ease into the stance on foot.
+    const k=smooth(1-active.clock/EASE)
+    const settle=rider.phase==='mounting' || rider.phase==='riding'?0:smooth(1-rider.progress*TIMING.dismount/EASE)
+    pose.roll+=active.swing*k
+    active.tilt=pose.roll
     const out=rider.phase==='mounting'?1-smooth(rider.progress):0
     const sx=active.shift.x*out,sz=active.shift.z*out
     place(bike,s,pose,sx,sz)
     actor.root.position.set(s.x+sx,s.y,s.z+sz)
     actor.root.rotation.y=s.yaw
-    // Ease from where the player stood to the mount point over 0.25 s.
-    const ease=rider.phase==='mounting'?Math.max(0,1-active.clock/.25):0
-    if(ease>0){
-      const k=ease*ease*(3-2*ease)
+    if(k>0){
       actor.root.position.x+=active.from.x*k
       actor.root.position.y+=active.from.y*k
       actor.root.position.z+=active.from.z*k
+      // Turn about the body. The root is on the bicycle, 0.7 m to its side.
+      const yaw=s.yaw+active.turn*k,a=right(s.yaw),b=right(yaw),[x,,z]=pose.hips
+      actor.root.rotation.y=yaw
+      actor.root.position.x+=(a.x-b.x)*x-(a.z-b.z)*z
+      actor.root.position.z+=(a.z-b.z)*x+(a.x-b.x)*z
     }
-    actor.ride(dt,pose,reduced)
+    actor.ride(dt,pose,reduced,k,settle)
     return {feet:{x:s.x,y:s.y,z:s.z}}
   }
   /** What to say when the bicycle points at a door that is only for people on foot. */
