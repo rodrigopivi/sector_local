@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_07, MOD_21
 Priority: optional
 Owner: mason
-Writes: src, tests, tools/generative, content/pilot, content/fixtures, content/cities/arequipa/manifest.json, public/pilot, README.md, tasks/evidence/ENG_10/mounts.mjs, tasks/evidence/MOD_22
+Writes: src, tests, tools/generative, tools/engine/profile/build.mjs, tools/cathedralLoop.mjs, content/pilot, content/fixtures, content/cities/arequipa/manifest.json, public/pilot, README.md, tasks/evidence/ENG_10/mounts.mjs, tasks/evidence/MOD_22
 Blocked by: none
 
 ## Outcome
