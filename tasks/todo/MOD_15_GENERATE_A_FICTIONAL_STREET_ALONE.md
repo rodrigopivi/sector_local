@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_08, MOD_14
 Priority: optional
 Owner: unassigned
-Writes: packages/world-builder, tools/modules/sketch, tests/mod_02.test.mjs, tests/mod_15.test.mjs, tasks/evidence/MOD_15
+Writes: packages/world-builder, tools/modules/sketch, tests/mod_02.test.mjs, tests/mod_15.test.mjs, tasks/evidence/MOD_15, packages/gen-core, tools/modules, tests/mod_04.test.mjs, tests/mod_12.test.mjs, tests/mod_13.test.mjs, tests/mod_14.test.mjs, tasks/evidence/MOD_02, tasks/evidence/MOD_12
 Blocked by: none
 
 ## Outcome
