@@ -1,7 +1,7 @@
 // Success advances in authored order. Alternatives converge at the next stage.
 // Only explicit, bounded retry edges can go backwards. The stages themselves
 // are checked and walked by gen-core. This file knows what a campaign is.
-import {checkStages,freeze} from 'gen-core'
+import {checkStages,freeze,type PackError} from 'gen-core'
 
 type Flags = Readonly<Record<string, string>>
 type Stage = {
@@ -97,7 +97,8 @@ export function compileCampaign(input: unknown): Campaign {
         check(id(r.event) && r.event !== 'skip' && r.max <= 32, 'retry')
       }
     }
-    checkStages(steps(m), '/missions/' + m.id + '/stages')
+    try { checkStages(steps(m), '/missions/' + m.id + '/stages') }
+    catch (error) { throw new Error('Invalid campaign ' + (error as PackError).at + ': ' + (error as Error).message, {cause: error}) }
   }
   return freeze(c)
 }
