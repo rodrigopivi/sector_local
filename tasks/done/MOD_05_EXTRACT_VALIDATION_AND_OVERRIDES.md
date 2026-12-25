@@ -15,12 +15,12 @@ Part of the [modularization roadmap](../MODULARIZATION.md).
 
 ## Acceptance
 
-- [ ] Preserve errors and field paths, reject invalid seeds and resource kinds, and verify callers' inputs remain unchanged.
-- [ ] Keep the game schema injectable.
-- [ ] Record the origin and licence of everything that moved. No Arequipa data, photos, characters or story in the package.
-- [ ] Remove the old copy when its last user has moved.
-- [ ] Run npm test.
+- [x] Preserve errors and field paths, reject invalid seeds and resource kinds, and verify callers' inputs remain unchanged.
+- [x] Keep the game schema injectable.
+- [x] Record the origin and licence of everything that moved. No Arequipa data, photos, characters or story in the package.
+- [x] Remove the old copy when its last user has moved.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+24 December 2026, tested on `821ed8f`. [What was made and checks](../evidence/MOD_05/README.md).
