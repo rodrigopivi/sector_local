@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: MOD_04
 Priority: optional
 Owner: iris
-Writes: packages/gen-core, src/generative/contracts.ts, src/generative/validate.ts, src/generative/resolve.ts, tests/mod_05.test.mjs, tasks/evidence/MOD_05
+Writes: packages, vite.config.js, tsconfig.json, README.md, tools/modules, tests/mod_03.test.mjs, tests/mod_04.test.mjs, tests/sz_01.test.mjs, src/generative/contracts.ts, src/generative/validate.ts, src/generative/resolve.ts, tests/mod_05.test.mjs, tasks/evidence/MOD_05
 Blocked by: none
 
 ## Outcome
