@@ -8,6 +8,8 @@
 
 [Companion roadmap — Engine improvements](ENGINE_IMPROVEMENTS.md)
 
+**The interfaces and the common format are decided in [MOD_02](evidence/MOD_02/README.md).** Where this page and that one differ, that one counts.
+
 ## Decision and first milestone
 
 Extract two reusable libraries in the existing repository. Keep both private initially. Start with **Generative Core** because its identity and resolution code already has repeatable tests. Make **Procedural World Builder** the first visual demonstration by generating a small fictional street from a portable definition.
