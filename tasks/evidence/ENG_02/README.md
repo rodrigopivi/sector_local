@@ -32,7 +32,7 @@ Laptop (Apple M4 Max, on its charger), Chrome 159 headless, 1440 × 900 at twice
 
 `tests/eng_02.test.mjs`, 12 tests with real threads of Node: 300 fast changes of place, a job that never listens, a worker that throws or leaves, answers nobody waits for, the same message twice, closing in the middle. At the end no thread is alive.
 
-`fallback.mjs` starts the built game with the worker's file refused and compares the ground on both renderers.
+[fallback.mjs](fallback.mjs) starts the built game with the worker's file refused. The game starts on both renderers, says so in the console, and every large shape in the scene has the same bytes as with the worker. After a normal start no ground worker is left ([result](fallback.json)).
 
 ## Not measured
 
