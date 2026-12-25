@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_04
 Priority: optional
-Owner: unassigned
+Owner: iris
 Writes: packages/gen-core, src/generative/contracts.ts, src/generative/validate.ts, src/generative/resolve.ts, tests/mod_05.test.mjs, tasks/evidence/MOD_05
 Blocked by: none
 
