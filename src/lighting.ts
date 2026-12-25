@@ -405,7 +405,14 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       await settled
     }catch(error){console.warn('Preparación de la primera imagen',error)}
     prepared=true
-    render(true)
+    // Some drivers end their work only when something is drawn. The player waits behind the card until two pictures follow each other quickly.
+    for(let i=0,calm=0,last=performance.now();i<60&&calm<2;i++){
+      render(true)
+      await new Promise(requestAnimationFrame)
+      const now=performance.now()
+      calm=now-last<100?calm+1:0
+      last=now
+    }
   }
   return {opening,prepare,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }
