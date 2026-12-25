@@ -8,7 +8,7 @@ import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute,Uint16BufferA
 import packed from './parts.json'
 import {parts,type PartName} from './parts'
 
-export {parts,repeat,slots,type HousePart,type PartName,type Slot} from './parts'
+export {parts,repeat,slots,type PartName} from './parts'
 export type Level='near'|'far'
 type Packed={vertices:number,triangles:number,position:string,normal:string,shade:string,index:string}
 const data=packed as Readonly<Record<string,Packed>>

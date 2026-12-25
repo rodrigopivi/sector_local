@@ -15,7 +15,7 @@ export function churchFrame(layout:SanFranciscoLayout){
   return {X,Y,Z}
 }
 export function buildForecourt(layout:SanFranciscoLayout,batch:StreetBatch,trim:BufferGeometry[],metal:BufferGeometry[]){
-  const {portal,fence}=layout.church,{X,Y,Z}=churchFrame(layout)
+  const {fence}=layout.church,{X,Y,Z}=churchFrame(layout)
   const {east,divide,south}=precinct
   // The fence stands at the top of the Zela flight (ENV_42).
   const left=divide-X,right=east-X,gate=atriumEdge-Z

@@ -15,7 +15,6 @@ import {catalinaFloor} from '../santaCatalina/layout'
 import {drawHouse,layoutOf,rules,styles,type Style} from './houses'
 import data from './lots.json'
 
-export type Lot=typeof data.lots[number]
 type Wall={x:number,z:number,nx:number,nz:number,width:number}
 type Signs=ReturnType<typeof shopSigns>
 /** Draw the existing house on a wall that may be narrower than its own. */

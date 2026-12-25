@@ -25,7 +25,7 @@ export const beds=[15,34].flatMap(x=>[-449,-462,-475].map((z,i)=>({x,z,i,side:x<
 export const buildPark:DistrictBuilder=({layout,plantTrees,garden,stone:sillar})=>{
   const group=new Group(),solids:Solid[]=[],parts:BufferGeometry[]=[],trees:Planting[]=[]
   const seats:{x:number,z:number,y:number,yaw:number}[]=[],lights:{x:number,z:number,y:number}[]=[],glass:BufferGeometry[]=[]
-  const iron=0x1f2a26,stone=0xa49781,bronze=0x3e4a3c
+  const iron=0x1f2a26,bronze=0x3e4a3c
   const stoneParts:BufferGeometry[]=[],waterParts:BufferGeometry[]=[],bronzeParts:BufferGeometry[]=[],lawnParts:BufferGeometry[]=[]
   group.name='Plaza San Francisco'
   function piece(g:BufferGeometry,x:number,h:number,z:number,color:number,into=parts){

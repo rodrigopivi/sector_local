@@ -1,5 +1,5 @@
 import {shopSigns} from '../santaCatalina/shops'
-import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial} from 'three/webgpu'
+import {BufferGeometry,Float32BufferAttribute,Group,MeshStandardMaterial} from 'three/webgpu'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {district} from '../sanFrancisco/contracts'
 import {links,gradeEnd,base} from './layout'

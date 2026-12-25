@@ -35,5 +35,3 @@ export const fronts={
   /** West side on Calle Sucre: forecourt railing, tower and long wall. */
   sucre:{from:[-174.05,-61.75],to:[-173.65,-2.65],out:[-1,0]},
 } as const
-/** Middles of the doorways, on the wall. Both doors are closed. */
-export const doors={main:{x:stand.x,z:stand.z},side:{x:-173.65,z:-30.7}} as const

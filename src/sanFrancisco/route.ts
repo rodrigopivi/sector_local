@@ -67,7 +67,7 @@ export function routeWalks(){
 // Frontage returns already reach the cross-street closures. Only the far
 // side of Zela and the west and north park boundaries need infill.
 function perimeter({stone,layout}:BuilderInput){
-  const {west,east,north,south,divide}=precinct
+  const {west,north,south,divide}=precinct
   const solids=walls.slice(frontageCount).filter(b=>
     (b.depth===1 && (b.z===south-.5 || b.z===north-.5)) || b.x===west-.5)
   const masonry=streetBatch(true),panes=streetBatch(false,true)

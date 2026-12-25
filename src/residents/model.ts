@@ -20,7 +20,6 @@ export interface Asset{name:string,kind:Kind,positions:number,verts:number,tris:
 export const ASSETS=manifest.assets as Asset[]
 export const BONES=manifest.bones as readonly string[]
 export const STATURE=manifest.stature
-export const FACE_COUNT=(manifest as {faces?:unknown[]}).faces?.length??0
 
 /** Body parameters, each 0–1 as in MakeHuman. Ancestry weights sum to at most 1; the rest is European. */
 export interface Shape{gender:number,age:number,muscle:number,weight:number,height:number,proportions:number,asian:number,african:number}

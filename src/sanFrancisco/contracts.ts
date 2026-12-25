@@ -117,9 +117,4 @@ const railStart=atriumEdge-3.5
 export const chapelZ=-474.6
 const rail=(a:number,b:number)=>({x:divide,z:(a+b)/2,width:.15,depth:a-b,top:churchLevel+1.65,yaw:0})
 export const gardenRails=[rail(railStart,chapelZ+1.8),rail(chapelZ-1.8,north+.1)]
-export const gardenRail=gardenRails[0]!
 walls.push(...gardenRails)
-export const groves=[14,33].flatMap(x=>[-449,-462,-475].map(z=>({x,z})))
-export const marker=park.memorial
-export const props:Solid[]=[...groves.map(p=>({...p,width:.6,depth:.6,top:5+gardenLevel,yaw:0})),
-  {...marker,width:1.8,depth:1.8,top:4+gardenLevel,yaw:0}]

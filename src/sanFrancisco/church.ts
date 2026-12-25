@@ -1,4 +1,4 @@
-import {Group,Mesh,MeshStandardMaterial,type BufferGeometry} from 'three/webgpu'
+import {Group,Mesh,type BufferGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {coursedStone,streetBatch} from '../streetFacade'
 import type {DistrictBuilder} from './contracts'

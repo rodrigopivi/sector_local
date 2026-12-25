@@ -483,4 +483,3 @@ export function createRider(){
     get progress(){return phase==='mounting'||phase==='dismounting'?clip:phase==='riding'?1:0},
   }
 }
-export type Rider=ReturnType<typeof createRider>

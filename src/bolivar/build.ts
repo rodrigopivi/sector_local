@@ -15,7 +15,7 @@ import {near,widths} from '../chili/layout'
 import {climbLamps,climbWalks,drawClimb,own} from '../marina/climbs'
 import {along} from '../marina/plan'
 import {villalbaEnd} from '../villalba/plan'
-import {behind,casa,climbing,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,gardenWall,height,inside,railed,start,street,walls,type Wall} from './layout'
+import {behind,casa,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,fromRoad,gardenWall,height,inside,railed,start,street,walls,type Wall} from './layout'
 
 const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)||railed(w)
 export const houses=plot('bolivar',walls,()=>undefined,plain)

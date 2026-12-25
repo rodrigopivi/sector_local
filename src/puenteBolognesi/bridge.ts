@@ -11,7 +11,7 @@ import data from './bridge.json'
 type Part={material:string,smooth:boolean,position:number[],index:number[]}
 type Place=[string,number,number,number,number,number,number]
 export * from './place'
-import {depth,openings,range,roadway,stand,toPlaza} from './place'
+import {depth,openings,stand,toPlaza} from './place'
 type Point=readonly [number,number]
 const facts=data.facts
 /** Feet of the lamps in plaza metres. y counts from the same zero as the levels. */

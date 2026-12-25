@@ -106,8 +106,7 @@ const customers=[
   {route:'passage',at:.628,dir:1},{route:'passage',at:.91,dir:-1},
 ] as const
 
-export { seeded, contrast, looks } from './residentLooks'
-export type { Look } from './residentLooks'
+export { contrast, looks } from './residentLooks'
 
 const TAU=Math.PI*2
 const facing=(dx:number,dz:number)=>Math.atan2(-dx,-dz)

@@ -19,7 +19,7 @@ import {footprints as churchSolids,railings,stand as churchDoor,type Solid} from
 import {mercedCorner,openedAgustin,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './mode'
 import {avenueStreet,near,onAvenue,widths} from '../chili/layout'
 import {along,carriage,farRail,half as wide,nearest,placed,station,treadLevel,wayLevel,ways,type Way} from '../marina/plan'
-import {bays,range,toBridge,toPlaza} from '../puenteBolognesi/place'
+import {bays,range,toPlaza} from '../puenteBolognesi/place'
 import {net,type Knot,type Line,type Wall as Front} from './net'
 
 export type Street='bolivar'|'zela-convento'|'zela-villalba'|'villalba-2'|'bolivar-2'|'villalba-3'|'ugarte-convento'|'ugarte-villalba'|'bolivar-3'|'villalba-4'|'moral-casa'|'moral-villalba'|'bolivar-4'|'villalba-5'|'agustin'|'agustin-villalba'|'sucre'|'cruzverde'|'sucre-2'|'cruzverde-2'|'bolognesi'|'bolognesi-2'|'ugarte-marina'|'moral-marina'|'agustin-marina'|'bolognesi-3'|'puente'|'estacion'
@@ -258,8 +258,6 @@ export const roofed=(x:number,z:number)=>{
   return Math.abs(side-c.side)<c.width/2+.2&&Math.abs(out-c.out)<c.deep/2+.2
 }
 export const bolivarFloor=(x:number,z:number)=>inside(x,z)?height(x,z):inCasa(x,z)?casaLevel:inCourt(x,z)?courtLevel:undefined
-/** Places on the bridge, over the bank and La Marina. */
-export const onBridge=(x:number,z:number)=>openedMarina&&x<-476.4&&z>40&&z<62&&inside(x,z)
 export const bolivarName=(x:number,z:number)=>inside(x,z)?grid.street(x,z).name:inCasa(x,z)?'Casa del Moral':inCourt(x,z)?'San Agustín':undefined
 /** For rain, also over the last metres of Zela at Santa Catalina, where no wall crosses it. */
 export function clearance(x:number,z:number){

@@ -1,6 +1,6 @@
 import {openedGrau} from '../grau/mode'
 import {shopSigns} from '../santaCatalina/shops'
-import {BoxGeometry,BufferGeometry,CylinderGeometry,Float32BufferAttribute,Group,Mesh,
+import {BoxGeometry,BufferGeometry,CylinderGeometry,Group,Mesh,
   MeshStandardMaterial,SphereGeometry,TorusGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {tintedPart,type Broadleaf} from '../broadleaf'

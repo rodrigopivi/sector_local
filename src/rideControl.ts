@@ -261,4 +261,3 @@ export function createRideControl(scene:Scene){
     get moved(){return bikes.filter(b=>b.moved).map(b=>({id:b.spec.id,x:b.x,z:b.z,yaw:b.yaw}))},
   }
 }
-export type RideControl=ReturnType<typeof createRideControl>

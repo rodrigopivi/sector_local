@@ -7,7 +7,7 @@
 import {ShapeUtils,Vector2} from 'three/webgpu'
 import {parts,partGeometry,repeat,type Level,type PartName} from './index'
 import type {Form,StreetBatch} from '../streetFacade'
-import {cornice,elevation,plinth,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
+import {cornice,elevation,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
 
 const forms=new Map<PartName,Form>()
 /** Parts laid end to end. Faces between two lengths are never seen, so they are left out and endCaps closes the run. */
@@ -68,7 +68,7 @@ export function endCaps(name:PartName){
 }
 
 const iron=0x292929,basalt=0x4b4846,white=0xfbf6ec,black=0x30231f,terracotta=0xb5694a,post=0x3a2b28
-const oak=0x67402c,walnut=0x563e30,pale=0xe0d8c9
+const oak=0x67402c,pale=0xe0d8c9
 /** After zela and catalina. */
 const shutters=[0x5b4032,0x5c2626,0x5a2f22]
 const flush:Ends={start:'flush',end:'flush',inset:0}
