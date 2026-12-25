@@ -10,6 +10,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "paths": {"gen-core": ["./packages/gen-core/src/index.ts"]},
     "types": ["vite/client", "@webgpu/types"]
   },
   "include": ["src"]
