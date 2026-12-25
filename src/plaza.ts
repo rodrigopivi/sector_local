@@ -67,8 +67,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     if (!batches.has(shape)) batches.set(shape,[])
     batches.get(shape)!.push({matrix:local.matrix.clone().premultiply(origin.matrix),color:new Color(tint)})
   }
-  // ENG_02. Cut beside the page from the first moment, so it is ready when the streets are built.
-  const cutting=openedBolivar?import('./bolivar/cutting').then(m=>m.cutBeside()):undefined
+  // ENG_02, ENG_08. Cut beside the page from the first moment, so it is ready when the streets are built.
+  const cutting=openedChili?Promise.all([import('./bolivar/cutting'),import('./chili/build')]).then(([m,{avenuePaint}])=>m.cutBeside(avenuePaint,openedBolivar)):undefined
   const slabs=slabPaving()
   function pavedSurface(g:BufferGeometry,/** The geometry brings its own measure. */own=false){
     const p=g.getAttribute('position'),uv=g.getAttribute('uv')
@@ -149,7 +149,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   if(jerusalen)scene.add(jerusalen.group)
   if(moran)scene.add(moran.group)
   if(grau)scene.add(grau.group)
-  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
+  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(await (await cutting)?.avenue),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
   if(arch&&south){
     riverside.push(arch.bridge(sillar,south.bridgeLevel),south.marinaSouth())
   }
@@ -254,7 +254,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
   if(west2){
-    const {walks,road:ground,climbs}=west2.bolivarPaving(await cutting)
+    const {walks,road:ground,climbs}=west2.bolivarPaving(await (await cutting)?.ground)
     pavedSurface(walks)
     if(climbs)pavedSurface(climbs,true)
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
