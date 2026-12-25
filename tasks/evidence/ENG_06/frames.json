@@ -1,0 +1,76 @@
+{
+ "standing, plaza": {
+  "before": [
+   {"pair": 1, "work": [7.7, 9.8, 10.2, 10.6], "people": 5.2, "player": 0.1, "kBPerFrame": 10549.5, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [7.6, 9.4, 9.7, 10.2], "people": 5.4, "player": 0.1, "kBPerFrame": 10616.7, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [7.5, 9.3, 9.7, 10.4], "people": 5.2, "player": 0.1, "kBPerFrame": 10538.4, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [7.5, 9.4, 9.7, 10.1], "people": 5.2, "player": 0.1, "kBPerFrame": 10559.4, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [7.6, 9.4, 9.8, 10.5], "people": 5.4, "player": 0.1, "kBPerFrame": 10603.5, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [7.7, 9.5, 9.9, 10.4], "people": 5.5, "player": 0.1, "kBPerFrame": 10592.8, "over20": 0, "longest": 16.8}],
+  "now": [
+   {"pair": 1, "work": [5.7, 7.6, 8, 8.8], "people": 3.3, "player": 0.1, "kBPerFrame": 5773.3, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [5.7, 7.6, 8, 9], "people": 3.1, "player": 0.2, "kBPerFrame": 5761.5, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [5.7, 7.7, 8, 8.7], "people": 3.4, "player": 0.1, "kBPerFrame": 5773.9, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [5.7, 7.7, 8.1, 9.3], "people": 3.4, "player": 0.1, "kBPerFrame": 5800.5, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [5.7, 7.7, 8, 8.7], "people": 3.3, "player": 0.2, "kBPerFrame": 5742.8, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [5.7, 7.6, 8.3, 9.2], "people": 3.4, "player": 0.1, "kBPerFrame": 5770.3, "over20": 0, "longest": 16.8}]},
+ "walking, plaza": {
+  "before": [
+   {"pair": 1, "work": [10.5, 11.2, 14.1, 14.8], "people": 5.2, "player": 0.2, "kBPerFrame": 10327.7, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [9.7, 10.3, 13.5, 14.2], "people": 4.9, "player": 0.1, "kBPerFrame": 10423.4, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [9.5, 10.1, 13.5, 14.3], "people": 4.8, "player": 0.1, "kBPerFrame": 10401, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [9.9, 10.6, 13.6, 14.6], "people": 5, "player": 0.1, "kBPerFrame": 10381.9, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [9.9, 10.6, 13.6, 14.6], "people": 5, "player": 0.2, "kBPerFrame": 10353.4, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [10.2, 10.8, 13.6, 14.7], "people": 5.2, "player": 0.2, "kBPerFrame": 10366, "over20": 0, "longest": 16.8}],
+  "now": [
+   {"pair": 1, "work": [7.8, 8.3, 11.6, 12], "people": 2.9, "player": 0.1, "kBPerFrame": 5575.8, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [15.7, 17.3, 23.9, 24.7], "people": 6.2, "player": 0.3, "kBPerFrame": 5558.6, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [7.7, 8.3, 11.6, 12.2], "people": 2.9, "player": 0.2, "kBPerFrame": 5533.5, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [7.7, 8.3, 11.5, 12.3], "people": 2.9, "player": 0.1, "kBPerFrame": 5562, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [7.7, 8.3, 11.9, 12.3], "people": 2.9, "player": 0.2, "kBPerFrame": 5525.1, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [7.8, 8.3, 11.4, 12.6], "people": 3, "player": 0.2, "kBPerFrame": 5535.8, "over20": 0, "longest": 16.8}]},
+ "standing, Jerusalén": {
+  "before": [
+   {"pair": 1, "work": [7.5, 8.5, 8.9, 9.5], "people": 5.3, "player": 0.1, "kBPerFrame": 10213.8, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [7.2, 8.2, 8.7, 9], "people": 5.3, "player": 0.1, "kBPerFrame": 10219.5, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [7, 7.9, 8.2, 9.1], "people": 5.2, "player": 0.1, "kBPerFrame": 10203.2, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [7.1, 8, 8.5, 9.4], "people": 5.2, "player": 0.1, "kBPerFrame": 10243.5, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [7.4, 8.2, 8.8, 9.3], "people": 5.5, "player": 0.1, "kBPerFrame": 10163.2, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [7.3, 8.2, 8.6, 9.1], "people": 5.4, "player": 0.1, "kBPerFrame": 10179.3, "over20": 0, "longest": 16.8}],
+  "now": [
+   {"pair": 1, "work": [5.3, 6.2, 6.7, 8], "people": 3.1, "player": 0.1, "kBPerFrame": 5394.2, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [9.2, 10.7, 11.9, 13.4], "people": 5.6, "player": 0.2, "kBPerFrame": 5435.7, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [5.4, 6.4, 6.8, 7.6], "people": 3.4, "player": 0.1, "kBPerFrame": 5433.5, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [5.4, 6.4, 6.9, 7.3], "people": 3.4, "player": 0.1, "kBPerFrame": 5359.9, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [5.4, 6.4, 6.8, 7.6], "people": 3.3, "player": 0.1, "kBPerFrame": 5393.9, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [5.4, 6.4, 6.9, 7], "people": 3.5, "player": 0.1, "kBPerFrame": 5438.5, "over20": 0, "longest": 16.8}]},
+ "walking, Jerusalén": {
+  "before": [
+   {"pair": 1, "work": [8.3, 8.7, 9.4, 12.2], "people": 5.2, "player": 0.1, "kBPerFrame": 10429.6, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [8, 8.5, 9.1, 14.3], "people": 5.2, "player": 0.1, "kBPerFrame": 10509.5, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [7.8, 8.2, 8.8, 11.7], "people": 5, "player": 0.1, "kBPerFrame": 10431.8, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [8, 8.6, 9.3, 11.9], "people": 5.1, "player": 0.1, "kBPerFrame": 10440.8, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [8.1, 8.7, 9.4, 11.6], "people": 5.2, "player": 0.1, "kBPerFrame": 10504.6, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [8, 8.5, 9.1, 14.7], "people": 5.2, "player": 0.1, "kBPerFrame": 10464.9, "over20": 0, "longest": 16.8}],
+  "now": [
+   {"pair": 1, "work": [6.3, 6.7, 7.8, 10.8], "people": 3.3, "player": 0.1, "kBPerFrame": 5674.4, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [10.1, 11.1, 11.9, 17], "people": 5.1, "player": 0.2, "kBPerFrame": 5687.7, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [6.2, 6.6, 7.1, 10.5], "people": 3.3, "player": 0.1, "kBPerFrame": 5676.4, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [6.2, 6.7, 7.5, 11.1], "people": 3.3, "player": 0.1, "kBPerFrame": 5633.8, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [6.3, 6.8, 7.8, 10.7], "people": 3.3, "player": 0.2, "kBPerFrame": 5728.8, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [6.3, 6.7, 7.2, 10.6], "people": 3.4, "player": 0.1, "kBPerFrame": 5690.4, "over20": 0, "longest": 16.8}]},
+ "riding, plaza": {
+  "before": [
+   {"pair": 1, "work": [10.3, 11.1, 15.9, 25.6], "people": 5.1, "player": 0.7, "kBPerFrame": 11485.8, "over20": 1, "longest": 149.9},
+   {"pair": 2, "work": [9.8, 10.3, 14.4, 23.8], "people": 5, "player": 0.7, "kBPerFrame": 11795.2, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [9.9, 10.6, 14.7, 23.9], "people": 4.8, "player": 0.7, "kBPerFrame": 11460.2, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [9.9, 10.7, 14.1, 24.1], "people": 4.9, "player": 0.7, "kBPerFrame": 11405.9, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [10.3, 11.4, 15.4, 23.7], "people": 5.2, "player": 0.7, "kBPerFrame": 11366.3, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [10.1, 10.7, 14.3, 24.3], "people": 5.1, "player": 0.7, "kBPerFrame": 11302.5, "over20": 0, "longest": 16.8}],
+  "now": [
+   {"pair": 1, "work": [7.4, 8, 12.1, 22], "people": 3, "player": 0.2, "kBPerFrame": 5412.8, "over20": 0, "longest": 16.8},
+   {"pair": 2, "work": [12.2, 14.1, 15, 21.3], "people": 4.4, "player": 0.4, "kBPerFrame": 5999.6, "over20": 0, "longest": 16.8},
+   {"pair": 3, "work": [7.4, 8, 12.2, 22.6], "people": 3, "player": 0.2, "kBPerFrame": 5712.4, "over20": 0, "longest": 16.8},
+   {"pair": 4, "work": [7.4, 7.9, 11.8, 22.7], "people": 3, "player": 0.2, "kBPerFrame": 5582.5, "over20": 0, "longest": 16.8},
+   {"pair": 5, "work": [7.5, 8.1, 12.2, 21.9], "people": 3, "player": 0.2, "kBPerFrame": 5533.6, "over20": 0, "longest": 16.8},
+   {"pair": 6, "work": [7.5, 8, 12.6, 21.8], "people": 3.1, "player": 0.2, "kBPerFrame": 5560.1, "over20": 1, "longest": 166.6}]}}

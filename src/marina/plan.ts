@@ -189,3 +189,5 @@ export const bends=(way:Way)=>pieces[way].slice(1).map(q=>q.s)
 
 /** The forecourt of the service station on the corner of San Agustín and La Marina, a wide opening south of the street. ESTIMATED from the pictures. */
 export const station={from:[-424,-74],to:[-429.5,-43],half:12.5} as const
+/** Metres along a climb where its new road begins, past the corners of Villalba and Cruz Verde. */
+export const first=8
