@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_02, ENG_03
 Priority: optional
-Owner: unassigned
+Owner: smith
 Writes: src/engine/navigation, tools/engine/navigation, package.json, package-lock.json, tests/eng_04.test.mjs, tasks/evidence/ENG_04
 Blocked by: none
 
