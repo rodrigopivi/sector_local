@@ -23,4 +23,4 @@ Part of the [engine roadmap](../ENGINE_IMPROVEMENTS.md).
 
 ## Evidence and handoff
 
-25 December 2026, measured on `016168a`. **Rejected.** [Numbers and reasons](../evidence/ENG_07/README.md). It saves 4.9 % of the triangles of the Cathedral and 1.3 % of its download. No game code changed, so there is no test file. One finding is worth following: [CORE_50](../todo/CORE_50_STORE_THE_CATHEDRAL_SMALLER.md). In npm test one browser test failed, "player moves", known from main.
+25 December 2026, measured on `016168a`. **Rejected.** [Numbers and reasons](../evidence/ENG_07/README.md). It saves 4.9 % of the triangles of the Cathedral and 1.3 % of its download. No game code changed, so there is no test file. One finding is worth following: [CORE_50](../done/CORE_50_STORE_THE_CATHEDRAL_SMALLER.md). In npm test one browser test failed, "player moves", known from main.
