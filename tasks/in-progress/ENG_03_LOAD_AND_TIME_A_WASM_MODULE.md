@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_01, ENG_02
 Priority: optional
-Owner: unassigned
+Owner: smith
 Writes: src/engine/wasm, tools/engine/wasm, tests/eng_03.test.mjs, tasks/evidence/ENG_03
 Blocked by: none
 
