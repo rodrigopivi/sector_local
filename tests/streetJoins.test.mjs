@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {createServer} from 'vite'
 import {Mesh,MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 
@@ -8,7 +10,7 @@ import {Mesh,MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 const {cathedral:frame,groundSampler,passageFloor}=await load('traversal')
-const {basilica}=await load('cathedralModel/basilica')
+const {basilica}=await load('cathedralModel/basilica'),{named}=await load('cathedralModel/cathedral'),{unpack}=await load('cathedralModel/packed')
 const {cobbles,cathedralPaving,passagePaving}=await load('terraces')
 const {sidewalkPaving}=await load('passageDining')
 const {lane,sidewalks,streetLevel,mouthEnd,cornerWraps,cornerWrap}=await load('passageLayout')
@@ -54,7 +56,7 @@ test('Calle San Francisco keeps its cobbles, curbs and sidewalks through the pas
 })
 
 test('the Cathedral floor stays under the platform and its end footings reach the plaza',()=>{
-  const {root}=basilica(stone)
+  const {root}=basilica(stone,unpack(named,new Uint8Array(gunzipSync(readFileSync('src/cathedralModel/cathedral.bin'))).buffer))
   root.position.y=cathedralLift
   root.updateMatrixWorld(true)
   const deck=basilicaSteps[0]

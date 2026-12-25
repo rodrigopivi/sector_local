@@ -34,5 +34,8 @@ export function unpack(named:Record<string,Named>,file:ArrayBuffer):Parts{
 export async function loadShapes(named:Record<string,Named>,url:string){
   const response=await fetch(url)
   if(!response.ok)throw Error(url+' HTTP '+response.status)
-  return unpack(named,await new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+  const file=await new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().catch(cause=>{
+    throw Error(url+' is cut or damaged',{cause})
+  })
+  return unpack(named,file)
 }

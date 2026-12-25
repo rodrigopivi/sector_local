@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {createServer} from 'vite'
 import {MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 
@@ -12,6 +14,7 @@ const {frontage,stairPlan}=await server.ssrLoadModule('/src/portalStairs.ts')
 const {lane,approaches}=await server.ssrLoadModule('/src/passageLayout.ts')
 const {bayLayout}=await server.ssrLoadModule('/src/bays.ts')
 const {basilica}=await server.ssrLoadModule('/src/cathedralModel/basilica.ts')
+const {named}=await server.ssrLoadModule('/src/cathedralModel/cathedral.ts'),{unpack}=await server.ssrLoadModule('/src/cathedralModel/packed.ts')
 await server.close()
 delete globalThis.location
 const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
@@ -115,7 +118,7 @@ test('street plinths, restaurant ends and rear doorway have unique exterior face
 
 test('both Cathedral side arches support every projecting column down to pavement',()=>{
   const length=frontage('Cathedral').length
-  const {root}=basilica(stone)
+  const {root}=basilica(stone,unpack(named,new Uint8Array(gunzipSync(readFileSync('src/cathedralModel/cathedral.bin'))).buffer))
   root.updateMatrixWorld()
   for(const s of [-1,1])for(const a of [-1,1])for(const b of [-1,1])for(const c of [-1,1]){
     const z=7.65-s*(a*6.05+b*.82)

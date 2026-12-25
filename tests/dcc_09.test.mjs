@@ -1,14 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {createServer} from 'vite'
 const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'})
 const load=n=>vite.ssrLoadModule(n)
-const {cathedralModel,parts,places,shared,matrix}=await load('/src/cathedralModel/cathedral.ts')
+const {cathedralModel,named,places,shared,matrix}=await load('/src/cathedralModel/cathedral.ts'),{unpack}=await load('/src/cathedralModel/packed.ts')
+const parts=unpack(named,new Uint8Array(gunzipSync(readFileSync('src/cathedralModel/cathedral.bin'))).buffer)
 const {cathedralLift,cathedralDeck,apron}=await load('/src/elevations.ts')
 const {MeshStandardMaterial,Texture,Raycaster,Vector3,FrontSide,DoubleSide}=await load('three/webgpu')
 test.after(()=>vite.close())
-const map=new Texture(),{root,updateDetail}=cathedralModel(new MeshStandardMaterial({map,normalMap:map,roughnessMap:map}))
+const map=new Texture(),{root,updateDetail}=cathedralModel(new MeshStandardMaterial({map,normalMap:map,roughnessMap:map}),parts)
 root.updateMatrixWorld(true)
 const drop=cathedralLift+.05,doors=[[-38,2.02],[0,2.41],[38,2.02]]
 /** Corners of everything the root draws, copies included. */
@@ -99,7 +101,8 @@ test('budgets',()=>{
   assert.ok(near<=8&&far<=7,`${near} ${far}`)
   // Today's outside draws 282,660 at every distance and holds 37.3 MB.
   assert.ok(close<230000&&distant<180000,`${close} ${distant}`)
-  assert.ok(readFileSync(new URL('../src/cathedralModel/cathedral.json',import.meta.url)).length<1e6)
+  // CORE_50 took the shapes out of the JSON. Both files together, as they lie in the project.
+  assert.ok(['json','bin'].reduce((sum,kind)=>sum+readFileSync(new URL('../src/cathedralModel/cathedral.'+kind,import.meta.url)).length,0)<2e5)
   assert.equal(new Set(root.children.map(m=>m.material)).size,1)
 })
 test('small detail rests from afar, and every great capital stays',()=>{
