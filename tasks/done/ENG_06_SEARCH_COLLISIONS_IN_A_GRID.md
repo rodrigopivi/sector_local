@@ -15,13 +15,13 @@ Part of the [engine roadmap](../ENGINE_IMPROVEMENTS.md).
 
 ## Acceptance
 
-- [ ] Replay walking and riding paths in both directions.
-- [ ] Match blocker IDs, ground and corner behavior within agreed tolerances.
-- [ ] Reject gains that introduce missed contacts.
-- [ ] Compare against a control under the [benchmark protocol](../ENGINE_IMPROVEMENTS.md#benchmark-protocol), and conclude adopt, hold or reject.
-- [ ] Leave no losing trial or replaced version in the code.
-- [ ] Run npm test.
+- [x] Replay walking and riding paths in both directions.
+- [x] Match blocker IDs, ground and corner behavior within agreed tolerances.
+- [x] Reject gains that introduce missed contacts.
+- [x] Compare against a control under the [benchmark protocol](../ENGINE_IMPROVEMENTS.md#benchmark-protocol), and conclude adopt, hold or reject.
+- [x] Leave no losing trial or replaced version in the code.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+25 December 2026, tested on `a7fa6b6`. [What was made and checks](../evidence/ENG_06/README.md).

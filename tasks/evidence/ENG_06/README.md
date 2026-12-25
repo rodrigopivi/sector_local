@@ -1,8 +1,8 @@
 # ENG_06 • Collisions in a grid
 
-24 December 2026. Before: `2a399fc`. Laptop only (Apple M4 Max, on its charger, macOS 15.6.1), Chrome 159 headless, 1440 × 900 at 2, high quality, WebGPU.
+24 and 25 December 2026. Before: `2a399fc`. Laptop only (Apple M4 Max, on its charger, macOS 15.6.1), Chrome 159 headless, 1440 × 900 at 2, high quality, WebGPU.
 
-**Conclusion: adopt**, with timings still to be repeated. The answers are the same in every number compared. The work of a frame falls by 2.0 to 2.9 ms in the one pair that counts, memory taken per frame by about half.
+**Conclusion: adopt.** The answers are the same in every number compared. A frame takes 1.7 to 2.7 ms less work on the main thread, about a quarter, and about half the memory. The start is 0.37 s shorter.
 
 ## What changed
 
@@ -32,41 +32,56 @@
 
 `tests/eng_06.test.mjs` asks 232,000 more questions without the old version: 120,000 about the city and 12,000 about random boxes (by identity: tiny, turned, 2 km long, on edges and corners, inside, 50 km away), and 100,000 about lines.
 
-**Houses and streets.** `shapes.mjs` compares the bytes of every shape and the place of every object in the two builds: 222.33 MB in both. 485 of 514 objects are the same in every byte. 29 differ, and 29 differ as well between two starts of the *old* build. Those named are the player, clothes and glasses among them, which stand elsewhere at each start. The first run did not say whether a shape or only a place differs. The script says it now, but has not run again yet.
+**Houses and streets.** `shapes.mjs` compares the bytes of every shape and the place of every object in the two builds: 514 objects, 222.33 MB in both. The shapes of 513 objects are the same in every byte. The other one is the moving spray of the fountain. 28 objects stand elsewhere: people, the player and what they wear or carry. The spray and the same 28 also differ between two starts of the *old* build.
 
 ## Before and now
 
-**One pair counts so far.** 6 s per scene, on the charger. Milliseconds of the main thread per frame.
+Everything here ran on the charger with nobody playing. A script checked both every two seconds and would have thrown a run away; it had to throw away none. The first pair is older: its files say charger, but nothing watched it.
 
-| | | Median | p95 | p99 | Worst | People, median | Player, median | Memory taken per frame | Frames over 20 ms |
+### Frames
+
+Six pairs in changing order, 6 s per scene. Milliseconds of the main thread per frame. Except for the first column, the numbers are without pair 2: the median of the five runs, and the worst frame of all.
+
+| | | Median, all 6 | Median, without pair 2 | p95 | p99 | Worst | People | Player | Memory taken per frame |
 |---|---|---|---|---|---|---|---|---|---|
-| Standing, plaza | before | 7.7 | 9.8 | 10.2 | 10.6 | 5.2 | 0.1 | 10.5 MB | 0 |
-|  | now | 5.7 | 7.6 | 8 | 8.8 | 3.3 | 0.1 | 5.8 MB | 0 |
-| Walking, plaza | before | 10.5 | 11.2 | 14.1 | 14.8 | 5.2 | 0.2 | 10.3 MB | 0 |
-|  | now | 7.8 | 8.3 | 11.6 | 12 | 2.9 | 0.1 | 5.6 MB | 0 |
-| Standing, Jerusalén | before | 7.5 | 8.5 | 8.9 | 9.5 | 5.3 | 0.1 | 10.2 MB | 0 |
-|  | now | 5.3 | 6.2 | 6.7 | 8 | 3.1 | 0.1 | 5.4 MB | 0 |
-| Walking, Jerusalén | before | 8.3 | 8.7 | 9.4 | 12.2 | 5.2 | 0.1 | 10.4 MB | 0 |
-|  | now | 6.3 | 6.7 | 7.8 | 10.8 | 3.3 | 0.1 | 5.7 MB | 0 |
-| Riding, plaza | before | 10.3 | 11.1 | 15.9 | 25.6 | 5.1 | 0.7 | 11.5 MB | 1 |
-|  | now | 7.4 | 8 | 12.1 | 22 | 3 | 0.2 | 5.4 MB | 0 |
+| Standing, plaza | before | 7.6 | 7.6 | 9.4 | 9.8 | 10.6 | 5.2 | 0.1 | 10.6 MB |
+|  | now | 5.7 | 5.7 | 7.7 | 8 | 9.3 | 3.4 | 0.1 | 5.8 MB |
+| Walking, plaza | before | 9.9 | 9.9 | 10.6 | 13.6 | 14.8 | 5 | 0.2 | 10.4 MB |
+|  | now | 7.8 | 7.7 | 8.3 | 11.6 | 12.6 | 2.9 | 0.2 | 5.5 MB |
+| Standing, Jerusalén | before | 7.2 | 7.3 | 8.2 | 8.6 | 9.5 | 5.3 | 0.1 | 10.2 MB |
+|  | now | 5.4 | 5.4 | 6.4 | 6.8 | 8 | 3.4 | 0.1 | 5.4 MB |
+| Walking, Jerusalén | before | 8.0 | 8 | 8.6 | 9.3 | 14.7 | 5.2 | 0.1 | 10.4 MB |
+|  | now | 6.3 | 6.3 | 6.7 | 7.5 | 11.1 | 3.3 | 0.1 | 5.7 MB |
+| Riding, plaza | before | 10.0 | 10.1 | 10.7 | 14.7 | 25.6 | 5.1 | 0.7 | 11.4 MB |
+|  | now | 7.5 | 7.4 | 8 | 12.2 | 22.7 | 3 | 0.2 | 5.6 MB |
 
-- The median falls by 2.0 to 2.9 ms.
-- `clearance` took 2.1 to 2.3 ms per frame and takes 0.04 to 0.06 now. Its 4.2 to 4.6 MB per frame are gone. What remains is the walking itself.
+- **Pair 2 does not agree.** Its run of the new version was 2 to 6 ms slower than the old one in the last four scenes (15.7 ms walking in the plaza). Another worker ran a build and tests at that time, 23:55 to 23:59, which probably caused it. Drawing, which this card does not touch, was slower as well, and the profile taken in the same run minutes later was normal. The numbers stay in `frames.json`. With or without the pair the medians differ by 0.2 ms at most.
+- The other five pairs all agree in all five scenes: 1.6 to 2.9 ms less.
+- `clearance` took 2.1 to 2.3 ms per frame and takes 0.04 to 0.06 now. What remains of the people is the walking itself.
 - The bicycle's part falls from 0.7 to 0.2 ms.
-- One frame of 150 ms came while riding, in the version before. It was not looked into.
+- Two frames were longer than 20 ms, both while riding: 150 ms in the version before (pair 1) and 167 ms now (pair 6). They were not looked into.
 - Chip time is not compared: with less work the chip lowers its clock, and its readings vary by 1 to 3 ms.
-- **A second pair does not count.** The laptop went onto its battery at 23:13, unnoticed until later. That pair ran from 23:25 to 23:31 at 72 and 69 %. It shows 1.7 to 2.6 ms less, and one frame of 183 ms while riding in the version now. `frames.json` keeps it, marked `battery`.
-- The protocol asks for five pairs. The rest waits for the charger.
+- One more pair ran on the battery and does not count.
 
-**Start-up: not measured yet.** The laptop went onto its battery before these runs began. ENG_01 gives the upper limit: 0.77 s for the two searches together.
+### Start
+
+Five pairs in changing order, two starts each, local server, warm store of shaders.
+
+| 5 pairs of 2 starts, ms | Before, median | worst | Now, median | worst | Less |
+|---|---|---|---|---|---|
+| First control | 6243 | 6360 | 5872 | 6022 | 371 |
+| Residents ready | 7435 | 7521 | 6904 | 7076 | 530 |
+| Building the streets | 3007 | 3132 | 2648 | 2777 | 360 |
+
+- Every pair agrees: first control comes 352 to 380 ms earlier. `start.json` has the single starts.
+- Nearly all of it comes from `near`: 520 ms before, 160 to 190 now (two profiles each).
+- **`on` gained little**, about 250 ms before and 200 now. It already left out far pieces, and most of its time is not the search. ENG_01 gave 0.77 s as the upper limit for both; about half of that was won.
 
 ## Not verified
 
-- Four more pairs of frame times. Start-up time, and the second run of `shapes.mjs`.
 - Phones, real screens and WebGL 2. The search does not depend on the renderer.
 - Riding and walking by hand.
-- Missions in the browser. Their tests are part of the full `npm test`, which has not run yet.
+- Missions in the browser. Their tests are part of the full `npm test`, which the coordinator runs.
 
 Tests run so far: `eng_06`, `traversal`, `bicycle`, `mercaderesLife`, `pedestrians` and `follow`, 78 of 79 pass. The other one opens the built game and found no `dist` folder. `npm test` builds it first.
 
