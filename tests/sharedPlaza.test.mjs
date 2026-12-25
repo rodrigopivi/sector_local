@@ -5,12 +5,12 @@ import {Group,MeshStandardMaterial,Texture,Raycaster,Vector3,Matrix4} from 'thre
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const {district,gardenLevel}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
-const {routePreview}=await server.ssrLoadModule('/src/sanFrancisco/route.ts')
+const {buildDistrict}=await server.ssrLoadModule('/src/sanFrancisco/route.ts')
 const {broadleaf}=await server.ssrLoadModule('/src/broadleaf.ts')
 await server.close()
 const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
 const plantTrees=broadleaf(new MeshStandardMaterial(),new MeshStandardMaterial(),new MeshStandardMaterial())
-const {group}=routePreview({layout:district,stone,plantTrees})
+const {group}=buildDistrict({layout:district,stone,plantTrees})
 group.updateMatrixWorld()
 
 test('each San Francisco block shares textured sillar, joinery, metal and glazing across both faces',()=>{

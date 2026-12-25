@@ -11,7 +11,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
   optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_42/test-cache',logLevel:'error'})
 const load=p=>server.ssrLoadModule('/src/'+p+'.ts')
 const T=await server.ssrLoadModule('three/webgpu')
-const {createResident}=await load('residents/pilot')
+const {createResident}=await load('residents/resident')
 const {SceneSession}=await server.ssrLoadModule('gen-core')
 const M=await load('residents/model')
 const A=await load('generative/motion/actions/resolve')

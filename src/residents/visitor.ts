@@ -5,7 +5,7 @@ import type {FootContact} from '../generative/motion/contact/resident'
 import type {Sitting} from '../generative/motion/seating/resident'
 import {resolveSeat,type Build,type Plan,type Seat,type Seats} from '../generative/motion/seating/seat'
 import type {Avoid,Navigation,Point,Search} from './navigation'
-import type {Resident} from './pilot'
+import type {Resident} from './resident'
 
 // GEN_51 • One resident who lives in the plaza: strolls, greets the player,
 // sits on a free bench, rises and walks on. It owns the resident's root and

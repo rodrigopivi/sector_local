@@ -10,7 +10,7 @@ import {HOME,ROOT,openLibrary,rightsFile} from '../tools/generative/clips/compil
 import {readRigMap} from '../tools/generative/rigs/rigmap.mjs'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_50/test-cache',logLevel:'error'})
-const {ownShared}=await server.ssrLoadModule('/src/residents/pilot.ts'),T=await server.ssrLoadModule('three/webgpu')
+const {ownShared}=await server.ssrLoadModule('/src/residents/resident.ts'),T=await server.ssrLoadModule('three/webgpu')
 await server.close()
 
 function crowd(){

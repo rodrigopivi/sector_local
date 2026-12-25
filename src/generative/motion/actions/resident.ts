@@ -6,7 +6,7 @@ import {PackError} from '../../validate.ts'
 import {libraryKey,type ClipLibrary} from './library.ts'
 import {ACTIONS,readMotion,resolveMotion,type MotionRequest,type MotionScene} from './resolve.ts'
 
-// GEN_42 optional resident adapter. The resident (src/residents/pilot.ts)
+// GEN_42 optional resident adapter. The resident (src/residents/resident.ts)
 // poses itself completely every frame. A performer then blends clip poses over
 // that pose, so stopping or releasing it leaves nothing behind.
 //

@@ -15,7 +15,7 @@ const {cobbles,cathedralPaving,passagePaving}=await load('terraces')
 const {sidewalkPaving}=await load('passageDining')
 const {lane,sidewalks,streetLevel,mouthEnd,cornerWraps,cornerWrap}=await load('passageLayout')
 const {cathedralLift,basilicaSteps,passageOffset,westGrade}=await load('elevations')
-const {routePreview}=await load('sanFrancisco/route')
+const {buildDistrict}=await load('sanFrancisco/route')
 const {district}=await load('sanFrancisco/contracts')
 await server.close()
 const ground=groundSampler()
@@ -83,7 +83,7 @@ test('the Cathedral floor stays under the platform and its end footings reach th
 })
 
 test('the San Francisco seam stays inside the passage corner',()=>{
-  const {group}=routePreview({layout:district,stone})
+  const {group}=buildDistrict({layout:district,stone})
   group.updateMatrixWorld(true)
   let seam
   group.traverse(o=>{if(o.isMesh && o.geometry.type==='BoxGeometry' && Math.abs(o.position.z+126)<1e-6)seam=o})

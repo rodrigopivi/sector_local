@@ -77,7 +77,7 @@ function levelled(up:number,angle:number){
   }
   return i
 }
-/** One listed copy in plain numbers, for tests. */
+/** One listed copy in plain numbers. Only tests ask: they have no other way to read what the graphics chip is given. */
 export function copyAt(i:number){
   const d=copies.image.data as Float32Array,at=i*stride,[x,y,z,colour,wide,tall,deep,rest]=[...d.slice(at,at+stride)] as [number,number,number,number,number,number,number,number]
   const l=Math.floor(rest/1024),[up,angle]=[...(levels.image.data as Float32Array).slice(2*l,2*l+2)] as [number,number]

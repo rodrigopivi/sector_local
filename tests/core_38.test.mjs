@@ -65,7 +65,7 @@ test('people leave and return without a body in between',t=>{
   c.people.forEach((p,i)=>{if(away(c,i,here.position)<keep.make)assert.ok(c.meshes[i])})
 })
 test('the look of the crowd can be borrowed where nobody is near',async t=>{
-  const {sharedFrom}=await server.ssrLoadModule('/src/residents/pilot.ts'),c=crowd();t.after(()=>c.dispose())
+  const {sharedFrom}=await server.ssrLoadModule('/src/residents/resident.ts'),c=crowd();t.after(()=>c.dispose())
   settle(c,camera(3000,3000))
   assert.equal(near(c),0)
   assert.deepEqual(sharedFrom(c,data).materials,c.materials)

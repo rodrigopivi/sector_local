@@ -7,7 +7,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 const {district:l,precinct,districtName,districtFloor,routeBase,atriumEdge}=await load('sanFrancisco/contracts')
 const {atrium}=await load('elevations')
-const {routePreview,routeWalks}=await load('sanFrancisco/route')
+const {buildDistrict,routeWalks}=await load('sanFrancisco/route')
 const {createTraversal}=await load('traversal')
 const {portalDimensions}=await load('portalStairs')
 const {followCamera}=await load('follow')
@@ -73,7 +73,7 @@ test('follow boom retracts on both sidewalks, including the narrow approach',()=
 
 test('preview keeps the portal visible and sampled sidewalks match the ground solver',()=>{
   const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
-  const preview=routePreview({layout:l,stone})
+  const preview=buildDistrict({layout:l,stone})
   preview.group.updateMatrixWorld()
   const g=routeWalks(),v=g.getAttribute('position')
   for(let i=0;i<v.count;i++){

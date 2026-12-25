@@ -1,4 +1,5 @@
 // The only place where shapes of world-builder become objects of Three.js.
+// The game draws none yet. tests/mod_14.test.mjs shows that Three.js takes the arrays as they are.
 import {Box3,BufferAttribute,BufferGeometry,Group,Mesh,Sphere,Vector3,type Material} from 'three/webgpu'
 import type {Shapes} from 'world-builder'
 
