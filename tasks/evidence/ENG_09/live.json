@@ -1,0 +1,43 @@
+{
+ "renderer": "WebGPU",
+ "mounted": true,
+ "worstTurnInOneFrame": 90,
+ "around": [
+  {
+   "ms": 6372,
+   "yaw": 0,
+   "bike": null
+  },
+  {
+   "ms": 6390,
+   "yaw": 0,
+   "bike": null
+  },
+  {
+   "ms": 6406,
+   "yaw": 0,
+   "bike": null
+  },
+  {
+   "ms": 6438,
+   "yaw": 1.5708,
+   "bike": 1.571
+  },
+  {
+   "ms": 6445,
+   "yaw": 1.5708,
+   "bike": 1.571
+  },
+  {
+   "ms": 6470,
+   "yaw": 1.5708,
+   "bike": 1.571
+  },
+  {
+   "ms": 6478,
+   "yaw": 1.5708,
+   "bike": 1.571
+  }
+ ],
+ "errors": []
+}
