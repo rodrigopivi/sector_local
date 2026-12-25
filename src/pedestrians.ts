@@ -1,15 +1,10 @@
 import {marketRoutes,marketWalkers,marketSeats,shoppers} from './mercaderes/life'
 import {westRoutes,westWalkers} from './santaCatalina/walkers'
 import {compactGeometry} from './compact'
-import {opened} from './jerusalen/mode'
 import {jerusalenRoutes,jerusalenWalkers} from './jerusalen/walkers'
-import {openedMoran} from './moran/mode'
 import {moranRoutes,moranWalkers} from './moran/walkers'
-import {openedGrau} from './grau/mode'
 import {grauRoutes,grauWalkers} from './grau/walkers'
-import {openedChili} from './chili/mode'
 import {chiliRoutes,chiliWalkers} from './chili/walkers'
-import {openedBolivar} from './bolivar/mode'
 import {bolivarRoutes,bolivarWalkers} from './bolivar/walkers'
 import {cathedralLift} from './elevations'
 import {
@@ -244,7 +239,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const grid=createGrid<Block>()
   grid.update(blocks)
   const gap=(x:number,z:number)=>clearance(x,z,grid.near(x,z))
-  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{}),...(openedMoran?moranRoutes:{}),...(openedChili?chiliRoutes:{}),...(openedBolivar?bolivarRoutes:{}),...(openedGrau?grauRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...jerusalenRoutes,...moranRoutes,...chiliRoutes,...bolivarRoutes,...grauRoutes}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   type Way=typeof routes[string]
   // ENG_13. Which part of a street path is clear of walls and lamps, found when somebody first takes it.
   const lanes=new Map<Way,Lane>()
@@ -460,26 +455,18 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     }
     for(const p of people.slice(startIndex))p.market=true
   }
-  if(district && market && opened){
+  if(district && market){
     // Appended last, so everyone in the ordinary map keeps their looks and path.
     const adults=looks(jerusalenWalkers.length*2,seed+1201).filter(l=>l.age>=18)
     jerusalenWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
-  }
-  if(district && market && openedMoran){
-    const adults=looks(moranWalkers.length*2,seed+1301).filter(l=>l.age>=18)
-    moranWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
-  }
-  if(district && market && openedGrau){
-    const adults=looks(grauWalkers.length*2,seed+1401).filter(l=>l.age>=18)
-    grauWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
-  }
-  if(district && market && openedChili){
-    const adults=looks(chiliWalkers.length*2,seed+1501).filter(l=>l.age>=18)
-    chiliWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
-  }
-  if(district && market && openedBolivar){
-    const adults=looks(bolivarWalkers.length*2,seed+1601).filter(l=>l.age>=18)
-    bolivarWalkers.forEach((w,i)=>{addWalker(w,adults[i]!,local).quiet=true})
+    const moran=looks(moranWalkers.length*2,seed+1301).filter(l=>l.age>=18)
+    moranWalkers.forEach((w,i)=>{addWalker(w,moran[i]!,local).quiet=true})
+    const grau=looks(grauWalkers.length*2,seed+1401).filter(l=>l.age>=18)
+    grauWalkers.forEach((w,i)=>{addWalker(w,grau[i]!,local).quiet=true})
+    const chili=looks(chiliWalkers.length*2,seed+1501).filter(l=>l.age>=18)
+    chiliWalkers.forEach((w,i)=>{addWalker(w,chili[i]!,local).quiet=true})
+    const bolivar=looks(bolivarWalkers.length*2,seed+1601).filter(l=>l.age>=18)
+    bolivarWalkers.forEach((w,i)=>{addWalker(w,bolivar[i]!,local).quiet=true})
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){

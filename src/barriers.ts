@@ -1,16 +1,10 @@
 import {market,marketRoute} from './mercaderes/route'
-import {closures as westClosures} from './santaCatalina/layout'
 import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
-import {opened,openedNorth,openedZela} from './jerusalen/mode'
 import {closures as jerusalenClosures} from './jerusalen/layout'
-import {openedMoran} from './moran/mode'
 import {closures as moranClosures,thomas} from './moran/layout'
-import {openedGrau} from './grau/mode'
 import {closures as grauClosures} from './grau/layout'
-import {openedChili} from './chili/mode'
 import {closures as chiliClosures} from './chili/layout'
-import {openedAgustin,openedBolivar,openedBolognesi} from './bolivar/mode'
 import {closures as bolivarClosures} from './bolivar/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
@@ -21,12 +15,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 // Street mouths behind the four corners, in plaza metres. Each row describes
 // the axis normal to the rail, its coordinate and the two ends along the rail.
 export const exits=[
-  ...(openedAgustin?[]:[{axis:'x' as const,at:-65,lo:-74,hi:-55.8}]),
-  ...marketRoute.closures.filter(e=>!(opened&&e===market.crossings[0]!.returns[0])&&!(openedMoran&&e===market.crossings[0]!.returns[1])),
-  ...(openedBolognesi?[]:[{axis:'x' as const,at:-64,lo:43.3,hi:57}]),{axis:'z',at:64,lo:-56,hi:-44.3},
-  ...(openedMoran?[thomas,...moranClosures]:[{axis:'x',at:74,lo:48.3,hi:58},{axis:'z',at:64,lo:58.4,hi:66}] as const),
-  ...district.closures.filter(e=>e.id.endsWith('-east')&&!(opened&&e.id==='moral-east')&&!(openedNorth&&e.id==='ugarte-east')&&!(openedZela&&e.id==='zela-east')),...westClosures,
-  ...(opened?jerusalenClosures:[]),...(openedGrau?grauClosures.filter(e=>!(openedChili&&e.id==='puente-grau-west')):[]),...(openedChili?chiliClosures.filter(e=>!(openedBolivar&&(e.id==='bolivar-south'||e.id==='villalba-zela'))):[]),...(openedBolivar?bolivarClosures:[]),
+  ...marketRoute.closures.filter(e=>!market.crossings[0]!.returns.some(r=>r===e)),{axis:'z',at:64,lo:-56,hi:-44.3},
+  thomas,...moranClosures,
+  ...jerusalenClosures,...grauClosures.filter(e=>e.id!=='puente-grau-west'),...chiliClosures.filter(e=>e.id!=='bolivar-south'&&e.id!=='villalba-zela'),...bolivarClosures,
 ] as const
 const footDepth=.72
 
@@ -85,10 +76,9 @@ export function roadBarriers(){
   for(const exit of exits){
     const {axis,at,lo,hi}=exit
     // Keep the map boundary for walkers. Leave the westbound lane open
-    // between the two banks of panels at each end of Moral.
-    const moral='id' in exit && (exit.id.startsWith('moral-')||exit.id==='san-jose')?district.crossings.find(c=>c.id==='moral'):undefined
-    const lane='lane' in exit?exit.lane:undefined
-    const spans=lane?[[lo,lane[0]],[lane[1],hi]] as const:moral?[[lo,moral.road.z0+.5],[moral.road.z0+3.1,hi]] as const:[[lo,hi]] as const
+    // between the two banks of panels where Moral meets Jerusalén.
+    const moral='id' in exit && exit.id==='san-jose'?district.crossings.find(c=>c.id==='moral'):undefined
+    const spans=moral?[[lo,moral.road.z0+.5],[moral.road.z0+3.1,hi]] as const:[[lo,hi]] as const
     const panels=spans.flatMap(([start,end])=>{
       const n=Math.ceil((end-start)/2.25),pitch=(end-start)/n
       return Array.from({length:n},(_,i)=>({mid:start+(i+.5)*pitch,pitch}))

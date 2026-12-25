@@ -3,15 +3,9 @@ import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 const load=p=>server.ssrLoadModule(p)
-const {placeOn}=await load('/src/places.ts'),t=await load('/src/traversal.ts'),{furnishedCafe}=await load('/src/interiors/cafe.ts'),{portalDimensions:{bays,floor}}=await load('/src/portalStairs.ts')
+const t=await load('/src/traversal.ts'),{furnishedCafe}=await load('/src/interiors/cafe.ts'),{portalDimensions:{bays,floor}}=await load('/src/portalStairs.ts')
 await server.close()
 
-test('the new places are in the game, the story included, and each can be turned off',()=>{
-  for(const place of ['jerusalen','interiors','north','shop','ugarte','zela','moran','grau']){
-    for(const q of ['','?play','?campaign=opening',`?play&${place}`])assert.equal(placeOn(place,q),true,place+q)
-    for(const q of [`?play&${place}=off`,'?pilot=hybrid'])assert.equal(placeOn(place,q),false,place+q)
-  }
-})
 test('one walk joins everything: plaza, café and back, Mercaderes, Jerusalén, Moral, San Francisco, plaza',()=>{
   const cafe=furnishedCafe()
   t.openThreshold(cafe.threshold)

@@ -5,8 +5,6 @@ import {shopSigns} from '../santaCatalina/shops'
 import {cornerWrap,streetLevel} from '../passageLayout'
 import {clearWidth,seam} from './layout'
 import {market,runs,marketRoute} from './route'
-import {opened} from '../jerusalen/mode'
-import {openedMoran} from '../moran/mode'
 import {customFront,parcels,type WalkIn} from './frontages'
 
 // Fill the cut in terraces.cobbles and extend the view past the rail.
@@ -115,8 +113,8 @@ export function marketBuildings(source:MeshStandardMaterial,first=blockOne,walkI
           front(x,(start+end)/2,nx,0,Math.abs(end-start),lot?.h && lot.h>=6?Math.max(lot.h,7.4):lot?.h??9.2,
             (lot?.seed??8)+2,true,0,lot?.color??0xedd9b8)
         }
-        // Jerusalén and San Juan de Dios continue here once they are open.
-        if(!(index===0&&(sign===1?opened:openedMoran)))front(x,end-sign*17,nx,0,34,7.6,index+13,false)
+        // Jerusalén and San Juan de Dios continue at the first crossing.
+        if(index)front(x,end-sign*17,nx,0,34,7.6,index+13,false)
       }
       if(j.terminal)front(j.x1+31,market.section(j.x)[side],0,sign,62,9.6,sign+9,false)
     }

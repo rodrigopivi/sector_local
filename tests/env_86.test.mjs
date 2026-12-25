@@ -1,8 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
-const options={server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}
-const vite=await createServer(options),load=p=>vite.ssrLoadModule('/src/'+p)
+const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}),load=p=>vite.ssrLoadModule('/src/'+p)
 const m=await load('bolivar/layout.ts'),t=await load('traversal.ts'),{exits}=await load('barriers.ts'),{createBicycle}=await load('vehicles/bicycle.ts')
 const {marketName}=await load('mercaderes/route.ts'),{bolivarRoutes}=await load('bolivar/walkers.ts'),{bolivarPaving,houses}=await load('bolivar/build.ts')
 test.after(()=>vite.close())
@@ -86,13 +85,4 @@ test('names, residents and size',()=>{
   assert.ok(houses.filter(h=>h.street.startsWith('bolognesi')).length>30)
   const p=bolivarPaving()
   assert.ok((p.walks.index.count+p.road.index.count)/3<120000)
-})
-test('?bolognesi=off brings the rail at the plaza back',async()=>{
-  globalThis.location={search:'?play&bolognesi=off'}
-  const server=await createServer(options)
-  try{
-    const list=(await server.ssrLoadModule('/src/barriers.ts')).exits
-    assert.ok(list.some(e=>e.axis==='x'&&e.at===-64)&&list.some(e=>e.id==='cruz-verde-bolognesi')&&!list.some(e=>e.id==='bolognesi-puente'))
-    assert.equal((await server.ssrLoadModule('/src/mercaderes/route.ts')).marketName(-120,54),undefined)
-  }finally{delete globalThis.location;await server.close()}
 })

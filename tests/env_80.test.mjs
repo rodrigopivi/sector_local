@@ -1,8 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
-const options={server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}
-const vite=await createServer(options),load=p=>vite.ssrLoadModule('/src/'+p)
+const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}),load=p=>vite.ssrLoadModule('/src/'+p)
 const m=await load('chili/layout.ts'),t=await load('traversal.ts'),{exits}=await load('barriers.ts'),{createBicycle}=await load('vehicles/bicycle.ts')
 const {marketName}=await load('mercaderes/route.ts'),{chiliRoutes}=await load('chili/walkers.ts'),{villalba}=await load('villalba/build.ts')
 test.after(()=>vite.close())
@@ -69,15 +68,6 @@ test('the arches leave headroom and the model stays small',()=>{
     const [x,y,z]=array.slice(i,i+3),{at,n,length,tx,tz}=m.arches,[ox,oz]=at(0,0),along=(x-ox)*tx+(z-oz)*tz,off=Math.abs((x-ox)*-tz+(z-oz)*tx)
     if(along>1&&along<length-1&&off<1)assert.ok(y>m.road+2.6,`${x} ${y} ${z}`)
   }
-})
-test('?villalba=off brings the closed corner back',async()=>{
-  globalThis.location={search:'?play&villalba=off'}
-  const server=await createServer(options)
-  try{
-    const old=await server.ssrLoadModule('/src/chili/layout.ts'),b=await server.ssrLoadModule('/src/barriers.ts')
-    assert.ok(b.exits.some(e=>e.id==='villalba-south')&&!b.exits.some(e=>e.id==='villalba-zela'))
-    assert.equal(old.chiliFloor(-245,-500),undefined);assert.equal(old.chiliFloor(-300,-482.5),undefined)
-  }finally{delete globalThis.location;await server.close()}
 })
 test('the climb stays under ten in a hundred across the whole width',()=>{
   // Steeper ground counts as steps for the bicycle.

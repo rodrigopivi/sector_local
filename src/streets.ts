@@ -1,6 +1,5 @@
 import {westGrade} from './elevations'
-import {openedMoran} from './moran/mode'
-import {mercedCorner,openedAgustin,openedBolognesi} from './bolivar/mode'
+import {mercedCorner} from './corners'
 import { approaches, lane, setback } from './passageLayout'
 import { cathedralBlock } from './passage'
 import {Group, type Material, type MeshStandardMaterial} from 'three/webgpu'
@@ -30,7 +29,7 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
     masonry=batch(true)
     front=facadeWriter(masonry,glazing)
     const sx=Math.sign(x),sz=Math.sign(z)
-    if(openedMoran&&i===3){
+    if(i===3){
       // La Compañía stands here (ENV_74). Keep only the far west side of Álvarez Thomas.
       const inner=x-10*sx,end=z+sz*28
       front(inner-7*sx,end,0,-sz,14,11.8-i*.65,i+5,true)
@@ -42,7 +41,7 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
     // Two elevations meet at the corner. Step their neighbours back independently.
     for(const [offset,span,inset,height] of [[0,15,0,h],[15,12,.8,7.8],[27,18,.35,10.6]] as const){
       const mid=offset+span/2
-      if(i!==1 && !(openedAgustin&&i===0) && !(openedBolognesi&&i===2) || offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,offset===0?sx*sz:0)
+      if(offset===0)front(x+sx*mid,z+sz*inset,0,-sz,span,height,i*2+offset,true,sx*sz)
       if(z<0 && offset===27)continue
       const width=z<0 && offset===15?z-15-setback:span
       front(x+sx*inset,z+sz*(offset+width/2),-sx,0,width,height,i*2+offset+2,true,offset===0?-sx*sz:0)
@@ -102,8 +101,8 @@ export function streets(source:MeshStandardMaterial,walkIn=false){
       // Frame the continuation beyond Colón, clear of all four blocks.
       // General Morán runs through two of them on this side.
       // San Agustín and the houses behind it take the place of these (ENV_84).
-      if(openedAgustin && sign<0 && (i<=0 || openedBolognesi))continue
-      if(!(openedMoran && sign>0 && (i===2 || i===3)))terrace(sign>0 && (i===-3 || i===-2)?634:sign*depth,i*24,-sign,0,h,seed+3)
+      if(sign<0)continue
+      if(i!==2 && i!==3)terrace(i===-3 || i===-2?634:depth,i*24,-1,0,h,seed+3)
     }
   }
   flush(weathered(stone))

@@ -1,18 +1,15 @@
 // ENV_62. The places that can be entered, and what the scene does around them.
-// Not loaded with ?interiors=off. The shop has its own switch in places.ts, ?shop,
-// and its own file, so that nobody else downloads it.
+// The shop has its own file.
 import type {Mesh,MeshStandardNodeMaterial,Object3D,PerspectiveCamera,Scene} from 'three/webgpu'
 import type {passagePools} from '../fixtureLight'
 import type {Maps} from './doors'
-import {placeOn} from '../places'
 import {activeGlow,cafeGlow,display,enter,reveal,type Glow} from './shelter'
 export {buildCafe,furnish,furnishedCafe} from './cafe'
 export {hideDistant} from './distant'
 export {doorImage,reveal,spill} from './shelter'
 
-/** The shop, if it is open. Without it the street stays as it was. */
+/** The shop. If its file does not load, the street stays as it was. */
 export async function askedShop(){
-  if(!placeOn('shop'))return undefined
   const made=await import('./shop').catch(()=>{
     document.body.dataset.shop='fallback'
     return undefined

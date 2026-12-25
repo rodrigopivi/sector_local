@@ -5,7 +5,6 @@ import {cells,fan} from '../paving/cells'
 import {quads,type Ground} from '../paving/quads'
 import {villalbaEnd} from '../villalba/plan'
 import {behind,closures,courtLevel,forecourt,fromRoad,height,start,street,toForecourt,walls} from './layout'
-import {openedAgustin,openedMarina} from './mode'
 
 /** Inside the ground drawn here, for the paving of the other streets. Positive inside. */
 export function own(x:number,z:number,s:number,d:number,way:Climb|undefined){
@@ -18,10 +17,10 @@ export type Cut={walks:Ground,road:Ground}
 export function cutGround():Cut{
   const s=quads(height),road=quads(street),lift=.006
   // The paving of the bridge ends at its railing, and that of the streets where La Marina's own begins.
-  const edge=(x:number,z:number)=>openedMarina&&x<-344?Math.max(behind(x,z)-(x<-476.3&&z>0?-.04:.35),z<0?widths.park-.04-near('east',x,z).d:-9):Math.max(behind(x,z)-.35,openedAgustin&&z>-100?x+66:x+77)
+  const edge=(x:number,z:number)=>x<-344?Math.max(behind(x,z)-(x<-476.3&&z>0?-.04:.35),z<0?widths.park-.04-near('east',x,z).d:-9):Math.max(behind(x,z)-.35,z>-100?x+66:x+77)
   /** ENV_88. The climbs have ground of their own from 8 m past Villalba on. */
   const taken=(x:number,z:number)=>{
-    if(!openedMarina||x>-249||z>-37||z<-325)return -9
+    if(x>-249||z>-37||z<-325)return -9
     const way=z<-280?'ugarte':z<-150&&z>-215?'moral':z>-98?'agustin':undefined
     if(!way)return -9
     const {d,s}=along(way,x,z)
@@ -45,9 +44,9 @@ export function cutGround():Cut{
     const ring=[[X,Z],[X+big,Z],[X+big,Z+big],[X,Z+big]] as const
     if(walk)fan(s,ring,lift)
     // On a slope, large squares beside small ones leave hairlines. A slightly wider base just below closes them.
-    if(openedMarina&&x< -250)fan(road,[[X-.12,Z-.12],[X+big+.12,Z-.12],[X+big+.12,Z+big+.12],[X-.12,Z+big+.12]],-.02)
+    if(x< -250)fan(road,[[X-.12,Z-.12],[X+big+.12,Z-.12],[X+big+.12,Z+big+.12],[X-.12,Z+big+.12]],-.02)
     if(walk)return
-    if(x< -149||openedAgustin&&z>-100)fan(road,ring)
+    if(x< -149||z>-100)fan(road,ring)
   }
   for(const {a,b} of walls)for(let x=Math.floor(Math.min(a.x,b.x))-8;x<Math.max(a.x,b.x)+8;x++)for(let z=Math.floor(Math.min(a.z,b.z))-8;z<Math.max(a.z,b.z)+8;z++){
     const k=x*4096+z
@@ -55,11 +54,11 @@ export function cutGround():Cut{
     if(done.has(k))continue
     done.add(k)
     if(limit(x+.5,z+.5)<1)cells(x,x+1,z,z+1,fromRoad,limit,(ring,part)=>{
-      if(part===0||part===3){if(x< -149||openedAgustin&&z>-100)fan(road,ring,part?-.015:0)}
+      if(part===0||part===3){if(x< -149||z>-100)fan(road,ring,part?-.015:0)}
       if(part===1||part===2)fan(s,ring,lift)
     })
   }
-  if(openedAgustin)s.quad([[-173.9,-61.8],[-150.5,-61.8],[-173.9,-47.2],[-150.5,-47.2]],courtLevel-height(-162,-62.3)+lift)
+  s.quad([[-173.9,-61.8],[-150.5,-61.8],[-173.9,-47.2],[-150.5,-47.2]],courtLevel-height(-162,-62.3)+lift)
   for(const c of closures)if(c.axis==='x')road.quad([[c.at-36,c.lo],[c.at+.1,c.lo],[c.at-36,c.hi],[c.at+.1,c.hi]],-.02)
   else road.quad([[c.lo,c.at-.1],[c.hi,c.at-.1],[c.lo,c.at+36],[c.hi,c.at+36]],-.02)
   return {walks:{pos:s.pos,indices:s.indices},road:{pos:road.pos,indices:road.indices}}

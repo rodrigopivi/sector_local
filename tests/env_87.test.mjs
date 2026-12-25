@@ -2,8 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
-const options={server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}
-const vite=await createServer(options),load=p=>vite.ssrLoadModule('/src/'+p)
+const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}),load=p=>vite.ssrLoadModule('/src/'+p)
 const m=await load('bolivar/layout.ts'),c=await load('chili/layout.ts'),t=await load('traversal.ts'),{exits,barrierLimit}=await load('barriers.ts'),{createBicycle}=await load('vehicles/bicycle.ts')
 const plan=await load('marina/plan.ts'),arch=await load('puenteBolognesi/place.ts'),{marketName}=await load('mercaderes/route.ts'),{houses}=await load('bolivar/build.ts')
 test.after(()=>vite.close())
@@ -116,15 +115,5 @@ test('the scenery beside the avenue stays small enough for a phone',async()=>{
   let triangles=0,bytes=0
   ;(await load('marina/build.ts')).marinaSouth().traverse(o=>{if(o.isMesh){const g=o.geometry;triangles+=g.index.count/3;for(const q of [g.index,...Object.values(g.attributes)])bytes+=q.array.byteLength}})
   assert.ok(triangles<95000&&bytes<5.5e6,`${triangles} ${bytes}`)
-})
-test('?marinasur=off brings the rails back',async()=>{
-  globalThis.location={search:'?play&marinasur=off'}
-  const server=await createServer(options)
-  try{
-    const list=(await server.ssrLoadModule('/src/barriers.ts')).exits.map(e=>e.id)
-    for(const id of ['moral-marina','agustin-marina','bolognesi-puente'])assert.ok(list.includes(id),id)
-    assert.ok(!list.includes('puente-pardo'))
-    assert.equal((await server.ssrLoadModule('/src/chili/layout.ts')).southEnd,-482)
-  }finally{delete globalThis.location;await server.close()}
 })
 void arch

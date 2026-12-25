@@ -8,24 +8,20 @@ import {attribute,positionWorld,texture,vec2} from 'three/tsl'
 import {arcadeGrain} from '../arcadeFinish'
 import {cutAvenue} from './avenue'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
-import {openedVillalba} from './mode'
-import {openedBolivar} from '../bolivar/mode'
 import {cells,kerbRun,type Quad} from '../paving/cells'
-import {cornerHouse,villalbaEnds} from '../villalba/build'
+import {cornerHouse} from '../villalba/build'
 import {levelFrom} from '../villalba/plan'
 import {flatEdge,avenueHeight,avenueStreet,deck,deckFromRoad,deckHeight,mouths,northEdge,northKerb,onAvenue,onDeck,road,southEdge,southKerb,deckWalls,marinaWalls,villalbaWalls} from './layout'
 
 const facing=[...deckWalls,...marinaWalls,...villalbaWalls].filter(w=>w.kind==='houses'&&!cornerHouse(w))
 export const houses=plot('chili',facing)
 /** Side streets go on past their rails, so no view ends in the open. */
-const ends:readonly End[]=[[-171,-577.7,-1,0,34,3],[-180.8,-577.7,1,0,34,8],[-175.9,-595,0,1,14,12],
-  ...(openedBolivar?[]:[[-171.1,-532.7,-1,0,34,5],[-180.9,-532.7,1,0,34,9],[-176,-515,0,-1,14,13]] as const),
-  ...(openedVillalba?[]:[[-242.3,-532.7,-1,0,34,4],[-252.1,-532.7,1,0,34,7],[-247.2,-515,0,-1,14,11]] as const)]
+const ends:readonly End[]=[[-171,-577.7,-1,0,34,3],[-180.8,-577.7,1,0,34,8],[-175.9,-595,0,1,14,12]]
 export function chiliBuildings(source:MeshStandardMaterial){
   return drawStreets(source,'Calle Puente Grau oeste',houses,facing,[
     {title:'Puente Grau oeste',has:s=>s==='grau',ends},
     {title:'Bajada a La Marina',has:s=>s==='marina'},
-    ...(openedVillalba?[{title:'Calle Villalba',has:(s:string)=>s==='villalba',ends:openedBolivar?[]:villalbaEnds}]:[]),
+    {title:'Calle Villalba',has:(s:string)=>s==='villalba'},
   ],(x,z)=>onAvenue(x,z)&&!onDeck(x,z)?avenueHeight(x,z):road+.13,(z,x)=>z< -563&&x< -230&&x> -262?avenueStreet(x,z):road)
 }
 
@@ -37,8 +33,7 @@ const lift=.006,under=.25
 /** The upper street, over the bridge. The city's cobbles reach X −150. */
 export function deckPaving(){
   const s=surface(deckHeight),g=surface(()=>road)
-  const [west,east]=openedVillalba?[-284,-232]:[-262,-236]
-  const junctions=[[-182,-170],...(openedVillalba?[]:[[west,east]] as const)] as const
+  const west=-284,east=-232
   const runs=[[deck.west-.6,west],[east,-182],[-170,deck.east]] as const
   const bends=[-441.4,-440,-439.8,-376.8,-376,-374.7,-310.4,-310,-305,-110,-190]
   for(const [from,to] of runs){
@@ -50,23 +45,17 @@ export function deckPaving(){
   }
   // A fan of triangles, each as a square with two corners in one place.
   const fan=(to:typeof s,ring:Quad,h=0)=>{for(let i=2;i<ring.length;i++)to.quad([ring[0]!,ring[i-1]!,ring[i]!,ring[i]!].map(p=>[p[0],p[1]]) as [number,number][],h)}
-  for(const [a,b] of junctions)cells(a,b,-562,-548,deckFromRoad,(x,z)=>Math.max(northEdge(x)-z,z-southEdge(x))-.02,(ring,part)=>{
+  cells(-182,-170,-562,-548,deckFromRoad,(x,z)=>Math.max(northEdge(x)-z,z-southEdge(x))-.02,(ring,part)=>{
     if(part<2)fan(g,ring)
     if(part===3)fan(g,ring,-.015)
     else if(part>0)fan(s,ring,lift)
   })
-  if(openedVillalba){
-    for(const [x0,z0,z1] of [[west,-562,levelFrom],[-263,levelFrom,-436]] as const)cells(x0,east,z0,z1,deckFromRoad,(x,z)=>flatEdge(x,z,z1===levelFrom),(ring,part)=>{
-      if(part<2)fan(g,ring)
-      if(part===3)fan(g,ring,-.015)
-      else if(part>0)fan(s,ring,lift)
-    },true)
-    if(!openedBolivar)g.quad([[-248,-437],[-238.2,-437],[-248,-394],[-238.2,-394]],-.02)
-  }
-  for(const m of mouths)if(!(openedBolivar&&m.side>0)){
-    const [n,f]=m.side<0?[-600,northEdge(m.x)+.3]:[southEdge(m.x)-.3,-510]
-    g.quad([[m.x-5.2,n],[m.x+5.2,n],[m.x-5.2,f],[m.x+5.2,f]],-.012)
-  }
+  for(const [x0,z0,z1] of [[west,-562,levelFrom],[-263,levelFrom,-436]] as const)cells(x0,east,z0,z1,deckFromRoad,(x,z)=>flatEdge(x,z,z1===levelFrom),(ring,part)=>{
+    if(part<2)fan(g,ring)
+    if(part===3)fan(g,ring,-.015)
+    else if(part>0)fan(s,ring,lift)
+  },true)
+  for(const {x} of mouths.filter(m=>m.side<0))g.quad([[x-5.2,-600],[x+5.2,-600],[x-5.2,northEdge(x)+.3],[x+5.2,northEdge(x)+.3]],-.012)
   return {walks:s.geometry(),road:g.geometry()}
 }
 

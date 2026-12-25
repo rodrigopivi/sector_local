@@ -2,15 +2,12 @@
 // white house on the corner and the lamps. Seen on street photographs that stay
 // outside the repository. Sizes are estimates. Doors and windows are simplified.
 import {Group} from 'three/webgpu'
-import type {End} from '../jerusalen/street'
 import {arches,road,southEdge,type Wall} from '../chili/layout'
 import {brush,type Brush,type Point} from '../chili/park'
 import {arcade} from './plan'
 
 /** The two fronts of the white house at Puente Grau and Villalba, which has its own model. */
 export const cornerHouse=(w:Wall)=>w.side==='south'&&w.a.x<-224&&w.b.x<-224&&w.a.x>-236||w.street==='villalba'&&w.side==='east'&&Math.min(w.a.z,w.b.z)<-549
-/** Past the rail: more of Villalba, and a last front. */
-export const villalbaEnds:readonly End[]=[[-247.7,-419.5,1,0,34,7],[-238.5,-414,-1,0,32,4],[-243,-397,0,-1,12,11]]
 
 const stone=0xd2c9b8,edge=0xdcd4c4,timber=0x4a3527,green=0x23412f
 const top=5.35,spring=2.95,thick=.7

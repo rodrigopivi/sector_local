@@ -132,6 +132,17 @@ test('the keeper borrows the crowd atlases, adds one skinned mesh and frees only
   r.update(1/60);r.reset()  // inert after disposal
 })
 
+test('a dress that does not fit the portrait is refused, and only adults are cast',()=>{
+  const dress={outfit:'male_casualsuit05',shoes:'shoes01',hat:null,hair:'short02',style:'plain',top:0x6b4a35,bottom:0x2c3442}
+  const cast=(portrait,change={})=>L.castLook({portrait},{...dress,...change},()=>.5,1.68)
+  assert.equal(cast('28').height,1.68)
+  for(const [field,change] of [['outfit',{outfit:'female_casualsuit01'}],['outfit',{outfit:'shoes01'}],['shoes',{shoes:'fedora01'}],['hat',{hat:'fedora01'}],['hair',{hair:'braid01'}],['top',{top:0xcc9a7f}],['style',{style:'stripes'}]])
+    assert.throws(()=>cast('28',change),new RegExp('^Error: '+field+': '))
+  assert.ok(cast('28',{hat:'fedora01',hair:null}))
+  // Portrait 27 is 17 years old, and every garment fits.
+  assert.throws(()=>cast('27',{outfit:'female_casualsuit01',hair:null}),/^Error: portrait: Adult residents need an adult portrait$/)
+})
+
 test('a scarf layer is owned and disposed with the keeper',()=>{
   const {r}=keeper({...spec,look:{...spec.look,style:'scarf'}})
   const layer=r.root.getObjectByName('scarf')

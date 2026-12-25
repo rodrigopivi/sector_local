@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {Group,InstancedMesh,Mesh,MeshStandardMaterial,Object3D,PerspectiveCamera,Raycaster,Scene,SkinnedMesh,Skeleton,Bone,BufferGeometry,Matrix4,Texture,Vector3} from 'three/webgpu'
 import {createServer} from 'vite'
 
-// ENV_61: the furnished cafe behind ?interiors, its light, sound and shelter.
+// ENV_61: the furnished cafe, its light, sound and shelter.
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 const load=p=>server.ssrLoadModule(p)
 const {collisionLayout,createTraversal,currentThreshold,openThreshold,radius}=await load('/src/traversal.ts')

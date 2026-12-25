@@ -56,7 +56,7 @@ test('nothing stands in the mouth of Cruz Verde',async()=>{
   assert.ok(p.x<=Math.max(south.a.x,south.b.x)+.15,`${p.x}`)
 })
 test('no house without width stands at the mouth of the lane by the church',async()=>{
-  const {MeshStandardMaterial,Texture}=await import('three/webgpu'),{buildDistrict}=await load('/src/sanFrancisco/route.ts'),{district}=await load('/src/sanFrancisco/contracts.ts'),{mouthEast}=await load('/src/grau/mode.ts')
+  const {MeshStandardMaterial,Texture}=await import('three/webgpu'),{buildDistrict}=await load('/src/sanFrancisco/route.ts'),{district}=await load('/src/sanFrancisco/contracts.ts'),{mouthEast}=await load('/src/corners.ts')
   const {group}=buildDistrict({layout:district,stone:new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})})
   let near=0
   group.traverse(o=>{

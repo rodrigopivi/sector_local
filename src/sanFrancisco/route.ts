@@ -3,8 +3,7 @@ import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade
 import {district,routeBase,districtFloor,gardenLevel,precinct,frontageCount,walls,type BuilderInput,type BuilderOutput} from './contracts'
 import {frontages as buildFrontages} from './frontages'
 import {buildChurch} from './church'
-import {mouthEast} from '../grau/mode'
-import {opened,openedNorth,openedZela} from '../jerusalen/mode'
+import {mouthEast} from '../corners'
 import {buildFurniture} from './furniture'
 import {buildPark,parkCircuit} from './park'
 import {streetLevel} from '../passageLayout'
@@ -75,7 +74,6 @@ function perimeter({stone,layout}:BuilderInput){
   let seed=35
   // The model draws the Third Order on the north, El Fierro on the west and the
   // convent's wall on Zela (DCC_20). Their footprints stay as they were.
-  // With ?grau=off the north wall also closes the lane beside the Third Order.
   const drawn=solids.flatMap(b=>{
     const start=b.x-b.width/2
     // Rounding once left a house without width here, a sheet on the wall of the lane (ENV_89).
@@ -104,12 +102,6 @@ function perimeter({stone,layout}:BuilderInput){
   const seam=new Mesh(new BoxGeometry(.78,6.8,2),stone)
   seam.position.set(57.59,3.38,-126)
   group.add(seam)
-  for(const c of layout.crossings)for(const end of c.closures){
-    if(end.at<c.zone.x0||(opened&&end.id==='moral-east')||(openedNorth&&end.id==='ugarte-east')||(openedZela&&end.id==='zela-east'))continue
-    const backdrop=new Mesh(new BoxGeometry(1,8.1,16),stone)
-    backdrop.position.set(end.at+6,4,c.z)
-    group.add(backdrop)
-  }
   return {group,solids:solids.map(b=>({...b,top:b.top+gardenLevel+.5}))}
 }
 
