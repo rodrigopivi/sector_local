@@ -1,0 +1,92 @@
+{
+ "webgpu": {
+  "buildMilliseconds": 7.8,
+  "adapter over": {
+   "draws": 39,
+   "triangles": 15515
+  },
+  "adapter street": {
+   "draws": 69,
+   "triangles": 27152
+  },
+  "adapter": {
+   "meshes": 9,
+   "bytes": 173352,
+   "geometries": 9,
+   "left": 0
+  },
+  "plain over": {
+   "draws": 39,
+   "triangles": 15515
+  },
+  "plain street": {
+   "draws": 69,
+   "triangles": 27152
+  },
+  "plain": {
+   "meshes": 9,
+   "bytes": 279216,
+   "geometries": 9,
+   "left": 0
+  },
+  "difference": {
+   "over": {
+    "largest": 44,
+    "pixelsOver2": 25,
+    "of": 921600
+   },
+   "street": {
+    "largest": 24,
+    "pixelsOver2": 4,
+    "of": 921600
+   }
+  },
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "webgl": {
+  "buildMilliseconds": 7.9,
+  "adapter over": {
+   "draws": 39,
+   "triangles": 15515
+  },
+  "adapter street": {
+   "draws": 69,
+   "triangles": 27152
+  },
+  "adapter": {
+   "meshes": 9,
+   "bytes": 150084,
+   "geometries": 9,
+   "left": 0
+  },
+  "plain over": {
+   "draws": 39,
+   "triangles": 15515
+  },
+  "plain street": {
+   "draws": 69,
+   "triangles": 27152
+  },
+  "plain": {
+   "meshes": 9,
+   "bytes": 279216,
+   "geometries": 9,
+   "left": 0
+  },
+  "difference": {
+   "over": {
+    "largest": 52,
+    "pixelsOver2": 45,
+    "of": 921600
+   },
+   "street": {
+    "largest": 25,
+    "pixelsOver2": 6,
+    "of": 921600
+   }
+  },
+  "errors": []
+ }
+}
