@@ -44,7 +44,8 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     return !!(r.backend.isWebGPUBackend?data.pipeline:data.programGPU && !data.fragmentShader)
   }
   const draw:Draw=function(this:Insides,object,material,from,camera,...rest){
-    if(asked){
+    // Pictures of other scenes, such as the light of the sky for reflections, may be drawn once and kept. They are drawn.
+    if(asked && from===scene){
       const promises=this._compilationPromises
       this._compilationPromises=asked
       try{return this._createObjectPipeline(object,material,from,camera,...rest)}
@@ -84,7 +85,7 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
   r._handleObjectFunction=r._renderObjectDirect=draw
   return {
     /**
-     * CORE_49. Ask the driver for every material a frame needs, with its shadows and effects, and draw nothing.
+     * CORE_49. Ask the driver for every material of the scene that a frame needs, with its shadows, and draw none of it.
      * It works on them side by side. In a frame that draws, each would wait for the one before.
      * Ends when all are ready, or after limit ms. The next frame then finishes the rest itself.
      */

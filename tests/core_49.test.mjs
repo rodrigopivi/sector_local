@@ -10,17 +10,17 @@ function stage(){
     _renderObjectDirect(o){drawn.push(o.name)},
     _createObjectPipeline(o){let done;this._compilationPromises.push(new Promise((yes,no)=>{done={yes,no}}));asked.push({name:o.name,...done})}}
   const gradual=gradualDraws(renderer,scene,()=>-1,()=>0)
-  // A picture has its shadows and effects in scenes of their own.
-  const picture=()=>{for(const [name,from] of [['wall',scene],['shadow',{}],['effect',{}]])renderer._handleObjectFunction({name},{},from,view,{},null,null,undefined)}
+  // The light of the sky for reflections has a scene of its own.
+  const picture=()=>{for(const [name,from] of [['wall',scene],['shadow',scene],['sky',{}],['leaf',scene]])renderer._handleObjectFunction({name},{},from,view,{},null,null,undefined)}
   return {renderer,gradual,picture,asked,drawn}
 }
-test('everything is asked for at once, nothing is drawn, and it ends when all are ready',async()=>{
+test('the scene is asked for at once and not drawn, the sky is drawn, and it ends when all are ready',async()=>{
   const s=stage();let ended
   const work=s.gradual.prepare(s.picture).then(n=>{ended=n})
-  assert.deepEqual(s.asked.map(a=>a.name),['wall','shadow','effect']);assert.deepEqual(s.drawn,[])
+  assert.deepEqual(s.asked.map(a=>a.name),['wall','shadow','leaf']);assert.deepEqual(s.drawn,['sky'],'it is drawn once and kept')
   s.asked[0].yes();s.asked[1].yes();await new Promise(r=>setTimeout(r));assert.equal(ended,undefined)
   s.asked[2].yes();await work;assert.equal(ended,3)
-  s.gradual.frame(false);s.picture();assert.deepEqual(s.drawn,['wall','shadow','effect'],'the next picture is drawn');assert.equal(s.renderer._compilationPromises,null)
+  s.gradual.frame(false);s.picture();assert.deepEqual(s.drawn,['sky','wall','shadow','sky','leaf'],'the next picture is drawn');assert.equal(s.renderer._compilationPromises,null)
 })
 test('a material that fails, or a driver that never answers, does not keep the player out',async()=>{
   const s=stage(),work=s.gradual.prepare(s.picture,30)
@@ -28,7 +28,7 @@ test('a material that fails, or a driver that never answers, does not keep the p
 })
 test('a picture that breaks leaves the drawing as it was',async()=>{
   const s=stage();await assert.rejects(s.gradual.prepare(()=>{throw Error('broken')}),/broken/)
-  s.gradual.frame(false);s.picture();assert.equal(s.drawn.length,3);assert.equal(s.asked.length,0)
+  s.gradual.frame(false);s.picture();assert.equal(s.drawn.length,4);assert.equal(s.asked.length,0)
 })
 function chip(steps){
   let polls=0,gone=0;const wait=globalThis.requestAnimationFrame;globalThis.requestAnimationFrame=f=>setTimeout(f,1)
