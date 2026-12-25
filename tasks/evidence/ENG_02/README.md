@@ -4,7 +4,7 @@
 
 ## What there is
 
-- `src/engine/jobs`: a queue of about 130 lines. One job at a time for each worker, cancellation, replacement of a worker that does not stop or breaks, buffers handed over without a copy, and `stats`.
+- `src/engine/jobs`: a queue in 170 lines. One job at a time for each worker, cancellation, replacement of a worker that does not stop or breaks, buffers handed over without a copy, and `stats`.
 - `src/bolivar/ground.ts`: the cutting, now free of Three.js. `ground.worker.ts` runs it, `cutting.ts` asks for it.
 - If no worker can start, or it breaks, the page cuts the ground as before.
 
