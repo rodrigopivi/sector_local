@@ -16,12 +16,27 @@ const budget=8
 // Frames to wait for a driver that never answers, before drawing at once.
 const patience=120
 
+// CORE_42. People who arrive while the game runs, on every device. Each child of
+// such a root is one person: body, clothes and what they carry show together.
+const arrivals=new Map<Object3D,(()=>void)|undefined>()
+/** Let the children of root appear once they are ready. The result ends that when nobody is held back any more. */
+export function arrive(root:Object3D){
+  arrivals.set(root,undefined)
+  return ()=>new Promise<void>(resolve=>arrivals.set(root,()=>{arrivals.delete(root);resolve()}))
+}
+function newcomer(object:Object3D){
+  if(arrivals.size)for(let o=object;o.parent;o=o.parent)if(arrivals.has(o.parent))return o
+}
+
 // place names the view being drawn, or is undefined where nothing may be missing.
 export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(camera:Camera)=>Place|undefined,now=()=>performance.now()){
   const r=renderer as unknown as Insides,direct=r._renderObjectDirect
   const drawn=new WeakMap<Camera,WeakSet<Object3D>>(),waited=new WeakMap<object,number>()
+  // Objects with a material begun here. Three stops when WebGPU meets one that is not finished.
+  const begun=new WeakSet<Object3D>()
   const missing=new Set<Place>()
-  let on=false,spent=0
+  const shown=new WeakSet<Object3D>(),whole=new Set<Object3D>(),lacking=new Set<Object3D>()
+  let on=false,all=false,spent=0
   const ready=(pipeline:object|null|undefined)=>{
     if(!pipeline)return false
     const data=r.backend.get(pipeline)
@@ -30,18 +45,23 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
   }
   const draw:Draw=function(this:Insides,object,material,from,camera,...rest){
     const at=from===scene?place(camera):undefined
-    if(at===undefined)return direct.call(this,object,material,from,camera,...rest)
     let known=drawn.get(camera)
     if(!known)drawn.set(camera,known=new WeakSet())
-    if(!on || known.has(object)){
+    if(from!==scene || known.has(object))return direct.call(this,object,material,from,camera,...rest)
+    const show=()=>{
       known.add(object)
       return direct.call(this,object,material,from,camera,...rest)
     }
+    const person=newcomer(object),wait=person || (on && at!==undefined)
+    // finishDraws in renderer.ts completes a material that is not finished.
+    if(all || !wait && !begun.has(object))return show()
     const [lights,,clipping,pass]=rest
     const item=this._objects.get(object,material,from,camera,lights,this._currentRenderContext,clipping,pass)
+    if(!item.pipeline && !wait)return show()
     if(!item.pipeline && spent<budget){
       const start=now(),promises=this._compilationPromises
       this._compilationPromises=[]
+      begun.add(object)
       try{this._createObjectPipeline(object,material,from,camera,...rest)}
       finally{
         this._compilationPromises=promises
@@ -50,16 +70,21 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     }
     const frames=(waited.get(item)??0)+1
     waited.set(item,frames)
-    if(ready(item.pipeline) || frames>patience){
-      known.add(object)
-      return direct.call(this,object,material,from,camera,...rest)
-    }
-    missing.add(at)
+    const done=ready(item.pipeline) || frames>patience
+    if(done && (!person || shown.has(person)))return show()
+    if(person)(done?whole:lacking).add(person)
+    if(at!==undefined)missing.add(at)
   }
   r._handleObjectFunction=r._renderObjectDirect=draw
   return {
-    /** Begin a frame. Without gradual, everything in view is drawn at once. */
-    frame(gradual:boolean){on=gradual;spent=0;missing.clear()},
+    /** Begin a frame. Without gradual, everything but newcomers is drawn at once. With complete, newcomers too. */
+    frame(gradual:boolean,complete=false){
+      on=gradual;all=complete;spent=0;missing.clear()
+      for(const person of whole)if(!lacking.has(person))shown.add(person)
+      const waiting=new Set([...whole,...lacking].map(person=>person.parent))
+      whole.clear();lacking.clear()
+      for(const [root,end] of arrivals)if(end && !waiting.has(root))end()
+    },
     /** The views that still lack an object after this frame. */
     missing:missing as ReadonlySet<Place>,
   }
