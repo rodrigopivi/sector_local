@@ -61,6 +61,12 @@ A `Style` is data: storeys, sizes of doors, windows and shop windows, walls. `de
 - An opening with a `name`, for a mission or a person, is never left out silently: the house is refused instead.
 - `solid` is the closed outline that blocks the way. `doors` have a place on the sidewalk to walk in from.
 
+## Shapes
+
+`sculptor(origin)` collects flat pieces from `shapeStreets` and `shapeHouse`. `finish()` gives one mesh for each material: positions in 32 bits relative to the origin, normals in four bytes, corners shared within a piece, and `parts` that say which triangles belong to which house or street.
+
+The caller owns the arrays. `postMessage(shapes,buffersOf(shapes))` moves them to another thread without a copy. Materials are only names. The package draws nothing.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -71,3 +77,4 @@ A `Style` is data: storeys, sizes of doors, windows and shop windows, walls. `de
 | `src/areas.ts` | Written here (MOD_12). Clipping after Sutherland and Hodgman (1974) | Own work |
 | `src/blocks.ts` | Written here (MOD_12), with the rules of GEO_06 for free fronts, widths and depths | Own work |
 | `src/houses.ts`, `src/frontage.ts` | Written here (MOD_13), after the rules of GEO_07 and GEN_13 for bays, main doors and level thresholds | Own work |
+| `src/shapes.ts` | Written here (MOD_14). Normals after Newell's method | Own work |
