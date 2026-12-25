@@ -140,9 +140,17 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
     },()=>null)
     const walking=await page.evaluate(()=>document.body.classList.contains('walking'))
     const feet=walking?JSON.parse(await page.locator('.walk-toggle').getAttribute('data-feet')):null
-    let moved=null
+    let moved=null,pace=null
     if(walking){
+      // QA_34. A busy machine lets go of the key late, so the page itself times the walk.
+      await page.evaluate(()=>{const at=()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet)
+        const log=window.__walk=[];let last=at()
+        const look=ms=>{const f=at();if(f[0]!==last[0]||f[2]!==last[2])log.push([ms,Math.hypot(f[0]-last[0],f[2]-last[2])]);last=f;requestAnimationFrame(look)}
+        requestAnimationFrame(look)})
       await page.keyboard.down('w');await page.waitForTimeout(700);await page.keyboard.up('w')
+      // Metres per second before the player starts to run, which takes two seconds of walking.
+      pace=await page.evaluate(()=>{const l=window.__walk.filter(([ms],_,all)=>ms<all[0][0]+1500)
+        return l.length>1?l.slice(1).reduce((m,x)=>m+x[1],0)/(l.at(-1)[0]-l[0][0])*1000:0})
       const f=JSON.parse(await page.locator('.walk-toggle').getAttribute('data-feet'))
       moved=Math.hypot(f[0]-feet[0],f[2]-feet[2])
     }
@@ -157,7 +165,7 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
       dismissed=await page.locator('.encounter-failure').count()===0
     }
     await ctx.close()
-    return {walking,feet,moved,note,dismissed,pilotRequests,errors,...state}
+    return {walking,feet,moved,pace,note,dismissed,pilotRequests,errors,...state}
   }
   const report={}
   // Each renderer runs in its own browser in parallel: 23 launches each, about 2 min alone,
@@ -165,8 +173,8 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
   async function renderer(mode){
     const control=await visit(mode,'play')
     assert.equal(control.backend,mode==='gl'?'WebGL 2':'WebGPU')
-    // Wall-clock walks vary with shader compilation, so bound the distance instead of matching it.
-    assert.ok(control.walking&&control.moved>.3&&control.moved<2.5)
+    // A walk goes at 2.2 m/s. A bicycle or a jump to another place would be faster.
+    assert.ok(control.walking&&control.moved>.3&&control.pace<2.6,`${mode} walked ${control.moved} m at ${control.pace} m/s`)
     assert.deepEqual(Object.keys(control.saves).filter(k=>k.startsWith('sector-zone/pilot/')),[])
     for(const [k,v] of Object.entries(SEEDS))assert.equal(control.saves[k],v)
     const tour=await visit(mode,'')
@@ -188,7 +196,7 @@ test('invalid encounters fall back to ordinary ?play on both renderers, with and
       assert.equal(r.backend,control.backend,label)
       assert.equal(r.walking,true,label)
       assert.deepEqual(r.feet,control.feet,label+' ordinary spawn')
-      assert.ok(r.moved>.3&&r.moved<2.5,label+' input '+r.moved+' vs '+control.moved)
+      assert.ok(r.moved>.3&&r.pace<2.6,`${label} walked ${r.moved} m at ${r.pace} m/s`)
       assert.equal(r.conversation,false,label)
       assert.equal(r.dialogs,0,label)
       assert.equal(r.prompt,control.prompt,label)

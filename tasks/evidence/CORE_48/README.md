@@ -71,6 +71,8 @@ Everything: [results.json](results.json).
 
 TESTS
 
+`tests/gen_34.test.mjs` failed in two full runs of the day because a walk of 0.7 s by the clock may not exceed 2.5 m. Measured in the page, 44 walks of that test went at the same 2.2 m/s: on a busy machine the key was only let go later. The test now checks the speed by the page's own clock, which also settles QA_34.
+
 ## Limits
 
 - `src/shaderText.ts` depends on the insides of Three r180. Check it before another version.

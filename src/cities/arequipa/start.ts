@@ -11,7 +11,7 @@ import { getShadowMaterial } from 'three/tsl'
 import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
 import { prepareDraws, keepDrawing, whenLost, displayScene, cullArcades, drawnToTheEnd } from '../../renderer'
-import { shareInstances } from '../../shaderText'
+import { rememberAttributes, shareInstances } from '../../shaderText'
 import { plazaScene } from '../../plaza'
 import { setupWalk } from '../../walk'
 import { setupTour } from '../../tour'
@@ -59,6 +59,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     throw error
   })
   shareInstances(scene)
+  rememberAttributes(renderer)
   if(scene.environment?.userData.fallback){
     renderer.domElement.dataset.environment='fallback'
     fallback(text('Iluminación básica.','Basic lighting.'))

@@ -2,7 +2,6 @@ import {
   ACESFilmicToneMapping, ColorManagement, Frustum, InstancedMesh, Matrix4, Box3, type Camera, type Object3D, PCFShadowMap, SRGBColorSpace,
   RendererUtils, WebGPURenderer, WebGPUCoordinateSystem, type PerspectiveCamera, type Scene,
 } from 'three/webgpu'
-import { rememberAttributes } from './shaderText'
 
 ColorManagement.enabled = true
 
@@ -34,7 +33,6 @@ function configure(renderer: WebGPURenderer) {
   renderer.shadowMap.type = PCFShadowMap
   finishDraws(renderer)
   shareWaits(renderer)
-  rememberAttributes(renderer)
   return renderer
 }
 
