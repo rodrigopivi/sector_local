@@ -1,0 +1,112 @@
+{
+ "what": "start-up, medians in ms",
+ "info": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 100,
+  "load": 2.5,
+  "thermal": "none",
+  "playing": false
+ },
+ "sum": {
+  "before": {
+   "control": 6150,
+   "streets": 2259,
+   "longest": 2619,
+   "residents": 7499
+  },
+  "after": {
+   "control": 5913,
+   "streets": 2021,
+   "longest": 2602,
+   "residents": 7330
+  }
+ },
+ "runs": {
+  "before": [
+   {
+    "control": 13088.400000095367,
+    "streets": 2268.2000002861023,
+    "longest": 9243,
+    "residents": 14901.099999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 6141.5,
+    "streets": 2261.8999996185303,
+    "longest": 2613,
+    "residents": 7560,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 6152.39999961853,
+    "streets": 2257.5,
+    "longest": 2619,
+    "residents": 7498.799999713898,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 6143.800000190735,
+    "streets": 2254.9000000953674,
+    "longest": 2609,
+    "residents": 7385.200000286102,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 6149.599999904633,
+    "streets": 2259.0999999046326,
+    "longest": 2623,
+    "residents": 7441.300000190735,
+    "power": "charger",
+    "errors": []
+   }
+  ],
+  "after": [
+   {
+    "control": 5893.800000190735,
+    "streets": 2021,
+    "longest": 2602,
+    "residents": 7391,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 6006,
+    "streets": 2126.699999809265,
+    "longest": 2602,
+    "residents": 7442.5,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5909.400000095367,
+    "streets": 2020.5,
+    "longest": 2612,
+    "residents": 7208.599999904633,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5991.099999904633,
+    "streets": 2123.5,
+    "longest": 2595,
+    "residents": 7316.5,
+    "power": "charger",
+    "errors": []
+   },
+   {
+    "control": 5913,
+    "streets": 2017.9000000953674,
+    "longest": 2619,
+    "residents": 7330.400000095367,
+    "power": "charger",
+    "errors": []
+   }
+  ]
+ }
+}
