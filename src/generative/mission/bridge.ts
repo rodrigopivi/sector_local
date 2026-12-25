@@ -1,19 +1,18 @@
-import { compileCampaign, freeze } from './graph.ts'
+import { advance, begin as first, freeze, type Progress } from 'gen-core'
+import { compileCampaign, steps } from './graph.ts'
 import { checkpoints, type StoragePort, type Compatible } from './checkpoints.ts'
 
 type Run = {
   index: number
-  step: number
+  at: Progress
   token: object
-  evidence: string[]
   pressure: number
   clean: boolean
-  targets: string[]
-  retries: Map<number, number>
 }
 
 export function campaign(input: unknown, storage?: StoragePort, compatible?: Compatible) {
   const config = compileCampaign(input)
+  const stages = config.missions.map(steps)
   const store = checkpoints(config, storage, compatible)
   let run: Run | undefined
   let busy = false
@@ -27,7 +26,7 @@ export function campaign(input: unknown, storage?: StoragePort, compatible?: Com
     const count = store.completed.length
     const index = active?.index ?? count
     const mission = config.missions[index]
-    const stage = active && mission?.stages[active.step]
+    const stage = active && mission?.stages[active.at.done.length]
     // Replay reconstructs the historical world without changing the save.
     const world = {...config.initial}
     const ledger = store.completed.slice(0, index).map(({id, clean}, i) => {
@@ -36,7 +35,7 @@ export function campaign(input: unknown, storage?: StoragePort, compatible?: Com
       return {id, grants: [...m.unlockReward, ...(clean && m.bonus ? [m.bonus] : [])]}
     })
     if (active && mission) {
-      for (const s of mission.stages.slice(0, active.step)) Object.assign(world, s.effects)
+      for (const s of mission.stages.slice(0, active.at.done.length)) Object.assign(world, s.effects)
     }
     const inventory = [...new Set(ledger.flatMap(e => e.grants))]
     return freeze({
@@ -44,7 +43,7 @@ export function campaign(input: unknown, storage?: StoragePort, compatible?: Com
       next: config.missions[count]?.id, replay: index < count, postgame: !mission,
       act: mission ? config.actEnds.findIndex(n => index < n) + 1 : undefined,
       mission: active ? mission : undefined, stage, token: active?.token,
-      targets: [...(active?.targets ?? [])], clean: active?.clean,
+      targets: [...(active?.at.targets ?? [])], clean: active?.clean,
       temporary: stage && mission ? [...mission.attemptAccess, ...stage.access ?? []] : [],
       inventory, ledger, world,
     })
@@ -54,7 +53,7 @@ export function campaign(input: unknown, storage?: StoragePort, compatible?: Com
     if (busy) return false
     const index = config.missions.findIndex(m => m.id === id)
     if (index < 0 || index > store.completed.length) return false
-    const candidate: Run = {index, step: 0, evidence: [], pressure: pressureAt(index), token: {}, clean: true, targets: [], retries: new Map()}
+    const candidate: Run = {index, at: first(stages[index]!), pressure: pressureAt(index), token: {}, clean: true}
     busy = true
     try {
       // Prepare detached services synchronously. A throw leaves the old attempt intact.
@@ -75,34 +74,16 @@ export function campaign(input: unknown, storage?: StoragePort, compatible?: Com
   function dispatch(token: object, event: string, target?: string, panic = false) {
     if (busy || !run || run.token !== token) return false
     const m = config.missions[run.index]!
-    const stage = m.stages[run.step]!
-    const retry = stage.retry
-    if (retry && event === retry.event) {
-      const used = run.retries.get(run.step) ?? 0
-      if (used >= retry.max) return false
-      run.retries.set(run.step, used + 1)
-      run.step = m.stages.findIndex(s => s.id === retry.to)
-      run.evidence.length = run.step
-    } else {
-      if (!stage.events.includes(event) && !(stage.dialogue && event === 'skip')) return false
-      if (stage.targets) {
-        if (!target || !stage.targets.includes(target) || run.targets.includes(target)) return false
-        run.targets.push(target)
-        if (panic) run.clean = false
-        if (run.targets.length < stage.targets.length) return true
-      }
-      run.evidence.push(event)
-      run.step++
-    }
+    const [at, outcome] = advance(stages[run.index]!, run.at, event, target)
+    if (outcome === 'ignored') return false
+    run.at = at
     if (panic) run.clean = false
-    if (run.step === m.stages.length) {
+    if (outcome === 'part') return true
+    if (outcome === 'end') {
       const finished = run
       run = undefined
-      if (finished.index === store.completed.length) store.append({id: m.id, clean: finished.clean, evidence: finished.evidence, pressure: finished.pressure})
-    } else {
-      run.token = {}
-      run.targets = []
-    }
+      if (finished.index === store.completed.length) store.append({id: m.id, clean: finished.clean, evidence: at.done.map(d => d.event), pressure: finished.pressure})
+    } else run.token = {}
     return true
   }
 

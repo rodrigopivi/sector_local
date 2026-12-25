@@ -67,6 +67,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     if (!batches.has(shape)) batches.set(shape,[])
     batches.get(shape)!.push({matrix:local.matrix.clone().premultiply(origin.matrix),color:new Color(tint)})
   }
+  // ENG_02. Cut beside the page from the first moment, so it is ready when the streets are built.
+  const cutting=openedBolivar?import('./bolivar/cutting').then(m=>m.cutBeside()):undefined
   const slabs=slabPaving()
   function pavedSurface(g:BufferGeometry,/** The geometry brings its own measure. */own=false){
     const p=g.getAttribute('position'),uv=g.getAttribute('uv')
@@ -252,7 +254,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
   }
   if(west2){
-    const {walks,road:ground,climbs}=west2.bolivarPaving()
+    const {walks,road:ground,climbs}=west2.bolivarPaving(await cutting)
     pavedSurface(walks)
     if(climbs)pavedSurface(climbs,true)
     ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])

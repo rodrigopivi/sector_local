@@ -1,5 +1,6 @@
 import {ClipError,LIMITS,decode,validateLibrary,type Clip,type Manifest} from '../../../../tools/generative/clips/clip.mjs'
-import {ResourceRegistry,type Loaded,type ResourceKey} from '../../resources.ts'
+import type {Loaded} from 'gen-core'
+import {ResourceRegistry,type ResourceKey} from '../../resources.ts'
 import {PackError} from '../../validate.ts'
 import {RESIDENT_RIG} from './resolve.ts'
 

@@ -1,0 +1,12 @@
+{
+  "format": 1, "id": "river", "revision": 1, "generator": 1, "seed": 7,
+  "records": [
+    {"kind": "boat", "id": "blue", "family": "small", "colour": "blue"},
+    {"kind": "person", "id": "ferryman", "family": "adult", "in": "blue"},
+    {"kind": "quest", "id": "crossing", "stages": [
+      {"id": "ask", "events": ["yes", "no"], "next": {"no": null}},
+      {"id": "gather", "events": ["take"], "targets": ["rope", "oar"]},
+      {"id": "cross", "events": ["land"], "retry": {"event": "sink", "to": "gather", "max": 2}}
+    ]}
+  ]
+}

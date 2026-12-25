@@ -43,7 +43,7 @@ Sources: [CORE_43](evidence/CORE_43/README.md), [DCC_27](evidence/DCC_27/README.
 
 The [engine roadmap](ENGINE_IMPROVEMENTS.md) leads.
 
-1. [ENG_06](todo/ENG_06_SEARCH_COLLISIONS_IN_A_GRID.md): a grid for the search of obstacles. Up to 2.1 ms of every frame and 0.77 s of the start.
+1. [ENG_06](done/ENG_06_SEARCH_COLLISIONS_IN_A_GRID.md): a grid for the search of obstacles. Up to 2.1 ms of every frame and 0.77 s of the start.
 2. [CORE_42](todo/CORE_42_FIND_THE_PAUSE_AT_THE_FIRST_STEP.md): the pause at the first step. Its cause is known.
 3. [CORE_47](todo/CORE_47_STOP_SMOOTHING_THE_CANVAS_TWICE.md): perhaps 166 MB for one setting.
 4. [CORE_45](todo/CORE_45_MOVE_FAR_PEOPLE_LESS_OFTEN.md) and [CORE_46](todo/CORE_46_REDRAW_FAR_SHADOWS_LESS_OFTEN.md): far people and far shadows.

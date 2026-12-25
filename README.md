@@ -45,7 +45,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Use Ctrl+C to stop it.
+Open the local URL printed by Vite. Use Ctrl+C to stop it. Run `npm ci` again when `package-lock.json` changed, and in every new worktree.
 
 ## Offline asset authoring
 

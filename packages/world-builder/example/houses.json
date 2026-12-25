@@ -1,0 +1,9 @@
+{"records": [
+  {"kind": "style", "id": "cottage", "floors": [1, 2], "storey": [2.7, 3.1], "bay": [2.4, 3.4], "door": {"width": 1, "height": 2.1}, "window": {"width": 1, "height": 1.2, "sill": 0.9}, "walls": ["lime", "clay"]},
+  {"kind": "style", "id": "arcade", "floors": [2, 3], "storey": [3.6, 4.2], "bay": [3, 3.8], "least": 8, "door": {"width": 1.6, "height": 2.6}, "window": {"width": 1.2, "height": 1.9, "sill": 0.7}, "shop": {"share": 0.6, "width": 2.2, "height": 2.5, "sill": 0.4}, "balconies": 0.5, "walls": ["brick"]},
+  {"kind": "row", "id": "town", "width": 9, "least": 6, "depths": [12, 9, 6], "styles": ["cottage", "arcade"]},
+  {"kind": "row", "id": "west", "along": {"street": "mill", "part": 0, "side": "left"}, "width": 8, "depths": [10, 7], "styles": ["cottage"]},
+  {"kind": "site", "id": "windmill", "use": "landmark", "ring": [[8, -24], [8, -14], [18, -14], [18, -24]], "basis": "guess", "source": "Invented"},
+  {"kind": "lot", "id": "inn", "side": "tanner/0/right", "from": 20, "to": 34, "depth": 9, "basis": "guess", "source": "Invented"},
+  {"kind": "house", "id": "inn.look", "of": "inn", "style": "arcade", "floors": 2, "wall": "clay", "openings": [{"at": "0/0/0", "set": {"kind": "shop"}}], "basis": "guess"}
+]}

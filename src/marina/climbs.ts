@@ -9,15 +9,13 @@ import {BufferGeometry,Float32BufferAttribute} from 'three/webgpu'
 import type {streetBatch} from '../streetFacade'
 import {near,widths} from '../chili/layout'
 import {forecourt,fromForecourt,height,street,toForecourt} from '../bolivar/layout'
-import {bends,carriage,half,lane,station,treads,type Climb,type Flank} from './plan'
+import {bends,carriage,first,half,lane,station,treads,type Climb,type Flank} from './plan'
 import {chance,type Brush} from '../chili/park'
 
 type Batch=ReturnType<typeof streetBatch>
 const climbs=['ugarte','moral','agustin'] as const,flanks=['south','north'] as const
 const sign=(f:Flank)=>f==='south'?1:-1
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t
-/** Where the new road begins, past the corners of Villalba and Cruz Verde. */
-const first=8
 const yellow=0xc99b2e
 
 // ---- Road and sidewalks
@@ -41,11 +39,6 @@ const opening=(()=>{
   let b=a;while(open(b))b+=.1
   return [a,b] as const
 })()
-/** Inside the ground drawn here, for the paving of the other streets. Positive inside. */
-export function own(x:number,z:number,s:number,d:number,way:Climb|undefined){
-  const {side,out}=toForecourt(x,z),yard=x<-405&&x>-450&&z<-38&&z>-80?Math.min(station.half+.6-Math.abs(side),out,forecourt.end+.6-out):-9
-  return Math.max(yard,way?Math.min(s-first,half[way]+.5-d):-9)
-}
 type P=readonly [number,number,number]
 /** Slabs of the road and the sidewalks. Their own measure keeps the joints square to the street. */
 export function climbWalks(){

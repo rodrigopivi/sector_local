@@ -10,6 +10,7 @@ import { colliderOverlay } from './colliders'
 import { godMode, type DamageGate } from './god'
 import { checkPlacement, type Placement } from './placement'
 import { frameStats } from './stats'
+import { createProfile, type ProfileReport } from './profile'
 import { PLACEMENT_REASONS } from './labels'
 
 export const API_VERSION=2
@@ -124,6 +125,9 @@ export interface DebugApi{
   setGod(on:boolean):ReturnType<ReturnType<typeof godMode>['status']>
   setPerf(on:boolean):boolean
   setColliders(on:boolean):boolean
+  /** Longer frame history, resources, streets and worker queues (ENG_11). */
+  setProfile(on:boolean):boolean
+  profile():ProfileReport&{frames:ReturnType<ReturnType<typeof frameStats>['detail']>,/** Mean cost of the view itself, in ms per frame. */ownMs:number,visible:boolean}
   attachDamageGate(gate:DamageGate):()=>void
   counts():Record<string,number>
   beforeRender():void
@@ -157,6 +161,9 @@ export function installDebug(context:DebugContext):DebugApi{
   const colliders=colliderOverlay(scene,()=>dev.player?.blocks??layoutBlocks)
   const backend=renderer.coordinateSystem===WebGPUCoordinateSystem?'WebGPU':'WebGL 2'
   const counts={opened:0,closed:0,teleports:0,keysBlocked:0,pointersBlocked:0}
+  // Twenty seconds at 60 frames, so the slowest hundredth is twelve frames.
+  const long=frameStats(1200),budgets=[17.5,34,50,100],profile=createProfile(renderer,()=>dev.player)
+  let profileVisible=false,own=0,ownFrames=0
   let perfVisible=false,lastFrame:number|undefined,lastHud=0
 
   const style=document.createElement('style')
@@ -175,6 +182,7 @@ export function installDebug(context:DebugContext):DebugApi{
     <fieldset><legend>Herramientas</legend>
       <label><input type="checkbox" data-tool="god"> Modo dios</label><small class="god"></small>
       <label><input type="checkbox" data-tool="perf"> Rendimiento (FPS)</label>
+      <label><input type="checkbox" data-tool="profile"> Perfil</label>
       <label><input type="checkbox" data-tool="colliders"> Colisionadores</label><small class="colliders"></small>
     </fieldset>
     <output aria-live="polite"></output>`
@@ -207,6 +215,7 @@ export function installDebug(context:DebugContext):DebugApi{
       'Activado sin efecto: aún no hay sistema de salud ni daño.'
     godNote.classList.toggle('warn',g.enabled && !g.protecting)
     tool('perf').checked=perfVisible
+    tool('profile').checked=profileVisible
     tool('colliders').checked=colliders.visible
     colliderNote.textContent=colliders.visible?colliders.count+' bloques de traversal.ts (solo visual).':''
   }
@@ -231,10 +240,28 @@ export function installDebug(context:DebugContext):DebugApi{
   function setGod(on:boolean){god.set(!!on);render();return god.status()}
   function setPerf(on:boolean){
     perfVisible=!!on
-    hud.hidden=!perfVisible
-    if(perfVisible){stats.reset();lastFrame=undefined;hud.textContent='Midiendo…'}
+    show()
+    if(perfVisible)stats.reset()
     render()
     return perfVisible
+  }
+  function show(){
+    hud.hidden=!perfVisible&&!profileVisible
+    lastFrame=undefined
+    if(!hud.hidden)hud.textContent='Midiendo…'
+  }
+  function setProfile(on:boolean){
+    profileVisible=!!on
+    show()
+    if(profileVisible){long.reset();profile.reset();own=ownFrames=0}
+    render()
+    return profileVisible
+  }
+  const profileReport=()=>({...profile.report(),frames:long.detail(budgets),ownMs:ownFrames?own/ownFrames:0,visible:profileVisible})
+  function profileText(){
+    const d=long.detail(budgets)
+    return `cuadros ${d.frames} · p50 ${d.p50Ms.toFixed(1)} · p95 ${d.p95Ms.toFixed(1)} · p99 ${d.p99Ms.toFixed(1)}\n`+
+      `más de ${budgets.map((b,i)=>`${b} ms: ${d.over[i]}`).join(' · ')}\n`+profile.text()+`\nesta vista ${(own/Math.max(1,ownFrames)).toFixed(3)} ms por cuadro`
   }
   function setColliders(on:boolean){
     colliders.toggle(!!on)
@@ -276,6 +303,7 @@ export function installDebug(context:DebugContext):DebugApi{
     const input=e.target as HTMLInputElement
     if(input.dataset.tool==='god')setGod(input.checked)
     if(input.dataset.tool==='perf')setPerf(input.checked)
+    if(input.dataset.tool==='profile')setProfile(input.checked)
     if(input.dataset.tool==='colliders')setColliders(input.checked)
   },{signal})
   // Keys aimed at the menu stop here, so the game's window listeners never see them.
@@ -310,14 +338,22 @@ export function installDebug(context:DebugContext):DebugApi{
   function frame(now:number,cost:number){
     if(signal.aborted)return
     if(isOpen() && walk.paused)close()
-    if(!perfVisible)return
-    if(lastFrame!==undefined && now-lastFrame>1000)stats.reset()
+    if(!perfVisible&&!profileVisible)return
+    const begin=performance.now()
+    if(lastFrame!==undefined && now-lastFrame>1000){stats.reset();long.reset()}
     lastFrame=now
-    stats.record(now,cost)
-    if(now-lastHud<500)return
-    lastHud=now
+    if(perfVisible)stats.record(now,cost)
+    if(profileVisible){long.record(now,cost);profile.frame(now)}
+    if(now-lastHud>=500){
+      lastHud=now
+      hud.textContent=[perfVisible?perfText():'',profileVisible?profileText():''].filter(Boolean).join('\n')
+    }
+    own+=performance.now()-begin
+    ownFrames++
+  }
+  function perfText(){
     const s=stats.summary(),r=renderer.info.render,m=renderer.info.memory
-    hud.textContent=`${s.fps.toFixed(1)} fps · ${backend}\n`+
+    return `${s.fps.toFixed(1)} fps · ${backend}\n`+
       `cuadro ${s.meanMs.toFixed(2)} ms · p95 ${s.p95Ms.toFixed(2)} · peor ${s.worstMs.toFixed(1)}\n`+
       `CPU ${s.cpuMeanMs.toFixed(2)} ms · p95 ${s.cpuP95Ms.toFixed(2)}\n`+
       `llamadas ${r.drawCalls} · triángulos ${r.triangles}\n`+
@@ -350,7 +386,7 @@ export function installDebug(context:DebugContext):DebugApi{
   }
   /** Turn every tool off and close the menu. */
   function defaults(){
-    close();setGod(false);setPerf(false);setColliders(false);say('')
+    close();setGod(false);setPerf(false);setProfile(false);setColliders(false);say('')
     return state()
   }
   function dispose(){
@@ -370,7 +406,7 @@ export function installDebug(context:DebugContext):DebugApi{
     mount:()=>{const ok=dev.ride.mount();render();return ok},
     dismount:()=>dev.ride.dismount(),
     bikeState:()=>dev.ride.state,
-    setGod,setPerf,setColliders,
+    setGod,setPerf,setColliders,setProfile,profile:profileReport,
     attachDamageGate:(gate:DamageGate)=>{const detach=god.attach(gate);render();return ()=>{detach();render()}},
     counts:()=>({...counts}),
     beforeRender(){if(colliders.visible)colliders.show()},

@@ -1,6 +1,7 @@
 // ENV_74. What the opened streets share: houses along mapped lines and the
 // paving between them. First written for Jerusalén (ENV_69).
-import {BufferGeometry,Float32BufferAttribute,Group,Mesh,type Material,type MeshStandardMaterial} from 'three/webgpu'
+import {quads,type Ground} from '../paving/quads'
+import {BufferAttribute,BufferGeometry,Group,Mesh,type Material,type MeshStandardMaterial} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {coursedStone,facadeWriter,streetBatch,windowGlass} from '../streetFacade'
 import {houseParts,partNodes,sharedParts} from '../houseParts'
@@ -117,25 +118,17 @@ export function drawStreets<S extends string,W extends Line&{street:S}=Line&{str
   group.userData.feet=feet
   return {group,lights}
 }
+/** Shape of ground cut here or in a worker. */
+export function groundGeometry({pos,indices}:Ground){
+  const g=new BufferGeometry(),n=pos.length/3,uv=new Float32Array(2*n)
+  for(let i=0;i<n;i++){uv[2*i]=(pos[3*i]!+150)/2;uv[2*i+1]=(150-pos[3*i+2]!)/2}
+  g.setAttribute('position',new BufferAttribute(pos instanceof Float32Array?pos:Float32Array.from(pos),3))
+  g.setAttribute('uv',new BufferAttribute(uv,2))
+  g.setIndex(new BufferAttribute(n>65535?Uint32Array.from(indices):Uint16Array.from(indices),1))
+  g.computeVertexNormals()
+  return g
+}
 export function surface(height:(x:number,z:number)=>number){
-  const pos:number[]=[],indices:number[]=[]
-  /** Rows of columns with the same count. Rows run along the street. */
-  function strip(rows:readonly (readonly [number,number][])[],lift=0){
-    const n=rows[0]!.length,first=pos.length/3
-    for(const row of rows)for(const [x,z] of row)pos.push(x,height(x,z)+lift,z)
-    for(let j=1;j<rows.length;j++)for(let i=1;i<n;i++){
-      const a=first+(j-1)*n+i-1,b=a+1,c=a+n,d=c+1
-      const up=(pos[3*b+2]!-pos[3*a+2]!)*(pos[3*c]!-pos[3*a]!)-(pos[3*b]!-pos[3*a]!)*(pos[3*c+2]!-pos[3*a+2]!)
-      indices.push(...(up>0?[a,b,c,b,d,c]:[a,c,b,b,c,d]))
-    }
-  }
-  function geometry(){
-    const g=new BufferGeometry()
-    g.setAttribute('position',new Float32BufferAttribute(pos,3))
-    g.setAttribute('uv',new Float32BufferAttribute(pos.flatMap((_,i)=>i%3?[]:[(pos[i]!+150)/2,(150-pos[i+2]!)/2]),2))
-    g.setIndex(indices)
-    g.computeVertexNormals()
-    return g
-  }
-  return {strip,geometry,quad(points:readonly [number,number][],lift=0){strip([[points[0]!,points[1]!],[points[2]!,points[3]!]],lift)}}
+  const {pos,indices,strip,quad}=quads(height)
+  return {strip,quad,geometry:()=>groundGeometry({pos,indices})}
 }

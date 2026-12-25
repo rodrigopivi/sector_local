@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: CORE_41, ENG_01, MOD_20
 Priority: optional
 Owner: sweeper
-Writes: src/walk.ts, src/main.ts, src/residents, src/residentLooks.ts, src/gradualDraws.ts, src/cities/arequipa/start.ts, tools/residents, tests/gen_34.test.mjs, tests/core_42.test.mjs, tasks/evidence/CORE_42
+Writes: src/walk.ts, src/main.ts, src/residents, src/residentLooks.ts, src/gradualDraws.ts, src/cities/arequipa/start.ts, tools/residents, tests/gen_34.test.mjs, tests/core_42.test.mjs, tasks/evidence/CORE_42, src/pedestrians.ts
 Blocked by: none
 
 ## Outcome

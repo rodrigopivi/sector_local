@@ -1,0 +1,6 @@
+{"records": [
+  {"kind": "street", "id": "mill", "line": [[0, 0, 20], [0, -46, 17.2], [0, -90, 15]], "road": 6, "walks": [2, 2], "surface": "cobble", "walkSurface": "slab", "basis": "guess"},
+  {"kind": "street", "id": "tanner", "line": [[0, -46, 17.2], [58, -46, 17.8]], "road": 5, "walks": [1.6, 1.6], "surface": "cobble", "walkSurface": "slab", "basis": "guess"},
+  {"kind": "street", "id": "upper", "line": [[0, 0, 20], [30, 2, 20.4], [58, 0, 20.6]], "road": 5, "walks": [1.6, 1.6], "surface": "cobble", "walkSurface": "slab", "basis": "guess"},
+  {"kind": "street", "id": "steps", "line": [[58, 0, 20.6], [58, -46, 17.8]], "road": 3, "walks": [0, 0], "surface": "slab", "stairs": [{"from": 12, "to": 20}], "basis": "guess"}
+]}
