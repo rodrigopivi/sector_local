@@ -28,6 +28,7 @@ import { createGait } from './gait'
 import { diningSeats, type DiningSeat, lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
+import { createGrid } from './engine/spatial/grid'
 import { footSupport, groundSampler } from './footPlant'
 import { createConversations, TALK, type Pose, type Release, type Spot, type Street, type Zone } from './life/conversations'
 import { createTalker, hang } from './life/gestures'
@@ -235,6 +236,10 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const random=seeded(seed),local=seeded(seed+101)
   const rnd=(p:Person)=>p.district?local():random()
   const {blocks}=collisionLayout({Flores:15,Municipal:15,'San Agustín':15},6.8)
+  // Nobody asks for more than 40 cm. Beyond the reach of the grid the answer is only "far enough".
+  const grid=createGrid<Block>()
+  grid.update(blocks)
+  const gap=(x:number,z:number)=>clearance(x,z,grid.near(x,z))
   const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{}),...(openedMoran?moranRoutes:{}),...(openedChili?chiliRoutes:{}),...(openedBolivar?bolivarRoutes:{}),...(openedGrau?grauRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   const held=new Set<string>()
   const spots=market?[...BENCH_SPOTS,...marketSeats]:BENCH_SPOTS
@@ -370,7 +375,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       const lead=walkers[i]!,c0=Math.cos(lead.yaw),s0=Math.sin(lead.yaw)
       // Beside the adult on whichever side is clear, else just behind.
       const [u,v]=([[.72,.06],[-.72,.06],[0,.74]] as const).map(([a,b])=>[lead.x+c0*a+s0*b,lead.z-s0*a+c0*b] as const)
-        .find(([x,z])=>clearance(x,z,blocks)>=.4)??[lead.x+s0*.74,lead.z+c0*.74]
+        .find(([x,z])=>gap(x,z)>=.4)??[lead.x+s0*.74,lead.z+c0*.74]
       const c=base('walk',take(w.child?l=>l.age<13:adult),u,ground(u,v),v,lead.yaw,0,local)
       c.district=true
       c.guardian=lead
@@ -449,14 +454,14 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   function spaceAhead(cart:Person){
     for(const d of [.6,.92,1.22]){
       const x=cart.x-Math.sin(cart.yaw)*d,z=cart.z-Math.cos(cart.yaw)*d
-      if(clearance(x,z,blocks)<.36 || !freeOfCarts(cart,x,z))return false
+      if(gap(x,z)<.36 || !freeOfCarts(cart,x,z))return false
     }
     return !everyone.some(o=>o!==cart && !o.gone && cartDistance(cart,o.x,o.z)<.51)
   }
   const start=people.map(p=>({...p,gait:p.gait}))
   const byId=new Map(people.map(p=>[p.id,p]))
   const talks=talk && district?createConversations({
-    routes,spots:talkSpots(routes),zones:quietZones(),clear:(x,z)=>clearance(x,z,blocks),ground,
+    routes,spots:talkSpots(routes),zones:quietZones(),clear:(x,z)=>gap(x,z),ground,
     seats:[...SEATS.map((s,i)=>({id:'crowd.'+i,x:s.x,z:s.z})),...spots.map((s,i)=>({id:seatId(i),x:s.x,z:s.z}))],
     holder:id=>places.holder(id),
   } satisfies Street,{seed:seed+10,limit:3,staged:{spots:MEETING_SPOTS,members:meeting}}):undefined
@@ -509,7 +514,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       const k=.5/Math.sqrt(d2)
       x=o.x+ax*k;z=o.z+az*k
     }
-    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z) && (!p.district || clearance(x,z,blocks)>=.3)){p.x=x;p.z=z}
+    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z) && (!p.district || gap(x,z)>=.3)){p.x=x;p.z=z}
     return q
   }
   function walk(p:Person,dt:number,player:Player|null,still=false){
@@ -711,7 +716,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     for(const [side,behind] of [[.72,.06],[.55,.45],[.18,.74],[-.55,.45],[-.72,.06]] as const){
       const u=a.x+c*side+s*behind,v=a.z-s*side+c*behind
       const score=Math.hypot(u-p.x,v-p.z)+(.72-side)*.38
-      if(score>=best || clearance(u,v,blocks)<.32)continue
+      if(score>=best || gap(u,v)<.32)continue
       if(everyone.some(o=>o!==p && o!==a && !o.gone && Math.hypot(u-o.x,v-o.z)<.54))continue
       best=score;x=u;z=v
     }
@@ -720,7 +725,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     p.travel=p.speed=0
     if(step>.00001){
       const u=p.x+dx*step/d,v=p.z+dz*step/d
-      if(clearance(u,v,blocks)>=.3 && freeOfCarts(p,u,v) && !everyone.some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
+      if(gap(u,v)>=.3 && freeOfCarts(p,u,v) && !everyone.some(o=>o!==p && !o.gone && Math.hypot(u-o.x,v-o.z)<.47)){
         p.x=u;p.z=v;p.travel=p.speed=step/dt
       }
     }
@@ -756,7 +761,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     const sideways=Math.sqrt(PERSONAL*PERSONAL-d*d)+.01
     for(const [ax,az,k] of [[ux,uz,push],[-uz,ux,sideways],[uz,-ux,sideways]] as const){
       const nx=p.x+ax*k,nz=p.z+az*k
-      if(clearance(nx,nz,blocks)<.3)continue
+      if(gap(nx,nz)<.3)continue
       if(!freeOfCarts(p,nx,nz))continue
       const x=p.x,z=p.z
       p.x=nx;p.z=nz
@@ -772,6 +777,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   function update(dt:number,player:Player|null,visible?:(p:Person)=>boolean,still=false){
     const step=Math.min(Math.max(dt,0),.1)
     if(!step)return false
+    // Missions and doors change the blocks between two steps.
+    grid.update(blocks)
     everyone=guests.length?[...people,...guests]:people
     for(const p of people){
       if(p.gone)continue
@@ -802,7 +809,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
           p.speed+=(1.3-p.speed)*(1-Math.exp(-step*3))
           const nx=p.x-Math.sin(p.yaw)*p.speed*step,nz=p.z-Math.cos(p.yaw)*p.speed*step
           // Nave visitors stay put and slip away once unseen; outdoors only clear ground.
-          if(p.y<.2 && clearance(nx,nz,blocks)>=.3){p.x=nx;p.z=nz}
+          if(p.y<.2 && gap(nx,nz)>=.3){p.x=nx;p.z=nz}
           else p.speed=0
         }
       }

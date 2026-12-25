@@ -12,8 +12,9 @@ const scene=new T.Scene();scene.background=new T.Color(0xbfd4e6);scene.add(new T
 const paint=Object.fromEntries(Object.entries(colors).map(([k,color])=>[k,new T.MeshStandardMaterial({color,roughness:.9})])),camera=new T.PerspectiveCamera(50,16/9,.1,400);let shown=[]
 // The protected lot. The game would put its landmark there.
 const mark=new T.Mesh(new T.CylinderGeometry(3,4,12,20),new T.MeshStandardMaterial({color:0xf4f1ea}));mark.position.set(13,24.6,-19);mark.castShadow=true;scene.add(mark)
+const ready=renderer.init()
 window.show=async(seed,extra=[])=>{
-  await renderer.init();shown.forEach(s=>s.dispose())
+  await ready;shown.forEach(s=>s.dispose())
   const {pack,diagnostics}=readPack({...head,seed},{s:streets,h:{records:[...houses.records,...extra]}},worldKinds),built=pack?buildWorld(pack):{diagnostics};if(!built.world)throw Error(JSON.stringify(built.diagnostics))
   shown=built.world.sectors.map(s=>showShapes(s.shapes,n=>paint[n]));shown.forEach(s=>scene.add(s.group));camera.position.set(-34,52,30);camera.lookAt(24,15,-26);for(let i=0;i<4;i++)await renderer.renderAsync(scene,camera)
   return built.world.houses.map(h=>[h.id,h.design.style,h.design.floors,h.design.wall])
