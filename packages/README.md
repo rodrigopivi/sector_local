@@ -5,6 +5,7 @@ Parts of the engine that know nothing of the game. They are private npm workspac
 | Package | For |
 |---|---|
 | [gen-core](gen-core/README.md) | Identities, seeds, records, checks |
+| [world-builder](world-builder/README.md) | Streets, blocks and houses as plain arrays |
 
 ## Rules
 

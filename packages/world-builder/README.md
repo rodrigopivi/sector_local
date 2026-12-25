@@ -1,0 +1,27 @@
+# world-builder
+
+Streets, blocks and houses from definitions, as plain arrays of numbers. It draws nothing and knows no city. It needs only [gen-core](../gen-core/README.md).
+
+Private: not published and not licensed yet.
+
+## Units and axes
+
+| | |
+|---|---|
+| Length | Metres |
+| Axes | +X east, +Y up, −Z north |
+| Yaw | Radians around +Y. 0 looks to −Z and growing yaw turns to the left |
+| Left and right | Seen in the direction of a street's line |
+| Height | Metres above the datum of the world. The author chooses its zero and keeps it for the whole world |
+| Triangles | Counter-clockwise seen from outside |
+| Finished points | On a grid of 1/1024 m |
+
+**Why a grid.** Shapes are stored in 32-bit numbers around an origin. On this grid those numbers are exact up to 8 km from the origin, so two sectors meet in the very same point and no line of sky shows between them.
+
+**Several floors.** A bridge lies above a river bank. `floorsAt(floors,x,z)` gives all of them, and `standAt` the one somebody at a given height stands on.
+
+## Origin of the code
+
+| File | From | Licence |
+|---|---|---|
+| `src/index.ts`, `src/units.ts`, `src/frames.ts`, `src/line.ts`, `src/floors.ts`, `src/sectors.ts` | Written here (MOD_09), after the conventions of the game | Own work |
