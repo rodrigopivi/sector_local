@@ -11,7 +11,7 @@ const change=k=>{
   if(G){const was=G.shaderSource;G.shaderSource=function(o,s){return was.call(this,o,turn(s,[/(gl_Position = [^;]+;)(?![\s\S]*gl_Position = )/,`$1\ngl_Position.x += gl_Position.x * ${k};`],[/(fragColor = [^;]+;)(?![\s\S]*fragColor = )/,`$1\nfragColor += fragColor * ${k};`]))}}
 }
 const count=()=>{
-  const C=window.__made={};for(const n of ['createRenderPipeline','createRenderPipelineAsync']){const D=self.GPUDevice?.prototype,was=D?.[n];if(was)D[n]=function(d){const key=window.__part??'loading',o=(C[key]??={});const q=(d.fragment?.targets?.length?'':'shadow ')+n.slice(20);o[q||'at once']=(o[q||'at once']??0)+1;return was.call(this,d)}}
+  const C=window.__made={};for(const n of ['createRenderPipeline','createRenderPipelineAsync']){const D=self.GPUDevice?.prototype,was=D?.[n];if(was)D[n]=function(d){const key=window.__part??'loading',o=(C[key]??={});const q=(d.fragment?.targets?.length?'':'shadow ')+n.slice(20);o[q||'at once']=(o[q||'at once']??0)+1;if(!q||q==='shadow ')(o.names??=[]).push([Math.round(performance.now()),q,d.label,d.vertex.buffers?.length??0,d.multisample?.count??1].join(' '));return was.call(this,d)}}
 }
 const sites=[];for(const d of dists)sites.push([basename(d),await serve(d)]);const all={};let info
 const once=async(name,site)=>{
