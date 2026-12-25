@@ -233,7 +233,7 @@ test('resolution is pure: frozen, repeatable, and never touches Math.random or t
   assert.equal(Math.random,random)
   assert.deepEqual(a,b)
   assert.ok(Object.isFrozen(a) && Object.isFrozen(a.records[0].params) && Object.isFrozen(a.anchors[0]))
-  for(const file of ['src/generative/identity.ts','src/generative/resolve.ts']){
+  for(const file of ['packages/gen-core/src/identity.ts','src/generative/identity.ts','src/generative/resolve.ts']){
     const source=read(file)
     assert.doesNotMatch(source,/from ['"]three|Math\.random\(|document\.|window\./,file)
   }
