@@ -34,11 +34,16 @@ async function install(saved){
     'shop, cancelled':()=>planned(async()=>{const {p,mount}=await pilot(),m=mount();m.catch(()=>{});await p.dispose();await m}),
   }
   // Materials copied from the crowd and not disposed.
-  let copies=0
-  for(const m of residents.materials){const clone=m.clone;m.clone=function(){const c=clone.call(this);copies++;const gone=()=>{copies--;c.removeEventListener('dispose',gone)};c.addEventListener('dispose',gone);return c}}
+  let copies=0,made=0
+  for(const m of residents.materials){
+    const clone=m.clone
+    // The game defines it read-only, so a plain assignment would do nothing.
+    Object.defineProperty(m,'clone',{value(){const c=clone.call(this);copies++;made++;const gone=()=>{copies--;c.removeEventListener('dispose',gone)};c.addEventListener('dispose',gone);return c}})
+  }
   window.__mounts={
     names:Object.keys(cases),
-    async repeat(name,n){for(let i=0;i<n;i++)await cases[name]();await frames(20)},
+    /** Returns how many materials were copied, to show that the counting works. */
+    async repeat(name,n){made=0;for(let i=0;i<n;i++)await cases[name]();await frames(20);return made},
     count(){
       let objects=0,lights=0;scene.traverse(o=>{objects++;if(o.isLight)lights++})
       const {geometries,textures}=renderer.info.memory
@@ -70,9 +75,9 @@ export async function mounts({root='.',webgl=false,times=20,only,log=()=>{}}={})
     for(const name of only??await page.evaluate(()=>__mounts.names)){
       // The first ones may fill caches that are kept on purpose.
       await page.evaluate(n=>__mounts.repeat(n,2),name);const before=await count()
-      await page.evaluate(([n,k])=>__mounts.repeat(n,k),[name,times]);const after=await count()
-      cases[name]={before,grew:Object.fromEntries(Object.keys(after).filter(k=>after[k]!==before[k]).map(k=>[k,after[k]-before[k]]))}
-      log(name,JSON.stringify(cases[name].grew))
+      const copied=await page.evaluate(([n,k])=>__mounts.repeat(n,k),[name,times]),after=await count()
+      cases[name]={before,copied,grew:Object.fromEntries(Object.keys(after).filter(k=>after[k]!==before[k]).map(k=>[k,after[k]-before[k]]))}
+      log(name,'copied',copied,JSON.stringify(cases[name].grew))
     }
     return {backend:await page.evaluate(()=>document.querySelector('canvas').dataset.backend),times,errors,cases}
   }finally{await browser.close();await server.close();rmSync(server.config.cacheDir,{recursive:true,force:true})}
