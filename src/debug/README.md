@@ -10,7 +10,7 @@ Press the **backtick** key (`` ` ``, `Backquote`) to open or close the menu. **E
 | --- | --- |
 | Lugares | Move to **Pasaje de la Catedral**, **Calle Santa Catalina**, **Monasterio de Santa Catalina**, **Calle San Francisco**, **Plaza San Francisco** or **Bici** (between the two parked bicycles on the Plaza de Armas north walk, both in reach of **E**) after a placement check. A teleport while riding parks the bicycle where it stands and puts the protagonist on foot first. |
 | Estado | A **Bicicleta** row. On foot it names a bicycle within reach. While riding it shows the phase, speed in km/h, cadence in rpm and the surface. |
-| Herramientas | **Modo dios**, **Rendimiento (FPS)**, **Perfil** and **Colisionadores**. |
+| Herramientas | **Modo dios**, **Rendimiento (FPS)**, **Perfil**, **Colisionadores** and **Editar**. |
 
 While the menu is open:
 
@@ -75,6 +75,22 @@ Colliders are drawn as `LineSegments` box edges. The live `player.blocks` are us
 
 Before each render, the overlay checks the live traversal and its active collision floor. It rebuilds when either changes, including on portal stairs. Jump height does not switch floors. It is added to the scene when shown, and hiding it removes it and disposes both geometries and materials. Physics never sees it. It casts no shadow and writes no depth.
 
+## Editor
+
+ENG_12. **Editar** changes the parked bicycles of both plazas, which are defined in `src/vehicles/parking.ts`. It never writes a file of the game.
+
+1. Walk to a bicycle, open the menu and switch **Editar** on. While the menu is open, clicks in the picture belong to the editor.
+2. Click a bicycle. **Mover** and **Girar** choose the handles. The fields take exact values. The box around it turns red while its place is not allowed, and letting go there puts it back and says why.
+3. **Deshacer** and **Rehacer**, or Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z.
+4. The text is the patch: only the bicycles and fields that changed, each with the value it replaces. Copy it or use **Descargar**. **Cargar** reads the text of the box, also in a new session, and can be undone.
+5. Switching **Editar** off shows the plaza as defined. The edits wait until the page is closed, so this also compares before and after.
+
+`node tools/generative/editor/preview.mjs FILE` checks a downloaded patch, prints the new definitions and opens a development server that has them in place of the old ones. To accept a patch, a person copies those values into `parking.ts` and runs the tests, which hold more rules than the editor (a free walk beside each bicycle, places in the furniture rows).
+
+Refused: a wheel off the paving, another plaza, less than 5 cm to an obstacle or 12 cm to a bicycle, a value out of range, an unknown ID or field, and a patch whose old values are no longer those of the definition. A bicycle that leans on a lamp takes its place from the lamp, so only its looks can change. Getting on an edited bicycle still works from its old place, because riding reads the definitions once at the start. Use the preview to ride it.
+
+`edits.ts` holds the patch, the checks and the history without a scene. `editor.ts` holds the picture and the handles, all owned by one `mount`.
+
 ## Test API: `window.__aqpDebug`
 
 The API exists only in development. Every method runs synchronously.
@@ -92,6 +108,7 @@ The API exists only in development. Every method runs synchronously.
 | `setGod(on)` / `setPerf(on)` / `setColliders(on)` | Turn a tool on or off. |
 | `setProfile(on)` | Turns the profile on or off. |
 | `profile()` | The numbers of the profile as an object, also `visible` and `ownMs`. |
+| `edit` | The editor: `set(on)` (a promise), `select(id?)`, `change(fields)`, `undo()`, `redo()`, `load(text)`, and to read `patch`, `selected`, `on`. `change` and `load` return `false` when refused. |
 | `attachDamageGate(gate)` | Returns `detach`. |
 | `defaults()` | Closes the menu and turns every tool off. |
 | `counts()` | `{opened, closed, teleports, keysBlocked, pointersBlocked}`. |
