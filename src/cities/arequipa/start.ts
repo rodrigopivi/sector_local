@@ -250,11 +250,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
     if(encounter&&params.has('walkAudit'))renderer.domElement.dataset.encounter='active'
   }
   const requested=params.get('campaign')==='opening'&&!params.has('pilot')
-  let session:ReturnType<typeof import('./opening').mountOpening>|undefined
+  let session:Awaited<ReturnType<typeof import('./opening').mountOpening>>['scene']|undefined
   if(requested){
     try{
       const {mountOpening}=await import('./opening')
-      session=mountOpening(walk,lighting,params,spawn,{camera,scene,residents,flocks,data:()=>residentData})
+      session=(await mountOpening(walk,lighting,params,spawn,{camera,scene,residents,flocks,data:()=>residentData})).scene
     }catch(error){
       console.warn('Campaña',error)
       fallback(text('Campaña no disponible.','Campaign unavailable.'))

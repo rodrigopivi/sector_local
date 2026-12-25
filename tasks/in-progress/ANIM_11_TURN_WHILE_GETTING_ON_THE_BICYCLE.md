@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENG_09
 Priority: optional
 Owner: mason
-Writes: src/rideControl.ts, tests/anim_11.test.mjs, tasks/evidence/ANIM_11
+Writes: src/rideControl.ts, src/protagonist.ts, tests/anim_11.test.mjs, tasks/evidence/ANIM_11
 Blocked by: none
 
 ## Outcome
