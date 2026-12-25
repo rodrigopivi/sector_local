@@ -20,7 +20,7 @@
 - **Why it is compressed already.** Many servers compress text but send unknown files as they are. The bare numbers are 221,812 bytes, more than the old JSON with gzip. A server with Brotli could send them in 32,227 bytes, so this safety costs up to 7 kB there.
 - **Why no world pack.** MOD_02 decided that models are compact binary files named by a definition, and this follows it. But `packages/` has no reader or layout for such a file, so there was nothing to reuse. `src/cathedralModel/packed.ts` has no dependency and knows nothing of the Cathedral, so it can move there later.
 - **Damage.** A cut file, a changed byte, a number too many or a triangle without its corner is refused with an error. Nothing is drawn from half a file.
-- **Loading.** The file has a hashed name (`cathedral-D4ymArrI.bin`). It is asked for together with the stone and the skyline, so it no longer has to arrive before the city code can run.
+- **Loading.** The file has a hashed name (`cathedral-D4ymArrI.bin`). It is asked for in the same millisecond as the stone and the skyline (seen in Chrome), so it no longer has to arrive before the city code can run.
 - `DecompressionStream` needs Chrome 80, Safari 16.4 or Firefox 113. There is no second way for older ones: they get the message below.
 
 ## The Blender export
@@ -58,4 +58,4 @@ No phone, no other browser than Chrome, no memory. Old scripts in `ENG_07` and `
 
 ## Tests
 
-TESTS
+`npm test` on `40e64e6`: 1,457 tests, 1,450 pass, 0 fail, 7 are skipped. `tests/core_50.test.mjs` compares the numbers with a sum of the former file, writes the packaged files again, and tries cut and damaged ones. The five older tests of the Cathedral prove what they did and read the file from disk.
