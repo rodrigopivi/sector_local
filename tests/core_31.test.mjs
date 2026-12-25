@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright-core'
+import {chromium} from '../tools/chrome.mjs'
 import {createServer} from 'vite'
 
 // CORE_31: two objects that share a WebGL 2 program. The second must wait for

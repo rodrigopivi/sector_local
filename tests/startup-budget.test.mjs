@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { chromium } from 'playwright-core'
+import { chromium } from '../tools/chrome.mjs'
 import { aggregate, category, measure, repeats, transferredBy } from '../tools/startup-budget.mjs'
 
 test('aggregation separates completed, in-flight, late and repeated requests', () => {

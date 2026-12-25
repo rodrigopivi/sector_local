@@ -10,7 +10,7 @@ const evidence = 'tasks/evidence/ART_02/desktop/'
 
 function capture(env) {
   return new Promise(resolve => execFile('node', ['tools/capture.mjs'], {
-    env: { ...process.env, LIGHT_REVIEW: '', QA_INJECT: '', QA_RUNS: '2', QA_SAMPLES: '0', ...env }, maxBuffer: 1 << 24,
+    env: { ...process.env, LIGHT_REVIEW: '', QA_INJECT: '', QA_RUNS: '2', QA_SAMPLES: '0', ...env }, maxBuffer: 1 << 24, timeout: 300000,
   }, (error, stdout, stderr) => resolve({ code: error ? error.code ?? 1 : 0, out: stdout + stderr })))
 }
 const scratch = name => mkdtemp(join(tmpdir(), 'aqp-qa09-' + name + '-'))
