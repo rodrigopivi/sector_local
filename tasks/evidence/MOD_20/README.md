@@ -83,6 +83,8 @@ The two that failed in that run:
 
 The other browser tests and the full run without a browser were made just before this rule and one changed comment in `check-leaf-texture.mjs`. After them the build, `plaza`, `mod_20` and `leaf-texture` ran again and pass.
 
+**The full run on `e621d3e`**, everything together: 1,287 of 1,295 pass, 7 skipped, 1 failed. `gen_34` and `plaza` passed. The failure was `debug`, "player moves": the player went less than 20 cm in half a second of W. Alone it failed twice more in the next four runs, while the measurements of ENG_01 were ending on the same machine. After that it passed 13 of 13, five of them with every processor core kept busy. The version before passed 21 of 21. Eight walks of each version, in turns, went equally far: 0.92 to 0.97 m here, 0.78 to 0.97 m before. **The cause of the three failures is not known.** No changed line touches walking. Watch this test.
+
 Tests that changed what they look at:
 
 - `architecture`, `facades`, `streetJoins` and `dcc_27` measure the Cathedral in the game. The tolerances of `architecture` are the same. `facades` has a limit for the new pads and two more checks of lower heights.

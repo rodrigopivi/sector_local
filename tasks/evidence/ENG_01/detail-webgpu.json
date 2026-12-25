@@ -1,0 +1,256 @@
+{
+ "what": "detail and smoothing",
+ "window": {"viewport":{"width":1440,"height":900},"deviceScaleFactor":2},
+ "info": {"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":1.71,"thermal":"none","playing":false},
+ "settings": {
+  "12 on": {
+   "riding": {
+    "interval": {"n":3179,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.4,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3180,"median":9.8,"p95":10.5,"p99":14.2,"worst":35.3,"mean":9.95,"over8.3":3180,"over16.7":4},
+    "gpu": {"n":1898,"median":8.04,"p95":10.46,"p99":12.13,"worst":13.71,"mean":7.75},
+    "freeFps": [96.9],
+    "msPerFreeFrame": 10.32
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":8.1,"p95":8.7,"p99":9.4,"worst":9.5,"mean":8.15,"over8.3":38,"over16.7":0},
+    "gpu": {"n":162,"median":4.65,"p95":8.43,"p99":11.32,"worst":11.37,"mean":5.24},
+    "freeFps": [116.9],
+    "msPerFreeFrame": 8.55
+   },
+   "standing, plaza": {
+    "interval": {"n":180,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":7.4,"p95":7.7,"p99":8.6,"worst":8.6,"mean":7.42,"over8.3":2,"over16.7":0},
+    "gpu": {"n":180,"median":5.59,"p95":6.91,"p99":7.07,"worst":7.34,"mean":5.72},
+    "freeFps": [132.2],
+    "msPerFreeFrame": 7.56
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":180,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":7.2,"p95":7.4,"p99":8,"worst":8.2,"mean":7.18,"over8.3":0,"over16.7":0},
+    "gpu": {"n":180,"median":6.58,"p95":7.16,"p99":7.47,"worst":7.95,"mean":6.44},
+    "freeFps": [136.4],
+    "msPerFreeFrame": 7.33
+   },
+   "memory": [{"chip":2652,"textures":831,"smoothed":415,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "12 off": {
+   "riding": {
+    "interval": {"n":3179,"median":16.7,"p95":16.8,"p99":16.8,"worst":33.4,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3180,"median":9.9,"p95":10.6,"p99":14.3,"worst":37.5,"mean":10.01,"over8.3":3180,"over16.7":7},
+    "gpu": {"n":1982,"median":8.41,"p95":11.33,"p99":12.24,"worst":19.23,"mean":8.5},
+    "freeFps": [100.5],
+    "msPerFreeFrame": 9.95
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":8.2,"p95":8.9,"p99":9.7,"worst":9.9,"mean":8.24,"over8.3":71,"over16.7":0},
+    "gpu": {"n":117,"median":7.64,"p95":9.77,"p99":10.31,"worst":10.47,"mean":6.51},
+    "freeFps": [121.3],
+    "msPerFreeFrame": 8.24
+   },
+   "standing, plaza": {
+    "interval": {"n":180,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":7.3,"p95":8,"p99":8.5,"worst":8.5,"mean":7.4,"over8.3":5,"over16.7":0},
+    "gpu": {"n":132,"median":6.05,"p95":10.82,"p99":11.22,"worst":11.83,"mean":6.63},
+    "freeFps": [137.8],
+    "msPerFreeFrame": 7.26
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.3,"p95":7.6,"p99":8,"worst":8,"mean":7.29,"over8.3":0,"over16.7":0},
+    "gpu": {"n":164,"median":6.07,"p95":10.39,"p99":10.84,"worst":10.86,"mean":6.02},
+    "freeFps": [141.8],
+    "msPerFreeFrame": 7.05
+   },
+   "memory": [{"chip":2285,"textures":603,"smoothed":166,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "50 on": {
+   "riding": {
+    "interval": {"n":3180,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.2,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3181,"median":9.9,"p95":10.5,"p99":14.2,"worst":34.5,"mean":10.02,"over8.3":3181,"over16.7":4},
+    "gpu": {"n":1764,"median":8.34,"p95":10.08,"p99":12.05,"worst":15.04,"mean":8.07},
+    "freeFps": [97],
+    "msPerFreeFrame": 10.31
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":8.1,"p95":8.5,"p99":9.3,"worst":9.5,"mean":8.13,"over8.3":28,"over16.7":0},
+    "gpu": {"n":165,"median":4.68,"p95":6.82,"p99":6.99,"worst":7.05,"mean":5.03},
+    "freeFps": [117.8],
+    "msPerFreeFrame": 8.49
+   },
+   "standing, plaza": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.4,"p95":7.8,"p99":8.4,"worst":8.7,"mean":7.37,"over8.3":3,"over16.7":0},
+    "gpu": {"n":178,"median":5.76,"p95":7.23,"p99":7.45,"worst":7.78,"mean":5.77},
+    "freeFps": [133.4],
+    "msPerFreeFrame": 7.5
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":179,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.3,"p95":7.5,"p99":7.7,"worst":7.8,"mean":7.27,"over8.3":0,"over16.7":0},
+    "gpu": {"n":178,"median":6.02,"p95":7.17,"p99":7.65,"worst":8.05,"mean":5.86},
+    "freeFps": [136.7],
+    "msPerFreeFrame": 7.32
+   },
+   "memory": [{"chip":2603,"textures":831,"smoothed":415,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "50 off": {
+   "riding": {
+    "interval": {"n":3179,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.4,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3180,"median":9.8,"p95":10.4,"p99":14,"worst":38.2,"mean":9.87,"over8.3":3180,"over16.7":3},
+    "gpu": {"n":2143,"median":7.72,"p95":11.5,"p99":12.51,"worst":15.65,"mean":8.22},
+    "freeFps": [99.1],
+    "msPerFreeFrame": 10.09
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":180,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":8.2,"p95":8.7,"p99":9.5,"worst":9.9,"mean":8.25,"over8.3":67,"over16.7":0},
+    "gpu": {"n":124,"median":6.77,"p95":9.76,"p99":10.44,"worst":10.79,"mean":6.53},
+    "freeFps": [120.7],
+    "msPerFreeFrame": 8.29
+   },
+   "standing, plaza": {
+    "interval": {"n":180,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":7.4,"p95":8,"p99":8.4,"worst":8.7,"mean":7.39,"over8.3":6,"over16.7":0},
+    "gpu": {"n":158,"median":5.57,"p95":10.15,"p99":12.45,"worst":12.49,"mean":5.73},
+    "freeFps": [136.4],
+    "msPerFreeFrame": 7.33
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":179,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.3,"p95":7.6,"p99":7.7,"worst":7.8,"mean":7.27,"over8.3":0,"over16.7":0},
+    "gpu": {"n":160,"median":5.94,"p95":10.35,"p99":10.91,"worst":10.93,"mean":6.1},
+    "freeFps": [140.5],
+    "msPerFreeFrame": 7.12
+   },
+   "memory": [{"chip":2285,"textures":603,"smoothed":166,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "120 on": {
+   "riding": {
+    "interval": {"n":3180,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.4,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3181,"median":9.8,"p95":10.4,"p99":14.2,"worst":36.2,"mean":9.88,"over8.3":3181,"over16.7":5},
+    "gpu": {"n":1814,"median":8.44,"p95":11.91,"p99":12.82,"worst":21.24,"mean":8.59},
+    "freeFps": [96.7],
+    "msPerFreeFrame": 10.34
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.9,"p95":8.5,"p99":9.1,"worst":9.4,"mean":7.97,"over8.3":25,"over16.7":0},
+    "gpu": {"n":157,"median":4.5,"p95":7.85,"p99":8.59,"worst":8.61,"mean":5.02},
+    "freeFps": [117],
+    "msPerFreeFrame": 8.55
+   },
+   "standing, plaza": {
+    "interval": {"n":180,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":7.2,"p95":7.9,"p99":8.4,"worst":8.6,"mean":7.23,"over8.3":3,"over16.7":0},
+    "gpu": {"n":165,"median":5.34,"p95":8.48,"p99":9.24,"worst":10.07,"mean":5.73},
+    "freeFps": [131.1],
+    "msPerFreeFrame": 7.63
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.2,"p95":7.5,"p99":7.6,"worst":7.7,"mean":7.16,"over8.3":0,"over16.7":0},
+    "gpu": {"n":173,"median":5.93,"p95":7.31,"p99":8.72,"worst":9.65,"mean":5.98},
+    "freeFps": [135.3],
+    "msPerFreeFrame": 7.39
+   },
+   "memory": [{"chip":2605,"textures":831,"smoothed":415,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "120 off": {
+   "riding": {
+    "interval": {"n":3179,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.3,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3180,"median":9.9,"p95":10.7,"p99":14.4,"worst":34.7,"mean":9.99,"over8.3":3180,"over16.7":6},
+    "gpu": {"n":1803,"median":8.55,"p95":12.02,"p99":12.81,"worst":14.1,"mean":8.86},
+    "freeFps": [99],
+    "msPerFreeFrame": 10.1
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":180,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":8.1,"p95":8.7,"p99":9.5,"worst":10,"mean":8.15,"over8.3":46,"over16.7":0},
+    "gpu": {"n":137,"median":5.66,"p95":7.44,"p99":7.76,"worst":8.05,"mean":5.16},
+    "freeFps": [121.8],
+    "msPerFreeFrame": 8.21
+   },
+   "standing, plaza": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.1,"p95":7.9,"p99":8.4,"worst":8.5,"mean":7.19,"over8.3":4,"over16.7":0},
+    "gpu": {"n":148,"median":4.61,"p95":8.75,"p99":9.1,"worst":9.15,"mean":5.43},
+    "freeFps": [138.4],
+    "msPerFreeFrame": 7.23
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":180,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":7.1,"p95":7.5,"p99":7.6,"worst":7.6,"mean":7.15,"over8.3":0,"over16.7":0},
+    "gpu": {"n":167,"median":5.79,"p95":8.19,"p99":10.58,"worst":10.68,"mean":6.05},
+    "freeFps": [142.6],
+    "msPerFreeFrame": 7.01
+   },
+   "memory": [{"chip":2288,"textures":603,"smoothed":166,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "full on": {
+   "riding": {
+    "interval": {"n":3179,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.3,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3180,"median":9.8,"p95":10.4,"p99":14,"worst":38.3,"mean":9.92,"over8.3":3180,"over16.7":4},
+    "gpu": {"n":1837,"median":8.67,"p95":11.76,"p99":12.98,"worst":25.95,"mean":8.87},
+    "freeFps": [98.1],
+    "msPerFreeFrame": 10.19
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":180,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":181,"median":8.1,"p95":8.7,"p99":9.2,"worst":9.6,"mean":8.13,"over8.3":42,"over16.7":0},
+    "gpu": {"n":161,"median":5.14,"p95":7.28,"p99":8.45,"worst":9.16,"mean":5.43},
+    "freeFps": [120.2],
+    "msPerFreeFrame": 8.32
+   },
+   "standing, plaza": {
+    "interval": {"n":179,"median":16.7,"p95":16.7,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.2,"p95":7.9,"p99":8.3,"worst":8.5,"mean":7.26,"over8.3":2,"over16.7":0},
+    "gpu": {"n":161,"median":4.57,"p95":8.77,"p99":9.97,"worst":10.24,"mean":5.14},
+    "freeFps": [137.2],
+    "msPerFreeFrame": 7.29
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":179,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.3,"p95":7.6,"p99":7.9,"worst":7.9,"mean":7.26,"over8.3":0,"over16.7":0},
+    "gpu": {"n":175,"median":6.52,"p95":7.23,"p99":10.3,"worst":10.34,"mean":5.98},
+    "freeFps": [140.3],
+    "msPerFreeFrame": 7.13
+   },
+   "memory": [{"chip":2621,"textures":831,"smoothed":415,"buffers":128,"canvas":[2880,1800]}]
+  },
+  "full off": {
+   "riding": {
+    "interval": {"n":3179,"median":16.7,"p95":16.7,"p99":16.8,"worst":33.2,"mean":16.67,"over20":1,"over34":0,"over50":0,"over100":0},
+    "work": {"n":3180,"median":9.8,"p95":10.4,"p99":13.9,"worst":34.5,"mean":9.88,"over8.3":3180,"over16.7":4},
+    "gpu": {"n":2191,"median":7.9,"p95":9.67,"p99":10.15,"worst":17.07,"mean":7.97},
+    "freeFps": [97.7],
+    "msPerFreeFrame": 10.24
+   },
+   "standing, Bolognesi": {
+    "interval": {"n":179,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":8.2,"p95":8.7,"p99":9.5,"worst":9.8,"mean":8.24,"over8.3":70,"over16.7":0},
+    "gpu": {"n":133,"median":5.03,"p95":11.32,"p99":12.51,"worst":14.4,"mean":6.53},
+    "freeFps": [118.1],
+    "msPerFreeFrame": 8.47
+   },
+   "standing, plaza": {
+    "interval": {"n":179,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.4,"p95":7.9,"p99":8.5,"worst":8.5,"mean":7.37,"over8.3":3,"over16.7":0},
+    "gpu": {"n":165,"median":5.37,"p95":9.91,"p99":12.15,"worst":12.6,"mean":5.67},
+    "freeFps": [133.4],
+    "msPerFreeFrame": 7.5
+   },
+   "standing, Jerusalén": {
+    "interval": {"n":179,"median":16.7,"p95":16.8,"p99":16.8,"worst":16.8,"mean":16.67,"over20":0,"over34":0,"over50":0,"over100":0},
+    "work": {"n":180,"median":7.2,"p95":7.6,"p99":7.8,"worst":7.9,"mean":7.24,"over8.3":0,"over16.7":0},
+    "gpu": {"n":175,"median":5.36,"p95":6.99,"p99":7.36,"worst":7.56,"mean":5.36},
+    "freeFps": [138.5],
+    "msPerFreeFrame": 7.22
+   },
+   "memory": [{"chip":2297,"textures":603,"smoothed":166,"buffers":128,"canvas":[2880,1800]}]
+  }
+ },
+ "disturbed": 0
+}
