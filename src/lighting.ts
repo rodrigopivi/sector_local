@@ -11,7 +11,7 @@ import { cross, float, getShadowMaterial, getViewPosition, ivec2, mix, pass, pos
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
-import { drawFrame } from './renderer'
+import { drawFrame, drawnToTheEnd } from './renderer'
 import { preferred } from './quality'
 import { gradualDraws } from './gradualDraws'
 import { shadowHold, type Box } from './shadowHold'
@@ -331,11 +331,11 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   // Three caches WebGPU pipelines before they resolve. If a prepared
   // character enters the scene mid-compile, keep the last complete frame
   // until every pass settles, even if one fails. Input remains live.
-  let pending:Object3D|undefined
+  let pending:Object3D|undefined,settled:Promise<unknown>|undefined
   async function waitForPipeline(object:Object3D,passes:Promise<void>[]){
     pending=object
     try{
-      const results=await Promise.allSettled(passes)
+      const results=await (settled=Promise.allSettled(passes)) as PromiseSettledResult<void>[]
       for(const result of results)if(result.status==='rejected')throw result.reason
     }
     finally{
@@ -343,7 +343,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       if(object.parent)render(true)
     }
   }
-  let redo=false,walked=false
+  let redo=false,walked=false,prepared=false
   const hold=shadowHold()
   // Only on phones, and only once the first view of the walk is complete.
   const gradual=gradualDraws<number>(renderer,scene,from=>{
@@ -354,7 +354,9 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   const toSun=new Matrix4().lookAt(sun.position,sun.target.position,new Vector3(0,1,0)).invert()
   // 'moving' is an ordinary step of the camera. true asks for everything anew.
   function render(change:boolean|'moving'=false){
-    if(pending?.parent)return
+    if(prepared&&!pending?.parent)paint(change)
+  }
+  function paint(change:boolean|'moving'){
     // A failed frame may have left a shadow map half drawn.
     if(redo)change=true
     const keep=keepShadows()
@@ -395,5 +397,20 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
-  return {opening,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
+  // CORE_49. On a first visit the driver knows none of the materials. Until they are ready nothing is drawn, and the loading card stays.
+  // The first round also sets up the shadow cameras. Only the next ones see everything that casts a shadow.
+  // Tells how long it took, in ms.
+  async function prepare(){
+    const start=performance.now()
+    try{
+      for(let i=0,asked=1;asked&&i<4;i++)asked=await gradual.prepare(()=>paint(true))
+      await settled
+    }catch(error){console.warn('Preparación de la primera imagen',error)}
+    prepared=true
+    // Some drivers end their work only when something is drawn. The player waits behind the card until that is done.
+    render(true)
+    await drawnToTheEnd(renderer)
+    return performance.now()-start
+  }
+  return {opening,prepare,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }

@@ -5,9 +5,11 @@ import type {Camera,Material,Object3D,Scene,WebGPURenderer} from 'three/webgpu'
 // three seconds. Build a few per frame instead, let the driver finish them
 // aside, and draw each object from the first frame in which it is ready.
 type Draw=(object:Object3D,material:Material,scene:Scene,camera:Camera,...rest:unknown[])=>void
+type Nodes={delete(item:object):unknown,get(item:object):{nodeBuilderState?:{usedTimes:number}}}
 type Insides={
   _handleObjectFunction:Draw,_renderObjectDirect:Draw,_createObjectPipeline:Draw
   _compilationPromises:Promise<void>[]|null,_currentRenderContext:unknown
+  _nodes?:Nodes
   _objects:{get(object:Object3D,material:Material,scene:Scene,camera:Camera,lights:unknown,context:unknown,clipping:unknown,pass:unknown):{pipeline?:object|null}}
   backend:{isWebGPUBackend?:boolean,get(pipeline:object):{pipeline?:unknown,programGPU?:unknown,fragmentShader?:unknown}}
 }
@@ -30,13 +32,13 @@ function newcomer(object:Object3D){
 
 // place names the view being drawn, or is undefined where nothing may be missing.
 export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(camera:Camera)=>Place|undefined,now=()=>performance.now()){
-  const r=renderer as unknown as Insides,direct=r._renderObjectDirect
+  const r=renderer as unknown as Insides,direct=r._renderObjectDirect,create=r._createObjectPipeline
   const drawn=new WeakMap<Camera,WeakSet<Object3D>>(),waited=new WeakMap<object,number>()
   // Objects with a material begun here. Three stops when WebGPU meets one that is not finished.
   const begun=new WeakSet<Object3D>()
   const missing=new Set<Place>()
   const shown=new WeakSet<Object3D>(),whole=new Set<Object3D>(),lacking=new Set<Object3D>()
-  let on=false,all=false,spent=0
+  let on=false,all=false,spent=0,asked:Promise<void>[]|undefined
   const ready=(pipeline:object|null|undefined)=>{
     if(!pipeline)return false
     const data=r.backend.get(pipeline)
@@ -44,6 +46,12 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     return !!(r.backend.isWebGPUBackend?data.pipeline:data.programGPU && !data.fragmentShader)
   }
   const draw:Draw=function(this:Insides,object,material,from,camera,...rest){
+    if(asked && from===scene){
+      const promises=this._compilationPromises
+      this._compilationPromises=asked
+      try{return this._createObjectPipeline(object,material,from,camera,...rest)}
+      finally{this._compilationPromises=promises}
+    }
     const at=from===scene?place(camera):undefined
     let known=drawn.get(camera)
     if(!known)drawn.set(camera,known=new WeakSet())
@@ -76,7 +84,31 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     if(at!==undefined)missing.add(at)
   }
   r._handleObjectFunction=r._renderObjectDirect=draw
+  // An object that still waits for its turn has no shader text yet. Three r180 fails when its material or shape is disposed then.
+  const nodes=r._nodes,forget=nodes?.delete
+  if(nodes&&forget)nodes.delete=function(this:Nodes,item){
+    if('isRenderObject' in item)this.get(item).nodeBuilderState??={usedTimes:2}
+    return forget.call(this,item)
+  }
+  // Preparing a material can make a picture of another scene, such as the light of the sky for reflections.
+  // Three makes it once and keeps it, so it must be drawn, also inside compileAsync.
+  r._createObjectPipeline=function(this:Insides,object,material,from,...rest){
+    return (from===scene?create:direct).call(this,object,material,from,...rest)
+  }
   return {
+    /**
+     * CORE_49. Ask the driver for every material of the scene that a frame needs, with its shadows, and draw none of it.
+     * It works on them side by side. In a frame that draws, each would wait for the one before.
+     * Ends when all are ready, or after limit ms. The next frame then finishes the rest itself.
+     */
+    async prepare(frame:()=>void,limit=30000){
+      const promises=asked=[]
+      try{frame()}finally{asked=undefined}
+      let timer:ReturnType<typeof setTimeout>|undefined
+      await Promise.race([Promise.allSettled(promises),new Promise(resolve=>{timer=setTimeout(resolve,limit)})])
+      clearTimeout(timer)
+      return promises.length
+    },
     /** Begin a frame. Without gradual, everything but newcomers is drawn at once. With complete, newcomers too. */
     frame(gradual:boolean,complete=false){
       on=gradual;all=complete;spent=0;missing.clear()

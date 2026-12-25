@@ -10,7 +10,7 @@ import { framePacer } from '../../framePacing'
 import { getShadowMaterial } from 'three/tsl'
 import { WebGPUCoordinateSystem, type BufferAttribute, type BufferGeometry, type Light, type Object3D } from 'three/webgpu'
 import { lightPlaza } from '../../lighting'
-import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades } from '../../renderer'
+import { prepareDraws, keepDrawing, whenLost, displayScene, shareInstancePrograms, cullArcades, drawnToTheEnd } from '../../renderer'
 import { plazaScene } from '../../plaza'
 import { setupWalk } from '../../walk'
 import { setupTour } from '../../tour'
@@ -155,36 +155,14 @@ async function start({renderer,status,spawn,params}:CityContext) {
     scale:()=>walk.scale,pixelCap:()=>pixelCap(policy.tier,touch.matches),bind:fn=>{resize=fn},
   })
   localize(en=>status.textContent=(en?'Preview · ':'Maqueta · ')+backend)
-  // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
-  if(import.meta.env.DEV){
-    try{
-      const {installDebug}=await import('../../debug')
-      const debug=installDebug({renderer,scene,walk})
-      // Time each rendered frame from walk.advance to the end of lighting.render without touching tick().
-      const advance=walk.advance,render=lighting.render
-      let begin:number|undefined
-      walk.advance=(dt,vehicle)=>{begin=performance.now();return advance(dt,vehicle)}
-      lighting.render=changed=>{
-        if(jumpQueued){
-          if(compiling||begin===undefined)return
-          jumpQueued=false
-          changed=true
-        }
-        debug.beforeRender()
-        render(changed)
-        if(begin===undefined)return
-        const end=performance.now()
-        debug.frame(end,end-begin)
-        begin=undefined
-      }
-    }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
-  }
   let lastX:number|undefined,lastZ=0
   // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
   // their distance from the player. An 'evacuate' event on the canvas clears
   // the plaza before the disaster and 'residents-return' restores them.
   renderer.domElement.dataset.residents='loading'
-  let warming:Promise<void>|undefined
+  let warming:Promise<void>|undefined,crowd=false,run=()=>{}
+  // Resolved when the loading card may go.
+  const running=new Promise<void>(resolve=>{run=resolve})
   // WebGL 2 keeps deleted buffers for as long as a vertex array names them.
   let dropBuffers:((geometry:BufferGeometry)=>void)|undefined
   if(renderer.coordinateSystem!==WebGPUCoordinateSystem)void import('../../sectors').then(({dropVertexArrays})=>{
@@ -210,9 +188,10 @@ async function start({renderer,status,spawn,params}:CityContext) {
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{
       if(status==='ready'&&warming){
-        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{data.residents='ready'})
+        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{crowd=true;return running}).then(()=>{data.residents='ready'})
         return
       }
+      crowd=true
       data.residents=status
       if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
     },
@@ -286,6 +265,31 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
+  // CORE_49. The page says that the player walks only when the game runs, at the end of this function.
+  document.body.classList.remove('walking')
+  let streetsStarted=false,firstStreet=false
+  function prepareStreets(){
+    streetsStarted=true
+    return prepareStreet(async objects=>{
+      await rest()
+      if(walk.feet&&!(import.meta.env.DEV&&jumpQueued))await compile(objects)
+      firstStreet=true
+    },traffic?.carModel)
+      .catch(error=>console.warn('Preparación de las calles',error))
+  }
+  // A driver that took this long knows nothing of the game yet. The crowd would stop the first steps, and on
+  // WebGL 2 also the first material of the next streets. Let them get ready behind the loading card too, for 4 s at most. Later visits do not wait.
+  if(await lighting.prepare()>2000){
+    const start=performance.now()
+    const alone=detailed||!walk.feet
+    if(!alone)void prepareStreets()
+    while(!(crowd&&(alone||firstStreet))&&performance.now()-start<4000){
+      await new Promise(requestAnimationFrame)
+      residents.update(1/60,walk.feet??null,camera)
+      lighting.render()
+    }
+    await drawnToTheEnd(renderer)
+  }
   data.paving=policy.tier==='high'?'streaming':'low'
   requestAnimationFrame(()=>{void stream(policy.tier==='high')})
   const makePacer=()=>framePacer(touch.matches?30:60)
@@ -323,7 +327,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }catch(error){console.warn('Memoria de las calles',error);data.sectors='failed'}
   }
   let marketStarted=false
-  let streetsStarted=false
   function tick(ms:number,drawn:()=>void) {
     if(walk.paused){
       policy.reset()
@@ -369,12 +372,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // Tour presets can jump directly into a draw whose WebGPU pipeline is
       // still being compiled. Warm both streets from the walking spawn only.
       if(walk.feet&&!streetsStarted){
-        streetsStarted=true
-        void prepareStreet(async objects=>{
-          await rest()
-          if(walk.feet&&!(import.meta.env.DEV&&jumpQueued))await compile(objects)
-        },traffic?.carModel)
-          .catch(error=>console.warn('Preparación de las calles',error))
+        void prepareStreets()
       }
       // Begin on the east approach. Preparing every skin at plaza spawn
       // extends background GPU allocations into otherwise stationary views.
@@ -388,5 +386,31 @@ async function start({renderer,status,spawn,params}:CityContext) {
         rain:rainLevel(x,z)},session?.birds??flocks.birds,walk.volume)
     }
   }
+  // Development only (QA_04). Vite replaces DEV with false in production and drops this block.
+  if(import.meta.env.DEV){
+    try{
+      const {installDebug}=await import('../../debug')
+      const debug=installDebug({renderer,scene,walk})
+      // Time each rendered frame from walk.advance to the end of lighting.render without touching tick().
+      const advance=walk.advance,render=lighting.render
+      let begin:number|undefined
+      walk.advance=(dt,vehicle)=>{begin=performance.now();return advance(dt,vehicle)}
+      lighting.render=changed=>{
+        if(jumpQueued){
+          if(compiling||begin===undefined)return
+          jumpQueued=false
+          changed=true
+        }
+        debug.beforeRender()
+        render(changed)
+        if(begin===undefined)return
+        const end=performance.now()
+        debug.frame(end,end-begin)
+        begin=undefined
+      }
+    }catch(error){console.warn('Herramientas de depuración no disponibles.',error)}
+  }
+  document.body.classList.toggle('walking',!!walk.feet)
+  run()
   keepDrawing(tick,()=>fallback(text('La imagen se detuvo.','The picture has stopped.')))
 }

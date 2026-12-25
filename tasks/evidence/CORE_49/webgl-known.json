@@ -1,0 +1,23 @@
+{"what":"medians in ms","webgl":true,"known":true,"info":{"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":1.87,"thermal":"none","playing":false},"sum":{"main":
+{"control":11987,"steady":11987,"walk":185,"turn":234},"new":
+{"control":8657,"steady":8657,"walk":87,"turn":229}},"runs":{"main":[
+{"control":11987,"steady":11987,"walk":181,"turn":227,"long":[[],[[14348,227]]],"made":{},"errors":[],"power":"charger"},
+{"control":11738,"steady":11738,"walk":185,"turn":234,"long":[[],[[14095,234]]],"made":{},"errors":[],"power":"charger"},
+{"control":6005,"steady":6005,"walk":72,"turn":236,"long":[[],[[8376,236]]],"made":{},"errors":[],"power":"charger"},
+{"control":12148,"steady":12148,"walk":185,"turn":234,"long":[[],[[14509,234]]],"made":{},"errors":[],"power":"charger"},
+{"control":5946,"steady":5946,"walk":65,"turn":234,"long":[[],[[8328,234]]],"made":{},"errors":[],"power":"charger"},
+{"control":12048,"steady":12048,"walk":187,"turn":237,"long":[[],[[14414,237]]],"made":{},"errors":[],"power":"charger"},
+{"control":6009,"steady":6009,"walk":67,"turn":234,"long":[[],[[8379,234]]],"made":{},"errors":[],"power":"charger"},
+{"control":12058,"steady":12058,"walk":188,"turn":223,"long":[[],[[14441,223]]],"made":{},"errors":[],"power":"charger"},
+{"control":6036,"steady":6036,"walk":77,"turn":222,"long":[[],[[8427,222]]],"made":{},"errors":[],"power":"charger"},
+{"control":12294,"steady":12294,"walk":192,"turn":243,"long":[[],[[14665,243]]],"made":{},"errors":[],"power":"charger"}],"new":[
+{"control":8973,"steady":8973,"walk":54,"turn":232,"long":[[],[[11344,232]]],"made":{},"errors":[],"power":"charger"},
+{"control":5359,"steady":5359,"walk":87,"turn":218,"long":[[],[[7858,218]]],"made":{},"errors":[],"power":"charger"},
+{"control":8657,"steady":8657,"walk":50,"turn":229,"long":[[],[[11041,229]]],"made":{},"errors":[],"power":"charger"},
+{"control":5300,"steady":5300,"walk":93,"turn":216,"long":[[],[[7818,216]]],"made":{},"errors":[],"power":"charger"},
+{"control":8792,"steady":8792,"walk":52,"turn":235,"long":[[],[[11179,235]]],"made":{},"errors":[],"power":"charger"},
+{"control":5317,"steady":5317,"walk":92,"turn":224,"long":[[],[[7835,224]]],"made":{},"errors":[],"power":"charger"},
+{"control":8743,"steady":8743,"walk":58,"turn":221,"long":[[],[[11147,221]]],"made":{},"errors":[],"power":"charger"},
+{"control":5323,"steady":5323,"walk":89,"turn":237,"long":[[],[[7822,237]]],"made":{},"errors":[],"power":"charger"},
+{"control":8744,"steady":8744,"walk":68,"turn":233,"long":[[],[[11129,233]]],"made":{},"errors":[],"power":"charger"},
+{"control":5335,"steady":5335,"walk":91,"turn":222,"long":[[],[[7856,222]]],"made":{},"errors":[],"power":"charger"}]}}

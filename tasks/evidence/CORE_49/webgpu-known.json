@@ -1,0 +1,13 @@
+{"what":"medians in ms","webgl":false,"known":true,"info":{"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":7.25,"thermal":"none","playing":false},"sum":{"main":
+{"control":5202,"steady":5202,"walk":77,"turn":55},"new":
+{"control":5182,"steady":5182,"walk":58,"turn":49}},"runs":{"main":[
+{"control":5202,"steady":5202,"walk":67,"turn":205,"long":[[],[[7651,205]]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5189,"steady":5189,"walk":77,"turn":54,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5180,"steady":5180,"walk":77,"turn":55,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5216,"steady":5216,"walk":65,"turn":56,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5224,"steady":5224,"walk":77,"turn":48,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"}],"new":[
+{"control":5182,"steady":5182,"walk":51,"turn":48,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5116,"steady":5116,"walk":58,"turn":49,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5142,"steady":5142,"walk":58,"turn":54,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5265,"steady":5265,"walk":57,"turn":59,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5191,"steady":5191,"walk":58,"turn":48,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"}]}}
