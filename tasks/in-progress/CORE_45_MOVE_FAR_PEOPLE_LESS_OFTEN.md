@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_06
 Priority: optional
-Owner: unassigned
+Owner: smith
 Writes: src/pedestrians.ts, tests/core_45.test.mjs, tasks/evidence/CORE_45
 Blocked by: none
 
