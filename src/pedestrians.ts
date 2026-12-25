@@ -29,6 +29,7 @@ import { createGait } from './gait'
 import { diningSeats, type DiningSeat, lane, tables } from './passageLayout'
 import { benches } from './gardenLayout'
 import { cathedral, collisionLayout, passageFloor, type Block } from './traversal'
+import {createLane,type Lane} from './engine/navigation/lane'
 import { createGrid } from './engine/spatial/grid'
 import { footSupport, groundSampler } from './footPlant'
 import { createConversations, TALK, type Pose, type Release, type Spot, type Street, type Zone } from './life/conversations'
@@ -163,6 +164,8 @@ export interface Person{
   sitting:number
   /** The crossing whose curb wait this walker has already made. */
   curb?:string|undefined
+  /** Metres per second at which this person steps out of the player's way, and how far off the path that brought them. */
+  dodge:number,offX:number,offZ:number
   /** Seconds without progress on a narrow San Francisco walk. */
   stall:number
   pushchair?:number
@@ -242,6 +245,9 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   grid.update(blocks)
   const gap=(x:number,z:number)=>clearance(x,z,grid.near(x,z))
   const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...(opened?jerusalenRoutes:{}),...(openedMoran?moranRoutes:{}),...(openedChili?chiliRoutes:{}),...(openedBolivar?bolivarRoutes:{}),...(openedGrau?grauRoutes:{})}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  type Way=typeof routes[string]
+  // ENG_13. Which part of a street path is clear of walls and lamps, found when somebody first takes it.
+  const lanes=new Map<Way,Lane>()
   const held=new Set<string>()
   const spots=market?[...BENCH_SPOTS,...marketSeats]:BENCH_SPOTS
   /** On this seat, or on the way to it. */
@@ -334,7 +340,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   }
   const base=(role:Role,look:Look,x:number,y:number,z:number,yaw:number,seat=0,r=random):Person=>({id:'resident.'+people.length,role,look,x,y,z,yaw,seat,roll:0,travel:0,distance:0,dir:1,side:0,
     speed:0,cruise:0,wait:0,blocked:0,pause:0,gap:10+r()*20,phase:r()*TAU,sway:.13+r()*.12,head:0,headTarget:0,headTimer:r()*4,
-    leaving:false,gone:false,leave:0,stand:0,sitting:0,stall:0,gait:createGait()})
+    leaving:false,gone:false,leave:0,stand:0,sitting:0,dodge:0,offX:0,offZ:0,stall:0,gait:createGait()})
   let k=0
   function addWalker(w:{route:string,at:number,dir:number},look=all[k++]!,r=random){
     const route=routes[w.route]!
@@ -520,19 +526,31 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     }
   }
 
+  /** The point on a path, and the way to its side there. */
+  function across(r:Way,distance:number){
+    // Blend the two sides of a corner over 1.2 m instead of flipping
+    // the offset vector in one frame.
+    const q=r.at(distance),a=r.at(distance-.6),b=r.at(distance+.6)
+    const norm=Math.hypot(b.x-a.x,b.z-a.z)||1
+    return {q,nx:-(b.z-a.z)/norm,nz:(b.x-a.x)/norm}
+  }
+  function clearWay(r:Way){
+    let own=lanes.get(r)
+    if(!own)lanes.set(r,own=createLane(r.total,r.maxSide??.9,d=>{
+      const {q,nx,nz}=across(r,d)
+      return side=>gap(q.x+nx*side,q.z+nz*side)>=.32
+    }))
+    return own
+  }
   // Walkers keep to the right of their direction of travel, so people heading
   // opposite ways on one path pass on different sides.
   function place(p:Person,limit?:number){
-    const r=routes[p.route!]!,q=r.at(p.distance)
-    // Blend the two sides of a corner over 1.2 m instead of flipping
-    // the offset vector in one frame.
-    const a=r.at(p.distance-.6),b=r.at(p.distance+.6)
-    const norm=Math.hypot(b.x-a.x,b.z-a.z)||1
-    const tx=(b.x-a.x)/norm,tz=(b.z-a.z)/norm
-    const side=p.dir*Math.min(r.maxSide??.9,Math.abs(p.side))
-    const goalX=q.x-tz*side,goalZ=q.z+tx*side
+    const r=routes[p.route!]!,{q,nx,nz}=across(r,p.distance)
+    let side=p.dir*Math.min(r.maxSide??.9,Math.abs(p.side))
+    if(p.district)side=clearWay(r)(p.distance,side)
+    const goalX=q.x+nx*side+p.offX,goalZ=q.z+nz*side+p.offZ
     if(limit===undefined){p.x=goalX;p.z=goalZ;p.y=r.ground?.(p.x,p.z)??r.y;return q}
-    const dx=goalX-p.x,dz=goalZ-p.z
+    const dx=goalX-p.x,dz=goalZ-p.z,stepped=p.offX!==0 || p.offZ!==0
     const scale=limit/Math.max(limit,Math.hypot(dx,dz))
     let x=p.x+dx*scale,z=p.z+dz*scale
     // Crossing paths can share a corner. Slide around the other walker
@@ -541,10 +559,12 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
       if(o===p || o.gone || o.role!=='walk')continue
       const ax=x-o.x,az=z-o.z,d2=ax*ax+az*az
       if(d2>=.5*.5 || d2===0)continue
-      const k=.5/Math.sqrt(d2)
+      // Two whom the player pushed together part a little with every step.
+      const apart=Math.min(.5,Math.hypot(p.x-o.x,p.z-o.z)+limit*.5),k=Math.max(1,apart/Math.sqrt(d2))
       x=o.x+ax*k;z=o.z+az*k
     }
-    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z) && (!p.district || gap(x,z)>=.3)){p.x=x;p.z=z}
+    if(Math.hypot(x-p.x,z-p.z)<=limit+1e-9 && freeOfCarts(p,x,z) && (!p.district && !stepped || gap(x,z)>=.3) &&
+      (!stepped || paved(p,x,z) || !paved(p,p.x,p.z))){p.x=x;p.z=z}
     return q
   }
   function walk(p:Person,dt:number,player:Player|null,still=false){
@@ -678,7 +698,9 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     }
     // Align the torso with actual travel, including side steps. Do not
     // shuffle across the path while waiting or looking at a shop.
-    const x=p.x,z=p.z
+    const x=p.x,z=p.z,off=Math.hypot(p.offX,p.offZ)
+    // Back to the path once the player has passed.
+    if(off && !p.dodge){const k=Math.max(0,1-.6*dt/off);p.offX*=k;p.offZ*=k}
     if(p.speed>0)place(p,Math.min(2,p.speed*1.23)*dt)
     const dx=p.x-x,dz=p.z-z
     p.travel=Math.hypot(dx,dz)/dt
@@ -780,6 +802,50 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     }
     p.head+=(p.headTarget-p.head)*(1-Math.exp(-dt*(low?1.2:2.5)))
   }
+  // ENG_13. How the player moves, from one step to the next.
+  let seen:Player|null=null,going={x:0,z:0,speed:0}
+  function follow(player:Player|null,dt:number){
+    const x=player && seen?(player.x-seen.x)/dt:0,z=player && seen?(player.z-seen.z)/dt:0,speed=Math.hypot(x,z)
+    // Faster than anybody rides is a jump to another place.
+    going=speed>.4 && speed<14?{x:x/speed,z:z/speed,speed}:{x:0,z:0,speed:0}
+    seen=player && {x:player.x,z:player.z}
+  }
+  /** As high as the path beside it: not down a kerb, nor up a step. */
+  function paved(p:Person,x:number,z:number){
+    const q=p.route?routes[p.route]!.at(p.distance):p
+    return Math.abs(ground(x,z)-ground(q.x,q.z))<.04
+  }
+  /** Step out of the way of a player who comes this way, in time and at a walk. */
+  function makeRoom(p:Person,player:Player,dt:number){
+    // Pairs and pushchairs need more room than there is. They wait, as before.
+    if(p.role!=='walk' && p.role!=='browse' || p.rest || p.pushchair || p.guardian || companions.has(p))return
+    // Who looks at a window has no other steps than these.
+    if(p.role==='browse')p.travel=0
+    // Where the two will pass, if both go on as now. Who crosses in front waits instead (walk).
+    const hx=-Math.sin(p.yaw)*p.speed,hz=-Math.cos(p.yaw)*p.speed
+    const dx=p.x-player.x,dz=p.z-player.z,ahead=dx*going.x+dz*going.z,cross=hz*going.x-hx*going.z
+    const closing=going.speed-hx*going.x-hz*going.z,time=closing>.2?ahead/closing:Infinity
+    const aside=dz*going.x-dx*going.z,room=PERSONAL+.12-Math.abs(aside)
+    let want=0,way=aside<0?-1:1
+    if(room>0 && ahead>0 && time<1.1 && Math.abs(cross)<.6){
+      // Not onto the road or into a wall: then to the other side, or not quite so far.
+      const clear=(side:number,room:number)=>{
+        const k=side===way?room:room+2*Math.abs(aside),x=p.x-going.z*side*k,z=p.z+going.x*side*k
+        return gap(x,z)>=.3 && paved(p,x,z)
+      }
+      for(const k of [room,room-.1])if(!want && k>0){
+        if(clear(way,k))want=1
+        else if(clear(-way,k)){way=-way;want=1}
+      }
+      want*=Math.min(2.2,1.6*room/Math.max(.1,time))
+    }
+    p.dodge+=(want-p.dodge)*(1-Math.exp(-dt*9))
+    if(p.dodge<.02){p.dodge=0;return}
+    const x=p.x-going.z*way*p.dodge*dt,z=p.z+going.x*way*p.dodge*dt
+    if(gap(x,z)<.3 || !paved(p,x,z) || !freeOfCarts(p,x,z) || near(p).some(o=>o!==p && !o.gone && Math.hypot(o.x-x,o.z-z)<.5))return
+    p.offX+=x-p.x;p.offZ+=z-p.z
+    p.x=x;p.z=z;p.travel=Math.max(p.travel,p.dodge)
+  }
   // Keep a personal distance by stepping away, only onto clear ground.
   function yieldTo(p:Person,player:Player){
     if(p.role!=='walk' && p.role!=='browse' || p.rest)return
@@ -789,14 +855,20 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     const ux=d>1e-6?dx/d:Math.cos(p.yaw),uz=d>1e-6?dz/d:-Math.sin(p.yaw)
     const push=d>1e-6?PERSONAL-d:PERSONAL+.01
     const sideways=Math.sqrt(PERSONAL*PERSONAL-d*d)+.01
-    for(const [ax,az,k] of [[ux,uz,push],[-uz,ux,sideways],[uz,-ux,sideways]] as const){
+    // Down a kerb only where there is no other way.
+    away:for(const anywhere of [false,true])for(const [ax,az,k] of [[ux,uz,push],[-uz,ux,sideways],[uz,-ux,sideways]] as const){
       const nx=p.x+ax*k,nz=p.z+az*k
-      if(gap(nx,nz)<.3)continue
+      if(gap(nx,nz)<.3 || !anywhere && !paved(p,nx,nz))continue
       if(!freeOfCarts(p,nx,nz))continue
       const x=p.x,z=p.z
       p.x=nx;p.z=nz
       if(p.pushchair && !spaceAhead(p)){p.x=x;p.z=z;continue}
-      break
+      if(p.route){
+        // Somebody pushed along the path goes on from there, not from where the push began.
+        const way=routes[p.route]!,q=way.at(p.distance),far=p.distance+(p.x-x)*q.tx+(p.z-z)*q.tz
+        p.distance=way.loop?far:Math.max(0,Math.min(way.total,far))
+      }
+      break away
     }
     if(p.route)p.side=Math.max(-.9,Math.min(.9,p.side))
   }
@@ -811,6 +883,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     grid.update(blocks)
     everyone=guests.length?[...people,...guests]:people
     gather()
+    follow(player,step)
     for(const p of people){
       if(p.gone)continue
       // An upstairs player can share a footprint with an arcade visitor.
@@ -845,6 +918,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
         }
       }
       if(!still)idle(p,step,nearby)
+      if(nearby && Math.abs(nearby.x-p.x)<14 && Math.abs(nearby.z-p.z)<14)makeRoom(p,nearby,step)
+      else p.dodge=0
       if(nearby){
         yieldTo(p,nearby)
         if(p.pushchair)for(const d of [.63,.94,1.23])
