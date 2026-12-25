@@ -1,14 +1,19 @@
-// Pictures of getting on and off in the running game, frame by frame, before and after.
-// node tasks/evidence/ANIM_11/shots.mjs BEFORE_CHECKOUT OUT
+// Pictures of getting on and off in the running game, frame by frame, for three checkouts:
+// before, with the body eased, and with the camera eased too. node tasks/evidence/ANIM_11/shots.mjs BEFORE BODY OUT
 import {writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {createServer} from 'vite'
 import {chromium} from '../../../tools/chrome.mjs'
-const [,,old,out]=process.argv,ON=[0,1,3,5,7,10,14,20,30,48],OFF=[0,20,32,38,42,46,48,49,60],W=230,H=330
-const browser=await chromium.launch({channel:'chrome'}),shots={},ways={}
+import {camera} from './camera.mjs'
+const [,,old,body,out]=process.argv,ROWS=[['before',old],['body eased',body],['camera too','.']],ON=[0,1,3,5,7,10,14,20,30,48],OFF=[0,20,32,38,42,46,48,49,60],W=230,H=330
+const browser=await chromium.launch({channel:'chrome'}),shots={},ways={},moved={}
 try{
-  for(const [when,root] of [['before',resolve(old)],['after',resolve('.')]]){
-    const server=await createServer({root,configFile:root+'/vite.config.js',logLevel:'error',cacheDir:resolve('qa-output/ANIM_11/live-'+when),server:{host:'127.0.0.1',port:0,hmr:false,fs:{strict:false}}});await server.listen()
+  for(const [when,path] of ROWS){
+    const root=resolve(path)
+    // How far the camera goes in each frame, from the game's own camera without a picture.
+    const f=(await camera(path)).film({x:-26.45,z:-37.9},0),step=i=>1e3*Math.hypot(...f.log[i].eye.map((v,k)=>v-f.log[i-1].eye[k]))
+    for(const i of [-1,...ON])moved[when+'on '+i]=step(f.on+i);for(const i of OFF)moved[when+'off '+i]=step(f.off+i)
+    const server=await createServer({root,configFile:root+'/vite.config.js',logLevel:'error',cacheDir:resolve('qa-output/ANIM_11/live-'+when.replaceAll(' ','-')),server:{host:'127.0.0.1',port:0,hmr:false,fs:{strict:false}}});await server.listen()
     for(const view of ['player','side']){
       const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];page.on('pageerror',e=>errors.push(e.message))
       // Frames can be stopped and then given one by one, a sixtieth of a second apart.
@@ -44,12 +49,12 @@ try{
   const page=await browser.newPage()
   for(const view of ['player','side'])for(const [part,frames] of [['on',[-1,...ON]],['off',OFF]]){
     const image=await page.evaluate(async({rows,W,H})=>{
-      const c=document.createElement('canvas');c.width=W*rows[0].list.length;c.height=(H+20)*2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';g.font='14px sans-serif'
-      for(const [r,{when,list}] of rows.entries())for(const [i,{frame,src}] of list.entries()){const im=new Image();im.src=src;await im.decode();g.drawImage(im,i*W,r*(H+20)+20);g.fillText(`${when}, ${frame}`,i*W+6,r*(H+20)+15)}
-      return c.toDataURL('image/jpeg',.8)
-    },{W,H,rows:['before','after'].map(when=>({when,list:frames.map(f=>({frame:f,src:shots[when+view][part+' '+f]}))}))})
+      const c=document.createElement('canvas');c.width=W*rows[0].list.length;c.height=(H+20)*rows.length;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';g.font='13px sans-serif'
+      for(const [r,{when,list}] of rows.entries())for(const [i,{frame,src,mm}] of list.entries()){const im=new Image();im.src=src;await im.decode();g.drawImage(im,i*W,r*(H+20)+20);g.fillText(`${when}, ${frame}: camera ${mm} mm`,i*W+6,r*(H+20)+15)}
+      return c.toDataURL('image/jpeg',.7)
+    },{W,H,rows:ROWS.map(([when])=>({when,list:frames.map(f=>({frame:f,mm:moved[when+part+' '+f].toFixed(0),src:shots[when+view][part+' '+f]}))}))})
     writeFileSync(`${out}/${part}-${view}.jpg`,Buffer.from(image.split(',')[1],'base64'))
   }
-  writeFileSync(out+'/ways.json',JSON.stringify(ways)+'\n')
+
 }finally{await browser.close()}
 for(const [k,w] of Object.entries(ways)){const d=w.feet.slice(1).map((f,i)=>Math.hypot(f[0]-w.feet[i][0],f[1]-w.feet[i][1]));console.log(k,w.off,w.errors.join(),'camera target jumps',d.map((v,i)=>[i,v.toFixed(2)]).filter(x=>x[1]>.05).join(' '),'errors',w.errors.length)}
