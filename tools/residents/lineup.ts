@@ -13,7 +13,7 @@ const q=new URLSearchParams(location.search)
 const from=+(q.get('from')??0),count=+(q.get('count')??10),view=q.get('view')??'body'
 if(q.get('renderer')==='webgl')Object.defineProperty(navigator,'gpu',{value:undefined})
 const canvas=document.querySelector('canvas')!
-const renderer=await createRenderer(canvas)
+const renderer=await createRenderer(canvas,true)
 const scene=new Scene();scene.background=new Color(0xcfcac2)
 scene.add(new HemisphereLight(0xe8eefc,0x8a7a66,1.4))
 const sun=new DirectionalLight(0xfff1dd,2.4);sun.position.set(-2,4,-5);scene.add(sun)

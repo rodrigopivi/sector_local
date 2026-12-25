@@ -5,11 +5,10 @@ import {
 
 ColorManagement.enabled = true
 
-export async function createRenderer(canvas: HTMLCanvasElement) {
+/** CORE_47. `antialias` smooths the canvas itself. Only a page that draws straight to it needs that. The city is drawn to a
+ * texture, smoothed there and then copied, so a smoothed canvas would change no pixel and take much memory. */
+export async function createRenderer(canvas: HTMLCanvasElement, antialias = false) {
   const forceWebGL = !navigator.gpu
-  // The city is drawn to a texture and copied to the canvas, so smoothing the
-  // canvas edges changes nothing there. Save phones its memory.
-  const antialias = !matchMedia('(pointer: coarse)').matches
   const renderer = new WebGPURenderer({ canvas, forceWebGL, antialias })
   // Three retries on WebGL 2 if adapter or device acquisition fails.
   try {
