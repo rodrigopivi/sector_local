@@ -6,7 +6,7 @@ import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_43/cache-'+process.pid,logLevel:'error'})
 export const T=await server.ssrLoadModule('three/webgpu')
 const [{validatePack},{resolvePack},{marketFloor},{bindResident},{createResident},{SceneSession},M,{clipRegistry},{prepareMotion},F,{cathedral},{createGait},contactModule]=await Promise.all(
-  ['generative/validate','generative/resolve','mercaderes/route','generative/adapters/resident','residents/pilot','generative/session','residents/model','generative/motion/actions/library','generative/motion/actions/resident','footPlant','traversal','gait','generative/motion/contact/resident'].map(p=>server.ssrLoadModule('/src/'+p+'.ts')))
+  ['generative/validate','generative/resolve','mercaderes/route','generative/adapters/resident','residents/pilot','gen-core','residents/model','generative/motion/actions/library','generative/motion/actions/resident','footPlant','traversal','gait','generative/motion/contact/resident'].map(p=>server.ssrLoadModule(p==='gen-core'?p:'/src/'+p+'.ts')))
 await server.close()
 export const {createContact,HOLD}=contactModule
 const read=p=>JSON.parse(readFileSync(p,'utf8')),motion=readFileSync('content/fixtures/gen42/motion.json','utf8'),families=read('content/fixtures/gen04/families.json')
