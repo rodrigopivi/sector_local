@@ -9,11 +9,11 @@ import {packages} from './packages.mjs'
 const files=(dir,test)=>existsSync(dir)?readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name==='node_modules'?[]:e.isDirectory()?files(join(dir,e.name),test):test.test(e.name)?[join(dir,e.name)]:[]):[]
 const CODE=/\.(ts|mts|js|mjs)$/
 /** Names of the game. A package that needs one is not general. */
-const GAME=/arequipa|aqp|mercaderes|villalba|yanahuara|misti|cayma|catalina|sillar/i
+export const GAME=/arequipa|aqp|mercaderes|villalba|yanahuara|misti|cayma|catalina|sillar/i
 const inside=(dir,file)=>file===dir||file.startsWith(dir+sep)
 
 /** Every static, dynamic and type import with its line. */
-function imports(file){
+export function imports(file){
   const text=readFileSync(file,'utf8'),source=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true),found=[]
   const at=n=>source.getLineAndCharacterOfPosition(n.getStart()).line+1
   const visit=n=>{
