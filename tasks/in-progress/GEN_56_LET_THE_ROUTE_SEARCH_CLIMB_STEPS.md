@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_04
 Priority: optional
-Owner: unassigned
+Owner: mason
 Writes: src/residents/navigation.ts, tests/gen_56.test.mjs, tasks/evidence/GEN_56
 Blocked by: none
 

@@ -13,11 +13,11 @@ Blocked by: none
 
 ## Acceptance
 
-- [ ] The same triangles, colours and pictures as before.
-- [ ] Download with gzip and Brotli, and time to unpack, before and after.
-- [ ] The Blender export writes the new file, and only one form stays.
-- [ ] Run npm test.
+- [x] The same triangles, colours and pictures as before.
+- [x] Download with gzip and Brotli, and time to unpack, before and after.
+- [x] The Blender export writes the new file, and only one form stays.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+25 December 2026, tested at `40e64e6`: npm test 1450 pass, 7 skipped, 0 failed. [Evidence](../evidence/CORE_50/README.md). The Cathedral takes 50 kB of the download instead of 217, with the same numbers, shapes and 198 of 198 pictures. The file is compressed itself, so it needs Safari 16.4, Firefox 113 or Chrome 80. The start is not faster by a measurable amount. The changed export was run afterwards with the pinned Blender 4.5.18: two builds are equal, and equal to the packaged file. Phones were not measured.

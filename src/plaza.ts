@@ -24,6 +24,7 @@ import { fountain } from './fountain'
 import { portales } from './portales'
 import { surface, streetPreview } from './surface'
 import {basilica as newBasilica} from './cathedralModel/basilica'
+import {cathedralParts} from './cathedralModel/cathedral'
 import {opened} from './jerusalen/mode'
 import {openedMoran} from './moran/mode'
 import {openedGrau} from './grau/mode'
@@ -82,8 +83,8 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     mesh.receiveShadow=true
     scene.add(mesh)
   }
-  const [sillar,paving,horizon]=await Promise.all([
-    surface('sillar/','.png'),streetPreview(),skyline()
+  const [sillar,paving,horizon,parts]=await Promise.all([
+    surface('sillar/','.png'),streetPreview(),skyline(),cathedralParts()
   ])
   scene.add(horizon)
   const road=cobbles()
@@ -307,7 +308,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     const length=Math.hypot(u-x,v-z)
     if(name==='Cathedral') {
       // DCC_27. The outside made in Blender.
-      const basilica=newBasilica(sillar)
+      const basilica=newBasilica(sillar,parts)
       cathedralFrame.copy(origin.matrix).setPosition(origin.position.x,cathedralLift,origin.position.z)
       basilica.root.applyMatrix4(cathedralFrame)
       scene.add(basilica.root)

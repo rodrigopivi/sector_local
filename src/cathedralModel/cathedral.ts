@@ -6,15 +6,17 @@ import {arcadeGrain} from '../arcadeFinish'
 import {fixtures} from '../fixtureLight'
 import {coursedStone} from '../streetFacade'
 import data from './cathedral.json'
+import file from './cathedral.bin?url'
+import {loadShapes,type Named,type Parts} from './packed'
 
 // DCC_09. The outside of the Cathedral, built in Blender after open photographs.
 // Frame of the platform: x along the front, y up from the platform, z towards the square.
 type Finish='wall'|'dressed'|'drum'|'carving'|'cream'|'creamcut'|'dark'|'iron'|'wood'|'base'|'roof'|'spire'|'copper'|'bronze'
-export type Part={material:string,smooth?:boolean,position:number[],index:number[],open?:string}
 /** Part, place in metres, scale, and degrees to the right seen from above. */
 export type Place=[name:string,x:number,y:number,z:number,sx:number,sy:number,sz:number,yaw:number]
-export const parts=data.parts as Record<string,Part>
+export const named:Record<string,Named>=data.parts
 export const places=data.places as Place[]
+export const cathedralParts=()=>loadShapes(named,file)
 const stone=255,joinery=128,metal=192
 /** Tint, height of a course in centimetres, how dirty it gets, how strong its upright joints are, and the byte that tells the game's stone what it is. */
 const tints:Record<Finish,readonly [number,number,number,number,number]>={
@@ -78,12 +80,12 @@ function masonry(source:MeshStandardMaterial){
 const at=new Vector3(),size=new Vector3(),turn=new Quaternion(),up=new Vector3(0,1,0)
 export const matrix=([,x,y,z,sx,sy,sz,yaw]:Place)=>new Matrix4().compose(at.set(x,y,z),turn.setFromAxisAngle(up,yaw*Math.PI/180),size.set(sx,sy,sz))
 /** Triangles of one part with 16-bit normals, colours in bytes and joints in metres. */
-function shape(name:string,where:Matrix4=new Matrix4()){
+function shape(parts:Parts,name:string,where:Matrix4=new Matrix4()){
   const part=parts[name]!,flip=where.determinant()<0,corner=(i:number)=>flip&&i%3?i+(i%3===1?1:-1):i
   const indexed=new BufferGeometry()
   indexed.setAttribute('position',new BufferAttribute(Float32Array.from(part.position,v=>v/1000),3))
-  if(part.open)indexed.setAttribute('open',new BufferAttribute(Float32Array.from(part.open,c=>(c.charCodeAt(0)-40)/50),1))
-  indexed.setIndex(part.index.map((_,i,all)=>all[corner(i)]!)).applyMatrix4(where)
+  if(part.open)indexed.setAttribute('open',new BufferAttribute(Float32Array.from(part.open,v=>v/50),1))
+  indexed.setIndex(new BufferAttribute(part.index.map((_,i,all)=>all[corner(i)]!),1)).applyMatrix4(where)
   const flat=toCreasedNormals(indexed,.75),p=flat.getAttribute('position'),n=flat.getAttribute('normal'),open=flat.getAttribute('open'),count=p.count
   const [tint,course,dirt,upright,cut]=tints[part.material as Finish],color=new Color(tint).multiplyScalar(255),joined=cut===stone
   const rgba=new Uint8Array(count*4),info=new Uint8Array(count*4),uvs=new Float32Array(count*2),normals=new Int16Array(count*4)
@@ -107,20 +109,20 @@ export const shared:Readonly<Record<string,number>>={capital:Infinity,'capital-s
 /** Beyond this distance from the front the great capitals are drawn in the lighter shape. */
 export const capitalReach=80
 /** The whole outside, standing on the platform at the origin. It holds no nave. */
-export function cathedralModel(source:MeshStandardMaterial){
+export function cathedralModel(source:MeshStandardMaterial,parts:Parts){
   const root=new Group(),stoneOf=source.clone()
   root.name='Basílica Catedral de Arequipa'
   stoneOf.vertexColors=true
   const material=masonry(stoneOf),spots=new Map<string,Place[]>()
   for(const place of places){const list=spots.get(place[0])??[];spots.set(place[0],list);list.push(place)}
-  const single=Object.keys(parts).filter(name=>!(name in shared)).flatMap(name=>spots.has(name)?spots.get(name)!.map(p=>shape(name,matrix(p))):[shape(name)])
+  const single=Object.keys(parts).filter(name=>!(name in shared)).flatMap(name=>spots.has(name)?spots.get(name)!.map(p=>shape(parts,name,matrix(p))):[shape(parts,name)])
   const add=(mesh:Mesh)=>{mesh.castShadow=mesh.receiveShadow=true;root.add(mesh)}
   add(new Mesh(mergeVertices(mergeGeometries(single)!),material))
   const fading:{mesh:Mesh,reach:number}[]=[]
   for(const [name,reach] of Object.entries(shared)){
     const list=spots.get(name)
     if(!list)continue
-    const mesh=new InstancedMesh(mergeVertices(shape(name)),material,list.length)
+    const mesh=new InstancedMesh(mergeVertices(shape(parts,name)),material,list.length)
     mesh.name=name
     list.forEach((place,i)=>mesh.setMatrixAt(i,matrix(place)))
     mesh.computeBoundingSphere()
