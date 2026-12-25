@@ -1,0 +1,91 @@
+{
+ "standing, dry": {
+  "gpu": null,
+  "work": {
+   "n": 720,
+   "median": 3.5,
+   "p95": 7.9,
+   "p99": 8.5,
+   "worst": 9.4,
+   "mean": 4.38
+  },
+  "seen": [
+   "no drops yet"
+  ]
+ },
+ "standing, rain, no drops": {
+  "gpu": null,
+  "work": {
+   "n": 720,
+   "median": 3.5,
+   "p95": 5.3,
+   "p99": 6.2,
+   "worst": 8.8,
+   "mean": 3.86
+  },
+  "seen": [
+   true,
+   null
+  ]
+ },
+ "standing, rain": {
+  "gpu": null,
+  "work": {
+   "n": 720,
+   "median": 3.9,
+   "p95": 5.9,
+   "p99": 6.5,
+   "worst": 8.1,
+   "mean": 4.11
+  },
+  "seen": [
+   true,
+   null
+  ]
+ },
+ "walking, dry": {
+  "gpu": null,
+  "work": {
+   "n": 721,
+   "median": 5.1,
+   "p95": 6,
+   "p99": 6.6,
+   "worst": 11,
+   "mean": 5.16
+  },
+  "seen": [
+   false,
+   null
+  ]
+ },
+ "walking, rain, no drops": {
+  "gpu": null,
+  "work": {
+   "n": 720,
+   "median": 5.2,
+   "p95": 5.9,
+   "p99": 6.2,
+   "worst": 9.5,
+   "mean": 5.14
+  },
+  "seen": [
+   true,
+   null
+  ]
+ },
+ "walking, rain": {
+  "gpu": null,
+  "work": {
+   "n": 721,
+   "median": 5.1,
+   "p95": 5.7,
+   "p99": 6,
+   "worst": 7,
+   "mean": 5.07
+  },
+  "seen": [
+   true,
+   null
+  ]
+ }
+}

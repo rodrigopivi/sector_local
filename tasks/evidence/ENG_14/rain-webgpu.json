@@ -1,0 +1,133 @@
+{
+ "standing, dry": {
+  "gpu": {
+   "n": 713,
+   "median": 7.12,
+   "p95": 9.43,
+   "p99": 10.47,
+   "worst": 11.5,
+   "mean": 7.4
+  },
+  "work": {
+   "n": 720,
+   "median": 3.7,
+   "p95": 4.8,
+   "p99": 5,
+   "worst": 7.4,
+   "mean": 3.81
+  },
+  "seen": [
+   "no drops yet"
+  ]
+ },
+ "standing, rain, no drops": {
+  "gpu": {
+   "n": 709,
+   "median": 6.93,
+   "p95": 9.55,
+   "p99": 10.35,
+   "worst": 11.28,
+   "mean": 7.37
+  },
+  "work": {
+   "n": 720,
+   "median": 4.7,
+   "p95": 6,
+   "p99": 6.4,
+   "worst": 13.8,
+   "mean": 4.89
+  },
+  "seen": [
+   true,
+   null
+  ]
+ },
+ "standing, rain": {
+  "gpu": {
+   "n": 707,
+   "median": 7.02,
+   "p95": 9.08,
+   "p99": 9.93,
+   "worst": 10.42,
+   "mean": 7.35
+  },
+  "work": {
+   "n": 720,
+   "median": 5,
+   "p95": 6.2,
+   "p99": 6.7,
+   "worst": 9.4,
+   "mean": 5.11
+  },
+  "seen": [
+   true,
+   null
+  ]
+ },
+ "walking, dry": {
+  "gpu": {
+   "n": 708,
+   "median": 8.32,
+   "p95": 10.34,
+   "p99": 11.16,
+   "worst": 12.2,
+   "mean": 8.25
+  },
+  "work": {
+   "n": 720,
+   "median": 5.2,
+   "p95": 5.9,
+   "p99": 6.1,
+   "worst": 10.4,
+   "mean": 5.17
+  },
+  "seen": [
+   false,
+   null
+  ]
+ },
+ "walking, rain, no drops": {
+  "gpu": {
+   "n": 596,
+   "median": 9.37,
+   "p95": 11.54,
+   "p99": 12.46,
+   "worst": 13.11,
+   "mean": 9.42
+  },
+  "work": {
+   "n": 719,
+   "median": 7.3,
+   "p95": 10.1,
+   "p99": 10.8,
+   "worst": 36.5,
+   "mean": 7.77
+  },
+  "seen": [
+   true,
+   null
+  ]
+ },
+ "walking, rain": {
+  "gpu": {
+   "n": 639,
+   "median": 9.58,
+   "p95": 11.98,
+   "p99": 12.67,
+   "worst": 13.33,
+   "mean": 9.64
+  },
+  "work": {
+   "n": 709,
+   "median": 6.6,
+   "p95": 10.7,
+   "p99": 26.4,
+   "worst": 29.5,
+   "mean": 7.25
+  },
+  "seen": [
+   true,
+   null
+  ]
+ }
+}
