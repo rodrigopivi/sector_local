@@ -11,7 +11,7 @@ import { cross, float, getShadowMaterial, getViewPosition, ivec2, mix, pass, pos
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
-import { drawFrame } from './renderer'
+import { drawFrame, drawnToTheEnd } from './renderer'
 import { preferred } from './quality'
 import { gradualDraws } from './gradualDraws'
 import { shadowHold, type Box } from './shadowHold'
@@ -405,14 +405,9 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       await settled
     }catch(error){console.warn('Preparación de la primera imagen',error)}
     prepared=true
-    // Some drivers end their work only when something is drawn. The player waits behind the card until two pictures follow each other quickly.
-    for(let i=0,calm=0,last=performance.now();i<60&&calm<2;i++){
-      render(true)
-      await new Promise(requestAnimationFrame)
-      const now=performance.now()
-      calm=now-last<100?calm+1:0
-      last=now
-    }
+    // Some drivers end their work only when something is drawn. The player waits behind the card until that is done.
+    render(true)
+    await drawnToTheEnd(renderer)
   }
   return {opening,prepare,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }

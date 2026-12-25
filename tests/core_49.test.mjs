@@ -2,6 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {gradualDraws} from '../src/gradualDraws.ts'
+import {drawnToTheEnd} from '../src/renderer.ts'
 
 function stage(){
   const asked=[],drawn=[],scene={},view={}
@@ -28,4 +29,15 @@ test('a material that fails, or a driver that never answers, does not keep the p
 test('a picture that breaks leaves the drawing as it was',async()=>{
   const s=stage();await assert.rejects(s.gradual.prepare(()=>{throw Error('broken')}),/broken/)
   s.gradual.frame(false);s.picture();assert.equal(s.drawn.length,3);assert.equal(s.asked.length,0)
+})
+function chip(steps){
+  let polls=0,gone=0;const wait=globalThis.requestAnimationFrame;globalThis.requestAnimationFrame=f=>setTimeout(f,1)
+  const gl={SYNC_GPU_COMMANDS_COMPLETE:1,SYNC_STATUS:2,SIGNALED:3,fenceSync:()=>({}),flush(){},isContextLost:()=>false,getSyncParameter:()=>++polls<steps?0:3,deleteSync(){gone++}}
+  return {gl,polls:()=>polls,gone:()=>gone,end(){globalThis.requestAnimationFrame=wait}}
+}
+test('the card waits for the graphics chip, but not for ever',async t=>{
+  const c=chip(5);t.after(c.end);await drawnToTheEnd({backend:{gl:c.gl}});assert.deepEqual([c.polls(),c.gone()],[5,1])
+  const never=chip(Infinity);t.after(never.end);await drawnToTheEnd({backend:{gl:never.gl}},30);assert.equal(never.gone(),1)
+  let done;const work=drawnToTheEnd({backend:{isWebGPUBackend:true,device:{queue:{onSubmittedWorkDone:()=>new Promise(r=>{done=r})}}}});done();await work
+  await drawnToTheEnd({backend:{isWebGPUBackend:true,device:{queue:{onSubmittedWorkDone:()=>new Promise(()=>{})}}}},20)
 })

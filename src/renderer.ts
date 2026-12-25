@@ -112,6 +112,25 @@ export function drawFrame(renderer:WebGPURenderer,camera:Camera,draw:()=>void){
   }finally{failures.delete(renderer)}
 }
 
+// CORE_49. Ends when the graphics chip has done all it was given, or after limit ms.
+// The page runs some frames ahead of it, so quick frames alone prove nothing.
+export async function drawnToTheEnd(renderer:WebGPURenderer,limit=20000){
+  const {isWebGPUBackend,device,gl}=renderer.backend as unknown as {isWebGPUBackend?:boolean,device?:GPUDevice,gl?:WebGL2RenderingContext}
+  let timer:ReturnType<typeof setTimeout>|undefined,over=false
+  const late=new Promise<void>(resolve=>{timer=setTimeout(()=>{over=true;resolve()},limit)})
+  try{
+    if(isWebGPUBackend)await Promise.race([device?.queue.onSubmittedWorkDone(),late])
+    else if(gl){
+      const mark=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+      if(!mark)return
+      gl.flush()
+      do await Promise.race([new Promise(requestAnimationFrame),late])
+      while(!over&&!gl.isContextLost()&&gl.getSyncParameter(mark,gl.SYNC_STATUS)!==gl.SIGNALED)
+      gl.deleteSync(mark)
+    }
+  }finally{clearTimeout(timer)}
+}
+
 // Three ignores every draw after the browser takes the graphics device away.
 // Nothing can be drawn again without a reload, so tell the player.
 export function whenLost(renderer:WebGPURenderer,tell:()=>void){
