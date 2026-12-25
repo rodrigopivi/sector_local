@@ -1,0 +1,90 @@
+{
+ "files": {
+  "page.js": {
+   "raw": 6107,
+   "gzip": 3116,
+   "brotli": 2808
+  },
+  "recast.js": {
+   "raw": 328808,
+   "gzip": 55674,
+   "brotli": 41590
+  },
+  "recast-navigation.wasm.wasm": {
+   "raw": 340097,
+   "gzip": 131797,
+   "brotli": 105092
+  },
+  "recast-navigation.wasm-compat.js": {
+   "raw": 728268,
+   "gzip": 217775,
+   "brotli": 172335
+  }
+ },
+ "about": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 100,
+  "load": 2.66,
+  "thermal": "none",
+  "playing": false
+ },
+ "plain": {
+  "load": {
+   "n": 7,
+   "median": 1.695,
+   "p95": 1.79,
+   "p99": 1.79,
+   "worst": 1.79
+  },
+  "open": {
+   "n": 7,
+   "median": 1.025,
+   "p95": 1.04,
+   "p99": 1.04,
+   "worst": 1.04
+  },
+  "first": {
+   "n": 7,
+   "median": 6.42,
+   "p95": 6.555,
+   "p99": 6.555,
+   "worst": 6.555
+  },
+  "memory": [
+   4919324,
+   4911920,
+   4918484
+  ]
+ },
+ "recast": {
+  "load": {
+   "n": 7,
+   "median": 14.46,
+   "p95": 14.88,
+   "p99": 14.88,
+   "worst": 14.88
+  },
+  "open": {
+   "n": 7,
+   "median": 1.385,
+   "p95": 1.91,
+   "p99": 1.91,
+   "worst": 1.91
+  },
+  "first": {
+   "n": 7,
+   "median": 0.74,
+   "p95": 0.775,
+   "p99": 0.775,
+   "worst": 0.775
+  },
+  "heap": 67108864,
+  "memory": [
+   1462620,
+   1462044,
+   1456982
+  ]
+ }
+}

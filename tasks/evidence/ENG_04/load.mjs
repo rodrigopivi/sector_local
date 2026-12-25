@@ -1,0 +1,43 @@
+// Many questions, people and closed places in the way, slopes, a crowd of 271, and the last step onto the bench.
+//   node tasks/evidence/ENG_04/load.mjs OUT.json
+import {readFileSync,writeFileSync} from 'node:fs';import {city,judge,graph,bake,grid} from './city.mjs';import * as nav from './recast.mjs'
+const C=await city(),{R}=nav,result={},r=(v,k=3)=>+v.toFixed(k);await nav.start(new WebAssembly.Module(readFileSync('node_modules/@recast-navigation/wasm/dist/recast-navigation.wasm.wasm')))
+const G=bake(C),plain=grid(G),shape=nav.shape(C),mesh=nav.build(shape,C),recast=nav.open(mesh.bytes),paths=graph(C),own=C.N.createNavigation({ground:C.ground,clear:C.clear,bounds:C.bounds})
+const P=(x,z)=>({x,z,y:C.ground({x,z})}),today=(from,to,avoid)=>{const s=own.search(from,to,avoid);let p;while((p=s.advance(4000))===undefined);return p&&[from,...p]}
+let seed=5;const rnd=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296
+const ids=Object.keys(C.W.DISTRICT_ROUTES).filter(i=>C.W.DISTRICT_ROUTES[i].points.every(([x,z])=>x>C.bounds.x0+2&&x<C.bounds.x1-2&&z>C.bounds.z0+2&&z<C.bounds.z1-2)),spot=()=>{const q=C.P.measure(C.W.DISTRICT_ROUTES[ids[Math.floor(rnd()*ids.length)]]),p=q.at(rnd()*q.total);return P(p.x,p.z)}
+const stat=l=>{const s=[...l].sort((a,b)=>a-b),q=f=>s[Math.min(s.length-1,Math.ceil(f*s.length)-1)];return {n:s.length,median:r(q(.5)),p95:r(q(.95)),p99:r(q(.99)),worst:r(s.at(-1))}}
+
+// 271 people ask at once, in turns.
+const pairs=Array.from({length:271},()=>[spot(),spot()]),ways={authored:(a,b)=>paths.ask(a,b),today:(a,b)=>today(a,b),grid:(a,b)=>plain.ask(a,b),recast:(a,b)=>recast.ask(a,b)};result.questions={}
+const t={},all={},found={};for(const w in ways){t[w]=[];all[w]=[];found[w]=0}
+for(let k=-1;k<5;k++)for(const w of k%2?Object.keys(ways):Object.keys(ways).reverse()){if(w==='today'&&k>1)continue;const from=performance.now();for(const [a,b] of pairs){const s=performance.now(),p=ways[w](a,b);if(k>=0)t[w].push(performance.now()-s);if(k===0){found[w]+=!!p}}if(k>=0)all[w].push(performance.now()-from)}
+for(const w in ways){const ok=pairs.map(([a,b])=>ways[w](a,b)).filter(Boolean).map(p=>judge(C,p));result.questions[w]={found:found[w],each:stat(t[w]),all:stat(all[w]),worstStep:Math.max(...ok.map(o=>o.step)),leastRoom:Math.min(...ok.map(o=>o.room)),off:ok.reduce((s,o)=>s+o.off,0),length:r(ok.reduce((s,o)=>s+o.length,0)/ok.length,1),road:r(ok.reduce((s,o)=>s+o.road,0)/ok.length,1)}}
+
+// Closed places: a person, works that close the left pavement, the gate of the church, everything round the goal.
+const line=C.P.measure(C.W.DISTRICT_ROUTES['sf-left-3']),q=s=>{const p=line.at(s);return P(p.x,p.z)},bench=P(...C.W.BENCH_SPOTS[0].approach),door=P(69,-451)
+const cases={'person on the pavement':[q(40),bench,[{...q(70),r:.85}]],'works on the pavement':[q(40),bench,[{...q(70),r:2.5}]],'gate of the church closed':[q(90),door,[{x:69,z:-436,r:4}]],'both ways to the church closed':[q(90),door,[{x:69,z:-436,r:4},{x:52,z:-439.6,r:4}]],'everything round the bench closed':[q(40),bench,[{x:bench.x,z:bench.z,r:4}]]}
+const least=(p,avoid)=>{let d=Infinity;for(let i=1;i<p.length;i++)for(let k=0;k<=40;k++)for(const o of avoid)d=Math.min(d,Math.hypot(p[i-1].x+(p[i].x-p[i-1].x)*k/40-o.x,p[i-1].z+(p[i].z-p[i-1].z)*k/40-o.z)-o.r);return r(d,2)}
+result.closed={};for(const [name,[a,b,avoid]] of Object.entries(cases)){const row=result.closed[name]={},put=(w,f)=>{const s=performance.now(),p=f(),ms=r(performance.now()-s,2);row[w]=p?{length:judge(C,p).length,gap:least(p,avoid),ms}:{none:true,ms}}
+  put('authored',()=>paths.ask(a,b,(n,m=n)=>avoid.some(o=>[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1].some(t=>Math.hypot(n.x+(m.x-n.x)*t-o.x,n.z+(m.z-n.z)*t-o.z)<o.r))));put('today',()=>today(a,b,avoid));put('grid',()=>plain.ask(a,b,avoid))
+  // Detour 1: close every polygon that touches the place. Detour 2: build the mesh again without it.
+  const shut=[];put('recast, polygons closed',()=>{for(const o of avoid)for(const p of recast.query.queryPolygons({x:o.x,y:C.ground(o)??0,z:o.z},{x:o.r*.7,y:3,z:o.r*.7},{maxPolys:256}).polyRefs)if(p){shut.push(p);recast.navMesh.setPolyFlags(p,2)}return recast.ask(a,b)});for(const p of shut)recast.navMesh.setPolyFlags(p,1);row['recast, polygons closed'].polygons=shut.length
+  put('recast, built again',()=>{const tris=[];for(let i=0;i<shape.tris.length;i+=3){const v=3*shape.tris[i];if(avoid.every(o=>Math.hypot(shape.verts[v]-o.x,shape.verts[v+2]-o.z)>=o.r))tris.push(shape.tris[i],shape.tris[i+1],shape.tris[i+2])}const m=nav.open(nav.build({verts:shape.verts,tris:Int32Array.from(tris)},C).bytes),p=m.ask(a,b);m.close();return p})}
+
+// A ramp between two level places, and one kerb. Limits: 45 degrees and .2 m.
+result.slopes={};const small={x0:0,x1:20,z0:0,z1:8};for(const [name,h] of [...[20,30,40,44,46,50,60].map(a=>[a+' degrees',x=>Math.tan(a*Math.PI/180)*Math.max(0,Math.min(3,x-8))]),...[.1,.15,.18,.22,.3].map(k=>['kerb '+k,x=>x>10?k:0])]){
+  const T={ground:({x,z})=>x<0||x>20||z<0||z>8?undefined:h(x),clear:(x,z)=>Math.min(x,20-x,z,8-z),road:()=>false,bounds:small},flat=/kerb/.test(name),a={x:3,z:4,y:0},b={x:17,z:4,y:h(17)},m=nav.open(nav.build(nav.shape(T),T,{slope:flat?80:45}).bytes),s=C.N.createNavigation({ground:T.ground,clear:T.clear,bounds:small}).search(a,b);let p;while((p=s.advance(999))===undefined);result.slopes[name]={today:!!p,grid:!!grid(bake(T)).ask(a,b),recast:!!m.ask(a,b)};m.close()}
+
+// The last step. The real routine of the crowd starts where each path ends.
+result.bench={};for(const spotAt of [0,3,7,11]){const s=C.W.BENCH_SPOTS[spotAt],to=P(...s.approach);for(const [w,f] of Object.entries(ways)){const p=f(q(40),to);if(!p){result.bench[spotAt+' '+w]={none:true};continue}
+  const sim=C.P.crowdSimulation({seed:11}),o=sim.people.find(o=>o.district&&o.role==='walk'&&!o.pushchair&&!o.guardian&&o.route==='park-aisle-3'),end=p.at(-1);Object.assign(o,{x:end.x,z:end.z,y:C.ground(end),seat:s.seat,route:'park-bench-'+spotAt,dir:1,speed:0,distance:sim.routes['park-bench-'+spotAt].total,rest:{spot:spotAt,phase:0,t:0,until:0,x:end.x,z:end.z}});for(let i=0;i<1200&&o.rest?.phase!==2;i++)sim.update(1/60,null)
+  const mesh=p.at(w==='recast'?-2:-1);result.bench[spotAt+' '+w]={place:r(Math.hypot(o.x-s.x,o.z-s.z),6),turn:r(Math.abs(Math.atan2(Math.sin(o.yaw-s.yaw),Math.cos(o.yaw-s.yaw))),6),height:r(o.seat-s.seat,6),lastPiece:r(Math.hypot(end.x-mesh.x,end.z-mesh.z),2)}}}
+
+// 271 people who walk to ever new places, moved by Detour, against the whole behaviour of our crowd.
+{const crowd=new R.Crowd(recast.navMesh,{maxAgents:300,maxAgentRadius:.4}),f=crowd.getFilter(0);f.setAreaCost(2,3);const agents=[],goal=()=>{const s=spot(),n=recast.query.findNearestPoly(s,{halfExtents:{x:1.3,y:3,z:1.3}});return n.nearestPoint};while(agents.length<271){const p=goal();if(agents.some(a=>Math.hypot(a.position().x-p.x,a.position().z-p.z)<1))continue;const a=crowd.addAgent(p,{radius:.3,height:1.8,maxSpeed:1.3,maxAcceleration:4,collisionQueryRange:3,pathOptimizationRange:9,separationWeight:1});a.goal=goal();a.requestMoveTarget(a.goal);agents.push(a)}
+  const ms=[],still=new Int32Array(271);let least=9,close=0,arrived=0,stuck=0,off=0,room=9;for(let i=0;i<60*120;i++){const s=performance.now();crowd.update(1/60);ms.push(performance.now()-s);const at=agents.map(a=>a.position());agents.forEach((a,k)=>{if(Math.hypot(at[k].x-a.goal.x,at[k].z-a.goal.z)<.6){arrived++;a.goal=goal();a.requestMoveTarget(a.goal);still[k]=0}const v=a.velocity();still[k]=Math.hypot(v.x,v.z)<.05?still[k]+1:0;if(still[k]===600)stuck++})
+    if(i%30===0){for(let a=0;a<271;a++){room=Math.min(room,C.clear(at[a].x,at[a].z));for(let b=a+1;b<271;b++){const d=Math.hypot(at[a].x-at[b].x,at[a].z-at[b].z);least=Math.min(least,d);if(d<.42)close++}}}}
+  const sim=C.P.crowdSimulation({seed:11,west:true,market:true,talk:true}),own=[];for(let i=0;i<60*120;i++){const s=performance.now();sim.update(1/60,null);own.push(performance.now()-s)}
+  result.crowd={detour:{people:271,ms:stat(ms.slice(600)),arrived,standingTenSeconds:stuck,leastBetweenTwo:r(least,2),pairsCloserThan42cm:close,leastRoom:r(room,2)},ours:{people:sim.people.length,ms:stat(own.slice(600))},heap:R.Raw.Module.HEAPU8.length}}
+writeFileSync(process.argv[2],JSON.stringify(result,null,1))
+console.table(Object.fromEntries(Object.entries(result.questions).map(([k,{each,all,...v}])=>[k,{median:each.median,p95:each.p95,worst:each.worst,all271:all.median,...v}])));for(const k of ['closed'])for(const [n,row] of Object.entries(result[k])){console.log(n);console.table(row)}console.table(result.slopes);console.table(result.bench);console.log(JSON.stringify(result.crowd,null,1));await C.close();process.exit()
