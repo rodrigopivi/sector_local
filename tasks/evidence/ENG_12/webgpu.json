@@ -1,0 +1,78 @@
+{
+ "power": [
+  "charger",
+  "charger"
+ ],
+ "turns": [
+  {
+   "on": false,
+   "frames": 360,
+   "median": 3.9000000953674316,
+   "p95": 6.599999904632568
+  },
+  {
+   "on": true,
+   "frames": 360,
+   "median": 3.8000001907348633,
+   "p95": 6.600000381469727
+  },
+  {
+   "on": true,
+   "frames": 360,
+   "median": 3.8000001907348633,
+   "p95": 4.400000095367432
+  },
+  {
+   "on": false,
+   "frames": 360,
+   "median": 4,
+   "p95": 6.399999618530273
+  },
+  {
+   "on": false,
+   "frames": 360,
+   "median": 4,
+   "p95": 6.5
+  },
+  {
+   "on": true,
+   "frames": 360,
+   "median": 3.9000000953674316,
+   "p95": 6.5
+  },
+  {
+   "on": true,
+   "frames": 360,
+   "median": 4,
+   "p95": 6.5
+  },
+  {
+   "on": false,
+   "frames": 360,
+   "median": 3.8000001907348633,
+   "p95": 4.5
+  }
+ ],
+ "said": "plaza-north-b: Toca otra bicicleta.",
+ "patch": {
+  "format": 1,
+  "kind": "parked-bicycles",
+  "changes": {
+   "plaza-north-b": {
+    "from": {
+     "basket": null,
+     "paint": 1842463,
+     "x": -25.4,
+     "yaw": 1.5707963267948966
+    },
+    "to": {
+     "basket": "wicker",
+     "paint": 13635600,
+     "x": -24.4,
+     "yaw": 1.2
+    }
+   }
+  }
+ },
+ "errors": []
+}

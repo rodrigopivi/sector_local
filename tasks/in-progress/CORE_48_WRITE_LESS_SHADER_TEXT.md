@@ -3,8 +3,8 @@
 Milestone: A3
 Depends on: ENG_01, MOD_20
 Priority: optional
-Owner: unassigned
-Writes: tests/core_48.test.mjs, tasks/evidence/CORE_48
+Owner: iris
+Writes: src/shaderText.ts, src/renderer.ts, src/cities/arequipa/start.ts, tools/firstView.mjs, tests/firstView.test.mjs, tests/core_48.test.mjs, tasks/evidence/CORE_48
 Blocked by: none
 
 ## Outcome
