@@ -71,3 +71,12 @@ test('a complete redraw leaves nobody out',()=>{
   assert.deepEqual(s.frame(true),['wall cloth','body face','body cloth','bag cloth'])
   assert.deepEqual(s.frame(),['wall cloth','body face','body cloth','bag cloth'],'and they stay')
 })
+test('somebody who leaves before the first picture of them does no harm',async()=>{
+  const {default:Nodes}=await import('three/src/renderers/common/nodes/Nodes.js')
+  const waiting={isRenderObject:true},nodes=new Nodes({},{})
+  assert.throws(()=>nodes.delete(waiting),/usedTimes/,'Three r180 alone fails, so the care is still needed')
+  gradualDraws({_nodes:nodes,_objects:{},backend:{},_renderObjectDirect(){},_createObjectPipeline(){}},{},()=>-1)
+  nodes.delete(waiting);assert.equal(nodes.has(waiting),false)
+  const built={isRenderObject:true},state=nodes.get(built).nodeBuilderState={usedTimes:3}
+  nodes.delete(built);assert.equal(state.usedTimes,2,'a finished one is counted as before')
+})

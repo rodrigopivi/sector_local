@@ -5,9 +5,11 @@ import type {Camera,Material,Object3D,Scene,WebGPURenderer} from 'three/webgpu'
 // three seconds. Build a few per frame instead, let the driver finish them
 // aside, and draw each object from the first frame in which it is ready.
 type Draw=(object:Object3D,material:Material,scene:Scene,camera:Camera,...rest:unknown[])=>void
+type Nodes={delete(item:object):unknown,get(item:object):{nodeBuilderState?:{usedTimes:number}}}
 type Insides={
   _handleObjectFunction:Draw,_renderObjectDirect:Draw,_createObjectPipeline:Draw
   _compilationPromises:Promise<void>[]|null,_currentRenderContext:unknown
+  _nodes?:Nodes
   _objects:{get(object:Object3D,material:Material,scene:Scene,camera:Camera,lights:unknown,context:unknown,clipping:unknown,pass:unknown):{pipeline?:object|null}}
   backend:{isWebGPUBackend?:boolean,get(pipeline:object):{pipeline?:unknown,programGPU?:unknown,fragmentShader?:unknown}}
 }
@@ -82,6 +84,12 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     if(at!==undefined)missing.add(at)
   }
   r._handleObjectFunction=r._renderObjectDirect=draw
+  // An object that still waits for its turn has no shader text yet. Three r180 fails when its material or shape is disposed then.
+  const nodes=r._nodes,forget=nodes?.delete
+  if(nodes&&forget)nodes.delete=function(this:Nodes,item){
+    if('isRenderObject' in item)this.get(item).nodeBuilderState??={usedTimes:2}
+    return forget.call(this,item)
+  }
   // Preparing a material can make a picture of another scene, such as the light of the sky for reflections.
   // Three makes it once and keeps it, so it must be drawn, also inside compileAsync.
   r._createObjectPipeline=function(this:Insides,object,material,from,...rest){
