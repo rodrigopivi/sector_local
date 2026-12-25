@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENG_01, MOD_20
 Priority: optional
 Owner: iris
-Writes: src/renderer.ts, tests/core_47.test.mjs, tasks/evidence/CORE_47
+Writes: src/renderer.ts, tools/residents/lineup.ts, tools/residents/studio.ts, tests/core_47.test.mjs, tasks/evidence/CORE_47
 Blocked by: none
 
 ## Outcome
