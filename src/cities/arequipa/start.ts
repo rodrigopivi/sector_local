@@ -20,6 +20,8 @@ import { pedestrians } from '../../pedestrians'
 import { reportFailure, startsWalking, type Stage } from '../../generative/launchRecovery'
 
 import {installed} from './browserCity'
+import { arrive } from '../../gradualDraws'
+import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
 
 export const entry:CityEntry={catalog:installed,ground:groundSampler,start}
@@ -200,33 +202,36 @@ async function start({renderer,status,spawn,params}:CityContext) {
     keep:{make:140,drop:170},
     onDrop:geometry=>dropBuffers?.(geometry),
     onShared:shared=>{
-      if(!pilot)residentData=shared
-      pilot?.onShared(shared)
-      // Let parallel GL shader compilation finish before the first pair
-      // of resident materials enters a live draw. Never gate movement.
-      if(!shared||pilot||renderer.coordinateSystem===WebGPUCoordinateSystem)return
-      const first=residents.meshes.find(Boolean)
-      if(!first)return
-      warming=warmResidents(first)
+      warming=(shared?handOverPictures():Promise.resolve()).then(()=>{
+        pilot?.onShared(shared)
+        if(!pilot)residentData=shared
+      })
     },
     reduced:()=>reducedMotion.matches,
     onLoad:status=>{
       if(status==='ready'&&warming){
-        void warming.then(()=>{data.residents='ready'})
+        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{data.residents='ready'})
         return
       }
       data.residents=status
       if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
     },
   })
-  async function warmResidents(first:Object3D){
+  // CORE_42. The two large pictures of the residents go to the graphics chip in
+  // a frame each, before anybody is drawn with them. Movement never waits.
+  async function handOverPictures(){
+    residents.root.visible=false
     try{
-      const work=compile([first])
-      residents.root.visible=false
-      await work
-    }catch(error){console.warn('Preparación de peatones',error)}
+      for(const {map} of residents.materials)if(map){
+        await new Promise(requestAnimationFrame)
+        handOver(renderer,map)
+      }
+    }catch(error){console.warn('Imágenes de los peatones',error)}
     finally{residents.root.visible=true}
   }
+  const everybody=arrive(residents.root)
+  // A picture that stands still draws no frames in which people could arrive.
+  async function still(){for(let i=0;i<120;i++)await new Promise(requestAnimationFrame)}
   scene.add(residents.root)
   const traffic=moralTraffic(residents)
   if(traffic)scene.add(traffic.root)
@@ -244,9 +249,8 @@ async function start({renderer,status,spawn,params}:CityContext) {
   async function inviteVisitor(shared:NonNullable<typeof residentData>){
     try{
       visitor=await (await import('./visitor')).mountVisitors({scene,camera,crowd:residents,data:shared,
-        // His materials share the crowd's pipeline. Three r180 stops when a draw
-        // meets a WebGPU pipeline still being prepared, so only GL warms it.
-        compile:renderer.coordinateSystem===WebGPUCoordinateSystem?()=>Promise.resolve():compile,
+        // They appear like the crowd, once their materials are ready.
+        compile:async objects=>{for(const {parent} of objects)if(parent)arrive(parent)},
         reduced:()=>reducedMotion.matches,obstacles:()=>walk.blocks,ready:()=>residents.ready})
       if(evacuated)visitor.leave()
       if(import.meta.env.DEV)Object.assign(window,{__visitor:visitor.list[0],__visitors:visitor.list})

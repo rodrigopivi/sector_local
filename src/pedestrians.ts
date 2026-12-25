@@ -15,7 +15,7 @@ import {cathedralLift} from './elevations'
 import {
   BufferGeometry,
   Bone, type BufferAttribute, CanvasTexture, CircleGeometry, DoubleSide, Frustum, Group, InstancedMesh, Matrix4, MeshBasicMaterial, MeshStandardMaterial,
-  Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, SRGBColorSpace, TextureLoader, Vector3, type PerspectiveCamera,
+  Object3D, Quaternion, Skeleton, SkinnedMesh, Sphere, Vector3, type PerspectiveCamera,
 } from 'three/webgpu'
 import { stroller, grip } from './residents/stroller'
 import { layer } from './residents/layers'
@@ -23,6 +23,7 @@ import { castWardrobe, disposeWardrobe, refineMaterials } from './residents/ward
 import { createPlaces, gardenPlaces, placeAt } from './residents/places'
 import type { Reservation } from './generative/motion/seating/seat'
 import { looks, seeded, type Look } from './residentLooks'
+import { loadAtlas as atlas } from './residents/atlas'
 import * as M from './residents/model'
 import { createGait } from './gait'
 import { diningSeats, type DiningSeat, lane, tables } from './passageLayout'
@@ -1343,10 +1344,8 @@ export function pedestrians(options:Options={}){
     options.onLoad?.('ready')
   }
   async function loadAtlas(url:string,material:MeshStandardMaterial){
-    const t=await new TextureLoader().loadAsync(url)
+    const t=await atlas(url,signal)
     if(signal.aborted){t.dispose();return}
-    t.colorSpace=SRGBColorSpace
-    t.anisotropy=4
     material.map=t
   }
   async function start(){
