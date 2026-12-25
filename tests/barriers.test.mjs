@@ -6,7 +6,6 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 const {barrierLimit,exits,roadBarriers}=await server.ssrLoadModule('/src/barriers.ts')
 const {district}=await server.ssrLoadModule('/src/sanFrancisco/contracts.ts')
 const {westGrade}=await server.ssrLoadModule('/src/elevations.ts')
-const {closures}=await server.ssrLoadModule('/src/santaCatalina/layout.ts')
 const {market,marketRoute}=await server.ssrLoadModule('/src/mercaderes/route.ts')
 const {closures:beyond}=await server.ssrLoadModule('/src/jerusalen/layout.ts')
 const {closures:south,thomas}=await server.ssrLoadModule('/src/moran/layout.ts')
@@ -23,7 +22,7 @@ test('all street closures match their visible rails and stop fast steps in eithe
     // ENV_74: General Morán and San Juan de Dios are open. Three rails stand further out.
     // ENV_75: so are the streets to Puente Grau, with three more.
     // CORE_33: Moral's east end and Jerusalén's north end are open. Two rails stand further out.
-    ...[...district.closures.filter(c=>c.id.endsWith('-east')&&c.id!=='moral-east'&&c.id!=='ugarte-east'&&c.id!=='zela-east'),...closures,...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...beyond,thomas,...south,...north.filter(c=>c.id!=='puente-grau-west'),...river.filter(c=>c.id!=='bolivar-south'&&c.id!=='villalba-zela'),...west]
+    ...[...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...beyond,thomas,...south,...north.filter(c=>c.id!=='puente-grau-west'),...river.filter(c=>c.id!=='bolivar-south'&&c.id!=='villalba-zela'),...west]
       .map(c=>[c.axis,c.at,c.lo,c.hi])]
   assert.deepEqual(exits.map(c=>[c.axis,c.at,c.lo,c.hi]).sort(),expected.sort())
   assert.equal(group.children.length,expected.length)

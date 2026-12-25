@@ -1,7 +1,6 @@
 import type {Route} from '../pedestrians'
 import {ground} from '../sanFrancisco/walkers'
 import {kerbs,ugarteStart,wallAt,zelaStart,type BlockNumber} from './layout'
-import {openedNorth,openedZela} from './mode'
 
 export const jerusalenRoutes:Record<string,Route>={}
 export const jerusalenWalkers:{route:string,at:number,dir:number}[]=[]
@@ -24,16 +23,12 @@ path('east',kerbs.east,-86,-172,[.27,.63,.9])
 path('far',kerbs.north,98,178,[.2,.71])
 path('plaza',kerbs.south,98,178,[.38,.86])
 // ENV_72. Four more past Moral.
-if(openedNorth){
-  path('west',kerbs.west,-197,-296,[.3,.74],1)
-  path('east',kerbs.east,-206,-296,[.18,.66],1)
-  path('far',kerbs.north2,ugarteStart+3,181,[.24,.7],1)
-  path('plaza',kerbs.south2,ugarteStart+5,181,[.35,.85],1)
-}
+path('west',kerbs.west,-197,-296,[.3,.74],1)
+path('east',kerbs.east,-206,-296,[.18,.66],1)
+path('far',kerbs.north2,ugarteStart+3,181,[.24,.7],1)
+path('plaza',kerbs.south2,ugarteStart+5,181,[.35,.85],1)
 // ENV_73. Four more past Ugarte.
-if(openedZela){
-  path('west',kerbs.west,-318,-417,[.22,.69],2)
-  path('east',kerbs.east,-318,-417,[.4,.83],2)
-  path('far',kerbs.north3,zelaStart+3,184,[.31,.77],2)
-  path('plaza',kerbs.south3,zelaStart+5,184,[.16,.6],2)
-}
+path('west',kerbs.west,-318,-417,[.22,.69],2)
+path('east',kerbs.east,-318,-417,[.4,.83],2)
+path('far',kerbs.north3,zelaStart+3,184,[.31,.77],2)
+path('plaza',kerbs.south3,zelaStart+5,184,[.16,.6],2)

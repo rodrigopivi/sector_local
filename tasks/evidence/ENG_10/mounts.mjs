@@ -7,18 +7,16 @@ import {expose} from '../../../tools/engine/profile/build.mjs'
 async function install(saved){
   const g=__game,frames=async n=>{for(let i=0;i<n;i++)await new Promise(requestAnimationFrame)}
   const load=path=>import(/* @vite-ignore */ path)
-  const O=await load('/src/cities/arequipa/opening.ts'),V=await load('/src/cities/arequipa/visitor.ts'),P=await load('/src/generative/pilot.ts'),M=await load('/src/residents/model.ts')
+  const O=await load('/src/cities/arequipa/opening.ts'),V=await load('/src/cities/arequipa/visitor.ts'),M=await load('/src/residents/model.ts')
   const data=M.parse(await (await fetch(M.DATA_URL)).arrayBuffer()),{walk,scene,camera,residents,flocks,lighting,renderer}=g,home={...walk.feet}
   // The crowd and the cars stand still, so that only the mounted things change the counts.
   residents.update=()=>false
   if(g.traffic)g.traffic.update=()=>{}
-  const compile=async objects=>{await renderer.compileAsync(objects[0].parent??objects[0],camera,scene)}
   const host={scene,camera,residents,flocks,data:()=>data},key='sector-zone.campaign.v1.arequipa'
   const failing=o=>new Proxy(o,{get:(t,k)=>k==='install'?()=>{throw Error('planned')}:Reflect.get(t,k)})
   async function planned(work){try{await work()}catch(error){if(!/planned|abort|cancel/i.test(error.name+error.message))throw error;return}throw Error('It should have failed')}
   const opening=async(w,replay='')=>{const o=await O.mountOpening(w,lighting,new URLSearchParams(replay),home,host);return {scene:o.scene??o,dispose:async()=>o.dispose?.()}}
   const visitors=(extra={},cast)=>V.mountVisitors({scene,camera,crowd:residents,data,reduced:()=>false,compile:async()=>{},obstacles:()=>walk.blocks,ready:()=>true,...extra},cast)
-  const pilot=async(extra={})=>{const p=await P.pilot('mercaderes',false);return {p,mount:()=>p.mount({scene,camera,walk,crowd:residents,lighting,reduced:()=>false,compile,...extra})}}
   const run=async(o,n)=>{for(let i=0;i<n;i++){await frames(1);o.scene.update(1/60,null)}}
   const click=(where,active)=>{[...document.querySelectorAll(where)].at(-1).click();if(document.body.classList.contains('opening-active')!==active)throw Error('No attempt after '+where)}
   const cases={
@@ -29,9 +27,6 @@ async function install(saved){
     'residents, all four':async()=>{const v=await visitors();await v.complete;if(v.list.length!==4)throw Error('Only '+v.list.length);for(let i=0;i<6;i++){await frames(1);v.update(1/60,walk.feet)};await v.dispose()},
     'residents, fail while mounting':()=>planned(()=>visitors({scene:{add(){throw Error('planned')}}})),
     'residents, cancelled':async()=>{const v=await visitors();await v.dispose()},
-    'shop, shown':async()=>{const {p,mount}=await pilot();p.onShared(data);const e=await mount();for(let i=0;i<4;i++){await frames(1);e.update(1/60)};await e.dispose()},
-    'shop, fails while mounting':()=>planned(async()=>{const {p,mount}=await pilot({compile:async()=>{throw Error('planned')}});p.onShared(data);await mount()}),
-    'shop, cancelled':()=>planned(async()=>{const {p,mount}=await pilot(),m=mount();m.catch(()=>{});await p.dispose();await m}),
   }
   // Materials copied from the crowd and not disposed.
   let copies=0,made=0
@@ -51,7 +46,7 @@ async function install(saved){
       const own=__game.visitor.list
       return {objects,lights,geometries,textures,'copied materials':copies,elements:document.body.querySelectorAll('*').length,workers:__workers.size,
         guests:residents.guests.length+own.filter(o=>!o.shown).length,'crowd obstacles':residents.blocks.length,'player obstacles':walk.blocks.filter(b=>!own.some(o=>o.block===b)).length,
-        'mission state':Number(document.body.classList.contains('opening-active'))+Number('opening' in (document.querySelector('[data-opening]')?.dataset??{}))+Number(document.body.classList.contains('conversation'))+Number(!flocks.root.visible)}
+        'mission state':Number(document.body.classList.contains('opening-active'))+Number('opening' in (document.querySelector('[data-opening]')?.dataset??{}))+Number(!flocks.root.visible)}
     },
   }
 }

@@ -31,7 +31,6 @@ import { fileURLToPath } from 'node:url'
 export const SPAWN=[0,35]
 export const START=[-54,-66]
 export const WEST_X=-54,EAST_X=62.4,LANE_Z=-120.6,FRONT_Z=-66
-export const RAIL_Z=-501,RAIL_STOP=RAIL_Z+.68
 export const STREETS={west:{outer:-63.6,inner:-50},east:{outer:73.3,inner:58}}
 // Cathedral door axes (local X −38, 0 and 38) 6 m outside and 6 m inside the
 // façade, from the Cathedral frontage transform. The test checks them.

@@ -409,5 +409,5 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     await drawnToTheEnd(renderer)
     return performance.now()-start
   }
-  return {opening,prepare,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
+  return {opening,prepare,render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }

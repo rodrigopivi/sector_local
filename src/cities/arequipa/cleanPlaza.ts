@@ -5,8 +5,7 @@ import {text as tr} from '../../language'
 import {HOMES,PAVING,pigeons,type Threat} from '../../pigeons'
 import {groundSampler} from '../../traversal'
 import {createResident,ownShared,sharedFrom,type Resident} from '../../residents/pilot'
-import {looks,FACES} from '../../residentLooks'
-import {identity} from '../../generative/identity'
+import {looks} from '../../residentLooks'
 import type {Data} from '../../residents/model'
 import type {pedestrians} from '../../pedestrians'
 import type {setupWalk} from '../../walk'
@@ -55,11 +54,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       for(const [i,person] of staff.entries()){
         const {id,x,z,yaw,top}=person
         const look={...adults[i]!,top,bottom:0x233043}
-        const actor=createResident({id,look,transform:{x,y:PAVING,z,yaw},anchor:id,gaze:null,
-          identity:identity({cityId:'arequipa',id:'plaza',contentVersion:1},id),
-          portrait:FACES[look.face]!.id,gesture:i?'none':'nod',idleLook:true,
-          outfit:{resource:look.outfit,requested:look.outfit,worn:look.outfit,substituted:null},
-          seeds:{body:19,face:19,idle:51+i}},owned.shared,{reduced:()=>reduced.matches})
+        const actor=createResident({id,look,transform:{x,y:PAVING,z,yaw},
+          gesture:i?'none':'nod',idleLook:true,seeds:{idle:51+i}},owned.shared,{reduced:()=>reduced.matches})
         actors.push(actor)
         scene.add(actor.root)
       }

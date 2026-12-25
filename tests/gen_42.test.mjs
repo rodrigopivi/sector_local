@@ -11,14 +11,8 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
   optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_42/test-cache',logLevel:'error'})
 const load=p=>server.ssrLoadModule('/src/'+p+'.ts')
 const T=await server.ssrLoadModule('three/webgpu')
-const {validatePack}=await load('generative/validate')
-const {resolvePack}=await load('generative/resolve')
-const {marketFloor}=await load('mercaderes/route')
-const {bindResident}=await load('generative/adapters/resident')
 const {createResident}=await load('residents/pilot')
 const {SceneSession}=await server.ssrLoadModule('gen-core')
-const {exchange}=await load('generative/dialogue/pilot')
-const {pilotLedger,pilotObjective}=await load('generative/mission/pilot')
 const M=await load('residents/model')
 const A=await load('generative/motion/actions/resolve')
 const {clipRegistry}=await load('generative/motion/actions/library')
@@ -27,10 +21,8 @@ await server.close()
 
 const read=p=>JSON.parse(readFileSync(p,'utf8'))
 const HOME='content/fixtures/gen41/'
-const doc=read('content/fixtures/gen42/motion.json'),casting=read('content/pilot/keeper.json')
-const pack=validatePack(readFileSync('content/fixtures/gen31/mercaderes.json','utf8'),read('content/fixtures/gen03/cities.json')[0])
-const families=read('content/fixtures/gen04/families.json')
-const scene=resolvePack(pack,{families,ground:marketFloor})
+const doc=read('content/fixtures/gen42/motion.json')
+const {spec,scene}=read('content/fixtures/residents/keeper.json')
 const data=M.parse(new Uint8Array(readFileSync('src/residents/residents.bin')).buffer)
 const change=f=>{const d=structuredClone(doc);f(d);return JSON.stringify(d)}
 const text=JSON.stringify(doc)
@@ -40,8 +32,7 @@ const files=async file=>new Uint8Array(readFileSync(HOME+file))
 const registry=(edit=f=>f)=>clipRegistry(()=>edit(files))
 
 function resident(gesture='wave'){
-  const spec={...bindResident(pack,scene,'keeper.pilot',casting,{gaze:true}),gesture}
-  return createResident(spec,{data,materials:[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]})
+  return createResident({...spec,gesture},{data,materials:[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]})
 }
 async function mount(t=text,{reg=registry(),actor=resident(),session=new SceneSession(),options}={}){
   const draft={}
@@ -120,8 +111,8 @@ test('a choice depends on its own request only',()=>{
   assert.deepEqual(choose(shuffled),base)
   const more=choose(change(d=>d.requests.unshift({id:'a.first',actor:'keeper.pilot',action:'greet',style:'reserved'})))
   assert.deepEqual(more.filter(r=>r.id!=='a.first'),base)
-  // Pack records in another order give the same scene choices.
-  const other=resolvePack({...pack,records:[...pack.records].reverse()},{families,ground:marketFloor})
+  // Records in another order give the same scene choices.
+  const other={...scene,records:[...scene.records].reverse()}
   assert.deepEqual(A.resolveMotion(A.readMotion(text),other),base)
   // Editing the gain range moves neither the clip nor the tempo.
   const g=choose(change(d=>d.styles.warm.greet.gain=[.5,.6])).find(r=>r.id==='keeper.greet')
@@ -134,9 +125,6 @@ test('two data-only styles deliver the same actions differently within their ran
   assert.ok(share(warm,'greet.wave')>.6&&share(warm,'greet.bow')>.1);assert.ok(share(reserved,'greet.bow')>.6&&share(reserved,'greet.wave')>.1)
   for(const [l,s] of [[reserved,'reserved'],[warm,'warm']])for(const r of l)for(const k of ['tempo','gain']){const [a,b]=doc.styles[s].greet[k];assert.ok(r[k]>=a&&r[k]<=b)}
   for(const style of ['reserved','warm'])for(const r of choose(styled(style)))if(r.action!=='greet')assert.equal(r.tempo,1)
-  // A gesture's stream is not one of the resident's own.
-  const seeds=scene.records.find(r=>r.id==='keeper.pilot').seeds
-  assert.deepEqual(Object.keys(seeds).sort(),['body','face','idle'])
 })
 
 test('greeting is the same at every frame rate and leaves no residue',async()=>{
@@ -201,30 +189,23 @@ test('a turn keeps the resident’s own heading and steps, both ways, and adds t
   for(const angle of [.4,-.4]){const r=await side(angle,3);assert.equal(r.p.clip,null);assert.match(r.p.reason,/angle/);assert.ok(r.most<.05)}
 })
 
-test('a marker has no way to advance an objective',async()=>{
-  const objective=pilotObjective(pack,pilotLedger(),()=>()=>{}),zone=objective.state().zone,seen=[]
-  objective.dispatch({type:'enter',zone})
-  const before=objective.state(),accepted=[]
-  const m=await mount(styled('warm','greet.wave'),{options:{onMarker:x=>{seen.push(x);accepted.push(objective.dispatch(x))}}})
+test('a marker is a frozen note, not an event',async()=>{
+  const seen=[],m=await mount(styled('warm','greet.wave'),{options:{onMarker:x=>seen.push(x)}})
   m.performer.play('keeper.greet');run(m,4)
   m.performer.play('keeper.walk');run(m,3,{speed:1.3})
-  assert.ok(seen.length>4);assert.ok(accepted.every(v=>v===false));assert.deepEqual(objective.state(),before)
+  assert.ok(seen.length>4)
   assert.ok(seen.every(x=>Object.isFrozen(x)&&!('type' in x)))
   await m.session.dispose()
 })
 
-test('dialogue owns its cues: once per line, stopped on advance, and first in line',async()=>{
-  const talk=structuredClone(pack.records.find(r=>r.kind==='dialogue'))
-  const lines=[0,1].map(i=>({...talk.lines[0],id:'line.'+i,speaker:'keeper.pilot'}));lines[0].gesture='wave';delete lines[1].gesture
-  const spoken={...pack,records:pack.records.map(r=>r.kind==='dialogue'?{...talk,lines}:r)}
-  const m=await mount(styled('warm','greet.wave'));let asked=0,p
-  const e=exchange(spoken,{dialogue:talk.id,attempt:Symbol()},{label:()=>'',dispatch(){},gesture(){asked++;p=m.performer.play('keeper.greet');return ()=>p?.stop()}},()=>{},()=>{})
-  run(m,.8);assert.equal(asked,1);assert.equal(p.active,true)
-  e.advance('line.0');assert.equal(p.active,false);p.stop()
+test('a stopped gesture fades out, and the resident’s own gesture comes first',async()=>{
+  const m=await mount(styled('warm','greet.wave'));let p=m.performer.play('keeper.greet')
+  run(m,.8);assert.equal(p.active,true)
+  p.stop();assert.equal(p.active,false);p.stop()
   // The largest turn of any joint in one frame while blending out.
   let last=bones(m.actor).map(b=>b.quaternion.clone()),jump=0
   run(m,.4,{each(){const now=bones(m.actor).map(b=>b.quaternion.clone());jump=Math.max(jump,...now.map((q,i)=>q.angleTo(last[i])));last=now}})
-  assert.ok(jump<.3,'fade step '+jump);assert.equal(asked,1);e.dispose()
+  assert.ok(jump<.3,'fade step '+jump)
   // The resident's own gesture wins over a clip, and a clip will not start over it.
   p=m.performer.play('keeper.greet');run(m,.5);m.actor.greet();run(m,.05);assert.equal(p.active,false)
   assert.equal(m.performer.play('keeper.greet'),null)

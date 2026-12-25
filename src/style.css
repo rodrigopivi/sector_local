@@ -100,9 +100,6 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
   .walk-pause p{line-height:1.4;font-size:13px;margin:4px 0 12px}
 }
 
-/* The modal owns the screen and input until the follow camera is restored. */
-.walking.conversation :is(.walk-hud,.walk-toggle,.lighting,.weather) {visibility:hidden}
-
 .walk-settings .preferences {display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .walk-settings b {font-weight:500}
 .walk-settings select {display:block;width:100%;margin-top:6px;border:1px solid #ffe4bc55;background:#071821;color:#fff2da;border-radius:9px;padding:0 10px;height:44px;font:16px system-ui;color-scheme:dark}

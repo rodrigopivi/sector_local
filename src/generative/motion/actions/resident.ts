@@ -1,11 +1,10 @@
 import {Quaternion,Vector3,type Object3D,type SkinnedMesh} from 'three/webgpu'
 import {markersBetween,sample,ROLES,type Clip,type Quat} from '../../../../tools/generative/clips/clip.mjs'
 import type {ResourceRegistry} from '../../resources.ts'
-import type {ResolvedScene} from '../../resolve.ts'
 import type {Preparation} from 'gen-core'
 import {PackError} from '../../validate.ts'
 import {libraryKey,type ClipLibrary} from './library.ts'
-import {ACTIONS,readMotion,resolveMotion,type MotionRequest} from './resolve.ts'
+import {ACTIONS,readMotion,resolveMotion,type MotionRequest,type MotionScene} from './resolve.ts'
 
 // GEN_42 optional resident adapter. The resident (src/residents/pilot.ts)
 // poses itself completely every frame. A performer then blends clip poses over
@@ -218,7 +217,7 @@ function perform(actor:Actor,requests:ReadonlyMap<string,MotionRequest>,clips:Re
  * Check a motion document against a resolved scene, then lease the clips it
  * needs. Authoring mistakes reject the preparation. Missing motion does not.
  */
-export async function prepareMotion(text:string,scene:ResolvedScene,registry:ResourceRegistry<ClipLibrary>,scope:Preparation):Promise<Motion> {
+export async function prepareMotion(text:string,scene:MotionScene,registry:ResourceRegistry<ClipLibrary>,scope:Preparation):Promise<Motion> {
   const doc=readMotion(text),requests=resolveMotion(doc,scene)
   const library=requests.length?await scope.use(registry,libraryKey(doc.library)):undefined
   scope.signal.throwIfAborted()

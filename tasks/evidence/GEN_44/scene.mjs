@@ -8,14 +8,13 @@ export {facts,points,problems}
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_44/cache-'+process.pid,logLevel:'error'})
 const load=p=>server.ssrLoadModule('/src/'+p+'.ts')
 export const T=await server.ssrLoadModule('three/webgpu')
-const {validatePack}=await load('generative/validate'),{resolvePack}=await load('generative/resolve'),{marketFloor}=await load('mercaderes/route'),{bindResident}=await load('generative/adapters/resident'),{createResident}=await load('residents/pilot'),{SceneSession}=await server.ssrLoadModule('gen-core'),M=await load('residents/model')
+const {customize}=await load('residentLooks'),{createResident}=await load('residents/pilot'),{SceneSession}=await server.ssrLoadModule('gen-core'),M=await load('residents/model')
 const {clipRegistry,libraryKey}=await load('generative/motion/actions/library'),{prepareMotion}=await load('generative/motion/actions/resident'),{createContact}=await load('generative/motion/contact/resident')
 export const S=await load('generative/motion/seating/seat'),R=await load('generative/motion/seating/resident')
 const {groundSampler}=await load('footPlant'),{cathedral,collisionLayout}=await load('traversal'),{clearance}=await load('pedestrians')
 await server.close()
 export {cathedral}
-const read=p=>JSON.parse(readFileSync(p,'utf8')),motion=readFileSync('content/fixtures/gen42/motion.json','utf8'),families=read('content/fixtures/gen04/families.json')
-const pack=validatePack(readFileSync('content/fixtures/gen31/mercaderes.json','utf8'),read('content/fixtures/gen03/cities.json')[0])
+const read=p=>JSON.parse(readFileSync(p,'utf8')),motion=readFileSync('content/fixtures/gen42/motion.json','utf8'),keeper=read('content/fixtures/residents/keeper.json')
 const data=M.parse(new Uint8Array(readFileSync('src/residents/residents.bin')).buffer)
 const registry=clipRegistry(()=>async f=>new Uint8Array(readFileSync('content/fixtures/gen41/'+f)))
 export const city=groundSampler(),SEATS=read('content/fixtures/gen44/seats.json').seats,STATURES={short:1.5,reference:1.65,tall:1.85}
@@ -28,10 +27,9 @@ export const clearOf=(people=[])=>(x,z,id)=>{
 }
 
 export async function stage({stature=1.65,at,yaw=0,ground=city,seats=SEATS,people=[],style='warm',alter}={}){
-  const scene=resolvePack(pack,{families,ground:marketFloor,scenario:{id:'height',packId:pack.id,contentVersion:pack.contentVersion,records:{'keeper.pilot':{heightM:stature}}}})
-  const spec={...bindResident(pack,scene,'keeper.pilot',read('content/pilot/keeper.json'),{gaze:true}),transform:{x:0,y:0,z:0,yaw:0},gesture:'wave'}
+  const spec={...keeper.spec,look:customize(keeper.spec.look,{height:stature}),transform:{x:0,y:0,z:0,yaw:0},gesture:'wave'}
   const actor=createResident(spec,{data,materials:[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]}),box={},d=JSON.parse(motion);for(const r of d.requests)r.style=style
-  const session=new SceneSession();(await session.prepare(box,[async(b,s)=>{b.performer=(await prepareMotion(JSON.stringify(d),scene,registry,s)).bind(actor);b.clip=(await s.use(registry,libraryKey(d.library))).clip('rest.sit')}])).activate()
+  const session=new SceneSession();(await session.prepare(box,[async(b,s)=>{b.performer=(await prepareMotion(JSON.stringify(d),keeper.scene,registry,s)).bind(actor);b.clip=(await s.use(registry,libraryKey(d.library))).clip('rest.sit')}])).activate()
   const {performer}=box,clip=alter?alter(box.clip):box.clip,contact=createContact(actor,{ground}),sitting=R.createSitting(actor,clip),ledger=S.createSeats(seats),clear=clearOf(people)
   const bones=actor.mesh.skeleton.bones,by=Object.fromEntries(bones.map(b=>[b.name,b])),leg=(by.shinL.position.length()+by.footL.position.length())*by.root.scale.y
   const g=actor.mesh.geometry.attributes,on=(names,most=Infinity)=>{const w=new Set(names.map(n=>bones.findIndex(b=>b.name===n))),l=[];for(let i=0;i<g.position.count;i++)if(g.position.getY(i)<most)for(let c=0;c<4;c++)if(w.has(g.skinIndex.getComponent(i,c))&&g.skinWeight.getComponent(i,c)>.5){l.push(i);break}return l}

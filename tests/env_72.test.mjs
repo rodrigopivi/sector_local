@@ -3,14 +3,13 @@ import assert from 'node:assert/strict'
 import {createServer} from 'vite'
 const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false,watch:null},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'})
 const load=p=>vite.ssrLoadModule('/src/'+p)
-const j=await load('jerusalen/layout.ts'),mode=await load('jerusalen/mode.ts'),t=await load('traversal.ts'),{district}=await load('sanFrancisco/contracts.ts')
+const j=await load('jerusalen/layout.ts'),t=await load('traversal.ts'),{district}=await load('sanFrancisco/contracts.ts')
 const {exits}=await load('barriers.ts'),rain=await load('rain.ts'),{createBicycle}=await load('vehicles/bicycle.ts'),{houses}=await load('jerusalen/build.ts'),{marketName}=await load('mercaderes/route.ts')
 test.after(()=>vite.close())
 const bays={Flores:15,Municipal:15,'San Agustín':15},floor=6.8
 const loop=[[188,-184.8],[187.3,-196],[187.4,-206],[189.2,-225],[189.6,-240],[191,-280],[191,-300],[189,-307.9],[150,-307.9],[110,-307.9],[90,-307.9],[66,-307.8],[66,-240],[66,-185],[110,-184.9],[150,-184.8],[186,-184.8]]
 
 test('the new block is open, and both old rails are gone',()=>{
-  assert.equal(mode.openedNorth,true)
   const ids=exits.map(e=>e.id)
   for(const id of ['jerusalen-2','ugarte-east'])assert.ok(!ids.includes(id),id)
   for(const id of ['san-jose','santa-marta'])assert.ok(ids.includes(id),id)

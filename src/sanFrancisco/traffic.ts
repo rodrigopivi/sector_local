@@ -7,20 +7,18 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import type {pedestrians} from '../pedestrians'
 import type {Block} from '../traversal'
 import {district} from './contracts'
-import {opened} from '../jerusalen/mode'
 import {trafficStart} from '../jerusalen/layout'
-import {openedMarina,openedMoralWest} from '../bolivar/mode'
 import {ways} from '../marina/plan'
-import {moralEnd,moralLine,street as slope} from '../bolivar/layout'
+import {moralLine,street as slope} from '../bolivar/layout'
 
-const roadAt=(x:number,z:number)=>openedMarina&&x<-243?slope(x,z):base(x,z)
+const roadAt=(x:number,z:number)=>x<-243?slope(x,z):base(x,z)
 type Crowd=Pick<ReturnType<typeof pedestrians>,'crossings'|'people'>
 type Point={x:number,z:number}
 const half=2.14,width=.98,cruise=4.4
 const palette=[0x99352c,0xbfc7cd,0x324c62,0xe3ded2]
 
 /** ENV_83. The car leaves at the last rail of Moral and follows the bends west of Santa Catalina. */
-const exit=openedMarina?-376:openedMoralWest?moralEnd:westExit
+const exit=-376
 /** ENV_87. The street goes on down to La Marina. There is no gate there: the car stops at the corner and is only taken away far from the player. */
 const away=55
 const down=(x:number)=>{
@@ -28,9 +26,9 @@ const down=(x:number)=>{
   return a[1]+(b[1]-a[1])*Math.min(1,(x-a[0])/(b[0]-a[0]))
 }
 const laneAt=(x:number,z:number)=>{
-  if(!openedMoralWest||x>westExit)return z
+  if(x>westExit)return z
   const t=Math.min(1,(westExit-x)/25)
-  const line=openedMarina&&x<-243?down(x):moralLine(x)
+  const line=x<-243?down(x):moralLine(x)
   return z+(line-1.3-z)*t*t*(3-2*t)
 }
 
@@ -40,7 +38,7 @@ export function moralFlow({crossings,people}:Crowd){
   const c=crossings.list.find(c=>c.id==='moral')
   if(!c || c.traffic?.direction.x!==-1 || c.traffic.direction.z!==0)return
   const {road,conflict}=c
-  const z=road.z0+1.8,start=(opened?trafficStart:road.x1)+9,end=openedMarina?exit+half+.3:exit-9
+  const z=road.z0+1.8,start=trafficStart+9,end=exit+half+.3
   const box:Block={x:start,z,w:half,d:width,c:1,s:0,top:district.section(z).street+1.55}
   let active=false,held=false,delay=3,index=0,speed=0
   function hold(on:boolean){
@@ -83,16 +81,16 @@ export function moralFlow({crossings,people}:Crowd){
         room=Math.min(room,front-p.x-.85)
       }
     }
-    if(openedMarina)room=Math.min(room,front-exit)
+    room=Math.min(room,front-exit)
     const target=Math.min(cruise,Math.sqrt(2*3*Math.max(0,room-.05)))
     speed=Math.max(0,Math.min(speed+2.3*t,Math.max(speed-4*t,target),room/t))
     box.x-=speed*t
     box.z=laneAt(box.x,z)
     box.top=roadAt(box.x,box.z)+1.55
-    if(box.x<=end&&(!openedMarina||Math.hypot(player.x-box.x,player.z-box.z)>away)){
+    if(box.x<=end&&Math.hypot(player.x-box.x,player.z-box.z)>away){
       hold(false);active=false;speed=0
       // The way to Villalba takes longer, so the pauses are shorter.
-      delay=(openedMoralWest?[8,15,5,12]:[17,26,13,22])[index%4]!
+      delay=[8,15,5,12][index%4]!
       index++
     }
   }
@@ -207,26 +205,24 @@ export function moralTraffic(crowd:Crowd){
   const simulation=moralFlow(crowd)
   if(!simulation)return
   const flow=simulation
-  const root=new Group(),car=hatchback(),{road,z}=flow
+  const root=new Group(),car=hatchback(),{z}=flow
   root.name='Calle Moral'
   car.root.visible=false
   root.add(car.root)
   // Recesses behind the playable rails mask arrivals at the map backdrops.
   const ends=batch()
-  for(const s of openedMarina?[1]:[-1,1]){
-    const x=s===1?(opened?trafficStart:road.x1):exit,z=laneAt(x,flow.z),y=base(x,z)
-    ends.box(x+s*3,y-.09,z,6,.17,4,0x48464a)
-    for(const k of [-1,1])ends.box(x+s*3,y+1.4,z+k*1.85,6,2.8,.45,0xbcb0a2)
-    ends.box(x+s*3,y+3.55,z,6,1.6,4.2,0xd7ccba)
-    for(const k of [-1,1]){
-      ends.box(x+s*.1,y+1.38,z+k*1.87,.27,2.76,.54,0xcac0af)
-      ends.box(x+s*.08,y+.24,z+k*1.87,.34,.48,.61,0x696562)
-      ends.box(x+s*.09,y+2.69,z+k*1.87,.37,.15,.67,0xe3d9cb)
-    }
-    ends.box(x+s*.09,y+2.85,z,.32,.19,4.37,0xd1c7b6)
-    ends.box(x+s*.08,y+4.33,z,.36,.16,4.48,0xdfd4c2)
-    ends.box(x+s*5.4,y+1.4,z,.08,2.8,3.6,0x020203)
+  const x=trafficStart,y=base(x,z)
+  ends.box(x+3,y-.09,z,6,.17,4,0x48464a)
+  for(const k of [-1,1])ends.box(x+3,y+1.4,z+k*1.85,6,2.8,.45,0xbcb0a2)
+  ends.box(x+3,y+3.55,z,6,1.6,4.2,0xd7ccba)
+  for(const k of [-1,1]){
+    ends.box(x+.1,y+1.38,z+k*1.87,.27,2.76,.54,0xcac0af)
+    ends.box(x+.08,y+.24,z+k*1.87,.34,.48,.61,0x696562)
+    ends.box(x+.09,y+2.69,z+k*1.87,.37,.15,.67,0xe3d9cb)
   }
+  ends.box(x+.09,y+2.85,z,.32,.19,4.37,0xd1c7b6)
+  ends.box(x+.08,y+4.33,z,.36,.16,4.48,0xdfd4c2)
+  ends.box(x+5.4,y+1.4,z,.08,2.8,3.6,0x020203)
   root.add(ends.finish())
   function update(dt:number,player:Point|null,reduced:boolean){
     flow.update(dt,player,reduced)
@@ -235,7 +231,7 @@ export function moralTraffic(crowd:Crowd){
     if(!b)return
     car.root.position.set(b.x,roadAt(b.x,b.z),b.z)
     car.root.rotation.y=Math.atan2(laneAt(b.x-1.35,z)-laneAt(b.x+1.35,z),2.7)
-    const lift=openedMarina&&b.x<-243?roadAt(b.x+1.35,laneAt(b.x+1.35,z))-roadAt(b.x-1.35,laneAt(b.x-1.35,z)):grade(b.x+1.35)-grade(b.x-1.35)
+    const lift=b.x<-243?roadAt(b.x+1.35,laneAt(b.x+1.35,z))-roadAt(b.x-1.35,laneAt(b.x-1.35,z)):grade(b.x+1.35)-grade(b.x-1.35)
     car.root.rotation.z=Math.atan2(lift,2.7)
     car.paint.material.color.setHex(flow.paint)
     car.front.rotation.z=car.back.rotation.z=-b.x/.322

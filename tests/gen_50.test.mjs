@@ -10,7 +10,7 @@ import {HOME,ROOT,openLibrary,rightsFile} from '../tools/generative/clips/compil
 import {readRigMap} from '../tools/generative/rigs/rigmap.mjs'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_50/test-cache',logLevel:'error'})
-const {ownShared}=await server.ssrLoadModule('/src/residents/pilot.ts'),{keeperLight}=await server.ssrLoadModule('/src/generative/keeperLight.ts'),T=await server.ssrLoadModule('three/webgpu')
+const {ownShared}=await server.ssrLoadModule('/src/residents/pilot.ts'),T=await server.ssrLoadModule('three/webgpu')
 await server.close()
 
 function crowd(){
@@ -29,11 +29,6 @@ test('own copies look the same, share the textures and go without touching the c
   const freed=[];for(const [,b] of pairs)b.addEventListener('dispose',()=>freed.push(b))
   own.dispose();assert.equal(freed.length,3);assert.deepEqual(gone,[])
   assert.equal(ownShared({...c,shadow:undefined}).shared.shadow,undefined)
-})
-test('the shopkeeper’s glow stays on its own face',()=>{
-  const c=crowd(),own=ownShared(c),light=keeperLight(own.shared.materials[0]);light.update(1,1,false)
-  assert.equal(light.face.emissiveMap,c.map[0]);assert.ok(light.face.emissiveIntensity>0)
-  assert.equal(c.materials[0].emissive.getHex(),0);assert.equal(own.shared.materials[0].emissive.getHex(),0)
 })
 test('the library a browser reads names no source, and the record beside it covers every clip',t=>{
   const text=readFileSync(join(HOME,'library.json'),'utf8'),m=JSON.parse(text)

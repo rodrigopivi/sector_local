@@ -6,8 +6,6 @@ import {createServer} from 'vite'
 import {MeshStandardMaterial,Raycaster,Texture,Vector3} from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
-// The fourth corner is La Compañía once General Morán is open (ENV_74). Look at the closed one.
-globalThis.location={search:'?moran=off'}
 const {streets}=await server.ssrLoadModule('/src/streets.ts')
 const {portales}=await server.ssrLoadModule('/src/portales.ts')
 const {frontage,stairPlan}=await server.ssrLoadModule('/src/portalStairs.ts')
@@ -16,7 +14,6 @@ const {bayLayout}=await server.ssrLoadModule('/src/bays.ts')
 const {basilica}=await server.ssrLoadModule('/src/cathedralModel/basilica.ts')
 const {named}=await server.ssrLoadModule('/src/cathedralModel/cathedral.ts'),{unpack}=await server.ssrLoadModule('/src/cathedralModel/packed.ts')
 await server.close()
-delete globalThis.location
 const stone=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
 const street=streets(stone)
 street.updateMatrixWorld()
@@ -40,10 +37,11 @@ test('street door and window returns meet their surrounds without coincident fac
   }
 })
 
-test('all four corner ledges have one underside and cover the projecting corner',()=>{
-  const corners=[...approaches.map(a=>[a.x,a.z]),[-56,59.9],[66,58]]
+test('all three corner ledges have one underside and cover the projecting corner',()=>{
+  // La Compañía stands on the fourth corner (ENV_74).
+  const corners=[...approaches.map(a=>[a.x,a.z]),[-56,59.9]]
   for(const [i,[x,z]] of corners.entries()){
-    const rise=[4.65,12.2/3,4.3,5.2][i]
+    const rise=[4.65,12.2/3,4.3][i]
     for(const [dx,dz] of [[-.081,-.067],[.12,.14],[.09,-.19]]){
       const hits=depths(street,[x-Math.sign(x)*dx,2,z-Math.sign(z)*dz],[0,1,0])
       single(hits,rise-.085-2)

@@ -5,8 +5,6 @@ import {shopSigns} from '../santaCatalina/shops'
 import {cornerWrap,streetLevel} from '../passageLayout'
 import {clearWidth,seam} from './layout'
 import {market,runs,marketRoute} from './route'
-import {opened} from '../jerusalen/mode'
-import {openedMoran} from '../moran/mode'
 import {customFront,parcels,type WalkIn} from './frontages'
 
 // Fill the cut in terraces.cobbles and extend the view past the rail.
@@ -37,18 +35,8 @@ export function marketPaving(){
   return g
 }
 
-// The adapter selects an existing parcel by reference. No replacement geometry
-// or authored lot properties cross this boundary.
-export type DisplayStock={readonly parcel:typeof parcels[number],readonly seed:number}
-
-export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,first=blockOne,walkIn?:WalkIn){
+export function marketBuildings(source:MeshStandardMaterial,first=blockOne,walkIn?:WalkIn){
   const lots=first===blockOne?parcels:[...first.parcels,...parcels.filter(p=>p.block!==1)]
-  if(stock!==undefined){
-    if(!lots.includes(stock.parcel)||stock.parcel.style!=='display')
-      throw Error('Stock requires an existing display parcel')
-    if(!Number.isInteger(stock.seed)||stock.seed<0||stock.seed>0xffffffff)
-      throw RangeError('Stock seed must be a uint32')
-  }
   const group=new Group(),lights:{x:number,z:number}[]=[]
   group.name='Calle Mercaderes'
   const signs=shopSigns()
@@ -81,7 +69,7 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
       if(lot.block!==index+1)continue
       const {x,z,nx,nz,width,h,seed,color}=lot
       const plan=first.plans.get(lot)
-      if(!customFront(masonry,panes,lot,signs,stock?.parcel===lot?stock.seed:seed,plan,walkIn?.parcel===lot?walkIn:undefined))
+      if(!customFront(masonry,panes,lot,signs,plan,walkIn?.parcel===lot?walkIn:undefined))
         front(x,z,nx,nz,width,h,seed,true,0,color,undefined,plan)
       if(lot.style!=='iron'){
         // Keep the buried mass behind the side street's door reveals.
@@ -125,8 +113,8 @@ export function marketBuildings(source:MeshStandardMaterial,stock?:DisplayStock,
           front(x,(start+end)/2,nx,0,Math.abs(end-start),lot?.h && lot.h>=6?Math.max(lot.h,7.4):lot?.h??9.2,
             (lot?.seed??8)+2,true,0,lot?.color??0xedd9b8)
         }
-        // Jerusalén and San Juan de Dios continue here once they are open.
-        if(!(index===0&&(sign===1?opened:openedMoran)))front(x,end-sign*17,nx,0,34,7.6,index+13,false)
+        // Jerusalén and San Juan de Dios continue at the first crossing.
+        if(index)front(x,end-sign*17,nx,0,34,7.6,index+13,false)
       }
       if(j.terminal)front(j.x1+31,market.section(j.x)[side],0,sign,62,9.6,sign+9,false)
     }

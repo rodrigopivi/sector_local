@@ -5,7 +5,6 @@
 // Rules hold for eyes near the ground. From higher than 8 m everything is
 // drawn. A piece that is hidden casts no shadow either, so a rule must also
 // leave out no shadow: the checks in tasks/evidence/CORE_34 compare pictures.
-import {openedAgustin,openedBolivar,openedBolognesi,openedMarina,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 
 export type Eye={readonly x:number,readonly y:number,readonly z:number}
 type Seen=(x:number,z:number,y:number)=>boolean
@@ -30,9 +29,9 @@ const shared:Seen=(_x,z)=>links.some(l=>Math.abs(z-l)<13)||(z< -54&&z> -129)
 const onGrau:Seen=(x,z,y)=>z< -540&&x>25&&x<180&&y<=3
 
 /** ENV_83. Casa del Moral has one low storey, and the city shows above it. */
-const overCasa:Seen=(x,z)=>openedMoralWest&&x> -215&&z> -198
+const overCasa:Seen=(x,z)=>x> -215&&z> -198
 /** ENV_81. Between the houses of Zela west, Simón Bolívar and Villalba down to Zela. */
-const onBolivar:Seen=(x,z,y)=>openedBolivar&&x< -90&&z<(openedMoralWest?-140:openedUgarteWest?-250:-405)&&!overCasa(x,z,y)
+const onBolivar:Seen=(x,z,y)=>x< -90&&z<-140&&!overCasa(x,z,y)
 /** ENV_82. West of Santa Catalina. */
 const grid:Seen=x=>x< -44
 /** ENV_84. San Agustín opens on the square. Its far part shows only along the street, and the tower also over the arcades from the east side. */
@@ -43,32 +42,32 @@ const onBolognesi:Seen=(x,z)=>x< -44||z>-30
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 /** ENV_87. From the corners of Villalba and Cruz Verde down to the river. */
-const onSlope:Seen=x=>openedMarina&&x< -236
+const onSlope:Seen=x=>x< -236
 const river:Seen=(x,z)=>x< -70||(z< -530&&x<215)
 
 const square:Seen=(x,z,y)=>!byRiver(x,z,y)&&!awayFromSquare(x,z,y)&&!(x>174&&z< -90)
 /** Ugarte runs straight on to the west. */
-const onUgarte:Seen=(x,z)=>openedUgarteWest&&(Math.abs(z+289)<13&&x> -186||openedMoralWest&&Math.abs(z+188)<13)
+const onUgarte:Seen=(x,z)=>Math.abs(z+289)<13&&x> -186||Math.abs(z+188)<13
 const cross:Seen=(x,z,y)=>(!byRiver(x,z,y)||onUgarte(x,z,y))&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(z< -112||(x>86&&z< -168))
 /** San Francisco also shows from the south side of the square, just west of its line. */
-const southEast:Seen=(x,z)=>openedBolognesi&&x>38&&x<60&&z>40
+const southEast:Seen=(x,z)=>x>38&&x<60&&z>40
 const avenue:Seen=(x,z,y)=>!byRiver(x,z,y)&&!inJerusalen(x,z,y)&&!onGrau(x,z,y)&&(shared(x,z,y)||over(z,y)||x>48||southEast(x,z,y)||(z<= -129&&x> -20))
 
 /** The square and the streets south of it. San Francisco looks across the square to the church. */
-const southSide:Seen=(x,z)=>z> -60||(x>(openedAgustin?34:44)&&x<72)
+const southSide:Seen=(x,z)=>z> -60||(x>34&&x<72)
 
 const onMoral:Seen=(_x,z)=>Math.abs(z+185.3)<13
 const each=(street:string,seen:Seen):Block[]=>['stone','glass','signs'].map(kind=>({name:`${street} ${kind}`,seen}))
 
 export const blocks:readonly Block[]=[
-  {name:'Calle Mercaderes',sector:'mercaderes',seen:(x,z)=>((z<(openedAgustin?-25:-45)&&z> -112)||x>64)&&!(z< -168&&x<172)},
+  {name:'Calle Mercaderes',sector:'mercaderes',seen:(x,z)=>((z<-25&&z> -112)||x>64)&&!(z< -168&&x<172)},
   {name:'Calle San Francisco',sector:'san-francisco',seen:avenue},
   // The block between Ugarte and Zela does not show from the east end of Moral,
   // and the church square shows from neither east end.
   {name:'ugarte-zela',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
   {name:'ugarte-zela glass',seen:(x,z,y)=>avenue(x,z,y)&&!(x>92&&z> -290)},
   {name:'Plaza San Francisco',seen:(x,z,y)=>avenue(x,z,y)&&(x<=92||z< -403)},
-  {name:'Calle Santa Catalina',sector:'santa-catalina',seen:(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x< -48||(openedAgustin&&x< -25&&z> -56)||(z<= -129&&x<= -20))},
+  {name:'Calle Santa Catalina',sector:'santa-catalina',seen:(x,z,y)=>!inJerusalen(x,z,y)&&(shared(x,z,y)||over(z,y)||x< -48||(x< -25&&z> -56)||(z<= -129&&x<= -20))},
   {name:'Moral · Ugarte · Zela',sector:'moral-ugarte-zela',seen:cross},
   {name:'Piloto norte',sector:'moral-ugarte-zela',seen:cross},
   // Seen from Mercaderes near its corner, along Moral and Ugarte, and from itself.
@@ -88,7 +87,7 @@ export const blocks:readonly Block[]=[
   ...each('Jerusalén a Puente Grau',(x,z)=>z< -415||x>178),
   ...each('Santa Catalina norte',(x,z)=>x< -44||z< -490),
   ...each('Puente Grau oeste',(x,z,y)=>river(x,z,y)||(x< -44&&z< -440)),
-  ...each('Bajada a La Marina',(x,z)=>x< -160&&z<(openedMoralWest?-262:openedUgarteWest?-290:-405)),
+  ...each('Bajada a La Marina',(x,z)=>x< -160&&z<-262),
   ...each('Calle Villalba',river),
   ...each('Zela oeste',grid),
   ...each('Simón Bolívar',grid),
@@ -113,7 +112,7 @@ export const blocks:readonly Block[]=[
   {name:'Puente Grau · arcos',seen:river},
   {name:'Avenida La Marina',seen:(x,z)=>x< -200&&z< -430||onSlope(x,z,0)},
   {name:'Río Chili',seen:(x,z)=>x< -180&&z< -430||onSlope(x,z,0)},
-  {name:'Riberas del Chili',seen:(x,z)=>x< -180&&(z< -430||openedMarina)},
+  {name:'Riberas del Chili',seen:(x,z)=>x< -180},
   {name:'La Marina a Bolognesi',seen:river},
   {name:'Puente Bolognesi',seen:onSlope},
   ...each('Ugarte a La Marina',grid),
@@ -121,13 +120,13 @@ export const blocks:readonly Block[]=[
   ...each('San Agustín a La Marina',alongAgustin),
   ...each('Bolognesi a su puente',onBolognesi),
   {name:'Parque del Puente Grau',seen:river},
-  {name:'Riberas lejanas',seen:(x,z,y)=>river(x,z,y)||(openedBolognesi&&x< -20&&z>0)},
+  {name:'Riberas lejanas',seen:(x,z,y)=>river(x,z,y)||(x< -20&&z>0)},
   // Its towers stand above the south side of the square.
-  {name:'La Compañía',seen:(x,z,y)=>southSide(x,z,y)||(openedAgustin&&z> -85&&x> -66&&x<72)},
+  {name:'La Compañía',seen:(x,z,y)=>southSide(x,z,y)||(z> -85&&x> -66&&x<72)},
   {name:'Claustros de La Compañía',seen:southSide},
   // The blocks around the passage hide the café from everywhere else.
   {name:'Café del pasaje',seen:(x,z)=>z< -100&&z> -140&&x> -50&&x<72},
-  {name:'Comedores del pasaje',seen:(x,z,y)=>(z>(openedMoralWest?-250:-190)||y>3)&&Math.abs(x)<92},
+  {name:'Comedores del pasaje',seen:(x,z,y)=>(z>-250||y>3)&&Math.abs(x)<92},
   ...['Jardines','Flores','Municipal','San Agustín','Pileta del Tuturutu','Bicicletas de la plaza'].map(name=>({name,seen:square})),
 ]
 export const visible=(b:Block,{x,y,z}:Eye)=>y>roof||b.seen(x,z,y)

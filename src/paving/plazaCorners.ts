@@ -2,8 +2,6 @@
 // streets bring and the ends of the arcades. Plain data and one height, so the
 // feet, the residents and the paving agree. Widths are guesses that follow the
 // kerbs of the neighbouring streets.
-import {openedAgustin,openedBolognesi} from '../bolivar/mode'
-import {openedMoran} from '../moran/mode'
 import {clamp01,westGrade} from '../elevations'
 import {streetLevel} from '../passageLayout'
 import {rounded} from './corner'
@@ -14,15 +12,15 @@ type Patch={x0:number,x1:number,z0:number,z1:number,/** Sides with a kerb. */ope
 const past=88
 export const patches:readonly Patch[]=[
   // San Agustín, along the north end of the west arcade.
-  ...(openedAgustin?[{x0:-66,x1:-54.6,z0:-61.63,z1:-55.8,open:['n','e']}] as const:[]),
+  {x0:-66,x1:-54.6,z0:-61.63,z1:-55.8,open:['n','e']},
   // Puente Bolognesi, along the south end of the same arcade, and round the corner of La Merced.
-  ...(openedBolognesi?[{x0:-66,x1:-53,z0:43.4,z1:49.95,open:['s','e']},
-    {x0:-66,x1:-54.4,z0:58.29,z1:59.95,open:['n','e']},{x0:-56.05,x1:-54.4,z0:58.29,z1:past,open:['n','e']}] as const:[]),
+  {x0:-66,x1:-53,z0:43.4,z1:49.95,open:['s','e']},
+  {x0:-66,x1:-54.4,z0:58.29,z1:59.95,open:['n','e']},{x0:-56.05,x1:-54.4,z0:58.29,z1:past,open:['n','e']},
   // Both ends of the south arcade.
   {x0:-46.1,x1:-44.4,z0:53.9,z1:past,open:['w','n']},
   {x0:58.9,x1:60.6,z0:55.9,z1:past,open:['e','n']},
   // General Morán, along the south end of the east arcade, and the corner of the church.
-  ...(openedMoran?[{x0:64,x1:74,z0:48.6,z1:51.3,open:['s','w']},{x0:76.05,x1:77.8,z0:57.7,z1:past,open:['n','w']}] as const:[]),
+  {x0:64,x1:74,z0:48.6,z1:51.3,open:['s','w']},{x0:76.05,x1:77.8,z0:57.7,z1:past,open:['n','w']},
   // Mercaderes has no kerbs. The north end of the east arcade comes down to it.
   {x0:64,x1:74,z0:-58.3,z1:-56.4,open:['n','w'],to:74},
 ]

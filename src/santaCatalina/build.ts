@@ -1,4 +1,3 @@
-import {openedGrau} from '../grau/mode'
 import {shopSigns} from '../santaCatalina/shops'
 import {BoxGeometry,BufferGeometry,CylinderGeometry,Group,Mesh,
   MeshStandardMaterial,SphereGeometry,TorusGeometry} from 'three/webgpu'
@@ -7,7 +6,6 @@ import {tintedPart,type Broadleaf} from '../broadleaf'
 import {district} from '../sanFrancisco/contracts'
 import {streetBatch,coursedStone,windowGlass,facadeWriter} from '../streetFacade'
 import type {NorthPilot} from '../northPilot/build'
-import {openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {convent as modelled} from './convent'
 import {cells,fan} from '../paving/cells'
 import {surface} from '../jerusalen/street'
@@ -205,13 +203,6 @@ export function buildCatalina(source:MeshStandardMaterial,plantTrees:Broadleaf,p
       slat(0,.62,.076,.055,.54,iron,z)
     }
   }
-  // Recessed end elevations beyond the safety rails.
-  // Next to the convent they stop at its wall and stay out of the patio.
-  for(const s of sides)if(s.sign<0)for(const [i,c] of s.gaps.entries())if(!(openedBolivar&&i===2)&&!(openedUgarteWest&&i===1)&&!(openedMoralWest&&i===0)){
-    const reach=half+6,south=c.z+(i===2?half+.6:reach),north=c.z-(i===1?half+.6:reach)
-    box(s.limit+s.sign*5,4,(south+north)/2,1,0,south-north,8,2,0xddceb8,'ashlar')
-  }
-  if(!openedGrau)box(-57,4,end-12,0,1,46,8,2,stoneTint,'ashlar')
   for(const p of planters){
     for(let j=0;j<6;j++)box(p.x,.056+j*.11,p.z,1,0,1.55,.098,1.1,0x853e2b)
     box(p.x,.66,p.z,1,0,1.45,.04,1,0x30231f)

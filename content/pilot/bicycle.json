@@ -1,9 +1,0 @@
-{
-  "kind": "bicycle",
-  "id": "bike.pilot",
-  "anchor": "shop.pilot.stand",
-  "frame": "step",
-  "basket": "wire",
-  "paint": "#1f4a3a",
-  "rideable": false
-}

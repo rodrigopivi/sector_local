@@ -17,7 +17,6 @@ const {furnishedCafe}=await load('/src/interiors/cafe.ts')
 const {buildShop,openShop,shopGlow,shopPlan,shopShade,shopSite,walkIn}=await load('/src/interiors/shop.ts')
 const {activeGlow,cafeGlow,doorway,enter,indoors}=await load('/src/interiors/shelter.ts')
 const {hideDistant}=await load('/src/interiors/distant.ts')
-const {placeOn,shopByDefault}=await load('/src/places.ts')
 const {createRain,clearance}=await load('/src/rain.ts')
 const {pavingVisibility}=await load('/src/rainVisibility.ts')
 await server.close()
@@ -36,7 +35,7 @@ function opened(t,open=true){
 }
 function built(t,open){
   const {shop,cafe}=opened(t,open),map=new Texture(),stone=new MeshStandardMaterial({map,normalMap:map,roughnessMap:map})
-  const market=marketBuildings(stone,undefined,undefined,walkIn),scene=new Scene(),[masonry,panes]=market.group.children
+  const market=marketBuildings(stone,undefined,walkIn),scene=new Scene(),[masonry,panes]=market.group.children
   const store=buildShop(shop,scene,stone,masonry.material,panes.material)
   scene.add(store.front,store.room);store.show(true)
   // Rays only need the part of the street around the shop.
@@ -54,12 +53,6 @@ function built(t,open){
   }
   return {shop,cafe,store,scene,hit}
 }
-
-test('the shop needs ?shop, and the older shop study keeps it shut',()=>{
-  assert.equal(placeOn('shop','?play'),shopByDefault)
-  for(const q of ['?shop','?play&shop'])assert.equal(placeOn('shop',q),true)
-  for(const q of ['?shop=off','?pilot&shop'])assert.equal(placeOn('shop',q),false)
-})
 
 test('the shop plan holds and its door meets the real street',t=>{
   assert.deepEqual(problems(shopPlan),[])
@@ -139,7 +132,7 @@ test('goods go on behind the glass, the open door shows the shop, and nothing ga
 
 test('the rest of the front and all other fronts stay as they are',()=>{
   const map=new Texture(),stone=new MeshStandardMaterial({map,normalMap:map,roughnessMap:map})
-  const a=marketBuildings(stone),b=marketBuildings(stone,undefined,undefined,walkIn)
+  const a=marketBuildings(stone),b=marketBuildings(stone,undefined,walkIn)
   assert.deepEqual(a.lights,b.lights)
   const list=g=>{const p=g.geometry.getAttribute('position'),out=new Map();for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();out.set(k,(out.get(k)??0)+1)}return out}
   a.group.children.forEach((mesh,i)=>{

@@ -7,7 +7,6 @@ import {createServer} from 'vite'
 // each test opens the cafe itself.
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 const load=p=>server.ssrLoadModule(p)
-const {interiors}=await load('/src/plaza.ts')
 const {collisionLayout,createTraversal,currentThreshold,groundSampler,openThreshold,radius}=await load('/src/traversal.ts')
 const {createBicycle,BICYCLE}=await load('/src/vehicles/bicycle.ts')
 const {createRideControl}=await load('/src/rideControl.ts')
@@ -44,7 +43,7 @@ function session(cafe,x,z){
 }
 
 test('without the cafe the wall is whole, and only the shop row changes with it',t=>{
-  assert.equal(interiors,true);assert.equal(currentThreshold(),undefined)
+  assert.equal(currentThreshold(),undefined)
   const before=collisionLayout(bays,6.8).blocks.map(b=>JSON.stringify(b)),ground=groundSampler()
   assert.ok(ground({x:10.5,z:-130})<0)
   const shut=createTraversal(bays,6.8,{x:10.5,z:-123.5})

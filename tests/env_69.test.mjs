@@ -1,14 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'vite'
-const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'})
-const j=await vite.ssrLoadModule('/src/jerusalen/layout.ts')
-const {opened}=await vite.ssrLoadModule('/src/jerusalen/mode.ts')
-const {district}=await vite.ssrLoadModule('/src/sanFrancisco/contracts.ts')
-const {streetLevel}=await vite.ssrLoadModule('/src/passageLayout.ts')
-test.after(()=>vite.close())
+const vite=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},appType:'custom',logLevel:'error'}),load=p=>vite.ssrLoadModule(p)
+const j=await load('/src/jerusalen/layout.ts')
+const {district}=await load('/src/sanFrancisco/contracts.ts')
+const {streetLevel}=await load('/src/passageLayout.ts')
+const t=await load('/src/traversal.ts')
+// Jerusalén goes on to Puente Grau (ENV_76).
+const {grauFloor}=await load('/src/grau/layout.ts')
+const {crowdSimulation}=await load('/src/pedestrians.ts'),rain=await load('/src/rain.ts'),{createBicycle}=await load('/src/vehicles/bicycle.ts')
+await vite.close()
 
-test('Jerusalén is part of the ordinary map',()=>assert.equal(opened,true))
 test('every wall faces open ground, with a house behind it',()=>{
   for(const w of j.walls){
     const x=(w.a.x+w.b.x)/2,z=(w.a.z+w.b.z)/2
@@ -47,16 +49,6 @@ test('both sidewalks and the road are wide enough all along',()=>{
   }
 })
 
-// The same modules again, with the switch on.
-globalThis.location={search:'?play&jerusalen',href:'http://localhost/?play&jerusalen'}
-const second=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'})
-const load=p=>second.ssrLoadModule(p)
-const t=await load('/src/traversal.ts'),mode=await load('/src/jerusalen/mode.ts')
-// Jerusalén goes on to Puente Grau (ENV_76).
-const {grauFloor}=await load('/src/grau/layout.ts')
-const {crowdSimulation}=await load('/src/pedestrians.ts'),rain=await load('/src/rain.ts'),{createBicycle}=await load('/src/vehicles/bicycle.ts')
-delete globalThis.location
-test.after(()=>second.close())
 const bays={Flores:15,Municipal:15,'San Agustín':15},floor=6.8
 const {blocks}=t.collisionLayout(bays,floor),ground=t.groundSampler()
 const west=[[179,-66],[181.6,-84],[182.2,-112],[182.9,-148],[184.4,-174]],east=[[190,-67],[190.6,-84],[190.3,-106],[191,-120],[192.6,-148],[193.9,-174]]
@@ -66,7 +58,6 @@ const paths={
   road:[[186,-65],[186,-90],[186,-120],[187,-150],[188,-184.8],[150,-184.8],[100,-185],[70,-185]],
 }
 test('open: both sidewalks and the road can be walked end to end, both ways',()=>{
-  assert.equal(mode.opened,true)
   for(const [name,path] of Object.entries(paths))for(const way of [path,[...path].reverse()]){
     const w=t.createTraversal(bays,floor,{x:way[0][0],z:way[0][1]})
     let i=1,y=w.feet.y

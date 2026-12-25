@@ -209,7 +209,7 @@ export interface Dress{
 }
 /** A cast member: a portrait ID and optional build overrides within limits. */
 export interface Cast{readonly portrait:string,readonly build?:Build}
-export interface Misfit{readonly field:'portrait'|keyof Dress,readonly reason:string}
+interface Misfit{readonly field:'portrait'|keyof Dress,readonly reason:string}
 
 // Built on first use so the crowd's bundle carries none of this.
 let assetKinds:Map<string,string>|undefined
@@ -222,7 +222,7 @@ function hairFor(face:FaceInfo){
 }
 
 /** Every reason a dress does not suit a portrait's body; empty when it fits. */
-export function misfits(face:FaceInfo|undefined,dress:Dress):Misfit[]{
+function misfits(face:FaceInfo|undefined,dress:Dress):Misfit[]{
   const out:Misfit[]=[]
   const kind=(name:string|null,want:string)=>name===null || kindOf(name)===want
   if(!face)return [{field:'portrait',reason:'Unknown portrait'}]

@@ -1,12 +1,8 @@
 import {blockOne} from './generative/architecture/block'
 import {market,marketFloor,marketRoute} from './mercaderes/route'
-import {opened,openedNorth,openedZela} from './jerusalen/mode'
-import {openedMoran} from './moran/mode'
-import {openedGrau,openedEast,mouthEast} from './grau/mode'
+import {mouthEast} from './corners'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
-import {openedChili,openedVillalba} from './chili/mode'
 import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
-import {openedAgustin,openedBolivar,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './bolivar/mode'
 import {clearance as bolivarClearance,bolivarFloor,roofed} from './bolivar/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
@@ -48,18 +44,13 @@ export const eaves=Object.entries(plan.fronts).map(([name,points])=>{
 // The two side corridors overlap the lane at its ends. No opening through
 // the rear wall, including the recessed closed gate.
 export function passageClearance(x:number,z:number){
-  if(opened&&inJerusalen(x,z))return jerusalenClearance(x,z)-.45
-  if(openedMoran&&inMoran(x,z))return moranClearance(x,z)-.45
-  if(openedGrau&&inGrau(x,z))return grauClearance(x,z)-.45
-  if(openedChili){
-    const d=chiliClearance(x,z)
-    // ENV_87. Where a street meets La Marina, and on the bridge over it, the wider of the two counts.
-    if(d!==undefined)return Math.max(d,openedMarina&&x<-250&&z>-420?bolivarClearance(x,z)??-9:-9)-.45
-  }
-  if(openedBolivar){
-    const d=bolivarClearance(x,z)
-    if(d!==undefined)return d-.45
-  }
+  if(inJerusalen(x,z))return jerusalenClearance(x,z)-.45
+  if(inMoran(x,z))return moranClearance(x,z)-.45
+  if(inGrau(x,z))return grauClearance(x,z)-.45
+  const river=chiliClearance(x,z),west=bolivarClearance(x,z)
+  // ENV_87. Where a street meets La Marina, and on the bridge over it, the wider of the two counts.
+  if(river!==undefined)return Math.max(river,x<-250&&z>-420?west??-9:-9)-.45
+  if(west!==undefined)return west-.45
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
     if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-(x<seam.x?1.25:blockOne.shelter)
     return marketClearance(market.section(x),z)
@@ -70,11 +61,11 @@ export function passageClearance(x:number,z:number){
     if(x< -20)return Math.max(westClearance(x,z),courtClearance(x,z))-.45
     if(z<precinct.south){
       const {west,east,north,front}=precinct
-      return Math.min(x-west,east-x,Math.max(Math.min(naveX-x,openedGrau&&x<mouthEast?Infinity:z-north),z-front))-.45
+      return Math.min(x-west,east-x,Math.max(Math.min(naveX-x,x<mouthEast?Infinity:z-north),z-front))-.45
     }
     const {edges}=district.section(z)
     let d=Math.min(x-edges[0],edges[3]-x)
-    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,(opened&&c.id==='moral')||(openedNorth&&c.id==='ugarte')||(openedZela&&c.id==='zela')?Infinity:c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
+    for(const c of district.crossings)d=Math.max(d,Math.min(x-c.road.x0+1,c.id==='moral'||c.id==='ugarte'||c.id==='zela'?Infinity:c.road.x1-x,z-c.zone.z0,c.zone.z1-z))
     return d-.45
   }
   if(z> -67)return -1
@@ -93,10 +84,10 @@ export function passageClearance(x:number,z:number){
   return open
 }
 
-/** Metres to the north rail of a crossing. Jerusalén has none once it is open. */
-const north1=(j:typeof market.crossings[number],z:number)=>opened&&j===market.crossings[0]?Infinity:z-j.z0
-/** The same to its south rail. San Juan de Dios has none once it is open. */
-const south1=(j:typeof market.crossings[number],z:number)=>openedMoran&&j===market.crossings[0]?Infinity:j.z1-z
+/** Metres to the north rail of a crossing. Jerusalén has none. */
+const north1=(j:typeof market.crossings[number],z:number)=>j===market.crossings[0]?Infinity:z-j.z0
+/** The same to its south rail. San Juan de Dios has none. */
+const south1=(j:typeof market.crossings[number],z:number)=>j===market.crossings[0]?Infinity:j.z1-z
 function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.section>,z:number){
   // The opened corner is wider on its north side. Closed, both edges agree.
   const corner=market.crossings[0]!
@@ -110,15 +101,15 @@ function marketClearance({north,south,junction:j,x}:ReturnType<typeof market.sec
 export const openAreas:readonly (readonly (readonly ['x'|'z',number,number])[])[]=[
   [['z',-126.5,-127]],
   // South of the map, only the open streets have paving past the plaza's corner.
-  ...(openedMoran?[[['x',66,74],['z',-49.5,-48.5]],[['x',64,66],['z',57,57.9]]] as const:[]),
+  [['x',66,74],['z',-49.5,-48.5]],[['x',64,66],['z',57,57.9]],
   // The streets west of the plaza, down to La Marina, and the first steps of Bolognesi.
-  ...(openedBolivar?[[['x',-66.5,-67]],[['x',-57,-58],['z',42.8,43.3]]] as const:[]),
+  [['x',-66.5,-67]],[['x',-57,-58],['z',42.8,43.3]],
 ]
 
 /** CORE_43. Where the mirror of the wet paving lies for an eye at this place: height and rise per metre along x and z.
  * Fixed at the level of the plaza it went out at once when the camera came below it, on the way down to La Marina. */
 export function mirrorPlane(x:number,z:number){
-  const level=(x:number,z:number)=>(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
+  const level=(x:number,z:number)=>chiliFloor(x,z)??bolivarFloor(x,z)
   const around=[[0,0],[4,0],[-4,0],[0,4],[0,-4]].map(([a,b])=>level(x+a!,z+b!)),here=around[0]
   if(here===undefined)return {y:.072,x:0,z:0}
   const rise=(a?:number,b?:number)=>{
@@ -149,7 +140,7 @@ function passageMask(){
         const z=(j+.5)/10-129
         const section=east[i-2400]
         const x=173+(i-2400+.5)/4
-        const d=i<2400?passageClearance((i+.5)/10-67,z):opened&&inJerusalen(x,z)?jerusalenClearance(x,z)-.45:section?marketClearance(section,z):-1
+        const d=i<2400?passageClearance((i+.5)/10-67,z):inJerusalen(x,z)?jerusalenClearance(x,z)-.45:section?marketClearance(section,z):-1
         data[j*w+i]=Math.round(255*Math.min(1,Math.max(0,(d-.08)/.41)))
       }
     }
@@ -170,7 +161,7 @@ export function clearance(x:number,z:number){
 
 /** The ground under a drop. */
 export function rainFloor(x:number,z:number){
-  const open=(opened?jerusalenFloor(x,z):undefined)??(openedMoran?moranFloor(x,z):undefined)??(openedGrau?grauFloor(x,z):undefined)??(openedChili?chiliFloor(x,z):undefined)??(openedBolivar?bolivarFloor(x,z):undefined)
+  const open=jerusalenFloor(x,z)??moranFloor(x,z)??grauFloor(x,z)??chiliFloor(x,z)??bolivarFloor(x,z)
   return open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
 }
 
@@ -199,29 +190,29 @@ export function showers(){
   const shop=(x:number,z:number)=>passageClearance(x,z)>.42&&streak(x,z)
   add(67,marketRoute.face,seam.north,seam.south,22000/(marketRoute.face-67)/(seam.south-seam.north),(x,z)=>(x>=74||z> -67)&&shop(x,z))
   for(const j of market.crossings.slice(0,3))add(j.x0,j.x1,j.z0,j.z1,850/(j.x1-j.x0)/(j.z1-j.z0),(x,z)=>Math.abs(z-j.z)>4&&shop(x,z))
-  if(opened)for(const [x0,x1,z0,z1] of [[180,197,openedNorth?-200:-202,-82],[90,180,-195,-176],[197,208,-189,-177],
-    ...(openedNorth?[[184,198,-324,-200],[91,184,-315,-302],[198,208,-312,-300]] as const:[]),
-    ...(openedZela?[[184,200,-445,-324],[93,184,-437,-421],[200,208,-437,-421]] as const:[])] as const)
+  for(const [x0,x1,z0,z1] of [[180,197,-200,-82],[90,180,-195,-176],[197,208,-189,-177],
+    [184,198,-324,-200],[91,184,-315,-302],[198,208,-312,-300],
+    [184,200,-445,-324],[93,184,-437,-421],[200,208,-437,-421]] as const)
     add(x0,x1,z0,z1,3.8,(x,z)=>inJerusalen(x,z)&&jerusalenClearance(x,z)>1.1&&streak(x,z))
-  if(openedMoran)for(const [x0,x1,z0,z1] of [[70,178,48,64],[177,191,-48,78],[191,208,58,65]] as const)
+  for(const [x0,x1,z0,z1] of [[70,178,48,64],[177,191,-48,78],[191,208,58,65]] as const)
     add(x0,x1,z0,z1,3.8,(x,z)=>inMoran(x,z)&&moranClearance(x,z)>1.1&&streak(x,z))
-  if(openedGrau)for(const [x0,x1,z0,z1] of [[3,11.5,-551,-484],[-66,-49,-574,-501],[-82,-66,-561,-550],[-49,24,-561,-550],
-    ...(openedEast?[[24,188,-562,-549],[55,63,-566,-562],[188,207,-572,-445],[207,212,-563,-551]] as const:[])] as const)
+  for(const [x0,x1,z0,z1] of [[3,11.5,-551,-484],[-66,-49,-574,-501],[-82,-66,-561,-550],[-49,24,-561,-550],
+    [24,188,-562,-549],[55,63,-566,-562],[188,207,-572,-445],[207,212,-563,-551]] as const)
     add(x0,x1,z0,z1,3.8,(x,z)=>inGrau(x,z)&&grauClearance(x,z)>1.1&&streak(x,z))
   // ENV_77. The upper street, then La Marina, dry for a little way round the bridge.
-  if(openedChili)for(const [x0,x1,z0,z1,often] of [[-452,-82,-563,-547,3.4],[-262,-240,-656,-562,3],[-400,-262,-656,-565,2.2],[-400,-358,-545,-482,2.6],...(openedVillalba?[[-374,-255,-531,-476,2.6],[-280,-235,-551,-437,3]] as const:[]),
-    ...(openedMarina?[[-400,-346,-482,-400,1.8],[-400,-346,-400,-320,1.8],[-420,-346,-320,-240,1.8],[-446,-366,-240,-160,1.6],[-470,-396,-160,-90,1.6],[-500,-438,-90,-20,1.8],[-515,-466,-20,90,1.8]] as const:[])] as const)add(x0,x1,z0,z1,often,(x,z)=>{
+  for(const [x0,x1,z0,z1,often] of [[-452,-82,-563,-547,3.4],[-262,-240,-656,-562,3],[-400,-262,-656,-565,2.2],[-400,-358,-545,-482,2.6],[-374,-255,-531,-476,2.6],[-280,-235,-551,-437,3],
+    [-400,-346,-482,-400,1.8],[-400,-346,-400,-320,1.8],[-420,-346,-320,-240,1.8],[-446,-366,-240,-160,1.6],[-470,-396,-160,-90,1.6],[-500,-438,-90,-20,1.8],[-515,-466,-20,90,1.8]] as const)add(x0,x1,z0,z1,often,(x,z)=>{
     const d=chiliClearance(x,z)
     return d!==undefined&&d>1.1&&!(z> -563&&z< -547&&twoLevels(x,z)&&z0< -563)&&!(z>0&&twoLevels(x,z))&&[.25,.5,.75,1].every(t=>passageClearance(x-.972*t,z+.2592*t)>.05)
   })
   // ENV_81. Zela west, Simón Bolívar and Villalba to Zela.
-  if(openedBolivar)for(const [x0,x1,z0,z1] of [[-172,-78,-494,-482],[-182,-170,-550,-419],[-238,-182,-437,-425],[-248,-238,-437,-419],
-    ...(openedUgarteWest?[[-183,-169,-419,-272],[-248,-237,-419,-297],[-169,-78,-296,-282],[-237,-183,-317,-305]] as const:[]),
-    ...(openedMoralWest?[[-184,-169,-272,-150],[-248,-238,-297,-174],[-169,-78,-194,-178],[-238,-183,-196,-182],[-252,-248,-196,-185],[-165,-144,-174,-157]] as const:[]),
-    ...(openedAgustin?[[-184,-172,-150,-73],[-248,-238,-174,-57],[-174,-66,-75,-56],[-238,-184,-74,-62],[-252,-248,-74,-63],[-188,-173,-73,-3],[-174,-151,-61.5,-47.5]] as const:[]),
-    ...(openedCruzVerde?[[-262,-252,-74,-63],[-261,-241,-64,-30],[-272,-251,-30,0],[-278,-263,0,46]] as const:[]),
-    ...(openedBolognesi?[[-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65]] as const:[]),
-    ...(openedMarina?[[-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-446,-411,-68,-43],[-476,-287,47,60],[-550,-476,45,60]] as const:[])] as const)
+  for(const [x0,x1,z0,z1] of [[-172,-78,-494,-482],[-182,-170,-550,-419],[-238,-182,-437,-425],[-248,-238,-437,-419],
+    [-183,-169,-419,-272],[-248,-237,-419,-297],[-169,-78,-296,-282],[-237,-183,-317,-305],
+    [-184,-169,-272,-150],[-248,-238,-297,-174],[-169,-78,-194,-178],[-238,-183,-196,-182],[-252,-248,-196,-185],[-165,-144,-174,-157],
+    [-184,-172,-150,-73],[-248,-238,-174,-57],[-174,-66,-75,-56],[-238,-184,-74,-62],[-252,-248,-74,-63],[-188,-173,-73,-3],[-174,-151,-61.5,-47.5],
+    [-262,-252,-74,-63],[-261,-241,-64,-30],[-272,-251,-30,0],[-278,-263,0,46],
+    [-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65],
+    [-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-446,-411,-68,-43],[-476,-287,47,60],[-550,-476,45,60]] as const)
     add(x0,x1,z0,z1,3,(x,z)=>bolivarFloor(x,z)!==undefined&&!roofed(x,z)&&bolivarClearance(x,z)!>1.1&&streak(x,z))
   return list
 }

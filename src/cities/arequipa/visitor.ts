@@ -10,7 +10,7 @@ import {createVisitor} from '../../residents/visitor'
 import type {Data} from '../../residents/model'
 import {mount} from '../../engine/scenes/mount'
 import type {Preparation} from 'gen-core'
-import type {ResolvedScene} from '../../generative/resolve'
+import type {MotionScene} from '../../generative/motion/actions/resolve'
 import {clipRegistry,libraryKey} from '../../generative/motion/actions/library'
 import {prepareMotion} from '../../generative/motion/actions/resident'
 import {createContact} from '../../generative/motion/contact/resident'
@@ -39,8 +39,7 @@ const motion=(id:string)=>JSON.stringify({
   styles:{warm:{walk:{clips:{'move.walk':1},gain:[.95,1]},greet:{clips:{'greet.wave':1},tempo:[1.05,1.15],gain:[.95,1]}}},
   requests:[{id:'visitor.walk',actor:id,action:'walk',style:'warm'},{id:'visitor.greet',actor:id,action:'greet',style:'warm'}],
 })
-const scene=(id:string,seeds:Member['seeds']):ResolvedScene=>({cityId:'arequipa',packId:PACK,contentVersion:1,generatorVersion:1,seed:seeds.body,scenario:null,anchors:[],
-  records:[{id,kind:'resident',family:'adult',identity:{} as never,anchor:null,transform:null,params:{},sources:{},seeds}]})
+const scene=(id:string,seeds:Member['seeds']):MotionScene=>({packId:PACK,contentVersion:1,generatorVersion:1,seed:seeds.body,anchors:[],records:[{id,kind:'resident'}]})
 const fountain={x:0,z:0}
 /** Metres within which the resident joins the player's obstacles. */
 const REACH=5
@@ -154,7 +153,7 @@ async function createGreeter({scene:world,camera,crowd,data,reduced,compile,obst
   const own=ownShared(lent)
   scope.defer(own.dispose)
   const look=member.look(seeded(seeds.body))
-  const actor=createResident({id:ID,look,transform:{x:0,y:0,z:0,yaw:0},gaze:null,gesture:'wave',idleLook:true,seeds} as Parameters<typeof createResident>[0],own.shared,{reduced})
+  const actor=createResident({id:ID,look,transform:{x:0,y:0,z:0,yaw:0},gesture:'wave',idleLook:true,seeds},own.shared,{reduced})
   scope.defer(actor.dispose)
   const {ground,clear,level,navigation,paving}=company?.town??plaza()
   /** Ahead of the player, a little to one side, so that they do not hide him from the camera. */

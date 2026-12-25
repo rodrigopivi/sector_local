@@ -10,18 +10,19 @@ import {clamp01} from '../elevations'
 import {base} from '../crossStreets/layout'
 import {district,precinct} from '../sanFrancisco/contracts'
 import {sides as catalina,end as catalinaEnd} from '../santaCatalina/layout'
-import {mouthEast,openedEast} from './mode'
+import {mouthEast} from '../corners'
 
 type Pair=readonly [number,number]
 export type XZ={x:number,z:number}
 export type Street='lane'|'convent'|'grau'|'catalina'|'catalina-2'|'grau-2'|'tejada'|'jerusalen'|'jerusalen-2'|'ayacucho'
 /** Where the new ground meets the park and the old end of Santa Catalina. */
 export const start={park:precinct.north,catalina:catalinaEnd,jerusalen:-445}
-const end={west:-82,east:openedEast?212:24,north:-574,tejada:-566,jerusalen:-572}
+const end={west:-82,east:212,north:-574,tejada:-566,jerusalen:-572}
 export const closures=[
   {id:'puente-grau-west',axis:'x',at:end.west,lo:-560.45,hi:-550.9},
-  ...(openedEast?[{id:'tejada',axis:'z',at:end.tejada,lo:55.32,hi:62.51},{id:'jerusalen-5',axis:'z',at:end.jerusalen,lo:192.84,hi:203.9},
-    {id:'ayacucho',axis:'x',at:end.east,lo:-563,hi:-551.82}] as const:[{id:'puente-grau-east',axis:'x',at:end.east,lo:-559.16,hi:-550.8}] as const),
+  {id:'tejada',axis:'z',at:end.tejada,lo:55.32,hi:62.51},
+  {id:'jerusalen-5',axis:'z',at:end.jerusalen,lo:192.84,hi:203.9},
+  {id:'ayacucho',axis:'x',at:end.east,lo:-563,hi:-551.82},
   {id:'catalina-3',axis:'z',at:end.north,lo:-64.2,hi:-51.8},
 ] as const
 
@@ -40,14 +41,14 @@ const runs:{street:Street,side:string,line:Pair[]}[]=[
   {street:'grau',side:'north',line:[[end.west,-560.45],[-73.44,-560.1],[-64.38,-560.64]]},
   {street:'catalina-2',side:'west',line:[[-64.38,-560.64],[-64.04,-566.29],[-64.2,end.north]]},
   {street:'catalina-2',side:'east',line:[[-51.8,end.north],[-51.66,-560.98]]},
-  {street:'grau',side:'north',line:[[-51.66,-560.98],[-32.44,-559.17],[-17.83,-558.79],[-.6,-558.96],[15.99,-558.69],openedEast?[28.21,-559.39]:[end.east,-559.16]]},
-  {street:'grau',side:'south',line:[openedEast?[26.53,-550.9]:[end.east,-550.8],[10,-550.24]]},
+  {street:'grau',side:'north',line:[[-51.66,-560.98],[-32.44,-559.17],[-17.83,-558.79],[-.6,-558.96],[15.99,-558.69],[28.21,-559.39]]},
+  {street:'grau',side:'south',line:[[26.53,-550.9],[10,-550.24]]},
   {street:'lane',side:'east',line:[[10,-550.24],[11.15,-518.01]]},
   // The boundary of the church's grounds, a wall and not a row of houses.
   {street:'convent',side:'east',line:[[11.15,-518.01],[10.9,-516],[mouthEast,-487.8],[mouthEast,start.park]]},
 ]
 // ENV_76. Kept after the first runs, so the houses there keep their numbers.
-const more:typeof runs=openedEast?[
+const more:typeof runs=[
   {street:'grau-2',side:'north',line:[[28.21,-559.39],[55.73,-559.73]]},
   {street:'tejada',side:'west',line:[[55.73,-559.73],[55.32,end.tejada]]},
   {street:'tejada',side:'east',line:[[62.51,end.tejada],[62.55,-560.37]]},
@@ -63,7 +64,7 @@ const more:typeof runs=openedEast?[
   {street:'jerusalen',side:'west',line:[[188.5,start.jerusalen],[188.67,-461.98],[189.8,-514.15],[189.54,-524.11],[189.59,-533.46],[189.6,-551.3]]},
   {street:'grau-2',side:'south',line:[[189.6,-551.3],[180.34,-551.76],[169.22,-550.83],[167.38,-549.71],[151.94,-550.14],[150.12,-550.81],[130.56,-550.83],
     [125.62,-550.85],[115.82,-550.83],[61.98,-550.7],[48.27,-550.71],[28.1,-550.28],[26.53,-550.9]]},
-]:[]
+]
 // The new ground goes in between the two sides of Puente Grau.
 const cut=runs.findIndex(r=>r.street==='grau'&&r.side==='north'&&r.line[0]![0]>-60)+1
 export const outline:readonly Pair[]=[...runs.slice(0,cut),...more,...runs.slice(cut)].flatMap(r=>r.line)

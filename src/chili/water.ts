@@ -8,7 +8,6 @@ import {BufferGeometry,DataTexture,Float32BufferAttribute,LinearFilter,LinearMip
 import {attribute,cameraViewMatrix,float,mix,positionWorld,cameraPosition,texture,time,uv,vec2,vec3,vec4} from 'three/tsl'
 import {dice,fromBridge,piers,stones} from './banks'
 import {river as whole,toRiver,waterLevel} from './layout'
-import {openedMarina} from '../bolivar/mode'
 import {river as south} from '../marina/plan'
 import {piers as arches} from '../puenteBolognesi/place'
 
@@ -107,7 +106,7 @@ function chart(){
     add(u,v,size*1.2,.5+size*.6,tail+size,(a,d)=>{const e=d-bend*a*a;return power*bump(a/size/1.2)*(e<0?bump(e/.4):bump(e/tail))})
     add(u,v,size*2.4,size*2,size*3,(a,d)=>bump(Math.hypot(a/2.4,(d-size*.5)/3)/size),rough)
   }
-  for(const s of stones)if(s.wet&&(!openedMarina||begin?s.z<-392:s.z>-408)){
+  for(const s of stones)if(s.wet&&(begin?s.z<-392:s.z>-408)){
     const [u,v]=find(s.x,s.z),r=s.r
     add(u,v,r*3,r*2.2,r*8,(a,d)=>{
       const ring=bump((Math.hypot(a,d*.9)-r*1.05)/(r*.55))*(d<r*.4?1:.55),open=Math.abs(Math.abs(a)-r*(.95+.16*Math.max(0,d)/r))
@@ -168,8 +167,8 @@ return function sheet(reduced:boolean,name:string):Mesh{
 }
 /** ENV_87. The river to Puente Bolognesi is a sheet of its own. */
 export function water({reduced=false}:{reduced?:boolean}={}):Mesh{
-  const north=openedMarina?whole.filter(p=>p[1]<-400).concat([[-411,-394,11]]):whole
+  const north=whole.filter(p=>p[1]<-400).concat([[-411,-394,11]])
   const mesh=reach(north,15,[-318,-800])(reduced,'Río Chili')
-  if(openedMarina)mesh.add(reach(south,19)(reduced,'Río Chili · sur'))
+  mesh.add(reach(south,19)(reduced,'Río Chili · sur'))
   return mesh
 }

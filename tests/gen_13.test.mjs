@@ -4,8 +4,6 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {createServer} from 'vite'
 import {MeshStandardMaterial,Texture} from 'three/webgpu'
-// CORE_33: this file guards building code against a pinned older map, so load that map.
-globalThis.location={search:'?jerusalen=off&interiors=off&north=off'}
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true}})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
@@ -20,7 +18,7 @@ const {portalDimensions}=await load('portalStairs')
 await server.close()
 const data=()=>JSON.parse(readFileSync(new URL('../content/districts/mercaderes/block-01.json',import.meta.url)))
 const material=new MeshStandardMaterial({map:new Texture(),normalMap:new Texture(),roughnessMap:new Texture()})
-const build=first=>marketBuildings(material,undefined,first)
+const build=first=>marketBuildings(material,first)
 const base=build()
 const near=(a,b)=>assert.ok(Math.abs(a-b)<.001,a+' vs '+b)
 
@@ -51,8 +49,9 @@ function signatures({group},exclude=false){
   return group.children.map(({geometry:g,frustumCulled},i)=>{
     assert.ok(frustumCulled)
     g.computeBoundingBox()
-    // The last pair includes the distant terminal return.
-    const [lo,hi]=[[76,192],[189,316],[313,439],[437,622]][Math.floor(i/2)]
+    // The last pair includes the distant terminal return. The first holds the side wall of the shop on the
+    // corner of Jerusalén, measured at 193.5 (ENV_69).
+    const [lo,hi]=[[76,195],[189,316],[313,439],[437,622]][Math.floor(i/2)]
     assert.ok(g.boundingBox.min.x>=lo&&g.boundingBox.max.x<=hi)
     const hash=createHash('sha256')
     const attrs=Object.values(g.attributes)

@@ -45,6 +45,21 @@ test('defaults, author and permitted changes, in this order',()=>{
   for(const seed of [-1,1.5,2**32,'7'])wrong(()=>layer(big,{at:'/r',fields:{seed}}),'seed','/r/seed')
   wrong(()=>familyTable(families,3),'version','/families/0/generator')
 })
+test('families that cannot inherit are refused with their place, and three levels merge parent first',()=>{
+  const boat=(family,parent,more)=>({kind:'boat',family,version:1,generator:2,...(parent?{extends:{family:parent,version:1}}:{}),...more}),table=(...list)=>familyTable(list,2)
+  wrong(()=>table(boat('a','b'),boat('b','a')),'cycle','/families/1/extends');wrong(()=>table(boat('a','a')),'cycle','/families/0/extends')
+  wrong(()=>table(boat('a','none')),'missing','/families/0/extends');wrong(()=>table(boat('a',null,{version:2}),boat('b','a')),'version','/families/1/extends/version')
+  wrong(()=>table(boat('a'),boat('a')),'duplicate','/families/1')
+  const c=table(boat('c','b',{defaults:{sails:3}}),boat('a',null,{defaults:{sails:1,oars:0}}),boat('b','a',{defaults:{sails:2,name:'x'}})).get('boat/c')
+  assert.deepEqual(c.defaults,{sails:3,oars:0,name:'x'})
+})
+test('a value of the wrong kind is refused at its field',()=>{
+  const [f]=familyTable([{kind:'boat',family:'any',version:1,generator:2,defaults:{sails:1,colour:'#000000',seed:0},patterns:{colour:'#[0-9a-f]{6}'}}],2).values()
+  const change=fields=>()=>layer(f,{at:'/r',fields:{}},{at:'/s',fields})
+  assert.equal(change({colour:'#6e1f1c'})().params.colour,'#6e1f1c')
+  wrong(change({colour:'#ZZZZZZ'}),'format','/s/colour');wrong(change({sails:'1'}),'type','/s/sails');wrong(change({sails:null}),'type','/s/sails')
+  wrong(change({sails:undefined}),'value','/s/sails');wrong(change({sails:Infinity}),'value','/s/sails');wrong(change({seed:null}),'seed','/s/seed')
+})
 test('nothing the caller gives is changed or shared',()=>{
   const list={deep:[1,{two:2}]},given=freeze(structuredClone(families)),record=freeze({at:'/r',fields:{list}})
   const made=layer(familyTable(given,2).get('boat/any'),record)

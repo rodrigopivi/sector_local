@@ -1,6 +1,5 @@
 // ENV_89. Ground cut exactly along its kerbs, shared by every rounded corner.
 // ENV_77 made it for the crossing at Puente Grau.
-import {openedBolognesi} from '../bolivar/mode'
 
 export const kerbRun=.14
 export type XZ=readonly [number,number]
@@ -31,7 +30,7 @@ export function cells(x0:number,x1:number,z0:number,z1:number,from:(x:number,z:n
       return
     }
     // ENV_86. The same where a front steps back inside the square.
-    if(openedBolognesi&&size>.13){
+    if(size>.13){
       const edge=square.map(p=>limit(p[0],p[1]))
       if(Math.min(...edge)<.02&&Math.max(...edge)>-.02&&Math.abs(limit(x+size/2,z+size/2)-edge.reduce((a,b)=>a+b)/4)>.12){
         for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]] as const)cell(x+i*size/2,z+j*size/2,size/2)
