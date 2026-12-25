@@ -1,5 +1,5 @@
 import {portalMode} from './sanFrancisco/church'
-import {comparing,northMode} from './northPilot/mode'
+import {northOn} from './northPilot/mode'
 import {furnish} from './mercaderes/furniture'
 import {lamps as marketLamps} from './mercaderes/route'
 import {marketPaving,marketBuildings} from './mercaderes/build'
@@ -95,17 +95,13 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   await stage?.(4)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   // GEO_08, CORE_33. Generated houses in the north. They load apart from the city.
-  const north=northMode()
-  const pilot=north&&await import('./northPilot/build').then(m=>m.northPilot(sillar,north)).catch(()=>{
+  const pilot=northOn()?await import('./northPilot/build').then(m=>m.northPilot(sillar)).catch(()=>{
     document.body.dataset.north='fallback'
     return undefined
-  })
+  }):undefined
   const west=buildCatalina(sillar,garden.plantTrees,pilot)
   const cross=crossBuildings(sillar,pilot)
-  if(pilot){
-    scene.add(pilot.finish())
-    if(comparing())pilot.listen(scene)
-  }
+  if(pilot)scene.add(pilot.finish())
   // ENV_60. The room behind the cafe door loads apart from the city. Open
   // the floor and the walls before anything asks for them.
   const indoors=interiors?await import('./interiors').catch(()=>{

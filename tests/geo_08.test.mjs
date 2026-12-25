@@ -9,7 +9,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 after(()=>server.close())
 const load=p=>server.ssrLoadModule('/src/'+p)
 const {northPilot,part}=await load('northPilot/build.ts')
-const {northMode,comparing}=await load('northPilot/mode.ts')
+const {northOn}=await load('northPilot/mode.ts')
 const {crossBuildings}=await load('crossStreets/build.ts')
 const {buildCatalina}=await load('santaCatalina/build.ts')
 const {groundSampler,collisionLayout}=await load('traversal.ts')
@@ -17,9 +17,9 @@ const {estimates}=await load('plaza.ts')
 const map=new T.Texture(),stone=new T.MeshStandardMaterial({map,normalMap:map,roughnessMap:map})
 const file=readFileSync(new URL('../src/northPilot/lots.json',import.meta.url),'utf8')
 
-function city(mode,seed){
-  const pilot=mode&&northPilot(stone,mode,seed)
-  const groups=[buildCatalina(stone,()=>{},pilot).group,crossBuildings(stone,pilot).group]
+function city(generated=false,seed){
+  const pilot=generated&&northPilot(stone,seed)
+  const groups=[buildCatalina(stone,()=>{},pilot||undefined).group,crossBuildings(stone,pilot||undefined).group]
   if(pilot)groups.push(pilot.finish())
   return {pilot,groups}
 }
@@ -34,7 +34,7 @@ function triangles(groups,kind){
   return out.sort()
 }
 const bytes=group=>{const all=[];group.traverse(m=>m.isMesh&&all.push(Buffer.from(m.geometry.getAttribute('position').array.buffer)));return Buffer.concat(all)}
-const usual=city(),control=city('control'),study=city('study')
+const usual=city(),study=city(true)
 
 test('the lot table follows from the reviewed GEO_06 parcels',async()=>{
   assert.equal(text(await place()),file)
@@ -43,21 +43,19 @@ test('the lot table follows from the reviewed GEO_06 parcels',async()=>{
   assert.equal(reserved.length,3)
   assert.equal(new Set(lots.map(l=>l.house)).size,11)
 })
-test('control mode draws exactly the usual houses',()=>{
-  for(const kind of ['stone','glass'])assert.deepEqual(triangles(control.groups,kind),triangles(usual.groups,kind))
-  assert.notDeepEqual(triangles(study.groups,'stone'),triangles(usual.groups,'stone'))
-})
-test('switching to study and back restores the control',()=>{
-  const before=triangles(control.groups,'stone')
-  control.pilot.show('study')
-  assert.deepEqual(triangles(control.groups,'stone'),triangles(study.groups,'stone'))
-  control.pilot.show('control')
-  assert.deepEqual(triangles(control.groups,'stone'),before)
+test('the generated houses replace the usual ones, which are nowhere in the scene',()=>{
+  const plain=triangles(usual.groups,'stone'),now=new Set(triangles(study.groups,'stone')),lost=plain.filter(t=>!now.has(t)).length
+  assert.notDeepEqual([...now],plain)
+  assert.ok(lost>1000,`${lost}`)
+  // Nothing waits hidden, and what is there is drawn.
+  study.pilot.group.traverse(o=>assert.ok(o.visible,o.name))
+  const meshes=[];study.pilot.group.traverse(o=>o.isMesh&&meshes.push(o.name))
+  assert.equal(new Set(meshes).size,meshes.length)
 })
 test('the same seed repeats and another seed changes the houses',()=>{
-  const again=city('study')
+  const again=city(true)
   assert.ok(bytes(study.pilot.group).equals(bytes(again.pilot.group)))
-  assert.ok(!bytes(study.pilot.group).equals(bytes(city('study',43).pilot.group)))
+  assert.ok(!bytes(study.pilot.group).equals(bytes(city(true,43).pilot.group)))
 })
 test('Ugarte and Zela keep their two-storey houses, Moral and Santa Catalina stay as approved',()=>{
   const floors=Object.fromEntries(study.pilot.houses.map(h=>[h.id,h.plan.floors]))
@@ -81,7 +79,7 @@ test('every door meets its sidewalk and every wall reaches the ground',()=>{
       assert.ok(y-base<.35,`${h.id} buried ${y-base}`)
     }
     const spot=[]
-    study.pilot.group.children[1].traverse(m=>{if(!/stone/.test(m.name))return
+    study.pilot.group.traverse(m=>{if(!/stone/.test(m.name))return
       const p=m.geometry.getAttribute('position')
       for(let i=0;i<p.count;i++){const dx=p.getX(i)-w.x,dz=p.getZ(i)-w.z,u=dx*w.nz-dz*w.nx,v=dx*w.nx+dz*w.nz
         if(v>-1&&v<.3)for(const s of [-1,1])if(Math.abs(u-s*w.width/2)<.01)(spot[s+1]??=[]).push(p.getY(i))}})
@@ -104,11 +102,8 @@ test('cut houses and lots fill the whole wall',()=>{
   end(a,1).forEach((v,i)=>assert.ok(Math.abs(v-end(b,-1)[i])<1e-9))
   end(b,1).forEach((v,i)=>assert.ok(Math.abs(v-end(wall,1)[i])<1e-9))
 })
-test('the houses are in the ordinary game, and only the explicit switch opens the comparison',()=>{
-  const ask=(f,search)=>{globalThis.location={search};try{return f()}finally{delete globalThis.location}}
-  assert.equal(ask(northMode,'?play&north=control'),'control')
-  for(const q of ['','?play','?play&north','?campaign=opening','?play&north=study','?campaign&north=control'])assert.equal(ask(northMode,q),'study',q)
-  for(const q of ['?play&north=off','?play&pilot=hybrid','?play&pilot=hybrid&north=study'])assert.equal(ask(northMode,q),undefined,q)
-  assert.equal(ask(comparing,'?play&north=study'),'study')
-  for(const q of ['','?play','?play&north','?play&north=off','?campaign&north=study','?play&pilot=hybrid&north=study'])assert.equal(ask(comparing,q),undefined,q)
+test('the houses are in the ordinary game, and only ?north=off or the shop study leaves them out',()=>{
+  const ask=search=>{globalThis.location={search};try{return northOn()}finally{delete globalThis.location}}
+  for(const q of ['','?play','?play&north','?campaign=opening','?play&north=study','?play&north=control','?campaign&north=control'])assert.equal(ask(q),true,q)
+  for(const q of ['?play&north=off','?play&pilot=hybrid','?play&pilot=hybrid&north=study'])assert.equal(ask(q),false,q)
 })
