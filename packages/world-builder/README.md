@@ -20,8 +20,23 @@ Private: not published and not licensed yet.
 
 **Several floors.** A bridge lies above a river bank. `floorsAt(floors,x,z)` gives all of them, and `standAt` the one somebody at a given height stands on.
 
+## Ground and maps
+
+```ts
+import {plane,readGeoJson,terrain} from 'world-builder'
+const on=plane({longitude:12.5,latitude:41.9})
+const lines=readGeoJson(text,on,{name:'My survey',licence:'own work',basis:'survey'})
+const ground=terrain(grid)
+ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is known
+```
+
+- Every line and grid carries its source, licence and basis: survey, map or guess.
+- A missing height is `undefined`, never zero. `fillGaps` makes heights up only when asked, within a distance, and marks them.
+- Readers take text you already have: GeoJSON, and grids in the Esri ASCII format. They load nothing.
+
 ## Origin of the code
 
 | File | From | Licence |
 |---|---|---|
 | `src/index.ts`, `src/units.ts`, `src/frames.ts`, `src/line.ts`, `src/floors.ts`, `src/sectors.ts` | Written here (MOD_09), after the conventions of the game | Own work |
+| `src/terrain.ts`, `src/maps.ts` | Written here (MOD_10). The length of a degree uses the usual series for the WGS 84 ellipsoid | Own work |
