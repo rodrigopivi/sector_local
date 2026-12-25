@@ -14,8 +14,8 @@ async function tour(site,gl,quality){
       const press=t=>[...document.querySelectorAll('button')].find(b=>b.textContent===t).click(),w=document.querySelector('.weather')
       if(w.getAttribute('aria-pressed')==='true'){press('Lluvia');while(w.disabled||w.getAttribute('aria-pressed')==='true')await nextPaint()}
       press(light);await nextPaint()
-      // Drops fall only when the visitor has not asked for less motion. The clock stands still, so they hang in the air.
-      if(rain){const real=matchMedia;window.matchMedia=q=>q.includes('reduced-motion')?{matches:false}:real.call(window,q);w.click();while(w.disabled||w.getAttribute('aria-pressed')!=='true')await nextPaint();window.matchMedia=real}
+      // With less motion asked for, the rain and the wet ground are there at once. The clock stands still, so the drops hang in the air.
+      if(rain){w.click();while(w.disabled||w.getAttribute('aria-pressed')!=='true')await nextPaint()}
     },[light,rain])
     for(const place of places){
       await p.evaluate(async place=>{const s=document.querySelector('select');s.selectedIndex=[...s.options].findIndex(o=>o.text===place);for(let i=0;i<4;i++){s.dispatchEvent(new Event('change'));await nextPaint();await nextPaint()}},place)
