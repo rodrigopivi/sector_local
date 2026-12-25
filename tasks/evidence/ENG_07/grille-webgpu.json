@@ -1,0 +1,194 @@
+{
+ "agustin-30a": {
+  "points": 76,
+  "byHand": 55,
+  "meshoptimizer": 3,
+  "noise": 0,
+  "meanHand": 25.5,
+  "meanMeshopt": 1.9,
+  "box": [
+   27,
+   85
+  ]
+ },
+ "agustin-30b": {
+  "points": 100,
+  "byHand": 96,
+  "meshoptimizer": 36,
+  "noise": 0,
+  "meanHand": 30,
+  "meanMeshopt": 13.2,
+  "box": [
+   27,
+   85
+  ]
+ },
+ "agustin-50a": {
+  "points": 16,
+  "byHand": 0,
+  "meshoptimizer": 15,
+  "noise": 0,
+  "meanHand": 10.4,
+  "meanMeshopt": 20.7,
+  "box": [
+   17,
+   51
+  ]
+ },
+ "agustin-50b": {
+  "points": 16,
+  "byHand": 0,
+  "meshoptimizer": 16,
+  "noise": 0,
+  "meanHand": 12.9,
+  "meanMeshopt": 29.7,
+  "box": [
+   17,
+   51
+  ]
+ },
+ "bolognesi-30a": {
+  "points": 97,
+  "byHand": 74,
+  "meshoptimizer": 31,
+  "noise": 0,
+  "meanHand": 25.7,
+  "meanMeshopt": 15.8,
+  "box": [
+   29,
+   85
+  ]
+ },
+ "bolognesi-30b": {
+  "points": 81,
+  "byHand": 12,
+  "meshoptimizer": 1,
+  "noise": 0,
+  "meanHand": 14.6,
+  "meanMeshopt": 1,
+  "box": [
+   29,
+   85
+  ]
+ },
+ "bolognesi-50a": {
+  "points": 24,
+  "byHand": 0,
+  "meshoptimizer": 24,
+  "noise": 0,
+  "meanHand": 11.5,
+  "meanMeshopt": 31.5,
+  "box": [
+   17,
+   51
+  ]
+ },
+ "bolognesi-50b": {
+  "points": 0,
+  "byHand": 0,
+  "meshoptimizer": 0,
+  "noise": 0,
+  "meanHand": 0,
+  "meanMeshopt": 0,
+  "box": [
+   17,
+   51
+  ]
+ },
+ "ugarte-30a": {
+  "points": 82,
+  "byHand": 73,
+  "meshoptimizer": 8,
+  "noise": 0,
+  "meanHand": 27.5,
+  "meanMeshopt": 4.7,
+  "box": [
+   27,
+   85
+  ]
+ },
+ "ugarte-30b": {
+  "points": 71,
+  "byHand": 22,
+  "meshoptimizer": 3,
+  "noise": 0,
+  "meanHand": 17.9,
+  "meanMeshopt": 2,
+  "box": [
+   27,
+   85
+  ]
+ },
+ "ugarte-50a": {
+  "points": 0,
+  "byHand": 0,
+  "meshoptimizer": 0,
+  "noise": 0,
+  "meanHand": 0,
+  "meanMeshopt": 0,
+  "box": [
+   16,
+   51
+  ]
+ },
+ "ugarte-50b": {
+  "points": 0,
+  "byHand": 0,
+  "meshoptimizer": 0,
+  "noise": 0,
+  "meanHand": 0,
+  "meanMeshopt": 0,
+  "box": [
+   16,
+   51
+  ]
+ },
+ "bolivar-30a": {
+  "points": 93,
+  "byHand": 5,
+  "meshoptimizer": 6,
+  "noise": 0,
+  "meanHand": 11.6,
+  "meanMeshopt": 2.6,
+  "box": [
+   29,
+   85
+  ]
+ },
+ "bolivar-30b": {
+  "points": 139,
+  "byHand": 60,
+  "meshoptimizer": 66,
+  "noise": 221,
+  "meanHand": 33.3,
+  "meanMeshopt": 29.6,
+  "box": [
+   29,
+   85
+  ]
+ },
+ "bolivar-50a": {
+  "points": 20,
+  "byHand": 20,
+  "meshoptimizer": 0,
+  "noise": 0,
+  "meanHand": 20.8,
+  "meanMeshopt": 11.8,
+  "box": [
+   17,
+   51
+  ]
+ },
+ "bolivar-50b": {
+  "points": 14,
+  "byHand": 14,
+  "meshoptimizer": 13,
+  "noise": 114,
+  "meanHand": 69.9,
+  "meanMeshopt": 71.9,
+  "box": [
+   17,
+   51
+  ]
+ }
+}
