@@ -41,3 +41,7 @@ test('the card waits for the graphics chip, but not for ever',async t=>{
   let done;const work=drawnToTheEnd({backend:{isWebGPUBackend:true,device:{queue:{onSubmittedWorkDone:()=>new Promise(r=>{done=r})}}}});done();await work
   await drawnToTheEnd({backend:{isWebGPUBackend:true,device:{queue:{onSubmittedWorkDone:()=>new Promise(()=>{})}}}},20)
 })
+test('the light of the sky is drawn also when it is made while a material is prepared',()=>{
+  const s=stage();s.renderer._createObjectPipeline({name:'sky'},{},{},{},{},null,null,undefined)
+  assert.deepEqual(s.drawn,['sky']);assert.equal(s.asked.length,0)
+})
