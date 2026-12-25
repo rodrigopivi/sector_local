@@ -28,12 +28,12 @@ Standing still behind a palm. This is the worst that a post can do to the pictur
 In `src/follow.ts`, and only when something stands in the way of the camera:
 
 1. **Walls stop the camera at once**, as before. So does everything larger than a bench, and every small piece that touches something larger.
-2. **It looks past slight things**: posts, trunks and bicycles (at most 1.2 m thick and shorter than 1.8 m in plan), and things below the player's eyes up to 2.2 m long.
+2. **It looks past slight things**: posts, trunks and bicycles (at most 1.2 m thick and shorter than 1.8 m in plan), and things up to 2.2 m long that end below the point the camera looks at, about 1.2 m above the feet.
 3. **It comes in front of one, eased, in two cases:** where it would stand inside it, and when a player on foot has stood still behind it for a second. Never for that second reason while riding.
 
 Four other rules were measured and are not in the code: always easing in (jumps in 151 of 810 walks where this kind of rule had 67), never coming in front (more frames inside posts), coming in after half a second also while walking (jumps in 72 of 480 walks where the plain rule had none), and staying on one side of a post (no gain).
 
-Unity's Cinemachine has the same parts: a [minimum occlusion time](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html), "Do not take action unless the occlusion has lasted at least this long", damping when occluded, and layers that never hide the target. Unreal's spring arm comes in when it is blocked, like the rule before.
+Unity's Cinemachine has the same parts: a [minimum occlusion time](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html) before it reacts, damping when occluded, and layers that never hide the target. Unreal's spring arm comes in when it is blocked, like the rule before.
 
 ## On foot
 
@@ -56,7 +56,7 @@ Walks of 10 m past each thing from eight directions, 0.95, 1.6 and 2.6 m beside 
 
 - **Arcades are as before, in every number.** Their piers are 1.5 m thick and hide the player. Softening them would mean a camera that looks from inside an arcade through its piers.
 - The large jumps that are left, up to 3.6 m, come from walls, garden beds and terrace furniture nearby.
-- **The price:** a post crosses the player in about 2 % of the frames of these walks (3 % beside street posts), before in almost none. In 0.2 to 1.1 % of the frames the camera is inside the box of a post, trunk, bicycle or bench, while it eases or while the post sweeps over it. The box is larger than the thing: a lamp post is 0.2 m thick in a box of 1 m. Before it was never inside.
+- **The price:** a post crosses the player in 1 to 4 % of the frames of these walks, before in almost none. In 0.2 to 1.1 % of the frames the camera is inside the box of a post, trunk, bicycle or bench, while it eases or while the post sweeps over it. The box is larger than the thing: a lamp post is 0.2 m thick in a box of 1 m. Before it was never inside.
 
 ## Getting on and off a bicycle
 
@@ -73,13 +73,17 @@ Eight films of getting on are worse than before. The jumps there come from the g
 
 ## What stayed the same
 
-- **Never in a wall:** 6,000 random places all over the city, standing and moving, with turning views: the camera was in no wall, house or arcade, before and after. `tests/core_51.test.mjs` keeps 500 of them.
+- **Never in a wall:** 6,000 random places all over the city, standing and moving, with turning views: the camera was in no wall, house or arcade, before and after. In 36 frames it was in the box of a plant tub of the cathedral passage, which counts as slight. `tests/core_51.test.mjs` keeps 500 of them.
 - **Open places:** in the 4,228 of those films where nothing stood in the way, every number of the camera is the same as before.
 - **Cost of the camera for each frame**, middle of 6,000: open 7.3 to 7.8 µs before and 7.3 to 7.7 after; beside a lamp post 7.1 to 7.2 before and 12.4 after. A frame has 16,667 µs.
 
 ## The riding test
 
 `ride a parked bicycle with the keyboard` asked for the phase after the key and could be later than the 0.8 s of getting on. It now reads the first state in the record that the page itself makes in every frame. It still proves that the ride begins with `mounting` and then becomes `riding`. Three runs on both renderers passed.
+
+## Tests
+
+One full `npm test` at `0b36160`: 1,458 tests, 1,450 passed, 7 skipped, **1 failed**. The failure is `invalid encounters fall back to ordinary ?play on both renderers` in `tests/gen_34.test.mjs`: on WebGL 2 the player walked 2.65 m where at most 2.5 m is allowed, while the key was held for 0.7 s of real time. Alone, in turns, it passed 3 of 3 times here and 3 of 3 on main (`017def3`), with the same distances: 1.36 to 1.50 m here, 1.35 to 1.51 m on main. A key released late in the busy full run would explain it, but that was not proven, and main had no full run beside it.
 
 ## Not measured
 
