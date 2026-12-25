@@ -1,0 +1,80 @@
+## before
+271 people, 232 walk; 3 runs of 10 min; 145.9, 146.4, 146.2 km; player none
+seconds stuck              1694 / 1591 / 1983   chili 2399, jerusalen 1765, moran 1088, plaza 15
+seconds waiting            5409 / 5477 / 5541   bolivar 5879, jerusalen 1807, chili 1719, plaza 1635, Mercaderes 1523, grau 1307
+stands stuck over 10 s     10 / 8 / 14          jerusalen 11, chili 11, moran 8, plaza 2
+turns back on the way      542 / 544 / 625      chili 764, jerusalen 577, moran 341, plaza 27, San Francisco, pavement 2
+largest step 67 mm; fastest turn 201 °/s
+
+## after
+271 people, 232 walk; 3 runs of 10 min; 148.8, 148.1, 149.3 km; player none
+seconds stuck              1 / 0 / 1            plaza 1
+seconds waiting            5443 / 5541 / 5537   bolivar 5874, jerusalen 1871, chili 1644, plaza 1601, Mercaderes 1590, grau 1317
+stands stuck over 10 s     1 / 0 / 1            plaza 2
+turns back on the way      14 / 9 / 6           plaza 24, Santa Catalina 3, park 1, chili 1
+largest step 67 mm; fastest turn 201 °/s
+
+## before
+271 people, 232 walk; 3 runs of 5 min; 74.0, 73.9, 74.1 km; player walks
+jumps aside                1 / 0 / 1            plaza 2
+seconds stuck              502 / 370 / 566      chili 683, jerusalen 521, moran 231, plaza 2
+seconds waiting            2631 / 2698 / 2695   bolivar 2877, jerusalen 899, chili 817, plaza 795, Mercaderes 739, grau 636
+stands stuck over 10 s     8 / 8 / 8            chili 11, jerusalen 7, moran 4, plaza 2
+turns back on the way      193 / 167 / 203      chili 241, jerusalen 212, moran 95, plaza 15
+largest step 468 mm; fastest turn 201 °/s
+
+## after
+271 people, 232 walk; 3 runs of 5 min; 75.2, 74.8, 75.3 km; player walks
+jumps aside                1 / 0 / 1            plaza 2
+seconds stuck              0 / 0 / 0            chili 0
+seconds waiting            2591 / 2653 / 2682   bolivar 2875, jerusalen 880, chili 785, plaza 765, Mercaderes 724, grau 642
+stands stuck over 10 s     0 / 1 / 0            chili 1
+turns back on the way      3 / 3 / 2            plaza 8
+largest step 468 mm; fastest turn 201 °/s
+
+## before
+271 people, 232 walk; 3 runs of 5 min; 73.6, 73.6, 74.1 km; player runs
+jumps aside                197 / 205 / 169      jerusalen 534, bolivar 26, chili 9, Santa Catalina 2
+seconds stuck              844 / 747 / 683      jerusalen 1185, chili 736, moran 349, plaza 3
+seconds waiting            2718 / 2745 / 2700   bolivar 2881, jerusalen 1077, chili 836, plaza 778, Mercaderes 717, grau 650
+stands stuck over 10 s     10 / 7 / 11          jerusalen 13, chili 10, moran 4, plaza 1
+turns back on the way      221 / 214 / 234      jerusalen 272, chili 259, moran 124, plaza 13, bolivar 1
+largest step 500 mm; fastest turn 201 °/s
+
+## after
+271 people, 232 walk; 3 runs of 5 min; 75.2, 74.8, 75.5 km; player runs
+jumps aside                15 / 7 / 46          chili 47, bolivar 12, plaza 8, Santa Catalina 1
+seconds stuck              1 / 0 / 0            plaza 1
+seconds waiting            2600 / 2663 / 2647   bolivar 2851, jerusalen 892, chili 786, plaza 785, Mercaderes 731, grau 658
+stands stuck over 10 s     1 / 0 / 0            plaza 1
+turns back on the way      9 / 4 / 4            plaza 14, Santa Catalina 1, chili 1, moran 1
+largest step 500 mm; fastest turn 201 °/s
+
+## before, at people
+walks, from in front   95 people; shoved over 0.5 m: 11, metres on average 0.25; over 10 cm in a frame: 19, most 251 mm; closer than 45 cm: 0; off the paving: 19, frames 2418
+walks, from behind     104 people; shoved over 0.5 m: 0, metres on average 0.00; over 10 cm in a frame: 0, most 28 mm; closer than 45 cm: 0; off the paving: 4, frames 70
+walks, from the side   103 people; shoved over 0.5 m: 0, metres on average 0.01; over 10 cm in a frame: 2, most 198 mm; closer than 45 cm: 0; off the paving: 5, frames 360
+runs, from in front    99 people; shoved over 0.5 m: 99, metres on average 2.38; over 10 cm in a frame: 27, most 323 mm; closer than 45 cm: 0; off the paving: 13, frames 638
+runs, from behind      99 people; shoved over 0.5 m: 98, metres on average 1.45; over 10 cm in a frame: 14, most 346 mm; closer than 45 cm: 0; off the paving: 8, frames 165
+runs, from the side    104 people; shoved over 0.5 m: 0, metres on average 0.00; over 10 cm in a frame: 0, most 63 mm; closer than 45 cm: 0; off the paving: 1, frames 34
+
+## after, at people
+walks, from in front   103 people; shoved over 0.5 m: 1, metres on average 0.01; over 10 cm in a frame: 1, most 186 mm; closer than 45 cm: 0; off the paving: 0, frames 0
+walks, from behind     95 people; shoved over 0.5 m: 0, metres on average 0.00; over 10 cm in a frame: 0, most 34 mm; closer than 45 cm: 0; off the paving: 1, frames 1
+walks, from the side   95 people; shoved over 0.5 m: 0, metres on average 0.00; over 10 cm in a frame: 0, most 36 mm; closer than 45 cm: 0; off the paving: 0, frames 0
+runs, from in front    104 people; shoved over 0.5 m: 10, metres on average 0.16; over 10 cm in a frame: 1, most 332 mm; closer than 45 cm: 0; off the paving: 1, frames 43
+runs, from behind      105 people; shoved over 0.5 m: 11, metres on average 0.20; over 10 cm in a frame: 0, most 99 mm; closer than 45 cm: 0; off the paving: 3, frames 47
+runs, from the side    100 people; shoved over 0.5 m: 0, metres on average 0.00; over 10 cm in a frame: 0, most 38 mm; closer than 45 cm: 0; off the paving: 1, frames 34
+
+## cost
+plaza                  42 player stands  before middle 0.032 p95 0.042 p99 0.049   after middle 0.033 p95 0.043 p99 0.047
+plaza                  42 player walks   before middle 0.032 p95 0.035 p99 0.047   after middle 0.034 p95 0.044 p99 0.058
+plaza                  42 player runs    before middle 0.032 p95 0.035 p99 0.040   after middle 0.033 p95 0.043 p99 0.047
+with San Francisco     73 player stands  before middle 0.086 p95 0.114 p99 0.201   after middle 0.090 p95 0.113 p99 0.206
+with San Francisco     73 player walks   before middle 0.085 p95 0.099 p99 0.193   after middle 0.089 p95 0.106 p99 0.206
+with San Francisco     73 player runs    before middle 0.085 p95 0.099 p99 0.213   after middle 0.090 p95 0.108 p99 0.219
+whole town            271 player stands  before middle 0.671 p95 0.890 p99 0.978   after middle 0.698 p95 0.927 p99 1.008
+whole town            271 player walks   before middle 0.670 p95 0.898 p99 0.981   after middle 0.696 p95 0.930 p99 1.007
+whole town            271 player runs    before middle 0.672 p95 0.893 p99 0.968   after middle 0.690 p95 0.921 p99 0.993
+set up, before 3.6 ms
+set up, after 15.2 ms
