@@ -51,7 +51,7 @@ All rounds: [frames.json](frames.json).
 
 ## Tests
 
-TESTS
+`npm test` at `f17e913`: 1432 pass, 7 skipped, 0 failed (1374 of the unit files, 58 of the browser files). An earlier run failed twice in `tests/eng_10.test.mjs`: one of the game's own residents had walked up to the player and was counted as something left behind. `tasks/evidence/ENG_10/mounts.mjs` now leaves the game's own residents out; three repeats passed 7 of 7.
 
 `tests/plaza.test.mjs` now waits until the game draws. Since CORE_49 nothing is drawn before all is prepared, and under load its first two views gave the same picture.
 
