@@ -32,6 +32,22 @@ try {
 - The schema is a small closed part of JSON Schema: `$ref` to `$defs`, `const`, `enum`, `oneOf`, objects, arrays, text and numbers. The caller brings it.
 - Reading stops at the first mistake.
 
+## Loading and swapping
+
+```ts
+import {ResourceRegistry,SceneSession} from 'gen-core'
+const models=new ResourceRegistry(async (key:{file:string})=>{
+  const value=await load(key.file)
+  return {ownership:'owned',value,dispose:()=>value.free()}
+},key=>key.file)
+const session=new SceneSession<Scene>()
+const ticket=await session.prepare(scene,[async (scene,use)=>{scene.add(await use.use(models,{file:'boat.bin'}))}])
+ticket.activate()   // one step: the old scene goes, with everything it alone held
+```
+
+- Two scenes that ask for the same thing share one load. It is freed once, when nobody holds it.
+- A failed or cancelled preparation undoes its own steps and leaves the scene in use alone.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -40,3 +56,4 @@ try {
 | `src/identity.ts` | `src/generative/identity.ts` of the game (GEN_04) | Own work, written from published recipes: FNV-1a, the final mix of MurmurHash3, SplitMix32 and SFC32. MOD_16 checks their terms and whether any line was taken over, before anything is published |
 | `src/document.ts`, `src/schema.ts`, `src/references.ts` | `src/generative/validate.ts` of the game (GEN_01) | Own work |
 | `src/families.ts` | `src/generative/resolve.ts` of the game (GEN_04) | Own work |
+| `src/resources.ts`, `src/session.ts` | `src/generative/` of the game (GEN_05) | Own work |
