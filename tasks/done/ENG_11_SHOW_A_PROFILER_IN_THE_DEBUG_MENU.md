@@ -15,9 +15,9 @@ Part of the [engine roadmap](../ENGINE_IMPROVEMENTS.md).
 
 ## Acceptance
 
-- [ ] Verify diagnostics stay out of ordinary play and measure profiling overhead.
-- [ ] Run npm test.
+- [x] Verify diagnostics stay out of ordinary play and measure profiling overhead.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+24 December 2026, tested on `a7fa6b6`. [What was made and checks](../evidence/ENG_11/README.md).
