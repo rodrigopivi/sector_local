@@ -7,21 +7,18 @@ const vite=await createServer({server:{middlewareMode:true,watch:null,hmr:false,
 after(()=>vite.close())
 const load=p=>vite.ssrLoadModule('/src/'+p)
 const shared=await load('houseParts.ts'),{far,houseParts}=shared,{streetBatch}=await load('streetFacade.ts'),{shopSigns}=await load('santaCatalina/shops.ts')
-const {drawDesign}=await load('northPilot/build.ts'),{styles}=await load('northPilot/houses.ts'),{endCaps,kitHouses,partForm}=await load('houseKit/fronts.ts')
+const {drawDesign}=await load('northPilot/build.ts'),{styles}=await load('northPilot/houses.ts'),{endCaps,partForm}=await load('houseKit/fronts.ts')
 const streets=Object.fromEntries(await Promise.all(['jerusalen','moran','grau','chili','bolivar'].map(async s=>[s,await load(`${s}/build.ts`)])))
 const {walls:enclosures}=await load('bolivar/layout.ts')
 const houses=Object.values(streets).flatMap(s=>s.houses),material=()=>{const t=new Texture();return new MeshStandardMaterial({map:t,normalMap:t,roughnessMap:t})}
 const eye=z=>({isPerspectiveCamera:true,matrixWorld:{elements:[1,0,0,0,0,1,0,0,0,0,1,0,0,2,z,1]}})
 /** A house on a wall along x, with full parts or simple ones. */
-function drawn(h,near=true,search=''){
-  globalThis.location={search}
-  try{
-    const kit=houseParts(),m=streetBatch(true,false,kit),g=streetBatch(false,true),s=shopSigns(),wall={x:0,z:0,nx:0,nz:1,width:h.wall.width}
-    drawDesign(m,g,s,wall,h);kit.lift(0)
-    const parts=kit.mesh(),sign=s.build(()=>0);parts.onBeforeRender(null,null,eye(near?4:45))
-    return {parts,glass:g.mesh().geometry,stone:m.mesh().geometry,signs:s,
-      triangles:[...baked(m.mesh().geometry,'stone'),...baked(g.mesh().geometry,'glass'),...(sign?baked(sign.geometry,'signs'):[]),...placed(parts,shared)],eyes:lookout([{...wall,y:0}])}
-  }finally{delete globalThis.location}
+function drawn(h,near=true){
+  const kit=houseParts(),m=streetBatch(true,false,kit),g=streetBatch(false,true),s=shopSigns(),wall={x:0,z:0,nx:0,nz:1,width:h.wall.width}
+  drawDesign(m,g,s,wall,h);kit.lift(0)
+  const parts=kit.mesh(),sign=s.build(()=>0);parts.onBeforeRender(null,null,eye(near?4:45))
+  return {parts,glass:g.mesh().geometry,stone:m.mesh().geometry,signs:s,
+    triangles:[...baked(m.mesh().geometry,'stone'),...baked(g.mesh().geometry,'glass'),...(sign?baked(sign.geometry,'signs'):[]),...placed(parts,shared)],eyes:lookout([{...wall,y:0}])}
 }
 
 test('the check finds two faces in one place, and only where the street sees them',()=>{
@@ -57,19 +54,27 @@ test('a course above an opening never counts as lamp, wood or iron, which drew a
   const m=streetBatch(true);m.box(0,4,0,0,1,1.4,2.3,.4,0xcdb89c,'head');const f=m.mesh().geometry.getAttribute('stoneFinish').array
   for(let i=3;i<f.length;i+=4)assert.ok(f[i]<=39||f[i]===255,String(f[i]))
 })
-test('kit and older houses agree on plot, height, lit windows, shop signs and doors',()=>{
-  assert.equal(kitHouses('?play'),true);assert.equal(kitHouses('?play&kit=off'),false)
+// Measured on the houses before the kit, which MOD_20 removed: the height above the wall, whether a window is lit
+// and the triangles of the goods, for the first twelve houses of each type in the order of `houses`.
+const before={
+  pilaster:{top:()=>.24,lit:'010001000000'},sillar:{top:()=>1.015,lit:'110001000001'},hostel:{top:()=>1.015,lit:'111111111111'},
+  weathered:{top:seed=>seed%2?1.025:.18,lit:'011111111011'},
+  iron:{top:()=>.26,lit:'111111111111',goods:[802,732,444,912,910,64,62,912,514,910,64,802]},
+  stucco:{top:()=>1.451,lit:'111111111111',goods:[1480,1262,1384,1480,1886,664,1240,712,1838,2654,1934,1384]},
+  timber:{top:()=>.25,lit:'111111101111',goods:[752,1112,1016,654,560,840,256,304,752,304,304,1064]},
+}
+test('kit houses keep the plot, height, lit windows and goods of the houses before them',()=>{
   const lamps=g=>{const c=g.getAttribute('paneInfo').array;let n=0;for(let i=3;i<c.length;i+=16)n+=c[i]?1:0;return n}
   const goods=t=>t.filter(q=>q.from==='parts'&&q.p.every(p=>p[2]<-.1&&p[2]>-.4&&p[1]<3.4)).length
   const tried={}
   for(const h of houses)if(h.style&&(tried[h.style]=(tried[h.style]??0)+1)<=12){
-    const now=drawn(h),old=drawn(h,true,'?kit=off'),box=d=>{const all=[0,1].map(k=>d.triangles.flatMap(t=>t.p.map(p=>p[k])));return all.map(v=>[v.reduce((a,b)=>Math.min(a,b)),v.reduce((a,b)=>Math.max(a,b))])}
-    const [[x0,x1],[,top]]=box(now),[,[,was]]=box(old),half=h.wall.width/2
+    const now=drawn(h),old=before[h.style],nth=tried[h.style]-1,box=d=>{const all=[0,1].map(k=>d.triangles.flatMap(t=>t.p.map(p=>p[k])));return all.map(v=>[v.reduce((a,b)=>Math.min(a,b)),v.reduce((a,b)=>Math.max(a,b))])}
+    const [[x0,x1],[,top]]=box(now),was=h.height+old.top(h.seed),half=h.wall.width/2
     assert.ok(x0>-half-.021&&x1<half+.021,`${h.id} ${x0} ${x1} of ${half}`)
     assert.ok(Math.abs(top-was)<.6,`${h.id} ${h.style} height ${top} ${was}`)
-    if(['iron','stucco','timber'].includes(h.style))assert.ok(goods(now.triangles)>=goods(old.triangles)*.45,h.id+' lost its goods')
+    if(old.goods)assert.ok(goods(now.triangles)>=old.goods[nth]*.45,h.id+' lost its goods')
     // A door with two leaves shows its light twice, and an arch hides none.
-    assert.ok(Math.sign(lamps(now.glass))===Math.sign(lamps(old.glass)),`${h.id} ${h.style} ${lamps(now.glass)} ${lamps(old.glass)}`)
+    assert.equal(Math.sign(lamps(now.glass)),+old.lit[nth],`${h.id} ${h.style} ${lamps(now.glass)}`)
   }
   assert.deepEqual(Object.keys(tried).sort(),[...styles].sort())
 })

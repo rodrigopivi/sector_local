@@ -12,7 +12,7 @@ State on 24 December 2026, version `dc2bca23`. Paused by Rodrigo for other prior
 
 A computer that stays under 50 fps drops to medium and does not go back up until the page is reloaded. Chrome's Energy Saver limits pages to about 30 fps on a low battery, which can cause that drop. Check the charger before looking for a fault in the game.
 
-Change the settings in the address to compare: `?detail=full`, `?detail=simple`, `?detail=12` (any metres), `?edges=off`, `?quality=low`, `?kit=off`, `?parts=baked`, `?sectors=off`.
+Change the settings in the address to compare: `?detail=full`, `?detail=simple`, `?detail=12` (any metres), `?edges=off`, `?quality=low`, `?parts=baked`, `?sectors=off`.
 
 ## What is known
 

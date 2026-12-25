@@ -15,11 +15,9 @@ import type {Form,StreetBatch} from '../streetFacade'
 import kit from './balcony.json'
 import doorKit from './doorway.json'
 import {cube} from '../houseParts'
-import {kitFront,kitHouses} from '../houseKit/fronts'
-import {band,cornice,elevation,plinth,writer,type Ends,type Opening,type Writer} from '../sanFrancisco/frontages'
+import {kitFront} from '../houseKit/fronts'
+import {plinth,writer,type Ends,type Opening} from '../sanFrancisco/frontages'
 
-/** DCC_14. The timber balcony modelled in Blender. ?balcony=old draws the plain one, for comparison. */
-export const modelledBalcony=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('balcony')!=='old'
 /** What is left of a thin part across the street: the faces that look out, without the smallest mouldings (DCC_26). */
 const faces=(part:Form,least:number):Form=>{
   const p=part.position,index:number[]=[]
@@ -30,14 +28,14 @@ const faces=(part:Form,least:number):Form=>{
   }
   return {position:part.position,normal:part.normal,index}
 }
+/** DCC_14. The timber balcony of the photograph, modelled in Blender. */
 const balcony=kit as unknown as Readonly<Record<'foot'|'cap'|'shaft'|'baluster'|'rib'|'rail'|'skirt'|'eaves'|'ceiling'|'scallop'|'tile',Form>>
 /** A square bar as wide as the turned one of the photograph. */
 const bar:Form={...cube,position:cube.position.map((v,i)=>i%3===0?v*.034:i%3===1?v+.5:v*.03+.006)}
 const parts={...balcony,baluster:{...balcony.baluster,simple:bar},scallop:{...balcony.scallop,simple:faces(balcony.scallop,3e-4)}}
 const honey=0x87553a,pale=0xcfa68c
-/** DCC_15. The doorways of references/doorways, modelled in Blender. ?doors=old draws the plain ones, for comparison. */
-export const modelledDoors=(search=typeof location==='undefined'?'':location.search)=>new URLSearchParams(search).get('doors')!=='old'
-const modelledParts=doorKit as unknown as Readonly<Record<'leafA'|'leafB'|'fluted'|'capA'|'capB'|'guardL'|'guardR',Form>>
+/** DCC_15. The doorways of references/doorways, modelled in Blender. The file also holds a fluted shaft and two capitals, now without a user. */
+const modelledParts=doorKit as unknown as Readonly<Record<'leafA'|'leafB'|'guardL'|'guardR',Form>>
 const doorParts={...modelledParts,leafA:{...modelledParts.leafA,simple:faces(modelledParts.leafA,12e-4)},
   leafB:{...modelledParts.leafB,simple:faces(modelledParts.leafB,12e-4)}}
 
@@ -50,7 +48,7 @@ type Rule={
   washes:readonly number[],
 }
 const iron=0x292929,oak=0x67402c,walnut=0x563e30,shadow=0x30231f
-const white=0xfbf6ec,basalt=0x4b4846,terracotta=0xb5694a
+const white=0xfbf6ec,basalt=0x4b4846
 export const rules:Readonly<Record<Style,Rule>>={
   pilaster:{floors:1,height:[5.5,6.2],bay:3.7,least:6,washes:[0xdfa352,0xe4b56c]},
   sillar:{floors:1,height:[5.3,5.9],bay:3.6,least:6,washes:[0xcdb89c,0xc4b49d]},
@@ -71,8 +69,6 @@ export const layoutOf=(style:Style,width:number)=>{
 type House={style:Style,height:number,wash:number,seed:number,entry:number}
 type Wall={x:number,z:number,nx:number,nz:number,width:number}
 const flush:Ends={start:'flush',end:'flush',inset:0}
-/** The sill of a door is 12 cm above the base of the wall, as in facadeWriter. */
-const step=.12
 
 export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof shopSigns>,w:Wall,h:House){
   const L=w.width,H=h.height,tint=h.wash
@@ -90,36 +86,13 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
   const joints=list.slice(1).map(i=>end+i*pitch)
   const base=(height:number,color:number,openings:Opening[])=>
     plinth(W,height,color,flush,openings.map(o=>o.bottom<.2?{...o,bottom:0}:o))
-  const modelled=modelledDoors()
   const put=(part:Form,u:number,y:number,v:number,wide:number,tall:number,color:number,kind:'upright'|'level'|'iron'|'plain'|'relief'='upright')=>{
     const p=W.world(u,y,v)
     m.form(part,p.x,p.y,p.z,p.nx,p.nz,wide,tall,color,kind)
   }
-  const pilaster=(u:number,from:number,to:number,width:number,color:number,foot?:number)=>{
-    if(modelled&&(h.style==='pilaster'||h.style==='sillar')){
-      const flutes=h.style==='pilaster',wide=width/.38,cap=flutes?.34:.46
-      if(flutes)put(doorParts.fluted,u,from,.02,wide,to-cap-from,color,'plain')
-      else W.piece(u,(from+to-cap)/2,.055,width,to-cap-from,.11,color)
-      put(flutes?doorParts.capA:doorParts.capB,u,to-cap,.02,wide,1,color,'plain')
-      if(foot!==undefined)W.piece(u,from/2,.14,width+.1,from,.26,foot,'plinth')
-      return
-    }
-    W.piece(u,(from+to)/2,.09,width,to-from,.14,color)
-    W.piece(u,to-.09,.13,width+.14,.18,.24,color)
-    W.piece(u,to-.3,.115,width+.07,.07,.19,color)
-    if(foot!==undefined)W.piece(u,from/2,.14,width+.14,from,.26,foot,'plinth')
-  }
   const balusters=(from:number,to:number,y:number,v:number,height:number,color:number,width=.09,pitch=.24)=>{
     const n=Math.max(1,Math.round((to-from)/pitch))
     for(let i=0;i<n;i++)W.piece(from+(to-from)*(i+.5)/n,y+height/2,v,width,height,width*.8,color)
-  }
-  /** Rail, balusters and piers along the top of a wall. */
-  const parapet=(piers:number[],color:number,pier=color)=>{
-    W.piece(L/2,H+.12,.04,L-.024,.2,.36,color)
-    W.piece(L/2,H+.95,.04,L-.024,.13,.34,color)
-    for(const u of piers)W.piece(u,H+.56,.06,.42,.9,.42,pier)
-    const ends=[...piers].sort((p,q)=>p-q)
-    for(let i=1;i<ends.length;i++)balusters(ends[i-1]!+.21,ends[i]!-.21,H+.22,.04,.67,color,.1,.25)
   }
   const lantern=(u:number,y:number)=>{
     W.piece(u,y,.28,.05,.05,.52,iron)
@@ -133,17 +106,6 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     const p=W.world(u,y,.186)
     const color=signs.add(p.x,p.y,p.z,p.nx,p.nz,width,trade(u))
     W.piece(u,y,.1,width,.38,.16,color)
-  }
-  /** Panels and a handle on each leaf of a street door. */
-  const doors=(openings:Opening[])=>{
-    for(const o of openings)if(o.kind==='door'){
-      const rise=o.head==='arch'?Math.min(o.w/2,(o.top-o.bottom)*.3):0,tall=o.top-rise-.62-o.bottom
-      for(const s of [-1,1]){
-        for(const [t,part] of [[.24,.36],[.7,.44]] as const)
-          W.raised(o.u+s*o.w/4,o.bottom+tall*t,-.25,o.w/2-.3,tall*part,timber)
-        W.piece(o.u+s*.12,o.bottom+1.02,-.22,.05,.2,.07,0xbb9665)
-      }
-    }
   }
   /** Goods on shelves in an open shop front, before a dark back. */
   const stock=(openings:Opening[],arch?:number)=>{
@@ -175,20 +137,6 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
       if(!arch)for(const s of [-1,0,1])W.piece(o.u+s*(o.w/2-.04),(from+top)/2,-.07,.055,top-from,.06,walnut)
     }
   }
-  /** Long balcony: floor, posts and eaves. The rail is the caller's. */
-  const gallery=(deck:number,floor:number,thick:number,post:number,reach:number)=>{
-    W.piece(L/2,deck-thick/2,reach/2,L-.03,thick,reach,floor)
-    const n=Math.max(2,Math.round(L/2.9))
-    for(let i=0;i<=n;i++){
-      const u=.09+(L-.18)*i/n
-      W.piece(u,(deck+H)/2,reach-.09,.11,H-deck,.11,post)
-      W.piece(u,H-.12,reach-.09,.2,.16,.18,post)
-    }
-    W.piece(L/2,H+.07,reach/2-.1,L-.012,.14,reach+.5,shadow)
-    W.piece(L/2,H+.2,reach/2-.35,L-.012,.12,reach,0x5a4436)
-    return {from:.09,to:L-.09,v:reach-.09}
-  }
-
   /** The balcony of the photograph, from its modelled parts. The deck is at y. */
   const timberBalcony=(y:number)=>{
     const from=.03,to=L-.03,span=to-from,v=1.02,ledge=y+.34,hand=y+.98
@@ -228,7 +176,6 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
     for(let i=0;i<tiles;i++)put(parts.tile,.02+(span+.02)*(i+.5)/tiles,H+.15,v-.25,1,1,0x4a3a34,'plain')
     W.piece(L/2,H+.2,.35,span,.1,1.1,0x4a3a34)
   }
-  const fit=(openings:Opening[])=>{doors(openings);stock(openings)}
   /** The doorway of the photograph: two leaves to the lintel, set back in the stone, and guard stones. */
   const doorway=(o:Opening,leaf:Form,color:number)=>{
     const tall=o.top-o.bottom
@@ -262,177 +209,7 @@ export function drawHouse(m:StreetBatch,g:StreetBatch,signs:ReturnType<typeof sh
       }
     }
   }
-  // The switches for the older balcony and doors compare the older houses.
-  if(kitHouses()&&modelled&&modelledBalcony()){
-    const leaf:Readonly<Record<'pilaster'|'sillar',readonly [Form,number]>>={pilaster:[doorParts.leafA,[0x63382f,walnut][h.seed%2]!],sillar:[doorParts.leafB,[honey,oak][h.seed%2]!]}
-    kitFront(h.style,{m,W,L,H,tint,seed:h.seed,entry:h.entry,bays,pitch,at,wide,lit,timber,joints,r,base,stock,board,lantern,balusters,timberBalcony,terrace,crown,
-      doorway:o=>doorway(o,...leaf[h.style==='sillar'?'sillar':'pilaster'])})
-    return
-  }
-  switch(h.style){
-    case 'pilaster':{
-      const low:Opening[]=list.map(i=>i===h.entry
-        ?{u:at(i),w:wide(2),bottom:step,top:3.5,kind:modelled?'blind':'door',surround:'none',lit:lit(i)}
-        :{u:at(i),w:wide(1.45),bottom:1.1,top:3.45,kind:'window',grille:'cage',surround:'none',ledge:basalt,lit:lit(i)})
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:H,openings:low}],tint,false,flush,r)
-      base(.95,basalt,low)
-      fit(low)
-      for(const o of low)if(o.kind==='blind')doorway(o,doorParts.leafA,[0x63382f,walnut][h.seed%2]!)
-      const top=H-1.02
-      for(const u of [.34,L-.34])pilaster(u,.95,top,.36,white,basalt)
-      for(const u of joints)for(const s of [-1,1])pilaster(u+s*.37,.95,top,.34,white,basalt)
-      band(W,flush,top+.09,.12,.17,.3,white)
-      // Short uprights between the two mouldings.
-      const n=Math.round(L/.72)
-      for(let i=0;i<n;i++)W.piece(L*(i+.5)/n,H-.68,.07,.26,.44,.12,white)
-      cornice(W,H,white,'moulded',flush)
-      break
-    }
-    case 'sillar':{
-      const low:Opening[]=list.map(i=>i===h.entry
-        ?{u:at(i),w:wide(2.1),bottom:step,top:3.5,kind:modelled?'blind':'door',surround:modelled?'none':'moulded',lit:true}
-        :{u:at(i),w:wide(1.45),bottom:1,top:3.4,kind:'window',grille:'cage',surround:'none',lit:lit(i)})
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:H,openings:low}],tint,true,flush,r)
-      base(.8,basalt,low)
-      fit(low)
-      for(const o of low)if(o.kind==='blind')doorway(o,doorParts.leafB,[honey,oak][h.seed%2]!)
-      for(const u of [.32,...joints,L-.32])pilaster(u,.8,H-.45,.42,white,basalt)
-      band(W,flush,3.86,.07,.14,.16,white)
-      cornice(W,H,white,'moulded',flush)
-      parapet([.24,...joints,L-.24],white)
-      for(const s of [-1,1])lantern(at(h.entry)+s*(wide(2.1)/2+.42),3.5)
-      break
-    }
-    case 'weathered':{
-      const low:Opening[]=list.map(i=>({u:at(i),w:wide(i===h.entry?1.8:1.35),bottom:i===h.entry||(i+h.seed)%3===0?step:.75,top:3.3,
-        kind:i===h.entry||(i+h.seed)%3===0?'door':'window',grille:i===h.entry?undefined:'ornate',
-        head:(i+h.seed)%2?'arch':'flat',blocks:11,surround:(i+h.seed)%2?'none':'moulded',lit:lit(i)}))
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:H,openings:low}],tint,true,flush,r)
-      base(.62,0x7d7468,low)
-      fit(low)
-      for(const u of [.3,L-.3])W.piece(u,H/2,.09,.5,H-.05,.16,tint,'ashlar')
-      band(W,flush,H-.72,.09,.13,.2,tint)
-      cornice(W,H,tint,'flat',flush)
-      terrace()
-      break
-    }
-    case 'iron':{
-      const split=H*.52
-      const low:Opening[]=list.map(i=>i===h.entry
-        ?{u:at(i),w:wide(1.95),bottom:step,top:3.45,kind:'door',head:'arch',blocks:11,surround:'none',lit:true}
-        :(i+h.seed)%2?{u:at(i),w:wide(2.1),bottom:step,top:2.95,kind:'shop',surround:'plain',lit:lit(i)}
-        :{u:at(i),w:wide(1.45),bottom:1,top:3.2,kind:'window',grille:'cage',surround:'none',lit:lit(i)})
-      const high:Opening[]=list.map(i=>({u:at(i),w:wide(1.3),bottom:split+.22,top:H-.75,kind:'french',surround:'moulded',lit:lit(i+3)}))
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:split,openings:low}],tint,false,flush,r)
-      elevation(W,[{y0:split,y1:H,openings:high}],0xf6f0e3,false,flush,r)
-      base(.62,0x6f6962,low)
-      fit(low)
-      for(const u of [.32,...joints,L-.32])pilaster(u,.62,split-.72,.38,white,0x6f6962)
-      band(W,flush,split-.64,.12,.15,.28,white)
-      for(const o of low)if(o.kind==='shop')board(o.u,3.3,o.w)
-      const {from,to,v}=gallery(split+.2,white,.3,walnut,1.05)
-      const y=split+.2
-      for(const d of [.1,.82,1])W.piece(L/2,y+d,v,to-from,.05,.05,iron)
-      balusters(from,to,y+.1,v,.72,iron,.028,.15)
-      const n=Math.round((to-from)/.6)
-      for(let i=0;i<n;i++)for(const s of [-1,1])
-        W.piece(from+(to-from)*(i+.5)/n+s*.075,y+.46,v+.02,.12,.03,0,iron)
-      break
-    }
-    case 'hostel':{
-      const split=H*.53
-      const low:Opening[]=list.map(i=>i===h.entry
-        ?{u:at(i),w:wide(1.95),bottom:step,top:3.5,kind:'door',surround:'none',lit:lit(i)}
-        :{u:at(i),w:wide(1.4),bottom:(i+h.seed)%2?.7:1,top:3.3,kind:'window',grille:'cage',surround:'none',lit:lit(i)})
-      const balcony=(i:number)=>(i+h.seed)%2===0
-      const high:Opening[]=list.map(i=>({u:at(i),w:wide(1.25),bottom:balcony(i)?split+.25:split+1.05,top:H-1.1,
-        kind:balcony(i)?'french':'window',surround:'none',lit:lit(i+2)}))
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:split,openings:low}],tint,true,flush,r)
-      elevation(W,[{y0:split,y1:H,openings:high}],white,false,flush,r)
-      base(.85,basalt,low)
-      fit(low)
-      for(const u of [.32,...joints,L-.32]){
-        pilaster(u,.85,split-.5,.42,tint)
-        W.piece(u,(split+H)/2,.07,.34,H-split-.5,.1,terracotta)
-      }
-      cornice(W,split-.05,tint,'moulded',flush)
-      for(const o of high){
-        if(o.kind==='window'){W.piece(o.u,o.bottom-.17,.07,o.w+.3,.12,.12,terracotta);continue}
-        const width=o.w+.75,y=split+.25
-        W.piece(o.u,y-.09,.4,width,.2,.8,terracotta)
-        W.piece(o.u,y+.93,.72,width,.11,.17,terracotta)
-        for(const s of [-1,1])W.piece(o.u+s*(width/2-.09),y+.45,.72,.18,.88,.17,terracotta)
-        balusters(o.u-width/2+.2,o.u+width/2-.2,y+.01,.72,.87,white,.1,.21)
-        for(const s of [-1,1])for(const d of [0,.93])W.piece(o.u+s*(width/2-.07),y+d,.35,.1,.1,.7,terracotta)
-      }
-      band(W,flush,H-.35,.1,.15,.26,tint)
-      parapet([.24,...joints,L-.24],white,terracotta)
-      break
-    }
-    case 'timber':{
-      const split=H*.5
-      const low:Opening[]=list.map(i=>({u:at(i),w:wide(2),bottom:step,top:3.35,head:'arch',blocks:11,surround:'none',
-        kind:i===h.entry?'door':'shop',lit:lit(i)}))
-      const high:Opening[]=list.map(i=>({u:at(i),w:wide(1.3),bottom:split+.2,top:H-.65,kind:'french',surround:'none',lit:lit(i+1)}))
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:split,openings:low}],tint,true,flush,r)
-      elevation(W,[{y0:split,y1:H,openings:high}],0xf3eee3,false,flush,r)
-      base(.5,0x5d5a58,low)
-      fit(low)
-      for(const o of high){
-        // Broad timber frames around the balcony doors.
-        W.piece(o.u,o.top+.082,.06,o.w+.304,.14,.08,oak)
-        for(const s of [-1,1])W.piece(o.u+s*(o.w/2+.082),(o.bottom+o.top)/2+.006,.06,.14,o.top-o.bottom+.01,.08,oak)
-      }
-      if(modelledBalcony()){timberBalcony(split+.18);break}
-      const y=split+.18,{from,to,v}=gallery(y,oak,.24,oak,1.1)
-      W.piece(L/2,y-.3,.98,L-.03,.36,.1,oak)
-      W.piece(L/2,y-.36,.5,L-.05,.2,.9,walnut)
-      W.piece(L/2,y+.95,v,to-from,.09,.11,oak)
-      W.piece(L/2,y+.12,v,to-from,.07,.09,oak)
-      balusters(from,to,y+.15,v,.77,walnut,.045,.19)
-      // The cut edge of the board under the eaves.
-      const n=Math.round((to-from)/.3)
-      for(let i=0;i<n;i++)W.piece(from+(to-from)*(i+.5)/n,H-(i%2?.14:.1),1.26,(to-from)/n,i%2?.28:.2,0,oak)
-      break
-    }
-    case 'stucco':{
-      const split=H*.46,middle=h.entry
-      const low:Opening[]=list.map(i=>i===middle
-        ?{u:at(i),w:wide(1.7),bottom:step,top:3.35,kind:'door',head:'arch',blocks:11,surround:'none',lit:true}
-        :{u:at(i),w:wide(2.6),bottom:step,top:3.3,kind:'shop',surround:'plain',lit:lit(i)})
-      const high:Opening[]=list.map(i=>({u:at(i),w:wide(1.55),bottom:split+.3,top:H-1.05,kind:'french',head:'arch',blocks:11,surround:'moulded',lit:false}))
-      for(const o of low)if(o.kind==='door')o.wood=timber
-      elevation(W,[{y0:0,y1:split,openings:low},{y0:split,y1:H,openings:high}],tint,false,flush,r)
-      base(.55,basalt,low)
-      fit(low)
-      for(const u of [.32,...joints,L-.32]){
-        pilaster(u,.55,split-.35,.44,tint)
-        pilaster(u,split+.1,H-.42,.36,white)
-      }
-      band(W,flush,split-.24,.12,.2,.28,white)
-      for(const o of high){
-        // White boarded shutters, closed over the lower part of the door.
-        for(const s of [-1,1])W.piece(o.u+s*o.w/4,o.bottom+1,-.2,o.w/2-.06,1.96,.05,white)
-        const width=o.w+(o.u===at(middle)?.4:1),y=split+.3
-        W.piece(o.u,y-.1,.4,width,.2,.8,tint)
-        W.piece(o.u,y+.92,.7,width,.11,.18,white)
-        for(const s of [-1,1]){
-          W.piece(o.u+s*(width/2-.1),y+.44,.7,.2,.86,.18,tint)
-          W.piece(o.u+s*(width/2-.16),y-.34,.22,.18,.3,.36,white)
-          W.piece(o.u+s*(width/2-.06),y+.92,.33,.1,.1,.66,white)
-        }
-        balusters(o.u-width/2+.22,o.u+width/2-.22,y,.7,.87,white,.1,.21)
-      }
-      for(const o of low)if(o.kind==='shop')board(o.u,3.62,Math.min(o.w,2.1))
-      cornice(W,H,white,'moulded',flush)
-      crown()
-      break
-    }
-  }
+  const leaf:Readonly<Record<'pilaster'|'sillar',readonly [Form,number]>>={pilaster:[doorParts.leafA,[0x63382f,walnut][h.seed%2]!],sillar:[doorParts.leafB,[honey,oak][h.seed%2]!]}
+  kitFront(h.style,{m,W,L,H,tint,seed:h.seed,entry:h.entry,bays,pitch,at,wide,lit,timber,joints,r,base,stock,board,lantern,balusters,timberBalcony,terrace,crown,
+    doorway:o=>doorway(o,...leaf[h.style==='sillar'?'sillar':'pilaster'])})
 }
