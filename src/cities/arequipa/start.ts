@@ -286,6 +286,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   if(failure)reportFailure(document,failure.error,failure.stage)
   if(encounter)walk.announce(encounter.completed?'Saludo completado · Mercaderes':'Acércate al comerciante para saludar')
 
+  await lighting.prepare()
   data.paving=policy.tier==='high'?'streaming':'low'
   requestAnimationFrame(()=>{void stream(policy.tier==='high')})
   const makePacer=()=>framePacer(touch.matches?30:60)

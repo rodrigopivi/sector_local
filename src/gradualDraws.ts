@@ -36,7 +36,7 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
   const begun=new WeakSet<Object3D>()
   const missing=new Set<Place>()
   const shown=new WeakSet<Object3D>(),whole=new Set<Object3D>(),lacking=new Set<Object3D>()
-  let on=false,all=false,spent=0
+  let on=false,all=false,spent=0,asked:Promise<void>[]|undefined
   const ready=(pipeline:object|null|undefined)=>{
     if(!pipeline)return false
     const data=r.backend.get(pipeline)
@@ -44,6 +44,12 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     return !!(r.backend.isWebGPUBackend?data.pipeline:data.programGPU && !data.fragmentShader)
   }
   const draw:Draw=function(this:Insides,object,material,from,camera,...rest){
+    if(asked){
+      const promises=this._compilationPromises
+      this._compilationPromises=asked
+      try{return this._createObjectPipeline(object,material,from,camera,...rest)}
+      finally{this._compilationPromises=promises}
+    }
     const at=from===scene?place(camera):undefined
     let known=drawn.get(camera)
     if(!known)drawn.set(camera,known=new WeakSet())
@@ -77,6 +83,19 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
   }
   r._handleObjectFunction=r._renderObjectDirect=draw
   return {
+    /**
+     * CORE_49. Ask the driver for every material a frame needs, with its shadows and effects, and draw nothing.
+     * It works on them side by side. In a frame that draws, each would wait for the one before.
+     * Ends when all are ready, or after limit ms. The next frame then finishes the rest itself.
+     */
+    async prepare(frame:()=>void,limit=30000){
+      const promises=asked=[]
+      try{frame()}finally{asked=undefined}
+      let timer:ReturnType<typeof setTimeout>|undefined
+      await Promise.race([Promise.allSettled(promises),new Promise(resolve=>{timer=setTimeout(resolve,limit)})])
+      clearTimeout(timer)
+      return promises.length
+    },
     /** Begin a frame. Without gradual, everything but newcomers is drawn at once. With complete, newcomers too. */
     frame(gradual:boolean,complete=false){
       on=gradual;all=complete;spent=0;missing.clear()

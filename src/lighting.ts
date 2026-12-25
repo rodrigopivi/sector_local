@@ -343,7 +343,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
       if(object.parent)render(true)
     }
   }
-  let redo=false,walked=false
+  let redo=false,walked=false,prepared=false
   const hold=shadowHold()
   // Only on phones, and only once the first view of the walk is complete.
   const gradual=gradualDraws<number>(renderer,scene,from=>{
@@ -354,7 +354,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   const toSun=new Matrix4().lookAt(sun.position,sun.target.position,new Vector3(0,1,0)).invert()
   // 'moving' is an ordinary step of the camera. true asks for everything anew.
   function render(change:boolean|'moving'=false){
-    if(pending?.parent)return
+    if(!prepared||pending?.parent)return
     // A failed frame may have left a shadow map half drawn.
     if(redo)change=true
     const keep=keepShadows()
@@ -395,5 +395,12 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // Animated water does not cast shadows. Reuse the static maps between camera moves.
     for(const light of cascades.lights)if(light.shadow)light.shadow.autoUpdate=false
   }
-  return {opening,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
+  // CORE_49. On a first visit the driver knows none of the materials. Until they are ready nothing is drawn, and the loading card stays.
+  async function prepare(){
+    try{await gradual.prepare(()=>drawFrame(renderer,camera,()=>post.render()))}
+    catch(error){console.warn('Preparación de la primera imagen',error)}
+    prepared=true
+    render(true)
+  }
+  return {opening,prepare,get night(){return mission?0:night},setNight:()=>buttons[4]!.click(),render,advance,target:world.renderTarget,cascades,waitForPipeline}
 }
