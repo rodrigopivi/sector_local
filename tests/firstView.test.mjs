@@ -7,11 +7,11 @@ import {
 } from 'three/webgpu'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},logLevel:'error'})
-const {shareInstancePrograms}=await server.ssrLoadModule('/src/renderer.ts')
+const {shareInstances}=await server.ssrLoadModule('/src/shaderText.ts')
 const {PlazaShadows}=await server.ssrLoadModule('/src/lighting.ts')
 await server.close()
 
-test('WebGL batch capacity changes neither live instances nor bounds or colors',()=>{
+test('shared text changes neither live instances nor bounds or colors',()=>{
   const group=new Group()
   const mesh=new InstancedMesh(new BoxGeometry(),new MeshBasicMaterial(),3)
   group.add(mesh)
@@ -22,9 +22,12 @@ test('WebGL batch capacity changes neither live instances nor bounds or colors',
   mesh.count=2 // Temporarily trimmed. The tail must survive.
   mesh.computeBoundingBox()
   const bounds=mesh.boundingBox.clone()
-  assert.equal(shareInstancePrograms(group),998*64)
+  const shape=mesh.geometry
+  assert.equal(shareInstances(group),1)
   assert.equal(mesh.count,2)
-  assert.equal(mesh.instanceMatrix.count,1001)
+  assert.notEqual(mesh.geometry,shape)
+  assert.equal(mesh.geometry.attributes.position,shape.attributes.position)
+  assert.equal(mesh.geometry.attributes.instanceW.data.array,mesh.instanceMatrix.array)
   assert.equal(mesh.instanceColor,colors)
   mesh.computeBoundingBox()
   assert.ok(mesh.boundingBox.equals(bounds))
@@ -32,16 +35,23 @@ test('WebGL batch capacity changes neither live instances nor bounds or colors',
   const read=new Matrix4()
   mesh.getMatrixAt(2,read)
   assert.ok(matrix.equals(read))
-  assert.equal(shareInstancePrograms(group),0)
+  assert.equal(shareInstances(group),0)
+  // A changed transform reaches the graphics chip, and another shape takes the mesh out of the group.
+  const {version}=mesh.geometry.attributes.instanceX.data
+  mesh.instanceMatrix.needsUpdate=true
+  assert.equal(mesh.geometry.attributes.instanceX.data.version,version+1)
+  assert.equal(mesh.uuid,'instances')
+  mesh.geometry=shape
+  assert.notEqual(mesh.uuid,'instances')
 })
 
-test('dynamic, empty and already attribute-backed batches keep their storage',()=>{
-  for(const count of [0,10,1001,2000]){
+test('moving and empty batches stay as they are',()=>{
+  for(const count of [0,10]){
     const mesh=new InstancedMesh(new BoxGeometry(),new MeshBasicMaterial(),count)
     if(count===10)mesh.instanceMatrix.setUsage(DynamicDrawUsage)
-    const original=mesh.instanceMatrix
-    assert.equal(shareInstancePrograms(mesh),0)
-    assert.equal(mesh.instanceMatrix,original)
+    const original=mesh.geometry
+    assert.equal(shareInstances(mesh),0)
+    assert.equal(mesh.geometry,original)
   }
 })
 
