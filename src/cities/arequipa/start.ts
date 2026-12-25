@@ -267,11 +267,23 @@ async function start({renderer,status,spawn,params}:CityContext) {
 
   // CORE_49. The page says that the player walks only when the game runs, at the end of this function.
   document.body.classList.remove('walking')
-  // A driver that took this long knows nothing of the game yet, and the crowd would stop the first steps.
-  // Let it arrive behind the loading card too, for 4 s at most. Later visits do not wait.
+  let streetsStarted=false,firstStreet=false
+  function prepareStreets(){
+    streetsStarted=true
+    return prepareStreet(async objects=>{
+      await rest()
+      if(walk.feet&&!(import.meta.env.DEV&&jumpQueued))await compile(objects)
+      firstStreet=true
+    },traffic?.carModel)
+      .catch(error=>console.warn('Preparación de las calles',error))
+  }
+  // A driver that took this long knows nothing of the game yet. The crowd would stop the first steps, and on
+  // WebGL 2 also the first material of the next streets. Let them get ready behind the loading card too, for 4 s at most. Later visits do not wait.
   if(await lighting.prepare()>2000){
     const start=performance.now()
-    while(!crowd&&performance.now()-start<4000){
+    const alone=detailed||!walk.feet
+    if(!alone)void prepareStreets()
+    while(!(crowd&&(alone||firstStreet))&&performance.now()-start<4000){
       await new Promise(requestAnimationFrame)
       residents.update(1/60,walk.feet??null,camera)
       lighting.render()
@@ -315,7 +327,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     }catch(error){console.warn('Memoria de las calles',error);data.sectors='failed'}
   }
   let marketStarted=false
-  let streetsStarted=false
   function tick(ms:number,drawn:()=>void) {
     if(walk.paused){
       policy.reset()
@@ -361,12 +372,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
       // Tour presets can jump directly into a draw whose WebGPU pipeline is
       // still being compiled. Warm both streets from the walking spawn only.
       if(walk.feet&&!streetsStarted){
-        streetsStarted=true
-        void prepareStreet(async objects=>{
-          await rest()
-          if(walk.feet&&!(import.meta.env.DEV&&jumpQueued))await compile(objects)
-        },traffic?.carModel)
-          .catch(error=>console.warn('Preparación de las calles',error))
+        void prepareStreets()
       }
       // Begin on the east approach. Preparing every skin at plaza spawn
       // extends background GPU allocations into otherwise stationary views.
