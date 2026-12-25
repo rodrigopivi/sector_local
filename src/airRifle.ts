@@ -114,12 +114,15 @@ export function airRifle(parent:Group){
     {at:[0,0,0],pole:[.86,-.78,.18],weight:1},
   ]
   const point=new Vector3(),dir=new Vector3()
-  let raised=0,kick=0
+  let raised=0,kick=0,ready=0
   function update(camera:PerspectiveCamera,dt:number,aim:boolean,side:number,quiet:boolean,reduced:boolean,blend=0){
     const root=gun.root
     gun.tip.visible=quiet
     raised=reduced?Number(aim):MathUtils.damp(raised,Number(aim),14,dt)
     kick=reduced?0:kick*Math.exp(-dt*19)
+    // The arms take hold of a new rifle in a fifth of a second (ANIM_12).
+    ready=reduced?1:Math.min(1,ready+dt/.2)
+    const hold=MathUtils.smoothstep(ready,0,1)
     optic.visible=blend>.68
     if(optic.visible){
       optic.scale.setScalar(Math.tan(camera.fov*Math.PI/360)/Math.tan(Math.PI/12))
@@ -145,8 +148,9 @@ export function airRifle(parent:Group){
       point.set(0,trigger?-.073:-.057,trigger?-.244:-.445)
         .applyQuaternion(root.quaternion).add(root.position).toArray(h.at)
       h.pole[0]=(trigger?.86:-.48)*side
+      h.weight=hold
     }
-    return {hands,raised,side,kick,pitch}
+    return {hands,raised,side,kick,pitch,hold}
   }
   return {...gun,optic,update,fire(){kick=1},dispose(){
     optic.removeFromParent()
