@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_17
 Priority: optional
-Owner: unassigned
+Owner: keeper
 Writes: tasks/evidence/MOD_18
 Blocked by: none
 
