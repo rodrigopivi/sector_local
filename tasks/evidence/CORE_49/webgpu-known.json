@@ -1,23 +1,13 @@
-{"what":"medians in ms","webgl":false,"known":true,"info":{"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":2.76,"thermal":"none","playing":false},"sum":{"main":
-{"control":5252,"steady":5253,"walk":66,"turn":55},"new":
-{"control":5219,"steady":5219,"walk":56,"turn":60}},"runs":{"main":[
-{"control":5202,"steady":6995,"walk":957,"turn":145,"long":[[[5735,251],[6038,957]],[]],"made":{"loading":{"at once":409,"Async":9},"walking":{"at once":23,"Async":6},"turning":{"Async":8,"at once":30}},"errors":[],"power":"charger"},
-{"control":5254,"steady":5254,"walk":69,"turn":54,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5253,"steady":5253,"walk":64,"turn":55,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5266,"steady":5266,"walk":70,"turn":54,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5252,"steady":5252,"walk":64,"turn":55,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5366,"steady":5366,"walk":64,"turn":48,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5252,"steady":5252,"walk":64,"turn":56,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5246,"steady":5246,"walk":66,"turn":55,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5248,"steady":5248,"walk":64,"turn":54,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
-{"control":5246,"steady":5246,"walk":69,"turn":54,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"}],"new":[
-{"control":5210,"steady":5210,"walk":56,"turn":49,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5217,"steady":5217,"walk":58,"turn":60,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5201,"steady":5201,"walk":56,"turn":60,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5219,"steady":5219,"walk":56,"turn":49,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5275,"steady":5275,"walk":50,"turn":48,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5213,"steady":5213,"walk":57,"turn":60,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5269,"steady":5269,"walk":50,"turn":59,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5252,"steady":5252,"walk":62,"turn":59,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5252,"steady":5252,"walk":49,"turn":60,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
-{"control":5198,"steady":5198,"walk":57,"turn":60,"long":[[],[]],"made":{"loading":{"Async":406,"at once":5},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"}]}}
+{"what":"medians in ms","webgl":false,"known":true,"info":{"browser":"Chrome 159.0.8154.113 headless","cpu":"Apple M4 Max","power":"charger","battery":100,"load":7.25,"thermal":"none","playing":false},"sum":{"main":
+{"control":5202,"steady":5202,"walk":77,"turn":55},"new":
+{"control":5182,"steady":5182,"walk":58,"turn":49}},"runs":{"main":[
+{"control":5202,"steady":5202,"walk":67,"turn":205,"long":[[],[[7651,205]]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5189,"steady":5189,"walk":77,"turn":54,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5180,"steady":5180,"walk":77,"turn":55,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5216,"steady":5216,"walk":65,"turn":56,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"},
+{"control":5224,"steady":5224,"walk":77,"turn":48,"long":[[],[]],"made":{"loading":{"at once":418,"Async":9},"walking":{"Async":37,"at once":3},"turning":{"at once":17}},"errors":[],"power":"charger"}],"new":[
+{"control":5182,"steady":5182,"walk":51,"turn":48,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5116,"steady":5116,"walk":58,"turn":49,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5142,"steady":5142,"walk":58,"turn":54,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5265,"steady":5265,"walk":57,"turn":59,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"},
+{"control":5191,"steady":5191,"walk":58,"turn":48,"long":[[],[]],"made":{"loading":{"Async":389,"at once":22},"walking":{"Async":41,"at once":4},"turning":{"at once":18}},"errors":[],"power":"charger"}]}}
