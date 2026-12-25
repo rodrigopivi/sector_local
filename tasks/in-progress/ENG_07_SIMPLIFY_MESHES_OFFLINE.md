@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: ENG_01
 Priority: optional
-Owner: unassigned
+Owner: smith
 Writes: tools/engine/meshes, tests/eng_07.test.mjs, tasks/evidence/ENG_07
 Blocked by: none
 
