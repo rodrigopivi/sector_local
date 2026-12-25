@@ -15,12 +15,12 @@ Part of the [modularization roadmap](../MODULARIZATION.md).
 
 ## Acceptance
 
-- [ ] Test coordinate round trips and adjacent sector seams.
-- [ ] Include a descending street and a bridge deck above another surface.
-- [ ] Record the origin and licence of everything that moved. No Arequipa data, photos, characters or story in the package.
-- [ ] Remove the old copy when its last user has moved.
-- [ ] Run npm test.
+- [x] Test coordinate round trips and adjacent sector seams.
+- [x] Include a descending street and a bridge deck above another surface.
+- [x] Record the origin and licence of everything that moved. No Arequipa data, photos, characters or story in the package.
+- [x] Remove the old copy when its last user has moved.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+24 December 2026, tested on `821ed8f`. [What was made and checks](../evidence/MOD_09/README.md).
