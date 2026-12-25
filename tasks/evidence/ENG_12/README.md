@@ -61,3 +61,7 @@ The edited bicycle is built by the same function as the plaza. Its points are wi
 - The editor knows fewer rules than the tests of the definitions, which also want a free walk beside each bicycle and a place in the furniture rows. Run them before accepting a patch.
 - Residents keep their own copy of the obstacles, so they do not avoid an edited bicycle until it is accepted.
 - No phone was measured.
+
+## Tests
+
+Full `npm test` at `6bbaa14`: 1,439 tests, 1,431 passed, 7 skipped, 1 failed: `ride a parked bicycle with the keyboard on WebGL 2`, which found the rider already `riding` where it expects `mounting`. Repeated alone in turns, it passed 8 of 8 on this card and 8 of 8 on `59e13ec`. The mounting clip lasts 0.8 s and the test asks for the phase in a second call after the key, so a pause between the two would explain it. That was not proven.
