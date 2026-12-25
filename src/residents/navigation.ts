@@ -10,9 +10,17 @@ export interface Point {readonly x:number,readonly z:number}
 export interface Avoid extends Point {readonly r:number}
 export interface Terrain {
   readonly ground:GroundSampler
-  /** Metres to the nearest solid. */
+  /** Metres to the nearest solid, or less. Never more, because walkable() trusts it for the way ahead. */
   readonly clear:(x:number,z:number)=>number
   readonly bounds:{readonly x0:number,readonly x1:number,readonly z0:number,readonly z1:number}
+}
+export interface Options {
+  /** Metres the ground may change between samples. */
+  readonly climb?:number
+  /** Cells to look at before giving up. */
+  readonly most?:number
+  /** How much a metre here counts: 1 on the best ground, more elsewhere. Without it all ground is equal. */
+  readonly cost?:(x:number,z:number)=>number
 }
 export interface Search {
   /** Look at up to n more cells. A path without its start, null when there is no way, or undefined while searching. */
@@ -32,13 +40,13 @@ export interface Navigation {
  * without looking at it.
  */
 export const ROOM=.32,WIDE=.5,CELL=.4,CLIMB=.09,SAMPLE=.1
-/** Metres to look for open ground and to cut a corner, and cells to look at before giving up. */
-const SNAP=1.3,CUT=.7,MOST=20000
+/** Metres to look for open ground and to cut a corner. */
+const SNAP=1.3,CUT=.7
 
-export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
+export function createNavigation({ground,clear,bounds}:Terrain,{climb=CLIMB,most=20000,cost:worth}:Options={}):Navigation {
   const {x0,z0}=bounds,nx=Math.floor((bounds.x1-x0)/CELL)+1,nz=Math.floor((bounds.z1-z0)/CELL)+1
   // Height of an open cell, NaN when closed. Read once.
-  const known=new Uint8Array(nx*nz),height=new Float32Array(nx*nz)
+  const known=new Uint8Array(nx*nz),height=new Float32Array(nx*nz),price=worth&&new Float32Array(nx*nz)
   const at=(i:number):Point=>({x:x0+(i%nx)*CELL,z:z0+Math.floor(i/nx)*CELL})
   function cell(x:number,z:number) {
     const u=Math.round((x-x0)/CELL),v=Math.round((z-z0)/CELL)
@@ -49,6 +57,7 @@ export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
       known[i]=1
       const p=at(i)
       height[i]=clear(p.x,p.z)>=WIDE?ground(p)??NaN:NaN
+      if(price)price[i]=worth(p.x,p.z)
     }
     return !Number.isNaN(height[i]!)
   }
@@ -56,22 +65,27 @@ export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
   function level(i:number,j:number) {
     const a=at(i),b=at(j)
     let last=height[i]!
-    if(Math.abs(height[j]!-last)>CLIMB)return false
+    if(Math.abs(height[j]!-last)>climb)return false
     for(const t of [.25,.5,.75]){
       const y=ground({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t})
-      if(y===undefined || Math.abs(y-last)>CLIMB)return false
+      if(y===undefined || Math.abs(y-last)>climb)return false
       last=y
     }
     return true
   }
   function walkable(a:Point,b:Point) {
     const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/SAMPLE))
-    let last=ground(a)
+    const pace=Math.hypot(b.x-a.x,b.z-a.z)/n
+    let last=ground(a),spare=0
     if(last===undefined)return false
     for(let i=1;i<=n;i++){
       const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n,y=ground({x,z})
-      if(y===undefined || Math.abs(y-last)>CLIMB || clear(x,z)<ROOM-.02)return false
+      if(y===undefined || Math.abs(y-last)>climb)return false
       last=y
+      // With this much room to spare the next steps cannot meet a solid either.
+      if((spare-=pace)>1e-6)continue
+      spare=clear(x,z)-(ROOM-.02)
+      if(spare<0)return false
     }
     return true
   }
@@ -94,7 +108,7 @@ export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
       let last=ground(a)
       for(let i=1;i<=n;i++){
         const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n,y=ground({x,z})
-        if(y===undefined || last===undefined || Math.abs(y-last)>CLIMB || clear(x,z)<Math.min(tight,ROOM)-.02)return false
+        if(y===undefined || last===undefined || Math.abs(y-last)>climb || clear(x,z)<Math.min(tight,ROOM)-.02)return false
         last=y
       }
       return true
@@ -126,13 +140,14 @@ export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
       return top[1]
     }
     push(0,start)
-    /** Straight over remembered cells. Cheap, so walkable() has the last word. */
+    /** Straight over remembered cells, and no dearer than the way found. Cheap, so walkable() has the last word. */
     function sees(a:Point,b:Point) {
       const n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/(CELL/2))
-      let last=height[cell(a.x,a.z)]!
+      let last=height[cell(a.x,a.z)]!,left=price?cost.get(cell(b.x,b.z))!-cost.get(cell(a.x,a.z))!+.001:Infinity
       for(let i=1;i<=n;i++){
         const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n,j=cell(x,z)
-        if(j<0 || !open(j) || Math.abs(height[j]!-last)>CLIMB || !free(x,z))return false
+        if(j<0 || !open(j) || Math.abs(height[j]!-last)>climb || !free(x,z))return false
+        if(price && (left-=Math.hypot(b.x-a.x,b.z-a.z)/n*price[j]!)<0)return false
         last=height[j]!
       }
       return true
@@ -167,7 +182,7 @@ export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
     }
     return {advance(n) {
       while(n-->0){
-        if(!heap.length || done.size>MOST)return null
+        if(!heap.length || done.size>most)return null
         const i=pop()
         if(done.has(i)){n++;continue}
         done.add(i)
@@ -177,7 +192,7 @@ export function createNavigation({ground,clear,bounds}:Terrain):Navigation {
           if(!du && !dv || u+du<0 || v+dv<0 || u+du>=nx || v+dv>=nz)continue
           const j=(v+dv)*nx+u+du
           if(done.has(j) || !open(j) || du && dv && !(open(i+du) && open(i+dv*nx)))continue
-          const p=at(j),step=CELL*Math.hypot(du,dv),g=here+step
+          const p=at(j),step=CELL*Math.hypot(du,dv),g=here+(price?step*price[j]!:step)
           if(g>=(cost.get(j)??Infinity) || !free(p.x,p.z))continue
           if(!level(i,j))continue
           cost.set(j,g);came.set(j,i)
