@@ -109,7 +109,7 @@ Inspect the [Cathedral and arcades](tasks/evidence/ENV_10/index.html) against th
 
 ## Plaza lighting
 
-Select **Amanecer**, **Tarde**, **Ocaso**, **Erupción** or **Noche** above the view controls to [compare lighting](tasks/evidence/ART_06/index.html). The camera stays in place as the light changes. With reduced motion enabled, the new state appears immediately. Choose **Torre y pileta** for a closer view of the dry night lighting. WebGL 2 uses the cheaper environment reflection path. Append `?reflections=low` to select it on WebGPU. See the [lighting report](tasks/evidence/ART_06/README.md). The eruption sequence remains separate.
+Select **Amanecer**, **Tarde**, **Ocaso**, **Erupción** or **Noche** above the view controls to [compare lighting](tasks/evidence/ART_06/index.html). The camera stays in place as the light changes. With reduced motion enabled, the new state appears immediately. Choose **Torre y pileta** for a closer view of the dry night lighting. WebGL 2 uses the cheaper environment reflection path. See the [lighting report](tasks/evidence/ART_06/README.md). The eruption sequence remains separate.
 
 Toggle **Lluvia** in **Tarde**, **Ocaso**, **Erupción** or **Noche**. Rain loads on demand and stays on between these presets. **Amanecer** restores dry weather. Choose **Catedral** for reflections or open the preview with `/?weatherAudit` to inspect the barriers at the four street corners. [Compare the night lighting, weather and barriers](tasks/evidence/ENV_18/index.html) or review the [cost and shelter checks](tasks/evidence/FX_04/README.md). Story triggers and audio remain pending.
 

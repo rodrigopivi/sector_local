@@ -48,8 +48,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   }
   await stage(2)
   status.textContent=text('Cargando la plaza…','Loading the plaza…')
-  const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem &&
-    params.get('reflections')!=='low'
+  const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
   const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,pilot?.stock,stage).catch(error=>{
     console.error(error)
