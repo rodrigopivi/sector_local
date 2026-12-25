@@ -2,7 +2,6 @@
 // import.meta.env.DEV, so production builds contain none of it. See README.md.
 import type { Scene, WebGPURenderer } from 'three/webgpu'
 import { WebGPUCoordinateSystem } from 'three/webgpu'
-import { createProgression, PARTS, SEALS, type Part } from '../progression'
 import { collisionLayout, createTraversal } from '../traversal'
 import { estimates } from '../plaza'
 import type { setupWalk } from '../walk'
@@ -11,13 +10,9 @@ import { colliderOverlay } from './colliders'
 import { godMode, type DamageGate } from './god'
 import { checkPlacement, type Placement } from './placement'
 import { frameStats } from './stats'
-import { memoryStorage } from './storage'
-export { memoryStorage }
-import { ITEM_LABELS, LIGHTS, OBJECTIVES, PLACEMENT_REASONS, SEAL_LABELS, SEAL_STATES } from './labels'
+import { PLACEMENT_REASONS } from './labels'
 
-export const API_VERSION=1
-/** Progression key for the isolated debug session. Held in memory only, never in Web Storage. */
-export const DEBUG_STORAGE_KEY='sector-zone-arequipa/progression/debug'
+export const API_VERSION=2
 
 type Walk=ReturnType<typeof setupWalk>
 export interface DebugContext{
@@ -52,7 +47,7 @@ const STYLE=`
 
 const round=(v:number)=>Math.round(v*1e4)/1e4
 
-/** Fixed jump targets outside the story spawns (ENV_46), plaza metres. */
+/** Fixed jump targets (ENV_46), plaza metres. */
 export const PLACES=Object.freeze({
   pasaje:Object.freeze({label:'Pasaje de la Catedral',x:0,z:-120.75,yaw:-Math.PI/2,
     note:'Centre of the lane behind the Cathedral, facing Calle San Francisco.'}),
@@ -108,7 +103,6 @@ export const PLACES=Object.freeze({
 export type Place=keyof typeof PLACES
 export interface PlaceResult{readonly place:Place,readonly placed:boolean,readonly placement:Placement}
 
-export interface JumpResult{readonly part:Part,readonly placed:boolean,readonly placement:Placement}
 export interface DebugApi{
   readonly version:number
   /** JSON-serialisable snapshot without timing, for repeatable comparisons. */
@@ -118,10 +112,7 @@ export interface DebugApi{
   open():boolean
   close():boolean
   toggle():boolean
-  jump(part:Part):JumpResult
-  retry():JumpResult
-  reset():JumpResult
-  /** Move the player to a fixed place without changing progression. */
+  /** Move the player to a fixed place. */
   go(place:Place):PlaceResult
   /** Get on the parked bicycle within reach (CORE_13). */
   mount():boolean
@@ -130,7 +121,6 @@ export interface DebugApi{
   /** The ridden bicycle, or null on foot. */
   bikeState():BikeState|null
   defaults():DebugState
-  dispatch(event:unknown):{status:string,reason?:string|null,part?:Part,input?:unknown}
   setGod(on:boolean):ReturnType<ReturnType<typeof godMode>['status']>
   setPerf(on:boolean):boolean
   setColliders(on:boolean):boolean
@@ -143,8 +133,6 @@ export interface DebugApi{
 /** Shape returned by state(). */
 export interface DebugState{
   version:number,menu:{open:boolean},
-  progression:{part:Part,objective:string,inventory:string[],seals:Record<string,string>,mood:{light:string,tremor:number,ash:number},triggers:string[],complete:boolean,storage:'memory'},
-  location:{spawn:{x:number,y:number,z:number,yaw:number},verified:boolean,note:string,placeable:boolean,reason:string|null},
   player:{x:number,y:number,z:number,yaw:number,airborne:boolean}|null,
   walking:boolean,paused:boolean,
   god:{enabled:boolean,protecting:boolean,gates:string[]},
@@ -163,15 +151,12 @@ export function installDebug(context:DebugContext):DebugApi{
 
   const controller=new AbortController()
   const signal=controller.signal
-  const storage=memoryStorage()
-  const progression=createProgression({storage,config:{storageKey:DEBUG_STORAGE_KEY}})
   const god=godMode()
   const stats=frameStats()
   const layoutBlocks=collisionLayout(estimates.bays,estimates.floor).blocks
   const colliders=colliderOverlay(scene,()=>dev.player?.blocks??layoutBlocks)
   const backend=renderer.coordinateSystem===WebGPUCoordinateSystem?'WebGPU':'WebGL 2'
-  const counts={opened:0,closed:0,jumps:0,teleports:0,keysBlocked:0,pointersBlocked:0}
-  let lastPlacement:Placement|undefined
+  const counts={opened:0,closed:0,teleports:0,keysBlocked:0,pointersBlocked:0}
   let perfVisible=false,lastFrame:number|undefined,lastHud=0
 
   const style=document.createElement('style')
@@ -183,11 +168,6 @@ export function installDebug(context:DebugContext):DebugApi{
   panel.setAttribute('role','dialog')
   panel.setAttribute('aria-label','Herramientas de depuración')
   panel.innerHTML=`<h2>Depuración <kbd>\` cerrar</kbd></h2>
-    <fieldset><legend>Parte</legend>
-      ${PARTS.map(p=>`<button data-part="${p}" aria-pressed="false">${p}</button>`).join('')}
-      <button data-act="retry">Reintentar</button><button data-act="reset">Nueva partida</button>
-      <small>Sesión aislada en memoria. No toca la partida guardada.</small>
-    </fieldset>
     <fieldset><legend>Lugares</legend>
       ${Object.entries(PLACES).map(([k,p])=>`<button data-place="${k}">${p.label}</button>`).join('')}
     </fieldset>
@@ -217,34 +197,10 @@ export function installDebug(context:DebugContext):DebugApi{
     if(!b)return dev.ride.near?'a mano: '+dev.ride.near+' (E subir)':'a pie'
     return `${b.bike} · ${(b.speed*3.6).toFixed(1)} km/h · ${Math.round(b.cadence)} rpm · ${b.surface}`+(b.phase==='riding'?'':' · '+b.phase)
   }
-  function location(){
-    const spawn=progression.spawn
-    const placement=checkPlacement(spawn,estimates)
-    const meta=progression.config.spawns[progression.part]
-    return {spawn,placement,verified:meta.verified,note:meta.note}
-  }
   function render(){
-    const s=progression.state
-    for(const b of panel.querySelectorAll<HTMLButtonElement>('[data-part]'))
-      b.setAttribute('aria-pressed',String(Number(b.dataset.part)===s.part))
-    const {placement,verified}=location()
-    const mood=progression.mood
-    const where=placement.ok?(verified?'verificada':'provisional'):'no disponible'
-    const rows:[string,string][]=[
-      ['Parte',String(s.part)+(s.complete?' · completada':'')],
-      ['Objetivo',OBJECTIVES[progression.objective]],
-      ['Inventario',s.inventory.map(i=>ITEM_LABELS[i]).join(', ')||'vacío'],
-      ['Sellos',SEALS.map(k=>SEAL_LABELS[k]+' '+SEAL_STATES[s.seals[k]]).join(' · ')],
-      ['Ambiente',LIGHTS[mood.light]+` · temblor ${mood.tremor} · ceniza ${mood.ash}`],
-      ['Ubicación',where+(placement.ok?'':' · '+PLACEMENT_REASONS[placement.reason])],
-      ['Bicicleta',bikeText()],
-    ]
-    stateList.replaceChildren(...rows.flatMap(([k,v])=>{
-      const dt=document.createElement('dt'),dd=document.createElement('dd')
-      dt.textContent=k;dd.textContent=v
-      if(k==='Ubicación' && !placement.ok)dd.className='warn'
-      return [dt,dd]
-    }))
+    const dt=document.createElement('dt'),dd=document.createElement('dd')
+    dt.textContent='Bicicleta';dd.textContent=bikeText()
+    stateList.replaceChildren(dt,dd)
     const g=god.status()
     tool('god').checked=g.enabled
     godNote.textContent=!g.enabled?'Desactivado.':g.protecting?'Protege: '+g.gates.join(', ')+'.':
@@ -255,23 +211,12 @@ export function installDebug(context:DebugContext):DebugApi{
     colliderNote.textContent=colliders.visible?colliders.count+' bloques de traversal.ts (solo visual).':''
   }
 
-  // Teleport only when the live traversal accepts the spawn.
-  function place(){
-    const {spawn,placement}=location()
-    lastPlacement=placement
-    if(!placement.ok){say(`Parte ${progression.part}: `+PLACEMENT_REASONS[placement.reason]);return false}
-    dev.place(spawn.x,spawn.z,spawn.yaw)
-    counts.teleports++
-    say(`Parte ${progression.part}: trasladado a (${spawn.x}, ${spawn.z}) · ubicación provisional.`)
-    return true
-  }
-  // A place uses the same live check as a Part spawn, at the floor traversal computes.
+  // Teleport only when the live traversal accepts the place, at the floor it computes.
   function go(place:Place){
     const target=PLACES[place]
     if(!target)throw new RangeError('Unknown place '+String(place))
     const y=createTraversal(estimates.bays,estimates.floor,{x:target.x,z:target.z}).feet.y
     const placement=checkPlacement({x:target.x,y,z:target.z},estimates)
-    lastPlacement=placement
     let placed=false
     if(!placement.ok)say(`${target.label}: `+PLACEMENT_REASONS[placement.reason])
     else{
@@ -282,26 +227,6 @@ export function installDebug(context:DebugContext):DebugApi{
     }
     render()
     return {place,placed,placement}
-  }
-  function jump(part:Part){
-    if(!PARTS.includes(part))throw new RangeError('Unknown Part '+String(part))
-    progression.jumpTo(part)
-    counts.jumps++
-    const placed=place()
-    render()
-    return {part,placed,placement:lastPlacement!}
-  }
-  function retry(){
-    progression.retry()
-    const placed=place()
-    render()
-    return {part:progression.part,placed,placement:lastPlacement!}
-  }
-  function reset(){
-    progression.newGame()
-    const placed=place()
-    render()
-    return {part:progression.part,placed,placement:lastPlacement!}
   }
   function setGod(on:boolean){god.set(!!on);render();return god.status()}
   function setPerf(on:boolean){
@@ -327,7 +252,7 @@ export function installDebug(context:DebugContext):DebugApi{
     panel.hidden=false
     counts.opened++
     render()
-    panel.querySelector<HTMLButtonElement>(`[data-part="${progression.part}"]`)!.focus()
+    panel.querySelector<HTMLButtonElement>('[data-place]')!.focus()
     return true
   }
   function close(){
@@ -345,10 +270,7 @@ export function installDebug(context:DebugContext):DebugApi{
   panel.addEventListener('click',e=>{
     const target=(e.target as Element).closest('button')
     if(!target)return
-    if(target.dataset.part)jump(Number(target.dataset.part) as Part)
-    else if(target.dataset.act==='retry')retry()
-    else if(target.dataset.act==='reset')reset()
-    else if(target.dataset.place)go(target.dataset.place as Place)
+    if(target.dataset.place)go(target.dataset.place as Place)
   },{signal})
   panel.addEventListener('change',e=>{
     const input=e.target as HTMLInputElement
@@ -408,16 +330,11 @@ export function installDebug(context:DebugContext):DebugApi{
   }
 
   function state():DebugState{
-    const s=progression.state
-    const {spawn,placement,verified,note}=location()
     const p=dev.player
     const g=god.status()
     return {
       version:API_VERSION,
       menu:{open:isOpen()},
-      progression:{part:s.part,objective:progression.objective,inventory:[...s.inventory],seals:{...s.seals},
-        mood:{...progression.mood},triggers:[...s.triggers],complete:s.complete,storage:'memory'},
-      location:{spawn:{...spawn},verified,note,placeable:placement.ok,reason:placement.ok?null:placement.reason},
       player:p?{x:round(p.feet.x),y:round(p.feet.y),z:round(p.feet.z),yaw:round(dev.yaw),airborne:p.airborne}:null,
       walking:!!p,paused:walk.paused,
       god:{enabled:g.enabled,protecting:g.protecting,gates:[...g.gates]},
@@ -431,7 +348,7 @@ export function installDebug(context:DebugContext):DebugApi{
     return {...stats.summary(),backend,drawCalls:r.drawCalls,triangles:r.triangles,geometries:m.geometries,textures:m.textures,
       width:c.width,height:c.height,pixelRatio:renderer.getPixelRatio(),measuring:perfVisible,headless:navigator.webdriver===true}
   }
-  /** Turn every tool off and close the menu. Progression is left alone. */
+  /** Turn every tool off and close the menu. */
   function defaults(){
     close();setGod(false);setPerf(false);setColliders(false);say('')
     return state()
@@ -449,12 +366,10 @@ export function installDebug(context:DebugContext):DebugApi{
     version:API_VERSION,
     state,perf,
     open,close,toggle,
-    jump,retry,reset,go,defaults,
+    go,defaults,
     mount:()=>{const ok=dev.ride.mount();render();return ok},
     dismount:()=>dev.ride.dismount(),
     bikeState:()=>dev.ride.state,
-    /** Send a validated CORE_04 story event to the debug session. */
-    dispatch:(event:unknown)=>{const r=progression.dispatch(event);render();return r.status==='queued'?r:{status:r.status,reason:'reason' in r?r.reason:null,part:progression.part}},
     setGod,setPerf,setColliders,
     attachDamageGate:(gate:DamageGate)=>{const detach=god.attach(gate);render();return ()=>{detach();render()}},
     counts:()=>({...counts}),

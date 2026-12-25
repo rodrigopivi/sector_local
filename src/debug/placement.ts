@@ -22,13 +22,13 @@ export function clearance(x:number,z:number,blocks:readonly Block[]){
 
 /**
  * Check a spawn against the live traversal rules before teleporting. The
- * point must be on built ground (not the fictional tunnels), clear of every
+ * point must be on built ground, clear of every
  * collider by the capsule radius and at the floor height traversal computes.
  */
 export function checkPlacement(spawn:{x:number,y:number,z:number},layout:Layout):Placement{
   const {x,y,z}=spawn
   if(![x,y,z].every(Number.isFinite))return {ok:false,reason:'invalid',detail:'non-finite coordinates'}
-  // The west approach lies below the plaza datum. Still reject tunnel spawns.
+  // The west approach lies below the plaza datum. Still reject points under it.
   if(y< -.02 && y<(catalinaFloor(x,z)??marketFloor(x,z,y)??0)-.02)return {ok:false,reason:'below-ground',detail:'y '+y+' m is below the built pavement'}
   const probe=createTraversal(layout.bays,layout.floor,{x,z})
   const gap=clearance(x,z,probe.blocks)
