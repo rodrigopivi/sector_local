@@ -34,9 +34,19 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 - A missing height is `undefined`, never zero. `fillGaps` makes heights up only when asked, within a distance, and marks them.
 - Readers take text you already have: GeoJSON, and grids in the Esri ASCII format. They load nothing.
 
+## Streets
+
+`buildStreets(streets)` takes lines with widths and gives floors, kerbs and steps, walking paths, the edges where lots begin, and crossings.
+
+- **Streets meet where they share a point of their lines, height included.** A bridge that passes above shares none, so nobody walks onto it.
+- Sidewalks come down to the road at crossings and stairs. Corners join them.
+- Stairs take the whole width of a street. `reachable` finds what one can get to, also without stairs, above a width or below a slope.
+- Refused, with the place: streets that meet at less than 15°, parts too short for their crossings, stairs in a bend or in a crossing.
+
 ## Origin of the code
 
 | File | From | Licence |
 |---|---|---|
 | `src/index.ts`, `src/units.ts`, `src/frames.ts`, `src/line.ts`, `src/floors.ts`, `src/sectors.ts` | Written here (MOD_09), after the conventions of the game | Own work |
 | `src/terrain.ts`, `src/maps.ts` | Written here (MOD_10). The length of a degree uses the usual series for the WGS 84 ellipsoid | Own work |
+| `src/streets.ts` | Written here (MOD_11) | Own work |
