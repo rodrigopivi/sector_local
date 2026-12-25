@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENG_01
 Priority: optional
 Owner: profiler
-Writes: src/engine/spatial, src/traversal.ts, src/pedestrians.ts, src/chili/layout.ts, src/bolivar/net.ts, tests/eng_06.test.mjs, tasks/evidence/ENG_06
+Writes: src/engine/spatial, src/traversal.ts, src/pedestrians.ts, src/vehicles/bicycle.ts, src/chili/layout.ts, src/bolivar/net.ts, tests/eng_06.test.mjs, tasks/evidence/ENG_06
 Blocked by: none
 
 ## Outcome
