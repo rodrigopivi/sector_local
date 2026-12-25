@@ -1,12 +1,13 @@
 // MOD_16. Lists every file a package would give away, with its origin, and refuses what must not leave the project.
 //   node tools/modules/rights.mjs [ROOT] [--json]
-// Looks at both ways to pack: `npm pack` in the folder of the package, and the built file of pack.mjs.
+// Looks at everything that lies in the folder of the package, and at the file pack.mjs makes of it, which is what leaves.
+// Without ROOT it looks at its own checkout, wherever it is started.
 // The origins are written by hand in origins.json. Nothing is published. Facts, not legal advice.
 import {execFileSync} from 'node:child_process'
 import {existsSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {basename,dirname,join,resolve} from 'node:path'
-import {pathToFileURL} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
 import {GAME,boundaries,imports} from './boundaries.mjs'
 import {pack} from './pack.mjs'
 import {packages} from './packages.mjs'
@@ -15,6 +16,8 @@ const KINDS=/(\.d\.ts|\.ts|\.js|\.mjs|\.json|\.md)$/,CODE=/\.(ts|js|mjs)$/
 /** Streets, places, factions and story of the game, besides the words of boundaries.mjs. */
 const STORY=/sector zone|chachani|pichu|tuturutu|serenazgo|\bcupos?\b|bolognesi|ugarte|jerusal[eé]n|san agust[ií]n|san francisco|la marina|puente grau|cruz verde|\bzela\b|la compa[nñ][ií]a/i
 const FORBIDDEN=[
+  [/\b[A-Z]{2,5}_\d\d\b/,'names a card of the project'],
+  [/\b(?:src\/generative|tasks|tests|tools|references|packages)\/\w/,'names a place of the repository'],
   [GAME,'names the game'],[STORY,'names a place or the story of the game'],
   [/-16\.[34]\d{2,}|-71\.5\d{2,}/,'has coordinates of the city'],
   [/\/Users\/|\/home\/\w|[A-Z]:\\Users\\|file:\/\/\/|\.codex\//,'has a private path'],
@@ -46,18 +49,17 @@ function copied(root,texts){
   return found
 }
 
-const npm=(args,cwd)=>JSON.parse(execFileSync('npm',['pack','--json','--ignore-scripts','--offline',...args],{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}))[0]
-/** What leaves: {way, name, bytes}. */
+/** {way, name, bytes}. `folder`: beside the package, so it could leave by mistake. `built`: what leaves. */
 function contents(p,root,release){
-  const made=npm(['--dry-run'],p.dir),out=made.files.map(f=>({way:'folder',name:f.path,bytes:readFileSync(join(p.dir,f.path))}))
-  if(!release)return {files:out,bundled:made.bundled}
+  const out=below(p.dir,/./).map(f=>f.slice(p.dir.length+1)).filter(f=>!/(^|\/)(node_modules\/|\.DS_Store$)/.test(f)).sort().map(name=>({way:'folder',name,bytes:readFileSync(join(p.dir,name))}))
+  if(!release)return out
   const dir=mkdtempSync(join(tmpdir(),'rights-'))
   try{
     execFileSync('tar',['-xzf',pack(p.name,dir,root),'-C',dir])
     const at=join(dir,'package')
     for(const file of below(at,/./).sort())out.push({way:'built',name:file.slice(at.length+1),bytes:readFileSync(file)})
   }finally{rmSync(dir,{recursive:true,force:true})}
-  return {files:out,bundled:made.bundled}
+  return out
 }
 /** The file somebody wrote behind a built one. */
 const written=name=>name.replace(/^dist\/(.*?)(\.d\.ts|\.js)$/,'src/$1.ts')
@@ -71,8 +73,8 @@ export function rights(root,{release=true,origins=JSON.parse(readFileSync(join(r
   // Names of contributors are personal. They are asked from git and never written down here.
   let people=[];try{people=[...new Set(execFileSync('git',['log','--format=%an%n%ae'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).split('\n').filter(n=>n.length>3))]}catch{}
   for(const p of all){
-    const known=origins.packages?.[p.name]??{},{files:packed,bundled}=contents(p,root,release),used=new Set()
-    if(bundled?.length)problems.push(`${p.name} carries other packages: ${bundled.join(', ')}`)
+    const known=origins.packages?.[p.name]??{},packed=contents(p,root,release),used=new Set()
+    if(p.manifest.bundleDependencies||p.manifest.bundledDependencies)problems.push(`${p.name} carries other packages`)
     for(const {way,name,bytes} of packed){
       const file=`${p.name}/${name}`,say=m=>problems.push(`${file} (${way}) ${m}`),source=written(name),origin=known[source],text=bytes.toString('utf8')
       used.add(source)
@@ -82,7 +84,10 @@ export function rights(root,{release=true,origins=JSON.parse(readFileSync(join(r
       if(!KINDS.test(name)){say('is of a kind that is never packed');continue}
       if(bytes.includes(0)||!Buffer.from(text).equals(bytes)){say('is not text');continue}
       if(way==='folder'||name.startsWith('dist/'))texts.push({file,text})
-      for(const [word,message] of FORBIDDEN){const hit=word.exec(text);if(hit)say(`${message}, line ${text.slice(0,hit.index).split('\n').length}`)}
+      // The manifest in the folder has a script that never leaves.
+      const read=way==='folder'&&name==='package.json'?text.replace(/"scripts": \{[^}]*\}/,m=>m.replace(/[^\n]/g,' ')):text
+      for(const [word,message] of FORBIDDEN){const hit=word.exec(read);if(hit)say(`${message}, line ${text.slice(0,hit.index).split('\n').length}`)}
+      if(name.endsWith('.md'))for(const [,to] of text.matchAll(/\]\(([^)#\s]+)/g))if(!/^https:\/\//.test(to)&&!packed.some(f=>f.way===way&&(f.name===join(dirname(name),to)||f.name.startsWith(join(dirname(name),to)+'/'))))say(`links to ${to}, which is not packed`)
       if(people.some(n=>text.includes(n)))say('names a contributor')
       if(!CODE.test(name))continue
       const uses={...p.manifest.dependencies,...p.manifest.peerDependencies,...p.manifest.optionalDependencies}
@@ -114,7 +119,7 @@ export function rights(root,{release=true,origins=JSON.parse(readFileSync(join(r
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const args=process.argv.slice(2),root=resolve(args.find(a=>!a.startsWith('--'))??'.'),r=rights(root)
+  const args=process.argv.slice(2),root=resolve(args.find(a=>!a.startsWith('--'))??join(dirname(fileURLToPath(import.meta.url)),'../..')),r=rights(root)
   if(args.includes('--json'))console.log(JSON.stringify(r,null,1))
   else{
     for(const f of r.files)console.log(`${f.package}  ${f.way.padEnd(6)}  ${f.name.padEnd(22)} ${String(f.bytes).padStart(6)}  ${f.origin?.from??'?'}`)

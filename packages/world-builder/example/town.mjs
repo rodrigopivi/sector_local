@@ -1,5 +1,6 @@
 // Builds the invented town beside this file: node town.mjs [SEED]
-import {readFileSync} from 'node:fs'
+import {readFileSync,realpathSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import {readPack} from 'gen-core'
 import {buildWorld,worldKinds} from 'world-builder'
 
@@ -11,7 +12,7 @@ export function build({head,files:content}=files()) {
   const {pack,diagnostics}=readPack(head,content,worldKinds)
   return pack?buildWorld(pack):{world:undefined,diagnostics}
 }
-if (process.argv[1]===new URL(import.meta.url).pathname) {
+if (process.argv[1] && realpathSync(process.argv[1])===fileURLToPath(import.meta.url)) {
   const town=files()
   if (process.argv[2]) town.head.seed=Number(process.argv[2])
   const {world,diagnostics}=build(town)

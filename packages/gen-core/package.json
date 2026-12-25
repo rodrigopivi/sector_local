@@ -8,5 +8,13 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "example",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "prepack": "node ../../tools/modules/pack.mjs --refuse"
   }
 }
