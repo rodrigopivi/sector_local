@@ -39,7 +39,7 @@ Sources: [CORE_43](evidence/CORE_43/README.md), [DCC_27](evidence/DCC_27/README.
 
 The [engine roadmap](ENGINE_IMPROVEMENTS.md) now leads. ENG_01 takes in the measurements of CORE_42 and CORE_44. La Marina waits until after the clean-up MOD_20.
 
-1. [CORE_43](todo/CORE_43_HIDE_THE_CHANGE_OF_HOUSE_DETAIL.md): run the full tests and the lap on both renderers. Its code is in main without them. Needs the charger and a computer nobody is playing on.
+1. Done: [CORE_43](done/CORE_43_HIDE_THE_CHANGE_OF_HOUSE_DETAIL.md), full tests and both laps.
 2. [CORE_44](todo/CORE_44_MEASURE_DETAIL_AND_SMOOTHING.md): fill the table, also while riding, and try it on a phone.
 3. [CORE_42](todo/CORE_42_FIND_THE_PAUSE_AT_THE_FIRST_STEP.md): the half second pause at the first step.
 4. [ENV_91](todo/ENV_91_LIGHT_LA_MARINA_AND_WET_ITS_ROAD.md): lamps and a wet road on La Marina.

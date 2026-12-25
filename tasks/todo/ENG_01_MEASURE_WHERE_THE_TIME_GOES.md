@@ -17,6 +17,7 @@ Part of the [engine roadmap](../ENGINE_IMPROVEMENTS.md).
 
 - [ ] Identify the dominant stalls and establish budgets before trialing replacements.
 - [ ] Deliver traces and a ranked list of causes with confidence levels.
+- [ ] Repeat the WebGL 2 lap of CORE_43 at least five times against the version before, and name its frames over 100 ms.
 - [ ] Run npm test.
 
 ## Evidence and handoff

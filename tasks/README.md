@@ -12,7 +12,9 @@ The optional [Blender workflow](BLENDER.md) begins with DCC_01 and DCC_02. These
 
 [Speed, memory and steady pictures](OPTIMIZATION.md) keeps the state of the optimizations, their measurements and the next steps. Paused since 24 December 2026.
 
-**Current priority:** [engine improvements](ENGINE_IMPROVEMENTS.md) (ENG) and [modularization](MODULARIZATION.md) (MOD), accepted on 24 December 2026. Order: CORE_43, ENG_01 with MOD_01, the clean-up MOD_19–20 with MOD_02, ENG_06, ENG_07 and ENG_11, then the core library, workers and WASM, the world builder, gameplay and editor, and publication.
+[Files kept outside version control](LOCAL_FILES.md) lists what stays in `qa-output/` and why.
+
+**Current priority:** [engine improvements](ENGINE_IMPROVEMENTS.md) (ENG) and [modularization](MODULARIZATION.md) (MOD), accepted on 24 December 2026. Order: ENG_01 with MOD_01, the clean-up MOD_19–20 with MOD_02, ENG_06, ENG_07 and ENG_11, then the core library, workers and WASM, the world builder, gameplay and editor, and publication.
 
 The [GEO roadmap](GEOGRAPHY.md) starts with GEO_01, a source audit for the northern downtown pilot. It can proceed independently of QA_32.
 
