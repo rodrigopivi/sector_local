@@ -18,7 +18,7 @@ import { estimates } from './plaza'
 import { registerWalk } from './debug/hooks'
 import { createRideControl } from './rideControl'
 
-export interface Encounter {
+interface Encounter {
   spawn:{x:number,z:number}
   obstacles:Block[]
   interact:()=>boolean
@@ -68,12 +68,6 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   let message=''
   function translated(value:string){
     switch(value){
-      case 'Saludar':return text(value,'Greet')
-      case 'Inspeccionar':return text(value,'Inspect')
-      case 'Saludo completado · Mercaderes':return text(value,'Greeting complete · Mercaderes')
-      case 'Bicicleta del comerciante · Mercaderes':return text(value,'Shopkeeper’s bicycle · Mercaderes')
-      case 'Acércate al comerciante para saludar':return text(value,'Approach the shopkeeper to say hello')
-      case 'Acércate de frente al comerciante.':return text(value,'Approach the shopkeeper from the front.')
       case 'Frena del todo para bajarte.':return text(value,'Stop completely to dismount.')
       case 'Abrir puerta':return text(value,'Open door')
       case 'Cerrar puerta':return text(value,'Close door')

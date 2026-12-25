@@ -20,7 +20,7 @@ import type {Look} from '../residentLooks'
 // Any request may arrive mid-turn or mid-step: springs carry velocity over
 // and a lifted foot always finishes its step.
 
-export interface ResidentSpec {
+interface ResidentSpec {
   readonly id:string
   /** Feet on the ground, facing −Z at yaw 0. */
   readonly transform:{readonly x:number,readonly y:number,readonly z:number,readonly yaw:number}
