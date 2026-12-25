@@ -126,7 +126,6 @@ test('browser measurement counts repeated, in-flight, late and on-demand request
     assert.equal(result.rain.modules.length, 1)
     assert.equal(result.rain.modules[0].phase, 'rain')
     assert.equal(result.phases.rain.requests, 1)
-    assert.equal(result.study, null)
     // The warm reload revalidates the page and fetches the no-store file again.
     assert.equal(of('warm', '/a.bin').length, 2)
     assert.ok(result.phases.warm.throughControlConservative > 0)

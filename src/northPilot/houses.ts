@@ -34,7 +34,7 @@ const balcony=kit as unknown as Readonly<Record<'foot'|'cap'|'shaft'|'baluster'|
 const bar:Form={...cube,position:cube.position.map((v,i)=>i%3===0?v*.034:i%3===1?v+.5:v*.03+.006)}
 const parts={...balcony,baluster:{...balcony.baluster,simple:bar},scallop:{...balcony.scallop,simple:faces(balcony.scallop,3e-4)}}
 const honey=0x87553a,pale=0xcfa68c
-/** DCC_15. The doorways of references/doorways, modelled in Blender. The file also holds a fluted shaft and two capitals, now without a user. */
+/** DCC_15. The doorways of references/doorways, modelled in Blender. */
 const modelledParts=doorKit as unknown as Readonly<Record<'leafA'|'leafB'|'guardL'|'guardR',Form>>
 const doorParts={...modelledParts,leafA:{...modelledParts.leafA,simple:faces(modelledParts.leafA,12e-4)},
   leafB:{...modelledParts.leafB,simple:faces(modelledParts.leafB,12e-4)}}

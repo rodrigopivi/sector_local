@@ -16,7 +16,7 @@ devices, motion and remaining limitations.
 
 ## Inputs and scope
 
-[Original Blender recipe](../../../assets-source/blender/architecture/sanFrancisco/portal.py)
+Original Blender recipe `assets-source/blender/architecture/sanFrancisco/portal.py` (removed by MOD_21, still in git at `a155cd4`)
 and [asset manifest](../../../content/assets/sanFrancisco/portal.json).
 No imported artwork, images or downloaded models. Recipe source at 2a6d704.
 Blender 4.5.18 LTS, build 4b433dc91dcc, deterministic geometry without

@@ -1,15 +1,13 @@
 """DCC_15. Parts of two ordinary stone doorways, after the photographs in references/doorways.
 
-  a   cruz-verde.jpg      raised panels, fluted pilasters, a capital with a row of eggs
-  b   san-francisco.jpg   three square panels with corner rosettes, plain pilasters
+  a   cruz-verde.jpg      raised panels
+  b   san-francisco.jpg   three square panels with corner rosettes
 
 Original geometry. Both photographs are by Pitxiquin (CC BY-SA 4.0) and are not
 used as textures. Sizes are read off them, with a door 2 m wide as the scale.
 The people in the second one agree with it.
 
   leafA, leafB   one leaf, 1 m wide and 3.1 m high, x from the middle, to be stretched
-  fluted         shaft 1 m high and 38 cm wide, to be stretched
-  capA, capB     capitals, 34 cm and 46 cm high
   guardL, guardR sloped stones at the feet of the two jambs
 
 Run by tools/blender/kit/build.mjs.
@@ -67,40 +65,6 @@ for y0, y1 in [(.2, 1), (1.08, 1.84), (2.07, 2.88)]:
         for x in (-.33, .33):
             leaf.rosette(x, y, .06)
 part('leafB', leaf.points, leaf.faces)
-
-# Five flutes between two plain edges.
-line = [(-.19, 0), (-.19, .09), (-.155, .09)]
-for i in range(5):
-    x = -.13+.065*i
-    line += [(x-.022, .09), (x-.012, .073), (x+.012, .073), (x+.022, .09)]
-line += [(.155, .09), (.19, .09), (.19, 0)]
-n = len(line)
-part('fluted', [(x, y, z) for y in (0, 1) for x, z in line], [[i, i+1, n+i+1, n+i] for i in range(n-1)])
-
-
-def capital(name, profile, extra=None):
-    """Profile (y, half width, depth), wrapped round the front and both sides."""
-    relief = Relief()
-    points = [p for y, w, d in profile for p in [(-w, y, 0), (-w, y, d), (w, y, d), (w, y, 0)]]
-    m = len(profile)
-    relief.add(points, [[4*k+i, 4*k+i+1, 4*k+5+i, 4*k+4+i] for k in range(m-1) for i in range(3)]+[[4*m-4+i for i in range(4)]])
-    if extra:
-        extra(relief)
-    part(name, relief.points, relief.faces)
-
-
-def eggs(relief):
-    for i in range(5):
-        x, r = -.148+.074*i, .03
-        ring = [(x-r, .17), (x-r, .1), (x, .068), (x+r, .1), (x+r, .17)]
-        points = [(a, b, .12) for a, b in ring]+[(x, .125, .152)]
-        relief.add(points, [[k, (k+1) % 5, 5] for k in range(5)])
-
-
-capital('capA', [(0, .19, .09), (0, .205, .105), (.03, .205, .105), (.03, .19, .095), (.05, .19, .1), (.17, .205, .13), (.17, .22, .145),
-                 (.205, .22, .145), (.23, .24, .165), (.27, .255, .18), (.27, .265, .19), (.34, .265, .19)], eggs)
-capital('capB', [(0, .2, .09), (0, .215, .105), (.025, .215, .105), (.025, .2, .09), (.14, .2, .09), (.14, .215, .11), (.18, .23, .125), (.18, .24, .135),
-                 (.24, .27, .165), (.3, .28, .175), (.3, .3, .195), (.37, .3, .195), (.37, .26, .155), (.46, .26, .155)])
 
 # A low stone that keeps wheels off the jamb. It leans back into the opening.
 stone = [(0, 0, .06), (.2, 0, .02), (.2, 0, -.3), (0, .3, .035), (.06, .3, .02), (.06, .3, -.3), (0, .3, -.3)]
