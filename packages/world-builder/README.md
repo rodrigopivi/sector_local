@@ -52,6 +52,15 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 - Known things that disagree with each other or with a street are listed as `conflicts`. Nothing is cut to fit.
 - A corner belongs to the side that comes first. Change the order of `sides` to change it.
 
+## Houses
+
+A `Style` is data: storeys, sizes of doors, windows and shop windows, walls. `designHouse` picks from the styles and gives a plan of openings. `placeHouse` puts it on a lot.
+
+- **A rule changes only what it names.** An author can set the style, storeys, height, wall, door and each opening by its ID (`wall/storey/bay`), or put a `model` such as a landmark in its place. All other choices stay the same.
+- **Floors are level on a falling street.** The main door decides the height. Windows the ground would cover, and doors with too high a step, are left out and listed in `dropped`.
+- An opening with a `name`, for a mission or a person, is never left out silently: the house is refused instead.
+- `solid` is the closed outline that blocks the way. `doors` have a place on the sidewalk to walk in from.
+
 ## Origin of the code
 
 | File | From | Licence |
@@ -61,3 +70,4 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 | `src/streets.ts` | Written here (MOD_11) | Own work |
 | `src/areas.ts` | Written here (MOD_12). Clipping after Sutherland and Hodgman (1974) | Own work |
 | `src/blocks.ts` | Written here (MOD_12), with the rules of GEO_06 for free fronts, widths and depths | Own work |
+| `src/houses.ts`, `src/frontage.ts` | Written here (MOD_13), after the rules of GEO_07 and GEN_13 for bays, main doors and level thresholds | Own work |
