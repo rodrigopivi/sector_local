@@ -2,18 +2,29 @@
 
 Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority. Treat the [master design](GAME_DESIGN_PLAN.md) as authoritative for gameplay, locations, mission order, climate and rewards. It supersedes conflicting project rules, prototype cards and historical reviews. Use [campaign rules](tasks/SECTOR_ZONE.md#campaign-rules) for mission transitions and [engine delivery](tasks/SECTOR_ZONE.md) for integration gates. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
 
+## One task, one folder
+
+These rules hold for every agent, Codex and Claude alike.
+
+1. The main checkout, first in `git worktree list`, is the only permanent copy. It stays on `main`. The coordinator keeps the board and merges there.
+2. A card is worked on in `qa-output/<ID>/work` inside it, and nowhere else. After the claim is committed, run `python3 tasks/dispatch.py start <ID>`. Never clone the repository again or make copies beside it, in `~/.codex`, `~/.claude` or `/tmp`.
+3. Scratch files, builds and logs stay in the ignored `qa-output/` of that folder. They disappear with it. Commit what matters to `tasks/evidence/<ID>/`. A file that cannot be made again and may not be committed goes to `qa-output/KEPT/` of the main copy, with a line in [LOCAL_FILES.md](tasks/LOCAL_FILES.md).
+4. The card is complete only when its folder is gone. Stop its servers, close or shelve the card on main, then run `python3 tasks/dispatch.py finish <ID>`. It refuses unsaved work and running processes, removes a merged branch and keeps an unmerged one. Never force it or delete the folder by hand.
+5. Stop every server that you started. To show the finished game, build and preview from the main copy when Rodrigo asks, and stop it afterwards.
+6. `python3 tasks/dispatch.py folders` lists leftovers. Check it at the start and end of a session. Clean up your own. Report another agent's.
+
 ## Start every session
 
 Run from the repository root.
 
 ```sh
 git status --short --branch
-git worktree list
+python3 tasks/dispatch.py folders
 python3 tasks/check.py
 ```
 
 1. Identify your role, card ID, owner slug and checkout. Preserve existing work. Resume only your own assignment. An empty local checkout or a stale branch cannot establish availability.
-2. **Coordinator or solo agent** — use the canonical local `main` checkout for the board. Select ready work, reserve paths and commit the claim before dispatch. Only one coordinator updates the board. A solo agent can implement its own claimed card on main when working alone.
+2. **Coordinator or solo agent** — use the canonical local `main` checkout for the board. Select ready work, reserve paths and commit the claim before dispatch. Only one coordinator updates the board. A solo agent claims its own card the same way and also works in its folder.
 3. **Worker** — use the assigned branch and isolated worktree. Verify the committed card, owner and `Writes` against main. If unassigned or the claim is stale, stay read-only and report the mismatch. Never take over another agent's work because a session appears idle.
 4. **Reviewer** — inspect the assigned diff, evidence and risks. Return findings with paths and reproduction steps. Leave edits and status changes to the assigned owner and coordinator.
 

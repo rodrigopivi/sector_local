@@ -11,11 +11,10 @@ The clean-up removed 58 old working copies and the pictures, logs and builds of 
 | `DCC_01/Blender.app` | 812 MB | Blender 4.5.18 LTS | The only Blender on this Mac. It builds every 3D model of the game | No, while we model |
 | `GEO_01/` | 87 MB | Private city drawing, converted | Made from a private original | Yes, it can be converted again |
 | `KEPT/ART_14/` | 948 MB | Sources of the residents' bodies and faces | The faces cannot be made exactly the same again for sure | Not the faces |
-| `KEPT/GEN_38/` | 2.3 GB | Anny body study | Rodrigo kept the body and head studies. GEN_45 may need it | `cache` yes, 2.1 GB. The rest after GEN_45 |
+| `KEPT/GEN_38/` | 242 MB | Anny body study | Rodrigo kept the body and head studies. GEN_45 may need it | After GEN_45 |
 | `GEN_25/` | 234 MB | Google GNM head study | The same. GEN_46 may need it | Yes, after GEN_46 |
 | `KEPT/GEN_40/` | 131 MB | Motion study | Source recordings and approved takes | Yes, once GEN_47 is decided |
 | `REF_05` to `REF_09` | 136 MB | Snapshots of the street map and open photographs | They show the map as it was when we built the streets | Yes, but a new download will differ |
-| `ART_28/work` | 2.1 GB | Unfinished work on worn sillar and paving | Not in main. Its card says to preserve it | When ART_28 is finished or dropped |
 | `KEPT/dcc_18/layout.ts` | 12 KB | Early draft of the river streets | It was never saved in git. The game has a newer version | Yes |
 
 ## Details
@@ -26,7 +25,7 @@ The clean-up removed 58 old working copies and the pictures, logs and builds of 
 
 **Residents.** `src/` holds the MakeHuman bodies and clothes, CC0. `faces/` holds portraits of invented people, drawn on this Mac by Z-Image-Turbo (Apache-2.0) from text and fixed seeds. `facemap/`, `pca.npz` and `bake.npz` are steps in between. `face_landmarker.task` is Google's MediaPipe model. Steps and sources: `tools/residents/bake.py`, `tools/residents/faces.py` and [ART_14](evidence/ART_14/README.md).
 
-**Anny.** Body model by NAVER, code Apache-2.0, body data CC0. `cache/` is written by Anny itself. The study decided to keep our own bodies: [GEN_38](evidence/GEN_38/README.md).
+**Anny.** Body model by NAVER, code Apache-2.0, body data CC0. Its `cache/` was removed on 26 December 2026. Anny writes it again. The study decided to keep our own bodies: [GEN_38](evidence/GEN_38/README.md).
 
 **GNM head.** Google's head model, Apache-2.0, with one MIT part. Exact downloads and checksums: [GEN_25](evidence/GEN_25/README.md).
 
@@ -44,6 +43,7 @@ None of these files may go into the public libraries. MOD_16 checks every packed
 
 ## Keep it small
 
-- Remove a card's working copy and its `qa-output` folder when the card is closed and pushed.
+- `<ID>/work` is the working copy of an active card. `python3 tasks/dispatch.py finish <ID>` removes it when the card is closed or shelved. See [one task, one folder](../AGENTS.md#one-task-one-folder).
+- 26 December 2026: the old copies in `AQP_2`, `~/.codex/worktrees` and `ART_28/work` were removed. The unfinished work of ART_28 is on the branch `codex/art_28-codex`, only on this Mac.
 - Put anything that cannot be made again in `KEPT/` and add a line here.
 - For a backup, copy `KEPT/ART_14/faces` first: it is small and the hardest to replace.

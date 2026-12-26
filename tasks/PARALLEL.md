@@ -32,15 +32,19 @@ git commit -m "QA_09 Reserve capture stabilization for iris"
 
 The claim command uses Python 3.9+ on macOS or Linux. It checks the board, moves the card, assigns the owner and validates the resulting board under a local lock. A rejected claim restores the original card. The coordinator reviews and commits the move. To specify a missing scope or narrow a planned one, pass for example `--writes 'tools/startup-budget.mjs, tests/startup-budget.test.mjs, tasks/evidence/QA_10'` with the corresponding claim. An override replaces the complete list.
 
-Repeat for other assignments. Commit the entire batch of claims before creating worker branches. For an isolated checkout in Codex Desktop, use the configured worktree location and attach the resulting checkout to the corresponding chat. The example assumes an unused path and branch.
+Repeat for other assignments. Commit the entire batch of claims before creating worker branches. Then create the folder of each card from the main checkout. In Codex Desktop, attach that folder to the corresponding chat.
 
 ```sh
-git worktree add -b agent/qa_09-iris /Users/rodrigo/.codex/worktrees/qa_09-iris/AQP main
-git worktree list
+python3 tasks/dispatch.py start QA_09
+python3 tasks/dispatch.py folders
 git rev-parse main
 ```
 
-Use a unique branch and worktree per assignment. Never force reuse, reset another branch or remove an active checkout. Each worker runs `npm ci` in its own checkout when Node dependencies are needed. Use separate ephemeral ports and the worker's own dist directory. Keep generated QA output isolated, including temporary paths outside the checkout.
+`start` makes `qa-output/QA_09/work` on the branch `agent/qa_09-iris`, or resumes that branch if the card was shelved. This is the only place for a working copy: see [one task, one folder](../AGENTS.md#one-task-one-folder).
+
+Use a unique branch and worktree per assignment. Never force reuse, reset another branch or remove an active checkout. Each worker runs `npm ci` in its own checkout when Node dependencies are needed. Use separate ephemeral ports and the worker's own dist directory. Keep generated QA output in the ignored `qa-output/` of that checkout.
+
+Browser tests, pictures and timings share one graphics chip. Run each through `~/.codex/worktrees/one-at-a-time.sh COMMAND`, which waits its turn. It is a tool, not a working copy, and stays there.
 
 ## 2. Send an assignment
 
@@ -83,6 +87,6 @@ Next <consumer, follow-up, blocker or proposed idea>
 
 1. The coordinator checks the exact tested commit on clean main. Run `python3 tasks/dispatch.py scope QA_09 <tested-SHA>`, `git diff --stat main...<tested-SHA>` and inspect the full diff and evidence. Confirm the SHA belongs to the assigned branch. An explicit SHA checks committed changes only.
 2. Integrate reviewed work one card at a time using `git merge --no-ff <tested-SHA>`. If changes conflict, preserve both histories and resolve with the affected owners. Recheck scope and tests after any revision. Rerun the combined build and all relevant checks, including the board validator.
-3. Only after acceptance, move the card to done, keep its owner, check verified boxes, replace Pending with dated results and commit the card move. Run `python3 tasks/check.py` again before assigning newly available work. Clean up worktrees only after confirming integration and preserving outstanding changes.
+3. Only after acceptance, move the card to done, keep its owner, check verified boxes, replace Pending with dated results and commit the card move. Run `python3 tasks/check.py` again before assigning newly available work. Then run `python3 tasks/dispatch.py finish QA_09`. The card is complete when its folder is gone.
 4. For scope growth, the coordinator first confirms availability, edits the active reservation on main, validates and commits it. The worker must sync that reviewed claim into its branch and recheck before proceeding. If a path is already reserved, queue the change or create a dependency instead.
-5. For a blocker or interrupted session, preserve the worker branch and record the last tested SHA and next step. Keep the reservation until the worker has stopped. The coordinator can then return the card to todo, clear the owner, retain the proposed paths and set a concrete blocker where applicable. Validate and commit. Reassignment uses a fresh claim and branch. Review prior work before reusing it.
+5. For a blocker or interrupted session, preserve the worker branch and record the last tested SHA and next step. Keep the reservation until the worker has stopped. The coordinator can then return the card to todo, clear the owner, retain the proposed paths and set a concrete blocker where applicable. Name the kept branch in the card. Validate and commit, then run `python3 tasks/dispatch.py finish <ID>`: it removes the folder and keeps the unmerged branch. Reassignment uses a fresh claim. Review prior work before reusing it.

@@ -88,6 +88,67 @@ class Board(unittest.TestCase):
         self.save()
         self.assertIn('changed on main', self.dispatch('scope', 'QA_01', 'agent/qa_01-iris', fails=True))
 
+    def move(self, source, target):
+        self.command('git', 'mv', f'tasks/{source}/QA_01_TEST.md', f'tasks/{target}/QA_01_TEST.md')
+        self.save()
+
+    def open_folder(self):
+        (self.root / '.gitignore').write_text('qa-output/\n')
+        self.save()
+        self.assertIn('Claim it', self.dispatch('start', 'QA_01', fails=True))
+        self.dispatch('claim', 'QA_01', 'iris')
+        self.assertIn('Claim it', self.dispatch('start', 'QA_01', fails=True))
+        self.save()
+        self.dispatch('start', 'QA_01')
+        self.assertIn('already exists', self.dispatch('start', 'QA_01', fails=True))
+        self.assertIn('active', self.dispatch('folders'))
+        return self.root / 'qa-output/QA_01/work'
+
+    def commit_in(self, work):
+        (work / 'tools').mkdir()
+        (work / 'tools/a').write_text('result')
+        self.command('git', '-C', str(work), 'add', '.')
+        self.command('git', '-C', str(work), '-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                     'commit', '--no-gpg-sign', '-qm', 'QA_01 test')
+
+    def test_finish_removes_a_merged_folder_and_nothing_else(self):
+        work = self.open_folder()
+        self.commit_in(work)
+        self.assertIn('still in progress', self.dispatch('finish', 'QA_01', fails=True))
+        self.command('git', 'merge', '-q', 'agent/qa_01-iris')
+        self.move('in-progress', 'done')
+        self.assertIn('left over', self.dispatch('folders'))
+        (work / 'unsaved').touch()
+        self.assertIn('unsaved', self.dispatch('finish', 'QA_01', fails=True))
+        (work / 'unsaved').unlink()
+        if shutil.which('lsof'):
+            server = subprocess.Popen(['sleep', '60'], cwd=work)
+            try:
+                self.assertIn(str(server.pid), self.dispatch('finish', 'QA_01', fails=True))
+            finally:
+                server.kill()
+                server.wait()
+        (work / 'qa-output').mkdir()
+        (work / 'qa-output/scratch').touch()
+        (work.parent / 'kept').touch()
+        self.command('git', 'worktree', 'lock', str(work))
+        self.dispatch('finish', 'QA_01')
+        self.assertFalse(work.exists())
+        self.assertTrue((work.parent / 'kept').exists())
+        self.assertEqual(self.command('git', 'branch', '--list', 'agent/*'), '')
+        self.assertEqual(self.dispatch('folders'), '')
+
+    def test_shelved_work_keeps_its_branch(self):
+        work = self.open_folder()
+        self.commit_in(work)
+        self.move('in-progress', 'todo')
+        self.assertIn('Kept branch', self.dispatch('finish', 'QA_01'))
+        self.assertFalse(work.parent.exists())
+        self.assertIn('agent/qa_01-iris', self.command('git', 'branch', '--list', 'agent/*'))
+        self.move('todo', 'in-progress')
+        self.assertIn('resumed', self.dispatch('start', 'QA_01'))
+        self.assertTrue((work / 'tools/a').exists())
+
 
 if __name__ == '__main__':
     unittest.main()
