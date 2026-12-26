@@ -29,7 +29,9 @@ async function visit(query){
 
 test('an old link opens the ordinary game',{timeout:300000},async()=>{
   const now=await visit('?play'),old=await visit('?play&pilot=mercaderes&night&jerusalen=off&grau=off&chili=off&bolivar=off&marinasur=off&interiors=off&north=off')
-  assert.ok(now.walking&&now.groups.length>10);assert.deepEqual(old,now);assert.equal(old.saved,saved['sector-zone.old'])
+  // Passers-by get a body when they come near, so their number depends on the moment.
+  assert.ok(Math.abs(old.people-now.people)<4&&now.people>30,`people ${old.people} and ${now.people}`)
+  assert.ok(now.walking&&now.groups.length>10);assert.deepEqual({...old,people:0},{...now,people:0});assert.equal(old.saved,saved['sector-zone.old'])
   // Without play it is the tour, as with no link at all.
   assert.equal((await visit('?pilot=mercaderes')).walking,false)
 })
