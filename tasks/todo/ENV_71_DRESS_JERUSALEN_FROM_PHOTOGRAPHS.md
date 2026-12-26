@@ -16,7 +16,7 @@ Replace the invented fronts of ENV_69 with the real sequence of doors, windows, 
 - [ ] Record for every front what a photograph shows and what is still invented. Keep the originals private and out of version control.
 - [ ] Match the SUNAT corner, the six-storey building on Moral and the corner fronts first. Compare game and photograph from the same position.
 - [ ] Treat the new road as cobbles for bicycles. Bring the cars on Moral from Jerusalén if the pictures confirm the direction.
-- [ ] Try the street together with `?sectors`. Run focused checks and npm test, and measure frame time with a method that can switch versions in one session.
+- [ ] Try the street together with `?sectors`. Run the [checks for one card](../../AGENTS.md#tests), and measure frame time with a method that can switch versions in one session.
 
 ## Evidence and handoff
 

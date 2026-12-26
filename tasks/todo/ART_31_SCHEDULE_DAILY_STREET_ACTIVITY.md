@@ -17,7 +17,7 @@ Use simulated hours to vary business openings, café service, shoppers, performe
 
 - [ ] Compare the same route at three times with a fixed seed. Close a shop around a visitor and guarantee exit, then reopen without duplicating shoppers.
 - [ ] Prevent visible spawning, abandonment of companions and story vendor loss. Test evacuation precedence and restore after override.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

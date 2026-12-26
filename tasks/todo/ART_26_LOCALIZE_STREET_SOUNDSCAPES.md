@@ -17,7 +17,7 @@ Blend original or cleared café, fountain, market and musician sounds by positio
 
 - [ ] Record transitions on a return walk with an audible direction change, no repeated restart and no musical bleed into the nave. Exercise rain and pause.
 - [ ] Verify muted and gesture-only starts, tab hiding, missing audio, reduced volume and recovery. Supply provenance and a bounded active source count.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

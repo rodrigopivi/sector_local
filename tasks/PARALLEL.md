@@ -44,7 +44,7 @@ git rev-parse main
 
 Use a unique branch and worktree per assignment. Never force reuse, reset another branch or remove an active checkout. Each worker runs `npm ci` in its own checkout when Node dependencies are needed. Use separate ephemeral ports and the worker's own dist directory. Keep generated QA output in the ignored `qa-output/` of that checkout.
 
-Browser tests, pictures and timings share one graphics chip. Run each through `~/.codex/worktrees/one-at-a-time.sh COMMAND`, which waits its turn. It is a tool, not a working copy, and stays there.
+Browser tests, pictures and timings share one graphics chip. Run each through `~/.codex/worktrees/one-at-a-time.sh COMMAND`, which waits its turn, for example with `npm run test:smoke` or `npm test`. It is a tool, not a working copy, and stays there.
 
 ## 2. Send an assignment
 
@@ -86,7 +86,7 @@ Next <consumer, follow-up, blocker or proposed idea>
 ## 4. Integrate or release
 
 1. The coordinator checks the exact tested commit on clean main. Run `python3 tasks/dispatch.py scope QA_09 <tested-SHA>`, `git diff --stat main...<tested-SHA>` and inspect the full diff and evidence. Confirm the SHA belongs to the assigned branch. An explicit SHA checks committed changes only.
-2. Integrate reviewed work one card at a time using `git merge --no-ff <tested-SHA>`. If changes conflict, preserve both histories and resolve with the affected owners. Recheck scope and tests after any revision. Rerun the combined build and all relevant checks, including the board validator.
+2. Integrate reviewed work one card at a time using `git merge --no-ff <tested-SHA>`. If changes conflict, preserve both histories and resolve with the affected owners. Recheck scope and tests after any revision. Rerun the [checks for one card](../AGENTS.md#tests) on the combined build, and the board validator. Run `npm test` once per batch, before the push.
 3. Only after acceptance, move the card to done, keep its owner, check verified boxes, replace Pending with dated results and commit the card move. Run `python3 tasks/check.py` again before assigning newly available work. Then run `python3 tasks/dispatch.py finish QA_09`. The card is complete when its folder is gone.
 4. For scope growth, the coordinator first confirms availability, edits the active reservation on main, validates and commits it. The worker must sync that reviewed claim into its branch and recheck before proceeding. If a path is already reserved, queue the change or create a dependency instead.
 5. For a blocker or interrupted session, preserve the worker branch and record the last tested SHA and next step. Keep the reservation until the worker has stopped. The coordinator can then return the card to todo, clear the owner, retain the proposed paths and set a concrete blocker where applicable. Name the kept branch in the card. Validate and commit, then run `python3 tasks/dispatch.py finish <ID>`: it removes the folder and keeps the unmerged branch. Reassignment uses a fresh claim. Review prior work before reusing it.

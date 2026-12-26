@@ -16,7 +16,7 @@ Avenida La Marina is dark at night because it has no lamps, and its asphalt stay
 - [ ] Street lamps along La Marina, placed from photographs, light the road and sidewalks at night.
 - [ ] The asphalt of La Marina and the bridges gets wet in the rain and dries afterwards, like the other streets.
 - [ ] Pictures at night and in the rain on both renderers, before and after, with the cost in triangles and frame time.
-- [ ] Run npm test.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 

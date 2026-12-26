@@ -21,4 +21,4 @@ Follow the [Blender workflow](../BLENDER.md). Reserve any additional integration
 
 ## Evidence and handoff
 
-Pending. Record revision, exact inputs, permissions, commands, results, limits and next consumer in `tasks/evidence/DCC_10/README.md`. Run focused, scope and board checks. Run npm test for runtime changes and include matched evidence for visible changes.
+Pending. Record revision, exact inputs, permissions, commands, results, limits and next consumer in `tasks/evidence/DCC_10/README.md`. Run focused, scope and board checks. Run the [checks for one card](../../AGENTS.md#tests) for runtime changes and include matched evidence for visible changes.

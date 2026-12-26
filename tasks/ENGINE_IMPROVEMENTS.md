@@ -91,7 +91,7 @@ Use the same revision, camera path, seed, crowd count, weather, viewport, resolu
 2. Run alternating trials, starting with five matched pairs per scenario. Separate cold starts from warmed runs. Increase samples if noise obscures the difference. Report sample sizes, median, p95, p99, worst frame and frames exceeding the selected budget.
 3. At 60 fps the entire frame has about 16.7 ms. At 30 fps it has about 33.3 ms. Allocate a share to each subsystem after measuring the current build. A refresh-rate cap can conceal extra GPU work.
 4. Test WebGPU and WebGL 2 where supported, plus representative physical phones in landscape. Record browser, OS, device, thermal conditions and missing measurements. Label headless results separately. Never invent a GPU time or phone result.
-5. Confirm rendered output, route behavior, saves, input and mission transitions. For runtime changes run focused checks, `npm test` and repository board and scope checks. Compare failures against the pinned control.
+5. Confirm rendered output, route behavior, saves, input and mission transitions. For runtime changes run the [checks for one card](../AGENTS.md#tests) and repository board and scope checks. Compare failures against the pinned control.
 
 ## Adoption rule and rollback
 

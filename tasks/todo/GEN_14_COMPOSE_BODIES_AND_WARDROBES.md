@@ -17,7 +17,7 @@ Expand the existing resident adapter to bodies, hair, garment slots, tints and c
 
 - [ ] Exercise the entire supported compatibility matrix and a fixed crowd. Check clipping during seated, walking and cycling poses, recovery after outfit changes and stable saved identities.
 - [ ] Measure atlas and rig sharing, fallback for missing garments and variation across districts. Reject an impossible outfit with an actionable error.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 

@@ -17,7 +17,7 @@ Build a public courtyard and hotel lobby using documented or explicitly fictiona
 
 - [ ] Walk both routes from the street and back. Keep private doors closed and preserve street collisions above and beside the rooms.
 - [ ] Compare wet courtyard, dry arcade and lobby during rain. Check gradients, camera occlusion and the street view through the entry.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

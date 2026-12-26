@@ -17,7 +17,7 @@ Improve door reveals, hinges, ironwork and sill wear at representative addresses
 
 - [ ] Compare a working entry, a shuttered shop and a balcony from head-on and grazing angles. Measure clear width and handle height.
 - [ ] Test door movement, distant flicker, trim intersections and repeated motifs. Retain modest detail where distant.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

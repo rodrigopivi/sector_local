@@ -17,7 +17,7 @@ Provide local validate, explain, inspect anchors, preview and diff commands usin
 
 - [ ] Show exact source paths for broken references, expansion defaults, missing translations and invalid transforms. Preview a changed pilot without overwriting authored files.
 - [ ] Compare preview and runtime outputs and reject stale compiled packs. Confirm development tools and fixture content stay outside production bundles.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 

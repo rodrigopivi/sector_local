@@ -17,7 +17,7 @@ Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIG
 
 - [ ] Test M25 combat on the steps and M27 main-door breach. Reload before and after the breach. Keep rear access unchanged and M29 waves inactive.
 - [ ] Play M14–27 and Act I handoff. Verify reduced shake, low-light cues, duplicate triggers and reversible collision. Test blackout recovery without enabling interior combat.
-- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
+- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run the [checks for one card](../../AGENTS.md#tests). Apply the [review protocol](../ROADMAP.md) to playable changes.
 
 ## Evidence and handoff
 

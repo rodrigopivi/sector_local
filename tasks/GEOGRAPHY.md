@@ -47,6 +47,6 @@ Reserve landmarks and mission spaces before filling gaps. Batch repeated modules
 
 ## Verification
 
-Agree spatial tolerances and performance budgets against the current build before comparisons. Record sources, reproducible commands, generated hashes and unresolved gaps. Run focused checks, board and scope checks, plus npm test for runtime changes. Reserve integration files on the board before touching shared consumers.
+Agree spatial tolerances and performance budgets against the current build before comparisons. Record sources, reproducible commands, generated hashes and unresolved gaps. Run the [checks for one card](../AGENTS.md#tests), board and scope checks. Reserve integration files on the board before touching shared consumers.
 
 Match control and candidate cameras, weather, lighting and viewport on WebGPU and WebGL 2. Critique against photographs. Compare bytes, frame times, memory and loading stalls with [CORE_05](evidence/CORE_05/README.md). Distinguish headless from physical landscape phone results. Hold deployment for missing required evidence, unexplained drift or regressions. Restore the authored sector and verify existing saves and routes on rollback.

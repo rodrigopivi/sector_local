@@ -17,7 +17,7 @@ Bind the existing ride and parking systems to resolved bicycle variants. Keep ph
 
 - [ ] Replay the existing nine QA_21 rides including reverse, steering and dismount. Test alternate paint, frame and basket without changing wheelbase or contacts.
 - [ ] Verify parked-to-mounted swaps preserve ID, occupancy, controls and shared batches. A decorative variant must remain unmountable.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 

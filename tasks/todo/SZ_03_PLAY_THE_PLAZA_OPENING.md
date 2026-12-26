@@ -20,7 +20,7 @@ SZ_16 and SZ_17 cover flock and pursuit rules. SZ_18 binds the session. SZ_19 an
 ## Acceptance
 
 - [ ] Fail and retry a chase, lose and reacquire a runner, reload between missions and replay both. Verify one grant per outcome, tutorial access and no rewards on cancellation.
-- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
+- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run the [checks for one card](../../AGENTS.md#tests). Apply the [review protocol](../ROADMAP.md) to playable changes.
 
 ## Evidence and handoff
 

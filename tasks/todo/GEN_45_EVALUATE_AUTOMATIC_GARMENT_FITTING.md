@@ -21,4 +21,4 @@ Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-mot
 
 ## Evidence and handoff
 
-Pending. Record date, revision, inputs, changed paths, commands, results, limits and next consumer in `tasks/evidence/GEN_45/README.md`. Run focused checks and the board and scope checks. For runtime changes run npm test. For visible changes include matched views and a human critique.
+Pending. Record date, revision, inputs, changed paths, commands, results, limits and next consumer in `tasks/evidence/GEN_45/README.md`. Run focused checks and the board and scope checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests). For visible changes include matched views and a human critique.

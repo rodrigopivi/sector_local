@@ -15,7 +15,6 @@ The clean-up removed 58 old working copies and the pictures, logs and builds of 
 | `GEN_25/` | 234 MB | Google GNM head study | The same. GEN_46 may need it | Yes, after GEN_46 |
 | `KEPT/GEN_40/` | 131 MB | Motion study | Source recordings and approved takes | Yes, once GEN_47 is decided |
 | `REF_05` to `REF_09` | 136 MB | Snapshots of the street map and open photographs | They show the map as it was when we built the streets | Yes, but a new download will differ |
-| `KEPT/dcc_18/layout.ts` | 12 KB | Early draft of the river streets | It was never saved in git. The game has a newer version | Yes |
 
 ## Details
 

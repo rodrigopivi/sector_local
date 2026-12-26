@@ -16,7 +16,7 @@ Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIG
 ## Acceptance
 
 - [ ] Test duplicate delivery events, detection, timeout, cover and street closures. Restore traffic, heat and temporary props after restart.
-- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
+- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run the [checks for one card](../../AGENTS.md#tests). Apply the [review protocol](../ROADMAP.md) to playable changes.
 
 ## Evidence and handoff
 

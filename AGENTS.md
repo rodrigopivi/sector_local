@@ -38,9 +38,27 @@ Use the [parallel work guide](tasks/PARALLEL.md) for commands, assignments, scop
 - Keep runtime assets local and review licensing and attribution. Keep provisional geometry and puzzle facts configurable. REF_02 and REF_03 require on-site evidence. Never invent a survey result. Keep rain outside the Cathedral. Implement the designated Cathedral encounters, including the M27 main-door breach and M29 indoor FPS siege. Scope combat to the active encounter and restore ordinary exploration on exit.
 - Follow the current TypeScript, Three.js and Vite patterns. Preserve WebGL 2 fallback, reduced motion and the dry path. Keep Spanish labels consistent. Avoid dependency and lockfile changes unless explicitly in scope.
 
+## Tests
+
+Waiting for tests was the slowest part of the work, so each check has its moment.
+
+| When | Run |
+| --- | --- |
+| While coding | The test file of what you change, or `npm run test:changed` |
+| **Checks for one card**, before the handoff of a runtime change | `npm run test:changed`, then `npm run test:smoke` |
+| A batch: before every push, or after about five merged cards | `npm test` once, on main, by the coordinator |
+| End of a roadmap | `npm test`, the full comparison of speed, and pictures |
+
+1. `test:changed` lists what it leaves out. Run a slow or browser test from that list by name when your card changes what it checks. When it finds no test for a file, name the check that you did instead.
+2. Never run the full suite for a variant, for a document or a second time for the same code. A card asks for it only when it changes the build, the lockfile, the renderer's start or the test tools, and says so in its acceptance.
+3. When the full suite fails, run the failed file alone. If it fails again, find the card of the batch with `git bisect` and that one file. If it passes, record it as unsteady and open a card for it. Do not repeat the suite until it is green.
+4. Measure speed only when the card is about speed, or when a check or a player notices that something is slower. Compare ideas with one quick round each. Run five rounds only for the version that you hand off, and one control.
+5. Stop measuring after three ideas or 30 minutes without a clear gain. Hand off the best version so far and ask Rodrigo if it is worth more. Leave a pause alone when a player will not notice it.
+6. Browser tests, pictures and timings wait in [one queue](tasks/PARALLEL.md#1-reserve-work-on-main). The quick tests need no turn.
+
 ## Verify and hand off
 
-- Run the smallest relevant checks, then `npm test` for runtime changes. Follow [README.md](README.md) for setup and capture commands. Run `python3 tasks/check.py` for board changes and `python3 tests/test_dispatch.py` for workflow changes.
+- Run the [checks for one card](#tests). Follow [README.md](README.md) for setup and capture commands. Run `python3 tasks/check.py` for board changes and `python3 tests/test_dispatch.py` for workflow changes.
 - Visual changes need matched camera, lighting, renderer and viewport evidence, plus a human-readable critique against the reference. Record bytes and frame cost. Preserve previous captures and exact comparisons. Distinguish headless results from physical hardware measurements.
 - Workers run `python3 tasks/dispatch.py scope ID` with their card ID before and after committing. Stage explicit paths, review `git diff --cached --check` and use a commit title beginning with the ID. Return the tested commit, checks, limitations and evidence. Do not merge your own parallel assignment.
 - The coordinator reviews and integrates one branch at a time. Close the card only after acceptance passes on the combined build. Report unresolved checks honestly. A green automated comparison alone cannot approve visual quality.

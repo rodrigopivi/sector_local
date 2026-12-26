@@ -17,7 +17,7 @@ Load and retire two adjacent regional packs using budgeted preparation, reuse an
 
 - [ ] Cross, reverse, teleport and cancel during loading. Inject a failed resource, late completion and simultaneous requests. Maintain collision and mission continuity with no duplicate world objects.
 - [ ] Measure initial transfer, cold and warm gaps, resource counts, peak memory and repeat visits. Keep a nonstreamed fallback and coordinate loading status with CORE_05. No dependency on deferred profiling work.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 

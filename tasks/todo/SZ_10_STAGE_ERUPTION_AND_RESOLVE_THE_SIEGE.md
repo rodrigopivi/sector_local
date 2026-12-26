@@ -18,7 +18,7 @@ Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIG
 - [ ] Verify M28 rescues, chaos, damage rollback and reduced motion. Resume from the breached main doors without spawning M29 early.
 - [ ] Complete FPS waves inside the Cathedral under full orange eruption through the High Priest encounter at the main altar. Verify the Cult Relic Blaster is granted once across death, retry and reload.
 - [ ] Return to the Plaza for M30. Check for stale actors, hits, camera ownership and indoor rain. Verify ordinary visits remain peaceful.
-- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
+- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run the [checks for one card](../../AGENTS.md#tests). Apply the [review protocol](../ROADMAP.md) to playable changes.
 
 ## Evidence and handoff
 

@@ -17,7 +17,7 @@ Feed player position and velocity into pedestrian avoidance. Predict short confl
 
 - [ ] Replay overtaking, head-on, reverse, dismount and stationary encounters on a narrow link and on Mercaderes. Measure minimum separation and recovery time.
 - [ ] Keep groups together, honor Moral traffic and prevent oscillation, curb climbing and detours through walls. Test evacuation priority.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

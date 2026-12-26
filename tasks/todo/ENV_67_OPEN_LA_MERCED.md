@@ -17,7 +17,7 @@ Build the first connected La Merced segment from the approved study. Reuse share
 
 - [ ] Test data and collision against the approved overlay before opening the rail. Walk both sidewalks and ride the allowed route in both directions. Check corner widths, ramps, door clearance and boundaries.
 - [ ] Compare both street faces and the terminating sightline by day and night. Test rain, residents, signage, lighting, return and disconnected edges. Add a follow-up card for any unmapped block.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 
