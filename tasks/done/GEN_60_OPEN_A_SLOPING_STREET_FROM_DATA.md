@@ -15,13 +15,13 @@ The line comes from the OpenStreetMap extract in `references/expansion` (ODbL 1.
 
 ## Acceptance
 
-- [ ] The street falls without a step and is walked and ridden both ways. The rail holds.
-- [ ] No house floats, no doorstep is buried or hangs, and the older hillside stays out of the street.
-- [ ] People, rain and lamps follow the slope, on WebGPU and WebGL 2.
-- [ ] The level streets of GEN_59 are unchanged.
-- [ ] What needed code is listed.
-- [ ] Run the [checks for one card](../../AGENTS.md#tests).
+- [x] The street falls without a step and is walked and ridden both ways. The rail holds.
+- [x] No house floats, no doorstep is buried or hangs, and the older hillside stays out of the street.
+- [x] People, rain and lamps follow the slope, on WebGPU and WebGL 2.
+- [x] The level streets of GEN_59 are unchanged.
+- [x] What needed code is listed.
+- [x] Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Pending
+2026-12-26 • [Evidence](../evidence/GEN_60/README.md) • e7c9b87a • One changed record opened the slope. Four general repairs or additions in code are listed in the evidence. Sidewalks with steps and a joint with La Marina are not tried. Next consumer: GEN_55.
