@@ -1,0 +1,158 @@
+[
+  {
+    "file": "webgl-0.png",
+    "view": [
+      0,
+      35,
+      0,
+      -45
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgl-1.png",
+    "view": [
+      37,
+      -29,
+      36,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgl-2.png",
+    "view": [
+      49,
+      -45,
+      65,
+      -60
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgl-3.png",
+    "view": [
+      66,
+      -58,
+      67,
+      -100
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgl-4.png",
+    "view": [
+      99,
+      -65,
+      140,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgl-5.png",
+    "view": [
+      109,
+      -66,
+      85,
+      -65
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-0.png",
+    "view": [
+      0,
+      35,
+      0,
+      -45
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-1.png",
+    "view": [
+      37,
+      -29,
+      36,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-2.png",
+    "view": [
+      49,
+      -45,
+      65,
+      -60
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-3.png",
+    "view": [
+      66,
+      -58,
+      67,
+      -100
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-4.png",
+    "view": [
+      99,
+      -65,
+      140,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-5.png",
+    "view": [
+      109,
+      -66,
+      85,
+      -65
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  }
+]
