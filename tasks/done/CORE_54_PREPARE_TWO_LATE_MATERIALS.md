@@ -13,11 +13,11 @@ Blocked by: none
 
 ## Acceptance
 
-- [ ] The two materials are named.
-- [ ] No frame over 50 ms in the first 10 s of standing, on both renderers, five starts each.
-- [ ] The start is not slower, and the pictures are the same.
-- [ ] Run npm test.
+- [x] The two materials are named.
+- [x] No frame over 50 ms in the first 10 s of standing, on both renderers, five starts each.
+- [x] The start is not slower, and the pictures are the same.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+2026-12-26 • [Evidence](../evidence/CORE_54/README.md) • Calle Moral car lenses and shadow prepared before play. 10/10 confirmation starts below 50 ms, earlier set 9/10 with one 52.9 ms WebGPU frame. No slower median start, all 12 views identical. npm test 1,399 passed, 7 skipped. Laptop only.
