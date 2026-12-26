@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_15, GEN_57
 Priority: optional
-Owner: unassigned
+Owner: claude
 Writes: packages/world-builder, tests/gen_58.test.mjs, tasks/evidence/GEN_58
 Blocked by: none
 
