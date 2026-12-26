@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: QA_35
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: src/sectors.ts, src/gradualDraws.ts, src/lighting.ts, src/renderer.ts, src/cities/arequipa/start.ts, tests/core_53.test.mjs, tasks/evidence/CORE_53
 Blocked by: none
 
