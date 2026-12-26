@@ -120,6 +120,8 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
   // ENV_81. Zela west and the north of Simón Bolívar.
   const west2=await import('./bolivar/build')
   const grid=west2.bolivarBuildings(sillar)
+  // GEN_57. A trial: T switches Calle Zela between today's version and one planned by world-builder.
+  if(import.meta.env.DEV)(await import('./trials/zela')).compareZela(grid.group,sillar,grid.lights)
   // ENV_87. La Marina south, and Puente Bolognesi.
   const [arch,south]=await Promise.all([import('./puenteBolognesi/bridge'),import('./marina/build')])
   const market=marketBuildings(sillar,undefined,shop?.walkIn)

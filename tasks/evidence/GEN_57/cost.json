@@ -1,0 +1,102 @@
+{
+ "legs": {
+  "today": [
+   {
+    "meanMs": 16.66386554621849,
+    "cpuMeanMs": 3.6277311028552655,
+    "drawCalls": 121,
+    "triangles": 1544914,
+    "backend": "WebGPU"
+   },
+   {
+    "meanMs": 16.65126050420168,
+    "cpuMeanMs": 3.648739502209575,
+    "drawCalls": 115,
+    "triangles": 1479556,
+    "backend": "WebGPU"
+   },
+   {
+    "meanMs": 16.66386554621849,
+    "cpuMeanMs": 3.53781511803635,
+    "drawCalls": 115,
+    "triangles": 1479556,
+    "backend": "WebGPU"
+   },
+   {
+    "meanMs": 16.656302520206996,
+    "cpuMeanMs": 3.4697479039681056,
+    "drawCalls": 113,
+    "triangles": 1453522,
+    "backend": "WebGPU"
+   }
+  ],
+  "new": [
+   {
+    "meanMs": 16.662184875552395,
+    "cpuMeanMs": 3.5924369948250905,
+    "drawCalls": 117,
+    "triangles": 1520536,
+    "backend": "WebGPU"
+   },
+   {
+    "meanMs": 16.670588232889898,
+    "cpuMeanMs": 3.683193290934843,
+    "drawCalls": 186,
+    "triangles": 3063450,
+    "backend": "WebGPU"
+   },
+   {
+    "meanMs": 16.67000000079473,
+    "cpuMeanMs": 3.343333327770233,
+    "drawCalls": 162,
+    "triangles": 2430360,
+    "backend": "WebGPU"
+   },
+   {
+    "meanMs": 16.666386556224662,
+    "cpuMeanMs": 3.4865546346712515,
+    "drawCalls": 230,
+    "triangles": 3576027,
+    "backend": "WebGPU"
+   }
+  ]
+ },
+ "pieces": {
+  "old": [
+   {
+    "name": "Zela a Villalba stone",
+    "triangles": 100218,
+    "bytes": 229924
+   },
+   {
+    "name": "Zela a Villalba glass",
+    "triangles": 68,
+    "bytes": 4216
+   },
+   {
+    "name": "Zela a Villalba signs",
+    "triangles": 6,
+    "bytes": 372
+   }
+  ],
+  "new": [
+   {
+    "name": "Zela de prueba stone",
+    "triangles": 117296,
+    "bytes": 203276
+   },
+   {
+    "name": "Zela de prueba glass",
+    "triangles": 72,
+    "bytes": 4464
+   },
+   {
+    "name": "Zela de prueba signs",
+    "triangles": 10,
+    "bytes": 620
+   }
+  ]
+ },
+ "buildMs": 8.400000095367432,
+ "errors": []
+}

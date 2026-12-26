@@ -36,8 +36,8 @@ export function passageFalloff(p:typeof positionWorld.xz,reflection=false){
 // Bake the fixture footprints once at half-metre resolution. This avoids
 // evaluating every lamp per pixel and keeps wet and dry pools registered.
 /** Two texels to the metre. ENV_77: west to the end of the bridge and north past Puente Grau. ENV_85: south past the ends of Cruz Verde, Sucre and General Morán. */
-export function districtPools(lights:readonly {x:number,z:number}[]){
-  const south=92,[west,width,height]=[-560,2304,1340],data=new Uint8Array(width*height)
+const south=92,[west,width,height]=[-560,2304,1340] as const
+function paint(data:Uint8Array,lights:readonly {x:number,z:number}[]){
   for(const light of lights){
     const u=(light.x-west)*2,v=(south-light.z)*2
     for(let j=Math.max(0,Math.floor(v-20));j<Math.min(height,v+20);j++)
@@ -48,7 +48,22 @@ export function districtPools(lights:readonly {x:number,z:number}[]){
         data[k]=Math.max(data[k]!,Math.round(255*gain))
       }
   }
-  const map=new DataTexture(data,width,height,RedFormat)
+}
+let pools:DataTexture|undefined,all:readonly {x:number,z:number}[]=[]
+/** GEN_57, trial only. Lamps that moved: then paint all lamps again. */
+export function relight(from:readonly {x:number,z:number}[],to:readonly {x:number,z:number}[]){
+  if(!pools)return
+  const data=pools.image.data as Uint8Array
+  all=[...all.filter(l=>!from.some(f=>Math.hypot(f.x-l.x,f.z-l.z)<.01)),...to]
+  data.fill(0)
+  paint(data,all)
+  pools.needsUpdate=true
+}
+export function districtPools(lights:readonly {x:number,z:number}[]){
+  const data=new Uint8Array(width*height)
+  paint(data,lights)
+  const map=pools=new DataTexture(data,width,height,RedFormat)
+  all=lights
   map.magFilter=map.minFilter=LinearFilter
   map.needsUpdate=true
   const coord=positionWorld.xz.sub(vec2(west,south)).div(vec2(width/2,-height/2))

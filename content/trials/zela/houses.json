@@ -1,0 +1,11 @@
+{"records": [
+  {"kind": "style", "id": "pilaster", "floors": [1, 1], "storey": [5.5, 6.2], "bay": [3.4, 4], "least": 6, "door": {"width": 1.5, "height": 2.8}, "window": {"width": 1.3, "height": 2.2, "sill": 0.8}, "walls": ["#dfa352", "#e4b56c"]},
+  {"kind": "style", "id": "sillar", "floors": [1, 1], "storey": [5.3, 5.9], "bay": [3.3, 3.9], "least": 6, "door": {"width": 1.5, "height": 2.8}, "window": {"width": 1.3, "height": 2.2, "sill": 0.8}, "walls": ["#cdb89c", "#c4b49d"]},
+  {"kind": "style", "id": "weathered", "floors": [1, 1], "storey": [4.8, 5.5], "bay": [3, 3.6], "least": 6, "door": {"width": 1.4, "height": 2.8}, "window": {"width": 1.2, "height": 2.2, "sill": 0.8}, "walls": ["#b3a591", "#bdb09b"]},
+  {"kind": "style", "id": "iron", "floors": [2, 2], "storey": [4.3, 4.7], "bay": [3.2, 3.8], "least": 6.4, "door": {"width": 1.4, "height": 2.8}, "window": {"width": 1.2, "height": 2.2, "sill": 0.8}, "balconies": 1, "walls": ["#df9f70", "#dfa352"]},
+  {"kind": "style", "id": "hostel", "floors": [2, 2], "storey": [4.1, 4.5], "bay": [3.3, 3.9], "least": 6.6, "door": {"width": 1.4, "height": 2.8}, "window": {"width": 1.2, "height": 2.2, "sill": 0.8}, "balconies": 0.7, "walls": ["#c6bcab", "#cfc5b4"]},
+  {"kind": "style", "id": "timber", "floors": [2, 2], "storey": [3.95, 4.35], "bay": [3.2, 3.8], "least": 6.4, "door": {"width": 1.4, "height": 2.8}, "window": {"width": 1.2, "height": 2.2, "sill": 0.8}, "balconies": 1, "walls": ["#eae5da", "#e6dfd0"]},
+  {"kind": "style", "id": "stucco", "floors": [2, 2], "storey": [4.5, 4.9], "bay": [3.6, 4.2], "least": 8, "door": {"width": 1.5, "height": 2.8}, "window": {"width": 1.3, "height": 2.2, "sill": 0.8}, "walls": ["#e2a883", "#e6d08f"]},
+  {"kind": "row", "id": "south", "along": {"street": "zela", "part": 0, "side": "left"}, "width": 11, "least": 8, "depths": [8, 7, 6], "styles": ["pilaster", "sillar", "weathered", "iron", "hostel", "timber", "stucco"]},
+  {"kind": "row", "id": "north", "along": {"street": "zela", "part": 0, "side": "right"}, "width": 11, "least": 8, "depths": [8, 7, 6], "styles": ["pilaster", "sillar", "weathered", "iron", "hostel", "timber", "stucco"]}
+]}
