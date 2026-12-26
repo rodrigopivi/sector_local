@@ -43,11 +43,14 @@ const grid=net(streets.map((s,i)=>{
   return {id:s.id,name:s.name,knots:at.map((v,k)=>knot(v,mine.find(e=>e.end===(k===0?0:k===at.length-1?1:-1))?.to))}
 }))
 export const {walls,inside,fromRoad,behind,clearance:room}=grid
-/** Height of the road. */
+const pieces=lines.flatMap(l=>l.points.slice(1).map((q,k)=>{const p=l.points[k]!,y=l.at(l.stations[k]!).y;return {x:p[0],z:p[1],dx:q[0]-p[0],dz:q[1]-p[1],y,rise:l.at(l.stations[k+1]!).y-y}}))
+/** Height of the road. In a bend and at a corner two pieces are about equally near. Their heights are blended, so a slope has no crease there. */
 export function level(x:number,z:number){
-  let best=Infinity,y=0
-  for(const l of lines){const {s,distance}=l.nearest(x,z);if(distance<best){best=distance;y=l.at(s).y}}
-  return y
+  const at=pieces.map(p=>{const t=clamp01(((x-p.x)*p.dx+(z-p.z)*p.dz)/(p.dx*p.dx+p.dz*p.dz));return [Math.hypot(x-p.x-t*p.dx,z-p.z-t*p.dz),p.y+t*p.rise] as const})
+  const near=Math.min(...at.map(a=>a[0]))+2
+  let sum=0,all=0
+  for(const [d,y] of at)if(d<near){const w=(near-d)**2;sum+=w*y;all+=w}
+  return sum/all
 }
 export const height=(x:number,z:number)=>level(x,z)+curb*clamp01(fromRoad(x,z)/curbRun)
 export const dataFloor=(x:number,z:number)=>inside(x,z)?height(x,z):undefined

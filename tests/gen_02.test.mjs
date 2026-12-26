@@ -21,7 +21,7 @@ test('parcels, geometry buffers, lights and collisions are as pinned on 25 Decem
     ['a076f52120642194','ce63b731c8ebdb30','2f6a5af8e76c23db','3a2620fff07558f3','f52f1704e78fec98','762acc31a934e5f9','63698b0a411ee089','8afdfacd44326eef'])
   assert.deepEqual([bufferBytes,triangles],[29056496,335874])
   assert.deepEqual(lights,{count:54,sha256:'6146d3ac2ada9791a118634b3c80fc8a99f9019d9cc0010b14e96ef2f2d2518e'})
-  assert.deepEqual(collisions,{count:1737,sha256:'d242cfcb2eaab177acf295c8730aadf8d1e9fe90b55b283f2337467a6ee96b47'})
+  assert.deepEqual(collisions,{count:1753,sha256:'7b8d1e42add128230ff3dedc1703eddb1ea8af99d28bb0c03a3aef5b47c1df39'})
   assert.deepEqual(live.repeatable,{sameProcess:true,afterControl:true})
 })
 
