@@ -67,6 +67,8 @@ export interface HouseInput {
   /** Widths of the walls along the street, from the left as seen from the street. More than one where the street bends. */
   readonly walls:readonly number[]
   readonly rule?:HouseRule
+  /** The house beside it. Another style is taken if one fits, and else another wall if the style has one. What a rule names stays. */
+  readonly unlike?:{readonly style:string,readonly wall:string}
 }
 export interface Catalogue {readonly styles:readonly Style[],readonly seed:number,readonly generator:number,readonly pack:string
   /** Label of the random streams. Changing it changes every house. */
@@ -85,7 +87,7 @@ export function checkStyle(s:Style,at='') {
 }
 
 /** The same input always gives the same house, and a rule changes only what it names. */
-export function designHouse({id,walls,rule={}}:HouseInput,{styles,seed,generator,pack,label='world-builder/1'}:Catalogue):HouseDesign {
+export function designHouse({id,walls,rule={},unlike}:HouseInput,{styles,seed,generator,pack,label='world-builder/1'}:Catalogue):HouseDesign {
   const say=(path:string,message:string):never=>fail('house',path,`${id}${rule.source?` (${rule.source})`:''} ${message}`)
   styles.forEach((s,i)=>checkStyle(s,pointer('styles',i)))
   const random=streams(label),draw=(feature:string)=>random.stream({generatorVersion:generator,worldSeed:seed,packId:pack,recordId:id,feature})
@@ -94,7 +96,7 @@ export function designHouse({id,walls,rule={}}:HouseInput,{styles,seed,generator
   const fits=styles.filter(s=>wide>=leastOf(s)),chosen=rule.style===undefined ? undefined : styles.find(s=>s.id===rule.style)??say('/style',`asks for ${rule.style}, which is no style here`)
   if (!chosen && !fits.length) say('/walls',`is ${wide.toFixed(2)} m wide, too narrow for every style`)
   if (chosen && wide<leastOf(chosen)) say('/style',`is ${wide.toFixed(2)} m wide, and ${chosen.id} needs ${leastOf(chosen)}`)
-  const style=chosen??draw('style').pick(fits),pick=draw('look'),bayWidth=pick.range(...style.bay),storeyDrawn=pick.range(...style.storey),floorsDrawn=style.floors[0]+pick.int(style.floors[1]-style.floors[0]+1),wallDrawn=pick.pick(style.walls)
+  const others=fits.filter(s=>s.id!==unlike?.style),style=chosen??draw('style').pick(others.length?others:fits),free=style.id===unlike?.style?style.walls.filter(w=>w!==unlike.wall):[],pick=draw('look'),bayWidth=pick.range(...style.bay),storeyDrawn=pick.range(...style.storey),floorsDrawn=style.floors[0]+pick.int(style.floors[1]-style.floors[0]+1),wallDrawn=pick.pick(free.length?free:style.walls)
   const floors=rule.floors??floorsDrawn
   if (!(Number.isInteger(floors) && floors>=1)) say('/floors','needs whole storeys')
   const height=rule.height??Math.round(storeyDrawn*floors*20)/20,storey=height/floors

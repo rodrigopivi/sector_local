@@ -23,7 +23,7 @@ const {world}=buildWorld(pack)
 | `house` | Decisions about the house on one lot |
 
 - `basis` says whether something comes from a photo, a survey, a map or a guess.
-- `world` has the lots and houses, `anchors` (doors, with a place to stand before them), `conflicts`, `empty` lots, and shapes for each square sector.
+- `world` has the lots and houses, `anchors` (doors, with a place to stand before them), `conflicts`, `empty` lots, `gaps` (pieces of front without a lot, and why), and shapes for each square sector.
 - **Lots are named by their place**, such as `mill/0/left/7505`: street, part, side, and millimetres from the left end as seen from the street. Another seed keeps them. Moving a street or changing the wanted width renames them, and a `house` record for a lot that is gone is refused.
 - Either everything is built or nothing. A mistake names its file and place.
 
@@ -63,6 +63,7 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 
 - **Streets meet where they share a point of their lines, height included.** A bridge that passes above shares none, so nobody walks onto it.
 - Sidewalks come down to the road at crossings and stairs. Corners join them.
+- `widths` changes the road and sidewalks along the line: `[{"at":20,"road":6,"walks":[2,1.5]},{"at":55,"road":4.2,"walks":[1,2.2]}]`. Between two places they change evenly. A side keeps or lacks its sidewalk for the whole street.
 - Stairs take the whole width of a street. `reachable` finds what one can get to, also without stairs, above a width or below a slope.
 - Refused, with the place: streets that meet at less than 15°, parts too short for their crossings, stairs in a bend or in a crossing.
 
@@ -74,6 +75,8 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 - A lot an author has `set` comes before the generated ones. One that leaves the block or takes ground from something else is refused, with its place, source and rival.
 - Known things that disagree with each other or with a street are listed as `conflicts`. Nothing is cut to fit.
 - Two neighbours share the direction of their border, also in a bend. A corner lot runs along the other street.
+- A row `along` an open street ends where its crossing begins. With `"corners":true` it reaches the corner, as the lots of a block do.
+- Check `gaps` after a change. A lot that fits nowhere is left out and named there. Ground of a landmark is not listed.
 - A corner belongs to the side that comes first. Change the order of `sides` to change it.
 
 ## Houses
@@ -81,6 +84,7 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 A `Style` is data: storeys, sizes of doors, windows and shop windows, walls. `designHouse` picks from the styles and gives a plan of openings. `placeHouse` puts it on a lot.
 
 - **A rule changes only what it names.** An author can set the style, storeys, height, wall, door and each opening by its ID (`wall/storey/bay`), or put a `model` such as a landmark in its place. All other choices stay the same.
+- **Neighbours.** With `"apart":true` in a `row`, two houses side by side on one side of a street differ in style, or in wall if only one style fits. What an author decides about a house stays and never changes the next one, so an author can still put two equal houses together. Around a corner nothing is compared.
 - **Floors are level on a falling street.** The main door decides the height. Windows the ground would cover, and doors with too high a step, are left out and listed in `dropped`.
 - An opening with a `name`, for a mission or a person, is never left out silently: the house is refused instead.
 - `solid` is the closed outline that blocks the way. `doors` have a place on the sidewalk to walk in from.

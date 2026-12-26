@@ -9,6 +9,8 @@ export interface BlockSide {
   readonly id:string
   /** The block lies to the left of the line. */
   readonly points:readonly XYZ[]
+  /** For a row on open land: how the streets at its two ends go on from there. A corner lot can then run along them. */
+  readonly beside?:readonly [XYZ|undefined,XYZ|undefined]
 }
 export interface Block {readonly id:string,readonly ring:readonly XZ[],readonly sides:readonly BlockSide[]}
 
@@ -70,18 +72,21 @@ export interface CutLot {
 }
 /** Something the author has to settle. Nothing was changed because of it. */
 export interface Conflict {readonly id:string,readonly with:string,readonly squareMetres:number,readonly sources:readonly string[]}
-export interface Lots {readonly lots:readonly CutLot[],readonly conflicts:readonly Conflict[]}
+/** A piece of front that got no lot, in metres along its side. */
+export interface Gap {readonly side:string,readonly from:number,readonly to:number,readonly why:string}
+export interface Lots {readonly lots:readonly CutLot[],readonly conflicts:readonly Conflict[],readonly gaps:readonly Gap[]}
 
-const FREE=1e-3,BESIDE=.1
+/** Less open front than this is not worth a word. */
+const FREE=1e-3,BESIDE=.1,NARROW=.5
 interface Track {readonly points:readonly XYZ[],readonly stations:readonly number[],readonly length:number,/** Directions into the block along the sides before and after. */ readonly ends:readonly [XZ|undefined,XZ|undefined]}
+/** A strip that begins at `a` towards `b`, as long as it takes to be one metre deep to the left of `from` and `to`. Not where the corner is very sharp or flat. */
+export function lean(a:XYZ|undefined,b:XYZ|undefined,from:XYZ,to:XYZ):XZ|undefined {
+  if (!a || !b) return undefined
+  const l=Math.hypot(to[0]-from[0],to[2]-from[2]),n=[(to[2]-from[2])/l,-(to[0]-from[0])/l] as const,d=[b[0]-a[0],b[2]-a[2]] as const,deep=(d[0]*n[0]+d[1]*n[1])/Math.hypot(...d)
+  return deep<.5 ? undefined : [d[0]/Math.hypot(...d)/deep,d[1]/Math.hypot(...d)/deep]
+}
 function track(points:readonly XYZ[],before?:readonly XYZ[],after?:readonly XYZ[]):Track {
   const stations=points.reduce<number[]>((all,p,i)=>[...all,i?all[i-1]!+Math.hypot(p[0]-points[i-1]![0],p[2]-points[i-1]![2]):0],[])
-  /** A strip that begins at `a` towards `b`, as long as it takes to be one metre deep. Not where the corner is very sharp or flat. */
-  const lean=(a:XYZ|undefined,b:XYZ|undefined,from:XYZ,to:XYZ):XZ|undefined=>{
-    if (!a || !b) return undefined
-    const l=Math.hypot(to[0]-from[0],to[2]-from[2]),n=[(to[2]-from[2])/l,-(to[0]-from[0])/l] as const,d=[b[0]-a[0],b[2]-a[2]] as const,deep=(d[0]*n[0]+d[1]*n[1])/Math.hypot(...d)
-    return deep<.5 ? undefined : [d[0]/Math.hypot(...d)/deep,d[1]/Math.hypot(...d)/deep]
-  }
   return {points,stations,length:stations.at(-1)!,ends:[lean(before?.at(-1),before?.at(-2),points[0]!,points[1]!),lean(after?.[0],after?.[1],points.at(-2)!,points.at(-1)!)]}
 }
 const stationsOf=(t:Track,from:number,to:number)=>[from,...t.stations.filter(s=>s>from+SAME && s<to-SAME),to]
@@ -125,7 +130,7 @@ function outline(t:Track,from:number,to:number,depth:number,follow=false):XZ[] {
 /** Lots along the sides of a block, in the order of the sides. A corner belongs to the side that comes first. */
 export function cutLots(block:Block,{width=10,least=6,depths=[14,11,8,5],reserved=[],set=[]}:CutOptions={}):Lots {
   if (!(width>=least && least>0) || !depths.length || depths.some((d,i)=>!(d>0) || (i>0 && d>=depths[i-1]!))) fail('lots','','Expected a width of at least the least one, and falling depths')
-  const land:Area={ring:block.ring},tracks=new Map(block.sides.map((s,i,all)=>[s.id,all.length>1?track(s.points,all.at(i-1)!.points,all[(i+1)%all.length]!.points):track(s.points)])),lots:CutLot[]=[],conflicts:Conflict[]=[],taken:Area[]=[]
+  const land:Area={ring:block.ring},tracks=new Map(block.sides.map((s,i,all)=>[s.id,all.length>1?track(s.points,all.at(i-1)!.points,all[(i+1)%all.length]!.points):track(s.points,s.beside?.[0]&&[s.beside[0],s.points[0]!],s.beside?.[1]&&[s.points.at(-1)!,s.beside[1]])])),lots:CutLot[]=[],conflicts:Conflict[]=[],gaps:Gap[]=[],taken:Area[]=[]
   reserved.forEach((r,i)=>{
     if (!simple(r.ring) || (r.holes??[]).some(h=>!simple(h))) fail('lots',pointer('reserved',i),`${r.id} (${r.source}) crosses itself`)
     // Known things are never cut to fit. Those that disagree are listed, and both keep their ground.
@@ -161,19 +166,23 @@ export function cutLots(block:Block,{width=10,least=6,depths=[14,11,8,5],reserve
     })
     const open:[number,number][]=[]
     let cursor=0
-    for (const [a,b] of [...shut.sort((a,b)=>a[0]-b[0]),[t.length,t.length]] as const) { if (a-cursor>=least) open.push([cursor,a]);cursor=Math.max(cursor,b) }
+    for (const [a,b] of [...shut.sort((a,b)=>a[0]-b[0]),[t.length,t.length]] as const) { if (a-cursor>=least) open.push([cursor,a]);else if (a-cursor>NARROW) gaps.push({side:id,from:cursor,to:a,why:`${(a-cursor).toFixed(2)} m are left, and a front needs ${least}`});cursor=Math.max(cursor,b) }
     for (const [lo,hi] of open) {
       const count=Math.max(1,Math.floor((hi-lo)/width+.5)),step=(hi-lo)/count
       for (let i=0;i<count;i++) {
         const from=lo+i*step,to=from+step,line=front(t,from,to)
+        let done=false
         for (const [depth,follow] of depths.flatMap(d=>from<SAME || t.length-to<SAME ? [[d,true],[d,false]] as const : [[d,false]] as const)) {
           const ring=outline(t,from,to,depth,follow),lot:Area={ring}
           if (!simple(ring) || areaOfArea(lot)-overlap(lot,land)>FREE || taken.some(o=>overlap(lot,o)>FREE)) continue
-          lots.push({id:`${id}/${Math.round(from*1000)}`,side:id,from,to,depth,front:line,ring});taken.push(lot)
+          lots.push({id:`${id}/${Math.round(from*1000)}`,side:id,from,to,depth,front:line,ring});taken.push(lot);done=true
           break
         }
+        if (done) continue
+        const lot:Area={ring:outline(t,from,to,shallow)},rival=[...lots,...reserved].find(o=>overlap(lot,o)>FREE)
+        gaps.push({side:id,from,to,why:`Even a lot ${shallow} m deep ${rival?`takes ground of ${rival.id}`:'leaves the land or crosses itself'}. A smaller last depth may fit`})
       }
     }
   }
-  return {lots,conflicts}
+  return {lots,conflicts,gaps}
 }
