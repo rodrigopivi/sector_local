@@ -5,7 +5,7 @@ import {MeshStandardMaterial,Texture} from 'three/webgpu'
 const vite=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 after(()=>vite.close())
 const load=p=>vite.ssrLoadModule('/src/'+p)
-const {copyAt,cube,far,houseParts,library,paired,sharedParts,ways}=await load('houseParts.ts'),{streetBatch}=await load('streetFacade.ts')
+const {chooseParts,copyAt,cube,far,houseParts,library,paired,sharedParts,ways}=await load('houseParts.ts'),{streetBatch}=await load('streetFacade.ts')
 const {drawDesign}=await load('northPilot/build.ts'),{houses,jerusalenBuildings}=await load('jerusalen/build.ts'),{shopSigns}=await load('santaCatalina/shops.ts')
 const kits=Object.assign({},...(await Promise.all(['balcony','doorway'].map(f=>load(`northPilot/${f}.json`)))).map(m=>m.default))
 /** What the vertex shader of partNodes() does, corner by corner. Triangles as rows of numbers. */
@@ -54,7 +54,7 @@ function alike(a,b,label){
 }
 
 /** Look at a mesh from x along the street. */
-const look=(m,x,kind='isPerspectiveCamera')=>m.onBeforeRender(null,null,{[kind]:true,matrixWorld:{elements:[1,0,0,0,0,1,0,0,0,0,1,0,x,1,0,1]}})
+const look=(_mesh,x)=>chooseParts({matrixWorld:{elements:[1,0,0,0,0,1,0,0,0,0,1,0,x,1,0,1]}})
 const close=m=>{const {near,from}=far;far.near=far.from=1e6;look(m,0);Object.assign(far,{near,from});return m}
 
 test('cutting a part into pieces keeps every triangle and its diagonal',()=>{
@@ -84,13 +84,13 @@ test('the sphere holds everything, and one set of corners serves every street',(
   const n=b.mesh(undefined).geometry
   assert.equal(m.index,n.index);assert.equal(m.attributes.position,n.attributes.position)
 })
-test('from afar a house leaves out small parts only, and the sun keeps the choice of the player',()=>{
+test('from afar a house leaves out small parts only',()=>{
   const k=houseParts();for(let i=0;i<6;i++)k.place(cube,i,1,0,0,1,...(i%2?[.1,.2,.1]:[.02,.9,.02]),1,1,1,255,ways.box)
   k.lift(0);const m=k.mesh(undefined)
   const tall=()=>Array.from({length:m.geometry.instanceCount},(_,i)=>copyAt(m.geometry.attributes.partIndex.array[i]&0x7ffff).tall.toFixed(1))
   look(m,5+far.from-2);assert.equal(tall().length,6)
   look(m,6+far.from);assert.deepEqual(tall(),['0.9','0.9','0.9'])
-  look(m,0,'isOrthographicCamera');assert.equal(tall().length,3);look(m,0);assert.equal(tall().length,6)
+  look(m,0);assert.equal(tall().length,6)
 })
 test('each house shows its full parts only while the player is near it',()=>{
   const simple={position:[0,0,0,1,0,0,1,1,0],normal:[0,0,1,0,0,1,0,0,1],index:[0,1,2]},part={...cube,simple},k=houseParts()

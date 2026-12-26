@@ -10,7 +10,7 @@
 // DCC_26. A part may have a simple version. Each house shows the full one only
 // while the player is close, and nothing small from afar.
 import {Box3,BoxGeometry,BufferAttribute,DataTexture,FloatType,InstancedBufferAttribute,InstancedBufferGeometry,Mesh,NearestFilter,
-  RGBAFormat,RGFormat,Sphere,Vector3,type Material,type PerspectiveCamera} from 'three/webgpu'
+  RGBAFormat,RGFormat,Sphere,Vector3,type Material,type Camera} from 'three/webgpu'
 import {Fn,attribute,float,int,ivec2,normalLocal,positionGeometry,select,textureLoad,uint,varying,vec2,vec3,vec4} from 'three/tsl'
 
 /** A part modelled in Blender (DCC_14): local metres, x along the wall, y up, z out. */
@@ -171,9 +171,19 @@ function kindOf(part:Form){
 /** One house: its copies, where it stands and what it shows. 0 full, 1 simple, 2 simple without small pieces. */
 type Group={from:number,to:number,box:Box3,shows:0|1|2}
 
-/** Choose what each house shows. Kept apart from the builder, whose long lists would otherwise stay in memory with the mesh. */
+/** One for each street that shows shared parts. */
+const streets:((eye:Vector3)=>void)[]=[]
+const viewpoint=new Vector3()
+/** Choose what every house shows from the player's camera. CORE_57: call it before anything of the picture is drawn, also
+ * before the shadows. Three r180 sends a list once in each pass. One that changed after its street was drawn there came a
+ * frame late, and the last houses of the street lost pieces for that frame. */
+export function chooseParts(camera:Camera){
+  viewpoint.setFromMatrixPosition(camera.matrixWorld)
+  for(const choose of streets)choose(viewpoint)
+}
+/** What each house of one street shows. Kept apart from the builder, whose long lists would otherwise stay in memory with the mesh. */
 function chosen(mesh:Mesh<InstancedBufferGeometry>,groups:readonly Group[],start:number,kindsHere:Uint16Array){
-  const eye=new Vector3(),list=mesh.geometry.getAttribute('partIndex') as InstancedBufferAttribute
+  const list=mesh.geometry.getAttribute('partIndex') as InstancedBufferAttribute
   const fill=()=>{
     const data=copies.image.data as Float32Array,to=list.array as Uint32Array
     let n=0
@@ -193,10 +203,7 @@ function chosen(mesh:Mesh<InstancedBufferGeometry>,groups:readonly Group[],start
     list.needsUpdate=true
   }
   fill()
-  // The sun looks from its own camera and keeps the choice made for the player.
-  mesh.onBeforeRender=(_renderer,_scene,camera)=>{
-    if(!(camera as PerspectiveCamera).isPerspectiveCamera)return
-    eye.setFromMatrixPosition(camera.matrixWorld)
+  streets.push(eye=>{
     let changed=false
     for(const g of groups){
       const d=g.box.distanceToPoint(eye),limit=(edge:number,out:boolean)=>out?edge-far.slack:edge
@@ -204,7 +211,7 @@ function chosen(mesh:Mesh<InstancedBufferGeometry>,groups:readonly Group[],start
       if(shows!==g.shows){g.shows=shows;changed=true}
     }
     if(changed)fill()
-  }
+  })
 }
 
 export type Parts=ReturnType<typeof houseParts>
