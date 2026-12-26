@@ -7,16 +7,19 @@ import type {MeshStandardMaterial} from 'three/webgpu'
 import {district} from '../sanFrancisco/contracts'
 import {cells,fan} from '../paving/cells'
 import {drawStreets,plot,surface,type End} from './street'
-import {cycle,fromRoad,height,inside,kerbs,outline,start,street,ugarteStart,wallAt,walls,zelaStart,type BlockNumber} from './layout'
+import {opened} from '../dataStreets/layout'
+import {closures,cycle,fromRoad,height,inside,kerbs,outline,start,street,ugarteStart,wallAt,walls,zelaStart,type BlockNumber} from './layout'
 
 export const houses=plot('jerusalen',walls)
 
 const sanJose:readonly End[]=[[225,-177.59,0,-1,34,5],[225,-188.07,0,1,34,10],[242,-182.8,-1,0,14,15]]
-const beyond:Readonly<Record<number,readonly End[]>>={0:sanJose,2:[
+const [first,second,third]=closures,shut=(rail:typeof closures[number],ends:readonly End[])=>opened(rail)?[]:ends
+/** Behind a rail the street goes on between plain fronts, until a street from data opens it. */
+const beyond:Readonly<Record<number,readonly End[]>>={0:shut(first,sanJose),2:shut(second,[
   [225,-300.24,0,-1,34,6],[225,-311.59,0,1,34,11],[242,-306,-1,0,14,16],
-],4:[
+]),4:shut(third,[
   [225,-422.1,0,-1,34,6],[225,-435.57,0,1,34,11],[242,-428.8,-1,0,16,16],
-]}
+])}
 
 export function jerusalenBuildings(source:MeshStandardMaterial){
   const sections=['Jerusalén','Moral','Jerusalén norte','Ugarte este','Jerusalén a Zela','Zela este']
@@ -95,8 +98,8 @@ export function jerusalenPaving(){
   for(let x=mouth.x+5;x<208.4;x++)for(let z=-446;z<gap2.far;z++)cell(x,z)
   // Ground under the views past the rails.
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)
-  flat(207,246,-437,-420)
-  flat(207,246,-313,-298)
-  flat(207,246,-190,-175)
+  if(!opened(third))flat(207,246,-437,-420)
+  if(!opened(second))flat(207,246,-313,-298)
+  if(!opened(first))flat(207,246,-190,-175)
   return {walks:walks.geometry(),road:road.geometry()}
 }

@@ -12,7 +12,7 @@ const loop=[[188,-184.8],[187.3,-196],[187.4,-206],[189.2,-225],[189.6,-240],[19
 test('the new block is open, and both old rails are gone',()=>{
   const ids=exits.map(e=>e.id)
   for(const id of ['jerusalen-2','ugarte-east'])assert.ok(!ids.includes(id),id)
-  for(const id of ['san-jose','santa-marta'])assert.ok(ids.includes(id),id)
+  assert.ok(ids.includes('san-jose'));assert.ok(!ids.includes('santa-marta')&&ids.includes('santa-marta-end'),'GEN_55 opened Santa Marta')
 })
 test('the ground meets Ugarte at its old rail, and the outline closes',()=>{
   for(let z=-312.2;z<-303.4;z+=.1){
@@ -66,8 +66,8 @@ test('a bicycle rides the new loop both ways',()=>{
     assert.equal(i,path.length,`stopped at ${s.x} ${s.z}`)
   }
 })
-test('the rail on Santa Marta holds a sprint jump',()=>{
-  for(const [x,z,dx,dz] of [[200,-306,1,0]]){
+test('the rail on San José holds a sprint jump',()=>{
+  for(const [x,z,dx,dz] of [[200,-182.8,1,0]]){
     const w=t.createTraversal(bays,floor,{x,z})
     for(let k=0;k<120;k++)w.step(1/30,dx,dz,true,k%20===4)
     assert.ok(j.inside(w.feet.x,w.feet.z),`${w.feet.x} ${w.feet.z}`)

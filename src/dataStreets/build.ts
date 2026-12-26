@@ -7,7 +7,7 @@ import {drawStreets,groundGeometry,type End,type House} from '../jerusalen/stree
 import {layoutOf,styles,type Style} from '../northPilot/houses'
 import {cells,fan} from '../paving/cells'
 import {quads} from '../paving/quads'
-import {behind,closures,ends,fromRoad,height,inside,level,streets,walls,world as city} from './layout'
+import {behind,closures,ends,fromRoad,height,inside,level,streets,walls,districts} from './layout'
 
 const flat=(a:XYZ,b:XYZ)=>Math.hypot(a[0]-b[0],a[2]-b[2])
 /** A house of world-builder in the words of the game's drawing, along a front seen from the street from left to right. */
@@ -46,7 +46,7 @@ export function housesOf({plan,lots,houses}:World):House[]{
     return out
   })
 }
-export const houses=housesOf(city)
+export const houses=districts.flatMap(d=>housesOf(d.world))
 /** Behind a rail the street goes on between plain fronts. */
 const views=(street:string)=>closures.filter(c=>c.id===street+'-start'||c.id===street+'-end').flatMap((c,k):End[]=>{
   const e=ends.find(e=>`${e.street}-${e.end?'end':'start'}`===c.id)!,{x,z}=e.to,on=(far:number,side:number)=>[e.x+x*far+z*side,e.z+z*far-x*side] as const
@@ -59,8 +59,8 @@ export function dataBuildings(source:MeshStandardMaterial){
 /** Paving in squares cut along the kerbs and the fronts, like that of the older streets. */
 export function dataPaving(){
   const walks=quads(height),road=quads(level),lift=.006,joints=ends.filter(e=>e.joins)
-  // The older paving goes 35 cm past its end.
-  const begins=(x:number,z:number)=>Math.max(-9,...joints.map(e=>{const dx=x-e.x,dz=z-e.z,past=-(dx*e.to.x+dz*e.to.z);return Math.abs(dx*e.to.z-dz*e.to.x)<14&&past<4?.345-past:-9}))
+  // The older paving goes a little past its end.
+  const begins=(x:number,z:number)=>Math.max(-9,...joints.map(e=>{const dx=x-e.x,dz=z-e.z,past=-(dx*e.to.x+dz*e.to.z);return Math.abs(dx*e.to.z-dz*e.to.x)<14&&past<4?e.paved-past:-9}))
   const limit=(x:number,z:number)=>Math.max(behind(x,z)-.35,begins(x,z)),done=new Set<number>()
   for(const {a,b} of walls)for(let x=Math.floor(Math.min(a.x,b.x))-8;x<Math.max(a.x,b.x)+8;x++)for(let z=Math.floor(Math.min(a.z,b.z))-8;z<Math.max(a.z,b.z)+8;z++){
     const k=x*4096+z

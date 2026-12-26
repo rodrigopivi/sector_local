@@ -1,5 +1,5 @@
-import {mercaderes,seam} from './layout'
-import {sunatCorner} from '../corners'
+import {seam} from './layout'
+import {market,marketRoute} from './plan'
 import {jerusalenFloor,jerusalenName} from '../jerusalen/layout'
 import {moranFloor,moranName} from '../moran/layout'
 import {grauFloor,grauName} from '../grau/layout'
@@ -7,12 +7,7 @@ import {chiliFloor,chiliName} from '../chili/layout'
 import {bolivarFloor,bolivarName} from '../bolivar/layout'
 import {dataFloor,dataName} from '../dataStreets/layout'
 
-// Allow an extra north-side furniture band beyond the wide plaza return.
-const bay={north:5.6}
-export const market=mercaderes({blocks:[bay,bay,bay,bay],northEast:sunatCorner})
-// End the floor at the physical face. The traversal capsule supplies its
-// own radius when it hits this rail, including during a sprint jump.
-export const marketRoute=market.stage('full',0)
+export {market,marketRoute}
 /** The height of the feet tells the bridge from the road under it (ENV_77). */
 export function marketFloor(x:number,z:number,feet?:number){
   const north=jerusalenFloor(x,z)
