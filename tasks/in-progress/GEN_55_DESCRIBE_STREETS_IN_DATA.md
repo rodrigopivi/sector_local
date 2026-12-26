@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEN_60
 Priority: optional
 Owner: claude
-Writes: content/streets, src/dataStreets, src/blocks.ts, src/fixtureLight.ts, src/debug, src/barriers.ts, src/traversal.ts, src/plaza.ts, src/rain.ts, src/pedestrians.ts, src/mercaderes/route.ts, tests, tasks/evidence/GEN_55
+Writes: content/streets, src/dataStreets, src/blocks.ts, src/fixtureLight.ts, src/debug, src/barriers.ts, src/traversal.ts, src/plaza.ts, src/rain.ts, src/pedestrians.ts, src/mercaderes, src/rails.ts, src/jerusalen/build.ts, src/moran/build.ts, src/grau/build.ts, src/chili/build.ts, tests, tasks/evidence/GEN_55
 Blocked by: none
 
 ## Outcome
