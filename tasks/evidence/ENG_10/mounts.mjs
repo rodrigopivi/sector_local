@@ -35,6 +35,16 @@ async function install(saved){
     // The game defines it read-only, so a plain assignment would do nothing.
     Object.defineProperty(m,'clone',{value(){const c=clone.call(this);copies++;made++;const gone=()=>{copies--;c.removeEventListener('dispose',gone)};c.addEventListener('dispose',gone);return c}})
   }
+  // Before even the warm-up mounts, capture exact city shapes still waiting for
+  // their first draw. Never extend this set with objects created by a mission.
+  // Three r180 counts registrations, not scene membership, on both backends.
+  const registered=geometry=>renderer._geometries.has({geometry})
+  const pending=new Map()
+  scene.traverse(o=>{
+    if(!o.geometry||registered(o.geometry)||pending.has(o.geometry))return
+    const i=residents.meshes.indexOf(o)
+    pending.set(o.geometry,{id:o.geometry.id,owner:i>=0?'crowd['+i+']':o.name||o.parent?.name||o.type,object:o.id})
+  })
   window.__mounts={
     names:Object.keys(cases),
     /** Returns how many materials were copied, to show that the counting works. */
@@ -44,13 +54,15 @@ async function install(saved){
       const {geometries,textures}=renderer.info.memory
       // The game's own residents come and go meanwhile, and one may walk up to the player and stand in the way.
       const own=__game.visitor.list
-      return {objects,lights,geometries,textures,'copied materials':copies,elements:document.body.querySelectorAll('*').length,workers:__workers.size,
+      const late=[]
+      for(const [geometry,label] of pending)if(registered(geometry))late.push(label)
+      return {raw:geometries,late,values:{objects,lights,geometries:geometries-late.length,textures,'copied materials':copies,elements:document.body.querySelectorAll('*').length,workers:__workers.size,
         guests:residents.guests.length+own.filter(o=>!o.shown).length,'crowd obstacles':residents.blocks.length,'player obstacles':walk.blocks.filter(b=>!own.some(o=>o.block===b)).length,
-        'mission state':Number(document.body.classList.contains('opening-active'))+Number('opening' in (document.querySelector('[data-opening]')?.dataset??{}))+Number(!flocks.root.visible)}
+        'mission state':Number(document.body.classList.contains('opening-active'))+Number('opening' in (document.querySelector('[data-opening]')?.dataset??{}))+Number(!flocks.root.visible)}}
     },
   }
 }
-export async function mounts({root='.',webgl=false,times=20,only,log=()=>{}}={}){
+export async function mounts({root='.',webgl=false,times=20,only,probe,log=()=>{}}={}){
   const {createServer}=await import('vite'),at=resolve(root)
   const server=await createServer({root:at,configFile:at+'/vite.config.js',plugins:[expose()],cacheDir:resolve('qa-output/ENG_10/vite-'+process.pid),server:{host:'127.0.0.1',port:0,watch:null,hmr:false},logLevel:'error'})
   await server.listen()
@@ -66,14 +78,21 @@ export async function mounts({root='.',webgl=false,times=20,only,log=()=>{}}={})
     await page.goto(server.resolvedUrls.local[0]+'?play&quality=low',{waitUntil:'commit'})
     await page.waitForFunction(()=>window.__game?.walk.feet&&__game.residents.ready&&__game.visitor?.list.length===4,null,{timeout:180000})
     const {cityId,version,seed,missions:[m]}=JSON.parse(readFileSync(at+'/content/scenarios/arequipa.json','utf8'))
+    await probe?.(page)
     await page.evaluate(install,JSON.stringify({cityId,version,seed,completed:[{id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}]}))
     const listeners=async()=>{let n=0;for(const target of ['window','document','document.body','__game.renderer.domElement']){const {result}=await cdp.send('Runtime.evaluate',{expression:`Object.values(getEventListeners(${target})).flat().length`,includeCommandLineAPI:true,returnByValue:true});n+=result.value}return n}
-    const count=async()=>({listeners:await listeners(),...await page.evaluate(()=>__mounts.count())}),cases={}
+    const count=async()=>{
+      const {raw,late,values}=await page.evaluate(()=>__mounts.count())
+      return {raw,late,values:{...values,listeners:await listeners()}}
+    },cases={}
     for(const name of only??await page.evaluate(()=>__mounts.names)){
       // The first ones may fill caches that are kept on purpose.
-      await page.evaluate(n=>__mounts.repeat(n,2),name);const before=await count()
-      const copied=await page.evaluate(([n,k])=>__mounts.repeat(n,k),[name,times]),after=await count()
-      cases[name]={before,copied,grew:Object.fromEntries(Object.keys(after).filter(k=>after[k]!==before[k]).map(k=>[k,after[k]-before[k]]))}
+      await page.evaluate(n=>__mounts.repeat(n,2),name);const start=await count()
+      await probe?.(page,name)
+      const copied=await page.evaluate(([n,k])=>__mounts.repeat(n,k),[name,times])
+      const end=await count(),before=start.values,after=end.values
+      const shapes={raw:end.raw-start.raw,added:end.late.filter(a=>!start.late.some(b=>b.id===a.id)),removed:start.late.filter(a=>!end.late.some(b=>b.id===a.id))}
+      cases[name]={before,copied,shapes,grew:Object.fromEntries(Object.keys(after).filter(k=>after[k]!==before[k]).map(k=>[k,after[k]-before[k]]))}
       log(name,'copied',copied,JSON.stringify(cases[name].grew))
     }
     return {backend:await page.evaluate(()=>document.querySelector('canvas').dataset.backend),times,errors,cases}

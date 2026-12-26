@@ -1,0 +1,83 @@
+City { id: 48966, index: 7, cloned: false }
+Still registered [ [ 'patrol', 49615 ] ]
+{
+  "M01, shown": {
+    "before": {
+      "objects": 1264,
+      "lights": 6,
+      "geometries": 269,
+      "textures": 63,
+      "copied materials": 0,
+      "elements": 159,
+      "workers": 0,
+      "guests": 4,
+      "crowd obstacles": 1743,
+      "player obstacles": 1743,
+      "mission state": 0,
+      "listeners": 93
+    },
+    "copied": 10,
+    "shapes": {
+      "raw": 1,
+      "added": [
+        {
+          "id": 48966,
+          "owner": "crowd[7]",
+          "object": 2958
+        }
+      ],
+      "removed": []
+    },
+    "grew": {}
+  },
+  "M01, left in the middle": {
+    "before": {
+      "objects": 1264,
+      "lights": 6,
+      "geometries": 269,
+      "textures": 63,
+      "copied materials": 0,
+      "elements": 159,
+      "workers": 0,
+      "guests": 4,
+      "crowd obstacles": 1743,
+      "player obstacles": 1743,
+      "mission state": 0,
+      "listeners": 93
+    },
+    "copied": 10,
+    "shapes": {
+      "raw": 1,
+      "added": [],
+      "removed": []
+    },
+    "grew": {
+      "geometries": 1
+    }
+  },
+  "M01, fails while mounting": {
+    "before": {
+      "objects": 1264,
+      "lights": 6,
+      "geometries": 270,
+      "textures": 63,
+      "copied materials": 0,
+      "elements": 159,
+      "workers": 0,
+      "guests": 4,
+      "crowd obstacles": 1743,
+      "player obstacles": 1743,
+      "mission state": 0,
+      "listeners": 93
+    },
+    "copied": 0,
+    "shapes": {
+      "raw": -1,
+      "added": [],
+      "removed": []
+    },
+    "grew": {
+      "geometries": -1
+    }
+  }
+}
