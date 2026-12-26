@@ -5,7 +5,8 @@
 // Roads and the river follow the map (© OpenStreetMap contributors, ODbL).
 // Every building and tree is INVENTED and all heights are estimates.
 import {Group} from 'three/webgpu'
-import {behind,street} from '../bolivar/layout'
+import {behind as olderFronts,street} from '../bolivar/layout'
+import {behind as dataFronts} from '../dataStreets/layout'
 import {avenueHeight,avenueStreet,land,lines,near,parkRuns,southEnd,toRiver,widths,type Line,type Pair} from '../chili/layout'
 import {beside,brush,chance,earth,grove,inside,limit,mix,terrace,type Brush,type Grove,type Level} from '../chili/park'
 import {southPlain} from '../chili/far'
@@ -13,6 +14,8 @@ import {kerbs} from './climbs'
 import {bridgeLevel,brink,ways} from './plan'
 export {bridgeLevel}
 
+/** Metres behind the nearest front, of the older streets and of those from data. */
+const behind=(x:number,z:number)=>Math.min(olderFronts(x,z),dataFronts(x,z))
 /** North, south and the last row of houses. */
 const north=-401,south=138,last=168
 const xAt=(line:readonly (readonly number[])[],z:number)=>{

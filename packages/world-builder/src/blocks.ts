@@ -92,7 +92,8 @@ function track(points:readonly XYZ[],before?:readonly XYZ[],after?:readonly XYZ[
   return {points,stations,length:stations.at(-1)!,ends:[lean(before?.at(-1),before?.at(-2),points[0]!,points[1]!),lean(after?.[0],after?.[1],points.at(-2)!,points.at(-1)!)]}
 }
 const stationsOf=(t:Track,from:number,to:number)=>[from,...t.stations.filter(s=>s>from+SAME && s<to-SAME),to]
-const segment=(t:Track,s:number)=>Math.max(0,Math.min(t.points.length-2,t.stations.findIndex((v,k)=>k>0 && s<=v)-1))
+/** A sum of widths may end a rounding error past the last station. That is still the last piece. */
+const segment=(t:Track,s:number)=>{ const k=t.stations.findIndex((v,k)=>k>0 && s<=v);return k<0?t.points.length-2:k-1 }
 function front(t:Track,from:number,to:number):XYZ[] {
   return stationsOf(t,from,to).map(s=>{
     const i=segment(t,s),a=t.points[i]!,b=t.points[i+1]!,u=(s-t.stations[i]!)/(t.stations[i+1]!-t.stations[i]!)

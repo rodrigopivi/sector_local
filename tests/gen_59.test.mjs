@@ -44,10 +44,17 @@ test('no gap in the walls, no hole and no step in the ground, also where the old
   const all=[...d.walls,...old.walls],open=(x,z)=>d.inside(x,z)||old.inside(x,z),near=(x,z)=>Math.min(...all.map(({a,b,length})=>{const dx=b.x-a.x,dz=b.z-a.z,u=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/length**2));return Math.hypot(x-a.x-u*dx,z-a.z-u*dz)}))
   const sample=t.groundSampler()
   for(const {x0,x1,z0,z1} of d.boxes)for(let x=x0;x<x1;x+=.5)for(let z=z0;z<z1;z+=.5){
-    if(open(x,z)){for(const [i,j] of [[.25,0],[0,.25]])if(open(x+i,z+j)){const a=sample({x,z,y:0}),q=sample({x:x+i,z:z+j,y:0});assert.ok(Math.abs(a-q)<=.131,`step ${x} ${z} ${a} ${q}`)}continue}
+    if(open(x,z)){for(const [i,j] of [[.25,0],[0,.25]])if(open(x+i,z+j)){const a=sample({x,z,y:0}),q=sample({x:x+i,z:z+j,y:0});const fall=d.inside(x,z)&&d.inside(x+i,z+j)?d.level(x,z)-d.level(x+i,z+j):0;assert.ok(Math.abs(a-q-fall)<=.131&&Math.abs(fall)<.05,`step ${x} ${z} ${a} ${q}`)}continue}
     if(![[.5,0],[-.5,0],[0,.5],[0,-.5]].some(([i,j])=>d.inside(x+i,z+j)))continue
     if(d.ends.some(e=>!e.joins&&(x-e.x)*e.to.x+(z-e.z)*e.to.z>-.6&&Math.hypot(x-e.x,z-e.z)<8))continue
     assert.ok(near(x,z)<.56,`gap at ${x} ${z}`)
+  }
+})
+test('a slope has no crease, also inside its bends',()=>{
+  const falls=d.streets.filter(s=>s.line.some(p=>p[2]!==s.line[0][2]));assert.ok(falls.length)
+  for(const s of falls)for(const [x,z] of s.line)for(let i=-3;i<=3;i+=.01)for(const across of [-4,-2.5,0,2.5,4]){
+    if(!d.inside(x+i,z+across)||!d.inside(x+i+.01,z+across))continue
+    assert.ok(Math.abs(d.level(x+i,z+across)-d.level(x+i+.01,z+across))<.003,`crease ${x+i} ${z+across}`)
   }
 })
 test('the houses stand on the walls that stop the player, and fill every front',()=>{

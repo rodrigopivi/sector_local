@@ -90,6 +90,13 @@ test('a front without a lot is reported with its place and reason',()=>{
   const wedge=[street('a',[[0,0,0],[60,0,0]],5,[1,1]),street('b',[[60,0,0],[30,-35,0]],5,[1,1]),street('c',[[30,-35,0],[0,0,0]],5,[1,1])]
   const w3=built(wedge,[...styles,{kind:'row',id:'all',width:9,least:7,depths:[13],styles:['plain','rich','old']}]);assert.ok(w3.gaps.some(g=>/Even a lot 13 m deep (takes ground of|leaves)/.test(g.why)),JSON.stringify(w3.gaps))
 })
+test('the last lot of a bent street ends where its front ends, whatever the length',()=>{
+  for(let i=0;i<60;i++){
+    const w=built([street('bent',[[0,0,0],[20,0,0],[38+i*.37,9+i*.11,-2]],5,[1,1])],[...styles,{kind:'row',id:'r',along:{street:'bent'},width:9,least:7,depths:[9,8],styles:['plain','rich','old']}])
+    assert.deepEqual(w.gaps,[])
+    for(const e of w.plan.edges){const last=w.lots.filter(l=>l.side===e.id).sort((a,b)=>a.from-b.from).at(-1).front.at(-1),end=e.points.at(e.side==='left'?-1:0);near(Math.hypot(last[0]-end[0],last[2]-end[2]),0,1e-6)}
+  }
+})
 test('neighbours differ when asked, in style or else in wall, and a decision never reaches the next house',()=>{
   const pairs=w=>['left','right'].flatMap(s=>{const h=w.houses.filter(h=>h.id.startsWith('mid/0/'+s)).sort((a,b)=>+a.id.split('/')[3]-+b.id.split('/')[3]).map(h=>h.design);return h.slice(1).map((d,i)=>[h[i],d])})
   let equal=0
