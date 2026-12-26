@@ -13,12 +13,12 @@ The owner rode through the west of the city and whole blocks near La Marina were
 
 ## Acceptance
 
-- [ ] The missing blocks are reproduced, with pictures before and after.
-- [ ] After a visit to the café and to the shop every group is as it was, and rules still hide what they should.
-- [ ] Inside a room the same things are left out as before.
-- [ ] A test fails with the old code.
-- [ ] Run npm test.
+- [x] The missing blocks are reproduced, with pictures before and after.
+- [x] After a visit to the café and to the shop every group is as it was, and rules still hide what they should.
+- [x] Inside a room the same things are left out as before.
+- [x] A test fails with the old code.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+26 December 2026, tested at `be7939e5`. [Evidence](../evidence/CORE_55/README.md): cause, pictures and checks. 1,386 tests pass, 7 skipped, 0 failed. Laptop only.
