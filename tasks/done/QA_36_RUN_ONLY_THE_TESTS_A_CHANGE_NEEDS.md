@@ -13,12 +13,12 @@ Rodrigo asked for less waiting on tests. Every card runs the full suite, often s
 
 ## Acceptance
 
-- [ ] `npm run test:changed` picks tests from the changed files, says what it leaves out, and never passes silently when it finds none.
-- [ ] `npm run test:smoke` starts the game, walks and rides in a browser, and fails on a broken game.
-- [ ] Times of both and of the full suite are measured.
-- [ ] The rules are in AGENTS.md and no waiting card asks for the full suite by itself.
-- [ ] Run npm test once.
+- [x] `npm run test:changed` picks tests from the changed files, says what it leaves out, and never passes silently when it finds none.
+- [x] `npm run test:smoke` starts the game, walks and rides in a browser, and fails on a broken game.
+- [x] Times of both and of the full suite are measured.
+- [x] The rules are in AGENTS.md and no waiting card asks for the full suite by itself.
+- [x] Run npm test once.
 
 ## Evidence and handoff
 
-Pending
+2026-12-26 • [Evidence](../evidence/QA_36/README.md) • One card now takes about 50 s of quick tests and 19 s in the browser, against 4 to 6.5 minutes for the full suite. The choice missed none of 7,616 recorded pairs of test and source file. Two broken games were found. Full suite once: 1,406 passed, 7 skipped. Rules in AGENTS.md, 46 waiting cards updated. Next consumer: every card.
