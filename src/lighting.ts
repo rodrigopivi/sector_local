@@ -72,12 +72,40 @@ arrays.setup=function(builder){
   return result
 }
 
+/** How much larger a layer gets when the view outgrows it, how much too large it may be for good or for a while, and that while in moving frames. */
+export const grid={spare:1.2,tight:1.1,loose:1.4,calm:180}
+
 // Three r180 creates a new cascade uniform array on every setup. Its node
 // ID appears in GLSL, defeating program reuse even for identical materials.
 // This sun has one camera and a fixed split count and fade mode. Reuse the
 // TSL expression, whose references still read the live splits each render.
 export class PlazaShadows extends CSMShadowNode {
   private expression: unknown
+  private sizes:{half:number,need:number,calm:number}[]=[]
+
+  /** CORE_56. Take the size of every layer from the view again, for a new view. */
+  refit(){this.sizes=[]}
+  // The points of a shadow map lie on the ground like a grid. Three sizes it by the view, which widens with the speed of the
+  // bicycle, so the whole grid stretched in every frame and the borders of shadows flickered. Keep a size that has room for the
+  // widest ride, until the view has been calm for some seconds and needs clearly less.
+  override updateFrustums(){
+    super.updateFrustums()
+    this.lights.forEach((light,i)=>{
+      const camera=(light as unknown as Light).shadow!.camera as OrthographicCamera,need=camera.right,kept=this.sizes[i]
+      let half=need
+      if(kept){
+        kept.calm=Math.abs(need-kept.need)<1e-6*need?kept.calm+1:0
+        kept.need=need
+        if(need>kept.half*(1+1e-6))kept.half=need*grid.spare
+        else if(need<kept.half/grid.loose || kept.calm>=grid.calm&&need<kept.half/grid.tight)kept.half=need
+        half=kept.half
+      }else this.sizes[i]={half,need,calm:0}
+      if(half===need)return
+      camera.left=camera.bottom=-half
+      camera.right=camera.top=half
+      camera.updateProjectionMatrix()
+    })
+  }
 
   override setup(builder: Parameters<CSMShadowNode['setup']>[0]) {
     if(this.expression)return this.expression
@@ -360,7 +388,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     // A failed frame may have left a shadow map half drawn.
     if(redo)change=true
     const phone=onPhone()
-    if(change===true)hold.reset()
+    if(change===true){hold.reset();cascades.refit()}
     const cameraChanged=!!change
     // Blend the longer vista in along the east approach only.
     const {x,z}=camera.position
