@@ -11,6 +11,7 @@ import {church as sanAgustin} from '../sanAgustin/church'
 import {cutGround} from './ground'
 import {brush} from '../chili/park'
 import {climbLamps,climbWalks,drawClimb} from '../marina/climbs'
+import {opened} from '../dataStreets/layout'
 import {casa,church,closures,convent,courtLevel,inCourt,lot,mouth,wing,gardenWall,height,inside,railed,street,walls,type Wall} from './layout'
 
 const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)||railed(w)
@@ -21,8 +22,8 @@ for(const [i,h] of houses.entries())if(/^(bolognesi|sucre-2|cruzverde-2|(ugarte|
   last.push(houses[i]={...h,...design(h.id+'k',h.wall.width,42,h.plan.floors,last.slice(-2),h.plan.floors)})
 }
 const [south,villalba]=closures
-const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],[south.hi,south.at+17,-1,0,34,8],[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
-const past:readonly End[]=[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
+const ends:readonly End[]=opened(south)?[]:[[south.lo,south.at+17,1,0,34,5],[south.hi,south.at+17,-1,0,34,8],[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
+const past:readonly End[]=opened(villalba)?[]:[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
 /** Buildings of the convent on the map behind Bolívar and Ugarte. */
 const back=[[-160.2,-394.5,19,9],[-158,-381.5,11,15],[-166,-365,6,13],[-155.5,-368.5,8,6],[-154,-360.5,11,6],[-151,-343.5,16,9],[-157,-328,14,8],[-153,-309,17,16],[-162.5,-307,4,18],[-126,-297.8,30,3.6]] as const
 /** Buildings of the convent on the map: middle, width and depth. */

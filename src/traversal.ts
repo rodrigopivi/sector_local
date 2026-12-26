@@ -6,6 +6,7 @@ import {walls as grauWalls} from './grau/layout'
 import {below,belowArch,soffit,solid} from './chili/layout'
 import {cornerFloor} from './paving/plazaCorners'
 import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel,railed,parapets,stationSolids} from './bolivar/layout'
+import {walls as dataWalls} from './dataStreets/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
 import {court,flowerbed,seats,portal,chamfer,catalinaFloor,sides,lamps as westLamps,planters as westPlanters} from './santaCatalina/layout'
 import {cathedralLift, cornerPedestal, outsideCathedral, passageOffset, westGrade} from './elevations'
@@ -235,7 +236,7 @@ export function collisionLayout(bays:Counts,floor:number){
   for(const p of stationSolids)block(p,p.width,p.depth,p.yaw,p.top)
   for(const p of casaSolids)block(p,p.width,p.depth,p.yaw,p.top+casaLevel)
   for(const p of agustinSolids)block(p,p.width,p.depth,p.yaw,p.top+courtLevel)
-  for(const {a,b,nx,nz,length,yaw} of bolivarWalls.filter(w=>!casa(w)&&!templo(w)&&!railed(w)))
+  for(const {a,b,nx,nz,length,yaw} of [...bolivarWalls.filter(w=>!casa(w)&&!templo(w)&&!railed(w)),...dataWalls])
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
   for(const p of parapets)block(p,p.width,p.depth,p.yaw,p.top)
   for(const {a,b,nx,nz,length,yaw} of moranWalls)

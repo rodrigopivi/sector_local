@@ -72,6 +72,8 @@ export const PLACES=Object.freeze({
     note:'Plaza corner of General Morán, facing the church.'}),
   jerusalen:Object.freeze({label:'Calle Jerusalén',x:187,z:-184.6,yaw:0,
     note:'Crossing with Moral, facing Ugarte.'}),
+  sucre:Object.freeze({label:'Calle Sucre',x:-177.9,z:72,yaw:Math.PI,
+    note:'GEN_59, a street from data, facing Palacio Viejo.'}),
   grau:Object.freeze({label:'Calle Puente Grau',x:6.5,z:-554.5,yaw:Math.PI/2,
     note:'End of San Francisco, facing Santa Catalina.'}),
   ayacucho:Object.freeze({label:'Jerusalén y Puente Grau',x:195.5,z:-557,yaw:Math.PI/2,

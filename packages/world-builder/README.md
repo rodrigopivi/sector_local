@@ -15,9 +15,9 @@ const {world}=buildWorld(pack)
 
 | Record | Says |
 |---|---|
-| `street` | Line with heights, widths, surfaces, stairs |
+| `street` | Name, line with heights, widths, surfaces, stairs |
 | `style` | A family of houses |
-| `row` | How lots are cut and which styles they take: for all blocks, or `along` one side of an open street |
+| `row` | How lots are cut and which styles they take: for all blocks, or `along` an open street: `{"street":"mill"}`, or only one `part` or `side` of it |
 | `site` | A landmark, a way in or a known building that no generated lot may touch |
 | `lot` | One lot where the author wants it |
 | `house` | Decisions about the house on one lot |

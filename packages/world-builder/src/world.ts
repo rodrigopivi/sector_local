@@ -18,15 +18,15 @@ const str=(v:unknown)=>String(v)
 
 /** The kinds of record this library builds. A game adds its own beside them. */
 export const worldKinds:readonly Kind[]=[
-  {kind:'street',fields:{line:{need:true,rule:list(list(far,3,3),2,2000)},road:{need:true,rule:num(.5,60)},walks:{need:true,rule:pair(num(0,20))},widths:{rule:list(object({at:num(0,100000),road:num(.5,60),walks:pair(num(0,20))}),1,200)},kerb:{rule:num(0,.4)},surface:{need:true,rule:text(64)},walkSurface:{rule:text(64)},
+  {kind:'street',fields:{name:{rule:text(64)},line:{need:true,rule:list(list(far,3,3),2,2000)},road:{need:true,rule:num(.5,60)},walks:{need:true,rule:pair(num(0,20))},widths:{rule:list(object({at:num(0,100000),road:num(.5,60),walks:pair(num(0,20))}),1,200)},kerb:{rule:num(0,.4)},surface:{need:true,rule:text(64)},walkSurface:{rule:text(64)},
     stairs:{rule:list(object({from:num(0,100000),to:num(0,100000)}),1,50)},basis:{need:true,rule:basis},source:{rule:text()}}},
   {kind:'style',fields:{floors:{need:true,rule:pair(int(1,20))},storey:{need:true,rule:pair(num(2,10))},bay:{need:true,rule:pair(num(1,20))},least:{rule:num(1,100)},door:{need:true,rule:object({width:num(.5,10),height:num(1.5,8)})},
     window:{need:true,rule:object({width:num(.2,10),height:num(.2,8),sill:num(0,8)})},shop:{rule:object({share:num(0,1),width:num(.5,10),height:num(.5,8),sill:num(0,3)})},balconies:{rule:num(0,1)},walls:{need:true,rule:list(text(64),1,50)}}},
   // Ground that no generated lot may touch.
   {kind:'site',fields:{use:{need:true,rule:{enum:['landmark','access','building']}},ring:{need:true,rule:ring},holes:{rule:list(ring,1,50)},basis:{need:true,rule:basis},source:{need:true,rule:text()}}},
-  // How lots are cut. Without `along` it holds for every block. With it, for one side of a street that closes no block.
+  // How lots are cut. Without `along` it holds for every block. With it, for a street that closes no block: one side of one part, or all that `part` and `side` leave open.
   // `corners`: a row along an open street reaches the corners of its street, as blocks always do. `apart`: two houses side by side differ in style, or else in wall.
-  {kind:'row',fields:{along:{rule:object({street:text(64),part:int(0,999),side:{enum:['left','right']}})},width:{rule:num(2,200)},least:{rule:num(1,200)},depths:{rule:list(num(1,200),1,20)},corners:{rule:{enum:[true,false]}},apart:{rule:{enum:[true,false]}},styles:{need:true,rule:list(text(64),1,50)}},
+  {kind:'row',fields:{along:{rule:object({street:text(64),part:int(0,999),side:{enum:['left','right']}},['street'])},width:{rule:num(2,200)},least:{rule:num(1,200)},depths:{rule:list(num(1,200),1,20)},corners:{rule:{enum:[true,false]}},apart:{rule:{enum:[true,false]}},styles:{need:true,rule:list(text(64),1,50)}},
     needs:r=>[...(r.styles as string[]).map((id,i)=>({at:'/styles/'+i,id,kinds:['style']})),...r.along?[{at:'/along/street',id:(r.along as {street:string}).street,kinds:['street']}]:[]]},
   // A lot in a place of the author's choice. `side` is street/part/left or right.
   {kind:'lot',fields:{side:{need:true,rule:text(100)},from:{need:true,rule:num(0,100000)},to:{need:true,rule:num(0,100000)},depth:{need:true,rule:num(1,200)},basis:{need:true,rule:basis},source:{need:true,rule:text()}},needs:r=>[{at:'/side',id:str(r.side),kinds:['street'],inside:true}]},
@@ -52,7 +52,7 @@ export interface World {
   readonly conflicts:readonly Conflict[]
 }
 export interface WorldOptions {/** Size of a sector in whole metres. */ readonly sector?:number}
-interface RowRecord extends CutOptions {readonly id:string,readonly corners?:boolean,readonly apart?:boolean,readonly styles:readonly string[],readonly along?:{readonly street:string,readonly part:number,readonly side:'left'|'right'}}
+interface RowRecord extends CutOptions {readonly id:string,readonly corners?:boolean,readonly apart?:boolean,readonly styles:readonly string[],readonly along?:{readonly street:string,readonly part?:number,readonly side?:'left'|'right'}}
 
 /** Builds everything or nothing. The order of records and files does not matter. */
 export function buildWorld(pack:Pack,{sector=64}:WorldOptions={}):{readonly world:World|undefined,readonly diagnostics:readonly Diagnostic[]} {
@@ -81,22 +81,26 @@ export function buildWorld(pack:Pack,{sector=64}:WorldOptions={}):{readonly worl
   for (const e of rows) {
     const row=e.record as unknown as RowRecord
     if (!row.along) continue
-    const id=`${row.along.street}/${row.along.part}/${row.along.side}`,edge=plan.edges.find(x=>x.id===id),tell=(message:string)=>{ diagnostics.push({file:e.file,at:e.at+'/along',code:'missing',message}) }
-    if (!edge) { tell(`${id} is no side of a street`);continue }
-    if (blocks.some(b=>b.sides.some(s=>s.id===id))) { tell(`${id} belongs to a block`);continue }
-    const deep=(row.depths??[14])[0]!,left=row.along.side==='left'
-    /** The corner at one end of the edge, and the next point of the edge around it. */
-    const around=(end:0|1):{at:XYZ,next:XYZ}|undefined=>{
-      const c=row.corners?plan.crossings.flatMap(c=>c.corners).find(c=>[c.leaves,c.arrives].some(e=>e.edge===id && e.end===end)):undefined
-      if (!c) return undefined
-      const other=c.leaves.edge===id && c.leaves.end===end?c.arrives:c.leaves,way=plan.edges.find(x=>x.id===other.edge)!.points,far=(other.end?[...way].reverse():way).find(p=>Math.hypot(p[0]-c.at[0],p[2]-c.at[2])>1)
-      return far&&{at:c.at,next:far}
+    const {street,part,side}=row.along,tell=(message:string)=>{ diagnostics.push({file:e.file,at:e.at+'/along',code:'missing',message}) }
+    const edges=plan.edges.filter(x=>x.street===street && (part===undefined || x.id.split('/').at(-2)===String(part)) && (side===undefined || x.side===side))
+    if (!edges.length) { tell(`${street}/${part??0}/${side??'left'} is no side of a street`);continue }
+    for (const edge of edges) {
+      const {id}=edge
+      if (blocks.some(b=>b.sides.some(s=>s.id===id))) { tell(`${id} belongs to a block`);continue }
+      const deep=(row.depths??[14])[0]!,left=edge.side==='left'
+      /** The corner at one end of the edge, and the next point of the edge around it. */
+      const around=(end:0|1):{at:XYZ,next:XYZ}|undefined=>{
+        const c=row.corners?plan.crossings.flatMap(c=>c.corners).find(c=>[c.leaves,c.arrives].some(e=>e.edge===id && e.end===end)):undefined
+        if (!c) return undefined
+        const other=c.leaves.edge===id && c.leaves.end===end?c.arrives:c.leaves,way=plan.edges.find(x=>x.id===other.edge)!.points,far=(other.end?[...way].reverse():way).find(p=>Math.hypot(p[0]-c.at[0],p[2]-c.at[2])>1)
+        return far&&{at:c.at,next:far}
+      }
+      const [a,b]=left?[around(0),around(1)]:[around(1),around(0)],apartFrom=(p:XYZ|undefined,q:XYZ)=>p && Math.hypot(p[0]-q[0],p[2]-q[2])>.01?[p]:[]
+      const plain=left?edge.points:[...edge.points].reverse(),points=[...apartFrom(a?.at,plain[0]!),...plain,...apartFrom(b?.at,plain.at(-1)!)]
+      const ways=[lean(points[0],a?.next,points[0]!,points[1]!),lean(points.at(-1),b?.next,points.at(-2)!,points.at(-1)!)] as const
+      const land=collect(diagnostics,e,()=>{ const l=line(points.map(p=>[p[0],p[2],p[1]] as const));return [...points.map(p=>[p[0],p[2]] as XZ),...points.map((p,i)=>{const w=i===0?ways[0]:i===points.length-1?ways[1]:undefined,c=l.corner(i,deep+.01);return w?[p[0]+w[0]*(deep+.01),p[2]+w[1]*(deep+.01)] as XZ:[c[0],c[2]] as XZ}).reverse()] })
+      if (land) lands.push({block:{id:'row:'+row.id+(edges.length>1?':'+id:''),ring:land,sides:[{id,points,...a||b?{beside:[a?.next,b?.next] as const}:{}}]},row})
     }
-    const [a,b]=left?[around(0),around(1)]:[around(1),around(0)],apartFrom=(p:XYZ|undefined,q:XYZ)=>p && Math.hypot(p[0]-q[0],p[2]-q[2])>.01?[p]:[]
-    const plain=left?edge.points:[...edge.points].reverse(),points=[...apartFrom(a?.at,plain[0]!),...plain,...apartFrom(b?.at,plain.at(-1)!)]
-    const ways=[lean(points[0],a?.next,points[0]!,points[1]!),lean(points.at(-1),b?.next,points.at(-2)!,points.at(-1)!)] as const
-    const land=collect(diagnostics,e,()=>{ const l=line(points.map(p=>[p[0],p[2],p[1]] as const));return [...points.map(p=>[p[0],p[2]] as XZ),...points.map((p,i)=>{const w=i===0?ways[0]:i===points.length-1?ways[1]:undefined,c=l.corner(i,deep+.01);return w?[p[0]+w[0]*(deep+.01),p[2]+w[1]*(deep+.01)] as XZ:[c[0],c[2]] as XZ}).reverse()] })
-    if (land) lands.push({block:{id:'row:'+row.id,ring:land,sides:[{id,points,...a||b?{beside:[a?.next,b?.next] as const}:{}}]},row})
   }
   const reserved=sites.map((e):Reserved=>{ const r=e.record as unknown as {id:string,use:Reserved['kind'],ring:readonly XZ[],holes?:readonly (readonly XZ[])[],source:string};return {id:r.id,kind:r.use,source:r.source,ring:r.ring,...r.holes?{holes:r.holes}:{}} })
   const lots:{lot:CutLot,row:RowRecord}[]=[],conflicts:Conflict[]=[],gaps:Gap[]=[]
