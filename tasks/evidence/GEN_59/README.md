@@ -52,6 +52,6 @@ The map of lamp light grows by 0.5 MB. Frame time and phones were not measured.
 - With the new walls left out and the two old rails put back, the collisions of the older city are byte for byte those of before.
 - From 72 views on the plaza, San Agustín, Bolívar, Villalba and Bolognesi the streets are not drawn. Three views from the raised camera at X −88 missed them. The rule now begins at X −72, and the views at X −75 had shown no difference.
 - Older tests were changed where they expected the two rails, 271 residents, a map that ends at Z 140 or the old number of collision blocks.
-- Full suite: 1,429 tests, 1,420 passed, 7 skipped, 2 failed. Both failures were limits of the tests: 12 more residents, and a map for the perimeter that ended at Z 140. With both extended, the two files pass. The suite was not run a second time. The perimeter test now also covers the new streets.
+- Full suite: 1,429 tests, 1,420 passed, 7 skipped, 2 failed. Both failures were limits of the tests: 12 more residents, and a map for the perimeter that ended at Z 140. With both extended, the whole suite passed on `main`: 1,422 passed, 7 skipped, none failed. The perimeter test now also covers the new streets.
 
 Replay: `shots.mjs` for the pictures, `hook.mjs` in both folders and then `cost.mjs`. Both read builds in `qa-output/`.
