@@ -4,6 +4,7 @@ import {mouthEast} from './corners'
 import {inside as inGrau,clearance as grauClearance,grauFloor} from './grau/layout'
 import {chiliFloor,clearance as chiliClearance,overlap as twoLevels} from './chili/layout'
 import {clearance as bolivarClearance,bolivarFloor,roofed} from './bolivar/layout'
+import {boxes as dataBoxes,clearance as dataClearance,dataFloor} from './dataStreets/layout'
 import {inside as inMoran,clearance as moranClearance,moranFloor} from './moran/layout'
 import {inside as inJerusalen,clearance as jerusalenClearance,jerusalenFloor} from './jerusalen/layout'
 import {seam} from './mercaderes/layout'
@@ -50,7 +51,8 @@ export function passageClearance(x:number,z:number){
   const river=chiliClearance(x,z),west=bolivarClearance(x,z)
   // ENV_87. Where a street meets La Marina, and on the bridge over it, the wider of the two counts.
   if(river!==undefined)return Math.max(river,x<-250&&z>-420?west??-9:-9)-.45
-  if(west!==undefined)return west-.45
+  const data=dataClearance(x,z)
+  if(west!==undefined||data!==undefined)return Math.max(west??-9,data??-9)-.45
   if(x>=65 && x<=marketRoute.face && (x>150 || (z>=seam.north && z<=seam.south))){
     if(x<=market.taperStart)return Math.min(z-seam.north,seam.south-z)-(x<seam.x?1.25:blockOne.shelter)
     return marketClearance(market.section(x),z)
@@ -109,7 +111,7 @@ export const openAreas:readonly (readonly (readonly ['x'|'z',number,number])[])[
 /** CORE_43. Where the mirror of the wet paving lies for an eye at this place: height and rise per metre along x and z.
  * Fixed at the level of the plaza it went out at once when the camera came below it, on the way down to La Marina. */
 export function mirrorPlane(x:number,z:number){
-  const level=(x:number,z:number)=>chiliFloor(x,z)??bolivarFloor(x,z)
+  const level=(x:number,z:number)=>chiliFloor(x,z)??bolivarFloor(x,z)??dataFloor(x,z)
   const around=[[0,0],[4,0],[-4,0],[0,4],[0,-4]].map(([a,b])=>level(x+a!,z+b!)),here=around[0]
   if(here===undefined)return {y:.072,x:0,z:0}
   const rise=(a?:number,b?:number)=>{
@@ -161,7 +163,7 @@ export function clearance(x:number,z:number){
 
 /** The ground under a drop. */
 export function rainFloor(x:number,z:number){
-  const open=jerusalenFloor(x,z)??moranFloor(x,z)??grauFloor(x,z)??chiliFloor(x,z)??bolivarFloor(x,z)
+  const open=jerusalenFloor(x,z)??moranFloor(x,z)??grauFloor(x,z)??chiliFloor(x,z)??bolivarFloor(x,z)??dataFloor(x,z)
   return open!==undefined?open+.01:x>=seam.x && (z>=seam.north || x>150)?(marketFloor(x,z)??-.01)+.01:z< -127?(linkFloor(x,z)??catalinaFloor(x,z)??walkingSurface(x,z)??district.section(z).street)+.01:westGrade(x,z)
 }
 
@@ -214,6 +216,7 @@ export function showers(){
     [-173,-66,43,61],[-287,-172,48,59],[-187,-172,-3,48],[-183,-173,58,65],[-280,-267,46,65],
     [-300,-248,-317,-302],[-357,-300,-313,-290],[-300,-252,-198,-185],[-390,-300,-212,-187],[-400,-248,-78,-63],[-455,-400,-93,-68],[-446,-411,-68,-43],[-476,-287,47,60],[-550,-476,45,60]] as const)
     add(x0,x1,z0,z1,3,(x,z)=>bolivarFloor(x,z)!==undefined&&!roofed(x,z)&&bolivarClearance(x,z)!>1.1&&streak(x,z))
+  for(const {x0,x1,z0,z1,owns} of dataBoxes)add(x0,x1,z0,z1,3,(x,z)=>(dataClearance(x,z)??0)>1.1&&owns(x,z)&&streak(x,z))
   return list
 }
 

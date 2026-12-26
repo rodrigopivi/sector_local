@@ -120,11 +120,13 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
   // ENV_81. Zela west and the north of Simón Bolívar.
   const west2=await import('./bolivar/build')
   const grid=west2.bolivarBuildings(sillar)
+  // GEN_59. The streets of content/streets.
+  const own=await import('./dataStreets/build'),data=own.dataBuildings(sillar)
   // ENV_87. La Marina south, and Puente Bolognesi.
   const [arch,south]=await Promise.all([import('./puenteBolognesi/bridge'),import('./marina/build')])
   const market=marketBuildings(sillar,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...jerusalen.lights,...moran.lights,...grau.lights,...chili.lights,...over[1].lamps,...arch.lamps,...corner.lights,...grid.lights])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...jerusalen.lights,...moran.lights,...grau.lights,...chili.lights,...over[1].lamps,...arch.lamps,...corner.lights,...grid.lights,...data.lights])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
@@ -141,7 +143,7 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
   scene.add(jerusalen.group,moran.group,grau.group)
   const riverside:Object3D[]=[over[1].bridge(sillar,over[2].road),over[0].marina(await (await cutting).avenue),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),corner.group,
     arch.bridge(sillar,south.bridgeLevel),south.marinaSouth()]
-  scene.add(chili.group,...riverside,grid.group)
+  scene.add(chili.group,...riverside,grid.group,data.group)
   // ENV_83.
   grid.group.add(west2.casaDelMoral(sillar),west2.churchOfSanAgustin(sillar))
   const stairPlaques:InstancedMesh[]=[]
@@ -158,7 +160,7 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
   // Well inside a room, the distant streets are neither drawn nor cast shadows.
-  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,jerusalen.group,moran.group,grau.group,chili.group,...riverside,grid.group])
+  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,jerusalen.group,moran.group,grau.group,chili.group,...riverside,grid.group,data.group])
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
     // them before distant draws without relaxing normal arcade culling.
@@ -207,7 +209,7 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
       await work
     }
     const pending=new Set<Mesh>()
-    for(const group of [market.group,avenue.group,west.group,cross.group,jerusalen.group,moran.group,grau.group,chili.group,...riverside,grid.group,...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
+    for(const group of [market.group,avenue.group,west.group,cross.group,jerusalen.group,moran.group,grau.group,chili.group,...riverside,grid.group,data.group,...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.add(object)})
     const shown=(o:Object3D|null):boolean=>!o||(o.visible&&shown(o.parent))
     for(const object of pending){
@@ -245,7 +247,9 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
     const {walks,road:ground,climbs}=west2.bolivarPaving(await (await cutting)?.ground)
     pavedSurface(walks)
     if(climbs)pavedSurface(climbs,true)
-    ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground])
+    const more=own.dataPaving()
+    pavedSurface(more.walks)
+    ;(street as Mesh).geometry=mergeGeometries([street.geometry,ground,more.road])
   }
   pavedSurface(marketPaving())
   pavedSurface(routeWalks())

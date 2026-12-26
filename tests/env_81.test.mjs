@@ -39,7 +39,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('the old rails are gone',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(!ids.includes(id)) // GEN_59
   for(const id of ['bolivar-south','villalba-zela'])assert.ok(!ids.includes(id))
 })
 test('no gap in the walls, and every front faces open ground',()=>{

@@ -39,7 +39,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('the rails past Ugarte are gone (ENV_83)',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(!ids.includes(id)) // GEN_59
   for(const id of ['bolivar-ugarte','villalba-ugarte','bolivar-moral','villalba-moral'])assert.ok(!ids.includes(id))
   assert.equal(ids.filter(id=>id==='outer').length,0)
 })

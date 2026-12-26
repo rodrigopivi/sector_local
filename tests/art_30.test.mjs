@@ -118,17 +118,17 @@ test('materials keep one shared detail texture, also in the copies that story ch
 test('the crowd in the game wears the finish, and so do the residents of the later streets',async()=>{
   const flags={market:true,west:true}
   const more=P.crowdSimulation(flags).people.map(p=>p.look)
-  assert.equal(more.length,271)
+  assert.equal(more.length,283)
   // Appending people leaves everyone already in town as they were.
   const all=W.castWardrobe(more)
   cast.forEach((_,i)=>assert.deepEqual(all.look(i),wear.look(i)))
   const crowd=P.pedestrians({...flags,data})
   try{
     for(let i=0;i<600 && !crowd.ready;i++)await new Promise(r=>setTimeout(r,20))
-    assert.equal(crowd.meshes.filter(Boolean).length,271)
+    assert.equal(crowd.meshes.filter(Boolean).length,283)
     // WebGL 2 may hold only 256 matrices in one block. Above 1000 Three.js uses attributes.
     const shadow=crowd.root.getObjectByName('shadows')
-    assert.equal(shadow.count,271)
+    assert.equal(shadow.count,283)
     assert.ok(shadow.instanceMatrix.count<=256||shadow.instanceMatrix.count>1000,String(shadow.instanceMatrix.count))
     for(let i=0;i<180;i++){
       const g=crowd.meshes[i].geometry,{geometry:plain}=P.residentMesh(data,all.look(i))

@@ -39,7 +39,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('rails close the streets that go on, and Moral is open at Santa Catalina',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(!ids.includes(id)) // GEN_59
   assert.ok(!ids.includes('moral-catalina')&&!ids.includes('bolivar-moral')&&!ids.includes('villalba-moral'))
   // ENV_87 opened the way down to La Marina.
   assert.ok(!ids.includes('moral-marina'))

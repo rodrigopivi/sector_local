@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: GEN_58, ENV_86
 Priority: optional
 Owner: claude
-Writes: content/streets, packages/world-builder, src/dataStreets, src/bolivar/layout.ts, src/bolivar/build.ts, src/barriers.ts, src/blocks.ts, src/chili/far.ts, src/debug, src/fixtureLight.ts, src/mercaderes/route.ts, src/pedestrians.ts, src/plaza.ts, src/rain.ts, src/traversal.ts, tests/barriers.test.mjs, tests/debug.test.mjs, tests/env_86.test.mjs, tests/gen_58.test.mjs, tests/gen_59.test.mjs, tasks/evidence/GEN_59
+Writes: content/streets, packages/world-builder, src/dataStreets, src/bolivar/layout.ts, src/bolivar/build.ts, src/barriers.ts, src/blocks.ts, src/chili/far.ts, src/debug, src/fixtureLight.ts, src/mercaderes/route.ts, src/pedestrians.ts, src/plaza.ts, src/rain.ts, src/traversal.ts, tests, tasks/evidence/GEN_59
 Blocked by: none
 
 ## Outcome

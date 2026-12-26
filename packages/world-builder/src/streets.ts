@@ -61,8 +61,9 @@ interface Arm {part:Part,end:0|1,along:XZ,left:number,right:number,road:number,b
 interface Part {id:string,street:Street,line:Line,/** Metres of the street before this part. */first:number,arms:[Arm|undefined,Arm|undefined]}
 const key=(p:LinePoint)=>p.map(v=>Math.round(v/SAME/4)).join()
 
-interface Widths {half:number,walks:readonly [number,number]}
-function widthsAt(street:Street,s:number):Widths {
+export interface Widths {/** From the middle of the road to its kerbs. */readonly half:number,readonly walks:readonly [left:number,right:number]}
+/** The widths of a street, `s` metres along its line. */
+export function widthsAt(street:Street,s:number):Widths {
   let a={at:0,road:street.road,walks:street.walks}
   for (const b of street.widths??[]) {
     if (s<b.at) { const u=(s-a.at)/(b.at-a.at),mix=(p:number,q:number)=>p+(q-p)*u;return {half:mix(a.road,b.road)/2,walks:[mix(a.walks[0],b.walks[0]),mix(a.walks[1],b.walks[1])]} }

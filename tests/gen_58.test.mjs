@@ -66,6 +66,17 @@ test('a row can reach the corners of its street. Its lots stay off every road',(
   // A row that ends in the open has no corner to reach.
   const open=[street('mid',[[0,0,0],[70,0,0]],6,[2,2])];assert.deepEqual(built(open,both({corners:true})).lots,built(open,both()).lots)
 })
+test('a gentle bend need not split a front, and the lots still touch',()=>{
+  const bent=[street('mid',[[0,0,0],[35,0,0],[70,1.6,0]],6,[2,2])],w=flat=>built(bent,both(flat?{flat}:{})),split=w(0).lots.filter(l=>l.front.length>2)
+  assert.ok(split.length>0);const one=w(.2);assert.equal(one.lots.length,w(0).lots.length);assert.ok(one.lots.every(l=>l.front.length===2&&l.ring.length===4));assert.equal(one.empty.length,0)
+  one.lots.forEach((l,i)=>one.lots.slice(0,i).forEach(o=>assert.ok(overlap(l,o)<1e-3)))
+  // A real corner stays a corner.
+  assert.ok(built([street('mid',[[0,0,0],[35,0,0],[62,24,0]],6,[2,2])],both({flat:.2})).lots.some(l=>l.front.length>2))
+})
+test('one row can serve a whole street',()=>{
+  const one=built(three,[...styles,{...row('left'),id:'all',along:{street:'mid'},corners:true}]),two=built(three,both({corners:true}))
+  assert.deepEqual(one.lots.map(l=>l.id).sort(),two.lots.map(l=>l.id).sort())
+})
 test('a front without a lot is reported with its place and reason',()=>{
   const mill={kind:'site',id:'mill',use:'landmark',ring:[[25,-6],[25,-20],[45,-20],[45,-6]],basis:'guess',source:'Invented'}
   const w=built(three,[...both(),mill]),side=w.lots.filter(l=>l.side==='mid/0/left')

@@ -15,12 +15,13 @@ test('parcels, geometry buffers, lights and collisions are as pinned on 25 Decem
   const {parcels,meshes,bufferBytes,triangles,lights,collisions}=live.reference
   // MOD_22 pinned them again on the open map. Against reference.json only the corner of Jerusalén and the houses
   // beside it moved (measured in ENV_69), and the later streets brought their own collisions.
+  // GEN_59 adds 26 walls and changes two rails for four. Without them the older collisions are the same (881609a4).
   assert.deepEqual(parcels,{count:54,bytes:11374,sha256:'91021c8043a3ac65c20b673eacddb331ffca1aca3f43cf806a5a6e1805c23a89'})
   assert.deepEqual(meshes.map(m=>createHash('sha256').update(JSON.stringify(m)).digest('hex').slice(0,16)),
     ['a076f52120642194','ce63b731c8ebdb30','2f6a5af8e76c23db','3a2620fff07558f3','f52f1704e78fec98','762acc31a934e5f9','63698b0a411ee089','8afdfacd44326eef'])
   assert.deepEqual([bufferBytes,triangles],[29056496,335874])
   assert.deepEqual(lights,{count:54,sha256:'6146d3ac2ada9791a118634b3c80fc8a99f9019d9cc0010b14e96ef2f2d2518e'})
-  assert.deepEqual(collisions,{count:1709,sha256:'881609a4d1aaa6010bb3a33c3d8594e66601c7eff91308540ced46408533f6ff'})
+  assert.deepEqual(collisions,{count:1737,sha256:'d242cfcb2eaab177acf295c8730aadf8d1e9fe90b55b283f2337467a6ee96b47'})
   assert.deepEqual(live.repeatable,{sameProcess:true,afterControl:true})
 })
 

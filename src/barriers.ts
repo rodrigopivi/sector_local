@@ -6,6 +6,7 @@ import {closures as moranClosures,thomas} from './moran/layout'
 import {closures as grauClosures} from './grau/layout'
 import {closures as chiliClosures} from './chili/layout'
 import {closures as bolivarClosures} from './bolivar/layout'
+import {closures as dataClosures,opened} from './dataStreets/layout'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
   MeshStandardMaterial, Vector3, type BufferGeometry,
@@ -17,7 +18,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 export const exits=[
   ...marketRoute.closures.filter(e=>!market.crossings[0]!.returns.some(r=>r===e)),{axis:'z',at:64,lo:-56,hi:-44.3},
   thomas,...moranClosures,
-  ...jerusalenClosures,...grauClosures.filter(e=>e.id!=='puente-grau-west'),...chiliClosures.filter(e=>e.id!=='bolivar-south'&&e.id!=='villalba-zela'),...bolivarClosures,
+  ...jerusalenClosures,...grauClosures.filter(e=>e.id!=='puente-grau-west'),...chiliClosures.filter(e=>e.id!=='bolivar-south'&&e.id!=='villalba-zela'),...bolivarClosures.filter(c=>!opened(c)),...dataClosures,
 ] as const
 const footDepth=.72
 

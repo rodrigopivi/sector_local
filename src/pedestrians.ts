@@ -6,6 +6,7 @@ import {moranRoutes,moranWalkers} from './moran/walkers'
 import {grauRoutes,grauWalkers} from './grau/walkers'
 import {chiliRoutes,chiliWalkers} from './chili/walkers'
 import {bolivarRoutes,bolivarWalkers} from './bolivar/walkers'
+import {dataRoutes,dataWalkers} from './dataStreets/walkers'
 import {cathedralLift} from './elevations'
 import {
   BufferGeometry,
@@ -239,7 +240,7 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
   const grid=createGrid<Block>()
   grid.update(blocks)
   const gap=(x:number,z:number)=>clearance(x,z,grid.near(x,z))
-  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...jerusalenRoutes,...moranRoutes,...chiliRoutes,...bolivarRoutes,...grauRoutes}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
+  const routes=Object.fromEntries(Object.entries(district?{...ROUTES,...DISTRICT_ROUTES,...(west?westRoutes:{}),...(market?marketRoutes:{}),...jerusalenRoutes,...moranRoutes,...chiliRoutes,...bolivarRoutes,...dataRoutes,...grauRoutes}:ROUTES).map(([k,r])=>[k,{...r,...measure(r)}]))
   type Way=typeof routes[string]
   // ENG_13. Which part of a street path is clear of walls and lamps, found when somebody first takes it.
   const lanes=new Map<Way,Lane>()
@@ -467,6 +468,8 @@ export function crowdSimulation({seed=11,reduced=()=>false,district=true,west=fa
     chiliWalkers.forEach((w,i)=>{addWalker(w,chili[i]!,local).quiet=true})
     const bolivar=looks(bolivarWalkers.length*2,seed+1601).filter(l=>l.age>=18)
     bolivarWalkers.forEach((w,i)=>{addWalker(w,bolivar[i]!,local).quiet=true})
+    const data=looks(dataWalkers.length*2,seed+1701).filter(l=>l.age>=18)
+    dataWalkers.forEach((w,i)=>{addWalker(w,data[i]!,local).quiet=true})
   }
   const carts=people.filter(p=>p.pushchair)
   function freeOfCarts(p:Person,x:number,z:number){

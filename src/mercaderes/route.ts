@@ -5,6 +5,7 @@ import {moranFloor,moranName} from '../moran/layout'
 import {grauFloor,grauName} from '../grau/layout'
 import {chiliFloor,chiliName} from '../chili/layout'
 import {bolivarFloor,bolivarName} from '../bolivar/layout'
+import {dataFloor,dataName} from '../dataStreets/layout'
 
 // Allow an extra north-side furniture band beyond the wide plaza return.
 const bay={north:5.6}
@@ -22,7 +23,7 @@ export function marketFloor(x:number,z:number,feet?:number){
   if(far!==undefined)return far
   const river=chiliFloor(x,z,feet)
   if(river!==undefined)return river
-  const west=bolivarFloor(x,z)
+  const west=bolivarFloor(x,z)??dataFloor(x,z)
   if(west!==undefined)return west
   if(x<=seam.x||x>marketRoute.face)return undefined
   return marketRoute.floor(x,z)
@@ -37,7 +38,7 @@ export function marketName(x:number,z:number,feet?:number){
   if(far)return far
   const river=chiliName(x,z,feet)
   if(river)return river
-  const west=bolivarName(x,z)
+  const west=bolivarName(x,z)??dataName(x,z)
   if(west)return west
   if(marketFloor(x,z)===undefined)return undefined
   const {junction:j,north,south:near}=market.section(x)

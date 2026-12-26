@@ -205,8 +205,8 @@ test('spots keep off doors, and Santa Catalina offers its kerb side only',()=>{
 test('the residents of Jerusalén, General Morán, Puente Grau and La Marina are never asked',async()=>{
   // They come after the first 130.
   const open=P.crowdSimulation({...town,talk:true}),guests=open.people.slice(130)
-  assert.equal(guests.length,141)
-  assert.ok(guests.every(p=>p.quiet && /^(jerusalen|moran|grau|chili|bolivar)/.test(p.route)) && open.people.slice(0,130).every(p=>!p.quiet))
+  assert.equal(guests.length,153)
+  assert.ok(guests.every(p=>p.quiet && /^(jerusalen|moran|grau|chili|bolivar|data)/.test(p.route)) && open.people.slice(0,130).every(p=>!p.quiet))
   let walked=0
   for(let f=0;f<30*240;f++){
     const last=guests.map(p=>[p.x,p.z])
