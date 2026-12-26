@@ -94,7 +94,7 @@ const onward=ends.filter(e=>e.road)
 function eased(x:number,z:number,own:number,older:(e:typeof ends[number])=>number){
   for(const e of onward){
     const past=-(x-e.x)*e.to.x-(z-e.z)*e.to.z,across=Math.abs((x-e.x)*e.to.z-(z-e.z)*e.to.x)
-    if(past<8&&across<Math.max(e.left,e.right)+1){const t=1-clamp01(past/8);own+=(older(e)-own)*t*t*(3-2*t)}
+    if(past>-2&&past<8&&across<Math.max(e.left,e.right)+1){const t=1-clamp01(past/8);own+=(older(e)-own)*t*t*(3-2*t)}
   }
   return own
 }

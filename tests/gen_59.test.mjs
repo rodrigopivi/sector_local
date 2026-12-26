@@ -59,6 +59,10 @@ test('a street goes on from the older one at the same height, on its whole width
     if(old.inside(a.x,a.z)&&d.inside(q.x,q.z)&&!old.inside(q.x,q.z)&&d.fromRoad(q.x,q.z)*(d.fromRoad(q.x,q.z)-.2)>0)assert.ok(Math.abs(sample({...a,y:0})-sample({...q,y:0}))<.021,`${e.street} ${u.toFixed(1)} ${sample({...a,y:0})} ${sample({...q,y:0})}`)
   }
 })
+test('a joint changes the height only beside itself',()=>{
+  // GEN_55. The rule of Santa Marta's joint once reached every street at the same Z.
+  const e=d.ends.find(e=>e.joins&&e.street==='santa-marta');assert.ok(Math.abs(d.level(-177.9,e.z)-e.road(e.x,e.z))>.2)
+})
 test('a slope has no crease, also inside its bends',()=>{
   const falls=d.streets.filter(s=>s.line.some(p=>p[2]!==s.line[0][2]));assert.ok(falls.length)
   for(const s of falls)for(const [x,z] of s.line)for(let i=-3;i<=3;i+=.01)for(const across of [-4,-2.5,0,2.5,4]){

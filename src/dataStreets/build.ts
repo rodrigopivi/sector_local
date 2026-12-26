@@ -60,7 +60,7 @@ export function dataBuildings(source:MeshStandardMaterial){
 export function dataPaving(){
   const walks=quads(height),road=quads(level),lift=.006,joints=ends.filter(e=>e.joins)
   // The older paving goes a little past its end.
-  const begins=(x:number,z:number)=>Math.max(-9,...joints.map(e=>{const dx=x-e.x,dz=z-e.z,past=-(dx*e.to.x+dz*e.to.z);return Math.abs(dx*e.to.z-dz*e.to.x)<14&&past<4?e.paved-past:-9}))
+  const begins=(x:number,z:number)=>Math.max(-9,...joints.map(e=>{const dx=x-e.x,dz=z-e.z,past=-(dx*e.to.x+dz*e.to.z);return Math.abs(dx*e.to.z-dz*e.to.x)<14&&Math.abs(past)<4?e.paved-past:-9}))
   const limit=(x:number,z:number)=>Math.max(behind(x,z)-.35,begins(x,z)),done=new Set<number>()
   for(const {a,b} of walls)for(let x=Math.floor(Math.min(a.x,b.x))-8;x<Math.max(a.x,b.x)+8;x++)for(let z=Math.floor(Math.min(a.z,b.z))-8;z<Math.max(a.z,b.z)+8;z++){
     const k=x*4096+z
