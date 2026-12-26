@@ -5,9 +5,9 @@ import {
   Color, DataTexture, DirectionalLight, Fog,
   HemisphereLight, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   PointLight, PostProcessing, RedFormat, RepeatWrapping, UniformArrayNode, Vector3,
-  Vector2, type Light, type Object3D, type OrthographicCamera, type PerspectiveCamera, type RenderTarget, type Scene, type WebGPURenderer,
+  Vector2, type DepthTexture, type Light, type Object3D, type OrthographicCamera, type PerspectiveCamera, type RenderTarget, type Scene, type WebGPURenderer,
 } from 'three/webgpu'
-import { cross, float, getShadowMaterial, getViewPosition, ivec2, mix, pass, positionWorldDirection, sample, texture, textureLoad, uniform, vec2 } from 'three/tsl'
+import { cross, float, getShadowMaterial, getViewPosition, ivec2, mix, pass, PCFShadowFilter, positionWorldDirection, sample, texture, textureLoad, uniform, vec2 } from 'three/tsl'
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js'
 import { ao } from 'three/addons/tsl/display/GTAONode.js'
 import { bloom } from './bloom'
@@ -75,12 +75,22 @@ arrays.setup=function(builder){
 /** How much larger a layer gets when the view outgrows it, how much too large it may be for good or for a while, and that while in moving frames. */
 export const grid={spare:1.2,tight:1.1,loose:1.4,calm:180}
 
+/** CORE_59. Where the near and the middle layer end, in metres, and how far each layer blends its edges, in points of its map.
+ * The near layer holds little more than the player and the shadow at the feet, so that its points are 2 cm wide and not 6. */
+export const layers={ends:[13,60],soft:[1.5,1,1]}
+
 // Three r180 creates a new cascade uniform array on every setup. Its node
 // ID appears in GLSL, defeating program reuse even for identical materials.
 // This sun has one camera and a fixed split count and fade mode. Reuse the
 // TSL expression, whose references still read the live splits each render.
 export class PlazaShadows extends CSMShadowNode {
+  override mode='custom' as const
+  override customSplitsCallback=(_layers:number,_near:number,far:number,breaks:number[])=>{
+    breaks.push(...layers.ends.map(end=>Math.min(1,end/far)),1)
+  }
   private expression: unknown
+  /** Points along a side of the near and the middle map. */
+  fine=1536
   private sizes:{half:number,need:number,calm:number}[]=[]
 
   /** CORE_56. Take the size of every layer from the view again, for a new view. */
@@ -110,6 +120,17 @@ export class PlazaShadows extends CSMShadowNode {
   override setup(builder: Parameters<CSMShadowNode['setup']>[0]) {
     if(this.expression)return this.expression
     const expression=this.expression=super.setup(builder)
+    this.lights.forEach((light,i)=>{
+      const shadow=(light as unknown as Light).shadow!
+      shadow.radius=layers.soft[i]??1
+      if(i<2)shadow.mapSize.setScalar(this.fine)
+      // Three r180 takes the nearest point of the map, which draws the borders in blocks. The card can blend four at no cost.
+      ;(shadow as unknown as {filterNode:unknown}).filterNode=(inputs:{depthTexture:DepthTexture})=>{
+        inputs.depthTexture.magFilter=inputs.depthTexture.minFilter=LinearFilter
+        // The bundled declaration lists the inputs one by one, but Three hands them over together.
+        return (PCFShadowFilter as unknown as (all:unknown)=>unknown)(inputs)
+      }
+    })
     // Every caster shares one material per layer. Leaves turn its alpha test on
     // and off, and each switch counted as a new version, so that Three compared
     // all casters from scratch in every frame. A plain value counts nothing, and
@@ -165,6 +186,10 @@ function flatNormals(depth:ReturnType<ReturnType<typeof pass>['getTextureNode']>
 export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:PerspectiveCamera,
                            reflections:(strength:number,dusk:number)=>void,setRain:(active:boolean,gradual?:boolean)=>Promise<void>,
                            onPhone:()=>boolean=()=>false){
+  // CORE_43. Without this, bars thinner than a pixel appear and vanish at every step. Phones and low quality go without,
+  // to save memory. It is chosen once, at the start.
+  const asked=new URLSearchParams(location.search)
+  const smooth=!matchMedia('(pointer: coarse)').matches&&preferred(asked.get('quality'))!=='low'&&asked.get('edges')!=='off'
   const sun=new DirectionalLight(),fill=new HemisphereLight()
   sun.position.set(86,55,56)
   leafSun.value.copy(sun.position).normalize()
@@ -175,6 +200,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   sun.shadow.bias=-.00013
   const cascades=new PlazaShadows(sun,{cascades:3,maxFar:185,lightMargin:170})
   cascades.fade=true
+  if(smooth)cascades.fine=2048
   Object.assign(sun.shadow,{shadowNode:cascades})
   scene.add(sun,fill)
   const facade=[-20,6,32].map(x=>{
@@ -207,10 +233,6 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     }
   })
   const post=new PostProcessing(renderer)
-  // CORE_43. Without this, bars thinner than a pixel appear and vanish at every step. Phones and low quality go without,
-  // to save memory. It is chosen once, at the start.
-  const asked=new URLSearchParams(location.search)
-  const smooth=!matchMedia('(pointer: coarse)').matches&&preferred(asked.get('quality'))!=='low'&&asked.get('edges')!=='off'
   const world=pass(scene,camera,{samples:smooth?4:0})
   const color=world.getTextureNode('output')
   // Three r180 reconstructs normals from depth when no normal attachment is supplied. On WebGPU its way
