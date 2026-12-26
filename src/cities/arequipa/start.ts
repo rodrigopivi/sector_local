@@ -20,7 +20,7 @@ import { moralTraffic } from '../../sanFrancisco/traffic'
 import { pedestrians } from '../../pedestrians'
 
 import {installed} from './browserCity'
-import { arrive } from '../../gradualDraws'
+import { arrive, streetWarmup } from '../../gradualDraws'
 import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
 
@@ -241,14 +241,11 @@ async function start({renderer,status,spawn,params}:CityContext) {
 
   // CORE_49. The page says that the player walks only when the game runs, at the end of this function.
   document.body.classList.remove('walking')
-  let streetsStarted=false,firstStreet=false
+  const streets=streetWarmup(compile,rest,()=>!!walk.feet&&!(import.meta.env.DEV&&jumpQueued))
+  let streetsStarted=false
   function prepareStreets(){
     streetsStarted=true
-    return prepareStreet(async objects=>{
-      await rest()
-      if(walk.feet&&!(import.meta.env.DEV&&jumpQueued))await compile(objects)
-      firstStreet=true
-    },traffic?.carModel)
+    return prepareStreet(streets.submit,traffic?.carModel)
       .catch(error=>console.warn('Preparación de las calles',error))
   }
   // A driver that took this long knows nothing of the game yet. The crowd would stop the first steps, and on
@@ -257,7 +254,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
     const start=performance.now()
     const alone=detailed||!walk.feet
     if(!alone)void prepareStreets()
-    while(!(crowd&&(alone||firstStreet))&&performance.now()-start<4000){
+    while(!(crowd&&(alone||streets.first))&&performance.now()-start<4000){
       await new Promise(requestAnimationFrame)
       residents.update(1/60,walk.feet??null,camera)
       lighting.render()
@@ -320,7 +317,9 @@ async function start({renderer,status,spawn,params}:CityContext) {
         void stream(false)
         resize()
       }
+      const foot=streets.waiting?walk.feet:undefined,x0=foot?.x,z0=foot?.z
       const moved=walk.advance(dt,traffic?.vehicle)
+      if(foot&&(foot.x!==x0||foot.z!==z0))streets.depart()
       // Only advance the visible flock. Sample walking speed once per tick.
       const nearby=session?.birds?threat(dt):null
       if(!session?.birds)flocks.update(dt,threat(dt))

@@ -121,3 +121,25 @@ export function gradualDraws<Place>(renderer:WebGPURenderer,scene:Scene,place:(c
     missing:missing as ReadonlySet<Place>,
   }
 }
+
+// The plaza restores visibility immediately after submit returns. Even an
+// already resolved await before compile would hide the block from Three.
+// Prime the first item at spawn. Do not register a city's worth of geometry
+// for someone who stays put. Release the rest on the first actual step.
+export function streetWarmup(compile:(objects:Object3D[])=>Promise<void>,rest:()=>Promise<void>,allowed:()=>boolean){
+  let first=false,waiting=true,release!:()=>void
+  const departure=new Promise<void>(resolve=>{release=resolve})
+  return {
+    get first(){return first},
+    get waiting(){return waiting},
+    depart(){waiting=false;release()},
+    async submit(objects:Object3D[]){
+      if(allowed())await compile(objects)
+      if(!first){
+        first=true
+        await departure
+      }
+      await rest()
+    },
+  }
+}
