@@ -131,8 +131,9 @@ for(const webgl of [false,true])test('missions and residents mounted again and a
   // Two materials for each of four residents, five times.
   assert.equal(cases['residents, all four'].copied,40)
   assert.ok(cases['M01, shown'].copied>0)
-  for(const [name,{before,grew}] of Object.entries(cases)){
-    assert.deepEqual(grew,{},name)
+  for(const [name,{before,grew,shapes}] of Object.entries(cases)){
+    assert.equal(grew.geometries??0,shapes.raw-shapes.added.length+shapes.removed.length,name)
+    assert.deepEqual(grew,{},name+' '+JSON.stringify(shapes))
     assert.deepEqual([before['mission state'],before.guests>0],[0,true],name)
   }
   t.diagnostic(Object.keys(cases).length+' cases')
