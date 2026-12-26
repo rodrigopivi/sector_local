@@ -17,7 +17,7 @@ Extend anchored shots to pan, track, hold, orbit, inspect, follow, OTS and vehic
 
 - [ ] Replay an arcade-to-Cathedral move at 30 and 60 Hz. Check anchor loss, cuts, collision, skip, pause, takeover, aspect changes and restoring the exact prior rig.
 - [ ] Compare fixed time samples within declared tolerances. Avoid forced motion under reduced motion. Leave the existing opening and tour available.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 

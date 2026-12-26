@@ -17,7 +17,7 @@ Open a bounded public visitor sequence at Santa Catalina with reference-backed w
 
 - [ ] Match entry, a covered transition and an open court to sourced viewpoints. Record scale assumptions and an explicit end of access.
 - [ ] Test return, reduced motion, camera, rain and private boundaries. Preserve the surrounding street and Cathedral route.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

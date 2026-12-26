@@ -17,7 +17,7 @@ Connect optional exploration time to sky, lamps, fog, wetness and sound. Reuse g
 
 - [ ] Record a day through sunset, night and dry dawn. Toggle rain during a blend and verify sheltered areas, stable lamps and dry Amanecer.
 - [ ] Test story and tour takeover, low preset, reduced motion and pause. Never trigger an eruption from the clock.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

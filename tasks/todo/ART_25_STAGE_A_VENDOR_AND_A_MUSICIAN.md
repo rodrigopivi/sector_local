@@ -17,7 +17,7 @@ Place an ambient vendor and a small street performance at two evidenced outdoor 
 
 - [ ] Show setup, a passerby pausing and leaving, and a clear through route. Check bicycle clearance and prevent props from overlapping architecture.
 - [ ] Verify crowd release on evacuation and reduced motion. Keep music playback for ART_26. Document fictional staging separately from reference facts.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

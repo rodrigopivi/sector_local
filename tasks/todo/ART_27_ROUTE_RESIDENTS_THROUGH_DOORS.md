@@ -17,7 +17,7 @@ Allow shoppers and guests to reserve a doorway, step through, dwell and exit wit
 
 - [ ] Track an actor by ID across both sides of a doorway. Test two-way contention, a player blocking the door and cancellation.
 - [ ] Check foot placement, off-camera return, evacuation and restoration. Keep an exit available for all occupants.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

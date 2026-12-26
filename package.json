@@ -12,6 +12,8 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "test": "npm run build && node --test tests/*.test.mjs",
+    "test:changed": "npm run typecheck && node tools/tests.mjs",
+    "test:smoke": "node --test tests/smoke.mjs",
     "qa": "npm run build && node tools/capture.mjs"
   },
   "dependencies": {

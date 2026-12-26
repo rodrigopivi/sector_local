@@ -17,7 +17,7 @@ Give an existing café a waiter who moves between a service point and occupied t
 
 - [ ] Show two different deliveries with tray, hand and tabletop alignment from the lane. Check empty tables and a temporarily blocked aisle.
 - [ ] Keep the through route clear. Interrupt and restore during service without duplicate props, sliding or floating dishes.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

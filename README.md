@@ -58,7 +58,8 @@ For a landmark study, begin with the current procedural builder and a matched re
 - `npm run typecheck` runs strict TypeScript checks.
 - `npm run build` checks types and generates the production files in `dist/`.
 - `npm run preview` serves the existing build locally.
-- `npm test` builds and tests the nested production URL in headless Google Chrome. Install Chrome locally first. The test exercises desktop resizing, the mobile rotation prompt, landscape play and missing WebGL 2. Set `CAPTURE_DIR=tasks/evidence/CORE_02` before the command for desktop backend comparisons. Use `PLAZA_DIR=/tmp/plaza npm test` for the guided views.
+- `npm run test:changed` checks types and runs the quick tests that reach the files changed since main. `npm run test:smoke` starts the game in Chrome, walks and rides. [When to run what](AGENTS.md#tests)
+- `npm test` is the full suite. It builds and tests the nested production URL in headless Google Chrome. Install Chrome locally first. The test exercises desktop resizing, the mobile rotation prompt, landscape play and missing WebGL 2. Set `CAPTURE_DIR=tasks/evidence/CORE_02` before the command for desktop backend comparisons. Use `PLAZA_DIR=/tmp/plaza npm test` for the guided views.
 - `python3 tasks/check.py` validates task dependencies, active owners and write reservations. Run `python3 tests/test_dispatch.py` for isolated workflow tests.
 
 Copy the contents of `dist/` to a static HTTP host at the root or a subdirectory such as `/games/aqp/`. Keep the assets folder beside index.html and use a trailing slash on the directory URL. Runtime assets are local.

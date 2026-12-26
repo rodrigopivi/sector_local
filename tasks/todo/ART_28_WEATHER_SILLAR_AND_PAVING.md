@@ -17,7 +17,7 @@ Compare a controlled finish pass on a Mercaderes wall, a plaza bay and a worn si
 
 - [ ] Match a close and long view in low sun and wet night. Check tiling, corner continuity and scale against photos.
 - [ ] Keep carving legible and avoid baked lighting. Compare Low and High texture memory, shimmer in motion and wet reflections.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

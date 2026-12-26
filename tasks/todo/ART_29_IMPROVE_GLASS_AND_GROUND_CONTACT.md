@@ -17,7 +17,7 @@ Tune window transmission cues and contact shadows for merchandise, people and fu
 
 - [ ] Compare the pilot shop, shaded terrace and lit street in day and rain. Check doubled highlights, halos and foot grounding while moving.
 - [ ] Verify WebGL fallback and reflection-off views remain readable. Check rain toggles, dry paving and indoor occlusion.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

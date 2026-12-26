@@ -16,7 +16,7 @@ Follow the [engine plan](../SECTOR_ZONE.md) and [mission table](../../GAME_DESIG
 ## Acceptance
 
 - [ ] Verify locked access before completion, all climate switches after reload, wave soak with bounded memory, death and explicit exit. Restore free roam without duplicating campaign rewards.
-- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run focused tests and npm test. Apply the [review protocol](../ROADMAP.md) to playable changes.
+- [ ] Verify every applicable objective, location, climate and payoff against the product table. Run the [checks for one card](../../AGENTS.md#tests). Apply the [review protocol](../ROADMAP.md) to playable changes.
 
 ## Evidence and handoff
 

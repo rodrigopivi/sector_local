@@ -15,6 +15,7 @@ Describe the observable result and scope. List shared interfaces, exclusions and
 
 - [ ] Verify the expected result.
 - [ ] Exercise an edge case or compare a reference.
+- [ ] Run the [checks for one card](../AGENTS.md#tests). The full suite runs once per batch, on main.
 
 ## Evidence and handoff
 

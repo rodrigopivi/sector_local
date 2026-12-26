@@ -17,7 +17,7 @@ Use SZ_02 as the single capability owner. Resolve region, climate, perspective, 
 
 - [ ] Verify timed or manual override, objective change, interruption, nested restore and cold reload. Preserve dry sunrise, indoor shelter, reduced motion and the active mission policy. Verify an eruption profile alone cannot enable the siege or disable it during M29.
 - [ ] Reject impossible combinations before activation. Test mounted transitions, fallback camera and keyboard/touch access. Leave daily clock simulation to CORE_20.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 

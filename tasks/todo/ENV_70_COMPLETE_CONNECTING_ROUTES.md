@@ -19,7 +19,7 @@ ENV_69 left rails at z −202 on Jerusalén and x 208 on San José. The blocks b
 
 - [ ] Trace at least one new continuous circuit from the plaza in both directions. Demonstrate all four branch connections and explain every retained barrier.
 - [ ] Check seams for steps, duplicate walls, camera clipping, gaps, traffic direction and schedule continuity. Leave unsupported connections closed and record missing surveys.
-- [ ] Run focused checks and npm test. Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
+- [ ] Run the [checks for one card](../../AGENTS.md#tests). Apply the City Immersion evidence and performance protocol, including comparison with the previous build.
 
 ## Evidence and handoff
 

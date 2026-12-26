@@ -17,7 +17,7 @@ Parameterize the Moral hatchback and add a parked motorcycle with compatible whe
 
 - [ ] Compare vehicle silhouette, tire contacts, clearance and obstacle extents. Show at least two variants per family from data. Reject unsupported driving modes.
 - [ ] Retain one-way Moral flow, crossing safety, occlusion and pedestrian-only streets. No new player driving physics in this card.
-- [ ] Run the focused tests, scope and board checks. For runtime changes run npm test and the applicable compatibility and cost checks. Include matched views for visible changes.
+- [ ] Run the focused tests, scope and board checks. For runtime changes run the [checks for one card](../../AGENTS.md#tests) and the applicable compatibility and cost checks. Include matched views for visible changes.
 
 ## Evidence and handoff
 
