@@ -9,7 +9,7 @@ Blocked by: none
 
 ## Outcome
 
-Add house types beyond today's seven, made from the kit (DCC_06) and chosen by the rules or by the house files (GEN_54). Base each type on photographs of real houses, Rodrigo's first. Keep parcel placement in the city builder.
+Add house types beyond today's seven, made from the kit (DCC_06) and chosen by a `row` or `house` record of `world-builder` (GEN_54). Base each type on photographs of real houses, Rodrigo's first. Placement stays with `world-builder`. Each new type needs a `style` record and a drawing for the same name in the game.
 
 Follow the [Blender workflow](../BLENDER.md). Reserve any additional integration files before editing shared consumers.
 

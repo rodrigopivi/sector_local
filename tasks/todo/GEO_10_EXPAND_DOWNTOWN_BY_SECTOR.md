@@ -1,17 +1,19 @@
 # GEO_10 — Expand downtown by sector
 
 Milestone: A3
-Depends on: GEO_09
+Depends on: GEO_09, GEN_55
 Priority: optional
 Owner: unassigned
-Writes: tools/geo/expansion, tests/geo_10.test.mjs, tasks/evidence/GEO_10
+Writes: content/streets, src/dataStreets, tests, tasks/evidence/GEO_10
 Blocked by: none
 
 ## Outcome
 
 Expand downtown by sector for the [downtown pilot](../GEOGRAPHY.md). Reserve additional shared or runtime paths before editing.
 
-Coordinator, 22 December 2026: the streets' budget is 40 MB of graphics memory at rest on phones ([GEO_09](../evidence/GEO_09/README.md)). Rodrigo approved Jerusalén, Mercaderes to Moral with the east end of Moral, as the first sector.
+Coordinator, 22 December 2026: the streets' budget is 40 MB of graphics memory at rest on phones ([GEO_09](../evidence/GEO_09/README.md)). Rodrigo approved Jerusalén, Mercaderes to Moral with the east end of Moral, as the first sector. ENV_69 opened it.
+
+Coordinator, 26 December 2026: every further sector is a pack for `world-builder` in [content/streets](../../content/streets/README.md). Use `tools/geo` to read map lines and heights, not to generate streets or houses.
 
 ## Acceptance
 

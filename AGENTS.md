@@ -38,6 +38,15 @@ Use the [parallel work guide](tasks/PARALLEL.md) for commands, assignments, scop
 - Keep runtime assets local and review licensing and attribution. Keep provisional geometry and puzzle facts configurable. REF_02 and REF_03 require on-site evidence. Never invent a survey result. Keep rain outside the Cathedral. Implement the designated Cathedral encounters, including the M27 main-door breach and M29 indoor FPS siege. Scope combat to the active encounter and restore ordinary exploration on exit.
 - Follow the current TypeScript, Three.js and Vite patterns. Preserve WebGL 2 fallback, reduced motion and the dry path. Keep Spanish labels consistent. Avoid dependency and lockfile changes unless explicitly in scope.
 
+## Streets and houses
+
+Rodrigo adopted `world-builder` on 26 December 2026 for everything new.
+
+- **New streets and their houses are data.** Write records in [content/streets](content/streets/README.md). `packages/world-builder` plans them and `src/dataStreets` connects them to the game. When a street needs something the data cannot say, add it once for every data street. Do not write a module for one street.
+- **The older method is legacy.** It covers the street plans and house rules in `src/bolivar`, `src/villalba`, `src/marina`, `src/chili`, `src/jerusalen`, `src/moran`, `src/grau`, `src/crossStreets` and `src/northPilot`. Fix defects there and open a rail for a data street. Add no streets or houses to it. Move a legacy street to data only with a card of its own, when it needs a large change anyway.
+- **Shared drawing is not legacy.** Data streets use `drawStreets` in `src/jerusalen/street.ts`, the house types in `src/northPilot/houses.ts`, the ground in `src/bolivar/net.ts`, `src/paving` and `src/houseKit`. Keep them working for both.
+- Landmarks, bridges, the river and interiors stay modelled in code or Blender.
+
 ## Tests
 
 Waiting for tests was the slowest part of the work, so each check has its moment.

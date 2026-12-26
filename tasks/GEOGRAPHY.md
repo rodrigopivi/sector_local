@@ -15,10 +15,12 @@ Reconstruct the area from Plaza de Armas north to Zela along Santa Catalina and 
 | [GEO_07](done/GEO_07_GENERATE_GRADED_BUILDING_FRONTAGES.md) | Generate graded building frontages | GEO_06, GEN_13, ENV_39 |
 | [GEO_08](done/GEO_08_REVIEW_THE_NORTHERN_PILOT.md) | Review the northern pilot | GEO_07 |
 | [GEO_11](done/GEO_11_RAISE_THE_GENERATED_HOUSES.md) | Raise the generated houses | GEO_08 |
-| [GEO_09](todo/GEO_09_STREAM_GEOGRAPHIC_SECTORS.md) | Stream geographic sectors | GEO_08, CORE_05 |
-| [GEO_10](todo/GEO_10_EXPAND_DOWNTOWN_BY_SECTOR.md) | Expand downtown by sector | GEO_09 |
+| [GEO_09](done/GEO_09_STREAM_GEOGRAPHIC_SECTORS.md) | Stream geographic sectors | GEO_08, CORE_05 |
+| [GEO_10](todo/GEO_10_EXPAND_DOWNTOWN_BY_SECTOR.md) | Expand downtown by sector | GEO_09, GEN_55 |
 
 GEO_01–05 establish the northern pilot. GEO_06 identifies 14 proposed lots in the two closed blocks between Moral, Ugarte and Zela. GEO_07 fits procedural frontages to those lots offline. GEO_08 made eleven of them playable without setbacks behind an opt-in switch. Rodrigo approved the pilot on 22 December 2026. The authored city stays the default. Keep the 23 flagged source conflicts under review. Retain the authored city as the control. A completed study can recommend a hold. Only the coordinator releases adoption blockers after reviewing evidence.
+
+Since 26 December 2026 new streets and houses are records for `world-builder` ([rule](../AGENTS.md#streets-and-houses)). The generator of GEO_05–07 is legacy. Its map lines, heights and flagged conflicts remain useful sources.
 
 ## Future western expansion • Río Chili and Puente Grau
 

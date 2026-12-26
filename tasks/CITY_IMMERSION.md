@@ -87,12 +87,12 @@ Turn existing dead ends into verified circuits. Route names are candidates. REF_
 | [REF_12](todo/REF_12_MAP_SAN_AGUSTIN.md) | Map San Agustín | REF_11 | Iris |
 | [ENV_66](todo/ENV_66_OPEN_SAN_AGUSTIN.md) | Open San Agustín | REF_12, QA_24 | Codex |
 | [REF_13](todo/REF_13_MAP_LA_MERCED.md) | Map La Merced | REF_11 | Iris |
-| [ENV_67](todo/ENV_67_OPEN_LA_MERCED.md) | Open La Merced | REF_13, QA_24 | Codex |
+| [ENV_67](todo/ENV_67_OPEN_LA_MERCED.md) | Open La Merced | REF_13, QA_24, GEN_55 | Codex |
 | [REF_14](todo/REF_14_MAP_ALVAREZ_THOMAS.md) | Map Álvarez Thomas | REF_11 | Iris |
-| [ENV_68](todo/ENV_68_OPEN_ALVAREZ_THOMAS.md) | Open Álvarez Thomas | REF_14, QA_24 | Codex |
+| [ENV_68](todo/ENV_68_OPEN_ALVAREZ_THOMAS.md) | Open Álvarez Thomas | REF_14, QA_24, GEN_55 | Codex |
 | [REF_15](todo/REF_15_MAP_JERUSALEN.md) | Map Jerusalén | REF_11 | Iris |
 | [ENV_69](todo/ENV_69_OPEN_JERUSALEN.md) | Open Jerusalén | REF_15, QA_24 | Codex |
-| [ENV_70](todo/ENV_70_COMPLETE_CONNECTING_ROUTES.md) | Complete connecting routes | ENV_66, ENV_67, ENV_68, ENV_69, QA_26 | Codex |
+| [ENV_70](todo/ENV_70_COMPLETE_CONNECTING_ROUTES.md) | Complete connecting routes | ENV_67, ENV_68, ENV_69, ENV_84, GEN_55, QA_26 | Codex |
 | [QA_27](todo/QA_27_REVIEW_EXPANDED_CIRCUITS.md) | Review expanded circuits | ENV_70 | Coordinator review |
 
 ## Interfaces and parallel work

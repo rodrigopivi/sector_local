@@ -16,6 +16,8 @@ Extract two reusable libraries in the existing repository. Keep both private ini
 
 The first milestone ends with a dependency map and an agreed public API sketch. No application moves, new dependencies or package publication are needed to reach it. Keep game development moving alongside the extraction.
 
+**Adopted.** Since 26 December 2026 `world-builder` is the way to make new streets and houses in the game (GEN_57–60). The older street modules are [legacy](../AGENTS.md#streets-and-houses). Both libraries stay private.
+
 ## What exists today
 
 | Starting point | What to preserve | What to separate |

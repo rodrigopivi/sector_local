@@ -1,15 +1,17 @@
 # ENV_71 — Dress Jerusalén from the photographs
 
 Milestone: A3
-Depends on: ENV_69
+Depends on: ENV_69, GEN_54, GEN_55
 Priority: optional
 Owner: unassigned
-Writes: src/jerusalen, src/vehicles/surface.ts, src/sanFrancisco/traffic.ts, references/expansion/jerusalen, tests/env_71.test.mjs, tasks/evidence/ENV_71
+Writes: content/streets/jerusalen, src/dataStreets, src/jerusalen, src/vehicles/surface.ts, src/sanFrancisco/traffic.ts, references/expansion/jerusalen, tests/env_71.test.mjs, tasks/evidence/ENV_71
 Blocked by: Rodrigo's 44 photographs of Jerusalén and Moral.
 
 ## Outcome
 
 Replace the invented fronts of ENV_69 with the real sequence of doors, windows, heights and colours from the photo walk in [REF_15](../evidence/REF_15/PHOTOS.md). Correct sidewalk widths and the slope where the pictures show them.
+
+This replaces every front, so it is the moment to move this part of Jerusalén to `world-builder`: the fronts become `lot` and `house` records in [content/streets](../../content/streets/README.md). Remove the older rules for these fronts in the same card.
 
 ## Acceptance
 

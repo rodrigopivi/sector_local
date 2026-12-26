@@ -19,7 +19,7 @@ All cards are optional for the campaign. QA_32 is mandatory for adopting this pi
 
 1. At the same time: CORE_39 releases every street, CORE_40 shares repeated house parts, DCC_06 models the kit and DCC_09 models the Cathedral. Copied parts would raise memory, so sharing comes before the kit goes on the houses.
 2. DCC_26 puts the kit on the houses (done), and DCC_27 the Cathedral in the square. ENV_90 clears the overlaps that ENV_89 found.
-3. GEN_54 describes houses in data files, then GEN_55 streets. DCC_07 adds more house types.
+3. GEN_54 shows real houses from `world-builder` records, and GEN_55 opens data streets anywhere. DCC_07 adds more house types.
 4. DCC_25 models the arcades.
 
 The phone test of 24 December 2026 can change the order.

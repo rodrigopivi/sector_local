@@ -1,15 +1,15 @@
 # ENV_67 — Open La Merced
 
 Milestone: A3
-Depends on: REF_13, QA_24
+Depends on: REF_13, QA_24, GEN_55
 Priority: optional
 Owner: unassigned
-Writes: src/laMerced, src/streets.ts, src/barriers.ts, src/plaza.ts, src/traversal.ts, src/rainVisibility.ts, src/pedestrians.ts, tests/env_67.test.mjs, tasks/evidence/ENV_67
+Writes: content/streets/la-merced, src/dataStreets, src/streets.ts, tests, tasks/evidence/ENV_67
 Blocked by: none
 
 ## Outcome
 
-Build the first connected La Merced segment from the approved study. Reuse shared street parts, measured grades, existing routes and provisional dimensions. Keep unsupported ends bounded.
+Build the first connected La Merced segment from the approved study. Build it with `world-builder` as records in [content/streets](../../content/streets/README.md). Do not write a new street module (Rodrigo, 26 December 2026). Mark provisional dimensions as guesses. Keep unsupported ends bounded.
 
 [City Immersion](../CITY_IMMERSION.md) · Geographic Expansion · Suggested for Codex. Use REF_13 catalogue and QA_22 route protocol as the starting point.
 
