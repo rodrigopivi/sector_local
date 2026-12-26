@@ -8,7 +8,7 @@ export {facts,points,problems}
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_44/cache-'+process.pid,logLevel:'error'})
 const load=p=>server.ssrLoadModule('/src/'+p+'.ts')
 export const T=await server.ssrLoadModule('three/webgpu')
-const {customize}=await load('residentLooks'),{createResident}=await load('residents/pilot'),{SceneSession}=await server.ssrLoadModule('gen-core'),M=await load('residents/model')
+const {customize}=await load('residentLooks'),{createResident}=await load('residents/resident'),{SceneSession}=await server.ssrLoadModule('gen-core'),M=await load('residents/model')
 const {clipRegistry,libraryKey}=await load('generative/motion/actions/library'),{prepareMotion}=await load('generative/motion/actions/resident'),{createContact}=await load('generative/motion/contact/resident')
 export const S=await load('generative/motion/seating/seat'),R=await load('generative/motion/seating/resident')
 const {groundSampler}=await load('footPlant'),{cathedral,collisionLayout}=await load('traversal'),{clearance}=await load('pedestrians')

@@ -2,7 +2,7 @@ import {Quaternion,Vector3} from 'three/webgpu'
 import {sample,type Clip,type Quat} from '../../../../tools/generative/clips/clip.mjs'
 import {laps,reachFoot,restHand,rigFor,underside,type Lap,type Rig} from './body'
 import type {Plan,Reservation} from './seat'
-import type {Resident} from '../../../residents/pilot'
+import type {Resident} from '../../../residents/resident'
 
 // GEN_44 sitting for one resident. Runs last in a frame: resident and performer
 // (GEN_42), foot contact (GEN_43), then this. The host's navigation walks the

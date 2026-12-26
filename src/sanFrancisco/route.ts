@@ -5,7 +5,7 @@ import {frontages as buildFrontages} from './frontages'
 import {buildChurch} from './church'
 import {mouthEast} from '../corners'
 import {buildFurniture} from './furniture'
-import {buildPark,parkCircuit} from './park'
+import {buildPark} from './park'
 import {streetLevel} from '../passageLayout'
 import {trimmer} from '../paving/trim'
 
@@ -105,9 +105,6 @@ function perimeter({stone,layout}:BuilderInput){
   return {group,solids:solids.map(b=>({...b,top:b.top+gardenLevel+.5}))}
 }
 
-export const districtPaths=[...district.paths,{id:'park-circuit',label:'Circuito del parque',
-  samples:parkCircuit.map(([x,z])=>({x,z,width:2.5}))}]
-
 type Navigation=Pick<BuilderOutput,'solids'|'height'|'seats'|'lights'|'displays'>&{
   /** Street doors on the frontages, with the direction they face. */
   doorways:ReturnType<typeof buildFrontages>['doorways']}
@@ -134,9 +131,6 @@ export function buildDistrict(input:BuilderInput){
   if(input.layout===district)navigation=data
   return {group,...data}
 }
-
-// Keep the original camera harness entry point.
-export const routePreview=buildDistrict
 
 // The game constructs the scene before walking. Geometry-only tools can
 // request the same footprints without loading texture files or a renderer.

@@ -49,8 +49,10 @@ for(const [name,lap] of Object.entries(laps))for(const [dir,way] of [['forward',
   })
 }
 test('the climbs are as steep as reported, and the wheel still stops at stairs',()=>{
-  const {ugarte,moral,agustin,bolognesi}=plan.gradients
-  assert.ok(ugarte>.15&&ugarte<.18&&moral>.11&&moral<.14&&agustin>.08&&agustin<.12&&bolognesi>.05&&bolognesi<.08,JSON.stringify(plan.gradients))
+  // Height over length, without the metres at both ends that are level or bend into the slope.
+  const steep=(way,level)=>{const line=plan.ways[way],end=q=>plan.wayLevel(way,q[0],q[1]);return (end(line[0])-end(line.at(-1)))/(line.slice(1).reduce((l,q,i)=>l+Math.hypot(q[0]-line[i][0],q[1]-line[i][1]),0)-level)}
+  const [ugarte,moral,agustin,bolognesi]=[steep('ugarte',23.5),steep('moral',23.5),steep('agustin',38.5),steep('bolognesi',16)]
+  assert.ok(ugarte>.15&&ugarte<.18&&moral>.11&&moral<.14&&agustin>.08&&agustin<.12&&bolognesi>.05&&bolognesi<.08,JSON.stringify([ugarte,moral,agustin,bolognesi]))
   const ride=ground=>{
     const b=createBicycle({ground,blocks:[],start:{x:0,z:0,yaw:0}})
     for(let k=0;k<60*16;k++)b.step(1/60,{drive:1,brake:0,steer:0,sprint:false})

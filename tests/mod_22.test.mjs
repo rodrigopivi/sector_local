@@ -17,10 +17,11 @@ async function visit(query){
   await page.addInitScript(s=>{for(const [k,v] of Object.entries(s))localStorage.setItem(k,v)},saved)
   await page.goto(site.resolvedUrls.local[0]+query+'&quality=low')
   await page.waitForFunction(()=>window.__game?.residents.ready,null,{timeout:120000})
+  // The residents of the plaza arrive one by one, at another moment in every start.
   const seen=await page.evaluate(async()=>{
     for(let i=0;i<10;i++)await new Promise(requestAnimationFrame)
     const {scene,walk,residents}=__game
-    return {walking:!!walk.feet,feet:walk.feet&&[walk.feet.x,walk.feet.z].map(Math.round),groups:scene.children.map(o=>o.name),people:residents.root.children.length,saved:localStorage.getItem('sector-zone.old')}
+    return {walking:!!walk.feet,feet:walk.feet&&[walk.feet.x,walk.feet.z].map(Math.round),groups:scene.children.map(o=>o.name).filter(n=>!n.startsWith('Resident ')),people:residents.root.children.length,saved:localStorage.getItem('sector-zone.old')}
   })
   await page.close();assert.deepEqual([errors,asked],[[],[]],query)
   return seen
@@ -28,7 +29,9 @@ async function visit(query){
 
 test('an old link opens the ordinary game',{timeout:300000},async()=>{
   const now=await visit('?play'),old=await visit('?play&pilot=mercaderes&night&jerusalen=off&grau=off&chili=off&bolivar=off&marinasur=off&interiors=off&north=off')
-  assert.ok(now.walking&&now.groups.length>10);assert.deepEqual(old,now);assert.equal(old.saved,saved['sector-zone.old'])
+  // Passers-by get a body when they come near, so their number depends on the moment.
+  assert.ok(Math.abs(old.people-now.people)<4&&now.people>30,`people ${old.people} and ${now.people}`)
+  assert.ok(now.walking&&now.groups.length>10);assert.deepEqual({...old,people:0},{...now,people:0});assert.equal(old.saved,saved['sector-zone.old'])
   // Without play it is the tour, as with no link at all.
   assert.equal((await visit('?pilot=mercaderes')).walking,false)
 })

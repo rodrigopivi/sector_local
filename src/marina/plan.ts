@@ -91,7 +91,6 @@ function fallen(way:typeof steep[number],s:number){
   const [a,b]=run[way],k=knee[way]
   return k?k[1]*fall(s,a,k[0])+(1-k[1])*fall(s,k[0]-7,b):fall(s,a,b)
 }
-export const gradients=Object.fromEntries(steep.map(w=>{const [a,b,y]=run[w],top=base(...ways[w][0]!);return [w,(top-y)/(b-a-7)]})) as Record<typeof steep[number],number>
 /** Level of one street's road. */
 export function wayLevel(way:Way,x:number,z:number,s=along(way,x,z).s){
   if(way==='bridge')return bridgeLevel+deckHeight(toBridge(x,z).s)

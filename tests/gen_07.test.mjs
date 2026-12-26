@@ -9,7 +9,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
   optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_07/test-cache',logLevel:'error'})
 const load=p=>server.ssrLoadModule('/src/'+p+'.ts')
 const T=await server.ssrLoadModule('three/webgpu')
-const {createResident,sharedFrom}=await load('residents/pilot')
+const {createResident,sharedFrom}=await load('residents/resident')
 const L=await load('residentLooks')
 const P=await load('pedestrians')
 const M=await load('residents/model')
@@ -280,6 +280,6 @@ test('poses do not depend on global random state',()=>{
     }
   }finally{Math.random=random}
   assert.equal(first,second)
-  const runtime=readFileSync('src/residents/pilot.ts','utf8')
+  const runtime=readFileSync('src/residents/resident.ts','utf8')
   assert.doesNotMatch(runtime,/Math\.random|document|window|Renderer|new Texture|Loader|fetch/)
 })

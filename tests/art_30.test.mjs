@@ -90,7 +90,7 @@ test('children get no stubble or pores, and suits a white shirt',()=>{
 
 test('residents outside the crowd carry no finish, so story characters keep their look',()=>{
   // Authored residents are built by createResident, which never calls the wardrobe.
-  for(const file of ['pilot.ts','visitor.ts'])assert.doesNotMatch(readFileSync(new URL('../src/residents/'+file,import.meta.url),'utf8'),/wardrobe'/)
+  for(const file of ['resident.ts','visitor.ts'])assert.doesNotMatch(readFileSync(new URL('../src/residents/'+file,import.meta.url),'utf8'),/wardrobe'/)
   const g=P.residentMesh(data,cast[20]).geometry,c=g.attributes.color.array
   assert.deepEqual([...codes(g)],[0])
   const [head]=g.groups

@@ -5,7 +5,7 @@ import {MeshStandardMaterial,Texture,Raycaster,Vector3,Matrix4} from 'three/webg
 
 const server=await createServer({server:{middlewareMode:true,watch:null,ws:false},optimizeDeps:{noDiscovery:true}})
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
-const {buildDistrict,walkingSurface,districtPaths}=await load('sanFrancisco/route')
+const {buildDistrict,walkingSurface}=await load('sanFrancisco/route'),{parkCircuit}=await load('sanFrancisco/park')
 const {district}=await load('sanFrancisco/contracts')
 const {SEAT}=await load('sanFrancisco/park')
 const {createTraversal,groundSampler}=await load('traversal')
@@ -50,7 +50,7 @@ test('apron steps and guarded ramp support player, shoes and follow camera at th
 })
 
 test('walk the published garden circuit in both directions through the integrated geometry',()=>{
-  const samples=districtPaths.find(p=>p.id==='park-circuit').samples
+  const samples=parkCircuit.map(([x,z])=>({x,z}))
   const p=player(samples[0].x,samples[0].z)
   for(const target of [...samples,...samples.slice().reverse()]){
     for(let i=0;i<1000;i++){

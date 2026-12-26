@@ -183,10 +183,21 @@ for(const webgl of [false,true]){
       await page.keyboard.up('KeyS')
       await page.waitForFunction(()=>window.__aqpDebug.bikeState()===null,null,{timeout:5000})
     }
+    // Draws are the mean of all frames too. One frame says nothing: the far
+    // shadow layers are drawn in every second and fourth (CORE_46).
     const measured=async move=>{
       await api('setPerf',false);await api('setPerf',true)
+      await page.evaluate(()=>{
+        const counts=window.__draws=[]
+        const tick=()=>{if(window.__draws===counts){counts.push(window.__aqpDebug.perf().drawCalls);requestAnimationFrame(tick)}}
+        requestAnimationFrame(tick)
+      })
       await move()
-      return api('perf')
+      return page.evaluate(()=>{
+        const counts=window.__draws
+        window.__draws=undefined
+        return {...window.__aqpDebug.perf(),drawCalls:counts.reduce((sum,n)=>sum+n,0)/counts.length}
+      })
     }
     // Out 1.2 m and back, to end within reach of the bicycle. The page itself
     // presses the keys: on a busy machine a key released from here comes late,
@@ -243,7 +254,7 @@ for(const webgl of [false,true]){
         before=next
       }
       const [cpu,interval,draws]=['cpu','interval','draws'].map(k=>rounds.length<3?Infinity:median(rounds.map(r=>r[k])))
-      sets.push(`cpu x${cpu.toFixed(3)} interval x${interval.toFixed(3)} draws +${draws} (${rounds.map(r=>r.note+' x'+r.cpu.toFixed(2)).join(', ')})`)
+      sets.push(`cpu x${cpu.toFixed(3)} interval x${interval.toFixed(3)} draws +${draws.toFixed(1)} (${rounds.map(r=>r.note+' x'+r.cpu.toFixed(2)).join(', ')})`)
       console.log('# riding against walking: '+sets.at(-1))
       // Measured: 0.98 to 1.18 times the walking cost (CORE_32). Seven bicycle
       // parts, each in the colour and shadow passes.
