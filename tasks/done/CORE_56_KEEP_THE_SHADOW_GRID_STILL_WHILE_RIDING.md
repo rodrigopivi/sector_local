@@ -13,12 +13,12 @@ The owner sees the borders of some shadows flicker in small steps while riding, 
 
 ## Acceptance
 
-- [ ] The cause is shown with numbers and pictures, apart from other causes.
-- [ ] While the bicycle speeds up and slows down, the size changes at most once each way, and a point of the ground keeps its place in the grid.
-- [ ] On foot the shadows are as sharp as before.
-- [ ] Work of a frame before and after.
-- [ ] Run npm test.
+- [x] The cause is shown with numbers and pictures, apart from other causes.
+- [x] While the bicycle speeds up and slows down, the size changes at most once each way, and a point of the ground keeps its place in the grid.
+- [x] On foot the shadows are as sharp as before.
+- [x] Work of a frame before and after.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+26 December 2026, tested at `fdf6ee77`. [Evidence](../evidence/CORE_56/README.md): cause, numbers and limits. The effect was shown on Ugarte and Mercaderes, by numbers of changed picture points; the passage view had no sun shadow to judge. 1,389 tests pass, 7 skipped, 0 failed. Laptop only.
