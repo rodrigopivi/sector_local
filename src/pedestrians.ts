@@ -1168,6 +1168,8 @@ export function residentMesh(data:M.Data,look:Look){
 export interface Options{
   /** Leave time for the game while people arrive, nearest first. */
   paced?:()=>boolean,
+  /** On desktop WebGL, build at most one resident per frame during initial loading. */
+  onePerFrame?:boolean,
   market?:boolean,west?:boolean,seed?:number,reduced?:()=>boolean,
   /** Street conversations. On unless false. */
   talk?:boolean,
@@ -1468,7 +1470,10 @@ export function pedestrians(options:Options={}){
       }
       while(waiting.length){
         const spent=performance.now()-began
-        if(!paced && waiting.length<n)await new Promise(resolve=>setTimeout(resolve,0))
+        if(!paced && waiting.length<n){
+          if(options.onePerFrame)await nextFrame()
+          else await new Promise(resolve=>setTimeout(resolve,0))
+        }
         if(paced && spent>6){
           const until=performance.now()+spent
           do await nextFrame()

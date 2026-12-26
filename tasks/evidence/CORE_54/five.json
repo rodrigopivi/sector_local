@@ -1,0 +1,183 @@
+[
+  {
+    "file": "webgl-0.png",
+    "view": [
+      0,
+      35,
+      0,
+      -45
+    ],
+    "pixels": 251,
+    "channels": 343,
+    "max": 2,
+    "box": [
+      0,
+      282,
+      955,
+      293
+    ]
+  },
+  {
+    "file": "webgl-1.png",
+    "view": [
+      37,
+      -29,
+      36,
+      -66
+    ],
+    "pixels": 39806,
+    "channels": 86925,
+    "max": 10,
+    "box": [
+      0,
+      294,
+      959,
+      429
+    ]
+  },
+  {
+    "file": "webgl-2.png",
+    "view": [
+      49,
+      -45,
+      65,
+      -60
+    ],
+    "pixels": 46077,
+    "channels": 86751,
+    "max": 15,
+    "box": [
+      0,
+      302,
+      959,
+      527
+    ]
+  },
+  {
+    "file": "webgl-3.png",
+    "view": [
+      66,
+      -58,
+      67,
+      -100
+    ],
+    "pixels": 51250,
+    "channels": 93537,
+    "max": 9,
+    "box": [
+      0,
+      282,
+      959,
+      519
+    ]
+  },
+  {
+    "file": "webgl-4.png",
+    "view": [
+      99,
+      -65,
+      140,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgl-5.png",
+    "view": [
+      109,
+      -66,
+      85,
+      -65
+    ],
+    "pixels": 802,
+    "channels": 1592,
+    "max": 4,
+    "box": [
+      388,
+      289,
+      588,
+      311
+    ]
+  },
+  {
+    "file": "webgpu-0.png",
+    "view": [
+      0,
+      35,
+      0,
+      -45
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-1.png",
+    "view": [
+      37,
+      -29,
+      36,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-2.png",
+    "view": [
+      49,
+      -45,
+      65,
+      -60
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-3.png",
+    "view": [
+      66,
+      -58,
+      67,
+      -100
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-4.png",
+    "view": [
+      99,
+      -65,
+      140,
+      -66
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  },
+  {
+    "file": "webgpu-5.png",
+    "view": [
+      109,
+      -66,
+      85,
+      -65
+    ],
+    "pixels": 0,
+    "channels": 0,
+    "max": 0,
+    "box": null
+  }
+]
