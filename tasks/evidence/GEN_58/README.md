@@ -30,4 +30,4 @@ Seeds 1, 2 and 3 gave no equal neighbours and no gaps. Before, a seed had to be 
 
 ## Checks
 
-`tests/gen_58.test.mjs`, 7 tests. `node tools/modules/check.mjs`: the programs written for 0.0.0 fit and give the same results. RESULTS
+`tests/gen_58.test.mjs`, 7 tests. `node tools/modules/check.mjs`: the programs written for 0.0.0 fit and give the same results. `test:changed`: 151 passed, 1 skipped, none failed. `test:smoke` passed on both renderers. The full suite runs once with the next card of this batch.
