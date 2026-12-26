@@ -15,13 +15,13 @@ Lines come from the OpenStreetMap extract in `references/expansion` (ODbL 1.0). 
 
 ## Acceptance
 
-- [ ] Sucre opens from its data. The loop then needs no change of code, or the exceptions are listed.
-- [ ] The loop is walked and ridden both ways, the walls have no gap, and rails close the streets that go on.
-- [ ] People walk there, rain falls and lamps light the ground at night, on WebGPU and WebGL 2.
-- [ ] One changed line changes one house. A mistake in the data names its file and place.
-- [ ] Lines of data and code, start-up time and memory are compared with an earlier street.
-- [ ] Run the [checks for one card](../../AGENTS.md#tests). The full suite closes the batch GEN_57 to GEN_59.
+- [x] Sucre opens from its data. The loop then needs no change of code, or the exceptions are listed.
+- [x] The loop is walked and ridden both ways, the walls have no gap, and rails close the streets that go on.
+- [x] People walk there, rain falls and lamps light the ground at night, on WebGPU and WebGL 2.
+- [x] One changed line changes one house. A mistake in the data names its file and place.
+- [x] Lines of data and code, start-up time and memory are compared with an earlier street.
+- [x] Run the [checks for one card](../../AGENTS.md#tests). The full suite closes the batch GEN_57 to GEN_59.
 
 ## Evidence and handoff
 
-Pending
+2026-12-26 • [Evidence](../evidence/GEN_59/README.md) • ffab908a • Three streets are open from data. The second and third needed no code of their own, only two general repairs of the package and its connection. Another district, slopes and single windows still need code. Next consumer: GEN_55.
