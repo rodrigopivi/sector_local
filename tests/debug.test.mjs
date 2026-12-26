@@ -316,7 +316,7 @@ for(const webgl of [false,true]){
         else if(key==='ugarteoeste')near(after.player.y,-.072,.01)
         else if(key==='casamoral')near(after.player.y,-.30,.12)
         else if(key==='agustin')near(after.player.y,-.553,.02)
-        else if(key==='cruzverde')near(after.player.y,-.61,.02)
+        else if(key==='cruzverde'||key==='sucre')near(after.player.y,-.61,.02)
         else if(key==='bolognesi')near(after.player.y,-.044,.02)
         else if(key==='marinasur')near(after.player.y,-19.209,.02)
         else if(key==='puentebolognesi')near(after.player.y,-11.782,.02)

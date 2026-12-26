@@ -42,7 +42,7 @@ const alongAgustin:Seen=(x,z)=>x< -44||(z> -85&&z< -48)
 /** ENV_86. The street runs on from the south side of the square and from General Morán. */
 const onBolognesi:Seen=(x,z)=>x< -44||z>-30
 /** GEN_59. South of Bolognesi. Sucre looks north to San Agustín, and Cruz Verde to its corner. */
-const southWest:Seen=(x,z)=>x< -90&&z> -90
+const southWest:Seen=(x,z)=>x< -72&&z> -90
 /** ENV_77. West of the first houses of Puente Grau the city hides behind them, and only that street looks this way. */
 const byRiver:Seen=(x,z,y)=>y<=3&&(onBolivar(x,z,y)||(x< -100&&z<(x< -200?-430:-470)))
 /** ENV_87. From the corners of Villalba and Cruz Verde down to the river. */

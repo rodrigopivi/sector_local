@@ -31,7 +31,7 @@ test('Villalba can be walked to its rail, and the arches from end to end',()=>{
   const w=t.createTraversal(bays,floor,{x:-243.3,z:-445})
   for(let k=0;k<900;k++)w.step(1/60,0,1)
   assert.ok(w.feet.z>-437,String(w.feet.z))
-  assert.ok(exits.some(e=>e.id==='cruz-verde-palacio')&&!exits.some(e=>e.id==='villalba-south'))
+  assert.ok(!exits.some(e=>e.id==='villalba-south'))
 })
 test('a bicycle climbs and descends the park road',()=>{
   for(const way of [round,[...round].reverse()]){

@@ -39,7 +39,7 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('rails close the streets that go on, and the plaza is open to San Agustín',()=>{
   const ids=exits.map(e=>e.id)
-  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(ids.includes(id))
+  for(const id of ['sucre-palacio','cruz-verde-palacio'])assert.ok(!ids.includes(id)) // GEN_59
   for(const id of ['bolivar-agustin','villalba-agustin'])assert.ok(!ids.includes(id))
   assert.ok(!exits.some(e=>e.axis==='x'&&e.at===-65))
   // ENV_87 opened the way down to La Marina.

@@ -62,7 +62,8 @@ export const closures=ends.filter(e=>!e.joins).map(({street,end,x,z,to,left,righ
   const axis:'x'|'z'=Math.abs(to.z)>Math.abs(to.x)?'z':'x',k=axis==='z'?'x':'z',turn=end?1:-1
   // Left of the line is (z, −x) of its direction.
   const l=(axis==='z'?to.z:-to.x)*turn*left,r=-(axis==='z'?to.z:-to.x)*turn*right,mid=k==='x'?x:z
-  return {id:`${street}-${end?'end':'start'}`,axis,at:axis==='z'?z:x,lo:mid+Math.min(l,r)-.1,hi:mid+Math.max(l,r)+.1,level:(x:number,z:number)=>level(x,z)}
+  // `side` is where the player stands.
+  return {id:`${street}-${end?'end':'start'}`,side:-Math.sign(to[axis]),flush:false,axis,at:axis==='z'?z:x,lo:mid+Math.min(l,r)-.1,hi:mid+Math.max(l,r)+.1,level:(x:number,z:number)=>level(x,z)}
 })
 /** Boxes that hold every street, for rain. The nearest street owns a drop, so crossings are not wetter. */
 export const boxes=streets.flatMap((s,i)=>lines[i]!.points.slice(1).map((b,k)=>{

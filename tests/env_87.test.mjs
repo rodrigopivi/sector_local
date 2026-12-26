@@ -79,6 +79,7 @@ test('nobody walks off the bridge or into its feet',()=>{
     assert.ok(Math.abs(w.feet.y-y)<.4&&m.behind(w.feet.x,w.feet.z)<.05,`${px} ${dz} ${w.feet.x} ${w.feet.z} ${w.feet.y}`)
   }
 })
+const {dataFloor}=await load('dataStreets/layout.ts')
 test('nobody leaves the open ground on any of the three levels',()=>{
   const w=t.createTraversal(bays,floor,{x:-243,z:-311}),{blocks}=w,step=.3,tier=y=>c.belowArch(y)?2:c.below(y)?1:0,sets=[c.road,plan.bridgeLevel,-19.5].map(y=>{blocks.arrange(y);return blocks.slice()}),near={}
   const nearby=(l,px,pz)=>{const i=Math.floor(px/8),j=Math.floor(pz/8);return near[l+','+i+','+j]??=sets[l].filter(b=>Math.hypot(b.x-(i+.5)*8,b.z-(j+.5)*8)<Math.hypot(b.w,b.d)+7)}
@@ -90,7 +91,7 @@ test('nobody leaves the open ground on any of the three levels',()=>{
       if(u>-240||v<-420)continue
       if(barrierLimit({x:px,z:pz},{x:u,z:v})<1)continue
       if(nearby(l,u,v).some(b=>{const a=u-b.x,e=v-b.z,p=b.c*a-b.s*e,q=b.s*a+b.c*e;return Math.hypot(Math.max(0,Math.abs(p)-b.w),Math.max(0,Math.abs(q)-b.d))<t.radius}))continue
-      const h=c.chiliFloor(u,v,y)??m.bolivarFloor(u,v)
+      const h=c.chiliFloor(u,v,y)??m.bolivarFloor(u,v)??dataFloor(u,v)
       assert.ok(h!==undefined,`out at ${u.toFixed(1)} ${v.toFixed(1)} from ${y.toFixed(1)}`)
       // ENV_88. Stepped sidewalks stand up to half a metre over the road.
       assert.ok(Math.abs(h-y)<(plan.nearest(u,v,['ugarte','moral','agustin']).d<6?.6:.25),`fall of ${(h-y).toFixed(2)} at ${u.toFixed(1)} ${v.toFixed(1)}`)
