@@ -13,12 +13,12 @@ world-builder has only built an invented town. Rodrigo wants to see it in the ga
 
 ## Acceptance
 
-- [ ] One key switches the street in place. Both versions keep the wall lines and the sidewalks.
-- [ ] One changed line in the data file changes that house and no other.
-- [ ] Matched pictures by day, at night and in rain, and the cost of both versions.
-- [ ] The difference between the plan of world-builder and the street of the game is measured.
-- [ ] Run the [checks for one card](../../AGENTS.md#tests).
+- [x] One key switches the street in place. Both versions keep the wall lines and the sidewalks.
+- [x] One changed line in the data file changes that house and no other.
+- [x] Matched pictures by day, at night and in rain, and the cost of both versions.
+- [x] The difference between the plan of world-builder and the street of the game is measured.
+- [x] Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Pending
+2026-12-26 • [Evidence](../evidence/GEN_57/README.md) • cfff3b67 • Rodrigo compared both versions in the game and approved the look. Four weak points of world-builder go to GEN_58. Collisions, rain and people were not tried and go to GEN_55. The switch is removed.
