@@ -13,11 +13,11 @@ Blocked by: none
 
 ## Acceptance
 
-- [ ] The cause, from a profile of that frame on both renderers.
-- [ ] The longest frame on the way there before and after, first visit and return, five rounds each.
-- [ ] The start is not slower, and the pictures are the same.
-- [ ] Run npm test.
+- [x] The cause, from a profile of that frame on both renderers.
+- [x] The longest frame on the way there before and after, first visit and return, five rounds each.
+- [x] The start is not slower, and the pictures are the same.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+2026-12-26 • [Evidence](../evidence/CORE_53/README.md) • ee586f00 • Median longest simulated first walk frame fell from 611 to 85 ms on WebGPU and 621 to 65 ms on WebGL 2. All 12 pictures match. npm test passed 1,396, skipped 7. Laptop only.
