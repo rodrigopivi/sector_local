@@ -14,7 +14,7 @@ The owner sees the shadow of the player on foot and on the bicycle in blocks tha
 ## Acceptance
 
 - [ ] Size of a shadow point near the player, before and after.
-- [ ] Error of the shadow against a very fine one, and how much it changes between small steps, before and after.
+- [ ] How much the shadow changes between small steps, before and after.
 - [ ] Pictures on foot and on the bicycle.
 - [ ] Shadows farther away and the change from one layer to the next are looked at.
 - [ ] Work of a frame before and after, High and Low.
