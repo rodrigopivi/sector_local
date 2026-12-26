@@ -82,8 +82,6 @@ export const PLACES=Object.freeze({
     note:'Beside the river, below the bridge and facing it.'}),
   villalba:Object.freeze({label:'Calle Villalba',x:-245,z:-547,yaw:Math.PI,
     note:'Corner with Puente Grau, facing the arches.'}),
-  zela:Object.freeze({label:'Zela (comparar)',x:-184,z:-430.9,yaw:Math.PI/2,
-    note:'GEN_57. Calle Zela towards Villalba. T switches between the two versions.'}),
   bolivar:Object.freeze({label:'Zela y Simón Bolívar',x:-173.5,z:-487,yaw:Math.PI/2,
     note:'Corner of Zela and Simón Bolívar, facing Bolívar. The wall of the convent is behind.'}),
   ugarteoeste:Object.freeze({label:'Ugarte y Simón Bolívar',x:-173.5,z:-289,yaw:Math.PI/2,

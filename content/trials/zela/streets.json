@@ -1,5 +1,0 @@
-{"records": [
-  {"kind": "street", "id": "zela", "line": [[-176.2, -430.9, 0.49], [-206, -430.8, 0.49], [-243.1, -432, 0.49]], "road": 5.8, "walks": [2.1, 2.1], "kerb": 0.13, "surface": "cobble", "walkSurface": "slab", "basis": "map", "source": "OpenStreetMap contributors, ODbL 1.0. Widths and heights are provisional, as in the game"},
-  {"kind": "street", "id": "bolivar", "line": [[-175.6, -419, 0.44], [-176.2, -430.9, 0.49], [-176.6, -463, 0.49]], "road": 5.8, "walks": [2.2, 2.2], "kerb": 0.13, "surface": "cobble", "walkSurface": "slab", "basis": "map", "source": "OpenStreetMap contributors, ODbL 1.0. Only gives Zela its corners"},
-  {"kind": "street", "id": "villalba", "line": [[-243, -419, 0.44], [-243.1, -432, 0.49], [-243.1, -445, 0.49]], "road": 5.2, "walks": [2, 2], "kerb": 0.13, "surface": "cobble", "walkSurface": "slab", "basis": "map", "source": "OpenStreetMap contributors, ODbL 1.0. Only gives Zela its corners"}
-]}

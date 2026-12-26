@@ -1,6 +1,6 @@
 # GEN_57 — Calle Zela planned by world-builder
 
-26 December 2026. A trial on the branch `agent/gen_57-claude`, not merged. Laptop, headless Chrome, WebGPU for the pictures.
+26 December 2026. A trial. Rodrigo tried it and approved the look the same day. The switch, the data and the connector are taken out again. They are in commit `cfff3b67`, where the replay below works. Laptop, headless Chrome, WebGPU for the pictures.
 
 `content/trials/zela` describes the street in three small files. world-builder makes 10 lots and houses from them, and the drawing code of the game gives them their look (`src/trials/zela.ts`). In the development build T switches between both versions. Open `/?play&zela`.
 
@@ -35,6 +35,6 @@ Walking, collisions, rain, people and paving are those of today. The trial says 
 
 ## Checks
 
-`tests/gen_57.test.mjs`: fronts and walls, doors on the sidewalk, one line changes one house, a wrong line is refused with its place. `test:changed`: 133 files, 890 passed, 2 skipped, none failed. `test:smoke` passed on both renderers. The start through `?zela` was added after those two runs and tried by itself. The full suite was not run, because nothing is merged.
+`tests/gen_57.test.mjs`: fronts and walls, doors on the sidewalk, one line changes one house, a wrong line is refused with its place. `test:changed`: 133 files, 890 passed, 2 skipped, none failed. `test:smoke` passed on both renderers. The start through `?zela` was added after those two runs and tried by itself. The full suite was not run, because only this page is merged.
 
 Replay: `node tasks/evidence/GEN_57/pictures.mjs`, `one-line.mjs` and `sheet.mjs`, through the serial runner.
