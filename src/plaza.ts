@@ -25,6 +25,7 @@ import { surface, streetPreview } from './surface'
 import {basilica as newBasilica} from './cathedralModel/basilica'
 import {cathedralParts} from './cathedralModel/cathedral'
 import {sight} from './blocks'
+import {chooseParts} from './houseParts'
 import {compact} from './compact'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import { groundSampler, openThreshold } from './traversal'
@@ -149,7 +150,11 @@ export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<voi
   let preparing=false
   // CORE_34. What is drawn from where stands in blocks.ts, one rule for each piece.
   let pieces:ReturnType<typeof sight<Object3D>>|undefined
-  scene.onBeforeRender=()=>pieces?.apply(camera.position,preparing)
+  scene.onBeforeRender=(_renderer,_scene,from)=>{
+    pieces?.apply(camera.position,preparing)
+    // The sun and the mirror of the wet ground look from elsewhere and keep what was chosen for the player.
+    if(from===camera)chooseParts(camera)
+  }
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
   // Well inside a room, the distant streets are neither drawn nor cast shadows.

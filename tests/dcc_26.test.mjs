@@ -6,7 +6,7 @@ import {baked,lookout,overlaps,placed} from '../tasks/evidence/DCC_26/overlap.mj
 const vite=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 after(()=>vite.close())
 const load=p=>vite.ssrLoadModule('/src/'+p)
-const shared=await load('houseParts.ts'),{far,houseParts}=shared,{streetBatch}=await load('streetFacade.ts'),{shopSigns}=await load('santaCatalina/shops.ts')
+const shared=await load('houseParts.ts'),{chooseParts,far,houseParts}=shared,{streetBatch}=await load('streetFacade.ts'),{shopSigns}=await load('santaCatalina/shops.ts')
 const {drawDesign}=await load('northPilot/build.ts'),{styles}=await load('northPilot/houses.ts'),{endCaps,partForm}=await load('houseKit/fronts.ts')
 const streets=Object.fromEntries(await Promise.all(['jerusalen','moran','grau','chili','bolivar'].map(async s=>[s,await load(`${s}/build.ts`)])))
 const {walls:enclosures}=await load('bolivar/layout.ts')
@@ -16,7 +16,7 @@ const eye=z=>({isPerspectiveCamera:true,matrixWorld:{elements:[1,0,0,0,0,1,0,0,0
 function drawn(h,near=true){
   const kit=houseParts(),m=streetBatch(true,false,kit),g=streetBatch(false,true),s=shopSigns(),wall={x:0,z:0,nx:0,nz:1,width:h.wall.width}
   drawDesign(m,g,s,wall,h);kit.lift(0)
-  const parts=kit.mesh(),sign=s.build(()=>0);parts.onBeforeRender(null,null,eye(near?4:45))
+  const parts=kit.mesh(),sign=s.build(()=>0);chooseParts(eye(near?4:45))
   return {parts,glass:g.mesh().geometry,stone:m.mesh().geometry,signs:s,
     triangles:[...baked(m.mesh().geometry,'stone'),...baked(g.mesh().geometry,'glass'),...(sign?baked(sign.geometry,'signs'):[]),...placed(parts,shared)],eyes:lookout([{...wall,y:0}])}
 }
@@ -44,7 +44,7 @@ test('neighbours, lamps and corners share almost no face either, on every street
     const inHouse=([x,y,z])=>feet.some(f=>{const dx=x-f.x,dz=z-f.z,v=dx*f.nx+dz*f.nz;return Math.abs(dx*f.nz-dz*f.nx)<f.width/2-.05&&v>-1.5&&v<1.6&&y>f.y})
     for(const o of group.children)if(/ stone$/.test(o.name)){
       const title=o.name.slice(0,-6),triangles=group.children.filter(q=>q.name.replace(/ \w+$/,'')===title).flatMap(q=>baked(q.geometry,'stone'))
-      for(const kit of o.children){kit.onBeforeRender(null,null,eye(0));for(const t of placed(kit,shared))triangles.push(t)}
+      for(const kit of o.children){chooseParts(eye(0));for(const t of placed(kit,shared))triangles.push(t)}
       for(const f of overlaps(triangles,eyes))if(inHouse(f.at)&&!enclosed(f.at)){area+=f.area;most=Math.max(most,f.area)}
     }
     assert.ok(area<.2&&most<.04,`${name}: ${area.toFixed(3)} m2, largest ${most.toFixed(3)}`)
