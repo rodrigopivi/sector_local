@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: DCC_27
 Priority: optional
-Owner: unassigned
+Owner: codex
 Writes: tasks/evidence/DCC_28
 Blocked by: none
 
