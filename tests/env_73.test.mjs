@@ -12,7 +12,7 @@ const loop=[[189,-307.9],[190,-320],[190.3,-345],[191.5,-368],[192,-396],[192.5,
 test('the new block is open, and both old rails are gone',()=>{
   const ids=exits.map(e=>e.id)
   for(const id of ['jerusalen-3','zela-east'])assert.ok(!ids.includes(id),id)
-  for(const id of ['san-jose','santa-marta','melgar'])assert.ok(ids.includes(id),id)
+  for(const id of ['san-jose','melgar'])assert.ok(ids.includes(id),id)
 })
 test('the ground meets Zela at its old rail, and the outline closes',()=>{
   for(let z=-435.9;z<-427.5;z+=.1){

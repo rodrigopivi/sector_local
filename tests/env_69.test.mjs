@@ -8,6 +8,8 @@ const {streetLevel}=await load('/src/passageLayout.ts')
 const t=await load('/src/traversal.ts')
 // Jerusalén goes on to Puente Grau (ENV_76).
 const {grauFloor}=await load('/src/grau/layout.ts')
+// GEN_55. Santa Marta goes on as a street from data.
+const {dataFloor}=await load('/src/dataStreets/layout.ts')
 const {crowdSimulation}=await load('/src/pedestrians.ts'),rain=await load('/src/rain.ts'),{createBicycle}=await load('/src/vehicles/bicycle.ts')
 await vite.close()
 
@@ -78,7 +80,7 @@ test('open: nobody runs or jumps through a wall or a rail',()=>{
       const w=t.createTraversal(bays,floor,{x,z})
       for(let k=0;k<150;k++)w.step(1/20,Math.cos(a*Math.PI/4),Math.sin(a*Math.PI/4),true,k%25===0)
       const {x:u,z:v}=w.feet
-      assert.ok(j.inside(u,v)||grauFloor(u,v)!==undefined||u<91.3||v>-83,`${x} ${z} ${a}: ${u} ${v}`)
+      assert.ok(j.inside(u,v)||dataFloor(u,v)!==undefined||grauFloor(u,v)!==undefined||u<91.3||v>-83,`${x} ${z} ${a}: ${u} ${v}`)
     }
   }
 })

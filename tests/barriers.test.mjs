@@ -23,7 +23,7 @@ test('all street closures match their visible rails and stop fast steps in eithe
     // ENV_74: General Morán and San Juan de Dios are open. Three rails stand further out.
     // ENV_75: so are the streets to Puente Grau, with three more.
     // CORE_33: Moral's east end and Jerusalén's north end are open. Two rails stand further out.
-    ...[...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...beyond,thomas,...south,...north.filter(c=>c.id!=='puente-grau-west'),...river.filter(c=>c.id!=='bolivar-south'&&c.id!=='villalba-zela'),...west.filter(c=>!opened(c)),...data]
+    ...[...marketRoute.closures.filter(c=>!market.crossings[0].returns.includes(c)),...[...beyond,thomas,...south,...north.filter(c=>c.id!=='puente-grau-west'),...river.filter(c=>c.id!=='bolivar-south'&&c.id!=='villalba-zela'),...west].filter(c=>!opened(c)),...data]
       .map(c=>[c.axis,c.at,c.lo,c.hi])]
   assert.deepEqual(exits.map(c=>[c.axis,c.at,c.lo,c.hi]).sort(),expected.sort())
   assert.equal(group.children.length,expected.length)

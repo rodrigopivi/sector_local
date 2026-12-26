@@ -1,0 +1,5 @@
+{"records": [
+  {"kind": "view", "id": "south-west", "box": [-700, -90, -72, 400]},
+  {"kind": "place", "id": "go-sucre", "label": "Calle Sucre", "x": -177.9, "z": 72, "yaw": 3.141592653589793, "note": "GEN_59, a street from data, facing Palacio Viejo."},
+  {"kind": "place", "id": "go-palacio-viejo", "label": "Bajada Palacio Viejo", "x": -305, "z": 173.55, "yaw": 1.5707963267948966, "note": "GEN_60, a slope from data, facing the river."}
+]}

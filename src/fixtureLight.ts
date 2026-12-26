@@ -1,3 +1,4 @@
+import {boxes} from './dataStreets/layout'
 import {DataTexture,LinearFilter,RedFormat} from 'three/webgpu'
 import { texture,vec2,cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
 import { brackets, postXs, postZ, sideStations } from './passageLayout'
@@ -35,9 +36,10 @@ export function passageFalloff(p:typeof positionWorld.xz,reflection=false){
 
 // Bake the fixture footprints once at half-metre resolution. This avoids
 // evaluating every lamp per pixel and keeps wet and dry pools registered.
-/** Two texels to the metre. ENV_77: west to the end of the bridge and north past Puente Grau. ENV_85: south past the end of General Morán. GEN_59: past Palacio Viejo. */
+/** Two texels to the metre. ENV_77: west to the end of the bridge and north past Puente Grau. ENV_85: south past the end of General Morán. GEN_55: and past every street of content/streets, with room for the light of its last lamp. */
+const bounds={west:Math.min(-560,...boxes.map(b=>b.x0-7)),east:Math.max(592,...boxes.map(b=>b.x1+7)),north:Math.min(-578,...boxes.map(b=>b.z0-7)),south:Math.max(92,...boxes.map(b=>b.z1+7))}
 export function districtPools(lights:readonly {x:number,z:number}[]){
-  const south=204,[west,width,height]=[-560,2304,1564],data=new Uint8Array(width*height)
+  const west=Math.floor(bounds.west),south=Math.ceil(bounds.south),width=2*(Math.ceil(bounds.east)-west),height=2*(south-Math.floor(bounds.north)),data=new Uint8Array(width*height)
   for(const light of lights){
     const u=(light.x-west)*2,v=(south-light.z)*2
     for(let j=Math.max(0,Math.floor(v-20));j<Math.min(height,v+20);j++)

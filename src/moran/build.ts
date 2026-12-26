@@ -9,7 +9,8 @@ import {compania} from '../compania/church'
 import {streetLevel} from '../passageLayout'
 import type {Broadleaf} from '../broadleaf'
 import {cells,fan} from '../paving/cells'
-import {curbRun,fromRoad,height,inside,kerbs,outline,planters,start,street,wallAt,walls,yard} from './layout'
+import {opened} from '../dataStreets/layout'
+import {closures,curbRun,fromRoad,height,inside,kerbs,outline,planters,start,street,wallAt,walls,yard} from './layout'
 
 type Wall=typeof walls[number]
 /** Walls that already have a model of their own. */
@@ -18,7 +19,8 @@ const middle=(w:Wall,k:'x'|'z')=>(w.a[k]+w.b[k])/2
 // Two buildings with three and five floors on the map stand at the crossing. Both get three.
 const tall=(w:Wall)=>middle(w,'z')>3.5&&middle(w,'z')<59&&middle(w,'x')>177.1?3:undefined
 export const houses=plot('moran',walls,tall,modelled)
-const ends:readonly End[]=[[225,58.1,0,1,34,6],[225,64.35,0,-1,34,11],[242,61.2,-1,0,14,16],[178.87,93,1,0,34,3],[186.37,93,-1,0,34,8],[182.6,110,0,-1,14,13]]
+const [east,south]=closures
+const ends:readonly End[]=[...opened(east)?[]:[[225,58.1,0,1,34,6],[225,64.35,0,-1,34,11],[242,61.2,-1,0,14,16]] as const,...opened(south)?[]:[[178.87,93,1,0,34,3],[186.37,93,-1,0,34,8],[182.6,110,0,-1,14,13]] as const]
 /** Past the rail on Álvarez Thomas, beside the church. */
 const beside:readonly End[]=[[70,117,0,-1,30,6],[56,111,1,0,14,9]]
 
@@ -79,7 +81,7 @@ export function moranPaving(){
   const yardFloor=surface(()=>streetLevel+.13)
   yardFloor.quad([[yard.x+.2,yard.z+.4],[97.2,62.9],[yard.x+.2,76],[97.6,76.5]])
   // Ground under the views past the rails.
-  road.quad([[207,57],[246,57],[207,66],[246,66]],-.012)
-  road.quad([[178,75],[188,75],[178,114],[188,114]],-.012)
+  if(!opened(east))road.quad([[207,57],[246,57],[207,66],[246,66]],-.012)
+  if(!opened(south))road.quad([[178,75],[188,75],[178,114],[188,114]],-.012)
   return {walks:[walks.geometry(),yardFloor.geometry()],road:road.geometry()}
 }

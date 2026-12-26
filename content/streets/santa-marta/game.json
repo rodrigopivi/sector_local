@@ -1,0 +1,6 @@
+{"records": [
+  {"kind": "view", "id": "around", "box": [130, -600, 430, -84]},
+  {"kind": "view", "id": "along-ugarte", "box": [-370, -335, 130, -280]},
+  {"kind": "view", "id": "down-rivero", "box": [270, -84, 345, -50]},
+  {"kind": "place", "id": "go-santa-marta", "label": "Calle Santa Marta", "x": 200, "z": -307.3, "yaw": -1.5707963267948966, "note": "GEN_55, a street from data in another district, facing Rivero."}
+]}

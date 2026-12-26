@@ -1,0 +1,3 @@
+{"records": [
+  {"kind": "street", "id": "santa-marta", "name": "Calle Santa Marta", "line": [[208, -307.35, 0.59], [296, -307, 0.59]], "road": 5.5, "walks": [1.5, 4.3], "widths": [{"at": 2, "road": 5.5, "walks": [1.5, 4.3]}, {"at": 88, "road": 5.4, "walks": [1.8, 2]}], "kerb": 0.13, "surface": "cobble", "walkSurface": "slab", "basis": "map", "source": "Line: OpenStreetMap contributors, ODbL 1.0, moved up to 0.3 m to meet the older kerbs. Widths and heights are guesses"}
+]}

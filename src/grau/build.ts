@@ -6,7 +6,8 @@
 import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {cells,fan} from '../paving/cells'
-import {curbRun,fromRoad,height,inside,kerbs,mouth,outline,start,street,tejada,wallAt,walls} from './layout'
+import {opened} from '../dataStreets/layout'
+import {closures,curbRun,fromRoad,height,inside,kerbs,mouth,outline,start,street,tejada,wallAt,walls} from './layout'
 
 type Wall=typeof walls[number]
 /** A plain wall round the church's grounds. */
@@ -19,9 +20,10 @@ const tall=(w:Wall)=>{
   return undefined
 }
 export const houses=plot('grau',walls,tall,plain)
-const beyond:readonly End[]=[[-64.2,-591,1,0,34,3],[-51.8,-591,-1,0,34,8],[-58,-608,0,1,16,12]]
-const lane:readonly End[]=[[55.1,-583,1,0,34,3],[62.5,-583,-1,0,34,8],[58.8,-600.5,0,1,10,12]]
-const past:readonly End[]=[[192.84,-589,1,0,34,5],[203.9,-589,-1,0,34,10],[198.4,-606.5,0,1,14,13],[229,-563,0,1,34,6],[229,-551.82,0,-1,34,11],[246.5,-557.4,-1,0,14,15]]
+const shut=(id:typeof closures[number]['id'],ends:readonly End[])=>opened(closures.find(c=>c.id===id)!)?[]:ends
+const beyond=shut('catalina-3',[[-64.2,-591,1,0,34,3],[-51.8,-591,-1,0,34,8],[-58,-608,0,1,16,12]])
+const lane=shut('tejada',[[55.1,-583,1,0,34,3],[62.5,-583,-1,0,34,8],[58.8,-600.5,0,1,10,12]])
+const past=[...shut('jerusalen-5',[[192.84,-589,1,0,34,5],[203.9,-589,-1,0,34,10],[198.4,-606.5,0,1,14,13]]),...shut('ayacucho',[[229,-563,0,1,34,6],[229,-551.82,0,-1,34,11],[246.5,-557.4,-1,0,14,15]])]
 
 export function grauBuildings(source:MeshStandardMaterial){
   return drawStreets(source,'Calle Puente Grau',houses,walls,[
@@ -94,6 +96,7 @@ export function grauPaving(){
   road.strip(rows(0,150,187).map(x=>[[x,kerbs.north(x)-under],[x,kerbs.south(x)+under]]))
   for(let x=187;x<212.4;x++)for(let z=-573;z<-532;z++)cell(x,z,true)
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)
-  flat(191,206,-610,-571);flat(211,250,-565,-549)
+  if(!opened(closures[2]))flat(191,206,-610,-571)
+  if(!opened(closures[3]))flat(211,250,-565,-549)
   return {walks:s.geometry(),road:road.geometry()}
 }

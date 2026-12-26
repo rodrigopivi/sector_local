@@ -11,12 +11,13 @@ import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {cells,kerbRun,type Quad} from '../paving/cells'
 import {cornerHouse} from '../villalba/build'
 import {levelFrom} from '../villalba/plan'
-import {flatEdge,avenueHeight,avenueStreet,deck,deckFromRoad,deckHeight,mouths,northEdge,northKerb,onAvenue,onDeck,road,southEdge,southKerb,deckWalls,marinaWalls,villalbaWalls} from './layout'
+import {closures,flatEdge,avenueHeight,avenueStreet,deck,deckFromRoad,deckHeight,mouths,northEdge,northKerb,onAvenue,onDeck,road,southEdge,southKerb,deckWalls,marinaWalls,villalbaWalls} from './layout'
+import {opened} from '../dataStreets/layout'
 
 const facing=[...deckWalls,...marinaWalls,...villalbaWalls].filter(w=>w.kind==='houses'&&!cornerHouse(w))
 export const houses=plot('chili',facing)
 /** Side streets go on past their rails, so no view ends in the open. */
-const ends:readonly End[]=[[-171,-577.7,-1,0,34,3],[-180.8,-577.7,1,0,34,8],[-175.9,-595,0,1,14,12]]
+const ends:readonly End[]=opened(closures.find(c=>c.id==='bolivar-north')!)?[]:[[-171,-577.7,-1,0,34,3],[-180.8,-577.7,1,0,34,8],[-175.9,-595,0,1,14,12]]
 export function chiliBuildings(source:MeshStandardMaterial){
   return drawStreets(source,'Calle Puente Grau oeste',houses,facing,[
     {title:'Puente Grau oeste',has:s=>s==='grau',ends},

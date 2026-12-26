@@ -1,12 +1,7 @@
-import {market,marketRoute} from './mercaderes/route'
 import {westGrade} from './elevations'
 import { district } from './sanFrancisco/contracts'
-import {closures as jerusalenClosures} from './jerusalen/layout'
-import {closures as moranClosures,thomas} from './moran/layout'
-import {closures as grauClosures} from './grau/layout'
-import {closures as chiliClosures} from './chili/layout'
-import {closures as bolivarClosures} from './bolivar/layout'
 import {closures as dataClosures,opened} from './dataStreets/layout'
+import {rails} from './rails'
 import {
   BoxGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
   MeshStandardMaterial, Vector3, type BufferGeometry,
@@ -15,11 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Street mouths behind the four corners, in plaza metres. Each row describes
 // the axis normal to the rail, its coordinate and the two ends along the rail.
-export const exits=[
-  ...marketRoute.closures.filter(e=>!market.crossings[0]!.returns.some(r=>r===e)),{axis:'z',at:64,lo:-56,hi:-44.3},
-  thomas,...moranClosures,
-  ...jerusalenClosures,...grauClosures.filter(e=>e.id!=='puente-grau-west'),...chiliClosures.filter(e=>e.id!=='bolivar-south'&&e.id!=='villalba-zela'),...bolivarClosures.filter(c=>!opened(c)),...dataClosures,
-] as const
+export const exits=[...rails.filter(r=>!opened(r)),...dataClosures]
 const footDepth=.72
 
 // Sweep the full proposed step against the footprint including the feet.
@@ -78,7 +69,7 @@ export function roadBarriers(){
     const {axis,at,lo,hi}=exit
     // Keep the map boundary for walkers. Leave the westbound lane open
     // between the two banks of panels where Moral meets Jerusalén.
-    const moral='id' in exit && exit.id==='san-jose'?district.crossings.find(c=>c.id==='moral'):undefined
+    const moral=exit.id==='san-jose'?district.crossings.find(c=>c.id==='moral'):undefined
     const spans=moral?[[lo,moral.road.z0+.5],[moral.road.z0+3.1,hi]] as const:[[lo,hi]] as const
     const panels=spans.flatMap(([start,end])=>{
       const n=Math.ceil((end-start)/2.25),pitch=(end-start)/n
@@ -91,7 +82,7 @@ export function roadBarriers(){
       const matrix=new Matrix4().makeRotationY(axis==='x'?Math.PI/2:0)
       matrix.scale(new Vector3(pitch/2,1,1))
       const x=axis==='x'?at:mid,z=axis==='x'?mid:at
-      matrix.setPosition(x,'level' in exit?exit.level(x,z)+.01:z< -127?district.section(z).street+.01+westGrade(x,z):westGrade(x,z),z)
+      matrix.setPosition(x,exit.level?exit.level(x,z)+.01:z< -127?district.section(z).street+.01+westGrade(x,z):westGrade(x,z),z)
       run.setMatrixAt(i,matrix)
     }
     run.receiveShadow=run.castShadow=true
