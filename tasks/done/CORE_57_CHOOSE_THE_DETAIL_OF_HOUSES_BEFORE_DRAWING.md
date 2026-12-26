@@ -13,12 +13,12 @@ The owner sees the cornice and the floor band of the houses at Puente Bolognesi 
 
 ## Acceptance
 
-- [ ] The cause is shown by counting frames with an old list, with a picture.
-- [ ] No frame with an old list on the same ride, dry and in rain.
-- [ ] The mirror of the wet ground no longer changes the detail.
-- [ ] Work of a frame before and after.
-- [ ] Run npm test.
+- [x] The cause is shown by counting frames with an old list, with a picture.
+- [x] No frame with an old list on the same ride, dry and in rain.
+- [x] The mirror of the wet ground no longer changes the detail.
+- [x] Work of a frame before and after.
+- [x] Run npm test.
 
 ## Evidence and handoff
 
-Pending.
+Frames with an old list on the ride at Puente Bolognesi: 106 of 2,679 before, 0 after, dry and in rain. Work of a frame unchanged. Full tests: 1,391 passed, 7 skipped, 0 failed; a first run had one failure in a test of ENG_10, looked into in the evidence and planned as CORE_58. Not looked at: WebGL 2 in the browser, phones. See [the evidence](../evidence/CORE_57/README.md).
