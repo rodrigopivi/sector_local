@@ -20,7 +20,7 @@ import { moralTraffic } from '../../sanFrancisco/traffic'
 import { pedestrians } from '../../pedestrians'
 
 import {installed} from './browserCity'
-import { arrive, streetWarmup } from '../../gradualDraws'
+import { arrive, prepareTraffic, streetWarmup } from '../../gradualDraws'
 import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
 
@@ -39,18 +39,89 @@ async function start({renderer,status,spawn,params}:CityContext) {
   status.textContent=text('Cargando la plaza…','Loading the plaza…')
   const detailed=renderer.coordinateSystem===WebGPUCoordinateSystem
   renderer.domElement.dataset.reflections=detailed?'local':'environment'
-  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plazaScene(detailed,stage).catch(error=>{
+  const touch=matchMedia('(pointer: coarse)')
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+  const data=renderer.domElement.dataset
+  // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
+  // their distance from the player. An 'evacuate' event on the canvas clears
+  // the plaza before the disaster and 'residents-return' restores them.
+  renderer.domElement.dataset.residents='loading'
+  let warming:Promise<void>|undefined,crowd=false,run=()=>{}
+  // Resolved when the loading card may go.
+  const running=new Promise<void>(resolve=>{run=resolve})
+  // WebGL 2 keeps deleted buffers for as long as a vertex array names them.
+  let dropBuffers:((geometry:BufferGeometry)=>void)|undefined
+  if(renderer.coordinateSystem!==WebGPUCoordinateSystem)void import('../../sectors').then(({dropVertexArrays})=>{
+    const backend=renderer.backend as unknown as Parameters<typeof dropVertexArrays>[0]
+    const held=(renderer as unknown as {_attributes:{has(a:unknown):boolean}})._attributes
+    dropBuffers=geometry=>{
+      const parts=[geometry.index,...Object.values(geometry.attributes)] as (BufferAttribute|null)[]
+      dropVertexArrays(backend,new Set(parts.flatMap(a=>a&&held.has(a)?[String(backend.get(a).id)]:[])))
+    }
+  }).catch(error=>console.warn('Memoria de los peatones',error))
+  let residentData:import('../../residents/model').Data|undefined
+  function makeResidents(){
+    const people=pedestrians({
+      west:true,market:true,onePerFrame:!detailed,paced:()=>touch.matches,
+      // People show up to 110 m away.
+      keep:{make:140,drop:170},
+      onDrop:geometry=>dropBuffers?.(geometry),
+      onShared:shared=>{
+        warming=(shared?handOverPictures(people):Promise.resolve()).then(()=>{
+          residentData=shared
+        })
+      },
+      reduced:()=>reducedMotion.matches,
+      onLoad:status=>{
+        if(status==='ready'&&warming){
+          void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{crowd=true;return running}).then(()=>{data.residents='ready'})
+          return
+        }
+        crowd=true
+        data.residents=status
+        if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
+      },
+    })
+    return people
+  }
+  // CORE_42. The two large pictures of the residents go to the graphics chip in
+  // a frame each, before anybody is drawn with them. Movement never waits.
+  let abandoned=false
+  async function handOverPictures(residents:ReturnType<typeof pedestrians>){
+    residents.root.visible=false
+    try{
+      for(const {map} of residents.materials)if(map){
+        await new Promise(requestAnimationFrame)
+        if(abandoned)return
+        handOver(renderer,map)
+      }
+    }catch(error){console.warn('Imágenes de los peatones',error)}
+    finally{residents.root.visible=true}
+  }
+  // A picture that stands still draws no frames in which people could arrive.
+  async function still(){for(let i=0;i<120;i++)await new Promise(requestAnimationFrame)}
+  // The plaza sets the open doorways before stage 5. Only then may
+  // pedestrians take a snapshot of the street and collision layout.
+  let early:ReturnType<typeof pedestrians>|undefined
+  const plaza=plazaScene(detailed,n=>{
+    const painted=stage(n)
+    if(n===5)early=makeResidents()
+    return painted
+  })
+  const {rainLevel,prepareStreet,scene,camera,arcadeBounds,cathedralFrame,updateDetail,animate,reflections,setRain,replacePaving}=await plaza.catch(error=>{
+    abandoned=true
+    early?.dispose()
     console.error(error)
     status.textContent=text('No se pudo cargar la plaza. Recarga la página para volver a intentarlo.','Plaza unavailable. Reload the page to retry.')
     throw error
   })
+  const residents=early??makeResidents()
   shareInstances(scene)
   rememberAttributes(renderer)
   if(scene.environment?.userData.fallback){
     renderer.domElement.dataset.environment='fallback'
     fallback(text('Iluminación básica.','Basic lighting.'))
   }
-  await stage(7)
   cullArcades(renderer,camera,arcadeBounds)
   // Three can cache an unresolved WebGPU pipeline. A debug teleport can
   // expose an off-screen mesh immediately, before its warmup settles.
@@ -61,7 +132,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     compiling++
     return work.finally(()=>{compiling--})
   }
-  const touch=matchMedia('(pointer: coarse)')
   const lighting=lightPlaza(renderer,scene,camera,reflections,(active,gradual)=>setRain(active,gradual,compile),()=>touch.matches)
   if(params.has('rainAudit')){
     renderer.domElement.addEventListener('sample',()=>lighting.render())
@@ -70,7 +140,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
   // are ready before a player can switch cameras.
   // Pigeon flocks scatter from the walking player and from a 'tremor' event
   // dispatched on the canvas (ART_04). The guided tour camera never alarms them.
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
   const flocks=pigeons({reduced:()=>reducedMotion.matches})
   scene.add(flocks.root)
   if(import.meta.env.DEV)Object.assign(window,{__pigeons:flocks})
@@ -84,6 +153,9 @@ async function start({renderer,status,spawn,params}:CityContext) {
   },(dx,dy)=>walk.orbit(dx,dy))
   const audio=ambience(cathedral.world(-23,0))
   const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>applySettings(),audio.pause,spawn,import.meta.env.DEV?()=>{jumpQueued=true}:undefined)
+  // Let the player's texture requests progress during the existing paint
+  // opportunity, before compiling the character for the first time.
+  await stage(7)
   void prepareCharacter().catch(error=>console.warn('Preparación del personaje',error))
 
   async function prepareCharacter(){
@@ -111,7 +183,6 @@ async function start({renderer,status,spawn,params}:CityContext) {
     await lighting.waitForPipeline(root,passes)
   }
   const policy=qualityPolicy(walk.quality,touch.matches)
-  const data=renderer.domElement.dataset
   data.quality=policy.tier
   detailFor(policy.tier,touch.matches)
   let resize=()=>{}
@@ -120,7 +191,9 @@ async function start({renderer,status,spawn,params}:CityContext) {
     return detailedPaving(renderer)
   },material=>{
     replacePaving(material)
-    lighting.render()
+    // The normal loop draws the new paving on the next frame. Only
+    // paused play needs an explicit redraw.
+    if(walk.paused)lighting.render()
   },state=>{
     data.paving=state
     if(state==='fallback')fallback(text('Adoquines básicos.','Basic paving.'),()=>{
@@ -141,60 +214,7 @@ async function start({renderer,status,spawn,params}:CityContext) {
   })
   localize(en=>status.textContent=(en?'Preview · ':'Maqueta · ')+backend)
   let lastX:number|undefined,lastZ=0
-  // Residents walk the footpaths, sit, browse and pray (ART_10). They keep
-  // their distance from the player. An 'evacuate' event on the canvas clears
-  // the plaza before the disaster and 'residents-return' restores them.
-  renderer.domElement.dataset.residents='loading'
-  let warming:Promise<void>|undefined,crowd=false,run=()=>{}
-  // Resolved when the loading card may go.
-  const running=new Promise<void>(resolve=>{run=resolve})
-  // WebGL 2 keeps deleted buffers for as long as a vertex array names them.
-  let dropBuffers:((geometry:BufferGeometry)=>void)|undefined
-  if(renderer.coordinateSystem!==WebGPUCoordinateSystem)void import('../../sectors').then(({dropVertexArrays})=>{
-    const backend=renderer.backend as unknown as Parameters<typeof dropVertexArrays>[0]
-    const held=(renderer as unknown as {_attributes:{has(a:unknown):boolean}})._attributes
-    dropBuffers=geometry=>{
-      const parts=[geometry.index,...Object.values(geometry.attributes)] as (BufferAttribute|null)[]
-      dropVertexArrays(backend,new Set(parts.flatMap(a=>a&&held.has(a)?[String(backend.get(a).id)]:[])))
-    }
-  }).catch(error=>console.warn('Memoria de los peatones',error))
-  let residentData:import('../../residents/model').Data|undefined
-  const residents=pedestrians({
-    west:true,market:true,paced:()=>touch.matches,
-    // People show up to 110 m away.
-    keep:{make:140,drop:170},
-    onDrop:geometry=>dropBuffers?.(geometry),
-    onShared:shared=>{
-      warming=(shared?handOverPictures():Promise.resolve()).then(()=>{
-        residentData=shared
-      })
-    },
-    reduced:()=>reducedMotion.matches,
-    onLoad:status=>{
-      if(status==='ready'&&warming){
-        void warming.then(()=>Promise.race([everybody(),still()])).then(()=>{crowd=true;return running}).then(()=>{data.residents='ready'})
-        return
-      }
-      crowd=true
-      data.residents=status
-      if(status==='failed')fallback(text('No se cargaron los peatones.','Pedestrians unavailable.'))
-    },
-  })
-  // CORE_42. The two large pictures of the residents go to the graphics chip in
-  // a frame each, before anybody is drawn with them. Movement never waits.
-  async function handOverPictures(){
-    residents.root.visible=false
-    try{
-      for(const {map} of residents.materials)if(map){
-        await new Promise(requestAnimationFrame)
-        handOver(renderer,map)
-      }
-    }catch(error){console.warn('Imágenes de los peatones',error)}
-    finally{residents.root.visible=true}
-  }
   const everybody=arrive(residents.root)
-  // A picture that stands still draws no frames in which people could arrive.
-  async function still(){for(let i=0;i<120;i++)await new Promise(requestAnimationFrame)}
   scene.add(residents.root)
   const traffic=moralTraffic(residents)
   if(traffic)scene.add(traffic.root)
@@ -211,6 +231,8 @@ async function start({renderer,status,spawn,params}:CityContext) {
   let visitor:Awaited<ReturnType<typeof import('./visitor').mountVisitors>>|undefined,evacuated=false
   async function inviteVisitor(shared:NonNullable<typeof residentData>){
     try{
+      // Let the first WebGL crowd draws settle before dressing the visitor.
+      if(!detailed)for(let i=0;i<3;i++)await new Promise(requestAnimationFrame)
       visitor=await (await import('./visitor')).mountVisitors({scene,camera,crowd:residents,data:shared,
         // They appear like the crowd, once their materials are ready.
         compile:async objects=>{for(const {parent} of objects)if(parent)arrive(parent)},
@@ -245,12 +267,19 @@ async function start({renderer,status,spawn,params}:CityContext) {
   let streetsStarted=false
   function prepareStreets(){
     streetsStarted=true
-    return prepareStreet(streets.submit,traffic?.carModel)
+    return prepareStreet(streets.submit)
       .catch(error=>console.warn('Preparación de las calles',error))
   }
+  // Submit the Moral car alongside the plaza, including its lenses and contact shadow.
+  const vehicle=traffic&&prepareTraffic(traffic.carModel,compile)
+    .catch(error=>console.warn('Preparación del tráfico',error))
+  // Start the crowd while the GPU finishes the first picture. Give the
+  // crowd a camera without advancing the clock or delaying the first draw.
+  const elapsed=await lighting.prepare(detailed?()=>residents.update(0,walk.feet??null,camera):undefined)
+  await vehicle
   // A driver that took this long knows nothing of the game yet. The crowd would stop the first steps, and on
   // WebGL 2 also the first material of the next streets. Let them get ready behind the loading card too, for 4 s at most. Later visits do not wait.
-  if(await lighting.prepare()>2000){
+  if(elapsed>2000){
     const start=performance.now()
     const alone=detailed||!walk.feet
     if(!alone)void prepareStreets()

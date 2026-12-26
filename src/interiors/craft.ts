@@ -45,16 +45,26 @@ export function bakeFloor({x0:west,x1:east,z0:north,z1:south,floor}:{x0:number,x
   lamps:readonly {x:number,y:number,z:number}[],boxes:readonly Box[]){
   const cell=.08,w=Math.ceil((east-west)/cell),h=Math.ceil((south-north)/cell),data=new Uint8Array(w*h)
   const around=Array.from({length:14},(_,i)=>{const y=1-(i+.5)/16,r=Math.sqrt(1-y*y),a=i*2.39996;return [r*Math.cos(a),y,r*Math.sin(a)] as const})
-  const blocked=(x:number,z:number,dx:number,dy:number,dz:number,far:number)=>boxes.some(([x0,x1,y0,y1,z0,z1])=>{
-    let a=0,b=far
-    for(const [o,d,lo,hi] of [[x,dx,x0,x1],[.005,dy,y0,y1],[z,dz,z0,z1]] as number[][]){
-      if(Math.abs(d!)<1e-6){if(o!<lo! || o!>hi!)return false;continue}
-      const p=(lo!-o!)/d!,q=(hi!-o!)/d!
-      a=Math.max(a,Math.min(p,q));b=Math.min(b,Math.max(p,q))
-      if(a>=b)return false
+  // Millions of slab checks at startup. Walk the six bounds in place
+  // instead of allocating three axis tuples for every ray and box.
+  function blocked(x:number,z:number,dx:number,dy:number,dz:number,far:number){
+    boxesLoop:for(const box of boxes){
+      let a=0,b=far
+      for(let k=0;k<6;k+=2){
+        const o=k===0?x:k===2 ? .005 : z,d=k===0?dx:k===2?dy:dz
+        const lo=box[k]!,hi=box[k+1]!
+        if(Math.abs(d)<1e-6){
+          if(o<lo||o>hi)continue boxesLoop
+          continue
+        }
+        const p=(lo-o)/d,q=(hi-o)/d
+        a=Math.max(a,Math.min(p,q));b=Math.min(b,Math.max(p,q))
+        if(a>=b)continue boxesLoop
+      }
+      return true
     }
-    return true
-  })
+    return false
+  }
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
     const x=west+(i+.5)*cell,z=north+(j+.5)*cell
     let lit=0,all=0

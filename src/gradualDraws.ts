@@ -143,3 +143,13 @@ export function streetWarmup(compile:(objects:Object3D[])=>Promise<void>,rest:()
     },
   }
 }
+
+// Traffic can enter the scene before the first step. Only collection is
+// synchronous. Never hold a visibility override while the driver works.
+export async function prepareTraffic(car:Object3D,compile:(objects:Object3D[])=>Promise<void>){
+  const visible=car.visible
+  try{
+    car.visible=true
+    return compile(car.children)
+  }finally{car.visible=visible}
+}

@@ -447,7 +447,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   // CORE_49. On a first visit the driver knows none of the materials. Until they are ready nothing is drawn, and the loading card stays.
   // The first round also sets up the shadow cameras. Only the next ones see everything that casts a shadow.
   // Tells how long it took, in ms.
-  async function prepare(){
+  async function prepare(onSubmitted?:()=>void){
     const start=performance.now()
     try{
       for(let i=0,asked=1;asked&&i<4;i++)asked=await gradual.prepare(()=>paint(true))
@@ -456,7 +456,9 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     prepared=true
     // Some drivers end their work only when something is drawn. The player waits behind the card until that is done.
     render(true)
-    await drawnToTheEnd(renderer)
+    const complete=drawnToTheEnd(renderer)
+    onSubmitted?.()
+    await complete
     return performance.now()-start
   }
   return {opening,prepare,render,advance,target:world.renderTarget,cascades,waitForPipeline}
