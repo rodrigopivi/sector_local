@@ -84,8 +84,8 @@ Turn existing dead ends into verified circuits. Route names are candidates. REF_
 | Card | Deliverable | Depends on | Suggested lead |
 |---|---|---|---|
 | [REF_11](todo/REF_11_COMPARE_EXPANSION_CORRIDORS.md) | Compare expansion corridors | REF_09, ENV_52, QA_22 | Iris |
-| [REF_12](todo/REF_12_MAP_SAN_AGUSTIN.md) | Map San Agustín | REF_11 | Iris |
-| [ENV_66](todo/ENV_66_OPEN_SAN_AGUSTIN.md) | Open San Agustín | REF_12, QA_24 | Codex |
+| [REF_12](done/REF_12_MAP_SAN_AGUSTIN.md) | Map San Agustín (superseded) | ENV_84 | Iris |
+| [ENV_66](done/ENV_66_OPEN_SAN_AGUSTIN.md) | Open San Agustín (superseded) | ENV_84 | Codex |
 | [REF_13](todo/REF_13_MAP_LA_MERCED.md) | Map La Merced | REF_11 | Iris |
 | [ENV_67](todo/ENV_67_OPEN_LA_MERCED.md) | Open La Merced | REF_13, QA_24, GEN_55 | Codex |
 | [REF_14](todo/REF_14_MAP_ALVAREZ_THOMAS.md) | Map Álvarez Thomas | REF_11 | Iris |
