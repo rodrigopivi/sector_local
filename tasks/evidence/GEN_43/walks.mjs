@@ -5,12 +5,11 @@ import {createServer} from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true},cacheDir:'qa-output/GEN_43/cache-'+process.pid,logLevel:'error'})
 export const T=await server.ssrLoadModule('three/webgpu')
-const [{validatePack},{resolvePack},{marketFloor},{bindResident},{createResident},{SceneSession},M,{clipRegistry},{prepareMotion},F,{cathedral},{createGait},contactModule]=await Promise.all(
-  ['generative/validate','generative/resolve','mercaderes/route','generative/adapters/resident','residents/pilot','gen-core','residents/model','generative/motion/actions/library','generative/motion/actions/resident','footPlant','traversal','gait','generative/motion/contact/resident'].map(p=>server.ssrLoadModule(p==='gen-core'?p:'/src/'+p+'.ts')))
+const [{customize},{createResident},{SceneSession},M,{clipRegistry},{prepareMotion},F,{cathedral},{createGait},contactModule]=await Promise.all(
+  ['residentLooks','residents/pilot','gen-core','residents/model','generative/motion/actions/library','generative/motion/actions/resident','footPlant','traversal','gait','generative/motion/contact/resident'].map(p=>server.ssrLoadModule(p==='gen-core'?p:'/src/'+p+'.ts')))
 await server.close()
 export const {createContact,HOLD}=contactModule
-const read=p=>JSON.parse(readFileSync(p,'utf8')),motion=readFileSync('content/fixtures/gen42/motion.json','utf8'),families=read('content/fixtures/gen04/families.json')
-const pack=validatePack(readFileSync('content/fixtures/gen31/mercaderes.json','utf8'),read('content/fixtures/gen03/cities.json')[0])
+const read=p=>JSON.parse(readFileSync(p,'utf8')),motion=readFileSync('content/fixtures/gen42/motion.json','utf8'),keeper=read('content/fixtures/residents/keeper.json')
 const data=M.parse(new Uint8Array(readFileSync('src/residents/residents.bin')).buffer)
 const registry=clipRegistry(()=>async f=>new Uint8Array(readFileSync('content/fixtures/gen41/'+f)))
 export const city=F.groundSampler()
@@ -28,10 +27,9 @@ export const ROUTES={
 
 /** A resident standing at the origin of its own group, which the host moves. shoes lists the lowest 3 cm of each shoe. */
 export async function resident(stature=1.65,style='warm',reduced=()=>false){
-  const scene=resolvePack(pack,{families,ground:marketFloor,scenario:{id:'height',packId:pack.id,contentVersion:pack.contentVersion,records:{'keeper.pilot':{heightM:stature}}}})
-  const spec={...bindResident(pack,scene,'keeper.pilot',read('content/pilot/keeper.json'),{gaze:true}),transform:{x:0,y:0,z:0,yaw:0},gesture:'wave'}
+  const spec={...keeper.spec,look:customize(keeper.spec.look,{height:stature}),transform:{x:0,y:0,z:0,yaw:0},gesture:'wave'}
   const actor=createResident(spec,{data,materials:[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()]}),box={},d=JSON.parse(motion);for(const r of d.requests)r.style=style
-  const session=new SceneSession();(await session.prepare(box,[async(b,s)=>{b.performer=(await prepareMotion(JSON.stringify(d),scene,registry,s)).bind(actor,{reduced})}])).activate()
+  const session=new SceneSession();(await session.prepare(box,[async(b,s)=>{b.performer=(await prepareMotion(JSON.stringify(d),keeper.scene,registry,s)).bind(actor,{reduced})}])).activate()
   const g=actor.mesh.geometry.attributes,bones=actor.mesh.skeleton.bones,shoes=['footL','footR'].map(n=>{const b=bones.findIndex(x=>x.name===n),l=[];for(let i=0;i<g.position.count;i++)if(g.position.getY(i)<.03)for(let c=0;c<4;c++)if(g.skinIndex.getComponent(i,c)===b&&g.skinWeight.getComponent(i,c)>.5)l.push(i);return l})
   return {actor,performer:box.performer,session,bones:Object.fromEntries(bones.map(b=>[b.name,b])),shoes,k:stature/M.STATURE,list:bones}
 }

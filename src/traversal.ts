@@ -1,14 +1,9 @@
 import {furnishings,marketFloor,runs,marketRoute,market} from './mercaderes/route'
 import {links,linkFloor} from './crossStreets/layout'
-import {opened} from './jerusalen/mode'
+import {mercedCorner} from './corners'
 import {walls as jerusalenWalls} from './jerusalen/layout'
-import {openedMoran} from './moran/mode'
-import {openedGrau} from './grau/mode'
 import {walls as grauWalls} from './grau/layout'
-import {openedChili} from './chili/mode'
 import {below,belowArch,soffit,solid} from './chili/layout'
-import {openedBolivar,openedMarina} from './bolivar/mode'
-import {mercedCorner} from './bolivar/mode'
 import {cornerFloor} from './paving/plazaCorners'
 import {walls as bolivarWalls,agustinSolids,casa,casaLevel,casaSolids,church as templo,courtLevel,railed,parapets,stationSolids} from './bolivar/layout'
 import {planters as moranPlanters,walls as moranWalls} from './moran/layout'
@@ -50,7 +45,7 @@ export const cathedral=frontage('Cathedral')
 
 /**
  * ENV_60. One building part behind a door that opens. plaza.ts sets them
- * unless ?interiors=off, before anything asks for collision or floor heights.
+ * before anything asks for collision or floor heights.
  */
 export interface Threshold{
   /** Shown as the name of the place, and said to someone who arrives by bicycle. */
@@ -232,22 +227,20 @@ export function collisionLayout(bays:Counts,floor:number){
     const inward=market.crossings.some(j=>j.x0===x)?1:-1
     block({x:x-.8*inward,z:(from+to)/2},2,Math.abs(to-from)+.12)
   }
-  if(opened)for(const {a,b,nx,nz,length,yaw} of jerusalenWalls)
+  for(const {a,b,nx,nz,length,yaw} of jerusalenWalls)
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
-  if(openedGrau)for(const {a,b,nx,nz,length,yaw} of grauWalls)
+  for(const {a,b,nx,nz,length,yaw} of grauWalls)
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
-  if(openedChili)for(const p of [...solid.always,...solid.upper])block(p,p.width,p.depth,p.yaw,p.top)
+  for(const p of [...solid.always,...solid.upper])block(p,p.width,p.depth,p.yaw,p.top)
   for(const p of stationSolids)block(p,p.width,p.depth,p.yaw,p.top)
   for(const p of casaSolids)block(p,p.width,p.depth,p.yaw,p.top+casaLevel)
   for(const p of agustinSolids)block(p,p.width,p.depth,p.yaw,p.top+courtLevel)
-  if(openedBolivar)for(const {a,b,nx,nz,length,yaw} of bolivarWalls.filter(w=>!casa(w)&&!templo(w)&&!railed(w)))
+  for(const {a,b,nx,nz,length,yaw} of bolivarWalls.filter(w=>!casa(w)&&!templo(w)&&!railed(w)))
     block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
   for(const p of parapets)block(p,p.width,p.depth,p.yaw,p.top)
-  if(openedMoran){
-    for(const {a,b,nx,nz,length,yaw} of moranWalls)
-      block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
-    for(const p of moranPlanters)block(p,p.width,p.depth,0,1.1)
-  }
+  for(const {a,b,nx,nz,length,yaw} of moranWalls)
+    block({x:(a.x+b.x)/2-nx,z:(a.z+b.z)/2-nz},length+.04,2,yaw)
+  for(const p of moranPlanters)block(p,p.width,p.depth,0,1.1)
   // Side street walls return at the two new northern junctions.
   const rect=(l:number,r:number,f:number,n:number)=>block({x:(l+r)/2,z:(f+n)/2},r-l,n-f)
   for(const g of gates){
@@ -269,8 +262,7 @@ export function collisionLayout(bays:Counts,floor:number){
     rect(west?-77:outer-.2,west?outer+.2:86,-130,setback+.2)
   }
   // La Compañía takes the place of the second invented corner (ENV_74).
-  for(const [x,z] of openedMoran?[[-56,mercedCorner]] as const:[[-56,mercedCorner],[66,58]] as const)
-    block({x:x+Math.sign(x)*10,z:z+Math.sign(z)*10},20.4,20.4)
+  block({x:-66,z:mercedCorner+10},20.4,20.4)
 
   // Keep the same array for the follow camera and collider overlays.
   for(const b of districtNavigation().solids)block(b,b.width,b.depth,b.yaw,b.top)
@@ -410,7 +402,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       else for(const b of arches){const i=blocks.indexOf(b);if(i>=0)blocks.splice(i,1)}
       grid.update(blocks)
     }
-    if(!openedChili||below(y)===under)return
+    if(below(y)===under)return
     under=!under
     const take=(under?solid.upper:solid.lower)
     if(!held77.length)held77=solid.lower.map(p=>({x:p.x,z:p.z,top:p.top,c:Math.cos(p.yaw),s:Math.sin(p.yaw),w:p.width/2,d:p.depth/2}))
@@ -603,9 +595,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   if(import.meta.env.DEV)Object.defineProperty(blocks,'debugFloor',{get:()=>level*floor})
   Object.defineProperty(blocks,'stairClearance',{value:stairClearance})
   Object.defineProperty(blocks,'arrange',{value:arrange})
-  if(places.length||openedChili)Object.defineProperty(blocks,'overhead',{value(p:Point){
+  Object.defineProperty(blocks,'overhead',{value(p:Point){
     // On the deck of Puente Bolognesi its arches are under the feet, though it lies lower than Puente Grau.
-    if(openedChili&&below(feet.y))return openedMarina&&p.z>0&&!belowArch(feet.y)?undefined:soffit(p.x,p.z)
+    if(below(feet.y))return p.z>0&&!belowArch(feet.y)?undefined:soffit(p.x,p.z)
     for(const place of allThresholds()){
       const y=place.overhead(p)
       if(y!==undefined)return y

@@ -1,0 +1,213 @@
+{
+ "info": {
+  "browser": "Chrome 159.0.8154.113 headless",
+  "cpu": "Apple M4 Max",
+  "power": "charger",
+  "battery": 100,
+  "load": 1.75,
+  "thermal": "none",
+  "playing": false
+ },
+ "table": {
+  "plaza, fountain in view": {
+   "before": {
+    "spray": 0.223,
+    "work": 4.1,
+    "p95": 4.9,
+    "placed": 1
+   },
+   "after": {
+    "spray": 0.225,
+    "work": 4.1,
+    "p95": 5,
+    "placed": 1
+   }
+  },
+  "plaza, looking away": {
+   "before": {
+    "spray": 0.251,
+    "work": 3.5,
+    "p95": 4.2,
+    "placed": 1
+   },
+   "after": {
+    "spray": 0,
+    "work": 3.2,
+    "p95": 4.1,
+    "placed": 0
+   }
+  },
+  "Jerusalén, looking along it": {
+   "before": {
+    "spray": 0.245,
+    "work": 3.4,
+    "p95": 4.1,
+    "placed": 1
+   },
+   "after": {
+    "spray": 0,
+    "work": 3.2,
+    "p95": 4,
+    "placed": 0
+   }
+  },
+  "Jerusalén, towards the plaza": {
+   "before": {
+    "spray": 0.247,
+    "work": 3.6,
+    "p95": 4.4,
+    "placed": 1
+   },
+   "after": {
+    "spray": 0,
+    "work": 3.4,
+    "p95": 4.3,
+    "placed": 0
+   }
+  }
+ },
+ "far": {
+  "plaza, to check the method": {
+   "points": 4,
+   "seen": 4,
+   "pixels": 108853,
+   "noise": 0,
+   "where": [
+    [
+     0,
+     20,
+     2,
+     41405,
+     0
+    ],
+    [
+     0,
+     20,
+     7.9,
+     39497,
+     0
+    ],
+    [
+     -30,
+     20,
+     2.1,
+     13859,
+     0
+    ],
+    [
+     -30,
+     20,
+     7.9,
+     14092,
+     0
+    ]
+   ]
+  },
+  "Mercaderes": {
+   "points": 6,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Jerusalén": {
+   "points": 40,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Moral": {
+   "points": 14,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Ugarte": {
+   "points": 22,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Zela": {
+   "points": 22,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "San Francisco": {
+   "points": 34,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Santa Catalina": {
+   "points": 34,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Puente Grau": {
+   "points": 50,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Bolívar": {
+   "points": 50,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Villalba": {
+   "points": 50,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "San Agustín": {
+   "points": 12,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Puente Bolognesi": {
+   "points": 34,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Avenida La Marina": {
+   "points": 42,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "San Juan de Dios": {
+   "points": 12,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  },
+  "Álvarez Thomas, General Morán": {
+   "points": 6,
+   "seen": 0,
+   "pixels": 0,
+   "noise": 0,
+   "where": []
+  }
+ },
+ "errors": []
+}

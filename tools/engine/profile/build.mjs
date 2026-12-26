@@ -10,8 +10,10 @@ export function expose(){
     // ?cap=off draws as often as it can. The clock of the game then follows the real one.
     c=swap(c,'framePacer(touch.matches?30:60)',"(new URLSearchParams(location.search).get('cap')==='off'?((p:any)=>({step(ms:number){const d=p===undefined?0:(ms-p)/1000;p=ms;return d},reset(){p=undefined}}))(undefined):framePacer(touch.matches?30:60))")
     // One line, so that the line numbers of the source maps stay right.
-    const call="lighting.render(moved||framing?'moving':false)"
-    return {code:swap(c,call,`;(window as any).__game??={renderer,scene,walk,residents,camera,lighting,flocks,traffic,audio,streaming,data,get visitor(){return visitor}};{const own=(window as any).__frame,turned=own?.(camera);if(turned)updateDetail(camera);lighting.render(own?(turned?'moving':false):moved||framing?'moving':false);(window as any).__after?.()}`),map:null}
+    // Versions before MOD_22 also drew for the shop encounter.
+    const older="lighting.render(moved||framing?'moving':false)",call=c.includes(older)?older:"lighting.render(moved?'moving':false)"
+    const args=call.slice('lighting.render('.length,-1)
+    return {code:swap(c,call,`;(window as any).__game??={renderer,scene,walk,residents,camera,lighting,flocks,traffic,audio,streaming,data,get visitor(){return visitor}};{const own=(window as any).__frame,turned=own?.(camera);if(turned)updateDetail(camera);lighting.render(own?(turned?'moving':false):${args});(window as any).__after?.()}`),map:null}
   }}
 }
 export async function make(dist,root=process.cwd()){

@@ -9,7 +9,6 @@ const server=await createServer({server:{middlewareMode:true,watch:null,hmr:fals
 after(()=>server.close())
 const load=p=>server.ssrLoadModule('/src/'+p)
 const {northPilot,part}=await load('northPilot/build.ts')
-const {northOn}=await load('northPilot/mode.ts')
 const {crossBuildings}=await load('crossStreets/build.ts')
 const {buildCatalina}=await load('santaCatalina/build.ts')
 const {groundSampler,collisionLayout}=await load('traversal.ts')
@@ -101,9 +100,4 @@ test('cut houses and lots fill the whole wall',()=>{
   const end=(w,s)=>[w.x+s*w.nz*w.width/2,w.z-s*w.nx*w.width/2]
   end(a,1).forEach((v,i)=>assert.ok(Math.abs(v-end(b,-1)[i])<1e-9))
   end(b,1).forEach((v,i)=>assert.ok(Math.abs(v-end(wall,1)[i])<1e-9))
-})
-test('the houses are in the ordinary game, and only ?north=off or the shop study leaves them out',()=>{
-  const ask=search=>{globalThis.location={search};try{return northOn()}finally{delete globalThis.location}}
-  for(const q of ['','?play','?play&north','?campaign=opening','?play&north=study','?play&north=control','?campaign&north=control'])assert.equal(ask(q),true,q)
-  for(const q of ['?play&north=off','?play&pilot=hybrid','?play&pilot=hybrid&north=study'])assert.equal(ask(q),false,q)
 })

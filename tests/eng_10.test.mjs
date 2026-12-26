@@ -130,7 +130,7 @@ for(const webgl of [false,true])test('missions and residents mounted again and a
   assert.deepEqual(errors,[])
   // Two materials for each of four residents, five times.
   assert.equal(cases['residents, all four'].copied,40)
-  assert.ok(cases['M01, shown'].copied>0&&cases['shop, shown'].copied>0)
+  assert.ok(cases['M01, shown'].copied>0)
   for(const [name,{before,grew}] of Object.entries(cases)){
     assert.deepEqual(grew,{},name)
     assert.deepEqual([before['mission state'],before.guests>0],[0,true],name)

@@ -60,7 +60,6 @@ try{
   const ready=Date.now()-start
   await sleep(1300)
   const report={mode,quality,tour,control,ready,errors,phases:[],...await page.evaluate(()=>({
-    extraMatrixBytes:Number(document.querySelector('canvas').dataset.instanceBytes??0),
     backend:document.querySelector('canvas').dataset.backend,
     bytes:['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).reduce((n,r)=>n+r.transferSize,0)
   }))}

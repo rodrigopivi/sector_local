@@ -1,5 +1,4 @@
 import {stream,type Stream} from '../../identity.ts'
-import type {ResolvedAnchor,ResolvedScene} from '../../resolve.ts'
 import {PackError,parseDocument} from '../../validate.ts'
 
 // GEN_42 semantic actions. Pure data: no three.js, DOM, clock or global random
@@ -38,12 +37,23 @@ export interface MotionDocument {
   readonly styles:ReadonlyMap<string,ReadonlyMap<Action,Delivery>>
   readonly requests:readonly Ask[]
 }
+/** A named point on the ground, in world metres. */
+export interface Anchor {readonly id:string,readonly x:number,readonly y:number,readonly z:number}
+/** What a motion document may name: the pack it is for, its records and its anchors. */
+export interface MotionScene {
+  readonly packId:string
+  readonly contentVersion:number
+  readonly generatorVersion:number
+  readonly seed:number
+  readonly anchors:readonly Anchor[]
+  readonly records:readonly {readonly id:string,readonly kind:string,readonly seed?:number}[]
+}
 export interface MotionRequest {
   readonly id:string
   readonly actor:string
   readonly action:Action
   readonly style:string
-  readonly anchor:ResolvedAnchor|null
+  readonly anchor:Anchor|null
   readonly clip:string
   /** Playback rate. Always 1 where navigation sets the pace. */
   readonly tempo:number
@@ -136,7 +146,7 @@ function weighted(clips:ReadonlyMap<string,number>,random:Stream):string {
 }
 
 /** Resolve every request against the scene. Sorted by ID. */
-export function resolveMotion(doc:MotionDocument,scene:ResolvedScene):readonly MotionRequest[] {
+export function resolveMotion(doc:MotionDocument,scene:MotionScene):readonly MotionRequest[] {
   if(doc.packId!==scene.packId)fail('version','/packId',`Motion for ${doc.packId} cannot drive ${scene.packId}`)
   if(doc.contentVersion!==scene.contentVersion)fail('version','/contentVersion',`Motion is for revision ${doc.contentVersion}, pack is ${scene.contentVersion}`)
   return Object.freeze(doc.requests.map((r,i):MotionRequest=>{
@@ -147,7 +157,7 @@ export function resolveMotion(doc:MotionDocument,scene:ResolvedScene):readonly M
     const anchor=r.anchor===null?null:scene.anchors.find(a=>a.id===r.anchor)??fail('missing',at+'/anchor','Unknown anchor '+r.anchor)
     const d=doc.styles.get(r.style)!.get(r.action)!
     const random=stream({generatorVersion:scene.generatorVersion,worldSeed:scene.seed,packId:scene.packId,
-      recordId:r.actor,feature:'motion.'+r.id,seed:actor.params.seed as number|undefined})
+      recordId:r.actor,feature:'motion.'+r.id,seed:actor.seed})
     // Always three draws in this order, so editing one range leaves the others alone.
     const clip=weighted(d.clips,random),tempo=random.range(...d.tempo),gain=random.range(...d.gain)
     return Object.freeze({id:r.id,actor:r.actor,action:r.action,style:r.style,anchor,clip,tempo,gain,procedural:ACTIONS[r.action].procedural})

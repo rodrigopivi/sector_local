@@ -7,8 +7,6 @@ import type {MeshStandardMaterial} from 'three/webgpu'
 import {drawStreets,plot,surface,type End} from '../jerusalen/street'
 import {cells,fan} from '../paving/cells'
 import {curbRun,fromRoad,height,inside,kerbs,mouth,outline,start,street,tejada,wallAt,walls} from './layout'
-import {openedEast} from './mode'
-import {openedChili} from '../chili/mode'
 
 type Wall=typeof walls[number]
 /** A plain wall round the church's grounds. */
@@ -21,7 +19,6 @@ const tall=(w:Wall)=>{
   return undefined
 }
 export const houses=plot('grau',walls,tall,plain)
-const ends:readonly End[]=[...(openedChili?[]:[[-99,-560.45,0,1,34,6],[-99,-550.9,0,-1,34,11],[-116,-555.7,1,0,14,16]] as const),...(openedEast?[]:[[41,-559.16,0,1,34,4],[41,-550.8,0,-1,34,9],[58,-555,-1,0,14,13]] as const)]
 const beyond:readonly End[]=[[-64.2,-591,1,0,34,3],[-51.8,-591,-1,0,34,8],[-58,-608,0,1,16,12]]
 const lane:readonly End[]=[[55.1,-583,1,0,34,3],[62.5,-583,-1,0,34,8],[58.8,-600.5,0,1,10,12]]
 const past:readonly End[]=[[192.84,-589,1,0,34,5],[203.9,-589,-1,0,34,10],[198.4,-606.5,0,1,14,13],[229,-563,0,1,34,6],[229,-551.82,0,-1,34,11],[246.5,-557.4,-1,0,14,15]]
@@ -36,10 +33,10 @@ export function grauBuildings(source:MeshStandardMaterial){
         m.box(x-.39*w.nx,y+.35,z-.39*w.nz,w.nx,w.nz,w.length+.05,.8,.86,0x998b7a,'plinth')
       }
     }},
-    {title:'Puente Grau',has:s=>s==='grau',ends},
+    {title:'Puente Grau',has:s=>s==='grau'},
     {title:'Santa Catalina norte',has:s=>s==='catalina'||s==='catalina-2',ends:beyond},
-    ...(openedEast?[{title:'Puente Grau este',has:(s:Wall['street'])=>s==='grau-2'||s==='tejada',ends:lane},
-      {title:'Jerusalén a Puente Grau',has:(s:Wall['street'])=>s==='jerusalen'||s==='jerusalen-2'||s==='ayacucho',ends:past}]:[]),
+    {title:'Puente Grau este',has:(s:Wall['street'])=>s==='grau-2'||s==='tejada',ends:lane},
+    {title:'Jerusalén a Puente Grau',has:(s:Wall['street'])=>s==='jerusalen'||s==='jerusalen-2'||s==='ayacucho',ends:past},
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
 }
 
@@ -57,7 +54,7 @@ export function grauPaving(){
   const crossing={x0:-70,x1:-49,z0:-566,z1:-545}
   // Lines a hair inside each front, so that every jog keeps its own width.
   const rows=(axis:0|1,from:number,to:number,more:number[]=[])=>breaks(axis,from,to,2,more)
-  for(const [from,to,side] of [[-82,crossing.x0,'north'],[-82,crossing.x0,'south'],[crossing.x1,openedEast?55.73:24,'north'],[crossing.x1,3.13,'south'],[10,openedEast?187:24,'south'],...(openedEast?[[62.55,187,'north']] as const:[])] as const){
+  for(const [from,to,side] of [[-82,crossing.x0,'north'],[-82,crossing.x0,'south'],[crossing.x1,55.73,'north'],[crossing.x1,3.13,'south'],[10,187,'south'],[62.55,187,'north']] as const){
     const d=side==='north'?-1:1
     s.strip(rows(0,from,to,folds).map(x=>{const k=kerbs[side](x),w=wallAt(side,x);return [[x,k],[x,k+d*curbRun],[x,w],[x,w+d*.5]]}),lift)
   }
@@ -82,7 +79,6 @@ export function grauPaving(){
     },false,curbRun)
   }
   for(let x=crossing.x0;x<crossing.x1;x++)for(let z=crossing.z0;z<crossing.z1;z++)cell(x,z)
-  if(!openedEast)return {walks:s.geometry(),road:undefined}
   // The sidewalk across Tejada, and Tejada itself, level like the lane.
   const low2=[tejada.x-tejada.low,tejada.x+tejada.low],edges=[tejada.x-tejada.high,tejada.x+tejada.high]
   s.strip(rows(0,55.73,62.55,[...low2,...edges]).map(x=>{const k=kerbs.north(x);return [[x,k],[x,k-curbRun],[x,tejada.line]]}),lift)

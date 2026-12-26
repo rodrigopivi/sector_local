@@ -25,20 +25,19 @@ test('every triangle names points that exist, and the ground is where people wal
   assert.ok(worst<.0201,'off by '+worst)
 })
 test('without a worker nothing is refused, and the page cuts the ground itself',async t=>{
-  const old=[globalThis.Worker,globalThis.location,console.warn];t.after(()=>{[globalThis.Worker,globalThis.location,console.warn]=old})
-  let said=0;console.warn=()=>said++;globalThis.location={search:'?marina=0'};globalThis.Worker=class{constructor(){throw new Error('no workers here')}}
-  const both=cutBeside(avenuePaint,true);assert.deepEqual(await Promise.all([both.avenue,both.ground]),[undefined,undefined]);assert.equal(said,2)
-  const none=cutBeside(undefined,false);assert.deepEqual([none.avenue,none.ground],[undefined,undefined])
+  const old=[globalThis.Worker,console.warn];t.after(()=>{[globalThis.Worker,console.warn]=old})
+  let said=0;console.warn=()=>said++;globalThis.Worker=class{constructor(){throw new Error('no workers here')}}
+  const both=cutBeside(avenuePaint);assert.deepEqual(await Promise.all([both.avenue,both.ground]),[undefined,undefined]);assert.equal(said,2)
 })
-test('the avenue is asked for first, in one worker that knows the switches of the page',async t=>{
-  const old=[globalThis.Worker,globalThis.location];t.after(()=>{[globalThis.Worker,globalThis.location]=old})
-  const made=[],names=[];let closed=0;globalThis.location={search:'?marina=0&play'}
+test('the avenue is asked for first, in one worker',async t=>{
+  const old=globalThis.Worker;t.after(()=>{globalThis.Worker=old})
+  const made=[],names=[];let closed=0
   globalThis.Worker=class extends EventTarget{
     constructor(url){super();made.push(url);setTimeout(()=>this.say({ready:true}))}
     say(data){const e=new Event('message');e.data=data;this.dispatchEvent(e);this.onmessage?.(e)}
     postMessage(m){if(m.name){names.push(m.name);setTimeout(()=>this.say({job:m.job,value:m.name}))}}
     terminate(){closed++}
   }
-  const both=cutBeside(avenuePaint,true);assert.deepEqual(await Promise.all([both.avenue,both.ground]),['avenue','ground'])
-  await new Promise(r=>setTimeout(r));assert.deepEqual(names,['avenue','ground']);assert.equal(made.length,1);assert.equal(made[0].searchParams.get('marina'),'0');assert.equal(closed,1)
+  const both=cutBeside(avenuePaint);assert.deepEqual(await Promise.all([both.avenue,both.ground]),['avenue','ground'])
+  await new Promise(r=>setTimeout(r));assert.deepEqual(names,['avenue','ground']);assert.equal(made.length,1);assert.equal(closed,1)
 })

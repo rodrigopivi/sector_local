@@ -1,4 +1,4 @@
-// ENV_62. A small textile shop on Mercaderes behind ?shop: the knitwear
+// ENV_62. A small textile shop on Mercaderes: the knitwear
 // window and the door of one ENV_58 front (lot n03), with a sales floor behind
 // them. The shop is fictional. Its room, goods, patterns and every size inside
 // are invented. The window display is the one the street has without the shop.

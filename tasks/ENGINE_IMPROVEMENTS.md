@@ -4,7 +4,7 @@
 >
 > **Clean core.** A finished experiment leaves one version behind. Adopted: remove the old path once nothing uses it. Rejected: remove the trial's code, switch and packages, and keep the evidence.
 
-**Proposed • ENG_01–ENG_15 • Repository baseline `1f8f230`**
+**Completed on 25 December 2026 • ENG_01–ENG_15 • Repository baseline `1f8f230`**
 
 [Companion roadmap — Modularization](MODULARIZATION.md)
 

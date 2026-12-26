@@ -1,4 +1,4 @@
-import {openedGrau,mouthEast} from '../grau/mode'
+import {mouthEast} from '../corners'
 import {atriumGrade,atriumInset,atriumLift,zelaRise} from '../elevations'
 import type {Broadleaf} from '../broadleaf'
 import type {GardenKit} from '../gardens'
@@ -98,7 +98,7 @@ function across(a:number,b:number,z:number,h:number){
 across(left!.at,west,south-.5,6)
 across(east,right!.at,south-.5,6)
 // San Francisco goes on past the park's west edge (ENV_75).
-across(openedGrau?mouthEast:west-1,naveX+1,north-.5,7)
+across(mouthEast,naveX+1,north-.5,7)
 across(divide,east,front-.5,14)
 box(west-.5,(north+south)/2,1,south-north,6)
 box(east+.5,(front+south)/2,1,south-front,8)

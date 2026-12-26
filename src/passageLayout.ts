@@ -1,4 +1,3 @@
-import {openedAgustin} from './bolivar/mode'
 import {laneOffset,westGrade} from './elevations'
 import {rounded} from './paving/corner'
 // REF_05, X/Z metres. Straightened building lines and a provisional gate axis.
@@ -92,7 +91,7 @@ export const cornerWraps=approaches.map(({x,z,outer},i)=>{
   const face=i===1?71.4:-61.7
   const edge=x-Math.sign(x)*2.1
   // San Agustín's sidewalk is wider. The kerb moves out to it along the face (ENV_89).
-  return {x:face,z,side,width:Math.abs(edge-face),exit:i===1?74:openedAgustin?-66:-65,grow:i===0&&openedAgustin?1.34:0,outer}
+  return {x:face,z,side,width:Math.abs(edge-face),exit:i===1?74:-66,grow:i===0?1.34:0,outer}
 })
 export function cornerWrap(x:number,z:number){
   for(const w of cornerWraps){

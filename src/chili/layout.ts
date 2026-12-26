@@ -10,8 +10,6 @@ import {clamp01} from '../elevations'
 import {base} from '../crossStreets/layout'
 import {nearestSegments} from '../engine/spatial/nearest'
 import {arcade,climb,east as villalbaEast,fromVillalba,levelFrom,loopWidth,shift,thin,villalbaEnd,west as villalbaWest,westFronts} from '../villalba/plan'
-import {openedVillalba} from './mode'
-import {openedBolivar,openedMarina} from '../bolivar/mode'
 import {along as alongWay,bridgeLevel,brink,east as eastOn,fromMouth,half as wayHalf,river as riverOn,southEnd as southOn,wayLevel,ways,west as westOn} from '../marina/plan'
 import {depth as archDepth,openings,railing,range,soffit as archSoffit,stand,toBridge as toArch,toPlaza} from '../puenteBolognesi/place'
 
@@ -43,9 +41,9 @@ export const lines={
   /** From the corner of Villalba north to the two roads of La Marina. */
   connector:[[-248.2,-555,V],[-247,-561.3,V],[-246,-569.3,V-.12],[-245.6,-580.1,V-.55],[-245.9,-590.5,V-.97],[-246.8,-599.4,V-1.33],[-250.2,-623.3,V-2.2],[-250.6,-630.2,V-2.2],[-250.1,-637.2,V-2.2],[-246.8,-650.6,V-2.2]],
   /** Road under the newer arch. */
-  east:[[-250.2,-623.3,V-2.2],[-261.5,-624.8,V-2.3],[-272.7,-626.2,V-3.05],[-297.5,-627.1,V-4.5],[-305.1,-624.8,V-4.95],[-316.1,-621.7,V-5.6],[-328.4,-616.4,V-6.4],[-341.8,-606.2,V-7.4],[-351.1,-594.5,V-8.35],[-358.2,-579.4,V-9.35],[-365.9,-555.5,V-10.7],[-370,-537,V-11.4],[-378,-510.5,V-12.45],[-378.9,-503,V-12.7],[-378.6,-498.8,V-12.8],[-377.2,-489.3,V-13.05],[-366.1,-402.5,V-14.8],...(openedMarina?eastOn.slice(1):[])],
+  east:[[-250.2,-623.3,V-2.2],[-261.5,-624.8,V-2.3],[-272.7,-626.2,V-3.05],[-297.5,-627.1,V-4.5],[-305.1,-624.8,V-4.95],[-316.1,-621.7,V-5.6],[-328.4,-616.4,V-6.4],[-341.8,-606.2,V-7.4],[-351.1,-594.5,V-8.35],[-358.2,-579.4,V-9.35],[-365.9,-555.5,V-10.7],[-370,-537,V-11.4],[-378,-510.5,V-12.45],[-378.9,-503,V-12.7],[-378.6,-498.8,V-12.8],[-377.2,-489.3,V-13.05],[-366.1,-402.5,V-14.8],...eastOn.slice(1)],
   /** Road under the third stone arch, beside the river. */
-  west:[[-246.8,-650.6,V-2.2],[-259.8,-650,V-2.35],[-272.9,-649.4,V-3.2],[-289.4,-646.4,V-4.1],[-326.6,-637.5,V-6.2],[-341.1,-633.1,V-7],[-354.5,-627,V-7.8],[-367.3,-618,V-8.65],[-378.7,-606,V-9.55],[-387.2,-592.2,V-10.4],[-391.6,-581.2,V-11],[-394.7,-566.6,V-11.7],[-394.2,-555.5,V-12.1],[-394.6,-547,V-12.25],[-393.4,-532.1,V-12.45],[-386.9,-480.5,V-13.2],...(openedMarina?westOn:[[-376.7,-400,V-14.8]] as const)],
+  west:[[-246.8,-650.6,V-2.2],[-259.8,-650,V-2.35],[-272.9,-649.4,V-3.2],[-289.4,-646.4,V-4.1],[-326.6,-637.5,V-6.2],[-341.1,-633.1,V-7],[-354.5,-627,V-7.8],[-367.3,-618,V-8.65],[-378.7,-606,V-9.55],[-387.2,-592.2,V-10.4],[-391.6,-581.2,V-11],[-394.7,-566.6,V-11.7],[-394.2,-555.5,V-12.1],[-394.6,-547,V-12.25],[-393.4,-532.1,V-12.45],[-386.9,-480.5,V-13.2],...westOn],
   /** ENV_80. From La Marina round Parque Héroes Navales up to Puente Grau. */
   loop:climb(V-12.78,V) as readonly Knot[],
 } as const satisfies Record<string,readonly Knot[]>
@@ -81,7 +79,7 @@ function nearby(line:Line){
 
 // ---- The river
 /** x, z and half width of the water. It runs south. */
-export const river:readonly Knot[]=[[-300,-830,11],[-338.6,-771.3,11],[-393.2,-693.3,12],[-419,-649.2,12.5],[-419.5,-588.9,12.5],[-415.5,-555.7,12.4],[-411.8,-521.6,11],[-412.2,-462.9,11],...(openedMarina?riverOn:[[-410.6,-400.5,11],[-404,-330,11]] as const)]
+export const river:readonly Knot[]=[[-300,-830,11],[-338.6,-771.3,11],[-393.2,-693.3,12],[-419,-649.2,12.5],[-419.5,-588.9,12.5],[-415.5,-555.7,12.4],[-411.8,-521.6,11],[-412.2,-462.9,11],...riverOn]
 /** Surface of the water, falling 1 in 100 to the south. */
 export const waterLevel=(z:number)=>road-16.9-(z+555.7)*.01
 const reaches=river.slice(1).map(([bx,bz,bw],i)=>{const [ax,az,aw]=river[i]!,dx=bx-ax,dz=bz-az;return {ax,az,aw,bw,dx,dz,l:Math.hypot(dx,dz),z0:Math.min(az,bz),z1:Math.max(az,bz)}})
@@ -104,7 +102,7 @@ export function toRiver(x:number,z:number){
 /** Half the width of the road, and the open width beyond the centre line on each side. */
 export const widths={road:3.5,river:4.8,park:5.6,connector:6.3}
 /** South rail of La Marina. */
-export const southEnd=openedMarina?southOn:-482
+export const southEnd=southOn
 function offset(line:Line,by:number):Pair[]{
   const p=lines[line] as readonly Knot[]
   return p.map(([x,z],i)=>{
@@ -150,7 +148,7 @@ export const onAvenue=(x:number,z:number)=>x>box[0]&&x<box[1]&&z>box[2]&&z<=box[
 export const bridgeDepth=(x:number):Pair=>x>-374.7?[-563.6,-547.2]:[-560.6,-550.4]
 /** Lowest stone overhead on La Marina, or undefined in the open. */
 export function soffit(x:number,z:number){
-  if(openedMarina&&z>30){const y=archSoffit(x,z);return y===undefined?undefined:bridgeLevel+y}
+  if(z>30){const y=archSoffit(x,z);return y===undefined?undefined:bridgeLevel+y}
   const [n,s]=bridgeDepth(x)
   if(z<n||z>s||x<-400||x>-358)return
   const arch=x<-380?[-393.6,5.55,-1.2,-6.3]:[-365.9,6.5,-1,-6.6],u=clamp01(1-((x-arch[0]!)/arch[1]!)**2)
@@ -160,7 +158,7 @@ export function soffit(x:number,z:number){
 // ---- Heights to walk on
 const kerb=.13,kerbRun=.14
 /** Side streets that open on the upper street. Closed at the wall. */
-export const mouths=[{x:-175.9,side:-1,half:2.8,name:'Calle Simón Bolívar'},{x:-176,side:1,half:2.8,name:'Calle Simón Bolívar'},...(openedVillalba?[]:[{x:-247.2,side:1,half:2.8,name:'Calle Villalba'}] as const)] as const
+export const mouths=[{x:-175.9,side:-1,half:2.8,name:'Calle Simón Bolívar'},{x:-176,side:1,half:2.8,name:'Calle Simón Bolívar'}] as const
 /** Kerbs of the upper street: X, north, south. The first row meets the old rail. */
 const kerbs:readonly (readonly [number,number,number])[]=[[-456,-559.9,-553.1],[-440,-559.74,-552.94],[-376,-559.1,-552.35],[-310,-558.6,-551.6],[-248,-558.5,-551.5],[-110,-558.2,-551.8],[-82,-558.2,-552.6]]
 export const northKerb=(x:number)=>between(x,kerbs,1),southKerb=(x:number)=>between(x,kerbs,2)
@@ -168,12 +166,12 @@ export const northKerb=(x:number)=>between(x,kerbs,1),southKerb=(x:number)=>betw
 export function deckFromRoad(x:number,z:number){
   let d=Math.max(northKerb(x)-z,z-southKerb(x))
   for(const m of mouths)if((z+555)*m.side>0)d=rounded(d,Math.abs(x-m.x)-m.half,1.8)
-  if(openedVillalba&&z>-555&&x< -230&&x>-285)d=Math.min(d,near('loop',x,z).d-loopWidth.road,fromVillalba(x,z))
+  if(z>-555&&x< -230&&x>-285)d=Math.min(d,near('loop',x,z).d-loopWidth.road,fromVillalba(x,z))
   return z< -555?Math.min(d,near('connector',x,z).d-widths.road):d
 }
 export const deckHeight=(x:number,z:number)=>road+kerb*clamp01(deckFromRoad(x,z)/kerbRun)
 const half=(line:Line)=>line==='loop'?loopWidth.road:widths.road
-const three:readonly Line[]=openedVillalba?['connector','east','west','loop']:['connector','east','west']
+const three:readonly Line[]=['connector','east','west','loop']
 /** Road level of La Marina, without kerbs. Level across each road, blended between them. */
 export function avenueStreet(x:number,z:number){
   let sum=0,all=0
@@ -183,7 +181,7 @@ export function avenueStreet(x:number,z:number){
   }
   return sum/all
 }
-export const avenueFromRoad=(x:number,z:number)=>Math.min(...three.map(l=>near(l,x,z).d-half(l)),...(openedMarina?[fromMouth(x,z)]:[]))
+export const avenueFromRoad=(x:number,z:number)=>Math.min(...three.map(l=>near(l,x,z).d-half(l)),fromMouth(x,z))
 export const avenueHeight=(x:number,z:number)=>avenueStreet(x,z)+kerb*clamp01(avenueFromRoad(x,z)/kerbRun)
 /** Both levels under and on the bridge. */
 export const overlap=(x:number,z:number)=>(onDeck(x,z)||onArch(x,z))&&onAvenue(x,z)
@@ -221,7 +219,7 @@ function southLand(x:number,z:number){
 }
 /** Banks, park and slopes: an estimate that meets the streets at their edges. Not for walking. */
 export function land(x:number,z:number){
-  if(openedMarina&&z>-401)return southLand(x,z)
+  if(z>-401)return southLand(x,z)
   const water=waterLevel(z),{bank,west}=toRiver(x,z)
   if(bank<=0)return water-.3-.6*clamp01(-bank/4)
   if(west)return Math.min(road-.05,water+between(bank,westBank,1))
@@ -251,9 +249,9 @@ function wall(street:Wall['street'],kind:Kind,side:string,[ax,az]:Pair,[bx,bz]:P
   return {street,kind,side,a:{x:ax,z:az},b:{x:bx,z:bz},length,nx:-dz/length,nz:dx/length,yaw:-Math.atan2(dz,dx)}
 }
 /** Openings in the two sides of the upper street, wall to wall. Only the way down is open to walk. */
-export const gaps:Record<'north'|'south',readonly Pair[]>={north:[[-180.8,-171]],south:openedVillalba?[[-180.9,-171.1]]:[[-180.9,-171.1],[-252.1,-242.3]]}
+export const gaps:Record<'north'|'south',readonly Pair[]>={north:[[-180.8,-171]],south:[[-180.9,-171.1]]}
 /** ENV_81. The mouth of Simón Bolívar is open. */
-const onBolivar=(x:number)=>openedBolivar&&x>-180.9&&x< -171.1
+const onBolivar=(x:number)=>x>-180.9&&x< -171.1
 export const wayDown:Pair=[mouthWest,mouthEast]
 const lastHouse=-256
 /** Where two broken lines cross, and the piece of each. */
@@ -274,14 +272,14 @@ export const parkWall:readonly Pair[]=[mouthNorth.at,...laneNorth.slice(mouthNor
 /** Outer wall of the road. It ends where the climb does. */
 export const outerWall:readonly Pair[]=[mouthSouth.at,...laneSouth.slice(mouthSouth.i).filter(p=>p[1]>villalbaWest[0]![1]),[villalbaWest[0]![0]-.45,villalbaWest[0]![1]]]
 const lane:readonly Pair[]=[loopLine[0]!,...parkWall,[-268,-551.5],...[...outerWall].reverse()]
-export const onLoop=(x:number,z:number)=>openedVillalba&&x>-380&&x< -254&&z>-552&&z< -475&&within(x,z,lane)
+export const onLoop=(x:number,z:number)=>x>-380&&x< -254&&z>-552&&z< -475&&within(x,z,lane)
 const block:readonly Pair[]=[[-279,-551.5],[-262,-540],[-256.5,villalbaWest[0]![1]],...villalbaWest,...westFronts.slice(1),...[...villalbaEast].reverse(),[-235.1,-551.5]]
 /** Level with Puente Grau: the corner and Calle Villalba. */
-export const onVillalba=(x:number,z:number)=>openedVillalba&&x>-282&&x< -235&&z>-552&&z<villalbaEnd&&(within(x,z,block)||z<levelFrom&&onLoop(x,z))
-export const southMouth:Pair=openedVillalba?[curve.at[0],villalbaEast[0]![0]]:[0,0]
+export const onVillalba=(x:number,z:number)=>x>-282&&x< -235&&z>-552&&z<villalbaEnd&&(within(x,z,block)||z<levelFrom&&onLoop(x,z))
+export const southMouth:Pair=[curve.at[0],villalbaEast[0]![0]]
 function sideOf(side:'north'|'south'){
-  const edge=side==='north'?northEdge:southEdge,holes=[...gaps[side],...(side==='north'?[wayDown]:openedVillalba?[southMouth]:[])]
-  const cuts=[...new Set([deck.west,deck.east,lastHouse,...upper.map(r=>r[0]),...holes.flat(),...(openedVillalba&&side==='south'?[-224.4]:[])])].filter(x=>x>=deck.west&&x<=deck.east).sort((a,b)=>a-b)
+  const edge=side==='north'?northEdge:southEdge,holes=[...gaps[side],...(side==='north'?[wayDown]:[southMouth])]
+  const cuts=[...new Set([deck.west,deck.east,lastHouse,...upper.map(r=>r[0]),...holes.flat(),...(side==='south'?[-224.4]:[])])].filter(x=>x>=deck.west&&x<=deck.east).sort((a,b)=>a-b)
   return cuts.slice(1).flatMap((x1,i)=>{
     const x0=cuts[i]!,mid=(x0+x1)/2
     if(side==='north'&&mid>mouthWest&&mid<mouthEast)return []
@@ -296,10 +294,9 @@ export const deckWalls=[...sideOf('north'),...sideOf('south')]
 /** Roads that leave the top of the way down to the east. Closed. */
 export const roadsEast=[[-627.6,-618.8],[-655,-644]] as const
 /** The park side of La Marina, without the mouth of the park road. */
-const banksOf=(side:Side,line:Pair[]):Pair[][]=>side==='park'&&openedVillalba?[...pastWays([...line.slice(0,mouthSouth.j),mouthSouth.at]),[mouthNorth.at,...line.slice(mouthNorth.j)]]:[line]
+const banksOf=(side:Side,line:Pair[]):Pair[][]=>side==='park'?[...pastWays([...line.slice(0,mouthSouth.j),mouthSouth.at]),[mouthNorth.at,...line.slice(mouthNorth.j)]]:[line]
 /** ENV_87. The same line without the mouths of the streets that come down. */
 function pastWays(line:Pair[]):Pair[][]{
-  if(!openedMarina)return [line]
   const free=(p:Pair)=>(['ugarte','moral','agustin'] as const).every(w=>alongWay(w,...p).d>=wayHalf[w]),out:Pair[][]=[]
   let run:Pair[]=[line[0]!]
   for(let i=1;i<line.length;i++){
@@ -317,7 +314,7 @@ function pastWays(line:Pair[]):Pair[][]{
   return out
 }
 /** ENV_87. The park side of La Marina south of the park road, between the mouths of the streets. South to north. */
-export const parkRuns:readonly (readonly Pair[])[]=openedMarina?pastWays([...banks.find(b=>b.side==='park')!.line.slice(0,mouthSouth.j),mouthSouth.at]):[]
+export const parkRuns:readonly (readonly Pair[])[]=pastWays([...banks.find(b=>b.side==='park')!.line.slice(0,mouthSouth.j),mouthSouth.at])
 export const marinaWalls:Wall[]=banks.filter(b=>b.side!=='south').flatMap(b=>banksOf(b.side,b.line).map(line=>({side:b.side,line}))).flatMap(({side,line})=>line.slice(1).flatMap((q,i)=>{
   const p=line[i]!,cuts=side==='houses'?roadsEast.flat().filter(z=>(z-p[1])*(z-q[1])<0).sort((a,b)=>(a-b)*Math.sign(q[1]-p[1])):[]
   const points:Pair[]=[p,...cuts.map(z=>[p[0]+(q[0]-p[0])*(z-p[1])/(q[1]-p[1]),z] as const),q]
@@ -330,8 +327,8 @@ export const marinaWalls:Wall[]=banks.filter(b=>b.side!=='south').flatMap(b=>ban
 }))
 const pieces=(kind:Kind,side:string,line:readonly Pair[])=>line.slice(1).map((q,i)=>wall('villalba',kind,side,line[i]!,q))
 /** ENV_80. Both walls of the park road, then Villalba. */
-export const loopWalls:readonly Wall[]=openedVillalba?[...pieces('edge','park',parkWall),...pieces('edge','outer',[...outerWall].reverse())]:[]
-export const villalbaWalls:readonly Wall[]=openedVillalba?[...pieces('edge','wall',[...villalbaWest].reverse()),...pieces('houses','west',[...westFronts].reverse()),...pieces('houses','east',villalbaEast)]:[]
+export const loopWalls:readonly Wall[]=[...pieces('edge','park',parkWall),...pieces('edge','outer',[...outerWall].reverse())]
+export const villalbaWalls:readonly Wall[]=[...pieces('edge','wall',[...villalbaWest].reverse()),...pieces('houses','west',[...westFronts].reverse()),...pieces('houses','east',villalbaEast)]
 type Solid={x:number,z:number,width:number,depth:number,yaw:number,top:number}
 const thick:Record<Kind,number>={houses:2,mouth:2,parapet:.5,edge:.5,river:.45}
 const rise:Record<Kind,number>={houses:Infinity,mouth:Infinity,parapet:1.2,edge:.95,river:.95}
@@ -352,20 +349,20 @@ export const arches=(()=>{
   const {from,to,apart}=arcade,l=Math.hypot(to[0]-from[0],to[1]-from[1]),n=13,tx=(to[0]-from[0])/l,tz=(to[1]-from[1])/l
   return {n,length:l,tx,tz,size:.8,rows:[-apart/2,apart/2],at:(i:number,by:number):Pair=>[from[0]+tx*l*i/n-tz*by,from[1]+tz*l*i/n+tx*by]}
 })()
-const villalbaSolids:Solid[]=openedVillalba?[
+const villalbaSolids:Solid[]=[
   ...loopWalls.flatMap(w=>solids(w,(x,z)=>w.side==='outer'&&x>-259?road:Math.max(avenueStreet(x,z),z<levelFrom?road:-99))),...villalbaWalls.filter(w=>w.kind==='houses').flatMap(w=>solids(w,()=>road)),
   // The low wall over the park road is the top of its outer wall. Beside the garden it stands alone.
   ...villalbaWalls.filter(w=>w.kind==='edge').flatMap(w=>solids(w,()=>road)),
   ...arches.rows.flatMap(by=>Array.from({length:arches.n+1},(_,i):Solid=>{const [x,z]=arches.at(i,by);return {x,z,width:arches.size,depth:arches.size,yaw:-Math.atan2(arches.tz,arches.tx),top:Infinity}})),
-]:[]
+]
 /** Pillars of Puente Bolognesi beside the two roads. They end under its deck. */
-const archSolids:Solid[]=openedMarina?openings.slice(2,5).map((o,i)=>{
+const archSolids:Solid[]=openings.slice(2,5).map((o,i)=>{
   const a=i<2?o.east:openings[4]!.east,b=i<2?openings[i+3]!.west:range.s[1],p=toPlaza((a+b)/2,0)
   return {x:p.x,z:p.z,width:b-a,depth:2*archDepth,yaw:stand.yaw,top:bridgeLevel-.4}
-}):[]
+})
 /** Walls of La Marina that pass below the deck. */
 const passes=(p:Solid)=>{
-  if(!openedMarina||p.z<20||p.z>90)return false
+  if(p.z<20||p.z>90)return false
   const {s,t}=toArch(p.x,p.z),reach=Math.hypot(p.width,p.depth)/2+.5
   return s>range.s[0]-reach&&s<range.s[1]+reach&&Math.abs(t)<archDepth+reach
 }
@@ -380,7 +377,7 @@ export const solid={
 export const belowArch=(y:number|undefined)=>y!==undefined&&y<bridgeLevel-4
 /** On the deck of Puente Bolognesi, between its railings. */
 export function onArch(x:number,z:number){
-  if(!openedMarina||z<40||z>66||x>-476.3||x<-552)return false
+  if(z<40||z>66||x>-476.3||x<-552)return false
   const {s,t}=toArch(x,z)
   return t>=-railing(s,-1)&&t<=railing(s,1)
 }
@@ -394,8 +391,7 @@ export const closures=[
   {id:'ovalo-grau',side:1,flush:false,axis:'x',at:deck.west,lo:northEdge(deck.west),hi:southEdge(deck.west),level:flat},
   {id:'bolivar-north',side:1,flush:true,axis:'z',at:northEdge(-176),lo:gaps.north[0]![0],hi:gaps.north[0]![1],level:flat},
   {id:'bolivar-south',side:-1,flush:true,axis:'z',at:southEdge(-176),lo:gaps.south[0]![0],hi:gaps.south[0]![1],level:flat},
-  openedVillalba?{id:'villalba-zela',side:-1,flush:false,axis:'z',at:villalbaEnd,lo:westFronts.at(-1)![0],hi:villalbaEast.at(-1)![0],level:flat} as const
-    :{id:'villalba-south',side:-1,flush:true,axis:'z',at:southEdge(-247),lo:-252.1,hi:-242.3,level:flat} as const,
+  {id:'villalba-zela',side:-1,flush:false,axis:'z',at:villalbaEnd,lo:westFronts.at(-1)![0],hi:villalbaEast.at(-1)![0],level:flat} as const,
   {id:'marina-south',side:-1,flush:false,axis:'z',at:southEnd,lo:marinaEnd[0]!,hi:marinaEnd.at(-1)!,level:avenueStreet},
   {id:'torre-south',side:-1,flush:true,axis:'x',at:-244,lo:roadsEast[0][0],hi:roadsEast[0][1],level:avenueStreet},
   {id:'torre-north',side:-1,flush:true,axis:'x',at:-241.9,lo:roadsEast[1][0],hi:roadsEast[1][1],level:avenueStreet},
@@ -403,8 +399,8 @@ export const closures=[
 
 /** Floor under these feet. Without a height, a point on the bridge means the bridge. */
 export function chiliFloor(x:number,z:number,y?:number){
-  if(openedMarina&&z>villalbaEnd&&x<-250)return onAvenue(x,z)&&!(onArch(x,z)&&!belowArch(y))?avenueHeight(x,z):undefined
-  if(x>deck.east||x<-460||z<-660||z>(openedVillalba?villalbaEnd:-480))return
+  if(z>villalbaEnd&&x<-250)return onAvenue(x,z)&&!(onArch(x,z)&&!belowArch(y))?avenueHeight(x,z):undefined
+  if(x>deck.east||x<-460||z<-660||z>villalbaEnd)return
   if(onVillalba(x,z))return deckHeight(x,z)
   const up=onDeck(x,z)
   if(up&&!(below(y)&&onAvenue(x,z)))return deckHeight(x,z)
@@ -437,8 +433,8 @@ export const mouthOfLoop=[mouthNorth.at,mouthSouth.at] as const
 const cornerWalls=[...villalbaWalls,...loopWalls,...deckWalls.filter(w=>w.side==='south'&&w.a.x<-215)],lowWalls=[...marinaWalls,...loopWalls]
 /** Metres to the nearest wall, for rain. Undefined off the open ground. */
 export function clearance(x:number,z:number){
-  if(onDeck(x,z)&&!(openedVillalba&&x>southMouth[0]-6&&x<southMouth[1]+6))return Math.min(x>mouthWest+.6&&x<mouthEast-.6?Infinity:z-northEdge(x),onBolivar(x)?Infinity:southEdge(x)-z)
-  const flat=onVillalba(x,z)||openedVillalba&&onDeck(x,z)
+  if(onDeck(x,z)&&!(x>southMouth[0]-6&&x<southMouth[1]+6))return Math.min(x>mouthWest+.6&&x<mouthEast-.6?Infinity:z-northEdge(x),onBolivar(x)?Infinity:southEdge(x)-z)
+  const flat=onVillalba(x,z)||onDeck(x,z)
   if(!flat&&!onAvenue(x,z)&&!onLoop(x,z))return
   let best=flat&&onDeck(x,z)&&!(x>mouthWest+.6&&x<mouthEast-.6)?z-northEdge(x):Infinity
   for(const {a,length,nx,nz} of flat?cornerWalls:lowWalls){

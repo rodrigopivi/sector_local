@@ -1,5 +1,3 @@
-import {openedChili} from './chili/mode'
-import {openedCruzVerde,openedMarina} from './bolivar/mode'
 import {DataTexture,LinearFilter,RedFormat} from 'three/webgpu'
 import { texture,vec2,cameraPosition, materialEmissive, normalWorld, diffuseColor, modelWorldMatrixInverse, positionWorld, uniform, vec3, vec4 } from 'three/tsl'
 import { brackets, postXs, postZ, sideStations } from './passageLayout'
@@ -39,7 +37,7 @@ export function passageFalloff(p:typeof positionWorld.xz,reflection=false){
 // evaluating every lamp per pixel and keeps wet and dry pools registered.
 /** Two texels to the metre. ENV_77: west to the end of the bridge and north past Puente Grau. ENV_85: south past the ends of Cruz Verde, Sucre and General Morán. */
 export function districtPools(lights:readonly {x:number,z:number}[]){
-  const south=openedMarina?92:openedCruzVerde?84:-36,[west,width,height]=openedMarina?[-560,2304,1340]:openedCruzVerde?[-456,2048,1320]:openedChili?[-456,2048,1080]:[-82,1300,956],data=new Uint8Array(width*height)
+  const south=92,[west,width,height]=[-560,2304,1340],data=new Uint8Array(width*height)
   for(const light of lights){
     const u=(light.x-west)*2,v=(south-light.z)*2
     for(let j=Math.max(0,Math.floor(v-20));j<Math.min(height,v+20);j++)

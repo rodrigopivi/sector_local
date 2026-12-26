@@ -1,0 +1,114 @@
+{
+ "spec": {
+  "id": "keeper.pilot",
+  "transform": {
+   "x": 120.94965569206504,
+   "y": -0.01,
+   "z": -70.80422294080773,
+   "yaw": 3.0856
+  },
+  "look": {
+   "style": "plain",
+   "features": [
+    0.474,
+    0.34,
+    -0.349,
+    0.422,
+    -0.597
+   ],
+   "height": 1.68,
+   "sex": 1,
+   "age": 58,
+   "face": 28,
+   "shape": {
+    "gender": 0.98,
+    "age": 0.7538461538461538,
+    "muscle": 0.46,
+    "weight": 0.6,
+    "height": 0.486399508923064,
+    "proportions": 0.5146416273154318,
+    "asian": 0.5,
+    "african": 0.04
+   },
+   "outfit": "male_casualsuit05",
+   "shoes": "shoes01",
+   "hat": null,
+   "hair": "short02",
+   "top": 7031349,
+   "bottom": 2896966,
+   "hairColour": 9209728,
+   "skin": 13406325
+  },
+  "gesture": "none",
+  "idleLook": true,
+  "seeds": {
+   "idle": 2468608671
+  }
+ },
+ "scene": {
+  "packId": "pilot.mercaderes",
+  "contentVersion": 2,
+  "generatorVersion": 1,
+  "seed": 33,
+  "anchors": [
+   {
+    "id": "keeper.pilot.gaze",
+    "x": 120.94965569206504,
+    "y": 1.57,
+    "z": -70.80422294080773
+   },
+   {
+    "id": "market.north.pilot",
+    "x": 122.8,
+    "y": -0.01,
+    "z": -71.652
+   },
+   {
+    "id": "shop.pilot.counter",
+    "x": 120.94965569206504,
+    "y": -0.01,
+    "z": -70.80422294080773
+   },
+   {
+    "id": "shop.pilot.entry",
+    "x": 122.6880731992796,
+    "y": -0.01,
+    "z": -69.65513435823026
+   },
+   {
+    "id": "shop.pilot.stand",
+    "x": 125.73284788369853,
+    "y": -0.01,
+    "z": -68.58305827831725
+   }
+  ],
+  "records": [
+   {
+    "id": "bike.pilot",
+    "kind": "bicycle"
+   },
+   {
+    "id": "keeper.pilot",
+    "kind": "resident",
+    "seed": 48291
+   },
+   {
+    "id": "mission.greeting",
+    "kind": "mission"
+   },
+   {
+    "id": "shop.pilot",
+    "kind": "frontage",
+    "seed": 7
+   },
+   {
+    "id": "shot.keeper",
+    "kind": "camera"
+   },
+   {
+    "id": "talk.keeper",
+    "kind": "dialogue"
+   }
+  ]
+ }
+}

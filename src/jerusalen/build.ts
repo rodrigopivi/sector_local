@@ -7,24 +7,20 @@ import type {MeshStandardMaterial} from 'three/webgpu'
 import {district} from '../sanFrancisco/contracts'
 import {cells,fan} from '../paving/cells'
 import {drawStreets,plot,surface,type End} from './street'
-import {openedNorth,openedZela} from './mode'
-import {openedEast} from '../grau/mode'
 import {cycle,fromRoad,height,inside,kerbs,outline,start,street,ugarteStart,wallAt,walls,zelaStart,type BlockNumber} from './layout'
 
 export const houses=plot('jerusalen',walls)
 
 const sanJose:readonly End[]=[[225,-177.59,0,-1,34,5],[225,-188.07,0,1,34,10],[242,-182.8,-1,0,14,15]]
-const beyond:Readonly<Record<number,readonly End[]>>=openedNorth?{0:sanJose,2:[
-  ...(openedZela?[]:[[185.6,-341,1,0,34,3],[194.57,-341,-1,0,34,8],[190,-358,0,1,14,13]] as const),
+const beyond:Readonly<Record<number,readonly End[]>>={0:sanJose,2:[
   [225,-300.24,0,-1,34,6],[225,-311.59,0,1,34,11],[242,-306,-1,0,14,16],
-],4:openedZela?[
-  ...(openedEast?[]:[[188.5,-462,1,0,34,3],[198.12,-462,-1,0,34,8],[193.3,-479,0,1,14,13]] as const),
+],4:[
   [225,-422.1,0,-1,34,6],[225,-435.57,0,1,34,11],[242,-428.8,-1,0,16,16],
-]:[]}:{0:[[184.57,-219,1,0,34,3],[189.99,-219,-1,0,34,8],[187.3,-236,0,1,12,13],...sanJose]}
+]}
 
 export function jerusalenBuildings(source:MeshStandardMaterial){
-  const sections=openedNorth?['Jerusalén','Moral','Jerusalén norte','Ugarte este',...(openedZela?['Jerusalén a Zela','Zela este']:[])]:['Jerusalén','Moral']
-  const section=(s:typeof walls[number]['street'])=>openedZela&&(s==='jerusalen-3'||s==='jerusalen-4'||s==='melgar')?4:s==='zela'?5:s==='moral'?1:s==='ugarte'?3:openedNorth&&s!=='jerusalen'&&s!=='san-jose'?2:0
+  const sections=['Jerusalén','Moral','Jerusalén norte','Ugarte este','Jerusalén a Zela','Zela este']
+  const section=(s:typeof walls[number]['street'])=>s==='jerusalen-3'||s==='jerusalen-4'||s==='melgar'?4:s==='zela'?5:s==='moral'?1:s==='ugarte'?3:s!=='jerusalen'&&s!=='san-jose'?2:0
   return drawStreets(source,'Calle Jerusalén',houses,walls,sections.map((title,index)=>({title,has:s=>section(s)===index,ends:beyond[index]??[],
     ...(index?{}:{extra:m=>{
       for(let z=start.z-1;z>-174;z-=1.5)for(const side of [-1,1])
@@ -71,7 +67,7 @@ export function jerusalenPaving(){
     if(![[0,0],[1,0],[0,1],[1,1],[.5,.5]].some(([i,j])=>inside(x+i!,z+j!)))return
     cells(x,x+1,z,z+1,fromRoad,()=>-1,(ring,part)=>fan(part===0||part===3?road:walks,ring,part===3?-.015:0),false,curbRun)
   }
-  for(let x=mouth.x;x<208.4;x++)for(let z=openedNorth?gap.near:-203;z<mouth.z;z++)cell(x,z)
+  for(let x=mouth.x;x<208.4;x++)for(let z=gap.near;z<mouth.z;z++)cell(x,z)
   /** The same again for a later block: two straight streets. */
   function block(number:BlockNumber,zs:number[],xs:number[],far:(x:number)=>number,plaza:(x:number)=>number){
     for(const side of ['west','east'] as const){
@@ -91,21 +87,16 @@ export function jerusalenPaving(){
     road.strip(zs.map(z=>[[kerbs.west(z),z],[kerbs.east(z),z]]))
     road.strip(xs.filter(x=>x>=150).concat(150).sort((a,b)=>a-b).map(x=>[[x,far(x)],[x,plaza(x)]]))
   }
-  if(openedNorth){
-    // ENV_72. Each block ends in one crossing.
-    block(1,breaks(1,gap.near,gap.far,2),breaks(0,ugarteStart,mouth.x+2,2),kerbs.north2,kerbs.south2)
-    for(let x=mouth.x+2;x<208.4;x++)for(let z=-325;z<gap.far;z++)cell(x,z)
-  }
-  if(openedZela){
-    // ENV_73. Jerusalén stands 5 m further east at Zela.
-    block(2,breaks(1,gap2.near,gap2.far,2),breaks(0,zelaStart,mouth.x+5,2),kerbs.north3,kerbs.south3)
-    for(let x=mouth.x+5;x<208.4;x++)for(let z=-446;z<gap2.far;z++)cell(x,z)
-  }
+  // ENV_72. Each block ends in one crossing.
+  block(1,breaks(1,gap.near,gap.far,2),breaks(0,ugarteStart,mouth.x+2,2),kerbs.north2,kerbs.south2)
+  for(let x=mouth.x+2;x<208.4;x++)for(let z=-325;z<gap.far;z++)cell(x,z)
+  // ENV_73. Jerusalén stands 5 m further east at Zela.
+  block(2,breaks(1,gap2.near,gap2.far,2),breaks(0,zelaStart,mouth.x+5,2),kerbs.north3,kerbs.south3)
+  for(let x=mouth.x+5;x<208.4;x++)for(let z=-446;z<gap2.far;z++)cell(x,z)
   // Ground under the views past the rails.
   const flat=(l:number,r:number,f:number,n:number)=>road.quad([[l,f],[r,f],[l,n],[r,n]],-.012)
-  if(openedZela){if(!openedEast)flat(187,200,-483,-444);flat(207,246,-437,-420);flat(207,246,-313,-298)}
-  else if(openedNorth){flat(184,196,-362,-323);flat(207,246,-313,-298)}
-  else flat(183,192,-240,-201)
+  flat(207,246,-437,-420)
+  flat(207,246,-313,-298)
   flat(207,246,-190,-175)
   return {walks:walks.geometry(),road:road.geometry()}
 }

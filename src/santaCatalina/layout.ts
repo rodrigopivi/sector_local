@@ -1,7 +1,5 @@
 // REF_07, plaza metres. Retain station depths and the existing passage width.
 import {district} from '../sanFrancisco/contracts'
-import {openedGrau} from '../grau/mode'
-import {openedBolivar,openedMoralWest,openedUgarteWest} from '../bolivar/mode'
 import {laneOffset,clamp01} from '../elevations'
 import {rounded} from '../paving/corner'
 import {approaches} from '../passageLayout'
@@ -39,11 +37,6 @@ export const sides=[-1,1].map(sign=>{
 })
 // REF_07 moral.jpg. The diagonal entrance faces southwest across Moral.
 export const chamfer={x:east,z:sides[1]!.runs[1]!.south,cut:2.6}
-export const closures=[
-  ...sides.filter(s=>s.sign<0).flatMap(s=>s.gaps.map(({z},i)=>({id:i===0?'moral-catalina':'outer',axis:'x' as const,at:s.limit,lo:z-half,hi:z+half})).filter((_,i)=>!(openedBolivar&&i===2)&&!(openedUgarteWest&&i===1)&&!(openedMoralWest&&i===0))),
-  // Santa Catalina goes on to Puente Grau (ENV_75).
-  ...(openedGrau?[]:[{axis:'z' as const,at:end,lo:west,hi:east}]),
-]
 export const planters=Array.from({length:6},(_,i)=>({x:west+3.8,z:-135-i*7.6}))
 export const lamps=sides.flatMap(s=>s.runs.flatMap(({north,south})=>{
   const count=Math.ceil((south-north)/31)
@@ -56,7 +49,7 @@ export function clearance(x:number,z:number){
     d=Math.max(d,Math.min((s.limit-x)*s.sign,(x-s.x)*s.sign+east-west,half-Math.abs(z-c.z)))
   const u=x-chamfer.x,v=chamfer.z-z
   d=Math.max(d,Math.min(half*2+v,u+east-west,(chamfer.cut-u-v)*Math.SQRT1_2))
-  return openedGrau?(z<end?-1:d):Math.min(d,z-end)
+  return z<end?-1:d
 }
 export function catalinaName(x:number,z:number){
   if(x> -20||z>start)return
@@ -89,8 +82,7 @@ export function fromRoad(x:number,z:number){
 export function pavingY(x:number,z:number){
   const y=roadY(z),side=z<start-ramp&&x< -64&&Math.abs(z-portal)>court.half+.5?clamp01((-64-x)/(arm-.4)):0
   // The western arms rise to the kerbs of the streets beyond them, and the plaza's are 1 cm lower.
-  const top=y+(high+side*.025-.01*clamp01((z-start+3)/3))*clamp01(fromRoad(x,z)/bevel)
-  return openedGrau?top:y+(top-y)*clamp01((z-end)/ramp)
+  return y+(high+side*.025-.01*clamp01((z-start+3)/3))*clamp01(fromRoad(x,z)/bevel)
 }
 export function catalinaFloor(x:number,z:number){
   if(courtClearance(x,z)>=0 || (x>=court.near&&x<=west&&Math.abs(z-portal)<=court.throat))

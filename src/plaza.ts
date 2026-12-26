@@ -1,4 +1,3 @@
-import {northOn} from './northPilot/mode'
 import {furnish} from './mercaderes/furniture'
 import {lamps as marketLamps} from './mercaderes/route'
 import {marketPaving,marketBuildings} from './mercaderes/build'
@@ -25,12 +24,6 @@ import { portales } from './portales'
 import { surface, streetPreview } from './surface'
 import {basilica as newBasilica} from './cathedralModel/basilica'
 import {cathedralParts} from './cathedralModel/cathedral'
-import {opened} from './jerusalen/mode'
-import {openedMoran} from './moran/mode'
-import {openedGrau} from './grau/mode'
-import {openedChili,openedVillalba} from './chili/mode'
-import {openedBolivar,openedMarina} from './bolivar/mode'
-import {placeOn} from './places'
 import {sight} from './blocks'
 import {compact} from './compact'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -44,16 +37,13 @@ import {
 } from 'three/webgpu'
 import plan from '../tasks/evidence/REF_01/plan.json'
 
-/** ENV_60, CORE_33. The café is part of the ordinary game. ?interiors=off keeps its door shut. */
-export const interiors=placeOn('interiors')
-
 // Disposable bay estimates, never puzzle answers. Dimensions in metres.
 export const estimates = {
   ...portalDimensions, statueYaw: -.52,
 }
 const ivory = 0x93918b
 const cube = new BoxGeometry()
-export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marketBuildings>[1],stage?:(n:number)=>Promise<void>) {
+export async function plazaScene(detailed:boolean,stage?:(n:number)=>Promise<void>) {
   const scene = new Scene()
   const camera = new PerspectiveCamera(56,1,.25,42000)
   // Batch each shared shape, including differently colored instances.
@@ -69,7 +59,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     batches.get(shape)!.push({matrix:local.matrix.clone().premultiply(origin.matrix),color:new Color(tint)})
   }
   // ENG_02, ENG_08. Cut beside the page from the first moment, so it is ready when the streets are built.
-  const cutting=openedChili?Promise.all([import('./bolivar/cutting'),import('./chili/build')]).then(([m,{avenuePaint}])=>m.cutBeside(avenuePaint,openedBolivar)):undefined
+  const cutting=Promise.all([import('./bolivar/cutting'),import('./chili/build')]).then(([m,{avenuePaint}])=>m.cutBeside(avenuePaint))
   const slabs=slabPaving()
   function pavedSurface(g:BufferGeometry,/** The geometry brings its own measure. */own=false){
     const p=g.getAttribute('position'),uv=g.getAttribute('uv')
@@ -96,44 +86,44 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   await stage?.(4)
   const avenue=buildDistrict({layout:district,stone:sillar,plantTrees:garden.plantTrees,garden:garden.kit})
   // GEO_08, CORE_33. Generated houses in the north. They load apart from the city.
-  const pilot=northOn()?await import('./northPilot/build').then(m=>m.northPilot(sillar)).catch(()=>{
+  const pilot=await import('./northPilot/build').then(m=>m.northPilot(sillar)).catch(()=>{
     document.body.dataset.north='fallback'
     return undefined
-  }):undefined
+  })
   const west=buildCatalina(sillar,garden.plantTrees,pilot)
   const cross=crossBuildings(sillar,pilot)
   if(pilot)scene.add(pilot.finish())
   // ENV_60. The room behind the cafe door loads apart from the city. Open
   // the floor and the walls before anything asks for them.
-  const indoors=interiors?await import('./interiors').catch(()=>{
+  const indoors=await import('./interiors').catch(()=>{
     document.body.dataset.interiors='fallback'
     return undefined
-  }):undefined
+  })
   const cafe=indoors?.furnishedCafe()
   const shop=await indoors?.askedShop()
   openThreshold(cafe?.threshold,shop?.threshold)
   // ENV_69. Jerusalén loads apart from the city.
-  const open=opened?await import('./jerusalen/build'):undefined
-  const jerusalen=open?.jerusalenBuildings(sillar)
+  const open=await import('./jerusalen/build')
+  const jerusalen=open.jerusalenBuildings(sillar)
   // ENV_74. So do General Morán and La Compañía.
-  const past=openedMoran?await import('./moran/build'):undefined
-  const moran=past?.moranBuildings(sillar,garden.plantTrees)
+  const past=await import('./moran/build')
+  const moran=past.moranBuildings(sillar,garden.plantTrees)
   // ENV_75. And the loop by Puente Grau.
-  const bridge=openedGrau?await import('./grau/build'):undefined
-  const grau=bridge?.grauBuildings(sillar)
+  const bridge=await import('./grau/build')
+  const grau=bridge.grauBuildings(sillar)
   // ENV_77. Puente Grau over the river, and La Marina under it.
-  const over=openedChili?await Promise.all([import('./chili/build'),import('./bridge/bridge'),import('./chili/layout'),import('./chili/water'),import('./chili/banks'),import('./chili/park'),import('./chili/far')]):undefined
-  const chili=over?.[0].chiliBuildings(sillar)
+  const over=await Promise.all([import('./chili/build'),import('./bridge/bridge'),import('./chili/layout'),import('./chili/water'),import('./chili/banks'),import('./chili/park'),import('./chili/far')])
+  const chili=over[0].chiliBuildings(sillar)
   // ENV_80. The corner of Villalba.
-  const corner=openedVillalba?(await import('./villalba/build')).villalba():undefined
+  const corner=(await import('./villalba/build')).villalba()
   // ENV_81. Zela west and the north of Simón Bolívar.
-  const west2=openedBolivar?await import('./bolivar/build'):undefined
-  const grid=west2?.bolivarBuildings(sillar)
+  const west2=await import('./bolivar/build')
+  const grid=west2.bolivarBuildings(sillar)
   // ENV_87. La Marina south, and Puente Bolognesi.
-  const [arch,south]=openedMarina&&over?await Promise.all([import('./puenteBolognesi/bridge'),import('./marina/build')]):[]
-  const market=marketBuildings(sillar,stock,undefined,shop?.walkIn)
+  const [arch,south]=await Promise.all([import('./puenteBolognesi/bridge'),import('./marina/build')])
+  const market=marketBuildings(sillar,undefined,shop?.walkIn)
   furnish(market.group,garden.kit,garden.plantTrees)
-  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...(jerusalen?.lights??[]),...(moran?.lights??[]),...(grau?.lights??[]),...(chili?.lights??[]),...(over?.[1].lamps??[]),...(arch?.lamps??[]),...(corner?.lights??[]),...(grid?.lights??[])])
+  const pools=districtPools([...marketLamps,...market.lights,...avenue.lights,...west.lights,...cross.lights,...jerusalen.lights,...moran.lights,...grau.lights,...chili.lights,...over[1].lamps,...arch.lamps,...corner.lights,...grid.lights])
   // ENV_61. The open cafe door lights the paving before it.
   slabs.emissiveNode=indoors?pathPools().add(pools).add(indoors.spill()):pathPools().add(pools)
   street.material.emissiveNode=passagePools().add(pools)
@@ -147,20 +137,12 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
     scene.add(room)
   }
   const store=shop?.build(scene,market.group,sillar)
-  if(jerusalen)scene.add(jerusalen.group)
-  if(moran)scene.add(moran.group)
-  if(grau)scene.add(grau.group)
-  const riverside:Object3D[]=over?[over[1].bridge(sillar,over[2].road),over[0].marina(await (await cutting)?.avenue),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),...(corner?[corner.group]:[])]:[]
-  if(arch&&south){
-    riverside.push(arch.bridge(sillar,south.bridgeLevel),south.marinaSouth())
-  }
-  if(chili)scene.add(chili.group,...riverside)
-  if(grid)scene.add(grid.group)
+  scene.add(jerusalen.group,moran.group,grau.group)
+  const riverside:Object3D[]=[over[1].bridge(sillar,over[2].road),over[0].marina(await (await cutting).avenue),over[3].water({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}),over[4].banks(sillar),over[5].park(sillar),over[6].far(sillar),corner.group,
+    arch.bridge(sillar,south.bridgeLevel),south.marinaSouth()]
+  scene.add(chili.group,...riverside,grid.group)
   // ENV_83.
-  const moral=west2?.casaDelMoral(sillar)
-  if(moral)grid!.group.add(moral)
-  const agustin=west2?.churchOfSanAgustin(sillar)
-  if(agustin)grid!.group.add(agustin)
+  grid.group.add(west2.casaDelMoral(sillar),west2.churchOfSanAgustin(sillar))
   const stairPlaques:InstancedMesh[]=[]
   const returnDraws:Mesh[]=[]
   const municipalBays:InstancedMesh[]=[]
@@ -171,7 +153,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
   // ENV_62. The nearest place has the light.
   indoors?.watch(scene,camera,()=>preparing,store)
   // Well inside a room, the distant streets are neither drawn nor cast shadows.
-  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(chili?[chili.group,...riverside]:[]),...(grid?[grid.group]:[])])
+  indoors?.hideDistant(scene,camera,()=>preparing,market.group,[avenue.group,west.group,cross.group,jerusalen.group,moran.group,grau.group,chili.group,...riverside,grid.group])
   async function prepareStreet(compile:(objects:Object3D[])=>Promise<void>,car?:Object3D){
     // The recessed stair signs enter the frustum just after spawn. Compile
     // them before distant draws without relaxing normal arcade culling.
@@ -220,7 +202,7 @@ export async function plazaScene(detailed:boolean,stock?:Parameters<typeof marke
       await work
     }
     const pending=new Set<Mesh>()
-    for(const group of [market.group,avenue.group,west.group,cross.group,...(jerusalen?[jerusalen.group]:[]),...(moran?[moran.group]:[]),...(grau?[grau.group]:[]),...(chili?[chili.group,...riverside]:[]),...(grid?[grid.group]:[]),...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
+    for(const group of [market.group,avenue.group,west.group,cross.group,jerusalen.group,moran.group,grau.group,chili.group,...riverside,grid.group,...(room?[room]:[]),...(store?[store.room]:[]),...(pieces?.pieces??[])])
       group.traverse(object=>{if(object instanceof Mesh)pending.add(object)})
     const shown=(o:Object3D|null):boolean=>!o||(o.visible&&shown(o.parent))
     for(const object of pending){

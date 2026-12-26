@@ -1,7 +1,6 @@
 import type {Route} from '../pedestrians'
 import {ground} from '../sanFrancisco/walkers'
 import {kerbs,wallAt} from './layout'
-import {openedEast} from './mode'
 
 export const grauRoutes:Record<string,Route>={}
 export const grauWalkers:{route:string,at:number,dir:number}[]=[]
@@ -29,9 +28,7 @@ path('east',-508,-543,[.6])
 for(const [i,u] of [.3,.7].entries())
   add('lane-'+i,span(-488,-546).map(z=>[wallAt('west',z,true)*(1-u)+wallAt('east',z,true)*u,z] as const),[.25+.4*i])
 // ENV_76. The same on the way to Jerusalén.
-if(openedEast){
-  path('north',65,184,[.15,.5,.85],'north-2')
-  path('south',33,186,[.3,.75],'south-2')
-  path('west',-450,-545,[.4],'jerusalen-west','jerusalen')
-  path('east',-450,-545,[.15,.7],'jerusalen-east','jerusalen')
-}
+path('north',65,184,[.15,.5,.85],'north-2')
+path('south',33,186,[.3,.75],'south-2')
+path('west',-450,-545,[.4],'jerusalen-west','jerusalen')
+path('east',-450,-545,[.15,.7],'jerusalen-east','jerusalen')

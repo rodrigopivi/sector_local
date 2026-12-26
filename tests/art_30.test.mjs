@@ -8,6 +8,7 @@ const P=await server.ssrLoadModule('/src/pedestrians.ts')
 const L=await server.ssrLoadModule('/src/residentLooks.ts')
 const M=await server.ssrLoadModule('/src/residents/model.ts')
 const W=await server.ssrLoadModule('/src/residents/wardrobe.ts')
+const {compactGeometry}=await server.ssrLoadModule('/src/compact.ts')
 const {MeshStandardMaterial}=await import('three/webgpu')
 const bin=readFileSync(new URL('../src/residents/residents.bin',import.meta.url))
 const data=M.parse(bin.buffer.slice(bin.byteOffset,bin.byteOffset+bin.byteLength))
@@ -114,21 +115,14 @@ test('materials keep one shared detail texture, also in the copies that story ch
   W.disposeWardrobe();W.disposeWardrobe()
 })
 
-test('the crowd in the game wears the finish, and so do the residents behind ?jerusalen',async()=>{
+test('the crowd in the game wears the finish, and so do the residents of the later streets',async()=>{
   const flags={market:true,west:true}
-  globalThis.location={search:'?play&jerusalen'}
-  const opened=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
-  let Q,compactGeometry
-  try{
-    Q=await opened.ssrLoadModule('/src/pedestrians.ts')
-    ;({compactGeometry}=await opened.ssrLoadModule('/src/compact.ts'))
-  }finally{delete globalThis.location;await opened.close()}
-  const more=Q.crowdSimulation(flags).people.map(p=>p.look)
+  const more=P.crowdSimulation(flags).people.map(p=>p.look)
   assert.equal(more.length,271)
   // Appending people leaves everyone already in town as they were.
   const all=W.castWardrobe(more)
   cast.forEach((_,i)=>assert.deepEqual(all.look(i),wear.look(i)))
-  const crowd=Q.pedestrians({...flags,data})
+  const crowd=P.pedestrians({...flags,data})
   try{
     for(let i=0;i<600 && !crowd.ready;i++)await new Promise(r=>setTimeout(r,20))
     assert.equal(crowd.meshes.filter(Boolean).length,271)

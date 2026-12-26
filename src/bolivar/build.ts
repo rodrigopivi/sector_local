@@ -8,7 +8,6 @@ import {drawStreets,groundGeometry,plot,type End} from '../jerusalen/street'
 import {design} from '../northPilot/build'
 import {house} from '../casaMoral/house'
 import {church as sanAgustin} from '../sanAgustin/church'
-import {openedAgustin,openedBolognesi,openedCruzVerde,openedMarina,openedMoralWest,openedUgarteWest} from './mode'
 import {cutGround} from './ground'
 import {brush} from '../chili/park'
 import {climbLamps,climbWalks,drawClimb} from '../marina/climbs'
@@ -18,19 +17,12 @@ const plain=(w:Wall)=>convent(w)||casa(w)||church(w)||mouth(w)||lot(w)||railed(w
 export const houses=plot('bolivar',walls,()=>undefined,plain)
 // ENV_86. This key keeps equal shop signs at least 25 m apart from Bolognesi to San Agustín.
 const last=houses.slice(0,0)
-for(const [i,h] of houses.entries())if(openedBolognesi&&/^(bolognesi|sucre-2|cruzverde-2|(ugarte|moral|agustin)-marina)/.test(h.street)){
+for(const [i,h] of houses.entries())if(/^(bolognesi|sucre-2|cruzverde-2|(ugarte|moral|agustin)-marina)/.test(h.street)){
   last.push(houses[i]={...h,...design(h.id+'k',h.wall.width,42,h.plan.floors,last.slice(-2),h.plan.floors)})
 }
 const [south,villalba]=closures
-/** Moral goes on down to the river. */
-const down:readonly End[]=[[-269,-195.7,0,1,34,6],[-269,-185.7,0,-1,34,9]]
-/** San Agustín too. */
-const reach=openedCruzVerde?-10:0
-const toRiver:readonly End[]=[[-269+reach,-73.6,0,1,34,3],[-269+reach,-63.7,0,-1,34,7],[-287+reach,-68.6,1,0,13,11]]
-const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],...(openedUgarteWest?[[south.hi,south.at+17,-1,0,34,8]] as const:[]),[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
+const ends:readonly End[]=[[south.lo,south.at+17,1,0,34,5],[south.hi,south.at+17,-1,0,34,8],[(south.lo+south.hi)/2,south.at+35,0,-1,14,13]]
 const past:readonly End[]=[[villalba.lo,villalba.at+17,1,0,34,7],[villalba.hi,villalba.at+17,-1,0,34,4],[(villalba.lo+villalba.hi)/2,villalba.at+35,0,-1,12,11]]
-/** Bolognesi goes on to its bridge. */
-const toBridge:readonly End[]=[[-304,49,0,1,34,6],[-304,58,0,-1,34,4],[-322,53.5,1,0,12,10]]
 /** Buildings of the convent on the map behind Bolívar and Ugarte. */
 const back=[[-160.2,-394.5,19,9],[-158,-381.5,11,15],[-166,-365,6,13],[-155.5,-368.5,8,6],[-154,-360.5,11,6],[-151,-343.5,16,9],[-157,-328,14,8],[-153,-309,17,16],[-162.5,-307,4,18],[-126,-297.8,30,3.6]] as const
 /** Buildings of the convent on the map: middle, width and depth. */
@@ -40,7 +32,7 @@ type Batch=Parameters<NonNullable<Parameters<typeof drawStreets>[4][number]['ext
 /** The convent's wall in short pieces, so its top follows the ground. */
 function enclose(m:Batch,has:(w:Wall)=>boolean,down=0){
   for(const w of walls)if((convent(w)||lot(w))&&has(w)){
-    const n=openedUgarteWest?Math.ceil(w.length/(/-marina$/.test(w.street)?3.6:12)):1,size=w.length/n
+    const n=Math.ceil(w.length/(/-marina$/.test(w.street)?3.6:12)),size=w.length/n
     for(let i=0;i<n;i++){
       const t=(i+.5)/n,x=w.a.x+(w.b.x-w.a.x)*t,z=w.a.z+(w.b.z-w.a.z)*t,y=street(x,z)-down
       m.box(x-.4*w.nx,y+2.1,z-.4*w.nz,w.nx,w.nz,size+.04,4.5,.8,0xc9bfae,'ashlar')
@@ -101,49 +93,38 @@ export function bolivarBuildings(source:MeshStandardMaterial){
   const drawn=drawStreets(source,'Calle Simón Bolívar',houses,walls,[
     {title:'Zela oeste',has:s=>s==='zela-convento',extra:m=>{
       enclose(m,w=>w.street==='zela-convento'||w.street==='bolivar')
-      if(!openedUgarteWest)m.box(south.hi+.4,street(south.hi,south.at)+2.1,south.at+18,-1,0,36,4.5,.8,0xc9bfae,'ashlar')
       blocks(m,inner)
     }},
-    {title:'Simón Bolívar',has:s=>s==='bolivar',...(openedUgarteWest?{}:{ends})},
-    {title:'Zela a Villalba',has:s=>s==='zela-villalba'||s==='villalba-2',...(openedUgarteWest?{}:{ends:past})},
-    ...(openedUgarteWest?[
-      {title:'Bolívar a Ugarte',has:(s:string)=>s==='bolivar-2',...(openedMoralWest?{}:{ends}),extra:(m:Batch)=>{enclose(m,w=>w.street==='bolivar-2');blocks(m,back)}},
-      {title:'Villalba a Ugarte',has:(s:string)=>s==='villalba-3',...(openedMoralWest?{}:{ends:past})},
-      {title:'Ugarte oeste',has:(s:string)=>s==='ugarte-convento'||s==='ugarte-villalba',extra:(m:Batch)=>enclose(m,w=>w.street==='ugarte-convento')},
-    ]:[]),
-    ...(openedMoralWest?[
-      {title:'Bolívar a Moral',has:(s:string)=>s==='bolivar-3',...(openedAgustin?{}:{ends})},
-      {title:'Villalba a Moral',has:(s:string)=>s==='villalba-4',...(openedAgustin?{}:{ends:past})},
-      {title:'Moral oeste',has:(s:string)=>s==='moral-casa'||s==='moral-villalba',...(openedMarina?{}:{ends:down})},
-    ]:[]),
-    ...(openedAgustin?[
-      {title:'Bolívar a San Agustín',has:(s:string)=>s==='bolivar-4'},
-      {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',...(openedCruzVerde?{}:{ends:past}),extra:(m:Batch)=>enclose(m,w=>lot(w)&&w.street==='villalba-5',1.6)},
-      {title:'Calle San Agustín',has:(s:string)=>s==='agustin'},
-      // These do not show from the square.
-      {title:'San Agustín y Sucre',has:(s:string)=>s==='agustin-villalba'||s==='sucre',ends:[...(openedMarina?[]:toRiver),...(openedBolognesi?[]:ends)],extra:convento},
-    ]:[]),
-    ...(openedCruzVerde?[{title:'Cruz Verde',has:(s:string)=>s==='cruzverde',...(openedBolognesi?{}:{ends:past})}]:[]),
-    ...(openedBolognesi?[
-      {title:'Bolognesi a Sucre',has:(s:string)=>s==='bolognesi'},
-      {title:'Sucre a Bolognesi',has:(s:string)=>s==='sucre-2',ends},
-      {title:'Bolognesi a Cruz Verde',has:(s:string)=>s==='bolognesi-2'||s==='cruzverde-2',ends:[...past,...(openedMarina?[]:toBridge)]},
-    ]:[]),
-    ...(openedMarina?[
-      {title:'Ugarte a La Marina',has:(s:string)=>s==='ugarte-marina',extra:(m:Batch)=>drawClimb(m,paint.ugarte,'ugarte')},
-      {title:'Moral a La Marina',has:(s:string)=>s==='moral-marina',extra:(m:Batch)=>drawClimb(m,paint.moral,'moral')},
-      {title:'San Agustín a La Marina',has:(s:string)=>s==='agustin-marina',extra:(m:Batch)=>drawClimb(m,paint.agustin,'agustin')},
-      {title:'Bolognesi a su puente',has:(s:string)=>s==='bolognesi-3',ends:lookouts('bolognesi-3'),extra:(m:Batch)=>footings(m,'bolognesi-3')},
-    ]:[]),
+    {title:'Simón Bolívar',has:s=>s==='bolivar'},
+    {title:'Zela a Villalba',has:s=>s==='zela-villalba'||s==='villalba-2'},
+    {title:'Bolívar a Ugarte',has:(s:string)=>s==='bolivar-2',extra:(m:Batch)=>{enclose(m,w=>w.street==='bolivar-2');blocks(m,back)}},
+    {title:'Villalba a Ugarte',has:(s:string)=>s==='villalba-3'},
+    {title:'Ugarte oeste',has:(s:string)=>s==='ugarte-convento'||s==='ugarte-villalba',extra:(m:Batch)=>enclose(m,w=>w.street==='ugarte-convento')},
+    {title:'Bolívar a Moral',has:(s:string)=>s==='bolivar-3'},
+    {title:'Villalba a Moral',has:(s:string)=>s==='villalba-4'},
+    {title:'Moral oeste',has:(s:string)=>s==='moral-casa'||s==='moral-villalba'},
+    {title:'Bolívar a San Agustín',has:(s:string)=>s==='bolivar-4'},
+    {title:'Villalba a San Agustín',has:(s:string)=>s==='villalba-5',extra:(m:Batch)=>enclose(m,w=>lot(w)&&w.street==='villalba-5',1.6)},
+    {title:'Calle San Agustín',has:(s:string)=>s==='agustin'},
+    // These do not show from the square.
+    {title:'San Agustín y Sucre',has:(s:string)=>s==='agustin-villalba'||s==='sucre',extra:convento},
+    {title:'Cruz Verde',has:(s:string)=>s==='cruzverde'},
+    {title:'Bolognesi a Sucre',has:(s:string)=>s==='bolognesi'},
+    {title:'Sucre a Bolognesi',has:(s:string)=>s==='sucre-2',ends},
+    {title:'Bolognesi a Cruz Verde',has:(s:string)=>s==='bolognesi-2'||s==='cruzverde-2',ends:past},
+    {title:'Ugarte a La Marina',has:(s:string)=>s==='ugarte-marina',extra:(m:Batch)=>drawClimb(m,paint.ugarte,'ugarte')},
+    {title:'Moral a La Marina',has:(s:string)=>s==='moral-marina',extra:(m:Batch)=>drawClimb(m,paint.moral,'moral')},
+    {title:'San Agustín a La Marina',has:(s:string)=>s==='agustin-marina',extra:(m:Batch)=>drawClimb(m,paint.agustin,'agustin')},
+    {title:'Bolognesi a su puente',has:(s:string)=>s==='bolognesi-3',ends:lookouts('bolognesi-3'),extra:(m:Batch)=>footings(m,'bolognesi-3')},
   ],(x,z)=>inside(x,z)?height(x,z):street(x,z),(z,x)=>street(x,z),plain)
   // ENV_88. Lamp posts of the climbs and the lamps under the canopy.
   // Named like the glass of the other streets, so the same drawing rule covers it.
-  if(openedMarina)for(const [way,title] of [['ugarte','Ugarte'],['moral','Moral'],['agustin','San Agustín']] as const)drawn.group.add(paint[way].mesh(`${title} a La Marina glass`,true))
-  return openedMarina?{...drawn,lights:[...drawn.lights,...climbLamps()]}:drawn
+  for(const [way,title] of [['ugarte','Ugarte'],['moral','Moral'],['agustin','San Agustín']] as const)drawn.group.add(paint[way].mesh(`${title} a La Marina glass`,true))
+  return {...drawn,lights:[...drawn.lights,...climbLamps()]}
 }
-export const casaDelMoral=(source:MeshStandardMaterial)=>openedMoralWest?house(source,height):undefined
-export const churchOfSanAgustin=(source:MeshStandardMaterial)=>openedAgustin?sanAgustin(source,{height:(x,z)=>inCourt(x,z)?courtLevel:height(x,z)}):undefined
+export const casaDelMoral=(source:MeshStandardMaterial)=>house(source,height)
+export const churchOfSanAgustin=(source:MeshStandardMaterial)=>sanAgustin(source,{height:(x,z)=>inCourt(x,z)?courtLevel:height(x,z)})
 
 export function bolivarPaving({walks,road}=cutGround()){
-  return {walks:groundGeometry(walks),road:groundGeometry(road),climbs:openedMarina?climbWalks():undefined}
+  return {walks:groundGeometry(walks),road:groundGeometry(road),climbs:climbWalks()}
 }

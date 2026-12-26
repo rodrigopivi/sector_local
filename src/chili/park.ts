@@ -11,8 +11,6 @@ import {clamp01} from '../elevations'
 import {fixtures} from '../fixtureLight'
 import {vegetation} from '../vegetation'
 import {loopWidth,villalbaEnd,west as villalbaWest} from '../villalba/plan'
-import {openedMarina} from '../bolivar/mode'
-import {openedVillalba} from './mode'
 import {avenueHeight,banks,land,lines,mouthOfLoop,near,northEdge,outerWall,outline,parkWall,road,southEdge,widths,within,type Pair} from './layout'
 
 // ---- What both sides of the river share
@@ -355,10 +353,9 @@ export function grove(){
 export type Grove=ReturnType<typeof grove>
 
 // ---- The park
-export const white=0xf3efe6,lawn=0x7a7e50,earth=0xa79b88,asphalt=0x55534f,lawnTint=lawn
+export const white=0xf3efe6,lawn=0x7a7e50,earth=0xa79b88,lawnTint=lawn
 const edge=(()=>{
   const line=banks.find(b=>b.side==='park')!.line
-  if(!openedMarina)return line
   // ENV_87. From the old rail on, src/marina/build.ts has the wall.
   const i=line.findIndex(p=>p[1]<= -482),a=line[i-1]!,b=line[i]!,t=(-482-a[1])/(b[1]-a[1])
   return [[mix(a[0],b[0],t),-482] as Pair,...line.slice(i)]
@@ -371,15 +368,7 @@ const upperX=[over.p[0],-342,-310.4,-305,-256.2]
 const parkRing:Pair[]=[...northSide,[-256,northEdge(-256)],...[...upperX].slice(1,-1).reverse().map((x):Pair=>[x,northEdge(x)]),[above.p[0]+.02,-563.45]]
 /** La Marina goes on to the south as mapped. */
 export const further:readonly Pair[]=beside([[-377.2,-489.3],[-366.1,-402.5],[-364.5,-390]],5.6)
-export const hillEnd=-401
-const hillRing:Pair[]=[...southSide.slice().reverse(),[mix(further[0]![0],further[1]![0],(-hillEnd-489.3)/-86.8),hillEnd],[-252,hillEnd],[-252,southEdge(-252)],...[...upperX].reverse().map((x):Pair=>[x,southEdge(x)])]
-/** A narrow road, closed to the player, climbs between the lawn and the houses. */
-export const ramp:readonly Pair[]=[[-372.6,-505],[-362,-501.5],[-350,-501],[-338,-504],[-326,-509.5],[-314,-516],[-302,-522],[-288,-526.5],[-272,-529.5],[-252,-530.5]]
-const rampLevels=(()=>{
-  const n=40,l=measure(ramp),y=Array.from({length:n+1},(_,i)=>{const {x,z}=along(ramp,i/n*l);return slope(x,z)})
-  for(let k=0;k<60;k++)for(let i=1;i<n;i++)y[i]=(y[i-1]!+y[i+1]!)/2*.6+y[i]!*.4
-  return (s:number)=>{const t=clamp01(s/l)*n,i=Math.min(n-1,Math.floor(t));return mix(y[i]!,y[i+1]!,t-i)}
-})()
+const hillEnd=-401
 /** land(), but beside the bridge the grass climbs slowly along its high walls. */
 export function slope(x:number,z:number){
   const away=24*smooth((-312-x)/40)
@@ -388,19 +377,13 @@ export function slope(x:number,z:number){
   const low=Math.max(.01,E.d-widths.park),flat=Math.max(.01,north?northEdge(x)-z:z-southEdge(x))+away,side=Math.max(.01,north?C.d-widths.connector:-252-x)
   return ((E.y+.1)/low+(road-.05)/flat+(north?C.y-.05:road-.05)/side)/(1/low+1/flat+1/side)
 }
-export function hill(x:number,z:number){
-  if(openedVillalba&&z>=-552&&x>= -374&&z<=-436)return besideLoop(x,z)
-  const y=slope(x,z)
-  if(z<-552||x< -374)return y
-  const {d,s}=toLine(ramp,x,z)
-  return mix(rampLevels(s),y,smooth((d-3.2)/6))
-}
+export const hill=(x:number,z:number)=>z>=-552&&x>= -374&&z<=-436?besideLoop(x,z):slope(x,z)
 
-// ENV_80. With the park road open: the lawn inside it, and the houses on its other side.
+// ENV_80. The lawn inside the park road, and the houses on its other side.
 const deckLine=upperX.map((x):Pair=>[x,southEdge(x)]).filter(([x])=>x<parkWall.at(-1)![0]-1)
 const north=southSide.findIndex(p=>p[1]<mouthOfLoop[0][1])
-export const lawnRing:readonly Pair[]=openedVillalba?[mouthOfLoop[0],...southSide.slice(north),...deckLine,...[...parkWall].reverse()]:hillRing
-const outerRing:readonly Pair[]=openedVillalba?[mouthOfLoop[1],...outerWall,...villalbaWest,[-263.5,-463],[-263.5,hillEnd],[mix(further[0]![0],further[1]![0],(-hillEnd-489.3)/-86.8),hillEnd],...southSide.slice(0,north).filter(p=>p[1]>mouthOfLoop[1][1])]:hillRing
+export const lawnRing:readonly Pair[]=[mouthOfLoop[0],...southSide.slice(north),...deckLine,...[...parkWall].reverse()]
+const outerRing:readonly Pair[]=[mouthOfLoop[1],...outerWall,...villalbaWest,[-263.5,-463],[-263.5,hillEnd],[mix(further[0]![0],further[1]![0],(-hillEnd-489.3)/-86.8),hillEnd],...southSide.slice(0,north).filter(p=>p[1]>mouthOfLoop[1][1])]
 /** Between the streets, each pulls the ground to its own level. */
 function besideLoop(x:number,z:number){
   const E=near('east',x,z),L=near('loop',x,z),park=L.side>0,low=Math.max(.01,E.d-widths.park),lane=Math.max(.01,L.d-(park?loopWidth.park:loopWidth.outer))
@@ -427,7 +410,7 @@ export function balustrade(m:Brush,path:readonly Pair[],level:Level,h:number,gap
 /** The limit of the walkable ground: a low white wall with posts. */
 export function limit(m:Brush,path:readonly Pair[],level:Level,h=.62){
   m.wall(path,(x,z)=>level(x,z)-.7,(x,z)=>level(x,z)+h,.24,white)
-  const l=measure(path),n=Math.round(l/3.4),[end,side]=openedVillalba?[.45,.31]:[.2,.27]
+  const l=measure(path),n=Math.round(l/3.4),[end,side]=[.45,.31]
   for(let i=0;i<=n;i++){const a=along(path,Math.min(l-end,Math.max(end,i/n*l)));pillar(m,a.x+a.tz*side,level(a.x,a.z)-.5,a.z-a.tx*side,a.tx,a.tz,.32,h+.68)}
 }
 /** Small white obelisks, as on the lawn in the photograph. */
@@ -477,10 +460,10 @@ function northPark(m:Brush,g:Grove){
 function upperWalls(m:Brush){
   const level=()=>road+.13
   balustrade(m,[-310.2,-305,-256,-254.7].map((x):Pair=>[x,northEdge(x)]),level,.95,3,1.1)
-  const corner=openedVillalba?parkWall.filter(p=>p[1]<bend):[]
-  balustrade(m,[...corner,...(openedVillalba?[]:[-256.1]),-305,-310.2].map((p):Pair=>typeof p==='number'?[p,southEdge(p)]:p),level,.95,3,1.1)
+  const corner=parkWall.filter(p=>p[1]<bend)
+  balustrade(m,[...corner,-305,-310.2].map((p):Pair=>typeof p==='number'?[p,southEdge(p)]:p),level,.95,3,1.1)
   // Square pillars where the way to the bridge begins.
-  if(openedVillalba)for(const [x,z] of [[-283,southEdge(-283)+.6],[-287.5,southEdge(-287.5)+.6],[-283,northEdge(-283)-.6],[-287.5,northEdge(-287.5)-.6]] as const)pillar(m,x,road-.4,z,1,0,.8,3.5)
+  for(const [x,z] of [[-283,southEdge(-283)+.6],[-287.5,southEdge(-287.5)+.6],[-283,northEdge(-283)-.6],[-287.5,northEdge(-287.5)-.6]] as const)pillar(m,x,road-.4,z,1,0,.8,3.5)
 }
 /** North of this Z the park has a balustrade, south of it a plain low wall. */
 const bend=-533
@@ -518,56 +501,11 @@ function besideThePark(m:Brush,g:Grove){
   const front=row(-492,hillEnd,7.7)
   for(let s=5,i=0;s<measure(front);s+=11,i++){const a=along(front,s);if(south(a.x,a.z)>1)g.tree('round',a.x,hill(a.x,a.z),a.z,4.6+1.4*chance(i+9),i+120,true)}
 }
-function hillside(m:Brush,g:Grove){
-  if(openedVillalba)return besideThePark(m,g)
-  const free=inside(hillRing),path=(x:number,z:number)=>toLine(ramp,x,z).d,half=3.1
-  const above=(x:number,z:number)=>{const s=toLine(ramp,x,z).s,a=along(ramp,s);return (x-a.x)*a.tz-(z-a.z)*a.tx>0}
-  // The pavement at the mouth of the ramp lies over the ground.
-  const low:Level=(x,z)=>hill(x,z)-(free(x,z)<3.2&&Math.hypot(x-ramp[0]![0],z-ramp[0]![1])<8.5?.16:0)
-  m.ground([-376,-252,-552,-498],2,(x,z)=>Math.min(free(x,z)-.05,above(x,z)?path(x,z)-half:-1),hill,lawn,'grass')
-  m.ground([-376,-252,-540,-496],2,(x,z)=>Math.min(free(x,z)-.05,half-path(x,z)),low,asphalt,'road')
-  m.ground([-376,-252,-536,hillEnd],3,(x,z)=>Math.min(free(x,z)-.05,above(x,z)?-1:path(x,z)-half),low,earth,'road')
-  // The limit runs on past the mouth of the ramp as posts.
-  const down=southSide.slice().reverse(),split=toLine(down,ramp[0]![0],ramp[0]![1]).s,total=measure(down)
-  const piece=(a:number,b:number)=>refine(down,1).filter(p=>{const s=toLine(down,...p).s;return s>=a&&s<=b})
-  limit(m,piece(0,split-4),pavement);limit(m,piece(split+4,total),pavement)
-  for(let i=-2;i<=2;i++){const a=along(down,split+i*1.55);pillar(m,a.x+a.tz*.25,pavement(a.x,a.z)-.3,a.z-a.tx*.25,a.tx,a.tz,.3,1.05)}
-  m.wall([[over.p[0]+.1,-547.05],[-357.5,-547.05]],(x,z)=>pavement(x,z)-1,(x,z)=>Math.max(pavement(x,z)+.6,hill(x,z)+.3),.3,white)
-  const mouth=piece(split-4.6,split+8),rows=[.5,1.2,2,2.8,3.6].map(d=>beside(mouth,d)),lip=beside(mouth,-.9)
-  const under=(p:Pair):Point=>[p[0],pavement(...p)-.03,p[1]],top=(p:Pair,by:number):Point=>[p[0],hill(...p)+by,p[1]]
-  for(let i=1;i<mouth.length;i++){
-    const strips=[[under(lip[i-1]!),under(lip[i]!)],[under(mouth[i-1]!),under(mouth[i]!)],...rows.map(row=>[top(row[i-1]!,.03),top(row[i]!,.03)])]
-    strips.slice(1).forEach(([d,c],k)=>m.face([...strips[k]!,c!,d!],0x99938a,'road'))
-  }
-  // White retaining wall on the side of the lawn, as in the photograph.
-  const curb=beside(refine(ramp,3),half).filter(([x])=>x>-368&&x<-262)
-  m.wall(curb,(x,z)=>hill(x,z)-.6,(x,z)=>hill(x,z)+.75,.3,white)
-  for(const [i,z] of [-540.5,-531].entries()){
-    const line=refine([[-262,z],[-300,z+.5],[-330,z+3+i],[-352,z+7+i*3]],3).filter(([x,z])=>free(x,z)>3&&path(x,z)>6&&above(x,z))
-    if(line.length<3)continue
-    if(i)balustrade(m,line.slice().reverse(),hill,.7,3,.6)
-    const l=measure(line)
-    for(let s=2;s<l;s+=4.4){const a=along(line,s),x=a.x+a.tz*1.8,z=a.z-a.tx*1.8;if(!i)obelisk(m,x,hill(x,z),z);else if(Math.round(s/4.4)%3===1)bench(m,x,hill(x,z),z,a.tz,-a.tx)}
-  }
-  const row=(from:number,to:number,by:number):Pair[]=>refine(beside([[-377.2,-489.3],[-366.1,-402.5]],by),4).filter(([,z])=>z>from&&z<to)
-  const clear:Level=(x,z)=>Math.min(free(x,z)-1.2,above(x,z)?-1:path(x,z)-half-1.6)
-  for(const [i,by] of [10.4,26,41.5,57,72.5,88,103].entries()){
-    const line=[...(i?[beside([[-377.2,-489.3],[-366.1,-402.5]],by)[0]!].map(([x,z]):Pair=>[x-5.2,z-40]):[]),...row(-498,hillEnd,by)]
-    terrace(m,line,{seed:20+i*31,ground:hill,left:false,fine:true,clear,deep:i?9.2:10,gaps:.1})
-  }
-  // Houses that look over the ramp onto the lawn.
-  terrace(m,beside(refine(ramp,3),-half-2),{seed:301,ground:hill,left:true,fine:true,deep:8.5,clear:(x,z)=>Math.min(free(x,z)-1,path(x,z)-half-1)})
-  const spots:readonly Spot[]=[['conifer',-339,-541,16],['conifer',-324,-543,18],['conifer',-309,-542,16.5],['conifer',-297,-543.5,17.5],['conifer',-283,-541.5,14.5],['round',-271,-543,7],
-    ['conifer',-345,-514,13],['conifer',-338,-512,15],['round',-354,-512,7],['round',-362,-516,6],['round',-318,-524,6.5],['round',-303,-531,6.5],['round',-284,-534,6],['round',-265,-536,6.5]]
-  plant(g,spots,free,hill,80)
-  const front=row(-498,hillEnd,7.7)
-  for(let s=5,i=0;s<measure(front);s+=11,i++){const a=along(front,s);g.tree('round',a.x,hill(a.x,a.z),a.z,4.6+1.4*chance(i+9),i+120,true)}
-}
 
 export function park(_stone:MeshStandardMaterial):Group{
   const root=new Group(),a=brush(),b=brush(),g=grove(),h=grove()
   root.name='Parque del Puente Grau'
-  northPark(a,g);upperWalls(a);hillside(b,h)
+  northPark(a,g);upperWalls(a);besideThePark(b,h)
   root.add(a.mesh('Parque · césped y muros',true),g.mesh('Parque · árboles',true),b.mesh('Ladera sur · casas inventadas',true),h.mesh('Ladera sur · árboles',true))
   return root
 }
