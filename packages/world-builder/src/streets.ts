@@ -16,6 +16,8 @@ export interface Street {
   readonly road:number
   /** Widths of the left and right sidewalk. 0 for none. */
   readonly walks:readonly [left:number,right:number]
+  /** Other widths further on, in metres along the line. `road` and `walks` hold at its start. Between two places the widths change evenly, and after the last one they stay. */
+  readonly widths?:readonly {readonly at:number,readonly road:number,readonly walks:readonly [left:number,right:number]}[]
   /** Height of the sidewalk above the road. */
   readonly kerb?:number
   readonly surface:string
@@ -56,27 +58,43 @@ const KERB=.14,STEP=.16,RAMP=1.2,CLEAR=.3
 const SHARP=Math.PI/12
 /** One end of a street at a crossing, looking away from it. */
 interface Arm {part:Part,end:0|1,along:XZ,left:number,right:number,road:number,back:number}
-interface Part {id:string,street:Street,line:Line,arms:[Arm|undefined,Arm|undefined]}
+interface Part {id:string,street:Street,line:Line,/** Metres of the street before this part. */first:number,arms:[Arm|undefined,Arm|undefined]}
 const key=(p:LinePoint)=>p.map(v=>Math.round(v/SAME/4)).join()
+
+interface Widths {half:number,walks:readonly [number,number]}
+function widthsAt(street:Street,s:number):Widths {
+  let a={at:0,road:street.road,walks:street.walks}
+  for (const b of street.widths??[]) {
+    if (s<b.at) { const u=(s-a.at)/(b.at-a.at),mix=(p:number,q:number)=>p+(q-p)*u;return {half:mix(a.road,b.road)/2,walks:[mix(a.walks[0],b.walks[0]),mix(a.walks[1],b.walks[1])]} }
+    a=b
+  }
+  return {half:a.road/2,walks:a.walks}
+}
 
 function split(streets:readonly Street[]) {
   const uses=new Map<string,number>(),parts:Part[]=[],nodes=new Map<string,{at:LinePoint,arms:Arm[]}>()
   streets.forEach((s,i)=>{
     const at=pointer(i)
-    line(s.line,at+'/line')
+    const {length}=line(s.line,at+'/line')
     if (!(s.road>0) || !s.walks.every(w=>w>=0)) fail('street',at,'Expected a road and sidewalks of 0 or more metres')
+    s.widths?.forEach((w,k)=>{
+      const where=at+pointer('widths',k)
+      if (!(w.at>(k?s.widths![k-1]!.at:0)+SAME && w.at<=length+SAME)) fail('street',where,`Must lie after the one before it and within the ${length.toFixed(2)} m of the street`)
+      if (!(w.road>0) || w.walks.some((v,n)=>!(v>=0) || v>0!==s.walks[n]!>0)) fail('street',where,'Expected a road, and a sidewalk on the same sides as at the start')
+    })
     for (const k of new Set(s.line.map(key))) uses.set(k,(uses.get(k)??0)+1)
   })
   for (const street of streets) {
     let from=0,n=0
+    const whole=line(street.line)
     street.line.forEach((p,i)=>{
       const last=i===street.line.length-1
       if (i===0 || !(last || uses.get(key(p))!>1)) return
-      const part:Part={id:`${street.id}/${n++}`,street,line:line(street.line.slice(from,i+1)),arms:[undefined,undefined]},half=street.road/2,[l,r]=street.walks
+      const part:Part={id:`${street.id}/${n++}`,street,line:line(street.line.slice(from,i+1)),first:whole.stations[from]!,arms:[undefined,undefined]}
       for (const end of [0,1] as const) {
         const q=end?p:street.line[from]!
         if (!(uses.get(key(q))!>1)) continue
-        const d=part.line.at(end?part.line.length:0).along,arm:Arm={part,end,along:end?[-d[0],-d[1]]:d,left:half+(end?r:l),right:half+(end?l:r),road:half,back:CLEAR}
+        const {half,walks:[l,r]}=widthsAt(street,whole.stations[end?i:from]!),d=part.line.at(end?part.line.length:0).along,arm:Arm={part,end,along:end?[-d[0],-d[1]]:d,left:half+(end?r:l),right:half+(end?l:r),road:half,back:CLEAR}
         part.arms[end]=arm
         const k=key(q),node=nodes.get(k)??{at:q,arms:[]}
         node.arms.push(arm);nodes.set(k,node)
@@ -124,13 +142,14 @@ export function buildStreets(streets:readonly Street[]):StreetPlan {
   const ends=new Map<Arm,{outerLeft:XYZ,kerbLeft:XYZ,kerbRight:XYZ,outerRight:XYZ,left:string,right:string}>()
 
   for (const part of parts) {
-    const {street,line:l,id}=part,half=street.road/2,kerb=street.kerb??KERB,at=pointer(index.get(street.id)!),walk=street.walkSurface??street.surface
-    const start=part.arms[0]?.back??0,stop=l.length-(part.arms[1]?.back??0),first=line(street.line).nearest(l.points[0]![0],l.points[0]![1]).s
+    const {street,line:l,id,first}=part,wide=(s:number)=>widthsAt(street,first+s),kerb=street.kerb??KERB,at=pointer(index.get(street.id)!),walk=street.walkSurface??street.surface
+    const start=part.arms[0]?.back??0,stop=l.length-(part.arms[1]?.back??0)
+    const breaks=(street.widths??[]).map(w=>w.at-first)
     if (stop-start<CLEAR) fail('crossing',at,`${id} is too short for the crossings at its ends, or meets them too sharply`)
     const flights=(street.stairs??[]).map((f,k)=>({from:f.from-first,to:f.to-first,k})).filter(f=>f.to>0 && f.from<l.length).sort((a,b)=>a.from-b.from)
     flights.forEach((f,i)=>{
-      const where=at+pointer('stairs',f.k),turn=l.stations.some(s=>s>f.from+SAME && s<f.to-SAME)
-      if (!(f.to-f.from>SAME) || turn || f.from<start || f.to>stop || (i>0 && f.from<flights[i-1]!.to)) fail('stairs',where,'Must lie on one straight part, apart from crossings and other stairs')
+      const where=at+pointer('stairs',f.k),turn=[...l.stations,...breaks].some(s=>s>f.from+SAME && s<f.to-SAME)
+      if (!(f.to-f.from>SAME) || turn || f.from<start || f.to>stop || (i>0 && f.from<flights[i-1]!.to)) fail('stairs',where,'Must lie on one straight part, apart from crossings, changes of width and other stairs')
     })
     // Stretches of ordinary street between crossings and stairs. The sidewalk comes down to the road at both kinds of ends.
     const stretches=[start,...flights.flatMap(f=>[f.from,f.to]),stop].reduce<[number,number][]>((all,v,i,list)=>i%2?[...all,[list[i-1]!,v]]:all,[])
@@ -140,17 +159,17 @@ export function buildStreets(streets:readonly Street[]):StreetPlan {
       const p=l.at(s)
       return [p.x+p.left[0]*out,p.y,p.z+p.left[1]*out]
     }
-    const [wl,wr]=street.walks,outer:[XYZ[],XYZ[]]=[[],[]]
+    const [wl,wr]=street.walks.map(w=>w>0),outer:[XYZ[],XYZ[]]=[[],[]]
     let before:[string,string]|undefined
     stretches.forEach(([a,b],n)=>{
       const low=[n>0?2:part.arms[0]?1:0,n<stretches.length-1?2:part.arms[1]?1:0] as const,ramp=Math.min(RAMP,(b-a)/2)
-      const stations=[...new Set([a,...low[0]?[a+ramp]:[],...l.stations.filter(s=>s>a+SAME && s<b-SAME),...low[1]?[b-ramp]:[],b])].sort((p,q)=>p-q).filter((s,i,all)=>i===0 || s-all[i-1]!>SAME)
+      const stations=[...new Set([a,...low[0]?[a+ramp]:[],...[...l.stations,...breaks].filter(s=>s>a+SAME && s<b-SAME),...low[1]?[b-ramp]:[],b])].sort((p,q)=>p-q).filter((s,i,all)=>i===0 || s-all[i-1]!>SAME)
       // Sidewalk height above the road at its kerb and at its outer edge.
       const lift=(s:number)=>{
         const near=(end:number,how:number)=>how?Math.min(1,Math.abs(s-end)/ramp):1,u=near(a,low[0]),v=near(b,low[1])
         return {kerb:kerb*Math.min(u,v),outer:kerb*Math.min(low[0]===2?u:1,low[1]===2?v:1)}
       }
-      const rows=stations.map(s=>{const h=lift(s);return {s,kl:side(s,half),kr:side(s,-half),ol:raise(side(s,half+wl),h.outer),or:raise(side(s,-half-wr),h.outer),up:h.kerb}})
+      const rows=stations.map(s=>{const h=lift(s),{half,walks:[l,r]}=wide(s);return {s,kl:side(s,half),kr:side(s,-half),ol:raise(side(s,half+l),h.outer),or:raise(side(s,-half-r),h.outer),up:h.kerb,half,walks:[l,r] as const}})
       rows.slice(1).forEach((q,i)=>{
         const p=rows[i]!
         quad(floors,street.id+'/road',street.surface,p.kr,q.kr,q.kl,p.kl)
@@ -159,14 +178,14 @@ export function buildStreets(streets:readonly Street[]):StreetPlan {
       })
       const lane=(r:typeof rows[number],s:0|1):XYZ=>s ? wr?middle(raise(r.kr,r.up),r.or):middle(r.kr,middle(r.kl,r.kr)) : wl?middle(raise(r.kl,r.up),r.ol):middle(r.kl,middle(r.kl,r.kr))
       const made=([0,1] as const).map(s=>{
-        const width=street.walks[s],name=s?'right':'left',from=node(`${id}/${name}/${n}a`,lane(rows[0]!,s)),to=node(`${id}/${name}/${n}b`,lane(rows.at(-1)!,s))
+        const width=Math.min(...rows.map(r=>r.walks[s])),half=Math.min(...rows.map(r=>r.half)),name=s?'right':'left',from=node(`${id}/${name}/${n}a`,lane(rows[0]!,s)),to=node(`${id}/${name}/${n}b`,lane(rows.at(-1)!,s))
         ways.push({from,to,kind:width?'walk':'road',width:width||half,length:rows.slice(1).reduce((sum,q,i)=>sum+flat(lane(rows[i]!,s),lane(q,s)),0)})
         return [from,to] as const
       })
       outer[0].push(...rows.map(r=>wl?r.ol:r.kl));outer[1].push(...rows.map(r=>wr?r.or:r.kr))
       if (before) {
         const f=flights[n-1]!
-        for (const s of [0,1] as const) ways.push({from:before[s],to:made[s]![0],kind:'stairs',width:half+street.walks[s],length:f.to-f.from})
+        for (const s of [0,1] as const) ways.push({from:before[s],to:made[s]![0],kind:'stairs',width:Math.min(...[f.from,f.to].map(v=>{const w=wide(v);return w.half+w.walks[s]})),length:f.to-f.from})
       }
       before=[made[0]![1],made[1]![1]]
       for (const [arm,r,k] of [[n===0?part.arms[0]:undefined,rows[0]!,0],[n===stretches.length-1?part.arms[1]:undefined,rows.at(-1)!,1]] as const) if (arm)
@@ -175,16 +194,16 @@ export function buildStreets(streets:readonly Street[]):StreetPlan {
     })
     for (const f of flights) {
       const y0=l.at(f.from).y,rise=l.at(f.to).y-y0,count=Math.max(1,Math.round(Math.abs(rise)/STEP)),name=`${street.id}/stairs/${f.k}`
-      const level=(s:number,out:number,y:number):XYZ=>{const p=side(s,out);return [p[0],y,p[2]]},L=half+wl,R=-half-wr
+      const level=(s:number,out:number,y:number):XYZ=>{const p=side(s,out);return [p[0],y,p[2]]},L=(s:number)=>{const w=wide(s);return w.half+w.walks[0]},R=(s:number)=>{const w=wide(s);return -w.half-w.walks[1]}
       // Rising steps begin with a front, falling ones end with it, so both directions give the same stairs.
       for (let k=0;k<count;k++) {
         const s=f.from+(f.to-f.from)*k/count,e=f.from+(f.to-f.from)*(k+1)/count,y=y0+rise*(k+(rise>0?1:0))/count,front=rise>0?s:e
-        quad(floors,name,street.surface,level(s,R,y),level(e,R,y),level(e,L,y),level(s,L,y))
+        quad(floors,name,street.surface,level(s,R(s),y),level(e,R(e),y),level(e,L(e),y),level(s,L(s),y))
         const low=y-Math.abs(rise)/count
-        if (rise>0) quad(faces,name,street.surface,level(front,L,low),level(front,R,low),level(front,R,y),level(front,L,y))
-        else quad(faces,name,street.surface,level(front,R,low),level(front,L,low),level(front,L,y),level(front,R,y))
+        if (rise>0) quad(faces,name,street.surface,level(front,L(front),low),level(front,R(front),low),level(front,R(front),y),level(front,L(front),y))
+        else quad(faces,name,street.surface,level(front,R(front),low),level(front,L(front),low),level(front,L(front),y),level(front,R(front),y))
       }
-      for (const s of [0,1] as const) outer[s].push(level(f.from,s?R:L,y0),level(f.to,s?R:L,y0+rise))
+      for (const s of [0,1] as const) outer[s].push(level(f.from,(s?R:L)(f.from),y0),level(f.to,(s?R:L)(f.to),y0+rise))
     }
     const order=(list:readonly XYZ[])=>[...new Map(list.map(p=>[String(snapPoint(p)),snapPoint(p)])).values()].map(p=>({p,s:l.nearest(p[0],p[2]).s})).sort((a,b)=>a.s-b.s).map(e=>e.p)
     edges.push({id:id+'/left',street:street.id,side:'left',points:order(outer[0])},{id:id+'/right',street:street.id,side:'right',points:order(outer[1])})
