@@ -56,6 +56,8 @@ export interface CutOptions {
   readonly least?:number
   /** Depths to try, the best first. The last is the least. */
   readonly depths?:readonly number[]
+  /** A front that strays less than this many metres from a straight line, also in height, becomes one straight wall. */
+  readonly flat?:number
   readonly reserved?:readonly Reserved[]
   readonly set?:readonly SetLot[]
 }
@@ -127,8 +129,15 @@ function outline(t:Track,from:number,to:number,depth:number,follow=false):XZ[] {
   return [...line.map(p=>[p[0],p[2]] as XZ),...back.reverse()]
 }
 
+/** A front in a gentle bend as one straight wall. The ends of the lot stay, so it still touches its neighbours. */
+function straighten(front:readonly XYZ[],ring:readonly XZ[],flat:number) {
+  const n=front.length,a=front[0]!,b=front[n-1]!,dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)
+  if (n<3 || front.some(p=>{const u=((p[0]-a[0])*dx+(p[2]-a[2])*dz)/l/l;return Math.abs((p[0]-a[0])*dz-(p[2]-a[2])*dx)/l>=flat || Math.abs(p[1]-a[1]-(b[1]-a[1])*u)>=flat})) return {front,ring}
+  return {front:[a,b],ring:[ring[0]!,ring[n-1]!,ring[n]!,ring[2*n-1]!]}
+}
+
 /** Lots along the sides of a block, in the order of the sides. A corner belongs to the side that comes first. */
-export function cutLots(block:Block,{width=10,least=6,depths=[14,11,8,5],reserved=[],set=[]}:CutOptions={}):Lots {
+export function cutLots(block:Block,{width=10,least=6,depths=[14,11,8,5],flat=0,reserved=[],set=[]}:CutOptions={}):Lots {
   if (!(width>=least && least>0) || !depths.length || depths.some((d,i)=>!(d>0) || (i>0 && d>=depths[i-1]!))) fail('lots','','Expected a width of at least the least one, and falling depths')
   const land:Area={ring:block.ring},tracks=new Map(block.sides.map((s,i,all)=>[s.id,all.length>1?track(s.points,all.at(i-1)!.points,all[(i+1)%all.length]!.points):track(s.points,s.beside?.[0]&&[s.beside[0],s.points[0]!],s.beside?.[1]&&[s.points.at(-1)!,s.beside[1]])])),lots:CutLot[]=[],conflicts:Conflict[]=[],gaps:Gap[]=[],taken:Area[]=[]
   reserved.forEach((r,i)=>{
@@ -150,7 +159,7 @@ export function cutLots(block:Block,{width=10,least=6,depths=[14,11,8,5],reserve
     if (!fits(ring)) say('leaves the block')
     reserved.forEach(r=>{ const both=overlap(lot,r);if (both>FREE) say(`takes ${both.toFixed(1)} m² of ${r.id} (${r.source})`) })
     lots.forEach(o=>{ const both=overlap(lot,o);if (both>FREE) say(`takes ${both.toFixed(1)} m² of ${o.id} (${o.source})`) })
-    lots.push({id:l.id,side:l.side,from:l.from,to:l.to,depth:l.depth,front:line,ring,source:l.source});taken.push(lot)
+    lots.push({id:l.id,side:l.side,from:l.from,to:l.to,depth:l.depth,...straighten(line,ring,flat),source:l.source});taken.push(lot)
   })
   const shallow=depths.at(-1)!
   for (const {id} of block.sides) {
@@ -175,7 +184,7 @@ export function cutLots(block:Block,{width=10,least=6,depths=[14,11,8,5],reserve
         for (const [depth,follow] of depths.flatMap(d=>from<SAME || t.length-to<SAME ? [[d,true],[d,false]] as const : [[d,false]] as const)) {
           const ring=outline(t,from,to,depth,follow),lot:Area={ring}
           if (!simple(ring) || areaOfArea(lot)-overlap(lot,land)>FREE || taken.some(o=>overlap(lot,o)>FREE)) continue
-          lots.push({id:`${id}/${Math.round(from*1000)}`,side:id,from,to,depth,front:line,ring});taken.push(lot);done=true
+          lots.push({id:`${id}/${Math.round(from*1000)}`,side:id,from,to,depth,...straighten(line,ring,flat)});taken.push(lot);done=true
           break
         }
         if (done) continue

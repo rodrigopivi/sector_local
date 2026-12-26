@@ -26,21 +26,22 @@ function dressed(h:PlacedHouse,street:string,a:XYZ,b:XYZ,left:boolean,right:bool
 export function housesOf({plan,lots,houses}:World):House[]{
   const placed=new Map(houses.map(h=>[h.id,h])),corners=plan.crossings.flatMap(c=>c.corners)
   return plan.edges.flatMap(edge=>{
+    // From the left as seen from the street, like the walls of a lot.
     const row=lots.filter(l=>l.side===edge.id).sort((a,b)=>a.from-b.from)
-    if(!row.length)return []
-    // Seen from the street a row runs from left to right against its line.
     const face=(l:CutLot)=>{const w=placed.get(l.id)!.walls;return [w[0]!.left,w.at(-1)!.right] as const}
-    const facing=[...row].reverse(),out:House[]=[]
+    const out:House[]=[]
     /** The corner lot of the other street reaches along this one. Its front here ends where the first house begins. */
     const flank=(first:boolean)=>{
-      const near=first?face(facing[0]!)[0]:face(facing.at(-1)!)[1],c=corners.filter(c=>[c.leaves,c.arrives].some(e=>e.edge===edge.id)).sort((p,q)=>flat(p.at,near)-flat(q.at,near))[0]
-      if(!c||flat(c.at,near)<1||flat(c.at,near)>16)return undefined
+      const tip=edge.points.at((edge.side==='left')===first?0:-1)!,back=edge.points.at((edge.side==='left')===first?-1:0)!
+      // Without a house of its own the whole piece belongs to the corner house.
+      const near=!row.length?back:first?face(row[0]!)[0]:face(row.at(-1)!)[1],c=corners.filter(c=>[c.leaves,c.arrives].some(e=>e.edge===edge.id)).sort((p,q)=>flat(p.at,tip)-flat(q.at,tip))[0]
+      if(!c||flat(c.at,tip)>12||flat(c.at,near)<1||flat(c.at,near)>16)return undefined
       const other=c.leaves.edge===edge.id?c.arrives.edge:c.leaves.edge,owner=lots.find(l=>l.side===other&&l.front.some(p=>flat(p,c.at)<.05)),h=owner&&placed.get(owner.id)
       return h&&dressed(h,edge.street,first?c.at:near,first?near:c.at,first,!first,'/flank')
     }
     const before=flank(true),after=flank(false)
     if(before)out.push(before)
-    facing.forEach((l,i)=>out.push(dressed(placed.get(l.id)!,edge.street,...face(l),i===0&&!before,i===facing.length-1&&!after)))
+    row.forEach((l,i)=>out.push(dressed(placed.get(l.id)!,edge.street,...face(l),i===0&&!before,i===row.length-1&&!after)))
     if(after)out.push(after)
     return out
   })

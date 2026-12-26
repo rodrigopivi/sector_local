@@ -76,6 +76,7 @@ ground(12,-30)   // {y, slope, error, filled}, or undefined where nothing is kno
 - Known things that disagree with each other or with a street are listed as `conflicts`. Nothing is cut to fit.
 - Two neighbours share the direction of their border, also in a bend. A corner lot runs along the other street.
 - A row `along` an open street ends where its crossing begins. With `"corners":true` it reaches the corner, as the lots of a block do.
+- A bend splits a front into walls, and a style needs one wide enough. `"flat":0.15` in a row makes a front straight that strays less than 15 cm.
 - Check `gaps` after a change. A lot that fits nowhere is left out and named there. Ground of a landmark is not listed.
 - A corner belongs to the side that comes first. Change the order of `sides` to change it.
 

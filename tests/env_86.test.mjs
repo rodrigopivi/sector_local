@@ -39,8 +39,8 @@ test('a bicycle rides the loop both ways',()=>{
 })
 test('both sidewalks lead from the plaza to Cruz Verde, and rails close the streets that go on',()=>{
   const ids=exits.map(e=>e.id)
-  // Sucre goes on since GEN_59.
-  assert.ok(!ids.includes('sucre-palacio'))
+  // Both go on since GEN_59.
+  assert.ok(!ids.includes('sucre-palacio')&&!ids.includes('cruz-verde-palacio'))
   assert.ok(!ids.includes('cruz-verde-bolognesi')&&!ids.includes('sucre-bolognesi')&&!exits.some(e=>e.axis==='x'&&e.at===-64))
   for(const path of [[[-58,58.9],[-80,59.3],[-114,59],[-150,57.6],[-171,57.4],[-184,57],[-250,56.8]],[[-68,45],[-76,49.8],[-100,51.4],[-150,51],[-174,51.2],[-184,50.2],[-205,50.5],[-266,50.4]]]){
     const w=t.createTraversal(bays,floor,{x:path[0][0],z:path[0][1]})

@@ -26,7 +26,7 @@ export const worldKinds:readonly Kind[]=[
   {kind:'site',fields:{use:{need:true,rule:{enum:['landmark','access','building']}},ring:{need:true,rule:ring},holes:{rule:list(ring,1,50)},basis:{need:true,rule:basis},source:{need:true,rule:text()}}},
   // How lots are cut. Without `along` it holds for every block. With it, for a street that closes no block: one side of one part, or all that `part` and `side` leave open.
   // `corners`: a row along an open street reaches the corners of its street, as blocks always do. `apart`: two houses side by side differ in style, or else in wall.
-  {kind:'row',fields:{along:{rule:object({street:text(64),part:int(0,999),side:{enum:['left','right']}},['street'])},width:{rule:num(2,200)},least:{rule:num(1,200)},depths:{rule:list(num(1,200),1,20)},corners:{rule:{enum:[true,false]}},apart:{rule:{enum:[true,false]}},styles:{need:true,rule:list(text(64),1,50)}},
+  {kind:'row',fields:{along:{rule:object({street:text(64),part:int(0,999),side:{enum:['left','right']}},['street'])},width:{rule:num(2,200)},least:{rule:num(1,200)},depths:{rule:list(num(1,200),1,20)},flat:{rule:num(0,1)},corners:{rule:{enum:[true,false]}},apart:{rule:{enum:[true,false]}},styles:{need:true,rule:list(text(64),1,50)}},
     needs:r=>[...(r.styles as string[]).map((id,i)=>({at:'/styles/'+i,id,kinds:['style']})),...r.along?[{at:'/along/street',id:(r.along as {street:string}).street,kinds:['street']}]:[]]},
   // A lot in a place of the author's choice. `side` is street/part/left or right.
   {kind:'lot',fields:{side:{need:true,rule:text(100)},from:{need:true,rule:num(0,100000)},to:{need:true,rule:num(0,100000)},depth:{need:true,rule:num(1,200)},basis:{need:true,rule:basis},source:{need:true,rule:text()}},needs:r=>[{at:'/side',id:str(r.side),kinds:['street'],inside:true}]},
@@ -108,7 +108,7 @@ export function buildWorld(pack:Pack,{sector=64}:WorldOptions={}):{readonly worl
     const mine=set.filter(e=>block.sides.some(s=>s.id===e.record.side)),near=reserved.map((r,i)=>({r,e:sites[i]!})).filter(({r})=>overlap(r,{ring:block.ring})>0)
     // Rows on open land may meet each other. What was cut before stays.
     const before=lots.filter(l=>overlap(l.lot,{ring:block.ring})>0).map((l):Reserved=>({id:l.lot.id,kind:'building',source:'cut before',ring:l.lot.ring}))
-    const options:CutOptions={...row.width===undefined?{}:{width:row.width},...row.least===undefined?{}:{least:row.least},...row.depths?{depths:row.depths}:{},reserved:[...near.map(n=>n.r),...before],set:mine.map(e=>e.record as unknown as SetLot)}
+    const options:CutOptions={...row.width===undefined?{}:{width:row.width},...row.least===undefined?{}:{least:row.least},...row.depths?{depths:row.depths}:{},...row.flat===undefined?{}:{flat:row.flat},reserved:[...near.map(n=>n.r),...before],set:mine.map(e=>e.record as unknown as SetLot)}
     const result=placed(mine,'/set',()=>cutLots(block,options))
     if (!result) continue
     lots.push(...result.lots.map(lot=>({lot,row})));gaps.push(...result.gaps);conflicts.push(...result.conflicts.filter(c=>!before.some(b=>b.id===c.id || b.id===c.with)))

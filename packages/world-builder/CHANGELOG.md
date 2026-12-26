@@ -12,5 +12,5 @@ First contents:
 - Houses from styles, placed on falling streets.
 - Finished shapes as plain arrays.
 - `buildWorld`: a town from JSON records.
-- Streets that change their widths, rows that reach their corners, neighbours that differ, and a list of `gaps`. All but `gaps` must be asked for, so older files give the same town.
+- Streets that change their widths, rows that reach their corners, neighbours that differ, fronts that ignore a gentle bend, one row for a whole street, names of streets, and a list of `gaps`. All but `gaps` must be asked for, so older files give the same town.
 - The example also runs by itself in folders whose path has a space or a link.
