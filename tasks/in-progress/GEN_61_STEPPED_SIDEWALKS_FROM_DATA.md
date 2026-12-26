@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_60, ENV_88
 Priority: optional
-Owner: unassigned
+Owner: claude
 Writes: content/streets, src/dataStreets, src/marina/plan.ts, src/paving/steps.ts, tests, tasks/evidence/GEN_61
 Blocked by: none
 
