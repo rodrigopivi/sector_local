@@ -147,14 +147,22 @@ def aisles():
             rod(x+s*2.12, 6.94, -11.49, .35, .24, gold)
         central = x == 0
         box(x, 4.12, -11.52, 3.75, 5.89, .29, ivory)
-        box(x, 3.73, -11.31, 1.87, 3.31, .16, 0x946637)
+        # Extrude the entire niche back once. A full disc over a rectangle
+        # would put two faces at the same depth below the springing line.
+        back = [(-.935,2.075),(.935,2.075)]
+        back.extend((.935*cos(i*pi/12),5.36+.93*sin(i*pi/12)) for i in range(13))
+        recess = panel(back,.16,'Arched recess')
+        # Share the chord at the springing line so shading on the curved
+        # crown cannot interpolate diagonally across the whole recess.
+        n = len(back)
+        recess.faces[1:2] = [(n,n+1,n+2,2*n-1),tuple(range(n+2,2*n))]
+        put(recess,x,0,-11.31,0x946637)
         for t in sides:
             rod(x+t*.89, 3.97, -11.18, .087, 2.94, gold)
         put(ring(.271,.019,5,24),x,3.985,-11.14,gold)
         for j in range(17):
             put(cylinder(.004,.024,.37+.125*(j%2),4).translate(0,.517,0).rotateZ((j-8)*pi/16),
                 x,3.99,-11.141,gold)
-        put(cylinder(.93, .93, .14, 24).rotateX(pi/2), x, 5.36, -11.3, 0x946637)
         for r in [1, 1.13, 1.58]:
             put(ring(r, .065, 6, 24, pi), x, 5.36, -11.16, cream)
         for t in sides:
