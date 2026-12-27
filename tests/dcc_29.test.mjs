@@ -26,6 +26,7 @@ test('all four nave finishes are indexed copies of the Blender meshes',()=>{
       assert.equal(index.length%6,0)
       assert.ok(p.places.length>0&&p.places.length%3===0&&p.places.every(Number.isSafeInteger))
       for(let i=0;i<index.length;i+=2)assert.ok(index.readUInt16LE(i)<corners.length/15)
+      assert.equal(Buffer.from(p.sky,'base64').length,corners.length/15*p.places.length/3)
       vertices+=corners.length/15*(p.places.length/3)
       indices+=index.length/2*(p.places.length/3)
     }
@@ -36,7 +37,20 @@ test('all four nave finishes are indexed copies of the Blender meshes',()=>{
     for(const a of [g.index,...Object.values(g.attributes)])bytes+=a.array.byteLength
   }
   assert.ok(parts.every(p=>Number.isInteger(p.batch)&&p.batch>=0&&p.batch<4))
-  assert.ok(triangles<=320000&&bytes<15000000&&raw.length<1500000)
+  // Includes sculptural detail, per-placement exposure and second UVs for the relief.
+  assert.ok(triangles<400000)
+  assert.ok(bytes<22000000)
+  assert.ok(raw.length<2800000)
+  assert.ok(stone.geometry.attributes.uv1.array.every(Number.isFinite))
+})
+
+test('the great lamp clears visitors and the pulpit stays beside the pier',()=>{
+  const up=(m,x,z)=>new Raycaster(new Vector3(x,2.1,z-12),new Vector3(0,1,0))
+    .intersectObject(m)[0]?.point.y
+  const lamp=up(stone,0,0)
+  assert.ok(lamp>6&&lamp<7)
+  const pulpit=up(wood,20,3.31)
+  assert.ok(pulpit>2.1&&pulpit<3)
 })
 
 test('the interior fits the standing exterior and keeps pew seats and pendant reflections aligned',()=>{

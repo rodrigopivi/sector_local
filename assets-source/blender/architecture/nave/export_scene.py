@@ -6,6 +6,46 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+
+def occluders(objects):
+    points, faces = [], []
+    for obj in objects:
+        mesh = obj.data
+        offset = len(points)
+        points.extend(v.co+obj.location for v in mesh.vertices)
+        faces.extend(tuple(offset+i for i in tri.vertices) for tri in mesh.loop_triangles)
+    return BVHTree.FromPolygons(points, faces, all_triangles=True)
+
+
+# A short fixed stencil keeps the ambient shadows deterministic on re-export.
+directions = [Vector((x,y,z)).normalized() for x in (-1,0,1) for y in (-1,0,1)
+              for z in (-1,0,1) if x or y or z]
+
+
+def exposure(tree, part):
+    samples = bytearray()
+    corners = [(Vector((x,-z,y))*.0001, Vector((a,-c,b)).normalized())
+               for x,y,z,a,b,c in struct.iter_unpack('<iiibbb',base64.b64decode(part['corners']))]
+    places = part['places']
+    for x,y,z in zip(places[::3],places[1::3],places[2::3]):
+        offset = Vector((x,-z,y))*.0001
+        for point,n in corners:
+            origin = point+offset+n*.009
+            total, dark = 0,0
+            for d in directions:
+                weight = n.dot(d)
+                if weight < .14:
+                    continue
+                total += weight
+                distance = tree.ray_cast(origin,d,1.36)[3]
+                if distance is not None:
+                    dark += weight*(1-distance/1.36)
+            samples.append(round(255*(1-dark/max(.01,total))))
+    return encode(samples)
+
 
 
 def encode(raw):
@@ -44,6 +84,9 @@ def export(path):
             parts[mesh] = shape(mesh)
         x, y, z = obj.location
         parts[mesh]['places'].extend(round(v*10000) for v in (x, z, -y))
+    tree = occluders(o for o in bpy.context.scene.objects if o.type == 'MESH')
+    for part in parts.values():
+        part['sky'] = exposure(tree, part)
     path.write_text('[\n'+',\n'.join(json.dumps(p, separators=(',', ':')) for p in parts.values())+'\n]\n')
     print('Nave:', len(parts), 'linked meshes,', len(bpy.context.scene.objects), 'pieces')
 

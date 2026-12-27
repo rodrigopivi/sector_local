@@ -5,8 +5,8 @@ from math import pi, sin, cos, ceil
 import bpy
 from mathutils import Matrix, Vector
 
-cream, stone, gold, ochre = 0xfff1d7, 0xdea976, 0xf2af46, 0xbb7731
-walnut, trim, shadow, ivory = 0x68311b, 0x994c27, 0x241310, 0xfff4dc
+cream, stone, gold, ochre = 0xfff1d7, 0xe9b478, 0xefbe69, 0xa57a47
+walnut, trim, shadow, ivory = 0x492e21, 0x79513a, 0x241310, 0xfff4dc
 sides = (-1, 1)
 plaster, timber, tile, pipes = range(4)
 
