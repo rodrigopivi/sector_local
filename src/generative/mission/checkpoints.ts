@@ -6,8 +6,8 @@ export type StoragePort = Pick<Storage, 'getItem' | 'setItem'>
 
 // Migration is opt-in for an explicitly reviewed compatible prefix only.
 export type Compatible = {version: number, ids: readonly string[]}
-export function checkpoints(c: Campaign, storage?: StoragePort, compatible?: Compatible) {
-  const key = 'sector-zone.campaign.v1.' + c.cityId
+export function checkpoints(c: Campaign, storage?: StoragePort, compatible?: Compatible,
+  key = 'sector-zone.campaign.v1.' + c.cityId) {
   let status: 'memory' | 'saved' | 'protected' = storage ? 'saved' : 'memory'
   let completed: readonly Completion[] = Object.freeze([])
   let raw: string | null = null

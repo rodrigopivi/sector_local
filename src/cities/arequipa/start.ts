@@ -24,9 +24,13 @@ import { arrive, prepareTraffic, streetWarmup } from '../../gradualDraws'
 import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
 
-export const entry:CityEntry={catalog:installed,ground:groundSampler,start}
+type Launch={walk:boolean,opening?:()=>Promise<typeof import('./opening')>}
 
-async function start({renderer,status,spawn,params}:CityContext) {
+export function createEntry(launch:Launch):CityEntry{
+  return {catalog:installed,ground:groundSampler,start:context=>start(context,launch)}
+}
+
+async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,opening}:Launch) {
   document.body.classList.add('plaza')
   localize(en=>{document.querySelector('main p')!.textContent=en?'Arequipa · Peru':'Arequipa · Perú'})
   whenLost(renderer,()=>fallback(text('El dispositivo detuvo los gráficos. Recarga para seguir jugando.','Your device stopped the graphics. Reload to keep playing.')))
@@ -248,18 +252,18 @@ async function start({renderer,status,spawn,params}:CityContext) {
     lastX=near.x;lastZ=near.z
     return {x:near.x,z:near.z,speed}
   }
-  const requested=params.get('campaign')==='opening'
+  const requested=!!opening
   let session:Awaited<ReturnType<typeof import('./opening').mountOpening>>['scene']|undefined
-  if(requested){
+  if(opening){
     try{
-      const {mountOpening}=await import('./opening')
+      const {mountOpening}=await opening()
       session=(await mountOpening(walk,lighting,params,spawn,{camera,scene,residents,flocks,data:()=>residentData})).scene
     }catch(error){
       console.warn('Campaña',error)
       fallback(text('Campaña no disponible.','Campaign unavailable.'))
     }
   }
-  if((requested||params.has('play'))&&!walk.feet)walk.toggleWalk()
+  if(beginWalk&&!walk.feet)walk.toggleWalk()
 
   // CORE_49. The page says that the player walks only when the game runs, at the end of this function.
   document.body.classList.remove('walking')

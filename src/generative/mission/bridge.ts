@@ -10,10 +10,10 @@ type Run = {
   clean: boolean
 }
 
-export function campaign(input: unknown, storage?: StoragePort, compatible?: Compatible) {
+export function campaign(input: unknown, storage?: StoragePort, compatible?: Compatible, saveKey?: string) {
   const config = compileCampaign(input)
   const stages = config.missions.map(steps)
-  const store = checkpoints(config, storage, compatible)
+  const store = checkpoints(config, storage, compatible, saveKey)
   let run: Run | undefined
   let busy = false
 
