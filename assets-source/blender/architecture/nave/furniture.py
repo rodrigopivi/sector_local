@@ -4,12 +4,12 @@ from geometry import (Shape, grid, cylinder, put, rod, ring, box, sphere, bead, 
                       cream, ivory, trim, walnut, sides, gold, shadow, ochre, section, arch)
 
 
-def panel(profile, depth):
+def panel(profile, depth, name='Routed pew end'):
     n = len(profile)
     points = [(x,y,t*depth/2) for t in sides for x,y in profile]
     faces = [tuple(reversed(range(n))),tuple(range(n,2*n))]
     faces.extend((i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n))
-    return Shape('Routed pew end',points,faces)
+    return Shape(name,points,faces)
 
 
 def turned(profile,n=16,folds=0):
@@ -131,8 +131,10 @@ def retable():
     # Open arch under the pitched roof and recessed gilded shrine.
     box(41.74,5.63,0,.16,4.6,3.49,0xd19743)
     for t in sides:
-        box(40.88,7.38,t*1.85,2.45,1.63,.89,marble)
-        box(40.88,5.41,t*1.85,2.45,4.14,.79,marble)
+        # One stepped profile keeps the wider cap and shaft on a single face.
+        shoulder = [(-.395,3.34),(.395,3.34),(.395,6.565),(.445,6.565),
+                    (.445,8.195),(-.445,8.195),(-.445,6.565),(-.395,6.565)]
+        put(panel(shoulder,2.45,'Arch shoulder').rotateY(pi/2),40.88,0,t*1.85,marble)
         for d in (1.54,2.038):
             put(turned([(3.38,.28),(3.68,.28),(3.79,.214),(3.84,.24),(3.9,.16),
                         (6.2,.149),(6.31,.198),(6.46,.268),(6.54,.279)],24,.06),
