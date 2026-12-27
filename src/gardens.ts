@@ -1,9 +1,10 @@
 import {broadleaf,tintedPart} from './broadleaf'
-import { turf, vegetation } from './vegetation'
+import { fountainTurf,raisedTurf } from './turf'
+import { turf, plazaTurf, vegetation } from './vegetation'
 import { slabPaving, slabSpan } from './stone'
 import {
   BoxGeometry, BufferGeometry, Color, CylinderGeometry,
-  Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, LatheGeometry,
+  Group, InstancedMesh, LatheGeometry,
   Mesh, MeshStandardMaterial, Object3D, PlaneGeometry, RepeatWrapping, Shape,
   ShapeGeometry, SphereGeometry, SRGBColorSpace, TextureLoader, TorusGeometry,
   Vector2,
@@ -13,7 +14,7 @@ import plan from '../tasks/evidence/REF_01/plan.json'
 import barkFile from '../assets/runtime/bark.jpg'
 import grassFile from '../assets/runtime/grass.jpg'
 import { leafTexture } from './leafTexture'
-import { palms,trees,benches,lamps,planters,posts,chains,links,roses as roseSpots,palmBend,palmSpread,grassEdge,type Spot } from './gardenLayout'
+import { palms,trees,benches,lamps,planters,posts,chains,links,roses as roseSpots,palmBend,palmSpread,type Spot } from './gardenLayout'
 export type { Spot } from './gardenLayout'
 
 const tau=Math.PI*2
@@ -47,32 +48,15 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     root.add(mesh)
   }
   ground(plan.plaza[23811932],.055,slabSpan,pavement)
-  for(const points of Object.values(plan.lawns))ground(points,.23,2,lawn)
-  // One continuous mesh from the turf to the pavement, including the
-  // uneven fringe. Keep planar UVs across the slope and the top.
-  const xyz:number[]=[],uv:number[]=[],indices:number[]=[]
-  const segments=480,center=segments*4*3
-  for(let side=0;side<4;side++){
-    for(let i=0;i<segments;i++){
-      const {base,root,tip}=grassEdge(side,i,segments)
-      const j=xyz.length/3,k=(j+3)%center
-      for(const point of [base,root,tip]){
-        xyz.push(...point)
-        uv.push(point[0]!/2,-point[2]!/2)
-      }
-      indices.push(j,j+1,k,k,j+1,k+1,j+1,k+1,j+2,center,k+1,j+1)
-    }
+  const {surface,wet}=plazaTurf(grass)
+  function bed(geometry:BufferGeometry,height:number){
+    const mesh=new Mesh(geometry,surface)
+    mesh.position.y=height
+    mesh.receiveShadow=true
+    root.add(mesh)
   }
-  xyz.push(0,.093,0)
-  uv.push(0,0)
-  const turfGeometry=new BufferGeometry()
-  turfGeometry.setAttribute('position',new Float32BufferAttribute(xyz,3))
-  turfGeometry.setAttribute('uv',new Float32BufferAttribute(uv,2))
-  turfGeometry.setIndex(indices)
-  turfGeometry.computeVertexNormals()
-  const centerLawn=new Mesh(turfGeometry,lawn)
-  centerLawn.receiveShadow=true
-  root.add(centerLawn)
+  for(const points of Object.values(plan.lawns))bed(raisedTurf(points),.23)
+  bed(fountainTurf(),0)
 
   // Merge each reusable prop by material. Keep instance buffers below WebGL 2 limits.
   type Surface=MeshStandardMaterial|typeof foliage
@@ -179,7 +163,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
   part(new SphereGeometry(.144,16,10),0,.861,0,granite)
   repeat(posts)
   links.forEach(({x,y,tilt},j)=>{
-    part(new TorusGeometry(.055,.012,5,12).scale(1.35,.78,1).rotateX(j%2?Math.PI/2:0)
+    part(new TorusGeometry(.055,.012,4,10).scale(1.35,.78,1).rotateX(j%2?Math.PI/2:0)
       .rotateZ(tilt),x,y,0,iron)
   })
   repeat(chains)
@@ -190,7 +174,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     part(new PlaneGeometry(.38,.42).rotateX(.68).rotateY(a),r*Math.cos(a),.779,r*Math.sin(a),
       i%2?0x50682c:0x6b8437,leaves)
     part(new CylinderGeometry(.009,.013,.29,4),r*Math.cos(a),.8,r*Math.sin(a),0x557331)
-    part(new IcosahedronGeometry(.049,1),r*Math.cos(a),.94,r*Math.sin(a),i%3?0xe4ae36:0xb33545)
+    part(new SphereGeometry(.049,6,4),r*Math.cos(a),.94,r*Math.sin(a),i%3?0xe4ae36:0xb33545)
   }
   repeat(planters)
 
@@ -228,7 +212,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
       part(stem,bend(baseY)+.27*reach*Math.cos(angle),baseY+.27*rise,-.27*reach*Math.sin(angle),0x94743f)
       for(let j=-8;j<=8;j++){
         const fan=j/8
-        const blade=new PlaneGeometry(1,1,2,4)
+        const blade=new PlaneGeometry(1,1,2,3)
         const v=blade.getAttribute('position')
         for(let k=0;k<v.count;k++){
           const t=v.getY(k)+.5,edge=v.getX(k)
@@ -298,7 +282,7 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
     if(i%3){
       const h=.47+.17*Math.sin(7*i)
       part(new CylinderGeometry(.006,.01,h,4),1.48*x,h*.5,1.48*z,0x567335)
-      part(new IcosahedronGeometry(.041,1),1.48*x,h,1.48*z,i%2?0xf0be3e:0xf2db85)
+      part(new SphereGeometry(.041,6,4),1.48*x,h,1.48*z,i%2?0xf0be3e:0xf2db85)
     }
   }
   repeat(spots,base,'Roses',target)
@@ -320,6 +304,6 @@ export async function gardens(pavement:ReturnType<typeof slabPaving>){
   }
   // The main plaza's garden kit, reused by Plaza San Francisco (ENV_44).
   const kit={lawn,leaves,foliage,trunk,bark,bench,lamp,palm,hedge,roses}
-  return {root,plantTrees,kit}
+  return {root,plantTrees,kit,wet}
 }
 export type GardenKit=Awaited<ReturnType<typeof gardens>>['kit']

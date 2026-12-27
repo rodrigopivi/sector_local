@@ -1,5 +1,5 @@
 import { DoubleSide, MeshStandardNodeMaterial, Vector2, Vector3, type Texture } from 'three/webgpu'
-import { materialColor, mix, normalWorld, positionGeometry, positionLocal, positionWorld, uv, texture, uniform, vec3, vertexColor } from 'three/tsl'
+import { attribute, materialColor, mix, normalWorld, positionGeometry, positionLocal, positionWorld, uv, texture, uniform, vec3, vertexColor } from 'three/tsl'
 
 // Filtered light through a thin blade. The scene updates the direction and
 // intensity with the key light. Cutouts still write depth and cast shadows.
@@ -43,4 +43,21 @@ export function turf(map:Texture){
   const patches=texture(map,positionWorld.xz.mul(.058)).g.smoothstep(.045,.34)
   lawn.colorNode=materialColor.mul(mix(vec3(1.17,.98,.56),vec3(.61,1.19,.74),patches))
   return lawn
+}
+
+// Two filtered samples of the existing CC0 grass. Small leaves break up
+// the surface while the second scale softens repeated patches of straw.
+export function plazaTurf(map:Texture){
+  const wet=uniform(0)
+  const surface=new MeshStandardNodeMaterial({roughness:1})
+  const meadow=attribute('sward','vec4')
+  const grain=texture(map,positionLocal.xz.mul(.68))
+  const detail=grain.g.mul(4.58).add(.14)
+  const straw=grain.r.sub(grain.g).max(0).mul(.22)
+  const mottling=texture(map,positionWorld.xz.mul(.128)).g.mul(2.2).add(.61)
+  surface.colorNode=meadow.rgb.add(vec3(1,.4,.13).mul(straw)).mul(detail).mul(mottling).mul(wet.mul(-.23).add(1))
+  surface.roughnessNode=wet.mul(-.29).add(.98)
+  const gust=wind.x.mul(1.2).sub(positionLocal.x.mul(.29)).sub(positionLocal.z.mul(.17)).sin()
+  surface.positionNode=positionLocal.add(vec3(.008,0,.003).mul(gust.mul(wind.y).mul(meadow.a)))
+  return {surface,wet}
 }
