@@ -5,11 +5,10 @@ import './style.css'
 import {createRenderer} from './renderer'
 import {prepareCity,type CityLoader} from './generative/city/start'
 import {readSettings} from './settings'
+import {defaultCity,selectInstance} from './instances/registry'
 
-const cities=new Map<string,CityLoader>([
-  ['arequipa',()=>import('./cities/arequipa/start')]
-])
-if(import.meta.env.DEV)cities.set('harbor',()=>import('../content/fixtures/cities/harbor'))
+const fixtures=new Map<string,CityLoader>()
+if(import.meta.env.DEV)fixtures.set('harbor',()=>import('../content/fixtures/cities/harbor'))
 
 const status=document.querySelector('footer')!
 async function start(){
@@ -17,14 +16,20 @@ async function start(){
   status.textContent=text('Preparando escena…','Preparing scene…')
   await requireLandscape()
   const params=new URLSearchParams(location.search)
-  const id=params.get('city')??'arequipa'
+  let selection
+  try{selection=selectInstance(params,fixtures)}
+  catch(error){
+    status.textContent=text('Combinación no disponible. Comprueba el enlace.','Unavailable combination. Check the link.')
+    throw error
+  }
+  const {id,load}=selection
   if(import.meta.env.DEV&&params.has('citySwitch')){
     const {installSwitcher}=await import('./generative/city/switcher')
-    installSwitcher([...cities.keys()],id,params)
+    installSwitcher([defaultCity,...fixtures.keys()],id,params)
     return
   }
   loading(0)
-  const city=await prepareCity(cities,id).catch(error=>{
+  const city=await prepareCity(new Map([[id,load]]),id).catch(error=>{
     status.textContent=text('No se pudo cargar la ciudad. Comprueba el enlace o recarga la página.','City unavailable. Check the link or reload the page.')
     throw error
   })

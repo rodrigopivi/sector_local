@@ -2,11 +2,9 @@ import {interactionRadius,waypoint} from './waypoint'
 import {mountPlaza,type PlazaHost} from './cleanPlaza'
 import type {Threat} from '../../pigeons'
 import './opening.css'
-import scenario from '../../../content/scenarios/arequipa.json'
-import profiles from '../../../content/cities/arequipa/profiles/campaign.json'
+import {config,profile,saveKey} from '../../instances/opening'
 import {campaign} from '../../generative/mission/bridge'
-import {compileCampaign} from '../../generative/mission/graph'
-import {type CameraAccess,attach,bindProfiles,capabilities} from '../../generative/capabilities'
+import {type CameraAccess,attach,capabilities} from '../../generative/capabilities'
 import {text} from '../../language'
 import type {setupWalk} from '../../walk'
 import type {lightPlaza} from '../../lighting'
@@ -16,12 +14,10 @@ import type {Preparation} from 'gen-core'
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
 type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
 type Point={x:number,z:number}
-const config=compileCampaign(scenario)
-const profile=bindProfiles(config,profiles)
 const ids=['M01','M02'] as const
 
 export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:string|null,storage?:Storage){
-  const game=campaign(config,storage)
+  const game=campaign(config,storage,undefined,saveKey)
   const checkpoint=game.read()
   const completed=ids.filter(id=>checkpoint.completed.some(m=>m.id===id))
   const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M01'
