@@ -1,5 +1,5 @@
 import {
-  DataTexture, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial,
+  CanvasTexture, DataTexture, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial,
   RepeatWrapping, type Color,
 } from 'three/webgpu'
 import { cameraPosition, normalView, positionViewDirection, materialColor, modelWorldMatrixInverse, positionLocal, texture, uniform, vec2, vec3, vec4 } from 'three/tsl'
@@ -20,7 +20,7 @@ function grainMap(plaster=false){
       data.set([value,value,value,255],4*i)
       continue
     }
-    data.set([189+26*Math.sin(39*x+swirl)+15*Math.sin(72*x+swirl)+24*fleck,
+    data.set([178+13*Math.sin(47*x+swirl)+13*Math.sin(97*x+swirl)+43*fleck,
       195+26*veins-45*Math.exp(-Math.abs(veins)*17)+32*fleck,
       139+49*Math.sin(6*x-3*y+swirl)+32*veins+59*(fleck-.5),255],4*i)
   }
@@ -38,10 +38,10 @@ export function naveMaterials(tint:Color){
   const map=grainMap()
   const p=positionLocal
   const wood=new MeshBasicNodeMaterial({vertexColors:true})
-  const grain=texture(map,vec2(p.x.add(p.z.mul(.32)),p.y.mul(.43))).r
+  const grain=texture(map,vec2(p.y.mul(1.32).add(p.x.mul(.37)).add(p.z.mul(.046)),p.z.mul(.76))).r
   const sheen=normalView.dot(positionViewDirection).abs().oneMinus().pow(4)
-  wood.colorNode=materialColor.mul(uniform(tint)).mul(grain.mul(1.1).add(.47))
-    .add(vec3(.032,.018,.008).mul(sheen).mul(grain))
+  wood.colorNode=materialColor.mul(uniform(tint)).mul(grain.mul(.91).add(.23))
+    .add(vec3(.146,.104,.075).mul(sheen).mul(grain))
   const floor=new MeshBasicNodeMaterial({vertexColors:true})
   const stone=texture(map,p.xz.mul(.38)).g
   const eye=modelWorldMatrixInverse.mul(vec4(cameraPosition,1)).xyz
@@ -68,11 +68,67 @@ export function naveMaterials(tint:Color){
   // Pew banks shade the aisle edges but leave the central crossing open.
   const shade=p.z.abs().smoothstep(.68,1.56).mul(p.x.abs().smoothstep(1.3,2.6))
     .mul(p.x.abs().smoothstep(27,29).oneMinus()).mul(.64).oneMinus()
-  floor.colorNode=materialColor.mul(uniform(tint)).mul(shade)
-    .mul(stone.mul(.74).add(vec3(1,.79,.44).mul(glint).mul(4.45)))
+  // Small dark stone diamonds in a double fillet at the aisle edge.
+  const edge=p.z.abs()
+  const seam=edge.sub(1.06).abs().sub(.072).abs().smoothstep(.012,.023)
+  const diamond=p.x.sub(p.x.round()).abs().add(edge.sub(.783).abs()).smoothstep(.095,.104)
+  const inlay=vec3(.095,.188,.157).add(vec3(.905,.812,.843).mul(diamond.mul(seam)))
+  floor.colorNode=inlay.mul(materialColor.mul(uniform(tint)).mul(shade)
+    .mul(stone.mul(.93).add(vec3(1,.79,.44).mul(glint).mul(4.7))))
   const pipe=new MeshBasicNodeMaterial({vertexColors:true})
   const facing=normalView.dot(positionViewDirection).abs()
   const streak=facing.sub(.82).abs().mul(12).add(1).reciprocal().pow(2)
-  pipe.colorNode=materialColor.mul(uniform(tint)).mul(streak.mul(3.1).add(facing.mul(.73)).add(.27))
+  pipe.colorNode=materialColor.mul(uniform(tint)).mul(streak.mul(4.5).add(facing.sub(.45).abs().mul(22).add(1).reciprocal().mul(1.76)).add(.155))
   return {wood,floor,pipe,plaster:grainMap(true)}
+}
+
+// Repeating plaster scroll. A shallow shadow and a raised edge keep the
+// carving readable at grazing angles without tessellating each tendril.
+export function scrollRelief(){
+  if(typeof document==='undefined')return null
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=512
+  const ctx=canvas.getContext('2d')!
+  ctx.fillStyle='#aaa'
+  ctx.fillRect(0,0,512,512)
+  ctx.fillStyle='white'
+  ctx.fillRect(0,0,512,12)
+  const vine=new Path2D('M0 0 C10 115 222 87 187 -51 C157 -150 42 -96 76 -33 C97 6 145 -26 120 -49')
+  const petal=new Path2D('M0 0 Q-59 -76 0 -113 Q52 -67 0 0 Z')
+  ctx.lineJoin=ctx.lineCap='round'
+  for(const [offset,width,paint] of [[8,29,'#555'],[3,22,'#888'],[-3,16,'#fff'],[0,9,'#ccc']] as const){
+    ctx.save()
+    ctx.translate(256,256+offset)
+    ctx.strokeStyle=paint
+    ctx.lineWidth=width
+    for(let i=0;i<2;i++){
+      ctx.rotate(Math.PI)
+      ctx.stroke(vine)
+      for(let j=0;j<5;j++){
+        ctx.save()
+        ctx.translate(0,225)
+        ctx.rotate((j-2)*.69)
+        ctx.scale(.57,.84)
+        ctx.stroke(petal)
+        ctx.restore()
+      }
+      for(let j=0;j<4;j++){
+        ctx.save()
+        ctx.translate(33+j*37,63-j*7)
+        ctx.rotate(2.64-j*.34)
+        ctx.scale(.44,.66)
+        ctx.stroke(petal)
+        ctx.restore()
+      }
+      ctx.strokeRect(-222,-260,4,520)
+    }
+    ctx.restore()
+  }
+  ctx.fillStyle='white'
+  ctx.fillRect(250,0,12,10)
+  const t=new CanvasTexture(canvas)
+  t.wrapT=RepeatWrapping
+  t.channel=1
+  t.anisotropy=4
+  return t
 }
