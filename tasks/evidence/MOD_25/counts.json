@@ -1,0 +1,117 @@
+{
+  "columns": [
+    "files",
+    "lines",
+    "productionJS",
+    "staticFromMain"
+  ],
+  "all": [
+    266,
+    39011,
+    237,
+    8
+  ],
+  "owners": {
+    "Fixture": [
+      2,
+      132,
+      0,
+      0
+    ],
+    "Library": [
+      26,
+      2304,
+      18,
+      0
+    ],
+    "Mixed": [
+      59,
+      11654,
+      48,
+      3
+    ],
+    "Game": [
+      3,
+      681,
+      2,
+      0
+    ],
+    "City": [
+      105,
+      15601,
+      104,
+      0
+    ],
+    "Candidate": [
+      67,
+      7982,
+      61,
+      4
+    ],
+    "Instance": [
+      4,
+      657,
+      4,
+      1
+    ]
+  },
+  "edges": {
+    "asset": 53,
+    "dev": 3,
+    "dynamic": 27,
+    "external": 188,
+    "glob": 18,
+    "static": 733,
+    "type": 146,
+    "worker": 1
+  },
+  "staticCycles": [],
+  "runtimeCycles": [],
+  "closedCandidates": [
+    54,
+    5468,
+    48,
+    2
+  ],
+  "strictCandidates": [
+    41,
+    3975,
+    36,
+    1
+  ],
+  "strictLibraries": [
+    26,
+    2304,
+    18,
+    0
+  ],
+  "typeInclusiveCycles": [
+    [
+      "src/bolivar/walkers.ts",
+      "src/chili/walkers.ts",
+      "src/dataStreets/walkers.ts",
+      "src/grau/walkers.ts",
+      "src/jerusalen/walkers.ts",
+      "src/mercaderes/life.ts",
+      "src/moran/walkers.ts",
+      "src/pedestrians.ts",
+      "src/sanFrancisco/walkers.ts",
+      "src/santaCatalina/walkers.ts"
+    ],
+    [
+      "src/cities/arequipa/cleanPlaza.ts",
+      "src/cities/arequipa/opening.ts"
+    ],
+    [
+      "src/passage.ts",
+      "src/streets.ts"
+    ],
+    [
+      "src/sanFrancisco/park.ts",
+      "src/sanFrancisco/route.ts",
+      "src/traversal.ts",
+      "src/vehicles/bicycleModel.ts",
+      "src/vehicles/parking.ts"
+    ]
+  ]
+}
