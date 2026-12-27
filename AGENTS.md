@@ -1,6 +1,15 @@
 # Sector Zone: Arequipa • Instructions for agents
 
-Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority. Treat the [master design](GAME_DESIGN_PLAN.md) as authoritative for gameplay, locations, mission order, climate and rewards. It supersedes conflicting project rules, prototype cards and historical reviews. Use [campaign rules](tasks/SECTOR_ZONE.md#campaign-rules) for mission transitions and [engine delivery](tasks/SECTOR_ZONE.md) for integration gates. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
+Build a playable, photorealistic browser game set in Arequipa. Preserve the plaza's geography and the character of an active Cathedral. The user's current instructions take priority.
+
+## Architecture and game design
+
+Before editing, Codex and Claude must read and follow both documents.
+
+- [WORLD_CITIES_ENGINE.md](WORLD_CITIES_ENGINE.md) governs architecture and ownership. Put reusable mechanisms in the engine, local geography and assets in the city, gameplay rules in the game, and the bindings between a game and a city in the instance. Keep shared libraries independent of Arequipa and Sector Zone. Treat proposed formats and migration steps as plans until implemented.
+- [GAME_DESIGN_PLAN.md](GAME_DESIGN_PLAN.md) governs gameplay, locations, mission order, climate and rewards. It supersedes conflicting project rules, prototype cards and historical reviews.
+
+For work spanning both documents, use the game design to determine what the player experiences and the architecture to decide where each part belongs. Use [campaign rules](tasks/SECTOR_ZONE.md#campaign-rules) for mission transitions and [engine delivery](tasks/SECTOR_ZONE.md) for integration gates. Read the relevant section of [TASK.md](TASK.md), the [board](tasks/README.md), the [roadmap](tasks/ROADMAP.md) and the assigned card before editing.
 
 ## One task, one folder
 
