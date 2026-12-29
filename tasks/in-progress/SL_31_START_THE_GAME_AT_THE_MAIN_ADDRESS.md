@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SL_29
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/instances/registry.ts, tests/mod_26.test.mjs, tests/smoke.mjs, tools, README.md, tasks/evidence/SL_31
 Blocked by: none
 
