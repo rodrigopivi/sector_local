@@ -130,6 +130,13 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   }
   function leave(){
     if(stage)session.leave(true)
+    if(asked){
+      // One replay for each request, also when the page is loaded again (SL_38).
+      asked=false
+      const url=new URL(location.href)
+      url.searchParams.delete('replay')
+      history.replaceState(history.state,'',url)
+    }
     sound?.close();sound=undefined
     stage?.dispose();stage=undefined
     document.body.classList.remove('in-ring')

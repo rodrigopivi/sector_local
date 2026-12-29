@@ -8,7 +8,7 @@ const swap=(c,a,b)=>{if(c.split(a).length!==2)throw Error('hook '+a);return c.re
 const hook={name:'ring',enforce:'pre',transform(c,id){
   if(id.endsWith('/ring/index.ts'))return swap(c,'stage.draw(renderer,run.read(),',';(window as any).ring={run,f:run.read()};stage.draw(renderer,(window as any).fake??run.read(),')
   if(id.endsWith('/ring/arena.ts'))return swap(c,'    renderer.render(scene,camera)\n',"    const w=window as any;w.view?.(camera);const t0=performance.now();renderer.render(scene,camera);w.samples?.push([t0,performance.now()-t0])\n")}}
-export async function open({touch=false,level='normal',lang='es',calm=false,done=2}={}){
+export async function open({touch=false,level='normal',lang='es',calm=false,done=2,query=''}={}){
   const server=await createServer({plugins:[hook],logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});await server.listen()
   const browser=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio','--autoplay-policy=no-user-gesture-required']})
   const page=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch,reducedMotion:calm?'reduce':'no-preference'})
@@ -18,7 +18,7 @@ export async function open({touch=false,level='normal',lang='es',calm=false,done
     if(touch)Object.defineProperty(navigator,'gpu',{value:undefined})
     localStorage.setItem('apu.walk.v1',JSON.stringify(settings));if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(save))
   },[touch,key,{cityId,version,seed,completed:data.missions.slice(0,done).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}))},{language:lang,difficulty:level}])
-  await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/?quality=low`)
+  await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/?quality=low${query}`)
   await page.waitForSelector('.ring-ui .go:enabled')
   return {page,errors,close:async()=>{await browser.close();await server.close()}}
 }
