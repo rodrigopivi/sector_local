@@ -4,15 +4,18 @@ import {protagonist} from '../../../protagonist'
 import {residentMesh} from '../../../pedestrians'
 import {looks} from '../../../residentLooks'
 import {ownShared,sharedFrom} from '../../../residents/resident'
-import type {Fight} from '../../../game/ring'
+import type {Fight,Mark} from '../../../game/ring'
+import {apply,shape,type Joints,type Size} from './rig'
+import {mover} from './poses'
+import {effects} from './effects'
 import type {PlazaHost} from '../cleanPlaza'
 
 /** A detached set. Only the face and clothing atlases belong to the plaza. */
-export function arena(host:PlazaHost){
+export function arena(host:PlazaHost,small=false){
   const data=host.data(),loan=data&&sharedFrom(host.residents,data)
   if(!loan)return
   const owned=ownShared(loan)
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(41,1,.1,28)
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,28)
   scene.background=new T.Color(0x111935)
   scene.fog=new T.FogExp2(0x141d39,.104)
   const stone:T.BufferGeometry[]=[]
@@ -72,62 +75,127 @@ export function arena(host:PlazaHost){
     rim.position.set(s*1.9,2.3,-2);scene.add(rim)
   }
   const hero=protagonist(),cast=looks(40)
-  const foes=[12,30,36].map((face,i)=>{
-    const look=cast.find(l=>l.face===face)!
-    const {geometry,rig}=residentMesh(data,{...look,style:'plain',hat:null,top:[0xbd5131,0x336749,0x873455][i]!})
+  function person(look:(typeof cast)[number]){
+    const {geometry,rig}=residentMesh(data!,look)
     const mesh=new T.SkinnedMesh(geometry,[...owned.shared.materials])
     mesh.frustumCulled=false;mesh.add(rig.root);mesh.bind(new T.Skeleton(rig.bones),new T.Matrix4())
     const root=new T.Group()
     root.add(mesh);scene.add(root)
-    return {root,joints:rig}
+    const size:Size={...rig.leg,upper:-rig.limbs[0]!.elbow.position.y,forearm:rig.limbs[0]!.forearm}
+    return {root,joints:rig as Joints,size}
+  }
+  // Cloth round the fists. It also closes the open fingers of the residents.
+  const cloth=new T.SphereGeometry(1,12,9).scale(.05,.072,.058),band=new T.CylinderGeometry(.043,.04,.085,10)
+  function wrap({joints,size}:{joints:Joints,size:Size},tint:number){
+    const material=new T.MeshStandardMaterial({color:tint,roughness:.9})
+    for(const {elbow} of joints.limbs){
+      const fist=new T.Mesh(cloth,material),wrist=new T.Mesh(band,material)
+      fist.position.y=-size.forearm-.012;wrist.position.y=-size.forearm+.085
+      elbow.add(fist,wrist)
+    }
+  }
+  const foes=[12,30,36].map((face,i)=>{
+    const look=cast.find(l=>l.face===face)!
+    const foe=person({...look,style:'plain',hat:null,top:[0xbd5131,0x336749,0x873455][i]!})
+    foe.root.scale.setScalar([1,1.07,.98][i]!)
+    wrap(foe,[0xe9dcc4,0x252a33,0xd9a62e][i]!)
+    return foe
   })
+  const me={root:hero.root,joints:hero.joints as unknown as Joints,size:{thigh:.438,shin:.432,ankle:.099,upper:.303,forearm:.335}}
+  wrap(me,0xf1ece2)
   scene.add(hero.root)
+  // Whoever has come to look stands round the ropes.
+  const crowd=cast.filter(l=>l.age>=18&&![12,30,36].includes(l.face)).slice(0,small?6:11).map((look,i,all)=>{
+    const p=person({...look,style:'plain'}),across=(i-(all.length-1)/2)*(small?.86:.62)
+    p.root.position.set(across,-.05,-2.85-(i%2)*.55)
+    p.root.rotation.y=Math.PI+Math.atan2(across,3.4)*.8
+    return {...p,beat:1.6+((i*7)%5)*.22,shift:i*1.7,lift:.35+((i*5)%4)*.2,pose:shape({})}
+  })
   const shadows=[-1,1].map(s=>{
     const shadow=new T.Group()
     for(let i=0;i<5;i++){
-      const disk=new T.Mesh(new T.CircleGeometry(.68-i*.09,24),new T.MeshBasicMaterial({color:0x0a1018,transparent:true,opacity:.2,depthWrite:false}))
+      const disk=new T.Mesh(new T.CircleGeometry(.62-i*.09,24),new T.MeshBasicMaterial({color:0x0a1018,transparent:true,opacity:.17,depthWrite:false}))
       disk.rotation.x=-Math.PI/2;disk.scale.y=.53;shadow.add(disk)
     }
     shadow.position.set(.5*s,.009,0);scene.add(shadow)
     return shadow
   })
-  function draw(renderer:T.WebGPURenderer,f:Fight,reduced:boolean){
-    const canvas=renderer.domElement
-    camera.aspect=canvas.clientWidth/canvas.clientHeight
-    camera.position.set(0,1.46,Math.max(camera.aspect>2?4.19:3.95,2.6/camera.aspect))
-    camera.lookAt(0,1.02,0);camera.updateProjectionMatrix()
-    foes.forEach(({root},i)=>root.visible=f.round===i)
-    const {attack,punch}=f
-    for(const [i,{root,joints}] of [hero,foes[f.round]!].entries()){
-      const side=i?1:-1,extend=i?attack:punch
-      const hurt=i?f.recoil/.17:f.stun/.14
-      const duck=i?Math.sin(f.avoided*Math.PI/.23):Math.sin(f.slip*Math.PI/.26)
-      const guard=Number(i?!!f.brace:f.guard)
-      const wind=i?Math.sin(f.wind*Math.PI):0
-      const hook=i?f.hook:f.heavy
-      const armSide=i?(hook?1:-1):f.hand
-      const position=i?f.y:f.x
-      const step=reduced?0:Math.sin(position*12)*.13
-      const bob=reduced?0:.018*Math.sin(f.clock*5+side)
-      const down=i?!f.enemy:!f.life
-      const {chest,head,limbs}=joints
-      root.rotation.y=side*Math.PI/2
-      root.position.set(position+side*(-.23*extend+.07*hurt+.09*duck),-.055+bob-.15*duck-(down?.33:0),0)
-      shadows[i]!.position.x=root.position.x
-      chest.rotation.set(-.17-.3*duck+.36*hurt+(down?-.65:0),.13-armSide*(hook?.76:.42)*extend+.35*wind,0)
-      head.rotation.x=.09+.2*hurt
-      for(const limb of limbs){
-        const {s,arm,elbow,thigh,shin,foot}=limb
-        const lead=s===armSide
-        const reach=lead?extend:0,pull=lead?wind:0
-        arm.rotation.set(.9+reach*.97+.21*guard-.78*pull-(down?.63:0),0,s*(.13+pull*(hook?.92:.31)+(hook?.42:0)*reach))
-        elbow.rotation.set(1.94-(hook?1.43:1.83)*reach+.09*guard,0,-s*.28*(1-reach))
-        const bend=.51+duck*.71+(down?1.31:0)
-        thigh.rotation.set(bend/2+s*(.27+step),0,s*.14)
-        shin.rotation.x=-bend;foot.rotation.x=bend-thigh.rotation.x
-        if('knee' in limb)limb.knee.rotation.x=-bend/2
-      }
+  const fx=effects(scene)
+  let movers=[mover(),mover()],round=-1,shown=0,cheer=0,shake=0,close=0,swing=0,middle=0,far=0
+  const spot=new T.Vector3(),serials=[-1,-1]
+  function react(marks:readonly Mark[],f:Fight,calm:boolean){
+    for(const {kind,who,x,y,power} of marks){
+      const away=who?1:-1
+      if(kind==='hit'){
+        fx.throwBits(5+Math.round(power*.7),x,y,.16,power>9?0xffb14a:0xffe2ac,2+power*.13,away,.011+power*.0005,.26)
+        fx.throwBits(4,x,y,.1,0xcfe6f5,1.7,away,.011,.5,1.6)
+        fx.ring(x,y,.17,.12+power*.016,0xffd9a0)
+        cheer=Math.min(1,cheer+power*.03);if(!calm)shake=Math.max(shake,power*.0021)
+      }else if(kind==='block'){fx.throwBits(5,x,y,.16,0x9cc7ee,1.7,away,.01,.2);fx.ring(x,y,.17,.16,0x9cc7ee)}
+      else if(kind==='parry'){fx.throwBits(12,x,y,.16,0x7af0d0,2.4,-away,.012,.3);fx.ring(x,y,.17,.36,0x7af0d0);cheer=Math.min(1,cheer+.3)}
+      else if(kind==='crush'){fx.throwBits(16,x,y,.16,0xffb14a,3,away,.014,.4);fx.ring(x,y,.17,.42,0xffb14a);if(!calm)shake=.03;cheer=1}
+      else if(kind==='fury')fx.ring(f.fighters[who].x,1.05,.1,.75,0xffc46b)
+      else if(kind==='fall'){fx.throwBits(12,x,.05,.1,0xb9a68c,1.6,0,.016,.55,1.2,3);fx.ring(x,.02,0,.75,0xb9a68c,true);if(!calm)shake=Math.max(shake,.022)}
+      else if(kind==='step')fx.throwBits(3,x,.03,.1,0xb9a68c,.7,0,.011,.35,1.2,2)
+      else if(kind==='ko'){fx.throwBits(26,x,y,.16,0xffb14a,3.6,away,.014,.7);cheer=1;if(!calm)shake=.04}
     }
+  }
+  function draw(renderer:T.WebGPURenderer,f:Fight,calm:boolean,dt:number,marks:readonly Mark[]){
+    const canvas=renderer.domElement
+    if(round!==f.round){round=f.round;movers=[mover(),mover([1,.7,1.45][round]!)]}
+    foes.forEach(({root},i)=>root.visible=f.round===i)
+    shown+=dt
+    react(marks,f,calm)
+    const pace=f.stop?0:f.slow?dt/2.6:dt
+    const [a,b]=f.fighters
+    for(const i of [0,1] as const){
+      const fighter=f.fighters[i],body=i?foes[f.round]!:me,m=i?1:-1
+      const won=(f.phase==='ko'&&f.ended>70||f.phase==='won'||f.phase==='lost')&&!f.fighters[1-i]!.life
+      const pose=movers[i]!.read(fighter,f.clock,f.guard[i],pace,won,calm)
+      apply(body.joints,body.size,pose,i?-1:1)
+      // The blow stops both for an instant, and the one who takes it shivers.
+      const hurt=f.stop>0&&!calm&&(fighter.state==='hurt'||fighter.state==='air'||fighter.state==='stagger')
+      body.root.rotation.y=m*Math.PI/2
+      body.root.position.set(fighter.x+(hurt?.018*Math.sin(f.stop*2.6):0),fighter.y,0)
+      const shadow=shadows[i]!
+      shadow.position.x=fighter.x-m*(fighter.state==='down'?-.25:0)
+      shadow.scale.setScalar(Math.max(.55,1-.35*fighter.y))
+      const busy=fighter.state==='attack',move=fighter.move
+      const leg=move==='kick'||move==='round'||move==='sweep'||move==='flying'
+      const right=i?-1:1,lead=move==='jab'||move==='hook'
+      const limb=body.joints.limbs.find(l=>l.s===(lead?-right:right))!
+      body.root.updateMatrixWorld(true)
+      ;(leg?limb.foot:limb.elbow).getWorldPosition(spot)
+      if(!leg)spot.set(0,-body.size.forearm,0).applyMatrix4(limb.elbow.matrixWorld)
+      else spot.set(0,-.04,-.08).applyMatrix4(limb.foot.matrixWorld)
+      const strong=move==='fury'||move==='heavy'||move==='upper'
+      if(!f.stop)fx.trails[i](spot,busy&&fighter.t>3&&fighter.t<(move==='fury'?60:move==='flying'?60:34),strong?0xff9d3c:i?0xff9a80:0x9ed8ff,serials[i]!==fighter.serial&&busy&&fighter.t<2)
+      serials[i]=fighter.serial
+    }
+    cheer=Math.max(f.phase==='ko'||f.phase==='won'?.9:.12,cheer-dt*.45)
+    for(const p of crowd){
+      const wave=calm?.5:.5+.5*Math.sin(shown*p.beat*(2+3*cheer)+p.shift),up=Math.min(1,cheer*(.6+p.lift))
+      const hands=.95+up*(.72+.22*wave),hop=calm?0:Math.max(0,Math.sin(shown*p.beat*4.4+p.shift))*.07*Math.max(0,cheer-.45)
+      shape({hip:[0,.05-.02*wave,.02*Math.sin(shown*p.beat+p.shift),.04,0,.03*Math.sin(shown*p.beat+p.shift)],chest:[.05,.12*Math.sin(shown*.7+p.shift),0],head:[-.04,0,0],
+        lead:[.3-.12*up,hands,-.24,.4],rear:[.3-.12*up,hands+.06*Math.sin(shown*p.beat*3+p.shift),.24,.4],front:[.05,0,-.12,0],back:[-.06,0,.12,0]}).forEach((v,k)=>{p.pose[k]=v})
+      apply(p.joints,p.size,p.pose,1)
+      p.root.position.y=-.05+hop
+    }
+    fx.update(f.slow?dt/2:dt)
+    // The camera keeps both in the picture, leans in for the knockout and never cuts.
+    const ko=f.phase==='ko'&&f.ended<100||f.phase==='won'
+    const settle=1-Math.exp(-dt*7)
+    const aspect=canvas.clientWidth/canvas.clientHeight
+    const want=(b.x-a.x)*.5+1.02,apart=Math.max(want/Math.tan(18*Math.PI/180)/aspect*1.02,aspect>2?3.62:3.75)
+    if(!far){far=apart;middle=(a.x+b.x)/2}
+    middle+=((a.x+b.x)/2*.8-middle)*settle;far+=(apart-far)*settle
+    close+=((ko&&!calm?1:0)-close)*(1-Math.exp(-dt*3))
+    swing+=((ko&&!calm?.36:0)-swing)*(1-Math.exp(-dt*1.6))
+    shake*=Math.exp(-dt*11)
+    const reach=far-.75*close,lift=Math.max(a.y,b.y)*.22
+    camera.aspect=aspect
+    camera.position.set(middle+Math.sin(swing)*reach+shake*Math.sin(shown*61),1.28-.25*close+lift+shake*Math.cos(shown*47),Math.cos(swing)*reach)
+    camera.lookAt(middle,.99-.12*close+lift,0);camera.updateProjectionMatrix()
     renderer.render(scene,camera)
   }
   return {draw,dispose(){
@@ -135,6 +203,7 @@ export function arena(host:PlazaHost){
     scene.traverse(m=>{
       if(m instanceof T.Mesh){
         m.geometry.dispose()
+        if(m instanceof T.InstancedMesh)m.dispose()
         if(m instanceof T.SkinnedMesh)m.skeleton.dispose()
         for(const mat of [m.material].flat())if(!owned.shared.materials.includes(mat))materials.add(mat)
       }
