@@ -165,6 +165,9 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
 .walk-hud .view-controls.aiming .view-side {display:none}
 .walk-hud .view-controls.armed[data-mode=ots] .view-aim {display:block}
 .walk-hud .view-controls.aiming .view-aim {background:#ffda9e;color:#162531}
+.walk-hud .view-controls.scoped .view-aim {display:block}
+.walk-hud .view-controls.scoped :is(.view-cycle,.view-side) {display:none}
+@media(pointer:coarse),(max-width:870px){.walk-hud .view-controls.armed.scoped.aiming[data-mode=ots] .view-zoom {display:block}}
 .view-controls.aiming i{
   background:#ff5a32;border:1px solid #491909;box-shadow:0 0 2px #fff9;
   width:4px;height:4px

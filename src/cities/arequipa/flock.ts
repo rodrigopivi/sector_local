@@ -1,77 +1,60 @@
-import {HOMES, type flockSimulation} from '../../pigeons.ts'
 import type {campaign} from '../../generative/mission/bridge.ts'
 import type {capabilities} from '../../generative/capabilities/index.ts'
 
-type Point = {x:number,z:number}
-type Scene = {
-  controls: Parameters<ReturnType<typeof capabilities>['allows']>[2]
-  onFoot:boolean
-  equipment:'silencedAirRifle'|'airRifle'|'none'
-  player:Point
-  // First ground intersection from the reticle. The host checks each
-  // segment against scenery and bystanders before reporting clearance.
-  hit:Point|null
-  cameraClear:boolean
-  playerClear:boolean
-  witnesses:readonly {
-    id:string
-    role:'civilian'|'tourist'|'patrol'
-    sees:boolean
-    hears:boolean
-    sheltered:boolean
-  }[]
-}
-type Action = {token:object,actor:string,sequence:number}
-type Rules = {range:number,panicHeat:number,patrolHeat:number}
+type Access=Pick<ReturnType<typeof capabilities>,'allows'>
+type Controls=Parameters<Access['allows']>[2]
 
-// One controller per flock stage. Input carries identity only. Aim, area,
-// equipment and perception come from the host on the same simulation tick.
-export function flockObjective(
-  game:ReturnType<typeof campaign>,
-  access:Pick<ReturnType<typeof capabilities>,'allows'>,
-  flock:Pick<ReturnType<typeof flockSimulation>,'clearHome'>,
-  sample:()=>Scene,
-  rules:Rules,
-){
-  const {range,panicHeat,patrolHeat}=rules
-  if(!Number.isFinite(range)||range<=0||
-    ![panicHeat,patrolHeat].every(n=>Number.isInteger(n)&&n>=0&&n<=100))throw Error('Invalid flock tuning')
+/** SZ_24. Four flocks, each cleared once `quota` of its birds are down, within `seconds`. */
+export const rules={quota:3,seconds:180,panicHeat:12}
+/** Where each flock lands, by turns. All of them can be seen from the middle of the gallery, past the palms, and are flat paving. */
+export const FLOCKS=[
+  {id:'south',count:10,perches:[[0,18],[1,26]]},
+  {id:'west',count:9,perches:[[-21,.5],[-33,2]]},
+  {id:'east',count:9,perches:[[18,-1.5],[33,18]]},
+  {id:'north',count:10,perches:[[-15,-15.5],[-17.5,-30]]},
+] as const
+
+// One controller per attempt. The host reports what a pellet struck. Whether it may be fired,
+// what counts and when a flock is done is decided here, against the campaign's own stage.
+export function flockObjective(game:ReturnType<typeof campaign>,access:Access,controls:()=>Controls&{onFoot:boolean},limits=rules){
+  const {quota,seconds,panicHeat}=limits
+  if(!Number.isInteger(quota)||quota<1||!(seconds>0)||!Number.isInteger(panicHeat)||panicHeat<0||panicHeat>100)throw Error('Invalid flock tuning')
   const {token,mission,stage,cityId}=game.read()
-  if(!token||cityId!=='arequipa'||mission?.id!=='M01'||stage?.id!=='flockCleared'||!stage.events.includes('flockCleared')||
-    stage.targets?.length!==HOMES.length||!HOMES.every(h=>stage.targets?.includes(h.id))){
+  if(!token||cityId!=='arequipa'||mission?.id!=='M01'||stage?.id!=='flockCleared'||
+    stage.targets?.length!==FLOCKS.length||!FLOCKS.every(f=>stage.targets?.includes(f.id)))
     throw Error('Expected the active Arequipa flock stage')
-  }
-  const active=()=>game.read().token===token
-  let last=-1
-  return function act(action:Action){
-    if(action.actor!=='player'||action.token!==token||!Number.isSafeInteger(action.sequence)||
-      action.sequence<=last||game.read().token!==token)return null
-    // Consume even a miss so delayed input cannot hit a different group.
-    last=action.sequence
-    const s=sample()
-    const {hit,player,controls}=s
-    if(!hit||!s.onFoot||!s.cameraClear||!s.playerClear||controls.aim!=='ots'||
-      !['airRifle','silencedAirRifle'].includes(s.equipment)||
-      !access.allows(action.token,'scatter',controls))return null
-    const distance=Math.hypot(hit.x-player.x,hit.z-player.z)
-    if(!Number.isFinite(distance)||distance>range)return null
-    const index=HOMES.findIndex(h=>Math.hypot(h.x-hit.x,h.z-hit.z)<=h.radius)
-    const home=HOMES[index]
-    const current=game.read()
-    if(!home||current.token!==token||current.targets.includes(home.id))return null
-    const panic=new Set<string>(),patrol=new Set<string>()
-    for(const w of s.witnesses){
-      if(w.role==='patrol'){
-        if(w.sees)patrol.add(w.id)
-      }else if(w.sees||(w.hears&&!w.sheltered))panic.add(w.id)
-    }
-    const count=flock.clearHome(index,player,active)
-    if(!count)return null
-    // One heat increment per kind of detection, regardless of crowd density.
-    const heat=Math.min(100,current.pressure+(panic.size?panicHeat:0)+(patrol.size?patrolHeat:0))
-    const disturbed=panic.size>0||patrol.size>0
-    if(!game.response(action.token,heat,disturbed||s.equipment!=='silencedAirRifle')||
-      !game.dispatch(action.token,'flockCleared',home.id))return null
-    return {home:home.id,count,heat,panic:[...panic],patrol:[...patrol]}
+  const down=new Map<string,number>()
+  let shots=0,hits=0,time=0,panicked=0
+  const active=()=>game.read().token===token&&time<seconds
+  return {
+    active,
+    /** The clock runs from the first moment at the railing. */
+    tick(dt:number){if(active())time=Math.min(seconds,time+Math.max(0,dt))},
+    /** One pellet leaves the barrel. */
+    shoot(){
+      const c=controls()
+      if(!active()||!c.onFoot||c.aim!=='ots'||!access.allows(token,'scatter',c))return false
+      shots++
+      return true
+    },
+    /** Somebody noticed a pellet. That costs the clean bonus, once per shot. */
+    scare(people:number){
+      if(!people||!active())return false
+      panicked+=people
+      return game.response(token,Math.min(100,game.read().pressure+panicHeat),true)
+    },
+    /** A bird of this flock is down. Returns how many are left to do, or null if it does not count. */
+    hit(id:string){
+      if(!active()||!FLOCKS.some(f=>f.id===id))return null
+      hits++
+      const n=(down.get(id)??0)+1
+      if(n>quota)return null
+      down.set(id,n)
+      if(n===quota&&!game.dispatch(token,'flockCleared',id))return null
+      return quota-n
+    },
+    left:(id:string)=>quota-(down.get(id)??0),
+    get stats(){return {shots,hits,time,panicked,cleared:FLOCKS.filter(f=>down.get(f.id)===quota).length}},
+    get out(){return time>=seconds},
   }
 }

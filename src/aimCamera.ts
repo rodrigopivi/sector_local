@@ -4,6 +4,8 @@ import {clearance} from './generative/city/clearance'
 
 import type {CameraAccess as Access} from './generative/capabilities'
 
+/** SZ_24. A telescopic sight: vertical field in degrees at both ends of its zoom, and the height of the ground it looks at. */
+export type Scope={wide:number,narrow:number,ground:number}
 export type View='third'|'ots'|'fps'
 export const aimDefaults={
   eye:1.55,offset:.53,boom:1.75,otsFov:49,fpsFov:72,
@@ -18,11 +20,15 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
   let weight=0,first=0,offset=1,fov=65,baseFov=65,baseNear=.18
   const focus=new Vector3()
   let equipped=false,latched=false,aimHeld=false,blend=0
-  function aiming(){return equipped&&selected==='ots'&&(latched||aimHeld)}
+  let scope:Scope|undefined,power=1,swayX=0,swayY=0
+  const half=(degrees:number)=>Math.tan(degrees*Math.PI/360)
+  /** With a scope the rifle comes up from any view. */
+  const ready=()=>equipped&&(!!scope||selected==='ots')
+  function aiming(){return ready()&&(latched||aimHeld)}
   function release(){latched=aimHeld=false}
   function mode():View{
     if(access==='forced')return 'fps'
-    return held&&selected==='third'?'ots':selected
+    return (held||aiming())&&selected==='third'?'ots':selected
   }
   function lens(degrees:number,near:number){
     if(camera.fov===degrees&&camera.near===near)return
@@ -30,7 +36,10 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
     camera.near=near
     camera.updateProjectionMatrix()
   }
-  function allow(value:Access,rifle=false){
+  function allow(value:Access,rifle=false,telescope?:Scope){
+    scope=telescope
+    power=1
+    swayX=swayY=0
     equipped=rifle&&value!=='none'&&value!=='forced'
     release()
     blend=0
@@ -66,7 +75,7 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
     offset=ease(offset,side)
     const normal=MathUtils.lerp(cfg.otsFov,cfg.fpsFov,first)
     const target=2*Math.atan(Math.tan(normal*Math.PI/360)/zoom)*180/Math.PI
-    fov=ease(fov,view==='third'?baseFov:aiming()?Math.min(30,target):target)
+    fov=ease(fov,view==='third'?baseFov:aiming()?scope?Math.atan(half(scope.wide)/power)*360/Math.PI:Math.min(30,target):target)
     lens(fov,.06)
     const s=Math.sin(yaw),c=Math.cos(yaw)
     const back=cfg.boom*Math.cos(pitch)*(1-first),right=cfg.offset*offset*(1-first)
@@ -84,26 +93,34 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
       // Use the unobstructed shoulder ray as the reference. Converge the
       // moving eye on its paving intersection instead of shifting the hit.
       camera.getWorldDirection(focus)
-      const depth=focus.y<-.001?MathUtils.clamp((feet.y-p.y)/focus.y,.25,40):40
+      const depth=focus.y<-.001?MathUtils.clamp(((scope?.ground??feet.y)-p.y)/focus.y,.25,scope?150:40):scope?150:40
       focus.multiplyScalar(depth).add(p)
       p.set(MathUtils.lerp(p.x,feet.x,blend),MathUtils.lerp(p.y,y,blend),MathUtils.lerp(p.z,feet.z,blend))
       camera.lookAt(focus)
+      if(swayX||swayY){camera.rotateY(swayX*blend);camera.rotateX(swayY*blend)}
     }
     return length*ratio*(1-blend)<.52
   }
   return {allow,cycle,apply,get mode(){return mode()},get access(){return access},
-    get side(){return side},get magnification(){return zoom},get transitioning(){return weight>0},
+    get side(){return side},get magnification(){return scope&&aiming()?power:zoom},get transitioning(){return weight>0},
     get equipped(){return equipped},get aiming(){return aiming()},get blend(){return blend},
-    toggleAim(){if(equipped&&selected==='ots')latched=!latched},
+    toggleAim(){if(ready())latched=!latched},
+    /** Unsteady hands and recoil, in radians to the left and up. */
+    sway(x:number,y:number){swayX=x;swayY=y},
+    get scoped(){return !!scope&&equipped},
     release,
-    get sensitivity(){return mode()==='third'?1:cfg.sensitivity/(aiming()?Math.max(1.65,zoom):zoom)},
+    get sensitivity(){return mode()==='third'?1:scope&&aiming()?.95*half(fov)/half(65):cfg.sensitivity/(aiming()?Math.max(1.65,zoom):zoom)},
     hold(on:boolean){
-      aimHeld=on&&equipped&&selected==='ots'
+      aimHeld=on&&ready()
       held=on&&access!=='none'&&!equipped
     },
     swap(){if(mode()==='ots'&&!aiming())side=-side},
-    toggleZoom(){if(aiming())return;zoom=zoom>1?1:Math.min(2,cfg.maxZoom)},
+    toggleZoom(){
+      if(aiming()){if(scope)power=power>1.5?1:half(scope.wide)/half(scope.narrow);return}
+      zoom=zoom>1?1:Math.min(2,cfg.maxZoom)
+    },
     zoom(pixels:number){
+      if(scope&&aiming()){power=MathUtils.clamp(power*Math.exp(-pixels*.0015),1,half(scope.wide)/half(scope.narrow));return true}
       if(mode()==='third'||aiming())return false
       zoom=MathUtils.clamp(zoom*Math.exp(-pixels*.0015),cfg.minZoom,cfg.maxZoom)
       return true

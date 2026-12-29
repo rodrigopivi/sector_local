@@ -1,5 +1,6 @@
 import { heldPointer } from './heldPointer'
 import type {CameraAccess} from './generative/capabilities'
+import type {Scope} from './aimCamera'
 import {needsRotation} from './orientation'
 import {localize,text} from './language'
 import {marketName} from './mercaderes/route'
@@ -25,6 +26,8 @@ interface Encounter {
   prompt:()=>string
   scatter?:()=>void
   cameraAccess?:()=>CameraAccess
+  /** SZ_24. The rifle carries a telescopic sight. */
+  scope?:Scope
   leave?:()=>void
   onFootOnly?:()=>boolean
 }
@@ -221,6 +224,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     previousView=state
     views.classList.toggle('armed',!!sight?.equipped)
     views.classList.toggle('aiming',aiming)
+    views.classList.toggle('scoped',!!sight?.scoped)
     aim.setAttribute('aria-pressed',String(aiming))
     aim.textContent=(matchMedia('(pointer:coarse)').matches?'':'G · ')+(aiming?text('Bajar','Lower'):text('Apuntar','Aim'))
     aim.title=text('Mira (G o mantener botón derecho)','Sight (G or hold right mouse)')
@@ -481,7 +485,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const oldX=player.feet.x,oldZ=player.feet.z
     const wishX=side*c-forward*s,wishZ=-side*s-forward*c
     if(vehicle)player.blocks.push(vehicle)
-    player.step(dt,wishX,wishZ,actions.down('sprint'),jump)
+    // Behind the scope the sprint key holds the breath.
+    player.step(dt,wishX,wishZ,actions.down('sprint')&&!(rig.sight.scoped&&rig.sight.aiming),jump)
     // Changing level inside a step adds walls after the vehicle, so it is not always the last one.
     const parked=vehicle?player.blocks.lastIndexOf(vehicle):-1
     if(parked>=0)player.blocks.splice(parked,1)
@@ -491,7 +496,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
     const root=actor.root
     const access=encounter?.cameraAccess?.()??(lab&&!encounter?'full':'none')
-    if(rig.sight.access!==access){rig.sight.allow(access,!!encounter?.scatter);root.visible=true;changed=true}
+    if(rig.sight.access!==access){rig.sight.allow(access,!!encounter?.scatter,encounter?.scope);root.visible=true;changed=true}
     drawSight()
     const heading=rig.sight.mode==='third'?travelHeading(dx,dz,wishX,wishZ):rig.yaw
     root.position.set(x,y,z)
@@ -622,7 +627,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,install,get blocks(){return player?.blocks},
+  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }
