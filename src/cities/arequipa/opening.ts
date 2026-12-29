@@ -91,7 +91,7 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     async function ring(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M03',storage,session.game)
       if(second&&walk.feet)Object.assign(next.anchor,{x:walk.feet.x,z:walk.feet.z})
-      third=(await mount(child=>mountRing(walk,next,host,child,blocks),scope.signal)).scene
+      third=(await mount(child=>mountRing(walk,next,host,child,blocks,params.get('replay')==='M03'),scope.signal)).scene
     }
     async function onward(news?:News){
       const next=openingSession(walk,lighting,start,'M02',storage,session.game)

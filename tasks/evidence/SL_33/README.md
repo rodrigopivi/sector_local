@@ -32,6 +32,8 @@ SL_34 made the elbow follow the hand. That was not enough: in the kicks the shou
 
 Pause, a loss and a second try on desktop, the save, return, replay and leaving worked, without errors.
 
+SL_36 clears the marker once the fight is won. `play.mjs` checks that nothing marks it in the plaza or on the map after leaving and after loading the page again, and that `?replay=M03` still opens it.
+
 ## Limits
 
 The sounds were not listened to, because Chrome ran muted. A real phone was not used. The spectators share a few faces. Fighters do not change sides, and there are no throws.
