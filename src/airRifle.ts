@@ -159,3 +159,39 @@ export function airRifle(parent:Group){
     gun.dispose()
   }}
 }
+
+/** SZ_24. The sounds of the rifle, made here like those of src/ambience.ts. They start after the player's first key or click. */
+export function rifleSounds(volume:()=>number){
+  let ctx:AudioContext|undefined,noise:AudioBuffer|undefined
+  function open(){
+    if(ctx||!volume()||typeof AudioContext==='undefined')return ctx
+    ctx=new AudioContext()
+    noise=ctx.createBuffer(1,12000,24000)
+    const s=noise.getChannelData(0)
+    for(let i=0;i<s.length;i++)s[i]=Math.random()*2-1
+    return ctx
+  }
+  function puff(after:number,hz:number,q:number,level:number,life:number){
+    const c=open()
+    if(!c||!volume())return
+    const t=c.currentTime+after,source=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain()
+    source.buffer=noise!
+    filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=q
+    gain.gain.setValueAtTime(level*volume()/100,t)
+    gain.gain.exponentialRampToValueAtTime(.0001,t+life)
+    source.connect(filter).connect(gain).connect(c.destination)
+    source.start(t);source.stop(t+life)
+  }
+  return {
+    shot(){puff(0,900,.5,1.1,.16);puff(0,3200,.8,.5,.05);puff(.01,150,.9,1.3,.13)},
+    /** The barrel is broken, a pellet goes in and the barrel shuts. */
+    reload(seconds:number){puff(seconds*.24,2100,5,.5,.05);puff(seconds*.55,4200,7,.22,.03);puff(seconds*.86,1500,4,.7,.06)},
+    /** Heard after the sound has come back over the plaza. */
+    strike(metres:number,bird:boolean){
+      const after=metres/340
+      if(bird){puff(after,520,1.2,.75,.09);for(let i=0;i<4;i++)puff(after+.09+i*.07,1300,.9,.22-.04*i,.06)}
+      else puff(after,2700,2.5,.35,.05)
+    },
+    dispose(){void ctx?.close();ctx=undefined},
+  }
+}

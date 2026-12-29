@@ -11,7 +11,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 export interface Home{readonly x:number,readonly z:number,readonly radius:number,readonly count:number}
 /** Player or camera position and horizontal speed in m/s. */
 export interface Threat{readonly x:number,readonly z:number,readonly speed:number}
-export type BirdState='ground'|'flee'|'away'|'land'
+/** SZ_24. A bird that is shot falls (`down`), lies still for a moment and is then `gone`. Only a mission does that. */
+export type BirdState='ground'|'flee'|'away'|'land'|'down'|'gone'
 
 // Open paving disks clear of every collider by at least 0.4 m, at pavement
 // height 0.055 m and outside the nave (see tests/pigeons.test.mjs).
@@ -166,7 +167,9 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
       }
     }
     for(const b of birds){
-      if(b.state==='ground')ground(b,step)
+      if(b.state==='gone')continue
+      if(b.state==='down')fall(b,step)
+      else if(b.state==='ground')ground(b,step)
       else fly(b,step,threat,low)
     }
     return true
@@ -186,14 +189,30 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
     }
     return n
   }
-  function clearHome(home:number,from:Pick<Threat,'x'|'z'>,active:()=>boolean){
-    // A returning flock is still in flight. Require a grounded target.
-    if(!birds.some(b=>b.home===home&&b.state==='ground'))return 0
-    const count=scatterFlock(home,from.x,from.z)
-    if(count)holds.set(home,active)
-    return count
+  /** SZ_24. A bird that was hit drops to the paving. The others of its flock take off. */
+  function drop(index:number,from:Pick<Threat,'x'|'z'>){
+    const b=birds[index]
+    if(!b||b.state==='down'||b.state==='gone')return false
+    b.state='down';b.timer=1.6;b.progress=0
+    scatterFlock(b.home,from.x,from.z)
+    return true
   }
-  return {birds,update,scatter,clearHome}
+  function fall(b:Bird,dt:number){
+    if(b.y>PAVING){
+      b.progress+=dt*9.8
+      b.y=Math.max(PAVING,b.y-b.progress*dt)
+      b.yaw+=dt*5
+    }else{
+      b.timer-=dt
+      if(b.timer<=0)b.state='gone'
+    }
+  }
+  /** SZ_24. A flock leaves for as long as `active` says, wherever its birds are. */
+  function dismiss(home:number,from:Pick<Threat,'x'|'z'>,active:()=>boolean){
+    scatterFlock(home,from.x,from.z)
+    holds.set(home,active)
+  }
+  return {birds,update,scatter,alarm:scatterFlock,drop,dismiss}
 }
 
 // ---------- Rendering ----------
@@ -271,11 +290,14 @@ export function pigeons(options:Parameters<typeof flockSimulation>[0]={}){
   function draw(){
     const low=options.reduced?.()??false
     sim.birds.forEach((b,i)=>{
-      const airborne=b.state!=='ground'
+      const airborne=b.state!=='ground'&&b.state!=='down',shown=b.state!=='gone'
       // Pecking dips the whole bird; flight pitches it into the climb.
       const peck=b.state==='ground' && b.action===1 && !low?Math.max(0,Math.sin(b.peck*9))*.5:0
       o.position.set(b.x,b.y,b.z)
-      o.rotation.set(airborne?-.18:-peck,b.yaw,0,'YXZ')
+      // A fallen bird lies on its side.
+      o.rotation.set(airborne?-.18:-peck,b.yaw,b.state==='down'?1.45:0,'YXZ')
+      if(b.state==='down')o.position.y+=.05
+      o.scale.setScalar(shown?1:0)
       o.updateMatrix()
       bodies.setMatrixAt(i,o.matrix)
       const flap=airborne?Math.sin(b.wing*TAU)*(low?.35:1.05):0
@@ -293,7 +315,7 @@ export function pigeons(options:Parameters<typeof flockSimulation>[0]={}){
       const s=Math.max(.15,1-lift/4)
       o.position.set(b.x,PAVING+.004,b.z)
       o.rotation.set(0,0,0)
-      o.scale.setScalar(lift>12?0:s)
+      o.scale.setScalar(lift>12||!shown?0:s)
       o.updateMatrix()
       o.scale.setScalar(1)
       shadows.setMatrixAt(i,o.matrix)
@@ -307,7 +329,9 @@ export function pigeons(options:Parameters<typeof flockSimulation>[0]={}){
     root,
     birds:sim.birds,
     scatter:sim.scatter,
-    clearHome:sim.clearHome,
+    alarm:sim.alarm,
+    drop:sim.drop,
+    dismiss:sim.dismiss,
     /** Advance the flocks and refresh the instances. */
     update(dt:number,threat:Threat|null){
       const moving=sim.update(dt,threat)

@@ -65,7 +65,13 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
+  /** SZ_24. Begin the same job anew without going back to its start. */
+  function again(){
+    const token=game.read().token
+    if(token)game.abort(token)
+    return active&&game.begin(id)
+  }
+  return {again,game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){

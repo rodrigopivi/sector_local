@@ -33,24 +33,36 @@
 .clean-plaza .brief strong{font:normal 21px Georgia,serif}
 .clean-plaza .brief span{font:13px/1.35 system-ui;color:#dceaf5}
 .clean-plaza button{cursor:pointer;min-height:44px;padding:0 12px}
-.clean-plaza :is(.accept,.scatter){background:#ffda9e;color:#172430}
+.clean-plaza :is(.accept,.shoot){background:#ffda9e;color:#172430}
 .clean-plaza button:disabled{opacity:.65;cursor:default}
-.clean-plaza:not([data-state=active]) :is(.targets,.scatter,.silencer){display:none}
-.clean-plaza[data-state=active] .brief{top:18px}
-.clean-plaza :is(.scatter,.silencer){position:fixed;right:24px;bottom:100px}
-.clean-plaza .silencer{bottom:154px}
+.clean-plaza:not([data-state=active]) :is(.targets,.shoot,.gauge){display:none}
+.clean-plaza:is([data-state=active],[data-state=over]) .brief{top:18px}
+.clean-plaza[data-state=active] .brief strong{font:650 21px system-ui;font-variant-numeric:tabular-nums}
+.clean-plaza.late .brief strong{color:#ff9f6b}
+.clean-plaza .shoot{position:fixed;right:24px;bottom:100px}
+.clean-plaza .gauge{position:fixed;left:50%;bottom:9vh;width:170px;transform:translateX(-50%);display:none;gap:5px}
+.scoped .clean-plaza .gauge{display:grid}
+.clean-plaza .gauge b{height:4px;border-radius:2px;background:#ffda9e;transform-origin:left;box-shadow:0 0 3px #0a1219}
+.clean-plaza .gauge b+b{background:#8fd4ff}
+/* The scope: dark around its opening, which src/airRifle.ts draws at a fixed size on the screen. */
+.scope-lens{position:fixed;inset:0;pointer-events:none;display:none;
+  background:radial-gradient(circle at 50% 50%,transparent 0 35vh,#05080bb0 37vh,#05080bf2 46vh)}
+.scoped .scope-lens{display:block}
+.scoped :is(.walk-toggle,.walk-hud>span){visibility:hidden}
+.scope-lens i{position:absolute;left:50%;width:22px;height:1px;background:#12171c;transform:translateX(-50%);box-shadow:0 1px #ffffff55}
+.scope-lens i+i{width:12px}
 .clean-plaza .targets :is(b,em){
-  position:fixed;transform:translate(-50%,-50%);padding:4px 8px;pointer-events:none;
-  background:#102331d9;border:1px solid #ffd28e;border-radius:50%;font:700 12px system-ui;color:#ffda9e
+  position:fixed;transform:translate(-50%,-50%);padding:4px 9px;pointer-events:none;white-space:nowrap;
+  background:#102331d9;border:1px solid #ffd28e;border-radius:12px;font:700 12px system-ui;color:#ffda9e
 }
 .clean-plaza .targets em{background:#8d331e;color:white}
 @media(pointer:coarse),(max-width:870px){
-  .clean-plaza .brief,.clean-plaza[data-state=active] .brief{top:auto;left:50%;bottom:8px;transform:translateX(-50%);padding:8px;gap:8px;width:max-content;max-width:calc(100vw - 280px)}
+  .clean-plaza .brief,.clean-plaza:is([data-state=active],[data-state=over]) .brief{top:auto;left:50%;bottom:8px;transform:translateX(-50%);padding:8px;gap:8px;width:max-content;max-width:calc(100vw - 280px)}
   .clean-plaza .brief strong{font-size:16px}
   .clean-plaza .brief span{font-size:12px}
   .clean-plaza button{font-size:12px;padding:0 9px}
-  .clean-plaza .scatter{bottom:150px;right:18px}
-  .clean-plaza .silencer{left:18px;bottom:150px;right:auto}
+  .clean-plaza .shoot{bottom:150px;right:18px;min-width:84px;min-height:58px}
+  .clean-plaza .gauge{bottom:auto;top:14px}
 }
 
 .mission-pin{
@@ -65,12 +77,6 @@
   border:6px solid transparent;border-top-color:currentColor
 }
 body:not(.walking) .mission-pin,.conversation .mission-pin{display:none}
-.clean-plaza.fired::after{
-  content:"";position:fixed;top:50%;left:50%;width:22px;height:22px;pointer-events:none;
-  transform:translate(-50%,-50%) rotate(45deg);border:2px solid #ffda91;
-  clip-path:polygon(0 0,33% 0,50% 44%,67% 0,100% 0,100% 33%,56% 50%,100% 67%,100% 100%,67% 100%,50% 56%,33% 100%,0 100%,0 67%,44% 50%,0 33%)
-}
-
 @media (min-width:871px) and (max-width:1100px) and (pointer:fine){
   .clean-plaza:not([data-state=active]) .brief>div:first-child,.opening-info span{max-width:24ch}
 }
