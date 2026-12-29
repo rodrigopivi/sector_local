@@ -6,7 +6,7 @@ import scenario from '../content/scenarios/arequipa.json' with {type:'json'}
 import {campaign} from '../src/generative/mission/bridge.ts'
 const HOMES=FLOCKS
 test('the mission has its own birds and leaves those of the plaza alone',()=>{
-  const sim=flockSimulation({homes:FLOCKS.map(f=>({x:f.perches[0][0],z:f.perches[0][1],radius:2.2,count:f.count}))})
+  const sim=flockSimulation({homes:FLOCKS.map(f=>({...f,radius:2.2}))})
   assert.equal(sim.birds.length,38)
   assert.equal(flockSimulation().birds.length,30)
 })

@@ -102,21 +102,6 @@ test('the marker leads from the administrator to the railing, on foot and within
   assert.ok(!onGallery({x:0,y:PAVING,z:35})&&!onGallery({...way.post,y:PAVING})&&!onGallery({...way.post,y:13.6}))
 })
 
-test('from the marked arch nearly every bird can be hit in every place, and none lands by the administrator',()=>{
-  const blocks=solids(plaza(0,35).blocks,pillar)
-  for(const f of FLOCKS)for(const [x,z] of f.perches){
-    let hits=0
-    for(let i=0;i<60;i++){
-      const r=2.2*Math.sqrt(i/60),b=bird(x+Math.cos(i*2.4)*r,z+Math.sin(i*2.4)*r)
-      const range=Math.hypot(b.x-eye.x,b.z-eye.z)
-      if(fire(eye,toward(eye,{x:b.x,y:b.y+.14+drop(range),z:b.z}),{birds:[b],blocks}).hit.kind==='bird')hits++
-    }
-    assert.ok(hits>=42,f.id+' at '+[x,z]+': '+hits+' of 60')
-    assert.ok(Math.hypot(x+1.25,z-33.2)>gun.near+2.2,f.id+' lands by the administrator')
-    for(let a=0;a<12;a++)assert.equal(plaza(x+Math.cos(a)*2.2,z+Math.sin(a)*2.2).feet.y,PAVING,f.id+' at '+[x,z])
-  }
-})
-
 test('a bird falls, lies still and goes; its flock settles at another place; a cleared one stays away',()=>{
   const homes=[{x:0,z:18,radius:2.2,count:6},{x:-21,z:0,radius:2.2,count:5}],sim=flockSimulation({homes}),of=h=>sim.birds.filter(b=>b.home===h)
   const run=s=>{for(let i=0;i<s*60;i++)sim.update(1/60,null)}

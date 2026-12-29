@@ -7,20 +7,22 @@ export type Person=Point & {id:string,height:number,sheltered:boolean}
 export type Impact={kind:'bird',at:Point,bird:number}|{kind:'person',at:Point,person:string}|{kind:'stone'|'gone',at:Point}
 
 // SZ_24. An air rifle pellet, fast enough to feel direct and slow enough that range matters.
-// The scope is zeroed at 50 m. At 80 m the pellet falls about two pigeons low.
+// The host sets the scope to the range of what it points at (SZ_26).
 export const gun={speed:170,gravity:9.81,zero:50,range:140,reload:1.25,
   /** Reach of a hit around the middle of a bird, in metres. A pigeon is about 30 cm long. */
-  bird:.21,
+  bird:.28,
   /** A pellet that strikes nearer than this to somebody scares them. */
   near:2.6}
 
 /** Direction of the barrel for a line of sight, so that both meet at the zero range. */
-export function bore(aim:Point):Point{
-  const lift=gun.gravity*gun.zero/(2*gun.speed**2)
+export function bore(aim:Point,zero=gun.zero):Point{
+  const lift=gun.gravity*zero/(2*gun.speed**2)
   const y=aim.y+lift,l=Math.hypot(aim.x,y,aim.z)
   return {x:aim.x/l,y:y/l,z:aim.z/l}
 }
-/** How far the pellet strikes below the line of sight, in metres. */
+/** Range at which a line of sight meets the paving, within what the scope can be set to. */
+export const ranged=(eye:Point,aim:Point)=>aim.y<0?Math.max(15,Math.min(110,(eye.y-PAVING-.12)*Math.hypot(aim.x,aim.z)/-aim.y)):gun.zero
+/** How far a pellet with the scope at 50 m strikes below the line of sight, in metres. */
 export const drop=(range:number)=>gun.gravity*range*(range-gun.zero)/(2*gun.speed**2)
 
 /** What stands in the plaza comes without a top, which is enough for somebody who walks. Give it the size that the eye sees:
@@ -59,8 +61,8 @@ function approach(a:Point,b:Point,p:Point){
 }
 
 /** One pellet at a time. `scene` is asked anew on every step, because birds and people move. */
-export function pellet(start:Point,aim:Point,scene:()=>{birds:readonly Bird[],people:readonly Person[],blocks:readonly Block[]}){
-  const at={...start},d=bore(aim),v={x:d.x*gun.speed,y:d.y*gun.speed,z:d.z*gun.speed}
+export function pellet(start:Point,aim:Point,scene:()=>{birds:readonly Bird[],people:readonly Person[],blocks:readonly Block[]},zero=gun.zero){
+  const at={...start},d=bore(aim,zero),v={x:d.x*gun.speed,y:d.y*gun.speed,z:d.z*gun.speed}
   let travelled=0,done:Impact|undefined
   function step(dt:number){
     if(done)return done
