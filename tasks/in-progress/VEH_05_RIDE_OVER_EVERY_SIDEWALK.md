@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: VEH_04
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/vehicles/bicycle.ts, src/vehicles/README.md, tests/bicycle.test.mjs, tests/riding.integration.test.mjs, tests/veh_05.test.mjs, tasks/evidence/VEH_05
 Blocked by: none
 
