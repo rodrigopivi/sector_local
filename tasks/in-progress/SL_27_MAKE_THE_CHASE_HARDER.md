@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SL_20
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/takedown.ts, src/settings.ts, tests/sl_20.test.mjs, tests/sl_27.test.mjs, tasks/evidence/SL_20
 Blocked by: none
 
