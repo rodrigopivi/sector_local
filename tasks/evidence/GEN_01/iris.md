@@ -1,4 +1,4 @@
-Iris, please take GEN_02 for Sector Zone: Arequipa. Your claim is committed at bafc06e under owner iris. Use the existing local worktree /Users/rodrigo/.codex/worktrees/gen_02-iris/AQP on codex/gen_02-iris. Remote main is behind. Do not reset the checkout.
+Iris, please take GEN_02 for SectorLocal: Arequipa. Your claim is committed at bafc06e under owner iris. Use the existing local worktree /Users/rodrigo/.codex/worktrees/gen_02-iris/AQP on codex/gen_02-iris. Remote main is behind. Do not reset the checkout.
 
 Follow AGENTS.md, tasks/PARALLEL.md, tasks/GENERATIVE.md and the committed GEN_02 card. Verify the assignment against local main. Codex owns integration. Your only writes are tools/generative/baseline.mjs, tests/gen_02.test.mjs and tasks/evidence/GEN_02/. Use qa-output/GEN_02/ for scratch, your own dependencies, dist and ports.
 

@@ -28,7 +28,7 @@ export async function inspectHead(manifest, bytes, license) {
   assert.equal(doc.buffers.length, 1)
   assert.ok(!doc.buffers[0].uri && !doc.images && !doc.extensionsUsed && !doc.materials)
   const m = manifest.geometry
-  assert.ok(isDeepStrictEqual(doc.meshes[0].extras.sectorZone, m), 'metadata mismatch')
+  assert.ok(isDeepStrictEqual(doc.meshes[0].extras.sectorLocal, m), 'metadata mismatch')
   assert.deepEqual([m.schema,m.units,m.up,m.forward], [1,'m','+Y','-Z'])
   assert.ok(['bank','full','light'].includes(m.mode))
   assert.equal(m.triangles, m.mode === 'light' ? 27844 : 35324)

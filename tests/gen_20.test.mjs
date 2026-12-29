@@ -101,7 +101,7 @@ test('restore each boundary, breach, siege settlement, unique statue and replay'
   }
   assert.equal(saved.ledger.filter(r=>r.grants.includes('relicBlaster')).length,1)
   assert.equal(store.values.size,1)
-  assert.equal([...store.values.keys()][0],'sector-zone.campaign.v1.arequipa')
+  assert.equal([...store.values.keys()][0],'sectorlocal.campaign.v1.arequipa')
 })
 
 test('denial and version migration protect existing progress',()=>{

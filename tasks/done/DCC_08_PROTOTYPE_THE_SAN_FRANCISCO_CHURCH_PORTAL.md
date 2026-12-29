@@ -1,7 +1,7 @@
 # DCC_08 — Prototype the San Francisco church portal
 
 Milestone: A3
-Depends on: DCC_04, DCC_05, DCC_13, ENV_36, SZ_01
+Depends on: DCC_04, DCC_05, DCC_13, ENV_36, SL_01
 Priority: optional
 Owner: codex
 Writes: assets-source/blender/architecture/sanFrancisco, tools/blender/portal, src/sanFrancisco/portalStudy.ts, src/sanFrancisco/church.ts, src/plaza.ts, src/walk.ts, content/assets/sanFrancisco, tests/dcc_08.test.mjs, tasks/evidence/DCC_08

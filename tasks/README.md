@@ -1,12 +1,12 @@
-# Sector Zone: Arequipa • Development board
+# SectorLocal: Arequipa • Development board
 
 [Game brief](../TASK.md) · [Photo library](../references/README.md) · [Roadmap](ROADMAP.md) · [Generative Framework](GENERATIVE.md) · [City Immersion](CITY_IMMERSION.md) · [Todo](todo/) · [In progress](in-progress/) · [Done](done/)
 
-The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engine plan](SECTOR_ZONE.md) tracks delivery decisions. This board tracks delivery. When a project rule conflicts with the master design, follow the design and update the brief, rules and dependent cards together. Superseded prototype cards and completed reviews document earlier builds only. Keep one file per task. Its directory is its status.
+The [product design](../GAME_DESIGN_PLAN.md) defines the campaign and the [engine plan](SECTORLOCAL.md) tracks delivery decisions. This board tracks delivery. When a project rule conflicts with the master design, follow the design and update the brief, rules and dependent cards together. Superseded prototype cards and completed reviews document earlier builds only. Keep one file per task. Its directory is its status.
 
 ## Delivery priority
 
-After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SZ_01 city separation and GEN_34 launch recovery over optional City Immersion work. Readiness indicates satisfied dependencies. For [character bodies and motion](GENERATIVE.md#character-bodies-and-motion), start with GEN_39 when capacity opens. GEN_38 and GEN_40 can run independently. QA_31 gates adoption, alongside QA_30 for [facial work](GENERATIVE.md#facial-identity-and-animation).
+After [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md), prioritize SL_01 city separation and GEN_34 launch recovery over optional City Immersion work. Readiness indicates satisfied dependencies. For [character bodies and motion](GENERATIVE.md#character-bodies-and-motion), start with GEN_39 when capacity opens. GEN_38 and GEN_40 can run independently. QA_31 gates adoption, alongside QA_30 for [facial work](GENERATIVE.md#facial-identity-and-animation).
 
 The optional [Blender workflow](BLENDER.md) begins with DCC_01 and DCC_02. These can proceed independently when owners are available. QA_32 reviews the San Francisco portal before wider adoption.
 
@@ -55,7 +55,7 @@ Use `MODULE_NN_SHORT_VERB_PHRASE.md` with uppercase ASCII, underscores and the n
 | ANIM | Character movement, gait, foot placement and secondary motion |
 | INPUT | Desktop and touch actions |
 | UI | Interface, settings and languages |
-| SZ | Sector Zone runtime, Arequipa missions and world systems |
+| SL | SectorLocal runtime, Arequipa missions and world systems |
 | STORY | Archived puzzle prototype |
 | FX | Weather and disaster effects |
 | PLAY | Encounters and game mechanics |

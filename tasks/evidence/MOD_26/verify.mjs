@@ -25,10 +25,10 @@ try{
   const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
   try{
     for(const [query,mode] of [
-      ['?instance=sector-zone-arequipa&city=harbor','invalid'],
+      ['?instance=sectorlocal-arequipa&city=harbor','invalid'],
       ['','tour'],['?campaign=opening','M01'],
-      ['?instance=sector-zone-arequipa&campaign=opening','resume'],
-      ['?instance=sector-zone-arequipa&campaign=opening&walkAudit','failure']
+      ['?instance=sectorlocal-arequipa&campaign=opening','resume'],
+      ['?instance=sectorlocal-arequipa&campaign=opening&walkAudit','failure']
     ]){
       const page=await browser.newPage({viewport:{width:960,height:540}})
       try{
@@ -37,7 +37,7 @@ try{
           requests++
           return mode==='failure'?route.abort():route.continue()
         })
-        if(mode==='resume')await page.addInitScript(value=>localStorage.setItem('sector-zone.campaign.v1.arequipa',value),legacy)
+        if(mode==='resume')await page.addInitScript(value=>localStorage.setItem('sectorlocal.campaign.v1.arequipa',value),legacy)
         await page.goto(url+query)
         await page.waitForFunction(()=>document.body.dataset.city||document.body.dataset.cityError,null,{timeout:120000})
         const state=await page.evaluate(()=>({
@@ -53,7 +53,7 @@ try{
         assert.equal(state.mission,mode==='M01')
         if(mode==='resume'){
           await page.locator('.opening').filter({hasText:'M02'}).waitFor({timeout:15000})
-          assert.equal(await page.evaluate(()=>localStorage.getItem('sector-zone.campaign.v1.arequipa')),legacy)
+          assert.equal(await page.evaluate(()=>localStorage.getItem('sectorlocal.campaign.v1.arequipa')),legacy)
         }
         if(mode==='failure'){
           // A failed preload can be retried by the module loader.

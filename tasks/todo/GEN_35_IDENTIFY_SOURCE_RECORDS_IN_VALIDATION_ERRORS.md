@@ -16,7 +16,7 @@ MOD_22 removes the study and `src/generative/resolve.ts`, which this card names.
 
 - [ ] Report file, record or resource ID, field and reason. Preserve machine-readable error codes. Use original file indices where an ID is missing, invalid or ambiguous.
 - [ ] Permute records, resources and dialogue lines. Cover schema errors, binding failures, overrides and adapter errors. Verify the reported location identifies the offending authored value in each order.
-- [ ] Keep canonical output bytes and seeds unchanged for valid inputs. Coordinate edits to compile.mjs with SZ_01 and reuse these diagnostics in GEN_23.
+- [ ] Keep canonical output bytes and seeds unchanged for valid inputs. Coordinate edits to compile.mjs with SL_01 and reuse these diagnostics in GEN_23.
 
 ## Evidence and handoff
 

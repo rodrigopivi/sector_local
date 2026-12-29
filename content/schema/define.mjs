@@ -70,7 +70,7 @@ const defs = {
 }
 
 const schema = {$schema:'https://json-schema.org/draft/2020-12/schema',
-  title:'Sector Zone pilot pack v1',...ref('Pack'),$defs:defs}
+  title:'SectorLocal pilot pack v1',...ref('Pack'),$defs:defs}
 
 function type(node) {
   if (node.$ref) return node.$ref.split('/').at(-1)

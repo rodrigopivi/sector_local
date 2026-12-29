@@ -11,7 +11,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 export interface Home{readonly x:number,readonly z:number,readonly radius:number,readonly count:number}
 /** Player or camera position and horizontal speed in m/s. */
 export interface Threat{readonly x:number,readonly z:number,readonly speed:number}
-/** SZ_24. A bird that is shot falls (`down`), lies still for a moment and is then `gone`. Only a mission does that. */
+/** SL_24. A bird that is shot falls (`down`), lies still for a moment and is then `gone`. Only a mission does that. */
 export type BirdState='ground'|'flee'|'away'|'land'|'down'|'gone'
 
 // Open paving disks clear of every collider by at least 0.4 m, at pavement
@@ -112,7 +112,7 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false,rest=6}:{
     b.peck=b.action===1?b.peck+dt:0
     b.y=PAVING
   }
-  /** SZ_25. Birds of a finished flock, on their way out of the plaza. */
+  /** SL_25. Birds of a finished flock, on their way out of the plaza. */
   const leaving=new Set<Bird>()
   function fly(b:Bird,dt:number,threat:Threat|null,low:boolean){
     const h=homes[b.home]!
@@ -188,7 +188,7 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false,rest=6}:{
     }
     return n
   }
-  /** SZ_24. A bird that was hit drops to the paving. The others of its flock take off. */
+  /** SL_24. A bird that was hit drops to the paving. The others of its flock take off. */
   function drop(index:number,from:Pick<Threat,'x'|'z'>){
     const b=birds[index]
     if(!b||b.state==='down'||b.state==='gone')return false
@@ -215,7 +215,7 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false,rest=6}:{
     b.timer-=dt
     if(b.timer<=0){b.state='gone';leaving.delete(b)}
   }
-  /** SZ_24, SZ_25. A finished flock leaves for good, also the birds that are in the air. */
+  /** SL_24, SL_25. A finished flock leaves for good, also the birds that are in the air. */
   function dismiss(home:number,from:Pick<Threat,'x'|'z'>){
     for(const b of birds){
       if(b.home!==home||b.state==='down'||b.state==='gone')continue

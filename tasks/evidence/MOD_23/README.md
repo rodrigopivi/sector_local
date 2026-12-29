@@ -10,7 +10,7 @@
 | `routePreview` | Removed. It was a second name of `buildDistrict`, which three tests now use |
 | `copyAt` | Stays. Tests of the house parts have no other way to read what the graphics chip is given |
 | `showShapes` | Stays. It is the way of `world-builder` into Three.js (MOD_14), and its test shows that the shapes fit. The game does not use it yet |
-| `src/cities/arequipa/pursuit.ts` | Stays for SZ_07 |
+| `src/cities/arequipa/pursuit.ts` | Stays for SL_07 |
 | `DCC_26/repin.mjs` | Prints the numbers that `gen_02` pins, from the game of today. They are the pinned ones. It no longer writes `GEN_02/reference.json`, which holds the older map |
 
 ## Proof

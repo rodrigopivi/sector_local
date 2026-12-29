@@ -15,7 +15,7 @@ BASE=/absolute/path/to/baseline/dist node tasks/evidence/UI_01/check.mjs
 node tasks/evidence/UI_01/check.mjs
 BASE=/absolute/path/to/baseline/dist node tasks/evidence/UI_01/dialogue.mjs
 node tasks/evidence/UI_01/dialogue.mjs
-node --test tests/settings.test.mjs tests/sz_01.test.mjs tests/traversal.test.mjs
+node --test tests/settings.test.mjs tests/sl_01.test.mjs tests/traversal.test.mjs
 npm test
 python3 tasks/check.py
 python3 tasks/dispatch.py scope UI_01

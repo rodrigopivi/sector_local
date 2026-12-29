@@ -14,7 +14,7 @@ Blocked by: none
 ## Acceptance
 
 - [x] `copyAt`, `gradients`, `districtPaths`, `routePreview` and `showShapes` are gone or have a reason to stay. A test that only tests them goes too.
-- [x] `src/cities/arequipa/pursuit.ts` stays for SZ_07.
+- [x] `src/cities/arequipa/pursuit.ts` stays for SL_07.
 - [x] `src/residents/pilot.ts` has a name that says what it does. Helpers that tests import from `tasks/evidence` still work.
 - [x] `DCC_26/repin.mjs` works on the game of today.
 - [x] Run npm test.

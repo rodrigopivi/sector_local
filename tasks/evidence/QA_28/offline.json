@@ -72,7 +72,7 @@
       "weather": null,
       "reward": "prueba.saludo",
       "keys": [
-       "sector-zone/pilot/v1/ciudad.prueba/prueba.esquina/1/mision.b"
+       "sectorlocal/pilot/v1/ciudad.prueba/prueba.esquina/1/mision.b"
       ]
      }
     },
@@ -297,24 +297,24 @@
   "ledgerKeys": {
    "mercaderes": {
     "keys": [
-     "sector-zone-arequipa/progression",
-     "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
+     "sectorlocal-arequipa/progression",
+     "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
     ],
     "progressionUntouched": true,
     "reward": "pilot.greeted"
    },
    "night": {
     "keys": [
-     "sector-zone-arequipa/progression",
-     "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
+     "sectorlocal-arequipa/progression",
+     "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
     ],
     "progressionUntouched": true,
     "reward": "pilot.greeted"
    },
    "portales": {
     "keys": [
-     "sector-zone-arequipa/progression",
-     "sector-zone/pilot/v1/arequipa/pilot.mercaderes/3/mission.greeting"
+     "sectorlocal-arequipa/progression",
+     "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/3/mission.greeting"
     ],
     "progressionUntouched": true,
     "reward": "pilot.greeted"

@@ -114,7 +114,7 @@ A jump while the conversation owns the camera closes the dialogue, restores foll
 - **Completion:** Siguiente then Terminar writes one terminal record ending in `pilot.greeted` and announces «Saludo completado · Mercaderes». E then opens nothing.
 - **Reload:** the same terminal record and announcement.
 - **Skip:** Omitir in a fresh profile writes the same single terminal record.
-- **Saves:** the sentinel progression save `sector-zone-arequipa/progression` and an unrelated key are unchanged. The only added key is the pilot ledger key.
+- **Saves:** the sentinel progression save `sectorlocal-arequipa/progression` and an unrelated key are unchanged. The only added key is the pilot ledger key.
 
 ### Camera handoffs and teardown (development server)
 
@@ -176,7 +176,7 @@ What a designer could not do without engineering:
 | `validatePack` | Pass |
 | `resolvePack` | Pass, with anchors placed in the synthetic frame |
 | Resident adapter (with a casting file for the synthetic outfit) | Pass. It needs the `<id>.gaze` naming convention |
-| Mission objective | Pass, writing key `sector-zone/pilot/v1/ciudad.prueba/prueba.esquina/1/mision.b` |
+| Mission objective | Pass, writing key `sectorlocal/pilot/v1/ciudad.prueba/prueba.esquina/1/mision.b` |
 | Dialogue | Pass |
 | Frontage and bicycle adapters | Fail: `frontage /packId Expected the Arequipa Mercaderes pilot`. They hard-code the pack, IDs, parcel and offsets and import `src/mercaderes/*` |
 | Camera | Returns `null`: it hard-codes `shot.keeper` and `keeper.pilot.gaze` |
@@ -190,7 +190,7 @@ The module scan agrees. These modules reach no city modules:
 
 `camera/pilot` reaches only `follow.ts`. `adapters/frontage`, `adapters/bicycle` and `pilot` reach `src/mercaderes/*`, `vehicles/*`, `traversal.ts` and walker modules.
 
-**Restore:** afterwards, the three published packs plan to identical hashes and the installed policy is unchanged. Running a second city is SZ_01 work.
+**Restore:** afterwards, the three published packs plan to identical hashes and the installed policy is unchanged. Running a second city is SL_01 work.
 
 ## Incompatible content
 
@@ -208,7 +208,7 @@ The one accepted mutation is a gesture on a player line.
 
 ## Disable and rollback rehearsal
 
-- **Runtime disable:** in the same profile after completion, `?play` without `pilot` requested no pilot files and spawned at the plaza (0, 35). It showed no prompt or announcement. The pilot ledger key stays in storage but nothing reads it. Purging it is optional (`sector-zone/pilot/*`).
+- **Runtime disable:** in the same profile after completion, `?play` without `pilot` requested no pilot files and spawned at the plaza (0, 35). It showed no prompt or announcement. The pilot ledger key stays in storage but nothing reads it. Purging it is optional (`sectorlocal/pilot/*`).
 - **Build rollback:** the pre-integration build (0438ec5, 31 files, 27,343,843 bytes) serves the same ordinary route with the same 169 draws and the same 20.56 MB before control.
 - **Restore:** the integrated build is 38 files and 27,414,338 bytes (+70,495), reproducing GEN_12's figures exactly.
 
@@ -290,8 +290,8 @@ python3 tasks/dispatch.py scope QA_28 && python3 tasks/check.py
   - Compiler CLI against `pilotCity`.
   - Report errors by record ID.
   - Reject gestures on player lines.
-- **SZ_01:** pass anchors, parcels and shot IDs into the frontage, bicycle and camera adapters, so the synthetic city can run as well as validate.
-- **Next migration candidate:** the GEN_09–11 camera, dialogue and objective trio, for SZ_03's opening encounter. Those modules already run against the synthetic city unchanged.
+- **SL_01:** pass anchors, parcels and shot IDs into the frontage, bicycle and camera adapters, so the synthetic city can run as well as validate.
+- **Next migration candidate:** the GEN_09–11 camera, dialogue and objective trio, for SL_03's opening encounter. Those modules already run against the synthetic city unchanged.
 
 ## Regression suite for the lighting fix
 

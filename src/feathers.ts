@@ -1,6 +1,6 @@
 import {Color,DoubleSide,DynamicDrawUsage,InstancedMesh,MeshBasicMaterial,Object3D,PlaneGeometry} from 'three/webgpu'
 
-// SZ_24. Feathers of a pigeon that is hit, and the dust of a pellet that strikes stone. One draw for all.
+// SL_24. Feathers of a pigeon that is hit, and the dust of a pellet that strikes stone. One draw for all.
 type Fleck={x:number,y:number,z:number,vx:number,vy:number,vz:number,age:number,life:number,size:number,spin:number,feather:boolean}
 export function feathers(capacity=140,random=Math.random){
   const mesh=new InstancedMesh(new PlaneGeometry(1,.36),new MeshBasicMaterial({color:0xffffff,side:DoubleSide}),capacity)

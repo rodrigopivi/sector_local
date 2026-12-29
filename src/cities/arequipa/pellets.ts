@@ -6,8 +6,8 @@ export type Point={x:number,y:number,z:number}
 export type Person=Point & {id:string,height:number,sheltered:boolean}
 export type Impact={kind:'bird',at:Point,bird:number}|{kind:'person',at:Point,person:string}|{kind:'stone'|'gone',at:Point}
 
-// SZ_24. An air rifle pellet, fast enough to feel direct and slow enough that range matters.
-// The host sets the scope to the range of what it points at (SZ_26).
+// SL_24. An air rifle pellet, fast enough to feel direct and slow enough that range matters.
+// The host sets the scope to the range of what it points at (SL_26).
 export const gun={speed:170,gravity:9.81,zero:50,range:140,reload:1.25,
   /** Reach of a hit around the middle of a bird, in metres. A pigeon is about 30 cm long. */
   bird:.28,

@@ -56,7 +56,7 @@ const inspect=page=>page.evaluate(async()=>{
     paused:window.__aqpDebug.state().paused,prompt:document.querySelector('.explore')?.textContent??'',
     encounter:document.querySelector('canvas').dataset.encounter??null,
     note:document.querySelector('.encounter-failure')?.innerText??null,
-    saves:Object.keys(localStorage).filter(k=>k.startsWith('sector-zone/pilot/')),
+    saves:Object.keys(localStorage).filter(k=>k.startsWith('sectorlocal/pilot/')),
   }
 })
 

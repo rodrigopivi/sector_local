@@ -7,7 +7,7 @@ export function isMode(value:unknown):value is Mode {
 export function preferred(query:string|null):Mode {
   if(isMode(query))return query
   try{
-    const saved=localStorage.getItem('sector-zone.quality')
+    const saved=localStorage.getItem('sectorlocal.quality')
     if(isMode(saved))return saved
   }catch{/* Session only. */}
   return 'auto'

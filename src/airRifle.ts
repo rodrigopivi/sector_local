@@ -160,7 +160,7 @@ export function airRifle(parent:Group){
   }}
 }
 
-/** SZ_24. The sounds of the rifle, made here like those of src/ambience.ts. They start after the player's first key or click. */
+/** SL_24. The sounds of the rifle, made here like those of src/ambience.ts. They start after the player's first key or click. */
 export function rifleSounds(volume:()=>number){
   let ctx:AudioContext|undefined,noise:AudioBuffer|undefined
   function open(){

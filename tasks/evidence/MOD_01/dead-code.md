@@ -55,8 +55,8 @@ Entry 3 also leaves three parts of `src/northPilot/doorway.json` without a user:
 | **C. The Blender portal of San Francisco** `?portal=study` and `control`, key O, `?portalAudit`, and the older church `?sanfrancisco=old` (DCC_08, DCC_20) | `portalStudy.ts` and `oldChurch.ts`, 393 lines, 17,973 bytes. In the build the model of 1,055,800 bytes and most of a piece of 46,823 bytes | QA_32 put the portal on hold, not rejected: the photographs show plain brick. The study needs the older church, so both go together. `tests/gen_02` is fixed to the older church. Advice: remove. It is the largest saving in the build |
 | **D. The five-part story** `src/progression` (CORE_04) | 6 code files and a page, 739 lines, 37,376 bytes, and `tests/progression.test.mjs`, 443 lines. Nothing in the build | Replaced by the campaign of the master design. Only the development tools still use it, for places and saves. `src/debug` must change too. The roadmap keeps the old story "for history and possible reuse" |
 | **E. The dawn study** `?sunrise`, the link "Estudio →" in the plaza, `&measure`, and `?calibration` (ENV_02, CORE_02) | `sunrise.ts` 326 lines and `calibration.ts` 52 lines, 16,518 bytes. In the build 9,218 bytes and a little more | Players can see the link. Two tests and `tools/capture.mjs` use them |
-| **F. The camera study** `?camera=lab` (SZ_21) | A few lines in `walk.ts`. The cameras themselves stay, the campaign uses them | Open: make the shoulder and first-person views normal, or drop the switch |
-| **G. The switch between two cities**, `?citySwitch`, `?cityFrame`, and the invented city Harbor (SZ_01) | 151 lines, 6,043 bytes. Nothing in the build | Useful as proof that the engine is not tied to Arequipa. Advice: keep until MOD_15 has its own example |
+| **F. The camera study** `?camera=lab` (SL_21) | A few lines in `walk.ts`. The cameras themselves stay, the campaign uses them | Open: make the shoulder and first-person views normal, or drop the switch |
+| **G. The switch between two cities**, `?citySwitch`, `?cityFrame`, and the invented city Harbor (SL_01) | 151 lines, 6,043 bytes. Nothing in the build | Useful as proof that the engine is not tied to Arequipa. Advice: keep until MOD_15 has its own example |
 | **H. Tools of finished studies** | Fountain and WebGL drift (QA_12–17): 6 tools, 3,016 lines, 172,339 bytes, and 6 tests, 906 lines. Heads, bodies and motion research (GEN_25, 26, 38, 40): 8,155 lines with their data, 415,982 bytes | Nothing in the build. They let someone repeat old evidence. GEN_45 and GEN_46 are open and may need the second group. Several tools build on each other and `check-leaf-texture.mjs` belongs to another subject |
 | **I. Pushing the bicycle on foot**, `pushHold` in `src/riding.ts` (ANIM_09) | 10 lines and its test | Works, but the game never does it. Wanted later? |
 | **J. `?reflections=low`** (ART_06) | One condition in `start.ts` and one name in the city switcher | In the README as an option for WebGPU. No test or tool uses it, and the quality setting may cover it |
@@ -65,7 +65,7 @@ Entry 3 also leaves three parts of `src/northPilot/doorway.json` without a user:
 
 | What | Why |
 |---|---|
-| `src/cities/arequipa/pursuit.ts`, 176 lines | Only a test uses it today. SZ_20, mission M02, needs it |
+| `src/cities/arequipa/pursuit.ts`, 176 lines | Only a test uses it today. SL_20, mission M02, needs it |
 | `src/cities/arequipa/nodeManifest.mjs` and `.d.mts`, `pilotCity.ts`, `src/generative/pilotCity.ts`, `src/generative/camera/pilot.ts` | Used by the pack compiler, by review tools and by tests. The last two go with question A |
 | `src/generative/motion/actions/clip.d.ts` | Types of `clip.mjs`. The compiler needs it although nothing imports it |
 | `public/terrain.txt` | No code names it. It is the notice the height data requires |
@@ -84,10 +84,10 @@ Entry 3 also leaves three parts of `src/northPilot/doorway.json` without a user:
 | Switch | What it does | Card | Used by | Verdict |
 |---|---|---|---|---|
 | `play` | Starts walking | CORE_03 | 23 / 10 / 165 | keep |
-| `campaign=opening` | First missions | SZ_18, SZ_19 | 3 / 1 / 6 | keep |
-| `replay=M01` | Plays a finished mission again | SZ_18 | 0 / 0 / 1 | keep |
+| `campaign=opening` | First missions | SL_18, SL_19 | 3 / 1 / 6 | keep |
+| `replay=M01` | Plays a finished mission again | SL_18 | 0 / 0 / 1 | keep |
 | `quality=auto, low, medium, high` | Graphics level | ART_03 | 1 / 13 / 178 | keep |
-| `city=arequipa` | Chooses the city. The build has one | SZ_01 | 0 / 0 / 2 | keep |
+| `city=arequipa` | Chooses the city. The build has one | SL_01 | 0 / 0 / 2 | keep |
 | `reflections=low` | Simpler reflections on WebGPU | ART_06 | 0 / 0 / 0 | ask J |
 | `sunrise` | Dawn study | ENV_02 | 1 / 1 / 0 | ask E |
 
@@ -106,7 +106,7 @@ Entry 3 also leaves three parts of `src/northPilot/doorway.json` without a user:
 | `measure` | Times the graphics card in the dawn study | ENV_02 | 1 / 0 / 0 | ask E |
 | `calibration` | Material test scene | CORE_02 | 1 / 0 / 1 | ask E |
 | `portalAudit` | Opens the portal study to scripts | DCC_08 | 0 / 0 / 3 | ask C |
-| `citySwitch`, `cityFrame` | Two cities, development only | SZ_01 | 0 / 0 / 1 | ask G |
+| `citySwitch`, `cityFrame` | Two cities, development only | SL_01 | 0 / 0 / 1 | ask G |
 
 The five sets of extra views are about 60 lines of `tour.ts`. They could later become one switch.
 
@@ -139,7 +139,7 @@ The five sets of extra views are about 60 lines of `tour.ts`. They could later b
 | `detail=full, simple, 12` | Distance of the full house parts | CORE_43, in progress | 1 / 0 / 0 | keep until CORE_43 and ENG_01 are done, then remove |
 | `edges=off` | Edges without smoothing | CORE_43, in progress | 0 / 0 / 0 | the same |
 | `sectors=60, off` | Memory for the streets | GEO_09, CORE_39 | 0 / 3 / 23 | keep. CORE_25 on phones needs it, and `coplanar.mjs` |
-| `camera=lab` | Shoulder and first-person view | SZ_21 | 1 / 0 / 0 | ask F |
+| `camera=lab` | Shoulder and first-person view | SL_21 | 1 / 0 / 0 | ask F |
 | `portal=study, control` | Blender portal, key O | DCC_08, QA_32 on hold | 1 / 0 / 3 | ask C |
 | `pilot`, `night` | Shop study with a greeting | GEN_12, QA_28 | 5 / 2 / 8 | ask A |
 

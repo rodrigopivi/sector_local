@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Sector Zone pilot pack v1",
+  "title": "SectorLocal pilot pack v1",
   "$ref": "#/$defs/Pack",
   "$defs": {
     "Id": {

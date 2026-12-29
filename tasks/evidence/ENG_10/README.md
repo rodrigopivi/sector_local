@@ -54,7 +54,7 @@
 
 `tests/eng_10.test.mjs` repeats this with 5 rounds on both renderers, and mounts invented scenes and real residents in plain Node.
 
-M01 was also played to the end in the browser with the script of [SZ_22](../SZ_22/live.mjs), keyboard, WebGPU: with a save it goes on to M02 as before. Without one, its panel and sign disappear and the player walks on.
+M01 was also played to the end in the browser with the script of [SL_22](../SL_22/live.mjs), keyboard, WebGPU: with a save it goes on to M02 as before. Without one, its panel and sign disappear and the player walks on.
 
 ## Speed
 

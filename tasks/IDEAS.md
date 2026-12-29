@@ -1,4 +1,4 @@
-# Ideas for Sector Zone: Arequipa
+# Ideas for SectorLocal: Arequipa
 
 [Board](README.md) · [Roadmap](ROADMAP.md) · [Delegation guide](PARALLEL.md)
 

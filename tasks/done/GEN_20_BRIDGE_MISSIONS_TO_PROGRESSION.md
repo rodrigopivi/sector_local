@@ -1,7 +1,7 @@
 # GEN_20 — Bridge missions to progression
 
 Milestone: A3
-Depends on: SZ_01
+Depends on: SL_01
 Priority: required
 Owner: codex
 Writes: src/generative/mission/bridge.ts, src/generative/mission/graph.ts, src/generative/mission/checkpoints.ts, content/scenarios, tests/gen_20.test.mjs, tasks/evidence/GEN_20
@@ -9,7 +9,7 @@ Blocked by: none
 
 ## Outcome
 
-Add objective graphs, branches, conditions, retries and declared actions. Build a separate campaign reducer and checkpoint store. Reuse CORE_04 validation patterns. Exercise the M01 → M02 boundary with fixtures and the contracts in [Sector Zone](../SECTOR_ZONE.md).
+Add objective graphs, branches, conditions, retries and declared actions. Build a separate campaign reducer and checkpoint store. Reuse CORE_04 validation patterns. Exercise the M01 → M02 boundary with fixtures and the contracts in [SectorLocal](../SECTORLOCAL.md).
 
 [Generative Framework](../GENERATIVE.md) · Missions and scenes · Suggested for Codex. Follow the shared contracts, ownership and measurement rules there.
 

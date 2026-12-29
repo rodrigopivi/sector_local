@@ -2,7 +2,7 @@ import {bayLayout} from '../../bays'
 import {frontage,portalDimensions,stairPlan} from '../../portalStairs'
 
 type Point={x:number,y:number,z:number}
-// SZ_24. The second floor of the Portal de la Municipalidad and the way up from the plaza.
+// SL_24. The second floor of the Portal de la Municipalidad and the way up from the plaza.
 const {floor}=portalDimensions,edge=frontage('Municipal'),count=portalDimensions.bays.Municipal
 const {centers,pitch}=bayLayout(edge.length,count,floor),stair=stairPlan(centers,pitch,floor)
 const at=(x:number,z:number,y:number):Point=>({...edge.world(x,z),y})

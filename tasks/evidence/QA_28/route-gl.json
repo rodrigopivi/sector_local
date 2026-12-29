@@ -32,7 +32,7 @@
    "name": "tenCancellations",
    "rewarded": false,
    "saves": {
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
    },
    "prompt": "Explorar"
   },
@@ -43,7 +43,7 @@
   {
    "name": "complete",
    "saves": {
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
    },
    "announce": "Saludo completado · Mercaderes",
    "promptAfter": "Explorar"
@@ -52,13 +52,13 @@
    "name": "noRepeat",
    "dialogOpen": 0,
    "saves": {
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
    }
   },
   {
    "name": "reload",
    "saves": {
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
    },
    "announce": "Saludo completado · Mercaderes",
    "prompt": "Explorar"
@@ -78,13 +78,13 @@
    "name": "saves",
    "untouched": true,
    "added": [
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting"
    ]
   },
   {
    "name": "skip",
    "saves": {
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
    }
   }
  ],

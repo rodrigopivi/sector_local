@@ -1,7 +1,7 @@
 # GEN_21 — Compose world and gameplay profiles
 
 Milestone: A3
-Depends on: GEN_13, GEN_14, GEN_16, GEN_18, GEN_20, SZ_02
+Depends on: GEN_13, GEN_14, GEN_16, GEN_18, GEN_20, SL_02
 Priority: optional
 Owner: unassigned
 Writes: src/generative/world, src/lighting.ts, src/rain.ts, src/main.ts, src/walk.ts, content/modes, tests/gen_21.test.mjs, tasks/evidence/GEN_21
@@ -9,7 +9,7 @@ Blocked by: none
 
 ## Outcome
 
-Use SZ_02 as the single capability owner. Resolve region, climate, perspective, movement, enabled actions, population and sound per mode. Demonstrate free exploration and a reversible rainy investigation on one map.
+Use SL_02 as the single capability owner. Resolve region, climate, perspective, movement, enabled actions, population and sound per mode. Demonstrate free exploration and a reversible rainy investigation on one map.
 
 [Generative Framework](../GENERATIVE.md) · World and gameplay modes · Suggested for Codex. Follow the shared contracts, ownership and measurement rules there.
 

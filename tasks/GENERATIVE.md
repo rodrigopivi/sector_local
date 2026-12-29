@@ -1,28 +1,28 @@
-# Sector Zone • Generative framework
+# SectorLocal • Generative framework
 
 [Board](README.md) · [Game brief](../TASK.md) · [City Immersion](CITY_IMMERSION.md) · [Example scene](generative/pilot.example.json) · 20 December 2026
 
-**[GEN_32 stock isolation](evidence/GEN_32/README.md) is ready. GEN_04 passed review. [GEN_06 shop](evidence/GEN_06/README.md) passed. [GEN_09 camera](evidence/GEN_09/README.md) passed with stand-ins. [GEN_11 objective](evidence/GEN_11/README.md) passed. [GEN_10 dialogue](evidence/GEN_10/README.md) passed. [GEN_08 bicycle](evidence/GEN_08/README.md) passed. [GEN_07 keeper](evidence/GEN_07/README.md) passed. [GEN_12](evidence/GEN_12/README.md) integrated the greeting using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) manage the pilot lifetime. [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md) passed. Next is SZ_01.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
+**[GEN_32 stock isolation](evidence/GEN_32/README.md) is ready. GEN_04 passed review. [GEN_06 shop](evidence/GEN_06/README.md) passed. [GEN_09 camera](evidence/GEN_09/README.md) passed with stand-ins. [GEN_11 objective](evidence/GEN_11/README.md) passed. [GEN_10 dialogue](evidence/GEN_10/README.md) passed. [GEN_08 bicycle](evidence/GEN_08/README.md) passed. [GEN_07 keeper](evidence/GEN_07/README.md) passed. [GEN_12](evidence/GEN_12/README.md) integrated the greeting using [measured revision 2](../content/fixtures/gen31/mercaderes.json). [GEN_05 sessions](evidence/GEN_05/README.md) manage the pilot lifetime. [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md) passed. Next is SL_01.** First prove an author can change a playable scene entirely through local data. Keep the existing Three.js renderer, street builders, resident rigs, camera, physics and progression. The proposed framework describes content and coordinates these systems. Procedural construction needs no live AI service.
 
-This framework powers the [Sector Zone engine and Arequipa campaign](SECTOR_ZONE.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SZ_01 then separates city bindings from the engine. GEN_20 is required for production missions. SZ_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
+This framework powers the [SectorLocal engine and Arequipa campaign](SECTORLOCAL.md). GEN_01–12 and QA_28 prove an isolated scene with reusable assets. SL_01 then separates city bindings from the engine. GEN_20 is required for production missions. SL_02 owns campaign capabilities, including climate and perspective. Broader generators, editor work and City Immersion stay optional. Keep CORE_18 and CORE_19 deferred.
 
 ## Pilot follow-ups
 
-[SZ_15](evidence/SZ_15/README.md) documents the proposed city contract, two offline fixtures, migration stages and budgets. SZ_01 owns runtime implementation after adoption.
+[SL_15](evidence/SL_15/README.md) documents the proposed city contract, two offline fixtures, migration stages and budgets. SL_01 owns runtime implementation after adoption.
 
 [QA_28](done/QA_28_DECIDE_PILOT_ADOPTION.md) approved pilot adoption after [GEN_33](done/GEN_33_ISOLATE_KEEPER_LIGHTING.md) integration. Preserve the measured baseline. These follow-ups map Iris’s six findings at fd81b86 to the board.
 
 | Order | Work | Integration boundary |
 |---|---|---|
-| After adoption | [SZ_01](done/SZ_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) · B3 shared city policy | Establish the installed catalog before expanding authoring. |
+| After adoption | [SL_01](done/SL_01_SEPARATE_CITY_PACKS_FROM_THE_RUNTIME.md) · B3 shared city policy | Establish the installed catalog before expanding authoring. |
 | Accepted | [GEN_34](done/GEN_34_RECOVER_FROM_UNAVAILABLE_ENCOUNTERS.md) · B5 launch recovery | Preserve walking recovery when changing startup. Serialize main.ts edits with CORE_05. |
-| Author tools | [GEN_35](todo/GEN_35_IDENTIFY_SOURCE_RECORDS_IN_VALIDATION_ERRORS.md) · B4 source diagnostics | Coordinate compiler edits with SZ_01. |
+| Author tools | [GEN_35](todo/GEN_35_IDENTIFY_SOURCE_RECORDS_IN_VALIDATION_ERRORS.md) · B4 source diagnostics | Coordinate compiler edits with SL_01. |
 | After city bindings | [GEN_36](todo/GEN_36_BIND_DIALOGUE_GESTURES_AND_SPEAKER_NAMES.md) · B1 and B2 dialogue | Reserve pilot.ts separately from scenario wiring. |
 | After city bindings | [GEN_37](todo/GEN_37_EXPOSE_RESIDENT_AND_BICYCLE_OVERRIDES.md) · B6 scenario overrides | Reuse GEN_04 and retain the existing pack format where possible. |
 
 At f380958 the CLI rejects each published pilot pack at `/catalog/resources/0/source/key` while `packages()` reproduces all three byte for byte. The CLI reads the GEN_03 fixture inventory and the packager uses pilotCity.ts. For B3 compare complete packs, including the assembled night pack. The night source file alone is a preset.
 
-[CORE_05](done/CORE_05_STREAM_AND_SCALE.md) tracks cold first visits separately from the lighting regression. Keep GEN_20 and SZ_02 on the campaign path after SZ_01. Optional authoring work does not gate M01–02.
+[CORE_05](done/CORE_05_STREAM_AND_SCALE.md) tracks cold first visits separately from the lighting regression. Keep GEN_20 and SL_02 on the campaign path after SL_01. Optional authoring work does not gate M01–02.
 
 ## Kickoff
 
@@ -58,19 +58,19 @@ On main at fc7d56b the [repeatable Node probe](generative/probe.mjs) round-tripp
 
 The [pilot example](generative/pilot.example.json) declares an Arequipa greeting. Its trigger is the frontage entry, its weather inherits the active scene, and its sole reward is a pilot flag. Validate a second synthetic city by changing the catalog and data alone. Keep world coordinates, faction names, dialogue, assets and reward tables in the pack. The compiler must reject city-specific dependencies in shared fixtures.
 
-After QA_28, run GEN_20 and SZ_02 against SZ_01. Reuse GEN_09 camera takeover, GEN_10 dialogue and GEN_11 objective events. Camera timelines, generated voices and extra vehicles can evolve separately. Optional GEN_21 profiles must delegate to SZ_02. Mission-specific validation, safe restoration and input parity belong to each mandatory gate. Use SZ_03 to verify the opening before scaling to the other 29 missions.
+After QA_28, run GEN_20 and SL_02 against SL_01. Reuse GEN_09 camera takeover, GEN_10 dialogue and GEN_11 objective events. Camera timelines, generated voices and extra vehicles can evolve separately. Optional GEN_21 profiles must delegate to SL_02. Mission-specific validation, safe restoration and input parity belong to each mandatory gate. Use SL_03 to verify the opening before scaling to the other 29 missions.
 
 ## Shared contracts
 
 | Boundary | Owner and rule |
 |---|---|
-| Pack | GEN_01 defines cityId, contentVersion, schemaVersion, generatorVersion, pack ID, seed, requiredCapabilities and records. See the [runtime contract](SECTOR_ZONE.md#runtime-contract). GEN_03 normalizes the author's JSON into an immutable local manifest. Reject duplicate keys or IDs, unknown capabilities, unsafe paths, remote resources, recursive expansion and unbounded lists. No scripts, eval, arbitrary imports or action code in definitions. |
+| Pack | GEN_01 defines cityId, contentVersion, schemaVersion, generatorVersion, pack ID, seed, requiredCapabilities and records. See the [runtime contract](SECTORLOCAL.md#runtime-contract). GEN_03 normalizes the author's JSON into an immutable local manifest. Reject duplicate keys or IDs, unknown capabilities, unsafe paths, remote resources, recursive expansion and unbounded lists. No scripts, eval, arbitrary imports or action code in definitions. |
 | References | GEN_04 resolves stable IDs against a typed catalog. Exact record IDs and explicitly declared anchors occupy one checked namespace. Do not split IDs on dots to guess ownership. The player, follow rig, market slot, outfits and voice presets are catalog entries. Register anchors before resolving consumers. Defaults → instance → permitted scenario overrides. Distinguish missing, false and zero. |
 | Reproducibility | Pin the seed algorithm and vectors across processes. Derive per-record and per-feature streams from version, world seed, pack ID, record ID and optional seed. Sort by stable ID where order is immaterial. Preserve ordered shots, lines and steps. Never depend on creation order or global Math.random. |
 | Space and time | Use plaza metres, Y up, forward −Z at yaw zero, yaw in radians and vertical field of view in degrees. Store durations in seconds. Use named anchors with explicit local frames, ground sampling and clearances. Derive visual placement, interaction and collision from one resolved transform. Preserve authored grades, landmark identity and available survey evidence. |
 | Assets | Keep high-quality meshes, textures and optional clips shared and local. Build heavy art offline. Deduplicate by immutable resource ID, version and variant. Use runtime generators for assembly and parameters. Report licenses, attribution and actor voice rights. No dependence on browser speech or network voices. |
 | Lifetime | GEN_05 owns prepare → activate → release. Prepare a candidate without touching the live scene, await all critical passes and commit once. Cancel stale requests and free only owned resources. On failure retain the previous scene, release modal input and surface the precise field or missing asset. No new renderer or parallel game loop. |
-| Story | GEN_11 validates events from known actor, location and objective IDs. Only named actions may run. Validate reachability, exits and bounded retries. A deliberate dialogue skip completes once. Cancellation returns to interaction without reward. The pilot uses a separate versioned key and memory fallback. Packs declare encounter requirements. The engine validates mission, stage and area using the [campaign rules](SECTOR_ZONE.md#campaign-rules). Packs cannot bypass those checks or write storage. GEN_11 implements INTERACT and delegates one terminal unlockReward to the pilot ledger. GEN_20 owns campaign checkpoints independently of CORE_04. |
+| Story | GEN_11 validates events from known actor, location and objective IDs. Only named actions may run. Validate reachability, exits and bounded retries. A deliberate dialogue skip completes once. Cancellation returns to interaction without reward. The pilot uses a separate versioned key and memory fallback. Packs declare encounter requirements. The engine validates mission, stage and area using the [campaign rules](SECTORLOCAL.md#campaign-rules). Packs cannot bypass those checks or write storage. GEN_11 implements INTERACT and delegates one terminal unlockReward to the pilot ledger. GEN_20 owns campaign checkpoints independently of CORE_04. |
 | Presentation | One active camera owner. Save pose, projection, input focus, cursor and movement state before takeover. Restore on completion, abort, missing target or failed load. Accessibility, collision and the active encounter policy constrain mode requests. Exploration defaults yield to authored mission and temporary shots. First-person investigation and later weapon controls are separate capabilities. |
 
 ## Authoring to runtime
@@ -125,8 +125,8 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_17](todo/GEN_17_DIRECT_SHOTS_AND_CAMERA_TIMELINES.md) | 6. Camera and cinematics | Direct shots and camera timelines | QA_28 | Codex |
 | [GEN_18](todo/GEN_18_SUPPORT_FIRST_PERSON_INSPECTION.md) | 6. Camera and cinematics | Support first person inspection | GEN_17 | Codex |
 | [GEN_19](todo/GEN_19_RESOLVE_DIALOGUE_AND_VOICE_PROFILES.md) | 7. Dialogue and voices | Resolve dialogue and voice profiles | QA_28 | Iris |
-| [GEN_20](done/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | SZ_01 | Codex |
-| [GEN_21](todo/GEN_21_COMPOSE_WORLD_AND_GAMEPLAY_PROFILES.md) | 9. World and gameplay modes | Compose world and gameplay profiles | GEN_13, GEN_14, GEN_16, GEN_18, GEN_20, SZ_02 | Codex |
+| [GEN_20](done/GEN_20_BRIDGE_MISSIONS_TO_PROGRESSION.md) | 8. Missions and scenes | Bridge missions to progression | SL_01 | Codex |
+| [GEN_21](todo/GEN_21_COMPOSE_WORLD_AND_GAMEPLAY_PROFILES.md) | 9. World and gameplay modes | Compose world and gameplay profiles | GEN_13, GEN_14, GEN_16, GEN_18, GEN_20, SL_02 | Codex |
 | [GEN_22](todo/GEN_22_STREAM_REGIONAL_CONTENT_SAFELY.md) | 10. Streaming and caching | Stream regional content safely | GEN_21 | Codex |
 | [GEN_23](todo/GEN_23_BUILD_AUTHORING_CHECKS_AND_PREVIEWS.md) | 11. Authoring and review | Build authoring checks and previews | QA_28 | Iris |
 | [GEN_24](todo/GEN_24_EDIT_A_SCENE_VISUALLY.md) | 11. Authoring and review | Edit a scene visually | GEN_23, GEN_21 | Iris |
@@ -150,7 +150,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 
 **First experiment.** Use one fictional adult, three statures and the same outfit on the current resident rig. Walk from the plaza, climb and descend the Cathedral side steps, greet another resident, approach a bench, turn, sit, stand and resume walking. Repeat on a graded surface with a different seat. Use the existing crowd, procedural gait and seated poses as controls. Keep this an opt-in demonstration outside campaign progression.
 
-**Order.** GEN_34 is complete. SZ_01 continues with startup integration. GEN_38 to GEN_44, GEN_48 and GEN_49 are complete. A first QA_31 pass recommends a hold. GEN_50 fixed its findings, and the owner then adopted greeting, normal walking and sitting. Next, GEN_51 brings them into the plaza. The wardrobe and expression experiments can arrive separately.
+**Order.** GEN_34 is complete. SL_01 continues with startup integration. GEN_38 to GEN_44, GEN_48 and GEN_49 are complete. A first QA_31 pass recommends a hold. GEN_50 fixed its findings, and the owner then adopted greeting, normal walking and sitting. Next, GEN_51 brings them into the plaza. The wardrobe and expression experiments can arrive separately.
 
 | Card | Direct dependencies | Outcome |
 |---|---|---|
@@ -158,7 +158,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_39](done/GEN_39_DEFINE_THE_RESIDENT_RETARGETING_CONTRACT.md) | ART_14, GEN_07, ANIM_06 | Define the resident retargeting contract |
 | [GEN_40](done/GEN_40_EVALUATE_MOTION_GENERATION_SOURCES.md) | GEN_01, QA_28 | Evaluate motion generation sources |
 | [GEN_41](done/GEN_41_COMPILE_SHARED_MOTION_CLIPS.md) | GEN_39, GEN_40 | Compile shared motion clips |
-| [GEN_42](done/GEN_42_RESOLVE_SEMANTIC_CHARACTER_ACTIONS.md) | GEN_41, SZ_01, GEN_07 | Resolve semantic character actions |
+| [GEN_42](done/GEN_42_RESOLVE_SEMANTIC_CHARACTER_ACTIONS.md) | GEN_41, SL_01, GEN_07 | Resolve semantic character actions |
 | [GEN_43](done/GEN_43_CORRECT_RESIDENT_FOOT_CONTACT.md) | GEN_42, ANIM_06, ART_18 | Correct resident foot contact |
 | [GEN_44](done/GEN_44_ALIGN_SITTING_WITH_SEAT_ANCHORS.md) | GEN_43 | Align sitting with seat anchors |
 | [GEN_45](todo/GEN_45_EVALUATE_AUTOMATIC_GARMENT_FITTING.md) | GEN_14, GEN_38, GEN_39 | Evaluate automatic garment fitting |
@@ -168,7 +168,7 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 | [GEN_49](done/GEN_49_ADOPT_GENERATED_WALK_AND_SIT.md) | GEN_41, GEN_48 | Adopt the generated walk and sit |
 | [GEN_50](done/GEN_50_PREPARE_RESIDENT_MOTION_FOR_ADOPTION.md) | GEN_07, GEN_41, GEN_44 | Prepare resident motion for adoption |
 | [QA_31](done/QA_31_DECIDE_CHARACTER_AND_MOTION_ADOPTION.md) | GEN_38, GEN_44, GEN_50 | Decide character and motion adoption |
-| [GEN_51](done/GEN_51_BRING_ADOPTED_MOTION_INTO_THE_PLAZA.md) | QA_31, GEN_44, SZ_01 | Bring adopted motion into the plaza |
+| [GEN_51](done/GEN_51_BRING_ADOPTED_MOTION_INTO_THE_PLAZA.md) | QA_31, GEN_44, SL_01 | Bring adopted motion into the plaza |
 | [GEN_52](done/GEN_52_GREET_THE_PLAYER_EARLY.md) | GEN_51 | Greet the player early |
 | [GEN_53](done/GEN_53_BRING_MORE_RESIDENTS_INTO_THE_PLAZA.md) | GEN_52, CORE_26 | Bring more residents into the plaza |
 
@@ -178,10 +178,10 @@ The eleven workstreams are numbered by domain. Execute the dependency graph and 
 |---|---|
 | [Resident body basis](../src/residents/model.ts), GEN_07 and GEN_14 | Preserve stable identity, stature, rig, wardrobe slots and shared atlas. Compare Anny against the same MakeHuman-derived resident. GEN_45 consumes the wardrobe matrix. Keep GEN_37 overrides constrained by GEN_04. |
 | GEN_01, GEN_03 and GEN_04 | Version the rig map and clip format separately. Resolve actor, action, style and target IDs from a bounded catalog. Derive a separate deterministic motion stream so changing a gesture cannot change a face or outfit. Validate through the existing compiler before activation. Any pack schema change needs a migration and explicit reservations. |
-| GEN_05 and SZ_01 | Use local shared clip leases and city-provided ground, clearance and seat anchors. Follow the [shared units and lifecycle](#shared-contracts). Before runtime wiring, agree on the city query interface and reserve its files. Keep the ordinary route free of new startup assets. |
+| GEN_05 and SL_01 | Use local shared clip leases and city-provided ground, clearance and seat anchors. Follow the [shared units and lifecycle](#shared-contracts). Before runtime wiring, agree on the city query interface and reserve its files. Keep the ordinary route free of new startup assets. |
 | ANIM_06, ART_18 and navigation | Navigation owns world movement, collision and occupancy. The pose solver consumes a root trajectory once and corrects limbs relative to it. Preserve player foot planting, bicycle controls and existing seating fallback. A clip cannot teleport the actor or reserve a seat. |
 | GEN_36, GEN_29 and GEN_30 | The dialogue director schedules one cue per line. GEN_47 varies presentation within that cue. Preserve gaze, jaw timing and reduced motion. GEN_27 owns basic head attachment. GEN_46 tests the same attachment across body shapes. |
-| GEN_11, GEN_20 and SZ_02 | Motion markers are presentation events. Mission completion, saved rewards, player control and camera ownership remain with the established systems. Missing optional motion must leave the encounter playable. |
+| GEN_11, GEN_20 and SL_02 | Motion markers are presentation events. Mission completion, saved rewards, player control and camera ownership remain with the established systems. Missing optional motion must leave the encounter playable. |
 
 ### Offline sources and adoption
 

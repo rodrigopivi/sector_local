@@ -1,7 +1,7 @@
 // Imported only by the optional encounter. Keep these records out of tour startup.
 import scenario from '../../content/scenarios/arequipa.json'
 import profiles from '../../content/cities/arequipa/profiles/campaign.json'
-import {sectorZoneArequipa as instance} from './sectorZoneArequipa.ts'
+import {sectorLocalArequipa as instance} from './sectorLocalArequipa.ts'
 import {compileCampaign} from '../generative/mission/graph.ts'
 import {bindProfiles} from '../generative/capabilities/index.ts'
 

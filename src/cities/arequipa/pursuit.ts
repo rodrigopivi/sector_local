@@ -31,7 +31,7 @@ export const pursuitTrial=Object.freeze({
 })
 type Rules={ [K in keyof typeof pursuitTrial]:number }
 
-// SZ_14 trial alignment. Recompute the arcade bend from the installed frontage.
+// SL_14 trial alignment. Recompute the arcade bend from the installed frontage.
 export function pursuitRoute(){
   const edge=frontage('Flores')
   const arcade=(x:number,z:number):[number,number]=>{

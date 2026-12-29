@@ -4,7 +4,7 @@ Milestone: B2
 Depends on: QA_05
 Priority: optional
 Owner: unassigned
-Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
+Blocked by: Superseded prototype • see SECTORLOCAL.md before reuse
 
 ## Outcome
 

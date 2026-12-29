@@ -1,4 +1,4 @@
-# Sector Zone: Arequipa — Modularization roadmap
+# SectorLocal: Arequipa — Modularization roadmap
 
 > **Accepted by Rodrigo on 24 December 2026.** The board decides status and dependencies: cards MOD_01–20. Publication always needs Rodrigo's explicit yes.
 >

@@ -9,7 +9,7 @@ const site=await createServer({plugins:[expose()],cacheDir:'qa-output/MOD_22/vit
 await site.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 test.after(async()=>{await browser.close();await site.close()})
-const saved={'sector-zone.old':'{"greeted":true}'}
+const saved={'sectorlocal.old':'{"greeted":true}'}
 
 async function visit(query){
   const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[],asked=[]
@@ -21,7 +21,7 @@ async function visit(query){
   const seen=await page.evaluate(async()=>{
     for(let i=0;i<10;i++)await new Promise(requestAnimationFrame)
     const {scene,walk,residents}=__game
-    return {walking:!!walk.feet,feet:walk.feet&&[walk.feet.x,walk.feet.z].map(Math.round),groups:scene.children.map(o=>o.name).filter(n=>!n.startsWith('Resident ')),people:residents.root.children.length,saved:localStorage.getItem('sector-zone.old')}
+    return {walking:!!walk.feet,feet:walk.feet&&[walk.feet.x,walk.feet.z].map(Math.round),groups:scene.children.map(o=>o.name).filter(n=>!n.startsWith('Resident ')),people:residents.root.children.length,saved:localStorage.getItem('sectorlocal.old')}
   })
   await page.close();assert.deepEqual([errors,asked],[[],[]],query)
   return seen
@@ -31,7 +31,7 @@ test('an old link opens the ordinary game',{timeout:300000},async()=>{
   const now=await visit('?play'),old=await visit('?play&pilot=mercaderes&night&jerusalen=off&grau=off&chili=off&bolivar=off&marinasur=off&interiors=off&north=off')
   // Passers-by get a body when they come near, so their number depends on the moment.
   assert.ok(Math.abs(old.people-now.people)<4&&now.people>30,`people ${old.people} and ${now.people}`)
-  assert.ok(now.walking&&now.groups.length>10);assert.deepEqual({...old,people:0},{...now,people:0});assert.equal(old.saved,saved['sector-zone.old'])
+  assert.ok(now.walking&&now.groups.length>10);assert.deepEqual({...old,people:0},{...now,people:0});assert.equal(old.saved,saved['sectorlocal.old'])
   // Without play it is the tour, as with no link at all.
   assert.equal((await visit('?pilot=mercaderes')).walking,false)
 })
