@@ -138,13 +138,9 @@ test('a bird falls, lies still and goes; its flock settles at another place; a c
   assert.ok(flying>=0&&sim.drop(flying,{x:0,z:0}))
   run(2)
   assert.equal(sim.birds[flying].y,PAVING)
-  let keep=true
-  sim.dismiss(1,{x:0,z:0},()=>keep)
-  run(40)
-  assert.ok(of(1).every(b=>b.state==='away'||b.state==='gone'))
-  keep=false
-  run(25)
-  assert.equal(of(1).filter(b=>b.state==='ground').length,4)
+  sim.dismiss(1,{x:0,z:0})
+  run(7)
+  assert.ok(of(1).every(b=>b.state==='gone'))
 })
 
 test('the scope comes up from any view, zooms, follows the hands and leaves nothing behind',()=>{

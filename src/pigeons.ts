@@ -112,8 +112,8 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
     b.peck=b.action===1?b.peck+dt:0
     b.y=PAVING
   }
-  // Mission holds expire at the next landing check after the stage exits.
-  const holds=new Map<number,()=>boolean>()
+  /** SZ_25. Birds of a finished flock, on their way out of the plaza. */
+  const leaving=new Set<Bird>()
   function fly(b:Bird,dt:number,threat:Threat|null,low:boolean){
     const h=homes[b.home]!
     b.wing+=dt*(low?3:b.state==='away'?5:9)
@@ -134,8 +134,6 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
         const range=threat && threat.speed>=ALARM.speed?ALARM.run:ALARM.walk
         const safe=!threat || Math.hypot(threat.x-h.x,threat.z-h.z)>h.radius+range+1
         if(!safe){b.timer=1+random()*2;return}
-        if(holds.get(b.home)?.()){b.timer=1;return}
-        holds.delete(b.home)
         const [x,z]=spot(h)
         b.state='land';b.tx=x;b.tz=z;b.fx=b.x;b.fy=b.y;b.fz=b.z;b.progress=0
       }
@@ -169,6 +167,7 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
     for(const b of birds){
       if(b.state==='gone')continue
       if(b.state==='down')fall(b,step)
+      else if(leaving.has(b))depart(b,step)
       else if(b.state==='ground')ground(b,step)
       else fly(b,step,threat,low)
     }
@@ -207,10 +206,23 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
       if(b.timer<=0)b.state='gone'
     }
   }
-  /** SZ_24. A flock leaves for as long as `active` says, wherever its birds are. */
-  function dismiss(home:number,from:Pick<Threat,'x'|'z'>,active:()=>boolean){
-    scatterFlock(home,from.x,from.z)
-    holds.set(home,active)
+  /** Straight out over the roofs, and gone. */
+  function depart(b:Bird,dt:number){
+    b.wing+=dt*9
+    b.x+=Math.sin(b.angle)*dt*11;b.z+=Math.cos(b.angle)*dt*11
+    b.y+=dt*5
+    b.yaw=turnToward(b.yaw,facing(Math.sin(b.angle),Math.cos(b.angle)),dt*6)
+    b.timer-=dt
+    if(b.timer<=0){b.state='gone';leaving.delete(b)}
+  }
+  /** SZ_24, SZ_25. A finished flock leaves for good, also the birds that are in the air. */
+  function dismiss(home:number,from:Pick<Threat,'x'|'z'>){
+    for(const b of birds){
+      if(b.home!==home||b.state==='down'||b.state==='gone')continue
+      b.state='flee';b.timer=5+random()
+      b.angle=Math.atan2(b.x-from.x,b.z-from.z)+(random()-.5)*.8
+      leaving.add(b)
+    }
   }
   return {birds,update,scatter,alarm:scatterFlock,drop,dismiss}
 }

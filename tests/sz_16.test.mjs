@@ -75,7 +75,7 @@ test('the clock ends the attempt without a reward, and the next one starts from 
   assert.ok(game.abort(old))
   assert.deepEqual(game.read().ledger,[])
   const again=setup(game)
-  assert.deepEqual(again.task.stats,{shots:0,hits:0,time:0,panicked:0,cleared:0})
+  assert.deepEqual(again.task.stats,{shots:0,hits:0,counted:0,wanted:12,time:0,panicked:0,cleared:0})
   assert.deepEqual(game.read().targets,[])
   assert.equal(task.hit('south'),null)
   ids.forEach(again.clear)
