@@ -31,3 +31,15 @@ Every run saved M01 and M02 once, without errors.
 ## Limits
 
 The camera does not turn towards the thief. The player turns it. There is no tackle animation and no sound of its own. The tackle and the stamina are saved, and no later mission uses them yet. People do not react to the chase, except that they walk round him and he round them. A real phone was not used.
+
+## Harder, by difficulty (SL_27)
+
+Rodrigo found the first version too easy. It is now the Easy level of the pause menu. The tables above are of that version. The difficulty counts from the next chase.
+
+| Simulated player | Normal | Hard |
+| --- | --- | --- |
+| Quick, sprints | 161 m, 20.7 s | 187 m, 23.8 s |
+| Slow start (2 s on Normal, 3 s on Hard), sprints | 201 m, 27.2 s | escapes |
+| Never sprints | escapes | escapes |
+
+Played with real input: Normal on WebGPU 21.8 s, Normal by touch on WebGL 2 at the size of a phone 20.3 s, Hard 26.2 s. On Hard without sprint he escapes, and the card offers another try and names the difficulty.
