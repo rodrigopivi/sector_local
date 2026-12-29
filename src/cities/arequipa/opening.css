@@ -40,7 +40,7 @@
 .clean-plaza[data-state=active] .brief strong{font:650 21px system-ui;font-variant-numeric:tabular-nums}
 .clean-plaza.late .brief strong{color:#ff9f6b}
 .clean-plaza .shoot{position:fixed;right:24px;bottom:100px}
-.clean-plaza .gauge{position:fixed;left:50%;bottom:9vh;width:170px;transform:translateX(-50%);display:none;gap:5px}
+.clean-plaza .gauge{position:fixed;left:50%;bottom:86px;width:170px;transform:translateX(-50%);display:none;gap:5px}
 .scoped .clean-plaza .gauge{display:grid}
 .clean-plaza .gauge b{height:4px;border-radius:2px;background:#ffda9e;transform-origin:left;box-shadow:0 0 3px #0a1219}
 .clean-plaza .gauge b+b{background:#8fd4ff}
