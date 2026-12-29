@@ -171,22 +171,15 @@ test('flights of steps stop the bicycle at the foot, never on a riser',()=>{
   }
 })
 
-test('a sidewalk kerb is climbed slowly and stops a fast bicycle',()=>{
+test('a sidewalk is climbed from a standstill and at a sprint (VEH_05)',()=>{
   // A row clear of the planters on the cobbles.
   const z=-207,e=district.section(z).edges
-  const fast=map({x:e[2]-.6,z,yaw:Math.PI/2})
-  let hit
-  for(let i=0;i<600 && !hit;i++){fast.step(1/60,sprint);if(fast.state.stopped==='kerb')hit={...fast.state}}
-  assert.ok(hit,'kerb stop')
-  assert.ok(hit.impact>BICYCLE.kerbSpeed)
-  assert.ok(hit.x>e[1]-.2,'stops at the kerb')
-  // Pedalling on from the stop climbs it.
-  ride(fast,6,{drive:.6,brake:0,steer:0})
-  assert.ok(fast.state.x<e[1]-1)
-  const slow=map({x:e[1]+1.5,z,yaw:Math.PI/2})
-  ride(slow,6,{drive:.6,brake:0,steer:0})
-  assert.ok(slow.state.x<e[1]-1,'climbs onto the sidewalk '+slow.state.x)
-  assert.ok(Math.abs(slow.state.y-ground(slow.state))<.02)
+  for(const [start,c] of [[e[1]+1.5,{drive:.6,brake:0,steer:0}],[e[2]-.6,sprint]]){
+    const bike=map({x:start,z,yaw:Math.PI/2})
+    for(let i=0;i<360 && bike.state.x>e[1]-1;i++){bike.step(1/60,c);assert.equal(bike.state.stopped,null)}
+    assert.ok(bike.state.x<=e[1]-1,'on the sidewalk '+bike.state.x)
+    assert.ok(Math.abs(bike.state.y-ground(bike.state))<.05)
+  }
 })
 
 test('a head-on wall stops the bicycle; a glancing one lets it slide',()=>{
@@ -234,7 +227,7 @@ test('the bicycle stays on the walkable floor along Calle San Francisco and both
       const f={x:-Math.sin(bike.state.yaw)*BICYCLE.wheelbase/2,z:-Math.cos(bike.state.yaw)*BICYCLE.wheelbase/2}
       const a=ground({x:bike.state.x+f.x,z:bike.state.z+f.z}),b=ground({x:bike.state.x-f.x,z:bike.state.z-f.z})
       assert.ok(a!==undefined && b!==undefined,'wheels on the floor')
-      assert.ok(Math.abs(bike.state.y-(a+b)/2)<1e-9 && Math.abs(a-b)<.2,`floor at ${bike.state.x.toFixed(2)},${bike.state.z.toFixed(2)}: ${bike.state.y} vs ${a}, ${b}`)
+      assert.ok(Math.abs(bike.state.y-(a+b)/2)<BICYCLE.kerb/2 && Math.abs(a-b)<=BICYCLE.kerb,`floor at ${bike.state.x.toFixed(2)},${bike.state.z.toFixed(2)}: ${bike.state.y} vs ${a}, ${b}`)
     }
     assert.ok(t>20,'rode '+t)
     if(run.target)assert.ok(bike.state.z< -425,'reached Zela '+bike.state.z+' '+bike.state.stopped)

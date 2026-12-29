@@ -36,11 +36,12 @@ bike.place(x,z,yaw) // park at rest
 - **Steering:** kinematic single track, yaw rate v·tan(δ)/L with L 1.05 m. Steer is rate limited
   and its reach shrinks with speed so the lean, tan(lean)=v²/(gR), never passes 30°. Lean follows
   with a 0.22 s lag. Stopped with a foot down, the bike pivots.
-- **Ground:** a profile under the leading tyre from 30 cm behind to 1 m ahead. A rise over 3 cm
-  inside 30 cm is a step: a single kerb under 12.5 cm is climbed below 2.5 m/s (`'kerb'` stop
-  above), more than a kerb's height over the profile is a flight (`'stairs'`), and missing floor
-  is stairs too. A uniform grade over 10 % would read as steps; the rideable routes have none.
-  The frame height is the mean of the two tyre contacts.
+- **Ground:** a profile under the leading tyre from 30 cm behind to 1 m ahead. A run that rises or
+  falls 3 cm or more within 10 cm is an edge; anything gentler is a slope. The bicycle rides over a
+  single edge up to 20 cm at any speed, so over every sidewalk (VEH_05). A higher edge, or several
+  the same way that add up to more than 12.5 cm, is a flight (`'stairs'`), and missing floor is
+  stairs too. The frame height is the mean of the two tyre contacts. At an edge the height and the
+  pitch ease over about 0.05 s.
 - **Collisions:** two discs at the tyres' leading edges slide along the oriented collision boxes,
   losing the speed into the wall and turning to the wall's tangent; nearly head-on stops with
   `'wall'`. People within 0.62 m ahead stop with `'person'`.
