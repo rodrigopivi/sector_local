@@ -26,15 +26,19 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
       <button class="pause"></button>
       <div><strong></strong><meter min="0"></meter></div>
     </div>
-    <div class="call"><b aria-live="polite"></b><div><i></i></div></div>
-    <div class="moves"><button></button><button></button><button></button></div>
+    <div class="call"><b aria-live="polite"></b></div>
+    <div class="moves">
+      <button data-move="left"></button><button data-move="right"></button>
+      <button data-move="guard"></button><button data-move="slip"></button>
+      <button data-move="jab"></button><button data-move="hook"></button>
+    </div>
     <div class="offer"><small></small><h2></h2><p></p><button class="go"></button><button class="out"></button></div>`
   document.body.append(el)
   const button=(selector:string)=>el.querySelector<HTMLButtonElement>(selector)!
   const pause=button('.pause'),go=button('.go'),out=button('.out')
-  const jab=button('.moves :first-child'),guard=button('.moves :nth-child(2)'),slip=button('.moves :last-child')
+  const controls=Array.from(el.querySelectorAll<HTMLButtonElement>('[data-move]'))
   const names=el.querySelectorAll('strong'),bars=el.querySelectorAll('meter')
-  const cue=el.querySelector('b')!,bar=el.querySelector('i')!
+  const cue=el.querySelector('b')!
   const offer=el.querySelector<HTMLElement>('.offer')!
   const ready=()=>host.residents.ready&&!!host.data()
   const key=(k:string)=>touch.matches?'':k+' · '
@@ -55,8 +59,8 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         lost?tr('Caíste en el asalto ','Down in round ')+(f.round+1):tr('El cuadrilátero clandestino','The Underground Ring'))
       put(el.querySelector('p')!,error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
         won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste dinero y desbloqueaste el contraataque.','You earned cash and unlocked the melee counter.'))+' · '+saved:
-        lost?tr('Bloquea los directos y esquiva los ganchos. Golpea cuando baje la guardia.','Block jabs and dodge hooks. Hit when the guard drops.'):
-        tr('Tres rivales a puño limpio. Bloquea el directo o esquiva el gancho. Defiéndete en la zona dorada para golpear dos veces.','Three bare-knuckle rivals. Block jabs or dodge hooks. Defend in the gold zone to punch twice.')+
+        lost?tr('Tras dos directos, remata con un gancho. Esquiva para contraatacar.','Finish two jabs with a hook. Dodge to counter.'):
+        tr('Ataca primero. Encadena dos directos y un gancho. Avanza para entrar en distancia. Bloquea los directos y esquiva los ganchos.','Strike first. Link two jabs and a hook. Step in to close the gap. Block jabs and dodge hooks.')+
         (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio · dinero y contraataque.',' Prize · cash and melee counter.')))
       go.disabled=!active&&!ready()
       put(go,key('E')+(paused?tr('Continuar','Resume'):won?tr('Volver a la plaza','Return to plaza'):lost?tr('Reintentar','Retry'):
@@ -66,23 +70,23 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
       return
     }
     const rival=[tr('El Zurdo','Lefty'),tr('La Roca','Rock'),tr('El Rayo','Lightning')][f.round]!
-    put(names[0]!,tr('Tú','You')+' · '+f.life+(f.streak>1?'  ×'+f.streak:''))
+    put(names[0]!,tr('Tú','You')+' · '+f.life)
     put(names[1]!,rival+' · '+f.enemy)
     bars[0]!.value=f.life;bars[1]!.max=f.max;bars[1]!.value=f.enemy
     put(pause,(f.round+1)+'/3  Ⅱ');pause.ariaLabel=tr('Pausa','Pause')
-    put(jab,key('J')+tr('Golpear','Punch'));put(guard,key('K')+tr('Bloquear','Block'));put(slip,key('L')+tr('Esquivar','Dodge'))
-    const tell=f.phase==='tell'
-    el.dataset.cue=f.canHit?'jab':tell&&!f.move?f.heavy?'slip':'guard':''
-    const word=f.phase==='ready'?rival+' · '+[tr('Directos','Jabs'),tr('Cuidado con el gancho','Watch for hooks'),tr('Cambia de ritmo','Mixed tempo')][f.round]:
-      f.phase==='break'?tr('¡Asalto ganado! · +22 salud','Round won! · +22 health'):
-      f.feedback==='hurt'?tr('¡Te dio!','Hit taken!'):
-      f.canHit?f.hits?tr('¡Otra vez!','Again!'):f.perfect?tr('¡Perfecto! Golpea ×2','Perfect! Punch ×2'):tr('¡Contraataca!','Counter!'):
-      f.hits?f.hits===2?tr('¡Doble!','Double!'):tr('¡Buen golpe!','Nice hit!'):
-      f.move?f.move==='guard'?tr('En guardia','Blocking'):tr('Esquivando','Dodging'):
-      (f.feedback==='early'?tr('¡Espera! ','Wait! '):'')+(f.heavy?tr('Gancho · Esquiva','Hook · Dodge'):tr('Directo · Bloquea','Jab · Block'))
+    const labels=[key('A')+'←',key('D')+'→',key('K')+tr('Guardia','Guard'),
+      key(tr('Espacio','Space'))+tr('Esquiva','Dodge'),key('J')+tr('Directo','Jab'),key('L')+tr('Gancho','Hook')]
+    controls.forEach((b,i)=>put(b,labels[i]!))
+    const messages={
+      hit:f.combo>1?f.combo+' × '+tr('Golpes','Combo'):'',
+      counter:tr('¡Contraataque!','Counter!'),blocked:tr('Rompe con gancho','Break with a hook'),
+      dodge:tr('¡Esquiva!','Dodged!'),miss:f.avoided?tr('¡Te leyó!','Evaded!'):tr('Fuera de alcance','Out of range'),
+      hurt:tr('¡Te dio!','Hit taken!'),parry:tr('¡Bloqueo!','Parried!'),crushed:tr('Guardia rota','Guard broken'),
+    }
+    const word=f.phase==='break'?tr('¡Asalto ganado!','Round won!'):
+      f.wind&&f.hook?tr('¡Gancho!','Hook!'):f.result?messages[f.result]:''
     put(cue,word)
-    bar.parentElement!.style.visibility=tell||f.canHit?'visible':'hidden'
-    bar.style.left=(tell?f.progress*100:100-f.progress*100)+'%'
+    cue.parentElement!.hidden=!word
   }
   function leave(){
     if(stage)session.leave(true)
@@ -118,7 +122,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   }
   function hold(){
     if(!stage||!run.read().life||run.read().phase==='won')return
-    paused=true;draw()
+    run.clear();paused=true;draw()
   }
   // Short non-musical contact sounds. No recordings or downloads.
   let sound:AudioContext|undefined
@@ -134,11 +138,14 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     osc.connect(gain).connect(sound.destination)
     osc.start(at);osc.stop(at+duration)
   }
-  function move(action:Move){
-    if(!stage||paused||walk.paused)return
+  function advance(dt:number){
     const before=run.read()
-    const event=run.act(action)
-    if(before.hits<run.read().hits)effect('punch')
+    const event=run.step(dt)
+    const next=run.read()
+    if(next.round!==before.round)effect('bell')
+    else if(next.contacts!==before.contacts&&next.result!=='miss'){
+      effect(next.result==='blocked'||next.result==='parry'||next.result==='dodge'?'defence':'punch')
+    }
     if(event){
       const token=game.read().token
       if(!token||!service.allows(token,'ring',{area:'courtyard',paused:false,cinematic:false,moving:false,
@@ -146,25 +153,34 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         error=true;leave();return
       }
     }
-    draw()
   }
   go.onclick=()=>{go.blur();interact()}
   out.onclick=()=>stage&&run.read().phase==='won'?start():leave()
   pause.onclick=hold
-  for(const [button,action] of [[jab,'jab'],[guard,'guard'],[slip,'slip']] as const){
-    button.onpointerdown=(e:PointerEvent)=>{e.preventDefault();move(action)}
-    button.onclick=(e:MouseEvent)=>{if(!e.detail)move(action)}
+  for(const button of controls){
+    const move=button.dataset.move as Move
+    button.onpointerdown=(e:PointerEvent)=>{
+      if(!stage||walk.paused||paused)return
+      e.preventDefault();button.setPointerCapture(e.pointerId);run.hold(move,true)
+    }
+    button.onlostpointercapture=()=>run.hold(move,false)
+    button.onclick=(e:MouseEvent)=>{if(!e.detail&&stage&&!paused&&!walk.paused)run.act(move)}
   }
+  const keys:Record<string,Move>={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',
+    KeyJ:'jab',KeyK:'guard',KeyL:'hook',Space:'slip'}
+  window.addEventListener('keyup',e=>{
+    const key=keys[e.code]
+    if(key)run.hold(key,false)
+  },{capture:true,signal})
   window.addEventListener('blur',hold,{signal})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()},{signal})
   window.addEventListener('keydown',e=>{
     if(!stage||walk.paused||e.ctrlKey||e.metaKey||e.altKey)return
     e.stopImmediatePropagation();e.preventDefault()
     if(e.repeat)return
+    const move=keys[e.code]
+    if(move&&!paused)run.hold(move,true)
     switch(e.code){
-      case 'KeyJ':move('jab');break
-      case 'KeyK':move('guard');break
-      case 'KeyL':case 'Space':move('slip');break
       case 'KeyE':interact();break
       case 'KeyQ':leave();break
       case 'KeyP':case 'Escape':if(paused)interact();else hold();break
@@ -180,13 +196,8 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   update()
   function fight(dt:number,renderer:WebGPURenderer){
     if(!stage)return false
-    if(!paused){
-      const before=run.read()
-      run.step(Math.min(dt,.1))
-      const next=run.read()
-      if(before.phase==='ready'&&next.phase==='tell')effect('bell')
-      if(before.phase==='strike'&&next.phase!=='strike')effect(next.life<before.life?'punch':'defence')
-    }
+    if(!paused)advance(Math.min(dt,.1))
+    if(!stage)return false
     stage.draw(renderer,run.read(),reduced.matches)
     draw()
     return true

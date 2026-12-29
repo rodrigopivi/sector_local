@@ -6,45 +6,59 @@ import data from '../content/scenarios/arequipa.json' with {type:'json'}
 
 function win(run,report){
   for(let frame=0;frame<5000;frame++){
-    const state=run.read()
-    if(state.phase==='won')return
-    if(state.phase==='tell'&&state.progress>.63)run.act(state.heavy?'slip':'guard')
-    if(state.canHit){
-      const event=run.act('jab')
-      if(event)report(event)
-    }
-    run.step(.025)
+    const f=run.read()
+    if(f.phase==='won')return
+    if(f.wind&&f.attack>0&&!f.slip)run.act('slip')
+    else if(!f.punch&&!f.slip)run.act(f.combo%3===2?'hook':'jab')
+    const event=run.step(.016)
+    if(event)report(event)
   }
   assert.fail('The fight did not finish')
 }
-test('waiting and button mashing lose. Guard commits once and a late block earns two punches',()=>{
-  for(const action of ['jab','slip',undefined]){
-    const run=bout()
-    for(let i=0;i<500;i++){
-      if(action)run.act(action)
-      run.step(.1)
-    }
-    assert.equal(run.read().phase,'lost')
-    assert.equal(run.read().enemy,60)
-  }
-  for(const late of [true,false]){
-    const run=bout()
-    run.step(late?3:2.1)
-    run.act('guard');run.act('slip')
-    run.step(late?.5:1.4)
-    run.act('jab');run.act('jab')
-    assert.equal(run.read().enemy,45)
-    run.step(.31);run.act('jab')
-    assert.equal(run.read().enemy,late?35:45)
+test('attack on the first frame and buffer the next two punches before recovery',()=>{
+  const run=bout(),hp=run.read().enemy
+  run.act('jab');run.step(1/60)
+  assert.ok(run.read().punch>0)
+  run.step(.065)
+  assert.equal(run.read().enemy,hp-10)
+  run.act('jab');run.step(.24)
+  assert.equal(run.read().enemy,hp-20)
+  run.act('hook');run.step(.31)
+  assert.equal(run.read().combo,3)
+  assert.equal(run.read().enemy,hp-50)
+})
+test('step out of range, miss, close distance and attack again',()=>{
+  const r=bout()
+  r.hold('left',true);r.step(.45);r.hold('left',false)
+  r.act('jab');r.step(.1)
+  assert.equal(r.read().result,'miss')
+  r.hold('right',true);r.step(.22);r.clear()
+  r.act('jab');r.step(.1)
+  assert.equal(r.read().result,'hit')
+})
+test('parry, dodge, and counter work without requiring a defence before punching',()=>{
+  for(const move of ['guard','slip']){
+    const r=bout()
+    r.step(.94);r.act(move);r.step(.18)
+    assert.equal(r.read().life,100)
+    assert.ok(r.read().counter>0)
+    r.act('jab');r.step(.1)
+    assert.equal(r.read().result,'counter')
   }
 })
-test('every difficulty permits a clean run. Each KO is delivered exactly once',()=>{
+test('waiting or holding just one attack loses. Each KO is delivered once',()=>{
+  for(const action of ['hook','jab',undefined]){
+    const run=bout()
+    if(action)run.hold(action,true)
+    for(let i=0;i<500;i++)run.step(.1)
+    assert.equal(run.read().phase,'lost')
+  }
   for(const mode of ['easy','normal','hard']){
     const run=bout(mode),events=[]
     win(run,event=>events.push(event))
     assert.equal(run.read().life,100)
     assert.deepEqual(events,['round1','round2','round3'])
-    assert.equal(run.act('jab'),undefined)
+    assert.equal(run.step(.1),undefined)
   }
 })
 test('in-memory handoff from M02, night entry, abort, save, restore and replay',async()=>{
