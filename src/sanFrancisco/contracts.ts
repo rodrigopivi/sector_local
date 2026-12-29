@@ -1,5 +1,5 @@
 import {mouthEast} from '../corners'
-import {atriumGrade,atriumInset,atriumLift,zelaRise} from '../elevations'
+import {atriumGrade,atriumInset,atriumLift} from '../elevations'
 import type {Broadleaf} from '../broadleaf'
 import type {GardenKit} from '../gardens'
 import type { Group, MeshStandardMaterial } from 'three/webgpu'
@@ -56,17 +56,15 @@ export function routeBase(x:number,z:number){
   const end=(south+profile.cross.Zela.walk-z)/profile.curbRun
   const h=end>0?Math.max(open,district.section(z).street+profile.curbHeight*Math.min(1,end)):open
   if(z>=south+.8)return h
-  return gardenLevel+(h-gardenLevel)*(z-south)/.8
+  // It comes down to the foot of the church steps. Along the chapel's wall it stays level (ENV_93).
+  const beside=Math.max(0,Math.min(1,x-east+1))
+  return h+(gardenLevel-h)*(1-(z-south)/.8)*(1-beside)
 }
 export function districtFloor(x:number,z:number){
   const h=routeBase(x,z)
-  if(h===undefined||x<west||z<north||z>south+4.4)return h
-  const walk=z>=south&&x>=east-13?Math.max(h,gardenLevel+zelaRise(east-x,z-south)):h
-  if(x>east)return walk
+  if(h===undefined||x<west||z<north||z>south||x>east)return h
   const rise=atriumGrade(divide-x,south-z)
-  // Zela's rising walk buries the lowest courses toward the east end.
-  const buried=z<south && z>=south-atriumInset && x>=east-13?gardenLevel+zelaRise(east-x,0):-Infinity
-  return Math.max(walk,buried,rise>0?gardenLevel+rise:-Infinity)
+  return rise>0?Math.max(h,gardenLevel+rise):h
 }
 export const walls:Solid[]=[]
 function box(x:number,z:number,width:number,depth:number,top:number,yaw=0){
