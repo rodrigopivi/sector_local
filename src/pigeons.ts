@@ -63,7 +63,7 @@ const turnToward=(from:number,to:number,rate:number)=>{
   return from+Math.max(-rate,Math.min(rate,d))
 }
 
-export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:readonly Home[],seed?:number,reduced?:()=>boolean}={}){
+export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false,rest=6}:{homes?:readonly Home[],seed?:number,reduced?:()=>boolean,rest?:number}={}){
   const random=seeded(seed)
   const spot=(h:Home)=>{
     const a=random()*TAU,r=Math.sqrt(random())*h.radius
@@ -77,7 +77,7 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
         angle:0,orbit:0,altitude:0,fx:0,fy:0,fz:0,progress:0,wing:random(),peck:0})
     }
   })
-  // Leave the threat behind, then circle above the home until it is safe.
+  // Leave the threat behind, then circle for `rest` seconds up to twice that above the home until it is safe.
   function flee(b:Bird,fromX:number,fromZ:number){
     if(b.state!=='ground' && b.state!=='land')return false
     const low=reduced()
@@ -127,7 +127,7 @@ export function flockSimulation({homes=HOMES,seed=48,reduced=()=>false}:{homes?:
       if(d>1e-6){b.x+=dx/d*move;b.z+=dz/d*move;b.yaw=turnToward(b.yaw,facing(dx,dz),dt*4)}
       b.y+=(b.altitude-b.y)*(1-Math.exp(-dt*(low?2.2:1.6)))
       b.timer-=dt
-      if(b.state==='flee' && b.timer<=0){b.state='away';b.timer=low?2.5+random()*1.5:6+random()*6}
+      if(b.state==='flee' && b.timer<=0){b.state='away';b.timer=low?2.5+random()*1.5:rest+random()*rest}
       else if(b.state==='away' && b.timer<=0){
         // Land once the player is beyond alarm range of every spot in the home,
         // with a metre to spare, so a landing never triggers a new scatter.

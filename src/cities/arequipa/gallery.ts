@@ -24,9 +24,12 @@ export const pillar=(b:{x:number,z:number,w:number})=>{
   const q=edge.local(b)
   return Math.abs(q.z)<.2&&Math.abs(q.x)<edge.length/2&&b.w<1
 }
+/** The stairs go on to the roof. Is somebody already higher than the gallery? */
+export const tooHigh=(p:Point)=>p.y>up+.6
 /** Next place to walk to, or undefined at the railing. */
 export function next(p:Point){
   if(onGallery(p))return undefined
+  if(tooHigh(p))return way.landing
   const q=edge.local(p),behind=q.z<-4.7
   if(p.y>floor-.2)return Math.abs(q.x-stair.x)<stair.lane/2+.1?way.arcade:way.landing
   return behind&&Math.abs(q.x-stair.x+stair.lane)<stair.lane/2+.1?way.landing:way.stairs

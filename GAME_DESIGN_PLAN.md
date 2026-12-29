@@ -47,7 +47,7 @@ Every faction inside the **Arequipa** instance is tied into a single escalating 
 
 | \# | Mission Title | Location | Weather / Time | Objective, Story Link & Gameplay Hook | Unlock / Payoff |
 | --- | --- | --- | --- | --- | --- |
-| **1** | **Operation Clean Plaza** | Plaza de Armas | Bright Day | The Cathedral administrator hires you to clear the pigeons that ruin the sillar stone. Climb to the second floor of the Portal de la Municipalidad and bring down three birds of each of four flocks with a scoped, silenced air rifle within three minutes. Bonus for scaring nobody. | **Air Rifle / Silenced Pistol** & Cash |
+| **1** | **Operation Clean Plaza** | Plaza de Armas | Bright Day | The Cathedral administrator asks you to clear the pigeons that soil and damage its sillar walls. Climb to the second floor of the Portal de la Municipalidad and bring down eight pigeons with a scoped, silenced air rifle. Any pigeon counts and there is no time limit. Bonus for scaring nobody. | **Air Rifle / Silenced Pistol** & Cash |
 | **2** | **Tourist Takedown** | Plaza & *Portales* | Sunny Afternoon | A pickpocket snatches a tourist's gear by the fountain and bolts. Chase through the *portales* and alleys; sprint-tackle or disable. | **Sprint-Tackle & Stamina Upgrade** |
 | **3** | **The Underground Ring** | Backstreet Courtyard | Night | Fight 3 escalating rounds in an illegal downtown bare-knuckle ring to earn quick cash and street cred. | **Melee Counter Upgrade** & Cash |
 | **4** | **Green Express** | Downtown Alleys | Dusk / Sunset | Timed delivery of 4 weed packages dodging *serenazgo* patrol cones. Your last client (an off-duty guard) leaks rumors of *"robed men at the Cathedral."* | **Radar / Patrol Vision** & Cash |

@@ -36,9 +36,19 @@
 .clean-plaza :is(.accept,.shoot){background:#ffda9e;color:#172430}
 .clean-plaza button:disabled{opacity:.65;cursor:default}
 .clean-plaza:not([data-state=active]) :is(.targets,.shoot,.gauge){display:none}
-.clean-plaza:is([data-state=active],[data-state=over]) .brief{top:18px}
+.clean-plaza[data-state=active] .brief{top:18px}
 .clean-plaza[data-state=active] .brief strong{font:650 21px system-ui;font-variant-numeric:tabular-nums}
-.clean-plaza.late .brief strong{color:#ff9f6b}
+/* SZ_26. The offer explains the whole job. */
+.clean-plaza .intro[hidden]{display:none}
+.clean-plaza[data-state=offer] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:16px}
+.clean-plaza[data-state=offer] .brief>div:first-child{max-width:390px;gap:8px}
+.clean-plaza[data-state=offer] .brief strong{font-size:27px}
+.clean-plaza[data-state=offer] .brief span{font:italic 15px/1.4 Georgia,serif}
+.clean-plaza .intro{font:14px/1.4 system-ui;color:#fff6e2}
+.clean-plaza .intro ol{margin:4px 0 10px;padding-left:22px;display:grid;gap:7px}
+.clean-plaza .intro li::marker{color:#ffda9e;font-weight:700}
+.clean-plaza .intro p{margin:0;color:#ffda9e;font:inherit;letter-spacing:normal;text-transform:none}
+.clean-plaza[data-state=offer] .choices{display:flex;gap:10px}
 .clean-plaza .shoot{position:fixed;right:24px;bottom:100px}
 .clean-plaza .gauge{position:fixed;left:50%;bottom:86px;width:170px;transform:translateX(-50%);display:none;gap:5px}
 .scoped .clean-plaza .gauge{display:grid}
@@ -49,20 +59,24 @@
   background:radial-gradient(circle at 50% 50%,transparent 0 35vh,#05080bb0 37vh,#05080bf2 46vh)}
 .scoped .scope-lens{display:block}
 .scoped :is(.walk-toggle,.walk-hud>span){visibility:hidden}
-.scope-lens i{position:absolute;left:50%;width:22px;height:1px;background:#12171c;transform:translateX(-50%);box-shadow:0 1px #ffffff55}
-.scope-lens i+i{width:12px}
 .clean-plaza .targets :is(b,em){
   position:fixed;transform:translate(-50%,-50%);padding:4px 9px;pointer-events:none;white-space:nowrap;
   background:#102331d9;border:1px solid #ffd28e;border-radius:12px;font:700 12px system-ui;color:#ffda9e
 }
 .clean-plaza .targets em{background:#8d331e;color:white}
 @media(pointer:coarse),(max-width:870px){
-  .clean-plaza .brief,.clean-plaza:is([data-state=active],[data-state=over]) .brief{top:auto;left:50%;bottom:8px;transform:translateX(-50%);padding:8px;gap:8px;width:max-content;max-width:calc(100vw - 280px)}
+  .clean-plaza .brief,.clean-plaza[data-state=active] .brief{top:auto;left:50%;bottom:8px;transform:translateX(-50%);padding:8px;gap:8px;width:max-content;max-width:calc(100vw - 280px)}
   .clean-plaza .brief strong{font-size:16px}
   .clean-plaza .brief span{font-size:12px}
   .clean-plaza button{font-size:12px;padding:0 9px}
   .clean-plaza .shoot{bottom:150px;right:18px;min-width:84px;min-height:58px}
   .clean-plaza .gauge{bottom:auto;top:14px}
+  .clean-plaza[data-state=offer] .brief{padding:10px 14px;gap:8px}
+  .clean-plaza[data-state=offer] .brief>div:first-child{max-width:520px;gap:4px}
+  .clean-plaza[data-state=offer] .brief strong{font-size:19px}
+  .clean-plaza[data-state=offer] .brief span{font-size:13px}
+  .clean-plaza .intro{font-size:12.5px;line-height:1.3}
+  .clean-plaza .intro ol{margin:2px 0 5px;gap:3px}
 }
 
 .mission-pin{
@@ -78,5 +92,5 @@
 }
 body:not(.walking) .mission-pin,.conversation .mission-pin{display:none}
 @media (min-width:871px) and (max-width:1100px) and (pointer:fine){
-  .clean-plaza:not([data-state=active]) .brief>div:first-child,.opening-info span{max-width:24ch}
+  .clean-plaza[data-state=away] .brief>div:first-child,.clean-plaza[data-state=done] .brief>div:first-child,.opening-info span{max-width:24ch}
 }

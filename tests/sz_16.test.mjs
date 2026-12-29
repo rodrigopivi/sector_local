@@ -16,8 +16,8 @@ function setup(game=campaign(data),limits=rules){
   assert.throws(create,/stage/)
   assert.ok(game.dispatch(game.read().token,'accepted'))
   const task=create()
-  const clear=id=>{for(let i=0;i<limits.quota;i++){assert.ok(task.shoot());task.hit(id)}}
-  return {game,controls,task,clear}
+  const finish=()=>{for(let i=limits.pigeons;i>0;i--){assert.ok(task.shoot());assert.equal(task.hit(),i-1)}}
+  return {game,controls,task,finish}
 }
 
 test('a pellet leaves only behind the scope, on foot, at the railing and with the game running',()=>{
@@ -32,64 +32,57 @@ test('a pellet leaves only behind the scope, on foot, at the railing and with th
   assert.equal(task.stats.shots,1)
 })
 
-test('three birds clear a flock, further ones count for accuracy only and four flocks end the job',()=>{
+test('every pigeon counts, and the eighth ends the job',()=>{
   const {game,task}=setup()
-  assert.equal(task.hit('elsewhere'),null)
-  assert.deepEqual([1,2,3,4].map(()=>task.hit('west')),[2,1,0,null])
-  assert.deepEqual(game.read().targets,['west'])
-  assert.equal(task.stats.hits,4)
-  for(const id of ids.filter(i=>i!=='west'))for(let i=0;i<3;i++)task.hit(id)
-  assert.equal(task.stats.cleared,4)
+  assert.equal(task.stats.wanted,8)
+  assert.deepEqual(Array.from({length:7},()=>task.hit()),[7,6,5,4,3,2,1])
+  assert.deepEqual(game.read().targets,ids.slice(0,3))
+  // Nobody has to hurry.
+  task.tick(3600)
+  assert.ok(task.active())
+  assert.equal(task.hit(),0)
   assert.equal(game.read().next,'M02')
   assert.deepEqual(game.read().inventory,['airRifle','cash','cleanFlockCash'])
   assert.equal(task.active(),false)
   assert.equal(task.shoot(),false)
-  assert.equal(task.hit('west'),null)
+  assert.equal(task.hit(),null)
+  assert.equal(task.stats.hits,8)
 })
 
 test('one scared person costs the clean bonus, and nothing else',()=>{
-  const {game,task,clear}=setup()
+  const {game,task,finish}=setup()
   assert.equal(task.scare(0),false)
   assert.ok(task.scare(2))
   assert.equal(task.stats.panicked,2)
   assert.equal(game.read().pressure,rules.panicHeat)
   for(let i=0;i<20;i++)task.scare(1)
   assert.equal(game.read().pressure,100)
-  ids.forEach(clear)
+  finish()
   assert.deepEqual(game.read().inventory,['airRifle','cash'])
 })
 
-test('the clock ends the attempt without a reward, and the next one starts from nothing',()=>{
-  const {game,task,clear}=setup()
-  clear('south')
-  task.tick(rules.seconds-1)
-  assert.ok(task.active())
-  task.tick(-50)
-  task.tick(5)
-  assert.ok(task.out)
-  assert.equal(task.stats.time,rules.seconds)
-  assert.equal(task.shoot(),false)
-  assert.equal(task.hit('west'),null)
-  assert.equal(task.scare(1),false)
-  const old=game.read().token
-  assert.ok(game.abort(old))
+test('leaving gives nothing, and the next attempt starts from nothing',()=>{
+  const {game,task}=setup()
+  task.hit();task.tick(5);task.tick(-50)
+  assert.equal(task.stats.time,5)
+  assert.ok(game.abort(game.read().token))
   assert.deepEqual(game.read().ledger,[])
   const again=setup(game)
-  assert.deepEqual(again.task.stats,{shots:0,hits:0,counted:0,wanted:12,time:0,panicked:0,cleared:0})
+  assert.deepEqual(again.task.stats,{shots:0,hits:0,wanted:8,time:0,panicked:0})
   assert.deepEqual(game.read().targets,[])
-  assert.equal(task.hit('south'),null)
-  ids.forEach(again.clear)
+  assert.equal(task.hit(),null)
+  again.finish()
   assert.equal(game.read().next,'M02')
 })
 
 test('one save, and a replay does not pay twice',()=>{
   let saved=null,writes=0
   const store={getItem:()=>saved,setItem:(_,s)=>{saved=s;writes++}}
-  ids.forEach(setup(campaign(data,store)).clear)
+  setup(campaign(data,store)).finish()
   const restored=campaign(data,store)
   assert.equal(restored.read().next,'M02')
   const before=structuredClone(restored.read().ledger)
-  ids.forEach(setup(restored).clear)
+  setup(restored).finish()
   assert.equal(writes,1)
   assert.deepEqual(restored.read().ledger,before)
 })
@@ -104,6 +97,6 @@ test('a save of the older mission stays valid',()=>{
 })
 
 test('unusable limits are refused',()=>{
-  for(const bad of [{quota:0},{quota:1.5},{seconds:0},{seconds:NaN},{panicHeat:-1},{panicHeat:200}])
+  for(const bad of [{pigeons:0},{pigeons:9},{pigeons:NaN},{panicHeat:-1},{panicHeat:200}])
     assert.throws(()=>setup(campaign(data),{...rules,...bad}),/tuning/)
 })
