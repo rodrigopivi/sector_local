@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SL_17, SL_19, SL_22, SL_23
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/takedown.ts, src/cities/arequipa/runner.ts, src/cities/arequipa/pursuit.ts, src/cities/arequipa/opening.ts, src/cities/arequipa/opening.css, src/cities/arequipa/cleanPlaza.ts, tests/sl_17.test.mjs, tests/sl_18.test.mjs, tests/sl_20.test.mjs, tasks/evidence/SL_20
 Blocked by: none
 
