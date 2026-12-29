@@ -30,7 +30,8 @@ export function blend(out:Pose,a:Pose,b:Pose,t:number){for(let i=0;i<SIZE;i++)ou
 type Limb={s:number,thigh:Object3D,shin:Object3D,foot:Object3D,arm:Object3D,elbow:Object3D,knee?:Object3D}
 export type Joints={hips:Bone|Group,chest:Object3D,head:Object3D,limbs:readonly Limb[]}
 export type Size={thigh:number,shin:number,ankle:number,upper:number,forearm:number}
-const _hips=new Matrix4(),_inverse=new Matrix4(),_v=new Vector3(),_pole=new Vector3(),_d=new Vector3(),_q=new Quaternion(),_turn=new Quaternion(),_e=new Euler(),ONE=new Vector3(1,1,1)
+const _hips=new Matrix4(),_inverse=new Matrix4(),_v=new Vector3(),_pole=new Vector3(),_d=new Vector3(),_q=new Quaternion(),_turn=new Quaternion(),_e=new Euler(),ONE=new Vector3(1,1,1),DOWN=new Vector3(0,-1,0)
+const smooth=(t:number)=>{const c=Math.min(1,Math.max(0,t));return c*c*(3-2*c)}
 /** The farthest back a hand goes from its shoulder, in metres. Negative is in front. */
 const BACK=-.16
 /** How far the upper arm may point behind the chest: the sine of 40 degrees. */
@@ -55,12 +56,19 @@ export function apply({hips,chest,head,limbs}:Joints,size:Size,p:Pose,c:1|-1){
     at(foot,_v);_v.y+=ankle
     _v.applyMatrix4(_inverse).sub(limb.thigh.position)
     _q.copy(hips.quaternion).invert()
-    _pole.set(out*.28,.1,-1).applyQuaternion(_q)
+    // A knee under the body points forwards. A raised leg carries its knee along, or it would turn over (SL_37).
+    _side.copy(_v).normalize()
+    const raised=smooth((_d.copy(_side).applyQuaternion(hips.quaternion).y+.92)/.3)
+    _pole.set(out*.28,.1,-1).normalize().applyQuaternion(_q)
+    _pole.lerp(_d.set(0,0,-1).applyQuaternion(_turn.setFromUnitVectors(DOWN,_side)),raised)
     const fold=twoBone(_v,l1,l2,_pole,-1,limb.thigh.quaternion)
     limb.shin.rotation.set(-fold,0,0)
     limb.knee?.rotation.set(-fold/2,0,0)
     _turn.setFromEuler(_e.set(p[foot+3]!,-c*p[4]!*(lead?.35:.85),0,'YXZ'))
     limb.foot.quaternion.copy(hips.quaternion).multiply(limb.thigh.quaternion).multiply(limb.shin.quaternion).invert().multiply(_turn)
+    // An ankle gives more under weight than in the air.
+    const ankleTurn=2*Math.acos(Math.min(1,Math.abs(limb.foot.quaternion.w))),most=1.4-.6*raised
+    if(ankleTurn>most)limb.foot.quaternion.slerp(_turn.identity(),1-most/ankleTurn)
     // Arms, from the chest.
     const hand=lead?12:16
     _inverse.compose(chest.position,chest.quaternion,ONE).premultiply(_hips).invert()

@@ -167,19 +167,30 @@ test('the hands and feet of every pose go where the pose says',async()=>{
     }
     // SL_34. An elbow is a hinge across the body. Turned past that, the forearm folds backwards.
     const track=[...Object.entries(attacks).map(([move,a])=>[{state:'attack',move},a.end]),...states.filter(s=>s.state!=='attack').map(s=>[s,20])]
+    for(const [after,a] of Object.entries(attacks))for(const move of new Set(Object.values(a.next)))track.push([{state:'attack',move,after},attacks[move].end])
     for(const c of [1,-1])for(const [s,end] of track){
       const m=mover()
       m.read({...base,state:'stand',t:0},1,false,1/60,false,true)
+      // A chain starts from the contact of the blow before.
+      if(s.after)for(let t=0;t<=attacks[s.after].hits[0].at+2;t++)m.read({...base,state:'attack',move:s.after,t,serial:1.5},1,false,1/60,false,true)
       for(let t=0;t<end;t++){
+        const name=(s.after?s.after+' then ':'')+(s.move??s.state)
         apply({hips,chest,head,limbs},size,m.read({...base,...s,t,serial:2},1,false,1/60,false,true),c)
+        // SL_37. The kneecap stays on the front of the leg, and the foot on its ankle. Turned over, the knee bends backwards.
+        for(const {thigh:{quaternion:q},foot} of limbs){
+          const turned=2*Math.atan2(q.y,q.w),knee=Math.abs(Math.atan2(Math.sin(turned),Math.cos(turned)))
+          assert.ok(knee<1.55,`${name} turns a knee over at ${t}: ${knee.toFixed(2)}`)
+          const ankle=2*Math.acos(Math.min(1,Math.abs(foot.quaternion.w)))
+          assert.ok(ankle<1.45,`${name} twists an ankle at ${t}: ${ankle.toFixed(2)}`)
+        }
         for(const {arm,elbow} of limbs){
           // SL_35. A shoulder lets the upper arm go some 45 degrees behind the chest, and the hand stays in front.
           const behind=new Vector3(0,-1,0).applyQuaternion(arm.quaternion).z,hand=new Vector3(0,-.335,0).applyQuaternion(elbow.quaternion)
           hand.y-=.303;hand.applyQuaternion(arm.quaternion)
-          assert.ok(behind<.72&&hand.z<0,`${s.move??s.state} puts an arm behind the back at ${t}: ${behind.toFixed(2)} ${hand.z.toFixed(2)}`)
+          assert.ok(behind<.72&&hand.z<0,`${name} puts an arm behind the back at ${t}: ${behind.toFixed(2)} ${hand.z.toFixed(2)}`)
         }
         for(const {arm:{quaternion:q},elbow} of limbs)
-          if(elbow.rotation.x>.15)assert.ok(1-2*(q.y*q.y+q.z*q.z)>-.15,`${s.move??s.state} bends an elbow backwards at ${t}`)
+          if(elbow.rotation.x>.15)assert.ok(1-2*(q.y*q.y+q.z*q.z)>-.15,`${name} bends an elbow backwards at ${t}`)
       }
     }
   }finally{await server.close()}
