@@ -49,7 +49,10 @@ export function routeWalks(){
         const width=Math.abs(limit-curb)
         const xs=[curb,curb+side*profile.curbRun]
         if(rounded)for(let d=.3;d<Math.min(4,width);d+=.1)xs.push(curb+side*d)
+        // The walk levels out beside the chapel.
+        if(junction?.cross==='Zela'&&!left)for(let d=1;d>=0;d-=.125)xs.push(precinct.east-d)
         xs.push(limit)
+        xs.sort((a,b)=>side*(a-b))
         return left?xs.reverse():xs
       })
     }

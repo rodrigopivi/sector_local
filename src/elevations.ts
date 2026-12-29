@@ -75,9 +75,6 @@ export const atrium={rise:.15,count:7,going:.30}
 export const atriumLift=atrium.rise*atrium.count
 /** Depth of the Zela flight inside the building line. */
 export const atriumInset=atrium.count*atrium.going
-export function zelaRise(fromEast:number,fromFence:number){
-  return .44*clamp01(Math.min((13-fromEast)/13,(4.4-fromFence)/3))
-}
 /** Height above the garden: west of the divide and north (inside) of the Zela line, metres. */
 export function atriumGrade(west:number,north:number){
   const distance=Math.max(0,west,atriumInset-north)

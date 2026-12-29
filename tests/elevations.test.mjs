@@ -68,7 +68,7 @@ test('Zela, the wrapping courses and the garden flight agree with the walking su
     check(park,axis,z)
   }
   // ENV_42: seven courses climb from the Zela sidewalk inside the old fence
-  // line. Zela's rising walk buries the lowest ones toward the east.
+  // line, the same all the way to the chapel (ENV_93).
   const drops=x=>{
     let count=0,last=districtFloor(x,-438.5)
     for(let z=-438.47;z< -434.5;z+=.03){
@@ -79,7 +79,7 @@ test('Zela, the wrapping courses and the garden flight agree with the walking su
     return count
   }
   assert.equal(drops(69),atrium.count)
-  assert.ok(drops(82)<drops(69))
+  assert.equal(drops(82),atrium.count)
   // The garden flight keeps every course along the whole side: no ramp.
   for(let z=-440;z>precinct.front;z-=.5){
     let count=0,last=districtFloor(precinct.divide+.05,z)

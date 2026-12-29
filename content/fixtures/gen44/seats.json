@@ -1,7 +1,7 @@
 {
-  "note": "GEN_44 demonstration seats. x and z are under the seated pelvis, y is the seat's top, yaw 0 faces -Z, front is metres to the seat's edge. plaza.bench is an installed bench. slope.block is a plain block that only the demonstration draws, because no installed seat stands on a graded surface.",
+  "note": "GEN_44 demonstration seats. x and z are under the seated pelvis, y is the seat's top, yaw 0 faces -Z, front is metres to the seat's edge. plaza.bench is an installed bench. slope.block is a plain block that only the demonstration draws, because no installed seat stands on a graded surface. It stood on the ramp before San Francisco until ENV_93 and now stands on the descent of San Agustín.",
   "seats": [
     {"id": "plaza.bench", "x": 40.72, "y": 0.566, "z": -28.45, "yaw": 4.7123890, "front": 0.235},
-    {"id": "slope.block", "x": 86.4, "y": 1.72, "z": -433, "yaw": 2.6, "front": 0.2}
+    {"id": "slope.block", "x": -341, "y": -9.233, "z": -71, "yaw": 2.112, "front": 0.2}
   ]
 }

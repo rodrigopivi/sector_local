@@ -1,7 +1,7 @@
 import {grade,gradeStart,gradeEnd} from './crossStreets/layout'
 import {BoxGeometry,BufferGeometry,PlaneGeometry} from 'three/webgpu'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,zelaRise,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
+import {apron,atrium,atriumInset,atriumLift,basilicaSteps,lowerSteps,eastHeight,laneOffset,noses,passageGrade,passageOffset,westGrade} from './elevations'
 import {lane,laneHeight,laneRamp,streetLevel} from './passageLayout'
 import {district,precinct,naveX} from './sanFrancisco/contracts'
 
@@ -87,15 +87,6 @@ export function parkPaving(){
   const parts:BufferGeometry[]=[]
   // The garden is level up to the foot of the flight (ENV_42: no ramp).
   parts.push(grid([west,divide],[north,south],()=>base))
-  // Zela climbs to the east. Its high end buries the lower courses.
-  const eastEnd=district.crossings[2]!.closures[1]!.at
-  const zela=grid([east-13,east,eastEnd],[south,south+1.4,south+4.4],
-    (x,z)=>base+zelaRise(east-x,z-south))
-  zela.setIndex([0,3,1,3,4,1,1,4,2,4,5,2,3,6,4,6,7,4,4,7,5,7,8,5])
-  zela.computeVertexNormals()
-  parts.push(zela)
-  // Below its high end, Zela's walk continues level over the lowest courses.
-  parts.push(grid([east-13,east],[south-atriumInset,south],x=>base+zelaRise(east-x,0)))
   // Seven courses wrap the atrium along Zela and the whole garden side.
   const edge=south-atriumInset
   // The last course is the paving at the foot of the flight.
