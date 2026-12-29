@@ -1,8 +1,8 @@
 // Plays M02 with real input in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h).
-// MODE=desktop|phone [SPRINT=0] [WAIT=1] [LOSE=1: stand still first, then try again] [WANT=en] [LEAVE=1] [REPLAY=1] node play.mjs
+// MODE=desktop|phone [LEVEL=easy|normal|hard] [SPRINT=0] [WAIT=1] [LOSE=1: stand still first, then try again] [WANT=en] [LEAVE=1] [REPLAY=1] node play.mjs
 import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
-const touch=process.env.MODE==='phone',name=(touch?'phone':'desktop')+(process.env.LOSE?'-lose':''),out='qa-output/play/',sprint=process.env.SPRINT!=='0';fs.mkdirSync(out,{recursive:true})
+const touch=process.env.MODE==='phone',name=(touch?'phone':'desktop')+(process.env.LOSE?'-lose':'')+'-'+(process.env.LEVEL??'normal'),out='qa-output/play/',sprint=process.env.SPRINT!=='0';fs.mkdirSync(out,{recursive:true})
 const s=await preview({logLevel:'error',build:{outDir:'qa-output/dist-h'},preview:{host:'127.0.0.1',port:0}})
 const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio']})
 const errors=[],t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a);let code=0
@@ -10,7 +10,7 @@ try{
  const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}})
  if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  const {cityId,version,seed}=data,m=data.missions[0]
- await c.addInitScript(([key,v,en])=>{if(!localStorage.getItem(key))localStorage.setItem(key,v);if(en)localStorage.setItem('apu.walk.v1','{"language":"en"}')},['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed:[{id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}]}),process.env.WANT==='en'])
+ await c.addInitScript(([key,v,en,difficulty])=>{if(!localStorage.getItem(key))localStorage.setItem(key,v);localStorage.setItem('apu.walk.v1',JSON.stringify({language:en?'en':'es',difficulty}))},['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed:[{id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}]}),process.env.WANT==='en',process.env.LEVEL??'normal'])
  const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(q.type()==='error'||/M02|Campaña/.test(q.text()))log(q.text().slice(0,300))})
  await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?campaign=opening&walkAudit&quality=${touch?'low':'high'}`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:`${out}${name}-${n}.jpg`,type:'jpeg',quality:80})
@@ -37,6 +37,7 @@ try{
  const begun=Date.now(),way=[];let i=0,n=0,shots=0
  await wait(+(process.env.WAIT??.4)*1000)
  while(Date.now()-begun<80000){const {f,d,t,can}=await st();way.push(t)
+  if(await state()!=='active'){await stop();log('LOST',await text());await shot('5-lost');throw Error('lost')}
   if(can){await stop();await press('e','.shoot');await wait(120);if(/Recoge|Bolso|bag|tienes/i.test(await text()))break;continue}
   while(i<way.length-1&&Math.hypot(way[i][0]-f[0],way[i][1]-f[2])<1.3)i++
   const near=Math.hypot(t[0]-f[0],t[1]-f[2])<4,[x,z]=near?t:way[i],dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d),fx=d[0]/h,fz=d[1]/h

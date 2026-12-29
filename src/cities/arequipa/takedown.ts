@@ -1,5 +1,6 @@
 import {BoxGeometry,Group,Mesh,MeshStandardMaterial,TorusGeometry,type Object3D} from 'three/webgpu'
 import {text as tr} from '../../language'
+import {readSettings} from '../../settings'
 import {PAVING,type Threat} from '../../pigeons'
 import {looks} from '../../residentLooks'
 import {clearance as room} from '../../pedestrians'
@@ -16,19 +17,26 @@ type Point={x:number,y:number,z:number}
 export const tourist={id:'tourist',x:-.2,z:-13.6,yaw:1.1}
 /** Where the thief waits, and where they take the bag. The route begins there. */
 export const lair={x:6,z:-18},grab={x:0,z:-12}
-/** Easy on purpose (SL_20). The thief outruns a sprint only at the beginning, and nobody needs a perfect turn. */
+/** The thief outruns a sprint only at the beginning, and nobody needs a perfect turn. `levels` sets the rest. */
 export const chaseRules=Object.freeze({speed:9.8,acceleration:10,cornerSpeed:7.4,lossSeconds:14,tackle:2.3,disable:2.3,recover:2.6,heightGap:.5,facingCos:.05})
 /** Metres that the thief runs before anybody can catch them. The player stands beside them at the theft. */
 export const HEAD_START=45
 /** From this distance the catch needs no key. */
 const TOUCH=1.1
 /**
- * Share of the top speed. The thief gets tired along the way, and slows down
- * for a player who is far behind, so that also a run without sprint catches them.
+ * SL_27. For each difficulty, the share of the top speed up to these metres of the way,
+ * the share kept for a player who is `far` metres behind, and the reach of the catch.
+ * Top speed is 9.8 m/s. A sprint is 8, a run without sprint 6.4.
  */
-export function chasePace(distance:number,gap:number){
-  const tired=distance<50?1:distance<95?.7:distance<130?.58:.45
-  return Math.min(tired,gap>28?.45:gap>16?.62:1)
+export const levels={
+  easy:{tires:[[50,1],[95,.7],[130,.58],[Infinity,.45]],far:16,waits:.62,reach:2.3},
+  normal:{tires:[[50,1],[105,.8],[150,.74],[190,.66],[Infinity,.58]],far:26,waits:.7,reach:1.9},
+  hard:{tires:[[50,1],[120,.81],[170,.765],[Infinity,.7]],far:Infinity,waits:1,reach:1.7},
+} as const
+export type Level=keyof typeof levels
+export function chasePace(distance:number,gap:number,level:Level='normal'){
+  const {tires,far,waits}=levels[level],tired=tires.find(([to])=>distance<to)![1]
+  return Math.min(tired,gap>far?waits:1)
 }
 const turn=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 
@@ -55,12 +63,12 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   const target={id:'M02',anchor:{x:0,y:PAVING,z:0},label:'',active:true,near:()=>!!walk.feet&&within(),distance:()=>gap()}
   const mark=waypoint(scene,camera,target)
   preparation.defer(mark.dispose)
-  const within=()=>step==='stopped'?gap()<=chaseRules.recover:step==='chase'&&gap()<=chaseRules.disable&&chase!.read().distance>HEAD_START
+  const within=()=>step==='stopped'?gap()<=chaseRules.recover:step==='chase'&&gap()<=levels[level].reach&&chase!.read().distance>HEAD_START
   const gap=()=>walk.feet?Math.hypot(walk.feet.x-target.anchor.x,walk.feet.z-target.anchor.z):Infinity
   const replay=session.completed.includes('M02')
 
   let owner:Resident|undefined,thief:ReturnType<typeof createRunner>|undefined,assets:ReturnType<typeof ownShared>|undefined
-  let casting=false,failed=false
+  let casting=false,failed=false,level:Level='normal'
   const {bag,dispose:dropBag}=handbag()
   // People walk round both of them.
   const guests=[{x:tourist.x,z:tourist.z,yaw:tourist.yaw,speed:0,role:'browse' as const,gone:false},{x:lair.x,z:lair.z,yaw:0,speed:0,role:'browse' as const,gone:false}]
@@ -127,7 +135,10 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(!session.near()||session.active||done||!ready())return false
     try{
       if(!session.enter(touch.matches,reduced.matches))return false
-      chase=pursuit(game,service,chaseRules,d=>chasePace(d,far))
+      // The difficulty of the pause menu, as it is when the chase begins.
+      level=readSettings().difficulty
+      const {reach}=levels[level]
+      chase=pursuit(game,service,{...chaseRules,tackle:reach,disable:reach},d=>chasePace(d,far,level))
       step='approach'
       time=took=0
       lost=declined=failed=false
@@ -207,7 +218,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     }
     if(target.near())return touch.matches?tr('¡Ahora! Toca Atrapar.','Now! Tap Catch.'):tr('¡Ahora! Pulsa E.','Now! Press E.')
     if((chase?.read().hidden??0)>1.5)return tr('No lo ves. Sigue el punto amarillo del mapa.','He is out of sight. Follow the yellow dot on the map.')
-    if(chase&&chase.read().distance>110&&away<25)return tr('Se está cansando. ¡Ya casi!','He is getting tired. Almost there!')
+    if(chase&&chase.read().distance>(level==='easy'?110:150)&&away<18)return tr('Se está cansando. ¡Ya casi!','He is getting tired. Almost there!')
     return touch.matches?tr('Síguelo. Lleva el círculo hasta el borde para esprintar.','Follow him. Push the circle past its edge to sprint.'):tr('Síguelo. Mantén Mayús para esprintar.','Follow him. Hold Shift to sprint.')
   }
   let shown=''
@@ -235,7 +246,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
         (replay?tr('Sin nuevos premios','No new rewards'):tr('Ganaste placaje y más resistencia, para las próximas misiones','You earned the tackle and more stamina, for the next missions')):
       !ready()?tr('Esperando a la turista','Waiting for the tourist'):
       state==='away'?tr('Turista · Norte de la pileta','Tourist · North of the fountain')+' · '+Math.ceil(session.distance())+' m':
-      lost?tr('Se escapó, pero volvió a rondar la pileta. Puedes intentarlo las veces que quieras.','He got away, but he is back near the fountain. Try as many times as you like.'):
+      lost?tr('Se escapó, pero volvió a rondar la pileta. Puedes intentarlo las veces que quieras.','He got away, but he is back near the fountain. Try as many times as you like.')+
+        (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
       tr('«Estoy de visita y ese hombre de rojo no deja de mirar mi bolso. ¿Me ayudas si intenta algo?»','“I am visiting, and that man in red keeps looking at my bag. Will you help me if he tries something?”')
     intro.hidden=state!=='offer'||!ready()||failed
     if(!intro.hidden){

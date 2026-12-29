@@ -62,8 +62,8 @@ export function pauseSettings(resize:()=>void){
   function help(){
     const seconds=hintSeconds[values.difficulty]
     panel.querySelector('#difficulty-help')!.textContent=values.language==='en'
-      ? 'Exploration hints stay visible for '+seconds+' s.'
-      : 'Las pistas de exploración duran '+seconds+' s.'
+      ? 'Changes the chases. Hints stay visible for '+seconds+' s.'
+      : 'Cambia las persecuciones. Las pistas duran '+seconds+' s.'
   }
   language.onchange=()=>{
     values.language=language.value==='en'?'en':'es'
