@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_26
 Priority: optional
-Owner: codex
+Owner: unassigned
 Writes: content/cities/arequipa/index.json, content/streets/README.md, src/cities/arequipa/districts.ts, src/dataStreets/layout.ts, src/dataStreets/read.ts, tools/city-index.mjs, tests/gen_59.test.mjs, tests/mod_27.test.mjs, tasks/evidence/MOD_27
 Blocked by: none
 
@@ -19,4 +19,4 @@ Select Arequipa street packs explicitly before bundling and planning. Index loca
 
 ## Evidence and handoff
 
-Pending
+Shelved for GEN_62. Keep agent/mod_27-codex at tested commit 21f36a11. Review against current main and rerun integration checks before merging.
