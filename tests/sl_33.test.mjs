@@ -165,5 +165,16 @@ test('the hands and feet of every pose go where the pose says',async()=>{
         assert.ok(-hand.z>.85&&Math.abs(hand.y-1.46)<.12,s.move+' '+hand.toArray())
       }
     }
+    // SL_34. An elbow is a hinge across the body. Turned past that, the forearm folds backwards.
+    const track=[...Object.entries(attacks).map(([move,a])=>[{state:'attack',move},a.end]),...states.filter(s=>s.state!=='attack').map(s=>[s,20])]
+    for(const c of [1,-1])for(const [s,end] of track){
+      const m=mover()
+      m.read({...base,state:'stand',t:0},1,false,1/60,false,true)
+      for(let t=0;t<end;t++){
+        apply({hips,chest,head,limbs},size,m.read({...base,...s,t,serial:2},1,false,1/60,false,true),c)
+        for(const {arm:{quaternion:q},elbow} of limbs)
+          if(elbow.rotation.x>.15)assert.ok(1-2*(q.y*q.y+q.z*q.z)>-.15,`${s.move??s.state} bends an elbow backwards at ${t}`)
+      }
+    }
   }finally{await server.close()}
 })
