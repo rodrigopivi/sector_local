@@ -31,6 +31,12 @@ type Limb={s:number,thigh:Object3D,shin:Object3D,foot:Object3D,arm:Object3D,elbo
 export type Joints={hips:Bone|Group,chest:Object3D,head:Object3D,limbs:readonly Limb[]}
 export type Size={thigh:number,shin:number,ankle:number,upper:number,forearm:number}
 const _hips=new Matrix4(),_inverse=new Matrix4(),_v=new Vector3(),_pole=new Vector3(),_d=new Vector3(),_q=new Quaternion(),_turn=new Quaternion(),_e=new Euler(),ONE=new Vector3(1,1,1)
+/** The farthest back a hand goes from its shoulder, in metres. Negative is in front. */
+const BACK=-.16
+/** How far the upper arm may point behind the chest: the sine of 40 degrees. */
+const ELBOW=.643
+const _side=new Vector3(),_try=new Vector3()
+const back=(q:Quaternion)=>-2*(q.y*q.z+q.w*q.x)
 
 /** Puts the joints in a pose. `c` is 1 when the camera is on the right of the body, -1 on its left. The body faces -Z. */
 export function apply({hips,chest,head,limbs}:Joints,size:Size,p:Pose,c:1|-1){
@@ -60,11 +66,25 @@ export function apply({hips,chest,head,limbs}:Joints,size:Size,p:Pose,c:1|-1){
     _inverse.compose(chest.position,chest.quaternion,ONE).premultiply(_hips).invert()
     at(hand,_v).applyMatrix4(_inverse).sub(limb.arm.position)
     const flare=p[hand+3]!
-    // An elbow only folds forwards: below a hand held out, behind one that hangs, above one that swings back (SL_34).
+    // A shoulder does not let the hand go behind the back: it stays a little in front of the chest (SL_35).
+    const behind=_v.z-BACK
+    if(behind>0){_v.z=BACK;_v.x+=out*behind*.1}
+    // An elbow only folds forwards: below a hand held out, behind one that hangs (SL_34).
     _d.copy(_v).normalize()
     const plain=1-.95*Math.min(1,flare)
     _pole.set(out*(.25+flare),(_d.z-.15)*plain,(.15-_d.y)*plain)
-    const bend=twoBone(_v,upper,forearm,_pole,1,limb.arm.quaternion)
+    let bend=twoBone(_v,upper,forearm,_pole,1,limb.arm.quaternion)
+    // Nor the elbow: when it would rise behind the back, it opens to the side just enough.
+    if(back(limb.arm.quaternion)>ELBOW){
+      _side.set(out,-.5,-.35)
+      let less=0,more=1
+      for(let i=0;i<7;i++){
+        const w=(less+more)/2
+        twoBone(_v,upper,forearm,_try.copy(_pole).normalize().lerp(_side,w),1,limb.arm.quaternion)
+        if(back(limb.arm.quaternion)>ELBOW)less=w;else more=w
+      }
+      bend=twoBone(_v,upper,forearm,_try.copy(_pole).normalize().lerp(_side,more),1,limb.arm.quaternion)
+    }
     limb.elbow.rotation.set(bend,0,0)
   }
 }
