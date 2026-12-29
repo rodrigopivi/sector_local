@@ -1,0 +1,321 @@
+import {BoxGeometry,Group,Mesh,MeshStandardMaterial,TorusGeometry,type Object3D} from 'three/webgpu'
+import {text as tr} from '../../language'
+import {PAVING,type Threat} from '../../pigeons'
+import {looks} from '../../residentLooks'
+import {clearance as room} from '../../pedestrians'
+import {createResident,ownShared,sharedFrom,type Resident} from '../../residents/resident'
+import type {setupWalk} from '../../walk'
+import type {openingSession} from './opening'
+import type {PlazaHost} from './cleanPlaza'
+import type {Preparation} from 'gen-core'
+import {createRunner,handOf} from './runner'
+import {pursuit} from './pursuit'
+import {waypoint} from './waypoint'
+
+type Point={x:number,y:number,z:number}
+export const tourist={id:'tourist',x:-.2,z:-13.6,yaw:1.1}
+/** Where the thief waits, and where they take the bag. The route begins there. */
+export const lair={x:6,z:-18},grab={x:0,z:-12}
+/** Easy on purpose (SL_20). The thief outruns a sprint only at the beginning, and nobody needs a perfect turn. */
+export const chaseRules=Object.freeze({speed:9.8,acceleration:10,cornerSpeed:7.4,lossSeconds:14,tackle:2.3,disable:2.3,recover:2.6,heightGap:.5,facingCos:.05})
+/** Metres that the thief runs before anybody can catch them. The player stands beside them at the theft. */
+export const HEAD_START=45
+/** From this distance the catch needs no key. */
+const TOUCH=1.1
+/**
+ * Share of the top speed. The thief gets tired along the way, and slows down
+ * for a player who is far behind, so that also a run without sprint catches them.
+ */
+export function chasePace(distance:number,gap:number){
+  const tired=distance<50?1:distance<95?.7:distance<130?.58:.45
+  return Math.min(tired,gap>28?.45:gap>16?.62:1)
+}
+const turn=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
+
+function handbag(){
+  const leather=new MeshStandardMaterial({color:0xe0a019,roughness:.6}),dark=new MeshStandardMaterial({color:0x4d2c14,roughness:.7})
+  const bag=new Group(),body=new Mesh(new BoxGeometry(.3,.21,.1),leather),flap=new Mesh(new BoxGeometry(.31,.09,.112),dark),strap=new Mesh(new TorusGeometry(.1,.011,6,14,Math.PI),dark)
+  bag.name='Tourist bag'
+  body.position.y=-.2;flap.position.y=-.13;strap.position.y=-.1
+  bag.add(body,flap,strap)
+  return {bag,dispose(){
+    bag.removeFromParent()
+    for(const m of [body,flap,strap])m.geometry.dispose()
+    leather.dispose();dark.dispose()
+  }}
+}
+
+// SL_20. M02: a thief takes the bag of a tourist beside the fountain. Run after them, stop them and pick up the bag.
+export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,retire:()=>void){
+  const {camera,scene,residents}=host,{game,service,anchor}=session
+  const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
+  const pin=waypoint(scene,camera,session)
+  preparation.defer(pin.dispose)
+  // The mark on the thief, and then on the bag. The ring is as wide as the reach.
+  const target={id:'M02',anchor:{x:0,y:PAVING,z:0},label:'',active:true,near:()=>!!walk.feet&&within(),distance:()=>gap()}
+  const mark=waypoint(scene,camera,target)
+  preparation.defer(mark.dispose)
+  const within=()=>step==='stopped'?gap()<=chaseRules.recover:step==='chase'&&gap()<=chaseRules.disable&&chase!.read().distance>HEAD_START
+  const gap=()=>walk.feet?Math.hypot(walk.feet.x-target.anchor.x,walk.feet.z-target.anchor.z):Infinity
+  const replay=session.completed.includes('M02')
+
+  let owner:Resident|undefined,thief:ReturnType<typeof createRunner>|undefined,assets:ReturnType<typeof ownShared>|undefined
+  let casting=false,failed=false
+  const {bag,dispose:dropBag}=handbag()
+  // People walk round both of them.
+  const guests=[{x:tourist.x,z:tourist.z,yaw:tourist.yaw,speed:0,role:'browse' as const,gone:false},{x:lair.x,z:lair.z,yaw:0,speed:0,role:'browse' as const,gone:false}]
+  residents.guests.push(...guests)
+  preparation.defer(()=>{
+    for(const g of guests){const i=residents.guests.indexOf(g);if(i>=0)residents.guests.splice(i,1)}
+    dropBag();owner?.dispose();thief?.dispose();assets?.dispose()
+  })
+  const hold=(hand:Object3D)=>{hand.add(bag);bag.position.set(0,-.3,0);bag.rotation.set(0,0,0);bag.visible=true}
+  const at:Point={x:lair.x,y:PAVING,z:lair.z}
+  const waiting=Math.atan2(-(tourist.x-lair.x),-(tourist.z-lair.z))
+  let yaw=waiting,side=0
+  function stage(){
+    const data=host.data()
+    if(!data||casting)return
+    const lent=sharedFrom(residents,data)
+    if(!lent)return
+    casting=true
+    assets=ownShared(lent)
+    const people=looks(60,23),low=()=>reduced.matches
+    try{
+      const visitor=people.find(l=>!l.sex&&l.age>=26&&l.age<46&&l.outfit!=='female_sportsuit01')!,quick=people.find(l=>l.sex&&l.age>=19&&l.age<32&&!l.hat)!
+      owner=createResident({id:'tourist',look:{...visitor,style:'plain',top:0xf0ece0,bottom:0x3f7f8c},transform:{x:tourist.x,y:PAVING,z:tourist.z,yaw:tourist.yaw},
+        gesture:'wave',idleLook:true,seeds:{idle:77}},assets.shared,{reduced:low})
+      thief=createRunner('pickup.runner',{...quick,style:'plain',top:0xb3201c,bottom:0x1d2026},assets.shared,low)
+      hold(handOf(owner.mesh))
+      scene.add(owner.root,thief.root)
+      thief.update(0,at,yaw,0)
+    }catch(e){failed=true;console.warn('M02',e)}
+  }
+
+  const hud=document.createElement('section')
+  hud.className='clean-plaza takedown'
+  hud.innerHTML=`<div class="brief"><div><small></small><strong></strong><span role="status"></span><div class="intro"></div></div>
+    <div class="choices"><button class="accept"></button><button class="decline"></button></div></div><button class="shoot" hidden></button>`
+  const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
+  const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro')
+  const accept=find('.accept') as HTMLButtonElement,decline=find('.decline'),act=find('.shoot') as HTMLButtonElement
+  document.body.append(hud)
+  preparation.defer(()=>{hud.remove();document.body.classList.remove('opening-active')})
+
+  type Step='idle'|'approach'|'grab'|'chase'|'stopped'|'recovered'
+  let step:Step='idle',chase:ReturnType<typeof pursuit>|undefined
+  let time=0,sequence=0,press=0,far=0,declined=false,done=false,lost=false,took=0,last:Point|undefined
+  const ready=()=>!!owner&&!!thief&&residents.ready
+
+  /** Everybody back in their places. The player too, because the attempt ends where it began. */
+  function leave(){
+    chase=undefined
+    step='idle'
+    press=0
+    last=undefined
+    Object.assign(at,{x:lair.x,y:PAVING,z:lair.z})
+    yaw=waiting;side=0
+    if(owner)hold(handOf(owner.mesh))
+    if(thief)thief.root.visible=!done
+    guests[1]!.gone=done
+    session.leave()
+    document.body.classList.remove('opening-active')
+    owner?.reset()
+    draw()
+  }
+  function start(){
+    if(!session.near()||session.active||done||!ready())return false
+    try{
+      if(!session.enter(touch.matches,reduced.matches))return false
+      chase=pursuit(game,service,chaseRules,d=>chasePace(d,far))
+      step='approach'
+      time=took=0
+      lost=declined=failed=false
+      document.body.classList.add('opening-active')
+      draw()
+    }catch(e){failed=true;leave();console.warn('M02',e)}
+    return true
+  }
+  function run(dt:number){
+    const feet=walk.feet!,from=last??{...feet},to={x:feet.x,y:feet.y,z:feet.z},turned=walk.character.rotation.y
+    last=to
+    const action=step==='grab'?'witness' as const:step==='stopped'?press>0?'recover' as const:undefined:
+      press>0||gap()<=TOUCH?walk.steady?'tackle' as const:'disable' as const:undefined
+    const command=action&&(action==='witness'||within())?{token:game.read().token!,sequence:sequence++,actor:'player',
+      target:action==='recover'?'tourist.gear':'pickup.runner',action}:undefined
+    chase!.advance(dt,{
+      controls:{area:step==='grab'?'fountain.north':'portales.chase',paused:false,cinematic:false,moving:true,touch:touch.matches,
+        sheltered:false,reducedMotion:reduced.matches,aim:'third',lensClearance:3.6},
+      focused:!document.hidden,onFoot:walk.onFoot,sprinting:walk.steady,from,to,facing:toward(to,turned),
+      blocks:walk.blocks!,visible:()=>true,occupied:()=>false,safe:()=>true,
+    },command)
+  }
+  /** Whoever stands beside the thief need not look straight at them. */
+  function toward(p:Point,turned:number){
+    const x=target.anchor.x-p.x,z=target.anchor.z-p.z,l=Math.hypot(x,z)
+    return l<chaseRules.disable&&l>0?{x,z}:{x:-Math.sin(turned),z:-Math.cos(turned)}
+  }
+  /** Step round people in the way. */
+  function dodge(dt:number,p:Point,dx:number,dz:number){
+    let want=0
+    for(const q of residents.people){
+      if(q.gone)continue
+      const u=q.x-p.x,v=q.z-p.z,ahead=u*dx+v*dz,across=u*-dz+v*dx
+      if(ahead>-.4&&ahead<3&&Math.abs(across)<.75)want=across>0?-.75:.75
+    }
+    if(want&&room(p.x-dz*want,p.z+dx*want,walk.blocks!)<.3)want=0
+    side+=(want-side)*(1-Math.exp(-dt*6))
+  }
+  function move(dt:number){
+    const before={x:at.x,z:at.z}
+    if(step==='approach'){
+      const l=Math.hypot(grab.x-lair.x,grab.z-lair.z),u=Math.min(1,(time*5.2)/l),x=lair.x+(grab.x-lair.x)*u,z=lair.z+(grab.z-lair.z)*u
+      at.x=x;at.z=z;at.y=PAVING
+      if(u===1){step='grab';time=0;if(thief)hold(thief.hand)}
+    }else if(step==='chase'){
+      const {position,phase}=chase!.read()
+      if(phase==='lost'||phase==='escaped'||phase==='cancelled'){lost=true;leave();return}
+      dodge(dt,position,position.tx,position.tz)
+      at.x=position.x-position.tz*side;at.z=position.z+position.tx*side;at.y=position.y
+      took+=dt
+      if(phase==='secured'){
+        step='stopped';time=0
+        // The bag falls beside them, on the side of the player.
+        const feet=walk.feet!,x=feet.x-at.x,z=feet.z-at.z,d=Math.max(.01,Math.hypot(x,z))
+        scene.add(bag)
+        bag.position.set(at.x+x/d*.75,at.y+.31,at.z+z/d*.75)
+        bag.rotation.set(0,.6,0)
+        press=0
+      }
+    }
+    const vx=at.x-before.x,vz=at.z-before.z,moved=Math.hypot(vx,vz),speed=dt>0?Math.min(9,moved/dt):0
+    const feet=walk.feet!
+    const face=step==='stopped'||step==='recovered'?Math.atan2(-(feet.x-at.x),-(feet.z-at.z)):step==='grab'?Math.atan2(-(tourist.x-at.x),-(tourist.z-at.z)):
+      moved>.002?Math.atan2(-vx,-vz):yaw
+    yaw+=turn(face-yaw)*(1-Math.exp(-dt*12))
+    thief?.update(dt,at,yaw,speed,step==='stopped'||step==='recovered')
+    Object.assign(guests[1]!,{x:at.x,z:at.z,yaw,speed,role:speed>.1?'walk':'browse'})
+    Object.assign(target.anchor,step==='stopped'?{x:bag.position.x,y:at.y,z:bag.position.z}:{x:at.x,y:at.y,z:at.z})
+  }
+  function guide(){
+    const away=Math.ceil(gap())
+    switch(step){
+      case 'approach':return tr('¡Cuidado! Viene por el bolso…','Watch out! He is after the bag…')
+      case 'grab':return tr('¡Me robó el bolso! ¡Corre!','He took my bag! Run!')
+      case 'stopped':return touch.matches?tr('¡Lo tienes! Acércate al bolso y toca Recoger.','Got him! Go to the bag and tap Pick up.'):tr('¡Lo tienes! Acércate al bolso y pulsa E.','Got him! Go to the bag and press E.')
+      case 'recovered':return tr('¡Recuperaste el bolso!','You got the bag back!')
+    }
+    if(target.near())return touch.matches?tr('¡Ahora! Toca Atrapar.','Now! Tap Catch.'):tr('¡Ahora! Pulsa E.','Now! Press E.')
+    if((chase?.read().hidden??0)>1.5)return tr('No lo ves. Sigue el punto amarillo del mapa.','He is out of sight. Follow the yellow dot on the map.')
+    if(chase&&chase.read().distance>110&&away<25)return tr('Se está cansando. ¡Ya casi!','He is getting tired. Almost there!')
+    return touch.matches?tr('Síguelo. Lleva el círculo hasta el borde para esprintar.','Follow him. Push the circle past its edge to sprint.'):tr('Síguelo. Mantén Mayús para esprintar.','Follow him. Hold Shift to sprint.')
+  }
+  let shown=''
+  function draw(){
+    const active=session.active,near=session.near(),state=active?'active':done?'done':declined||!near?'away':'offer'
+    const words=active?guide():'',away=active?Math.ceil(gap()):0,can=active&&within()
+    const signature=[state,near,ready(),words,away,can,failed,lost,done,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
+    if(signature===shown)return
+    shown=signature
+    const storage=game.read().status
+    const save=storage==='saved'?tr('Local','Local'):storage==='protected'?tr('Partida protegida','Protected save'):tr('Solo sesión','Session only')
+    hud.dataset.state=state
+    const key=touch.matches?'':'E · '
+    act.hidden=!can
+    act.textContent=key+(step==='stopped'?tr('Recoger','Pick up'):tr('Atrapar','Catch'))
+    accept.hidden=active
+    accept.disabled=!done&&(!near||!ready())
+    accept.textContent=key+(done?tr('Seguir paseando','Keep exploring'):state==='away'?tr('Hablar','Talk'):lost?tr('Intentar otra vez','Try again'):tr('Ayudar','Help'))
+    decline.hidden=state==='away'||step==='recovered'
+    decline.textContent=(touch.matches||!active?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
+    label.textContent=tr('Misión 2','Mission 2')+'  /  '+(replay?tr('Repetición','Replay'):tr('Plaza y portales','Plaza and arcades'))+'  ·  '+save
+    title.textContent=done?tr('Bolso recuperado','Bag recovered'):active&&step==='chase'?tr('Carterista a ','Pickpocket at ')+away+' m':tr('Atrapa al carterista','Tourist Takedown')
+    hint.textContent=active?words:failed?tr('No se pudo iniciar','Could not start'):
+      done?tr('«¡Mi bolso! Muchísimas gracias.»','“My bag! Thank you so much.”')+' · '+Math.round(took)+' s · '+
+        (replay?tr('Sin nuevos premios','No new rewards'):tr('Ganaste placaje y más resistencia, para las próximas misiones','You earned the tackle and more stamina, for the next missions')):
+      !ready()?tr('Esperando a la turista','Waiting for the tourist'):
+      state==='away'?tr('Turista · Norte de la pileta','Tourist · North of the fountain')+' · '+Math.ceil(session.distance())+' m':
+      lost?tr('Se escapó, pero volvió a rondar la pileta. Puedes intentarlo las veces que quieras.','He got away, but he is back near the fountain. Try as many times as you like.'):
+      tr('«Estoy de visita y ese hombre de rojo no deja de mirar mi bolso. ¿Me ayudas si intenta algo?»','“I am visiting, and that man in red keeps looking at my bag. Will you help me if he tries something?”')
+    intro.hidden=state!=='offer'||!ready()||failed
+    if(!intro.hidden){
+      const steps=[
+        touch.matches?tr('Si toma el bolso, corre tras él. Lleva el círculo hasta el borde para esprintar.','If he takes the bag, run after him. Push the circle past its edge to sprint.'):
+          tr('Si toma el bolso, corre tras él. Mantén Mayús para esprintar.','If he takes the bag, run after him. Hold Shift to sprint.'),
+        tr('Si lo pierdes de vista, busca el punto amarillo del mapa.','If you lose sight of him, look for the yellow dot on the map.'),
+        touch.matches?tr('Cuando estés cerca, toca Atrapar. Después recoge el bolso.','When you are close, tap Catch. Then pick up the bag.'):
+          tr('Cuando estés cerca, pulsa E para atraparlo. Después recoge el bolso.','When you are close, press E to catch him. Then pick up the bag.')]
+      intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+
+        tr('Premio: placaje y más resistencia para las próximas misiones.','Reward: tackle and more stamina for the next missions.')+'</p>'
+    }
+  }
+  function interact(){
+    if(walk.paused||!walk.feet||preparation.signal.aborted)return false
+    // While the job runs, E is only for the thief and the bag.
+    if(session.active){press=.3;return true}
+    if(done){retire();return true}
+    if(declined&&session.near()){declined=false;draw();return true}
+    return start()
+  }
+  function cancel(){
+    if(walk.paused||step==='recovered')return
+    if(done){
+      const url=new URL(location.href)
+      if(game.read().status==='saved')url.searchParams.set('replay','M02')
+      location.assign(url)
+    }else if(session.active)leave()
+    else{declined=true;draw()}
+  }
+  accept.onclick=()=>{accept.blur();interact()}
+  act.onclick=()=>{act.blur();interact()}
+  decline.onclick=()=>{decline.blur();cancel()}
+  preparation.defer(walk.install({spawn:anchor,obstacles:[{x:tourist.x,z:tourist.z,w:.24,d:.24,c:1,s:0,top:1.8}],prompt:()=>'',interact,leave,
+    cameraAccess:()=>'none',onFootOnly:()=>session.active}))
+  preparation.defer(leave)
+  const {signal}=preparation
+  window.addEventListener('keydown',e=>{
+    if(!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.code==='KeyQ'&&!done&&(session.active||session.near()))cancel()
+  },{signal})
+  document.addEventListener('game-language',draw,{signal})
+  draw()
+  let elapsed=0
+  function update(dt:number,_nearby:Threat|null){
+    if(signal.aborted)return
+    pin.update(walk.feet,done||walk.paused)
+    // The waypoint hides while its session is active, so this one takes over.
+    target.active=!(step==='approach'||step==='grab'||step==='chase'||step==='stopped')
+    target.label=step==='stopped'?tr('Bolso','Bag'):tr('Carterista','Pickpocket')
+    mark.update(walk.feet,walk.paused)
+    hud.hidden=!walk.feet
+    if(owner)owner.root.visible=!!walk.feet
+    if(thief)thief.root.visible=!!walk.feet&&!done
+    // A pause must not count as one long step.
+    if(walk.paused||!walk.feet){last=undefined;press=0;return}
+    stage()
+    if(ready()){
+      if(session.active&&chase){
+        time+=dt
+        press-=dt
+        far=gap()
+        if(step==='grab'&&time>.45||step==='chase'||step==='stopped'){
+          const {phase}=chase.read()
+          run(dt)
+          const now=chase.read().phase
+          if(step==='grab'&&now==='chase'){step='chase';time=0}
+          if(now==='recovered'&&phase!=='recovered'){step='recovered';time=0;done=true;bag.visible=false}
+        }
+        move(dt)
+        if(step==='recovered'&&time>2.4){
+          leave()
+          owner?.greet()
+        }
+      }else thief!.update(dt,at,yaw,0)
+      owner!.attend(step==='approach'||step==='grab'||step==='chase'?{x:at.x,y:at.y+1.5,z:at.z}:session.near()&&walk.feet?walk.feet:null)
+      owner!.update(dt)
+    }
+    elapsed+=dt
+    if(elapsed>.08){draw();elapsed=0}
+  }
+  return {birds:undefined,update}
+}

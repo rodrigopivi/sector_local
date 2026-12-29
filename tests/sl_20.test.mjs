@@ -1,0 +1,85 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+import data from '../content/scenarios/arequipa.json' with {type:'json'}
+import raw from '../content/cities/arequipa/profiles/campaign.json' with {type:'json'}
+import {campaign} from '../src/generative/mission/bridge.ts'
+import {compileCampaign} from '../src/generative/mission/graph.ts'
+import {bindProfiles,capabilities} from '../src/generative/capabilities/index.ts'
+
+const server=await createServer({server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
+const {pursuit,pursuitRoute}=await load('cities/arequipa/pursuit')
+const {HEAD_START,chasePace,chaseRules,grab,lair,tourist}=await load('cities/arequipa/takedown')
+const {createTraversal,radius,collisionLayout}=await load('traversal')
+const {portalDimensions}=await load('portalStairs')
+const {clearance}=await load('pedestrians')
+await server.close()
+const profile=bindProfiles(compileCampaign(data),raw),route=pursuitRoute()
+
+/** A player who begins where the mission does, thinks for a moment and then runs along the way of the thief. */
+function play({sprint,wait,hz=60,idle=false}){
+  const game=campaign(data)
+  game.begin('M01');game.dispatch(game.read().token,'accepted')
+  for(const home of ['south','north','east','west'])game.dispatch(game.read().token,'flockCleared',home)
+  assert.ok(game.begin('M02'))
+  const access=capabilities(profile,game.read,{camera:'third',distance:3.5,cursor:true,climate:raw.climates['Bright Day']})
+  const player=createTraversal(portalDimensions.bays,portalDimensions.floor,{x:-1.5,z:-12}),dt=1/hz
+  let gap=0,sequence=0,aim=0,time=0
+  const chase=pursuit(game,access,chaseRules,d=>chasePace(d,gap))
+  const frame=area=>({controls:{area,paused:false,cinematic:false,moving:true,touch:false,sheltered:false,reducedMotion:false,aim:'third',lensClearance:3.6},
+    focused:true,onFoot:true,sprinting:sprint,blocks:player.blocks,visible:()=>true,occupied:()=>false,safe:()=>true})
+  const command=(action,target='pickup.runner')=>({token:game.read().token,sequence:sequence++,actor:'player',target,action})
+  chase.advance(dt,{...frame('fountain.north'),from:player.feet,to:player.feet,facing:{x:1,z:0}},command('witness'))
+  while(chase.read().phase==='chase'&&time<120){
+    const p=chase.read().position,from={...player.feet}
+    gap=Math.hypot(p.x-from.x,p.z-from.z)
+    if(!idle&&time>wait){
+      while(aim<chase.read().distance&&Math.hypot(route.at(aim).x-from.x,route.at(aim).z-from.z)<1.6)aim+=.4
+      const q=gap<4?p:route.at(aim),l=Math.hypot(q.x-from.x,q.z-from.z)||1
+      player.step(dt,(q.x-from.x)/l,(q.z-from.z)/l,sprint)
+    }
+    time+=dt
+    chase.advance(dt,{...frame('portales.chase'),from,to:{...player.feet},facing:{x:p.x-player.feet.x,z:p.z-player.feet.z}},gap<2.2&&chase.read().distance>HEAD_START?command('disable'):undefined)
+  }
+  return {phase:chase.read().phase,distance:chase.read().distance,time,game,chase,player,frame,command}
+}
+
+test('everybody can catch the thief, after a real chase',()=>{
+  for(const [name,options] of Object.entries({
+    'a quick sprinter':{sprint:true,wait:.5},'a slow sprinter':{sprint:true,wait:3},
+    'somebody who never sprints':{sprint:false,wait:1},'somebody who never sprints and starts late':{sprint:false,wait:3},
+    'a sprinter on a slow device':{sprint:true,wait:1,hz:20}})){
+    const r=play(options)
+    console.log(name,r.phase,r.distance.toFixed(0)+' m',r.time.toFixed(1)+' s')
+    assert.equal(r.phase,"secured",name)
+    assert.ok(r.time>6&&r.time<50,name+' '+r.time)
+    // The bag ends the mission, once.
+    const p=r.chase.read().position
+    r.chase.advance(.02,{...r.frame('portales.chase'),from:r.player.feet,to:r.player.feet,facing:{x:p.x-r.player.feet.x,z:p.z-r.player.feet.z}},r.command('recover','tourist.gear'))
+    assert.equal(r.chase.read().phase,'recovered',name)
+    assert.equal(r.game.read().next,'M03')
+    assert.ok(r.game.read().inventory.includes('sprintTackle'))
+  }
+})
+test('whoever stands still loses him, and can begin again',()=>{
+  const r=play({idle:true,wait:0,sprint:false})
+  assert.ok(['lost','escaped'].includes(r.phase))
+  assert.equal(r.game.read().next,'M02')
+  assert.ok(r.game.begin('M02'))
+})
+test('the thief gets tired, waits for a player far behind and never stops for good',()=>{
+  for(let d=0;d<220;d+=5)for(const gap of [2,10,20,40]){
+    const now=chasePace(d,gap)
+    assert.ok(now>=.45&&now<=1)
+    assert.ok(chasePace(d+5,gap)<=now&&chasePace(d,gap+5)<=now)
+  }
+  assert.ok(chaseRules.speed*chasePace(50,0)<7.2,'slower than a sprint after the first metres')
+})
+test('the tourist and the thief have room, clear of the way of the thief',()=>{
+  const {blocks}=collisionLayout(portalDimensions.bays,portalDimensions.floor)
+  for(const p of [tourist,lair,grab])assert.ok(clearance(p.x,p.z,blocks)>radius,JSON.stringify(p))
+  const from=(a,b)=>{const x=b.x-a.x,z=b.z-a.z,t=Math.max(0,Math.min(1,((tourist.x-a.x)*x+(tourist.z-a.z)*z)/(x*x+z*z)));return Math.hypot(tourist.x-a.x-x*t,tourist.z-a.z-z*t)}
+  assert.ok(from(lair,grab)>1&&from(grab,route.at(route.lengths[1]))>1)
+  assert.ok(Math.hypot(tourist.x-grab.x,tourist.z-grab.z)<1.8,'within reach of the bag')
+})
