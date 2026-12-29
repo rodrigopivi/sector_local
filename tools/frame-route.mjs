@@ -49,7 +49,7 @@ try{
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',m=>{if(m.type()==='error'||/Invalid ShaderModule|Invalid RenderPipeline/.test(m.text()))errors.push(m.text())})
     await page.addInitScript(instrument,fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?tour')
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     assert.equal(backend,fallback?'WebGL 2':'WebGPU')
