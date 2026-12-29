@@ -87,7 +87,7 @@ test('slopes: a gentle street passes, the passage incline and a raised sill do n
   assert.equal(place.ground({x:10.5,z:-124}),undefined)
 })
 
-test('the bicycle would climb the old sill slowly, so only an explicit boundary keeps it out',()=>{
+test('the bicycle would climb the old sill, so only an explicit boundary keeps it out',()=>{
   const ride=(rise,drive)=>{
     const ground=p=>p.z<-125?.035+rise:.035
     const bike=createBicycle({ground,blocks:opened(createTraversal({Flores:15,Municipal:15,'San Agustín':15},6.8).blocks),
@@ -96,7 +96,7 @@ test('the bicycle would climb the old sill slowly, so only an explicit boundary 
     for(let i=0;i<300 && !stopped && bike.state.z>-127.5;i++){bike.step(1/60,{drive:bike.state.speed<drive?1:0,brake:0,steer:0});stopped=bike.state.stopped}
     return {stopped,z:bike.state.z}
   }
-  assert.deepEqual([ride(.085,1.5).stopped,ride(.085,3.5).stopped,ride(0,3.5).stopped],[null,'kerb',null])
+  assert.deepEqual([ride(.085,1.5).stopped,ride(.085,3.5).stopped,ride(0,3.5).stopped],[null,null,null])
   assert.ok(ride(.085,1.5).z<-127 && ride(0,3.5).z<-127)
   assert.ok(.085>.03 && .085<BICYCLE.kerb)
   // Proposed line where the rider gets off, one metre out from the wall.

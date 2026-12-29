@@ -22,7 +22,7 @@ export interface RideControls{
 }
 
 /** Why the vehicle could not continue on its last step. */
-export type Stop='stairs'|'kerb'|'wall'|'person'|null
+export type Stop='stairs'|'wall'|'person'|null
 
 export interface VehicleState{
   /** Midpoint between the wheel contacts, on the ground. */

@@ -1,0 +1,68 @@
+{
+ "before": {
+  "sidewalkEdges": 3833,
+  "flights": 175,
+  "gardenEdges": 244,
+  "over": 17123,
+  "stopped": 45436,
+  "by": {
+   "up start": [
+    2438,
+    8466
+   ],
+   "up cruise": [
+    163,
+    10741
+   ],
+   "up sprint": [
+    161,
+    10743
+   ],
+   "down start": [
+    4792,
+    5157
+   ],
+   "down cruise": [
+    4784,
+    5165
+   ],
+   "down sprint": [
+    4785,
+    5164
+   ]
+  }
+ },
+ "now": {
+  "sidewalkEdges": 3833,
+  "flights": 175,
+  "gardenEdges": 244,
+  "over": 61808,
+  "stopped": 751,
+  "by": {
+   "up start": [
+    10772,
+    132
+   ],
+   "up cruise": [
+    10774,
+    130
+   ],
+   "up sprint": [
+    10769,
+    135
+   ],
+   "down start": [
+    9831,
+    118
+   ],
+   "down cruise": [
+    9831,
+    118
+   ],
+   "down sprint": [
+    9831,
+    118
+   ]
+  }
+ }
+}

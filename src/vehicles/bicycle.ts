@@ -46,8 +46,10 @@ export const BICYCLE={
   gear:52/14,
   /** Paving speed limit near pedestrians, metres per second (about 13 km/h). */
   walkway:3.6,
-  /** Highest step a wheel may climb, and the speed above which it stops the bike. */
-  kerb:.125,kerbSpeed:2.5,
+  /** Highest single edge the bicycle rides over, at any speed (VEH_05). Sidewalks reach 18 cm. */
+  kerb:.2,
+  /** Two or more steps in a row up to this height together are still ridden over; higher is a flight. */
+  treads:.125,
   /** Steepest climb over the wheelbase before it counts as a flight of steps. */
   steepest:.28,
   /** Below this speed the rider puts a foot down. */
@@ -77,6 +79,8 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   const state:VehicleState={x:start.x,y:0,z:start.z,yaw:start.yaw??0,speed:0,steer:0,bars:0,lean:0,pitch:0,
     wheel:0,crank:0,cadence:0,standing:false,footDown:true,surface:'paving',bump:0,stopped:null,impact:0}
   let travelled=0,shock=0,holding=0
+  // What is left of a jump in height at an edge, and the height it began from (VEH_05).
+  const ease={y:0,pitch:0},floor={y:NaN,pitch:0}
   // The discs reach 30 cm, less than the grid's half metre.
   const grid=createGrid<Block>()
   // Out of the saddle while sprinting up to speed; sits again near the
@@ -88,6 +92,18 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
   const forward=()=>({x:-Math.sin(state.yaw),z:-Math.cos(state.yaw)})
   const contact=(x:number,z:number,yaw:number,sign:number)=>({x:x-Math.sin(yaw)*reach*sign,z:z-Math.cos(yaw)*reach*sign})
 
+  /** The wheels meet an edge at once. Tyres, arms and legs take it up over a few hundredths of a second. */
+  function soften(h:number){
+    const {y,pitch}=state,dy=y-floor.y,turn=pitch-floor.pitch
+    // Ordinary slopes change less than this in one substep.
+    if(Math.abs(dy)>.012)ease.y=clamp(ease.y-dy,-spec.kerb,spec.kerb)
+    if(Math.abs(turn)>.012)ease.pitch=clamp(ease.pitch-turn,-.25,.25)
+    floor.y=y;floor.pitch=pitch
+    const k=Math.exp(-h/.05)
+    ease.y=Math.abs(ease.y)<1e-4?0:ease.y*k
+    ease.pitch=Math.abs(ease.pitch)<1e-4?0:ease.pitch*k
+    state.y+=ease.y;state.pitch+=ease.pitch
+  }
   function settle(){
     const f=forward()
     const front=ground({x:state.x+f.x*half,z:state.z+f.z*half})
@@ -151,31 +167,37 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
     }
     const there=ground(lead),behind=ground(trail)
     if(there===undefined)return 'stairs'
-    if(behind!==undefined && Math.abs(there-behind)>spec.steepest*spec.wheelbase+spec.kerb)return 'stairs'
+    if(behind!==undefined && Math.abs(there-behind)>spec.steepest*spec.wheelbase+spec.treads)return 'stairs'
     // Profile ahead of the leading tyre, every 10 cm from 30 cm behind its
-    // contact to a metre ahead. A step is a rise of 3 cm within 30 cm (a
-    // bevelled kerb face); grades under 10 % never are. More than a kerb's height over
-    // the whole profile is a flight, however low each tread, unless it
-    // nowhere rises 3 cm within 10 cm: that is a slope (ENV_87, the climbs
-    // from La Marina).
+    // contact to a metre ahead. A riser is a run that goes one way and gains
+    // 3 cm or more within 10 cm somewhere; without that it is a slope (ENV_87,
+    // the climbs from La Marina). One riser is the edge of a sidewalk, and the
+    // bicycle rides over it. Several the same way are a flight, however low
+    // each tread.
     const profile:number[]=[]
     for(let d=-.3;d<=1.0001;d+=.1){
       const y=at(d)
       if(y===undefined)return 'stairs'
       profile.push(y??profile.at(-1)??there)
     }
-    let step=0
-    for(let k=3;k<profile.length;k++)if(Math.abs(profile[k]!-profile[k-3]!)>Math.abs(step))step=profile[k]!-profile[k-3]!
-    const rise=Math.max(...profile)-Math.min(...profile)
-    if(rise>.08){
-      if(profile.every((y,i)=>!i||Math.abs(y-profile[i-1]!)<.03))step=0
+    let run=0,steep=false,edge=0
+    const up={n:0,rise:0},down={n:0,rise:0}
+    for(let k=1;k<=profile.length;k++){
+      const d=k<profile.length?profile[k]!-profile[k-1]!:0
+      if(Math.abs(d)>.01 && d*run>=0){run+=d;steep||=Math.abs(d)>=.03;continue}
+      if(steep){
+        const way=run>0?up:down,rise=Math.abs(run)
+        way.n++;way.rise+=rise;edge=Math.max(edge,rise)
+      }
+      run=Math.abs(d)>.01?d:0;steep=Math.abs(d)>=.03
     }
-    if(Math.abs(step)>.03){
-      if(rise>spec.kerb)return 'stairs'
-      if(step>0 && Math.abs(state.speed)>spec.kerbSpeed)return 'kerb'
+    if(edge>spec.kerb || [up,down].some(way=>way.n>1 && way.rise>spec.treads))return 'stairs'
+    // Garden beds have hedges and flowers. The way out of one is free.
+    if(up.rise>spec.treads){
+      const beyond={x:lead.x+f.x*.6*dir,z:lead.z+f.z*.6*dir}
+      if(surface(beyond,ground(beyond)??there)==='grass' && state.surface!=='grass')return 'stairs'
     }
-    const shockRise=Math.abs(step)>.03?Math.abs(there-(profile[0]??there)):0
-    if(shockRise>.03)shock=Math.max(shock,shockRise*.5)
+    if(edge)shock=Math.max(shock,Math.abs(there-profile[0]!)*.5)
     if(people){
       for(const p of people()){
         if(Math.hypot(lead.x-p.x,lead.z-p.z)<walkerRadius+spec.halfWidth)return 'person'
@@ -273,6 +295,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
       shock=Math.max(shock,Math.min(.04,state.impact*.01))
     }else if(Math.abs(state.speed)>.5)state.stopped=null
     settle()
+    soften(h)
 
     state.wheel+=state.speed/spec.wheelRadius*h
     // Freewheel: the cranks turn while the rider pedals forward. Holding the
@@ -308,6 +331,7 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
       state.x+=hit.nx*(hit.depth+1e-4);state.z+=hit.nz*(hit.depth+1e-4)
     }
     settle()
+    ease.y=ease.pitch=0;floor.y=state.y;floor.pitch=state.pitch
   }
   function footprint():Block{
     return {x:state.x,z:state.z,top:state.y+1.1,c:Math.cos(state.yaw),s:Math.sin(state.yaw),
