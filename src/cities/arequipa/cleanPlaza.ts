@@ -289,7 +289,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     decline.hidden=done||state==='away'
     decline.textContent=active?(touch.matches?'':'Q · ')+tr('Salir','Leave'):tr('Ahora no','Not now')
     accept.hidden=active
-    accept.textContent=key+(done?tr('Continuar','Continue'):state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
+    accept.textContent=key+(done?storage==='saved'?tr('Ir a la misión 2','Go to mission 2'):tr('Continuar','Continue'):state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
     fire.disabled=!walk.aiming||!posted()
     fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
     label.textContent=tr('Misión 1','Mission 1')+'  /  '+(active&&stats?tr('Aciertos ','Hits ')+stats.hits+' / '+stats.shots+'   ·   '+
@@ -321,7 +321,9 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     if(done){
       if(game.read().status==='saved'){
         const url=new URL(location.href)
-        url.searchParams.delete('replay')
+        // With M02 complete as well, the save alone would lead back here (SL_28).
+        if(session.completed.includes('M02'))url.searchParams.set('replay','M02')
+        else url.searchParams.delete('replay')
         location.assign(url)
       }else retire()
       return true
