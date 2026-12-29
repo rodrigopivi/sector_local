@@ -11,7 +11,7 @@
 .ring-ui small{letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
 .ring-ui h2{font:normal 26px Georgia;margin:10px 0}
 .ring-ui p{font-weight:400;margin:12px 0 18px}
-.ring-ui .go,.ring-ui[data-cue=guard] .moves :nth-child(2),.ring-ui[data-cue=slip] .moves :last-child,.ring-ui[data-cue=jab] .moves :first-child{background:var(--gold);color:#131f30}
+.ring-ui .go,.ring-ui [data-move=jab],.ring-ui [data-move=hook]{background:var(--gold);color:#131f30}
 .ring-ui .go{margin-right:6px}
 .ring-ui .score,.ring-ui .moves,.ring-ui .call{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center}
 .ring-ui .score{top:3%;width:min(88%,850px)}
@@ -21,11 +21,11 @@
 .ring-ui meter::-webkit-meter-bar{border:none;background:#0c192a}
 .ring-ui meter::-webkit-meter-optimum-value{background:#62dec3}
 .ring-ui .score>div:last-child meter::-webkit-meter-optimum-value{background:#ff8267}
-.ring-ui .moves{bottom:4%}
-.ring-ui .moves button{min-width:clamp(120px,19vw,185px);height:clamp(46px,8vh,64px)}
+.ring-ui .moves{bottom:3%;width:min(94%,960px);gap:clamp(5px,1vw,12px)}
+.ring-ui .moves button{flex:1;min-width:0;padding:0 4px;height:clamp(46px,8vh,64px)}
 .ring-ui .call{top:14%;background:#0e1b2deb;padding:7px 14px;border-radius:9px;flex-direction:column;gap:4px;min-width:210px;font-size:clamp(15px,2.5vh,22px);white-space:nowrap}
-.ring-ui .call>div{position:relative;height:6px;width:100%;background:linear-gradient(to right,#637387 58%,#df9c34 58%)}
-.ring-ui .call i{position:absolute;background:white;width:5px;top:-3px;bottom:-3px}
+
+
 @media(max-height:530px){
   .ring-ui .score{width:94%;top:1.5%}
   .ring-ui .score>div{max-width:30%}
@@ -34,3 +34,10 @@
   .ring-ui .moves{bottom:2%}
   .ring-ui .offer{padding:12px;font-size:14px}
 }
+
+.ring-ui .moves button:active{transform:translateY(2px);filter:brightness(1.24)}
+.ring-ui .moves [data-move=left],.ring-ui .moves [data-move=right]{flex:.65;font-size:18px}
+.ring-ui .moves [data-move=slip]{margin-right:3vw}
+.ring-ui .moves [data-move=right]{margin-right:3vw}
+.ring-ui .call[hidden]{display:none}
+@media(max-width:850px){.ring-ui .moves button{font-size:13px}}

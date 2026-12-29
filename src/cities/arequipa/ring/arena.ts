@@ -97,30 +97,33 @@ export function arena(host:PlazaHost){
     camera.position.set(0,1.46,Math.max(camera.aspect>2?4.19:3.95,2.6/camera.aspect))
     camera.lookAt(0,1.02,0);camera.updateProjectionMatrix()
     foes.forEach(({root},i)=>root.visible=f.round===i)
-    const attack=f.phase==='strike'?f.progress:f.phase==='counter'?Math.max(0,1-4*f.progress):0
-    const punch=f.hits?Math.sin(Math.PI*Math.min(1,f.lock/.29)):0
+    const {attack,punch}=f
     for(const [i,{root,joints}] of [hero,foes[f.round]!].entries()){
       const side=i?1:-1,extend=i?attack:punch
-      const hurt=i?punch:f.feedback==='hurt'?attack:0
-      const duck=!i&&f.move==='slip'&&f.phase!=='counter'?1:0
-      const guard=!i&&f.move==='guard'&&f.phase!=='counter'?1:0
-      const wind=i&&f.phase==='tell'?f.progress:0
+      const hurt=i?f.recoil/.17:f.stun/.14
+      const duck=i?Math.sin(f.avoided*Math.PI/.23):Math.sin(f.slip*Math.PI/.26)
+      const guard=Number(i?!!f.brace:f.guard)
+      const wind=i?Math.sin(f.wind*Math.PI):0
+      const hook=i?f.hook:f.heavy
+      const armSide=i?(hook?1:-1):f.hand
+      const position=i?f.y:f.x
+      const step=reduced?0:Math.sin(position*12)*.13
       const bob=reduced?0:.018*Math.sin(f.clock*5+side)
       const down=i?!f.enemy:!f.life
       const {chest,head,limbs}=joints
       root.rotation.y=side*Math.PI/2
-      root.position.set(side*(.51-.21*extend+.11*hurt+.09*duck),-.055+bob-.15*duck-(down?.33:0),0)
+      root.position.set(position+side*(-.23*extend+.07*hurt+.09*duck),-.055+bob-.15*duck-(down?.33:0),0)
       shadows[i]!.position.x=root.position.x
-      chest.rotation.set(-.17-.3*duck+.36*hurt+(down?-.65:0),.2-.42*extend+.35*wind,0)
+      chest.rotation.set(-.17-.3*duck+.36*hurt+(down?-.65:0),.13-armSide*(hook?.76:.42)*extend+.35*wind,0)
       head.rotation.x=.09+.2*hurt
       for(const limb of limbs){
         const {s,arm,elbow,thigh,shin,foot}=limb
-        const lead=s===(i&&f.heavy||!i&&f.hits===2?1:-1)
+        const lead=s===armSide
         const reach=lead?extend:0,pull=lead?wind:0
-        arm.rotation.set(.9+reach*.97+.21*guard-.78*pull-(down?.63:0),0,s*(.13+pull*(f.heavy?.92:.31)))
-        elbow.rotation.set(1.94-1.83*reach+.09*guard,0,-s*.28*(1-reach))
+        arm.rotation.set(.9+reach*.97+.21*guard-.78*pull-(down?.63:0),0,s*(.13+pull*(hook?.92:.31)+(hook?.42:0)*reach))
+        elbow.rotation.set(1.94-(hook?1.43:1.83)*reach+.09*guard,0,-s*.28*(1-reach))
         const bend=.51+duck*.71+(down?1.31:0)
-        thigh.rotation.set(bend/2+s*.27,0,s*.14)
+        thigh.rotation.set(bend/2+s*(.27+step),0,s*.14)
         shin.rotation.x=-bend;foot.rotation.x=bend-thigh.rotation.x
         if('knee' in limb)limb.knee.rotation.x=-bend/2
       }
