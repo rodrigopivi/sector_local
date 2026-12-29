@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: MOD_26, SZ_26
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: tasks/evidence/MOD_28
 Blocked by: none
 
