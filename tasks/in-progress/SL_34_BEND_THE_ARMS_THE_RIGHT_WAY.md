@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_33
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/ring, tests/sl_33.test.mjs, tasks/evidence/SL_33
 Blocked by: none
 
