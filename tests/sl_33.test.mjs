@@ -172,6 +172,12 @@ test('the hands and feet of every pose go where the pose says',async()=>{
       m.read({...base,state:'stand',t:0},1,false,1/60,false,true)
       for(let t=0;t<end;t++){
         apply({hips,chest,head,limbs},size,m.read({...base,...s,t,serial:2},1,false,1/60,false,true),c)
+        for(const {arm,elbow} of limbs){
+          // SL_35. A shoulder lets the upper arm go some 45 degrees behind the chest, and the hand stays in front.
+          const behind=new Vector3(0,-1,0).applyQuaternion(arm.quaternion).z,hand=new Vector3(0,-.335,0).applyQuaternion(elbow.quaternion)
+          hand.y-=.303;hand.applyQuaternion(arm.quaternion)
+          assert.ok(behind<.72&&hand.z<0,`${s.move??s.state} puts an arm behind the back at ${t}: ${behind.toFixed(2)} ${hand.z.toFixed(2)}`)
+        }
         for(const {arm:{quaternion:q},elbow} of limbs)
           if(elbow.rotation.x>.15)assert.ok(1-2*(q.y*q.y+q.z*q.z)>-.15,`${s.move??s.state} bends an elbow backwards at ${t}`)
       }

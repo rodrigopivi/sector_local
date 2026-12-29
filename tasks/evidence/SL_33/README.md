@@ -18,7 +18,7 @@ On Normal, mashing any one button wins fewer than 6 of 10. `tests/sl_33.test.mjs
 
 `poses.ts` holds the poses, `rig.ts` puts hands and feet where a pose says on both kinds of body. A blow stops both fighters for an instant. The knockout is slow. There is no flash of the screen: sparks are small and short. Reduced motion removes the shake, the slow motion and the turn of the camera.
 
-SL_34 corrected the elbows. They always pointed down, so an arm that swung back in a kick folded the wrong way. The elbow now follows the direction of the hand, and a test measures every tick of every blow and reaction on both sides. [The arms after the change](arms.jpg).
+SL_34 made the elbow follow the hand. That was not enough: in the kicks the shoulder turned forwards while the hand stayed behind, so the arm still looked dislocated. SL_35 keeps the hand in front of the chest and the upper arm within some 45 degrees behind it. A test measures both at every tick of every blow and reaction, on both sides. [The kicks, tick by tick](kicks.jpg), made by `frames.mjs`.
 
 ## Played
 
