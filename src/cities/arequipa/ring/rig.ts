@@ -30,7 +30,7 @@ export function blend(out:Pose,a:Pose,b:Pose,t:number){for(let i=0;i<SIZE;i++)ou
 type Limb={s:number,thigh:Object3D,shin:Object3D,foot:Object3D,arm:Object3D,elbow:Object3D,knee?:Object3D}
 export type Joints={hips:Bone|Group,chest:Object3D,head:Object3D,limbs:readonly Limb[]}
 export type Size={thigh:number,shin:number,ankle:number,upper:number,forearm:number}
-const _hips=new Matrix4(),_inverse=new Matrix4(),_v=new Vector3(),_pole=new Vector3(),_q=new Quaternion(),_turn=new Quaternion(),_e=new Euler(),ONE=new Vector3(1,1,1)
+const _hips=new Matrix4(),_inverse=new Matrix4(),_v=new Vector3(),_pole=new Vector3(),_d=new Vector3(),_q=new Quaternion(),_turn=new Quaternion(),_e=new Euler(),ONE=new Vector3(1,1,1)
 
 /** Puts the joints in a pose. `c` is 1 when the camera is on the right of the body, -1 on its left. The body faces -Z. */
 export function apply({hips,chest,head,limbs}:Joints,size:Size,p:Pose,c:1|-1){
@@ -60,7 +60,10 @@ export function apply({hips,chest,head,limbs}:Joints,size:Size,p:Pose,c:1|-1){
     _inverse.compose(chest.position,chest.quaternion,ONE).premultiply(_hips).invert()
     at(hand,_v).applyMatrix4(_inverse).sub(limb.arm.position)
     const flare=p[hand+3]!
-    _pole.set(out*(.25+flare),-1+flare*1.15,.25-.2*flare).applyQuaternion(_q.multiplyQuaternions(hips.quaternion,chest.quaternion).invert())
+    // An elbow only folds forwards: below a hand held out, behind one that hangs, above one that swings back (SL_34).
+    _d.copy(_v).normalize()
+    const plain=1-.95*Math.min(1,flare)
+    _pole.set(out*(.25+flare),(_d.z-.15)*plain,(.15-_d.y)*plain)
     const bend=twoBone(_v,upper,forearm,_pole,1,limb.arm.quaternion)
     limb.elbow.rotation.set(bend,0,0)
   }
