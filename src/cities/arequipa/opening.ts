@@ -1,5 +1,6 @@
 import {interactionRadius} from './waypoint'
-import {mountPlaza,type PlazaHost} from './cleanPlaza'
+import {mountPlaza,plazaObstacles,type News,type PlazaHost} from './cleanPlaza'
+import {text as tr} from '../../language'
 import {mountTakedown} from './takedown'
 import './opening.css'
 import {config,profile,saveKey} from '../../instances/opening'
@@ -7,6 +8,7 @@ import {campaign} from '../../generative/mission/bridge'
 import {type CameraAccess,attach,capabilities} from '../../generative/capabilities'
 import type {setupWalk} from '../../walk'
 import type {lightPlaza} from '../../lighting'
+import type {Threat} from '../../pigeons'
 import {mount} from '../../engine/scenes/mount'
 
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
@@ -14,8 +16,8 @@ type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
 type Point={x:number,z:number}
 const ids=['M01','M02'] as const
 
-export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:string|null,storage?:Storage){
-  const game=campaign(config,storage,undefined,saveKey)
+export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:string|null,storage?:Storage,
+  game=campaign(config,storage,undefined,saveKey)){
   const checkpoint=game.read()
   const completed=ids.filter(id=>checkpoint.completed.some(m=>m.id===id))
   const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M01'
@@ -26,6 +28,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     climate:profile.climates['Bright Day']!,camera:'third',distance:3.5,cursor:true,
   })
   let restoreLight:(()=>void)|undefined
+  let back=false
   const lease=attach(service,{
     capture:()=>walk.beginAttempt(),
     apply:frame=>{
@@ -33,7 +36,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       restoreLight=lighting.opening(frame.weather)
     },
     restore:restoreWalk=>{
-      try{restoreLight?.()}finally{restoreLight=undefined;restoreWalk()}
+      try{restoreLight?.()}finally{restoreLight=undefined;restoreWalk(back)}
     },
   })
   let active=false
@@ -45,7 +48,9 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
   function near(){
     return walk.onFoot&&!walk.paused&&distance()<=interactionRadius&&Math.abs(walk.feet!.y-.055)<.3
   }
-  function leave(){
+  /** The player stays where they are. `toStart` takes them back to where the attempt began. */
+  function leave(toStart=false){
+    back=toStart
     const token=game.read().token
     if(token)game.abort(token)
     active=false
@@ -63,15 +68,24 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
+  return {get label(){return first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
-  const opening=await mount(scope=>session.id==='M01'?
-    mountPlaza(walk,session,host,scope,()=>void opening.dispose()):
-    mountTakedown(walk,session,host,scope,()=>void opening.dispose()))
-  return opening
+  if(session.id==='M02')return mount(scope=>mountTakedown(walk,session,host,scope))
+  let second:ReturnType<typeof mountTakedown>|undefined
+  // SL_29. M02 begins in the same scene, while the administrator and the clear plaza stay.
+  function onward(news:News){
+    const following=openingSession(walk,lighting,start,'M02',storage,session.game)
+    mount(scope=>mountTakedown(walk,following,host,scope,news,plazaObstacles))
+      .then(m=>{second=m.scene},error=>console.warn('M02',error))
+  }
+  const {scene:first,dispose}=await mount(scope=>mountPlaza(walk,session,host,scope,onward))
+  return {dispose,scene:{
+    get birds(){return first.birds},
+    update(dt:number,nearby:Threat|null){first.update(dt,nearby);second?.update(dt,nearby)},
+  }}
 }

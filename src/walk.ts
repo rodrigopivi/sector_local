@@ -607,15 +607,24 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(!player||!rig||player.airborne||ride.riding||pause.open)throw Error('Unsafe entry')
     const previous=player,view=rig
     const next=createTraversal(estimates.bays,estimates.floor,player.feet)
-    next.blocks.splice(0,next.blocks.length,...previous.blocks)
+    const own=encounter?.obstacles??[]
+    next.blocks.splice(0,next.blocks.length,...previous.blocks.filter(b=>!own.includes(b)))
+    next.setObstacles(own)
     const nextView=followCamera(camera,next.blocks)
     nextView.center(view.yaw)
     clear()
     player=next
     rig=nextView
     changed=true
-    return ()=>{
+    // SL_29. The walk goes on from here, unless `back` takes the player to the start.
+    return (back=false)=>{
       if(!player)return
+      if(!back){
+        resetSight()
+        ride.attach(player.blocks)
+        changed=true
+        return
+      }
       clear()
       if(locked())document.exitPointerLock()
       resetSight()
