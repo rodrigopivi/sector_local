@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_38
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: tests/plaza.test.mjs, tests/traversal.test.mjs, tests/eng_10.test.mjs, tasks/evidence/ENG_10/mounts.mjs, src/cities/arequipa/ring, tools/check-threshold.mjs, tools/frame-route.mjs
 Blocked by: none
 
