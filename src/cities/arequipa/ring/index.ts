@@ -13,13 +13,15 @@ import {sounds} from './sounds'
 import './ring.css'
 
 export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,
-  host:PlazaHost,scope:Preparation,obstacles:readonly Block[]){
+  host:PlazaHost,scope:Preparation,obstacles:readonly Block[],asked=false){
   const {signal}=scope,{anchor,game,service}=session
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const pin=waypoint(host.scene,host.camera,session)
   scope.defer(pin.dispose)
   let stage:ReturnType<typeof arena>,run=bout(),paused=false,away=false,error=false,replay=false
   let sound:ReturnType<typeof sounds>
+  /** Won before, and nobody asked for it again: the plaza is free of it. */
+  const over=()=>!stage&&!asked&&game.read().completed.some(m=>m.id==='M03')
   const el=document.createElement('section')
   el.className='ring-ui'
   const life=(side:string)=>`<div class="${side}"><strong></strong><div class="life"><i></i><b></b></div><div class="fury"><b></b></div><div class="armour"><b></b></div></div>`
@@ -60,7 +62,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   function draw(){
     const f=run.read(),won=!!stage&&f.phase==='won',lost=!!stage&&f.phase==='lost'
     const active=!!stage,near=session.near(),playing=active&&!paused&&!won&&!lost
-    el.hidden=!walk.feet||!active&&(!near||walk.paused)
+    el.hidden=!walk.feet||!active&&(!near||walk.paused||over())
     el.classList.toggle('playing',playing)
     offer.hidden=playing
     el.dataset.phase=paused?'paused':active?f.phase:'offer'
@@ -78,7 +80,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         rayo:tr('Barre los pies y ataca desde el aire. Cúbrete abajo de la barrida y arriba del salto.','He sweeps and strikes from the air. Guard low for the sweep and high for the jump.'),
       }[f.rival]!
       put(find('.offer p'),error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
-        won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste dinero y desbloqueaste el contraataque.','You earned cash and unlocked the melee counter.'))+' · '+saved:
+        won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste dinero y desbloqueaste el contraataque.','You earned cash and unlocked the melee counter.'))+' '+saved+'. '+tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.'):
         lost?tip:paused?tip:
         tr('Tres rivales, uno tras otro. Derríbalos a los tres.','Three rivals, one after another. Knock out all three.')+
         (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: dinero y contraataque.',' Prize: cash and melee counter.')))
@@ -151,7 +153,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     away=false;draw()
   }
   function interact(){
-    if(walk.paused||!session.near()||signal.aborted)return false
+    if(walk.paused||!session.near()||signal.aborted||over())return false
     if(paused){paused=false;sound?.pause(false)}
     else if(!stage)start()
     else if(run.read().phase==='lost'){run.retry();lagging.fill(1)}
@@ -225,7 +227,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   scope.defer(walk.install({spawn:anchor,obstacles:[...obstacles],interact,prompt:()=>'',cameraAccess:()=>'none',onFootOnly:()=>session.active,leave}))
   scope.defer(()=>{leave();el.remove()})
   function update(){
-    pin.update(walk.feet,walk.paused)
+    pin.update(walk.feet,walk.paused||over())
     if(!session.near())away=false
     draw()
   }

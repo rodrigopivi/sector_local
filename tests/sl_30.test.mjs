@@ -64,6 +64,7 @@ test('both live handoffs can register cleanup after the previous scene has settl
       export function ${view}(walk,session,host,scope,...args){
         scope.defer(()=>{host.released.push(session.id)})
         host.entered.push(session.id)
+        if(session.id==='M03')host.asked=args[1]
         host.next=()=>{
           const game=session.game
           game.begin(session.id)
@@ -86,6 +87,7 @@ test('both live handoffs can register cleanup after the previous scene has settl
     assert.deepEqual(host.entered,['M01','M02'])
     host.next();await tick()
     assert.deepEqual(host.entered,['M01','M02','M03'])
+    assert.equal(host.asked,false)
     assert.ok(mounted.scene.fight(0,null))
     await mounted.dispose();await tick()
     assert.deepEqual(host.released.sort(),host.entered)
