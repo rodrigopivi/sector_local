@@ -1,7 +1,7 @@
 # SL_03 — Play the plaza opening
 
 Milestone: A3
-Depends on: UI_03, GEN_20, SL_02, CORE_05, SL_14, SL_20, SL_24, SL_25, SL_26, MOD_28, VEH_05, UI_04, UI_05, SL_27
+Depends on: UI_03, GEN_20, SL_02, CORE_05, SL_14, SL_20, SL_24, SL_25, SL_26, MOD_28, VEH_05, UI_04, UI_05, SL_27, SL_28
 Priority: required
 Owner: unassigned
 Writes: unplanned
