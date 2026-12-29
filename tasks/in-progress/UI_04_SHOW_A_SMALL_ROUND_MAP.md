@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: UI_03
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/minimap.ts, src/cities/arequipa/minimap.css, src/cities/arequipa/minimap.json, src/cities/arequipa/minimap.png, src/cities/arequipa/waypoint.ts, src/cities/arequipa/start.ts, tools/minimap.mjs, tests/ui_04.test.mjs, tasks/evidence/UI_04
 Blocked by: none
 
