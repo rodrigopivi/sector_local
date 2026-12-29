@@ -1,6 +1,6 @@
 import type {Preparation} from 'gen-core'
 import type {WebGPURenderer} from 'three/webgpu'
-import {bout,type Move} from '../../../game/ring'
+import {bout,type Button} from '../../../game/ring'
 import {readSettings} from '../../../settings'
 import {text as tr} from '../../../language'
 import type {Block} from '../../../traversal'
@@ -9,6 +9,7 @@ import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
 import {waypoint} from '../waypoint'
 import {arena} from './arena'
+import {sounds} from './sounds'
 import './ring.css'
 
 export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,
@@ -18,31 +19,44 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   const pin=waypoint(host.scene,host.camera,session)
   scope.defer(pin.dispose)
   let stage:ReturnType<typeof arena>,run=bout(),paused=false,away=false,error=false,replay=false
+  let sound:ReturnType<typeof sounds>
   const el=document.createElement('section')
   el.className='ring-ui'
+  const life=(side:string)=>`<div class="${side}"><strong></strong><div class="life"><i></i><b></b></div><div class="fury"><b></b></div><div class="armour"><b></b></div></div>`
+  const pad=(names:string)=>names.split(' ').map(n=>`<button data-move="${n}"></button>`).join('')
   el.innerHTML=`
-    <div class="score">
-      <div><strong></strong><meter min="0" max="100"></meter></div>
-      <button class="pause"></button>
-      <div><strong></strong><meter min="0"></meter></div>
-    </div>
-    <div class="call"><b aria-live="polite"></b></div>
-    <div class="moves">
-      <button data-move="left"></button><button data-move="right"></button>
-      <button data-move="guard"></button><button data-move="slip"></button>
-      <button data-move="jab"></button><button data-move="hook"></button>
-    </div>
-    <div class="offer"><small></small><h2></h2><p></p><button class="go"></button><button class="out"></button></div>`
+    <div class="score">${life('me')}<button class="pause"></button>${life('foe')}</div>
+    <div class="combo me" hidden><b></b><small></small></div><div class="combo foe" hidden><b></b><small></small></div>
+    <div class="call" hidden><b aria-live="polite"></b><small></small></div>
+    <div class="moves"><div class="walk">${pad('left down up right')}</div><div class="hits">${pad('guard punch kick heavy fury')}</div></div>
+    <div class="offer"><small></small><h2></h2><p></p><dl></dl><button class="go"></button><button class="out"></button></div>`
   document.body.append(el)
-  const button=(selector:string)=>el.querySelector<HTMLButtonElement>(selector)!
-  const pause=button('.pause'),go=button('.go'),out=button('.out')
+  const find=<E extends HTMLElement=HTMLElement>(selector:string)=>el.querySelector<E>(selector)!
+  const pause=find<HTMLButtonElement>('.pause'),go=find<HTMLButtonElement>('.go'),out=find<HTMLButtonElement>('.out')
   const controls=Array.from(el.querySelectorAll<HTMLButtonElement>('[data-move]'))
-  const names=el.querySelectorAll('strong'),bars=el.querySelectorAll('meter')
-  const cue=el.querySelector('b')!
-  const offer=el.querySelector<HTMLElement>('.offer')!
+  const sides=['.me','.foe'].map(k=>({name:find('.score '+k+' strong'),life:find('.score '+k+' .life b'),lag:find('.score '+k+' .life i'),
+    fury:find('.score '+k+' .fury'),armour:find('.score '+k+' .armour b'),combo:find('.combo'+k)}))
+  const call=find('.call'),offer=find('.offer'),moves=find('dl')
   const ready=()=>host.residents.ready&&!!host.data()
   const key=(k:string)=>touch.matches?'':k+' · '
   const put=(node:Element,value:string)=>{if(node.textContent!==value)node.textContent=value}
+  const width=(node:HTMLElement,share:number)=>{const v=`scaleX(${Math.max(0,share).toFixed(3)})`;if(node.style.transform!==v)node.style.transform=v}
+  const lagging=[1,1],counts=[0,0],fading=[0,0]
+  let word='',wordTime=0
+  /** The buttons of a chain, as this player sees them. */
+  function list():[string,string][]{
+    const t=touch.matches,p=t?tr('Puño','Punch'):'J',k=t?tr('Patada','Kick'):'K',h=t?tr('Fuerte','Heavy'):'L',g=t?tr('Guardia','Guard'):tr('Espacio','Space'),d=t?'↓':'S',u=t?'↑':'W'
+    return [
+      [t?'← →':'A D',tr('Moverte. Dos toques seguidos: avance o salto atrás','Move. Tap twice: rush in or hop back')],
+      [`${p} ${p} ${p} ${k}`,tr('Combo básico','Basic combo')],
+      [`${p} ${p} ${d}+${h}`,tr('Combo que lo levanta. Golpéalo en el aire','Combo that lifts him. Hit him in the air')],
+      [`${d}+${k}`,tr('Barrida. Lo tumba si cubre arriba','Sweep. Floors him when he guards high')],
+      [`${u} ${k}`,tr('Patada voladora. Pasa sobre la guardia baja','Flying kick. Beats a low guard')],
+      [h,tr('Golpe fuerte y lento. Rompe la guardia','Slow and strong. Breaks the guard')],
+      [g,tr('Cúbrete. Justo antes del golpe: lo desvías. Con ','Guard. Just before a blow: turn it away. With ')+d+tr(': guardia baja',': low guard')],
+      [t?tr('Furia','Fury'):'I',tr('Ataque especial con la barra dorada llena','Special attack when the gold bar is full')],
+    ]
+  }
   function draw(){
     const f=run.read(),won=!!stage&&f.phase==='won',lost=!!stage&&f.phase==='lost'
     const active=!!stage,near=session.near(),playing=active&&!paused&&!won&&!lost
@@ -50,47 +64,71 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     el.classList.toggle('playing',playing)
     offer.hidden=playing
     el.dataset.phase=paused?'paused':active?f.phase:'offer'
+    const rival={zurdo:tr('El Zurdo','Lefty'),roca:tr('La Roca','Rock'),rayo:tr('El Rayo','Lightning')}[f.rival]!
     if(!playing){
       if(el.hidden)return
       const again=active?replay:game.read().completed.some(m=>m.id==='M03')
       const saved=game.read().status==='saved'?tr('Guardado local','Saved locally'):tr('Solo sesión','Session only')
-      put(el.querySelector('small')!,'M03  /  '+tr('Patio del centro · Noche','Downtown courtyard · Night'))
-      put(el.querySelector('h2')!,paused?tr('Pausa','Paused'):won?tr('¡Campeón del patio!','Courtyard champion!'):
-        lost?tr('Caíste en el asalto ','Down in round ')+(f.round+1):tr('El cuadrilátero clandestino','The Underground Ring'))
-      put(el.querySelector('p')!,error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
+      put(find('.offer small'),'M03  /  '+tr('Patio del centro · Noche','Downtown courtyard · Night'))
+      put(find('h2'),paused?tr('Pausa','Paused'):won?tr('¡Campeón del patio!','Courtyard champion!'):
+        lost?tr('Te venció ','Beaten by ')+rival:tr('El cuadrilátero clandestino','The Underground Ring'))
+      const tip={
+        zurdo:tr('Solo usa los puños. Agáchate y levántalo con ','He only punches. Duck and lift him with ')+(touch.matches?'↓ + '+tr('Fuerte','Heavy'):'S + L')+'.',
+        roca:tr('Es lento, pero rompe la guardia. No te cubras del golpe fuerte: salta atrás y castígalo.','He is slow, but he breaks guards. Do not block the heavy blow: hop back and punish it.'),
+        rayo:tr('Barre los pies y ataca desde el aire. Cúbrete abajo de la barrida y arriba del salto.','He sweeps and strikes from the air. Guard low for the sweep and high for the jump.'),
+      }[f.rival]!
+      put(find('.offer p'),error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
         won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste dinero y desbloqueaste el contraataque.','You earned cash and unlocked the melee counter.'))+' · '+saved:
-        lost?tr('Tras dos directos, remata con un gancho. Esquiva para contraatacar.','Finish two jabs with a hook. Dodge to counter.'):
-        tr('Ataca primero. Encadena dos directos y un gancho. Avanza para entrar en distancia. Bloquea los directos y esquiva los ganchos.','Strike first. Link two jabs and a hook. Step in to close the gap. Block jabs and dodge hooks.')+
-        (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio · dinero y contraataque.',' Prize · cash and melee counter.')))
+        lost?tip:paused?tip:
+        tr('Tres rivales, uno tras otro. Derríbalos a los tres.','Three rivals, one after another. Knock out all three.')+
+        (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: dinero y contraataque.',' Prize: cash and melee counter.')))
+      moves.hidden=won||lost
+      if(!moves.hidden){
+        const html=list().map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')
+        if(moves.dataset.html!==html){moves.dataset.html=html;moves.innerHTML=html}
+      }
       go.disabled=!active&&!ready()
-      put(go,key('E')+(paused?tr('Continuar','Resume'):won?tr('Volver a la plaza','Return to plaza'):lost?tr('Reintentar','Retry'):
+      put(go,key('E')+(paused?tr('Continuar','Resume'):won?tr('Volver a la plaza','Return to plaza'):lost?tr('Otra vez contra ','Again against ')+rival:
         !ready()?tr('Preparando…','Preparing…'):again?tr('Repetir','Replay'):tr('Entrar al patio','Enter courtyard')))
       put(out,won?tr('Repetir','Replay'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
       el.classList.toggle('away',away&&!active)
       return
     }
-    const rival=[tr('El Zurdo','Lefty'),tr('La Roca','Rock'),tr('El Rayo','Lightning')][f.round]!
-    put(names[0]!,tr('Tú','You')+' · '+f.life)
-    put(names[1]!,rival+' · '+f.enemy)
-    bars[0]!.value=f.life;bars[1]!.max=f.max;bars[1]!.value=f.enemy
-    put(pause,(f.round+1)+'/3  Ⅱ');pause.ariaLabel=tr('Pausa','Pause')
-    const labels=[key('A')+'←',key('D')+'→',key('K')+tr('Guardia','Guard'),
-      key(tr('Espacio','Space'))+tr('Esquiva','Dodge'),key('J')+tr('Directo','Jab'),key('L')+tr('Gancho','Hook')]
-    controls.forEach((b,i)=>put(b,labels[i]!))
-    const messages={
-      hit:f.combo>1?f.combo+' × '+tr('Golpes','Combo'):'',
-      counter:tr('¡Contraataque!','Counter!'),blocked:tr('Rompe con gancho','Break with a hook'),
-      dodge:tr('¡Esquiva!','Dodged!'),miss:f.avoided?tr('¡Te leyó!','Evaded!'):tr('Fuera de alcance','Out of range'),
-      hurt:tr('¡Te dio!','Hit taken!'),parry:tr('¡Bloqueo!','Parried!'),crushed:tr('Guardia rota','Guard broken'),
+    for(const i of [0,1] as const){
+      const a=f.fighters[i],s=sides[i]!,share=a.life/a.max
+      put(s.name,i?rival:tr('Tú','You'))
+      width(s.life,share);width(s.lag,lagging[i]!)
+      width(s.fury.firstElementChild as HTMLElement,a.meter/100)
+      s.fury.classList.toggle('full',a.meter>=100)
+      width(s.armour,a.armour/100)
+      // The count belongs to the one who strikes.
+      const o=f.fighters[1-i]!
+      if(o.combo>=2&&counts[i]!==o.dealt){
+        counts[i]=o.dealt;fading[i]=1.1
+        put(s.combo.firstElementChild!,o.combo+' '+tr('golpes','hits'))
+        put(s.combo.lastElementChild!,o.dealt+' '+tr('de daño','damage'))
+      }
+      s.combo.hidden=fading[i]!<=0
     }
-    const word=f.phase==='break'?tr('¡Asalto ganado!','Round won!'):
-      f.wind&&f.hook?tr('¡Gancho!','Hook!'):f.result?messages[f.result]:''
-    put(cue,word)
-    cue.parentElement!.hidden=!word
+    put(pause,(f.round+1)+'/3  Ⅱ');pause.ariaLabel=tr('Pausa','Pause')
+    const desk=!touch.matches
+    const labels:Record<string,string>={left:desk?'A':'←',right:desk?'D':'→',up:desk?'W':'↑',down:desk?'S':'↓',
+      guard:key(tr('Espacio','Space'))+tr('Guardia','Guard'),punch:key('J')+tr('Puño','Punch'),kick:key('K')+tr('Patada','Kick'),
+      heavy:key('L')+tr('Fuerte','Heavy'),fury:key('I')+tr('Furia','Fury')}
+    for(const b of controls){
+      put(b,labels[b.dataset.move!]!)
+      if(b.dataset.move==='fury')b.classList.toggle('full',f.fighters[0].meter>=100)
+    }
+    const intro=f.phase==='intro',ko=f.phase==='ko'&&f.ended>4
+    const big=intro?(f.left<52?tr('Asalto ','Round ')+(f.round+1):tr('¡Pelea!','Fight!')):ko?'K.O.':word
+    const under=intro&&f.left<52?rival:''
+    put(call.firstElementChild!,big);put(call.lastElementChild!,under)
+    call.hidden=!big
+    call.classList.toggle('big',intro||ko)
   }
   function leave(){
     if(stage)session.leave(true)
-    void sound?.close();sound=undefined
+    sound?.close();sound=undefined
     stage?.dispose();stage=undefined
     document.body.classList.remove('in-ring')
     paused=false;away=true;draw()
@@ -99,14 +137,13 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     if(stage)leave()
     try{
       if(!ready()||!session.enter(touch.matches,reduced.matches))return
-      stage=arena(host)
+      stage=arena(host,touch.matches)
       if(!stage)throw Error('Missing ring cast')
-      run=bout(readSettings().difficulty)
+      run=bout(readSettings().difficulty,1+Math.floor(Math.random()*1e6))
       replay=game.read().replay;error=false
+      lagging.fill(1);fading.fill(0);wordTime=0;word=''
       document.body.classList.add('in-ring')
-      if(walk.volume&&window.AudioContext){
-        try{sound=new AudioContext()}catch{/* Silent play remains available. */}
-      }
+      if(walk.volume&&window.AudioContext)sound=sounds(()=>walk.volume)
       if(document.pointerLockElement)document.exitPointerLock()
     }catch(e){
       session.leave(true);error=true;console.warn('M03',e)
@@ -115,36 +152,34 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   }
   function interact(){
     if(walk.paused||!session.near()||signal.aborted)return false
-    if(paused)paused=false
-    else if(!stage||run.read().phase==='lost')start()
+    if(paused){paused=false;sound?.pause(false)}
+    else if(!stage)start()
+    else if(run.read().phase==='lost'){run.retry();lagging.fill(1)}
     else if(run.read().phase==='won')leave()
     draw();return true
   }
   function hold(){
-    if(!stage||!run.read().life||run.read().phase==='won')return
-    run.clear();paused=true;draw()
-  }
-  // Short non-musical contact sounds. No recordings or downloads.
-  let sound:AudioContext|undefined
-  function effect(kind:'punch'|'defence'|'bell'){
-    if(!sound||sound.state!=='running')return
-    const at=sound.currentTime,osc=sound.createOscillator(),gain=sound.createGain()
-    const bell=kind==='bell',duration=bell?.46:.12
-    osc.frequency.setValueAtTime(bell?940:kind==='punch'?170:330,at)
-    if(!bell)osc.frequency.exponentialRampToValueAtTime(48,at+duration)
-    gain.gain.setValueAtTime(0,at)
-    gain.gain.linearRampToValueAtTime((bell?.09:.24)*walk.volume/100,at+.006)
-    gain.gain.exponentialRampToValueAtTime(.0001,at+duration)
-    osc.connect(gain).connect(sound.destination)
-    osc.start(at);osc.stop(at+duration)
+    const {phase}=run.read()
+    if(!stage||phase==='lost'||phase==='won')return
+    run.clear();paused=true;sound?.pause(true);draw()
   }
   function advance(dt:number){
-    const before=run.read()
-    const event=run.step(dt)
-    const next=run.read()
-    if(next.round!==before.round)effect('bell')
-    else if(next.contacts!==before.contacts&&next.result!=='miss'){
-      effect(next.result==='blocked'||next.result==='parry'||next.result==='dodge'?'defence':'punch')
+    const event=run.step(dt,reduced.matches),marks=run.marks(),f=run.read()
+    sound?.play(marks)
+    for(const {kind,who} of marks){
+      const said=kind==='parry'?(who?'':tr('¡Desvío! Contraataca','Turned away! Strike back')):
+        kind==='crush'?(who?tr('¡Guardia rota!','Guard broken!'):tr('¡Te rompió la guardia!','Your guard is broken!')):
+        kind==='fury'&&!who?tr('¡Furia!','Fury!'):''
+      if(said){word=said;wordTime=.95}
+    }
+    if((wordTime-=dt)<=0)word=''
+    for(const i of [0,1] as const){
+      const a=f.fighters[i],share=a.life/a.max
+      // The pale part of the bar waits until the string is over.
+      if(share>lagging[i]!)lagging[i]=share
+      else if(a.state!=='hurt'&&a.state!=='air')lagging[i]=Math.max(share,lagging[i]!-dt*.7)
+      fading[i]!-=dt
+      if(!f.fighters[1-i]!.combo)counts[i]=0
     }
     if(event){
       const token=game.read().token
@@ -153,21 +188,22 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         error=true;leave();return
       }
     }
+    return marks
   }
   go.onclick=()=>{go.blur();interact()}
   out.onclick=()=>stage&&run.read().phase==='won'?start():leave()
   pause.onclick=hold
   for(const button of controls){
-    const move=button.dataset.move as Move
+    const move=button.dataset.move as Button
     button.onpointerdown=(e:PointerEvent)=>{
       if(!stage||walk.paused||paused)return
-      e.preventDefault();button.setPointerCapture(e.pointerId);run.hold(move,true)
+      e.preventDefault();button.setPointerCapture(e.pointerId);button.classList.add('on');run.hold(move,true)
     }
-    button.onlostpointercapture=()=>run.hold(move,false)
-    button.onclick=(e:MouseEvent)=>{if(!e.detail&&stage&&!paused&&!walk.paused)run.act(move)}
+    button.onlostpointercapture=()=>{button.classList.remove('on');run.hold(move,false)}
+    button.onclick=(e:MouseEvent)=>{if(!e.detail&&stage&&!paused&&!walk.paused)run.press(move)}
   }
-  const keys:Record<string,Move>={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',
-    KeyJ:'jab',KeyK:'guard',KeyL:'hook',Space:'slip'}
+  const keys:Record<string,Button>={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',
+    KeyJ:'punch',KeyK:'kick',KeyL:'heavy',KeyI:'fury',KeyU:'fury',Space:'guard',ShiftLeft:'guard',ShiftRight:'guard'}
   window.addEventListener('keyup',e=>{
     const key=keys[e.code]
     if(key)run.hold(key,false)
@@ -181,7 +217,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     const move=keys[e.code]
     if(move&&!paused)run.hold(move,true)
     switch(e.code){
-      case 'KeyE':interact();break
+      case 'KeyE':if(paused||['won','lost'].includes(run.read().phase))interact();break
       case 'KeyQ':leave();break
       case 'KeyP':case 'Escape':if(paused)interact();else hold();break
     }
@@ -196,9 +232,9 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   update()
   function fight(dt:number,renderer:WebGPURenderer){
     if(!stage)return false
-    if(!paused)advance(Math.min(dt,.1))
+    const marks=paused?[]:advance(Math.min(dt,.1))??[]
     if(!stage)return false
-    stage.draw(renderer,run.read(),reduced.matches)
+    stage.draw(renderer,run.read(),reduced.matches,paused?0:Math.min(dt,.1),marks)
     draw()
     return true
   }

@@ -1,0 +1,67 @@
+import {Euler,Matrix4,Quaternion,Vector3,type Bone,type Group,type Object3D} from 'three/webgpu'
+import {twoBone} from '../../../protagonist'
+
+/**
+ * A whole body in 28 numbers, metres and radians. f is towards the rival, u up from the floor
+ * and o towards the camera. The lead hand and foot are those farther from the camera.
+ */
+export type Pose=Float64Array
+export type Shape={
+  /** Pelvis: f, how far it sinks, o, lean, turn towards the camera, roll. */
+  hip?:number[],
+  /** Chest and head: lean, turn, roll, on top of the pelvis and the chest. */
+  chest?:number[],head?:number[],
+  /** Hands: f, u, o and how far the elbow points out. */
+  lead?:number[],rear?:number[],
+  /** Feet: f, u, o and pitch, toes up. */
+  front?:number[],back?:number[]}
+const slots={hip:[0,6],chest:[6,3],head:[9,3],lead:[12,4],rear:[16,4],front:[20,4],back:[24,4]} as const
+export const SIZE=28
+export function shape(over:Shape,base?:Pose):Pose{
+  const p=base?base.slice():new Float64Array(SIZE)
+  for(const [k,[at,n]] of Object.entries(slots)){
+    const v=over[k as keyof Shape]
+    if(v)for(let i=0;i<n;i++)if(v[i]!==undefined)p[at+i]=v[i]!
+  }
+  return p
+}
+export function blend(out:Pose,a:Pose,b:Pose,t:number){for(let i=0;i<SIZE;i++)out[i]=a[i]!+(b[i]!-a[i]!)*t;return out}
+
+type Limb={s:number,thigh:Object3D,shin:Object3D,foot:Object3D,arm:Object3D,elbow:Object3D,knee?:Object3D}
+export type Joints={hips:Bone|Group,chest:Object3D,head:Object3D,limbs:readonly Limb[]}
+export type Size={thigh:number,shin:number,ankle:number,upper:number,forearm:number}
+const _hips=new Matrix4(),_inverse=new Matrix4(),_v=new Vector3(),_pole=new Vector3(),_q=new Quaternion(),_turn=new Quaternion(),_e=new Euler(),ONE=new Vector3(1,1,1)
+
+/** Puts the joints in a pose. `c` is 1 when the camera is on the right of the body, -1 on its left. The body faces -Z. */
+export function apply({hips,chest,head,limbs}:Joints,size:Size,p:Pose,c:1|-1){
+  const {thigh:l1,shin:l2,ankle,upper,forearm}=size
+  const at=(i:number,out:Vector3)=>out.set(c*p[i+2]!,p[i+1]!,-p[i]!)
+  hips.position.set(c*p[2]!,Math.max(.13,l1+l2+ankle-.035-p[1]!),-p[0]!)
+  hips.rotation.set(-p[3]!,-c*p[4]!,-c*p[5]!,'YXZ')
+  chest.rotation.set(-p[6]!,-c*p[7]!,-c*p[8]!,'YXZ')
+  head.rotation.set(-p[9]!,-c*p[10]!,-c*p[11]!,'YXZ')
+  _hips.compose(hips.position,hips.quaternion,ONE)
+  for(const limb of limbs){
+    const lead=limb.s===-c,out=lead?-c:c
+    // Legs, from the pelvis.
+    const foot=lead?20:24
+    _inverse.copy(_hips).invert()
+    at(foot,_v);_v.y+=ankle
+    _v.applyMatrix4(_inverse).sub(limb.thigh.position)
+    _q.copy(hips.quaternion).invert()
+    _pole.set(out*.28,.1,-1).applyQuaternion(_q)
+    const fold=twoBone(_v,l1,l2,_pole,-1,limb.thigh.quaternion)
+    limb.shin.rotation.set(-fold,0,0)
+    limb.knee?.rotation.set(-fold/2,0,0)
+    _turn.setFromEuler(_e.set(p[foot+3]!,-c*p[4]!*(lead?.35:.85),0,'YXZ'))
+    limb.foot.quaternion.copy(hips.quaternion).multiply(limb.thigh.quaternion).multiply(limb.shin.quaternion).invert().multiply(_turn)
+    // Arms, from the chest.
+    const hand=lead?12:16
+    _inverse.compose(chest.position,chest.quaternion,ONE).premultiply(_hips).invert()
+    at(hand,_v).applyMatrix4(_inverse).sub(limb.arm.position)
+    const flare=p[hand+3]!
+    _pole.set(out*(.25+flare),-1+flare*1.15,.25-.2*flare).applyQuaternion(_q.multiplyQuaternions(hips.quaternion,chest.quaternion).invert())
+    const bend=twoBone(_v,upper,forearm,_pole,1,limb.arm.quaternion)
+    limb.elbow.rotation.set(bend,0,0)
+  }
+}
