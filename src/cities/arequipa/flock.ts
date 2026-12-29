@@ -26,6 +26,7 @@ export function flockObjective(game:ReturnType<typeof campaign>,access:Access,co
   const down=new Map<string,number>()
   let shots=0,hits=0,time=0,panicked=0
   const active=()=>game.read().token===token&&time<seconds
+  const counted=()=>[...down.values()].reduce((a,b)=>a+b,0)
   return {
     active,
     /** The clock runs from the first moment at the railing. */
@@ -54,7 +55,7 @@ export function flockObjective(game:ReturnType<typeof campaign>,access:Access,co
       return quota-n
     },
     left:(id:string)=>quota-(down.get(id)??0),
-    get stats(){return {shots,hits,time,panicked,cleared:FLOCKS.filter(f=>down.get(f.id)===quota).length}},
+    get stats(){return {shots,hits,counted:counted(),wanted:quota*FLOCKS.length,time,panicked,cleared:FLOCKS.filter(f=>down.get(f.id)===quota).length}},
     get out(){return time>=seconds},
   }
 }
