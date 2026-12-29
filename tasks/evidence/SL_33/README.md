@@ -34,7 +34,7 @@ SL_37 corrected the legs. The knee always pointed forwards, so a raised leg turn
 
 Pause, a loss and a second try on desktop, the save, return, replay and leaving worked, without errors.
 
-SL_36 clears the marker once the fight is won. `play.mjs` checks that nothing marks it in the plaza or on the map after leaving and after loading the page again, and that `?replay=M03` still opens it.
+SL_36 clears the marker once the fight is won. `play.mjs` checks that nothing marks it in the plaza or on the map after leaving and after loading the page again, and that `?replay=M03` still opens it. SL_38 does the same when the fight was opened by that address: one replay for each request, played with `START=replay`.
 
 ## Limits
 

@@ -1,9 +1,10 @@
 // Plays M03 with real keys or taps: a loss and a second try, pause, three knockouts, the save, return and replay.
+// START=replay begins from a finished campaign and the replay address.
 // MODE=desktop|phone [LEVEL=easy|normal|hard] [OUT=folder] node tasks/evidence/SL_33/play.mjs
 import fs from 'node:fs';import assert from 'node:assert/strict';import {open,key} from './open.mjs'
-const touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out=process.env.OUT??'qa-output/play/';fs.mkdirSync(out,{recursive:true})
+const again=process.env.START==='replay',touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out=process.env.OUT??'qa-output/play/';fs.mkdirSync(out,{recursive:true})
 const t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a);let code=0
-const {page,errors,close}=await open({touch,level:process.env.LEVEL??'normal',lang:touch?'en':'es',calm:touch})
+const {page,errors,close}=await open({touch,level:process.env.LEVEL??'normal',lang:touch?'en':'es',calm:touch,...again?{done:3,query:'&replay=M03'}:{}})
 const cdp=await page.context().newCDPSession(page)
 try{
   const shot=k=>page.screenshot({path:`${out}${name}-${k}.jpg`,type:'jpeg',quality:80}),read=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).completed,key)
@@ -17,7 +18,7 @@ try{
     if(touch)await cdp.send('Input.dispatchTouchEvent',{type:on?'touchStart':'touchEnd',touchPoints:touches()});else await page.keyboard[on?'down':'up'](keys[k])}
   const tap=async k=>{await hold(k,true);await hold(k,false)},still=async()=>{for(const k of [...down])await hold(k,false)}
   await press('p','.pause');await phase('paused');const a=await page.evaluate(()=>window.ring.f.clock);await page.waitForTimeout(600);assert.equal(await page.evaluate(()=>window.ring.run.read().clock),a);await shot('pause');await press('e','.go');await phase('fight')
-  if(!touch){const s=Date.now();await phase('lost');log('stood still, lost after',(Date.now()-s)/1000);await shot('lost');assert.equal((await read()).length,2);await press('e','.go');await phase('fight')}
+  if(!touch&&!again){const s=Date.now();await phase('lost');log('stood still, lost after',(Date.now()-s)/1000);await shot('lost');assert.equal((await read()).length,2);await press('e','.go');await phase('fight')}
   await page.evaluate(()=>{window.samples=[]});const seen=new Set(),begun=Date.now();let tries=0,round=0
   for(;;){
     const f=await page.evaluate(()=>{const f=window.ring.run.read();return {p:document.querySelector('.ring-ui').dataset.phase,r:f.round,stop:f.stop,f:f.fighters.map(q=>({...q}))}})
@@ -46,8 +47,8 @@ try{
   assert.match(await page.locator('.ring-ui .offer p').innerText(),/no hay más misiones|No more missions/)
   await press('e','.go');await page.waitForTimeout(700);await shot('return');assert.deepEqual(await marked(),clear)
   await page.keyboard.press('e');await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>document.body.classList.contains('in-ring')),false)
-  await page.reload();await loaded();await page.waitForTimeout(3000);assert.deepEqual(await marked(),clear);await shot('reload')
+  assert.ok(!page.url().includes('replay'));await page.reload();await loaded();await page.waitForTimeout(3000);assert.deepEqual(await marked(),clear);await shot('reload')
   await page.goto(page.url()+'&replay=M03');await page.waitForSelector('.ring-ui .go:enabled');assert.deepEqual(await marked(),{map:1,pin:true,card:true})
   assert.match(await page.locator('.ring-ui .go').innerText(),/Repetir|Replay/);await press('e','.go');await phase('fight');if(touch){await page.locator('.ring-ui .pause').tap();await page.locator('.ring-ui .out').tap()}else await page.keyboard.press('q')
-  await phase('offer');assert.deepEqual(await read(),saved);assert.deepEqual(errors,[]);log('ok: save, return, replay, leave')
+  await page.waitForTimeout(700);assert.deepEqual(await marked(),clear);assert.ok(!page.url().includes('replay'));assert.deepEqual(await read(),saved);assert.deepEqual(errors,[]);log('ok: save, return, replay, leave')
 }catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{await close();process.exit(code)}
