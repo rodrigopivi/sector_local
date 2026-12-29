@@ -4,7 +4,7 @@ Milestone: B1
 Depends on: SL_29
 Priority: required
 Owner: codex
-Writes: content/scenarios/arequipa.json, src/cities/arequipa/opening.ts, src/cities/arequipa/takedown.ts, src/cities/arequipa/start.ts, src/cities/arequipa/ring, src/game/ring.ts, tests/sl_30.test.mjs, tasks/evidence/SL_30
+Writes: content/scenarios/arequipa.json, src/cities/arequipa/opening.ts, src/cities/arequipa/takedown.ts, src/cities/arequipa/start.ts, src/cities/arequipa/ring, src/game/ring.ts, tests/sl_18.test.mjs, tests/sl_30.test.mjs, tasks/evidence/SL_30
 Blocked by: none
 
 ## Outcome
