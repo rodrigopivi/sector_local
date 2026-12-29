@@ -276,6 +276,7 @@ export function protagonist(){
     for(let i=0;i<4;i++)oval(skin,-s*.009,-.369+.003*i,(i-1.5)*.016,.011,.038-.002*i,.009,-s*.28)
     oval(skin,-s*.017,-.332,-.032,.011,.035,.014)
     finish(elbow)
+    elbow.name=s<0?'elbowL':'elbowR'
     return {s,thigh,knee,shin,foot,arm,elbow}
   })
 

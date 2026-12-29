@@ -21,7 +21,9 @@ export type PlazaHost={
 }
 
 const admin={id:'admin',x:-1.25,z:33.2,yaw:-2.55,top:0x914a2e}
-const obstacles=[{x:admin.x,z:admin.z,w:.27,d:.27,c:1,s:0,top:1.85}]
+export const plazaObstacles=[{x:admin.x,z:admin.z,w:.27,d:.27,c:1,s:0,top:1.85}]
+/** What the next mission says first about the one just finished. */
+export type News=()=>{title:string,text:string}
 /** The scope goes from about 4 to 14 times. */
 const scope={wide:16,narrow:5,ground:PAVING}
 /** A pellet that strikes nearer than this to a flock makes it take off. */
@@ -31,7 +33,7 @@ const BREATH=4
 const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 
 // SL_24. M01: take the job, go up to the gallery of the Portal de la Municipalidad and clear the plaza with the air rifle.
-export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,retire:()=>void){
+export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,onward:(news:News)=>void){
   const {camera,scene,residents}=host
   const {game,service,anchor}=session
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -97,7 +99,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   let rifle:ReturnType<typeof airRifle>|undefined,walls:ReturnType<typeof solids>=[]
   let shot:{pellet:ReturnType<typeof pellet>,from:{x:number,y:number,z:number}}|undefined
   let queued=false,loading=0,breath=BREATH,spent=false,phase=0,recoil=0
-  let declined=false,failed=false,done=false,bonus=false,arrived=false,feedback='',remaining=0
+  let declined=false,failed=false,done=false,over=false,bonus=false,arrived=false,feedback='',remaining=0
   let result:Job['task']['stats']|undefined
   const sounds=rifleSounds(()=>walk.volume),flecks=feathers()
   scene.add(flecks.mesh)
@@ -134,6 +136,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     targets.querySelectorAll('em').forEach(e=>e.remove())
   }
   function leave(){
+    if(over)return
     queued=false
     walk.sway(0,0)
     rifle?.dispose()
@@ -145,6 +148,26 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     document.body.classList.remove('scoped')
     actor?.reset()
     draw()
+  }
+  /** M01 is complete. The last pigeons fly off, the plaza stays clear, and the next mission takes over. */
+  function finish(){
+    over=true
+    queued=false
+    shot=undefined
+    streak.visible=false
+    reactions.length=0
+    walk.sway(0,0)
+    rifle?.dispose()
+    rifle=undefined
+    hud.hidden=true
+    pin.update(undefined)
+    guidePin.update(undefined)
+    session.leave()
+    document.body.classList.remove('opening-active','scoped')
+    const r=result!
+    onward(()=>({title:tr('Plaza despejada','Plaza cleared'),
+      text:tr('Precisión ','Accuracy ')+Math.round(100*r.hits/Math.max(1,r.shots))+' % · '+clock(r.time)+' · '+
+        (replay?tr('Sin nuevos premios','No new rewards'):tr('Ganaste el rifle de aire y efectivo','You earned the air rifle and cash')+(bonus?tr(' + bono limpio',' + clean bonus'):''))}))
   }
   /** Set out the flocks and the clock. The campaign attempt has just begun. */
   function prepare(){
@@ -272,9 +295,10 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   }
   let last=''
   function draw(){
+    if(over)return
     const active=session.active,near=session.near()
     const ready=!!actor&&residents.ready
-    const state=active?'active':done?'done':declined||!near?'away':'offer'
+    const state=active?'active':declined||!near?'away':'offer'
     const stats=job?.task.stats
     const signature=[state,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,walk.aiming,posted(),
       walk.onFoot,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
@@ -285,22 +309,19 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     hud.dataset.state=state
     hud.hidden=!walk.feet
     const key=touch.matches?'':'E · '
-    accept.disabled=!done&&(!near||!ready)
-    decline.hidden=done||state==='away'
+    accept.disabled=!near||!ready
+    decline.hidden=state==='away'
     decline.textContent=active?(touch.matches?'':'Q · ')+tr('Salir','Leave'):tr('Ahora no','Not now')
     accept.hidden=active
-    accept.textContent=key+(done?storage==='saved'?tr('Ir a la misión 2','Go to mission 2'):tr('Continuar','Continue'):state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
+    accept.textContent=key+(state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
     fire.disabled=!walk.aiming||!posted()
     fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
     label.textContent=tr('Misión 1','Mission 1')+'  /  '+(active&&stats?tr('Aciertos ','Hits ')+stats.hits+' / '+stats.shots+'   ·   '+
       (stats.panicked?tr('⚠ Sin bono','⚠ No bonus'):tr('Bono limpio ✓','Clean bonus ✓')):
       (replay?tr('Repetición','Replay'):tr('Plaza de Armas','Plaza de Armas'))+'  ·  '+save)
-    const score=(r:NonNullable<typeof result>)=>tr('Precisión ','Accuracy ')+Math.round(100*r.hits/Math.max(1,r.shots))+' % · '+clock(r.time)
     title.textContent=done?tr('Plaza despejada','Plaza cleared'):active&&stats?
       tr('Palomas','Pigeons')+' '+stats.hits+' / '+stats.wanted:tr('Operación Plaza Limpia','Operation Clean Plaza')
-    hint.textContent=done&&active?feedback:done?(result?score(result)+' · ':'')+(replay?tr('Repetición completa · Sin nuevos premios','Replay complete · No new rewards'):
-      tr('Rifle de aire + efectivo','Air rifle + cash')+(bonus?tr(' + bono limpio',' + clean bonus'):'')):
-      active?guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
+    hint.textContent=active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
       state==='away'?tr('Administración · Sendero sur','Administrator · South path')+' · '+Math.ceil(session.distance())+' m':
       tr('«Trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. ¿Me ayudas a despejar la plaza?»','“I work for the Cathedral. The pigeons soil and damage its sillar walls. Will you help me clear the plaza?”')
     // Who asks and why stands above. Here is what to do, in order, and what it pays.
@@ -318,16 +339,6 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   function interact(){
     if(walk.paused||!walk.feet||preparation.signal.aborted)return false
     if(session.active)return false
-    if(done){
-      if(game.read().status==='saved'){
-        const url=new URL(location.href)
-        // With M02 complete as well, the save alone would lead back here (SL_28).
-        if(session.completed.includes('M02'))url.searchParams.set('replay','M02')
-        else url.searchParams.delete('replay')
-        location.assign(url)
-      }else retire()
-      return true
-    }
     if(declined&&session.near()){declined=false;draw();return true}
     return start()
   }
@@ -339,10 +350,11 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   accept.onclick=()=>{accept.blur();interact()}
   decline.onclick=()=>{decline.blur();cancel()}
   fire.onclick=()=>{fire.blur();trigger()}
-  preparation.defer(walk.install({spawn:anchor,obstacles,prompt:()=>'',interact,leave,scatter:trigger,scope,
+  preparation.defer(walk.install({spawn:anchor,obstacles:plazaObstacles,prompt:()=>'',interact,leave,scatter:trigger,scope,
     cameraAccess:()=>session.active&&posted()?session.cameraAccess:'none',onFootOnly:()=>session.active}))
   // An attempt under way ends first, while the walk still has its controls.
   preparation.defer(leave)
+  preparation.defer(dismissJob)
   const {signal}=preparation
   window.addEventListener('keydown',e=>{
     if(!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
@@ -368,6 +380,14 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   let elapsed=0
   function update(dt:number,nearby:Threat|null){
     if(signal.aborted)return
+    if(over){
+      if(actor)actor.root.visible=!!walk.feet
+      if(walk.paused||!walk.feet)return
+      actor?.update(dt)
+      flecks.update(dt)
+      job?.flock.update(dt,nearby)
+      return
+    }
     pin.update(walk.feet,done||walk.paused)
     guidePin.update(walk.feet,!job||done||walk.paused)
     hud.hidden=!walk.feet
@@ -402,7 +422,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       loadBar.style.transform=`scaleX(${1-Math.max(0,loading)/gun.reload})`
       breathBar.style.transform=`scaleX(${breath/BREATH})`
       if(rifle)walk.brace(rifle.update(camera,dt,walk.shoulderAim,walk.shoulderSide,true,reduced.matches,walk.sightBlend))
-      if(done&&remaining<=0){leave();return}
+      if(done&&remaining<=0){finish();return}
       guidePlayer()
       for(let i=reactions.length-1;i>=0;i--){
         const r=reactions[i]!
