@@ -3,17 +3,17 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {inflateSync} from 'node:zlib'
 import {createServer} from 'vite'
-import {COLORS,city} from '../tools/minimap.mjs'
+import {TONES,city} from '../tools/minimap.mjs'
 
 const at=new URL('../src/cities/arequipa/',import.meta.url),place=JSON.parse(readFileSync(new URL('minimap.json',at)))
 function decode(png){
   const width=png.readUInt32BE(16),height=png.readUInt32BE(20),data=[]
   for(let i=8;i<png.length;i+=12+png.readUInt32BE(i))if(png.toString('latin1',i+4,i+8)==='IDAT')data.push(png.subarray(i+8,i+8+png.readUInt32BE(i)))
   const raw=inflateSync(Buffer.concat(data))
-  return {width,height,at:(x,y)=>[...raw.subarray(y*(width*3+1)+1+x*3,y*(width*3+1)+4+x*3)]}
+  return {width,height,at:(x,y)=>raw[y*(width*2+1)+2+x*2]}
 }
 const map=decode(readFileSync(new URL('minimap.png',at)))
-const seen=(x,z)=>{const c=map.at(Math.floor(x-place.x),Math.floor(z-place.z));return Object.keys(COLORS).find(k=>COLORS[k].every((v,i)=>Math.abs(v-c[i])<=2))}
+const seen=(x,z)=>{const c=map.at(Math.floor(x-place.x),Math.floor(z-place.z));return Object.keys(TONES).find(k=>Math.abs(TONES[k]-c)<=2)}
 
 test('the picture has a metre to each point and agrees with well-known places',()=>{
   assert.deepEqual([map.width,map.height],[place.width,place.depth])

@@ -5,7 +5,8 @@ import {crc32,deflateSync} from 'node:zlib'
 import {writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-export const COLORS={building:[32,52,66],street:[201,193,176],garden:[104,148,96],water:[84,140,176]}
+/** One tone (UI_05). The numbers say how solid it is, from 0 to 255. The ground of the map shows through. */
+export const TONES={building:0,street:255,garden:130,water:70}
 /** Metres of a cell of the flood, and those of a picture element. */
 const CELL=.5,SIZE=1
 const AREA={x0:-900,x1:700,z0:-900,z1:500}
@@ -71,19 +72,19 @@ export function picture({seen,W,H}){
   for(let k=0;k<seen.length;k++)if(seen[k]&&seen[k]<3){const i=k%W,j=(k-i)/W;i0=Math.min(i0,i);i1=Math.max(i1,i);j0=Math.min(j0,j);j1=Math.max(j1,j)}
   const n=SIZE/CELL,margin=30*n,snap=v=>Math.floor(v/n)*n
   i0=snap(Math.max(0,i0-margin));j0=snap(Math.max(0,j0-margin));i1=Math.min(W,i1+margin);j1=Math.min(H,j1+margin)
-  const w=Math.floor((i1-i0)/n),h=Math.floor((j1-j0)/n),rgb=Buffer.alloc((w*3+1)*h),kinds=[COLORS.building,COLORS.street,COLORS.garden,COLORS.water]
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let c=0;c<3;c++){
+  const w=Math.floor((i1-i0)/n),h=Math.floor((j1-j0)/n),rows=Buffer.alloc((w*2+1)*h),kinds=[TONES.building,TONES.street,TONES.garden,TONES.water]
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     let sum=0
-    for(let b=0;b<n;b++)for(let a=0;a<n;a++)sum+=kinds[seen[(j0+y*n+b)*W+i0+x*n+a]][c]
-    rgb[y*(w*3+1)+1+x*3+c]=Math.round(sum/n/n)
+    for(let b=0;b<n;b++)for(let a=0;a<n;a++)sum+=kinds[seen[(j0+y*n+b)*W+i0+x*n+a]]
+    rows[y*(w*2+1)+1+x*2]=255;rows[y*(w*2+1)+2+x*2]=Math.round(sum/n/n)
   }
   const chunk=(type,data)=>{
     const body=Buffer.concat([Buffer.from(type),data]),out=Buffer.alloc(body.length+8)
     out.writeUInt32BE(data.length);body.copy(out,4);out.writeUInt32BE(crc32(body),body.length+4)
     return out
   }
-  const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;head[9]=2
-  return {png:Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(rgb,{level:9})),chunk('IEND',Buffer.alloc(0))]),
+  const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;head[9]=4
+  return {png:Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(rows,{level:9})),chunk('IEND',Buffer.alloc(0))]),
     place:{x:AREA.x0+i0*CELL,z:AREA.z0+j0*CELL,width:w*SIZE,depth:h*SIZE}}
 }
 

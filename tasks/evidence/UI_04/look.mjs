@@ -23,7 +23,8 @@ try{
  else if(process.env.MISSION!=='1'){
  await go('?play&walkAudit');await shot('plaza');await clear('plaza')
  for(const name of ['bajadaagustin','puentebolognesi','bici']){await p.evaluate(n=>window.__aqpDebug.go(n),name);await p.waitForTimeout(1000);await shot(name);await clear(name)}
- if(!touch)for(const width of [1000,860,640]){await p.setViewportSize({width,height:640});await p.waitForTimeout(400);await clear(width+' wide')}
+ if(!touch)for(const width of [1000,860,700]){await p.setViewportSize({width,height:640});await p.waitForTimeout(400);await shot(width);await clear(width+' wide')}
+ for(const n of ['.lighting button:last-child'])if(!touch){await p.setViewportSize({width:1280,height:720});await p.click(n);await p.waitForTimeout(9000);await shot('night')}
  }else{
  await go('?campaign=opening&walkAudit');await p.waitForTimeout(1500)
  const dot=()=>p.evaluate(()=>[...document.querySelectorAll('.minimap .goal')].map(e=>e.style.transform+(e.classList.contains('off')?' rim':'')).join())
