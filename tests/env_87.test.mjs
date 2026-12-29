@@ -60,7 +60,9 @@ test('the climbs are as steep as reported, and the wheel still stops at stairs',
   }
   const up=ride(p=>Math.max(0,-p.z-4)*.17);assert.ok(up<-14,String(up))
   assert.ok(ride(p=>Math.ceil(Math.max(0,-p.z-4)/.3)*.15)>-5)
-  assert.ok(ride(p=>Math.ceil(Math.max(0,-p.z-4)/.6)*.1)>-5)
+  assert.ok(ride(p=>Math.ceil(Math.max(0,-p.z-4)/.39)*.17)>-5)
+  // Low and deep steps are ridden (VEH_06).
+  assert.ok(ride(p=>Math.ceil(Math.max(0,-p.z-4)/.6)*.1)<-14)
 })
 test('rails end the bridge and La Marina, and open every older one',()=>{
   const ids=exits.map(e=>e.id)

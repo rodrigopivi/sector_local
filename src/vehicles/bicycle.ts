@@ -50,6 +50,8 @@ export const BICYCLE={
   kerb:.2,
   /** Two or more steps in a row up to this height together are still ridden over; higher is a flight. */
   treads:.125,
+  /** Steps no higher than this, and no steeper than the slope, are ridden too, however many (VEH_06). */
+  lowStep:.13,lowSlope:.25,
   /** Steepest climb over the wheelbase before it counts as a flight of steps. */
   steepest:.28,
   /** Below this speed the rider puts a foot down. */
@@ -180,18 +182,21 @@ export function createBicycle({ground,blocks,start,people,walkways=true,surface=
       if(y===undefined)return 'stairs'
       profile.push(y??profile.at(-1)??there)
     }
-    let run=0,steep=false,edge=0
-    const up={n:0,rise:0},down={n:0,rise:0}
+    let run=0,steep=false,edge=0,began=0
+    const up={n:0,rise:0,high:0,first:0,last:0},down={n:0,rise:0,high:0,first:0,last:0}
     for(let k=1;k<=profile.length;k++){
       const d=k<profile.length?profile[k]!-profile[k-1]!:0
       if(Math.abs(d)>.01 && d*run>=0){run+=d;steep||=Math.abs(d)>=.03;continue}
       if(steep){
         const way=run>0?up:down,rise=Math.abs(run)
-        way.n++;way.rise+=rise;edge=Math.max(edge,rise)
+        if(!way.n++)way.first=began
+        way.last=began;way.rise+=rise;way.high=Math.max(way.high,rise);edge=Math.max(edge,rise)
       }
-      run=Math.abs(d)>.01?d:0;steep=Math.abs(d)>=.03
+      run=Math.abs(d)>.01?d:0;steep=Math.abs(d)>=.03;began=k
     }
-    if(edge>spec.kerb || [up,down].some(way=>way.n>1 && way.rise>spec.treads))return 'stairs'
+    // Low and deep steps, as in the passage behind the Cathedral, are ridden like a slope.
+    const low=(way:typeof up)=>way.high<=spec.lowStep && way.rise/way.n<=spec.lowSlope*(way.last-way.first)/(way.n-1)*.1+1e-6
+    if(edge>spec.kerb || [up,down].some(way=>way.n>1 && way.rise>spec.treads && !low(way)))return 'stairs'
     // Garden beds have hedges and flowers. The way out of one is free.
     if(up.rise>spec.treads){
       const beyond={x:lead.x+f.x*.6*dir,z:lead.z+f.z*.6*dir}

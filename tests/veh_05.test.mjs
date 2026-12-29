@@ -88,7 +88,7 @@ test('a narrow sidewalk is crossed in one go',()=>{
 })
 test('flights and high edges still stop the bicycle at once',()=>{
   for(const speed of [0,3,8,11]){
-    for(const floor of [flight(.15,.3,4),flight(-.15,.3,4),flight(.07,.35,3),flight(.17,.4,2),kerb(.25),kerb(-.25),kerb(.4)]){
+    for(const floor of [flight(.15,.3,4),flight(-.15,.3,4),flight(.1,.3,4),flight(.17,.4,2),kerb(.25),kerb(-.25),kerb(.4)]){
       const r=ride(floor,{speed})
       assert.equal(r.stopped,'stairs',speed+' '+floor(.05)+' '+floor(.5))
       assert.ok(-r.end.z<=0)

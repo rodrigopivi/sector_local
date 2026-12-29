@@ -39,9 +39,10 @@ bike.place(x,z,yaw) // park at rest
 - **Ground:** a profile under the leading tyre from 30 cm behind to 1 m ahead. A run that rises or
   falls 3 cm or more within 10 cm is an edge; anything gentler is a slope. The bicycle rides over a
   single edge up to 20 cm at any speed, so over every sidewalk (VEH_05). A higher edge, or several
-  the same way that add up to more than 12.5 cm, is a flight (`'stairs'`), and missing floor is
-  stairs too. The frame height is the mean of the two tyre contacts. At an edge the height and the
-  pitch ease over about 0.05 s.
+  the same way that add up to more than 12.5 cm, is a flight unless its steps are low and deep: up to
+  13 cm each and no steeper than 1 in 4, as in the passage behind the Cathedral (VEH_06). A flight
+  stops it (`'stairs'`), and missing floor is stairs too. The frame height is the mean of the two
+  tyre contacts. At an edge the height and the pitch ease over about 0.05 s.
 - **Collisions:** two discs at the tyres' leading edges slide along the oriented collision boxes,
   losing the speed into the wall and turning to the wall's tangent; nearly head-on stops with
   `'wall'`. People within 0.62 m ahead stop with `'person'`.

@@ -151,7 +151,7 @@ test('paving near pedestrians holds a walkway pace; cobbles add drag',()=>{
 
 test('flights of steps stop the bicycle at the foot, never on a riser',()=>{
   // From the road in front of the Cathedral towards its long flight.
-  // Its three low treads are 7 cm each, but together they are a flight.
+  // Its three low treads at x 6 are 7 cm each and are ridden (VEH_06). The steep ones above are not.
   for(const x of [6,-20]){
     const bike=map({x,z:-44,yaw:0})
     let worst=0,last=bike.state.y
@@ -161,8 +161,8 @@ test('flights of steps stop the bicycle at the foot, never on a riser',()=>{
     }
     assert.equal(bike.state.stopped,'stairs')
     assert.equal(bike.state.speed,0)
-    // Over the kerb of the forecourt (ENV_89), but not on a step.
-    assert.ok(bike.state.y<.1,JSON.stringify(bike.state))
+    // Over the kerb of the forecourt (ENV_89), but not on a steep step.
+    assert.ok(bike.state.y<(x===6?.201:.1),JSON.stringify(bike.state))
     assert.ok(worst<=BICYCLE.kerb)
     // Backing away with a foot down is possible.
     const z=bike.state.z
