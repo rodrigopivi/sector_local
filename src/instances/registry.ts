@@ -1,5 +1,5 @@
 import type {CityEntry,CityLoader} from '../generative/city/start.ts'
-import {sectorZoneArequipa as current} from './sectorZoneArequipa.ts'
+import {sectorLocalArequipa as current} from './sectorLocalArequipa.ts'
 
 // Only the host can register executable code. The URL selects a known binding.
 type Mode='tour'|'walk'|'opening'

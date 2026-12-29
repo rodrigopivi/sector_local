@@ -21,4 +21,4 @@ Follow the [character and motion plan](../GENERATIVE.md#character-bodies-and-mot
 
 ## Evidence and handoff
 
-2026-12-21 • fac6ddd, integrated at 1ff5ccd. [Evidence](../evidence/GEN_41/README.md). Wave, bow, turn, walk and sit compile into an 11.6 KB library that plays on three statures within tolerances declared beforehand. The bow comes from an independently written BVH. The owner viewed the motion, approved it and approved the merge. The walk keeps the shipped legs, which slide about 10 mm sideways. npm test was not run because no game file changed. GEN_42 consumes `clip.mjs` and the library after SZ_01.
+2026-12-21 • fac6ddd, integrated at 1ff5ccd. [Evidence](../evidence/GEN_41/README.md). Wave, bow, turn, walk and sit compile into an 11.6 KB library that plays on three statures within tolerances declared beforehand. The bow comes from an independently written BVH. The owner viewed the motion, approved it and approved the merge. The walk keeps the shipped legs, which slide about 10 mm sideways. npm test was not run because no game file changed. GEN_42 consumes `clip.mjs` and the library after SL_01.

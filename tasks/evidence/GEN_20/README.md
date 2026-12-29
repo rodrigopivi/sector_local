@@ -2,7 +2,7 @@
 
 Base ae63ddc. Run `node --test tests/gen_20.test.mjs`, `npm run build`, `npm test`, `python3 tasks/check.py` and `python3 tasks/dispatch.py scope GEN_20`. Compare dist to the unmodified build with `diff -qr`.
 
-## Contract for SZ_02, SZ_03 and GEN_21
+## Contract for SL_02, SL_03 and GEN_21
 
 Use campaign(config, storage) once per player and city. Storage is optional. Call begin(id) only after the handler, trigger and world are ready. Its optional synchronous preparation callback must work on detached resources and throw on failure. Read a fresh snapshot when a stage changes. Keep the opaque token with the originating actor callbacks. Verify actor, area, target, line of sight and equipped action in the encounter before dispatch. Never read a new token to authorize a delayed hit. Send witnessed pressure changes with response before settling an event, or supply panic on the same event. Discard the attempt with abort(token). Begin the same mission again to retry from its start.
 
@@ -12,7 +12,7 @@ Only mission boundaries persist. A single city-specific record contains the seed
 
 ## Limits
 
-Pure simulation only. No handler or trigger registration in the live city, renderer changes, per-frame work, physical measurements or new downloads. The scenario is a 27,443-byte authoring input. Study triggers, reward options including the M01 air rifle, stage boundaries, seed, pressure scale and M30 handoff are configurable assumptions. Cash is denominated in reward IDs pending economy tuning. M03 onward uses provisional sequences. SZ_03 owns live actions and civilian checks. Save validation catches malformed progress and does not authenticate client data.
+Pure simulation only. No handler or trigger registration in the live city, renderer changes, per-frame work, physical measurements or new downloads. The scenario is a 27,443-byte authoring input. Study triggers, reward options including the M01 air rifle, stage boundaries, seed, pressure scale and M30 handoff are configurable assumptions. Cash is denominated in reward IDs pending economy tuning. M03 onward uses provisional sequences. SL_03 owns live actions and civilian checks. Save validation catches malformed progress and does not authenticate client data.
 
 ## Verification
 

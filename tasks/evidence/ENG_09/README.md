@@ -6,7 +6,7 @@
 
 - **Standing, walking, running, aiming and sitting gain nothing.** The game already lays the aim over the walk, puts hands and feet in place last, and can stop a sitting at any moment. The graph's figures there are the same or no better.
 - **The gain is all in the seams**, where one motion is cut off by another. There the game jumps in two places (below). A helper of 51 lines, `carry.mjs`, removes both jumps. The graph uses the same helper inside, and adds 58 lines and a data format on top.
-- **Who should pick it up:** [SZ_20](../../todo/SZ_20_PLAY_TOURIST_TAKEDOWN.md) for `carry.mjs`, because a tackle, a fall and getting up cut into running. Look at the graph again when [SZ_04](../../todo/SZ_04_BUILD_THE_STREET_ENCOUNTERS.md) is split up: the three fights of M03 are the first place where one person needs many motions that cut into each other.
+- **Who should pick it up:** [SL_20](../../todo/SL_20_PLAY_TOURIST_TAKEDOWN.md) for `carry.mjs`, because a tackle, a fall and getting up cut into running. Look at the graph again when [SL_04](../../todo/SL_04_BUILD_THE_STREET_ENCOUNTERS.md) is split up: the three fights of M03 are the first place where one person needs many motions that cut into each other.
 
 ## Two jumps in the game today
 
@@ -46,7 +46,7 @@ Farthest a hand, foot, head or hip moves in one frame, in mm, and largest turn o
 - **Weapon while aiming:** both hands within 0.1 mm of the rifle, barrel within 0.2° of the mark, in all three ways. That comes from the rifle's own code. A shot kicks the barrel up by 3.4° in all three.
 - **Root height:** largest step of the hips in one frame 42 mm getting on and 29 mm running, equal in all three.
 - **Feet:** the standing foot slides 10 mm in the aimed walk, in all three. While getting on, the feet glide about 1.1 m in all, now and with the seam eased. No blending cures that. It would take real steps up to the bicycle.
-- **Reduced motion:** nearly the same figures in every row (`try.json`). Raising the rifle then happens in one frame, 617 mm, on purpose (SZ_23), and in all three.
+- **Reduced motion:** nearly the same figures in every row (`try.json`). Raising the rifle then happens in one frame, 617 mm, on purpose (SL_23), and in all three.
 
 ### Sitting on the plaza bench
 

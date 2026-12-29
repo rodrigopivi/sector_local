@@ -23,4 +23,4 @@ Part of the [engine roadmap](../ENGINE_IMPROVEMENTS.md).
 
 ## Evidence and handoff
 
-25 December 2026, `3b8ec07`. **Held.** [Numbers and reasons](../evidence/ENG_09/README.md). The graph works, but a helper of 51 lines that eases one motion into the next does as well where it matters. Both stay in the evidence for SZ_20 and SZ_04. No game code changed, so there is no test file. npm test: 1418 pass, 7 skipped, none fails. New cards: ANIM_11, ANIM_12.
+25 December 2026, `3b8ec07`. **Held.** [Numbers and reasons](../evidence/ENG_09/README.md). The graph works, but a helper of 51 lines that eases one motion into the next does as well where it matters. Both stay in the evidence for SL_20 and SL_04. No game code changed, so there is no test file. npm test: 1418 pass, 7 skipped, none fails. New cards: ANIM_11, ANIM_12.

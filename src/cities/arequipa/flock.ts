@@ -4,7 +4,7 @@ import type {capabilities} from '../../generative/capabilities/index.ts'
 type Access=Pick<ReturnType<typeof capabilities>,'allows'>
 type Controls=Parameters<Access['allows']>[2]
 
-/** SZ_26. Any pigeon counts. There is no time limit, because this is the first mission. */
+/** SL_26. Any pigeon counts. There is no time limit, because this is the first mission. */
 export const rules={pigeons:8,panicHeat:12}
 /** Where each flock lives and returns to: paving that people walk on, in view of the railing. */
 export const FLOCKS=[

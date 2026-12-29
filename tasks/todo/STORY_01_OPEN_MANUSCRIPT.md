@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: UI_01, CORE_04, ART_04, ANIM_03
 Priority: optional
 Owner: unassigned
-Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
+Blocked by: Superseded prototype • see SECTORLOCAL.md before reuse
 
 ## Outcome
 

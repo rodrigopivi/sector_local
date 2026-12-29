@@ -1,7 +1,7 @@
 # UI_03 — Hide mobile climate controls and clarify opening previews
 
 Milestone: A3
-Depends on: SZ_18
+Depends on: SL_18
 Priority: required
 Owner: codex
 Writes: src/orientation.ts, src/style.css, src/cities/arequipa/opening.ts, src/cities/arequipa/opening.css, README.md, tasks/evidence/UI_03

@@ -64,4 +64,4 @@ All pass: 18 of 18 tests, nine of them new. They cover two clean builds, 11 kind
 
 ## Next consumer
 
-GEN_42 can load `clip.mjs` and the library, after SZ_01. GEN_48 can import Kimodo's BVH output through `bvh.mjs`.
+GEN_42 can load `clip.mjs` and the library, after SL_01. GEN_48 can import Kimodo's BVH output through `bvh.mjs`.

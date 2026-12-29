@@ -38,7 +38,7 @@
 .clean-plaza:not([data-state=active]) :is(.targets,.shoot,.gauge){display:none}
 .clean-plaza[data-state=active] .brief{top:18px}
 .clean-plaza[data-state=active] .brief strong{font:650 21px system-ui;font-variant-numeric:tabular-nums}
-/* SZ_26. The offer explains the whole job. */
+/* SL_26. The offer explains the whole job. */
 .clean-plaza .intro[hidden]{display:none}
 .clean-plaza[data-state=offer] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:16px}
 .clean-plaza[data-state=offer] .brief>div:first-child{max-width:390px;gap:8px}

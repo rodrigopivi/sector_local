@@ -1,7 +1,7 @@
 # GEN_51 — Bring adopted motion into the plaza
 
 Milestone: A3
-Depends on: QA_31, GEN_44, SZ_01
+Depends on: QA_31, GEN_44, SL_01
 Priority: optional
 Owner: iris
 Writes: src/pedestrians.ts, src/residents/visitor.ts, src/residents/navigation.ts, src/residents/places.ts, src/cities/arequipa/visitor.ts, src/cities/arequipa/start.ts, tests/gen_51.test.mjs, tests/gen_42.test.mjs, tests/gen_44.test.mjs, tasks/evidence/GEN_51

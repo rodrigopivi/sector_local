@@ -4,7 +4,7 @@ import {clearance} from './generative/city/clearance'
 
 import type {CameraAccess as Access} from './generative/capabilities'
 
-/** SZ_24. A telescopic sight: vertical field in degrees at both ends of its zoom, and the height of the ground it looks at. */
+/** SL_24. A telescopic sight: vertical field in degrees at both ends of its zoom, and the height of the ground it looks at. */
 export type Scope={wide:number,narrow:number,ground:number}
 export type View='third'|'ots'|'fps'
 export const aimDefaults={

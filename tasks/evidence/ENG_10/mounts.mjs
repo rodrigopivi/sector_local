@@ -12,7 +12,7 @@ async function install(saved){
   // The crowd and the cars stand still, so that only the mounted things change the counts.
   residents.update=()=>false
   if(g.traffic)g.traffic.update=()=>{}
-  const host={scene,camera,residents,flocks,data:()=>data},key='sector-zone.campaign.v1.arequipa'
+  const host={scene,camera,residents,flocks,data:()=>data},key='sectorlocal.campaign.v1.arequipa'
   const failing=o=>new Proxy(o,{get:(t,k)=>k==='install'?()=>{throw Error('planned')}:Reflect.get(t,k)})
   async function planned(work){try{await work()}catch(error){if(!/planned|abort|cancel/i.test(error.name+error.message))throw error;return}throw Error('It should have failed')}
   const opening=async(w,replay='')=>{const o=await O.mountOpening(w,lighting,new URLSearchParams(replay),home,host);return {scene:o.scene??o,dispose:async()=>o.dispose?.()}}

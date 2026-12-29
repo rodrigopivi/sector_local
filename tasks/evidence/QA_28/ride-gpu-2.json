@@ -52,7 +52,7 @@
    },
    "prompt": "Explorar",
    "saves": {
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"done\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",\"pilot.greeted\"]"
    }
   }
  },

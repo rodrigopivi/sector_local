@@ -88,7 +88,7 @@ For MOD_17:
 - **Choose one way to pack.** The folder gives TypeScript sources, which Node does not run from an installed package.
 - **Clean the READMEs.** They go into the package and speak of cards and of files of the game, and link to pages outside it.
 
-Corrections for the README of `gen-core`: git shows GEN_03, not GEN_01, for `document.ts`, `schema.ts` and `references.ts`, and GEN_20, not SZ_02, for the rules behind `sequence.ts`. Its remark that MOD_16 checks `identity.ts` can go.
+Corrections for the README of `gen-core`: git shows GEN_03, not GEN_01, for `document.ts`, `schema.ts` and `references.ts`, and GEN_20, not SL_02, for the rules behind `sequence.ts`. Its remark that MOD_16 checks `identity.ts` can go.
 
 ## Old copies
 

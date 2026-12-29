@@ -1,16 +1,16 @@
-# MOD_26 · Sector Zone in Arequipa
+# MOD_26 · SectorLocal in Arequipa
 
-The browser now resolves a registered instance before loading city code. The [definition](../../../src/instances/sectorZoneArequipa.ts) names the game, city revision, frame, spawn, opening and original save key. The [registry](../../../src/instances/registry.ts) supplies trusted loaders. The [opening binding](../../../src/instances/opening.ts) checks the city of the scenario and profile when requested.
+The browser now resolves a registered instance before loading city code. The [definition](../../../src/instances/sectorLocalArequipa.ts) names the game, city revision, frame, spawn, opening and original save key. The [registry](../../../src/instances/registry.ts) supplies trusted loaders. The [opening binding](../../../src/instances/opening.ts) checks the city of the scenario and profile when requested.
 
 | Link | Expected result |
 | --- | --- |
-| Default or `?instance=sector-zone-arequipa` | Arequipa tour |
+| Default or `?instance=sectorlocal-arequipa` | Arequipa tour |
 | `?play` | Walk |
 | `?campaign=opening` | Begin M01 or resume progress |
-| `?instance=sector-zone-arequipa&campaign=opening` | Same campaign and save |
-| `?instance=sector-zone-arequipa&city=harbor` | Reject before mounting |
+| `?instance=sectorlocal-arequipa&campaign=opening` | Same campaign and save |
+| `?instance=sectorlocal-arequipa&city=harbor` | Reject before mounting |
 
-Unknown or repeated selection fields fail early. Harbor remains a development fixture. A broken opening download still allows walking. The existing key `sector-zone.campaign.v1.arequipa` keeps the default player's progress in place. No save copying or format migration occurs. Other callers of the checkpoint service retain its existing default. A future instance needs its own key.
+Unknown or repeated selection fields fail early. Harbor remains a development fixture. A broken opening download still allows walking. The existing key `sectorlocal.campaign.v1.arequipa` keeps the default player's progress in place. No save copying or format migration occurs. Other callers of the checkpoint service retain its existing default. A future instance needs its own key.
 
 This step leaves local scene assembly and movement in place. The shared street loader still reads all districts. Isolate them in MOD_27 before adding foreign streets. M02 remains a preview.
 

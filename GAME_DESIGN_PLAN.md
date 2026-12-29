@@ -1,8 +1,8 @@
-# Sector Zone: Arequipa — Master Game Design & Mission Plan
+# SectorLocal: Arequipa — Master Game Design & Mission Plan
 
 ## 1. High Concept & Vision
 
-**Sector Zone: Arequipa** is the flagship playable instance running on the **Sector Zone** open-world engine and mission framework—a modular architecture designed to power dynamic, real-world city sandboxes with escalating systemic crises.
+**SectorLocal: Arequipa** is the flagship playable instance running on the **SectorLocal** open-world engine and mission framework—a modular architecture designed to power dynamic, real-world city sandboxes with escalating systemic crises.
 
 This instance is a third-person action-adventure with toggleable **First-Person Shooting (FPS)** and **rooftop sniping**, set in an atmospheric, living downtown **Arequipa, Peru**. What begins as grounded, darkly funny street jobs around the **Plaza de Armas** and **Cathedral** escalates into a **Cocaine Cartel** turf war, **extortion syndicate** takedowns, a **political protest riot**, a deeply personal **revenge arc inside Convento de Santa Catalina**, and finally an **apocalyptic supernatural finale** where a secret cult triggers an earthquake and erupts **Misti volcano** under a solid orange sky.
 
@@ -26,7 +26,7 @@ Every faction inside the **Arequipa** instance is tied into a single escalating 
 
 ---
 
-## 3. Core Gameplay Mechanics (Sector Zone Framework)
+## 3. Core Gameplay Mechanics (SectorLocal Framework)
 
 * **Exploration & Movement:** Third-person walking, sprinting, dodge roll, sprint-tackle, and **guided rooftop vaulting** (trigger-box jumps/vaults across *portales* and colonial terraces).
 * **Combat Modes:**
@@ -99,9 +99,9 @@ Every faction inside the **Arequipa** instance is tied into a single escalating 
 
 ---
 
-## 5. Sector Zone Engine Architecture & Implementation Notes
+## 5. SectorLocal Engine Architecture & Implementation Notes
 
-* **Instance-Driven Design:** All Arequipa-specific assets, weather presets, faction tags, and mission scripts are loaded as a data pack on top of the core **Sector Zone** runtime, making it straightforward to spin up future city instances (e.g., *Sector Zone: Lima*, *Sector Zone: Cusco*).
+* **Instance-Driven Design:** All Arequipa-specific assets, weather presets, faction tags, and mission scripts are loaded as a data pack on top of the core **SectorLocal** runtime, making it straightforward to spin up future city instances (e.g., *SectorLocal: Lima*, *SectorLocal: Cusco*).
 * **Guided Rooftop Chase (Mission 17):** Skip free-form procedural climbing. Use:
   1. A **fixed 3D waypoint array** across *portales* and colonial terraces for the fleeing NPC.
   2. **Pre-placed invisible trigger boxes** at low walls/AC units/gaps that trigger an auto-vault or timed jump.

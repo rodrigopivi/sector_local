@@ -57,4 +57,4 @@ All pass, with 19 of 19 tests. One is new and covers the low swing.
 
 ## Next consumer
 
-GEN_42 is unblocked now that SZ_01 is accepted. It can load this library through `clip.mjs`.
+GEN_42 is unblocked now that SL_01 is accepted. It can load this library through `clip.mjs`.

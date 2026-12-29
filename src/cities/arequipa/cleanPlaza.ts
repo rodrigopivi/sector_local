@@ -30,7 +30,7 @@ const ALARM=4
 const BREATH=4
 const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 
-// SZ_24. M01: take the job, go up to the gallery of the Portal de la Municipalidad and clear the plaza with the air rifle.
+// SL_24. M01: take the job, go up to the gallery of the Portal de la Municipalidad and clear the plaza with the air rifle.
 export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,retire:()=>void){
   const {camera,scene,residents}=host
   const {game,service,anchor}=session

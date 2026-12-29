@@ -26,7 +26,7 @@ interface Encounter {
   prompt:()=>string
   scatter?:()=>void
   cameraAccess?:()=>CameraAccess
-  /** SZ_24. The rifle carries a telescopic sight. */
+  /** SL_24. The rifle carries a telescopic sight. */
   scope?:Scope
   leave?:()=>void
   onFootOnly?:()=>boolean

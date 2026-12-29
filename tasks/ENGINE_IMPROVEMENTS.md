@@ -1,4 +1,4 @@
-# Sector Zone: Arequipa — Engine improvements roadmap
+# SectorLocal: Arequipa — Engine improvements roadmap
 
 > **Accepted by Rodrigo on 24 December 2026.** The board decides status and dependencies: cards ENG_01–15. Measurements restart from the present main, not from `1f8f230`. Speed tests on phones follow after the roadmaps. See also the [state of the optimizations](OPTIMIZATION.md).
 >

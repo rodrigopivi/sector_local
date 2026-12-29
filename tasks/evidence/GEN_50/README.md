@@ -37,7 +37,7 @@ The remaining gap was checked on WebGPU with heap snapshots over twenty shorter 
 ## Checks
 
 - Test files without a browser: 748 pass, 2 skipped because they need local model inputs, 0 fail.
-- The ten that open a browser: 62 pass, 0 fail, before SZ_21 was merged in.
+- The ten that open a browser: 62 pass, 0 fail, before SL_21 was merged in.
 - `npm run build` passes.
 
 ```

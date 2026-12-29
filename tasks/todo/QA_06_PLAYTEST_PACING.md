@@ -1,7 +1,7 @@
 # QA_06 — Playtest pacing
 
 Milestone: B2
-Depends on: SZ_12
+Depends on: SL_12
 Priority: required
 Owner: unassigned
 Blocked by: none

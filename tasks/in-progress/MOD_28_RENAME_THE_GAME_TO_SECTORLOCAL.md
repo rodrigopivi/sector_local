@@ -1,7 +1,7 @@
 # MOD_28 — Rename the game to SectorLocal
 
 Milestone: A3
-Depends on: MOD_26, SZ_26
+Depends on: MOD_26, SL_26
 Priority: required
 Owner: claude
 Writes: tasks/evidence/MOD_28

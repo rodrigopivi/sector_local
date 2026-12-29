@@ -139,5 +139,5 @@ The eight cases: future schema, truncated, HTML, 404, other city, unregistered o
 
 - **Repeat rewards:** a new content revision re-grants the pilot flag under a new ledger key. Fine for `pilot.greeted`; GEN_20 needs flags that can't be granted twice.
 - **Stale copy:** `content/pilot/keeper.json` keeps a copy of the resident record that nothing compares against the pack. Compare it or remove it.
-- **Disabled pilot:** after disabling the pilot, the ledger key stays in storage, unused. The rollback notes should say whether to purge `sector-zone/pilot/*`.
+- **Disabled pilot:** after disabling the pilot, the ledger key stays in storage, unused. The rollback notes should say whether to purge `sectorlocal/pilot/*`.
 - **Framing:** the protagonist's hair takes the centre of the over-the-shoulder shot, and the dialogue panel covers the keeper below the chest, from the shoulders on touch. This belongs to GEN_17.

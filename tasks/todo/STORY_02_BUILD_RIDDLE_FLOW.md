@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: STORY_01
 Priority: optional
 Owner: unassigned
-Blocked by: Superseded prototype • see SECTOR_ZONE.md before reuse
+Blocked by: Superseded prototype • see SECTORLOCAL.md before reuse
 
 ## Outcome
 

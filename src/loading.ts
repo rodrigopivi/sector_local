@@ -15,7 +15,7 @@ let panel:HTMLElement|undefined
 function create(){
   const card=document.createElement('section')
   card.className='city-load'
-  card.innerHTML='<strong>Sector Zone: Arequipa</strong><span role="status"></span><progress max="8"></progress>'
+  card.innerHTML='<strong>SectorLocal: Arequipa</strong><span role="status"></span><progress max="8"></progress>'
   card.querySelector('progress')!.max=stages.length
   document.body.append(card)
   return card

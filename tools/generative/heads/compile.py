@@ -82,8 +82,8 @@ def glb(attributes, indices, morphs, metadata):
     primitive = dict(attributes=encode(attributes), indices=store(indices),
                      targets=[encode(m) for m in morphs.values()])
     mesh = dict(primitives=[primitive], weights=[0]*len(morphs),
-                extras=dict(targetNames=list(morphs), sectorZone=metadata))
-    doc = dict(asset=dict(version='2.0', generator='Sector Zone GEN_26 v1',
+                extras=dict(targetNames=list(morphs), sectorLocal=metadata))
+    doc = dict(asset=dict(version='2.0', generator='SectorLocal GEN_26 v1',
                           copyright='Google GNM and Salvador Medina. See LICENSE and manifest.json.'),
                scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0)], meshes=[mesh],
                buffers=[dict(byteLength=len(binary))], bufferViews=views, accessors=accessors)

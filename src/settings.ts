@@ -52,7 +52,7 @@ export function pauseSettings(resize:()=>void){
   const quality=panel.querySelector<HTMLSelectElement>('#game-quality')!
   quality.value=preferred(new URLSearchParams(location.search).get('quality'))
   quality.onchange=()=>{
-    try{localStorage.setItem('sector-zone.quality',quality.value)}catch{/* Session only. */}
+    try{localStorage.setItem('sectorlocal.quality',quality.value)}catch{/* Session only. */}
     resize()
   }
   const language=panel.querySelector<HTMLSelectElement>('#game-language')!

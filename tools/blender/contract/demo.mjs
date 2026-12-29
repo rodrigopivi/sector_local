@@ -7,7 +7,7 @@ import {compileEntry} from './exchange.mjs'
 const read=name=>readFileSync(new URL('../../../'+name,import.meta.url))
 export const fixture=read('content/fixtures/dcc02/door.json')
 export function installation(){
-  const assets=new Map([['ee734881f7fb2277e25c576a874f1ae99cc2557de2eed9025ff24f4eff7eec15',
+  const assets=new Map([['d470181de1c8417d17fd4baa144983363f07573e0543b0008c540af03dd39100',
     {asset:'architecture.door',version:1,variant:'left',key:'study.door.left'}]])
   const materials=new Map(['wood','brass'].map(key=>[key,{
     scope:'city',city:'arequipa',kind:'material',key,version:1,variant:'standard'

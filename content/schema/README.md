@@ -1,4 +1,4 @@
-# Sector Zone pilot pack v1
+# SectorLocal pilot pack v1
 
 [Draft 2020-12 schema](pack.v1.schema.json) · [Readonly authoring types](../../src/generative/contracts.ts) · [Mercaderes](../fixtures/gen01/mercaderes.json) · [Synthetic harbor](../fixtures/gen01/delta.json)
 

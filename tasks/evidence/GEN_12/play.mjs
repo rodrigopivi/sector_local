@@ -25,7 +25,7 @@ if(variant==='invalid'){
  const feet=JSON.parse(await page.locator('.walk-toggle').getAttribute('data-feet'))
  assert.equal(feet[0],0)
  assert.equal(feet[2],35)
- assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('sector-zone/pilot/'))),false)
+ assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('sectorlocal/pilot/'))),false)
  assert.deepEqual(errors,[])
  console.log('invalid pack restored plaza spawn')
 }else{
@@ -69,14 +69,14 @@ if(mode==='gpu'&&variant==='mercaderes'){
   if(i%2)await choose('Siguiente')
   await page.keyboard.press('Escape')
   await page.waitForFunction(()=>!document.body.classList.contains('conversation'))
-  assert.equal(await page.evaluate(()=>Object.entries(localStorage).some(([k,v])=>k.startsWith('sector-zone/pilot/')&&v.includes('pilot.greeted'))),false)
+  assert.equal(await page.evaluate(()=>Object.entries(localStorage).some(([k,v])=>k.startsWith('sectorlocal/pilot/')&&v.includes('pilot.greeted'))),false)
  }
  console.log('10 cancellations without reward')
 }
 await greet()
 if(touch)await choose('Omitir')
 else{await choose('Siguiente');await page.waitForTimeout(400);await choose('Terminar')}
-const saves=()=>page.evaluate(()=>Object.entries(localStorage).filter(([k])=>k.startsWith('sector-zone/pilot/')))
+const saves=()=>page.evaluate(()=>Object.entries(localStorage).filter(([k])=>k.startsWith('sectorlocal/pilot/')))
 const saved=await saves()
 console.log('reward',saved)
 assert.equal(saved.length,1)

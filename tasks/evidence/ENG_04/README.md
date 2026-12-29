@@ -113,8 +113,8 @@ The whole behaviour of our crowd takes 3.6 ms in the same place (271 people in t
 |---|---|
 | People who leave their path to go round works, and do not turn back | No card asks for it before ENG_13 |
 | People who choose any goal in the city | Same |
-| Somebody who follows or flees from the player freely | No. The pursuit of SZ_17 runs on a fixed route on purpose, and SZ_07 asks for fixed points |
-| The rainy escort of SZ_06 | Perhaps. It is not designed yet. The plain search would do for one person |
+| Somebody who follows or flees from the player freely | No. The pursuit of SL_17 runs on a fixed route on purpose, and SL_07 asks for fixed points |
+| The rainy escort of SL_06 | Perhaps. It is not designed yet. The plain search would do for one person |
 
 ## If the need comes
 

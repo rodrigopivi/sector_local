@@ -36,7 +36,7 @@
    -37.9
   ],
   "saves": {
-   "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"approach\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+   "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"approach\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
   },
   "camera": {
    "move": 152.82423,

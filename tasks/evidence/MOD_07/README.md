@@ -15,4 +15,4 @@ It needs a copy of the old files: `git show 9a6335db:src/generative/mission/FILE
 
 `tests/mod_07.test.mjs` proves branching, interruption, saving and resuming with a ferryman and a lost rope.
 
-Own work, from SZ_02, written anew. No story of the game moved. Full tests: see [MOD_08](../../done/MOD_08_PROVE_THE_CORE_ALONE.md).
+Own work, from SL_02, written anew. No story of the game moved. Full tests: see [MOD_08](../../done/MOD_08_PROVE_THE_CORE_ALONE.md).

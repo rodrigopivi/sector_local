@@ -18,7 +18,7 @@
    "prompt": "Explorar",
    "dialogs": 0,
    "saves": {
-    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
     "gen34.unrelated": "keep"
    }
   },
@@ -42,9 +42,9 @@
    "prompt": "Explorar",
    "dialogs": 0,
    "saves": {
-    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
     "gen34.unrelated": "keep",
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
    }
   },
   "cases": {
@@ -83,7 +83,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -122,7 +122,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -161,7 +161,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -200,7 +200,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -239,7 +239,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -278,7 +278,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -317,7 +317,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -356,7 +356,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -395,7 +395,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -434,7 +434,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -473,7 +473,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -512,7 +512,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -551,7 +551,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -590,7 +590,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -629,7 +629,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -668,7 +668,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -705,7 +705,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -742,7 +742,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -781,7 +781,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -820,7 +820,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    }
@@ -845,7 +845,7 @@
    "prompt": "Explorar",
    "dialogs": 0,
    "saves": {
-    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
     "gen34.unrelated": "keep"
    }
   },
@@ -869,9 +869,9 @@
    "prompt": "Explorar",
    "dialogs": 0,
    "saves": {
-    "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+    "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
     "gen34.unrelated": "keep",
-    "sector-zone/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
+    "sectorlocal/pilot/v1/arequipa/pilot.mercaderes/2/mission.greeting": "[\"meet\",\"keeper.pilot\",\"shop.pilot.entry\",\"talk.keeper\",null]"
    }
   },
   "cases": {
@@ -910,7 +910,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -949,7 +949,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -988,7 +988,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1027,7 +1027,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1066,7 +1066,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1105,7 +1105,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1144,7 +1144,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1183,7 +1183,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1222,7 +1222,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1261,7 +1261,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1300,7 +1300,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1339,7 +1339,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1378,7 +1378,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1417,7 +1417,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1456,7 +1456,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1495,7 +1495,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1532,7 +1532,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1569,7 +1569,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1608,7 +1608,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    },
@@ -1647,7 +1647,7 @@
     "prompt": "Explorar",
     "dialogs": 0,
     "saves": {
-     "sector-zone-arequipa/progression": "{\"gen34\":\"sentinel\"}",
+     "sectorlocal-arequipa/progression": "{\"gen34\":\"sentinel\"}",
      "gen34.unrelated": "keep"
     }
    }

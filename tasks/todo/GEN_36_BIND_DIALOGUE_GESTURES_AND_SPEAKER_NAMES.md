@@ -1,7 +1,7 @@
 # GEN_36 — Bind dialogue gestures and speaker names
 
 Milestone: A3
-Depends on: SZ_01
+Depends on: SL_01
 Priority: optional
 Owner: unassigned
 Blocked by: none

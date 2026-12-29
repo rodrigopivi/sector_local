@@ -13,7 +13,7 @@ export const scratch=join(root,'qa-output/DCC_03')
 const recipe=join(here,'export.py')
 const pin=JSON.parse(readFileSync(join(here,'../bootstrap/pin.json')))
 const approved={
-  manifest:'66850cbb57f7709081167ef7f06aac3507d99ec3971ea0f74c340f8cac6dd727',
+  manifest:'9ae1e243069cef4fffec8decde25f12a9a225f85656ad0c1cd832b80fc89a1cb',
   plain:'5c9b48b17a4b9c1c6ae2b0b93b9101e2fc2f01e5bf6fc42ca9a0ae0665b054d3',
   meshopt:'556129b2279ff41cd92798406ddf6b20c37bf29b3b4bfc69a6bb80d0c03b25c8'
 }

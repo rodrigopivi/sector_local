@@ -14,7 +14,7 @@ import {packages} from './packages.mjs'
 
 const KINDS=/(\.d\.ts|\.ts|\.js|\.mjs|\.json|\.md)$/,CODE=/\.(ts|js|mjs)$/
 /** Streets, places, factions and story of the game, besides the words of boundaries.mjs. */
-const STORY=/sector zone|chachani|pichu|tuturutu|serenazgo|\bcupos?\b|bolognesi|ugarte|jerusal[eé]n|san agust[ií]n|san francisco|la marina|puente grau|cruz verde|\bzela\b|la compa[nñ][ií]a/i
+const STORY=/sectorlocal|chachani|pichu|tuturutu|serenazgo|\bcupos?\b|bolognesi|ugarte|jerusal[eé]n|san agust[ií]n|san francisco|la marina|puente grau|cruz verde|\bzela\b|la compa[nñ][ií]a/i
 const FORBIDDEN=[
   [/\b[A-Z]{2,5}_\d\d\b/,'names a card of the project'],
   [/\b(?:src\/generative|tasks|tests|tools|references|packages)\/\w/,'names a place of the repository'],

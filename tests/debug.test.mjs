@@ -23,7 +23,7 @@ await ssr.close()
 
 const BLOCKS=collisionLayout(LAYOUT.bays,LAYOUT.floor).blocks
 // A save of the older story (CORE_04). Nothing reads it any more, and the toolkit must leave it alone.
-const PLAYER_KEY='sector-zone-arequipa/progression',PLAYER_SAVE='{"schema":"sector-zone-arequipa/progression","version":1,"part":3,"inventory":["manuscript"],"seals":{"fountain":"held","arcades":"held","cathedral":"held"}}'
+const PLAYER_KEY='sectorlocal-arequipa/progression',PLAYER_SAVE='{"schema":"sectorlocal-arequipa/progression","version":1,"part":3,"inventory":["manuscript"],"seals":{"fountain":"held","arcades":"held","cathedral":"held"}}'
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<=tolerance,a+' vs '+b)
 const freePort=()=>new Promise((resolve,reject)=>{
   const s=listen().once('error',reject).listen(0,'127.0.0.1',()=>{const {port}=s.address();s.close(()=>resolve(port))})
@@ -275,7 +275,7 @@ for(const webgl of [false,true]){
     const {page,errors,api,where,moved}=await devSession(t,{webgl})
     const storage=()=>page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())+JSON.stringify(Object.entries(sessionStorage).sort()))
     const saved=await storage()
-    assert.match(saved,/"sector-zone-arequipa\/progression"/)
+    assert.match(saved,/"sectorlocal-arequipa\/progression"/)
     const state=await api('state')
     console.log('# backend',state.renderer.backend,'navigator.gpu',await page.evaluate(()=>!!navigator.gpu))
     assert.ok(['WebGPU','WebGL 2'].includes(state.renderer.backend))

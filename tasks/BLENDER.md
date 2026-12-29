@@ -1,6 +1,6 @@
 # Blender production workflow
 
-[Board](README.md) · [Roadmap](ROADMAP.md) · [Generative framework](GENERATIVE.md) · [Engine contract](SECTOR_ZONE.md#runtime-contract)
+[Board](README.md) · [Roadmap](ROADMAP.md) · [Generative framework](GENERATIVE.md) · [Engine contract](SECTORLOCAL.md#runtime-contract)
 
 **The [offline bootstrap](evidence/DCC_01/README.md) is verified on Apple silicon.** Production adoption awaits QA_32. The [exchange contract](../tools/blender/contract/README.md) is verified with the measured doorway. The [GLB round trip](evidence/DCC_03/README.md) is verified for this untextured fixture. The [offline material study](evidence/DCC_04/README.md) compares sillar, timber and iron separately. Keep ordinary development, CI for the game and static deployment independent of the authoring environment. The [existing head verifier](../tools/generative/heads/verify.mjs) demonstrates GLB inspection in tooling. It does not establish a production building loader.
 
@@ -10,10 +10,10 @@ Can a detailed San Francisco Church portal improve the pedestrian view enough to
 
 1. **Foundations.** DCC_01 pins the offline tools. DCC_02 defines exchange independently using an asymmetric door with a marked hinge. Agree on the fixture before exporting.
 2. **Prove the round trip.** DCC_03 exports and reads the fixture back in Three.js. DCC_04, DCC_05 and DCC_13 then cover materials, geometry and review automation in parallel. Serialize performance captures. The [matched door review](evidence/DCC_13/README.md) documents the capture and evidence checks for the next study.
-3. **One opt-in landmark study.** DCC_08 uses the accepted SZ_01 boundary. Try [the closed portal](evidence/DCC_08/README.md) with `?play&portal=study` and press O to compare. QA_32 independently compares both versions. A hold keeps the current portal as the default.
+3. **One opt-in landmark study.** DCC_08 uses the accepted SL_01 boundary. Try [the closed portal](evidence/DCC_08/README.md) with `?play&portal=study` and press O to compare. QA_32 independently compares both versions. A hold keeps the current portal as the default.
 4. **Expand only after approval.** DCC_06 supplies the architectural kit. DCC_07, DCC_09 and DCC_10 use it for streets, Cathedral details and Santa Catalina. DCC_11 and DCC_12 test whether the approved exchange process also works for characters and vehicles. Each new family needs its own evidence before shipping.
 
-All cards are optional for the campaign. QA_32 is mandatory for adopting this pipeline. The coordinator removes the explicit blockers on DCC_06, DCC_11 and DCC_12 only for approved uses. A completed review alone does not authorize deployment. Keep SZ_01 and GEN_34 on their current assignments.
+All cards are optional for the campaign. QA_32 is mandatory for adopting this pipeline. The coordinator removes the explicit blockers on DCC_06, DCC_11 and DCC_12 only for approved uses. A completed review alone does not authorize deployment. Keep SL_01 and GEN_34 on their current assignments.
 
 ## Order set by Rodrigo on 23 December 2026
 
@@ -35,7 +35,7 @@ The phone test of 24 December 2026 can change the order.
 | [DCC_05](done/DCC_05_VALIDATE_DETAIL_LEVELS_AND_COLLISION_PROXIES.md) | DCC_03, ENV_42 | Validate detail levels and collision proxies |
 | [DCC_06](done/DCC_06_BUILD_THE_AREQUIPA_ARCHITECTURAL_KIT.md) | QA_32, ENV_39 | Build the Arequipa architectural kit |
 | [DCC_07](todo/DCC_07_GENERATE_MODULAR_COLONIAL_FACADES.md) | DCC_06, GEN_13 | Generate modular colonial facades |
-| [DCC_08](done/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SZ_01 | Prototype the San Francisco church portal |
+| [DCC_08](done/DCC_08_PROTOTYPE_THE_SAN_FRANCISCO_CHURCH_PORTAL.md) | DCC_04, DCC_05, DCC_13, ENV_36, SL_01 | Prototype the San Francisco church portal |
 | [DCC_09](done/DCC_09_REFINE_CATHEDRAL_ARCHITECTURAL_DETAILS.md) | DCC_06, ENV_10, ENV_13 | Refine Cathedral architectural details |
 | [DCC_10](todo/DCC_10_BUILD_SANTA_CATALINA_CLOISTER_MODULES.md) | DCC_06, ENV_47, REF_07 | Build Santa Catalina cloister modules |
 | [DCC_11](todo/DCC_11_VERIFY_RIG_AND_ANIMATION_INTERCHANGE.md) | QA_32, GEN_39, GEN_41 | Verify rig and animation interchange |
@@ -55,7 +55,7 @@ The phone test of 24 December 2026 can change the order.
 | Bake | Material author | Preserve projecting relief, cutouts and silhouettes in geometry. Bake fine ornament and surface variation into tangent-space normals and material maps. Leave sun direction, rain, wet reflections and time of day to the game. |
 | Export | Offline build | Evaluate modifiers and node graphs. Export approved meshes and sockets to a local GLB candidate. Record material bindings, LODs, bounds and source identity separately. Inspect the result in Three.js. |
 | Validate and package | Asset validator and GEN_03 | Check budgets, rights, digests, structure and alignment before publishing a complete revision. Keep the last good revision available. Register an approved local resource key and resolve it through the existing catalog. |
-| Place and release | SZ_01 city adapter and GEN_05 | Resolve placement from installed anchors. Prepare off the interaction path, activate once and release owned resources on cancellation or exit. Restore the existing builder if preparation fails. |
+| Place and release | SL_01 city adapter and GEN_05 | Resolve placement from installed anchors. Prepare off the interaction path, activate once and release owned resources on cancellation or exit. Restore the existing builder if preparation fails. |
 
 ### Planned file boundaries
 

@@ -2,7 +2,7 @@
 
 25 December 2026. Before: `f3ceb58`. Laptop only (Apple M4 Max), in Node.
 
-**Verdict: it works, and nothing in the game uses it yet.** With the new options the search of GEN_51 finds the church door and the bench half a kilometre away, and it leaves the lawn aside. The four residents of the plaza pass no option and walk exactly as before. ENG_13 ended without a need for this, and the escort of SZ_06 is not designed. What the game gets today is a last step of a search that checks solids less often, with the same answers.
+**Verdict: it works, and nothing in the game uses it yet.** With the new options the search of GEN_51 finds the church door and the bench half a kilometre away, and it leaves the lawn aside. The four residents of the plaza pass no option and walk exactly as before. ENG_13 ended without a need for this, and the escort of SL_06 is not designed. What the game gets today is a last step of a search that checks solids less often, with the same answers.
 
 ## What changed
 

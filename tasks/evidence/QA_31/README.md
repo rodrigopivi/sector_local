@@ -1,6 +1,6 @@
 # QA_31 character and motion adoption
 
-2026-12-22 • Iris • measured at `0b42a6b`, which includes GEN_50. SZ_19 reached main later and is not in these figures
+2026-12-22 • Iris • measured at `0b42a6b`, which includes GEN_50. SL_19 reached main later and is not in these figures
 
 **Recommendation: PASS on laptop for greeting, normal walking and sitting.** They pass in headless Chrome and on a physical laptop, and GEN_50 fixed the memory defect found by the first pass of this review. **On phones, accepted by the owner without measurements.**
 

@@ -10,7 +10,7 @@
 
 ## What the story needs
 
-Read: the mission table, `SECTOR_ZONE.md`, and the cards SZ_04 to SZ_12, SZ_20, FX_02, FX_03, GEN_15 and GEN_16.
+Read: the mission table, `SECTORLOCAL.md`, and the cards SL_04 to SL_12, SL_20, FX_02, FX_03, GEN_15 and GEN_16.
 
 | Need | Where | What it takes |
 |---|---|---|

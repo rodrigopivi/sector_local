@@ -29,7 +29,7 @@
   - A failed mount after validation: the crowd data returns 404, so the keeper's shared assets never arrive.
 - **Behaviour:** every launch walks at the ordinary `?play` feet `[0, 0.055, 35]`, and holding W moves the player 1.36–1.44 m.
   - No conversation class, no open dialog. The prompt is the same as `?play` ("Explorar").
-  - No page errors. Saves are identical to `?play`, with the seeded progression and unrelated keys unchanged and no `sector-zone/pilot/*` key.
+  - No page errors. Saves are identical to `?play`, with the seeded progression and unrelated keys unchanged and no `sectorlocal/pilot/*` key.
 - **Requests:** exactly one pilot request (the failed pack), and none for the unknown name.
 - **Note:**
   - polite status;
@@ -105,8 +105,8 @@ Milliseconds to walking, or to a loaded tour (marked *tour*):
 - The earlier probe runs are scratch only and are not committed.
 
 ## Remaining limits
-- **Portales failed mount:** a failed mount keeps the pack's display stock seed on the shop frontage, because `plazaScene` builds before the mount. The seed is 7 for Mercaderes and night, which is the default parcel seed, so nothing changes. For Portales (seed 8) the frontage keeps the Portales stock after a failed mount. Undoing it needs a plaza rebuild or a frontage swap (GEN_32 and SZ_01 territory).
-- **Mount hang:** a mount that never settles (crowd assets that never load and never fail) still holds walking, as before. With `?pilot` the walk starts only after the crowd loads or fails. A timeout needs a cancel handle from `pilot.mount`, which is SZ_01's file.
+- **Portales failed mount:** a failed mount keeps the pack's display stock seed on the shop frontage, because `plazaScene` builds before the mount. The seed is 7 for Mercaderes and night, which is the default parcel seed, so nothing changes. For Portales (seed 8) the frontage keeps the Portales stock after a failed mount. Undoing it needs a plaza rebuild or a frontage swap (GEN_32 and SL_01 territory).
+- **Mount hang:** a mount that never settles (crowd assets that never load and never fail) still holds walking, as before. With `?pilot` the walk starts only after the crowd loads or fails. A timeout needs a cancel handle from `pilot.mount`, which is SL_01's file.
 - **Note position:** the note covers the upper centre of the view for 20 s unless dismissed. It does not cover the HUD buttons at the tested sizes; other aspect ratios were not checked.
 - **Coverage:** headless Chrome only. Screen reader announcement was checked through ARIA attributes, not with VoiceOver or NVDA.
-- **Coordination:** `src/main.ts` now imports `launchRecovery`. If SZ_01 changes the `pilot()` call site, the merge touches the same lines.
+- **Coordination:** `src/main.ts` now imports `launchRecovery`. If SL_01 changes the `pilot()` call site, the merge touches the same lines.
