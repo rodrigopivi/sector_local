@@ -155,7 +155,7 @@ test('Caminar accepts keyboard and touch, releases input and restores the guided
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
     if(touch)await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
-    await page.goto('http://127.0.0.1:'+site.httpServer.address().port+'/?walkAudit')
+    await page.goto('http://127.0.0.1:'+site.httpServer.address().port+'/?tour&walkAudit')
     if(touch){
       await page.waitForSelector('.rotate-device[open]')
       assert.equal(await page.locator('canvas[data-backend]').count(),0)

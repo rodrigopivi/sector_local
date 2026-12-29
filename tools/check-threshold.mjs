@@ -22,7 +22,7 @@ try{
       window.paint=()=>new Promise(resolve=>raf(resolve))
       window.requestAnimationFrame=fn=>raf(()=>fn(window.sim))
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?tour')
     await page.waitForSelector('canvas[data-backend]')
     const canvas=page.locator('canvas')
     const backend=await canvas.getAttribute('data-backend')

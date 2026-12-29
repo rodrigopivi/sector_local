@@ -12,7 +12,7 @@ test('plaza viewpoints and approaches', async t => {
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error'||/Invalid ShaderModule|Error while parsing|Invalid RenderPipeline/.test(m.text())) errors.push(m.text())})
-  await page.goto('http://127.0.0.1:'+server.httpServer.address().port)
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?tour')
   // A driver that does not know the shaders yet takes about 11 s alone (CORE_49), and other tests run beside this one.
   await page.waitForSelector('canvas[data-backend]',{timeout:60000})
   // Nothing is drawn before all is prepared (CORE_49). Two views chosen earlier than that gave the same picture.
