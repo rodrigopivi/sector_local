@@ -302,6 +302,7 @@ async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,
   let pacer=makePacer()
   touch.addEventListener('change',()=>{pacer=makePacer()})
   document.addEventListener('visibilitychange',()=>{pacer.reset();policy.reset()})
+  let inRing=false
   let pauseStart:number|undefined,pausedMs=0
   // Unlike the street meshes, each offscreen resident is independently
   // hidden. Submit one skin per frame and restore visibility synchronously.
@@ -346,6 +347,9 @@ async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,
     }
     const dt=document.hidden?undefined:pacer.step(ms)
     if(dt!==undefined) {
+      const fighting=session?.fight(dt,renderer)??false
+      if(fighting!==inRing){inRing=fighting;audio.pause(fighting);policy.reset()}
+      if(fighting){drawn();return}
       if(policy.observe(dt,!!walk.feet&&residents.ready&&data.paving==='high')){
         data.quality=policy.tier
         detailFor(policy.tier,touch.matches)

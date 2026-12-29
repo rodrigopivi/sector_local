@@ -3,6 +3,8 @@ import {mountPlaza,plazaObstacles,type News,type PlazaHost} from './cleanPlaza'
 import {text as tr} from '../../language'
 import {mountTakedown} from './takedown'
 import './opening.css'
+import {mountRing} from './ring'
+import type {Block} from '../../traversal'
 import {config,profile,saveKey} from '../../instances/opening'
 import {campaign} from '../../generative/mission/bridge'
 import {type CameraAccess,attach,capabilities} from '../../generative/capabilities'
@@ -14,16 +16,17 @@ import {mount} from '../../engine/scenes/mount'
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
 type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
 type Point={x:number,z:number}
-const ids=['M01','M02'] as const
+const ids=['M01','M02','M03'] as const
 
 export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:string|null,storage?:Storage,
   game=campaign(config,storage,undefined,saveKey)){
   const checkpoint=game.read()
   const completed=ids.filter(id=>checkpoint.completed.some(m=>m.id===id))
-  const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M01'
+  const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M03'
   const first=id==='M01'
   const anchor=first?start:{x:-1.5,z:-12} // Leave the runner’s start clear.
-  const zone=first?'plaza.admin':'fountain.north'
+  const third=id==='M03'
+  const zone=third?'courtyard':first?'plaza.admin':'fountain.north'
   const service=capabilities(profile,game.read,{
     climate:profile.climates['Bright Day']!,camera:'third',distance:3.5,cursor:true,
   })
@@ -33,6 +36,10 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     capture:()=>walk.beginAttempt(),
     apply:frame=>{
       if(!frame.weather)throw Error('Missing opening weather')
+      if(third){
+        if(frame.weather!=='Night')throw Error('Expected night courtyard')
+        return // The ring has its own lights and camera.
+      }
       restoreLight=lighting.opening(frame.weather)
     },
     restore:restoreWalk=>{
@@ -62,30 +69,47 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     try{
       const frame=lease.update({area:zone,paused:walk.paused,cinematic:false,aim:'third',
         moving:false,touch,reducedMotion,sheltered:false,lensClearance:3.6},0)
-      if(!frame?.actions.includes(first?'talk':'witness'))throw Error('Invalid opening trigger')
+      if(!frame?.actions.includes(third?'ring':first?'talk':'witness'))throw Error('Invalid opening trigger')
       cameraAccess=frame.cameraAccess
       active=true
       return true
     }catch(error){leave();throw error}
   }
-  return {get label(){return first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
+  return {get label(){return third?tr('Patio','Courtyard'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
-  if(session.id==='M02')return mount(scope=>mountTakedown(walk,session,host,scope))
-  let second:ReturnType<typeof mountTakedown>|undefined
-  // SL_29. M02 begins in the same scene, while the administrator and the clear plaza stay.
-  function onward(news:News){
-    const following=openingSession(walk,lighting,start,'M02',storage,session.game)
-    mount(scope=>mountTakedown(walk,following,host,scope,news,plazaObstacles))
-      .then(m=>{second=m.scene},error=>console.warn('M02',error))
-  }
-  const {scene:first,dispose}=await mount(scope=>mountPlaza(walk,session,host,scope,onward))
-  return {dispose,scene:{
-    get birds(){return first.birds},
-    update(dt:number,nearby:Threat|null){first.update(dt,nearby);second?.update(dt,nearby)},
-  }}
+  return mount(async scope=>{
+    let first:ReturnType<typeof mountPlaza>|undefined
+    let second:ReturnType<typeof mountTakedown>|undefined
+    let third:ReturnType<typeof mountRing>|undefined
+    // Each later encounter registers its own cleanup after the initial
+    // preparation has closed. All three belong to the same walk.
+    async function ring(blocks:readonly Block[]=[]){
+      const next=openingSession(walk,lighting,start,'M03',storage,session.game)
+      if(second&&walk.feet)Object.assign(next.anchor,{x:walk.feet.x,z:walk.feet.z})
+      third=(await mount(child=>mountRing(walk,next,host,child,blocks),scope.signal)).scene
+    }
+    async function onward(news?:News){
+      const next=openingSession(walk,lighting,start,'M02',storage,session.game)
+      second=(await mount(child=>mountTakedown(walk,next,host,child,news,first?plazaObstacles:[],
+        blocks=>void ring(blocks).catch(error=>console.warn('M03',error))),scope.signal)).scene
+    }
+    if(session.id==='M01')first=mountPlaza(walk,session,host,scope,
+      news=>void onward(news).catch(error=>console.warn('M02',error)))
+    else if(session.id==='M02')await onward()
+    else await ring()
+    return {
+      get birds(){return first?.birds},
+      update(dt:number,nearby:Threat|null){
+        first?.update(dt,nearby);second?.update(dt,nearby);third?.update()
+      },
+      fight(dt:number,renderer:Parameters<ReturnType<typeof mountRing>['fight']>[1]){
+        return third?.fight(dt,renderer)??false
+      },
+    }
+  })
 }
