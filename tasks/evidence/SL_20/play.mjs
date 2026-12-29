@@ -1,0 +1,50 @@
+// Plays M02 with real input in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h).
+// MODE=desktop|phone [SPRINT=0] [WAIT=1] [LOSE=1: stand still first, then try again] [WANT=en] [LEAVE=1] [REPLAY=1] node play.mjs
+import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
+import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
+const touch=process.env.MODE==='phone',name=(touch?'phone':'desktop')+(process.env.LOSE?'-lose':''),out='qa-output/play/',sprint=process.env.SPRINT!=='0';fs.mkdirSync(out,{recursive:true})
+const s=await preview({logLevel:'error',build:{outDir:'qa-output/dist-h'},preview:{host:'127.0.0.1',port:0}})
+const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio']})
+const errors=[],t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a);let code=0
+try{
+ const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}})
+ if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
+ const {cityId,version,seed}=data,m=data.missions[0]
+ await c.addInitScript(([key,v,en])=>{if(!localStorage.getItem(key))localStorage.setItem(key,v);if(en)localStorage.setItem('apu.walk.v1','{"language":"en"}')},['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed:[{id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}]}),process.env.WANT==='en'])
+ const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(q.type()==='error'||/M02|Campaña/.test(q.text()))log(q.text().slice(0,300))})
+ await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?campaign=opening&walkAudit&quality=${touch?'low':'high'}`)
+ const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:`${out}${name}-${n}.jpg`,type:'jpeg',quality:80})
+ const text=()=>p.locator('.brief').innerText().then(t=>t.replace(/\n+/g,' | ')),state=()=>p.getAttribute('.takedown','data-state')
+ const press=(key,sel)=>touch?p.locator(sel).tap():p.keyboard.press(key)
+ await p.waitForSelector('.takedown[data-state=offer] .accept:enabled');await wait(1500);log(await text());await shot('1-offer')
+ const box=touch&&await p.locator('.pad').boundingBox();let held=new Set(),stick=false
+ const touchTo=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]})
+ async function go(x,z){
+  if(touch){const cx=box.x+box.width/2,cy=box.y+box.height/2,r=sprint?64:48;if(!stick){await touchTo('touchStart',cx,cy);stick=true}await touchTo('touchMove',cx+x*r,cy-z*r);return}
+  const want=new Set();if(z>.38)want.add('w');if(z<-.38)want.add('s');if(x>.38)want.add('d');if(x<-.38)want.add('a');if(sprint)want.add('Shift')
+  for(const k of held)if(!want.has(k))await p.keyboard.up(k);for(const k of want)if(!held.has(k))await p.keyboard.down(k);held=want}
+ async function stop(){if(stick){await touchTo('touchEnd');stick=false}for(const k of held)await p.keyboard.up(k);held=new Set()}
+ const st=()=>p.evaluate(()=>{const g=window.__game,e=g.camera.matrixWorld.elements,q=g.residents.guests[1];return {f:JSON.parse(document.querySelector('.walk-toggle').dataset.feet),d:[-e[8],-e[10]],t:[q.x,q.z],speed:q.speed,can:!document.querySelector('.takedown .shoot').hidden}})
+ if(process.env.LOSE){await press('e','.accept');const t=Date.now();let k=0
+  while(await state()==='active'&&Date.now()-t<60000){await wait(1000);if(++k===8)await shot('0-idle')}
+  log('lost after',(Date.now()-t)/1000,await state(),await text());await shot('0-lost')}
+ // LEAVE=1: quit during the chase, begin again and pause for five seconds.
+ if(process.env.LEAVE){const far=()=>p.evaluate(()=>+document.querySelector('.takedown strong').textContent.match(/\d+/)?.[0]),feet=async()=>(await st()).f.map(v=>v.toFixed(1)).join()
+  await press('e','.accept');await wait(4500);log('chase',await text());await press('q','.decline');await wait(400);log('left',await state(),await feet())
+  await press('e','.accept');await wait(3300);await p.keyboard.press('p');await wait(300);const a=await far();await wait(5000);const z=await far();await p.keyboard.press('p');await wait(250);log('pause',a,z,'after',await far(),await state())
+  await press('q','.decline');await wait(400);await press('q','.decline');await wait(300);log('not now',await state(),await text());await press('e','.accept');await wait(300);log('asked again',await state())}
+ await press('e','.accept');await wait(900);await shot('2-approach');log(await text());await wait(900);await shot('3-theft');log(await text())
+ const begun=Date.now(),way=[];let i=0,n=0,shots=0
+ await wait(+(process.env.WAIT??.4)*1000)
+ while(Date.now()-begun<80000){const {f,d,t,can}=await st();way.push(t)
+  if(can){await stop();await press('e','.shoot');await wait(120);if(/Recoge|Bolso|bag|tienes/i.test(await text()))break;continue}
+  while(i<way.length-1&&Math.hypot(way[i][0]-f[0],way[i][1]-f[2])<1.3)i++
+  const near=Math.hypot(t[0]-f[0],t[1]-f[2])<4,[x,z]=near?t:way[i],dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d),fx=d[0]/h,fz=d[1]/h
+  await go((dx*-fz+dz*fx)/l,(dx*fx+dz*fz)/l);if(++n%45===0&&shots<5){log(await text(),'feet',f.map(v=>v.toFixed(1)).join());await shot('4-chase'+shots++)}await wait(15)}
+ await stop();log('caught after',((Date.now()-begun)/1000).toFixed(1)+' s',await text());await wait(500);await shot('5-stopped')
+ for(let k=0;k<60&&(await st()).can===false;k++){const {f,d,t}=await st(),dx=t[0]-f[0],dz=t[1]-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d);await go((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);await wait(30)}
+ await stop();await press('e','.shoot');await wait(300);log(await text());await shot('6-recovered');await wait(3200);log(await state(),await text(),(await st()).f.map(v=>v.toFixed(1)).join());await shot('7-done')
+ log('save',await p.evaluate(()=>JSON.parse(localStorage['sectorlocal.campaign.v1.arequipa']).completed.map(q=>q.id+(q.clean?' clean':'')).join()))
+ if(process.env.REPLAY){await p.locator('.decline').click();await p.waitForSelector('.takedown[data-state=offer] .accept:enabled');log('replay',p.url().split('?')[1],await text());throw Error('end of the replay check')}
+ await press('e','.accept');await wait(800);log('free','card gone',await p.locator('.takedown').count()===0,'walking',await p.evaluate(()=>document.body.classList.contains('walking')));await shot('8-free')
+}catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{log('errors',errors.length);await b.close();await s.close();process.exit(code)}

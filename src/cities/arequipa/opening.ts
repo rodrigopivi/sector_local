@@ -1,15 +1,13 @@
-import {interactionRadius,waypoint} from './waypoint'
+import {interactionRadius} from './waypoint'
 import {mountPlaza,type PlazaHost} from './cleanPlaza'
-import type {Threat} from '../../pigeons'
+import {mountTakedown} from './takedown'
 import './opening.css'
 import {config,profile,saveKey} from '../../instances/opening'
 import {campaign} from '../../generative/mission/bridge'
 import {type CameraAccess,attach,capabilities} from '../../generative/capabilities'
-import {text} from '../../language'
 import type {setupWalk} from '../../walk'
 import type {lightPlaza} from '../../lighting'
 import {mount} from '../../engine/scenes/mount'
-import type {Preparation} from 'gen-core'
 
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
 type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
@@ -73,79 +71,7 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
   const opening=await mount(scope=>session.id==='M01'?
-    mountPlaza(walk,session,host,scope,()=>void opening.dispose()):mountPreview(walk,session,host,scope))
+    mountPlaza(walk,session,host,scope,()=>void opening.dispose()):
+    mountTakedown(walk,session,host,scope,()=>void opening.dispose()))
   return opening
-}
-
-function mountPreview(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,scope:Preparation){
-  const {id,anchor,completed,checkpoint}=session
-  const pin=waypoint(host.scene,host.camera,session)
-  scope.defer(pin.dispose)
-  const replay=completed.includes(id)
-  const touch=matchMedia('(pointer: coarse)'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  const card=document.createElement('section')
-  card.className='opening'
-  card.innerHTML=`<div class="opening-info">
-    <small></small><strong></strong><span role="status"></span>
-    </div><button type="button"></button>`
-  const label=card.querySelector('small')!,title=card.querySelector('strong')!
-  const status=card.querySelector('span')!,button=card.querySelector('button')!
-  let error=false,last=''
-  function draw(){
-    const active=session.active
-    const near=!active&&session.near()
-    const distance=active||near?0:Math.ceil(session.distance())
-    const key=[active,near,distance,error,document.documentElement.lang,touch.matches].join('/')
-    if(last===key)return
-    last=key
-    document.body.classList.toggle('opening-active',active)
-    const save=checkpoint.status==='saved'?text('Guardado local','Local save'):
-      checkpoint.status==='protected'?text('Partida protegida · Solo sesión','Save protected · Session only'):
-      text('Solo esta sesión','Session only')
-    const mode=replay?text('Repetición','Replay'):text('Campaña','Campaign')
-    label.textContent=(active?text('Vista previa','Preview'):mode)+'  /  '+id+'   ·   '+save
-    title.textContent=text('Atrapa al carterista','Tourist Takedown')
-    const goal=text('Próximamente podrás perseguir al carterista y recuperar el bolso.','Coming soon · Chase the pickpocket and recover the bag.')
-    card.setAttribute('aria-label',title.textContent)
-    status.textContent=error?text('No se pudo iniciar.','Could not start.'):
-      active||near?goal:
-      text('Norte de la pileta','North of the fountain')+
-      (Number.isFinite(distance)?' · '+distance+' m':'')
-    button.disabled=!active&&!near
-    const keyHint=touch.matches?'':active?'Q · ':'E · '
-    button.textContent=keyHint+(active?text('Salir','Leave'):text('Vista previa','Preview'))
-  }
-  function leave(){
-    session.leave()
-    draw()
-  }
-  function enter(){
-    if(session.active)return false
-    if(!session.near())return false
-    try{
-      error=false
-      session.enter(touch.matches,reduced.matches)
-    }catch(e){error=true;console.warn('Campaña',e)}
-    draw()
-    return true
-  }
-  button.onclick=()=>{
-    button.blur()
-    if(walk.paused||!walk.feet)return
-    if(session.active)leave()
-    else enter()
-  }
-  scope.defer(walk.install({spawn:anchor,obstacles:[],prompt:()=>'',interact:enter,leave,cameraAccess:()=>session.cameraAccess,onFootOnly:()=>session.active}))
-  scope.defer(()=>{
-    leave()
-    document.body.classList.remove('opening-active')
-  })
-  window.addEventListener('keydown',e=>{
-    if(e.code==='KeyQ'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&session.active&&!walk.paused)leave()
-  },{signal:scope.signal})
-  document.body.append(card)
-  scope.defer(()=>card.remove())
-  document.addEventListener('game-language',draw,{signal:scope.signal})
-  draw()
-  return {birds:undefined,update:(_dt:number,_nearby:Threat|null)=>{pin.update(walk.feet,walk.paused);draw()}}
 }

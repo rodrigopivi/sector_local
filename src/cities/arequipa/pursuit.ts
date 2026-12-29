@@ -72,7 +72,8 @@ function clear(a:Point,b:Point,blocks:Block[]){
   return n===0||clearance(a,dx/n,dz/n,n,Math.min(a.y,b.y)+1,blocks)>=n
 }
 
-export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial){
+/** `pace` scales the top speed of the runner by the metres run, so that a mission can tire them (SL_20). */
+export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace:(distance:number)=>number=()=>1){
   const rules={...settings}
   if(Object.keys(pursuitTrial).some(k=>{
     const v=rules[k as keyof Rules]
@@ -134,7 +135,7 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial){
       const remaining=next-distance
       let step=Math.min(span-elapsed,1/60)
       const brake=Math.sqrt(rules.cornerSpeed**2+2*rules.acceleration*remaining)
-      const cap=Math.min(rules.speed,Math.max(rules.cornerSpeed,brake-rules.acceleration*step))
+      const cap=Math.min(rules.speed*pace(distance),Math.max(rules.cornerSpeed,brake-rules.acceleration*step))
       const delta=Math.max(-rules.acceleration*step,Math.min(rules.acceleration*step,cap-speed))
       const mean=speed+delta/2
       let dest=Math.min(next,distance+mean*step)
