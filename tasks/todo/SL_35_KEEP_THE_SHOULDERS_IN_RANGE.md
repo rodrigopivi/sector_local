@@ -1,0 +1,21 @@
+# SL_35 — Keep the shoulders in range
+
+Milestone: B1
+Depends on: SL_34
+Priority: required
+Owner: unassigned
+Writes: src/cities/arequipa/ring, tests/sl_33.test.mjs, tasks/evidence/SL_33
+Blocked by: none
+
+## Outcome
+
+After SL_34 Rodrigo still saw an arm bend backwards as if dislocated in the crouched kick. The elbow was measured, but not how far the whole arm goes behind the body.
+
+## Acceptance
+
+- [ ] No arm goes further behind the chest than a shoulder allows, in any blow or reaction, on either side, at any tick. A test measures it.
+- [ ] The crouched kick is seen frame by frame, near, for both fighters. Run the [checks for one card](../../AGENTS.md#tests).
+
+## Evidence and handoff
+
+Pending.
