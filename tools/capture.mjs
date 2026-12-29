@@ -186,7 +186,7 @@ async function main() {
         await page.clock.setFixedTime(new Date(epoch))
         await page.addInitScript(freeze, seed)
         for (const [query, poses] of routes) {
-          if (query !== 'lighting') await page.goto(url + query)
+          if (query !== 'lighting') await page.goto(url + (query || '?tour'))
           await page.waitForSelector('canvas[data-backend]')
           // The first playable frame can precede the streamed crowd. Keep
           // the scene clock frozen until all resident meshes and atlases exist.

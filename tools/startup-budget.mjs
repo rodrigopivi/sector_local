@@ -444,7 +444,7 @@ async function main() {
   await stat(join(root, 'index.html'))
   const dist = await distribution(root)
   const server = await preview({ logLevel: 'warn', build: { outDir: root }, preview: { host: '127.0.0.1', port: 0 } })
-  const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
+  const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/?tour'
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
   const runs = []
   try {

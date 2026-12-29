@@ -62,7 +62,7 @@ try{
     if(mode==='fallback')await r.abort()
     else await r.continue()
   })
-  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?sceneryAudit'+(bays?'&arcadeDepth':'')+(walk?'&rainAudit':'')+'&quality='+(mode==='low'?'low':'high'))
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?tour&sceneryAudit'+(bays?'&arcadeDepth':'')+(walk?'&rainAudit':'')+'&quality='+(mode==='low'?'low':'high'))
   const canvas=page.locator('canvas[data-backend]')
   await canvas.waitFor({timeout:60000})
   assert.equal(await canvas.getAttribute('data-backend'),webgl?'WebGL 2':'WebGPU')

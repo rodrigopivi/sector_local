@@ -7,9 +7,9 @@ import data from '../content/scenarios/arequipa.json' with {type:'json'}
 import manifest from '../content/cities/arequipa/manifest.json' with {type:'json'}
 
 const select=(query,fixtures=new Map())=>selectInstance(new URLSearchParams(query),fixtures)
-test('old URLs and the named instance select the same modes',()=>{
+test('the plain address starts the game, and old URLs and the named instance select the same modes',()=>{
   for(const prefix of ['','city=arequipa&','instance=sectorlocal-arequipa&game=sectorlocal&']){
-    for(const [query,mode] of [['','tour'],['play','walk'],['campaign=opening','opening'],['play&campaign=opening&replay=M01','opening']]){
+    for(const [query,mode] of [['','opening'],['quality=low','opening'],['tour','tour'],['tour&quality=low','tour'],['play','walk'],['campaign=opening','opening'],['play&campaign=opening&replay=M01','opening']]){
       const chosen=select(prefix+query)
       assert.equal(chosen.id,'arequipa')
       assert.equal(chosen.mode,mode)

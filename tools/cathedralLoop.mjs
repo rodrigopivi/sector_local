@@ -603,7 +603,7 @@ async function roofs(browser,createServer,result){
     await dev.listen()
     for(const [name,fallback] of [['webgpu',false],['webgl2',true]]){
       const errors=[]
-      const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?quality=high',errors})
+      const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?tour&quality=high',errors})
       await page.waitForFunction(()=>window.__camera,null,{timeout:60000})
       const record=result[variant+'-'+name+'-roofs']={backend:await page.locator('canvas').getAttribute('data-backend'),errors,views:{}}
       for(const r of ROOFS){
@@ -636,7 +636,7 @@ async function views(){
     await roofs(browser,createServer,result)
     for(const [name,fallback] of [['webgpu',false],['webgl2',true]])for(const quality of ['high','low']){
       const errors=[]
-      const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?quality='+quality,errors})
+      const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?tour&quality='+quality,errors})
       await page.waitForFunction(()=>window.__camera,null,{timeout:60000})
       const phase=async i=>{
         await page.locator('.lighting button').nth(i).click()
@@ -683,7 +683,7 @@ async function hitch(){
   try{
     for(const [name,fallback] of [['webgpu',false],['webgl2',true]])for(const order of [['gate','gate'],['lane','gate','gate']])for(const trial of [1,2]){
       const errors=[]
-      const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?quality=high',errors})
+      const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?tour&quality=high',errors})
       await page.waitForFunction(()=>window.__camera,null,{timeout:60000})
       await sleep(2000)
       const steps=[]
@@ -717,7 +717,7 @@ async function compare(){
       const {server,url}=await serve(BUILDS+variant)
       for(const [config,fallback,touch,quality] of [['webgpu-high',false,false,'high'],['webgl2-high',true,false,'high'],['webgpu-low',false,false,'low'],['webgl2-low',true,false,'low'],['touch-webgl2-low',true,true,'low']]){
         const errors=[],t=Date.now()
-        const page=await openPage(browser,{touch,fallback,url:url+'?quality='+quality,errors})
+        const page=await openPage(browser,{touch,fallback,url:url+'?tour&quality='+quality,errors})
         const ready=Date.now()-t
         const options=await page.$$eval('nav select option',o=>o.map(x=>x.textContent))
         const run={variant:variant==='dist'?'branch':'base',config,ready,phases:{}}

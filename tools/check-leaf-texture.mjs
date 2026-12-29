@@ -303,7 +303,7 @@ async function framePage(browser, url, { webgl, swap }) {
   await tab.addInitScript(freeze, { webgl })
   const frames = []
   try {
-    await tab.goto(url + '?rainAudit')
+    await tab.goto(url + '?tour&rainAudit')
     await tab.waitForSelector('canvas[data-backend]', { timeout: 120000 })
     const backend = await tab.locator('canvas').getAttribute('data-backend')
     const leafCanvas = await tab.evaluate(async () => Promise.all(window.__canvases.filter(c => c.width === 256 && c.height === 256).map(async c => {

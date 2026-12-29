@@ -70,7 +70,7 @@ try{
       window.paint=()=>new Promise(resolve=>raf(resolve))
       window.requestAnimationFrame=fn=>raf(()=>fn(window.sim))
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?rainAudit')
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/?tour&rainAudit')
     await page.waitForSelector('canvas[data-backend]')
     const canvas=page.locator('canvas'),button=page.locator('.weather')
     const backend=await canvas.getAttribute('data-backend')

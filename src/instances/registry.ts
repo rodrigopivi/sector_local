@@ -38,7 +38,8 @@ export function selectInstance(params:URLSearchParams,fixtures:ReadonlyMap<strin
   const selected=approved.get(instance??current.id)
   if(!selected||game!==null&&game!==selected.game||city!==null&&city!==selected.city.id||
     campaign!==null&&campaign!==selected.campaign)throw Error('Unsupported instance selection')
-  const mode:Mode=campaign!==null?'opening':params.has('play')?'walk':'tour'
+  // SL_31. The plain address is the game. The guided tour and the free walk are asked for.
+  const mode:Mode=campaign!==null?'opening':params.has('play')?'walk':params.has('tour')?'tour':'opening'
   const load:CityLoader=async()=>{
     const entry=await selected.load(mode)
     checkCity(selected.city,entry.catalog)
