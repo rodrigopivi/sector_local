@@ -20,6 +20,8 @@ On Normal, mashing any one button wins fewer than 6 of 10. `tests/sl_33.test.mjs
 
 SL_34 made the elbow follow the hand. That was not enough: in the kicks the shoulder turned forwards while the hand stayed behind, so the arm still looked dislocated. SL_35 keeps the hand in front of the chest and the upper arm within some 45 degrees behind it. A test measures both at every tick of every blow and reaction, on both sides. [The kicks, tick by tick](kicks.jpg), made by `frames.mjs`.
 
+SL_37 corrected the legs. The knee always pointed forwards, so a raised leg turned it over by up to 178 degrees, mostly in the second of two kicks. A raised leg now carries its knee along. The test covers every blow, every reaction and every chain of two blows, and it fails with the earlier code. [Two kicks in a row, the second tick by tick](two-kicks.jpg).
+
 ## Played
 
 `play.mjs` with real keys and touches, on the development server:
