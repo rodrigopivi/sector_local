@@ -1,7 +1,7 @@
 # SZ_03 — Play the plaza opening
 
 Milestone: A3
-Depends on: UI_03, GEN_20, SZ_02, CORE_05, SZ_14, SZ_20, SZ_24
+Depends on: UI_03, GEN_20, SZ_02, CORE_05, SZ_14, SZ_20, SZ_24, SZ_25
 Priority: required
 Owner: unassigned
 Writes: unplanned
