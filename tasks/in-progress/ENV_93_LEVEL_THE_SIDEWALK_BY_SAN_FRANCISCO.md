@@ -4,7 +4,7 @@ Milestone: A3
 Depends on: ENV_89
 Priority: optional
 Owner: claude
-Writes: src/elevations.ts, src/terraces.ts, src/sanFrancisco/contracts.ts, tests/elevations.test.mjs, tests/geo_05.test.mjs, tests/env_93.test.mjs, tasks/evidence/ENV_93
+Writes: src/elevations.ts, src/terraces.ts, src/sanFrancisco/contracts.ts, src/sanFrancisco/route.ts, tests/elevations.test.mjs, tests/geo_05.test.mjs, tests/env_93.test.mjs, tasks/evidence/ENV_93
 Blocked by: none
 
 ## Outcome
