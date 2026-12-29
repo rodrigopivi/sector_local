@@ -59,7 +59,7 @@ function handbag(){
 }
 
 // SL_20. M02: a thief takes the bag of a tourist beside the fountain. Run after them, stop them and bring the bag back.
-export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,news?:News,standing:readonly Block[]=[]){
+export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,news?:News,standing:readonly Block[]=[],onward?:(blocks:readonly Block[])=>void){
   const {camera,scene,residents}=host,{game,service,anchor}=session
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const pin=waypoint(scene,camera,session)
@@ -264,7 +264,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     act.textContent=key+(step==='stopped'?tr('Recoger','Pick up'):tr('Atrapar','Catch'))
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!done&&(!near||!ready())
-    accept.textContent=key+(done?tr('Seguir paseando','Keep exploring'):state==='away'?tr('Hablar','Talk'):lost?tr('Intentar otra vez','Try again'):tr('Ayudar','Help'))
+    accept.textContent=key+(done?tr('M03 · Ir al patio','M03 · Go to courtyard'):state==='away'?tr('Hablar','Talk'):lost?tr('Intentar otra vez','Try again'):tr('Ayudar','Help'))
     decline.hidden=state==='away'||back
     decline.textContent=(touch.matches||!active?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
     label.textContent=fresh?tr('Misión 1 completa','Mission 1 complete')+'  ·  '+save:tr('Misión 2','Mission 2')+'  /  '+(replay?tr('Repetición','Replay'):tr('Plaza y portales','Plaza and arcades'))+'  ·  '+save
@@ -300,6 +300,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       hud.hidden=true
       pin.update(undefined)
       mark.update(undefined)
+      onward?.(obstacles)
       return true
     }
     if(declined&&session.near()){declined=false;draw();return true}
@@ -317,7 +318,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   accept.onclick=()=>{accept.blur();interact()}
   act.onclick=()=>{act.blur();interact()}
   decline.onclick=()=>{decline.blur();cancel()}
-  preparation.defer(walk.install({spawn:anchor,obstacles:[...standing,{x:tourist.x,z:tourist.z,w:.24,d:.24,c:1,s:0,top:1.8}],prompt:()=>'',interact,leave:()=>leave(),
+  const obstacles=[...standing,{x:tourist.x,z:tourist.z,w:.24,d:.24,c:1,s:0,top:1.8}]
+  preparation.defer(walk.install({spawn:anchor,obstacles,prompt:()=>'',interact,leave:()=>leave(),
     cameraAccess:()=>'none',onFootOnly:()=>session.active}))
   preparation.defer(()=>leave())
   const {signal}=preparation
@@ -329,7 +331,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   draw()
   let elapsed=0
   function update(dt:number,_nearby:Threat|null){
-    if(signal.aborted)return
+    if(signal.aborted||over)return
     if(told>0&&!walk.paused&&(told-=dt)<=0)draw()
     if(!over)pin.update(walk.feet,done||walk.paused||step==='return')
     // The waypoint hides while its session is active, so this one takes over.

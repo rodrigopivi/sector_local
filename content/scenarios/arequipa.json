@@ -126,9 +126,8 @@
         "cash"
       ],
       "requires": [],
-      "triggerZone": "study.M03",
-      "objectiveType": "SEQUENCE",
-      "bonus": "cleanShotCash"
+      "triggerZone": "courtyard",
+      "objectiveType": "SEQUENCE"
     },
     {
       "id": "M04",

@@ -1,0 +1,36 @@
+.in-ring> :not(canvas,.ring-ui,dialog){visibility:hidden!important}
+.ring-ui{color:#fff6e7;font:600 15px/1.35 system-ui;--gold:#ffce74}
+.ring-ui [hidden],.ring-ui:not(.playing) :is(.moves,.score,.call),.ring-ui.away :is(p,h2,small,.out){display:none}
+.in-ring .ring-ui{position:fixed;inset:0;z-index:300;touch-action:none;user-select:none;background:linear-gradient(#07132299,transparent 25%,transparent 70%,#071322c9)}
+.ring-ui button{background:#152435f5;color:inherit;border:1px solid #fce3bd73;border-radius:10px;min-height:46px;font:inherit;padding:0 16px;cursor:pointer;touch-action:manipulation}
+.ring-ui button:enabled:is(:active,:hover){border-color:white}
+.ring-ui button:disabled{opacity:.6}
+.ring-ui .offer{position:fixed;z-index:40;top:14%;left:3%;width:min(370px,85vw);padding:20px;background:#101e2eed;border:1px solid #ffe0ad66;border-radius:16px;box-shadow:0 12px 40px #01081255}
+.ring-ui.away .offer{width:auto;padding:0}
+.in-ring .offer{top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring-ui small{letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
+.ring-ui h2{font:normal 26px Georgia;margin:10px 0}
+.ring-ui p{font-weight:400;margin:12px 0 18px}
+.ring-ui .go,.ring-ui[data-cue=guard] .moves :nth-child(2),.ring-ui[data-cue=slip] .moves :last-child,.ring-ui[data-cue=jab] .moves :first-child{background:var(--gold);color:#131f30}
+.ring-ui .go{margin-right:6px}
+.ring-ui .score,.ring-ui .moves,.ring-ui .call{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center}
+.ring-ui .score{top:3%;width:min(88%,850px)}
+.ring-ui .score>div{flex:1;text-shadow:0 1px 4px black}
+.ring-ui .score>div:last-child{text-align:right}
+.ring-ui meter{display:block;width:100%;height:21px}
+.ring-ui meter::-webkit-meter-bar{border:none;background:#0c192a}
+.ring-ui meter::-webkit-meter-optimum-value{background:#62dec3}
+.ring-ui .score>div:last-child meter::-webkit-meter-optimum-value{background:#ff8267}
+.ring-ui .moves{bottom:4%}
+.ring-ui .moves button{min-width:clamp(120px,19vw,185px);height:clamp(46px,8vh,64px)}
+.ring-ui .call{top:14%;background:#0e1b2deb;padding:7px 14px;border-radius:9px;flex-direction:column;gap:4px;min-width:210px;font-size:clamp(15px,2.5vh,22px);white-space:nowrap}
+.ring-ui .call>div{position:relative;height:6px;width:100%;background:linear-gradient(to right,#637387 58%,#df9c34 58%)}
+.ring-ui .call i{position:absolute;background:white;width:5px;top:-3px;bottom:-3px}
+@media(max-height:530px){
+  .ring-ui .score{width:94%;top:1.5%}
+  .ring-ui .score>div{max-width:30%}
+  .ring-ui .score{justify-content:space-between}
+  .ring-ui .call{top:15%;padding:4px 12px}
+  .ring-ui .moves{bottom:2%}
+  .ring-ui .offer{padding:12px;font-size:14px}
+}
