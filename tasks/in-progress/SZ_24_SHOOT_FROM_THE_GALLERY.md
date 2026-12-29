@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SZ_23
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/cleanPlaza.ts, src/cities/arequipa/gallery.ts, src/cities/arequipa/pellets.ts, src/cities/arequipa/flock.ts, src/cities/arequipa/sightlines.ts, src/cities/arequipa/opening.ts, src/cities/arequipa/opening.css, src/cities/arequipa/waypoint.ts, src/airRifle.ts, src/aimCamera.ts, src/walk.ts, src/pigeons.ts, src/style.css, src/feathers.ts, content/scenarios/arequipa.json, content/cities/arequipa/profiles/campaign.json, GAME_DESIGN_PLAN.md, tests/sz_16.test.mjs, tests/sz_18.test.mjs, tests/sz_19.test.mjs, tests/sz_21.test.mjs, tests/sz_22.test.mjs, tests/sz_23.test.mjs, tests/sz_24.test.mjs, tests/pigeons.test.mjs, tasks/evidence/SZ_24
 Blocked by: none
 
