@@ -20,6 +20,7 @@ import { moralTraffic } from '../../sanFrancisco/traffic'
 import { pedestrians } from '../../pedestrians'
 
 import {installed} from './browserCity'
+import {minimap} from './minimap'
 import { arrive, prepareTraffic, streetWarmup } from '../../gradualDraws'
 import { handOver } from '../../residents/atlas'
 import type {CityContext,CityEntry} from '../../generative/city/start'
@@ -186,6 +187,7 @@ async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,
     }
     await lighting.waitForPipeline(root,passes)
   }
+  const map=minimap(camera)
   const policy=qualityPolicy(walk.quality,touch.matches)
   data.quality=policy.tier
   detailFor(policy.tier,touch.matches)
@@ -372,6 +374,7 @@ async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,
         try{streaming.update(dt,walk.feet??null)}
         catch(error){console.warn('Memoria de las calles',error);data.sectors='failed';streaming=undefined}
       }
+      map.update(walk.feet)
       lighting.render(moved?'moving':false)
       drawn()
       // Tour presets can jump directly into a draw whose WebGPU pipeline is

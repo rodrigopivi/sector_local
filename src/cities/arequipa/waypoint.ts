@@ -1,5 +1,6 @@
 import {DoubleSide,Mesh,MeshBasicMaterial,RingGeometry,Vector3,type PerspectiveCamera,type Scene} from 'three/webgpu'
 import {PAVING} from '../../pigeons'
+import {marks} from './minimap'
 
 export const interactionRadius=2
 type Point={x:number,z:number}
@@ -29,7 +30,8 @@ export function waypoint(scene:Scene,camera:PerspectiveCamera,session:Session){
   function update(feet:Point|undefined,hide=false){
     ring.visible=!!feet&&!hide&&!session.active
     tag.hidden=!ring.visible
-    if(!feet||!ring.visible)return
+    if(!feet||!ring.visible){marks.delete(ring);return}
+    marks.set(ring,session.anchor)
     const {anchor}=session,floor=anchor.y??PAVING
     ring.position.set(anchor.x,floor+.018,anchor.z)
     const arrived=session.near()
@@ -48,5 +50,5 @@ export function waypoint(scene:Scene,camera:PerspectiveCamera,session:Session){
     tag.style.left=(outside?50:x)+'%'
     tag.style.top=(outside?22:y)+'%'
   }
-  return {update,dispose(){tag.remove();ring.removeFromParent();ring.geometry.dispose();material.dispose()}}
+  return {update,dispose(){marks.delete(ring);tag.remove();ring.removeFromParent();ring.geometry.dispose();material.dispose()}}
 }

@@ -1,0 +1,32 @@
+/* UI_04. The round map. On a computer it is below the pause button, on a phone above the walking circle. */
+.minimap{
+  --size:156px;position:fixed;top:78px;right:24px;width:var(--size);height:var(--size);box-sizing:border-box;
+  border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px #102331,0 0 0 4px #ffda9e99,0 4px 16px #0618284d
+}
+.minimap[hidden],body:not(.walking) .minimap,:is(.conversation,.scoped) .minimap{display:none}
+.minimap .ground{position:absolute;inset:0;overflow:hidden;border-radius:50%;background:#203442}
+.minimap img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:0 0;will-change:transform}
+.minimap i{position:absolute;inset:0}
+.minimap .you::before{
+  content:"";position:absolute;left:50%;top:50%;width:16px;height:20px;margin:-11px 0 0 -8px;
+  background:#d3401f;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)
+}
+.minimap .you::after{
+  content:"";position:absolute;z-index:-1;left:50%;top:50%;width:22px;height:27px;margin:-15px 0 0 -11px;
+  background:#fff;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)
+}
+.minimap .you{isolation:isolate;z-index:1}
+.minimap .goal::before{
+  content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;box-sizing:border-box;margin:-7px 0 0 -7px;
+  border-radius:50%;background:#ffbe47;border:2px solid #102331;box-shadow:0 0 0 1.5px #fff
+}
+.minimap b{
+  position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:19px;height:19px;border-radius:50%;
+  background:#102331;color:#ffda9e;font:700 11px/19px system-ui;text-align:center
+}
+@media(max-width:870px){.minimap{--size:120px}}
+@media(max-width:620px){.minimap{top:124px}}
+@media(pointer:coarse){
+  .minimap{--size:104px;top:72px;right:auto;left:max(20px,env(safe-area-inset-left))}
+}
+@media(max-height:360px) and (pointer:coarse){.minimap{--size:84px;top:66px}}
