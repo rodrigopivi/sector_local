@@ -89,7 +89,7 @@ async function capture(fallback,extra=false){
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
     await page.addInitScript(instrument,fallback)
     await page.addInitScript(()=>{let n=33;Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)})
-    await page.goto(dev.resolvedUrls.local[0]+'?quality=low')
+    await page.goto(dev.resolvedUrls.local[0]+'?tour&quality=low')
     await page.waitForFunction(()=>window.__camera && document.querySelector('canvas').dataset.residents==='ready')
     await page.addStyleTag({content:'body > :not(canvas){opacity:0!important}'})
     const backend=await page.locator('canvas').getAttribute('data-backend')
@@ -131,7 +131,7 @@ async function compare(){
       try{
         for(const fallback of [false,true])for(const quality of ['high','low']){
           const errors=[],start=Date.now()
-          const page=await openPage(browser,{touch:false,fallback,url:url+'?quality='+quality,errors})
+          const page=await openPage(browser,{touch:false,fallback,url:url+'?tour&quality='+quality,errors})
           const backend=await page.locator('canvas').getAttribute('data-backend')
           if(backend!==(fallback?'WebGL 2':'WebGPU'))throw Error(backend)
           await page.waitForFunction(()=>document.querySelector('canvas').dataset.residents==='ready',null,{timeout:120000})
@@ -186,7 +186,7 @@ async function reveal(){
           }
         }
       })
-      await page.goto(url+'?quality='+quality)
+      await page.goto(url+'?tour&quality='+quality)
       await page.waitForFunction(()=>document.querySelector('canvas[data-backend="WebGL 2"][data-residents="ready"]') && document.querySelector('canvas').dataset.paving!=='streaming')
       await sleep(1200)
       for(const label of ['Ingreso','Apertura','Ingreso']){

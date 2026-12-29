@@ -33,5 +33,5 @@ test('an old link opens the ordinary game',{timeout:300000},async()=>{
   assert.ok(Math.abs(old.people-now.people)<4&&now.people>30,`people ${old.people} and ${now.people}`)
   assert.ok(now.walking&&now.groups.length>10);assert.deepEqual({...old,people:0},{...now,people:0});assert.equal(old.saved,saved['sectorlocal.old'])
   // Without play it is the tour, as with no link at all.
-  assert.equal((await visit('?pilot=mercaderes')).walking,false)
+  assert.equal((await visit('?tour&pilot=mercaderes')).walking,false)
 })

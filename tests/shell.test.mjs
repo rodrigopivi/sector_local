@@ -25,7 +25,7 @@ test('nested production renderer and fallback', async t => {
       if (mode === 'none') HTMLCanvasElement.prototype.getContext = () => null
     }, mode)
     // The game itself. It checked a separate material test scene until MOD_20.
-    await page.goto(url+'?quality=high')
+    await page.goto(url+'?tour&quality=high')
     await page.waitForFunction(() => /Maqueta|Se necesita/.test(document.querySelector('footer').textContent),null,{timeout:120000})
     if (mode === 'none') {
       assert.match(await page.locator('footer').innerText(), /se necesita webgl/i)

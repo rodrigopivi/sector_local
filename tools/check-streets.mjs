@@ -47,7 +47,7 @@ try{
         if(count>before)samples.push({start,calls:count-before,cpu:performance.now()-start})
       })
     },fallback)
-    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(fountain?'/?fountainAudit':weather?'/?weatherAudit':depth?'/?arcadeDepth':arcade?'/?rainAudit':nave?'/?naveAudit':''))
+    await page.goto('http://127.0.0.1:'+server.httpServer.address().port+(fountain?'/?tour&fountainAudit':weather?'/?tour&weatherAudit':depth?'/?tour&arcadeDepth':arcade?'/?tour&rainAudit':nave?'/?tour&naveAudit':'/?tour'))
     await page.waitForSelector('canvas[data-backend]',{timeout:60000})
     const backend=await page.locator('canvas').getAttribute('data-backend')
     const transfer=await page.evaluate(()=>['navigation','resource'].flatMap(t=>performance.getEntriesByType(t)).map(e=>({path:new URL(e.name).pathname,bytes:e.transferSize})))

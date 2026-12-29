@@ -9,7 +9,7 @@ import {chromium} from '../tools/chrome.mjs'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const server=await createServer({root,logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false,watch:null}})
 await server.listen()
-const url=`http://127.0.0.1:${server.httpServer.address().port}/?play`
+const home=`http://127.0.0.1:${server.httpServer.address().port}/`,url=home+'?play'
 test.after(()=>server.close())
 
 for(const webgl of [false,true])test(`start, walk and ride on ${webgl?'WebGL 2':'the default renderer'}`,{timeout:180000},async t=>{
@@ -65,4 +65,14 @@ for(const webgl of [false,true])test(`start, walk and ride on ${webgl?'WebGL 2':
   await until('the ride did not end',()=>window.__aqpDebug.bikeState()===null)
   assert.ok(moved(start,await player())>1)
   assert.deepEqual(errors,[])
+})
+
+// SL_31. Whoever opens the plain address must be in the first mission, not in the guided tour.
+test('the plain address starts the first mission',{timeout:120000},async t=>{
+  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:960,height:540}})
+  await page.goto(home)
+  await page.waitForSelector('body.walking .clean-plaza[data-state=offer] .accept:enabled',{timeout:100000})
+  assert.match(await page.locator('.clean-plaza .brief small').textContent(),/Misi\u00f3n 1/i)
 })
