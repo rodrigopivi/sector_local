@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: GEN_26
 Priority: optional
-Owner: codex
+Owner: unassigned
 Writes: tools/gnm-preview, tasks/evidence/GEN_62
 Blocked by: none
 
@@ -18,4 +18,4 @@ Build an independent local portrait viewer for fictional GNM heads and the exist
 
 ## Evidence and handoff
 
-Pending
+Shelved for M03. Keep agent/gen_62-codex at verified 77b82bd2. Local viewer in qa-output/GEN_62/Retratos.html. Revisit after reviewing the custom CharGNM project.
