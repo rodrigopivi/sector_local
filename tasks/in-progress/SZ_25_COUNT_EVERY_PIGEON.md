@@ -3,7 +3,7 @@
 Milestone: A3
 Depends on: SZ_24
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/pigeons.ts, src/cities/arequipa/flock.ts, src/cities/arequipa/cleanPlaza.ts, src/cities/arequipa/opening.css, tests/sz_16.test.mjs, tests/sz_24.test.mjs, tests/sz_25.test.mjs, tasks/evidence/SZ_25
 Blocked by: none
 
