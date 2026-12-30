@@ -28,8 +28,8 @@ try{
    window.__way=[];const f=()=>{const n=(performance.now()-window.__t0)/1000,l=window.__log,m=s.mood;if(n>(window.__way.at(-1)?.[0]??-1)+.7)window.__way.push([n,g.x,g.z,s.at.x,s.at.z,...window.__run.serenos.flatMap(o=>o!==s&&o.mood==='chase'?[o.beat]:[])].map(v=>+v.toFixed(1)));if(m==='chase')l.seen??=n;if(l.seen!==undefined&&m==='search')l.lost??=n;if(document.querySelector('.express').dataset.state==='lost')l.caught??=n;if(l.lost===undefined&&l.caught===undefined)requestAnimationFrame(f)};f()},metres)
   await p.waitForFunction(()=>window.__log.seen!==undefined,null,{timeout:9000});await p.waitForTimeout(200);const words=await card();if(metres===6&&flees)await p.screenshot({path:'qa-output/play/halt.jpg',type:'jpeg'})
   assert.match(words,/¡Alto/);await p.waitForTimeout(800)
-  if(flees){const k=await p.evaluate(()=>{const d=window.__game.camera.getWorldDirection(window.__game.camera.position.clone());return d.z>.5?'w':d.z<-.5?'s':d.x>0?'d':'a'});console.log('key',k);await p.keyboard.down(k)
-   await p.waitForFunction(()=>window.__log.lost??window.__log.caught,null,{timeout:30000});await p.keyboard.up(k)}
+  if(flees){const k=await p.evaluate(()=>{const d=window.__game.camera.getWorldDirection(window.__game.camera.position.clone());return d.z>.5?'w':d.z<-.5?'s':d.x>0?'d':'a'});console.log('key',k);await p.keyboard.down('Shift');await p.keyboard.down(k)
+   await p.waitForFunction(()=>window.__log.lost??window.__log.caught,null,{timeout:30000});await p.keyboard.up(k);await p.keyboard.up('Shift')}
   else await p.waitForFunction(()=>window.__log.lost??window.__log.caught,null,{timeout:30000})
   const l=await p.evaluate(()=>window.__log);console.log(gl?'webgl':'webgpu',metres+' m',flees?'flees':'stands',JSON.stringify(l))
   if((l.caught===undefined)!==flees)console.log(JSON.stringify(await p.evaluate(()=>window.__way)))
