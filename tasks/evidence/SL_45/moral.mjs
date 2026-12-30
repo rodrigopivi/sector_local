@@ -26,9 +26,11 @@ try{
  // The car passes beside the beat, and then somebody stands in its lane.
  const car=()=>p.evaluate(()=>{const v=window.__traffic.vehicle;return v&&[v.x,v.z]})
  await p.waitForFunction(()=>{const v=window.__traffic.vehicle;return v&&v.x<-98&&v.x>-104},null,{timeout:60000,polling:50}).catch(()=>console.log('no car',0));await at(-108,-184,-122,-181);await p.waitForTimeout(60);console.log('car',await car());await shoot('car-beside')
+ // The car needs three minutes for its round, so time runs faster for it until it is back.
+ await p.evaluate(()=>{const id=setInterval(()=>{const v=window.__traffic.vehicle;if(v&&v.x<20&&v.x>-60)clearInterval(id);else for(let i=0;i<8;i++)window.__traffic.update(.05,window.__game.walk.feet,false)},16)})
  await p.waitForFunction(()=>{const v=window.__traffic.vehicle;return v&&v.x<20&&v.x>-60},null,{timeout:150000,polling:100})
  await p.evaluate(()=>{const s=window.__run.serenos[1];window.__gap=9;window.__still=setInterval(()=>{Object.assign(s.at,{x:-105,z:-186.2});const v=window.__traffic.vehicle;if(v)window.__gap=Math.min(window.__gap,Math.hypot(Math.max(0,Math.abs(v.x+105)-v.w),Math.max(0,Math.abs(v.z+186.2)-v.d)))},8)})
- await at(-103,-186,-113,-181.5);await p.waitForTimeout(25000);console.log('car',await car(),'nearest',await p.evaluate(()=>window.__gap));await shoot('car-waits')
+ await at(-103,-186,-113,-181.5);await p.waitForFunction(()=>window.__traffic.vehicle?.x<-101,null,{timeout:60000});await p.waitForTimeout(5000);console.log('car',await car(),'nearest',await p.evaluate(()=>window.__gap));await shoot('car-waits')
  await p.evaluate(()=>clearInterval(window.__still));const x=(await car())[0];await p.waitForTimeout(9000);console.log('goes on',x,(await car())?.[0])
  console.log('errors',JSON.stringify(errors))
 }catch(e){code=1;console.log('FAIL',e.message.slice(0,400))}finally{await b.close();await server.close();process.exit(code)}
