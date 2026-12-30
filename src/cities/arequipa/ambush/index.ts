@@ -61,6 +61,8 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),accept=find('.accept') as HTMLButtonElement,decline=find('.decline')
   const fire=find('.shoot'),load=find('.load'),life=find('.life b'),lifeName=find('.state label'),ammo=find('.state output'),hurt=find('.hurt'),targets=find('.targets')
+  // A mission that is over never draws its card, so it must not begin in sight (SL_58).
+  hud.hidden=true
   document.body.append(hud)
   const screenLost=lostScreen(()=>restart())
   preparation.defer(()=>{pin.dispose();mark.dispose();screenLost.dispose();hud.remove();document.body.classList.remove('opening-active')})
@@ -307,7 +309,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     switch(step){
       case 'walk':return tr('Sigue el punto amarillo: tu cliente espera a mitad de la cuadra.','Follow the yellow dot: your client waits half way down the street.')
       case 'trap':return tr('¡Es una trampa! Dos camionetas cierran la calle.','It is a trap! Two vans close the street.')
-      case 'talk':return facing?'«'+speech()[line]!.text+'»':tr('Bajan de las camionetas. Alguien viene a hablarte…','They get out of the vans. Somebody comes to talk to you…')
+      case 'talk':return facing?tr('«','“')+speech()[line]!.text+tr('»','”'):tr('Bajan de las camionetas. Alguien viene a hablarte…','They get out of the vans. Somebody comes to talk to you…')
       case 'thug':return can()?(touch.matches?tr('¡Ahora! Toca Golpear.','Now! Tap Strike.'):tr('¡Ahora! Golpéalo con E.','Now! Strike him with E.')):tr('Va a dispararte. Espera a que se acerque un paso más.','He is about to shoot. Let him come one step closer.')
       case 'blow':return tr('¡Quítale la pistola!','Take his pistol!')
       case 'escape':return tr('¡Los venciste! La última camioneta huye.','You beat them! The last van runs away.')

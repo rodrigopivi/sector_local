@@ -25,14 +25,14 @@ try{
   await p.waitForFunction(()=>/Golpea|Golpear|Strike/.test(document.querySelector('.explore').textContent),null,{timeout:15000});await shot('5-strike');await press('e','.explore');await wait(900);await shot('6-blow')
   await p.waitForSelector('.ambush.armed .state',{timeout:8000});await wait(500);log(await text());await shot('7-armed')
   if(LOSE==='flee')await put(-56,-60)
-  const until=Date.now()+(+process.env.MOST||75000);let k=0,pics=0,since=0,fired=0,last=0
+  const until=Date.now()+(+process.env.MOST||110000);let k=0,pics=0,since=0,fired=0,last=0,healing=false
   // Behind a stack while nobody can be seen from there; the sight on whoever shows.
   for(;;){const q=await p.evaluate(()=>{const g=window.__game,f=g.walk.feet;return {f:{...f},shown:document.querySelector('.ambush').dataset.state,armed:document.querySelector('.ambush').classList.contains('armed'),lost:!!document.querySelector('.mission-lost:not([hidden])'),dots:[...document.querySelectorAll('.minimap .patrol')].length,foes:g.residents.guests.filter(o=>!o.gone&&o.x>-64&&o.x<-48&&o.z<-70&&o.z>-126&&Math.hypot(o.x+56.6,o.z+113.5)>.2&&Math.hypot(o.x+55.9,o.z+81.5)>.2&&Math.hypot(o.x-f.x,o.z-f.z)>.5).map(o=>({x:o.x,y:f.y,z:o.z,down:false}))}})
    if(q.lost||q.shown==='done')break;if(Date.now()>until)throw Error('too long '+await text())
    const near=q.foes.filter(o=>!o.down).sort((a,b)=>Math.hypot(a.x-q.f.x,a.z-q.f.z)-Math.hypot(b.x-q.f.x,b.z-q.f.z))
    if(process.env.COVER&&near[0]&&q.armed&&!LOSE){// Behind the crates for a while after some shots, on the side away from the nearest one. It is put there, as if it had walked.
     const away=near[0].z<-92?-90.9:-93.5,life=await p.evaluate(()=>+document.querySelector('.ambush .life b').style.transform.slice(7,-1)),turn=fired&&fired%3===0&&last!==fired
-    if(turn||life<.55){last=fired;await put(-59.4,away);await wait(life<.55?2600:1300);continue}
+    healing=life<.5||healing&&life<.85;if(turn||healing){last=fired;await put(-59.4,away);await wait(healing?300:900);continue}
     await put(-59.4+1.25,away)}
    if(near[0]&&q.armed&&LOSE!=='shot'){const foe=near[k%Math.min(2,near.length)],d=await look(foe.x,foe.z,UP,foe.y);await wait(60);const e=await look(foe.x,foe.z,UP,foe.y)
     if(Math.abs(e?.[0]??0)<.03&&Date.now()-since>550){since=Date.now();fired++;touch?await p.locator('.ambush .shoot').dispatchEvent('pointerdown'):process.env.CLICK?await p.mouse.click(700,360):await p.keyboard.press('z');if(pics<4&&fired%5===2){pics++;await shot('8-fight'+pics)}if(fired%6===0)k++}}
