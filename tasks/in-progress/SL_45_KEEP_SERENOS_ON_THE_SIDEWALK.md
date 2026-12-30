@@ -13,11 +13,11 @@ The owner saw a sereno of mission 4 walk in the road, trembling, while a car dro
 
 ## Acceptance
 
-- [ ] On every street with a sidewalk the whole beat lies on it, clear of walls, posts and the lane of the car.
-- [ ] A sereno on the beat moves the same distance in every step, at any frame rate, and nobody stops and starts while they chase or go back.
-- [ ] The car brakes for a sereno who chases somebody across the road.
-- [ ] The mission can still be won on every difficulty, on foot and by bicycle. Run the [checks for one card](../../AGENTS.md#tests).
+- [x] On every street with a sidewalk the whole beat lies on it, clear of walls, posts and the lane of the car.
+- [x] A sereno on the beat moves the same distance in every step, at any frame rate, and nobody stops and starts while they chase or go back.
+- [x] The car brakes for a sereno who chases somebody across the road.
+- [x] The mission can still be won on every difficulty, on foot and by bicycle. Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Not started.
+[Evidence](../evidence/SL_45/README.md). Changed tests: 169 passed, 1 skipped. Smoke test: 3 passed.

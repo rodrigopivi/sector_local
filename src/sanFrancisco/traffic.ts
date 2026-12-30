@@ -12,7 +12,7 @@ import {ways} from '../marina/plan'
 import {moralLine,street as slope} from '../bolivar/layout'
 
 const roadAt=(x:number,z:number)=>x<-243?slope(x,z):base(x,z)
-type Crowd=Pick<ReturnType<typeof pedestrians>,'crossings'|'people'>
+type Crowd=Pick<ReturnType<typeof pedestrians>,'crossings'|'people'|'guests'>
 type Point={x:number,z:number}
 const half=2.14,width=.98,cruise=4.4
 const palette=[0x99352c,0xbfc7cd,0x324c62,0xe3ded2]
@@ -34,7 +34,7 @@ const laneAt=(x:number,z:number)=>{
 
 // REF_06 way 23994451. X decreases, so the driver's right is north (-Z).
 // A single car owns the lane. No wall clock, spawning queue or random stream.
-export function moralFlow({crossings,people}:Crowd){
+export function moralFlow({crossings,people,guests}:Crowd){
   const c=crossings.list.find(c=>c.id==='moral')
   if(!c || c.traffic?.direction.x!==-1 || c.traffic.direction.z!==0)return
   const {road,conflict}=c
@@ -81,6 +81,8 @@ export function moralFlow({crossings,people}:Crowd){
         room=Math.min(room,front-p.x-.85)
       }
     }
+    // SL_45. The people of a mission too, who may run anywhere.
+    for(const p of guests)if(!p.gone&&p.x<box.x&&Math.abs(p.z-laneAt(p.x,z))<width+.48)room=Math.min(room,front-p.x-.85)
     room=Math.min(room,front-exit)
     const target=Math.min(cruise,Math.sqrt(2*3*Math.max(0,room-.05)))
     speed=Math.max(0,Math.min(speed+2.3*t,Math.max(speed-4*t,target),room/t))
