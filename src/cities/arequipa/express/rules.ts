@@ -35,17 +35,18 @@ export const apart=(p:Spot,count=beats.length)=>Math.min(...beats.slice(0,count)
 }))
 /**
  * `range` and `half` are the metres and half the angle of the watched area. `notice` is the seconds in it that start a
- * chase, less when near. They whistle and stand for `halt` seconds, so that whoever is seen can react (SL_43). Walks are 2.2 m/s, runs 6.4 m/s, sprints 8 and the bicycle more. After `wind` seconds a sereno runs out of breath.
+ * chase, less when near. For `halt` seconds after the whistle they come at a walk with an arm up, so that whoever is seen can react (SL_43, SL_49). Walks are 2.2 m/s, runs 6.4 m/s, sprints 8 and the bicycle more. After `wind` seconds a sereno runs out of breath.
+ * `extra` is how many spare packages the backpack holds. Each arrest takes one (SL_49).
  */
 export const levels={
-  easy:{serenos:4,range:9,half:.42,notice:2,halt:2.5,speed:4.6,wind:3,far:16,hidden:2,pace:3.6,spare:25},
-  normal:{serenos:8,range:11,half:.47,notice:1.2,halt:2,speed:5.4,wind:3,far:16,hidden:2.5,pace:4.8,spare:15},
-  hard:{serenos:8,range:12,half:.45,notice:.8,halt:1.2,speed:7,wind:10,far:30,hidden:4,pace:6,spare:15},
+  easy:{serenos:4,range:9,half:.42,notice:2,halt:2.5,speed:4.6,wind:3,far:16,hidden:2,pace:3.6,spare:25,extra:3},
+  normal:{serenos:8,range:11,half:.47,notice:1.2,halt:1.8,speed:5.6,wind:5,far:21,hidden:3,pace:4.8,spare:15,extra:2},
+  hard:{serenos:8,range:12,half:.45,notice:.8,halt:1,speed:7,wind:10,far:30,hidden:4,pace:6,spare:15,extra:1},
 } as const satisfies Record<Level,object>
 export const limit=(leg:number,level:Level)=>Math.ceil((clients[leg]!.way/levels[level].pace+levels[level].spare)/5)*5
 /** Metres from the client that hand over the package, from which a sereno catches, and the most between two floors. */
 export const REACH=2.6,CATCH=1.05,FLOOR=1.6
-const WALK=1.35,BACK=3,TURN=2.4,EYE=1.3,REST=1.6
+const STRIDE=1.9,WALK=1.35,BACK=3,TURN=2.4,EYE=1.3,REST=1.6
 
 const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 const toward=(dx:number,dz:number)=>Math.atan2(-dx,-dz)
@@ -111,7 +112,12 @@ function sereno(beat:number,ground:Ground){
       while(crumb<trail.length-1&&free(trail[crumb+1]!))crumb++
       const last=steps.at(-1)
       if(!last||Math.hypot(last.x-at.x,last.z-at.z)>1)steps.push({x:at.x,z:at.z})
-      if(clock<0){turn(toward(x,z),TURN,dt);return}
+      if(clock<0){
+        // Not a statue after the whistle: they come closer, but catch nobody yet.
+        if(d>2.8&&open&&free(player))go(player,STRIDE,dt)
+        else turn(toward(x,z),TURN*2,dt)
+        return
+      }
       go(open&&free(player)?player:aside(trail[crumb]??player),rule.speed*(clock<rule.wind?1:.55),dt)
       return Math.hypot(player.x-at.x,player.z-at.z)<CATCH&&Math.abs(player.y-at.y)<FLOOR/2?'caught' as const:undefined
     }
@@ -149,15 +155,21 @@ function sereno(beat:number,ground:Ground){
     }
     return
   }
+  /** SL_49. They hold somebody: before them, at arm's length. */
+  function hold(p:Spot,dt:number){
+    s.speed=0
+    if(Math.hypot(p.x-at.x,p.z-at.z)>.98)go(p,WALK,dt)
+    else turn(toward(p.x-at.x,p.z-at.z),6,dt)
+  }
   reset()
-  return Object.assign(s,{step,reset})
+  return Object.assign(s,{step,reset,hold})
 }
 
 export type Event='seen'|'lost'|'caught'|'late'|'arrived'
 /** One attempt. It stops at each delivery and each failure until somebody calls `begin`. */
 export function round(level:Level,ground:Ground){
   const serenos=beats.slice(0,levels[level].serenos).map((_,i)=>sereno(i,ground))
-  let leg=0,left=0,running=false,trail:Point[]=[]
+  let leg=0,left=0,running=false,trail:Point[]=[],taker:Sereno|undefined
   const halting=()=>serenos.some(s=>s.halting)&&!serenos.some(s=>s.mood==='chase'&&!s.halting)
   const chased=()=>serenos.some(s=>s.mood==='chase')
   /** Starts a delivery, or goes on with it with `time` left. After a failure the serenos go back to where they were at its beginning. */
@@ -181,7 +193,7 @@ export function round(level:Level,ground:Ground){
       }
       for(const s of serenos){
         const e=s.step(h,player,trail,blocks,level)
-        if(e==='caught'){running=false;return e}
+        if(e==='caught'){running=false;taker=s;return e}
         if(e==='seen'||!event)event=e??event
       }
       const c=clients[leg]!
@@ -192,7 +204,9 @@ export function round(level:Level,ground:Ground){
   }
   /** SL_48. While the player talks to a client the clock stands, and the serenos walk their beats and see nobody. */
   const pass=(dt:number,blocks:readonly Block[])=>{for(const s of serenos)s.step(Math.min(dt,.05),{x:1e6,y:0,z:1e6},[],blocks,level)}
+  /** SL_49. The one who caught the player holds them. The others stand. */
+  const arrest=(dt:number,p:Spot)=>{for(const s of serenos)if(s===taker)s.hold(p,dt);else s.speed=0}
   /** Nobody near, and no beat either: whoever is caught later may go on from here. */
   const calm=(p:Spot)=>running&&!chased()&&apart(p,serenos.length)>levels[level].range+11&&serenos.every(s=>Math.hypot(s.at.x-p.x,s.at.z-p.z)>levels[level].range+11)
-  return {serenos,begin,step,pass,calm,chased,halting,stop(){running=false},/** Who walks away from a client is on the way again. */resume(){running=true},get leg(){return leg},get left(){return left},get running(){return running}}
+  return {serenos,begin,step,pass,arrest,get taker(){return taker},calm,chased,halting,stop(){running=false},/** Who walks away from a client is on the way again. */resume(){running=true},get leg(){return leg},get left(){return left},get running(){return running}}
 }

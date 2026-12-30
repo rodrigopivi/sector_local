@@ -137,14 +137,15 @@ test('whoever is seen has time to react and get away, and who stands still is ca
     for(;time<30&&end===undefined;time+=1/60){
       // One second after the whistle they turn round, and walk until the walk becomes a run.
       const go=flees&&seen!==undefined&&time-seen>1
-      p.step(1/60,0,go?1:0,false)
+      // On Easy a walk is enough. On Normal they must sprint (SL_49).
+      p.step(1/60,0,go?1:0,go&&level==='normal')
       const e=r.step(1/60,p.feet,p.blocks)
       if(e==='seen')seen??=time
       if(e==='caught'||e==='lost')end=e
     }
     const what=level+' '+metres+' m '+(flees?'flees':'stands')
     assert.ok(seen>.5,what+' seen after '+seen);assert.equal(end,flees?'lost':'caught',what)
-    if(flees)assert.ok(time-seen<9.5,what+' is a short chase, '+(time-seen))
+    if(flees)assert.ok(time-seen<14,what+' is no endless chase, '+(time-seen))
     assert.ok(time-seen>levels[level].halt,what+' after '+(time-seen))
   }
 })

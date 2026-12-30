@@ -9,7 +9,7 @@ const mix=(a:number,b:number,t:number)=>a+(b-a)*t
 
 /**
  * SL_20. One person of the crowd's bodies who runs where the mission says, with
- * the gait of the protagonist. `surrender` raises the hands. The materials are
+ * the gait of the protagonist. `surrender` raises the hands, `point` holds the right arm out ahead. The materials are
  * borrowed, as in src/residents/resident.ts.
  */
 export function createRunner(id:string,look:Look,shared:Shared,reduced:()=>boolean){
@@ -27,10 +27,11 @@ export function createRunner(id:string,look:Look,shared:Shared,reduced:()=>boole
   blob.scale.setScalar(k)
   root.add(mesh,blob)
   const gait=createGait(),{leg}=rig,most=leg.thigh+leg.shin
-  let up=0,clock=0
-  function update(dt:number,at:{x:number,y:number,z:number},yaw:number,speed:number,surrender=false){
+  let up=0,out=0,clock=0
+  function update(dt:number,at:{x:number,y:number,z:number},yaw:number,speed:number,surrender=false,point=false){
     clock+=dt
     up+=((surrender?1:0)-up)*(1-Math.exp(-dt*7))
+    out+=((point?1:0)-out)*(1-Math.exp(-dt*10))
     const body=gait.update(dt,speed/k,false,reduced(),0)
     // Out of breath once stopped.
     const pant=surrender&&!reduced()?Math.sin(clock*8)*.02:0
@@ -53,6 +54,10 @@ export function createRunner(id:string,look:Look,shared:Shared,reduced:()=>boole
       foot.rotation.set(-hip+bend+f.pitch,0,0)
       arm.rotation.set(mix(f.arm,.25,up),0,s*mix(body.spread+.06,1.75,up))
       elbow.rotation.set(mix(f.elbow,.2,up),0,s*mix(-.12,1.05,up))
+      if(s>0&&out>.001){
+        arm.rotation.set(mix(arm.rotation.x,1.42,out),0,mix(arm.rotation.z,.06,out))
+        elbow.rotation.set(mix(elbow.rotation.x,.12,out),0,mix(elbow.rotation.z,0,out))
+      }
     }
     blob.position.set(at.x,at.y+.006,at.z)
   }
