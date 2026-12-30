@@ -61,6 +61,7 @@ try{
  loads=0;log(await text(),'|',await p.locator('.mission-pin:not([hidden])').allInnerTexts());await shot('0-away')
  const here=await st();await follow(way({x:here.f[0],z:here.f[2]},{x:giver.x+1.3,z:giver.z+.9}));await wait(1800)
  need(await state()==='offer','offer');log(await text());await shot('1-offer')
+ await p.evaluate(()=>{window.__gaps=[];let t=performance.now(),leg=0;const f=n=>{const l=window.__run?.leg??0;window.__gaps.push([Math.round(n-t),l!==leg]);leg=l;t=n;requestAnimationFrame(f)};requestAnimationFrame(f)})
  await press('e','.express .accept');await wait(300);need(await state()==='active','accepted');log(await text());await wait(1500);await shot('2-dusk')
  if(process.env.FAIL){const {f}=await st();await follow(way({x:f[0],z:f[2]},{x:-57,z:-76}));const until=Date.now()+60000;let seen=false
   while(await state()==='active'){const s=await st();if(s.chased&&!seen){seen=true;log(await text());await wait(500);await shot('3-chase')}const g=await p.evaluate(()=>{const {x,z}=window.__run.serenos[0].at;return {x,z}});if(!seen&&Math.hypot(g.x-s.f[0],g.z-s.f[2])>7)await toward(s,g.x,g.z);else await stop();if(Date.now()>until)throw Error('never caught');await wait(30)}
@@ -86,6 +87,7 @@ try{
  await stop();await wait(800);need(await state()==='done','done');log(await text());await shot('8-done');await wait(4000)
  need(await p.evaluate(()=>JSON.parse(localStorage.getItem('sectorlocal.campaign.v1.arequipa')).completed.length)===4,'saved')
  await press('e','.express .accept');await wait(700);need(!await p.locator('.express:not([hidden])').count()&&!await p.locator('.mission-pin:not([hidden])').count()&&!await p.locator('.minimap .goal').count(),'no card and no mark');await shot('9-free')
+ log('frames over 50 ms',JSON.stringify(await p.evaluate(()=>window.__gaps.map((g,i)=>[...g,i]).filter(g=>g[0]>50))),'of',await p.evaluate(()=>window.__gaps.length))
  need(loads===0,'never loaded again');log('caught',caught,'errors',errors.length);if(errors.length)code=1
 }catch(e){code=1;log(e.message);try{const p=b.contexts()[0].pages()[0];await p.screenshot({path:out+name+'-fail.jpg',type:'jpeg'})}catch{}}
 finally{await b.close();await server.close();process.exit(code)}
