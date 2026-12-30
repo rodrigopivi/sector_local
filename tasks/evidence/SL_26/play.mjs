@@ -1,4 +1,4 @@
-// Plays M01 with real input and points the cross straight at a bird. MODE=desktop|phone [ONE=1: one flock only] [LOSE=1: first miss on purpose, then hit a person, and try again each time] node play.mjs
+// Plays M01 with real input and points the cross straight at a bird. MODE=desktop|phone [ONE=1: one flock only] [LOSE=miss|person|1: first miss on purpose, then hit a person, and begin again each time] node play.mjs
 import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 const touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out='qa-output/play/';fs.mkdirSync(out,{recursive:true})
 const way=JSON.parse(fs.readFileSync('tasks/evidence/SL_24/way.json'))
@@ -53,14 +53,19 @@ try{
  if(!touch){await p.mouse.click(640,360);await wait(300);log('locked',await p.evaluate(()=>!!document.pointerLockElement));await p.mouse.wheel(0,-500)}else await p.locator('.view-zoom').tap()
  const fire=async()=>{if(touch)await p.locator('.shoot').tap();else{await p.mouse.down();await p.mouse.up()}}
  const scopeUp=async()=>{await press('g','.view-aim');await wait(600);if(!touch){if(!await p.evaluate(()=>!!document.pointerLockElement)){await p.mouse.click(640,360);await wait(300)}await p.mouse.wheel(0,-500)}else await p.locator('.view-zoom').tap()}
- // SL_52. A miss and a person both lose the job. The player goes on from where they stand.
- async function lost(what){await wait(900);log(what,await p.getAttribute('.clean-plaza','data-state'),await text());await shot('lost-'+what);const f=(await st()).f;await wait(2200);log(what,await p.getAttribute('.clean-plaza','data-state'),await text());await shot('retry-'+what)
-  await press('e','.accept');await wait(500);const g=(await st()).f;log('again',await p.getAttribute('.clean-plaza','data-state'),await text(),'moved',Math.hypot(f[0]-g[0],f[1]-g[1],f[2]-g[2]).toFixed(2));await scopeUp()}
+ // SL_54. A miss and a person both lose the job. The whole screen says so, and it begins again from nothing.
+ async function lost(what){await p.waitForSelector('.mission-lost:not([hidden])',{timeout:6000}).catch(async e=>{await shot('no-loss');log(what,await text(),await p.evaluate(()=>JSON.stringify({aim:window.__game.walk.aiming,lock:!!document.pointerLockElement,feet:window.__game.walk.feet,q:document.body.className})));throw e});await wait(450);log(what,(await p.locator('.mission-lost').innerText()).replace(/\n+/g,' | '));await shot('lost-'+what)
+  const f=(await st()).f;if(touch)await go(0,1);else{await p.keyboard.down('w');held.add('w')}await wait(500);await stop();const g=(await st()).f
+  log('at',g.map(v=>v.toFixed(1)).join());if(Math.hypot(f[0]-g[0],f[2]-g[2])>.05)throw Error('walked behind the screen');if(g[1]>1)throw Error('still on the gallery')
+  await press('e','.mission-lost button');await wait(350);log('then',await p.getAttribute('.clean-plaza','data-state'),await text());await shot('again-'+what)
+  if(await p.getAttribute('.clean-plaza','data-state')!=='offer')throw Error('no offer')
+  await press('e','.accept');await wait(500);const T=await text();log('second',T);if(!/ 0 \/ /.test(T))throw Error('count')
+  await walkTo(way);if((await st()).f[1]>8)await walkTo([[-2.4,61.5],...upstairs]);await stop();await wait(300);log('up again',(await st()).f.map(v=>v.toFixed(1)).join());await scopeUp()}
  if(process.env.LOSE){
-  await look(8,.05,3,.01);await fire();await lost('miss')
-  let done=false;for(let k=0;k<12&&!done;k++){
+  if(process.env.LOSE!=='person'){await look(8,.05,3,.01);await fire();await lost('miss')}
+  let done=process.env.LOSE==='miss';for(let k=0;k<3&&!done;k++){
    const q=await p.evaluate(()=>{const g=window.__game,c=g.camera.position;return g.residents.people.filter(q=>!q.gone&&Math.abs(q.x)<30&&q.z<30&&q.z>-32&&!(q.speed>.05)).map(q=>[q.x,q.y+1,q.z,Math.hypot(q.x-c.x,q.z-c.z)]).sort((a,b)=>a[3]-b[3])});if(!q.length)throw Error('nobody stands still')
-   if(!touch)await p.keyboard.down('Shift');await look(q[k%q.length][0],q[k%q.length][1]-.2,q[k%q.length][2],.002);await fire();if(!touch)await p.keyboard.up('Shift');await wait(700);const T=await text();done=/persona/.test(T);if(done)await lost('person');else{log('person',k,T.slice(0,120));await wait(2300);await press('e','.accept');await wait(400);await scopeUp()}}
+   if(!touch)await p.keyboard.down('Shift');await look(q[k%q.length][0],q[k%q.length][1]-.2,q[k%q.length][2],.002);await fire();if(!touch)await p.keyboard.up('Shift');await wait(700);const T=await text();done=/persona|person\./.test(T);await lost(done?'person':'other')}
   if(!done)throw Error('no person hit')}
  log('marks over pigeons',await p.locator('.targets b').count())
  while(shots<max&&Date.now()-t1<70000){

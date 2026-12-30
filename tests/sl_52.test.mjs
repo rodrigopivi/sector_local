@@ -18,19 +18,18 @@ test('a pellet meets somebody from their shoes to their hair (SL_52)',()=>{
     assert.equal(hit.kind,'person',up.toFixed(1)+' m')
   }
 })
-test('after a loss the attempt begins again far from the administrator, and only then (SL_52)',()=>{
-  const asked=[],walk={feet:{x:0,y:7,z:58},onFoot:true,paused:false,beginAttempt:here=>{asked.push(here);return()=>{}}}
+test('after a loss the player is back where they took the job, and only there takes it again (SL_54)',()=>{
+  const backs=[],walk={feet:{x:0,y:.055,z:35},onFoot:true,paused:false,beginAttempt:()=>back=>backs.push(back)}
   const session=openingSession(walk,{opening:()=>()=>{}},{x:0,z:35},null,{getItem:()=>null,setItem(){}})
-  assert.equal(session.enter(false,false),false)
-  assert.equal(session.enter(false,false,true),true);session.leave()
-  walk.paused=true;assert.equal(session.enter(false,false,true),false);walk.paused=false
-  assert.equal(session.enter(false,false,true),true);session.leave()
-  assert.deepEqual(asked,[true,true],'the same walker goes on')
+  assert.equal(session.enter(false,false),true);Object.assign(walk.feet,{y:7,z:58});session.leave(true)
+  assert.deepEqual(backs,[true]);assert.equal(session.enter(false,false),false,'not from the gallery')
   assert.equal(session.game.read().next,data.missions[0].id,'nothing is won by losing')
+  assert.match(code,/leave\(true\);walk\.stumble\(0\);announce\(\)/)
+  assert.match(readFileSync('src/cities/arequipa/lost.ts','utf8'),/PERDISTE/)
 })
 test('every shot that is not a bird loses the job, and nothing marks the pigeons (SL_52)',()=>{
   assert.match(code,/if\(hit\.kind==='gone'\)\{lose\('miss'\);return\}/)
   assert.match(code,/lose\(hit\.kind==='person'\?'person':'miss'\)/)
-  assert.match(code,/si fallas un tiro o le das a una persona, pierdes la misión/)
+  assert.match(code,/si fallas un tiro o le das a una persona, pierdes la misión y empiezas de cero/)
   assert.doesNotMatch(code,/«Palomas»|marks/)
 })
