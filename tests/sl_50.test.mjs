@@ -52,3 +52,21 @@ test('the card says that he breaks free and tips crates (SL_50)',()=>{
   const code=readFileSync('src/cities/arequipa/takedown.ts','utf8')
   assert.match(code,/se suelta dos veces/);assert.match(code,/Salta con Espacio o rodéalas/)
 })
+test('wherever a jump comes down on a fallen pile, the player walks on (SL_50)',()=>{
+  const stuck=[]
+  for(const p of piles){
+    const way=route.at(p.at),down=fallen(route,p).map(d=>({...solid(d),hop:true}))
+    for(let along=-.8;along<=.9;along+=.17)for(let across=-1.1;across<=1.1;across+=.22){
+      const x=way.x+way.tx*along-way.tz*across,z=way.z+way.tz*along+way.tx*across
+      if(clearance(x,z,blocks)<radius+.02)continue
+      const player=city(way.x,way.z);player.setObstacles(down)
+      Object.assign(player.feet,{x,z,y:way.y+TOP+.35});player.step(1/60,0,0)
+      // Down onto it without a push, then on along the way.
+      for(let t=0;t<1;t+=1/60)player.step(1/60,0,0)
+      const from={...player.feet};let far=0
+      for(let t=0;t<2;t+=1/60){player.step(1/60,way.tx,way.tz,true);far=(player.feet.x-from.x)*way.tx+(player.feet.z-from.z)*way.tz}
+      if(Math.hypot(player.feet.x-from.x,player.feet.z-from.z)<.3&&down.some(b=>Math.hypot(b.x-from.x,b.z-from.z)<.4))stuck.push([p.at,along.toFixed(2),across.toFixed(2),far.toFixed(2)].join())
+    }
+  }
+  assert.deepEqual(stuck,[])
+})

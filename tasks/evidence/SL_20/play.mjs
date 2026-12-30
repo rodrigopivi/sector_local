@@ -46,11 +46,15 @@ try{
   // SL_50. Over the crates.
   const hop=crates.some(([cx,cz,cy])=>{const u=cx-f[0],v=cz-f[2],a=(u*dx+v*dz)/l;return a>0&&a<2&&Math.abs(u*dz-v*dx)/l<.7&&cy-f[1]<.3})
   if(hop&&Date.now()-leapt>900&&process.env.JUMP!=='0'){leapt=Date.now();jumps++;await jump();if(jumps<4){await wait(260);await shot('jump'+jumps)}}
-  if(process.env.TRACE&&n%25===24&&free>1)log('at',f.map(v=>v.toFixed(1)).join(),'aim',x.toFixed(1),z.toFixed(1),'thief',t.map(v=>v.toFixed(1)).join(),'d',d.map(v=>v.toFixed(2)).join(),'crates',crates.map(c=>Math.hypot(c[0]-f[0],c[1]-f[2]).toFixed(1)).join(' '));if(process.env.TRACE&&free>1&&n%150===149)await shot('trace'+n);if(++n%45===0&&shots<5){log(await text(),'feet',f.map(v=>v.toFixed(1)).join());await shot('4-chase'+shots++)}await wait(15)}
+  if(process.env.TRACE&&n%25===24)log('at',f.map(v=>v.toFixed(1)).join(),'aim',x.toFixed(1),z.toFixed(1),'thief',t.map(v=>v.toFixed(1)).join(),'d',d.map(v=>v.toFixed(2)).join(),'crates',crates.map(c=>Math.hypot(c[0]-f[0],c[1]-f[2]).toFixed(1)).join(' '));if(process.env.TRACE&&n%150===149)await shot('trace'+n);if(++n%45===0&&shots<5){log(await text(),'feet',f.map(v=>v.toFixed(1)).join());await shot('4-chase'+shots++)}await wait(15)}
  await stop();log('jumps',jumps,'broke free',free);log('caught after',((Date.now()-begun)/1000).toFixed(1)+' s',await text());await wait(500);await shot('5-stopped')
  for(let k=0;k<60&&(await st()).can===false;k++){const {f,d,t}=await st(),dx=t[0]-f[0],dz=t[1]-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d);await go((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);await wait(30)}
  await stop();await press('e','.shoot');await wait(300);log(await text());await shot('6-recovered');await wait(3200);log(await state(),await text(),(await st()).f.map(v=>v.toFixed(1)).join());await shot('7-done')
  log('save',await p.evaluate(()=>JSON.parse(localStorage['sectorlocal.campaign.v1.arequipa']).completed.map(q=>q.id+(q.clean?' clean':'')).join()))
+ // The bag goes back to the tourist. The way there is not played: the player is put a few metres away.
+ await p.evaluate(()=>Object.assign(window.__game.walk.feet,{x:-1,z:-9}));await wait(300)
+ for(let k=0;k<200&&await state()!=='done';k++){const {f,d}=await st(),dx=-.2-f[0],dz=-12.6-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d);await go((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);await wait(30)}
+ await stop();log('returned',await state(),await text());await shot('7-returned')
  if(process.env.REPLAY){await p.locator('.decline').click();await p.waitForSelector('.takedown[data-state=offer] .accept:enabled');log('replay',p.url().split('?')[1],await text());throw Error('end of the replay check')}
- await press('e','.accept');await wait(800);log('free','card gone',await p.locator('.takedown').count()===0,'walking',await p.evaluate(()=>document.body.classList.contains('walking')));await shot('8-free')
+ await press('e','.accept');await wait(800);log('M03',await p.locator('.mission-pin:not([hidden])').allInnerTexts(),'crates',await p.evaluate(()=>window.__game.scene.getObjectByName('Crates')?.visible));log('free','card gone',await p.locator('.takedown').count()===0,'walking',await p.evaluate(()=>document.body.classList.contains('walking')));await shot('8-free')
 }catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{log('errors',errors.length);await b.close();await s.close();process.exit(code)}

@@ -45,7 +45,7 @@ export function pursuitRoute(){
     arcade(0,2),arcade(0,-2.6),arcade(-7*edge.length/portalDimensions.bays.Flores,-2.6),
     [68.6,-55],[70.45,-64],[70.45,-116],[70.25,-118.3],[69.4,-119.8],[67.6,-120.7],[39,-120.7],
     // SL_50. Behind the Cathedral, down Santa Catalina and along the street between the plaza and the Cathedral.
-    [-51,-120.7],[-54.6,-119],[-56.6,-115],[-57,-108],[-57,-66],[-53,-55],[-46,-47],[-38,-44.5],[36,-44.5],[43,-42],[46,-36],[46,-8],
+    [-51,-120.7],[-54.6,-119],[-56.6,-115],[-57,-108],[-57,-66],[-53,-55],[-46,-47],[-38,-44.5],[36,-44.5],[43,-42],[46,-34],
   ]})
   const ground=groundSampler()
   function at(m:number){

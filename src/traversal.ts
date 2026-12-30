@@ -468,6 +468,10 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // Seconds of continuous full input, the last input direction and the pace used.
   let held=0,lastX=0,lastZ=0,pace:Pace='walk'
   function stop(){vx=vz=0;held=0;pace='walk'}
+  function within(b:Block,px:number,pz:number){
+    const x=px-b.x,z=pz-b.z,u=b.c*x-b.s*z,v=b.s*x+b.c*z
+    return Math.hypot(u-clamp(u,-b.w,b.w),v-clamp(v,-b.d,b.d))<radius-.02
+  }
   function slide(dx:number,dz:number){
     const oldX=feet.x,oldZ=feet.z
     feet.x+=dx;feet.z+=dz
@@ -482,6 +486,8 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
         const a=u-clamp(u,-b.w,b.w),h=v-clamp(v,-b.d,b.d)
         const distance=Math.hypot(a,h)
         if(distance>=radius-1e-8)continue
+        // SL_50. Whoever came down on it walks off it: it holds nobody who is already in it.
+        if(b.hop&&within(b,oldX,oldZ))continue
         if(!distance){feet.x=oldX;feet.z=oldZ;stop();return}
         const k=(radius-distance)/distance
         feet.x+=(b.c*a+b.s*h)*k

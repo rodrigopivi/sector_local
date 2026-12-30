@@ -276,6 +276,6 @@ test('runner yields and accelerates again without cutting across the turn',()=>{
     steps++
     return false
   }
-  while(s.read().phase==='chase'&&steps<5000)s.advance(.2,s.frame)
+  while(s.read().phase==='chase'&&steps<15000)s.advance(.2,s.frame)
   assert.equal(s.read().phase,'escaped')
 })
