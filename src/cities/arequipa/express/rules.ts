@@ -165,7 +165,8 @@ export function round(level:Level,ground:Ground){
     leg=next;left=time;running=true;trail=[]
     if(again)for(const s of serenos)s.reset()
   }
-  function step(dt:number,player:Point,blocks:readonly Block[]):Event|undefined{
+  /** Whoever rides past a client too `fast` has not arrived (SL_48). */
+  function step(dt:number,player:Point,blocks:readonly Block[],fast=false):Event|undefined{
     if(!running||!(dt>0))return
     let event:Event|undefined
     // Bound a long frame, so that nobody goes through a corner.
@@ -184,7 +185,7 @@ export function round(level:Level,ground:Ground){
         if(e==='seen'||!event)event=e??event
       }
       const c=clients[leg]!
-      if(!chased()&&Math.hypot(player.x-c.x,player.z-c.z)<=REACH&&Math.abs(player.y-(ground({...c,y:player.y})??0))<FLOOR/2){running=false;return 'arrived'}
+      if(!fast&&!chased()&&Math.hypot(player.x-c.x,player.z-c.z)<=REACH&&Math.abs(player.y-(ground({...c,y:player.y})??0))<FLOOR/2){running=false;return 'arrived'}
       if(left===0){running=false;return 'late'}
     }
     return event
@@ -193,5 +194,5 @@ export function round(level:Level,ground:Ground){
   const pass=(dt:number,blocks:readonly Block[])=>{for(const s of serenos)s.step(Math.min(dt,.05),{x:1e6,y:0,z:1e6},[],blocks,level)}
   /** Nobody near, and no beat either: whoever is caught later may go on from here. */
   const calm=(p:Spot)=>running&&!chased()&&apart(p,serenos.length)>levels[level].range+11&&serenos.every(s=>Math.hypot(s.at.x-p.x,s.at.z-p.z)>levels[level].range+11)
-  return {serenos,begin,step,pass,calm,chased,halting,stop(){running=false},get leg(){return leg},get left(){return left},get running(){return running}}
+  return {serenos,begin,step,pass,calm,chased,halting,stop(){running=false},/** Who walks away from a client is on the way again. */resume(){running=true},get leg(){return leg},get left(){return left},get running(){return running}}
 }

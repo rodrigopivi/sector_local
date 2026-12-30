@@ -40,10 +40,10 @@ try{
  async function go(x,z){// x to the right, z ahead
   if(phone){const cx=box.x+box.width/2,cy=box.y+box.height/2;if(!stick){await T('touchStart',cx,cy);stick=true}await T('touchMove',cx+x*64,cy-z*64);return}
   const w=new Set(['ShiftLeft']);if(z>.38)w.add('KeyW');if(z<-.38)w.add('KeyS');if(x>.38)w.add('KeyD');if(x<-.38)w.add('KeyA');await keys(w)}
- let was,pace=0,since=0;async function toward(s,x,z,next){const dx=x-s.f[0],dz=z-s.f[2],l=Math.hypot(dx,dz)||1
+ let was,pace=0,since=0,path0={x:1e9,z:0};async function toward(s,x,z,next){const dx=x-s.f[0],dz=z-s.f[2],l=Math.hypot(dx,dz)||1
   if(s.bike){const now=Date.now(),v=was?Math.hypot(s.f[0]-was.x,s.f[2]-was.z)/Math.max(.001,(now-was.t)/1000):0,turn=q=>{const a=Math.atan2(-(q.x-s.f[0]),-(q.z-s.f[2]))-s.yaw;return Math.atan2(Math.sin(a),Math.cos(a))}
    was={x:s.f[0],z:s.f[2],t:now};pace=pace*.7+v*.3
-   const e=turn({x,z}),far=next?turn(next):e,top=Math.abs(e)>.7?2:Math.abs(far)>.4?3.5:Math.max(Math.abs(s.f[0]),Math.abs(s.f[2]))<44?6:11,w=new Set()
+   const e=turn({x,z}),far=next?turn(next):e,top=Math.hypot(path0.x-s.f[0],path0.z-s.f[2])<9?2:Math.abs(e)>.7?2:Math.abs(far)>.4?3.5:Math.max(Math.abs(s.f[0]),Math.abs(s.f[2]))<44?6:11,w=new Set()
    if(Math.abs(e)<1&&pace<top)w.add('KeyW');if(pace>top+.5)w.add('KeyS');if(top>8)w.add('ShiftLeft');if(Math.abs(e)>.05)w.add(e>0?'KeyA':'KeyD')
    if(!w.size||pace>.4)since=now;else if(now-since>900){await keys(new Set(['KeyS',e>0?'KeyD':'KeyA']));await wait(1500);since=Date.now();return l}
    await keys(w)
@@ -70,7 +70,7 @@ try{
  if(bike){const {f}=await st(),at={x:-25.4,z:-37.9};await follow([at,{x:-25.4,z:-38.9}],async()=>await p.locator('.explore').textContent()==='Subir',.5);await stop();await wait(200);await press('e','.explore');await p.waitForFunction(()=>window.__game.walk.mark().bikes.ridden,null,{timeout:5000});await wait(1600);need(true,'on the bicycle')}
  let caught=0
  for(let leg=0;leg<4;leg++){
-  const {f}=await st();let last=0,sure=0,path=way({x:f[0],z:f[2]},before(leg)),begun=(await st()).left,half=false
+  path0=before(leg);const {f}=await st();let last=0,sure=0,path=way({x:f[0],z:f[2]},before(leg)),begun=(await st()).left,half=false
   for(;;){
    const s=await follow(path,async s=>{sure=Math.max(sure,s.sure);last=s.left;if(!half&&(s.near<13||s.left<begun-20)){half=true;await shot('leg'+(leg+1))}return await state()!=='active'||s.leg!==leg||!s.running})
    const now=await state()
@@ -79,7 +79,7 @@ try{
    if(!s&&now==='active'){const q=await st();if(q.leg!==leg||!q.running)break;log('waits',JSON.stringify(q));await wait(300);continue}
    break}
   // SL_48. At the client: off the bicycle, a handshake and some words.
-  if(await state()==='active'){await stop();await wait(300);const m=await st();log('meets',await text());if(m.bike){for(let k=0;k<12&&(await st()).bike;k++){await press('e','.explore');await wait(500)}await p.waitForFunction(()=>!window.__game.walk.mark().bikes.ridden,null,{timeout:6000});await wait(500)}
+  if(await state()==='active'){await stop();await wait(300);const m=await st();log('meets',await text());if(m.bike){await keys(new Set(['KeyS']));await wait(500);await stop();for(let k=0;k<12&&(await st()).bike;k++){await press('e','.explore');await wait(500)}await p.waitForFunction(()=>!window.__game.walk.mark().bikes.ridden,null,{timeout:6000});await wait(500)}
    need(/Dar la mano/.test(await p.locator('.explore').textContent()),'may shake hands');await press('e','.explore');await wait(2000);await shot('meet'+(leg+1));log(await text())
    const until=Date.now()+20000;while((await p.evaluate(()=>window.__run.leg))===leg&&await state()==='active'){if(Date.now()>until)throw Error('the talk never ends');if(process.env.SKIP)await press('e','.explore');await wait(200)}
    if(bike&&leg<3){await wait(800);need(await p.locator('.explore').textContent()==='Subir','the bicycle is near');await press('e','.explore');await wait(2000);need((await st()).bike,'on the bicycle again')}}

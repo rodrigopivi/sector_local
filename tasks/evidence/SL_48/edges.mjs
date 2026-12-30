@@ -26,8 +26,8 @@ try{
  const put=(x,z)=>p.evaluate(([x,z])=>Object.assign(window.__game.walk.feet,{x,z}),[x,z]),wait=ms=>p.waitForTimeout(ms),far=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
  await p.evaluate(()=>{window.__run.begin(0,true,9999)});await put(c.x-Math.sin(c.yaw)*2.2,c.z-Math.cos(c.yaw)*2.2);await wait(900)
  let s=await see();need(s.label==='Dar la mano','arrived: '+s.words);const left=s.left
- await put(c.x-Math.sin(c.yaw)*9,c.z-Math.cos(c.yaw)*9);await wait(300);s=await see();need(/Vuelve/.test(s.words)&&s.label!=='Dar la mano'&&s.left===left,'walked away: '+s.words)
- await put(c.x-Math.sin(c.yaw)*2.2,c.z-Math.cos(c.yaw)*2.2);await wait(300);await p.keyboard.press('e');await wait(300)
+ await put(c.x-Math.sin(c.yaw)*5,c.z-Math.cos(c.yaw)*5);await wait(300);s=await see();need(/Vuelve/.test(s.words)&&s.label!=='Dar la mano'&&s.left===left,'walked away: '+s.words)
+ await put(c.x-Math.sin(c.yaw)*9,c.z-Math.cos(c.yaw)*9);await wait(700);need((await see()).left<left,'further away the clock goes on');await put(c.x-Math.sin(c.yaw)*2.2,c.z-Math.cos(c.yaw)*2.2);await wait(500);await p.keyboard.press('e');await wait(300)
  // The keys do not pull the player away from the talk, and jumping does nothing.
  await p.keyboard.down('s');await p.keyboard.press('Space');await wait(1400);await p.keyboard.up('s');s=await see();need(s.talk&&far(s,c)<.9,'stays with the client')
  await p.keyboard.press('p');await wait(400);const a=await see();await wait(2500);const b2=await see();need(a.words===b2.words&&b2.talk,'pause stops the words');await p.keyboard.press('p');await wait(500)

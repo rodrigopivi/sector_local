@@ -76,3 +76,10 @@ test('a resident reaches a point with the right hand and lets it go (SL_48)',()=
   r.reach(null,0);r.update(1/60);assert.ok(Math.abs(hand()-rest)<.02)
   r.dispose()
 })
+test('riding past a client is no arrival, and who leaves is on the way again (SL_48)',()=>{
+  const ground=groundSampler(),c=clients[0],{blocks}=createTraversal(portalDimensions.bays,portalDimensions.floor,{x:c.x,z:c.z}),run=round('normal',ground),p={x:c.x-1.5,y:ground({x:c.x-1.5,y:0,z:c.z}),z:c.z}
+  run.begin(0)
+  assert.equal(run.step(.1,p,blocks,true),undefined);assert.ok(run.running)
+  assert.equal(run.step(.1,p,blocks),'arrived');assert.ok(!run.running)
+  const left=run.left;run.resume();run.step(.1,{...p,x:p.x-20},blocks);assert.ok(run.left<left&&run.running)
+})

@@ -20,3 +20,5 @@
 .express.talking .brief span{font:16px/1.4 Georgia,serif}
 .express.talking .packs{display:none}
 @media(pointer:coarse),(max-width:870px){.express.talking .brief span{font-size:14px}}
+/* By touch the button says it already, and the notice would cover the two faces. */
+@media(pointer:coarse){body:has(.express.talking) .walk-hud output{display:none}}

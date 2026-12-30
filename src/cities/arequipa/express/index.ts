@@ -26,6 +26,8 @@ const SEEN=85
 const AWAY=45
 /** Metres between two places from which a delivery can go on. */
 const STRIDE=20
+/** Metres from a client at which the clock goes on without a delivery. */
+const AGAIN=7
 /** Seconds that the words of a client stay on the card. */
 const WORDS=8
 
@@ -245,6 +247,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(run!.chased())return goal.distance()<14?tr('¡La policía te sigue! Piérdela antes de entregar.','The police are after you! Lose them before you deliver.'):
       tr('¡Te persigue la policía! Aléjate o dobla una esquina hasta que te pierda.','The police are after you! Get away or turn a corner until they lose you.')
     if(run!.serenos.some(s=>s.sure>.05))return tr('¡La policía casi te ve! Sal de la luz.','The police almost see you! Get out of the light.')
+    if(!walk.onFoot&&goal.distance()<16)return tr('Frena: aquí está tu cliente.','Slow down: your client is here.')
     if(saying>0)return said
     if(run!.leg===0)return tr('Evita a la policía: no pises su luz azul. El punto amarillo del mapa es tu cliente.','Avoid the police: keep out of their blue light. The yellow dot on the map is your client.')
     return tr('Evita a la policía: pégate a las paredes y no pises su luz azul.','Avoid the police: keep to the walls and out of their blue light.')
@@ -378,7 +381,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(left)settle()
     live(dt,feet)
   }
-  let elapsed=0
+  let elapsed=0,pace=0,wasX=0,wasZ=0
   function update(dt:number){
     if(signal.aborted)return
     if(over){farewell(dt);return}
@@ -392,9 +395,10 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     for(const [i,g] of stands.entries())g.gone=!people[i]?.root.visible
     if(!feet||walk.paused)return
     stage()
+    if(dt>0){pace+=(Math.hypot(feet.x-wasX,feet.z-wasZ)/dt-pace)*(1-Math.exp(-dt*12));wasX=feet.x;wasZ=feet.z}
     if(riding){
       saying=Math.max(0,saying-dt)
-      const event=run!.step(dt,feet,walk.blocks!)
+      const event=run!.step(dt,feet,walk.blocks!,!walk.onFoot&&pace>2.5)
       if(event==='seen')call.blow()
       remember(feet)
       if(event==='arrived'){step='meet';people[run!.leg+1]?.greet();draw()}
@@ -404,6 +408,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       run.pass(dt,walk.blocks!)
       talking?.update(dt)
       if(talking?.done)arrive()
+      else if(!talking&&goal.distance()>AGAIN){run.resume();step='ride';draw()}
     }
     fresh-=dt
     if(run)patrol(dt)
