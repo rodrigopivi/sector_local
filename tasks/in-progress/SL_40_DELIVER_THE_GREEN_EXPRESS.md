@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_39, VEH_06
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/opening.ts, src/cities/arequipa/opening.css, src/cities/arequipa/express, src/cities/arequipa/ring/index.ts, src/cities/arequipa/minimap.ts, src/cities/arequipa/minimap.css, src/cities/arequipa/start.ts, src/walk.ts, src/rideControl.ts, src/lighting.ts, tests/sl_17.test.mjs, tests/sl_18.test.mjs, tests/sl_20.test.mjs, tests/sl_30.test.mjs, tests/sl_33.test.mjs, tests/sl_40.test.mjs, tests/eng_10.test.mjs, tasks/evidence/SL_40, tasks/evidence/ENG_10
 Blocked by: none
 
