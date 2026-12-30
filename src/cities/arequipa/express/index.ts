@@ -240,7 +240,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   function guide(){
     if(talking)return talking.line.text
     if(step==='meet')return greets()?tr('Llegaste. Dale la mano y entrega el paquete: ahora la policía no te ve.','You are here. Shake hands and deliver the package: the police do not see you now.'):
-      walk.onFoot?tr('Vuelve con tu cliente para entregar el paquete.','Go back to your client to deliver the package.'):tr('Baja de la bicicleta para saludar a tu cliente.','Get off the bicycle to greet your client.')
+      walk.onFoot?tr('Vuelve con tu cliente para entregar el paquete.','Go back to your client to deliver the package.'):tr('Frena y baja de la bicicleta para saludar a tu cliente.','Stop and get off the bicycle to greet your client.')
     if(run!.halting())return tr('¡Alto, policía! Te vieron: corre y escapa.','Stop, police! They saw you: run and get away.')
     if(run!.chased())return goal.distance()<14?tr('¡La policía te sigue! Piérdela antes de entregar.','The police are after you! Lose them before you deliver.'):
       tr('¡Te persigue la policía! Aléjate o dobla una esquina hasta que te pierda.','The police are after you! Get away or turn a corner until they lose you.')

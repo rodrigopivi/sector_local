@@ -79,7 +79,7 @@ try{
    if(!s&&now==='active'){const q=await st();if(q.leg!==leg||!q.running)break;log('waits',JSON.stringify(q));await wait(300);continue}
    break}
   // SL_48. At the client: off the bicycle, a handshake and some words.
-  if(await state()==='active'){await stop();await wait(300);const m=await st();log('meets',await text());if(m.bike){await press('e','.explore');await p.waitForFunction(()=>!window.__game.walk.mark().bikes.ridden,null,{timeout:6000});await wait(500)}
+  if(await state()==='active'){await stop();await wait(300);const m=await st();log('meets',await text());if(m.bike){for(let k=0;k<12&&(await st()).bike;k++){await press('e','.explore');await wait(500)}await p.waitForFunction(()=>!window.__game.walk.mark().bikes.ridden,null,{timeout:6000});await wait(500)}
    need(/Dar la mano/.test(await p.locator('.explore').textContent()),'may shake hands');await press('e','.explore');await wait(2000);await shot('meet'+(leg+1));log(await text())
    const until=Date.now()+20000;while((await p.evaluate(()=>window.__run.leg))===leg&&await state()==='active'){if(Date.now()>until)throw Error('the talk never ends');if(process.env.SKIP)await press('e','.explore');await wait(200)}
    if(bike&&leg<3){await wait(800);need(await p.locator('.explore').textContent()==='Subir','the bicycle is near');await press('e','.explore');await wait(2000);need((await st()).bike,'on the bicycle again')}}
