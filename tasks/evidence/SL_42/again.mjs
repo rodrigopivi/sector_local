@@ -24,7 +24,7 @@ try{
  const save=()=>p.evaluate(()=>localStorage.getItem('sectorlocal.campaign.v1.arequipa'))
  const legs=()=>p.evaluate(()=>{const out=[];window.__game.scene.traverse(o=>{if(/^Runner sereno/.test(o.name)&&o.visible)o.traverse(b=>{if(b.isBone)out.push(b.quaternion.x)})});return out})
  const moving=async()=>{let most=0,a=await legs();for(let i=0;i<8;i++){await p.waitForTimeout(90);const b=await legs();if(b.length===a.length)b.forEach((v,k)=>most=Math.max(most,Math.abs(v-a[k])));a=b}return [a.length,most]}
- const deliver=async(i,done)=>{const c=clients[i];await put(c.x-Math.sin(c.yaw)*1.8,c.z-Math.cos(c.yaw)*1.8);await p.waitForFunction(([n,d])=>d?document.querySelector('.express').dataset.state==='done':window.__run.leg===n+1,[i,done],{timeout:8000});await p.waitForTimeout(500)}
+ const deliver=async(i,done)=>{const c=clients[i];await put(c.x-Math.sin(c.yaw)*1.8,c.z-Math.cos(c.yaw)*1.8);/* SL_48 */await p.waitForFunction(()=>/Dar la mano/.test(document.querySelector('.explore').textContent),null,{timeout:5000});await p.keyboard.press('e');await p.waitForFunction(([n,d])=>d?document.querySelector('.express').dataset.state==='done':window.__run.leg===n+1,[i,done],{timeout:18000});await p.waitForTimeout(500)}
  const catchMe=()=>p.evaluate(()=>{const f=window.__game.walk.feet,s=window.__run.serenos[0];Object.assign(s.at,{x:f.x+.5,y:f.y,z:f.z});s.mood='chase'})
  await key('e');assert.equal(await state(),'active')
  // The tour in the middle, and back.
