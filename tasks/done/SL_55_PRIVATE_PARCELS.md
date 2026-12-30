@@ -13,9 +13,11 @@ The owner asks that mission 4 never names marijuana. The parcels are private, th
 
 ## Acceptance
 
-- [ ] No text of the mission names a drug, in either language. The courier asks for no questions and says to avoid the police.
-- [ ] The design plan and the scenario say the same. Run the [checks for one card](../../AGENTS.md#tests).
+- [x] No text of the mission names a drug, in either language. The courier asks for no questions and says to avoid the police.
+- [x] The design plan and the scenario say the same. Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Not started.
+- Changed tests: 211 pass, 0 fail, 1 skipped. Smoke 3/3.
+- The offer fits on a desk and on a simulated phone, in Spanish and English: `tasks/evidence/SL_55/offer.mjs`.
+- The name «Express Verde» stays.
