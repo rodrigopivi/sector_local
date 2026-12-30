@@ -223,7 +223,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     const r=result!
     onward(()=>({title:tr('Plaza despejada','Plaza cleared'),
       text:r.wanted+tr(' palomas sin fallar · ',' pigeons without a miss · ')+clock(r.time)+' · '+
-        (replay?tr('Sin nuevos premios','No new rewards'):tr('Ganaste el rifle de aire y efectivo','You earned the air rifle and cash')+(bonus?tr(' + bono limpio',' + clean bonus'):''))}))
+        (replay?tr('Sin nuevos premios','No new rewards'):tr('Te quedas con el rifle de aire y ganaste efectivo','You keep the air rifle and earned cash')+(bonus?tr(' + bono limpio',' + clean bonus'):''))}))
   }
   /** Set out the flocks and the clock. The campaign attempt has just begun. */
   function prepare(){
@@ -371,7 +371,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     decline.textContent=active?(touch.matches?'':'Q · ')+tr('Salir','Leave'):tr('Ahora no','Not now')
     accept.hidden=active||closing==='back'
     hud.classList.toggle('talking',closing==='talk')
-    accept.textContent=key+(closing?tr('Seguir','Go on'):state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
+    accept.textContent=key+(closing?tr('Seguir','Go on'):state==='away'?tr('Hablar','Talk'):tr('Tomar el rifle','Take the rifle'))
     fire.disabled=!walk.aiming||!posted()
     fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
     label.textContent=tr('Misión 1','Mission 1')+'  /  '+(active&&stats?
@@ -381,10 +381,10 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       tr('Palomas','Pigeons')+' '+stats.hits+' / '+stats.wanted:tr('Operación Plaza Limpia','Operation Clean Plaza')
     hint.textContent=closing==='talk'?tr('«','“')+thanks()[said]!.text+tr('»','”'):closing?tr('Vuelve con la administradora: tiene tu recompensa. Sigue el punto amarillo.','Go back to the administrator: she has your reward. Follow the yellow dot.'):lost?why():active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
       state==='away'?tr('Administración · Sendero sur','Administrator · South path')+' · '+Math.ceil(session.distance())+' m':
-      tr('«Trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. ¿Me ayudas a despejar la plaza?»','“I work for the Cathedral. The pigeons soil and damage its sillar walls. Will you help me clear the plaza?”')
+      tr('«Hola, trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. Toma este rifle: necesitamos que nos ayudes a despejar la plaza de palomas.»','“Hello, I work for the Cathedral. The pigeons soil and damage its sillar walls. Take this rifle: we need you to help us clear the plaza of pigeons.”')
     // Who asks and why stands above. Here is what to do, in order, and what it pays.
     intro.hidden=closing?closing!=='talk'||said>0:state!=='offer'||!ready||failed
-    if(closing)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Recibes: rifle de aire y efectivo','You receive: air rifle and cash')+(bonus?tr(' + bono limpio',' + clean bonus'):'')+'.')+'</p>'
+    if(closing)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Te quedas con el rifle de aire y recibes efectivo','You keep the air rifle and receive cash')+(bonus?tr(' + bono limpio',' + clean bonus'):'')+'.')+'</p>'
     else if(!intro.hidden){
       const steps=[
         tr('Sube al segundo piso del portal que está detrás de ti. Sigue la marca amarilla.','Go up to the second floor of the portal behind you. Follow the yellow mark.'),
@@ -393,7 +393,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         tr('Derriba ','Bring down ')+rules.pigeons+tr(' palomas, las que quieras. No hay límite de tiempo.',' pigeons, any of them. There is no time limit.'),
         tr('Cuidado: si fallas un tiro o le das a una persona, pierdes la misión y empiezas de cero.','Careful: if you miss a shot or hit a person, you lose the mission and start over.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+
-        tr('Premio: rifle de aire y efectivo. Hay un extra si ningún balín cae cerca de la gente.','Reward: air rifle and cash, with extra if no pellet lands near people.')+'</p>'
+        tr('Premio: te quedas con el rifle de aire y recibes efectivo. Hay un extra si ningún balín cae cerca de la gente.','Reward: you keep the air rifle and receive cash, with extra if no pellet lands near people.')+'</p>'
     }
   }
   function interact(){
