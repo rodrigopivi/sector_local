@@ -39,7 +39,7 @@ const FULL_INPUT=.9
 const STAIR_BRAKE=1.6
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number,/** Height of the feet, where two floors lie one over the other (ENV_77). */y?:number|undefined}
-export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
+export type Block=Point & {top:number,c:number,s:number,w:number,d:number,/** SL_50. Low enough to jump over. */hop?:true}
 type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 export const cathedral=frontage('Cathedral')
@@ -475,6 +475,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       let contact=false,near=grid.near(feet.x,feet.z)
       for(let i=0;i<near.length;i++){
         const b=near[i]!
+        if(b.hop&&!grounded&&feet.y>b.top-.12)continue
         const x=feet.x-b.x,z=feet.z-b.z
         const u=b.c*x-b.s*z,v=b.s*x+b.c*z
         if(Math.abs(u)>=b.w+radius || Math.abs(v)>=b.d+radius)continue

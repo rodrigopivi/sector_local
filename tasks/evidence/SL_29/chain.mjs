@@ -62,7 +62,7 @@ try{
  let won=await play();for(let k=0;k<2&&!won;k++){await stop();log('lost',(await st()).f.map(v=>v.toFixed(1)));won=await play()}
  await stop();const {f:caught}=await st();log('caught at',caught.map(v=>v.toFixed(1)),await text());await wait(300);await shot('5-bag')
  need(Math.hypot(caught[0],caught[2]+12)>30&&loads===0,'no jump back after the catch')
- const back=[];{const m=await server.ssrLoadModule('/src/cities/arequipa/pursuit.ts'),r=m.pursuitRoute();let best=0,d=1e9;for(let s=0;s<220;s++){const q=r.at(s),e=Math.hypot(q.x-caught[0],q.z-caught[2]);if(e<d){d=e;best=s}}for(let s=best;s>4;s-=3){const q=r.at(s);back.push([q.x,q.z])}}
+ const back=[];{const m=await server.ssrLoadModule('/src/cities/arequipa/pursuit.ts'),r=m.pursuitRoute();let best=0,d=1e9;for(let s=0;s<r.total;s++){const q=r.at(s),e=Math.hypot(q.x-caught[0],q.z-caught[2]);if(e<d){d=e;best=s}}for(let s=best;s>4;s-=3){const q=r.at(s);back.push([q.x,q.z])}}
  await walkTo(back,1);await shot('6-return');for(let k=0;k<200&&await p.getAttribute('.takedown','data-state')!=='done';k++){await steer(.6,-12.6);await wait(15)}
  await stop();await wait(500);log(await text());await shot('7-done');need(await p.getAttribute('.takedown','data-state')==='done','bag given back on foot')
  log('save',await p.evaluate(()=>JSON.parse(localStorage['sectorlocal.campaign.v1.arequipa']??'{"completed":[]}').completed.map(q=>q.id).join()))

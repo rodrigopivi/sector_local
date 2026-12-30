@@ -4,7 +4,7 @@ Milestone: B1
 Depends on: SL_49
 Priority: required
 Owner: claude
-Writes: src/cities/arequipa/takedown.ts, src/cities/arequipa/crates.ts, src/cities/arequipa/pursuit.ts, src/cities/arequipa/runner.ts, src/walk.ts, tests/sl_50.test.mjs, tests/sl_20.test.mjs, tasks/evidence/SL_20, tasks/evidence/SL_29, tasks/evidence/SL_50
+Writes: src/cities/arequipa/takedown.ts, src/cities/arequipa/crates.ts, src/cities/arequipa/pursuit.ts, src/cities/arequipa/runner.ts, src/walk.ts, src/traversal.ts, tests/sl_50.test.mjs, tests/sl_20.test.mjs, tasks/evidence/SL_20, tasks/evidence/SL_29, tasks/evidence/SL_50
 Blocked by: none
 
 ## Outcome
