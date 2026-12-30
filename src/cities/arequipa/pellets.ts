@@ -83,7 +83,7 @@ export function pellet(start:Point,aim:Point,scene:()=>{birds:readonly Bird[],pe
         const t=enters(a,at,b)
         if(t!==undefined)meet(t,p=>({kind:'stone',at:p}))
       }
-      for(const p of people)for(const up of [.3,.55,.8]){
+      for(const p of people)for(const up of [.12,.3,.55,.8,.93]){
         const [t,gap]=approach(a,at,{x:p.x,y:p.y+p.height*up,z:p.z})
         if(gap<.24)meet(t,q=>({kind:'person',at:q,person:p.id}))
       }

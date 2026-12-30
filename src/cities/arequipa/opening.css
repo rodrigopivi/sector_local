@@ -38,11 +38,10 @@
   background:radial-gradient(circle at 50% 50%,transparent 0 35vh,#05080bb0 37vh,#05080bf2 46vh)}
 .scoped .scope-lens{display:block}
 .scoped :is(.walk-toggle,.walk-hud>span){visibility:hidden}
-.clean-plaza .targets :is(b,em){
+.clean-plaza .targets em{
   position:fixed;transform:translate(-50%,-50%);padding:4px 9px;pointer-events:none;white-space:nowrap;
-  background:#102331d9;border:1px solid #ffd28e;border-radius:12px;font:700 12px system-ui;color:#ffda9e
+  background:#8d331e;border:1px solid #ffd28e;border-radius:12px;font:700 12px system-ui;color:white
 }
-.clean-plaza .targets em{background:#8d331e;color:white}
 @media(pointer:coarse),(max-width:870px){
   .clean-plaza .brief,.clean-plaza[data-state=active] .brief{top:auto;left:50%;bottom:8px;transform:translateX(-50%);padding:8px;gap:8px;width:max-content;max-width:calc(100vw - 280px)}
   .clean-plaza .brief strong{font-size:16px}
