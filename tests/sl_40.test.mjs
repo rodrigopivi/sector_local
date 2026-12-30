@@ -1,0 +1,131 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createServer} from 'vite'
+
+const server=await createServer({server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
+const {round,clients,giver,beats,levels,limit}=await load('cities/arequipa/express/rules')
+const {createTraversal,groundSampler}=await load('traversal')
+const {portalDimensions}=await load('portalStairs')
+const {clearance}=await load('pedestrians')
+const {createNavigation}=await load('residents/navigation')
+const {createBicycle}=await load('vehicles/bicycle')
+await server.close()
+const ground=groundSampler(),city=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
+const {blocks}=city(giver.x,giver.z),stops=[giver,...clients]
+const bounds={x0:-75,x1:140,z0:-130,z1:60},terrain={ground,clear:(x,z)=>clearance(x,z,blocks),bounds}
+/** Metres to the nearest beat. */
+const off=(x,z)=>Math.min(...beats.map(([a,b])=>{const u=b.x-a.x,v=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*u+(z-a.z)*v)/(u*u+v*v)));return Math.hypot(x-a.x-u*t,z-a.z-v*t)}))
+/** The bicycle needs more room, and does not climb the lawns of the plaza. */
+const wide={...terrain,clear:(x,z)=>Math.abs(x)<45&&Math.abs(z)<60&&[0,1,2,3,4,5,6,7,8].some(k=>(ground({x:x+(k&&.6*Math.cos(k*Math.PI/4)),z:z+(k&&.6*Math.sin(k*Math.PI/4))})??0)>.2)?0:clearance(x,z,blocks)-.35}
+function lead(cost,where=terrain){
+  const nav=createNavigation(where,{climb:.2,most:400000,...cost&&{cost}})
+  return clients.map((c,i)=>{const s=nav.search({x:stops[i].x+(i?0:1.2),z:stops[i].z},c);let p;while((p=s.advance(5000))===undefined);assert.ok(p,'way '+i);return p})
+}
+const ways=lead(),walls=lead((x,z)=>{const d=off(x,z);return d<6?1+(6-d)*2:1})
+const long=p=>p.slice(1).reduce((n,q,i)=>n+Math.hypot(q.x-p[i].x,q.z-p[i].z),0)
+
+/** Somebody who waits for a moment and then follows the shortest way, whoever looks. */
+function play(leg,level,{sprint=true,hz=60,wait=0,again=false,by=ways}={}){
+  const r=round(level,ground),way=by[leg],p=city(way[0].x,way[0].z),events=[]
+  r.begin(leg,again)
+  let i=1,time=0
+  while(time<200){
+    const c=way[Math.min(i,way.length-1)],x=c.x-p.feet.x,z=c.z-p.feet.z,l=Math.hypot(x,z)
+    if(l<.6&&i<way.length-1){i++;continue}
+    const go=time>=wait&&l>.01?1/l:0
+    p.step(1/hz,x*go,z*go,sprint)
+    time+=1/hz
+    const e=r.step(1/hz,p.feet,p.blocks)
+    if(e)events.push(e)
+    if(!r.running)return {end:e,time,events,r,p}
+  }
+  return {end:'stuck',time,events,r,p}
+}
+
+/** By bicycle, steered towards a point some metres ahead on the way, and slower before the corners and among the lawns. */
+function ride(leg,level,by){
+  const r=round(level,ground),way=by[leg],events=[],hz=60,m=[0]
+  r.begin(leg)
+  const bike=createBicycle({ground,blocks,start:{x:way[0].x,z:way[0].z,yaw:0},walkways:false})
+  for(let i=1;i<way.length;i++)m.push(m[i-1]+Math.hypot(way[i].x-way[i-1].x,way[i].z-way[i-1].z))
+  const at=q=>{let i=1;while(i<m.length-1&&m[i]<q)i++;const t=Math.min(1,Math.max(0,(q-m[i-1])/((m[i]-m[i-1])||1)));return {x:way[i-1].x+(way[i].x-way[i-1].x)*t,z:way[i-1].z+(way[i].z-way[i-1].z)*t}}
+  const aim=(p,s)=>{const a=Math.atan2(-(p.x-s.x),-(p.z-s.z))-s.yaw;return Math.atan2(Math.sin(a),Math.cos(a))}
+  let q=0,time=0,stuck=0,back=0
+  while(time<150){
+    const s=bike.state
+    while(q<m.at(-1)&&Math.hypot(at(q).x-s.x,at(q).z-s.z)<1.8+.2*Math.max(0,s.speed))q+=.2
+    const e=aim(at(q),s),far=aim(at(Math.min(m.at(-1),q+s.speed*.9)),s),top=Math.abs(e)>.7?2:Math.abs(far)>.4?3.5:Math.max(Math.abs(s.x),Math.abs(s.z))<44?6:11
+    const c=(back-=1/hz)>0?{drive:0,brake:1,steer:-Math.sign(e),sprint:false}:
+      {drive:Math.abs(e)<1&&s.speed<top?1:0,brake:s.speed>top+.5?1:0,steer:Math.abs(e)>.05?-Math.sign(e):0,sprint:top>8}
+    bike.step(1/hz,c)
+    time+=1/hz
+    stuck=c.drive&&Math.abs(s.speed)<.3?stuck+1/hz:0
+    if(stuck>.6){back=1.5;stuck=0}
+    const event=r.step(1/hz,s,blocks)
+    if(event)events.push(event)
+    if(!r.running)return {end:event,time,events}
+  }
+}
+
+test('the clients and the beats stand on open, level ground, and the ways are as long as the clock says',()=>{
+  ways.forEach((w,i)=>assert.ok(Math.abs(long(w)-clients[i].way)<8,'way '+i+' '+long(w)))
+  for(const p of stops)assert.ok(clearance(p.x,p.z,blocks)>1,JSON.stringify(p))
+  for(const [a,b] of beats)for(let k=0;k<=40;k++){
+    const x=a.x+(b.x-a.x)*k/40,z=a.z+(b.z-a.z)*k/40
+    assert.ok(clearance(x,z,blocks)>1.2&&Math.abs(ground({x,z}))<.7,x+' '+z)
+  }
+  for(const i of clients.keys())assert.ok(limit(i,'easy')>limit(i,'normal')&&limit(i,'normal')>limit(i,'hard'))
+  assert.ok(levels.easy.serenos<levels.normal.serenos)
+})
+test('on Easy whoever runs along the shortest way arrives',()=>{
+  for(let leg=0;leg<4;leg++)for(const sprint of [true,false])assert.equal(play(leg,'easy',{sprint}).end,'arrived',leg+' '+sprint)
+})
+test('on Normal the middle of the street is not enough, and the walls are',()=>{
+  const seen=[1,2,3].filter(leg=>play(leg,'normal').events.includes('seen'))
+  assert.ok(seen.length>=2,'seen '+seen)
+  for(let leg=0;leg<4;leg++)for(const wait of [0,4])assert.equal(play(leg,'normal',{by:walls,wait}).end,'arrived',leg+' '+wait)
+})
+test('the bicycle works for every delivery, and is faster than a sprint',()=>{
+  const hug=lead((x,z)=>{const d=off(x,z);return d<6?1+(6-d)*2:1},wide)
+  for(const level of ['easy','normal'])for(let leg=0;leg<4;leg++)assert.equal(ride(leg,level,hug)?.end,'arrived',level+' '+leg)
+  assert.ok(ride(2,'easy',hug).time<play(2,'easy',{by:walls}).time)
+})
+test('Hard can be won too',()=>{
+  for(let leg=0;leg<4;leg++)assert.ok([0,2,4,6,8,10].some(wait=>play(leg,'hard',{by:walls,wait,hz:30}).end==='arrived'),'leg '+leg)
+})
+const still=(x,z)=>({x,y:ground({x,z})??0,z})
+test('a sereno sees along the street, not through walls nor behind, and loses who gets away',()=>{
+  const r=round('normal',ground),s=r.serenos[0]
+  const put=(yaw,x=-57,z=-90)=>{r.begin(0,true);Object.assign(s.at,{x,z});s.yaw=yaw}
+  const look=(p,seconds=.2)=>{for(let t=0;t<seconds;t+=1/60)r.step(1/60,p,blocks);return s.sure}
+  put(0);assert.ok(look(still(-57,-96))>0,'ahead')
+  put(0);assert.equal(look(still(-57,-84)),0,'behind')
+  put(0);assert.equal(look(still(-57,-103)),0,'too far')
+  // Inside the Cathedral, four metres from the wall and near enough to be seen without it.
+  put(-Math.PI/2);assert.equal(look(still(-46.5,-90)),0,'wall')
+  put(0);assert.equal(look({...still(-57,-96),y:4}),0,'another floor')
+  put(0)
+  let e;for(let k=0;k<300&&e!=='seen';k++)e=r.step(1/60,still(-57,-98),blocks)
+  assert.equal(s.mood,'chase')
+  for(let k=0;k<300&&e!=='lost';k++)e=r.step(1/60,still(66,-90),blocks)
+  assert.equal(e,'lost')
+  for(let k=0;k<60*40&&s.mood!=='beat';k++)r.step(1/60,still(66,-20),blocks)
+  assert.equal(s.mood,'beat');assert.ok(Math.abs(s.at.x+57)<.3,'back on the beat')
+})
+test('nobody delivers with a sereno behind, and the clock ends only that delivery',()=>{
+  const r=round('normal',ground),c=clients[0]
+  r.begin(0);Object.assign(r.serenos[1].at,still(c.x+9,c.z));r.serenos[1].mood='chase'
+  assert.notEqual(r.step(1/60,still(c.x+1,c.z),blocks),'arrived')
+  r.serenos[1].mood='beat'
+  assert.equal(r.step(1/60,still(c.x+1,c.z),blocks),'arrived')
+  r.begin(1);let e
+  for(let k=0;k<60*200&&r.running;k++)e=r.step(1/60,still(0,30),blocks)
+  assert.equal(e,'late');assert.equal(r.leg,1)
+  r.begin(1,true);assert.equal(r.left,limit(1,'normal'));assert.ok(r.running)
+})
+test('the frame rate changes little, and a repeat is the same again',()=>{
+  const a=play(2,'normal',{by:walls}),b=play(2,'normal',{by:walls}),c=play(2,'normal',{by:walls,hz:20})
+  assert.equal(a.time,b.time);assert.deepEqual(a.events,b.events)
+  assert.equal(c.end,a.end);assert.ok(Math.abs(c.time-a.time)<2)
+})

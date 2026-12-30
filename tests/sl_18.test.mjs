@@ -40,14 +40,14 @@ test('Opening only admits a nearby grounded, unpaused walker once',()=>{
   assert.deepEqual(calls,['capture','Bright Day','reset','restored'])
 })
 test('Opening reload and completed replay preserve the checkpoint',()=>{
-  for(const [count,replay,id] of [[1,null,'M02'],[1,'M01','M01'],[2,'M02','M02'],[2,null,'M03'],[3,'M03','M03']]){
+  for(const [count,replay,id] of [[1,null,'M02'],[1,'M01','M01'],[2,'M02','M02'],[2,null,'M03'],[3,'M03','M03'],[3,null,'M04'],[4,'M04','M04'],[4,null,'M04']]){
     const {session,walk,calls}=fixture(save(count),replay)
     assert.equal(session.id,id)
     assert.equal(session.completed.length,count)
     Object.assign(walk.feet,session.anchor)
     assert.ok(session.enter(true,true))
     session.leave()
-    assert.deepEqual(calls,id==='M03'?['capture','restored']:['capture',id==='M01'?'Bright Day':'Sunny Afternoon','reset','restored'])
+    assert.deepEqual(calls,id==='M03'?['capture','restored']:['capture',id==='M01'?'Bright Day':id==='M04'?'Dusk / Sunset':'Sunny Afternoon','reset','restored'])
   }
 })
 test('Opening handles protected and inaccessible storage',()=>{

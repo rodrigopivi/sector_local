@@ -52,12 +52,12 @@ test('in-memory handoff from M02, night entry, abort, save, restore and replay',
   assert.equal(open().game.read().next,'M04')
 })
 
-test('both live handoffs can register cleanup after the previous scene has settled',async()=>{
+test('all live handoffs can register cleanup after the previous scene has settled',async()=>{
   // Replace just the visuals. The real mount, campaign, parent lifetime and
   // callbacks have to survive both transitions without a page reload.
   const stub={name:'mock-views',enforce:'pre',transform(_,id){
     const view=id.endsWith('/cleanPlaza.ts')?'mountPlaza':id.endsWith('/takedown.ts')?'mountTakedown':
-      id.endsWith('/arequipa/ring/index.ts')?'mountRing':undefined
+      id.endsWith('/arequipa/ring/index.ts')?'mountRing':id.endsWith('/arequipa/express/index.ts')?'mountExpress':undefined
     if(!view)return
     return `
       export const plazaObstacles=[]
@@ -89,6 +89,8 @@ test('both live handoffs can register cleanup after the previous scene has settl
     assert.deepEqual(host.entered,['M01','M02','M03'])
     assert.equal(host.asked,false)
     assert.ok(mounted.scene.fight(0,null))
+    host.next();await tick()
+    assert.deepEqual(host.entered,['M01','M02','M03','M04'])
     await mounted.dispose();await tick()
     assert.deepEqual(host.released.sort(),host.entered)
   }finally{await server.close()}

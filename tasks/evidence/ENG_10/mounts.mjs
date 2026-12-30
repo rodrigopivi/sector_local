@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';import {reso
 import {expose} from '../../../tools/engine/profile/build.mjs'
 
 /** Runs in the page. Each case mounts once and gives everything back, as far as the version under test can. */
-async function install([saved,two]){
+async function install([saved,two,three]){
   const g=__game,frames=async n=>{for(let i=0;i<n;i++)await new Promise(requestAnimationFrame)}
   const load=path=>import(/* @vite-ignore */ path)
   const O=await load('/src/cities/arequipa/opening.ts'),V=await load('/src/cities/arequipa/visitor.ts'),M=await load('/src/residents/model.ts')
@@ -25,6 +25,7 @@ async function install([saved,two]){
     'M01, fails while mounting':()=>planned(()=>opening(failing(walk))),
     'M02, left in the middle':async()=>{localStorage.setItem(key,saved);try{const o=await opening(walk);Object.assign(walk.feet,{x:-1.5,z:-12});await run(o,12);click('.takedown .accept',true);await run(o,3);await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
     'M03, left in the middle':async()=>{localStorage.setItem(key,two);try{const o=await opening(walk);Object.assign(walk.feet,{x:-1.5,z:-12});await run(o,12);click('.ring-ui .go',true,'in-ring');for(let i=0;i<6;i++){await frames(1);o.scene.fight(1/60,renderer)}await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
+    'M04, left in the middle':async()=>{localStorage.setItem(key,three);try{const o=await opening(walk);Object.assign(walk.feet,{x:-20.4,z:-35.9});await run(o,16);click('.express .accept',true);await run(o,6);await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
     'residents, all four':async()=>{const v=await visitors();await v.complete;if(v.list.length!==4)throw Error('Only '+v.list.length);for(let i=0;i<6;i++){await frames(1);v.update(1/60,walk.feet)};await v.dispose()},
     'residents, fail while mounting':()=>planned(()=>visitors({scene:{add(){throw Error('planned')}}})),
     'residents, cancelled':async()=>{const v=await visitors();await v.dispose()},
@@ -80,7 +81,7 @@ export async function mounts({root='.',webgl=false,times=20,only,probe,log=()=>{
     await page.waitForFunction(()=>window.__game?.walk.feet&&__game.residents.ready&&__game.visitor?.list.length===4,null,{timeout:180000})
     const {cityId,version,seed,missions}=JSON.parse(readFileSync(at+'/content/scenarios/arequipa.json','utf8'))
     await probe?.(page)
-    await page.evaluate(install,[1,2].map(n=>JSON.stringify({cityId,version,seed,completed:missions.slice(0,n).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}))})))
+    await page.evaluate(install,[1,2,3].map(n=>JSON.stringify({cityId,version,seed,completed:missions.slice(0,n).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}))})))
     const listeners=async()=>{let n=0;for(const target of ['window','document','document.body','__game.renderer.domElement']){const {result}=await cdp.send('Runtime.evaluate',{expression:`Object.values(getEventListeners(${target})).flat().length`,includeCommandLineAPI:true,returnByValue:true});n+=result.value}return n}
     const count=async()=>{
       const {raw,late,values}=await page.evaluate(()=>__mounts.count())

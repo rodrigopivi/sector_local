@@ -1,0 +1,17 @@
+/* SL_40. The packages that are left, as four squares under the clock. */
+.express .packs{display:flex;gap:6px;margin:1px 0 2px}
+.express .packs[hidden]{display:none}
+.express .packs b{width:16px;height:16px;border-radius:4px;background:#4dbb70;border:1px solid #fff6e2b0}
+.express .packs b.gone{background:transparent;opacity:.55}
+.express.hurry .brief strong{color:#ffb21e}
+.express[data-state=lost] .brief,.express[data-state=done] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:14px}
+.express:is([data-state=lost],[data-state=done]) .brief>div:first-child{max-width:390px;gap:8px}
+.express:is([data-state=lost],[data-state=done]) .choices{display:flex;gap:10px}
+.express[data-state=done] .brief span{font:italic 15px/1.4 Georgia,serif}
+.express[data-state=done] .intro{display:grid;gap:6px}
+@media(pointer:coarse),(max-width:870px){
+  .express:is([data-state=lost],[data-state=done]) .brief{padding:10px 14px;gap:8px}
+  .express:is([data-state=lost],[data-state=done]) .brief>div:first-child{max-width:520px;gap:4px}
+  .express[data-state=done] .brief span{font-size:13px}
+  .express .packs b{width:12px;height:12px}
+}

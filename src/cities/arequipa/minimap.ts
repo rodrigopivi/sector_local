@@ -4,7 +4,8 @@ import place from './minimap.json'
 import picture from './minimap.png'
 import './minimap.css'
 
-type Point={readonly x:number,readonly z:number}
+/** `patrol` is a sereno, who only shows inside the rim (SL_40). */
+type Point={readonly x:number,readonly z:number,readonly patrol?:boolean}
 /** Metres from the player to the rim. */
 export const RANGE=62
 /** Places that the map shows as dots, such as the mission (UI_04). Whoever sets one takes it away. */
@@ -48,7 +49,7 @@ export function minimap(camera:PerspectiveCamera){
       let dot=dots.get(key)
       if(!dot){
         dot=document.createElement('i')
-        dot.className='goal'
+        dot.className=p.patrol?'patrol':'goal'
         dots.set(key,dot)
         root.append(dot)
       }

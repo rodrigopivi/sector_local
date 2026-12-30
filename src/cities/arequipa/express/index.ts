@@ -1,0 +1,313 @@
+import type {Preparation} from 'gen-core'
+import {text as tr} from '../../../language'
+import {readSettings} from '../../../settings'
+import {looks} from '../../../residentLooks'
+import {PAVING} from '../../../pigeons'
+import {createResident,ownShared,sharedFrom,type Resident} from '../../../residents/resident'
+import {groundSampler,type Block} from '../../../traversal'
+import type {setupWalk} from '../../../walk'
+import type {openingSession} from '../opening'
+import type {PlazaHost} from '../cleanPlaza'
+import {marks} from '../minimap'
+import {createRunner} from '../runner'
+import {waypoint} from '../waypoint'
+import {backpack,uniform,watched,whistle} from './figures'
+import {beats,clients,giver,round,type Level} from './rules'
+import './express.css'
+
+/** Metres from which a sereno is drawn. Beyond them they still walk. */
+const SEEN=85
+/** Seconds that the words of a client stay on the card. */
+const WORDS=8
+
+// SL_40. M04: four packages against the clock, on foot or by bicycle, past the serenos.
+export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false){
+  const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
+  const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
+  const finished=()=>game.read().completed.some(m=>m.id==='M04')
+  type Step='idle'|'ride'|'caught'|'late'|'done'
+  let step:Step='idle',over=finished()&&!asked,declined=false,failed=false,replay=finished()
+  let run:ReturnType<typeof round>|undefined,level:Level='normal',back:ReturnType<typeof walk.mark>,said='',saying=0
+
+  const pin=waypoint(scene,camera,session)
+  preparation.defer(pin.dispose)
+  const goal={id:'M04',anchor:{x:0,y:PAVING,z:0},label:'',active:false,near:()=>false,distance:()=>walk.feet?Math.hypot(walk.feet.x-goal.anchor.x,walk.feet.z-goal.anchor.z):Infinity}
+  const mark=waypoint(scene,camera,goal)
+  preparation.defer(mark.dispose)
+
+  // People. Each is made in a frame of their own, once the player comes near.
+  type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true}}
+  type Guest={x:number,z:number,yaw:number,speed:number,role:'walk'|'browse',gone:boolean}
+  const guards:Guard[]=[],people:(Resident|undefined)[]=[],guests:Guest[]=[]
+  const pack=backpack(),kit=uniform(),call=whistle(()=>walk.volume)
+  let assets:ReturnType<typeof ownShared>|undefined,cast:ReturnType<typeof looks>|undefined
+  const places=[giver,...clients]
+  function welcome(x:number,z:number,yaw:number){
+    const guest:Guest={x,z,yaw,speed:0,role:'browse',gone:true}
+    guests.push(guest);residents.guests.push(guest)
+    return guest
+  }
+  const stands=places.map(p=>welcome(p.x,p.z,p.yaw))
+  preparation.defer(()=>{
+    for(const g of guests){const i=residents.guests.indexOf(g);if(i>=0)residents.guests.splice(i,1)}
+    for(const g of guards){marks.delete(g);g.light?.dispose();g.body.dispose()}
+    for(const p of people)p?.dispose()
+    pack.dispose();kit.dispose();call.dispose();assets?.dispose()
+  })
+  const ready=()=>!!people[0]&&guards.length===beats.length&&residents.ready
+  const low=()=>reduced.matches
+  function person(i:number){
+    if(people[i]||!assets||!cast)return
+    const men=cast.filter(l=>l.sex&&l.age>=22&&l.age<58),women=cast.filter(l=>!l.sex&&l.age>=20&&l.age<50),p=places[i]!
+    const look=[{...men[1]!,top:0x2f8f4e,bottom:0x23272e,hat:null},{...women[2]!,top:0x7a4f9a,bottom:0x2b2f3a},{...men[4]!,top:0xc98a2b,bottom:0x2c3b52},
+      {...women[4]!,top:0xb8433a,bottom:0x3a3f45},{...men[6]!,top:0x9aa3ad,bottom:0x14264a,hat:null}][i]!
+    const r=createResident({id:i?'client.'+i:'courier.giver',look:{...look,style:'plain'},transform:{x:p.x,y:ground({x:p.x,y:0,z:p.z})??PAVING,z:p.z,yaw:p.yaw},
+      gesture:i?'nod':'wave',idleLook:true,seeds:{idle:140+i}},assets.shared,{reduced:low})
+    people[i]=r
+    scene.add(r.root)
+  }
+  function stage(){
+    if(failed||over||ready()||session.distance()>45)return
+    try{
+      if(!assets){
+        const data=host.data(),lent=data&&sharedFrom(residents,data)
+        if(!lent)return
+        assets=ownShared(lent);cast=looks(60,23)
+        return
+      }
+      if(!people[0]){person(0);return}
+      if(guards.length<beats.length){
+        const n=guards.length,able=cast!.filter(l=>l.age>=24&&l.age<52&&!l.hat&&l.outfit!=='female_sportsuit01')
+        const body=createRunner('sereno.'+n,{...able[n*2]!,style:'plain',hair:able[n*2]!.sex?'short02':able[n*2]!.hair,top:0x2f5bb0,bottom:0x1a2c55},assets.shared,low)
+        const head=body.mesh.skeleton.bones.find(b=>b.name==='head'),cap=kit.cap()
+        cap.position.set(0,.165,-.012)
+        head?.add(cap)
+        body.root.visible=false
+        scene.add(body.root)
+        guards.push({body,light:undefined,guest:welcome(0,0,0),dot:{x:0,z:0,patrol:true}})
+      }
+    }catch(e){failed=true;console.warn('M04',e)}
+  }
+
+  const hud=document.createElement('section')
+  hud.className='clean-plaza express'
+  hud.hidden=true
+  hud.innerHTML=`<div class="brief"><div><small></small><strong></strong><i class="packs" aria-hidden="true">${'<b></b>'.repeat(clients.length)}</i><span role="status"></span><div class="intro"></div></div>
+    <div class="choices"><button class="accept"></button><button class="decline"></button></div></div>`
+  const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
+  const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),packs=find('.packs')
+  const accept=find('.accept') as HTMLButtonElement,decline=find('.decline')
+  document.body.append(hud)
+  preparation.defer(()=>{hud.remove();document.body.classList.remove('opening-active')})
+
+  function clear(){
+    run?.stop();run=undefined
+    pack.root.removeFromParent()
+    for(const g of guards){g.light?.dispose();g.light=undefined;g.body.root.visible=false;g.guest.gone=true;marks.delete(g)}
+    document.body.classList.remove('opening-active')
+  }
+  /** One replay for each request, also when the page is loaded again (SL_38). */
+  function forget(){
+    if(!asked)return
+    asked=false
+    const url=new URL(location.href)
+    url.searchParams.delete('replay')
+    history.replaceState(history.state,'',url)
+  }
+  function leave(){
+    if(over||step==='done')return
+    clear()
+    step='idle'
+    session.leave()
+    // A replay that somebody asked for ends here. The plaza stays free of it.
+    if(asked&&session.checkpoint.completed.some(m=>m.id==='M04'))close()
+    else draw()
+  }
+  function close(){
+    over=true;step='idle'
+    clear();forget()
+    pin.update(undefined);mark.update(undefined)
+    hud.hidden=true
+  }
+  function deliver(leg:number,again=false){
+    const c=clients[leg]!
+    person(leg+1)
+    back=again?back:walk.mark()
+    Object.assign(goal.anchor,{x:c.x,y:ground({x:c.x,y:0,z:c.z})??PAVING,z:c.z})
+    run!.begin(leg,again)
+    step='ride'
+  }
+  function start(){
+    if(!session.near()||session.active||!ready())return false
+    try{
+      if(!session.enter(touch.matches,reduced.matches))return false
+      level=readSettings().difficulty
+      run=round(level,ground)
+      for(const [i,g] of guards.entries())if(run.serenos[i]){g.light=watched(level,ground);g.light.mesh.visible=false;scene.add(g.light.mesh)}
+      walk.character.getObjectByName('elbowL')?.parent?.parent?.add(pack.root)
+      replay=finished();declined=failed=false;said=''
+      people[0]!.greet()
+      deliver(0)
+      document.body.classList.add('opening-active')
+    }catch(e){failed=true;leave();console.warn('M04',e)}
+    draw()
+    return true
+  }
+  function retry(){
+    if(!run||!back)return
+    walk.recall(back)
+    said='';saying=0
+    deliver(run.leg,true)
+    draw()
+  }
+  const lines=()=>[
+    tr('«Justo a tiempo. El siguiente espera en la calle Mercaderes.»','“Right on time. The next one is waiting in Calle Mercaderes.”'),
+    tr('«¡Qué rápido! Ahora ve a la calle Morán, al otro lado de la plaza.»','“That was fast! Now go to Calle Morán, on the other side of the plaza.”'),
+    tr('«Gracias. El último espera junto a la Catedral. Ojo: conoce a todos los serenos.»','“Thanks. The last one is waiting beside the Cathedral. Careful: he knows every sereno.”'),
+  ]
+  function arrive(){
+    const leg=run!.leg,token=game.read().token
+    if(!token||!service.allows(token,'deliver',{area:'alleys',paused:false,cinematic:false,moving:true,touch:touch.matches,reducedMotion:reduced.matches,
+      sheltered:false,aim:'third',lensClearance:3.6})||!game.dispatch(token,'package'+(leg+1))){failed=true;leave();return}
+    people[leg+1]?.greet()
+    if(leg===clients.length-1){
+      clear()
+      step='done'
+      session.leave()
+    }else{
+      said=lines()[leg]!;saying=WORDS
+      deliver(leg+1)
+    }
+    draw()
+  }
+
+  const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+  function guide(){
+    if(run!.chased())return goal.distance()<14?tr('¡Te siguen! Piérdelos antes de entregar.','They are after you! Lose them before you deliver.'):
+      tr('¡Te persiguen! Aléjate o dobla una esquina hasta que te pierdan.','They are after you! Get away or turn a corner until they lose you.')
+    if(run!.serenos.some(s=>s.sure>.05))return tr('¡Casi te ven! Sal de la luz.','They almost see you! Get out of the light.')
+    if(saying>0)return said
+    if(run!.leg===0)return tr('Sigue el punto amarillo del mapa. No pises la luz de los serenos.','Follow the yellow dot on the map. Keep out of the light of the serenos.')
+    return tr('Pégate a las paredes y no pises la luz de los serenos.','Keep to the walls and out of the light of the serenos.')
+  }
+  let shown=''
+  function draw(){
+    if(over)return
+    const active=step==='ride',lost=step==='caught'||step==='late',done=step==='done',near=session.near()
+    const state=active?'active':lost?'lost':done?'done':declined||!near?'away':'offer',left=active?Math.ceil(run!.left):0,leg=run?.leg??0
+    const words=active?guide():'',away=state==='away'?Math.ceil(session.distance()):0
+    const signature=[state,near,ready(),words,left,leg,step,away,failed,done,document.documentElement.lang,touch.matches].join('/')
+    if(signature===shown)return
+    shown=signature
+    const status=game.read().status
+    const save=status==='saved'?tr('Local','Local'):status==='protected'?tr('Partida protegida','Protected save'):tr('Solo sesión','Session only')
+    hud.dataset.state=state
+    hud.classList.toggle('hurry',active&&left<=10)
+    const key=touch.matches?'':'E · '
+    accept.hidden=active||state==='away'&&!near
+    accept.disabled=!lost&&!done&&(!near||!ready())
+    accept.textContent=key+(done?tr('Continuar','Continue'):lost?tr('Repetir esta entrega','Repeat this delivery'):state==='away'?tr('Hablar','Talk'):tr('Aceptar','Accept'))
+    decline.hidden=state==='away'
+    decline.textContent=(touch.matches||state==='offer'?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active||lost?tr('Salir','Leave'):tr('Ahora no','Not now'))
+    label.textContent=tr('Misión 4','Mission 4')+'  /  '+(replay?tr('Repetición','Replay'):tr('Centro · Atardecer','Downtown · Dusk'))+'  ·  '+save
+    title.textContent=active?tr('Entrega ','Delivery ')+(leg+1)+tr(' de ',' of ')+clients.length+' · '+clock(left):step==='caught'?tr('Te atrapó el serenazgo','The serenos caught you'):
+      step==='late'?tr('Se acabó el tiempo','Time is up'):done?tr('Reparto completo','All delivered'):tr('Express Verde','Green Express')
+    packs.hidden=!active&&!lost
+    for(const [i,b] of Array.from(packs.children).entries())b.classList.toggle('gone',i<leg)
+    hint.textContent=active?words:failed?tr('No se pudo iniciar','Could not start'):
+      step==='caught'?tr('Pierdes solo este paquete. Pégate a las paredes: ahí la luz no llega.','You lose only this package. Keep to the walls: the light does not reach them.')+
+        (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
+      step==='late'?tr('El cliente se cansó de esperar. En bicicleta llegas antes.','The client got tired of waiting. A bicycle is faster.'):
+      done?tr('«Soy sereno, pero hoy es mi día libre. Escucha algo raro: anoche vi hombres con túnicas entrar en la Catedral. Sin luces y sin hacer ruido. Yo no te dije nada.»',
+        '“I am a sereno, but today is my day off. Listen to something strange: last night I saw men in robes go into the Cathedral. No lights, no noise. You did not hear it from me.”'):
+      state==='away'?tr('Un repartidor · Norte de la plaza','A courier · North of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
+      !ready()?tr('Preparando…','Preparing…'):
+      tr('«Tengo cuatro paquetes de marihuana y cuatro clientes esperando. Lleva mi mochila, y que no te vea el serenazgo.»','“I have four packages of weed and four clients waiting. Take my backpack, and do not let the serenos see you.”')
+    intro.hidden=!(state==='offer'&&ready()&&!failed||done)
+    if(state==='offer'&&!intro.hidden){
+      const steps=[
+        tr('Sigue el punto amarillo hasta cada cliente. Basta con llegar a su lado antes de que acabe el tiempo.','Follow the yellow dot to each client. Just get to their side before the time runs out.'),
+        tr('La luz en el suelo es lo que mira cada sereno. No la pises: pégate a las paredes.','The light on the ground is what each sereno watches. Keep out of it: stay close to the walls.'),
+        tr('Si te persiguen, aléjate o dobla una esquina hasta que te pierdan.','If they chase you, get away or turn a corner until they lose you.'),
+        touch.matches?tr('Aquí al lado hay bicicletas. Acércate a una y toca Subir.','There are bicycles right here. Go to one and tap Ride.'):tr('Aquí al lado hay bicicletas. Acércate a una y pulsa E.','There are bicycles right here. Go to one and press E.')]
+      intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios. El radar muestra a los serenos en el mapa.','Replay without rewards. The radar shows the serenos on the map.'):
+        tr('Premio: dinero y un radar que muestra a los serenos en el mapa.','Reward: cash and a radar that shows the serenos on the map.'))+'</p>'
+    }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):
+      tr('Ganaste dinero y el radar: en las próximas misiones verás a los serenos en el mapa.','You earned cash and the radar: in the next missions you will see the serenos on the map.'))+'</p><p>'+
+      tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.')+'</p>'
+  }
+  function interact(){
+    if(walk.paused||!walk.feet||signal.aborted||over)return false
+    // While the job runs, E is for doors and bicycles. Whoever arrives has delivered.
+    if(step==='ride')return false
+    if(step==='caught'||step==='late'){retry();return true}
+    if(step==='done'){close();return true}
+    if(declined&&session.near()){declined=false;draw();return true}
+    return start()
+  }
+  function cancel(){
+    if(walk.paused||over)return
+    if(step==='done'){step='idle';declined=false;replay=true;draw()}
+    else if(step==='idle'){if(asked&&finished())close();else{declined=true;draw()}}
+    else leave()
+  }
+  accept.onclick=()=>{accept.blur();interact()}
+  decline.onclick=()=>{decline.blur();cancel()}
+  const obstacles:Block[]=[...standing,...places.map(p=>({x:p.x,z:p.z,w:.24,d:.24,c:1,s:0,top:(ground({x:p.x,y:0,z:p.z})??0)+1.8}))]
+  preparation.defer(walk.install({spawn:session.anchor,obstacles:over?[...standing]:obstacles,prompt:()=>'',interact,leave,cameraAccess:()=>'none'}))
+  preparation.defer(()=>leave())
+  window.addEventListener('keydown',e=>{
+    if(over||!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.code==='KeyQ'&&(step!=='idle'||session.near()))cancel()
+    // On the bicycle E gets off, but not over one of these cards.
+    else if(e.code==='KeyE'&&(step==='caught'||step==='late'||step==='done')){e.stopImmediatePropagation();interact()}
+  },{capture:true,signal})
+  document.addEventListener('game-language',()=>draw(),{signal})
+  draw()
+
+  function patrol(dt:number){
+    const feet=walk.feet!
+    for(const [i,g] of guards.entries()){
+      const s=run?.serenos[i]
+      if(!s)continue
+      const near=Math.hypot(s.at.x-feet.x,s.at.z-feet.z)<SEEN
+      g.body.root.visible=g.light!.mesh.visible=near
+      g.guest.gone=!near
+      Object.assign(g.guest,{x:s.at.x,z:s.at.z,yaw:s.yaw,speed:s.speed,role:s.speed>.1?'walk':'browse'})
+      // The reward of the first time. A replay has the inventory of its moment in the story, so that does not tell.
+      if(replay)marks.set(g,Object.assign(g.dot,{x:s.at.x,z:s.at.z}))
+      if(!near)continue
+      g.body.update(dt,s.at,s.yaw,s.speed)
+      g.light!.update(dt,s)
+    }
+  }
+  let elapsed=0
+  function update(dt:number){
+    if(signal.aborted||over)return
+    const feet=walk.feet,riding=step==='ride'
+    // The mark of the mission waits while another card is open.
+    pin.update(feet,walk.paused||step!=='idle')
+    goal.label=tr('Cliente','Client')
+    mark.update(feet,walk.paused||!riding)
+    hud.hidden=!feet
+    for(const [i,p] of people.entries())if(p)p.root.visible=!!feet&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<SEEN
+    for(const [i,g] of stands.entries())g.gone=!people[i]?.root.visible
+    if(!feet||walk.paused)return
+    stage()
+    if(riding){
+      saying=Math.max(0,saying-dt)
+      const event=run!.step(dt,feet,walk.blocks!)
+      if(event==='seen')call.blow()
+      if(event==='arrived')arrive()
+      else if(event==='caught'||event==='late'){step=event;draw()}
+    }
+    if(run)patrol(dt)
+    for(const [i,p] of people.entries())if(p?.root.visible){
+      p.attend(Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<7?{x:feet.x,y:feet.y+1.5,z:feet.z}:null)
+      p.update(dt)
+    }
+    elapsed+=dt
+    if(elapsed>.08){draw();elapsed=0}
+  }
+  return {update}
+}
