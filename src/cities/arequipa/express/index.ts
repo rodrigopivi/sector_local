@@ -12,11 +12,12 @@ import {marks} from '../minimap'
 import {createRunner} from '../runner'
 import {waypoint} from '../waypoint'
 import {backpack} from './backpack'
-import {uniform,watched,whistle} from './figures'
+import {watched,whistle} from './figures'
+import {dressed,police} from './police'
 import {beats,clients,giver,limit,round,type Level} from './rules'
 import './express.css'
 
-/** Metres from which a sereno is drawn. Beyond them they still walk. */
+/** Metres from which a police officer is drawn. Beyond them they still walk. */
 const SEEN=85
 /** Metres from which the people of a finished mission leave. */
 const AWAY=45
@@ -25,7 +26,7 @@ const STRIDE=20
 /** Seconds that the words of a client stay on the card. */
 const WORDS=8
 
-// SL_40. M04: four packages against the clock, on foot or by bicycle, past the serenos.
+// SL_40. M04: four packages against the clock, on foot or by bicycle, past the police. The code calls them serenos, as they were at first (SL_46).
 export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false){
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -44,10 +45,10 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   preparation.defer(mark.dispose)
 
   // People. Each is made in a frame of their own, once the player comes near.
-  type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true},at:{x:number,y:number,z:number}}
+  type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true},at:{x:number,y:number,z:number},dressed:boolean}
   type Guest={x:number,z:number,yaw:number,speed:number,role:'walk'|'browse',gone:boolean}
   const guards:Guard[]=[],people:(Resident|undefined)[]=[],guests:Guest[]=[]
-  const pack=backpack(),kit=uniform(),call=whistle(()=>walk.volume)
+  const pack=backpack(),kit=police(),call=whistle(()=>walk.volume)
   let assets:ReturnType<typeof ownShared>|undefined,cast:ReturnType<typeof looks>|undefined
   const places=[giver,...clients]
   function welcome(x:number,z:number,yaw:number){
@@ -62,7 +63,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     for(const p of people)p?.dispose()
     pack.dispose();kit.dispose();call.dispose();assets?.dispose()
   })
-  const ready=()=>!!people[0]&&guards.length===beats.length&&residents.ready
+  const ready=()=>!!people[0]&&guards.length===beats.length&&guards.every(g=>g.dressed)&&residents.ready
   const low=()=>reduced.matches
   function person(i:number){
     if(people[i]||!assets||!cast)return
@@ -85,15 +86,15 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         return
       }
       if(!people[0]){person(0);return}
+      // The uniform is made in the frame after the body.
+      const bare=guards.find(g=>!g.dressed)
+      if(bare){kit.dress(bare.body.mesh);bare.dressed=true;return}
       if(guards.length<beats.length){
-        const n=guards.length,able=cast!.filter(l=>l.age>=24&&l.age<52&&!l.hat&&l.outfit!=='female_sportsuit01')
-        const body=createRunner('sereno.'+n,{...able[n*2]!,style:'plain',hair:able[n*2]!.sex?'short02':able[n*2]!.hair,top:0x2f5bb0,bottom:0x1a2c55},assets.shared,low)
-        const head=body.mesh.skeleton.bones.find(b=>b.name==='head'),cap=kit.cap()
-        cap.position.set(0,.165,-.012)
-        head?.add(cap)
+        const n=guards.length,able=cast!.filter(l=>l.age>=24&&l.age<52)
+        const body=createRunner('sereno.'+n,dressed(able[n*2]!),assets.shared,low)
         body.root.visible=false
         scene.add(body.root)
-        guards.push({body,light:undefined,guest:welcome(0,0,0),dot:{x:0,z:0,patrol:true},at:{x:0,y:0,z:0}})
+        guards.push({body,light:undefined,guest:welcome(0,0,0),dot:{x:0,z:0,patrol:true},at:{x:0,y:0,z:0},dressed:false})
       }
     }catch(e){failed=true;console.warn('M04',e)}
   }
@@ -199,7 +200,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   const lines=()=>[
     tr('«Justo a tiempo. El siguiente espera en Santa Catalina, por la calle Moral.»','“Right on time. The next one is waiting in Santa Catalina, along Calle Moral.”'),
     tr('«¡Qué rápido! Ahora ve a la calle Jerusalén, hacia el este.»','“That was fast! Now go to Calle Jerusalén, to the east.”'),
-    tr('«Gracias. El último espera al fondo de Mercaderes. Ojo: conoce a todos los serenos.»','“Thanks. The last one is waiting far down Mercaderes. Careful: he knows every sereno.”'),
+    tr('«Gracias. El último espera al fondo de Mercaderes. Ojo: conoce a todos los policías.»','“Thanks. The last one is waiting far down Mercaderes. Careful: he knows every police officer.”'),
   ]
   function arrive(){
     const leg=run!.leg,token=game.read().token
@@ -219,13 +220,13 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
 
   const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
   function guide(){
-    if(run!.halting())return tr('¡Alto! Te vieron. Corre lejos del sereno.','Stop! They saw you. Run away from the sereno.')
-    if(run!.chased())return goal.distance()<14?tr('¡Te siguen! Piérdelos antes de entregar.','They are after you! Lose them before you deliver.'):
-      tr('¡Te persiguen! Aléjate o dobla una esquina hasta que te pierdan.','They are after you! Get away or turn a corner until they lose you.')
-    if(run!.serenos.some(s=>s.sure>.05))return tr('¡Casi te ven! Sal de la luz.','They almost see you! Get out of the light.')
+    if(run!.halting())return tr('¡Alto, policía! Te vieron: corre y escapa.','Stop, police! They saw you: run and get away.')
+    if(run!.chased())return goal.distance()<14?tr('¡La policía te sigue! Piérdela antes de entregar.','The police are after you! Lose them before you deliver.'):
+      tr('¡Te persigue la policía! Aléjate o dobla una esquina hasta que te pierda.','The police are after you! Get away or turn a corner until they lose you.')
+    if(run!.serenos.some(s=>s.sure>.05))return tr('¡La policía casi te ve! Sal de la luz.','The police almost see you! Get out of the light.')
     if(saying>0)return said
-    if(run!.leg===0)return tr('Sigue el punto amarillo del mapa. No pises la luz de los serenos.','Follow the yellow dot on the map. Keep out of the light of the serenos.')
-    return tr('Pégate a las paredes y no pises la luz de los serenos.','Keep to the walls and out of the light of the serenos.')
+    if(run!.leg===0)return tr('Evita a la policía: no pises su luz azul. El punto amarillo del mapa es tu cliente.','Avoid the police: keep out of their blue light. The yellow dot on the map is your client.')
+    return tr('Evita a la policía: pégate a las paredes y no pises su luz azul.','Avoid the police: keep to the walls and out of their blue light.')
   }
   let shown=''
   function draw(){
@@ -248,7 +249,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     decline.hidden=state==='away'&&!replay
     decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active||lost?tr('Salir','Leave'):tr('Ahora no','Not now'))
     label.textContent=tr('Misión 4','Mission 4')+'  /  '+(replay?tr('Repetición','Replay'):tr('Centro · Atardecer','Downtown · Dusk'))+'  ·  '+save
-    title.textContent=active?tr('Entrega ','Delivery ')+(leg+1)+tr(' de ',' of ')+clients.length+' · '+clock(left):step==='caught'?tr('Te atrapó el serenazgo','The serenos caught you'):
+    title.textContent=active?tr('Entrega ','Delivery ')+(leg+1)+tr(' de ',' of ')+clients.length+' · '+clock(left):step==='caught'?tr('Te atrapó la policía','The police caught you'):
       step==='late'?tr('Se acabó el tiempo','Time is up'):done?tr('Reparto completo','All delivered'):tr('Express Verde','Green Express')
     packs.hidden=!active&&!lost
     for(const [i,b] of Array.from(packs.children).entries())b.classList.toggle('gone',i<leg)
@@ -256,22 +257,23 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       step==='caught'?tr('Sigues desde un lugar seguro, poco antes de aquí. Pégate a las paredes: ahí la luz no llega.','You go on from a safe place, a little before this one. Keep to the walls: the light does not reach them.')+
         (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
       step==='late'?tr('El cliente se cansó de esperar. En bicicleta llegas antes.','The client got tired of waiting. A bicycle is faster.'):
-      done?tr('«Soy sereno, pero hoy es mi día libre. Escucha algo raro: anoche vi hombres con túnicas entrar en la Catedral. Sin luces y sin hacer ruido. Yo no te dije nada.»',
-        '“I am a sereno, but today is my day off. Listen to something strange: last night I saw men in robes go into the Cathedral. No lights, no noise. You did not hear it from me.”'):
+      done?tr('«Soy policía, pero hoy es mi día libre. Escucha algo raro: anoche vi hombres con túnicas entrar en la Catedral. Sin luces y sin hacer ruido. Yo no te dije nada.»',
+        '“I am a police officer, but today is my day off. Listen to something strange: last night I saw men in robes go into the Cathedral. No lights, no noise. You did not hear it from me.”'):
       state==='away'?tr('Un repartidor · Norte de la plaza','A courier · North of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
-      tr('«Tengo cuatro paquetes de marihuana y cuatro clientes esperando. Lleva mi mochila, y que no te vea el serenazgo.»','“I have four packages of weed and four clients waiting. Take my backpack, and do not let the serenos see you.”')
+      tr('«Tengo cuatro paquetes de marihuana y cuatro clientes esperando. Lleva mi mochila, y que no te vea la policía.»','“I have four packages of weed and four clients waiting. Take my backpack, and do not let the police see you.”')
     intro.hidden=!(state==='offer'&&ready()&&!failed||done)
     if(state==='offer'&&!intro.hidden){
       const steps=[
-        tr('Sigue el punto amarillo hasta cada cliente. Basta con llegar a su lado antes de que acabe el tiempo.','Follow the yellow dot to each client. Just get to their side before the time runs out.'),
-        tr('La luz en el suelo es lo que mira cada sereno. No la pises: pégate a las paredes.','The light on the ground is what each sereno watches. Keep out of it: stay close to the walls.'),
-        tr('Si te persiguen, aléjate o dobla una esquina hasta que te pierdan.','If they chase you, get away or turn a corner until they lose you.'),
+        tr('<b>Evita a la policía.</b> Si te atrapan, retrocedes a un lugar seguro.','<b>Avoid the police.</b> If they catch you, you go back to a safe place.'),
+        tr('La luz azul en el suelo es lo que ven. No la pises: pégate a las paredes.','The blue light on the ground is what they see. Keep out of it: stay close to the walls.'),
+        tr('Si te ven, corre: aléjate o dobla una esquina hasta que te pierdan.','If they see you, run: get away or turn a corner until they lose you.'),
+        tr('Sigue el punto amarillo hasta cada cliente antes de que acabe el tiempo.','Follow the yellow dot to each client before the time runs out.'),
         touch.matches?tr('Los clientes están lejos de la plaza. Aquí al lado hay bicicletas: acércate a una y toca Subir.','The clients are far from the plaza. There are bicycles right here: go to one and tap Ride.'):tr('Los clientes están lejos de la plaza. Aquí al lado hay bicicletas: acércate a una y pulsa E.','The clients are far from the plaza. There are bicycles right here: go to one and press E.')]
-      intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios. El radar muestra a los serenos en el mapa.','Replay without rewards. The radar shows the serenos on the map.'):
-        tr('Premio: dinero y un radar que muestra a los serenos en el mapa.','Reward: cash and a radar that shows the serenos on the map.'))+'</p>'
+      intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios. El radar muestra a la policía en el mapa.','Replay without rewards. The radar shows the police on the map.'):
+        tr('Premio: dinero y un radar que muestra a la policía en el mapa.','Reward: cash and a radar that shows the police on the map.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):
-      tr('Ganaste dinero y el radar: en las próximas misiones verás a los serenos en el mapa.','You earned cash and the radar: in the next missions you will see the serenos on the map.'))+'</p><p>'+
+      tr('Ganaste dinero y el radar: en las próximas misiones verás a la policía en el mapa.','You earned cash and the radar: in the next missions you will see the police on the map.'))+'</p><p>'+
       tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.')+'</p>'
   }
   function interact(){

@@ -134,7 +134,7 @@
       "title": "Green Express",
       "location": "Downtown Alleys",
       "weatherOverride": "Dusk / Sunset",
-      "objective": "Timed delivery of 4 weed packages dodging serenazgo patrol cones. Your last client (an off-duty guard) leaks rumors of \"robed men at the Cathedral.\"",
+      "objective": "Timed delivery of 4 weed packages dodging police patrol cones. Your last client (an off-duty police officer) leaks rumors of \"robed men at the Cathedral.\"",
       "payoff": "Radar / Patrol Vision & Cash",
       "stages": [
         {
