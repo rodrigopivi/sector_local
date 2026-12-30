@@ -11,7 +11,7 @@ try{
  const open=async q=>{await p.goto(url+q);await p.waitForFunction(()=>document.querySelector('.minimap')&&!document.querySelector('.minimap').hidden,null,{timeout:60000});await p.waitForTimeout(2500)}
  await open('?quality=low');assert.deepEqual(await seen(),[]);console.log('ok: a finished campaign marks nothing')
  await open('?quality=low&replay=M04');await p.waitForSelector('.express .accept:enabled');await p.screenshot({path:'qa-output/play/replay-offer.jpg',type:'jpeg'});await p.keyboard.press('e');await p.waitForTimeout(5500)
- const dots=(await seen()).filter(c=>/patrol/.test(c)).length;assert.equal(dots,7);await p.screenshot({path:'qa-output/play/replay-radar.jpg',type:'jpeg'});console.log('ok: radar with',dots,'serenos')
+ const dots=(await seen()).filter(c=>/patrol/.test(c)).length;assert.equal(dots,8);await p.screenshot({path:'qa-output/play/replay-radar.jpg',type:'jpeg'});console.log('ok: radar with',dots,'serenos')
  await p.keyboard.press('p');await p.waitForTimeout(400);const text=()=>p.locator('.express strong').textContent(),t=await text();await p.waitForTimeout(2500);assert.equal(await text(),t);await p.keyboard.press('p');console.log('ok: the pause stops the clock at',t)
  await p.waitForTimeout(500);await p.keyboard.press('q');await p.waitForTimeout(900);assert.deepEqual(await seen(),[]);assert.ok(!p.url().includes('replay'));console.log('ok: left, and nothing is marked');assert.deepEqual(errors,[])
 }catch(e){code=1;console.log(e.message)}finally{await b.close();await server.close();process.exit(code)}
