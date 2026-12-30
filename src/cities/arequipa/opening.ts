@@ -1,3 +1,4 @@
+import {prepareSuccess} from '../../success'
 import {interactionRadius} from './waypoint'
 import {mountPlaza,plazaObstacles,type News,type PlazaHost} from './cleanPlaza'
 import {text as tr} from '../../language'
@@ -89,6 +90,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
+  prepareSuccess()
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)

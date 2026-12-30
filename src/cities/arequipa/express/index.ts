@@ -1,3 +1,4 @@
+import {success} from '../../../success'
 import type {Preparation} from 'gen-core'
 import type {Mesh} from 'three/webgpu'
 import {text as tr} from '../../../language'
@@ -281,6 +282,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(leg===clients.length-1){
       clear()
       step='done'
+      success()
       session.leave()
     }else{
       said='«'+talk(leg).at(-1)!.text+'»';saying=WORDS

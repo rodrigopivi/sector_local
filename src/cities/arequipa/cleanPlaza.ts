@@ -1,3 +1,4 @@
+import {success} from '../../success'
 import {airRifle,rifleSounds} from '../../airRifle'
 import {lostScreen} from './lost'
 import {waypoint} from './waypoint'
@@ -311,6 +312,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       // The job is done. All the others leave the plaza.
       FLOCKS.forEach((_,i)=>flock.dismiss(i,at))
       done=true
+      success()
       result=task.stats
       bonus=game.read().completed.find(m=>m.id==='M01')?.clean??false
       say('✓ '+tr('¡Listo! Plaza despejada','Done! Plaza cleared')+scare,2.6)

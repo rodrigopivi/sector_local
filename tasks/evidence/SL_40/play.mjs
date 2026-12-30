@@ -2,6 +2,7 @@
 // Since SL_56 always by bicycle.
 //   MODE=webgpu|webgl|phone LEVEL=easy|normal|hard node tasks/evidence/SL_40/play.mjs
 // RECALL=1 is caught by bicycle in the second delivery. FAIL=1 first stands in the light of a sereno until caught, and repeats the delivery. ONLY=1 stops after the first delivery. OFF=6 is how far it keeps from each beat.
+import {listen,tunes} from '../SL_63/tunes.mjs'
 import {createServer} from 'vite';import fs from 'node:fs'
 import {chromium} from '../../../tools/chrome.mjs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
@@ -28,7 +29,7 @@ try{
  if(MODE!=='webgpu')await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  await c.addInitScript(([k,v,level])=>{if(!localStorage.getItem(k))localStorage.setItem(k,v);const s=JSON.parse(localStorage.getItem('apu.walk.v1')??'{}');localStorage.setItem('apu.walk.v1',JSON.stringify({...s,difficulty:level}))},
   ['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed:data.missions.slice(0,3).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}))}),LEVEL])
- const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(/M04|Campaña/.test(q.text()))log(q.text().slice(0,300))})
+ await listen(c);const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(/M04|Campaña/.test(q.text()))log(q.text().slice(0,300))})
  let loads=0;p.on('load',()=>loads++)
  await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/?walkAudit&quality=low`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=k=>p.screenshot({path:`${out}${name}-${k}.jpg`,type:'jpeg',quality:80})
@@ -96,4 +97,4 @@ try{
  log('frames',JSON.stringify(await p.evaluate(()=>{const g=window.__gaps.map(g=>g[0]),s=[...g].sort((a,b)=>a-b);return {all:g.length,over50:g.filter(x=>x>50).length,middle:s[s.length>>1],most:s.at(-1)}})))
  need(loads===0,'never loaded again');log('caught',caught,'errors',errors.length);if(errors.length)code=1
 }catch(e){code=1;log(e.message);try{const p=b.contexts()[0].pages()[0];await p.screenshot({path:out+name+'-fail.jpg',type:'jpeg'})}catch{}}
-finally{await b.close();await server.close();process.exit(code)}
+finally{try{log('tune of victory',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}await b.close();await server.close();process.exit(code)}

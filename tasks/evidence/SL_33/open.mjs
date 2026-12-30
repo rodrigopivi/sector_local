@@ -1,4 +1,5 @@
 // Opens M03 in the development server with a handle on the fight. Used by poses.mjs and play.mjs.
+import {listen} from '../SL_63/tunes.mjs'
 import {createServer} from 'vite'
 import {chromium} from '../../../tools/chrome.mjs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
@@ -20,6 +21,7 @@ export async function open({touch=false,level='normal',lang='es',calm=false,done
   const server=await createServer({plugins:[hook],logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});await server.listen()
   const browser=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio','--autoplay-policy=no-user-gesture-required']})
   const page=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch,reducedMotion:calm?'reduce':'no-preference'})
+  await listen(page.context())
   const errors=[];page.setDefaultTimeout(60000)
   page.on('pageerror',e=>{errors.push(e.message);console.log('ERR',e.message)});page.on('console',m=>{if(m.type()==='error'||/M03/.test(m.text()))console.log(m.text().slice(0,300))})
   await page.addInitScript(([touch,key,save,settings])=>{

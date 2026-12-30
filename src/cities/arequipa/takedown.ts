@@ -1,3 +1,4 @@
+import {TUNE,success} from '../../success'
 import {lostScreen} from './lost'
 import {voices} from '../../voices'
 import {BoxGeometry,Group,Mesh,MeshStandardMaterial,TorusGeometry,Vector3,type Object3D} from 'three/webgpu'
@@ -121,6 +122,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   // SL_60. The tourist asks, shouts when the bag is taken, and gives thanks.
   const voice=voices()
   let asked=false
+  /** Seconds until she speaks, after the tune of the victory. */
+  let thanksIn=0
   preparation.defer(voice.dispose)
   const hold=(hand:Object3D)=>{hand.add(bag);bag.position.set(0,-.3,0);bag.rotation.set(0,0,0);bag.visible=true}
   const at:Point={x:lair.x,y:PAVING,z:lair.z}
@@ -228,7 +231,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     hold(handOf(owner!.mesh))
     document.body.classList.remove('opening-active')
     owner!.greet()
-    voice.say('m02-thanks')
+    success()
+    thanksIn=TUNE
     draw()
   }
   function start(){
@@ -451,6 +455,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   }
   function cancel(){
     if(walk.paused||over||step==='return'||screenLost.shown)return
+    thanksIn=0
     voice.stop()
     if(done){
       done=declined=false
@@ -496,6 +501,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(!walk.feet&&step==='return')session.clear()
     if(walk.paused||!walk.feet){last=undefined;press=0;return}
     stage()
+    if(thanksIn>0&&(thanksIn-=dt)<=0)voice.say('m02-thanks')
     // She asks once each time that the player comes to her, and not again after a loss.
     const asks=session.near()&&!session.active&&!done&&!declined&&!screenLost.shown&&step==='idle'&&ready()
     if(asks&&!asked){asked=true;voice.say('m02-offer')}
