@@ -28,6 +28,9 @@ interface Encounter {
   cameraAccess?:()=>CameraAccess
   /** SL_24. The rifle carries a telescopic sight. */
   scope?:Scope
+  /** SL_57. A pistol: always over the shoulder, without a sight before the eye. */
+  sidearm?:boolean
+  reload?:()=>void
   leave?:()=>void
   onFootOnly?:()=>boolean
 }
@@ -113,6 +116,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const actions=actionState((action,pressed)=>{
     if(!player)return
     if(action==='shoot'&&pressed)encounter?.scatter?.()
+    if(action==='reload'&&pressed)encounter?.reload?.()
     if(action==='aim')rig?.sight.hold(pressed)
     if(pressed && action==='interact'){
       if(ride.riding){
@@ -223,6 +227,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(state===previousView)return
     previousView=state
     views.classList.toggle('armed',!!sight?.equipped)
+    views.classList.toggle('sidearm',!!encounter?.sidearm)
     views.classList.toggle('aiming',aiming)
     views.classList.toggle('scoped',!!sight?.scoped)
     aim.setAttribute('aria-pressed',String(aiming))
@@ -241,6 +246,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   function switchSight(side:boolean){
     if(!rig||pause.open||needsRotation()||ride.riding||rig.sight.access==='none')return
     if(side)rig.sight.swap()
+    else if(encounter?.sidearm)return
     else rig.sight.cycle()
     drawSight()
     changed=true
@@ -507,7 +513,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const dx=x-oldX,dz=z-oldZ,distance=Math.hypot(dx,dz)
     const root=actor.root
     const access=encounter?.cameraAccess?.()??(lab&&!encounter?'full':'none')
-    if(rig.sight.access!==access){rig.sight.allow(access,!!encounter?.scatter,encounter?.scope);root.visible=true;changed=true}
+    if(rig.sight.access!==access){rig.sight.allow(access,!!encounter?.scatter&&!encounter.sidearm,encounter?.scope);if(encounter?.sidearm)rig.sight.cycle();root.visible=true;changed=true}
     drawSight()
     const heading=facing??(rig.sight.mode==='third'?travelHeading(dx,dz,wishX,wishZ):rig.yaw)
     root.position.set(x,y,z)
@@ -664,6 +670,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     led={...to,view:room(b)>room(a)+.8?b:a}
     arriving=true
   }
+  /** SL_57. Turns the view to a heading, a little in each frame. */
+  function view(yaw:number,dt:number){rig?.settle(yaw,dt,reduced.matches);changed=true}
   let drag=1
   /** SL_50. The share of their pace that the player keeps on foot, without a sprint. 1 gives it back. */
   function stumble(share=1){drag=share}
@@ -692,7 +700,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     rig.center(m.yaw)
     changed=true
   }
-  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,reach:actor.offer,lead,limit,stumble,get leading(){return arriving},get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
+  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,reach:actor.offer,lead,view,limit,stumble,get leading(){return arriving},get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     /** SL_56. On a bicycle. Whoever jumps is not on foot, but does not ride either. */
     get riding(){return !!player&&ride.riding},

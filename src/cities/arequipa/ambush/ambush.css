@@ -1,0 +1,31 @@
+/* SL_57. Health and magazine at the foot of the screen, and an edge that darkens softly with the wounds. */
+.ambush .state{display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);gap:12px;align-items:center;padding:9px 16px;border-radius:12px;
+  background:#102331e8;border:1px solid #fcd99844;color:#fff6e2;font:650 14px system-ui;font-variant-numeric:tabular-nums}
+.ambush.armed .state{display:flex}
+.ambush .life{width:170px;height:10px;border-radius:5px;background:#ffffff26;overflow:hidden}
+.ambush .life b{display:block;height:100%;border-radius:5px;background:#74c98b;transform-origin:left;transition:transform .2s linear,background .5s}
+.ambush .life b.low{background:#e0805f}
+.ambush .state output{min-width:62px;text-align:right}
+.ambush .hurt{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,#4a0f0cd0 100%)}
+.ambush .targets em{background:#a3341c;padding:2px 10px;font:800 15px system-ui}
+.ambush .targets em[hidden]{display:none}
+.ambush :is(.shoot,.load){display:none}
+.ambush[data-state=active] .brief span{max-width:34ch}
+.ambush[data-state=done] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:14px}
+.ambush[data-state=done] .brief>div:first-child{max-width:390px;gap:8px}
+.ambush[data-state=done] .choices{display:flex;gap:10px}
+.ambush[data-state=done] .brief span{font:italic 15px/1.4 Georgia,serif}
+.ambush[data-state=done] .intro{display:grid;gap:6px}
+@media(pointer:fine){body:has(.ambush.armed) .walk-hud .view-controls{bottom:84px}}
+body:has(.ambush.hot) .view-controls i{background:#ffb14a}
+body:has(.ambush.armed) .walk-hud>span{display:none}
+@media(pointer:coarse){
+  .ambush.armed :is(.shoot,.load){display:block;touch-action:none;user-select:none}
+  .clean-plaza.ambush .shoot{right:18px;bottom:150px;min-width:96px;min-height:72px;font-size:15px}
+  .ambush .load{position:fixed;right:126px;bottom:150px}
+  .ambush .state{bottom:auto;top:66px;left:max(14px,env(safe-area-inset-left));transform:none;padding:6px 12px;font-size:12px}
+  .ambush .life{width:110px}
+  .ambush[data-state=done] .brief{padding:10px 14px;gap:8px}
+  .ambush[data-state=done] .brief>div:first-child{max-width:520px;gap:4px}
+  .ambush[data-state=done] .brief span{font-size:13px}
+}

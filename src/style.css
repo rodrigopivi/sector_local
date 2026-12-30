@@ -160,6 +160,7 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
     bottom:auto;top:12px;left:max(14px,env(safe-area-inset-left));transform:none
   }
 }
+.walk-hud .view-controls.sidearm :is(.view-cycle,.view-zoom),
 .walk-hud .view-controls .view-aim,
 .walk-hud .view-controls.armed.aiming[data-mode=ots] .view-zoom,
 .walk-hud .view-controls.aiming .view-side {display:none}
