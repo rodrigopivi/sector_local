@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_44
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/express, src/sanFrancisco/traffic.ts, tests/sl_40.test.mjs, tests/sanFranciscoTraffic.test.mjs, tasks/evidence/SL_45
 Blocked by: none
 
