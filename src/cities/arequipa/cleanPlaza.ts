@@ -381,7 +381,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       tr('Palomas','Pigeons')+' '+stats.hits+' / '+stats.wanted:tr('Operación Plaza Limpia','Operation Clean Plaza')
     hint.textContent=closing==='talk'?tr('«','“')+thanks()[said]!.text+tr('»','”'):closing?tr('Vuelve con la administradora: tiene tu recompensa. Sigue el punto amarillo.','Go back to the administrator: she has your reward. Follow the yellow dot.'):lost?why():active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
       state==='away'?tr('Administración · Sendero sur','Administrator · South path')+' · '+Math.ceil(session.distance())+' m':
-      tr('«Hola, trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. Toma este rifle: necesitamos que nos ayudes a despejar la plaza de palomas.»','“Hello, I work for the Cathedral. The pigeons soil and damage its sillar walls. Take this rifle: we need you to help us clear the plaza of pigeons.”')
+      tr('«Hola, trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. Toma este rifle: necesitamos que nos ayudes a despejar la plaza de palomas. Pero ten mucho cuidado de no herir a nadie, o habrá problemas.»','“Hello, I work for the Cathedral. The pigeons soil and damage its sillar walls. Take this rifle: we need you to help us clear the plaza of pigeons. But be very careful not to hurt anybody, or there will be trouble.”')
     // Who asks and why stands above. Here is what to do, in order, and what it pays.
     intro.hidden=closing?closing!=='talk'||said>0:state!=='offer'||!ready||failed
     if(closing)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Te quedas con el rifle de aire y recibes efectivo','You keep the air rifle and receive cash')+(bonus?tr(' + bono limpio',' + clean bonus'):'')+'.')+'</p>'
@@ -391,9 +391,9 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         touch.matches?tr('Toca Apuntar, pon la cruz sobre una paloma y toca Disparar.','Tap Aim, put the cross on a pigeon and tap Shoot.'):
           tr('Apunta con el botón derecho o G. Dispara con clic o Z.','Aim with the right button or G. Shoot with a click or Z.'),
         tr('Derriba ','Bring down ')+rules.pigeons+tr(' palomas, las que quieras. No hay límite de tiempo.',' pigeons, any of them. There is no time limit.'),
-        tr('Cuidado: si fallas un tiro o le das a una persona, pierdes la misión y empiezas de cero.','Careful: if you miss a shot or hit a person, you lose the mission and start over.')]
+        tr('Si fallas un tiro o le das a una persona, pierdes y empiezas de cero.','If you miss a shot or hit a person, you lose and start over.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+
-        tr('Premio: te quedas con el rifle de aire y recibes efectivo. Hay un extra si ningún balín cae cerca de la gente.','Reward: you keep the air rifle and receive cash, with extra if no pellet lands near people.')+'</p>'
+        tr('Premio: el rifle y efectivo. Hay un extra si ningún balín cae cerca de la gente.','Reward: the rifle and cash, with extra if no pellet lands near people.')+'</p>'
     }
   }
   function interact(){
