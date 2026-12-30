@@ -129,3 +129,22 @@ test('the frame rate changes little, and a repeat is the same again',()=>{
   assert.equal(a.time,b.time);assert.deepEqual(a.events,b.events)
   assert.equal(c.end,a.end);assert.ok(Math.abs(c.time-a.time)<2)
 })
+test('whoever is seen has time to react and get away, and who stands still is caught (SL_43)',()=>{
+  for(const level of ['easy','normal'])for(const metres of [3,6,8])for(const flees of [true,false]){
+    const r=round(level,ground),s=r.serenos[2],p=city(50,0)
+    r.begin(0,true);s.yaw=Math.PI;Object.assign(s.at,{x:50,z:-metres})
+    let seen,end,time=0
+    for(;time<30&&end===undefined;time+=1/60){
+      // One second after the whistle they turn round, and walk until the walk becomes a run.
+      const go=flees&&seen!==undefined&&time-seen>1
+      p.step(1/60,0,go?1:0,false)
+      const e=r.step(1/60,p.feet,p.blocks)
+      if(e==='seen')seen??=time
+      if(e==='caught'||e==='lost')end=e
+    }
+    const what=level+' '+metres+' m '+(flees?'flees':'stands')
+    assert.ok(seen>.5,what+' seen after '+seen);assert.equal(end,flees?'lost':'caught',what)
+    if(flees)assert.ok(time-seen<9.5,what+' is a short chase, '+(time-seen))
+    assert.ok(time-seen>levels[level].halt,what+' after '+(time-seen))
+  }
+})

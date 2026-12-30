@@ -29,7 +29,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   const finished=()=>game.read().completed.some(m=>m.id==='M04')
   type Step='idle'|'ride'|'caught'|'late'|'done'
   let step:Step='idle',over=finished()&&!asked,declined=false,failed=false,replay=finished()
-  let run:ReturnType<typeof round>|undefined,level:Level='normal',back:ReturnType<typeof walk.mark>,said='',saying=0
+  let run:ReturnType<typeof round>|undefined,level:Level='normal',back:ReturnType<typeof walk.mark>,said='',saying=0,fresh=0
 
   const pin=waypoint(scene,camera,session)
   preparation.defer(pin.dispose)
@@ -199,6 +199,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
 
   const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
   function guide(){
+    if(run!.halting())return tr('¡Alto! Te vieron. Corre lejos del sereno.','Stop! They saw you. Run away from the sereno.')
     if(run!.chased())return goal.distance()<14?tr('¡Te siguen! Piérdelos antes de entregar.','They are after you! Lose them before you deliver.'):
       tr('¡Te persiguen! Aléjate o dobla una esquina hasta que te pierdan.','They are after you! Get away or turn a corner until they lose you.')
     if(run!.serenos.some(s=>s.sure>.05))return tr('¡Casi te ven! Sal de la luz.','They almost see you! Get out of the light.')
@@ -257,7 +258,8 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(walk.paused||!walk.feet||signal.aborted||over)return false
     // While the job runs, E is for doors and bicycles. Whoever arrives has delivered.
     if(step==='ride')return false
-    if(step==='caught'||step==='late'){retry();return true}
+    // An E for something else must not close the card before it is read (SL_43).
+    if(step==='caught'||step==='late'){if(fresh<=0)retry();return true}
     if(step==='done'){close();return true}
     if(declined&&session.near()){declined=false;draw();return true}
     return start()
@@ -342,8 +344,9 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       const event=run!.step(dt,feet,walk.blocks!)
       if(event==='seen')call.blow()
       if(event==='arrived')arrive()
-      else if(event==='caught'||event==='late'){step=event;draw()}
+      else if(event==='caught'||event==='late'){step=event;fresh=.8;draw()}
     }
+    fresh-=dt
     if(run)patrol(dt)
     live(dt,feet)
     elapsed+=dt
