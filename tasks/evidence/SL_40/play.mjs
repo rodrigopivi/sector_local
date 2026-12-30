@@ -45,7 +45,7 @@ try{
    was={x:s.f[0],z:s.f[2],t:now};pace=pace*.7+v*.3
    const e=turn({x,z}),far=next?turn(next):e,top=Math.abs(e)>.7?2:Math.abs(far)>.4?3.5:Math.max(Math.abs(s.f[0]),Math.abs(s.f[2]))<44?6:11,w=new Set()
    if(Math.abs(e)<1&&pace<top)w.add('KeyW');if(pace>top+.5)w.add('KeyS');if(top>8)w.add('ShiftLeft');if(Math.abs(e)>.05)w.add(e>0?'KeyA':'KeyD')
-   if(!w.has('KeyW')||pace>.4)since=now;else if(now-since>900){await keys(new Set(['KeyS',e>0?'KeyD':'KeyA']));await wait(1500);since=Date.now();return l}
+   if(!w.size||pace>.4)since=now;else if(now-since>900){await keys(new Set(['KeyS',e>0?'KeyD':'KeyA']));await wait(1500);since=Date.now();return l}
    await keys(w)
   }else{const h=Math.hypot(...s.d);await go((dx*-s.d[1]+dz*s.d[0])/l/h,(dx*s.d[0]+dz*s.d[1])/l/h)}return l}
  const press=(key,sel)=>phone?p.locator(sel+':visible').tap():p.keyboard.press(key)
@@ -56,7 +56,7 @@ try{
    while(q<m.at(-1)&&Math.hypot(at(q).x-s.f[0],at(q).z-s.f[2])<(s.bike?1.8+.2*pace:1))q+=.2
    const a=at(q),l=await toward(s,a.x,a.z,at(Math.min(m.at(-1),q+pace*.9)));if(q>=m.at(-1)&&l<(s.bike?2.2:r))break
    if(process.env.TRACE&&k%40===0)log(s.f.map(v=>v.toFixed(1)).join(' '),'yaw',s.yaw.toFixed(2),'to',a.x.toFixed(1),a.z.toFixed(1),[...held].join('+'))
-   if(++k>4000)throw Error('stuck at '+s.f);await wait(12)}await stop()}
+   if(++k>4000){await shot('stuck');log('around',JSON.stringify(await p.evaluate(()=>{const {x,z}=window.__game.walk.feet;return {near:window.__game.walk.blocks.filter(b=>Math.hypot(b.x-x,b.z-z)<Math.hypot(b.w,b.d)+1.3).map(b=>[b.x,b.z,b.w,b.d,b.top].map(v=>v&&+v.toFixed(2))),people:window.__game.residents.guests.filter(g=>!g.gone&&Math.hypot(g.x-x,g.z-z)<3).length}})));throw Error('stuck at '+s.f)};await wait(12)}await stop()}
  await p.waitForSelector('.express',{state:'attached'});await p.waitForFunction(()=>window.__game?.walk.feet,null,{timeout:60000});await wait(1500);if(phone)box=await p.locator('.pad').boundingBox()
  loads=0;log(await text(),'|',await p.locator('.mission-pin:not([hidden])').allInnerTexts());await shot('0-away')
  const here=await st();await follow(way({x:here.f[0],z:here.f[2]},{x:giver.x+1.3,z:giver.z+.9}));await wait(1800)
