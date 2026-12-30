@@ -535,6 +535,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const clamp=(v:number)=>Math.min(1,Math.max(0,v))
     const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
       steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
+    // SL_48. No faster than the mission allows. At 0 the rider stops and gets off.
+    if(most!==undefined&&Math.abs(ride.state?.speed??0)>=most){
+      controls.drive=0;controls.sprint=false;controls.brake=ride.state&&ride.state.speed>.15?1:0
+      if(most===0&&ride.dismount()==='ok')most=undefined
+    }
     const result=ride.step(dt,controls,actor,reduced.matches,vehicle)
     moveDoor(dt)
     // Say it once per arrival, not on every frame at the line.
@@ -657,6 +662,9 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     led={...to,view:room(b)>room(a)+.8?b:a}
     arriving=true
   }
+  let most:number|undefined
+  /** SL_48. The most metres per second by bicycle for now. 0 stops it and gets off. */
+  function limit(speed?:number){most=speed}
   /** SL_40. Where the player and the bicycles are. */
   function mark(){
     if(!player)return undefined
@@ -679,7 +687,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     rig.center(m.yaw)
     changed=true
   }
-  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,reach:actor.offer,lead,get leading(){return arriving},get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
+  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,reach:actor.offer,lead,limit,get leading(){return arriving},get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }
