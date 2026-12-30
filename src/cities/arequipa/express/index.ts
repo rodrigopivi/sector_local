@@ -17,6 +17,8 @@ import './express.css'
 
 /** Metres from which a sereno is drawn. Beyond them they still walk. */
 const SEEN=85
+/** Metres from which the people of a finished mission leave. */
+const AWAY=45
 /** Seconds that the words of a client stay on the card. */
 const WORDS=8
 
@@ -65,6 +67,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       gesture:i?'nod':'wave',idleLook:true,seeds:{idle:140+i}},assets.shared,{reduced:low})
     people[i]=r
     scene.add(r.root)
+    settle()
   }
   function stage(){
     if(failed||over||ready()||session.distance()>45)return
@@ -119,8 +122,8 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     clear()
     step='idle'
     session.leave()
-    // A replay that somebody asked for ends here. The plaza stays free of it.
-    if(asked&&session.checkpoint.completed.some(m=>m.id==='M04'))close()
+    // A mission that is won leaves no mark behind, also when its replay stops half way.
+    if(finished())close()
     else draw()
   }
   function close(){
@@ -137,13 +140,24 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     run!.begin(leg,again)
     step='ride'
   }
+  /** The serenos and their lights, for the difficulty of the pause menu as it is now. */
+  function patrols(){
+    level=readSettings().difficulty
+    run=round(level,ground)
+    for(const [i,g] of guards.entries()){
+      g.light?.dispose();g.light=undefined
+      g.body.root.visible=false;g.guest.gone=true;marks.delete(g)
+      if(!run.serenos[i])continue
+      g.light=watched(level,ground)
+      g.light.mesh.visible=false
+      scene.add(g.light.mesh)
+    }
+  }
   function start(){
     if(!session.near()||session.active||!ready())return false
     try{
       if(!session.enter(touch.matches,reduced.matches))return false
-      level=readSettings().difficulty
-      run=round(level,ground)
-      for(const [i,g] of guards.entries())if(run.serenos[i]){g.light=watched(level,ground);g.light.mesh.visible=false;scene.add(g.light.mesh)}
+      patrols()
       walk.character.getObjectByName('elbowL')?.parent?.parent?.add(pack.root)
       replay=finished();declined=failed=false;said=''
       people[0]!.greet()
@@ -155,9 +169,11 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   }
   function retry(){
     if(!run||!back)return
+    const {leg}=run
+    if(readSettings().difficulty!==level)patrols()
     walk.recall(back)
     said='';saying=0
-    deliver(run.leg,true)
+    deliver(leg,true)
     draw()
   }
   const lines=()=>[
@@ -207,8 +223,9 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!lost&&!done&&(!near||!ready())
     accept.textContent=key+(done?tr('Continuar','Continue'):lost?tr('Repetir esta entrega','Repeat this delivery'):state==='away'?tr('Hablar','Talk'):tr('Aceptar','Accept'))
-    decline.hidden=state==='away'
-    decline.textContent=(touch.matches||state==='offer'?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active||lost?tr('Salir','Leave'):tr('Ahora no','Not now'))
+    // Whoever chose to play again may think better of it, from anywhere.
+    decline.hidden=state==='away'&&!replay
+    decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active||lost?tr('Salir','Leave'):tr('Ahora no','Not now'))
     label.textContent=tr('Misión 4','Mission 4')+'  /  '+(replay?tr('Repetición','Replay'):tr('Centro · Atardecer','Downtown · Dusk'))+'  ·  '+save
     title.textContent=active?tr('Entrega ','Delivery ')+(leg+1)+tr(' de ',' of ')+clients.length+' · '+clock(left):step==='caught'?tr('Te atrapó el serenazgo','The serenos caught you'):
       step==='late'?tr('Se acabó el tiempo','Time is up'):done?tr('Reparto completo','All delivered'):tr('Express Verde','Green Express')
@@ -248,17 +265,24 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   function cancel(){
     if(walk.paused||over)return
     if(step==='done'){step='idle';declined=false;replay=true;draw()}
-    else if(step==='idle'){if(asked&&finished())close();else{declined=true;draw()}}
+    else if(step==='idle'){if(finished())close();else{declined=true;draw()}}
     else leave()
   }
   accept.onclick=()=>{accept.blur();interact()}
   decline.onclick=()=>{decline.blur();cancel()}
-  const obstacles:Block[]=[...standing,...places.map(p=>({x:p.x,z:p.z,w:.24,d:.24,c:1,s:0,top:(ground({x:p.x,y:0,z:p.z})??0)+1.8}))]
-  preparation.defer(walk.install({spawn:session.anchor,obstacles:over?[...standing]:obstacles,prompt:()=>'',interact,leave,cameraAccess:()=>'none'}))
+  /** Only the people who are there stand in the way. */
+  let uninstall=()=>{}
+  function settle(){
+    const obstacles:Block[]=[...standing]
+    for(const [i,p] of places.entries())if(people[i])obstacles.push({x:p.x,z:p.z,w:.24,d:.24,c:1,s:0,top:(ground({x:p.x,y:0,z:p.z})??0)+1.8})
+    uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>'',interact,leave,cameraAccess:()=>'none'})
+  }
+  settle()
+  preparation.defer(()=>uninstall())
   preparation.defer(()=>leave())
   window.addEventListener('keydown',e=>{
     if(over||!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
-    if(e.code==='KeyQ'&&(step!=='idle'||session.near()))cancel()
+    if(e.code==='KeyQ'&&(step!=='idle'||replay||session.near()))cancel()
     // On the bicycle E gets off, but not over one of these cards.
     else if(e.code==='KeyE'&&(step==='caught'||step==='late'||step==='done')){e.stopImmediatePropagation();interact()}
   },{capture:true,signal})
@@ -281,9 +305,27 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       g.light!.update(dt,s)
     }
   }
+  function live(dt:number,feet:{x:number,y:number,z:number}){
+    for(const [i,p] of people.entries())if(p?.root.visible){
+      p.attend(Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<7?{x:feet.x,y:feet.y+1.5,z:feet.z}:null)
+      p.update(dt)
+    }
+  }
+  /** The mission is over. Its people stay until the player is away. */
+  function farewell(dt:number){
+    const feet=walk.feet
+    if(!feet||walk.paused||!people.some(p=>p))return
+    let left=false
+    for(const [i,p] of people.entries())if(p&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)>AWAY){
+      p.dispose();people[i]=undefined;stands[i]!.gone=left=true
+    }
+    if(left)settle()
+    live(dt,feet)
+  }
   let elapsed=0
   function update(dt:number){
-    if(signal.aborted||over)return
+    if(signal.aborted)return
+    if(over){farewell(dt);return}
     const feet=walk.feet,riding=step==='ride'
     // The mark of the mission waits while another card is open.
     pin.update(feet,walk.paused||step!=='idle')
@@ -302,10 +344,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       else if(event==='caught'||event==='late'){step=event;draw()}
     }
     if(run)patrol(dt)
-    for(const [i,p] of people.entries())if(p?.root.visible){
-      p.attend(Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<7?{x:feet.x,y:feet.y+1.5,z:feet.z}:null)
-      p.update(dt)
-    }
+    live(dt,feet)
     elapsed+=dt
     if(elapsed>.08){draw();elapsed=0}
   }
