@@ -56,6 +56,13 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
     pitch=-.15
     desired=3.5
   }
+  /** SL_48. Comes round to a direction, unless the player has just looked elsewhere. */
+  function settle(to:number,dt:number,reduced:boolean){
+    if(held)return
+    const gap=Math.atan2(Math.sin(to-yaw),Math.cos(to-yaw)),share=reduced?1:1-Math.exp(-dt*2.6)
+    yaw+=gap*share
+    pitch+=(-.1-pitch)*share
+  }
   function follow(feet:Position,dt:number,reduced:boolean){
     // Ease into and out of the riding frame over about half a second.
     ridden=riding?Math.min(1,ridden+dt*2.5):Math.max(0,ridden-dt*2.5)
@@ -146,5 +153,5 @@ export function followCamera(camera:PerspectiveCamera,blocks:Block[] & {stairCle
     camera.position.set(cx,target+height,cz)
     camera.rotation.set(-Math.atan2(height,reach),yaw,0,'YXZ')
   }
-  return {sight,applyAim:(feet:Position,dt:number,reduced:boolean)=>sight.apply(feet,yaw,pitch,dt,reduced),orbit,zoom,center,follow,ride,get yaw(){return yaw},get riding(){return ridden}}
+  return {sight,applyAim:(feet:Position,dt:number,reduced:boolean)=>sight.apply(feet,yaw,pitch,dt,reduced),orbit,zoom,center,settle,follow,ride,get yaw(){return yaw},get riding(){return ridden}}
 }

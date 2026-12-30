@@ -32,7 +32,7 @@ try{
  await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/?walkAudit&quality=low`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=k=>p.screenshot({path:`${out}${name}-${k}.jpg`,type:'jpeg',quality:80})
  const text=()=>p.locator('.express .brief').innerText().then(t=>t.replace(/\n+/g,' | ')),state=()=>p.getAttribute('.express','data-state')
- const st=()=>p.evaluate(()=>{const g=window.__game,e=g.camera.matrixWorld.elements,f=g.walk.feet,m=g.walk.mark(),r=window.__run;return {f:[f.x,f.y,f.z],d:[-e[8],-e[10]],yaw:m.yaw,bike:!!m.bikes.ridden,left:r?.left,chased:r?.chased(),leg:r?.leg,sure:r?Math.max(...r.serenos.map(s=>s.sure)):0,near:r?Math.min(...r.serenos.map(s=>Math.hypot(s.at.x-f.x,s.at.z-f.z))):99}})
+ const st=()=>p.evaluate(()=>{const g=window.__game,e=g.camera.matrixWorld.elements,f=g.walk.feet,m=g.walk.mark(),r=window.__run;return {f:[f.x,f.y,f.z],d:[-e[8],-e[10]],yaw:m.yaw,bike:!!m.bikes.ridden,left:r?.left,running:r?.running,chased:r?.chased(),leg:r?.leg,sure:r?Math.max(...r.serenos.map(s=>s.sure)):0,near:r?Math.min(...r.serenos.map(s=>Math.hypot(s.at.x-f.x,s.at.z-f.z))):99}})
  const held=new Set();let stick=false;const T=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]})
  let box
  async function keys(w){for(const k of [...held])if(!w.has(k)){await p.keyboard.up(k);held.delete(k)}for(const k of w)if(!held.has(k)){await p.keyboard.down(k);held.add(k)}}
@@ -72,12 +72,17 @@ try{
  for(let leg=0;leg<4;leg++){
   const {f}=await st();let last=0,sure=0,path=way({x:f[0],z:f[2]},before(leg)),begun=(await st()).left,half=false
   for(;;){
-   const s=await follow(path,async s=>{sure=Math.max(sure,s.sure);last=s.left;if(!half&&(s.near<13||s.left<begun-20)){half=true;await shot('leg'+(leg+1))}return await state()!=='active'||s.leg!==leg})
+   const s=await follow(path,async s=>{sure=Math.max(sure,s.sure);last=s.left;if(!half&&(s.near<13||s.left<begun-20)){half=true;await shot('leg'+(leg+1))}return await state()!=='active'||s.leg!==leg||!s.running})
    const now=await state()
    if(now==='lost'){caught++;log('LOST',await text());await stop();await wait(900);if(caught>4)throw Error('too many');await press('e','.express .accept');await wait(900);const {f,bike:on}=await st();log('again from',f.map(v=>v.toFixed(1)));
     if(bike&&!on){await press('e','.explore');await wait(2200)}const q=await st();path=way({x:q.f[0],z:q.f[2]},before(leg));continue}
-   if(!s&&now==='active'){const q=await st();if(q.leg!==leg)break;log('waits',JSON.stringify(q));await wait(300);continue}
+   if(!s&&now==='active'){const q=await st();if(q.leg!==leg||!q.running)break;log('waits',JSON.stringify(q));await wait(300);continue}
    break}
+  // SL_48. At the client: off the bicycle, a handshake and some words.
+  if(await state()==='active'){await stop();await wait(300);const m=await st();log('meets',await text());if(m.bike){await p.waitForFunction(()=>!window.__game.walk.mark().bikes.ridden,null,{timeout:6000});await wait(500)}
+   need(/Dar la mano/.test(await p.locator('.explore').textContent()),'may shake hands');await press('e','.explore');await wait(2000);await shot('meet'+(leg+1));log(await text())
+   const until=Date.now()+20000;while((await p.evaluate(()=>window.__run.leg))===leg&&await state()==='active'){if(Date.now()>until)throw Error('the talk never ends');if(process.env.SKIP)await press('e','.explore');await wait(200)}
+   if(bike&&leg<3){await wait(800);const at=await p.evaluate(()=>{const f=window.__game.walk.feet;return window.__game.walk.mark().bikes.bikes.map(b=>({x:b.x,z:b.z,d:Math.hypot(b.x-f.x,b.z-f.z)})).sort((a,b)=>a.d-b.d)[0]});log('bicycle at',at.d.toFixed(1),'m');await follow([at],async()=>await p.locator('.explore').textContent()==='Subir',.4);await stop();await wait(200);need(await p.locator('.explore').textContent()==='Subir','the bicycle is near');await press('e','.explore');await wait(2000);need((await st()).bike,'on the bicycle again')}}
   log('delivery',leg+1,'left',last?.toFixed(0),'of',begun?.toFixed(0),'| most seen',sure.toFixed(2));if(leg<3){await stop();await wait(bike?100:400);await shot('to'+(leg+2));log(await text())}if(process.env.RECALL&&leg===0){
    // Caught in the second delivery: back beside the first client, with the bicycle there.
    const q=await st();await follow([{x:q.f[0]+3,z:q.f[2]-12}],async s=>!s.bike,2).catch(()=>{});await p.evaluate(()=>{const r=window.__run,f=window.__game.walk.feet,g=r.serenos[1];Object.assign(g.at,{x:f.x+.5,y:f.y,z:f.z});g.mood='chase'})

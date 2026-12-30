@@ -1,4 +1,5 @@
 import type {Preparation} from 'gen-core'
+import type {Mesh} from 'three/webgpu'
 import {text as tr} from '../../../language'
 import {readSettings} from '../../../settings'
 import {looks} from '../../../residentLooks'
@@ -12,9 +13,11 @@ import {marks} from '../minimap'
 import {createRunner} from '../runner'
 import {waypoint} from '../waypoint'
 import {backpack} from './backpack'
+import {clientLook,dressClient,type Dressed} from './clients'
 import {watched,whistle} from './figures'
 import {dressed,police} from './police'
-import {beats,clients,giver,limit,round,type Level} from './rules'
+import {meet,names,parcel,talk,type Meeting} from './meeting'
+import {REACH,beats,clients,giver,limit,round,type Level} from './rules'
 import './express.css'
 
 /** Metres from which a police officer is drawn. Beyond them they still walk. */
@@ -23,6 +26,8 @@ const SEEN=85
 const AWAY=45
 /** Metres between two places from which a delivery can go on. */
 const STRIDE=20
+/** Metres from a client at which the clock goes on without a delivery. */
+const AGAIN=7
 /** Seconds that the words of a client stay on the card. */
 const WORDS=8
 
@@ -31,7 +36,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const finished=()=>game.read().completed.some(m=>m.id==='M04')
-  type Step='idle'|'ride'|'caught'|'late'|'done'
+  type Step='idle'|'ride'|'meet'|'caught'|'late'|'done'
   let step:Step='idle',over=finished()&&!asked,declined=false,failed=false,replay=finished()
   let run:ReturnType<typeof round>|undefined,level:Level='normal',said='',saying=0,fresh=0
 
@@ -47,8 +52,8 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   // People. Each is made in a frame of their own, once the player comes near.
   type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true},at:{x:number,y:number,z:number},dressed:boolean}
   type Guest={x:number,z:number,yaw:number,speed:number,role:'walk'|'browse',gone:boolean}
-  const guards:Guard[]=[],people:(Resident|undefined)[]=[],guests:Guest[]=[]
-  const pack=backpack(),kit=police(),call=whistle(()=>walk.volume)
+  const guards:Guard[]=[],people:(Resident|undefined)[]=[],clothes:(Dressed|undefined)[]=[],tall:number[]=[],boxes:Mesh[]=[],guests:Guest[]=[]
+  const pack=backpack(),kit=police(),goods=parcel(),call=whistle(()=>walk.volume)
   let assets:ReturnType<typeof ownShared>|undefined,cast:ReturnType<typeof looks>|undefined
   const places=[giver,...clients]
   function welcome(x:number,z:number,yaw:number){
@@ -60,19 +65,20 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   preparation.defer(()=>{
     for(const g of guests){const i=residents.guests.indexOf(g);if(i>=0)residents.guests.splice(i,1)}
     for(const g of guards){marks.delete(g);g.light?.dispose();g.body.dispose()}
+    for(const c of clothes)c?.dispose()
     for(const p of people)p?.dispose()
-    pack.dispose();kit.dispose();call.dispose();assets?.dispose()
+    pack.dispose();kit.dispose();goods.dispose();call.dispose();assets?.dispose()
   })
   const ready=()=>!!people[0]&&guards.length===beats.length&&guards.every(g=>g.dressed)&&residents.ready
   const low=()=>reduced.matches
   function person(i:number){
     if(people[i]||!assets||!cast)return
-    const men=cast.filter(l=>l.sex&&l.age>=22&&l.age<58),women=cast.filter(l=>!l.sex&&l.age>=20&&l.age<50),p=places[i]!
-    const look=[{...men[1]!,top:0x2f8f4e,bottom:0x23272e,hat:null},{...women[2]!,top:0x7a4f9a,bottom:0x2b2f3a},{...men[4]!,top:0xc98a2b,bottom:0x2c3b52},
-      {...women[4]!,top:0xb8433a,bottom:0x3a3f45},{...men[6]!,top:0x9aa3ad,bottom:0x14264a,hat:null}][i]!
-    const r=createResident({id:i?'client.'+i:'courier.giver',look:{...look,style:'plain'},transform:{x:p.x,y:ground({x:p.x,y:0,z:p.z})??PAVING,z:p.z,yaw:p.yaw},
+    const p=places[i]!,men=cast.filter(l=>l.sex&&l.age>=22&&l.age<58)
+    const look=i?clientLook(cast,i-1):{...men[1]!,style:'plain' as const,top:0x2f8f4e,bottom:0x23272e,hat:null}
+    const r=createResident({id:i?'client.'+i:'courier.giver',look,transform:{x:p.x,y:ground({x:p.x,y:0,z:p.z})??PAVING,z:p.z,yaw:p.yaw},
       gesture:i?'nod':'wave',idleLook:true,seeds:{idle:140+i}},assets.shared,{reduced:low})
-    people[i]=r
+    people[i]=r;tall[i]=look.height
+    if(i)clothes[i]=dressClient(r.mesh,look.top,r.mesh.skeleton.bones.find(b=>b.name==='head')!.getObjectByName(r.id+'.gaze')!,i-1)
     scene.add(r.root)
     settle()
   }
@@ -110,7 +116,9 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   document.body.append(hud)
   preparation.defer(()=>{hud.remove();document.body.classList.remove('opening-active')})
 
+  let talking:Meeting|undefined
   function clear(){
+    talking?.cancel();talking=undefined;walk.limit()
     run?.stop();run=undefined
     pack.root.removeFromParent()
     for(const g of guards){g.light?.dispose();g.light=undefined;g.body.root.visible=false;g.guest.gone=true;marks.delete(g)}
@@ -168,6 +176,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       patrols()
       walk.character.getObjectByName('elbowL')?.parent?.parent?.add(pack.root)
       replay=finished();declined=failed=false;said=''
+      for(const b of boxes.splice(0))b.removeFromParent()
       people[0]!.greet()
       deliver(0)
       document.body.classList.add('opening-active')
@@ -197,22 +206,33 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     deliver(leg,safe)
     draw()
   }
-  const lines=()=>[
-    tr('«Justo a tiempo. El siguiente espera en Santa Catalina, por la calle Moral.»','“Right on time. The next one is waiting in Santa Catalina, along Calle Moral.”'),
-    tr('«¡Qué rápido! Ahora ve a la calle Jerusalén, hacia el este.»','“That was fast! Now go to Calle Jerusalén, to the east.”'),
-    tr('«Gracias. El último espera al fondo de Mercaderes. Ojo: conoce a todos los policías.»','“Thanks. The last one is waiting far down Mercaderes. Careful: he knows every police officer.”'),
-  ]
+  /** SL_48. On foot and near enough to shake hands. */
+  const greets=()=>{
+    const f=walk.feet,c=run&&clients[run.leg]
+    return step==='meet'&&!talking&&walk.onFoot&&!!f&&!!c&&Math.hypot(f.x-c.x,f.z-c.z)<REACH+1
+  }
+  function shake(){
+    const leg=run!.leg,person=people[leg+1]
+    if(!person){arrive();return}
+    const box=goods.make()
+    boxes.push(box)
+    talking=meet(walk,person,goal.anchor,leg,tall[leg+1]!,box,walk.blocks!,reduced.matches)
+    draw()
+  }
+  /** The package has been handed over and the words are said. */
   function arrive(){
     const leg=run!.leg,token=game.read().token
+    talking=undefined
     if(!token||!service.allows(token,'deliver',{area:'alleys',paused:false,cinematic:false,moving:true,touch:touch.matches,reducedMotion:reduced.matches,
       sheltered:false,aim:'third',lensClearance:3.6})||!game.dispatch(token,'package'+(leg+1))){failed=true;leave();return}
-    people[leg+1]?.greet()
+    // The E that ends the talk must not also take the bicycle.
+    fresh=.6
     if(leg===clients.length-1){
       clear()
       step='done'
       session.leave()
     }else{
-      said=lines()[leg]!;saying=WORDS
+      said='«'+talk(leg).at(-1)!.text+'»';saying=WORDS
       deliver(leg+1)
     }
     draw()
@@ -220,10 +240,14 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
 
   const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
   function guide(){
+    if(talking)return talking.line.text
+    if(step==='meet')return greets()?tr('Llegaste. Dale la mano y entrega el paquete: ahora la policía no te ve.','You are here. Shake hands and deliver the package: the police do not see you now.'):
+      walk.onFoot?tr('Vuelve con tu cliente para entregar el paquete.','Go back to your client to deliver the package.'):tr('Llegaste. Te bajas de la bicicleta…','You are here. Getting off the bicycle…')
     if(run!.halting())return tr('¡Alto, policía! Te vieron: corre y escapa.','Stop, police! They saw you: run and get away.')
     if(run!.chased())return goal.distance()<14?tr('¡La policía te sigue! Piérdela antes de entregar.','The police are after you! Lose them before you deliver.'):
       tr('¡Te persigue la policía! Aléjate o dobla una esquina hasta que te pierda.','The police are after you! Get away or turn a corner until they lose you.')
     if(run!.serenos.some(s=>s.sure>.05))return tr('¡La policía casi te ve! Sal de la luz.','The police almost see you! Get out of the light.')
+    if(!walk.onFoot&&goal.distance()<16)return tr('Aquí está tu cliente. Pasa a su lado.','Your client is here. Ride up to them.')
     if(saying>0)return said
     if(run!.leg===0)return tr('Evita a la policía: no pises su luz azul. El punto amarillo del mapa es tu cliente.','Avoid the police: keep out of their blue light. The yellow dot on the map is your client.')
     return tr('Evita a la policía: pégate a las paredes y no pises su luz azul.','Avoid the police: keep to the walls and out of their blue light.')
@@ -231,16 +255,17 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   let shown=''
   function draw(){
     if(over)return
-    const active=step==='ride',lost=step==='caught'||step==='late',done=step==='done',near=session.near()
+    const active=step==='ride'||step==='meet',lost=step==='caught'||step==='late',done=step==='done',near=session.near()
     const state=active?'active':lost?'lost':done?'done':declined||!near?'away':'offer',left=active?Math.ceil(run!.left):0,leg=run?.leg??0
     const words=active?guide():'',away=state==='away'?Math.ceil(session.distance()):0
-    const signature=[state,near,ready(),words,left,leg,step,away,failed,done,document.documentElement.lang,touch.matches].join('/')
+    const signature=[state,near,ready(),words,left,leg,step,!!talking,away,failed,done,document.documentElement.lang,touch.matches].join('/')
     if(signature===shown)return
     shown=signature
     const status=game.read().status
     const save=status==='saved'?tr('Local','Local'):status==='protected'?tr('Partida protegida','Protected save'):tr('Solo sesión','Session only')
     hud.dataset.state=state
-    hud.classList.toggle('hurry',active&&left<=10)
+    hud.classList.toggle('hurry',step==='ride'&&left<=10)
+    hud.classList.toggle('talking',!!talking)
     const key=touch.matches?'':'E · '
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!lost&&!done&&(!near||!ready())
@@ -249,7 +274,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     decline.hidden=state==='away'&&!replay
     decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active||lost?tr('Salir','Leave'):tr('Ahora no','Not now'))
     label.textContent=tr('Misión 4','Mission 4')+'  /  '+(replay?tr('Repetición','Replay'):tr('Centro · Atardecer','Downtown · Dusk'))+'  ·  '+save
-    title.textContent=active?tr('Entrega ','Delivery ')+(leg+1)+tr(' de ',' of ')+clients.length+' · '+clock(left):step==='caught'?tr('Te atrapó la policía','The police caught you'):
+    title.textContent=talking?(talking.line.who==='player'?tr('Tú','You'):names[leg]!):active?tr('Entrega ','Delivery ')+(leg+1)+tr(' de ',' of ')+clients.length+' · '+clock(left):step==='caught'?tr('Te atrapó la policía','The police caught you'):
       step==='late'?tr('Se acabó el tiempo','Time is up'):done?tr('Reparto completo','All delivered'):tr('Express Verde','Green Express')
     packs.hidden=!active&&!lost
     for(const [i,b] of Array.from(packs.children).entries())b.classList.toggle('gone',i<leg)
@@ -257,8 +282,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       step==='caught'?tr('Sigues desde un lugar seguro, poco antes de aquí. Pégate a las paredes: ahí la luz no llega.','You go on from a safe place, a little before this one. Keep to the walls: the light does not reach them.')+
         (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
       step==='late'?tr('El cliente se cansó de esperar. En bicicleta llegas antes.','The client got tired of waiting. A bicycle is faster.'):
-      done?tr('«Soy policía, pero hoy es mi día libre. Escucha algo raro: anoche vi hombres con túnicas entrar en la Catedral. Sin luces y sin hacer ruido. Yo no te dije nada.»',
-        '“I am a police officer, but today is my day off. Listen to something strange: last night I saw men in robes go into the Cathedral. No lights, no noise. You did not hear it from me.”'):
+      done?tr('Nueva pista: hombres con túnicas entran de noche en la Catedral, sin luces y sin ruido.','New clue: men in robes go into the Cathedral at night, without lights and without noise.'):
       state==='away'?tr('Un repartidor · Norte de la plaza','A courier · North of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
       tr('«Tengo cuatro paquetes de marihuana y cuatro clientes esperando. Lleva mi mochila, y que no te vea la policía.»','“I have four packages of weed and four clients waiting. Take my backpack, and do not let the police see you.”')
@@ -278,8 +302,14 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   }
   function interact(){
     if(walk.paused||!walk.feet||signal.aborted||over)return false
-    // While the job runs, E is for doors and bicycles. Whoever arrives has delivered.
-    if(step==='ride')return false
+    // While the job runs, E is for doors and bicycles.
+    if(step==='ride')return fresh>0
+    if(step==='meet'){
+      if(talking)talking.next()
+      else if(greets())shake()
+      else return false
+      return true
+    }
     // An E for something else must not close the card before it is read (SL_43).
     if(step==='caught'||step==='late'){if(fresh<=0)retry();return true}
     if(step==='done'){close();return true}
@@ -299,7 +329,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   function settle(){
     const obstacles:Block[]=[...standing]
     for(const [i,p] of places.entries())if(people[i])obstacles.push({x:p.x,z:p.z,w:.24,d:.24,c:1,s:0,top:(ground({x:p.x,y:0,z:p.z})??0)+1.8})
-    uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>'',interact,leave,cameraAccess:()=>'none'})
+    uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>talking?tr('Seguir','Go on'):greets()?tr('Dar la mano','Shake hands'):'',interact,leave,cameraAccess:()=>'none'})
   }
   settle()
   preparation.defer(()=>uninstall())
@@ -319,7 +349,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       const s=run?.serenos[i]
       if(!s)continue
       // Once the delivery has ended they stand where they are.
-      const near=Math.hypot(s.at.x-feet.x,s.at.z-feet.z)<SEEN,speed=run!.running?s.speed:0
+      const near=Math.hypot(s.at.x-feet.x,s.at.z-feet.z)<SEEN,speed=run!.running||step==='meet'?s.speed:0
       g.body.root.visible=g.light!.mesh.visible=near
       g.guest.gone=!near
       Object.assign(g.guest,{x:s.at.x,z:s.at.z,yaw:s.yaw,speed,role:speed>.1?'walk':'browse'})
@@ -345,12 +375,13 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(!feet||walk.paused||!people.some(p=>p))return
     let left=false
     for(const [i,p] of people.entries())if(p&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)>AWAY){
+      clothes[i]?.dispose();clothes[i]=undefined
       p.dispose();people[i]=undefined;stands[i]!.gone=left=true
     }
     if(left)settle()
     live(dt,feet)
   }
-  let elapsed=0
+  let elapsed=0,pace=0,wasX=0,wasZ=0
   function update(dt:number){
     if(signal.aborted)return
     if(over){farewell(dt);return}
@@ -358,19 +389,28 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     // The mark of the mission waits while another card is open.
     pin.update(feet,walk.paused||step!=='idle')
     goal.label=tr('Cliente','Client')
-    mark.update(feet,walk.paused||!riding)
+    mark.update(feet,walk.paused||!riding&&(step!=='meet'||!!talking))
     hud.hidden=!feet
     for(const [i,p] of people.entries())if(p)p.root.visible=!!feet&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<SEEN
     for(const [i,g] of stands.entries())g.gone=!people[i]?.root.visible
     if(!feet||walk.paused)return
     stage()
+    if(dt>0){pace+=(Math.hypot(feet.x-wasX,feet.z-wasZ)/dt-pace)*(1-Math.exp(-dt*12));wasX=feet.x;wasZ=feet.z}
     if(riding){
+      // The bicycle slows down by itself beside the client, if nobody is after the player.
+      walk.limit(!run!.chased()&&goal.distance()<9?2.2:undefined)
       saying=Math.max(0,saying-dt)
-      const event=run!.step(dt,feet,walk.blocks!)
+      const event=run!.step(dt,feet,walk.blocks!,!walk.onFoot&&pace>2.5)
       if(event==='seen')call.blow()
       remember(feet)
-      if(event==='arrived')arrive()
+      if(event==='arrived'){step='meet';walk.limit(0);people[run!.leg+1]?.greet();draw()}
       else if(event==='caught'||event==='late'){step=event;fresh=.8;draw()}
+    }
+    else if(step==='meet'&&run){
+      run.pass(dt,walk.blocks!)
+      talking?.update(dt)
+      if(talking?.done)arrive()
+      else if(!talking&&goal.distance()>AGAIN){run.resume();walk.limit();step='ride';draw()}
     }
     fresh-=dt
     if(run)patrol(dt)

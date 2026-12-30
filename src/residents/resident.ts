@@ -4,6 +4,7 @@ import {residentMesh} from '../pedestrians'
 import {createGait} from '../gait'
 import {createIdle} from '../idle'
 import type {Look} from '../residentLooks'
+import {twoBone} from '../twoBone'
 
 // GEN_07 • One authored resident on the shared resident body, rig and
 // atlases. The crowd's two materials (face and clothing atlas) are borrowed,
@@ -102,6 +103,8 @@ export interface Resident {
   attend(point:Point|null):void
   /** Play the authored gesture once. Ignored while one is playing. */
   greet():void
+  /** SL_48. Holds out the right hand to a point in the world, by weight. null lets it go. */
+  reach(point:Point|null,weight:number):void
   update(dt:number):void
   /** Back to the first frame, as after a reload. */
   reset():void
@@ -153,7 +156,8 @@ export function createResident(spec:ResidentSpec,shared:Shared,options:{reduced?
   let gait=createGait(),idle=createIdle(spec.seeds.idle)
   let yaw:Spring,head:Spring,chest:Spring,pitch:Spring,pelvis:Spring={x:0,v:0},heading=0,goal=0,lead=0,braking=1
   let goals={head:0,chest:0,pitch:0},target:Point|null=null,turning=false
-  let gestureTime=-1
+  let gestureTime=-1,held:Point|null=null,holding=0
+  const wrist=new Vector3(),pole=new Vector3(),free=new Quaternion()
   type Foot={j:number,x:number,z:number,face:number,lift:number,step:number,from:{x:number,z:number,face:number},to:{x:number,z:number,face:number}}
   let feet:Foot[]=[]
   const cos=()=>Math.cos(yaw.x),sin=()=>Math.sin(yaw.x)
@@ -182,7 +186,7 @@ export function createResident(spec:ResidentSpec,shared:Shared,options:{reduced?
     idle=createIdle(spec.seeds.idle)
     yaw={x:transform.yaw,v:0};head={x:0,v:0};chest={x:0,v:0};pitch={x:0,v:0}
     heading=goal=transform.yaw;lead=0;braking=1;goals={head:0,chest:0,pitch:0}
-    target=null;turning=false;gestureTime=-1
+    target=null;turning=false;gestureTime=-1;held=null;holding=0
     feet=[0,1].map(j=>{const h=home(j);return {j,...h,lift:0,step:-1,from:h,to:h}})
     pose(0)
   }
@@ -340,6 +344,13 @@ export function createResident(spec:ResidentSpec,shared:Shared,options:{reduced?
       }
       arm.rotation.set(ax,ay,az,'XZY')
       elbow.rotation.set(ex,0,ez)
+      if(s>0&&held&&holding>0){
+        rig.chest.updateWorldMatrix(true,false)
+        rig.chest.worldToLocal(wrist.set(held.x,held.y,held.z)).sub(arm.position)
+        const bend=twoBone(wrist,-elbow.position.y,rig.limbs[j]!.forearm,pole.set(.35,-.8,.45),1,free)
+        arm.quaternion.slerp(free,holding)
+        elbow.rotation.set(mix(ex,bend,holding),0,mix(ez,0,holding))
+      }
     }
     rig.root.updateMatrixWorld(true)
     blob.position.set(transform.x,transform.y+.004,transform.z)
@@ -359,6 +370,7 @@ export function createResident(spec:ResidentSpec,shared:Shared,options:{reduced?
       target=point?{x:point.x,y:point.y,z:point.z}:null
       if(!point)heading=transform.yaw
     },
+    reach(point,weight){held=point&&[point.x,point.y,point.z].every(Number.isFinite)?{x:point.x,y:point.y,z:point.z}:null;holding=held?clamp(weight,0,1):0},
     greet(){if(gestureTime<0 && spec.gesture!=='none')gestureTime=0},
     update(dt){if(!disposed && dt>0 && Number.isFinite(dt))pose(Math.min(dt,.1))},
     reset(){if(!disposed)reset()},

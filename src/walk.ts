@@ -14,7 +14,7 @@ import { type Scene, type PerspectiveCamera } from 'three/webgpu'
 import { actionState, bindings, type Action } from './input'
 import { allThresholds, cathedral, createTraversal, currentThreshold, radius, type Block } from './traversal'
 import { protagonist } from './protagonist'
-import { followCamera } from './follow'
+import { clearance, followCamera } from './follow'
 import { estimates } from './plaza'
 import { registerWalk } from './debug/hooks'
 import { createRideControl } from './rideControl'
@@ -483,10 +483,19 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     else if(!near && prompting){notice.textContent='';noticeTime=0;prompting=false;explore.textContent=text('Explorar','Explore')}
     const c=Math.cos(rig.yaw),s=Math.sin(rig.yaw)
     const oldX=player.feet.x,oldZ=player.feet.z
-    const wishX=side*c-forward*s,wishZ=-side*s-forward*c
+    let wishX=side*c-forward*s,wishZ=-side*s-forward*c,facing:number|undefined
+    if(led){
+      // SL_48. The feet go to their place and the face turns, whatever the keys say.
+      const x=led.x-oldX,z=led.z-oldZ,left=Math.hypot(x,z),k=left>.05?Math.min(.85,Math.max(.25,left/.4))/left:0
+      wishX=x*k;wishZ=z*k;jump=false
+      if(left<.35)facing=Math.atan2(-(led.face.x-oldX),-(led.face.z-oldZ))
+      arriving=left>.06||facing===undefined||Math.abs(Math.atan2(Math.sin(facing-actor.root.rotation.y),Math.cos(facing-actor.root.rotation.y)))>.2
+      rig.settle(led.view,dt,reduced.matches)
+      changed=true
+    }
     if(vehicle)player.blocks.push(vehicle)
     // Behind the scope the sprint key holds the breath.
-    player.step(dt,wishX,wishZ,actions.down('sprint')&&!(rig.sight.scoped&&rig.sight.aiming),jump)
+    player.step(dt,wishX,wishZ,!led&&actions.down('sprint')&&!(rig.sight.scoped&&rig.sight.aiming),jump)
     // Changing level inside a step adds walls after the vehicle, so it is not always the last one.
     const parked=vehicle?player.blocks.lastIndexOf(vehicle):-1
     if(parked>=0)player.blocks.splice(parked,1)
@@ -498,7 +507,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const access=encounter?.cameraAccess?.()??(lab&&!encounter?'full':'none')
     if(rig.sight.access!==access){rig.sight.allow(access,!!encounter?.scatter,encounter?.scope);root.visible=true;changed=true}
     drawSight()
-    const heading=rig.sight.mode==='third'?travelHeading(dx,dz,wishX,wishZ):rig.yaw
+    const heading=facing??(rig.sight.mode==='third'?travelHeading(dx,dz,wishX,wishZ):rig.yaw)
     root.position.set(x,y,z)
     const animating=actor.pose(dt,dt?distance/Math.min(dt,.15):0,player.airborne,reduced.matches,heading)
     const eye=camera.position,ox=eye.x,oy=eye.y,oz=eye.z
@@ -526,6 +535,11 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     const clamp=(v:number)=>Math.min(1,Math.max(0,v))
     const controls={drive:clamp(down('forward')+Math.max(0,-stickY)),brake:clamp(down('back')+Math.max(0,stickY)),
       steer:Math.min(1,Math.max(-1,side)),sprint:actions.down('sprint')}
+    // SL_48. No faster than the mission allows. At 0 the rider stops and gets off.
+    if(most!==undefined&&Math.abs(ride.state?.speed??0)>=most){
+      controls.drive=0;controls.sprint=false;controls.brake=ride.state&&ride.state.speed>.15?1:0
+      if(most===0&&ride.dismount()==='ok')most=undefined
+    }
     const result=ride.step(dt,controls,actor,reduced.matches,vehicle)
     moveDoor(dt)
     // Say it once per arrival, not on every frame at the line.
@@ -638,6 +652,19 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
+  let led:{x:number,z:number,face:{x:number,z:number},view:number}|undefined,arriving=false
+  /** SL_48. Takes the player to a place on foot, facing another, and shows both from the side. Undefined gives the walk back. */
+  function lead(to?:{x:number,z:number,face:{x:number,z:number}}){
+    if(!to||!player){led=undefined;arriving=false;return}
+    const yaw=Math.atan2(-(to.face.x-to.x),-(to.face.z-to.z)),room=(a:number)=>clearance({...to,y:player!.feet.y},Math.sin(a),Math.cos(a),3.5,player!.feet.y+1.2,player!.blocks)
+    // From the right, where the hands are, unless a wall is there.
+    const [a,b]=[yaw+1.15,yaw-1.15] as const
+    led={...to,view:room(b)>room(a)+.8?b:a}
+    arriving=true
+  }
+  let most:number|undefined
+  /** SL_48. The most metres per second by bicycle for now. 0 stops it and gets off. */
+  function limit(speed?:number){most=speed}
   /** SL_40. Where the player and the bicycles are. */
   function mark(){
     if(!player)return undefined
@@ -660,7 +687,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     rig.center(m.yaw)
     changed=true
   }
-  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
+  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,reach:actor.offer,lead,limit,get leading(){return arriving},get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

@@ -4,7 +4,7 @@ Milestone: B1
 Depends on: SL_47
 Priority: required
 Owner: claude
-Writes: src/cities/arequipa/express, src/residents/resident.ts, src/walk.ts, src/follow.ts, tests/sl_48.test.mjs, tests/sl_46.test.mjs, tasks/evidence/SL_48, tasks/evidence/SL_40, tasks/evidence/SL_43
+Writes: src/cities/arequipa/express, src/residents/resident.ts, src/protagonist.ts, src/twoBone.ts, src/walk.ts, src/follow.ts, tests/sl_48.test.mjs, tests/sl_46.test.mjs, tasks/evidence/SL_48, tasks/evidence/SL_40, tasks/evidence/SL_43
 Blocked by: none
 
 ## Outcome
