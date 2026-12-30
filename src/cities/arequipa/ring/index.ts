@@ -90,6 +90,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         tr('Tres rivales, uno tras otro. Derríbalos a los tres.','Three rivals, one after another. Knock out all three.')+
         (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: dinero y contraataque.',' Prize: cash and melee counter.'))))
       moves.hidden=won||lost||!!line
+      el.classList.toggle('talk',!!line)
       if(!moves.hidden){
         const html=list().map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')
         if(moves.dataset.html!==html){moves.dataset.html=html;moves.innerHTML=html}
