@@ -17,6 +17,9 @@
 .clean-plaza:not([data-state=active]) :is(.targets,.shoot,.gauge){display:none}
 .clean-plaza[data-state=active] .brief{top:18px}
 .clean-plaza[data-state=active] .brief strong{font:650 21px system-ui;font-variant-numeric:tabular-nums}
+/* SL_59. Her words at the end. */
+.clean-plaza.talking .brief strong{color:#ffd98a}
+.clean-plaza.talking .brief span{font:16px/1.4 Georgia,serif}
 /* SL_26. The offer explains the whole job. */
 .clean-plaza .intro[hidden]{display:none}
 .clean-plaza[data-state=offer] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:16px}

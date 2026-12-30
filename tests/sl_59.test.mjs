@@ -1,0 +1,68 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readdirSync,readFileSync,statSync} from 'node:fs'
+import {createServer} from 'vite'
+globalThis.document??={documentElement:{lang:'es'},createElement:()=>({}),addEventListener(){},hidden:false}
+const server=await createServer({server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
+const load=p=>server.ssrLoadModule('/src/'+p+'.ts')
+const {back,next,onGallery,way}=await load('cities/arequipa/gallery')
+const {createTraversal}=await load('traversal')
+const {frontage,portalDimensions}=await load('portalStairs')
+const listeners=new Map(),made=[]
+class Sound{
+  paused=true;ended=false;muted=false;currentTime=0;volume=1;refuse=false
+  constructor(){made.push(this)}
+  play(){if(Sound.refuse)return Promise.reject(Error('NotAllowedError'));this.paused=false;return Promise.resolve()}
+  pause(){this.paused=true}
+  removeAttribute(){}
+  load(){}
+}
+Object.assign(globalThis,{Audio:Sound,localStorage:{getItem:()=>saved},window:{addEventListener:(k,f)=>listeners.set(k,f)}})
+let saved=null
+const V=await load('voices')
+await server.close()
+const code=readFileSync('src/cities/arequipa/cleanPlaza.ts','utf8'),settle=()=>new Promise(r=>setTimeout(r))
+
+test('every recorded line of mission 1 has its file, small, and no file is left over',()=>{
+  const used=[...code.matchAll(/'(m01-[a-z]+)'/g)].map(m=>m[1]).sort()
+  assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m01')).map(f=>f.replace('.m4a','')).sort(),[...new Set(used)])
+  for(const f of readdirSync('assets/voices').filter(f=>f.endsWith('.m4a')))assert.ok(statSync('assets/voices/'+f).size<120000,f)
+  assert.match(code,/gracias por la ayuda con las palomas! Aquí tienes tu recompensa/)
+  assert.match(code,/muchos carteristas en la plaza/)
+  assert.doesNotMatch(code,/administrador\b/)
+})
+
+test('the marker leads from every part of the gallery back down to the plaza',()=>{
+  const edge=frontage('Municipal'),lane=edge.local(way.stairs).x,turn=edge.local(way.landing).z
+  for(const x of [edge.local(way.post).x,-12,12]){
+    const walk=createTraversal(portalDimensions.bays,portalDimensions.floor,{x:0,z:35})
+    const to=(p,n=1500)=>{for(let i=0;Math.hypot(p.x-walk.feet.x,p.z-walk.feet.z)>.35;i++){assert.ok(i<n,'stuck at '+JSON.stringify(walk.feet)+' to '+JSON.stringify(p));const d=Math.hypot(p.x-walk.feet.x,p.z-walk.feet.z);walk.step(1/60,(p.x-walk.feet.x)/d,(p.z-walk.feet.z)/d,true)}}
+    for(const p of [edge.world(lane+2,2.5),edge.world(lane+2,-2),way.stairs,edge.world(lane,turn),way.landing,way.arcade,edge.world(x,-3)])to(p)
+    assert.ok(onGallery(walk.feet)&&next(walk.feet)===undefined)
+    const seen=[]
+    for(let i=0;i<8;i++){
+      const place=back(walk.feet)
+      if(!place)break
+      seen.push(Object.keys(way).find(k=>way[k]===place))
+      for(const p of place===way.stairs?[edge.world(lane,turn),way.stairs,edge.world(lane,-3.9)]:[place])to(p)
+    }
+    assert.equal(back(walk.feet),undefined,x+' '+seen);assert.equal(seen.at(-1),'stairs');assert.ok(walk.feet.y<.4)
+  }
+})
+
+test('a voice stops for a pause, for the next line and for English, and waits for the first key',async()=>{
+  const cast=V.voices()
+  assert.equal(V.hush(),1)
+  cast.say('m01-thanks');await settle()
+  const first=made.at(-1);assert.ok(cast.heard&&!first.paused);assert.equal(first.volume,.9);assert.ok(V.hush()<1)
+  first.currentTime=2;V.holdVoices(true);assert.ok(first.paused);assert.equal(V.hush(),1)
+  V.holdVoices(false);await settle();assert.ok(!first.paused);assert.equal(first.currentTime,2)
+  cast.say('m01-next');await settle();assert.ok(first.paused&&!made.at(-1).paused)
+  cast.stop();assert.ok(made.every(a=>a.paused)&&!cast.heard)
+  document.documentElement.lang='en';cast.say('m01-thanks');assert.ok(!cast.heard);document.documentElement.lang='es'
+  saved='{"voices":0}';cast.say('m01-thanks');assert.ok(!cast.heard);saved=null
+  cast.say('no such line');assert.ok(!cast.heard)
+  Sound.refuse=true;cast.say('m01-offer');await settle();assert.ok(!cast.heard)
+  Sound.refuse=false;listeners.get('keyup')();await settle();assert.ok(cast.heard)
+  cast.dispose();assert.ok(!cast.heard)
+})

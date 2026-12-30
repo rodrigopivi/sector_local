@@ -85,7 +85,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {get label(){return fourth||fifth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
+  return {get label(){return fourth||fifth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administradora','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){

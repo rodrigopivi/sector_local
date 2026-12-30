@@ -4,7 +4,7 @@ import {readSettings} from '../src/settings.ts'
 
 test('walk preferences tolerate unavailable storage and validate fields separately',()=>{
   const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
-  const defaults={sensitivity:100,resolution:100,volume:55,language:'es',difficulty:'normal'}
+  const defaults={sensitivity:100,resolution:100,volume:55,voices:90,language:'es',difficulty:'normal'}
   try{
     Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('blocked')}})
     assert.deepEqual(readSettings(),defaults)

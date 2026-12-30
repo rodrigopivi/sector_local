@@ -1,4 +1,4 @@
-// Plays M01 with real input and points the cross straight at a bird. MODE=desktop|phone [ONE=1: one flock only] [LOSE=miss|person|1: first miss on purpose, then hit a person, and begin again each time] node play.mjs
+// Plays M01 with real input and points the cross straight at a bird. MODE=desktop|phone [ONE=1: one flock only] [WAIT=1: she goes on alone] [LOSE=miss|person|1: first miss on purpose, then hit a person, and begin again each time] node play.mjs
 import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 const touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out='qa-output/play/';fs.mkdirSync(out,{recursive:true})
 const way=JSON.parse(fs.readFileSync('tasks/evidence/SL_24/way.json'))
@@ -8,7 +8,7 @@ const errors=[],t0=Date.now(),log=(...a)=>console.log(((Date.now()-t0)/1000).toF
 let code=0
 try{
  const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}})
- if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));const p=await c.newPage();p.setDefaultTimeout(40000)
+ if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000)
  p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',m=>{if(m.type()==='error'||/M01|Campaña/.test(m.text())){log(m.text().slice(0,200))}})
  await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?campaign=opening&walkAudit&quality=${touch?'low':'high'}`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:`${out}${name}-${n}.jpg`,type:'jpeg',quality:80})
@@ -79,6 +79,22 @@ try{
   if(on){touch?await p.locator('.shoot').tap():(await p.mouse.down(),await p.mouse.up());shots++;if(shots===1){await wait(60);await shot('7-shot')}await wait(700);if(shots<4)await shot('8-after'+shots);const T=await text();if(/Fallaste|Por poco/.test(T))miss[list[0][3]]=(miss[list[0][3]]??0)+1;log(shots,r.toFixed(0)+'m',T)}
   if(!touch)await p.keyboard.up('Shift')
   await wait(on?850:50)}
- await wait(400);await shot('9-end');log(await text());await wait(2800);log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
+ await wait(400);await shot('9-end');log(await text())
+ if(shots<max){// SL_59. Down again to the administrator, who thanks the player aloud and sends them to the tourist.
+  const state=()=>p.getAttribute('.clean-plaza','data-state'),sound=()=>p.evaluate(()=>{const a=window.__said.at(-1);return a&&{file:a.currentSrc.split('/').pop().replace(/-[^-]*$/,''),at:+a.currentTime.toFixed(2),paused:a.paused,volume:a.volume,heard:window.__said.length}})
+  await p.waitForSelector('.clean-plaza[data-state=closing] .state,.clean-plaza[data-state=closing]',{state:'attached',timeout:8000});log(await text(),await p.locator('.mission-pin:visible').allInnerTexts());if(!touch)await p.keyboard.press('g');else if(await p.evaluate(()=>window.__game.walk.aiming))await p.locator('.view-aim').tap();await wait(700);await shot('10-back')
+  for(const [x,z] of [...way].reverse().concat([[-.2,34.6]])){for(let k=0;;k++){const {f,d}=await st(),dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz);if(l<.5||await p.evaluate(()=>document.querySelector('.clean-plaza').classList.contains('talking')))break
+    if(k>600){log('STUCK',x,z,f);await shot('stuck');throw Error('stuck')}
+    if(k===5)log('down',f.map(v=>v.toFixed(1)).join(),(await p.locator('.mission-pin:visible').allInnerTexts()).join())
+    const h=Math.hypot(d[0],d[2]),fx=d[0]/h,fz=d[2]/h;await go((dx*-fz+dz*fx)/l,(dx*fx+dz*fz)/l);await wait(15)}}
+  await stop();await p.waitForSelector('.clean-plaza.talking .accept:visible',{timeout:6000});await wait(1300);log(await text(),JSON.stringify(await sound()));await shot('11-thanks')
+  await press('p','.walk-hud .pause');await wait(600);const quiet=await sound();await shot('12-pause');await wait(500);if((await sound()).at!==quiet.at||!quiet.paused)throw Error('voice in the pause '+JSON.stringify(quiet))
+  await p.keyboard.press('Escape');await wait(200);if(await p.evaluate(()=>window.__game.walk.paused))await p.locator('.walk-pause button,dialog button').first().click();await wait(500);log('after the pause',JSON.stringify(await sound()))
+  if(process.env.WAIT){await p.waitForFunction(()=>/tourist|turista/.test(document.querySelector('.clean-plaza.talking .brief')?.innerText??''),null,{timeout:16000});log('went on alone')}else await press('e','.clean-plaza.talking .accept')
+  await wait(1200);log(await text(),JSON.stringify(await sound()));await shot('13-next')
+  await press('e','.clean-plaza.talking .accept');await wait(200);const cut=await sound();log('cut',JSON.stringify(cut));if(!cut.paused)throw Error('voice goes on')
+  await p.waitForFunction(()=>/Misi[oó]n (2|1 completa)/i.test([...document.querySelectorAll('.brief')].filter(e=>e.checkVisibility()).map(e=>e.innerText).join()),null,{timeout:15000})
+  const f=(await st()).f;if(touch)await go(0,1);else{await p.keyboard.down('w');held.add('w')}await wait(600);await stop();const g=(await st()).f;log('walks again',Math.hypot(f[0]-g[0],f[2]-g[2]).toFixed(2));if(Math.hypot(f[0]-g[0],f[2]-g[2])<.3)throw Error('held')}
+ await wait(1500);log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
  log('save',await p.evaluate(()=>JSON.stringify({...localStorage}).slice(0,500)))
 }catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{log('errors',errors.length);await b.close();await s.close();process.exit(code)}
