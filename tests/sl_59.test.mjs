@@ -32,6 +32,12 @@ test('every recorded line of mission 1 has its file, small, and no file is left 
   assert.doesNotMatch(code,/administrador\b/)
 })
 
+test('the words of the tourist have a file each (SL_60)',()=>{
+  const used=new Set([...readFileSync('src/cities/arequipa/takedown.ts','utf8').matchAll(/'(m02-[a-z]+)'/g)].map(m=>m[1]))
+  assert.deepEqual([...used].sort(),['m02-offer','m02-stolen','m02-thanks'])
+  assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m02')).map(f=>f.replace('.m4a','')).sort(),[...used].sort())
+})
+
 test('the marker leads from every part of the gallery back down to the plaza',()=>{
   const edge=frontage('Municipal'),lane=edge.local(way.stairs).x,turn=edge.local(way.landing).z
   for(const x of [edge.local(way.post).x,-12,12]){

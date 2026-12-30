@@ -11,7 +11,7 @@ const server=await createServer({server:{middlewareMode:true,watch:null,ws:false
 const load=name=>server.ssrLoadModule('/src/'+name+'.ts')
 const {pursuit,pursuitRoute}=await load('cities/arequipa/pursuit')
 const {crates}=await load('cities/arequipa/crates')
-const {STUMBLE,HEAD_START,levels,chasePace,chaseRules,grab,lair,tourist}=await load('cities/arequipa/takedown')
+const {LIMIT,STUMBLE,HEAD_START,levels,chasePace,chaseRules,grab,lair,tourist}=await load('cities/arequipa/takedown')
 const {createTraversal,radius,collisionLayout}=await load('traversal')
 const {portalDimensions}=await load('portalStairs')
 const {clearance}=await load('pedestrians')
@@ -64,6 +64,7 @@ test('on Easy everybody can catch the thief, after a real chase',()=>{
     console.log(name,r.phase,r.distance.toFixed(0)+' m',r.time.toFixed(1)+' s')
     assert.equal(r.phase,"secured",name)
     assert.ok(r.shaken===1&&r.time>6&&r.time<50,name+' '+r.time)
+    assert.ok(r.time<LIMIT.easy-20,name+' has too little time')
     // The bag ends the mission, once.
     const p=r.chase.read().position
     r.chase.advance(.02,{...r.frame('portales.chase'),from:r.player.feet,to:r.player.feet,facing:{x:p.x-r.player.feet.x,z:p.z-r.player.feet.z}},r.command('recover','tourist.gear'))
@@ -78,6 +79,9 @@ test('Normal needs a sprint, and Hard a quick start too (SL_27)',()=>{
     console.log(options.level,name,r.phase,r.distance.toFixed(0)+' m',r.time.toFixed(1)+' s')
     assert.equal(r.phase==='secured',won,options.level+' '+name)
     if(won)assert.equal(r.shaken,2)
+    // SL_60. The clock leaves some seconds to a good runner, and ends before he escapes by himself.
+    if(won)assert.ok(r.time<LIMIT[options.level]-6,options.level+' '+name+' has too little time')
+    else assert.ok(r.time>LIMIT[options.level],options.level+' '+name)
     if(won)assert.ok(r.distance>from,options.level+' '+name+' '+r.distance)
   }
   run('quick',{level:'normal',sprint:true,wait:.5},true,120)

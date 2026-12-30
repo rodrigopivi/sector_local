@@ -17,6 +17,8 @@
 .clean-plaza:not([data-state=active]) :is(.targets,.shoot,.gauge){display:none}
 .clean-plaza[data-state=active] .brief{top:18px}
 .clean-plaza[data-state=active] .brief strong{font:650 21px system-ui;font-variant-numeric:tabular-nums}
+/* SL_60. The last ten seconds of the chase. */
+.takedown .brief strong.hurry{color:#ff9b86}
 /* SL_59. Her words at the end. */
 .clean-plaza.talking .brief strong{color:#ffd98a}
 .clean-plaza.talking .brief span{font:16px/1.4 Georgia,serif}
