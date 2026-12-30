@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_61
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/cleanPlaza.ts, assets/voices, tests, tasks/evidence/SL_62
 Blocked by: none
 
