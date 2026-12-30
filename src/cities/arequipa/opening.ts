@@ -36,9 +36,9 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     climate:profile.climates['Bright Day']!,camera:'third',distance:3.5,cursor:true,
   })
   let restoreLight:(()=>void)|undefined
-  let back=false,stay=false,inPlace=false
+  let back=false,stay=false
   const lease=attach(service,{
-    capture:()=>walk.beginAttempt(inPlace),
+    capture:()=>walk.beginAttempt(),
     apply:frame=>{
       if(!frame.weather)throw Error('Missing opening weather')
       if(third){
@@ -72,10 +72,8 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     cameraAccess='none'
     lease.release()
   }
-  /** `here` begins again where the player stands, after a loss far from the one who asked (SL_52). */
-  function enter(touch:boolean,reducedMotion:boolean,here=false){
-    if(active||!(here?walk.onFoot&&!walk.paused:near())||!game.begin(id))return false
-    inPlace=here
+  function enter(touch:boolean,reducedMotion:boolean){
+    if(active||!near()||!game.begin(id))return false
     try{
       const frame=lease.update({area:zone,paused:walk.paused,cinematic:false,aim:'third',
         moving:false,touch,reducedMotion,sheltered:false,lensClearance:3.6},0)
