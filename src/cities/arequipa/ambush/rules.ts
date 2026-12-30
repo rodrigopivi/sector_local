@@ -34,6 +34,8 @@ type Ground=(p:Point)=>number|undefined
 export const floorAt=(ground:Ground,p:Spot)=>ground({x:p.x,y:0,z:p.z})??0
 export const furniture=(ground:Ground):Block[]=>[...stacks.map(p=>block(p,STACK,floorAt(ground,p))),block(parked,VAN,floorAt(ground,parked))]
 export const vanBlock=(p:Pose,ground:Ground)=>block(p,VAN,floorAt(ground,p))
+/** Where somebody gets out: beside the van of that side, in sight of the player (SL_58). */
+export const door=(side:Side,i:number):Spot=>({x:vans[side].to.x+(i%2?3.2:-3.2)+(i>1?(i%2?-.7:.7):0),z:vans[side].to.z+(side==='north'?-1:1)*(i>1?1.7:.4)})
 /** Where a van is, from 0 at the end of the street to 1 across it. */
 export function drive({from,to}:{from:Pose,to:Pose},t:number):Pose&{speed:number}{
   const k=Math.max(0,Math.min(1,t)),e=1-(1-k)**2.2,turn=Math.max(0,(e-.72)/.28),s=turn*turn*(3-2*turn)
@@ -48,8 +50,8 @@ export function drive({from,to}:{from:Pose,to:Pose},t:number):Pose&{speed:number
  */
 export const levels={
   easy:{health:2,aim:1.1,rest:1.8,hit:.66,hurt:16,guns:1,left:0,burst:3,waves:[['north'],['south','north'],['south','north']]},
-  normal:{health:2,aim:.8,rest:1.1,hit:.68,hurt:17,guns:2,left:1,burst:3,waves:[['north','north'],['south','south'],['north','south','north']]},
-  hard:{health:2,aim:.6,rest:.8,hit:.72,hurt:18,guns:3,left:1,burst:4,waves:[['north','north'],['south','south','north'],['north','south','south']]},
+  normal:{health:2,aim:.62,rest:.9,hit:.78,hurt:17,guns:3,left:1,burst:3,waves:[['north','north'],['south','south','north'],['north','south','north','south']]},
+  hard:{health:2,aim:.48,rest:.65,hit:.9,hurt:21,guns:4,left:2,burst:4,waves:[['north','north'],['south','south','north','north'],['north','south','south','north']]},
 } as const satisfies Record<Level,object>
 /** Seconds without being hit after which the player recovers, and how much each second. */
 export const RECOVER={after:5,rate:9}
@@ -99,7 +101,7 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
     return found.sort((a,b)=>a.cost-b.cost)[0]?.post
   }
   function spawn(side:Side,i:number){
-    const v=vans[side].to,s=side==='north'?-1:1,at:Point={x:v.x+(i%2?2.1:-2.1),y:0,z:v.z+s*1.9}
+    const at:Point={...door(side,i),y:0}
     const near=nav.near(at)??at
     at.x=near.x;at.z=near.z;at.y=floorAt(ground,at)
     people.push({id:count++,side,at,yaw:side==='north'?Math.PI:0,speed:0,mood:'run',health:rule.health,fallen:0,struck:9,arm:false,clock:.5*i,left:0,rounds:0,way:[],leg:0,again:0})

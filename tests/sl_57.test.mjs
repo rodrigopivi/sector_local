@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {createServer} from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
@@ -46,9 +47,9 @@ test('the things of the street stand on it, with room to pass, and hide a person
 test('somebody who takes cover and aims survives, and who stands and waits does not (SL_57)',()=>{
   const lazy={hide:false,shoots:false,limit:90}
   for(const level of ['easy','normal','hard'])for(const seed of [3,4,5])assert.equal(play(level,seed,lazy).end,'lost',level)
-  const easy=share('easy',{skill:1.3},8),normal=share('normal',{skill:1},8)
+  const easy=share('easy',{skill:1.3},8),normal=share('normal',{skill:1},8),open=share('normal',{skill:1.6,hide:false},8)
   const poor=share('hard',{skill:2,hide:false},8)
-  assert.ok(poor<=.4,'hard, slow and in the open '+poor);assert.ok(easy>=.8,'easy '+easy);assert.ok(normal>=.55,'normal '+normal)
+  assert.ok(poor<=.4,'hard, slow and in the open '+poor);assert.ok(open<=.4,'normal in the open '+open);assert.ok(easy>=.8,'easy '+easy);assert.ok(normal>=.55,'normal '+normal)
 })
 test('a wall before the hand stops the shot, the magazine runs out and is filled again (SL_57)',()=>{
   const r=shootout('normal',ground,blocks,nav,seeded(3)),p=at(-59.4,-93.6)
@@ -56,4 +57,10 @@ test('a wall before the hand stops the shot, the magazine runs out and is filled
   assert.equal(r.shoot(eye,{x:0,y:0,z:1},eye).what,'stone')
   let n=1;for(let i=0;i<200&&r.loaded===1;i++){r.step(.1,p);if(r.loaded===1&&r.shoot(eye,{x:0,y:0,z:1},eye))n++}
   assert.equal(n,12);for(let i=0;i<20;i++)r.step(.1,p);assert.equal(r.rounds,12)
+})
+test('the leader says who they are and why they are angry, in both languages (SL_58)',()=>{
+  const code=readFileSync('src/cities/arequipa/ambush/index.ts','utf8')
+  for(const s of ['repartiendo paquetes en nuestra zona','el cartel que controla esta ciudad','solo los repartimos nosotros','delivers parcels in our area','the cartel that controls this city','Only we deliver'])assert.ok(code.includes(s),s)
+  // Those of the first wave stand in the street, beside the van and not inside it.
+  for(const side of ['north','south'])for(let i=0;i<4;i++){const q=R.door(side,i);assert.ok(clearance(q.x,q.z,blocks)>.35,side+i)}
 })
