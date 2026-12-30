@@ -189,7 +189,9 @@ export function round(level:Level,ground:Ground){
     }
     return event
   }
+  /** SL_48. While the player talks to a client the clock stands, and the serenos walk their beats and see nobody. */
+  const pass=(dt:number,blocks:readonly Block[])=>{for(const s of serenos)s.step(Math.min(dt,.05),{x:1e6,y:0,z:1e6},[],blocks,level)}
   /** Nobody near, and no beat either: whoever is caught later may go on from here. */
   const calm=(p:Spot)=>running&&!chased()&&apart(p,serenos.length)>levels[level].range+11&&serenos.every(s=>Math.hypot(s.at.x-p.x,s.at.z-p.z)>levels[level].range+11)
-  return {serenos,begin,step,calm,chased,halting,stop(){running=false},get leg(){return leg},get left(){return left},get running(){return running}}
+  return {serenos,begin,step,pass,calm,chased,halting,stop(){running=false},get leg(){return leg},get left(){return left},get running(){return running}}
 }

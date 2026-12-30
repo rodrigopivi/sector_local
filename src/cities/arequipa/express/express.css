@@ -15,3 +15,8 @@
   .express[data-state=done] .brief span{font-size:13px}
   .express .packs b{width:12px;height:12px}
 }
+/* SL_48. Who speaks, and what they say. */
+.express.talking .brief strong{color:#ffd98a}
+.express.talking .brief span{font:16px/1.4 Georgia,serif}
+.express.talking .packs{display:none}
+@media(pointer:coarse),(max-width:870px){.express.talking .brief span{font-size:14px}}

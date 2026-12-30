@@ -1,4 +1,6 @@
 import { stairSampler } from './portalStairs'
+import { twoBone } from './twoBone'
+export { twoBone }
 import { createTurn } from './turn'
 import { createGait } from './gait'
 import { createIdle } from './idle'
@@ -23,31 +25,6 @@ const skin=0xd58d63,hair=0x241916,leather=0x81482b,brass=0xd0a365
 const tau=Math.PI*2
 // Deepest knee fold allowed for a swinging leg on steps, radians (135°).
 const KNEE_LIMIT=2.35
-
-const _x=new Vector3(),_y=new Vector3(),_z=new Vector3(),_d=new Vector3(),_p=new Vector3(),_basis=new Matrix4()
-/**
- * Two-bone IK (ANIM_09). d runs from the upper joint to the end target and
- * pole points where the middle joint should go, both in the upper bone's
- * parent frame. The bones hang along -Y and the middle joint bends about its
- * local X by sign * bend: -1 for a knee, which folds the shin back, and +1
- * for an elbow, which folds the forearm forward. Writes the upper bone's
- * rotation to q and returns the bend.
- */
-export function twoBone(d:Vector3,l1:number,l2:number,pole:Vector3,sign:1|-1,q:Quaternion){
-  const L=Math.min(l1+l2-1e-6,Math.max(Math.abs(l1-l2)+1e-4,d.length()))
-  const dh=_d.copy(d).normalize()
-  _p.copy(pole).addScaledVector(dh,-pole.dot(dh))
-  if(_p.lengthSq()<1e-12)_p.set(0,0,-sign)
-  _p.normalize()
-  const bend=Math.acos(Math.min(1,Math.max(-1,(L*L-l1*l1-l2*l2)/(2*l1*l2))))
-  const a=Math.acos(Math.min(1,Math.max(-1,(l1*l1+L*L-l2*l2)/(2*l1*L))))
-  // Upper bone direction, and the normal toward the pole within the plane.
-  _y.copy(dh).multiplyScalar(-Math.cos(a)).addScaledVector(_p,-Math.sin(a))
-  _z.copy(dh).multiplyScalar(-Math.sin(a)).addScaledVector(_p,Math.cos(a)).multiplyScalar(sign)
-  _x.crossVectors(_y,_z)
-  q.setFromRotationMatrix(_basis.makeBasis(_x,_y,_z))
-  return bend
-}
 
 export function protagonist(){
   const root=new Group()
@@ -622,7 +599,15 @@ export function protagonist(){
     head.rotation.z-=hold*side*.16*raised
     for(const [i,h] of hands.entries())reachFor(i,h)
   }
-  return {root,pose,ride,brace,reset:import.meta.env.DEV?resetFacing:reset,
+  /** SL_48. Holds out the right hand to a place in the world, over the pose of this frame. */
+  function offer(at:Vector3,weight:number){
+    if(!(weight>0))return
+    braced=true
+    root.updateMatrixWorld()
+    const p=root.worldToLocal(at.clone())
+    reachFor(1,{at:[p.x,p.y,p.z],weight,pole:[.35,-.8,.45]})
+  }
+  return {root,pose,ride,brace,offer,reset:import.meta.env.DEV?resetFacing:reset,
     /** Joints for tooling and tests (ANIM_09): pelvis, chest, head and limbs, left first. */
     joints:{hips,chest,head,limbs},
     /** Pivots for tooling: the crown carrying the long hair and both drawcords. */
