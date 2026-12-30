@@ -20,6 +20,11 @@
   content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;box-sizing:border-box;margin:-7px 0 0 -7px;
   border-radius:50%;background:#ffbe47;border:2px solid #102331
 }
+.minimap .patrol::before{
+  content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;box-sizing:border-box;margin:-6px 0 0 -6px;
+  background:#ff5a45;border:2px solid #102331;transform:rotate(45deg)
+}
+.minimap .patrol.off{display:none}
 .minimap b{
   position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:19px;height:19px;border-radius:50%;
   background:#102331d9;color:#fff;font:700 11px/19px system-ui;text-align:center

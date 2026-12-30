@@ -33,7 +33,10 @@ const moods=[
 const openingLight={
   'Bright Day':{...moods[0]!,top:0x397eca,horizon:0xcce7fa,cloud:.08,sun:0xfff5dc,key:3.85,fill:1.04,far:470},
   'Sunny Afternoon':{...moods[0]!,top:0x487bb6,horizon:0xf3dcba,cloud:.14,sun:0xffce93,key:3.12,fill:.95,far:425},
+  // SL_40. The blue of the preview at dusk, with enough light to see who watches the street.
+  'Dusk / Sunset':{...moods[2]!,top:0x2a2f63,horizon:0xe8926b,sun:0xffa468,key:1.05,fill:.95,ground:0xa79cae,fog:0x7d6f88,far:340},
 }
+type Mood=(typeof moods)[number]
 
 // Tileable fractal noise, independent of the fountain's random sequence.
 function cloudMap(){
@@ -318,13 +321,16 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   document.body.append(weather)
   let mission: keyof typeof openingLight|undefined
   function opening(name:string){
-    if(name!=='Bright Day'&&name!=='Sunny Afternoon')throw Error('Unknown opening light')
+    if(name!=='Bright Day'&&name!=='Sunny Afternoon'&&name!=='Dusk / Sunset')throw Error('Unknown opening light')
     const rain=rainRequested
+    const slow=name==='Dusk / Sunset'
+    if(slow)fade()
     mission=name
     controls.dataset.opening=name
     controls.inert=weather.inert=true
     void toggleRain(false)
     function release(){
+      if(slow)fade()
       mission=undefined
       delete controls.dataset.opening
       controls.inert=weather.inert=false
@@ -334,11 +340,31 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
     return release
   }
   const other=new Color()
+  // SL_40. The day ends, and comes back, in some seconds. It never jumps.
+  const DUSK=4
+  let before:Mood|undefined,passed=0
+  const colours=new Set(['top','horizon','sun','sky','ground','fog','ridge','nave'])
+  function melt(a:Mood,b:Mood,k:number){
+    if(k<=0)return a
+    if(k>=1)return b
+    return Object.fromEntries(Object.entries(a).map(([key,x])=>{
+      const y=b[key as keyof Mood]
+      return [key,typeof x!=='number'||typeof y!=='number'?x:colours.has(key)?new Color(x).lerp(new Color(y),k).getHex():x+(y-x)*k]
+    })) as unknown as Mood
+  }
+  /** The light of now, from the phase of the day or the mission. */
+  function light(){
+    const i=Math.floor(dayPhase)
+    const own=mission?openingLight[mission]:melt(melt(moods[i]!,moods[i+1]??moods[i]!,dayPhase-i),moods[4]!,night)
+    const t=passed/DUSK
+    return before?melt(before,own,t*t*(3-2*t)):own
+  }
+  function fade(){const now=light();before=now;passed=0}
   let localFar=fog.far
   function apply(){
     const phase=dayPhase
     const i=Math.floor(phase),f=phase-i
-    const override=mission&&openingLight[mission]
+    const override=before?light():mission&&openingLight[mission]
     const a=override??moods[i]!,b=override??moods[i+1]??a,n=override??moods[4]!
     const blend=(x:number,y:number,z:number)=> (x+(y-x)*f)*(1-night)+night*z
     const tint=(c:Color,x:number,y:number,z:number)=>c.setHex(x).lerp(other.setHex(y),f).lerp(other.setHex(z),night)
@@ -367,6 +393,11 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   }
   apply()
   function advance(dt:number){
+    if(before){
+      passed+=Math.min(.1,dt)
+      if(passed>=DUSK)before=undefined
+      apply()
+    }
     if(mission)return
     if(current===target && night===(target===4?1:0) && (target===4||dayPhase===target))return
     elapsed+=Math.min(.1,dt)

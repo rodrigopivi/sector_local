@@ -615,6 +615,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     clear()
     player=next
     rig=nextView
+    // A mission may allow bicycles (SL_40). They push and stop against the new list.
+    ride.attach(player.blocks)
     changed=true
     // SL_29. The walk goes on from here, unless `back` takes the player to the start.
     return (back=false)=>{
@@ -636,7 +638,29 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
       changed=true
     }
   }
-  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,install,get blocks(){return player?.blocks},
+  /** SL_40. Where the player and the bicycles are. */
+  function mark(){
+    if(!player)return undefined
+    const {x,z}=player.feet
+    return {x,z,yaw:ride.state?.yaw??actor.root.rotation.y,bikes:ride.mark()}
+  }
+  /** Back to that place, on foot. The bicycles too: the one they came on stands beside them. */
+  function recall(m:NonNullable<ReturnType<typeof mark>>){
+    if(!player||!rig)return
+    clear()
+    resetSight()
+    ride.forceOff()
+    setRiding(false)
+    const {x,z}=ride.recall(m.bikes)??m
+    player=createTraversal(estimates.bays,estimates.floor,{x,z})
+    if(encounter)player.setObstacles(encounter.obstacles)
+    ride.attach(player.blocks)
+    rig=followCamera(camera,player.blocks)
+    actor.reset(m.yaw)
+    rig.center(m.yaw)
+    changed=true
+  }
+  return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

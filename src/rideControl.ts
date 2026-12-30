@@ -89,8 +89,8 @@ export function createRideControl(scene:Scene){
     blocks=list
     for(const b of bikes){
       if(!b.moved && b!==active?.bike)continue
-      const i=list.findIndex(k=>sameBlock(k,b.home))
-      if(i>=0)list.splice(i,1)
+      // A copy of another walk's list may already hold it where it stands now (SL_40).
+      for(const old of [b.home,b.block]){const i=list.findIndex(k=>sameBlock(k,old));if(i>=0)list.splice(i,1)}
       if(b!==active?.bike)list.push(b.block)
     }
   }
@@ -270,6 +270,31 @@ export function createRideControl(scene:Scene){
     m.parts.stand.visible=false
   }
 
+  /** SL_40. Where every bicycle is, and which one is being ridden, for `recall`. */
+  function mark(){
+    const now=active?.vehicle.state
+    return {ridden:active?.bike.spec.id,bikes:bikes.map(b=>{
+      const {x,y,z,yaw}=b===active?.bike&&now?now:b
+      return {x,y,z,yaw,moved:b.moved||b===active?.bike}
+    })}
+  }
+  /** Put them all back there. Returns where the rider of the one that was ridden stands. Call `attach` afterwards. */
+  function recall(m:ReturnType<typeof mark>){
+    forceOff()
+    let stand:{x:number,z:number}|undefined
+    for(const [i,b] of bikes.entries()){
+      const {x,y,z,yaw,moved}=m.bikes[i]!
+      if(b.moved!==moved)setHomeVisible(b,!moved)
+      if(!moved)b.model?.root.removeFromParent()
+      Object.assign(b,{x,y,z,yaw,moved,block:moved?parkedBlock({...b.spec,x,z,yaw}):b.home})
+      if(moved)standModel(b)
+      if(b.spec.id!==m.ridden)continue
+      const state={state:{x,y,z,yaw}} as Vehicle,left=landing(state,-1),right=landing(state,1)
+      stand=left.clear||!right.clear?left.spot:right.spot
+    }
+    return stand
+  }
+
   /** Put every bicycle back in its stand, as on a fresh load. */
   function reset(){
     forceOff()
@@ -282,7 +307,7 @@ export function createRideControl(scene:Scene){
     }
   }
 
-  return {attach,nearest,atDoor,mount,dismount,forceOff,step,reset,
+  return {attach,nearest,atDoor,mount,dismount,forceOff,mark,recall,step,reset,
     get riding(){return !!active},
     get phase(){return active?.rider.phase??'off'},
     get state():Readonly<VehicleState>|undefined{return active?.vehicle.state},
