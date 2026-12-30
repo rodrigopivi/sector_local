@@ -9,6 +9,10 @@
 .ambush .hurt{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,#4a0f0cd0 100%)}
 .ambush .targets em{background:#a3341c;padding:2px 10px;font:800 15px system-ui}
 .ambush .targets em[hidden]{display:none}
+/* SL_58. Who speaks, and what they say. */
+.ambush.talking .brief strong{color:#ffd98a}
+.ambush.talking .brief span{font:16px/1.4 Georgia,serif}
+@media(pointer:coarse){.ambush.talking .brief span{font-size:14px}body:has(.ambush.talking) .walk-hud output{display:none}}
 .ambush :is(.shoot,.load){display:none}
 .ambush[data-state=active] .brief span{max-width:34ch}
 .ambush[data-state=done] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:14px}

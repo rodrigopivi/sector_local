@@ -19,13 +19,22 @@ import {createRunner} from '../runner'
 import {BLOW} from '../takedown'
 import {waypoint} from '../waypoint'
 import {held,noises,pistols,streaks,street,van} from './figures'
-import {STREET,bait,courier,drive,floorAt,furniture,levels,pistol,shootout,vanBlock,vans,type Level,type Point,type Side} from './rules'
+import {STREET,bait,courier,door,drive,floorAt,furniture,levels,pistol,shootout,vanBlock,vans,type Level,type Point,type Side} from './rules'
 import './ambush.css'
 
 /** Metres from which the street is furnished, those from which a finished mission clears it, and how near the place of the meeting begins the trap. */
 const NEAR=170,AWAY=70,TRAP=3.2
 /** Seconds in which the vans arrive, those the first attacker waits for an answer, and how near a blow reaches him. */
-const ARRIVE=3.4,PATIENCE=7,REACH=2.3
+const ARRIVE=3.4,PATIENCE={easy:7,normal:4.5,hard:3.2},REACH=2.3
+/** SL_58. Metres from which the leader speaks, and what is said. The player goes on with a key, or after the seconds to read it. */
+const FACE=2.5
+const speech=():{who:'leader'|'player',text:string}[]=>[
+  {who:'leader',text:tr('¡Alto ahí! Así que eres tú quien anda repartiendo paquetes en nuestra zona.','Stop right there! So you are the one who delivers parcels in our area.')},
+  {who:'player',text:tr('Yo solo hago entregas. No sé qué llevan.','I only make deliveries. I do not know what is in them.')},
+  {who:'leader',text:tr('¿No sabes? Somos el cartel que controla esta ciudad. Aquí los paquetes reservados solo los repartimos nosotros.','You do not know? We are the cartel that controls this city. Only we deliver reserved parcels here.')},
+  {who:'leader',text:tr('Nos quitaste cuatro clientes en un día, y eso se paga. ¡Manos arriba!','You took four clients from us in one day, and you will pay for it. Hands up!')},
+]
+const reading=(s:string)=>Math.max(4,s.length*.075)
 /** Seconds that somebody may be out of the street before they lose it. */
 const FLEE=5
 const smooth=(t:number)=>{const k=Math.max(0,Math.min(1,t));return k*k*(3-2*k)}
@@ -35,9 +44,9 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),low=()=>reduced.matches
   const finished=()=>game.read().completed.some(m=>m.id==='M05')
-  type Step='idle'|'walk'|'trap'|'thug'|'blow'|'fight'|'escape'|'done'
+  type Step='idle'|'walk'|'trap'|'talk'|'thug'|'blow'|'fight'|'escape'|'done'
   let step:Step='idle',time=0,over=finished()&&!asked,replay=finished(),declined=false,failed=false,level:Level='normal'
-  let fight:ReturnType<typeof shootout>|undefined,out=0,note='',noted=0,hot=0,struck=0,fallen=0,hits=0,waited=0
+  let fight:ReturnType<typeof shootout>|undefined,out=0,note='',noted=0,hot=0,struck=0,fallen=0,hits=0,waited=0,line=0,shownFor=0
 
   const pin=waypoint(scene,camera,session)
   const goal={id:'M05',anchor:{x:bait.x,y:floorAt(ground,bait),z:bait.z},label:'',active:false,near:()=>false,distance:()=>walk.feet?Math.hypot(walk.feet.x-bait.x,walk.feet.z-bait.z):Infinity}
@@ -52,6 +61,8 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),accept=find('.accept') as HTMLButtonElement,decline=find('.decline')
   const fire=find('.shoot'),load=find('.load'),life=find('.life b'),lifeName=find('.state label'),ammo=find('.state output'),hurt=find('.hurt'),targets=find('.targets')
+  // A mission that is over never draws its card, so it must not begin in sight (SL_58).
+  hud.hidden=true
   document.body.append(hud)
   const screenLost=lostScreen(()=>restart())
   preparation.defer(()=>{pin.dispose();mark.dispose();screenLost.dispose();hud.remove();document.body.classList.remove('opening-active')})
@@ -127,7 +138,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     if(giver)obstacles.push({x:courier.x,z:courier.z,w:.24,d:.24,c:1,s:0,top:floorAt(ground,courier)+1.8})
     if(props)obstacles.push(...furniture(ground))
     if(parkedVans)obstacles.push(vanBlock(vans.north.to,ground),vanBlock(vans.south.to,ground))
-    uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>step==='thug'&&can()?tr('Golpear','Strike'):'',interact,leave,scatter:shoot,reload,sidearm:true,
+    uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>step==='talk'&&facing?tr('Seguir','Go on'):step==='thug'&&can()?tr('Golpear','Strike'):'',interact,leave,scatter:shoot,reload,sidearm:true,
       cameraAccess:()=>step==='fight'?'shoulder':'none',onFootOnly:()=>session.active})
   }
   let uninstall=()=>{}
@@ -137,10 +148,11 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
 
   /** The first attacker, who holds up the player. */
   const thug={x:0,y:0,z:0,yaw:0,speed:0}
+  let facing=false
   const gap=()=>walk.feet?Math.hypot(walk.feet.x-thug.x,walk.feet.z-thug.z):Infinity
   const can=()=>walk.onFoot&&gap()<REACH
   function clear(){
-    fight=undefined
+    fight=undefined;facing=false
     weapon?.dispose();weapon=undefined
     walk.lead(undefined);walk.stumble()
     for(const b of bodies){b.body.root.visible=false;b.guest.gone=true;b.gun.visible=true;b.tag.hidden=true;marks.delete(b)}
@@ -257,6 +269,16 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   function arms(right:readonly [number,number,number],twist:number,weight:number){
     if(walk.onFoot)walk.brace({hands:[{at:[-.13,1.27,-.42],weight:weight*.6,pole:[-.7,-.8,.2]},{at:[...right],weight,pole:[.7,-.7,.35]}],raised:0,side:twist,kick:0,pitch:0,hold:weight})
   }
+  /** The next words. After the last one he comes closer, and the player may strike. */
+  function next(){
+    if(step!=='talk'||!facing)return
+    shownFor=0
+    if(++line<speech().length){draw();return}
+    facing=false
+    walk.lead(undefined)
+    out=0
+    go('thug')
+  }
   function punch(){
     if(step!=='thug'||!can())return
     const f=walk.feet!,x=f.x-thug.x,z=f.z-thug.z,l=Math.hypot(x,z)||1
@@ -287,7 +309,8 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     switch(step){
       case 'walk':return tr('Sigue el punto amarillo: tu cliente espera a mitad de la cuadra.','Follow the yellow dot: your client waits half way down the street.')
       case 'trap':return tr('¡Es una trampa! Dos camionetas cierran la calle.','It is a trap! Two vans close the street.')
-      case 'thug':return can()?(touch.matches?tr('¡Ahora! Toca Golpear.','Now! Tap Strike.'):tr('¡Ahora! Golpéalo con E.','Now! Strike him with E.')):tr('«Esta zona es nuestra. ¡Manos arriba!» Espera a que se acerque.','“This is our turf. Hands up!” Let him come close.')
+      case 'talk':return facing?tr('«','“')+speech()[line]!.text+tr('»','”'):tr('Bajan de las camionetas. Alguien viene a hablarte…','They get out of the vans. Somebody comes to talk to you…')
+      case 'thug':return can()?(touch.matches?tr('¡Ahora! Toca Golpear.','Now! Tap Strike.'):tr('¡Ahora! Golpéalo con E.','Now! Strike him with E.')):tr('Va a dispararte. Espera a que se acerque un paso más.','He is about to shoot. Let him come one step closer.')
       case 'blow':return tr('¡Quítale la pistola!','Take his pistol!')
       case 'escape':return tr('¡Los venciste! La última camioneta huye.','You beat them! The last van runs away.')
     }
@@ -309,8 +332,9 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     const status=game.read().status,save=status==='saved'?tr('Local','Local'):status==='protected'?tr('Partida protegida','Protected save'):tr('Solo sesión','Session only'),key=touch.matches?'':'E · '
     hud.dataset.state=state
     hud.classList.toggle('armed',step==='fight')
+    hud.classList.toggle('talking',step==='talk'&&facing)
     label.textContent=tr('Misión 5','Mission 5')+'  /  '+(replay?tr('Repetición','Replay'):tr('Centro · Noche','Downtown · Night'))+'  ·  '+save
-    title.textContent=step==='fight'?tr('Atacantes: ','Attackers: ')+left:step==='trap'||step==='thug'||step==='blow'?tr('¡Emboscada!','Ambush!'):done?tr('Sobreviviste','You survived'):tr('Territorio ajeno','Turf Violation')
+    title.textContent=step==='fight'?tr('Atacantes: ','Attackers: ')+left:step==='talk'&&facing?(speech()[line]!.who==='player'?tr('Tú','You'):tr('Jefe del cartel','Cartel leader')):step==='trap'||step==='talk'||step==='thug'||step==='blow'?tr('¡Emboscada!','Ambush!'):done?tr('Sobreviviste','You survived'):tr('Territorio ajeno','Turf Violation')
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!done&&(!near||!ready())
     accept.textContent=key+(done?tr('Continuar','Continue'):state==='away'?tr('Hablar','Talk'):tr('Aceptar','Accept'))
@@ -320,7 +344,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
       done?tr('En la camioneta que quedó hay un mapa de los techos de la plaza, con cruces. Alguien vigila desde arriba.','In the van that stayed there is a map of the roofs of the plaza, with crosses. Somebody watches from above.'):
       state==='away'?tr('El repartidor · Calle al oeste de la Catedral','The courier · Street west of the Cathedral')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
-      tr('«Tengo un último cliente para ti, aquí nomás, en esta calle. Pero anda con cuidado: alguien estuvo preguntando quién reparte en esta zona.»','“I have one last client for you, right here, down this street. But be careful: somebody has been asking who delivers in this area.”')
+      tr('«Tengo un último cliente para ti, aquí nomás, en esta calle. Pero anda con cuidado: hay gente furiosa porque repartimos en su zona.»','“I have one last client for you, right here, down this street. But be careful: some people are furious that we deliver in their area.”')
     intro.hidden=!(state==='offer'&&ready()&&!failed||done)
     if(state==='offer'&&!intro.hidden){
       const steps=[
@@ -344,6 +368,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   function interact(){
     if(walk.paused||!walk.feet||signal.aborted||over)return false
     if(screenLost.shown){restart();return true}
+    if(step==='talk'){next();return true}
     if(step==='thug'){punch();return true}
     if(step==='done'){close();return true}
     if(session.active)return true
@@ -373,15 +398,26 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   function people(dt:number){
     for(const [i,b] of bodies.entries()){
       if(i===0){
-        const show=step==='thug'||step==='blow'||step==='fight'||step==='escape'||step==='done'
+        const show=step==='talk'||step==='thug'||step==='blow'||step==='fight'||step==='escape'||step==='done'
         b.body.root.visible=show
-        if(show)b.body.update(dt,thug,thug.yaw,thug.speed,false,step==='thug'&&gap()<9,fallen)
+        if(show)b.body.update(dt,thug,thug.yaw,thug.speed,false,step==='thug'||step==='talk'&&line===speech().length-1,fallen)
         b.guest.gone=!show||fallen>0
         Object.assign(b.guest,{x:thug.x,z:thug.z,yaw:thug.yaw,speed:thug.speed,role:thug.speed>.1?'walk':'browse'})
         continue
       }
       const p=fight?.people[i-1]
-      if(!p){b.tag.hidden=true;continue}
+      if(!p){
+        b.tag.hidden=true
+        // Those of the first wave stand beside the van while their leader talks. The fight finds them there.
+        const waits=(step==='talk'||step==='thug'||step==='blow'||step==='fight')&&i<=levels[level].waves[0].length
+        b.body.root.visible=waits;b.guest.gone=!waits
+        if(waits){
+          const d=door('north',i-1),f=walk.feet!,yaw=Math.atan2(d.x-f.x,d.z-f.z)
+          b.body.update(dt,{...d,y:floorAt(ground,d)},yaw,0)
+          Object.assign(b.guest,{x:d.x,z:d.z,yaw,speed:0,role:'browse'})
+        }
+        continue
+      }
       b.body.root.visible=true
       // Somebody who is struck leans back for a moment.
       b.body.update(dt,p.at,p.yaw,p.speed,false,p.arm,p.mood==='down'?p.fallen**1.5:p.struck<.3?.1*Math.sin(p.struck/.3*Math.PI):0)
@@ -435,19 +471,30 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
           parkedVans=true;settle()
           const v=vans.north.to
           Object.assign(thug,{x:v.x+2,z:v.z+2.9,yaw:Math.PI,speed:0});thug.y=floorAt(ground,thug);fallen=0
-          go('thug')
+          line=shownFor=0;facing=false
+          go('talk')
         }
         break
+      case 'talk':
       case 'thug':{
         const x=feet.x-thug.x,z=feet.z-thug.z,l=Math.hypot(x,z)||1,want=Math.atan2(-x,-z)
         thug.yaw+=Math.atan2(Math.sin(want-thug.yaw),Math.cos(want-thug.yaw))*(1-Math.exp(-dt*8))
-        thug.speed=l>1.7?l>7?3:1.7:0
-        if(thug.speed){const s=Math.min(l-1.6,thug.speed*dt);thug.x+=x/l*s;thug.z+=z/l*s;thug.y=floorAt(ground,thug);time=Math.min(time,12)}
+        const to=step==='talk'?FACE:1.6
+        thug.speed=l>to+.1?l>7?3:1.7:0
+        if(thug.speed){const s=Math.min(l-to,thug.speed*dt);thug.x+=x/l*s;thug.z+=z/l*s;thug.y=floorAt(ground,thug);time=Math.min(time,12)}
         // From a little to the side, so that the player does not hide him.
-        if(l>2.4)walk.view(Math.atan2(-x,-z)+Math.PI+.42,dt)
+        if(l>2.7)walk.view(Math.atan2(-x,-z)+Math.PI+.42,dt)
+        if(step==='talk'){
+          if(!facing&&!thug.speed&&walk.onFoot){
+            facing=true;shownFor=0
+            walk.lead({x:feet.x,z:feet.z,face:{x:thug.x,z:thug.z}})
+            draw()
+          }else if(facing&&(shownFor+=dt)>reading(speech()[line]!.text))next()
+          break
+        }
         // He waits for a moment once he is near, and not for ever before that.
         if(!thug.speed)out+=dt
-        if(out>PATIENCE||time>=12&&l>12)lose('slow')
+        if(out>PATIENCE[level]||time>=12&&l>12)lose('slow')
         break
       }
       case 'blow':striking(dt);break
