@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_45
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/express, content/scenarios/arequipa.json, tests/sl_46.test.mjs, tasks/evidence/SL_46
 Blocked by: none
 
