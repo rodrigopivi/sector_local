@@ -83,7 +83,18 @@ function sereno(beat:number,ground:Ground){
   }
   const free=(p:Spot)=>{
     const x=p.x-at.x,z=p.z-at.z,l=Math.hypot(x,z)
-    return l<.05||clearance(at,x/l,z/l,l,at.y+.5,s.near)>=l
+    // Planters and benches too: they do not hide anybody, but nobody runs through them.
+    return l<.05||clearance(at,x/l,z/l,l,at.y+.05,s.near)>=l
+  }
+  /** The way to a place, or a short step beside what stands in between. */
+  function aside(to:Spot):Spot{
+    if(free(to))return to
+    const x=to.x-at.x,z=to.z-at.z,l=Math.hypot(x,z)
+    for(const a of [.5,-.5,1,-1,1.5,-1.5,2,-2]){
+      const c=Math.cos(a)/l*1.2,n=Math.sin(a)/l*1.2,p={x:at.x+x*c-z*n,z:at.z+x*n+z*c}
+      if(free(p))return p
+    }
+    return to
   }
   function step(dt:number,player:Point,trail:readonly Point[],blocks:readonly Block[],level:Level){
     const rule=levels[level],x=player.x-at.x,z=player.z-at.z,d=Math.hypot(x,z)
@@ -100,7 +111,7 @@ function sereno(beat:number,ground:Ground){
       const last=steps.at(-1)
       if(!last||Math.hypot(last.x-at.x,last.z-at.z)>1)steps.push({x:at.x,z:at.z})
       if(clock<0){turn(toward(x,z),TURN,dt);return}
-      go(open&&free(player)?player:trail[crumb]??player,rule.speed*(clock<rule.wind?1:.55),dt)
+      go(open&&free(player)?player:aside(trail[crumb]??player),rule.speed*(clock<rule.wind?1:.55),dt)
       return Math.hypot(player.x-at.x,player.z-at.z)<CATCH&&Math.abs(player.y-at.y)<FLOOR/2?'caught' as const:undefined
     }
     s.sure=Math.max(0,Math.min(1,s.sure+(seen?dt/rule.notice*(1+Math.max(0,1-d/rule.range)):-dt/1.5)))

@@ -158,3 +158,13 @@ test('a delivery can go on from a calm place on every way (SL_43)',()=>{
     r.begin(i,true,17);assert.equal(r.left,17);assert.equal(r.leg,i);assert.equal(r.chased(),false)
   }
 })
+test('a sereno runs around a planter, and not through it (SL_44)',()=>{
+  const r=round('normal',ground),s=r.serenos[0],box={x:-57,z:-94,w:.8,d:.5,c:1,s:0,top:.6},all=[...blocks,box],p=still(-57,-98)
+  r.begin(0,true);s.yaw=0;Object.assign(s.at,{x:-57,z:-90})
+  let e
+  for(let k=0;k<60*20&&e!=='caught';k++){
+    e=r.step(1/60,p,all)
+    assert.ok(clearance(s.at.x,s.at.z,[box])>0,'inside at '+s.at.x+' '+s.at.z)
+  }
+  assert.equal(e,'caught')
+})

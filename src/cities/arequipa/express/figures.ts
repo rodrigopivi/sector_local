@@ -1,4 +1,4 @@
-import {BoxGeometry,BufferAttribute,BufferGeometry,Color,CylinderGeometry,DoubleSide,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,TorusGeometry} from 'three/webgpu'
+import {BufferAttribute,BufferGeometry,Color,CylinderGeometry,DoubleSide,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry} from 'three/webgpu'
 import {levels,sight,type Level,type Point,type Sereno} from './rules'
 
 const RAYS=22,RINGS=[0,.5,.95,.96,1],ALPHA=[.42,.26,.14,.7,.7]
@@ -37,19 +37,6 @@ export function watched(level:Level,ground:(p:Point)=>number|undefined){
     place.needsUpdate=true
   }
   return {mesh,update,dispose(){mesh.removeFromParent();geometry.dispose();material.dispose()}}
-}
-
-/** The backpack of the courier. It hangs from the chest, whose front is −Z. */
-export function backpack(){
-  const cloth=new MeshStandardMaterial({color:0x2f8f4e,roughness:.8}),dark=new MeshStandardMaterial({color:0x173d28,roughness:.8})
-  const root=new Group(),parts=[
-    new Mesh(new BoxGeometry(.31,.37,.17),cloth),new Mesh(new BoxGeometry(.32,.07,.18),dark),new Mesh(new BoxGeometry(.23,.15,.05),dark),
-    new Mesh(new TorusGeometry(.045,.01,6,12,Math.PI),dark),
-  ]
-  parts[0]!.position.set(0,.27,.2);parts[1]!.position.set(0,.44,.2);parts[2]!.position.set(0,.18,.3);parts[3]!.position.set(0,.475,.2)
-  root.name='Courier backpack'
-  root.add(...parts)
-  return {root,dispose(){root.removeFromParent();for(const p of parts)p.geometry.dispose();cloth.dispose();dark.dispose()}}
 }
 
 /** The cap and the reflective stripes, which tell a sereno from the people of the plaza. All of them share it. */
