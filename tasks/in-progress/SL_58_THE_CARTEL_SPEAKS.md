@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_57
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/ambush, tests, tasks/evidence/SL_57, tasks/evidence/SL_58
 Blocked by: none
 
