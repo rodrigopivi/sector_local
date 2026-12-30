@@ -12,13 +12,15 @@ import {marks} from '../minimap'
 import {createRunner} from '../runner'
 import {waypoint} from '../waypoint'
 import {backpack,uniform,watched,whistle} from './figures'
-import {beats,clients,giver,round,type Level} from './rules'
+import {beats,clients,giver,limit,round,type Level} from './rules'
 import './express.css'
 
 /** Metres from which a sereno is drawn. Beyond them they still walk. */
 const SEEN=85
 /** Metres from which the people of a finished mission leave. */
 const AWAY=45
+/** Metres between two places from which a delivery can go on. */
+const STRIDE=20
 /** Seconds that the words of a client stay on the card. */
 const WORDS=8
 
@@ -29,8 +31,11 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   const finished=()=>game.read().completed.some(m=>m.id==='M04')
   type Step='idle'|'ride'|'caught'|'late'|'done'
   let step:Step='idle',over=finished()&&!asked,declined=false,failed=false,replay=finished()
-  let run:ReturnType<typeof round>|undefined,level:Level='normal',back:ReturnType<typeof walk.mark>,said='',saying=0
+  let run:ReturnType<typeof round>|undefined,level:Level='normal',said='',saying=0,fresh=0
 
+  type Place={at:NonNullable<ReturnType<typeof walk.mark>>,left:number}
+  /** Where the delivery began, and the last calm place on the way (SL_43). */
+  let origin:Place|undefined,safe:Place|undefined
   const pin=waypoint(scene,camera,session)
   preparation.defer(pin.dispose)
   const goal={id:'M04',anchor:{x:0,y:PAVING,z:0},label:'',active:false,near:()=>false,distance:()=>walk.feet?Math.hypot(walk.feet.x-goal.anchor.x,walk.feet.z-goal.anchor.z):Infinity}
@@ -132,12 +137,13 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     pin.update(undefined);mark.update(undefined)
     hud.hidden=true
   }
-  function deliver(leg:number,again=false){
+  function deliver(leg:number,from?:Place){
     const c=clients[leg]!
     person(leg+1)
-    back=again?back:walk.mark()
     Object.assign(goal.anchor,{x:c.x,y:ground({x:c.x,y:0,z:c.z})??PAVING,z:c.z})
-    run!.begin(leg,again)
+    run!.begin(leg,!!from,from?.left)
+    const at=from?undefined:walk.mark()
+    if(at)origin=safe={at,left:run!.left}
     step='ride'
   }
   /** The serenos and their lights, for the difficulty of the pause menu as it is now. */
@@ -167,19 +173,32 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     draw()
     return true
   }
+  /** Remembers a calm place on the street every some metres. */
+  function remember(feet:{x:number,y:number,z:number}){
+    if(!safe||Math.hypot(feet.x-safe.at.x,feet.z-safe.at.z)<STRIDE||!run!.calm(feet))return
+    const y=ground({x:feet.x,y:0,z:feet.z})
+    if(y===undefined||Math.abs(feet.y-y)>.05)return
+    const at=walk.mark()
+    if(at)safe={at,left:run!.left}
+  }
   function retry(){
-    if(!run||!back)return
-    const {leg}=run
-    if(readSettings().difficulty!==level)patrols()
-    walk.recall(back)
+    if(!run||!origin||!safe)return
+    const {leg}=run,before=limit(leg,level)
+    // Who ran out of time begins the delivery again. Who was caught goes on from the last calm place.
+    if(step==='late')safe=origin
+    if(readSettings().difficulty!==level){
+      patrols()
+      for(const p of new Set([origin,safe]))p.left*=limit(leg,level)/before
+    }
+    walk.recall(safe.at)
     said='';saying=0
-    deliver(leg,true)
+    deliver(leg,safe)
     draw()
   }
   const lines=()=>[
-    tr('«Justo a tiempo. El siguiente espera en la calle Mercaderes.»','“Right on time. The next one is waiting in Calle Mercaderes.”'),
-    tr('«¡Qué rápido! Ahora ve a la calle Morán, al otro lado de la plaza.»','“That was fast! Now go to Calle Morán, on the other side of the plaza.”'),
-    tr('«Gracias. El último espera junto a la Catedral. Ojo: conoce a todos los serenos.»','“Thanks. The last one is waiting beside the Cathedral. Careful: he knows every sereno.”'),
+    tr('«Justo a tiempo. El siguiente espera en Santa Catalina, por la calle Moral.»','“Right on time. The next one is waiting in Santa Catalina, along Calle Moral.”'),
+    tr('«¡Qué rápido! Ahora ve a la calle Jerusalén, hacia el este.»','“That was fast! Now go to Calle Jerusalén, to the east.”'),
+    tr('«Gracias. El último espera al fondo de Mercaderes. Ojo: conoce a todos los serenos.»','“Thanks. The last one is waiting far down Mercaderes. Careful: he knows every sereno.”'),
   ]
   function arrive(){
     const leg=run!.leg,token=game.read().token
@@ -199,6 +218,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
 
   const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
   function guide(){
+    if(run!.halting())return tr('¡Alto! Te vieron. Corre lejos del sereno.','Stop! They saw you. Run away from the sereno.')
     if(run!.chased())return goal.distance()<14?tr('¡Te siguen! Piérdelos antes de entregar.','They are after you! Lose them before you deliver.'):
       tr('¡Te persiguen! Aléjate o dobla una esquina hasta que te pierdan.','They are after you! Get away or turn a corner until they lose you.')
     if(run!.serenos.some(s=>s.sure>.05))return tr('¡Casi te ven! Sal de la luz.','They almost see you! Get out of the light.')
@@ -222,7 +242,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     const key=touch.matches?'':'E · '
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!lost&&!done&&(!near||!ready())
-    accept.textContent=key+(done?tr('Continuar','Continue'):lost?tr('Repetir esta entrega','Repeat this delivery'):state==='away'?tr('Hablar','Talk'):tr('Aceptar','Accept'))
+    accept.textContent=key+(done?tr('Continuar','Continue'):step==='caught'?tr('Seguir','Go on'):lost?tr('Repetir esta entrega','Repeat this delivery'):state==='away'?tr('Hablar','Talk'):tr('Aceptar','Accept'))
     // Whoever chose to play again may think better of it, from anywhere.
     decline.hidden=state==='away'&&!replay
     decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active||lost?tr('Salir','Leave'):tr('Ahora no','Not now'))
@@ -232,7 +252,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     packs.hidden=!active&&!lost
     for(const [i,b] of Array.from(packs.children).entries())b.classList.toggle('gone',i<leg)
     hint.textContent=active?words:failed?tr('No se pudo iniciar','Could not start'):
-      step==='caught'?tr('Pierdes solo este paquete. Pégate a las paredes: ahí la luz no llega.','You lose only this package. Keep to the walls: the light does not reach them.')+
+      step==='caught'?tr('Sigues desde un lugar seguro, poco antes de aquí. Pégate a las paredes: ahí la luz no llega.','You go on from a safe place, a little before this one. Keep to the walls: the light does not reach them.')+
         (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
       step==='late'?tr('El cliente se cansó de esperar. En bicicleta llegas antes.','The client got tired of waiting. A bicycle is faster.'):
       done?tr('«Soy sereno, pero hoy es mi día libre. Escucha algo raro: anoche vi hombres con túnicas entrar en la Catedral. Sin luces y sin hacer ruido. Yo no te dije nada.»',
@@ -246,7 +266,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         tr('Sigue el punto amarillo hasta cada cliente. Basta con llegar a su lado antes de que acabe el tiempo.','Follow the yellow dot to each client. Just get to their side before the time runs out.'),
         tr('La luz en el suelo es lo que mira cada sereno. No la pises: pégate a las paredes.','The light on the ground is what each sereno watches. Keep out of it: stay close to the walls.'),
         tr('Si te persiguen, aléjate o dobla una esquina hasta que te pierdan.','If they chase you, get away or turn a corner until they lose you.'),
-        touch.matches?tr('Aquí al lado hay bicicletas. Acércate a una y toca Subir.','There are bicycles right here. Go to one and tap Ride.'):tr('Aquí al lado hay bicicletas. Acércate a una y pulsa E.','There are bicycles right here. Go to one and press E.')]
+        touch.matches?tr('Los clientes están lejos de la plaza. Aquí al lado hay bicicletas: acércate a una y toca Subir.','The clients are far from the plaza. There are bicycles right here: go to one and tap Ride.'):tr('Los clientes están lejos de la plaza. Aquí al lado hay bicicletas: acércate a una y pulsa E.','The clients are far from the plaza. There are bicycles right here: go to one and press E.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios. El radar muestra a los serenos en el mapa.','Replay without rewards. The radar shows the serenos on the map.'):
         tr('Premio: dinero y un radar que muestra a los serenos en el mapa.','Reward: cash and a radar that shows the serenos on the map.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):
@@ -257,7 +277,8 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(walk.paused||!walk.feet||signal.aborted||over)return false
     // While the job runs, E is for doors and bicycles. Whoever arrives has delivered.
     if(step==='ride')return false
-    if(step==='caught'||step==='late'){retry();return true}
+    // An E for something else must not close the card before it is read (SL_43).
+    if(step==='caught'||step==='late'){if(fresh<=0)retry();return true}
     if(step==='done'){close();return true}
     if(declined&&session.near()){declined=false;draw();return true}
     return start()
@@ -341,9 +362,11 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       saying=Math.max(0,saying-dt)
       const event=run!.step(dt,feet,walk.blocks!)
       if(event==='seen')call.blow()
+      remember(feet)
       if(event==='arrived')arrive()
-      else if(event==='caught'||event==='late'){step=event;draw()}
+      else if(event==='caught'||event==='late'){step=event;fresh=.8;draw()}
     }
+    fresh-=dt
     if(run)patrol(dt)
     live(dt,feet)
     elapsed+=dt

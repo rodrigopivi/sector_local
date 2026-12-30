@@ -10,29 +10,37 @@ export type Level='easy'|'normal'|'hard'
 export const giver={x:-21.5,z:-36.5,yaw:.5}
 /** `way` is the shortest walk from the client before, in metres (tests/sl_40.test.mjs). */
 export const clients=[
-  {x:3.6,z:-119,yaw:0,way:150},
-  {x:128,z:-64.5,yaw:0,way:165},
-  {x:118,z:50.5,yaw:Math.PI,way:215},
-  {x:-46.5,z:-68,yaw:Math.PI,way:220},
+  {x:-181,z:-158,yaw:-Math.PI/2,way:250},
+  {x:-61.3,z:-278,yaw:-Math.PI/2,way:225},
+  {x:194.3,z:-278,yaw:Math.PI/2,way:295},
+  {x:296,z:-66.6,yaw:Math.PI,way:315},
 ] as const
-/** The beats, straight and level streets that a sereno walks up and down. Easy keeps the first four. */
+/**
+ * The beats, straight and level streets that a sereno walks up and down. Easy keeps the first four, one on each way. They
+ * keep to one side, so that the wall on the other side is darker. */
 export const beats:readonly (readonly [Spot,Spot])[]=[
-  [{x:-57,z:-80},{x:-57,z:-112}],
-  [{x:66,z:-114},{x:66,z:-78}],
-  [{x:50,z:34},{x:50,z:-32}],
-  [{x:34,z:46},{x:-34,z:46}],
-  [{x:106,z:-67},{x:76,z:-67}],
-  [{x:96,z:52},{x:74,z:52}],
-  [{x:44,z:-48},{x:-4,z:-48}],
+  [{x:-75,z:-69},{x:-107,z:-69}],
+  [{x:-127,z:-187},{x:-95,z:-187}],
+  [{x:95,z:-306},{x:127,z:-306}],
+  [{x:215,z:-63.6},{x:247,z:-63.6}],
+  [{x:-176.3,z:-88},{x:-176.3,z:-118}],
+  [{x:-59.5,z:-205},{x:-59.5,z:-237}],
+  [{x:5,z:-306},{x:37,z:-306}],
+  [{x:189.5,z:-150},{x:189.5,z:-118}],
 ]
+/** Metres from the nearest of the first `count` beats. */
+export const apart=(p:Spot,count=beats.length)=>Math.min(...beats.slice(0,count).map(([a,b])=>{
+  const x=b.x-a.x,z=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*x+(p.z-a.z)*z)/(x*x+z*z)))
+  return Math.hypot(p.x-a.x-x*t,p.z-a.z-z*t)
+}))
 /**
  * `range` and `half` are the metres and half the angle of the watched area. `notice` is the seconds in it that start a
- * chase, less when near. Runs are 6.4 m/s, sprints 8 and the bicycle more. After `wind` seconds a sereno runs out of breath.
+ * chase, less when near. They whistle and stand for `halt` seconds, so that whoever is seen can react (SL_43). Walks are 2.2 m/s, runs 6.4 m/s, sprints 8 and the bicycle more. After `wind` seconds a sereno runs out of breath.
  */
 export const levels={
-  easy:{serenos:4,range:9,half:.42,notice:1.3,speed:5.6,wind:5,far:20,hidden:2,pace:3.6,spare:25},
-  normal:{serenos:7,range:11,half:.47,notice:.8,speed:6.9,wind:9,far:26,hidden:3,pace:4.8,spare:15},
-  hard:{serenos:7,range:12,half:.5,notice:.55,speed:7.6,wind:12,far:30,hidden:4,pace:6,spare:15},
+  easy:{serenos:4,range:9,half:.42,notice:2,halt:2.5,speed:4.6,wind:3,far:16,hidden:2,pace:3.6,spare:25},
+  normal:{serenos:8,range:11,half:.47,notice:1.2,halt:2,speed:5.4,wind:3,far:16,hidden:2.5,pace:4.8,spare:15},
+  hard:{serenos:8,range:12,half:.45,notice:.8,halt:1.2,speed:7,wind:10,far:30,hidden:4,pace:6,spare:15},
 } as const satisfies Record<Level,object>
 export const limit=(leg:number,level:Level)=>Math.ceil((clients[leg]!.way/levels[level].pace+levels[level].spare)/5)*5
 /** Metres from the client that hand over the package, from which a sereno catches, and the most between two floors. */
@@ -52,7 +60,7 @@ export const sight=(p:Point,dx:number,dz:number,far:number,blocks:Block[])=>clea
 function sereno(beat:number,ground:Ground){
   const [a,b]=beats[beat]!,long=Math.hypot(b.x-a.x,b.z-a.z),dx=(b.x-a.x)/long,dz=(b.z-a.z)/long
   const at:Point={x:a.x,y:0,z:a.z}
-  const s={beat,at,yaw:0,speed:0,mood:'beat' as Mood,/** From 0 to 1, how sure they are of what they saw. */sure:0,near:[] as Block[]}
+  const s={/** They whistled and do not run yet. */get halting(){return s.mood==='chase'&&clock<0},beat,at,yaw:0,speed:0,mood:'beat' as Mood,/** From 0 to 1, how sure they are of what they saw. */sure:0,near:[] as Block[]}
   let gone=0,way=1,rest=0,clock=0,unseen=0,crumb=0,stale=0,steps:Spot[]=[]
   const level=()=>{at.y=ground(at)??at.y}
   function reset(){
@@ -91,11 +99,12 @@ function sereno(beat:number,ground:Ground){
       while(crumb<trail.length-1&&free(trail[crumb+1]!))crumb++
       const last=steps.at(-1)
       if(!last||Math.hypot(last.x-at.x,last.z-at.z)>1)steps.push({x:at.x,z:at.z})
-      go(open&&free(player)?player:trail[crumb]??player,rule.speed*(clock<rule.wind?1:.72),dt)
+      if(clock<0){turn(toward(x,z),TURN,dt);return}
+      go(open&&free(player)?player:trail[crumb]??player,rule.speed*(clock<rule.wind?1:.55),dt)
       return Math.hypot(player.x-at.x,player.z-at.z)<CATCH&&Math.abs(player.y-at.y)<FLOOR/2?'caught' as const:undefined
     }
     s.sure=Math.max(0,Math.min(1,s.sure+(seen?dt/rule.notice*(1+Math.max(0,1-d/rule.range)):-dt/1.5)))
-    if(s.sure>=1){s.mood='chase';clock=unseen=0;crumb=Math.max(0,trail.length-1);return 'seen' as const}
+    if(s.sure>=1){s.mood='chase';clock=-rule.halt;unseen=0;crumb=Math.max(0,trail.length-1);return 'seen' as const}
     if(seen){
       // They stop, and their torch follows whoever is in its light.
       if(s.mood==='beat'||s.mood==='search')s.mood='alert'
@@ -137,10 +146,11 @@ export type Event='seen'|'lost'|'caught'|'late'|'arrived'
 export function round(level:Level,ground:Ground){
   const serenos=beats.slice(0,levels[level].serenos).map((_,i)=>sereno(i,ground))
   let leg=0,left=0,running=false,trail:Point[]=[]
+  const halting=()=>serenos.some(s=>s.halting)&&!serenos.some(s=>s.mood==='chase'&&!s.halting)
   const chased=()=>serenos.some(s=>s.mood==='chase')
-  /** Starts a delivery. After a failure the serenos go back to where they were at its beginning. */
-  function begin(next:number,again=false){
-    leg=next;left=limit(leg,level);running=true;trail=[]
+  /** Starts a delivery, or goes on with it with `time` left. After a failure the serenos go back to where they were at its beginning. */
+  function begin(next:number,again=false,time=limit(next,level)){
+    leg=next;left=time;running=true;trail=[]
     if(again)for(const s of serenos)s.reset()
   }
   function step(dt:number,player:Point,blocks:readonly Block[]):Event|undefined{
@@ -167,5 +177,7 @@ export function round(level:Level,ground:Ground){
     }
     return event
   }
-  return {serenos,begin,step,chased,stop(){running=false},get leg(){return leg},get left(){return left},get running(){return running}}
+  /** Nobody near, and no beat either: whoever is caught later may go on from here. */
+  const calm=(p:Spot)=>running&&!chased()&&apart(p,serenos.length)>levels[level].range+11&&serenos.every(s=>Math.hypot(s.at.x-p.x,s.at.z-p.z)>levels[level].range+11)
+  return {serenos,begin,step,calm,chased,halting,stop(){running=false},get leg(){return leg},get left(){return left},get running(){return running}}
 }

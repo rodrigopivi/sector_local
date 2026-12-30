@@ -39,7 +39,7 @@ try{
  await put(giver.x+1.1,giver.z+.6);await p.waitForTimeout(900);assert.equal(await state(),'offer');assert.match(await p.locator('.express').innerText(),/Repetición sin premios/)
  await key('e');assert.equal(await state(),'active');assert.ok(await p.evaluate(()=>document.querySelectorAll('.minimap .patrol').length)>0);ok('played again in the same page, with the radar')
  await deliver(0);await deliver(1);await deliver(2)
- await catchMe();await p.waitForFunction(()=>document.querySelector('.express').dataset.state==='lost');await key('e');assert.equal(await state(),'active');assert.equal(await p.evaluate(()=>window.__run.leg),3)
+ await catchMe();await p.waitForFunction(()=>document.querySelector('.express').dataset.state==='lost');await p.waitForTimeout(900);await key('e');assert.equal(await state(),'active');assert.equal(await p.evaluate(()=>window.__run.leg),3)
  await deliver(3,true);assert.match(await p.locator('.express').innerText(),/sin premios adicionales/);assert.equal(await save(),first);ok('to the end, and the save is the same');await key('e');assert.equal(await marked(),0)
  assert.equal(await p.evaluate(()=>document.querySelectorAll('.minimap .patrol').length),0);assert.deepEqual(errors,[]);ok('nothing left on the map, no errors')
 }catch(e){code=1;console.log('FAIL',e.message.slice(0,600),e.stack.split('\n').find(l=>/again.mjs:/.test(l)))}finally{await b.close();await server.close();process.exit(code)}

@@ -13,7 +13,7 @@ const {createBicycle}=await load('vehicles/bicycle')
 await server.close()
 const ground=groundSampler(),city=(x,z)=>createTraversal(portalDimensions.bays,portalDimensions.floor,{x,z})
 const {blocks}=city(giver.x,giver.z),stops=[giver,...clients]
-const bounds={x0:-75,x1:140,z0:-130,z1:60},terrain={ground,clear:(x,z)=>clearance(x,z,blocks),bounds}
+const bounds={x0:-200,x1:330,z0:-330,z1:60},terrain={ground,clear:(x,z)=>clearance(x,z,blocks),bounds}
 /** Metres to the nearest beat. */
 const off=(x,z)=>Math.min(...beats.map(([a,b])=>{const u=b.x-a.x,v=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*u+(z-a.z)*v)/(u*u+v*v)));return Math.hypot(x-a.x-u*t,z-a.z-v*t)}))
 /** The bicycle needs more room, and does not climb the lawns of the plaza. */
@@ -128,4 +128,33 @@ test('the frame rate changes little, and a repeat is the same again',()=>{
   const a=play(2,'normal',{by:walls}),b=play(2,'normal',{by:walls}),c=play(2,'normal',{by:walls,hz:20})
   assert.equal(a.time,b.time);assert.deepEqual(a.events,b.events)
   assert.equal(c.end,a.end);assert.ok(Math.abs(c.time-a.time)<2)
+})
+test('whoever is seen has time to react and get away, and who stands still is caught (SL_43)',()=>{
+  for(const level of ['easy','normal'])for(const metres of [3,6,8])for(const flees of [true,false]){
+    const r=round(level,ground),s=r.serenos[2],p=city(50,0)
+    r.begin(0,true);s.yaw=Math.PI;Object.assign(s.at,{x:50,z:-metres})
+    let seen,end,time=0
+    for(;time<30&&end===undefined;time+=1/60){
+      // One second after the whistle they turn round, and walk until the walk becomes a run.
+      const go=flees&&seen!==undefined&&time-seen>1
+      p.step(1/60,0,go?1:0,false)
+      const e=r.step(1/60,p.feet,p.blocks)
+      if(e==='seen')seen??=time
+      if(e==='caught'||e==='lost')end=e
+    }
+    const what=level+' '+metres+' m '+(flees?'flees':'stands')
+    assert.ok(seen>.5,what+' seen after '+seen);assert.equal(end,flees?'lost':'caught',what)
+    if(flees)assert.ok(time-seen<9.5,what+' is a short chase, '+(time-seen))
+    assert.ok(time-seen>levels[level].halt,what+' after '+(time-seen))
+  }
+})
+test('a delivery can go on from a calm place on every way (SL_43)',()=>{
+  for(const level of ['easy','normal','hard'])for(const [i,way] of ways.entries()){
+    const r=round(level,ground);r.begin(i)
+    const calm=[];let done=0
+    for(let k=1;k<way.length;k++){done+=Math.hypot(way[k].x-way[k-1].x,way[k].z-way[k-1].z);if(r.calm(way[k]))calm.push(done)}
+    assert.ok(calm.some(m=>m>30),level+' '+i+' '+calm.map(Math.round))
+    const spot=way.find(p=>r.calm(p));r.serenos[0].mood='chase';assert.equal(r.calm(spot),false)
+    r.begin(i,true,17);assert.equal(r.left,17);assert.equal(r.leg,i);assert.equal(r.chased(),false)
+  }
 })

@@ -1,6 +1,6 @@
 // Plays M04 with real keys or touches, from the offer to the last client, and takes pictures.
 //   MODE=webgpu|webgl|phone BIKE=1 LEVEL=easy|normal|hard node tasks/evidence/SL_40/play.mjs
-// RECALL=1 is caught by bicycle in the second delivery. FAIL=1 first stands in the light of a sereno until caught, and repeats the delivery. ONLY=1 stops after the first delivery. OFF=5.5 is how far it keeps from each beat.
+// RECALL=1 is caught by bicycle in the second delivery. FAIL=1 first stands in the light of a sereno until caught, and repeats the delivery. ONLY=1 stops after the first delivery. OFF=6 is how far it keeps from each beat.
 import {createServer} from 'vite';import fs from 'node:fs'
 import {chromium} from '../../../tools/chrome.mjs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
@@ -15,7 +15,7 @@ const {clients,beats,giver}=await server.ssrLoadModule('/src/cities/arequipa/exp
 const {createTraversal,groundSampler}=await server.ssrLoadModule('/src/traversal.ts'),{portalDimensions}=await server.ssrLoadModule('/src/portalStairs.ts'),{clearance}=await server.ssrLoadModule('/src/pedestrians.ts')
 const {blocks}=createTraversal(portalDimensions.bays,portalDimensions.floor,{x:-20,z:-35});blocks.push(...[giver,...clients].map(p=>({x:p.x,z:p.z,w:.24,d:.24,c:1,s:0,top:9})));const wide=+(process.env.OFF??6)
 const away=(x,z)=>Math.min(...beats.map(([a,b])=>{const u=b.x-a.x,v=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*u+(z-a.z)*v)/(u*u+v*v)));return Math.hypot(x-a.x-u*t,z-a.z-v*t)}))
-const floor=groundSampler(),nav=createNavigation({ground:floor,clear:(x,z)=>bike&&Math.abs(x)<45&&Math.abs(z)<60&&[0,1,2,3,4,5,6,7,8].some(k=>(floor({x:x+(k&&.6*Math.cos(k*Math.PI/4)),z:z+(k&&.6*Math.sin(k*Math.PI/4))})??0)>.2)?0:clearance(x,z,blocks)-(bike?.35:0),bounds:{x0:-75,x1:140,z0:-130,z1:60}},{climb:.2,most:400000,cost:(x,z)=>{const d=away(x,z);return d<wide?1+(wide-d)*2:1}})
+const floor=groundSampler(),nav=createNavigation({ground:floor,clear:(x,z)=>bike&&Math.abs(x)<45&&Math.abs(z)<60&&[0,1,2,3,4,5,6,7,8].some(k=>(floor({x:x+(k&&.6*Math.cos(k*Math.PI/4)),z:z+(k&&.6*Math.sin(k*Math.PI/4))})??0)>.2)?0:clearance(x,z,blocks)-(bike?.35:0),bounds:{x0:-200,x1:330,z0:-330,z1:60}},{climb:.2,most:400000,cost:(x,z)=>{const d=away(x,z);return d<wide?1+(wide-d)*2:1}})
 // From a tight place, such as between two parked bicycles, first some steps to open ground.
 const way=(a,b)=>{for(const [x,z] of [[0,0],[0,-2],[0,2],[2,0],[-2,0],[0,-4],[4,0],[-4,0],[0,4]]){const s=nav.search({x:a.x+x,z:a.z+z},b);let p;while((p=s.advance(8000))===undefined);if(p)return p}throw Error('no way')}
 /** In front of a client, who takes the package from there. */
@@ -63,10 +63,10 @@ try{
  need(await state()==='offer','offer');log(await text());await shot('1-offer')
  await p.evaluate(()=>{window.__gaps=[];let t=performance.now(),leg=0;const f=n=>{const l=window.__run?.leg??0;window.__gaps.push([Math.round(n-t),l!==leg]);leg=l;t=n;requestAnimationFrame(f)};requestAnimationFrame(f)})
  await press('e','.express .accept');await wait(300);need(await state()==='active','accepted');log(await text());await wait(1500);await shot('2-dusk')
- if(process.env.FAIL){const {f}=await st();await follow(way({x:f[0],z:f[2]},{x:-57,z:-76}));const until=Date.now()+60000;let seen=false
+ if(process.env.FAIL){const {f}=await st();await follow(way({x:f[0],z:f[2]},{x:-66,z:-64}));const until=Date.now()+60000;let seen=false
   while(await state()==='active'){const s=await st();if(s.chased&&!seen){seen=true;log(await text());await wait(500);await shot('3-chase')}const g=await p.evaluate(()=>{const {x,z}=window.__run.serenos[0].at;return {x,z}});if(!seen&&Math.hypot(g.x-s.f[0],g.z-s.f[2])>7)await toward(s,g.x,g.z);else await stop();if(Date.now()>until)throw Error('never caught');await wait(30)}
-  await stop();log(await state(),await text());await shot('4-caught');for(const k of ['a','b']){await p.mouse.move(700,400);await p.mouse.down();await p.mouse.move(980,400,{steps:8});await p.mouse.up();await wait(700);await shot('4-caught-'+k)}await press('e','.express .accept');await wait(700)
-  const s=await st();need(await state()==='active'&&s.leg===0&&Math.hypot(s.f[0]-giver.x,s.f[2]-giver.z)<3,'same delivery, from the giver '+s.f.map(v=>v.toFixed(1)));await shot('5-again')}
+  await stop();const end=await st();log(await state(),await text());await shot('4-caught');for(const k of ['a','b']){await p.mouse.move(700,400);await p.mouse.down();await p.mouse.move(980,400,{steps:8});await p.mouse.up();await wait(700);await shot('4-caught-'+k)}await press('e','.express .accept');await wait(700)
+  const s=await st();need(await state()==='active'&&s.leg===0&&Math.hypot(s.f[0]-giver.x,s.f[2]-giver.z)>15&&Math.hypot(s.f[0]-end.f[0],s.f[2]-end.f[2])<60&&s.left>end.left,'same delivery, from a safe place on the way '+s.f.map(v=>v.toFixed(1)));await shot('5-again')}
  if(bike){const {f}=await st(),at={x:-25.4,z:-37.9};await follow([at,{x:-25.4,z:-38.9}],async()=>await p.locator('.explore').textContent()==='Subir',.5);await stop();await wait(200);await press('e','.explore');await p.waitForFunction(()=>window.__game.walk.mark().bikes.ridden,null,{timeout:5000});await wait(1600);need(true,'on the bicycle')}
  let caught=0
  for(let leg=0;leg<4;leg++){
@@ -74,15 +74,15 @@ try{
   for(;;){
    const s=await follow(path,async s=>{sure=Math.max(sure,s.sure);last=s.left;if(!half&&(s.near<13||s.left<begun-20)){half=true;await shot('leg'+(leg+1))}return await state()!=='active'||s.leg!==leg})
    const now=await state()
-   if(now==='lost'){caught++;log('LOST',await text());await stop();if(caught>4)throw Error('too many');await press('e','.express .accept');await wait(900);const {f,bike:on}=await st();log('again from',f.map(v=>v.toFixed(1)));
+   if(now==='lost'){caught++;log('LOST',await text());await stop();await wait(900);if(caught>4)throw Error('too many');await press('e','.express .accept');await wait(900);const {f,bike:on}=await st();log('again from',f.map(v=>v.toFixed(1)));
     if(bike&&!on){await press('e','.explore');await wait(2200)}const q=await st();path=way({x:q.f[0],z:q.f[2]},before(leg));continue}
    if(!s&&now==='active'){const q=await st();if(q.leg!==leg)break;log('waits',JSON.stringify(q));await wait(300);continue}
    break}
   log('delivery',leg+1,'left',last?.toFixed(0),'of',begun?.toFixed(0),'| most seen',sure.toFixed(2));if(leg<3){await stop();await wait(bike?100:400);await shot('to'+(leg+2));log(await text())}if(process.env.RECALL&&leg===0){
    // Caught in the second delivery: back beside the first client, with the bicycle there.
-   const q=await st();await follow([{x:q.f[0]+14,z:q.f[2]}],async s=>!s.bike,2).catch(()=>{});await p.evaluate(()=>{const r=window.__run,f=window.__game.walk.feet,g=r.serenos[1];Object.assign(g.at,{x:f.x+.5,y:f.y,z:f.z});g.mood='chase'})
-   await p.waitForFunction(()=>document.querySelector('.express').dataset.state==='lost',null,{timeout:5000});await stop();await wait(300);await press('e','.express .accept');await wait(900);const r=await st(),w=await p.locator('.explore').textContent();await shot('recall')
-   need(!r.bike&&Math.hypot(r.f[0]-q.f[0],r.f[2]-q.f[2])<2&&r.leg===1&&w==='Subir','beside the bicycle, where the delivery began '+r.f.map(v=>v.toFixed(1)));await press('e','.explore');await wait(2200);need((await st()).bike,'on it again')}
+   const q=await st();await follow([{x:q.f[0]+3,z:q.f[2]-12}],async s=>!s.bike,2).catch(()=>{});await p.evaluate(()=>{const r=window.__run,f=window.__game.walk.feet,g=r.serenos[1];Object.assign(g.at,{x:f.x+.5,y:f.y,z:f.z});g.mood='chase'})
+   await p.waitForFunction(()=>document.querySelector('.express').dataset.state==='lost',null,{timeout:5000});await stop();await wait(1000);await press('e','.express .accept');await wait(900);const r=await st(),w=await p.locator('.explore').textContent();await shot('recall')
+   log(JSON.stringify({w,q:q.f,r:r.f,rb:r.bike,leg:r.leg,bikes:await p.evaluate(()=>window.__game.walk.mark().bikes.bikes.filter(b=>b.moved))}));need(!r.bike&&Math.hypot(r.f[0]-q.f[0],r.f[2]-q.f[2])<5&&r.leg===1&&w==='Subir','beside the bicycle, where the delivery began '+r.f.map(v=>v.toFixed(1)));await press('e','.explore');await wait(2200);need((await st()).bike,'on it again')}
   if(process.env.ONLY){log('errors',errors.length);throw Error('end of the short check')}}
  await stop();await wait(800);need(await state()==='done','done');log(await text());await shot('8-done');await wait(4000)
  need(await p.evaluate(()=>JSON.parse(localStorage.getItem('sectorlocal.campaign.v1.arequipa')).completed.length)===4,'saved')

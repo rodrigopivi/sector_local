@@ -1,5 +1,7 @@
 # SL_40 · Green Express
 
+> [SL_43](../SL_43/README.md) later moved the clients out of the plaza, gave a warning before the chase and changed where a caught player goes on. The runs below are from before.
+
 Mission 4 in the running game. A courier at the north of the plaza hands over a green backpack. Four clients wait behind the Cathedral, in Mercaderes, in Morán and beside the Cathedral.
 
 ![The offer, a delivery, a chase, a repeat and the end](play.jpg)
