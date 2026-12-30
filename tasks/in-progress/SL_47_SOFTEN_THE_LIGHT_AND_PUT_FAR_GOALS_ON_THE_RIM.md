@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_46
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/express/figures.ts, src/cities/arequipa/minimap.ts, src/cities/arequipa/minimap.css, tests/ui_04.test.mjs, tasks/evidence/SL_47
 Blocked by: none
 
