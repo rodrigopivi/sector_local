@@ -174,7 +174,7 @@ test('Arequipa entry and walk.ts reach the toolkit only behind import.meta.env.D
 
 // ---------- Production build ----------
 
-const SENTINELS=['__aqpDebug','aqp-debug','Depuración','installDebug','debug-colliders','debugFloor','registerWalk','progression/debug','Backquote','Modo dios']
+const SENTINELS=['__aqpDebug','aqp-debug','Depuración','installDebug','debug-colliders','debugFloor','registerWalk','progression/debug','Modo dios']
 
 test('production bundle and runtime contain no debug toolkit',async t=>{
   const outDir=root+'qa-output/QA_04/test-dist'
@@ -200,7 +200,8 @@ test('production bundle and runtime contain no debug toolkit',async t=>{
   await page.goto(server.resolvedUrls.local[0]+'?play&walkAudit')
   await page.waitForFunction(()=>document.body.classList.contains('walking') && document.querySelector('.walk-toggle')?.dataset.feet,null,{timeout:120000})
   const feet=()=>page.evaluate(()=>JSON.parse(document.querySelector('.walk-toggle').dataset.feet))
-  for(let i=0;i<2;i++)await page.keyboard.press('Backquote')
+  // SL_51. In production the key shows only the buttons of the light, and hides them again.
+  for(const shown of [true,false]){await page.keyboard.press('Backquote');assert.equal(await page.locator('.lighting').isVisible(),shown)}
   assert.equal(await page.evaluate(()=>[document.querySelectorAll('.aqp-debug,.aqp-debug-hud,style[data-aqp-debug]').length,
     typeof window.__aqpDebug,Object.keys(window).filter(k=>/debug/i.test(k)).length].join()),'0,undefined,0')
   // Gameplay input still works after the backtick: nothing intercepts keys in production.

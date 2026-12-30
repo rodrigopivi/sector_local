@@ -80,6 +80,8 @@ export async function mounts({root='.',webgl=false,times=20,only,probe,log=()=>{
     await page.goto(server.resolvedUrls.local[0]+'?play&quality=low',{waitUntil:'commit'})
     await page.waitForFunction(()=>window.__game?.walk.feet&&__game.residents.ready&&__game.visitor?.list.length===4,null,{timeout:180000})
     const {cityId,version,seed,missions}=JSON.parse(readFileSync(at+'/content/scenarios/arequipa.json','utf8'))
+    // SL_51. The rain of M02 loads once, in its own time, and stays. Load it before anything is counted.
+    for(const on of ['true','false']){await page.evaluate(()=>document.querySelector('.weather').click());await page.waitForSelector(`.weather[aria-pressed=${on}]`,{state:'attached',timeout:60000});await page.waitForTimeout(1500)}
     await probe?.(page)
     await page.evaluate(install,[1,2,3].map(n=>JSON.stringify({cityId,version,seed,completed:missions.slice(0,n).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}))})))
     const listeners=async()=>{let n=0;for(const target of ['window','document','document.body','__game.renderer.domElement']){const {result}=await cdp.send('Runtime.evaluate',{expression:`Object.values(getEventListeners(${target})).flat().length`,includeCommandLineAPI:true,returnByValue:true});n+=result.value}return n}
