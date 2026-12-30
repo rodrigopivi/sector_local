@@ -50,7 +50,7 @@ export function drive({from,to}:{from:Pose,to:Pose},t:number):Pose&{speed:number
  */
 export const levels={
   easy:{health:2,aim:1.1,rest:1.8,hit:.66,hurt:16,guns:1,left:0,burst:3,waves:[['north'],['south','north'],['south','north']]},
-  normal:{health:2,aim:.62,rest:.9,hit:.78,hurt:16,guns:2,left:1,burst:3,waves:[['north','north'],['south','south','north'],['north','south','north','south']]},
+  normal:{health:2,aim:.62,rest:.9,hit:.78,hurt:16,guns:2,left:1,burst:3,waves:[['north','north'],['south','south','north'],['north','south'],['south','north']]},
   hard:{health:2,aim:.48,rest:.65,hit:.9,hurt:21,guns:4,left:2,burst:4,waves:[['north','north'],['south','south','north','north'],['north','south','south','north']]},
 } as const satisfies Record<Level,object>
 /** Seconds without being hit after which the player recovers, and how much each second. */
