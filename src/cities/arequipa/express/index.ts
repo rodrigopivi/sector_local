@@ -319,7 +319,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       done?tr('Nueva pista: hombres con túnicas entran de noche en la Catedral, sin luces y sin ruido.','New clue: men in robes go into the Cathedral at night, without lights and without noise.'):
       state==='away'?tr('Un repartidor · Norte de la plaza','A courier · North of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
-      tr('«Tengo cuatro paquetes de marihuana y cuatro clientes esperando. Lleva mi mochila, y que no te vea la policía.»','“I have four packages of weed and four clients waiting. Take my backpack, and do not let the police see you.”')
+      tr('«Tengo cuatro encomiendas muy reservadas para cuatro clientes especiales. No las abras ni preguntes qué llevan. Toma mi mochila y, sobre todo, que no te vea la policía.»','“I have four very private parcels for four special clients. Do not open them, and do not ask what is inside. Take my backpack and, above all, do not let the police see you.”')
     intro.hidden=!(state==='offer'&&ready()&&!failed||done)
     if(state==='offer'&&!intro.hidden){
       const steps=[

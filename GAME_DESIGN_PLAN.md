@@ -17,8 +17,8 @@ This instance is a third-person action-adventure with toggleable **First-Person 
 
 Every faction inside the **Arequipa** instance is tied into a single escalating domino chain:
 
-1. **The Street Hustle:** You start as a local fixer taking odd jobs (pigeons, pickpockets, underground fights, weed deliveries).
-2. **The Cartel Turf War:** One weed delivery accidentally crosses the **Cocaine Cartel**, forcing you onto the white sillar rooftops with a sniper rifle to identify and eliminate their downtown operators.
+1. **The Street Hustle:** You start as a local fixer taking odd jobs (pigeons, pickpockets, underground fights, deliveries with no questions asked).
+2. **The Cartel Turf War:** One of those private deliveries accidentally crosses the **Cocaine Cartel**, forcing you onto the white sillar rooftops with a sniper rifle to identify and eliminate their downtown operators.
 3. **The Extortion Syndicate & Politicians:** Taking down the cartel uncovers links to a local *cupo* (extortion) ring paying off corrupt politicians—just as a sudden scandal explodes the Plaza into a tear-gas riot.
 4. **Convento de Santa Catalina (Personal Turn):** Chasing a fleeing official onto the rooftops yields a **burner phone** containing photos of your cousin (a nun) and a corrupt priest. Taking revenge on that priest reveals he was a **senior recruiter for the Cult of Misti**.
 5. **The Cult of Misti:** The cult secretly funded the riots and paid to steal the brass **Tuturutu** statue off the Plaza fountain—because it acts as a seal over the square's volcanic ley line. With the seal broken, they seize the Cathedral, trigger an earthquake, erupt Misti, and summon underworld beings.
@@ -50,7 +50,7 @@ Every faction inside the **Arequipa** instance is tied into a single escalating 
 | **1** | **Operation Clean Plaza** | Plaza de Armas | Bright Day | The Cathedral administrator asks you to clear the pigeons that soil and damage its sillar walls. Climb to the second floor of the Portal de la Municipalidad and bring down eight pigeons with a scoped, silenced air rifle. Any pigeon counts and there is no time limit. Bonus for scaring nobody. | **Air Rifle / Silenced Pistol** & Cash |
 | **2** | **Tourist Takedown** | Plaza & *Portales* | Sudden Shower | A pickpocket snatches a tourist's gear by the fountain and bolts. Chase through the *portales* and alleys; sprint-tackle or disable. | **Sprint-Tackle & Stamina Upgrade** |
 | **3** | **The Underground Ring** | Backstreet Courtyard | Night | Fight 3 escalating rounds in an illegal downtown bare-knuckle ring to earn quick cash and street cred. | **Melee Counter Upgrade** & Cash |
-| **4** | **Green Express** | Downtown Alleys | Dusk / Sunset | Timed delivery of 4 weed packages dodging police patrol cones. Your last client (an off-duty police officer) leaks rumors of *"robed men at the Cathedral."* | **Radar / Patrol Vision** & Cash |
+| **4** | **Green Express** | Downtown Alleys | Dusk / Sunset | Timed delivery of 4 private parcels, no questions asked, dodging police patrol cones. Your last client (an off-duty police officer) leaks rumors of *"robed men at the Cathedral."* | **Radar / Patrol Vision** & Cash |
 | **5** | **Turf Violation** | Downtown Alley | Night | Two **Cocaine Cartel** SUVs box you in—they think you're moving product in their zone. Survive the ambush shootout. | **9mm Tactical Pistol** |
 | **6** | **Eyes on the Sillar** | Colonial Rooftops | Sunny Afternoon | Climb *portales* terraces; use your **FPS Sniper Rifle** to scan the square, **identify** undercover cartel members (handoffs, hidden guns), and drop them cleanly. | **FPS Sniper Rifle & Rooftop Access** |
 | **7** | **Rooftop Retaliation** | Downtown Rooftops | Dusk | The cartel sends stairwell hit squads and balcony counter-snipers. Alternate long-range sniping with close-quarters rooftop defense. | **Body Armor & Extended Mag** |
