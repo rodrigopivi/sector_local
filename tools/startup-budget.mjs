@@ -266,6 +266,8 @@ export async function measure(browser, url, { name, viewport, webgl = false }) {
     phases[0].marker = cold.mono
     const backend = cold.backend
     const tarde = page.getByRole('button', { name: 'Tarde' })
+    // SL_51. The key shows the buttons.
+    if (!await tarde.isVisible()) await page.keyboard.press('Backquote')
     const clicked = Date.now()
     await tarde.click()
     await page.waitForFunction(() => document.querySelector('[aria-label="Iluminación"] button[aria-pressed="true"]')?.textContent === 'Tarde', null, { timeout: 10000 })

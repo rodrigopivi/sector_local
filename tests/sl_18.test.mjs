@@ -47,7 +47,7 @@ test('Opening reload and completed replay preserve the checkpoint',()=>{
     Object.assign(walk.feet,session.anchor)
     assert.ok(session.enter(true,true))
     session.leave()
-    assert.deepEqual(calls,id==='M03'?['capture','restored']:['capture',id==='M01'?'Bright Day':id==='M04'?'Dusk / Sunset':'Sunny Afternoon','reset','restored'])
+    assert.deepEqual(calls,id==='M03'?['capture','restored']:['capture',id==='M01'?'Bright Day':id==='M04'?'Dusk / Sunset':'Sudden Shower','reset','restored'])
   }
 })
 test('Opening handles protected and inaccessible storage',()=>{

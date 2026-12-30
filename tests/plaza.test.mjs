@@ -79,6 +79,9 @@ test('plaza viewpoints and approaches', async t => {
   await slider.fill('100')
   await page.screenshot()
   await page.emulateMedia({reducedMotion:'reduce'})
+  // SL_51. The buttons are hidden until the key is pressed.
+  assert.equal(await page.locator('.lighting').isVisible(),false)
+  await page.keyboard.press('Backquote')
   await page.getByRole('button',{name:'Ocaso'}).click()
   await page.waitForSelector('.lighting[data-phase="2.0000"]')
   await page.screenshot()

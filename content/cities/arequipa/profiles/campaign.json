@@ -4,6 +4,7 @@
   "climates": {
     "Bright Day": {"time": "day", "rain": 0, "smoke": 0, "fog": 0, "blackout": 0, "ash": 0, "tremor": 0, "lightning": 0, "overcast": 0},
     "Sunny Afternoon": {"time": "afternoon", "rain": 0, "smoke": 0, "fog": 0, "blackout": 0, "ash": 0, "tremor": 0, "lightning": 0, "overcast": 0},
+    "Sudden Shower": {"time": "afternoon", "rain": 0.8, "smoke": 0, "fog": 0, "blackout": 0, "ash": 0, "tremor": 0, "lightning": 0, "overcast": 1},
     "Night": {"time": "night", "rain": 0, "smoke": 0, "fog": 0, "blackout": 0, "ash": 0, "tremor": 0, "lightning": 0, "overcast": 0},
     "Dusk / Sunset": {"time": "dusk", "rain": 0, "smoke": 0, "fog": 0, "blackout": 0, "ash": 0, "tremor": 0, "lightning": 0, "overcast": 0},
     "Dusk": {"time": "dusk", "rain": 0, "smoke": 0, "fog": 0, "blackout": 0, "ash": 0, "tremor": 0, "lightning": 0, "overcast": 0},

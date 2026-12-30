@@ -92,7 +92,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   residents.guests.push(...guests)
   preparation.defer(()=>{
     for(const g of guests){const i=residents.guests.indexOf(g);if(i>=0)residents.guests.splice(i,1)}
-    dropBag();owner?.dispose();thief?.dispose();assets?.dispose()
+    session.clear();dropBag();owner?.dispose();thief?.dispose();assets?.dispose()
   })
   const hold=(hand:Object3D)=>{hand.add(bag);bag.position.set(0,-.3,0);bag.rotation.set(0,0,0);bag.visible=true}
   const at:Point={x:lair.x,y:PAVING,z:lair.z}
@@ -159,10 +159,12 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     walk.stumble()
     chase=undefined
     hold(walk.character.getObjectByName('elbowR')!)
-    session.leave()
+    // SL_51. It rains until the tourist has the bag.
+    session.leave(false,true)
     Object.assign(target.anchor,{x:tourist.x,y:PAVING,z:tourist.z})
   }
   function give(){
+    session.clear()
     step='idle'
     done=caught=true
     guests[1]!.gone=true
@@ -385,6 +387,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(owner)owner.root.visible=!!walk.feet
     if(thief)thief.root.visible=!!walk.feet&&!caught
     // A pause must not count as one long step.
+    if(!walk.feet&&step==='return')session.clear()
     if(walk.paused||!walk.feet){last=undefined;press=0;return}
     stage()
     if(ready()){

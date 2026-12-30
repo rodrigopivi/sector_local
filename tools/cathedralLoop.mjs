@@ -638,6 +638,7 @@ async function views(){
       const errors=[]
       const page=await openPage(browser,{touch:false,fallback,url:dev.resolvedUrls.local[0]+'?tour&quality='+quality,errors})
       await page.waitForFunction(()=>window.__camera,null,{timeout:60000})
+      await page.keyboard.press('Backquote')
       const phase=async i=>{
         await page.locator('.lighting button').nth(i).click()
         await page.waitForFunction(p=>Number(document.querySelector('.lighting').dataset.phase)===p,i,{timeout:60000})

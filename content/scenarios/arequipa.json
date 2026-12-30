@@ -56,7 +56,7 @@
       "id": "M02",
       "title": "Tourist Takedown",
       "location": "Plaza & Portales",
-      "weatherOverride": "Sunny Afternoon",
+      "weatherOverride": "Sudden Shower",
       "objective": "A pickpocket snatches a tourist's gear by the fountain and bolts. Chase through the portales and alleys; sprint-tackle or disable.",
       "payoff": "Sprint-Tackle & Stamina Upgrade",
       "stages": [

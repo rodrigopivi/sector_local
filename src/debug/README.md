@@ -12,6 +12,8 @@ Press the **backtick** key (`` ` ``, `Backquote`) to open or close the menu. **E
 | Estado | A **Bicicleta** row. On foot it names a bicycle within reach. While riding it shows the phase, speed in km/h, cadence in rpm and the surface. |
 | Herramientas | **Modo dios**, **Rendimiento (FPS)**, **Perfil**, **Colisionadores** and **Editar**. |
 
+The buttons of the light and the rain come and go with this menu (SL_51). In production, where this menu does not exist, the same key shows only them.
+
 While the menu is open:
 
 - Opening it releases every held game action, the joystick and any pending pointer-lock click. It exits pointer lock and moves focus to the first place button. Closing it releases again and returns focus to where it was.

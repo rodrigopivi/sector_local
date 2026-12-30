@@ -27,7 +27,7 @@ nav input { will-change:transform }
 
 @media(max-width:390px){.lighting button{padding:8px 5px;font-size:11px}}
 .weather{position:fixed;bottom:102px;left:calc(50% + 219px);border:1px solid #96c3df85;border-radius:22px;padding:11px 17px;background:#14232def;color:#e5f5ff;font:13px system-ui;cursor:pointer}
-html[data-mobile] :is(.lighting,.weather){display:none}
+body:not(.weather-menu) :is(.lighting,.weather),html[data-mobile] :is(.lighting,.weather){display:none}
 .weather::before{content:'◌';margin-right:7px}
 .weather[aria-pressed=true]{background:#acd9f7;color:#172c38}
 .weather[aria-pressed=true]::before{content:'●'}

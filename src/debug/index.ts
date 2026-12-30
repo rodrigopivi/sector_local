@@ -28,6 +28,7 @@ const STYLE=`
 .aqp-debug{position:fixed;z-index:50;top:12px;left:12px;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;text-align:left;
   box-sizing:border-box;padding:10px 12px;border-radius:8px;background:rgba(14,16,20,.92);color:#eef0f2;
   font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.walking.weather-menu .lighting{left:348px;transform:none}.walking.weather-menu .weather{left:738px}
 .aqp-debug[hidden],.aqp-debug-hud[hidden]{display:none}
 .aqp-debug h2{margin:0 0 6px;font-size:13px;font-weight:600}
 .aqp-debug h2 kbd{float:right;font-weight:400;opacity:.7}
@@ -295,6 +296,7 @@ export function installDebug(context:DebugContext):DebugApi{
     if(document.pointerLockElement)document.exitPointerLock()
     previousFocus=document.activeElement
     panel.hidden=false
+    document.body.classList.add('weather-menu')
     editor.show(true)
     counts.opened++
     render()
@@ -304,6 +306,7 @@ export function installDebug(context:DebugContext):DebugApi{
   function close(){
     if(!isOpen())return false
     panel.hidden=true
+    document.body.classList.remove('weather-menu')
     editor.show(false)
     counts.closed++
     dev.release()
@@ -350,7 +353,7 @@ export function installDebug(context:DebugContext):DebugApi{
   // Key releases always reach the game so nothing stays held.
   for(const type of ['pointerdown','mousedown','click','dblclick','auxclick','contextmenu','wheel','touchstart'] as const){
     window.addEventListener(type,e=>{
-      if(!isOpen() || panel.contains(e.target as Node) || editor.owns(e.target))return
+      if(!isOpen() || panel.contains(e.target as Node) || editor.owns(e.target) || (e.target as Element).closest?.('.lighting,.weather'))return
       e.stopImmediatePropagation()
       if(type==='wheel' || type==='contextmenu')e.preventDefault()
       counts.pointersBlocked++
