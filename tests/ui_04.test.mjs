@@ -43,6 +43,9 @@ test('a mission is a dot in its place, or on the rim in its direction',async()=>
     // North is −z, and up.
     assert.deepEqual(onMap(feet,{x:10,z:-20-RANGE/2}),{x:0,y:-.5,off:false})
     const far=onMap(feet,{x:10+300,z:-20+400})
-    assert.ok(far.off&&Math.abs(Math.hypot(far.x,far.y)-.86)<1e-9&&Math.abs(far.y/far.x-4/3)<1e-9)
+    assert.ok(far.off&&Math.abs(Math.hypot(far.x,far.y)-1)<1e-9&&Math.abs(far.y/far.x-4/3)<1e-9)
+    // It gets there without a jump, and a dot inside is never moved.
+    const near=onMap(feet,{x:10+RANGE*.99,z:-20}),over=onMap(feet,{x:10+RANGE*1.01,z:-20})
+    assert.deepEqual([near.off,over.off],[false,true]);assert.ok(over.x-near.x<.011)
   }finally{await server.close()}
 })

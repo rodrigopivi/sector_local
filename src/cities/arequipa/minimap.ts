@@ -11,8 +11,8 @@ export const RANGE=62
 /** Places that the map shows as dots, such as the mission (UI_04). Whoever sets one takes it away. */
 export const marks=new Map<object,Point>()
 
-/** Where a place falls on the map, from −1 to 1 on both axes. Beyond the rim it stays on it, in its direction. */
-export function onMap(feet:Point,p:Point,rim=.86){
+/** Where a place falls on the map, from −1 to 1 on both axes. What is beyond the map sits on its rim, in its direction (SL_47). */
+export function onMap(feet:Point,p:Point,rim=1){
   const x=(p.x-feet.x)/RANGE,y=(p.z-feet.z)/RANGE,far=Math.hypot(x,y),k=far>rim?rim/far:1
   return {x:x*k,y:y*k,off:far>rim}
 }
@@ -53,8 +53,10 @@ export function minimap(camera:PerspectiveCamera){
         dots.set(key,dot)
         root.append(dot)
       }
-      const at=onMap(feet,p)
+      // A patrol has no use on the rim, and goes away before it gets there.
+      const at=onMap(feet,p,p.patrol?.9:1)
       dot.classList.toggle('off',at.off)
+      if(at.off&&!p.patrol)dot.style.setProperty('--out',(Math.atan2(at.x,-at.y)*180/Math.PI).toFixed(0)+'deg')
       // The dot's own box covers the whole map, so a share of it is a share of the map.
       set(dot,`translate(${(at.x*50).toFixed(2)}%,${(at.y*50).toFixed(2)}%)`)
     }
