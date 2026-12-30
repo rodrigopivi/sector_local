@@ -25,7 +25,7 @@ async function install([saved,two,three]){
     'M01, fails while mounting':()=>planned(()=>opening(failing(walk))),
     'M02, left in the middle':async()=>{localStorage.setItem(key,saved);try{const o=await opening(walk);Object.assign(walk.feet,{x:-1.5,z:-12});await run(o,12);click('.takedown .accept',true);await run(o,3);await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
     'M03, left in the middle':async()=>{localStorage.setItem(key,two);try{const o=await opening(walk);Object.assign(walk.feet,{x:-1.5,z:-12});await run(o,12);click('.ring-ui .go',true,'in-ring');for(let i=0;i<6;i++){await frames(1);o.scene.fight(1/60,renderer)}await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
-    'M04, left in the middle':async()=>{localStorage.setItem(key,three);try{const o=await opening(walk);Object.assign(walk.feet,{x:-20.4,z:-35.9});await run(o,16);click('.express .accept',true);await run(o,6);await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
+    'M04, left in the middle':async()=>{localStorage.setItem(key,three);try{const o=await opening(walk);Object.assign(walk.feet,{x:-20.4,z:-35.9});await run(o,26);click('.express .accept',true);await run(o,6);await o.dispose()}finally{localStorage.removeItem(key);Object.assign(walk.feet,home)}},
     'residents, all four':async()=>{const v=await visitors();await v.complete;if(v.list.length!==4)throw Error('Only '+v.list.length);for(let i=0;i<6;i++){await frames(1);v.update(1/60,walk.feet)};await v.dispose()},
     'residents, fail while mounting':()=>planned(()=>visitors({scene:{add(){throw Error('planned')}}})),
     'residents, cancelled':async()=>{const v=await visitors();await v.dispose()},
