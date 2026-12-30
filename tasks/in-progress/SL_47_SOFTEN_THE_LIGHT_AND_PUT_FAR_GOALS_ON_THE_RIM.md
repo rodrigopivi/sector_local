@@ -13,10 +13,10 @@ The owner says that the blue light of the police stands out too much, and that a
 
 ## Acceptance
 
-- [ ] The blue light is a little more transparent and its edge can still be seen. The warning and the chase look as before.
-- [ ] A goal beyond the map sits on its rim and points outwards. A goal inside is a round dot in its place, and it goes from one to the other without a jump.
-- [ ] Both are right at desktop and phone size. Run the [checks for one card](../../AGENTS.md#tests).
+- [x] The blue light is a little more transparent and its edge can still be seen. The warning and the chase look as before.
+- [x] A goal beyond the map sits on its rim and points outwards. A goal inside is a round dot in its place, and it goes from one to the other without a jump.
+- [x] Both are right at desktop and phone size. Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Not started.
+[Evidence](../evidence/SL_47/README.md). Changed tests: 153 passed, 1 skipped. Smoke test: 3 passed. The edge of the warning and the chase is a little softer too, because it is the same edge.

@@ -1,7 +1,7 @@
 import {BufferAttribute,BufferGeometry,Color,DoubleSide,Mesh,MeshBasicMaterial} from 'three/webgpu'
 import {levels,sight,type Level,type Point,type Sereno} from './rules'
 
-const RAYS=22,RINGS=[0,.5,.95,.96,1],ALPHA=[.42,.26,.14,.7,.7]
+const RAYS=22,RINGS=[0,.5,.95,.96,1],ALPHA=[.42,.26,.14,.58,.58]
 const calm=new Color(0x6fb4ff),warned=new Color(0xffa000),angry=new Color(0xd9593c)
 
 /** What one sereno watches: the light of their torch on the ground, cut by the walls. The colour changes softly and never flashes. */
@@ -14,7 +14,7 @@ export function watched(level:Level,ground:(p:Point)=>number|undefined){
     if(i<RAYS&&j<RINGS.length-1)faces.push(n,m,n+1,m,m+1,n+1)
   }
   geometry.setAttribute('position',place).setAttribute('color',tint).setIndex(faces)
-  const material=new MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:DoubleSide})
+  const material=new MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.7,depthWrite:false,side:DoubleSide})
   const mesh=new Mesh(geometry,material),shade=calm.clone()
   mesh.name='Watched area'
   mesh.frustumCulled=false
@@ -23,8 +23,8 @@ export function watched(level:Level,ground:(p:Point)=>number|undefined){
     const {at}=s,wide=s.mood==='chase'?half*.7:half
     shade.lerp(s.mood==='chase'?angry:s.sure>0?warned:calm,1-Math.exp(-dt*6))
     material.color.copy(shade)
-    // A wide red floor in front of the player would tire the eyes.
-    material.opacity+=((s.mood==='chase'?.5:1)-material.opacity)*(1-Math.exp(-dt*6))
+    // A wide red floor in front of the player would tire the eyes, and the blue one is there all the time (SL_47).
+    material.opacity+=((s.mood==='chase'?.5:s.sure>0?1:.7)-material.opacity)*(1-Math.exp(-dt*6))
     for(let i=0;i<=RAYS;i++){
       const a=s.yaw+(i/RAYS*2-1)*wide,dx=-Math.sin(a),dz=-Math.cos(a),far=sight(at,dx,dz,range,s.near)
       for(let j=0;j<RINGS.length;j++){
