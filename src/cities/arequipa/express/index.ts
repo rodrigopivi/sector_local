@@ -12,6 +12,7 @@ import {marks} from '../minimap'
 import {createRunner} from '../runner'
 import {waypoint} from '../waypoint'
 import {backpack} from './backpack'
+import {clientLook,dressClient,type Dressed} from './clients'
 import {watched,whistle} from './figures'
 import {dressed,police} from './police'
 import {beats,clients,giver,limit,round,type Level} from './rules'
@@ -47,7 +48,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   // People. Each is made in a frame of their own, once the player comes near.
   type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true},at:{x:number,y:number,z:number},dressed:boolean}
   type Guest={x:number,z:number,yaw:number,speed:number,role:'walk'|'browse',gone:boolean}
-  const guards:Guard[]=[],people:(Resident|undefined)[]=[],guests:Guest[]=[]
+  const guards:Guard[]=[],people:(Resident|undefined)[]=[],clothes:(Dressed|undefined)[]=[],guests:Guest[]=[]
   const pack=backpack(),kit=police(),call=whistle(()=>walk.volume)
   let assets:ReturnType<typeof ownShared>|undefined,cast:ReturnType<typeof looks>|undefined
   const places=[giver,...clients]
@@ -60,6 +61,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   preparation.defer(()=>{
     for(const g of guests){const i=residents.guests.indexOf(g);if(i>=0)residents.guests.splice(i,1)}
     for(const g of guards){marks.delete(g);g.light?.dispose();g.body.dispose()}
+    for(const c of clothes)c?.dispose()
     for(const p of people)p?.dispose()
     pack.dispose();kit.dispose();call.dispose();assets?.dispose()
   })
@@ -67,12 +69,12 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   const low=()=>reduced.matches
   function person(i:number){
     if(people[i]||!assets||!cast)return
-    const men=cast.filter(l=>l.sex&&l.age>=22&&l.age<58),women=cast.filter(l=>!l.sex&&l.age>=20&&l.age<50),p=places[i]!
-    const look=[{...men[1]!,top:0x2f8f4e,bottom:0x23272e,hat:null},{...women[2]!,top:0x7a4f9a,bottom:0x2b2f3a},{...men[4]!,top:0xc98a2b,bottom:0x2c3b52},
-      {...women[4]!,top:0xb8433a,bottom:0x3a3f45},{...men[6]!,top:0x9aa3ad,bottom:0x14264a,hat:null}][i]!
-    const r=createResident({id:i?'client.'+i:'courier.giver',look:{...look,style:'plain'},transform:{x:p.x,y:ground({x:p.x,y:0,z:p.z})??PAVING,z:p.z,yaw:p.yaw},
+    const p=places[i]!,men=cast.filter(l=>l.sex&&l.age>=22&&l.age<58)
+    const look=i?clientLook(cast,i-1):{...men[1]!,style:'plain' as const,top:0x2f8f4e,bottom:0x23272e,hat:null}
+    const r=createResident({id:i?'client.'+i:'courier.giver',look,transform:{x:p.x,y:ground({x:p.x,y:0,z:p.z})??PAVING,z:p.z,yaw:p.yaw},
       gesture:i?'nod':'wave',idleLook:true,seeds:{idle:140+i}},assets.shared,{reduced:low})
     people[i]=r
+    if(i)clothes[i]=dressClient(r.mesh,look.top,r.mesh.skeleton.bones.find(b=>b.name==='head')!.getObjectByName(r.id+'.gaze')!,i-1)
     scene.add(r.root)
     settle()
   }
@@ -345,6 +347,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(!feet||walk.paused||!people.some(p=>p))return
     let left=false
     for(const [i,p] of people.entries())if(p&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)>AWAY){
+      clothes[i]?.dispose();clothes[i]=undefined
       p.dispose();people[i]=undefined;stands[i]!.gone=left=true
     }
     if(left)settle()
