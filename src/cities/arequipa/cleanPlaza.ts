@@ -105,6 +105,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   const why=()=>lost==='person'?tr('Le diste a una persona.','You hit a person.'):tr('Fallaste el tiro.','You missed the shot.')
   function announce(){
     screenLost.show(why(),tr('La misión empieza otra vez desde el principio, con el administrador de la plaza.','The mission begins again from the start, with the administrator of the plaza.'),touch.matches?'':'E · ')
+    hud.hidden=true
   }
   function restart(){
     if(walk.paused||!screenLost.shown)return
@@ -313,14 +314,14 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     const ready=!!actor&&residents.ready
     const state=active?'active':declined||!near?'away':'offer'
     const stats=job?.task.stats
-    const signature=[state,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,lost,walk.aiming,posted(),
+    const signature=[state,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,lost,screenLost.shown,walk.aiming,posted(),
       walk.onFoot,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
     if(signature===last)return
     last=signature
     const storage=game.read().status
     const save=storage==='saved'?tr('Local','Local'):storage==='protected'?tr('Partida protegida','Protected save'):tr('Solo sesión','Session only')
     hud.dataset.state=state
-    hud.hidden=!walk.feet
+    hud.hidden=!walk.feet||screenLost.shown
     const key=touch.matches?'':'E · '
     accept.disabled=!near||!ready
     decline.hidden=state==='away'
@@ -406,7 +407,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     if(screenLost.shown&&!walk.feet)restart()
     pin.update(walk.feet,done||walk.paused||screenLost.shown)
     guidePin.update(walk.feet,!job||done||walk.paused)
-    hud.hidden=!walk.feet
+    hud.hidden=!walk.feet||screenLost.shown
     if(actor)actor.root.visible=!!walk.feet
     if(walk.paused||!walk.feet){queued=false;return}
     stage()
