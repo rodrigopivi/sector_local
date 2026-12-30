@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_53
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/cleanPlaza.ts, src/cities/arequipa/opening.ts, src/cities/arequipa/lost.ts, src/cities/arequipa/lost.css, src/walk.ts, tests, tasks/evidence/SL_26, tasks/evidence/SL_54
 Blocked by: none
 
