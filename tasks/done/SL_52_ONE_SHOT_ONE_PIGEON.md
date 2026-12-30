@@ -13,12 +13,12 @@ The owner asks that in the mission of the pigeons a shot that misses, or that hi
 
 ## Acceptance
 
-- [ ] A miss loses the mission. Hitting a person loses it and says so, and the person reacts.
-- [ ] The card tells the rule before the job begins. After a loss the player tries again on the gallery, without the way up.
-- [ ] No mark stands over the pigeons, and no text speaks of one.
-- [ ] The mission can still be won with real aiming, with keys and by touch.
-- [ ] Run the [checks for one card](../../AGENTS.md#tests).
+- [x] A miss loses the mission. Hitting a person loses it and says so, and the person reacts.
+- [x] The card tells the rule before the job begins. After a loss the player tries again on the gallery, without the way up.
+- [x] No mark stands over the pigeons, and no text speaks of one.
+- [x] The mission can still be won with real aiming, with keys and by touch.
+- [x] Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Not started.
+Tests that depend on the change: 171 passed, smoke 3/3. Lost both ways and won with keys and by touch. Not checked: a real phone. [Notes and pictures](../evidence/SL_52/README.md)
