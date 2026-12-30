@@ -17,16 +17,16 @@ export const clients=[
 ] as const
 /**
  * The beats, straight and level streets that a sereno walks up and down. Easy keeps the first four, one on each way. They
- * keep to one side, so that the wall on the other side is darker. */
+ * lie on the sidewalk of one side, out of the way of the car (SL_45), so the other side is darker. Only Mercaderes has no kerbs. */
 export const beats:readonly (readonly [Spot,Spot])[]=[
-  [{x:-75,z:-69},{x:-107,z:-69}],
-  [{x:-127,z:-187},{x:-95,z:-187}],
-  [{x:95,z:-306},{x:127,z:-306}],
+  [{x:-75,z:-71},{x:-107,z:-71}],
+  [{x:-127,z:-181.5},{x:-95,z:-181.5}],
+  [{x:95,z:-311.2},{x:127,z:-311.2}],
   [{x:215,z:-63.6},{x:247,z:-63.6}],
-  [{x:-176.3,z:-88},{x:-176.3,z:-118}],
-  [{x:-59.5,z:-205},{x:-59.5,z:-237}],
-  [{x:5,z:-306},{x:37,z:-306}],
-  [{x:189.5,z:-150},{x:189.5,z:-118}],
+  [{x:-174.5,z:-88},{x:-174.5,z:-118}],
+  [{x:-62.6,z:-205},{x:-62.6,z:-237}],
+  [{x:5,z:-304.2},{x:37,z:-304.2}],
+  [{x:190.6,z:-150},{x:190.6,z:-118}],
 ]
 /** Metres from the nearest of the first `count` beats. */
 export const apart=(p:Spot,count=beats.length)=>Math.min(...beats.slice(0,count).map(([a,b])=>{
@@ -61,11 +61,12 @@ function sereno(beat:number,ground:Ground){
   const [a,b]=beats[beat]!,long=Math.hypot(b.x-a.x,b.z-a.z),dx=(b.x-a.x)/long,dz=(b.z-a.z)/long
   const at:Point={x:a.x,y:0,z:a.z}
   const s={/** They whistled and do not run yet. */get halting(){return s.mood==='chase'&&clock<0},beat,at,yaw:0,speed:0,mood:'beat' as Mood,/** From 0 to 1, how sure they are of what they saw. */sure:0,near:[] as Block[]}
-  let gone=0,way=1,rest=0,clock=0,unseen=0,crumb=0,stale=0,steps:Spot[]=[]
+  let way=1,rest=0,clock=0,unseen=0,crumb=0,stale=0,steps:Spot[]=[]
   const level=()=>{at.y=ground(at)??at.y}
   function reset(){
     // Each begins in another part of the beat, always the same for the same delivery.
-    gone=long*((beat*.37)%1);way=1;rest=clock=unseen=stale=0;steps=[]
+    const gone=long*((beat*.37)%1)
+    way=1;rest=clock=unseen=stale=0;steps=[]
     at.x=a.x+dx*gone;at.z=a.z+dz*gone;at.y=0
     level()
     Object.assign(s,{yaw:toward(dx,dz),speed:0,mood:'beat',sure:0,near:[]})
@@ -132,6 +133,7 @@ function sereno(beat:number,ground:Ground){
         if(clock>2.5)s.mood='back'
         break
       case 'back':
+        while(steps.length>1&&Math.hypot(steps.at(-1)!.x-at.x,steps.at(-1)!.z-at.z)<.3)steps.pop()
         if(!steps.length)s.mood='beat'
         else if(go(steps.at(-1)!,BACK,dt))steps.pop()
         break
@@ -141,9 +143,8 @@ function sereno(beat:number,ground:Ground){
           turn(toward(dx*way,dz*way),TURN,dt)
           break
         }
-        gone=Math.max(0,Math.min(long,gone+way*WALK*dt))
-        go({x:a.x+dx*gone,z:a.z+dz*gone},WALK*1.2,dt)
-        if(gone===0||gone===long){way=-way;rest=REST}
+        // Towards the end of the beat, and not a few centimetres ahead: that made them stop in every other step (SL_45).
+        if(go(way>0?b:a,WALK,dt)){way=-way;rest=REST}
       }
     }
     return

@@ -44,7 +44,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   preparation.defer(mark.dispose)
 
   // People. Each is made in a frame of their own, once the player comes near.
-  type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true}}
+  type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true},at:{x:number,y:number,z:number}}
   type Guest={x:number,z:number,yaw:number,speed:number,role:'walk'|'browse',gone:boolean}
   const guards:Guard[]=[],people:(Resident|undefined)[]=[],guests:Guest[]=[]
   const pack=backpack(),kit=uniform(),call=whistle(()=>walk.volume)
@@ -93,7 +93,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         head?.add(cap)
         body.root.visible=false
         scene.add(body.root)
-        guards.push({body,light:undefined,guest:welcome(0,0,0),dot:{x:0,z:0,patrol:true}})
+        guards.push({body,light:undefined,guest:welcome(0,0,0),dot:{x:0,z:0,patrol:true},at:{x:0,y:0,z:0}})
       }
     }catch(e){failed=true;console.warn('M04',e)}
   }
@@ -324,7 +324,10 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       // The reward of the first time. A replay has the inventory of its moment in the story, so that does not tell.
       if(replay)marks.set(g,Object.assign(g.dot,{x:s.at.x,z:s.at.z}))
       if(!near)continue
-      g.body.update(dt,s.at,s.yaw,speed)
+      // Feet go up and down a kerb softly, but not when somebody is put elsewhere.
+      const rise=s.at.y-g.at.y,far=Math.hypot(s.at.x-g.at.x,s.at.z-g.at.z)>1
+      Object.assign(g.at,s.at,{y:far||Math.abs(rise)>.3?s.at.y:g.at.y+rise*(1-Math.exp(-dt/.09))})
+      g.body.update(dt,g.at,s.yaw,speed)
       g.light!.update(dt,s)
     }
   }

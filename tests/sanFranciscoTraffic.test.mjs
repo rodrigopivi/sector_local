@@ -141,3 +141,15 @@ test('visible rail banks leave the full body clear, including both mirrors',()=>
     assert.equal(ray.intersectObject(rails,true).length,0)
   }
 })
+
+test('the car stops for a person of a mission in the road, and goes on without them (SL_45)',()=>{
+  const {sim,flow,step}=setup(),guest={x:-110,z:-186.2,yaw:0,speed:0,role:'browse',gone:false}
+  sim.guests.push(guest)
+  let n=0
+  while(!(flow.vehicle&&flow.vehicle.x<-90)){step(1);assert.ok(++n<4000,'no car came')}
+  for(let i=0;i<400;i++){step(1);assert.ok(flow.vehicle.x-flow.vehicle.w>guest.x+.4,'over them at '+flow.vehicle.x)}
+  assert.ok(flow.speed<.05)
+  // On the sidewalk nobody is in the way.
+  guest.z=-181.5;step(200)
+  assert.ok(flow.vehicle.x<guest.x-5)
+})

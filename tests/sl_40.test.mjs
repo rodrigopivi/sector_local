@@ -73,7 +73,7 @@ test('the clients and the beats stand on open, level ground, and the ways are as
   for(const p of stops)assert.ok(clearance(p.x,p.z,blocks)>1,JSON.stringify(p))
   for(const [a,b] of beats)for(let k=0;k<=40;k++){
     const x=a.x+(b.x-a.x)*k/40,z=a.z+(b.z-a.z)*k/40
-    assert.ok(clearance(x,z,blocks)>1.2&&Math.abs(ground({x,z}))<.7,x+' '+z)
+    assert.ok(clearance(x,z,blocks)>.55&&Math.abs(ground({x,z}))<.72,x+' '+z)
   }
   for(const i of clients.keys())assert.ok(limit(i,'easy')>limit(i,'normal')&&limit(i,'normal')>limit(i,'hard'))
   assert.ok(levels.easy.serenos<levels.normal.serenos)
@@ -167,4 +167,33 @@ test('a sereno runs around a planter, and not through it (SL_44)',()=>{
     assert.ok(clearance(s.at.x,s.at.z,[box])>0,'inside at '+s.at.x+' '+s.at.z)
   }
   assert.equal(e,'caught')
+})
+/** The lowest open ground across the street from a point of a beat: the road. Posts are thin and walls are not. */
+const road=(x,z,ux,uz)=>{let low=9;for(const d of [-1,1])for(let k=0,solid=0;k<12&&solid<4;k+=.25){const p={x:x-uz*k*d,z:z+ux*k*d};if(clearance(p.x,p.z,blocks)<.05){solid++;continue}solid=0;low=Math.min(low,ground(p)??9)}return low}
+test('the beats lie on the sidewalk, and only Mercaderes has none (SL_45)',()=>{
+  for(const [i,[a,b]] of beats.entries()){
+    const l=Math.hypot(b.x-a.x,b.z-a.z),ux=(b.x-a.x)/l,uz=(b.z-a.z)/l
+    for(let t=0;t<=l;t+=.5)for(const side of [-.25,0,.25]){
+      const x=a.x+ux*t-uz*side,z=a.z+uz*t+ux*side,lift=ground({x,z})-road(x,z,ux,uz)
+      if(i===3)assert.ok(Math.abs(lift)<.02,'a kerb in Mercaderes');else assert.ok(lift>.07,i+' at '+x+' '+z+' '+lift)
+    }
+  }
+})
+test('a sereno walks without stopping between the ends of the beat, at any frame rate (SL_45)',()=>{
+  for(const hz of [30,60,144]){
+    const r=round('normal',ground);r.begin(0,true)
+    const last=r.serenos.map(s=>({...s.at})),stops=r.serenos.map(()=>0),still=r.serenos.map(()=>false)
+    for(let k=0;k<60*hz;k++){
+      r.step(1/hz,{x:0,y:.1,z:30},blocks)
+      for(const [i,s] of r.serenos.entries()){
+        const m=Math.hypot(s.at.x-last[i].x,s.at.z-last[i].z)
+        assert.equal(s.mood,'beat');assert.ok(m<1.4/hz)
+        if(s.speed){assert.ok(m>1.3/hz||still[i]===false&&stops[i]<9,'short step');still[i]=false}
+        else if(!still[i]){still[i]=true;stops[i]++}
+        Object.assign(last[i],s.at)
+      }
+    }
+    // 30 to 32 m at 1.35 m/s: two or three turns in a minute.
+    assert.ok(stops.every(n=>n>=1&&n<=3),hz+' Hz stops '+stops)
+  }
 })
