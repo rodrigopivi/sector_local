@@ -1,7 +1,7 @@
 // Plays M03 with real keys or taps: a loss and a second try, pause, three knockouts, the save, return and replay.
 // START=replay begins from a finished campaign and the replay address.
 // MODE=desktop|phone [LEVEL=easy|normal|hard] [OUT=folder] node tasks/evidence/SL_33/play.mjs
-import fs from 'node:fs';import assert from 'node:assert/strict';import {open,key} from './open.mjs'
+import fs from 'node:fs';import assert from 'node:assert/strict';import {open,bar,key} from './open.mjs'
 const again=process.env.START==='replay',touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out=process.env.OUT??'qa-output/play/';fs.mkdirSync(out,{recursive:true})
 const t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a);let code=0
 const {page,errors,close}=await open({touch,level:process.env.LEVEL??'normal',lang:touch?'en':'es',calm:touch,...again?{done:3,query:'&replay=M03'}:{}})
@@ -48,7 +48,7 @@ try{
   await press('e','.go');await page.waitForTimeout(700);await shot('return');assert.deepEqual(await marked(),clear)
   await page.keyboard.press('e');await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>document.body.classList.contains('in-ring')),false)
   assert.ok(!page.url().includes('replay'));await page.reload();await loaded();await page.waitForTimeout(3000);assert.deepEqual(await marked(),clear);await shot('reload')
-  await page.goto(page.url()+'&replay=M03');await page.waitForSelector('.ring-ui .go:enabled');assert.deepEqual(await marked(),{map:1,pin:true,card:true})
+  await page.goto(page.url()+'&replay=M03');await bar(page);assert.deepEqual(await marked(),{map:1,pin:true,card:true})
   assert.match(await page.locator('.ring-ui .go').innerText(),/Repetir|Replay/);await press('e','.go');await phase('fight');if(touch){await page.locator('.ring-ui .pause').tap();await page.locator('.ring-ui .out').tap()}else await page.keyboard.press('q')
   await page.waitForTimeout(700);assert.deepEqual(await marked(),clear);assert.ok(!page.url().includes('replay'));assert.deepEqual(await read(),saved);assert.deepEqual(errors,[]);log('ok: save, return, replay, leave')
 }catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{await close();process.exit(code)}

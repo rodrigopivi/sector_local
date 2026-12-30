@@ -1,7 +1,7 @@
 import type {Mark} from '../../../game/ring'
 
-/** Blows, bell and people, all made here. No recordings or downloads. */
-export function sounds(volume:()=>number){
+/** Blows, bell and people, all made here. No recordings or downloads. Without a `crowd` nobody murmurs. */
+export function sounds(volume:()=>number,crowd=true){
   let ctx:AudioContext
   try{ctx=new AudioContext()}catch{return}
   const out=ctx.createGain(),noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=noise.getChannelData(0)
@@ -24,7 +24,7 @@ export function sounds(volume:()=>number){
   // The murmur of the people, which rises after a good blow.
   const people=ctx.createBufferSource(),throat=ctx.createBiquadFilter(),murmur=ctx.createGain()
   people.buffer=noise;people.loop=true;throat.type='bandpass';throat.frequency.value=620;throat.Q.value=.8;murmur.gain.value=.02
-  people.connect(throat).connect(murmur).connect(out);people.start()
+  people.connect(throat).connect(murmur);if(crowd)murmur.connect(out);people.start()
   function cheer(level:number,seconds:number){
     const at=ctx.currentTime
     murmur.gain.cancelScheduledValues(at)

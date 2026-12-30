@@ -10,7 +10,8 @@ const mix=(a:number,b:number,t:number)=>a+(b-a)*t
 /**
  * SL_20. One person of the crowd's bodies who runs where the mission says, with
  * the gait of the protagonist. `surrender` raises the hands, `point` holds the right arm out ahead. The materials are
- * borrowed, as in src/residents/resident.ts.
+ * borrowed, as in src/residents/resident.ts. SL_53. `down` lays them on their back, away from where they look: 0 stands, 1 lies.
+ * `caught` makes them pull against the hand that holds them.
  */
 export function createRunner(id:string,look:Look,shared:Shared,reduced:()=>boolean){
   const {rig,geometry}=residentMesh(shared.data,look),k=look.height/STATURE
@@ -27,16 +28,19 @@ export function createRunner(id:string,look:Look,shared:Shared,reduced:()=>boole
   blob.scale.setScalar(k)
   root.add(mesh,blob)
   const gait=createGait(),{leg}=rig,most=leg.thigh+leg.shin
-  let up=0,out=0,clock=0
-  function update(dt:number,at:{x:number,y:number,z:number},yaw:number,speed:number,surrender=false,point=false){
+  let up=0,out=0,pull=0,clock=0
+  function update(dt:number,at:{x:number,y:number,z:number},yaw:number,speed:number,surrender=false,point=false,down=0,caught=false){
     clock+=dt
     up+=((surrender?1:0)-up)*(1-Math.exp(-dt*7))
     out+=((point?1:0)-out)*(1-Math.exp(-dt*10))
+    pull+=((caught?1:0)-pull)*(1-Math.exp(-dt*12))
     const body=gait.update(dt,speed/k,false,reduced(),0)
     // Out of breath once stopped.
     const pant=surrender&&!reduced()?Math.sin(clock*8)*.02:0
-    rig.root.position.set(at.x,at.y,at.z)
-    rig.root.rotation.set(0,yaw,0)
+    // The knees give way first, and then the back meets the ground.
+    const lie=Math.max(0,Math.min(1,down)),give=Math.sin(lie*Math.PI),tug=reduced()?0:Math.sin(clock*13)*pull
+    rig.root.position.set(at.x,at.y+.1*k*lie-.1*give,at.z)
+    rig.root.rotation.set(lie*Math.PI/2,yaw+tug*.09,0,'YXZ')
     rig.root.scale.setScalar(k)
     let stand=body.height*most/.87
     for(const f of body.feet)stand=Math.min(stand,leg.ankle+f.lift+Math.sqrt(Math.max(0,(most*.999)**2-f.z**2)))
@@ -59,7 +63,22 @@ export function createRunner(id:string,look:Look,shared:Shared,reduced:()=>boole
         elbow.rotation.set(mix(elbow.rotation.x,.12,out),0,mix(elbow.rotation.z,0,out))
       }
     }
-    blob.position.set(at.x,at.y+.006,at.z)
+    if(lie>0||pull>.001)for(const {s,thigh,shin,foot,arm,elbow} of rig.limbs){
+      // One knee stays up. The arms end beside the head.
+      const bent=s>0?.62:.12
+      thigh.rotation.x=mix(thigh.rotation.x,bent,lie)+give*.35
+      shin.rotation.x=mix(shin.rotation.x,-bent*1.95,lie)-give*.6
+      foot.rotation.x=mix(foot.rotation.x,s>0?.3:-.35,lie)
+      arm.rotation.x=mix(mix(arm.rotation.x,.9+tug*.25*s,pull),.12+give*1.1,lie)
+      arm.rotation.z=mix(mix(arm.rotation.z,s*.42,pull),s*(s>0?1.9:1.15),lie)
+      elbow.rotation.x=mix(mix(elbow.rotation.x,1.15,pull),.25,lie)
+      elbow.rotation.z=mix(elbow.rotation.z,s*.5,lie)
+    }
+    if(lie>0)rig.head.rotation.x=mix(rig.head.rotation.x,.12,lie)
+    // The shadow goes under the whole body.
+    blob.position.set(at.x+Math.sin(yaw)*.85*k*lie,at.y+.006,at.z+Math.cos(yaw)*.85*k*lie)
+    blob.rotation.y=yaw
+    blob.scale.set(k,k,k*(1+lie*1.1))
   }
   return {root,mesh,update,hand:handOf(mesh),dispose(){
     root.removeFromParent()

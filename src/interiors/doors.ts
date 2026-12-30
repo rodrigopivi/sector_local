@@ -114,6 +114,7 @@ export function openPlace({plan,site,glow,name,onFoot,overhead,window}:{
       return moved
     },
     get moving(){return door.moving},
+    get open(){return door.open},
     ...(window?{window:place.block(window)}:{}),
   }
   return {place,door,threshold,live,glow}

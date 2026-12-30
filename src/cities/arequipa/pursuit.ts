@@ -77,8 +77,9 @@ function clear(a:Point,b:Point,blocks:Block[]){
 }
 
 /** `pace` scales the top speed of the runner by the metres run, so that a mission can tire them (SL_20).
- * The first `slips` catches do not hold: the runner breaks free, and `pace` counts the metres from there (SL_50). */
-export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace:(distance:number,shaken:number)=>number=()=>1,slips=0){
+ * The first `slips` catches do not hold: the runner breaks free, and `pace` counts the metres from there (SL_50).
+ * With a `grip`, the catch after them holds for these seconds. Another command floors him, or else he breaks free again (SL_53). */
+export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace:(distance:number,shaken:number)=>number=()=>1,slips=0,grip=0){
   const rules={...settings}
   if(Object.keys(pursuitTrial).some(k=>{
     const v=rules[k as keyof Rules]
@@ -89,20 +90,26 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
     throw Error('Expected the active theft stage')
   const path=pursuitRoute()
   let token:object=initial.token
-  let phase:'theft'|'chase'|'secured'|'escaped'|'lost'|'cancelled'|'recovered'='theft'
+  let phase:'theft'|'chase'|'held'|'secured'|'escaped'|'lost'|'cancelled'|'recovered'='theft'
   let lastSequence=-1
   /** How often they broke free, where, and the seconds until they can be caught again. */
-  let shaken=0,since=0,loose=0
+  let shaken=0,since=0,loose=0,held=0
   let distance=0,speed=0,hidden=0,lastSeen=path.at(0)
-  const live=()=>phase==='theft'||phase==='chase'||phase==='secured'
+  const live=()=>phase==='theft'||phase==='chase'||phase==='held'||phase==='secured'
   function read(){
-    return {phase,runner,gear,distance,speed,hidden,shaken,since,loose,lastSeen:{...lastSeen},position:path.at(distance)}
+    return {phase,runner,gear,distance,speed,hidden,shaken,since,loose,held,lastSeen:{...lastSeen},position:path.at(distance)}
   }
   function end(reason:'lost'|'escaped'|'cancelled'){
     if(!live()||!game.abort(token))return false
     phase=reason
     speed=0
     return true
+  }
+  function free(){
+    shaken++
+    since=distance;loose=LOOSE
+    speed=rules.speed*.8
+    hidden=0
   }
   // The host submits one resolved intent per simulation tick. Both playback
   // and skipping the theft shot send witness once control has returned.
@@ -128,6 +135,13 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
       if(action==='recover'&&Math.hypot(p.x-f.to.x,p.z-f.to.z)<=rules.recover&&
         Math.abs(f.to.y-p.y)<=rules.heightGap&&clear(f.to,p,f.blocks)&&f.safe(f.to,p)&&
         game.dispatch(token,'gearRecovered'))phase='recovered'
+      return
+    }
+    if(phase==='held'){
+      if((action==='tackle'||action==='disable')&&game.dispatch(token,action==='tackle'?'sprintTackle':'disable')){
+        phase='secured'
+        token=game.read().token!
+      }else if((held-=Math.min(dt,.25))<=0){phase='chase';free()}
       return
     }
     const stop=loose<=0&&(action==='disable'||(action==='tackle'&&f.sprinting))?action:undefined
@@ -165,11 +179,17 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
         const x=p.x-player.x,z=p.z-player.z,n=Math.hypot(f.facing.x,f.facing.z)
         if(n>0&&x*f.facing.x+z*f.facing.z>=rules.facingCos*n*Math.hypot(x,z)&&
           Math.abs(player.y-p.y)<=rules.heightGap&&clear(player,p,f.blocks)&&f.visible(p)&&f.safe(player,p)&&shaken<slips){
-          shaken++
           distance+=(dest-distance)*t
-          since=distance;loose=LOOSE
-          speed=rules.speed*.8
-          lastSeen=p;hidden=0
+          lastSeen=p
+          free()
+          return
+        }
+        if(grip>0&&n>0&&x*f.facing.x+z*f.facing.z>=rules.facingCos*n*Math.hypot(x,z)&&
+          Math.abs(player.y-p.y)<=rules.heightGap&&clear(player,p,f.blocks)&&f.visible(p)&&f.safe(player,p)){
+          phase='held'
+          distance+=(dest-distance)*t
+          held=grip;lastSeen=p
+          speed=hidden=0
           return
         }
         if(n>0&&x*f.facing.x+z*f.facing.z>=rules.facingCos*n*Math.hypot(x,z)&&
