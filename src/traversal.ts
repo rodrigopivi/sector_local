@@ -39,7 +39,7 @@ const FULL_INPUT=.9
 const STAIR_BRAKE=1.6
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number,/** Height of the feet, where two floors lie one over the other (ENV_77). */y?:number|undefined}
-export type Block=Point & {top:number,c:number,s:number,w:number,d:number}
+export type Block=Point & {top:number,c:number,s:number,w:number,d:number,/** SL_50. Low enough to jump over. */hop?:true}
 type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 export const cathedral=frontage('Cathedral')
@@ -468,6 +468,10 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
   // Seconds of continuous full input, the last input direction and the pace used.
   let held=0,lastX=0,lastZ=0,pace:Pace='walk'
   function stop(){vx=vz=0;held=0;pace='walk'}
+  function within(b:Block,px:number,pz:number){
+    const x=px-b.x,z=pz-b.z,u=b.c*x-b.s*z,v=b.s*x+b.c*z
+    return Math.hypot(u-clamp(u,-b.w,b.w),v-clamp(v,-b.d,b.d))<radius-.02
+  }
   function slide(dx:number,dz:number){
     const oldX=feet.x,oldZ=feet.z
     feet.x+=dx;feet.z+=dz
@@ -475,12 +479,15 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       let contact=false,near=grid.near(feet.x,feet.z)
       for(let i=0;i<near.length;i++){
         const b=near[i]!
+        if(b.hop&&!grounded&&feet.y>b.top-.12)continue
         const x=feet.x-b.x,z=feet.z-b.z
         const u=b.c*x-b.s*z,v=b.s*x+b.c*z
         if(Math.abs(u)>=b.w+radius || Math.abs(v)>=b.d+radius)continue
         const a=u-clamp(u,-b.w,b.w),h=v-clamp(v,-b.d,b.d)
         const distance=Math.hypot(a,h)
         if(distance>=radius-1e-8)continue
+        // SL_50. Whoever came down on it walks off it: it holds nobody who is already in it.
+        if(b.hop&&within(b,oldX,oldZ))continue
         if(!distance){feet.x=oldX;feet.z=oldZ;stop();return}
         const k=(radius-distance)/distance
         feet.x+=(b.c*a+b.s*h)*k

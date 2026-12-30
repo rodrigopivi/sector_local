@@ -46,7 +46,8 @@ function setup(game=opening(),rules={}){
 }
 
 test('installed route matches SL_14 and supports a runner every 5 cm',()=>{
-  assert.equal(route.lengths.length,study.path.anchors.length)
+  // SL_50 goes on where the study ends.
+  assert.ok(route.lengths.length>=study.path.anchors.length)
   for(const [i,[x,y,z,d]] of study.path.anchors.entries()){
     const p=route.at(route.lengths[i])
     assert.ok(Math.hypot(x-p.x,y-p.y,z-p.z)<.001&&Math.abs(d-route.lengths[i])<.001)
@@ -138,7 +139,7 @@ test('confirmed escape at different frame rates, fresh retry rejects old attempt
     s.start()
     const stale=s.cmd('disable')
     let frames=0
-    while(s.read().phase==='chase'&&frames<60*hz){s.advance(1/hz,s.frame);frames++}
+    while(s.read().phase==='chase'&&frames<150*hz){s.advance(1/hz,s.frame);frames++}
     durations.push(frames/hz)
     assert.equal(s.read().phase,'escaped')
     assert.equal(s.read().distance,route.total)
@@ -159,11 +160,12 @@ test('valid contact exactly on the escape line wins, contact beyond it loses',()
   for(const extra of [0,.01]){
     const s=setup()
     s.start()
-    for(let i=0;i<6000&&s.read().distance<route.total-.6;i++)s.advance(.01,s.frame)
+    for(let i=0;i<15000&&s.read().distance<route.total-.6;i++)s.advance(.01,s.frame)
     assert.ok(s.read().distance>=route.total-.6)
     const end=route.at(route.total)
-    s.frame.from=s.frame.to={...end,x:end.x-pursuitTrial.tackle-extra}
-    s.frame.facing={x:1,z:0}
+    const ahead=pursuitTrial.tackle+extra
+    s.frame.from=s.frame.to={...end,x:end.x+end.tx*ahead,z:end.z+end.tz*ahead}
+    s.frame.facing={x:-end.tx,z:-end.tz}
     s.advance(.25,s.frame,s.cmd('tackle'))
     assert.equal(s.read().phase,extra?'escaped':'secured')
   }
@@ -274,6 +276,6 @@ test('runner yields and accelerates again without cutting across the turn',()=>{
     steps++
     return false
   }
-  while(s.read().phase==='chase'&&steps<5000)s.advance(.2,s.frame)
+  while(s.read().phase==='chase'&&steps<15000)s.advance(.2,s.frame)
   assert.equal(s.read().phase,'escaped')
 })

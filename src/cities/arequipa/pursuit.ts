@@ -29,6 +29,8 @@ export const pursuitTrial=Object.freeze({
   speed:6.2,acceleration:5,cornerSpeed:3,lossSeconds:6,tackle:1.25,disable:5,recover:1.5,
   heightGap:.4,facingCos:.5,
 })
+/** Seconds after breaking free in which nobody catches them again. */
+export const LOOSE=1.6
 type Rules={ [K in keyof typeof pursuitTrial]:number }
 
 // SL_14 trial alignment. Recompute the arcade bend from the installed frontage.
@@ -42,6 +44,8 @@ export function pursuitRoute(){
     [0,-12],[10,-13.6],[25,-13.6],[39.4,.2],[45,.2],[51,-4],
     arcade(0,2),arcade(0,-2.6),arcade(-7*edge.length/portalDimensions.bays.Flores,-2.6),
     [68.6,-55],[70.45,-64],[70.45,-116],[70.25,-118.3],[69.4,-119.8],[67.6,-120.7],[39,-120.7],
+    // SL_50. Behind the Cathedral, down Santa Catalina and along the street between the plaza and the Cathedral.
+    [-51,-120.7],[-54.6,-119],[-56.6,-115],[-57,-108],[-57,-66],[-53,-55],[-46,-47],[-38,-44.5],[36,-44.5],[43,-42],[46,-34],
   ]})
   const ground=groundSampler()
   function at(m:number){
@@ -72,8 +76,9 @@ function clear(a:Point,b:Point,blocks:Block[]){
   return n===0||clearance(a,dx/n,dz/n,n,Math.min(a.y,b.y)+1,blocks)>=n
 }
 
-/** `pace` scales the top speed of the runner by the metres run, so that a mission can tire them (SL_20). */
-export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace:(distance:number)=>number=()=>1){
+/** `pace` scales the top speed of the runner by the metres run, so that a mission can tire them (SL_20).
+ * The first `slips` catches do not hold: the runner breaks free, and `pace` counts the metres from there (SL_50). */
+export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace:(distance:number,shaken:number)=>number=()=>1,slips=0){
   const rules={...settings}
   if(Object.keys(pursuitTrial).some(k=>{
     const v=rules[k as keyof Rules]
@@ -86,10 +91,12 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
   let token:object=initial.token
   let phase:'theft'|'chase'|'secured'|'escaped'|'lost'|'cancelled'|'recovered'='theft'
   let lastSequence=-1
+  /** How often they broke free, where, and the seconds until they can be caught again. */
+  let shaken=0,since=0,loose=0
   let distance=0,speed=0,hidden=0,lastSeen=path.at(0)
   const live=()=>phase==='theft'||phase==='chase'||phase==='secured'
   function read(){
-    return {phase,runner,gear,distance,speed,hidden,lastSeen:{...lastSeen},position:path.at(distance)}
+    return {phase,runner,gear,distance,speed,hidden,shaken,since,loose,lastSeen:{...lastSeen},position:path.at(distance)}
   }
   function end(reason:'lost'|'escaped'|'cancelled'){
     if(!live()||!game.abort(token))return false
@@ -123,7 +130,8 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
         game.dispatch(token,'gearRecovered'))phase='recovered'
       return
     }
-    const stop=action==='disable'||(action==='tackle'&&f.sprinting)?action:undefined
+    const stop=loose<=0&&(action==='disable'||(action==='tackle'&&f.sprinting))?action:undefined
+    loose=Math.max(0,loose-dt)
     // Bound catch-up after a long frame. Split at each waypoint so neither
     // runner nor collision queries cut through a pier at a turn.
     const span=Math.min(dt,.25)
@@ -135,7 +143,7 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
       const remaining=next-distance
       let step=Math.min(span-elapsed,1/60)
       const brake=Math.sqrt(rules.cornerSpeed**2+2*rules.acceleration*remaining)
-      const cap=Math.min(rules.speed*pace(distance),Math.max(rules.cornerSpeed,brake-rules.acceleration*step))
+      const cap=Math.min(rules.speed*pace(distance-since,shaken),Math.max(rules.cornerSpeed,brake-rules.acceleration*step))
       const delta=Math.max(-rules.acceleration*step,Math.min(rules.acceleration*step,cap-speed))
       const mean=speed+delta/2
       let dest=Math.min(next,distance+mean*step)
@@ -155,6 +163,15 @@ export function pursuit(game:Game,access:Access,settings:Rules=pursuitTrial,pace
       if(stop&&t!==undefined&&hidden+step*t<=rules.lossSeconds){
         const player=mix(start,finish,t),p=path.at(distance+(dest-distance)*t)
         const x=p.x-player.x,z=p.z-player.z,n=Math.hypot(f.facing.x,f.facing.z)
+        if(n>0&&x*f.facing.x+z*f.facing.z>=rules.facingCos*n*Math.hypot(x,z)&&
+          Math.abs(player.y-p.y)<=rules.heightGap&&clear(player,p,f.blocks)&&f.visible(p)&&f.safe(player,p)&&shaken<slips){
+          shaken++
+          distance+=(dest-distance)*t
+          since=distance;loose=LOOSE
+          speed=rules.speed*.8
+          lastSeen=p;hidden=0
+          return
+        }
         if(n>0&&x*f.facing.x+z*f.facing.z>=rules.facingCos*n*Math.hypot(x,z)&&
           Math.abs(player.y-p.y)<=rules.heightGap&&clear(player,p,f.blocks)&&f.visible(p)&&f.safe(player,p)&&
           game.dispatch(token,stop==='tackle'?'sprintTackle':'disable')){

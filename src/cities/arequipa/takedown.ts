@@ -1,4 +1,4 @@
-import {BoxGeometry,Group,Mesh,MeshStandardMaterial,TorusGeometry,type Object3D} from 'three/webgpu'
+import {BoxGeometry,Group,Mesh,MeshStandardMaterial,TorusGeometry,Vector3,type Object3D} from 'three/webgpu'
 import {text as tr} from '../../language'
 import {readSettings} from '../../settings'
 import {PAVING,type Threat} from '../../pigeons'
@@ -11,7 +11,8 @@ import type {News,PlazaHost} from './cleanPlaza'
 import type {Block} from '../../traversal'
 import type {Preparation} from 'gen-core'
 import {createRunner,handOf} from './runner'
-import {pursuit} from './pursuit'
+import {pursuit,pursuitRoute} from './pursuit'
+import {crates} from './crates'
 import {waypoint} from './waypoint'
 
 type Point={x:number,y:number,z:number}
@@ -31,18 +32,25 @@ const TOUCH=1.1
 /**
  * SL_27. For each difficulty, the share of the top speed up to these metres of the way,
  * the share kept for a player who is `far` metres behind, and the reach of the catch.
+ * SL_50. The thief breaks free `slips` times and then runs with the shares of `again`. Close to the player he swerves `swerve` metres.
  * Top speed is 9.8 m/s. A sprint is 8, a run without sprint 6.4.
  */
 export const levels={
-  easy:{tires:[[50,1],[95,.7],[130,.58],[Infinity,.45]],far:16,waits:.62,reach:2.3},
-  normal:{tires:[[50,1],[105,.8],[150,.74],[190,.66],[Infinity,.58]],far:26,waits:.7,reach:1.9},
-  hard:{tires:[[50,1],[120,.81],[170,.765],[Infinity,.7]],far:Infinity,waits:1,reach:1.7},
+  easy:{tires:[[50,1],[95,.7],[130,.58],[Infinity,.45]],far:16,waits:.62,reach:2.3,slips:1,again:[[16,1],[40,.64],[Infinity,.45]],swerve:0},
+  normal:{tires:[[50,1],[105,.8],[150,.74],[190,.66],[Infinity,.58]],far:26,waits:.7,reach:1.9,slips:2,again:[[20,1],[45,.76],[Infinity,.62]],swerve:.8},
+  hard:{tires:[[50,1],[120,.81],[170,.765],[Infinity,.7]],far:Infinity,waits:1,reach:1.7,slips:2,again:[[26,1],[52,.8],[Infinity,.665]],swerve:1.05},
 } as const
 export type Level=keyof typeof levels
-export function chasePace(distance:number,gap:number,level:Level='normal'){
-  const {tires,far,waits}=levels[level],tired=tires.find(([to])=>distance<to)![1]
+export function chasePace(distance:number,gap:number,level:Level='normal',shaken=0){
+  const {tires,again,far,waits}=levels[level],tired=(shaken?again:tires).find(([to])=>distance<to)![1]
   return Math.min(tired,gap>far?waits:1)
 }
+/** SL_50. Seconds and pace of the stumble when he breaks free, and when the player grabs the air. */
+export const STUMBLE={free:.75,miss:.65,pace:.3}
+/** Metres from which a catch that fails is a miss. */
+const LUNGE=6
+/** Metres beyond the reach in which a key counts for .3 seconds more, because he moves while the finger does. */
+const NEARLY=1.1
 const turn=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 
 function handbag(){
@@ -68,7 +76,9 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   const target={id:'M02',anchor:{x:0,y:PAVING,z:0},label:'',active:true,near:()=>!!walk.feet&&(step==='return'?gap()<=GIVE:within()),distance:()=>gap()}
   const mark=waypoint(scene,camera,target)
   preparation.defer(mark.dispose)
-  const within=()=>step==='stopped'?gap()<=chaseRules.recover:step==='chase'&&gap()<=levels[level].reach&&chase!.read().distance>HEAD_START
+  const within=()=>step==='stopped'?gap()<=chaseRules.recover:step==='chase'&&gap()<=levels[level].reach&&chase!.read().distance>HEAD_START&&chase!.read().loose<=0
+  const boxes=crates(scene,pursuitRoute(),blocks=>settle(blocks))
+  preparation.defer(boxes.dispose)
   const gap=()=>walk.feet?Math.hypot(walk.feet.x-target.anchor.x,walk.feet.z-target.anchor.z):Infinity
   const finished=()=>game.read().completed.some(m=>m.id==='M02')
   let replay=finished(),told=news?NEWS:0,over=false,caught=false
@@ -77,6 +87,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   let casting=false,failed=false,level:Level='normal'
   const {bag,dispose:dropBag}=handbag()
   // People walk round both of them.
+  const grasp=new Vector3()
   const guests=[{x:tourist.x,z:tourist.z,yaw:tourist.yaw,speed:0,role:'browse' as const,gone:false},{x:lair.x,z:lair.z,yaw:0,speed:0,role:'browse' as const,gone:false}]
   residents.guests.push(...guests)
   preparation.defer(()=>{
@@ -118,7 +129,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
 
   type Step='idle'|'approach'|'grab'|'chase'|'stopped'|'return'
   let step:Step='idle',chase:ReturnType<typeof pursuit>|undefined
-  let time=0,sequence=0,press=0,far=0,declined=false,done=false,lost=false,took=0,last:Point|undefined
+  let time=0,sequence=0,press=0,far=0,declined=false,done=false,lost=false,took=0,tripped=0,missed=-1.6,freed=0,clock=0,tipped=0,last:Point|undefined
   const ready=()=>!!owner&&!!thief&&residents.ready
 
   /** Everybody back in their places. The player too, if they lost the thief: the next try begins there. */
@@ -127,6 +138,9 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     chase=undefined
     step='idle'
     press=0
+    tripped=freed=tipped=0;missed=-1.6
+    walk.stumble()
+    boxes.reset()
     last=undefined
     Object.assign(at,{x:lair.x,y:PAVING,z:lair.z})
     yaw=waiting;side=0
@@ -141,7 +155,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   /** The bag is safe, and so is the save. Now it goes back to the tourist, on foot or by bicycle. */
   function carry(){
     step='return'
-    time=0
+    time=tripped=0
+    walk.stumble()
     chase=undefined
     hold(walk.character.getObjectByName('elbowR')!)
     session.leave()
@@ -162,8 +177,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       if(!session.enter(touch.matches,reduced.matches))return false
       // The difficulty of the pause menu, as it is when the chase begins.
       level=readSettings().difficulty
-      const {reach}=levels[level]
-      chase=pursuit(game,service,{...chaseRules,tackle:reach,disable:reach},d=>chasePace(d,far,level))
+      const {reach,slips,swerve}=levels[level]
+      chase=pursuit(game,service,{...chaseRules,tackle:reach+swerve,disable:reach+swerve},(d,shaken)=>chasePace(d,far,level,shaken),slips)
       step='approach'
       replay=finished()
       told=0
@@ -178,7 +193,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     const feet=walk.feet!,from=last??{...feet},to={x:feet.x,y:feet.y,z:feet.z},turned=walk.character.rotation.y
     last=to
     const action=step==='grab'?'witness' as const:step==='stopped'?press>0?'recover' as const:undefined:
-      press>0||gap()<=TOUCH?walk.steady?'tackle' as const:'disable' as const:undefined
+      press>0||level==='easy'&&gap()<=TOUCH?walk.steady?'tackle' as const:'disable' as const:undefined
     const command=action&&(action==='witness'||within())?{token:game.read().token!,sequence:sequence++,actor:'player',
       target:action==='recover'?'tourist.gear':'pickup.runner',action}:undefined
     chase!.advance(dt,{
@@ -187,6 +202,17 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       focused:!document.hidden,onFoot:walk.onFoot,sprinting:walk.steady,from,to,facing:toward(to,turned),
       blocks:walk.blocks!,visible:()=>true,occupied:()=>false,safe:()=>true,
     },command)
+  }
+  /** SL_50. He breaks free, or the hand closes on nothing: the player stumbles. */
+  function grapple(dt:number){
+    const {shaken,distance,loose}=chase!.read()
+    if(shaken>freed){freed=shaken;tripped=STUMBLE.free;missed=press=0;draw()}
+    else if(press>0&&step==='chase'&&level!=='easy'&&tripped<=0&&loose<=0&&distance>HEAD_START&&gap()<LUNGE&&gap()>levels[level].reach+NEARLY){tripped=missed=STUMBLE.miss;press=0;draw()}
+    tripped-=dt;missed=Math.max(-1.6,missed-dt);tipped-=dt
+    walk.stumble(step==='chase'&&tripped>0?STUMBLE.pace:1)
+    // The arm that had him, or had nothing.
+    if(step==='chase'&&tripped>0&&!reduced.matches)walk.reach(grasp.set(at.x,at.y+1.15,at.z),Math.sin(Math.min(1,tripped/STUMBLE.free)*Math.PI))
+    if(step==='chase'&&boxes.pass(distance,walk.feet!))tipped=2.5
   }
   /** Whoever stands beside the thief need not look straight at them. */
   function toward(p:Point,turned:number){
@@ -201,11 +227,15 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       const u=q.x-p.x,v=q.z-p.z,ahead=u*dx+v*dz,across=u*-dz+v*dx
       if(ahead>-.4&&ahead<3&&Math.abs(across)<.75)want=across>0?-.75:.75
     }
+    // SL_50. Close behind him, he swerves from side to side.
+    const {swerve}=levels[level]
+    if(!want&&swerve&&gap()<6)want=Math.sin(clock*4.4)*swerve
     if(want&&room(p.x-dz*want,p.z+dx*want,walk.blocks!)<.3)want=0
     side+=(want-side)*(1-Math.exp(-dt*6))
   }
   function move(dt:number){
     const before={x:at.x,z:at.z}
+    clock+=dt
     if(step==='approach'){
       const l=Math.hypot(grab.x-lair.x,grab.z-lair.z),u=Math.min(1,(time*5.2)/l),x=lair.x+(grab.x-lair.x)*u,z=lair.z+(grab.z-lair.z)*u
       at.x=x;at.z=z;at.y=PAVING
@@ -231,7 +261,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     const face=step==='stopped'?Math.atan2(-(feet.x-at.x),-(feet.z-at.z)):step==='grab'?Math.atan2(-(tourist.x-at.x),-(tourist.z-at.z)):
       moved>.002?Math.atan2(-vx,-vz):yaw
     yaw+=turn(face-yaw)*(1-Math.exp(-dt*12))
-    thief?.update(dt,at,yaw,speed,step==='stopped')
+    thief?.update(dt,at,yaw,speed,step==='stopped',step==='chase'&&(tipped>2.1||chase!.read().loose>1.2))
     Object.assign(guests[1]!,{x:at.x,z:at.z,yaw,speed,role:speed>.1?'walk':'browse'})
     Object.assign(target.anchor,step==='stopped'?{x:bag.position.x,y:at.y,z:bag.position.z}:{x:at.x,y:at.y,z:at.z})
   }
@@ -243,9 +273,13 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       case 'stopped':return touch.matches?tr('¡Lo tienes! Acércate al bolso y toca Recoger.','Got him! Go to the bag and tap Pick up.'):tr('¡Lo tienes! Acércate al bolso y pulsa E.','Got him! Go to the bag and press E.')
       case 'return':return tr('Devuélvele el bolso a la turista. Sigue el punto amarillo del mapa.','Give the bag back to the tourist. Follow the yellow dot on the map.')
     }
+    const {shaken,loose}=chase!.read(),left=levels[level].slips-shaken
+    if(shaken&&loose>0)return tr('¡Se soltó de un tirón! ','He broke free! ')+(left?tr('Todavía tiene fuerzas: alcánzalo otra vez.','He still has strength: reach him again.'):tr('Ya no le quedan fuerzas: la próxima lo atrapas.','He has no strength left: the next catch holds.'))
+    if(missed>-1.6)return tr('¡Casi! Espera a tenerlo al alcance.','So close! Wait until he is within reach.')
+    if(tipped>0)return touch.matches?tr('¡Tiró unas cajas! Toca Saltar o rodéalas.','He tipped some crates! Tap Jump or run round them.'):tr('¡Tiró unas cajas! Salta con Espacio o rodéalas.','He tipped some crates! Jump with Space or run round them.')
     if(target.near())return touch.matches?tr('¡Ahora! Toca Atrapar.','Now! Tap Catch.'):tr('¡Ahora! Pulsa E.','Now! Press E.')
     if((chase?.read().hidden??0)>1.5)return tr('No lo ves. Sigue el punto amarillo del mapa.','He is out of sight. Follow the yellow dot on the map.')
-    if(chase&&chase.read().distance>(level==='easy'?110:150)&&away<18)return tr('Se está cansando. ¡Ya casi!','He is getting tired. Almost there!')
+    if(chase!.read().distance-chase!.read().since>(shaken?50:level==='easy'?110:150)&&away<18)return tr('Se está cansando. ¡Ya casi!','He is getting tired. Almost there!')
     return touch.matches?tr('Síguelo. Lleva el círculo hasta el borde para esprintar.','Follow him. Push the circle past its edge to sprint.'):tr('Síguelo. Mantén Mayús para esprintar.','Follow him. Hold Shift to sprint.')
   }
   let shown=''
@@ -253,14 +287,15 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(over)return
     const back=step==='return',active=session.active||back,near=session.near(),state=active?'active':done?'done':declined||!near?'away':'offer'
     const words=active?guide():'',away=active?Math.ceil(gap()):0,can=active&&within(),fresh=told>0&&state==='away'?news!():undefined,above=!!walk.feet&&walk.feet.y>3
-    const signature=[state,near,ready(),words,step,fresh?.title,above,away,can,failed,lost,done,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
+    const signature=[state,near,ready(),words,readSettings().difficulty,step,fresh?.title,above,away,can,failed,lost,done,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
     if(signature===shown)return
     shown=signature
     const storage=game.read().status
     const save=storage==='saved'?tr('Local','Local'):storage==='protected'?tr('Partida protegida','Protected save'):tr('Solo sesión','Session only')
     hud.dataset.state=state
     const key=touch.matches?'':'E · '
-    act.hidden=!can
+    act.hidden=!can&&!(touch.matches&&step==='chase'&&level!=='easy'&&away<=LUNGE)
+    act.classList.toggle('ready',can)
     act.textContent=key+(step==='stopped'?tr('Recoger','Pick up'):tr('Atrapar','Catch'))
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!done&&(!near||!ready())
@@ -284,8 +319,9 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
         touch.matches?tr('Si toma el bolso, corre tras él. Lleva el círculo hasta el borde para esprintar.','If he takes the bag, run after him. Push the circle past its edge to sprint.'):
           tr('Si toma el bolso, corre tras él. Mantén Mayús para esprintar.','If he takes the bag, run after him. Hold Shift to sprint.'),
         tr('Si lo pierdes de vista, busca el punto amarillo del mapa.','If you lose sight of him, look for the yellow dot on the map.'),
-        touch.matches?tr('Cuando estés cerca, toca Atrapar. Recoge el bolso y devuélveselo.','When you are close, tap Catch. Pick up the bag and bring it back.'):
-          tr('Cuando estés cerca, pulsa E para atraparlo. Recoge el bolso y devuélveselo.','When you are close, press E to catch him. Pick up the bag and bring it back.')]
+        touch.matches?tr('Tira cajas a su paso. Toca Saltar o rodéalas.','He tips crates behind him. Tap Jump or run round them.'):tr('Tira cajas a su paso. Salta con Espacio o rodéalas.','He tips crates behind him. Jump with Space or run round them.'),
+        (touch.matches?tr('A su lado, toca Atrapar. ','Beside him, tap Catch. '):tr('A su lado, pulsa E para atraparlo. ','Beside him, press E to catch him. '))+
+          (levels[readSettings().difficulty].slips>1?tr('Es fuerte: se suelta dos veces. ','He is strong: he breaks free twice. '):tr('Es fuerte: se suelta una vez. ','He is strong: he breaks free once. '))+tr('Luego recoge el bolso y devuélveselo.','Then pick up the bag and bring it back.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+
         tr('Premio: placaje y más resistencia para las próximas misiones.','Reward: tackle and more stamina for the next missions.')+'</p>'
     }
@@ -298,6 +334,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(done){
       over=true
       hud.hidden=true
+      boxes.root.visible=false
       pin.update(undefined)
       mark.update(undefined)
       onward?.(obstacles)
@@ -319,8 +356,14 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   act.onclick=()=>{act.blur();interact()}
   decline.onclick=()=>{decline.blur();cancel()}
   const obstacles=[...standing,{x:tourist.x,z:tourist.z,w:.24,d:.24,c:1,s:0,top:1.8}]
-  preparation.defer(walk.install({spawn:anchor,obstacles,prompt:()=>'',interact,leave:()=>leave(),
-    cameraAccess:()=>'none',onFootOnly:()=>session.active}))
+  let uninstall:(()=>void)|undefined
+  function settle(more:readonly Block[]){
+    if(preparation.signal.aborted||over)return
+    uninstall=walk.install({spawn:anchor,obstacles:[...obstacles,...more],prompt:()=>'',interact,leave:()=>leave(),
+      cameraAccess:()=>'none',onFootOnly:()=>session.active})
+  }
+  settle(boxes.blocks())
+  preparation.defer(()=>uninstall?.())
   preparation.defer(()=>leave())
   const {signal}=preparation
   window.addEventListener('keydown',e=>{
@@ -352,6 +395,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
         if(step==='grab'&&time>.45||step==='chase'||step==='stopped'){
           const {phase}=chase.read()
           run(dt)
+          grapple(dt)
           const now=chase.read().phase
           if(step==='grab'&&now==='chase'){step='chase';time=0}
           if(now==='recovered'&&phase!=='recovered'){carry();draw()}
@@ -366,6 +410,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       owner!.attend(step==='approach'||step==='grab'||step==='chase'?{x:at.x,y:at.y+1.5,z:at.z}:session.near()&&walk.feet?walk.feet:null)
       owner!.update(dt)
     }
+    boxes.update(dt)
     elapsed+=dt
     if(elapsed>.08){draw();elapsed=0}
   }
