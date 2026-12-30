@@ -1,3 +1,4 @@
+import {success} from '../../../success'
 import type {Preparation} from 'gen-core'
 import {Vector3,type Mesh} from 'three/webgpu'
 import {text as tr} from '../../../language'
@@ -455,6 +456,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
       !game.dispatch(token,'ambushSurvived')){failed=true;leave();return}
     // The people and the van stay where they are. The night ends.
     step='done'
+    success()
     session.leave()
     document.body.classList.remove('opening-active')
     draw()

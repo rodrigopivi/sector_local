@@ -12,6 +12,8 @@ export const hush=()=>speaking&&!speaking.paused&&!speaking.muted&&speaking.volu
 /** The game stops drawing in a pause, so the pause itself holds the voices, and a hidden page does too. */
 let held=false,paused=false
 const casts=new Set<()=>void>()
+/** Other sounds that a pause must hold. */
+export const onHold=(change:(held:boolean)=>void)=>{casts.add(()=>change(held))}
 function settle(){
   const next=paused||typeof document!=='undefined'&&document.hidden
   if(next===held)return

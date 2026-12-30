@@ -1,5 +1,6 @@
 // Plays M02 with real input in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h).
 // SLIP=1: hold him once without the blow. MODE=desktop|phone [LEVEL=easy|normal|hard] [SPRINT=0] [WAIT=1] [LOSE=1: stand still first, then try again. LOSE=time: run behind him until the time is over] [WANT=en] [LEAVE=1] [REPLAY=1] node play.mjs
+import {listen,tunes} from '../SL_63/tunes.mjs'
 import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
 const touch=process.env.MODE==='phone',name=(touch?'phone':'desktop')+(process.env.LOSE?'-lose':'')+'-'+(process.env.LEVEL??'normal'),out='qa-output/play/',sprint=process.env.SPRINT!=='0';fs.mkdirSync(out,{recursive:true})
@@ -8,7 +9,7 @@ const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--ena
 const errors=[],t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a);let code=0
 try{
  const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}})
- if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
+ await listen(c);if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  const {cityId,version,seed}=data,m=data.missions[0]
  await c.addInitScript(([key,v,en,difficulty])=>{if(!localStorage.getItem(key))localStorage.setItem(key,v);localStorage.setItem('apu.walk.v1',JSON.stringify({language:en?'en':'es',difficulty}))},['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed:[{id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}]}),process.env.WANT==='en',process.env.LEVEL??'normal'])
  await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(q.type()==='error'||/M02|Campaña/.test(q.text()))log(q.text().slice(0,300))})
@@ -65,4 +66,4 @@ try{
   for(let k=0;k<5;k++){await wait(1000);log('second',await state(),await text())}
   throw Error('end of the replay check')}
  await press('e','.accept');await wait(800);log('M03',await p.locator('.mission-pin:not([hidden])').allInnerTexts(),'crates',await p.evaluate(()=>window.__game.scene.getObjectByName('Crates')?.visible));log('free','card gone',await p.locator('.takedown').count()===0,'walking',await p.evaluate(()=>document.body.classList.contains('walking')));await shot('8-free')
-}catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{log('errors',errors.length);await b.close();await s.close();process.exit(code)}
+}catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{try{log('tune of victory',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}log('errors',errors.length);await b.close();await s.close();process.exit(code)}

@@ -20,6 +20,7 @@ class Sound{
 Object.assign(globalThis,{Audio:Sound,localStorage:{getItem:()=>saved},window:{addEventListener:(k,f)=>listeners.set(k,f)}})
 let saved=null
 const V=await load('voices')
+const S=await load('success')
 await server.close()
 const code=readFileSync('src/cities/arequipa/cleanPlaza.ts','utf8'),settle=()=>new Promise(r=>setTimeout(r))
 
@@ -73,4 +74,15 @@ test('a voice stops for a pause, for the next line and for English, and waits fo
   Sound.refuse=true;cast.say('m01-offer');await settle();assert.ok(!cast.heard)
   Sound.refuse=false;listeners.get('keyup')();await settle();assert.ok(cast.heard)
   cast.dispose();assert.ok(!cast.heard)
+})
+
+test('the tune of a victory is short, follows the volume, stops in a pause and belongs to every mission (SL_63)',async()=>{
+  assert.ok(statSync('assets/sounds/mission.m4a').size<40000)
+  S.prepareSuccess();const tune=made.at(-1);assert.ok(tune.paused)
+  saved=null;S.success();await settle();assert.ok(!tune.paused);assert.ok(Math.abs(tune.volume-.825)<1e-9)
+  tune.currentTime=1;V.holdVoices(true);assert.ok(tune.paused);V.holdVoices(false);await settle();assert.ok(!tune.paused);assert.equal(tune.currentTime,1)
+  S.success();assert.equal(tune.currentTime,0)
+  tune.pause();V.holdVoices(true);V.holdVoices(false);assert.ok(tune.paused,'a pause must not start it')
+  saved='{"volume":0}';S.success();assert.ok(tune.paused);saved=null
+  for(const f of ['cleanPlaza','takedown','ring/index','express/index','ambush/index'])assert.equal(readFileSync('src/cities/arequipa/'+f+'.ts','utf8').match(/ success\(\)|\)success\(\)/g)?.length,1,f)
 })

@@ -1,3 +1,4 @@
+import {success} from '../../../success'
 import type {Preparation} from 'gen-core'
 import type {WebGPURenderer} from 'three/webgpu'
 import {bout,type Button} from '../../../game/ring'
@@ -180,7 +181,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     run.clear();paused=true;sound?.pause(true);draw()
   }
   function advance(dt:number){
-    const event=run.step(dt,reduced.matches),marks=run.marks(),f=run.read()
+    const before=run.read().phase,event=run.step(dt,reduced.matches),marks=run.marks(),f=run.read()
     sound?.play(marks)
     for(const {kind,who} of marks){
       const said=kind==='parry'?(who?'':tr('¡Desvío! Contraataca','Turned away! Strike back')):
@@ -204,6 +205,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         error=true;leave();return
       }
     }
+    if(before!=='won'&&run.read().phase==='won')success()
     return marks
   }
   go.onclick=()=>{go.blur();interact()}

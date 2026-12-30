@@ -1,4 +1,5 @@
 // Plays M01 with real input and points the cross straight at a bird. MODE=desktop|phone [ONE=1: one flock only] [WAIT=1: she goes on alone] [LOSE=miss|person|1: first miss on purpose, then hit a person, and begin again each time] node play.mjs
+import {listen,tunes} from '../SL_63/tunes.mjs'
 import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 const touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out='qa-output/play/';fs.mkdirSync(out,{recursive:true})
 const way=JSON.parse(fs.readFileSync('tasks/evidence/SL_24/way.json'))
@@ -8,7 +9,7 @@ const errors=[],t0=Date.now(),log=(...a)=>console.log(((Date.now()-t0)/1000).toF
 let code=0
 try{
  const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}})
- if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000)
+ await listen(c);if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000)
  p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',m=>{if(m.type()==='error'||/M01|Campaña/.test(m.text())){log(m.text().slice(0,200))}})
  await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?campaign=opening&walkAudit&quality=${touch?'low':'high'}`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:`${out}${name}-${n}.jpg`,type:'jpeg',quality:80})
@@ -97,4 +98,4 @@ try{
   const f=(await st()).f;if(touch)await go(0,1);else{await p.keyboard.down('w');held.add('w')}await wait(600);await stop();const g=(await st()).f;log('walks again',Math.hypot(f[0]-g[0],f[2]-g[2]).toFixed(2));if(Math.hypot(f[0]-g[0],f[2]-g[2])<.3)throw Error('held')}
  await wait(1500);log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
  log('save',await p.evaluate(()=>JSON.stringify({...localStorage}).slice(0,500)))
-}catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{log('errors',errors.length);await b.close();await s.close();process.exit(code)}
+}catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{try{log('tune of victory',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}log('errors',errors.length);await b.close();await s.close();process.exit(code)}
