@@ -19,8 +19,8 @@ export const names=['Lucho','Luna','Nando','Toño'] as const
 /** What is said at each delivery. The last words tell where to go next. */
 export const talk=(leg:number):readonly Line[]=>([
   [{who:'client',text:tr('¡Buena, causa! ¿Tú eres el nuevo del Express?','Hey, brother! Are you the new one from the Express?')},
-    {who:'player',text:tr('El mismo. Recién salido, y sin que me vea la policía.','That is me. Fresh, and the police saw nothing.')},
-    {who:'client',text:tr('¡Bendiciones! El siguiente es en Santa Catalina, por la calle Moral.','Blessings! The next one is in Santa Catalina, along Calle Moral.')}],
+    {who:'player',text:tr('El mismo. Aquí está tu encomienda, bien cerrada. No sé qué lleva, ni pregunto.','That is me. Here is your parcel, still sealed. I do not know what is inside, and I do not ask.')},
+    {who:'client',text:tr('Mejor así. ¡Bendiciones! El siguiente es en Santa Catalina, por la calle Moral.','Better that way. Blessings! The next one is in Santa Catalina, along Calle Moral.')}],
   [{who:'client',text:tr('¡Llegaste! Qué linda energía traes.','You made it! What lovely energy you bring.')},
     {who:'player',text:tr('Es de tanto correr. Aquí está lo tuyo.','That is all the running. Here is yours.')},
     {who:'client',text:tr('Paz, corazón. Ahora ve a la calle Jerusalén, hacia el este.','Peace, dear. Now go to Calle Jerusalén, to the east.')}],
