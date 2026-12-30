@@ -68,6 +68,7 @@ try{
   assert.equal(await canvas.getAttribute('data-backend'),webgl?'WebGL 2':'WebGPU')
   const rain=page.locator('.weather')
   const night=async()=>{
+    await page.keyboard.press('Backquote')
     await page.getByRole('button',{name:'Noche'}).click()
     await rain.click()
     await page.waitForSelector('.weather[aria-pressed=true]')

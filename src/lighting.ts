@@ -29,13 +29,17 @@ const moods=[
     ground:0x968c89,fog:0x2a3851,far:336,env:.017,ridge:0x344667,nave:0xffe9c8,lamp:4.6},
 ]
 
-// Opening missions are clear and dry. Keep the preview presets unchanged.
+// Opening missions have their own light. Keep the preview presets unchanged.
 const openingLight={
   'Bright Day':{...moods[0]!,top:0x397eca,horizon:0xcce7fa,cloud:.08,sun:0xfff5dc,key:3.85,fill:1.04,far:470},
   'Sunny Afternoon':{...moods[0]!,top:0x487bb6,horizon:0xf3dcba,cloud:.14,sun:0xffce93,key:3.12,fill:.95,far:425},
+  // SL_51. The clouds close over the chase of M02 and it rains. Still day, so that the thief can be seen.
+  'Sudden Shower':{...moods[1]!,top:0x465670,horizon:0xb3c0cc,cloud:.92,key:.72,fill:1.12,far:300},
   // SL_40. The blue of the preview at dusk, with enough light to see who watches the street.
   'Dusk / Sunset':{...moods[2]!,top:0x2a2f63,horizon:0xe8926b,sun:0xffa468,key:1.05,fill:.95,ground:0xa79cae,fog:0x7d6f88,far:340},
 }
+/** Lights that come and go in some seconds, and those that bring rain. */
+const gradualLight=new Set(['Dusk / Sunset','Sudden Shower']),rainyLight=new Set(['Sudden Shower'])
 type Mood=(typeof moods)[number]
 
 // Tileable fractal noise, independent of the fountain's random sequence.
@@ -297,12 +301,12 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   // A return to dawn cancels an in-flight first load, even if another
   // lighting preset is selected before the dynamic import resolves.
   let request=0,rainRequested=false
-  async function toggleRain(active:boolean){
+  async function toggleRain(active:boolean,soft=!mission&&!weather.hidden){
     rainRequested=active
     const id=++request
     weather.disabled=true
     try{
-      await setRain(active, !mission && !weather.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      await setRain(active, soft && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       if(id!==request)return
       weather.setAttribute('aria-pressed',String(active))
       render()
@@ -319,22 +323,29 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   }
   weather.onclick=()=>void toggleRain(weather.getAttribute('aria-pressed')!=='true')
   document.body.append(weather)
+  // SL_51. The buttons of the light and the rain are tools, not part of the game: they show only after this key.
+  // On the development server the debug menu takes the key and brings them along.
+  addEventListener('keydown',e=>{
+    if(e.code!=='Backquote'&&e.key!=='`'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+    e.preventDefault()
+    document.body.classList.toggle('weather-menu')
+  })
   let mission: keyof typeof openingLight|undefined
   function opening(name:string){
-    if(name!=='Bright Day'&&name!=='Sunny Afternoon'&&name!=='Dusk / Sunset')throw Error('Unknown opening light')
+    if(name!=='Bright Day'&&name!=='Sunny Afternoon'&&name!=='Sudden Shower'&&name!=='Dusk / Sunset')throw Error('Unknown opening light')
     const rain=rainRequested
-    const slow=name==='Dusk / Sunset'
+    const slow=gradualLight.has(name),wet=rainyLight.has(name)
     if(slow)fade()
     mission=name
     controls.dataset.opening=name
     controls.inert=weather.inert=true
-    void toggleRain(false)
+    void toggleRain(wet,wet)
     function release(){
       if(slow)fade()
       mission=undefined
       delete controls.dataset.opening
       controls.inert=weather.inert=false
-      try{apply()}finally{if(rain)void toggleRain(true)}
+      try{apply()}finally{if(rain||wet)void toggleRain(rain,wet||undefined)}
     }
     try{apply()}catch(error){release();throw error}
     return release

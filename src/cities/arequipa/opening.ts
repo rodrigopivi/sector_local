@@ -35,7 +35,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
     climate:profile.climates['Bright Day']!,camera:'third',distance:3.5,cursor:true,
   })
   let restoreLight:(()=>void)|undefined
-  let back=false
+  let back=false,stay=false
   const lease=attach(service,{
     capture:()=>walk.beginAttempt(),
     apply:frame=>{
@@ -47,9 +47,11 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       restoreLight=lighting.opening(frame.weather)
     },
     restore:restoreWalk=>{
-      try{restoreLight?.()}finally{restoreLight=undefined;restoreWalk(back)}
+      try{if(!stay)clear()}finally{restoreWalk(back)}
     },
   })
+  /** The weather of the mission ends. */
+  function clear(){const end=restoreLight;restoreLight=undefined;end?.()}
   let active=false
   let cameraAccess:CameraAccess='none'
   function distance(){
@@ -59,9 +61,10 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
   function near(){
     return walk.onFoot&&!walk.paused&&distance()<=interactionRadius&&Math.abs(walk.feet!.y-.055)<.3
   }
-  /** The player stays where they are. `toStart` takes them back to where the attempt began. */
-  function leave(toStart=false){
-    back=toStart
+  /** The player stays where they are. `toStart` takes them back to where the attempt began.
+   * `weather` keeps the weather of the mission until clear() (SL_51). */
+  function leave(toStart=false,weather=false){
+    back=toStart;stay=weather
     const token=game.read().token
     if(token)game.abort(token)
     active=false
@@ -79,7 +82,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {get label(){return fourth?tr('Repartidor','Courier'):third?tr('Patio','Courtyard'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,get active(){return active}}
+  return {get label(){return fourth?tr('Repartidor','Courier'):third?tr('Patio','Courtyard'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
