@@ -86,11 +86,6 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   lens.setAttribute('aria-hidden','true')
   document.body.prepend(lens)
   const [loadBar,breathBar]=[...hud.querySelectorAll<HTMLElement>('.gauge b')] as [HTMLElement,HTMLElement]
-  const marks=FLOCKS.map(()=>{
-    const mark=document.createElement('b')
-    targets.append(mark)
-    return mark
-  })
   document.body.append(hud)
   preparation.defer(()=>{hud.remove();lens.remove();document.body.classList.remove('scoped')})
 
@@ -101,6 +96,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   let queued=false,loading=0,breath=BREATH,spent=false,phase=0,recoil=0
   let declined=false,failed=false,done=false,over=false,bonus=false,arrived=false,feedback='',remaining=0
   let result:Job['task']['stats']|undefined
+  /** SL_52. A shot that misses or hits a person loses the job. `ending` is the time left to see why. */
+  let lost:'miss'|'person'|undefined,ending=0
   const sounds=rifleSounds(()=>walk.volume),flecks=feathers()
   scene.add(flecks.mesh)
   preparation.defer(()=>{sounds.dispose();flecks.dispose()})
@@ -122,6 +119,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     return people
   }
   const posted=()=>!!walk.feet&&onGallery(walk.feet)
+  /** After a loss the player tries again from the gallery, without the way up. */
+  const again=()=>!!lost&&!session.active&&posted()
   const controls=()=>({area:posted()?'plaza.flock':'outside',paused:walk.paused,cinematic:false,
     aim:walk.shoulderAim?'ots' as const:'third' as const,touch:touch.matches,reducedMotion:reduced.matches,
     sheltered:false,lensClearance:3.6,moving:false,onFoot:walk.onFoot})
@@ -166,7 +165,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     document.body.classList.remove('opening-active','scoped')
     const r=result!
     onward(()=>({title:tr('Plaza despejada','Plaza cleared'),
-      text:tr('Precisión ','Accuracy ')+Math.round(100*r.hits/Math.max(1,r.shots))+' % · '+clock(r.time)+' · '+
+      text:r.wanted+tr(' palomas sin fallar · ',' pigeons without a miss · ')+clock(r.time)+' · '+
         (replay?tr('Sin nuevos premios','No new rewards'):tr('Ganaste el rifle de aire y efectivo','You earned the air rifle and cash')+(bonus?tr(' + bono limpio',' + clean bonus'):''))}))
   }
   /** Set out the flocks and the clock. The campaign attempt has just begun. */
@@ -180,25 +179,27 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     breath=BREATH
   }
   function start(){
-    if(!session.near()||session.active||done||!actor||!residents.ready)return false
+    const here=again()
+    if(!here&&!session.near()||session.active||done||!actor||!residents.ready)return false
     try{
-      if(!session.enter(touch.matches,reduced.matches))return false
+      if(!session.enter(touch.matches,reduced.matches,here))return false
       // Down here the plaza is what the player walks against. Upstairs the pellets still need it.
-      walls=solids(walk.blocks!,pillar)
+      if(!here)walls=solids(walk.blocks!,pillar)
+      lost=undefined
       prepare()
       host.flocks.root.visible=false
       rifle=airRifle(walk.character)
-      actor.greet()
+      if(!here)actor.greet()
       document.body.classList.add('opening-active')
       draw()
     }catch(e){failed=true;leave();console.warn('M01',e)}
     return true
   }
   function trigger(){
-    if(!done&&!walk.paused&&session.active)queued=true
+    if(!done&&!lost&&!walk.paused&&session.active)queued=true
   }
   function shoot(){
-    if(!job||shot||loading>0)return
+    if(!job||lost||shot||loading>0)return
     if(!posted()){say(tr('Dispara desde el segundo piso del portal.','Shoot from the second floor of the portal.'));return}
     if(!walk.aiming){say(touch.matches?tr('Toca Apuntar para usar la mira.','Tap Aim to use the scope.'):tr('Mantén el botón derecho o pulsa G para apuntar.','Hold the right button or press G to aim.'),2.4);return}
     if(!job.task.shoot())return
@@ -223,20 +224,25 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     reactions.push({mark,p,t:1.5})
   }
   const reactions:{mark:HTMLElement,p:{x:number,y:number,z:number},t:number}[]=[]
+  function lose(why:'miss'|'person'){
+    lost=why
+    ending=2.2
+    queued=false
+    draw()
+  }
   function settle(hit:NonNullable<ReturnType<ReturnType<typeof pellet>['step']>>){
     const {task,flock}=job!,{at}=hit
-    if(hit.kind==='gone'){say(tr('Fallaste','Missed'));return}
+    if(hit.kind==='gone'){lose('miss');return}
     sounds.strike(Math.hypot(at.x-camera.position.x,at.z-camera.position.z),hit.kind==='bird')
     const scared=startled(people,hit)
     if(scared.length){
       task.scare(scared.length)
       scared.forEach(react)
-      say(tr('⚠ Asustaste a alguien · Sin bono limpio','⚠ You scared somebody · No clean bonus'),2.4)
     }
     if(hit.kind!=='bird'){
       flecks.burst(at,false,0xd8cfc0)
-      const near=FLOCKS.flatMap((f,i)=>Math.hypot(f.x-at.x,f.z-at.z)<ALARM&&flock.alarm(i,at.x,at.z)?[i]:[])
-      if(!scared.length)say(near.length?tr('Por poco · Las palomas volaron, ya vuelven','Close · The pigeons flew up, they will be back'):tr('Fallaste','Missed'))
+      FLOCKS.forEach((f,i)=>{if(Math.hypot(f.x-at.x,f.z-at.z)<ALARM)flock.alarm(i,at.x,at.z)})
+      lose(hit.kind==='person'?'person':'miss')
       return
     }
     const flying=flock.birds[hit.bird]!.state!=='ground'
@@ -265,19 +271,13 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   }
   let guide=''
   function guidePlayer(){
-    const feet=walk.feet!,{flock}=job!
+    const feet=walk.feet!
     camera.updateMatrixWorld()
     const there=next(feet)
     route.active=!there
     if(there){
       route.anchor=there
       route.label=there===way.stairs?tr('Escalera del portal','Portal stairs'):there===way.landing?tr('Segundo piso','Second floor'):tr('Baranda','Railing')
-    }
-    for(const [i,mark] of marks.entries()){
-      // A mark stands over every flock that is on the ground.
-      if(there||done||!flock.birds.some(b=>b.home===i&&b.state==='ground')){mark.hidden=true;continue}
-      mark.textContent=tr('Palomas','Pigeons')
-      project(mark,FLOCKS[i]!,2)
     }
     if(remaining>0){guide=feedback;return}
     if(there){
@@ -286,8 +286,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       return
     }
     if(!walk.aiming){
-      guide=touch.matches?tr('Toca Apuntar y busca una marca «Palomas».','Tap Aim and look for a «Pigeons» mark.'):
-        tr('Botón derecho o G para apuntar a una marca «Palomas».','Right button or G to aim at a «Pigeons» mark.')
+      guide=touch.matches?tr('Toca Apuntar y busca palomas en la plaza.','Tap Aim and look for pigeons in the plaza.'):
+        tr('Botón derecho o G para apuntar. Busca palomas en la plaza.','Right button or G to aim. Look for pigeons in the plaza.')
       return
     }
     guide=touch.matches?tr('Pon la cruz sobre una paloma y toca Disparar. 2× acerca.','Put the cross on a pigeon and tap Shoot. 2× zooms.'):
@@ -296,11 +296,11 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   let last=''
   function draw(){
     if(over)return
-    const active=session.active,near=session.near()
+    const active=session.active,retry=again(),near=session.near()||retry
     const ready=!!actor&&residents.ready
-    const state=active?'active':declined||!near?'away':'offer'
+    const state=active?'active':declined&&!retry||!near?'away':'offer'
     const stats=job?.task.stats
-    const signature=[state,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,walk.aiming,posted(),
+    const signature=[state,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,lost,retry,walk.aiming,posted(),
       walk.onFoot,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
     if(signature===last)return
     last=signature
@@ -313,25 +313,27 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     decline.hidden=state==='away'
     decline.textContent=active?(touch.matches?'':'Q · ')+tr('Salir','Leave'):tr('Ahora no','Not now')
     accept.hidden=active
-    accept.textContent=key+(state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
+    accept.textContent=key+(state==='away'?tr('Hablar','Talk'):retry?tr('Intentar otra vez','Try again'):tr('Aceptar el trabajo','Take the job'))
     fire.disabled=!walk.aiming||!posted()
     fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
-    label.textContent=tr('Misión 1','Mission 1')+'  /  '+(active&&stats?tr('Aciertos ','Hits ')+stats.hits+' / '+stats.shots+'   ·   '+
+    label.textContent=tr('Misión 1','Mission 1')+'  /  '+(active&&stats?
       (stats.panicked?tr('⚠ Sin bono','⚠ No bonus'):tr('Bono limpio ✓','Clean bonus ✓')):
       (replay?tr('Repetición','Replay'):tr('Plaza de Armas','Plaza de Armas'))+'  ·  '+save)
-    title.textContent=done?tr('Plaza despejada','Plaza cleared'):active&&stats?
+    const why=lost==='person'?tr('Le diste a una persona. Mira bien quién está detrás de la paloma.','You hit a person. Look well at who is behind the pigeon.'):tr('Fallaste el tiro. Espera a que la cruz esté sobre la paloma.','You missed the shot. Wait until the cross is on the pigeon.')
+    title.textContent=lost&&(active||retry)?tr('Misión perdida','Mission lost'):done?tr('Plaza despejada','Plaza cleared'):active&&stats?
       tr('Palomas','Pigeons')+' '+stats.hits+' / '+stats.wanted:tr('Operación Plaza Limpia','Operation Clean Plaza')
-    hint.textContent=active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
+    hint.textContent=lost&&(active||retry)?why:active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
       state==='away'?tr('Administración · Sendero sur','Administrator · South path')+' · '+Math.ceil(session.distance())+' m':
       tr('«Trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. ¿Me ayudas a despejar la plaza?»','“I work for the Cathedral. The pigeons soil and damage its sillar walls. Will you help me clear the plaza?”')
     // Who asks and why stands above. Here is what to do, in order, and what it pays.
     intro.hidden=state!=='offer'||!ready||failed
     if(!intro.hidden){
       const steps=[
-        tr('Sube al segundo piso del portal que está detrás de ti. Sigue la marca amarilla.','Go up to the second floor of the portal behind you. Follow the yellow mark.'),
+        ...retry?[]:[tr('Sube al segundo piso del portal que está detrás de ti. Sigue la marca amarilla.','Go up to the second floor of the portal behind you. Follow the yellow mark.')],
         touch.matches?tr('Toca Apuntar, pon la cruz sobre una paloma y toca Disparar.','Tap Aim, put the cross on a pigeon and tap Shoot.'):
           tr('Apunta con el botón derecho o G. Dispara con clic o Z.','Aim with the right button or G. Shoot with a click or Z.'),
-        tr('Derriba ','Bring down ')+rules.pigeons+tr(' palomas, las que quieras. No hay límite de tiempo.',' pigeons, any of them. There is no time limit.')]
+        tr('Derriba ','Bring down ')+rules.pigeons+tr(' palomas, las que quieras. No hay límite de tiempo.',' pigeons, any of them. There is no time limit.'),
+        tr('Cuidado: si fallas un tiro o le das a una persona, pierdes la misión.','Careful: if you miss a shot or hit a person, you lose the mission.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+
         tr('Premio: rifle de aire y efectivo. Hay un extra si ningún balín cae cerca de la gente.','Reward: air rifle and cash, with extra if no pellet lands near people.')+'</p>'
     }
@@ -339,12 +341,14 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   function interact(){
     if(walk.paused||!walk.feet||preparation.signal.aborted)return false
     if(session.active)return false
+    if(again())return start()
     if(declined&&session.near()){declined=false;draw();return true}
     return start()
   }
   function cancel(){
     if(walk.paused||done)return
-    if(session.active)leave()
+    if(session.active){lost=undefined;leave()}
+    else if(again()){lost=undefined;draw()}
     else{declined=true;draw()}
   }
   accept.onclick=()=>{accept.blur();interact()}
@@ -388,7 +392,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       job?.flock.update(dt,nearby)
       return
     }
-    pin.update(walk.feet,done||walk.paused)
+    if(lost&&!session.active&&!posted())lost=undefined
+    pin.update(walk.feet,done||walk.paused||again())
     guidePin.update(walk.feet,!job||done||walk.paused)
     hud.hidden=!walk.feet
     if(actor)actor.root.visible=!!walk.feet
@@ -405,7 +410,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         arrived=true
         say(tr('Ahí están. Sin apuro: no hay límite de tiempo.','There they are. No hurry: there is no time limit.'),3)
       }
-      if(arrived&&!done)task.tick(dt)
+      if(arrived&&!done&&!lost)task.tick(dt)
       if(loading>0)loading-=dt
       if(queued){queued=false;shoot()}
       if(shot){
@@ -423,6 +428,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       breathBar.style.transform=`scaleX(${breath/BREATH})`
       if(rifle)walk.brace(rifle.update(camera,dt,walk.shoulderAim,walk.shoulderSide,true,reduced.matches,walk.sightBlend))
       if(done&&remaining<=0){finish();return}
+      if(lost&&(ending-=dt)<=0){leave();return}
       guidePlayer()
       for(let i=reactions.length-1;i>=0;i--){
         const r=reactions[i]!

@@ -619,8 +619,14 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   // Retain the original traversal and camera rig at the safe entry point.
   // The temporary walk shares the rendered character, never a second actor.
-  function beginAttempt(){
+  /** `here` goes on with the same walker, on whatever floor they stand (SL_52). Then nothing takes them back. */
+  function beginAttempt(here=false){
     if(!player||!rig||player.airborne||ride.riding||pause.open)throw Error('Unsafe entry')
+    if(here)return ()=>{
+      if(!player)return
+      resetSight()
+      changed=true
+    }
     const previous=player,view=rig
     const next=createTraversal(estimates.bays,estimates.floor,player.feet)
     const own=encounter?.obstacles??[]
