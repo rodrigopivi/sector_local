@@ -55,7 +55,7 @@ try{
  const scopeUp=async()=>{await press('g','.view-aim');await wait(600);if(!touch){if(!await p.evaluate(()=>!!document.pointerLockElement)){await p.mouse.click(640,360);await wait(300)}await p.mouse.wheel(0,-500)}else await p.locator('.view-zoom').tap()}
  // SL_52. A miss and a person both lose the job. The player goes on from where they stand.
  async function lost(what){await wait(900);log(what,await p.getAttribute('.clean-plaza','data-state'),await text());await shot('lost-'+what);const f=(await st()).f;await wait(2200);log(what,await p.getAttribute('.clean-plaza','data-state'),await text());await shot('retry-'+what)
-  await fire().catch(()=>{});await press('e','.accept');await wait(500);const g=(await st()).f;log('again',await p.getAttribute('.clean-plaza','data-state'),await text(),'moved',Math.hypot(f[0]-g[0],f[1]-g[1],f[2]-g[2]).toFixed(2));await scopeUp()}
+  await press('e','.accept');await wait(500);const g=(await st()).f;log('again',await p.getAttribute('.clean-plaza','data-state'),await text(),'moved',Math.hypot(f[0]-g[0],f[1]-g[1],f[2]-g[2]).toFixed(2));await scopeUp()}
  if(process.env.LOSE){
   await look(8,.05,3,.01);await fire();await lost('miss')
   let done=false;for(let k=0;k<12&&!done;k++){
@@ -70,8 +70,8 @@ try{
   if(process.env.ONE&&list[0][3]!==0){await wait(300);continue}
   const [x,y,z]=list[0],{c}=await st(),r=Math.hypot(x-c[0],c[1]-y,z-c[2]),drop=0
   if(!touch)await p.keyboard.down('Shift')
-  const on=await look(x,y+.14+drop,z,.0016,8)
-  if(on||touch){touch?await p.locator('.shoot').tap():(await p.mouse.down(),await p.mouse.up());shots++;if(shots===1){await wait(60);await shot('7-shot')}await wait(700);if(shots<4)await shot('8-after'+shots);const T=await text();if(/Fallaste|Por poco/.test(T))miss[list[0][3]]=(miss[list[0][3]]??0)+1;log(shots,r.toFixed(0)+'m',T)}
+  const on=await look(x,y+.14+drop,z,touch?.0026:.0016,touch?14:8)
+  if(on){touch?await p.locator('.shoot').tap():(await p.mouse.down(),await p.mouse.up());shots++;if(shots===1){await wait(60);await shot('7-shot')}await wait(700);if(shots<4)await shot('8-after'+shots);const T=await text();if(/Fallaste|Por poco/.test(T))miss[list[0][3]]=(miss[list[0][3]]??0)+1;log(shots,r.toFixed(0)+'m',T)}
   if(!touch)await p.keyboard.up('Shift')
   await wait(on?850:50)}
  await wait(400);await shot('9-end');log(await text());await wait(2800);log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
