@@ -49,6 +49,8 @@ export function chasePace(distance:number,gap:number,level:Level='normal',shaken
 export const STUMBLE={free:.75,miss:.65,pace:.3}
 /** Metres from which a catch that fails is a miss. */
 const LUNGE=6
+/** Metres beyond the reach in which a key counts for .3 seconds more, because he moves while the finger does. */
+const NEARLY=1.1
 const turn=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 
 function handbag(){
@@ -205,7 +207,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   function grapple(dt:number){
     const {shaken,distance,loose}=chase!.read()
     if(shaken>freed){freed=shaken;tripped=STUMBLE.free;missed=press=0;draw()}
-    else if(press>0&&step==='chase'&&level!=='easy'&&tripped<=0&&loose<=0&&distance>HEAD_START&&gap()<LUNGE&&!within()){tripped=missed=STUMBLE.miss;press=0;draw()}
+    else if(press>0&&step==='chase'&&level!=='easy'&&tripped<=0&&loose<=0&&distance>HEAD_START&&gap()<LUNGE&&gap()>levels[level].reach+NEARLY){tripped=missed=STUMBLE.miss;press=0;draw()}
     tripped-=dt;missed=Math.max(-1.6,missed-dt);tipped-=dt
     walk.stumble(step==='chase'&&tripped>0?STUMBLE.pace:1)
     // The arm that had him, or had nothing.

@@ -24,7 +24,7 @@ try{
   const want=new Set();if(z>.38)want.add('w');if(z<-.38)want.add('s');if(x>.38)want.add('d');if(x<-.38)want.add('a');if(sprint)want.add('Shift')
   for(const k of held)if(!want.has(k))await p.keyboard.up(k);for(const k of want)if(!held.has(k))await p.keyboard.down(k);held=want}
  async function stop(){if(stick){await touchTo('touchEnd');stick=false}for(const k of held)await p.keyboard.up(k);held=new Set()}
- const jump=async()=>{if(!touch){await p.keyboard.press('Space');return}const q=await p.locator('.jump').boundingBox();const cx=box.x+box.width/2,cy=box.y+box.height/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx,y:cy-60,id:1},{x:q.x+q.width/2,y:q.y+q.height/2,id:2}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[{x:cx,y:cy-60,id:1}]})}
+ const jump=async()=>{if(!touch){await p.keyboard.press('Space');return}const q=await p.locator('.jump').boundingBox();const cx=box.x+box.width/2,cy=box.y+box.height/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx,y:cy-60,id:1},{x:q.x+q.width/2,y:q.y+q.height/2,id:2}]});await wait(40);await touchTo('touchEnd');stick=false}
  const st=()=>p.evaluate(()=>{const g=window.__game,e=g.camera.matrixWorld.elements,q=g.residents.guests[1];return {f:JSON.parse(document.querySelector('.walk-toggle').dataset.feet),d:[-e[8],-e[10]],t:[q.x,q.z],speed:q.speed,can:document.querySelector('.takedown .shoot').matches('.ready:not([hidden])'),crates:(g.scene.getObjectByName('Crates')?.children??[]).map(c=>[c.position.x,c.position.z,c.position.y])}})
  if(process.env.LOSE){await press('e','.accept');const t=Date.now();let k=0
   while(await state()==='active'&&Date.now()-t<75000){await wait(1000);if(++k===8)await shot('0-idle')}
@@ -46,7 +46,7 @@ try{
   // SL_50. Over the crates.
   const hop=crates.some(([cx,cz,cy])=>{const u=cx-f[0],v=cz-f[2],a=(u*dx+v*dz)/l;return a>0&&a<2&&Math.abs(u*dz-v*dx)/l<.7&&cy-f[1]<.3})
   if(hop&&Date.now()-leapt>900&&process.env.JUMP!=='0'){leapt=Date.now();jumps++;await jump();if(jumps<4){await wait(260);await shot('jump'+jumps)}}
-  if(++n%45===0&&shots<5){log(await text(),'feet',f.map(v=>v.toFixed(1)).join());await shot('4-chase'+shots++)}await wait(15)}
+  if(process.env.TRACE&&n%25===24&&free>1)log('at',f.map(v=>v.toFixed(1)).join(),'aim',x.toFixed(1),z.toFixed(1),'thief',t.map(v=>v.toFixed(1)).join(),'d',d.map(v=>v.toFixed(2)).join(),'crates',crates.map(c=>Math.hypot(c[0]-f[0],c[1]-f[2]).toFixed(1)).join(' '));if(process.env.TRACE&&free>1&&n%150===149)await shot('trace'+n);if(++n%45===0&&shots<5){log(await text(),'feet',f.map(v=>v.toFixed(1)).join());await shot('4-chase'+shots++)}await wait(15)}
  await stop();log('jumps',jumps,'broke free',free);log('caught after',((Date.now()-begun)/1000).toFixed(1)+' s',await text());await wait(500);await shot('5-stopped')
  for(let k=0;k<60&&(await st()).can===false;k++){const {f,d,t}=await st(),dx=t[0]-f[0],dz=t[1]-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d);await go((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);await wait(30)}
  await stop();await press('e','.shoot');await wait(300);log(await text());await shot('6-recovered');await wait(3200);log(await state(),await text(),(await st()).f.map(v=>v.toFixed(1)).join());await shot('7-done')
