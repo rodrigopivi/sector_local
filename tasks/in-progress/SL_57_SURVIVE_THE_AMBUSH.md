@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_56
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa, src/walk.ts, src/lighting.ts, tests, tasks/evidence/SL_57, content/scenarios/arequipa.json, content/cities/arequipa/profiles/campaign.json, GAME_DESIGN_PLAN.md
 Blocked by: none
 
