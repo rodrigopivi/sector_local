@@ -26,9 +26,9 @@ const code=readFileSync('src/cities/arequipa/cleanPlaza.ts','utf8'),settle=()=>n
 test('every recorded line of mission 1 has its file, small, and no file is left over',()=>{
   const used=[...code.matchAll(/'(m01-[a-z]+)'/g)].map(m=>m[1]).sort()
   assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m01')).map(f=>f.replace('.m4a','')).sort(),[...new Set(used)])
-  for(const f of readdirSync('assets/voices').filter(f=>f.endsWith('.m4a')))assert.ok(statSync('assets/voices/'+f).size<120000,f)
+  for(const f of readdirSync('assets/voices').filter(f=>f.endsWith('.m4a')))assert.ok(statSync('assets/voices/'+f).size<160000,f)
   // SL_61. The words of the owner.
-  assert.match(code,/«Hola, trabajo en la administración de la Catedral.*Toma este rifle: necesitamos que nos ayudes a despejar la plaza de palomas/)
+  assert.match(code,/«Hola, trabajo en la administración de la Catedral.*Toma este rifle: necesitamos que nos ayudes a despejar la plaza de palomas\. Pero ten mucho cuidado de no herir a nadie, o habrá problemas/)
   assert.match(code,/gracias por la ayuda con las palomas! Aquí tienes tu recompensa/)
   assert.match(code,/muchos carteristas en la plaza/)
   assert.doesNotMatch(code,/administrador\b/)

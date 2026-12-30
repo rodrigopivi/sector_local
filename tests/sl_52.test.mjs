@@ -30,6 +30,6 @@ test('after a loss the player is back where they took the job, and only there ta
 test('every shot that is not a bird loses the job, and nothing marks the pigeons (SL_52)',()=>{
   assert.match(code,/if\(hit\.kind==='gone'\)\{lose\('miss'\);return\}/)
   assert.match(code,/lose\(hit\.kind==='person'\?'person':'miss'\)/)
-  assert.match(code,/si fallas un tiro o le das a una persona, pierdes la misión y empiezas de cero/)
+  assert.match(code,/Si fallas un tiro o le das a una persona, pierdes y empiezas de cero/)
   assert.doesNotMatch(code,/«Palomas»|marks/)
 })
