@@ -14,7 +14,8 @@ import type {openingSession} from './opening'
 import type {Preparation} from 'gen-core'
 import {FLOCKS,flockObjective,rules} from './flock'
 import {gun,pellet,ranged,solids,startled,type Person} from './pellets'
-import {next,onGallery,pillar,way,tooHigh} from './gallery'
+import {voices} from '../../voices'
+import {back,next,onGallery,pillar,way,tooHigh} from './gallery'
 
 export type PlazaHost={
   camera:PerspectiveCamera,scene:Scene,residents:ReturnType<typeof pedestrians>,
@@ -23,6 +24,11 @@ export type PlazaHost={
 
 const admin={id:'admin',x:-1.25,z:33.2,yaw:-2.55,top:0x914a2e}
 export const plazaObstacles=[{x:admin.x,z:admin.z,w:.27,d:.27,c:1,s:0,top:1.85}]
+/** SL_59. What she says at the end, one line for each key, with the recording of each. */
+export const thanks=()=>[
+  {voice:'m01-thanks',text:tr('¡Hey, gracias por la ayuda con las palomas! Aquí tienes tu recompensa.','Hey, thank you for the help with the pigeons! Here is your reward.')},
+  {voice:'m01-next',text:tr('Oye, últimamente hay muchos carteristas en la plaza. Cerca de la pileta hay una turista: ve a ayudarla, por favor.','Listen, there are many pickpockets in the plaza lately. Near the fountain there is a tourist: go and help her, please.')},
+]
 /** What the next mission says first about the one just finished. */
 export type News=()=>{title:string,text:string}
 /** The scope goes from about 4 to 14 times. */
@@ -104,7 +110,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   preparation.defer(()=>{screenLost.dispose();walk.stumble()})
   const why=()=>lost==='person'?tr('Le diste a una persona.','You hit a person.'):tr('Fallaste el tiro.','You missed the shot.')
   function announce(){
-    screenLost.show(why(),tr('La misión empieza otra vez desde el principio, con el administrador de la plaza.','The mission begins again from the start, with the administrator of the plaza.'),touch.matches?'':'E · ')
+    screenLost.show(why(),tr('La misión empieza otra vez desde el principio, con la administradora de la plaza.','The mission begins again from the start, with the administrator of the plaza.'),touch.matches?'':'E · ')
     hud.hidden=true
   }
   function restart(){
@@ -135,6 +141,10 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     people.push({id:'admin',x:admin.x,y:PAVING,z:admin.z,height:1.72,sheltered:false})
     return people
   }
+  const voice=voices()
+  preparation.defer(voice.dispose)
+  /** After the last pigeon: the way back to her, then her words. */
+  let closing:'back'|'talk'|undefined,said=0,spoken=0,greeted=false
   const posted=()=>!!walk.feet&&onGallery(walk.feet)
   const controls=()=>({area:posted()?'plaza.flock':'outside',paused:walk.paused,cinematic:false,
     aim:walk.shoulderAim?'ots' as const:'third' as const,touch:touch.matches,reducedMotion:reduced.matches,
@@ -151,6 +161,13 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   }
   function leave(toStart=false){
     if(over)return
+    // The job is done and saved. Whoever leaves the walk now finds her again, with the same words.
+    if(closing){
+      voice.stop()
+      if(closing==='talk')walk.lead()
+      closing='back'
+      return
+    }
     queued=false
     walk.sway(0,0)
     rifle?.dispose()
@@ -163,9 +180,9 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     actor?.reset()
     draw()
   }
-  /** M01 is complete. The last pigeons fly off, the plaza stays clear, and the next mission takes over. */
+  /** M01 is complete. The last pigeons fly off, the plaza stays clear, and the player goes back to her (SL_59). */
   function finish(){
-    over=true
+    closing='back'
     queued=false
     shot=undefined
     streak.visible=false
@@ -173,11 +190,36 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     walk.sway(0,0)
     rifle?.dispose()
     rifle=undefined
+    session.leave()
+    document.body.classList.remove('opening-active','scoped')
+    voice.prepare(...thanks().map(l=>l.voice))
+    draw()
+  }
+  /** She is face to face with the player. */
+  function speak(){
+    closing='talk'
+    said=spoken=0
+    const {x,z}=walk.feet!,l=Math.hypot(x-admin.x,z-admin.z)||1,far=Math.max(1.15,Math.min(1.7,l))
+    walk.lead({x:admin.x+(x-admin.x)/l*far,z:admin.z+(z-admin.z)/l*far,face:admin})
+    actor?.greet()
+    voice.say(thanks()[0]!.voice)
+    draw()
+  }
+  function goOn(){
+    spoken=0
+    const line=thanks()[++said]
+    if(line){voice.say(line.voice);draw();return}
+    voice.stop()
+    walk.lead()
+    part()
+  }
+  /** The next mission takes over. */
+  function part(){
+    over=true
+    closing=undefined
     hud.hidden=true
     pin.update(undefined)
     guidePin.update(undefined)
-    session.leave()
-    document.body.classList.remove('opening-active','scoped')
     const r=result!
     onward(()=>({title:tr('Plaza despejada','Plaza cleared'),
       text:r.wanted+tr(' palomas sin fallar · ',' pigeons without a miss · ')+clock(r.time)+' · '+
@@ -194,7 +236,8 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     breath=BREATH
   }
   function start(){
-    if(screenLost.shown||!session.near()||session.active||done||!actor||!residents.ready)return false
+    if(screenLost.shown||!session.near()||session.active||done||closing||!actor||!residents.ready)return false
+    voice.stop()
     try{
       if(!session.enter(touch.matches,reduced.matches))return false
       // Down here the plaza is what the player walks against. Upstairs the pellets still need it.
@@ -312,9 +355,9 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     if(over)return
     const active=session.active,near=session.near()
     const ready=!!actor&&residents.ready
-    const state=active?'active':declined||!near?'away':'offer'
+    const state=closing?'closing':active?'active':declined||!near?'away':'offer'
     const stats=job?.task.stats
-    const signature=[state,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,lost,screenLost.shown,walk.aiming,posted(),
+    const signature=[state,closing,said,near,ready,guide,feedback,stats?.hits,stats?.shots,stats?.panicked,failed,done,lost,screenLost.shown,walk.aiming,posted(),
       walk.onFoot,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
     if(signature===last)return
     last=signature
@@ -323,24 +366,26 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     hud.dataset.state=state
     hud.hidden=!walk.feet||screenLost.shown
     const key=touch.matches?'':'E · '
-    accept.disabled=!near||!ready
-    decline.hidden=state==='away'
+    accept.disabled=!closing&&(!near||!ready)
+    decline.hidden=state==='away'||!!closing
     decline.textContent=active?(touch.matches?'':'Q · ')+tr('Salir','Leave'):tr('Ahora no','Not now')
-    accept.hidden=active
-    accept.textContent=key+(state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
+    accept.hidden=active||closing==='back'
+    hud.classList.toggle('talking',closing==='talk')
+    accept.textContent=key+(closing?tr('Seguir','Go on'):state==='away'?tr('Hablar','Talk'):tr('Aceptar el trabajo','Take the job'))
     fire.disabled=!walk.aiming||!posted()
     fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
     label.textContent=tr('Misión 1','Mission 1')+'  /  '+(active&&stats?
       (stats.panicked?tr('⚠ Sin bono','⚠ No bonus'):tr('Bono limpio ✓','Clean bonus ✓')):
       (replay?tr('Repetición','Replay'):tr('Plaza de Armas','Plaza de Armas'))+'  ·  '+save)
-    title.textContent=lost?tr('Misión perdida','Mission lost'):done?tr('Plaza despejada','Plaza cleared'):active&&stats?
+    title.textContent=closing==='talk'?tr('Administradora','Administrator'):lost?tr('Misión perdida','Mission lost'):done?tr('Plaza despejada','Plaza cleared'):active&&stats?
       tr('Palomas','Pigeons')+' '+stats.hits+' / '+stats.wanted:tr('Operación Plaza Limpia','Operation Clean Plaza')
-    hint.textContent=lost?why():active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
+    hint.textContent=closing==='talk'?tr('«','“')+thanks()[said]!.text+tr('»','”'):closing?tr('Vuelve con la administradora: tiene tu recompensa. Sigue el punto amarillo.','Go back to the administrator: she has your reward. Follow the yellow dot.'):lost?why():active?done?feedback:guide:failed?tr('No se pudo iniciar','Could not start'):!ready?tr('Esperando al personal de la plaza','Waiting for plaza staff'):
       state==='away'?tr('Administración · Sendero sur','Administrator · South path')+' · '+Math.ceil(session.distance())+' m':
       tr('«Trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. ¿Me ayudas a despejar la plaza?»','“I work for the Cathedral. The pigeons soil and damage its sillar walls. Will you help me clear the plaza?”')
     // Who asks and why stands above. Here is what to do, in order, and what it pays.
-    intro.hidden=state!=='offer'||!ready||failed
-    if(!intro.hidden){
+    intro.hidden=closing?closing!=='talk'||said>0:state!=='offer'||!ready||failed
+    if(closing)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Recibes: rifle de aire y efectivo','You receive: air rifle and cash')+(bonus?tr(' + bono limpio',' + clean bonus'):'')+'.')+'</p>'
+    else if(!intro.hidden){
       const steps=[
         tr('Sube al segundo piso del portal que está detrás de ti. Sigue la marca amarilla.','Go up to the second floor of the portal behind you. Follow the yellow mark.'),
         touch.matches?tr('Toca Apuntar, pon la cruz sobre una paloma y toca Disparar.','Tap Aim, put the cross on a pigeon and tap Shoot.'):
@@ -354,12 +399,14 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   function interact(){
     if(walk.paused||!walk.feet||preparation.signal.aborted)return false
     if(screenLost.shown){restart();return true}
-    if(session.active)return false
+    if(closing==='talk'){goOn();return true}
+    if(closing||session.active)return false
     if(declined&&session.near()){declined=false;draw();return true}
     return start()
   }
   function cancel(){
     if(walk.paused||done||lost)return
+    voice.stop()
     if(session.active)leave()
     else{declined=true;draw()}
   }
@@ -405,16 +452,33 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       return
     }
     if(screenLost.shown&&!walk.feet)restart()
-    pin.update(walk.feet,done||walk.paused||screenLost.shown)
-    guidePin.update(walk.feet,!job||done||walk.paused)
+    const down=closing==='back'&&walk.feet?back(walk.feet):undefined
+    if(down){
+      route.anchor=down
+      route.active=false
+      route.label=down===way.stairs?tr('Baja a la plaza','Down to the plaza'):tr('Escalera','Stairs')
+    }
+    pin.update(walk.feet,done&&closing!=='back'||!!down||walk.paused||screenLost.shown)
+    guidePin.update(walk.feet,!down&&(!job||done)||walk.paused)
     hud.hidden=!walk.feet||screenLost.shown
     if(actor)actor.root.visible=!!walk.feet
     if(walk.paused||!walk.feet){queued=false;return}
     stage()
+    if(closing==='back'&&actor&&session.near())speak()
+    // Without a key she goes on once she has finished, and after the time to read.
+    else if(closing==='talk'&&!walk.leading&&(spoken+=dt)>Math.max(4,thanks()[said]!.text.length*.075)&&(!voice.heard||spoken>20)){
+      goOn()
+      if(over)return
+    }
+    // Her offer is heard once each time that the player comes to her.
+    const offers=session.near()&&!session.active&&!closing&&!declined&&!screenLost.shown&&!!actor&&residents.ready
+    if(offers&&!greeted){greeted=true;voice.say('m01-offer')}
+    else if(greeted&&!closing&&session.distance()>4){greeted=false;voice.stop()}
     actor?.attend(session.near()?walk.feet:null)
     actor?.update(dt)
     flecks.update(dt)
-    if(job){
+    if(job&&closing)job.flock.update(dt,nearby)
+    else if(job){
       const {flock,task}=job
       flock.update(dt,nearby)
       remaining-=dt

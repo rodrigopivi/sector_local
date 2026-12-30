@@ -1,3 +1,4 @@
+import {holdVoices,hush} from '../../voices'
 import {loading,fallback} from '../../loading'
 import {pixelCap,qualityPolicy,pavingStream} from '../../quality'
 import {detailFor} from '../../houseParts'
@@ -157,7 +158,7 @@ async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,
     lighting.render(true)
   },(dx,dy)=>walk.orbit(dx,dy))
   const audio=ambience(cathedral.world(-23,0))
-  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>applySettings(),audio.pause,spawn,import.meta.env.DEV?()=>{jumpQueued=true}:undefined)
+  const walk=setupWalk(scene,camera,restoreTour,()=>updateDetail(camera),()=>lighting.render(true),()=>applySettings(),value=>{audio.pause(value);holdVoices(value)},spawn,import.meta.env.DEV?()=>{jumpQueued=true}:undefined)
   // Let the player's texture requests progress during the existing paint
   // opportunity, before compiling the character for the first time.
   await stage(7)
@@ -395,7 +396,7 @@ async function start({renderer,status,spawn,params}:CityContext,{walk:beginWalk,
       const {x,z}=walk.feet??camera.position
       const local=cathedral.local({x,z}),axes=camera.matrixWorld.elements
       audio.update({x,z,rightX:axes[0],rightZ:axes[2],inside:insideNave(local.x,local.z),
-        rain:rainLevel(x,z)},session?.birds??flocks.birds,walk.volume)
+        rain:rainLevel(x,z)},session?.birds??flocks.birds,walk.volume*hush())
     }
   }
   // Development only (QA_04). Vite replaces DEV with false in production and drops this block.

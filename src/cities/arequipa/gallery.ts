@@ -26,6 +26,16 @@ export const pillar=(b:{x:number,z:number,w:number})=>{
 }
 /** The stairs go on to the roof. Is somebody already higher than the gallery? */
 export const tooHigh=(p:Point)=>p.y>up+.6
+/** SL_59. The way back down to the plaza, or undefined once the player is out of the portal. */
+export function back(p:Point){
+  const q=edge.local(p),behind=q.z<-4.7
+  if(p.y>floor-.2){
+    if(!behind&&Math.abs(q.x-stair.x)>stair.lane/2+.1)return way.arcade
+    const down=behind&&Math.abs(q.x-stair.x+stair.lane)<stair.lane/2+.1
+    return down||Math.hypot(p.x-way.landing.x,p.z-way.landing.z)<1.2?way.stairs:way.landing
+  }
+  return behind||p.y>.7?way.stairs:undefined
+}
 /** Next place to walk to, or undefined at the railing. */
 export function next(p:Point){
   if(onGallery(p))return undefined
