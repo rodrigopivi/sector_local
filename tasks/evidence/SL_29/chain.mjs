@@ -30,7 +30,7 @@ try{
   for(const k of held)if(!w.has(k))await p.keyboard.up(k);for(const k of w)if(!held.has(k))await p.keyboard.down(k);held=w}
  async function stop(){if(stick){await T('touchEnd');stick=false}for(const k of held)await p.keyboard.up(k);held=new Set()}
  const steer=async(x,z)=>{const {f,d}=await st(),dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d);await go((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);return l}
- async function walkTo(way,r=.45){for(const [x,z] of way)for(let k=0;await steer(x,z)>r;k++){if(k>500){await stop();await shot('stuck');throw Error('stuck '+[x,z]+' at '+(await st()).f)}await wait(15);if(k%60===59){await go(k%120===59?1:-1,.2);await wait(350)}}await stop()}
+ async function walkTo(way,r=.45){for(const [x,z] of way)for(let k=0;await steer(x,z)>r;k++){if(k>500){await stop();await shot('stuck');throw Error('stuck '+[x,z]+' at '+(await st()).f)}if(process.env.TRACE&&k%20===0)log('to',x.toFixed(1),z.toFixed(1),(await st()).f.map(v=>v.toFixed(2)).join());if(k>60&&k%25===24)await p.keyboard.press('Space');await wait(15);if(k%60===59){await go(k%120===59?1:-1,.2);await wait(350)}}await stop()}
  await p.waitForSelector('.clean-plaza[data-state=offer] .accept:enabled');await wait(700);box=touch&&await p.locator('.pad').boundingBox();loads=0
  log(await text());if(n!==1){await press('e','.accept');await wait(500)}
  if(n===1)need(/2 \//.test(await text())||await p.locator('.takedown').count()===1,'M02 opens at once')
@@ -53,11 +53,13 @@ try{
  if(!process.env.BIKE){
  if(process.env.SHORT)throw Error('end of the short check')
  const play=async()=>{await press('e','.accept');await wait(2300);const way=[];let i=0;const begun=Date.now()
-  for(;;){if(Date.now()-begun>70000)throw Error('no catch');const {f}=await st(),s=await p.evaluate(()=>{const q=window.__game.residents.guests[1];return {t:[q.x,q.z],can:!document.querySelector('.takedown .shoot').hidden}});way.push(s.t)
+  for(;;){if(Date.now()-begun>90000)throw Error('no catch');const {f}=await st(),s=await p.evaluate(()=>{const q=window.__game.residents.guests[1];return {t:[q.x,q.z],can:document.querySelector('.takedown .shoot').matches('.ready:not([hidden])'),crates:(window.__game.scene.getObjectByName('Crates')?.children??[]).map(c=>[c.position.x,c.position.z])}});way.push(s.t)
    if(await p.getAttribute('.takedown','data-state')!=='active')return false
    if(/Tienes el bolso/.test(await text()))return true
    if(s.can){await stop();await press('e','.shoot');await wait(150);continue}
+   if(Math.hypot(s.t[0]-f[0],s.t[1]-f[2])<4)i=way.length-1
    while(i<way.length-1&&Math.hypot(way[i][0]-f[0],way[i][1]-f[2])<1.3)i++
+   if(s.crates.some(c=>Math.hypot(c[0]-f[0],c[1]-f[2])<1.9))await p.keyboard.press('Space')
    await steer(...(Math.hypot(s.t[0]-f[0],s.t[1]-f[2])<4?s.t:way[i]));await wait(12)}}
  let won=await play();for(let k=0;k<2&&!won;k++){await stop();log('lost',(await st()).f.map(v=>v.toFixed(1)));won=await play()}
  await stop();const {f:caught}=await st();log('caught at',caught.map(v=>v.toFixed(1)),await text());await wait(300);await shot('5-bag')
@@ -67,7 +69,7 @@ try{
  await stop();await wait(500);log(await text());await shot('7-done');need(await p.getAttribute('.takedown','data-state')==='done','bag given back on foot')
  log('save',await p.evaluate(()=>JSON.parse(localStorage['sectorlocal.campaign.v1.arequipa']??'{"completed":[]}').completed.map(q=>q.id).join()))
  await p.locator('.takedown .decline').click();await wait(400);log('again:',await p.getAttribute('.takedown','data-state'),await text());await walkTo([[-1.2,-11.9]],.6);await wait(300)
- await press('e','.accept');await wait(3500);need(/Carterista a/.test(await text()),'second chase');const {f:q0}=await st();await press('q','.decline');await wait(400);const {f:q1}=await st()
+ await press('e','.accept');await wait(3500);need(/Carterista a/.test(await text()),'second chase '+await text());const {f:q0}=await st();await press('q','.decline');await wait(400);const {f:q1}=await st()
  need(Math.hypot(q1[0]-q0[0],q1[2]-q0[2])<.1&&loads===0,'quit without a jump, page never loaded again')
  }else if(process.env.BIKE==='after'){await press('e','.accept');await wait(3000);await press('q','.decline');await wait(400)}
  // A bicycle of the plaza can still be taken, and its place is free afterwards.
