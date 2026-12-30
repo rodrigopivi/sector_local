@@ -12,7 +12,7 @@ try{
  if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  const {cityId,version,seed}=data,completed=data.missions.slice(0,2).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}))
  await c.addInitScript(([k,v,en])=>{if(!localStorage.getItem(k))localStorage.setItem(k,v);localStorage.setItem('apu.walk.v1',JSON.stringify({language:en?'en':'es'}))},['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed}),en])
- const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(q.type()==='error'||/M03/.test(q.text()))log(q.text().slice(0,300))})
+ await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(q.type()==='error'||/M03/.test(q.text()))log(q.text().slice(0,300))})
  await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?walkAudit&quality=${touch?'low':'high'}`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:`${out}${name}-${n}.jpg`,type:'jpeg',quality:80})
  const card=()=>p.locator('.invitation .brief').innerText().then(t=>t.replace(/\n+/g,' | ')),offer=()=>p.locator('.ring-ui .offer').innerText().then(t=>t.replace(/\n+/g,' | '))
@@ -32,7 +32,10 @@ try{
  else await p.evaluate(()=>Object.assign(window.__game.walk.feet,{x:3,y:.035,z:-120.7}))
  await to([10.5,-122.4]);await wait(500);log('door',await card(),await pin(),'offer:',await p.locator('.walk-hud').innerText().catch(()=>''));await shot('2-door')
  await wait(900);await shot('3-open');await to([10.5,-127.2],[10.9,-130.2]);await wait(700);log('bar',(await st()).f.map(v=>v.toFixed(2)).join())
- await p.waitForSelector('.ring-ui .go:enabled');for(let k=0;k<4;k++){log(await offer());await wait(500);await shot('4-word'+k);if(k<3)await press('.ring-ui .go');await wait(300)}
+ await p.waitForSelector('.ring-ui .go:enabled');const voice=()=>p.evaluate(()=>window.__said.map(a=>[a.src.match(/m03-beto-\d/)?.[0],a.paused,+a.currentTime.toFixed(1)]))
+ for(let k=0;k<4;k++){log(await offer());await wait(700);if(!en){const v=await voice(),on=v.filter(a=>!a[1]);log('voice',JSON.stringify(v));assert.deepEqual(on.map(a=>a[0]),k<3?['m03-beto-'+(k+1)]:[])}else assert.equal((await voice()).length,0);
+  if(k===1&&!en){await (touch?p.locator('.walk-hud .pause').tap():p.keyboard.press('p'));await wait(300);assert.ok((await voice()).every(a=>a[1]),'silent in the pause');await p.locator('.walk-pause button').first().click();await wait(500);assert.ok((await voice()).some(a=>!a[1]),'goes on after the pause')}
+await wait(500);await shot('4-word'+k);if(k<3)await press('.ring-ui .go');await wait(300)}
  const before=(await st()).f;await press('.ring-ui .go');await p.waitForFunction(()=>document.querySelector('.ring-ui').dataset.phase==='fight');await shot('5-ring')
  if(touch){await p.locator('.ring-ui .pause').tap();await p.locator('.ring-ui .out').tap()}else await p.keyboard.press('q')
  await wait(900);const after=(await st()).f;log('left at',after.map(v=>v.toFixed(2)).join(),await p.locator('.ring-ui').isVisible());assert.ok(Math.hypot(after[0]-before[0],after[2]-before[2])<.1&&Math.abs(after[1]-.035)<.02);await shot('6-back')

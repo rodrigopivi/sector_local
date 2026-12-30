@@ -1,3 +1,4 @@
+import {voices} from '../../../voices'
 import {success} from '../../../success'
 import type {Preparation} from 'gen-core'
 import type {WebGPURenderer} from 'three/webgpu'
@@ -9,7 +10,7 @@ import type {setupWalk} from '../../../walk'
 import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
 import {waypoint} from '../waypoint'
-import {invitation,words} from '../invitation'
+import {invitation,recordings,words} from '../invitation'
 import {arena} from './arena'
 import {sounds} from './sounds'
 import './ring.css'
@@ -243,9 +244,23 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   const blocks=[...obstacles,beto.block]
   scope.defer(walk.install({spawn:{x:-1.5,z:-12},obstacles:blocks,interact,prompt:()=>'',cameraAccess:()=>'none',onFootOnly:()=>session.active,leave}))
   scope.defer(()=>{leave();el.remove()})
+  // SL_64. His words are heard as long as the card shows them.
+  const voice=voices()
+  scope.defer(voice.dispose)
+  let heard=''
+  function speak(){
+    if(walk.paused&&walk.feet)return
+    const line=walk.feet&&!stage&&!away&&!over()&&session.near()&&ready()?recordings[said]??'':''
+    if(line===heard)return
+    if(heard)voice.stop()
+    else voice.prepare(...recordings)
+    heard=line
+    if(line)voice.say(line)
+  }
   let passed=false
   function update(dt:number){
     beto.update(dt)
+    speak()
     // Won, and out of the ring: the next mission begins.
     if(!passed&&over()&&walk.feet&&onward){passed=true;pin.update(undefined);el.hidden=true;onward(blocks)}
     if(passed)return

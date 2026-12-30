@@ -23,6 +23,9 @@ export const words=():readonly string[]=>[
   tr('«Escucha bien: cúbrete cuando ataquen y responde enseguida. Si pierdes, te levantas y peleas otra vez contra el mismo. Aquí tienes los golpes.»','“Listen well: guard when they attack and strike right back. If you lose, you get up and fight the same one again. Here are the moves.”'),
 ]
 
+/** SL_64. The recording of each line. */
+export const recordings=['m03-beto-1','m03-beto-2','m03-beto-3'] as const
+
 /** Don Beto and the card that leads to him. `busy` hides the card: in the ring, or once it is won. */
 export function invitation(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,scope:Preparation,busy:()=>boolean,reduced:()=>boolean){
   let beto:Resident|undefined,assets:ReturnType<typeof ownShared>|undefined,failed=false,greeted=false,opened=false
