@@ -1,5 +1,5 @@
 // Plays M02 with real input in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h).
-// MODE=desktop|phone [LEVEL=easy|normal|hard] [SPRINT=0] [WAIT=1] [LOSE=1: stand still first, then try again] [WANT=en] [LEAVE=1] [REPLAY=1] node play.mjs
+// SLIP=1: hold him once without the blow. MODE=desktop|phone [LEVEL=easy|normal|hard] [SPRINT=0] [WAIT=1] [LOSE=1: stand still first, then try again] [WANT=en] [LEAVE=1] [REPLAY=1] node play.mjs
 import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
 const touch=process.env.MODE==='phone',name=(touch?'phone':'desktop')+(process.env.LOSE?'-lose':'')+'-'+(process.env.LEVEL??'normal'),out='qa-output/play/',sprint=process.env.SPRINT!=='0';fs.mkdirSync(out,{recursive:true})
@@ -35,11 +35,11 @@ try{
   await press('e','.accept');await wait(3300);await p.keyboard.press('p');await wait(300);const a=await far();await wait(5000);const z=await far();await p.keyboard.press('p');await wait(250);log('pause',a,z,'after',await far(),await state())
   await press('q','.decline');await wait(400);await press('q','.decline');await wait(300);log('not now',await state(),await text());await press('e','.accept');await wait(300);log('asked again',await state())}
  await press('e','.accept');await wait(900);await shot('2-approach');log(await text());await wait(900);await shot('3-theft');log(await text())
- const begun=Date.now(),way=[];let i=0,n=0,shots=0,free=0,jumps=0,leapt=0
+ const begun=Date.now(),way=[];let i=0,n=0,shots=0,free=0,blows=0,slipped=false,jumps=0,leapt=0
  await wait(+(process.env.WAIT??.4)*1000)
  while(Date.now()-begun<80000){const {f,d,t,can,crates}=await st();way.push(t)
   if(await state()!=='active'){await stop();log('LOST',await text());await shot('5-lost');throw Error('lost')}
-  if(can){if(touch)await stop();await press('e','.shoot');await wait(140);const said=await text();if(/Recoge|Recoger|Lo tienes|Got him/i.test(said))break;if(/soltó|broke free/.test(said)){log('BROKE FREE',said,((Date.now()-begun)/1000).toFixed(1)+' s');await shot('free'+ ++free)}continue}
+  if(can){if(touch)await stop();await press('e','.shoot');await wait(140);const said=await text();if(/Lo agarraste|You have him/.test(said)){log('HOLDS HIM');await shot('hold');if(process.env.SLIP&&!slipped){slipped=true;await wait(5200);log('waited',await text())}else{await p.waitForSelector('.shoot.ready:not([hidden])');await press('e','.shoot');for(const t of [150,130,150,250,350]){await wait(t);await shot('blow'+t+'-'+(++blows))}await p.waitForFunction(()=>/no se levanta|staying down/.test(document.querySelector('.takedown .brief').textContent));break}continue}if(/soltó|broke free/.test(said)){log('BROKE FREE',said,((Date.now()-begun)/1000).toFixed(1)+' s');await shot('free'+ ++free)}continue}
   while(i<way.length-1&&Math.hypot(way[i][0]-f[0],way[i][1]-f[2])<1.3)i++
   if(Math.hypot(t[0]-f[0],t[1]-f[2])<4)i=way.length-1
   const near=Math.hypot(t[0]-f[0],t[1]-f[2])<4,[x,z]=near?t:way[i],dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d),fx=d[0]/h,fz=d[1]/h

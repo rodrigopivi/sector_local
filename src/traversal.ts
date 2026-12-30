@@ -67,6 +67,8 @@ export interface Threshold{
   /** Move the leaves clear of everyone. Returns whether they moved. */
   step(dt:number,people:readonly (Point&{radius:number})[]):boolean
   readonly moving:boolean
+  /** What was last asked of the door (SL_53). */
+  readonly open?:boolean
   /** For the ear: 0 in the street to 1 inside, how far the door is open, and where it is. */
   acoustics?(p:Point):{shelter:number,door:number,x:number,z:number}
   /** A shop window that can be looked through from inside, as a strip on the ground. */

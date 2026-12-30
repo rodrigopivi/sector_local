@@ -1,7 +1,7 @@
 // Plays M03 with real keys or taps: a loss and a second try, pause, three knockouts, the save, return and replay.
 // START=replay begins from a finished campaign and the replay address.
 // MODE=desktop|phone [LEVEL=easy|normal|hard] [OUT=folder] node tasks/evidence/SL_33/play.mjs
-import fs from 'node:fs';import assert from 'node:assert/strict';import {open,key} from './open.mjs'
+import fs from 'node:fs';import assert from 'node:assert/strict';import {open,bar,key} from './open.mjs'
 const again=process.env.START==='replay',touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out=process.env.OUT??'qa-output/play/';fs.mkdirSync(out,{recursive:true})
 const t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a);let code=0
 const {page,errors,close}=await open({touch,level:process.env.LEVEL??'normal',lang:touch?'en':'es',calm:touch,...again?{done:3,query:'&replay=M03'}:{}})
@@ -42,13 +42,14 @@ try{
   log('draws',await page.evaluate(()=>{const a=window.samples,d=a.slice(1).map((s,i)=>s[0]-a[i][0]).sort((x,y)=>x-y);return {n:a.length,median:+d[d.length>>1].toFixed(1),p99:+d[Math.floor(d.length*.99)].toFixed(1),submit:+(a.reduce((s,f)=>s+f[1],0)/a.length).toFixed(2)}}))
   const saved=await read();assert.deepEqual(saved[2].evidence,['round1','round2','round3']);
   // SL_36. Nothing marks a mission that is won: not in the plaza, not on the map, not after loading again.
-  const marked=()=>page.evaluate(async()=>{const {marks}=await import('/src/cities/arequipa/minimap.ts');return {map:marks.size,pin:!document.querySelector('.mission-pin').hidden,card:!document.querySelector('.ring-ui').hidden}})
-  const clear={map:0,pin:false,card:false},loaded=()=>page.waitForFunction(()=>document.querySelector('.ring-ui')&&document.querySelector('.mission-pin'))
-  assert.match(await page.locator('.ring-ui .offer p').innerText(),/no hay más misiones|No more missions/)
-  await press('e','.go');await page.waitForTimeout(700);await shot('return');assert.deepEqual(await marked(),clear)
+  const marked=()=>page.evaluate(async()=>{const {marks}=await import('/src/cities/arequipa/minimap.ts');return {map:marks.size,pin:!document.querySelector('.mission-pin').hidden,card:!(document.querySelector('.ring-ui')?.hidden??true)}})
+  // Since SL_40 the next mission has its own mark.
+  const clear={card:false},shown=async()=>({card:(await marked()).card}),loaded=()=>page.waitForFunction(()=>document.querySelector('.express')&&document.querySelector('.mission-pin'))
+  assert.match(await page.locator('.ring-ui .offer p').innerText(),/no hay más misiones|No more missions|otro trabajo|Another job/)
+  await press('e','.go');await page.waitForTimeout(700);await shot('return');assert.deepEqual(await shown(),clear)
   await page.keyboard.press('e');await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>document.body.classList.contains('in-ring')),false)
-  assert.ok(!page.url().includes('replay'));await page.reload();await loaded();await page.waitForTimeout(3000);assert.deepEqual(await marked(),clear);await shot('reload')
-  await page.goto(page.url()+'&replay=M03');await page.waitForSelector('.ring-ui .go:enabled');assert.deepEqual(await marked(),{map:1,pin:true,card:true})
+  assert.ok(!page.url().includes('replay'));await page.reload();await loaded();await page.waitForTimeout(3000);assert.deepEqual(await shown(),clear);await shot('reload')
+  await page.goto(page.url()+'&replay=M03');await bar(page);assert.deepEqual(await shown(),{card:true})
   assert.match(await page.locator('.ring-ui .go').innerText(),/Repetir|Replay/);await press('e','.go');await phase('fight');if(touch){await page.locator('.ring-ui .pause').tap();await page.locator('.ring-ui .out').tap()}else await page.keyboard.press('q')
-  await page.waitForTimeout(700);assert.deepEqual(await marked(),clear);assert.ok(!page.url().includes('replay'));assert.deepEqual(await read(),saved);assert.deepEqual(errors,[]);log('ok: save, return, replay, leave')
+  await page.waitForTimeout(700);assert.deepEqual(await shown(),clear);assert.ok(!page.url().includes('replay'));assert.deepEqual(await read(),saved);assert.deepEqual(errors,[]);log('ok: save, return, replay, leave')
 }catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{await close();process.exit(code)}

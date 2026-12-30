@@ -8,19 +8,22 @@ import type {setupWalk} from '../../../walk'
 import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
 import {waypoint} from '../waypoint'
+import {invitation,words} from '../invitation'
 import {arena} from './arena'
 import {sounds} from './sounds'
 import './ring.css'
 
 export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,
-  host:PlazaHost,scope:Preparation,obstacles:readonly Block[],asked=false,onward?:()=>void){
-  const {signal}=scope,{anchor,game,service}=session
+  host:PlazaHost,scope:Preparation,obstacles:readonly Block[],asked=false,onward?:(blocks:readonly Block[])=>void){
+  const {signal}=scope,{game,service}=session
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const pin=waypoint(host.scene,host.camera,session)
   scope.defer(pin.dispose)
   let stage:ReturnType<typeof arena>,run=bout(),paused=false,away=false,error=false,replay=false
   let sound:ReturnType<typeof sounds>
-  /** Won before, and nobody asked for it again: the plaza is free of it. */
+  /** Won before, and nobody asked for it again: the café is free of it. */
+  /** SL_53. Don Beto in the café, and how much he has said. After that the card of the ring opens at once. */
+  let said=0
   const over=()=>!stage&&!asked&&game.read().completed.some(m=>m.id==='M03')
   const el=document.createElement('section')
   el.className='ring-ui'
@@ -40,6 +43,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
     fury:find('.score '+k+' .fury'),armour:find('.score '+k+' .armour b'),combo:find('.combo'+k)}))
   const call=find('.call'),offer=find('.offer'),moves=find('dl')
   const ready=()=>host.residents.ready&&!!host.data()
+  const beto=invitation(walk,session,host,scope,()=>!!stage||over(),()=>reduced.matches)
   const key=(k:string)=>touch.matches?'':k+' · '
   const put=(node:Element,value:string)=>{if(node.textContent!==value)node.textContent=value}
   const width=(node:HTMLElement,share:number)=>{const v=`scaleX(${Math.max(0,share).toFixed(3)})`;if(node.style.transform!==v)node.style.transform=v}
@@ -71,27 +75,29 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
       if(el.hidden)return
       const again=active?replay:game.read().completed.some(m=>m.id==='M03')
       const saved=game.read().status==='saved'?tr('Guardado local','Saved locally'):tr('Solo sesión','Session only')
-      put(find('.offer small'),'M03  /  '+tr('Patio del centro · Noche','Downtown courtyard · Night'))
+      put(find('.offer small'),'M03  /  '+tr('Café del Pasaje de la Catedral','Café on Pasaje de la Catedral'))
+      const line=active?undefined:words()[said]
       put(find('h2'),paused?tr('Pausa','Paused'):won?tr('¡Campeón del patio!','Courtyard champion!'):
-        lost?tr('Te venció ','Beaten by ')+rival:tr('El cuadrilátero clandestino','The Underground Ring'))
+        lost?tr('Te venció ','Beaten by ')+rival:line?'Don Beto':tr('El cuadrilátero clandestino','The Underground Ring'))
       const tip={
         zurdo:tr('Solo usa los puños. Agáchate y levántalo con ','He only punches. Duck and lift him with ')+(touch.matches?'↓ + '+tr('Fuerte','Heavy'):'S + L')+'.',
         roca:tr('Es lento, pero rompe la guardia. No te cubras del golpe fuerte: salta atrás y castígalo.','He is slow, but he breaks guards. Do not block the heavy blow: hop back and punish it.'),
         rayo:tr('Barre los pies y ataca desde el aire. Cúbrete abajo de la barrida y arriba del salto.','He sweeps and strikes from the air. Guard low for the sweep and high for the jump.'),
       }[f.rival]!
-      put(find('.offer p'),error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
+      put(find('.offer p'),line??(error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
         won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste dinero y desbloqueaste el contraataque.','You earned cash and unlocked the melee counter.'))+' '+saved+'. '+(game.read().completed.some(m=>m.id==='M04')?tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.'):tr('En la plaza te espera otro trabajo.','Another job is waiting in the plaza.')):
         lost?tip:paused?tip:
         tr('Tres rivales, uno tras otro. Derríbalos a los tres.','Three rivals, one after another. Knock out all three.')+
-        (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: dinero y contraataque.',' Prize: cash and melee counter.')))
-      moves.hidden=won||lost
+        (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: dinero y contraataque.',' Prize: cash and melee counter.'))))
+      moves.hidden=won||lost||!!line
+      el.classList.toggle('talk',!!line)
       if(!moves.hidden){
         const html=list().map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')
         if(moves.dataset.html!==html){moves.dataset.html=html;moves.innerHTML=html}
       }
       go.disabled=!active&&!ready()
-      put(go,key('E')+(paused?tr('Continuar','Resume'):won?tr('Volver a la plaza','Return to plaza'):lost?tr('Otra vez contra ','Again against ')+rival:
-        !ready()?tr('Preparando…','Preparing…'):again?tr('Repetir','Replay'):tr('Entrar al patio','Enter courtyard')))
+      put(go,key('E')+(paused?tr('Continuar','Resume'):line?tr('Seguir','Go on'):won?tr('Volver al café','Back to the café'):lost?tr('Otra vez contra ','Again against ')+rival:
+        !ready()?tr('Preparando…','Preparing…'):again?tr('Repetir','Replay'):tr('Entrar al ring','Enter the ring')))
       put(out,won?tr('Repetir','Replay'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
       el.classList.toggle('away',away&&!active)
       return
@@ -162,6 +168,7 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
   function interact(){
     if(walk.paused||!session.near()||signal.aborted||over())return false
     if(paused){paused=false;sound?.pause(false)}
+    else if(!stage&&words()[said]){if(away)away=false;else{said++;beto.nod()}}
     else if(!stage)start()
     else if(run.read().phase==='lost'){run.retry();lagging.fill(1)}
     else if(run.read().phase==='won')leave()
@@ -231,18 +238,20 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
       case 'KeyP':case 'Escape':if(paused)interact();else hold();break
     }
   },{capture:true,signal})
-  scope.defer(walk.install({spawn:anchor,obstacles:[...obstacles],interact,prompt:()=>'',cameraAccess:()=>'none',onFootOnly:()=>session.active,leave}))
+  const blocks=[...obstacles,beto.block]
+  scope.defer(walk.install({spawn:{x:-1.5,z:-12},obstacles:blocks,interact,prompt:()=>'',cameraAccess:()=>'none',onFootOnly:()=>session.active,leave}))
   scope.defer(()=>{leave();el.remove()})
   let passed=false
-  function update(){
-    // Won, and out of the ring: the next mission takes the plaza.
-    if(!passed&&over()&&walk.feet&&onward){passed=true;pin.update(undefined);el.hidden=true;onward()}
+  function update(dt:number){
+    beto.update(dt)
+    // Won, and out of the ring: the next mission begins.
+    if(!passed&&over()&&walk.feet&&onward){passed=true;pin.update(undefined);el.hidden=true;onward(blocks)}
     if(passed)return
     pin.update(walk.feet,walk.paused||over())
     if(!session.near())away=false
     draw()
   }
-  update()
+  update(0)
   function fight(dt:number,renderer:WebGPURenderer){
     if(!stage)return false
     const marks=paused?[]:advance(Math.min(dt,.1))??[]

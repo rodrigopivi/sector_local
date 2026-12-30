@@ -5,6 +5,7 @@ import {mountTakedown} from './takedown'
 import './opening.css'
 import {mountRing} from './ring'
 import {mountExpress} from './express'
+import {counter} from './invitation'
 import {giver} from './express/rules'
 import type {Block} from '../../traversal'
 import {config,profile,saveKey} from '../../instances/opening'
@@ -27,8 +28,8 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
   const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M04'
   const first=id==='M01'
   const third=id==='M03',fourth=id==='M04'
-  // Leave the runner’s start clear.
-  const anchor=first?start:fourth?{x:giver.x+1.1,z:giver.z+.6}:{x:-1.5,z:-12}
+  // Leave the runner’s start clear. M03 begins at the bar of the café (SL_53).
+  const anchor:Point&{y?:number}=first?start:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
   const zone=fourth?'alleys':third?'courtyard':first?'plaza.admin':'fountain.north'
   const action=fourth?'deliver':third?'ring':first?'talk':'witness'
   const service=capabilities(profile,game.read,{
@@ -84,7 +85,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {get label(){return fourth?tr('Repartidor','Courier'):third?tr('Patio','Courtyard'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
+  return {get label(){return fourth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
@@ -104,9 +105,8 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     }
     async function ring(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M03',storage,session.game)
-      if(second&&walk.feet)Object.assign(next.anchor,{x:walk.feet.x,z:walk.feet.z})
       third=(await mount(child=>mountRing(walk,next,host,child,blocks,params.get('replay')==='M03',
-        ()=>void express(blocks).catch(error=>console.warn('M04',error))),scope.signal)).scene
+        blocks=>void express(blocks).catch(error=>console.warn('M04',error))),scope.signal)).scene
     }
     async function onward(news?:News){
       const next=openingSession(walk,lighting,start,'M02',storage,session.game)
@@ -121,7 +121,7 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     return {
       get birds(){return first?.birds},
       update(dt:number,nearby:Threat|null){
-        first?.update(dt,nearby);second?.update(dt,nearby);third?.update();fourth?.update(dt)
+        first?.update(dt,nearby);second?.update(dt,nearby);third?.update(dt);fourth?.update(dt)
       },
       fight(dt:number,renderer:Parameters<ReturnType<typeof mountRing>['fight']>[1]){
         return third?.fight(dt,renderer)??false
