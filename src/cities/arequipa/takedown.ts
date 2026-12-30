@@ -1,3 +1,5 @@
+import {lostScreen} from './lost'
+import {voices} from '../../voices'
 import {BoxGeometry,Group,Mesh,MeshStandardMaterial,TorusGeometry,Vector3,type Object3D} from 'three/webgpu'
 import {text as tr} from '../../language'
 import {readSettings} from '../../settings'
@@ -55,6 +57,8 @@ const LUNGE=6
 const NEARLY=1.1
 /** SL_53. Seconds that the last catch holds him. The blow must come before they are over. */
 export const GRIP={easy:7,normal:3.6,hard:2.6} as const
+/** SL_60. Seconds to catch him, from the moment he runs. A good runner needs about 40 on Normal and 48 on Hard. */
+export const LIMIT={easy:75,normal:60,hard:55} as const
 /** Seconds after the catch in which a key still belongs to the catch. */
 const SETTLE=.25
 /** Seconds of the blow: the arm goes back, it lands, and he is on the ground. */
@@ -69,6 +73,7 @@ export function stance(him:{x:number,z:number},from:{x:number,z:number},clear:(x
   }
   return best
 }
+const clockFace=(s:number)=>{const n=Math.max(0,Math.ceil(s));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 const smooth=(t:number)=>{const k=Math.max(0,Math.min(1,t));return k*k*(3-2*k)}
 const turn=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 
@@ -113,6 +118,10 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     for(const g of guests){const i=residents.guests.indexOf(g);if(i>=0)residents.guests.splice(i,1)}
     session.clear();dropBag();owner?.dispose();thief?.dispose();assets?.dispose()
   })
+  // SL_60. The tourist asks, shouts when the bag is taken, and gives thanks.
+  const voice=voices()
+  let asked=false
+  preparation.defer(voice.dispose)
   const hold=(hand:Object3D)=>{hand.add(bag);bag.position.set(0,-.3,0);bag.rotation.set(0,0,0);bag.visible=true}
   const at:Point={x:lair.x,y:PAVING,z:lair.z}
   const waiting=Math.atan2(-(tourist.x-lair.x),-(tourist.z-lair.z))
@@ -148,12 +157,36 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
 
   type Step='idle'|'approach'|'grab'|'chase'|'held'|'hit'|'stopped'|'return'
   let step:Step='idle',chase:ReturnType<typeof pursuit>|undefined
-  let time=0,sequence=0,press=0,far=0,declined=false,done=false,lost=false,took=0,tripped=0,missed=-1.6,freed=0,clock=0,tipped=0,last:Point|undefined
+  let time=0,sequence=0,press=0,far=0,declined=false,done=false,took=0,tripped=0,missed=-1.6,freed=0,clock=0,tipped=0,last:Point|undefined
   /** SL_53. How far he has fallen, and the seconds that the blow has waited for both to stand in place. */
   let down=0,wait=0,blow:ReturnType<typeof sounds>
   const quiet=()=>{blow?.close();blow=undefined}
   preparation.defer(quiet)
   const ready=()=>!!owner&&!!thief&&residents.ready
+  /** SL_60. The seconds left. When they are over, or he gets away, the whole screen says so and it all begins again. */
+  let left:number=LIMIT.normal,late=false
+  const screenLost=lostScreen(()=>restart())
+  preparation.defer(()=>{screenLost.dispose();walk.stumble()})
+  function announce(){
+    screenLost.show(late?tr('Se acabó el tiempo y el carterista escapó con el bolso.','The time is over and the pickpocket got away with the bag.'):tr('El carterista escapó con el bolso.','The pickpocket got away with the bag.'),
+      tr('La misión empieza otra vez desde el principio, con la turista.','The mission begins again from the start, with the tourist.')+
+        (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')),touch.matches?'':'E · ')
+    hud.hidden=true
+  }
+  function lose(){
+    late=left<=0
+    voice.stop()
+    leave(true)
+    walk.stumble(0)
+    announce()
+  }
+  function restart(){
+    if(walk.paused||!screenLost.shown)return
+    screenLost.hide()
+    walk.stumble()
+    declined=false
+    draw()
+  }
 
   /** Everybody back in their places. The player too, if they lost the thief: the next try begins there. */
   function leave(back=false){
@@ -195,10 +228,13 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     hold(handOf(owner!.mesh))
     document.body.classList.remove('opening-active')
     owner!.greet()
+    voice.say('m02-thanks')
     draw()
   }
   function start(){
-    if(!session.near()||session.active||done||!ready())return false
+    if(screenLost.shown||!session.near()||session.active||done||!ready())return false
+    voice.stop()
+    voice.prepare('m02-stolen','m02-thanks')
     try{
       if(!session.enter(touch.matches,reduced.matches))return false
       // The difficulty of the pause menu, as it is when the chase begins.
@@ -211,7 +247,8 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
       replay=finished()
       told=0
       time=took=0
-      lost=declined=failed=false
+      left=LIMIT[level]
+      declined=failed=false
       document.body.classList.add('opening-active')
       draw()
     }catch(e){failed=true;leave();console.warn('M02',e)}
@@ -297,13 +334,15 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(step==='approach'){
       const l=Math.hypot(grab.x-lair.x,grab.z-lair.z),u=Math.min(1,(time*5.2)/l),x=lair.x+(grab.x-lair.x)*u,z=lair.z+(grab.z-lair.z)*u
       at.x=x;at.z=z;at.y=PAVING
-      if(u===1){step='grab';time=0;if(thief)hold(thief.hand)}
+      if(u===1){step='grab';time=0;voice.say('m02-stolen');if(thief)hold(thief.hand)}
     }else if(step==='chase'){
       const {position,phase}=chase!.read()
-      if(phase==='lost'||phase==='escaped'||phase==='cancelled'){lost=true;leave(true);return}
+      if(phase==='lost'||phase==='escaped'||phase==='cancelled'){lose();return}
       dodge(dt,position,position.tx,position.tz)
       at.x=position.x-position.tz*side;at.z=position.z+position.tx*side;at.y=position.y
       took+=dt
+      // Whoever already holds him has made it.
+      if(phase!=='held'&&(left-=dt)<=0){lose();return}
       if(phase==='held'){
         step='held';time=press=0
         walk.lead({...stance(at,walk.feet!,(x,z)=>room(x,z,walk.blocks!)),face:{x:at.x,z:at.z}})
@@ -324,16 +363,19 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     Object.assign(guests[1]!,{x:at.x,z:at.z,yaw,speed,role:speed>.1?'walk':'browse'})
     Object.assign(target.anchor,step==='stopped'?{x:bag.position.x,y:at.y,z:bag.position.z}:{x:at.x,y:at.y,z:at.z})
   }
+  const stolen=()=>tr('«¡Me robó el bolso! ¡Corre!»','“He took my bag! Run!”')
   function guide(){
     const away=Math.ceil(gap())
     switch(step){
       case 'approach':return tr('¡Cuidado! Viene por el bolso…','Watch out! He is after the bag…')
-      case 'grab':return tr('¡Me robó el bolso! ¡Corre!','He took my bag! Run!')
+      case 'grab':return stolen()
       case 'held':return touch.matches?tr('¡Lo agarraste! Toca Golpear antes de que se suelte.','You have him! Tap Hit before he breaks free.'):tr('¡Lo agarraste! Pulsa E para golpearlo antes de que se suelte.','You have him! Press E to hit him before he breaks free.')
       case 'hit':return tr('¡Toma!','Take that!')
       case 'stopped':return touch.matches?tr('¡Ya no se levanta! Acércate al bolso y toca Recoger.','He is staying down! Go to the bag and tap Pick up.'):tr('¡Ya no se levanta! Acércate al bolso y pulsa E.','He is staying down! Go to the bag and press E.')
       case 'return':return tr('Devuélvele el bolso a la turista. Sigue el punto amarillo del mapa.','Give the bag back to the tourist. Follow the yellow dot on the map.')
     }
+    // As long as her shout is heard.
+    if(step==='chase'&&time<1.5)return stolen()
     const {shaken,loose}=chase!.read(),left=levels[level].slips-shaken
     if(left<0&&loose>0)return tr('¡Se soltó! Alcánzalo otra vez y golpéalo en cuanto lo agarres.','He broke free! Reach him again and hit him as soon as you have him.')
     if(shaken&&loose>0)return tr('¡Se soltó de un tirón! ','He broke free! ')+(left?tr('Todavía tiene fuerzas: alcánzalo otra vez.','He still has strength: reach him again.'):tr('Ya no le quedan fuerzas: la próxima lo atrapas.','He has no strength left: the next catch holds.'))
@@ -349,7 +391,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(over)return
     const back=step==='return',active=session.active||back,near=session.near(),state=active?'active':done?'done':declined||!near?'away':'offer'
     const words=active?guide():'',away=active?Math.ceil(gap()):0,can=active&&within(),fresh=told>0&&state==='away'?news!():undefined,above=!!walk.feet&&walk.feet.y>3
-    const signature=[state,near,ready(),words,readSettings().difficulty,step,fresh?.title,above,away,can,failed,lost,done,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
+    const signature=[state,screenLost.shown,step==='chase'?Math.ceil(left):0,near,ready(),words,readSettings().difficulty,step,fresh?.title,above,away,can,failed,done,document.documentElement.lang,touch.matches,state==='away'?Math.ceil(session.distance()):0].join('/')
     if(signature===shown)return
     shown=signature
     const storage=game.read().status
@@ -361,26 +403,25 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     act.textContent=key+(step==='stopped'?tr('Recoger','Pick up'):step==='held'?tr('Golpear','Hit'):tr('Atrapar','Catch'))
     accept.hidden=active||state==='away'&&!near
     accept.disabled=!done&&(!near||!ready())
-    accept.textContent=key+(done?tr('Ir al café','Go to the café'):state==='away'?tr('Hablar','Talk'):lost?tr('Intentar otra vez','Try again'):tr('Ayudar','Help'))
+    accept.textContent=key+(done?tr('Ir al café','Go to the café'):state==='away'?tr('Hablar','Talk'):tr('Ayudar','Help'))
     decline.hidden=state==='away'||back
     decline.textContent=(touch.matches||!active?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
     label.textContent=fresh?tr('Misión 1 completa','Mission 1 complete')+'  ·  '+save:tr('Misión 2','Mission 2')+'  /  '+(replay?tr('Repetición','Replay'):tr('Plaza y portales','Plaza and arcades'))+'  ·  '+save
-    title.textContent=fresh?fresh.title:back?tr('Tienes el bolso','You have the bag'):done?tr('Tienes una invitación','You are invited'):step==='held'?tr('¡Lo agarraste!','You have him!'):step==='hit'||step==='stopped'?tr('¡Al suelo!','Down he goes!'):step==='chase'?tr('Carterista a ','Pickpocket at ')+away+' m':tr('Atrapa al carterista','Tourist Takedown')
+    title.textContent=fresh?fresh.title:back?tr('Tienes el bolso','You have the bag'):done?tr('Tienes una invitación','You are invited'):step==='held'?tr('¡Lo agarraste!','You have him!'):step==='hit'||step==='stopped'?tr('¡Al suelo!','Down he goes!'):step==='chase'?clockFace(left)+' · '+tr('Carterista a ','Pickpocket at ')+away+' m':tr('Atrapa al carterista','Tourist Takedown')
     const down=above?tr('Baja por la misma escalera y sigue el punto amarillo del mapa.','Go down by the same stairs and follow the yellow dot on the map.'):tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')
+    title.classList.toggle('hurry',step==='chase'&&left<=10)
     hint.textContent=active?words:fresh?fresh.text+'. '+tr('Ahora una turista necesita ayuda. ','Now a tourist needs help. ')+down:failed?tr('No se pudo iniciar','Could not start'):
       done?tr('«¡Mi bolso, gracias! ¡Y qué golpe! Mi primo Beto organiza un círculo de peleas: estás en la lista. Búscalo en el café del Pasaje de la Catedral, detrás de la Catedral.»','“My bag, thank you! And what a punch! My cousin Beto runs a fight circle, and you are on the list. Look for him in the café on Pasaje de la Catedral, behind the Cathedral.”')+' · '+Math.round(took)+' s · '+
         (replay?tr('Sin nuevos premios','No new rewards'):tr('Ganaste placaje y más resistencia, para las próximas misiones','You earned the tackle and more stamina, for the next missions')):
       !ready()?tr('Esperando a la turista','Waiting for the tourist'):
       state==='away'?tr('Turista · Norte de la pileta','Tourist · North of the fountain')+' · '+Math.ceil(session.distance())+' m. '+(near?'':down):
-      lost?tr('Se escapó, pero volvió a rondar la pileta. Puedes intentarlo las veces que quieras.','He got away, but he is back near the fountain. Try as many times as you like.')+
-        (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
       tr('«Estoy de visita y ese hombre de rojo no deja de mirar mi bolso. ¿Me ayudas si intenta algo?»','“I am visiting, and that man in red keeps looking at my bag. Will you help me if he tries something?”')
     intro.hidden=state!=='offer'||!ready()||failed
     if(!intro.hidden){
       const steps=[
         touch.matches?tr('Si toma el bolso, corre tras él. Lleva el círculo hasta el borde para esprintar.','If he takes the bag, run after him. Push the circle past its edge to sprint.'):
           tr('Si toma el bolso, corre tras él. Mantén Mayús para esprintar.','If he takes the bag, run after him. Hold Shift to sprint.'),
-        tr('Si lo pierdes de vista, busca el punto amarillo del mapa.','If you lose sight of him, look for the yellow dot on the map.'),
+        tr('<b>Tienes ','<b>You have ')+LIMIT[readSettings().difficulty]+tr(' segundos</b> para atraparlo. Si se acaba el tiempo o se escapa, pierdes y empiezas de cero.',' seconds</b> to catch him. If the time runs out or he gets away, you lose and start over.'),
         touch.matches?tr('Tira cajas a su paso. Toca Saltar o rodéalas.','He tips crates behind him. Tap Jump or run round them.'):tr('Tira cajas a su paso. Salta con Espacio o rodéalas.','He tips crates behind him. Jump with Space or run round them.'),
         (touch.matches?tr('A su lado, toca Atrapar. ','Beside him, tap Catch. '):tr('A su lado, pulsa E para atraparlo. ','Beside him, press E to catch him. '))+
           (levels[readSettings().difficulty].slips>1?tr('Es fuerte: se suelta dos veces.','He is strong: he breaks free twice.'):tr('Es fuerte: se suelta una vez.','He is strong: he breaks free once.')),
@@ -391,11 +432,13 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   }
   function interact(){
     if(walk.paused||!walk.feet||preparation.signal.aborted)return false
+    if(screenLost.shown){restart();return true}
     // While the job runs, E is only for the thief and the bag.
     if(session.active){press=.3;return true}
     if(over||step==='return')return false
     if(done){
       over=true
+      voice.stop()
       hud.hidden=true
       boxes.root.visible=false
       pin.update(undefined)
@@ -407,9 +450,10 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     return start()
   }
   function cancel(){
-    if(walk.paused||over||step==='return')return
+    if(walk.paused||over||step==='return'||screenLost.shown)return
+    voice.stop()
     if(done){
-      done=lost=declined=false
+      done=declined=false
       replay=true
       leave()
     }else if(session.active)leave()
@@ -433,24 +477,29 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
     if(e.code==='KeyQ'&&!done&&(session.active||session.near()))cancel()
   },{signal})
-  document.addEventListener('game-language',draw,{signal})
+  document.addEventListener('game-language',()=>{if(screenLost.shown)announce();draw()},{signal})
   draw()
   let elapsed=0
   function update(dt:number,_nearby:Threat|null){
     if(signal.aborted||over)return
     if(told>0&&!walk.paused&&(told-=dt)<=0)draw()
-    if(!over)pin.update(walk.feet,done||walk.paused||step==='return')
+    if(!over)pin.update(walk.feet,done||walk.paused||step==='return'||screenLost.shown)
     // The waypoint hides while its session is active, so this one takes over.
     target.active=!(step==='approach'||step==='grab'||step==='chase'||step==='stopped'||step==='return')
     target.label=step==='return'?tr('Turista','Tourist'):step==='stopped'?tr('Bolso','Bag'):tr('Carterista','Pickpocket')
     if(!over)mark.update(walk.feet,walk.paused)
-    hud.hidden=over||!walk.feet
+    if(screenLost.shown&&!walk.feet)restart()
+    hud.hidden=over||!walk.feet||screenLost.shown
     if(owner)owner.root.visible=!!walk.feet
     if(thief)thief.root.visible=!!walk.feet&&!caught
     // A pause must not count as one long step.
     if(!walk.feet&&step==='return')session.clear()
     if(walk.paused||!walk.feet){last=undefined;press=0;return}
     stage()
+    // She asks once each time that the player comes to her, and not again after a loss.
+    const asks=session.near()&&!session.active&&!done&&!declined&&!screenLost.shown&&step==='idle'&&ready()
+    if(asks&&!asked){asked=true;voice.say('m02-offer')}
+    else if(asked&&step==='idle'&&!done&&!session.active&&session.distance()>4){asked=false;voice.stop()}
     if(ready()){
       if(session.active&&chase){
         time+=dt
