@@ -294,14 +294,15 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     for(const [i,g] of guards.entries()){
       const s=run?.serenos[i]
       if(!s)continue
-      const near=Math.hypot(s.at.x-feet.x,s.at.z-feet.z)<SEEN
+      // Once the delivery has ended they stand where they are.
+      const near=Math.hypot(s.at.x-feet.x,s.at.z-feet.z)<SEEN,speed=run!.running?s.speed:0
       g.body.root.visible=g.light!.mesh.visible=near
       g.guest.gone=!near
-      Object.assign(g.guest,{x:s.at.x,z:s.at.z,yaw:s.yaw,speed:s.speed,role:s.speed>.1?'walk':'browse'})
+      Object.assign(g.guest,{x:s.at.x,z:s.at.z,yaw:s.yaw,speed,role:speed>.1?'walk':'browse'})
       // The reward of the first time. A replay has the inventory of its moment in the story, so that does not tell.
       if(replay)marks.set(g,Object.assign(g.dot,{x:s.at.x,z:s.at.z}))
       if(!near)continue
-      g.body.update(dt,s.at,s.yaw,s.speed)
+      g.body.update(dt,s.at,s.yaw,speed)
       g.light!.update(dt,s)
     }
   }
