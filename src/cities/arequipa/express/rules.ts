@@ -36,12 +36,13 @@ export const apart=(p:Spot,count=beats.length)=>Math.min(...beats.slice(0,count)
 /**
  * `range` and `half` are the metres and half the angle of the watched area. `notice` is the seconds in it that start a
  * chase, less when near. For `halt` seconds after the whistle they come at a walk with an arm up, so that whoever is seen can react (SL_43, SL_49). Walks are 2.2 m/s, runs 6.4 m/s, sprints 8 and the bicycle more. After `wind` seconds a sereno runs out of breath.
+ * `pace` and `spare` make the clock, for a bicycle that needs about 9 m/s on an empty way (SL_56).
  * `extra` is how many spare packages the backpack holds. Each arrest takes one (SL_49).
  */
 export const levels={
-  easy:{serenos:4,range:9,half:.42,notice:2,halt:2.5,speed:4.6,wind:3,far:16,hidden:2,pace:3.6,spare:25,extra:3},
-  normal:{serenos:8,range:11,half:.47,notice:1.2,halt:1.8,speed:5.6,wind:5,far:21,hidden:3,pace:4.8,spare:15,extra:2},
-  hard:{serenos:8,range:12,half:.45,notice:.8,halt:1,speed:7,wind:10,far:30,hidden:4,pace:6,spare:15,extra:1},
+  easy:{serenos:4,range:9,half:.42,notice:2,halt:2.5,speed:4.6,wind:3,far:16,hidden:2,pace:5.5,spare:25,extra:3},
+  normal:{serenos:8,range:11,half:.47,notice:1.2,halt:1.8,speed:5.6,wind:5,far:21,hidden:3,pace:7,spare:15,extra:2},
+  hard:{serenos:8,range:12,half:.45,notice:.8,halt:1,speed:7,wind:10,far:30,hidden:4,pace:8,spare:8,extra:1},
 } as const satisfies Record<Level,object>
 export const limit=(leg:number,level:Level)=>Math.ceil((clients[leg]!.way/levels[level].pace+levels[level].spare)/5)*5
 /** Metres from the client that hand over the package, from which a sereno catches, and the most between two floors. */
@@ -177,15 +178,15 @@ export function round(level:Level,ground:Ground){
     leg=next;left=time;running=true;trail=[]
     if(again)for(const s of serenos)s.reset()
   }
-  /** Whoever rides past a client too `fast` has not arrived (SL_48). */
-  function step(dt:number,player:Point,blocks:readonly Block[],fast=false):Event|undefined{
+  /** Whoever rides past a client too `fast` has not arrived (SL_48), nor who comes without a bicycle. The clock stands while they `wait` for one (SL_56). */
+  function step(dt:number,player:Point,blocks:readonly Block[],fast=false,wait=false):Event|undefined{
     if(!running||!(dt>0))return
     let event:Event|undefined
     // Bound a long frame, so that nobody goes through a corner.
     for(let rest=Math.min(dt,.25);rest>1e-9;){
       const h=Math.min(rest,1/30)
       rest-=h
-      left=Math.max(0,left-h)
+      if(!wait)left=Math.max(0,left-h)
       const last=trail.at(-1)
       if(!last||Math.hypot(last.x-player.x,last.z-player.z)>.6){
         if(chased())trail.push({x:player.x,y:player.y,z:player.z})

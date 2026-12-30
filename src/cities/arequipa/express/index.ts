@@ -53,6 +53,19 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   const goal={id:'M04',anchor:{x:0,y:PAVING,z:0},label:'',active:false,near:()=>false,distance:()=>walk.feet?Math.hypot(walk.feet.x-goal.anchor.x,walk.feet.z-goal.anchor.z):Infinity}
   const mark=waypoint(scene,camera,goal)
   preparation.defer(mark.dispose)
+  // SL_56. The work is done by bicycle. On foot the mark leads to the nearest one.
+  const cycle={id:'M04 bicycle',anchor:{x:0,y:PAVING,z:0},label:'',active:false,near:()=>cycle.distance()<=1.6,distance:()=>walk.feet?Math.hypot(walk.feet.x-cycle.anchor.x,walk.feet.z-cycle.anchor.z):Infinity}
+  const bikeMark=waypoint(scene,camera,cycle)
+  preparation.defer(bikeMark.dispose)
+  /** Whether this delivery has begun on a bicycle, which starts its clock, and whether it has come to the client. */
+  let mounted=false,came=false,looked=0
+  const needsBike=()=>step==='ride'&&!came&&!walk.riding
+  function findBike(){
+    const feet=walk.feet!,all=walk.mark()?.bikes.bikes
+    if(!all?.length)return
+    const b=all.reduce((a,b)=>Math.hypot(b.x-feet.x,b.z-feet.z)<Math.hypot(a.x-feet.x,a.z-feet.z)?b:a)
+    Object.assign(cycle.anchor,{x:b.x,y:b.y,z:b.z})
+  }
 
   // People. Each is made in a frame of their own, once the player comes near.
   type Guard={body:ReturnType<typeof createRunner>,light:ReturnType<typeof watched>|undefined,guest:Guest,dot:{x:number,z:number,patrol:true},at:{x:number,y:number,z:number},dressed:boolean}
@@ -163,7 +176,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   function close(){
     over=true;step='idle'
     clear();forget()
-    pin.update(undefined);mark.update(undefined)
+    pin.update(undefined);mark.update(undefined);bikeMark.update(undefined)
     hud.hidden=true
   }
   function deliver(leg:number,from?:Place){
@@ -174,6 +187,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     const at=from?undefined:walk.mark()
     if(at)origin=safe={at,left:run!.left}
     step='ride'
+    mounted=came=false;looked=0
   }
   /** The serenos and their lights, for the difficulty of the pause menu as it is now. */
   function patrols(){
@@ -274,11 +288,13 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(talking)return talking.line.text
     if(step==='meet')return greets()?tr('Llegaste. Dale la mano y entrega el paquete: ahora la policía no te ve.','You are here. Shake hands and deliver the package: the police do not see you now.'):
       walk.onFoot?tr('Vuelve con tu cliente para entregar el paquete.','Go back to your client to deliver the package.'):tr('Llegaste. Te bajas de la bicicleta…','You are here. Getting off the bicycle…')
-    if(run!.halting())return tr('¡Alto, policía! ','Stop, police! ')+(touch.matches?tr('Te vieron: corre, empuja la palanca hasta el borde.','They saw you: run, push the stick to its edge.'):walk.onFoot?tr('Te vieron: corre con Mayús.','They saw you: run with Shift.'):tr('Te vieron: escapa.','They saw you: get away.'))
+    if(run!.halting())return tr('¡Alto, policía! ','Stop, police! ')+(walk.riding?tr('Te vieron: escapa.','They saw you: get away.'):touch.matches?tr('Te vieron: corre, empuja la palanca hasta el borde.','They saw you: run, push the stick to its edge.'):tr('Te vieron: corre con Mayús.','They saw you: run with Shift.'))
     if(run!.chased())return goal.distance()<14?tr('¡La policía te sigue! Piérdela antes de entregar.','The police are after you! Lose them before you deliver.'):
       tr('¡Te persigue la policía! Aléjate o dobla una esquina hasta que te pierda.','The police are after you! Get away or turn a corner until they lose you.')
     if(run!.serenos.some(s=>s.sure>.05))return tr('¡La policía casi te ve! Sal de la luz.','The police almost see you! Get out of the light.')
-    if(!walk.onFoot&&goal.distance()<16)return tr('Aquí está tu cliente. Pasa a su lado.','Your client is here. Ride up to them.')
+    if(needsBike())return (mounted?tr('Esta entrega es en bicicleta. ','This delivery is by bicycle. '):tr('Súbete a la bicicleta: el reloj empieza cuando subas. ','Get on the bicycle: the clock starts when you do. '))+
+      (touch.matches?tr('Acércate a ella y toca Subir.','Go to it and tap Ride.'):tr('Acércate a ella y pulsa E.','Go to it and press E.'))+(saying>0?' '+said:'')
+    if(walk.riding&&goal.distance()<16)return tr('Aquí está tu cliente. Pasa a su lado.','Your client is here. Ride up to them.')
     if(saying>0)return said
     if(run!.leg===0)return tr('Evita a la policía: no pises su luz azul. El punto amarillo del mapa es tu cliente.','Avoid the police: keep out of their blue light. The yellow dot on the map is your client.')
     return tr('Evita a la policía: pégate a las paredes y no pises su luz azul.','Avoid the police: keep to the walls and out of their blue light.')
@@ -289,7 +305,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     const active=step==='ride'||step==='meet'||step==='arrest',lost=failure(),done=step==='done',near=session.near()
     const state=active?'active':lost?'lost':done?'done':declined||!near?'away':'offer',left=active?Math.ceil(run!.left):0,leg=run?.leg??0
     const words=active?guide():'',away=state==='away'?Math.ceil(session.distance()):0
-    const signature=[state,near,ready(),words,left,leg,step,taken,readSettings().difficulty,!!talking,away,failed,done,document.documentElement.lang,touch.matches].join('/')
+    const signature=[state,near,ready(),words,walk.riding,left,leg,step,taken,readSettings().difficulty,!!talking,away,failed,done,document.documentElement.lang,touch.matches].join('/')
     if(signature===shown)return
     shown=signature
     const status=game.read().status
@@ -315,7 +331,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       step==='bust'?tr('La policía te quitó demasiados paquetes y ya no alcanza para todos los clientes. Vuelves con el repartidor.','The police took too many packages, and there are not enough for all the clients. You go back to the courier.'):
       step==='caught'?(spare()?tr('Te queda de repuesto: ','Spare ones left: ')+spare()+'. ':tr('No te queda ninguno de repuesto: si te atrapan otra vez, empiezas de nuevo. ','No spare ones left: if they catch you again, you start over. '))+tr('Sigues desde un lugar seguro.','You go on from a safe place.')+
         (level==='easy'?'':tr(' En la pausa puedes bajar la dificultad.',' You can lower the difficulty in the pause menu.')):
-      step==='late'?tr('El cliente se cansó de esperar. En bicicleta llegas antes.','The client got tired of waiting. A bicycle is faster.'):
+      step==='late'?(touch.matches?tr('El cliente se cansó de esperar. Empuja la palanca hasta el borde para pedalear más rápido.','The client got tired of waiting. Push the stick to its edge to pedal faster.'):tr('El cliente se cansó de esperar. Pedalea más rápido con Mayús.','The client got tired of waiting. Pedal faster with Shift.')):
       done?tr('Nueva pista: hombres con túnicas entran de noche en la Catedral, sin luces y sin ruido.','New clue: men in robes go into the Cathedral at night, without lights and without noise.'):
       state==='away'?tr('Un repartidor · Norte de la plaza','A courier · North of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
@@ -324,10 +340,10 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(state==='offer'&&!intro.hidden){
       const steps=[
         tr('<b>Evita a la policía.</b> Cada vez que te atrapan te quitan un paquete. Llevas ','<b>Avoid the police.</b> Each time they catch you they take a package. You carry ')+levels[readSettings().difficulty].extra+tr(' de repuesto; sin ellos, empiezas de nuevo.',' spare; without them you start over.'),
+        tr('<b>El reparto es en bicicleta.</b> ','<b>You deliver by bicycle.</b> ')+(touch.matches?tr('Aquí al lado hay varias: acércate a una y toca Subir. El reloj empieza cuando subas.','There are some right here: go to one and tap Ride. The clock starts when you get on.'):tr('Aquí al lado hay varias: acércate a una y pulsa E. El reloj empieza cuando subas.','There are some right here: go to one and press E. The clock starts when you get on.')),
         tr('La luz azul en el suelo es lo que ven. No la pises: pégate a las paredes.','The blue light on the ground is what they see. Keep out of it: stay close to the walls.'),
-        tr('Si te ven, corre: aléjate o dobla una esquina hasta que te pierdan.','If they see you, run: get away or turn a corner until they lose you.'),
-        tr('Sigue el punto amarillo hasta cada cliente antes de que acabe el tiempo.','Follow the yellow dot to each client before the time runs out.'),
-        touch.matches?tr('Los clientes están lejos de la plaza. Aquí al lado hay bicicletas: acércate a una y toca Subir.','The clients are far from the plaza. There are bicycles right here: go to one and tap Ride.'):tr('Los clientes están lejos de la plaza. Aquí al lado hay bicicletas: acércate a una y pulsa E.','The clients are far from the plaza. There are bicycles right here: go to one and press E.')]
+        tr('Si te ven, escapa: aléjate o dobla una esquina hasta que te pierdan.','If they see you, escape: get away or turn a corner until they lose you.'),
+        tr('Sigue el punto amarillo hasta cada cliente antes de que acabe el tiempo.','Follow the yellow dot to each client before the time runs out.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios. El radar muestra a la policía en el mapa.','Replay without rewards. The radar shows the police on the map.'):
         tr('Premio: dinero y un radar que muestra a la policía en el mapa.','Reward: cash and a radar that shows the police on the map.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):
@@ -424,7 +440,11 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     // The mark of the mission waits while another card is open.
     pin.update(feet,walk.paused||step!=='idle')
     goal.label=tr('Cliente','Client')
-    mark.update(feet,walk.paused||!riding&&(step!=='meet'||!!talking))
+    const off=needsBike()
+    mark.update(feet,walk.paused||off||!riding&&(step!=='meet'||!!talking))
+    cycle.label=tr('Bicicleta','Bicycle')
+    if(off&&feet&&(looked-=dt)<=0){looked=.25;findBike()}
+    bikeMark.update(feet,walk.paused||!off)
     hud.hidden=!feet
     for(const [i,p] of people.entries())if(p)p.root.visible=!!feet&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<SEEN
     for(const [i,g] of stands.entries())g.gone=!people[i]?.root.visible
@@ -435,10 +455,12 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       // The bicycle slows down by itself beside the client, if nobody is after the player.
       walk.limit(!run!.chased()&&goal.distance()<9?2.2:undefined)
       saying=Math.max(0,saying-dt)
-      const event=run!.step(dt,feet,walk.blocks!,!walk.onFoot&&pace>2.5)
+      if(walk.riding)mounted=true
+      const event=run!.step(dt,feet,walk.blocks!,!came&&!walk.riding||walk.riding&&pace>2.5,!mounted)
       if(event==='seen')call.blow()
-      remember(feet)
-      if(event==='arrived'){step='meet';walk.limit(0);people[run!.leg+1]?.greet();draw()}
+      // Whoever goes on from there finds the bicycle beside them.
+      if(walk.riding)remember(feet)
+      if(event==='arrived'){step='meet';came=true;walk.limit(0);people[run!.leg+1]?.greet();draw()}
       else if(event==='caught'){step='arrest';held=0;walk.limit(0);draw()}
       else if(event==='late'){step=event;fresh=.8;draw()}
     }

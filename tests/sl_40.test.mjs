@@ -91,8 +91,12 @@ test('the bicycle works for every delivery, and is faster than a sprint',()=>{
   for(const level of ['easy','normal'])for(let leg=0;leg<4;leg++)assert.equal(ride(leg,level,hug)?.end,'arrived',level+' '+leg)
   assert.ok(ride(2,'easy',hug).time<play(2,'easy',{by:walls}).time)
 })
-test('Hard can be won too',()=>{
-  for(let leg=0;leg<4;leg++)assert.ok([0,2,4,6,8,10].some(wait=>play(leg,'hard',{by:walls,wait,hz:30}).end==='arrived'),'leg '+leg)
+test('the clock is for a bicycle: room for mistakes, less of it when it is harder (SL_56)',()=>{
+  const hug=lead((x,z)=>{const d=off(x,z);return d<6?1+(6-d)*2:1},wide)
+  for(const [level,least,most] of [['easy',2.2,3],['normal',1.7,2.2],['hard',1.3,1.8]])for(let leg=0;leg<4;leg++){
+    const {end,time}=ride(leg,level,hug),share=limit(leg,level)/time
+    assert.equal(end,'arrived');assert.ok(share>least&&share<most,level+' '+leg+' '+share.toFixed(2))
+  }
 })
 const still=(x,z)=>({x,y:ground({x,z})??0,z})
 test('a sereno sees along the street, not through walls nor behind, and loses who gets away',()=>{
