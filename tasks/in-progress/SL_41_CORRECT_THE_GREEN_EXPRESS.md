@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_40
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/cities/arequipa/express, src/cities/arequipa/ring/index.ts, tests/sl_40.test.mjs, tasks/evidence/SL_41, tasks/evidence/SL_40
 Blocked by: none
 
