@@ -694,5 +694,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   return {sway(x:number,y:number){rig?.sight.sway(x,y)},get steady(){return actions.down('sprint')},get sightBlend(){return rig?.sight.blend??0},get aiming(){return !!rig?.sight.aiming},brace:actor.brace,reach:actor.offer,lead,limit,stumble,get leading(){return arriving},get shoulderSide(){return rig?.sight.side??1},get shoulderAim(){return rig?.sight.mode==='ots'},beginAttempt,mark,recall,install,get blocks(){return player?.blocks},
     get onFoot(){return !!player&&!player.airborne&&!ride.riding},
+    /** SL_56. On a bicycle. Whoever jumps is not on foot, but does not ride either. */
+    get riding(){return !!player&&ride.riding},
     advance,orbit,toggleWalk,character:actor.root,get quality(){return preferences.quality},get volume(){return settings.volume},get scale(){return settings.resolution/100},get paused(){return pause.open||needsRotation()},get feet():Readonly<{x:number,y:number,z:number}>|undefined{return player?.feet}}
 }

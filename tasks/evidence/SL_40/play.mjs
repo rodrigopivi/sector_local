@@ -1,10 +1,11 @@
 // Plays M04 with real keys or touches, from the offer to the last client, and takes pictures.
-//   MODE=webgpu|webgl|phone BIKE=1 LEVEL=easy|normal|hard node tasks/evidence/SL_40/play.mjs
+// Since SL_56 always by bicycle.
+//   MODE=webgpu|webgl|phone LEVEL=easy|normal|hard node tasks/evidence/SL_40/play.mjs
 // RECALL=1 is caught by bicycle in the second delivery. FAIL=1 first stands in the light of a sereno until caught, and repeats the delivery. ONLY=1 stops after the first delivery. OFF=6 is how far it keeps from each beat.
 import {createServer} from 'vite';import fs from 'node:fs'
 import {chromium} from '../../../tools/chrome.mjs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
-const {MODE='webgpu',LEVEL='normal'}=process.env,bike=!!process.env.BIKE,phone=MODE==='phone',out='qa-output/play/',name=MODE+(bike?'-bike':'')+(process.env.TAG??'')
+const {MODE='webgpu',LEVEL='normal'}=process.env,bike=process.env.BIKE!=='0',phone=MODE==='phone',out='qa-output/play/',name=MODE+(bike?'-bike':'')+(process.env.TAG??'')
 fs.mkdirSync(out,{recursive:true})
 const swap=(c,a,b)=>{if(c.split(a).length!==2)throw Error('hook '+a);return c.replace(a,()=>b)}
 const hook={name:'see',enforce:'pre',transform(c,id){
