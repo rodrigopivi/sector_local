@@ -4,7 +4,7 @@ import place from './minimap.json'
 import picture from './minimap.png'
 import './minimap.css'
 
-/** `patrol` is a sereno, who only shows inside the rim (SL_40). */
+/** `patrol` is a police officer, who only shows inside the rim (SL_40). */
 type Point={readonly x:number,readonly z:number,readonly patrol?:boolean}
 /** Metres from the player to the rim. */
 export const RANGE=62

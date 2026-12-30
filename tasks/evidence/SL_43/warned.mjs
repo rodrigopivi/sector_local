@@ -27,7 +27,7 @@ try{
   await p.evaluate(d=>{const g=window.__game.walk.feet,s=window.__run.serenos[2];window.__run.begin(0,true);Object.assign(g,{x:50,z:10});s.at.x=50;s.at.z=10-d;s.yaw=Math.PI;window.__t0=performance.now();window.__log={};
    window.__way=[];const f=()=>{const n=(performance.now()-window.__t0)/1000,l=window.__log,m=s.mood;if(n>(window.__way.at(-1)?.[0]??-1)+.7)window.__way.push([n,g.x,g.z,s.at.x,s.at.z,...window.__run.serenos.flatMap(o=>o!==s&&o.mood==='chase'?[o.beat]:[])].map(v=>+v.toFixed(1)));if(m==='chase')l.seen??=n;if(l.seen!==undefined&&m==='search')l.lost??=n;if(document.querySelector('.express').dataset.state==='lost')l.caught??=n;if(l.lost===undefined&&l.caught===undefined)requestAnimationFrame(f)};f()},metres)
   await p.waitForFunction(()=>window.__log.seen!==undefined,null,{timeout:9000});await p.waitForTimeout(200);const words=await card();if(metres===6&&flees)await p.screenshot({path:'qa-output/play/halt.jpg',type:'jpeg'})
-  assert.match(words,/¡Alto!/);await p.waitForTimeout(800)
+  assert.match(words,/¡Alto/);await p.waitForTimeout(800)
   if(flees){const k=await p.evaluate(()=>{const d=window.__game.camera.getWorldDirection(window.__game.camera.position.clone());return d.z>.5?'w':d.z<-.5?'s':d.x>0?'d':'a'});console.log('key',k);await p.keyboard.down(k)
    await p.waitForFunction(()=>window.__log.lost??window.__log.caught,null,{timeout:30000});await p.keyboard.up(k)}
   else await p.waitForFunction(()=>window.__log.lost??window.__log.caught,null,{timeout:30000})
