@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_50
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src/lighting.ts, src/style.css, src/debug/index.ts, src/debug/README.md, src/cities/arequipa/opening.ts, src/cities/arequipa/takedown.ts, content/cities/arequipa/profiles/campaign.json, content/scenarios/arequipa.json, tests/sl_51.test.mjs, tests/sl_18.test.mjs, tests/plaza.test.mjs, tools, tasks/evidence/SL_51
 Blocked by: none
 
