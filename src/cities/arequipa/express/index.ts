@@ -34,7 +34,7 @@ const ARREST=2.4
 const WORDS=8
 
 // SL_40. M04: four packages against the clock, on foot or by bicycle, past the police. The code calls them serenos, as they were at first (SL_46).
-export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false){
+export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false,onward?:(blocks:readonly Block[])=>void){
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const finished=()=>game.read().completed.some(m=>m.id==='M04')
@@ -173,11 +173,18 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(finished())close()
     else draw()
   }
+  /** The next mission takes over the walk, with the people who still stand here (SL_57). */
+  let passed=false
   function close(){
     over=true;step='idle'
     clear();forget()
     pin.update(undefined);mark.update(undefined);bikeMark.update(undefined)
     hud.hidden=true
+  }
+  function pass(){
+    if(passed||!onward)return
+    passed=true
+    onward(obstacles)
   }
   function deliver(leg:number,from?:Place){
     const c=clients[leg]!
@@ -348,7 +355,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         tr('Premio: dinero y un radar que muestra a la policía en el mapa.','Reward: cash and a radar that shows the police on the map.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):
       tr('Ganaste dinero y el radar: en las próximas misiones verás a la policía en el mapa.','You earned cash and the radar: in the next missions you will see the police on the map.'))+'</p><p>'+
-      tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.')+'</p>'
+      tr('El repartidor te espera cerca de la plaza para algo más.','The courier waits near the plaza with something else.')+'</p>'
   }
   function interact(){
     if(walk.paused||!walk.feet||signal.aborted||over)return false
@@ -376,9 +383,10 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   accept.onclick=()=>{accept.blur();interact()}
   decline.onclick=()=>{decline.blur();cancel()}
   /** Only the people who are there stand in the way. */
-  let uninstall=()=>{}
+  let uninstall=()=>{},obstacles:Block[]=[]
   function settle(){
-    const obstacles:Block[]=[...standing]
+    if(passed)return
+    obstacles=[...standing]
     for(const [i,p] of places.entries())if(people[i])obstacles.push({x:p.x,z:p.z,w:.24,d:.24,c:1,s:0,top:(ground({x:p.x,y:0,z:p.z})??0)+1.8})
     uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>talking?tr('Seguir','Go on'):greets()?tr('Dar la mano','Shake hands'):'',interact,leave,cameraAccess:()=>'none'})
   }
@@ -435,7 +443,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   let elapsed=0,pace=0,wasX=0,wasZ=0
   function update(dt:number){
     if(signal.aborted)return
-    if(over){farewell(dt);return}
+    if(over){if(walk.feet)pass();farewell(dt);return}
     const feet=walk.feet,riding=step==='ride'
     // The mark of the mission waits while another card is open.
     pin.update(feet,walk.paused||step!=='idle')

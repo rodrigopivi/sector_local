@@ -7,6 +7,8 @@ import {mountRing} from './ring'
 import {mountExpress} from './express'
 import {counter} from './invitation'
 import {giver} from './express/rules'
+import {mountAmbush} from './ambush'
+import {courier} from './ambush/rules'
 import type {Block} from '../../traversal'
 import {config,profile,saveKey} from '../../instances/opening'
 import {campaign} from '../../generative/mission/bridge'
@@ -19,19 +21,19 @@ import {mount} from '../../engine/scenes/mount'
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
 type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
 type Point={x:number,z:number}
-const ids=['M01','M02','M03','M04'] as const
+const ids=['M01','M02','M03','M04','M05'] as const
 
 export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:string|null,storage?:Storage,
   game=campaign(config,storage,undefined,saveKey)){
   const checkpoint=game.read()
   const completed=ids.filter(id=>checkpoint.completed.some(m=>m.id===id))
-  const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M04'
+  const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M05'
   const first=id==='M01'
-  const third=id==='M03',fourth=id==='M04'
+  const third=id==='M03',fourth=id==='M04',fifth=id==='M05'
   // Leave the runner’s start clear. M03 begins at the bar of the café (SL_53).
-  const anchor:Point&{y?:number}=first?start:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
-  const zone=fourth?'alleys':third?'courtyard':first?'plaza.admin':'fountain.north'
-  const action=fourth?'deliver':third?'ring':first?'talk':'witness'
+  const anchor:Point&{y?:number}=first?start:fifth?{x:courier.x+.7,z:courier.z+.95}:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
+  const zone=fifth?'alley':fourth?'alleys':third?'courtyard':first?'plaza.admin':'fountain.north'
+  const action=fifth?'ambush':fourth?'deliver':third?'ring':first?'talk':'witness'
   const service=capabilities(profile,game.read,{
     climate:profile.climates['Bright Day']!,camera:'third',distance:3.5,cursor:true,
   })
@@ -83,7 +85,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {get label(){return fourth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
+  return {get label(){return fourth||fifth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administrador','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
@@ -95,11 +97,17 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     let second:ReturnType<typeof mountTakedown>|undefined
     let third:ReturnType<typeof mountRing>|undefined
     let fourth:ReturnType<typeof mountExpress>|undefined
+    let fifth:ReturnType<typeof mountAmbush>|undefined
     // Each later encounter registers its own cleanup after the initial
     // preparation has closed. All of them belong to the same walk.
+    async function ambush(blocks:readonly Block[]=[]){
+      const next=openingSession(walk,lighting,start,'M05',storage,session.game)
+      fifth=(await mount(child=>mountAmbush(walk,next,host,child,blocks,params.get('replay')==='M05'),scope.signal)).scene
+    }
     async function express(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M04',storage,session.game)
-      fourth=(await mount(child=>mountExpress(walk,next,host,child,blocks,params.get('replay')==='M04'),scope.signal)).scene
+      fourth=(await mount(child=>mountExpress(walk,next,host,child,blocks,params.get('replay')==='M04',
+        blocks=>void ambush(blocks).catch(error=>console.warn('M05',error))),scope.signal)).scene
     }
     async function ring(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M03',storage,session.game)
@@ -115,11 +123,12 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
       news=>void onward(news).catch(error=>console.warn('M02',error)))
     else if(session.id==='M02')await onward()
     else if(session.id==='M03')await ring()
-    else await express()
+    else if(session.id==='M04')await express()
+    else await ambush()
     return {
       get birds(){return first?.birds},
       update(dt:number,nearby:Threat|null){
-        first?.update(dt,nearby);second?.update(dt,nearby);third?.update(dt);fourth?.update(dt)
+        first?.update(dt,nearby);second?.update(dt,nearby);third?.update(dt);fourth?.update(dt);fifth?.update(dt)
       },
       fight(dt:number,renderer:Parameters<ReturnType<typeof mountRing>['fight']>[1]){
         return third?.fight(dt,renderer)??false
