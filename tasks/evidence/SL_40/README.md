@@ -15,7 +15,7 @@ Mission 4 in the running game. A courier at the north of the plaza hands over a 
 | WebGPU, on foot, Normal | Four deliveries, saved, no mark afterwards |
 | WebGPU, caught on purpose | Same delivery again from the courier |
 | WebGPU, bicycle, caught in the second delivery | Back beside the first client with the bicycle, and on it again |
-| WebGL 2, bicycle, Normal | Four deliveries, saved |
+| WebGL 2, bicycle, Normal | Four deliveries, saved. Caught once, and only that delivery again |
 | Phone size, touch, WebGL 2, Easy | Four deliveries, saved |
 | End of M03 | M04 waits in the same page, 31 m away |
 
