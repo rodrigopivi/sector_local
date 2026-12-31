@@ -18,8 +18,8 @@ Start GEN_01 and GEN_02 together. Keep the Mercaderes greeting as a small revers
 | [SL_06](todo/SL_06_FINISH_AND_REVIEW_ACT_I.md) | SL_05 | M11–13 | Add motorcycles, car arrivals, storefront defense and the rainy escort. Integrate full FPS toggle and clean-shot economy. |
 | [SL_07](todo/SL_07_STAGE_UNREST_AND_THE_ROOFTOP_CHASE.md) | SL_06 | M14–18 | Budget crowd tiers, smoke and fire for extraction, looting and the office ledger. Implement the phone chase with fixed 3D waypoints, authored vault boxes and forgiving tackle distance. Add balcony identification. |
 | [SL_08](todo/SL_08_BUILD_THE_CONVENT_AND_DISTRICT_ROUTES.md) | SL_07 | M19–24 | Verify courtyard, cloisters, safehouse, opposite roof, van route and substation. Add stealth, cousin dialogue, evidence, fog, escort interception and timed defusal. |
-| [SL_09](todo/SL_09_FINISH_AND_REVIEW_ACT_II.md) | SL_08 | M25–27 | Stage blackout, exterior steps, three distinct totems, first tremor and perimeter door state. Breach the main Cathedral doors in M27 and persist their state into Act III. |
-| [SL_10](todo/SL_10_STAGE_ERUPTION_AND_RESOLVE_THE_SIEGE.md) | SL_09 | M28–29 | Create orange sky, ash, tremors, damage states, rescues, chaos and bounded wave encounters. Run the M29 FPS siege inside the Cathedral through the main altar encounter. |
+| [SL_09](todo/SL_09_FINISH_AND_REVIEW_ACT_II.md) | SL_08 | M25–27 | Stage blackout, exterior steps, three distinct totems, first tremor and perimeter door state. Breach the doors of the old house above El Inframundo in M27 and persist their state into Act III. |
+| [SL_10](todo/SL_10_STAGE_ERUPTION_AND_RESOLVE_THE_SIEGE.md) | SL_09 | M28–29 | Create orange sky, ash, tremors, damage states, rescues, chaos and bounded wave encounters. Run the M29 FPS siege inside El Inframundo through the altar encounter. |
 | [SL_11](todo/SL_11_RESTORE_THE_BEACON_AND_DEFEAT_THE_BOSS.md) | SL_10 | M30–31 | Carry and return the unique Tuturutu, defend its ring, pulse shockwaves and break boss armor. Close the portal and restore bright daylight. |
 | [SL_12](todo/SL_12_UNLOCK_AND_EXIT_FREE_ROAM.md) | SL_11 | Postgame | Gate climate selection and endless Plaza survival on M31 completion. Separate session state, spawn budgets and pooled resources from campaign state. |
 
@@ -42,15 +42,19 @@ The [master design](../GAME_DESIGN_PLAN.md) governs the campaign. Apply its miss
 | Mission or mode | Required behavior |
 |---|---|
 | Tour, pilot and ordinary exploration | Preserve the active church, visitors and dry interior. No siege actors or combat in the nave. |
-| M22 | Use the opposite rooftop viewpoint and Cathedral tower lookouts in fog. Thermal access comes from M18. Night vision is earned here. |
+| M22 | Use a rooftop viewpoint opposite the old house above El Inframundo, with lookouts on its roof, in fog. Thermal access comes from M18. Night vision is earned here. |
 | M25 | Enable combat on the exterior steps during the blackout. Restore the previous lighting and encounter state on abort. |
-| M27 | Breach the locked main doors. Save their changed collision and appearance on completion. The rear entrance is separate. Opening the main doors does not start the siege. |
+| M27 | Breach the locked doors of the old house. Save their changed collision and appearance on completion. Opening them does not start the siege. The state is still called `mainDoors` in the scenario. |
 | M28 | Run Plaza rescues, tremors and the chaos meter. Preserve the door state across checkpoints. |
-| M29 | Run Cathedral Siege inside the actual game Cathedral during full orange eruption. Use FPS waves of cultists and underworld creatures through the nave to the High Priest at the main altar. Grant the Cult Relic Blaster once on victory. |
+| M29 | Run the Siege of El Inframundo in the basement club during full orange eruption. Use FPS waves of cultists and underworld creatures through the club to the High Priest at the altar on the dance floor. Grant the Cult Relic Blaster once on victory. |
 | M30 and M31 | End interior waves and return to the Plaza. Restore the unique Tuturutu, activate the shockwave, defeat the Main Demon and return to bright sunlight. |
 | Postgame | Completion of M31 unlocks all climate choices and endless demon survival in the Plaza. Selecting eruption weather alone never restarts M29 or the campaign. |
 
 On checkpoint restore, reconstruct durable state first, then activate only the correct encounter. On cancellation, retry, failure or completion, clear old actors, hit events, input ownership and temporary effects. Restore the destination mode’s camera, collision and population. Shelter remains independent of combat. Keep indoor rain excluded.
+
+### Where the cult meets
+
+Decision of the owner of 2026-12-31: the story of the cult does not happen inside the Cathedral. It happens in **El Inframundo**, a fictional nightclub in the basement of an old house on Calle Santa Catalina. The house is across the street from Pasaje de la Catedral, about five houses past the fight of mission 5. No real business or house is named or copied. M25 stays on the outer steps, with the protest. The Cathedral keeps its peaceful visits through the whole campaign.
 
 ### Progression and continuity
 

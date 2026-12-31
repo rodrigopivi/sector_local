@@ -13,7 +13,7 @@
 | A3 optional [Downtown geography](GEOGRAPHY.md) | GEO_01–07 calibrate sources and generate terrain, streets, blocks and frontages. GEO_09–10 stream and expand approved sectors. | GEO_08 northern pilot review |
 | B1 Act I | SL_04–06 finish M03–13 and replay from M01 | SL_06 |
 | B2 Act II | SL_07–09 deliver M14–27 including the rooftop chase and convent | SL_09 |
-| B2 Act III | SL_10–12 deliver M28–31 including Cathedral Siege, restored daylight, free roam and survival | QA_06 and QA_07 |
+| B2 Act III | SL_10–12 deliver M28–31 including the Siege of El Inframundo, restored daylight, free roam and survival | QA_06 and QA_07 |
 | R1 | Verify art, physical performance, distribution and credits | QA_18 → REL_01 → REL_02 |
 
 Use [board dependencies](README.md) and the [mission breakdown](SECTORLOCAL.md#delivery). Split each campaign gate into scoped work before dispatch. Core and instance work may proceed independently after agreeing on IDs, units, events and integration ownership. Serialize GPU measurements. [City Immersion](CITY_IMMERSION.md) and broader authoring tools remain optional. CORE_18 and CORE_19 remain deferred.

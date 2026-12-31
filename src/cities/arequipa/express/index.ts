@@ -20,7 +20,7 @@ import {backpack} from './backpack'
 import {clientLook,dressClient,type Dressed} from './clients'
 import {watched,whistle} from './figures'
 import {dressed,police} from './police'
-import {meet,names,parcel,talk,type Meeting} from './meeting'
+import {meet,recordings,names,parcel,talk,type Meeting} from './meeting'
 import {REACH,beats,clients,giver,levels,limit,round,type Level} from './rules'
 import './express.css'
 
@@ -149,7 +149,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       step==='idle'&&session.near()&&!declined&&!failed&&ready()?'m04-offer':''
     // The shout ends by itself, and so do the words of the officer on the card that follows.
     voice.follow(line,line===''&&(step==='ride'?!!run?.chased():step==='caught'||step==='bust'))
-    if(step==='ride'&&run)voice.prepare('m04-'+(run.leg+1)+'a','m04-'+(run.leg+1)+'b')
+    if(step==='ride'&&run)voice.prepare(...recordings(run.leg))
   }
   function release(){
     walk.limit();walk.lead(undefined)

@@ -31,11 +31,11 @@ const NEAR=170,AWAY=70,TRAP=3.2
 const ARRIVE=3.4,PATIENCE={easy:7,normal:4.5,hard:3.2},REACH=2.3
 /** SL_58. Metres from which the leader speaks, and what is said. The player goes on with a key, or after the seconds to read it. */
 const FACE=2.5
-const speech=():{who:'leader'|'player',text:string}[]=>[
-  {who:'leader',text:tr('¡Alto ahí! Así que eres tú quien anda repartiendo paquetes en nuestra zona.','Stop right there! So you are the one who delivers parcels in our area.')},
-  {who:'player',text:tr('Yo solo hago entregas. No sé qué llevan.','I only make deliveries. I do not know what is in them.')},
-  {who:'leader',text:tr('¿No sabes? Somos el cartel que controla esta ciudad. Aquí los paquetes reservados solo los repartimos nosotros.','You do not know? We are the cartel that controls this city. Only we deliver reserved parcels here.')},
-  {who:'leader',text:tr('Nos quitaste cuatro clientes en un día, y eso se paga. ¡Manos arriba!','You took four clients from us in one day, and you will pay for it. Hands up!')},
+const speech=():{who:'leader'|'player',voice:string,text:string}[]=>[
+  {who:'leader',voice:'m05-halt',text:tr('¡Alto ahí! Así que eres tú quien anda repartiendo paquetes en nuestra zona.','Stop right there! So you are the one who delivers parcels in our area.')},
+  {who:'player',voice:'m05-me',text:tr('Yo solo hago entregas. Recién me entero de lo que llevaban.','I only make deliveries. I have just learned what was in them.')},
+  {who:'leader',voice:'m05-cartel',text:tr('¿Recién te enteras? Somos el cartel que controla esta ciudad. Aquí los paquetes reservados solo los repartimos nosotros.','You have just learned? We are the cartel that controls this city. Only we deliver reserved parcels here.')},
+  {who:'leader',voice:'m05-pay',text:tr('Nos quitaste cuatro clientes en un día, y eso se paga. ¡Manos arriba!','You took four clients from us in one day, and you will pay for it. Hands up!')},
 ]
 const reading=(s:string)=>Math.max(4,s.length*.075)
 /** Seconds that somebody may be out of the street before they lose it. */
@@ -156,8 +156,9 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   /** The first attacker, who holds up the player. */
   const thug={x:0,y:0,z:0,yaw:0,speed:0}
   let facing=false
-  // SL_65. The courier again.
+  // SL_65, SL_75. The courier again, the leader, the player, and what his people call to each other in the fight.
   const voice=voices()
+  let shout=''
   preparation.defer(voice.dispose)
   const gap=()=>walk.feet?Math.hypot(walk.feet.x-thug.x,walk.feet.z-thug.z):Infinity
   const can=()=>walk.onFoot&&gap()<REACH
@@ -237,7 +238,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     const nav=createNavigation({ground,clear:(x,z)=>clearance(x,z,all),bounds:{x0:-64,x1:-48,z0:-126,z1:-68}},{climb:.2})
     fight=shootout(level,ground,all,nav)
     weapon=held(walk.character,guns.make())
-    hot=out=0
+    hot=out=0;shout=''
     go('fight')
     say(tr('Tomaste su pistola. ¡Vienen más: cúbrete detrás de las cajas!','You took his pistol. More are coming: take cover behind the crates!'),4.5)
   }
@@ -322,7 +323,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
       case 'talk':return facing?tr('«','“')+speech()[line]!.text+tr('»','”'):tr('Bajan de las camionetas. Alguien viene a hablarte…','They get out of the vans. Somebody comes to talk to you…')
       case 'thug':return can()?(touch.matches?tr('¡Ahora! Toca Golpear.','Now! Tap Strike.'):tr('¡Ahora! Golpéalo con E.','Now! Strike him with E.')):tr('Va a dispararte. Espera a que se acerque un paso más.','He is about to shoot. Let him come one step closer.')
       case 'blow':return tr('¡Quítale la pistola!','Take his pistol!')
-      case 'escape':return tr('¡Los venciste! La última camioneta huye.','You beat them! The last van runs away.')
+      case 'escape':return tr('«¡Vámonos! ¡Vámonos de aquí!» ¡Los venciste! La última camioneta huye.','“Let us go! Out of here!” You beat them! The last van runs away.')
     }
     if(away)return tr('¡Vuelve a la calle! ','Back to the street! ')+Math.ceil(FLEE-out)
     if(noted>0)return note
@@ -444,7 +445,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   function shootingOut(dt:number,feet:Point){
     const f=fight!
     for(const e of f.step(dt,feet))switch(e.kind){
-      case 'wave':say(e.side==='south'?tr('¡Vienen por el lado de la plaza!','They come from the side of the plaza!'):e.side==='north'?tr('¡Bajan de la camioneta del fondo!','They get out of the far van!'):tr('¡Vienen por los dos lados!','They come from both sides!'),3.2);break
+      case 'wave':shout=shout==='m05-there'?'m05-round':'m05-there';say((shout==='m05-there'?tr('«¡Ahí está! ¡Que no se escape!» ','“There! Do not let him get away!” '):tr('«¡Rodéenlo! ¡Por el otro lado!» ','“Surround him! The other side!” '))+(e.side==='south'?tr('¡Vienen por el lado de la plaza!','They come from the side of the plaza!'):e.side==='north'?tr('¡Bajan de la camioneta del fondo!','They get out of the far van!'):tr('¡Vienen por los dos lados!','They come from both sides!')),4);break
       case 'shot':{
         const far=Math.hypot(e.from.x-feet.x,e.from.z-feet.z)
         noise.shot(far);lines.show(e.from,e.to);dust.burst(e.from,false,0x6e6a66,3)
@@ -500,7 +501,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
             facing=true;shownFor=0
             walk.lead({x:feet.x,z:feet.z,face:{x:thug.x,z:thug.z}})
             draw()
-          }else if(facing&&(shownFor+=dt)>reading(speech()[line]!.text))next()
+          }else if(facing&&(shownFor+=dt)>reading(speech()[line]!.text)&&(!voice.heard||shownFor>20))next()
           break
         }
         // He waits for a moment once he is near, and not for ever before that.
@@ -540,7 +541,8 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     mark.update(feet,walk.paused||step!=='walk')
     hud.hidden=!feet||screenLost.shown
     if(feet&&walk.paused)return
-    voice.follow(feet&&step==='idle'&&session.near()&&!declined&&!failed&&!screenLost.shown&&ready()?'m05-offer':'')
+    if(step!=='idle')voice.prepare(...speech().map(l=>l.voice),'m05-there','m05-round','m05-away')
+    voice.follow(step==='talk'&&facing?speech()[line]!.voice:step==='fight'?shout:step==='escape'?'m05-away':feet&&step==='idle'&&session.near()&&!declined&&!failed&&!screenLost.shown&&ready()?'m05-offer':'',step!=='idle')
     if(!feet)return
     stage()
     if(giver){
