@@ -1,7 +1,7 @@
 # SL_04 — Build the street encounters
 
 Milestone: B1
-Depends on: QA_05, SL_77
+Depends on: QA_05, SL_76
 Priority: required
 Owner: unassigned
 Writes: unplanned
