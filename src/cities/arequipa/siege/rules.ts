@@ -1,16 +1,21 @@
 import {bayLayout} from '../../../bays'
-import {frontage,portalDimensions,stairPlan} from '../../../portalStairs'
+import {frontage,portalDimensions} from '../../../portalStairs'
 import type {Block} from '../../../traversal'
 import type {Arena,Side} from '../ambush/rules'
-import {parapet} from '../gallery'
+import {roofOf} from '../gallery'
+import {tono as before} from '../lookout/rules'
 import {enters,type Point} from '../pellets'
 
-// SL_73. M07 without a picture: the roof of the Portal de la Municipalidad, the stairs from which the cartel comes up,
-// and the marksmen on the balconies of the two portals beside it.
+// SL_73. M07 without a picture: the roof of the Portal de San Agustín (SL_76), the stairs from which the cartel comes up,
+// and the marksmen on the balconies of the other two portals.
 export type Flat={x:number,z:number}
 export type Level='easy'|'normal'|'hard'
-const {floor,bays}=portalDimensions,edge=frontage('Municipal')
-const {centers,pitch}=bayLayout(edge.length,bays.Municipal,floor),stair=stairPlan(centers,pitch,floor)
+const {floor,bays}=portalDimensions
+export const {edge,stair,roofWay,nextToRoof,parapet}=roofOf('San Agustín')
+/** SL_76. Toño waits beside the stairs of this portal, as he does at the other one in M06, and the player beside him. */
+const other=roofOf('Municipal').edge,moved=(p:Flat)=>{const q=other.local(p);return edge.world(q.x,q.z)}
+export const tono={...moved(before),yaw:before.yaw+edge.yaw-other.yaw}
+export const beside=moved({x:before.x-.35,z:before.z-1.15})
 /** Height of the feet on the roof. */
 export const TOP=2*floor+.01
 const lane=stair.x+stair.lane
@@ -69,16 +74,20 @@ export const arena=(level:Level):Arena=>({
 /** SL_73. A balcony: where its marksman shows, and the pillar behind which they hide. */
 export type Balcony={id:number,at:Point,pillar:Flat}
 const UP=floor+.1
-export const balconies:readonly Balcony[]=(['San Agustín','Flores'] as const).flatMap((name,side)=>{
+/** SL_76. The bays that no tree of the plaza hides from this roof (tasks/evidence/SL_76/trees.mjs). */
+const seen={Municipal:[13,12,11,7],Flores:[5,6,7,10]}
+export const balconies:readonly Balcony[]=(['Municipal','Flores'] as const).flatMap((name,side)=>{
   const e=frontage(name),l=bayLayout(e.length,bays[name],floor)
-  return l.centers.map(x=>({x,z:e.world(x,0).z})).sort((a,b)=>b.z-a.z).slice(1,5).map(({x},i)=>{
+  const far=(x:number)=>{const p=e.world(x,0);return Math.hypot(p.x-middle.x,p.z-middle.z)}
+  return seen[name].map((bay,i)=>{
+    const x=l.centers[bay]!
     // Beside the bench of the bay, on the side of the pillar that is farther from the roof.
-    const far=e.world(x+1,0).z<e.world(x-1,0).z?1:-1
-    return {id:side*10+i,at:{...e.world(x+far*1.75,-1),y:UP},pillar:e.world(x+far*l.pitch/2,0)}
+    const s=far(x+1)>far(x-1)?1:-1
+    return {id:side*10+i,at:{...e.world(x+s*1.75,-1),y:UP},pillar:e.world(x+s*l.pitch/2,0)}
   })
 })
 /** Pillars of those balconies, which stop a bullet. */
-const pillars:readonly Block[]=(['San Agustín','Flores'] as const).flatMap(name=>{
+const pillars:readonly Block[]=(['Municipal','Flores'] as const).flatMap(name=>{
   const e=frontage(name),l=bayLayout(e.length,bays[name],floor)
   return l.columns.map(x=>({...e.world(x,0),w:.42,d:.42,c:Math.cos(e.yaw),s:Math.sin(e.yaw),top:TOP}))
 })
@@ -89,12 +98,14 @@ export const clear=(a:Point,b:Point,blocks:readonly Block[])=>blocks.every(o=>en
 export type Marksman={readonly id:number,at:Point,yaw:number,speed:number,mood:'hide'|'step'|'aim'|'after'|'back'|'down',/** How much of the glint shows: it grows softly and stays. */glint:number,fallen:number,/** Whether they see the player now. */sees:boolean}
 export type Alarm={kind:'aim',who:Marksman}|{kind:'shot',from:Point,to:Point,hit:boolean}
 const GUN=1.42,CHEST=1.2,BODY=.3
+/** SL_76. Across the plaza they are twice as far as on the portal beside: they aim longer and miss more. */
+const across=(b:Balcony)=>b.id>=10,SLOWER=1.6,WORSE=.45
 
 /** The marksmen of one part. They show one after the other, shine, fire once and hide again. */
 export function marksmen(level:Level,count:number,blocks:readonly Block[],random:()=>number=Math.random){
   const rule=levels[level]
   type Own=Marksman&{clock:number,waited:number,spot:Balcony}
-  const people:Own[]=[]
+  const people:Own[]=[],warn=(p:Own)=>rule.warn*(across(p.spot)?SLOWER:1)
   const free=(who?:Own)=>balconies.filter(b=>people.every(p=>p===who||p.mood==='down'||p.spot!==b))
   const pick=(who?:Own,side?:number)=>{const l=free(who).filter(b=>side===undefined||Math.floor(b.id/10)===side);return l[Math.floor(random()*l.length)]!}
   /** Behind the pillar, as the player sees it. */
@@ -138,14 +149,14 @@ export function marksmen(level:Level,count:number,blocks:readonly Block[],random
           }
           break
         case 'step':
-          if(walk(p,p.spot.at,1.5,h)){p.mood='aim';p.clock=rule.warn;p.waited=0;out.push({kind:'aim',who:p})}
+          if(walk(p,p.spot.at,1.5,h)){p.mood='aim';p.clock=warn(p);p.waited=0;out.push({kind:'aim',who:p})}
           break
         case 'aim':
           p.glint=Math.min(1,p.glint+h/.5)
           // Whoever they cannot see gets the full warning again before a shot.
-          if(!p.sees){p.clock=Math.min(rule.warn,Math.max(p.clock,rule.warn*.6));if((p.waited+=h)>5){p.mood='back';p.clock=0}break}
+          if(!p.sees){p.clock=Math.min(warn(p),Math.max(p.clock,warn(p)*.6));if((p.waited+=h)>5){p.mood='back';p.clock=0}break}
           if(p.clock<=0){
-            const to={...chest},hit=random()<rule.hit*(pace>4.5?.35:pace>1.5?.7:1)
+            const to={...chest},hit=random()<rule.hit*(across(p.spot)?WORSE:1)*(pace>4.5?.35:pace>1.5?.7:1)
             if(!hit){const a=random()*6.28;to.x+=Math.cos(a)*.8;to.z+=Math.sin(a)*.8;to.y+=.3+random()*.5}
             out.push({kind:'shot',from:eye,to,hit})
             p.mood='after';p.clock=1.1
@@ -167,7 +178,7 @@ export function marksmen(level:Level,count:number,blocks:readonly Block[],random
     let best:{who:Marksman,at:Point,far:number}|undefined
     for(const p of people)if(p.mood!=='down')for(const up of [.35,.6,.85,1.1,1.35,1.6]){
       const x=p.at.x-eye.x,y=p.at.y+up-eye.y,z=p.at.z-eye.z,t=x*dir.x+y*dir.y+z*dir.z
-      if(t<=0||Math.hypot(x-dir.x*t,y-dir.y*t,z-dir.z*t)>BODY+assist||best&&best.far<=t)continue
+      if(t<=0||Math.hypot(x-dir.x*t,y-dir.y*t,z-dir.z*t)>BODY+assist*Math.max(1,t/70)||best&&best.far<=t)continue
       const at={x:p.at.x,y:p.at.y+up,z:p.at.z}
       if(clear(eye,at,blocks))best={who:p,at,far:t}
     }

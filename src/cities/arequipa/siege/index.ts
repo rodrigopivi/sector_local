@@ -18,8 +18,6 @@ import {pistol,shootout,type Shootout} from '../ambush/rules'
 import type {PlazaHost} from '../cleanPlaza'
 import {clientLook,dressClient,type Dressed} from '../express/clients'
 import {foldRules} from '../fold'
-import {nextToRoof,roofWay} from '../gallery'
-import {tono} from '../lookout/rules'
 import {lostScreen} from '../lost'
 import {marks} from '../minimap'
 import type {openingSession} from '../opening'
@@ -28,7 +26,7 @@ import {sounds} from '../ring/sounds'
 import {createRunner} from '../runner'
 import {waypoint} from '../waypoint'
 import {glint,longGuns,roofThings} from './figures'
-import {FAR,above,arena,arrived,bounds,gate,ground as roof,head,lands,levels,marksmen,middle,most,paving,props,screens,solid,type Level,type Marksmen} from './rules'
+import {FAR,above,arena,arrived,bounds,gate,ground as roof,head,lands,levels,marksmen,middle,most,nextToRoof,paving,props,roofWay,screens,solid,tono,type Level,type Marksmen} from './rules'
 import './siege.css'
 
 /** Metres from which the people of the mission are made. Seconds in which Toño warns before the first wave, that a breath can be held, and away from the roof. */
@@ -107,7 +105,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         return
       }
       if(!giver){
-        // The same Toño, at the same place.
+        // The same Toño, at another portal.
         const look=clientLook(cast!,3)
         giver=createResident({id:'tono.plaza',look,transform:{x:tono.x,y:floor(tono),z:tono.z,yaw:tono.yaw},gesture:'nod',idleLook:true,seeds:{idle:143}},assets.shared,{reduced:low})
         dress=dressClient(giver.mesh,look.top,giver.mesh.skeleton.bones.find(b=>b.name==='head')!.getObjectByName(giver.id+'.gaze')!,3)
@@ -329,7 +327,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     }
     if(walk.aiming)return tr('Pon la cruz sobre el tirador y dispara','Put the cross on the marksman and shoot')+(touch.matches?'.':tr(' con clic o Z.',' with a click or Z.'))
     if(showing().length)return touch.matches?tr('La flecha te lleva al tirador. Acércate al borde y toca Apuntar.','The arrow leads you to the marksman. Go to the edge and tap Aim.'):tr('La flecha te lleva al tirador. Acércate al borde y apunta con el botón derecho o G.','The arrow leads you to the marksman. Go to the edge and aim with the right button or G.')
-    return tr('Se escondió. Mira los balcones del segundo piso, a los lados de la plaza.','They hid. Watch the balconies of the second floor, on both sides of the plaza.')
+    return tr('Se escondió. Mira los balcones del segundo piso, en el portal de enfrente y en el de la derecha.','They hid. Watch the balconies of the second floor, on the portal across the plaza and on the one at the right.')
   }
   let shown=''
   function draw(){
@@ -352,7 +350,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     decline.hidden=state==='away'&&!replay
     decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
     hint.textContent=active?said:failed?tr('No se pudo iniciar','Could not start'):done?tr('«','“')+radio().thanks.text+tr('»','”'):
-      state==='away'?tr('Toño · Portal sur de la plaza','Toño · South portal of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
+      state==='away'?tr('Toño · Portal de San Agustín, al oeste de la plaza','Toño · Portal de San Agustín, west of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):tr('«','“')+radio().offer.text+tr('»','”')
     intro.hidden=!(state==='offer'&&ready()&&!failed||done)
     if(state==='offer'&&!intro.hidden){

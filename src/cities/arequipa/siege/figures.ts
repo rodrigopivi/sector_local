@@ -20,7 +20,7 @@ function batch(){
 
 /** SL_73. What a roof of Arequipa carries: tanks of water on bricks, with their pipe, and chimneys of sillar. They hide a person. */
 export function roofThings(scene:Pick<Scene,'add'>){
-  const edge=frontage('Municipal'),b=batch()
+  const edge=frontage('San Agustín'),b=batch()
   const put=(g:BufferGeometry,x:number,z:number,tint:number)=>{const w=edge.world(x,z);b.add(g.rotateY(edge.yaw).translate(w.x,TOP,w.z),tint)}
   for(const [i,[x,z]] of tanks.entries()){
     const body=i%3===1?0xb9a684:0x23262b,lid=i%3===1?0xa08d6c:0x33383f
