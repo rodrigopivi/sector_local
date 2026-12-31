@@ -1,4 +1,4 @@
-Iris, implement ENV_21 for SectorLocal: Arequipa in https://github.com/rodrigopivi/aqp_fps. Your QA_12 findings were integrated and independently reproduced. Make the foliage texture deterministic. Codex owns ART_03, photographic review and integration.
+Iris, implement ENV_21 for SectorLocal: Arequipa in https://github.com/rodrigopivi/sector_local. Your QA_12 findings were integrated and independently reproduced. Make the foliage texture deterministic. Codex owns ART_03, photographic review and integration.
 
 Owner iris
 Base 0ce3e26bd8ccaade4a23423c963060548cf0e47b
