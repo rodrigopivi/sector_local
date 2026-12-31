@@ -1,4 +1,5 @@
 // Three arrests in M04 in the running game. node tasks/evidence/SL_49/arrest.mjs
+import {hear,speech} from '../SL_65/speech.mjs'
 import {createServer} from 'vite';import fs from 'node:fs'
 import {chromium} from '../../../tools/chrome.mjs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
@@ -9,7 +10,7 @@ const hook={name:'see',enforce:'pre',transform(c,id){
 const server=await createServer({logLevel:'error',plugins:[hook],server:{host:'127.0.0.1',port:0,hmr:false}});await server.listen()
 const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio']});let code=0;fs.mkdirSync('qa-output/play',{recursive:true})
 try{
- const {cityId,version,seed}=data,p=await b.newPage({viewport:{width:800,height:800}}),errors=[];p.on('pageerror',e=>errors.push(e.message))
+ const {cityId,version,seed}=data,p=await b.newPage({viewport:{width:800,height:800}}),errors=[];await hear(p);p.on('pageerror',e=>errors.push(e.message))
  if(process.env.MODE==='webgl')await p.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  await p.addInitScript(([k,v])=>{localStorage.setItem(k,v);localStorage.setItem('apu.walk.v1',JSON.stringify({language:'es',difficulty:'normal'}))},['sectorlocal.campaign.v1.arequipa',JSON.stringify({cityId,version,seed,completed:data.missions.slice(0,3).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(s=>s.events[0])}))})])
  await p.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);await p.waitForFunction(()=>window.__game?.walk.feet,null,{timeout:60000})
@@ -37,5 +38,5 @@ try{
   if(n===3)need(!d.packs.includes('taken')&&Math.hypot(d.x+21.5,d.z+36.5)<4,'from the courier, with a full backpack')
   await p.keyboard.down('s');await wait(700);await p.keyboard.up('s');const f=await card();need(Math.hypot(f.x-d.x,f.z-d.z)>.5,'and walks again')
  }
- console.log('errors',JSON.stringify(errors))
+ console.log('spoken',await speech(p));console.log('errors',JSON.stringify(errors))
 }catch(e){code=1;console.log('FAIL',e.message.slice(0,400))}finally{await b.close();await server.close();process.exit(code)}

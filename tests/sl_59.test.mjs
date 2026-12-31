@@ -47,6 +47,13 @@ test('don Beto has a recording for each of his lines (SL_64)',()=>{
   assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m03')).map(f=>f.replace('.m4a','')).sort(),names)
 })
 
+test('the courier, the clients and the police have a recording for each line (SL_65)',()=>{
+  const read=f=>readFileSync('src/cities/arequipa/'+f+'/index.ts','utf8'),names=k=>readdirSync('assets/voices').filter(f=>f.startsWith(k)).map(f=>f.replace('.m4a','')).sort()
+  const fixed=[...read('express').matchAll(/'(m04-[a-z]+)'/g)].map(m=>m[1]),clients=[1,2,3,4].flatMap(n=>['m04-'+n+'a','m04-'+n+'b'])
+  assert.deepEqual(names('m04'),[...new Set([...fixed,...clients])].sort())
+  assert.deepEqual(names('m05'),[...new Set([...read('ambush').matchAll(/'(m05-[a-z]+)'/g)].map(m=>m[1]))].sort())
+})
+
 test('the marker leads from every part of the gallery back down to the plaza',()=>{
   const edge=frontage('Municipal'),lane=edge.local(way.stairs).x,turn=edge.local(way.landing).z
   for(const x of [edge.local(way.post).x,-12,12]){
@@ -74,6 +81,11 @@ test('a voice stops for a pause, for the next line and for English, and waits fo
   V.holdVoices(false);await settle();assert.ok(!first.paused);assert.equal(first.currentTime,2)
   cast.say('m01-next');await settle();assert.ok(first.paused&&!made.at(-1).paused)
   cast.stop();assert.ok(made.every(a=>a.paused)&&!cast.heard)
+  // SL_65. A followed line is said once, may end by itself, and gives way to the next.
+  let count=made.length
+  cast.follow('m04-halt');await settle();const shout=made.at(-1);cast.follow('m04-halt');assert.ok(made.length===count+1&&!shout.paused)
+  cast.follow('',true);assert.ok(!shout.paused);cast.follow('m04-arrest');await settle();assert.ok(shout.paused&&!made.at(-1).paused)
+  cast.follow('');assert.ok(made.at(-1).paused&&!cast.heard)
   document.documentElement.lang='en';cast.say('m01-thanks');assert.ok(!cast.heard);document.documentElement.lang='es'
   saved='{"voices":0}';cast.say('m01-thanks');assert.ok(!cast.heard);saved=null
   cast.say('no such line');assert.ok(!cast.heard)

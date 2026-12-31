@@ -1,5 +1,6 @@
 // SL_57. Plays M05 in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h). The keys and the touches are real; the sight turns as the mouse would.
 //   MODE=desktop|phone LEVEL=easy|normal|hard CLICK=1 COVER=1 LOSE=shot|slow|flee WANT=en node tasks/evidence/SL_57/play.mjs
+import {hear,speech} from '../SL_65/speech.mjs'
 import {listen,tunes} from '../SL_63/tunes.mjs'
 import assert from 'node:assert/strict';import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
@@ -7,7 +8,7 @@ const UP=+(process.env.UP??1.15),{MODE='desktop',LEVEL='normal',LOSE='',WANT='es
 const s=await preview({logLevel:'error',build:{outDir:'qa-output/dist-h'},preview:{host:'127.0.0.1',port:0}}),b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio']});let code=0
 const {cityId,version,seed}=data,save=JSON.stringify({cityId,version,seed,completed:data.missions.slice(0,4).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}))}),errors=[],t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a)
 try{
- const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}});await listen(c);const p=await c.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(/M05|rror/.test(q.text()))log(q.text().slice(0,300))})
+ const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}});await listen(c);await hear(c);const p=await c.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(/M05|rror/.test(q.text()))log(q.text().slice(0,300))})
  if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}))
  await c.addInitScript(([v,level,language])=>{if(!localStorage.getItem('sectorlocal.campaign.v1.arequipa'))localStorage.setItem('sectorlocal.campaign.v1.arequipa',v);localStorage.setItem('apu.walk.v1',JSON.stringify({difficulty:level,language}))},[save,LEVEL,WANT])
  await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?quality=${touch?'low':'high'}`);await p.waitForFunction(()=>window.__game?.walk.feet&&document.querySelector('.ambush'),null,{timeout:60000})
@@ -48,4 +49,4 @@ try{
  if(lost){log('LOST',(await p.locator('.mission-lost').innerText()).replace(/\n+/g,' | '));await press('e','.mission-lost button');await wait(900);const f=await p.evaluate(()=>({...window.__game.walk.feet}));log('again',f.x.toFixed(1),f.z.toFixed(1),await text());assert.ok(Math.hypot(f.x+52.5,f.z+68.5)<2);assert.equal(await p.getAttribute('.ambush','data-state'),'offer')}
  else{log(await text());assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('sectorlocal.campaign.v1.arequipa')).completed.length),5);await press('e','.ambush .accept');await wait(800);assert.equal((await pins()).length,0);assert.equal(await p.locator('.minimap .goal,.minimap .patrol').count(),0);await shot('10-free')}
  if(!process.env.ANY)assert.equal(!!lost,!!LOSE);assert.deepEqual(errors,[]);log('ok')
-}catch(e){log('FAIL',e.message.slice(0,500));code=1;try{await b.contexts()[0].pages()[0].screenshot({path:`qa-output/play/${name}-fail.jpg`,type:'jpeg'})}catch{}}finally{try{log('tune of victory',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}await b.close();await s.close();process.exit(code)}
+}catch(e){log('FAIL',e.message.slice(0,500));code=1;try{await b.contexts()[0].pages()[0].screenshot({path:`qa-output/play/${name}-fail.jpg`,type:'jpeg'})}catch{}}finally{try{log('spoken',await speech(b.contexts()[0].pages()[0]));log('tune of victory',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}await b.close();await s.close();process.exit(code)}
