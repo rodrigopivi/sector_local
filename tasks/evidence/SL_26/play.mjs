@@ -5,13 +5,14 @@ const touch=process.env.MODE==='phone',name=touch?'phone':'desktop',out='qa-outp
 const way=JSON.parse(fs.readFileSync('tasks/evidence/SL_24/way.json'))
 const s=await preview({logLevel:'error',build:{outDir:'qa-output/dist-h'},preview:{host:'127.0.0.1',port:0}})
 const b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio']})
+const replay=process.env.REPLAY,data=JSON.parse(fs.readFileSync('content/scenarios/arequipa.json'))
 const errors=[],t0=Date.now(),log=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(1),...a)
 let code=0
 try{
  const c=await b.newContext(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}})
- await listen(c);if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000)
+ await listen(c);if(replay)await c.addInitScript(v=>{if(!localStorage.getItem('sectorlocal.campaign.v1.arequipa'))localStorage.setItem('sectorlocal.campaign.v1.arequipa',v)},JSON.stringify({cityId:data.cityId,version:data.version,seed:data.seed,completed:data.missions.slice(0,3).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}))}));if(touch)await c.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));await c.addInitScript(()=>{window.__said=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__said.includes(this))window.__said.push(this);return play.call(this)}});const p=await c.newPage();p.setDefaultTimeout(40000)
  p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',m=>{if(m.type()==='error'||/M01|Campaña/.test(m.text())){log(m.text().slice(0,200))}})
- await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?campaign=opening&walkAudit&quality=${touch?'low':'high'}`)
+ await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/?campaign=opening&walkAudit&quality=${touch?'low':'high'}${replay?'&replay=M01':''}`)
  const cdp=await c.newCDPSession(p),wait=ms=>p.waitForTimeout(ms),shot=n=>p.screenshot({path:`${out}${name}-${n}.jpg`,type:'jpeg',quality:80})
  const text=()=>p.locator('.brief:visible').first().innerText().then(t=>t.replace(/\n+/g,' | '))
  const press=(key,sel)=>touch?p.locator(sel).tap():p.keyboard.press(key)
@@ -83,7 +84,7 @@ try{
  await wait(400);await shot('9-end');log(await text())
  if(shots<max){// SL_59. Down again to the administrator, who thanks the player aloud and sends them to the tourist.
   const state=()=>p.getAttribute('.clean-plaza','data-state'),sound=()=>p.evaluate(()=>{const a=window.__said.at(-1);return a&&{file:a.currentSrc.split('/').pop().replace(/-[^-]*$/,''),at:+a.currentTime.toFixed(2),paused:a.paused,volume:a.volume,heard:window.__said.length}})
-  await p.waitForSelector('.clean-plaza[data-state=closing] .state,.clean-plaza[data-state=closing]',{state:'attached',timeout:8000});log(await text(),await p.locator('.mission-pin:visible').allInnerTexts());if(!touch)await p.keyboard.press('g');else if(await p.evaluate(()=>window.__game.walk.aiming))await p.locator('.view-aim').tap();await wait(700);await shot('10-back')
+  await p.waitForSelector('.clean-plaza[data-state=closing] .state,.clean-plaza[data-state=closing]',{state:'attached',timeout:8000});log(await text(),await p.locator('.mission-pin:visible').allInnerTexts());const early=await p.locator('.purse b').textContent();log('before she pays',early);if(!replay&&early!=='S/ 0')throw Error('paid early');if(!touch)await p.keyboard.press('g');else if(await p.evaluate(()=>window.__game.walk.aiming))await p.locator('.view-aim').tap();await wait(700);await shot('10-back')
   for(const [x,z] of [...way].reverse().concat([[-.2,34.6]])){for(let k=0;;k++){const {f,d}=await st(),dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz);if(l<.5||await p.evaluate(()=>document.querySelector('.clean-plaza').classList.contains('talking')))break
     if(k>600){log('STUCK',x,z,f);await shot('stuck');throw Error('stuck')}
     if(k===5)log('down',f.map(v=>v.toFixed(1)).join(),(await p.locator('.mission-pin:visible').allInnerTexts()).join())
@@ -94,8 +95,9 @@ try{
   if(process.env.WAIT){await p.waitForFunction(()=>/tourist|turista/.test(document.querySelector('.clean-plaza.talking .brief')?.innerText??''),null,{timeout:16000});log('went on alone')}else await press('e','.clean-plaza.talking .accept')
   await wait(1200);log(await text(),JSON.stringify(await sound()));await shot('13-next')
   await press('e','.clean-plaza.talking .accept');await wait(200);const cut=await sound();log('cut',JSON.stringify(cut));if(!cut.paused)throw Error('voice goes on')
-  await p.waitForFunction(()=>/Misi[oó]n (2|1 completa)/i.test([...document.querySelectorAll('.brief')].filter(e=>e.checkVisibility()).map(e=>e.textContent).join()),null,{timeout:15000})
+  await p.waitForFunction(()=>/Misi[oó]n (2|4|1 completa)/i.test([...document.querySelectorAll('.brief')].filter(e=>e.checkVisibility()).map(e=>e.textContent).join()),null,{timeout:15000})
   const f=(await st()).f;if(touch)await go(0,1);else{await p.keyboard.down('w');held.add('w')}await wait(600);await stop();const g=(await st()).f;log('walks again',Math.hypot(f[0]-g[0],f[2]-g[2]).toFixed(2));if(Math.hypot(f[0]-g[0],f[2]-g[2])<.3)throw Error('held')}
- await wait(1500);log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
+ const purse=()=>p.locator('.purse b').innerText();await wait(2500);log('savings',await purse(),p.url().split('?')[1]);if(!(replay?/^S\/ 370$/:/^S\/ (50|70)$/).test(await purse()))throw Error('savings');if(replay&&(/replay/.test(p.url())||!/4/.test(await text())))throw Error('next '+await text())
+ log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
  log('save',await p.evaluate(()=>JSON.stringify({...localStorage}).slice(0,500)))
 }catch(e){log('FAIL',e.message.slice(0,400));code=1}finally{try{log('tune of victory',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}log('errors',errors.length);await b.close();await s.close();process.exit(code)}

@@ -353,7 +353,7 @@ export function installDebug(context:DebugContext):DebugApi{
   // Key releases always reach the game so nothing stays held.
   for(const type of ['pointerdown','mousedown','click','dblclick','auxclick','contextmenu','wheel','touchstart'] as const){
     window.addEventListener(type,e=>{
-      if(!isOpen() || panel.contains(e.target as Node) || editor.owns(e.target) || (e.target as Element).closest?.('.lighting,.weather'))return
+      if(!isOpen() || panel.contains(e.target as Node) || editor.owns(e.target) || (e.target as Element).closest?.('.lighting,.weather,.replays'))return
       e.stopImmediatePropagation()
       if(type==='wheel' || type==='contextmenu')e.preventDefault()
       counts.pointersBlocked++

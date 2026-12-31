@@ -9,6 +9,7 @@ import type {Block} from '../../../traversal'
 import type {setupWalk} from '../../../walk'
 import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
+import {pay,soles} from '../savings'
 import {waypoint} from '../waypoint'
 import {invitation,recordings,words} from '../invitation'
 import {arena} from './arena'
@@ -87,10 +88,10 @@ export function mountRing(walk:ReturnType<typeof setupWalk>,session:ReturnType<t
         rayo:tr('Barre los pies y ataca desde el aire. Cúbrete abajo de la barrida y arriba del salto.','He sweeps and strikes from the air. Guard low for the sweep and high for the jump.'),
       }[f.rival]!
       put(find('.offer p'),line??(error?tr('No se pudo iniciar el combate.','Unable to start the fight.'):
-        won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste dinero y desbloqueaste el contraataque.','You earned cash and unlocked the melee counter.'))+' '+saved+'. '+(game.read().completed.some(m=>m.id==='M04')?tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.'):tr('En la plaza te espera otro trabajo.','Another job is waiting in the plaza.')):
+        won?(again?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste ','You earned ')+soles(pay.M03!.soles)+tr(' y desbloqueaste el contraataque.',' and unlocked the melee counter.'))+' '+saved+'. '+(game.read().completed.some(m=>m.id==='M04')?tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.'):tr('En la plaza te espera otro trabajo.','Another job is waiting in the plaza.')):
         lost?tip:paused?tip:
         tr('Tres rivales, uno tras otro. Derríbalos a los tres.','Three rivals, one after another. Knock out all three.')+
-        (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: dinero y contraataque.',' Prize: cash and melee counter.'))))
+        (again?tr(' Repetición sin premios.',' Replay without rewards.'):tr(' Premio: ',' Prize: ')+soles(pay.M03!.soles)+tr(' y contraataque.',' and melee counter.'))))
       moves.hidden=won||lost||!!line
       el.classList.toggle('talk',!!line)
       if(!moves.hidden){

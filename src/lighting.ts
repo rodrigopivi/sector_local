@@ -332,7 +332,8 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   addEventListener('keydown',e=>{
     if(e.code!=='Backquote'&&e.key!=='`'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
     e.preventDefault()
-    document.body.classList.toggle('weather-menu')
+    // The mouse is free again to choose from the menu.
+    if(document.body.classList.toggle('weather-menu')&&document.pointerLockElement)document.exitPointerLock()
   })
   let mission: keyof typeof openingLight|undefined
   function opening(name:string){

@@ -31,6 +31,8 @@ export const chaseRules=Object.freeze({speed:9.8,acceleration:10,cornerSpeed:7.4
 export const HEAD_START=45
 /** The tourist takes the bag from this distance. */
 const GIVE=2
+/** SL_74. Seconds that the text beside the chase says how to stop him. */
+const HELP=20
 /** Seconds that the result of the mission before stays on the card. */
 const NEWS=14
 /** From this distance the catch needs no key. */
@@ -152,11 +154,11 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   const hud=document.createElement('section')
   hud.className='clean-plaza takedown'
   hud.innerHTML=`<div class="brief"><div><small></small><strong></strong><span role="status"></span><div class="intro"></div></div>
-    <div class="choices"><button class="accept"></button><button class="decline"></button></div></div><button class="shoot" hidden></button>`
+    <div class="choices"><button class="accept"></button><button class="decline"></button></div></div><button class="shoot" hidden></button><div class="how"></div>`
   foldRules(hud,preparation.signal)
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro')
-  const accept=find('.accept') as HTMLButtonElement,decline=find('.decline'),act=find('.shoot') as HTMLButtonElement
+  const accept=find('.accept') as HTMLButtonElement,decline=find('.decline'),act=find('.shoot') as HTMLButtonElement,how=find('.how')
   document.body.append(hud)
   preparation.defer(()=>{hud.remove();document.body.classList.remove('opening-active')})
 
@@ -484,8 +486,18 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(!walk.feet||walk.paused||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
     if(e.code==='KeyQ'&&!done&&(session.active||session.near()))cancel()
   },{signal})
-  document.addEventListener('game-language',()=>{if(screenLost.shown)announce();draw()},{signal})
+  document.addEventListener('game-language',()=>{if(screenLost.shown)announce();explain();draw()},{signal})
   draw()
+  /** SL_74. How he is stopped, at one side and only for the first seconds of the chase. */
+  let helped=0
+  function explain(){
+    const phone=touch.matches
+    how.innerHTML='<b>'+tr('Cómo detenerlo','How to stop him')+'</b><ol>'+[
+      phone?tr('Círculo hasta el borde: alcánzalo.','Circle past its edge: reach him.'):tr('Esprinta con <kbd>Mayús</kbd> y ponte a su lado.','Sprint with <kbd>Shift</kbd> and get beside him.'),
+      phone?tr('Toca <kbd>Atrapar</kbd> para agarrarlo.','Tap <kbd>Catch</kbd> to grab him.'):tr('Pulsa <kbd>E</kbd> para agarrarlo.','Press <kbd>E</kbd> to grab him.'),
+      phone?tr('Luego <kbd>Golpear</kbd> para tumbarlo.','Then <kbd>Hit</kbd> to floor him.'):tr('Pulsa <kbd>E</kbd> otra vez, enseguida, para tumbarlo.','Press <kbd>E</kbd> again at once to floor him.'),
+    ].map(s=>'<li>'+s+'</li>').join('')+'</ol>'+tr('Si se suelta, alcánzalo y repite.','If he breaks free, reach him and do it again.')
+  }
   let elapsed=0
   function update(dt:number,_nearby:Threat|null){
     if(signal.aborted||over)return
@@ -503,6 +515,9 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
     if(!walk.feet&&step==='return')session.clear()
     if(walk.paused||!walk.feet){last=undefined;press=0;return}
     stage()
+    if(step==='chase'||step==='held')helped=Math.max(0,helped-dt)
+    else helped=0
+    how.classList.toggle('shown',helped>0)
     if(thanksIn>0&&(thanksIn-=dt)<=0)voice.say('m02-thanks')
     // She asks once each time that the player comes to her, and not again after a loss.
     const asks=session.near()&&!session.active&&!done&&!declined&&!screenLost.shown&&step==='idle'&&ready()
@@ -518,7 +533,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
           run(dt)
           grapple(dt)
           const now=chase.read().phase
-          if(step==='grab'&&now==='chase'){step='chase';time=0}
+          if(step==='grab'&&now==='chase'){step='chase';time=0;helped=HELP;explain()}
           if(now==='recovered'&&phase!=='recovered'){carry();draw()}
         }
         if(chase)move(dt)
