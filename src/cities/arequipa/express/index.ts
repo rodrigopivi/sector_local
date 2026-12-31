@@ -9,6 +9,7 @@ import {PAVING} from '../../../pigeons'
 import {createResident,ownShared,sharedFrom,type Resident} from '../../../residents/resident'
 import {groundSampler,type Block} from '../../../traversal'
 import type {setupWalk} from '../../../walk'
+import {foldRules} from '../fold'
 import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
 import {marks} from '../minimap'
@@ -130,6 +131,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   hud.hidden=true
   hud.innerHTML=`<div class="brief"><div><small></small><strong></strong><i class="packs" aria-hidden="true">${'<b></b>'.repeat(clients.length+levels.easy.extra)}</i><span role="status"></span><div class="intro"></div></div>
     <div class="choices"><button class="accept"></button><button class="decline"></button></div></div>`
+  foldRules(hud,signal)
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),packs=find('.packs')
   const accept=find('.accept') as HTMLButtonElement,decline=find('.decline')

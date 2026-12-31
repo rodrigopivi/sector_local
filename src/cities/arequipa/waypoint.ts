@@ -48,7 +48,8 @@ export function waypoint(scene:Scene,camera:PerspectiveCamera,session:Session){
     tag.classList.toggle('arrived',arrived)
     tag.classList.toggle('edge',outside)
     tag.style.left=(outside?50:x)+'%'
-    tag.style.top=(outside?22:y)+'%'
+    // On a phone it stays below the bar of the mission (opening.css).
+    tag.style.top=`max(${outside?22:y}%,var(--pin-top,0px))`
   }
   return {update,dispose(){marks.delete(ring);tag.remove();ring.removeFromParent();ring.geometry.dispose();material.dispose()}}
 }

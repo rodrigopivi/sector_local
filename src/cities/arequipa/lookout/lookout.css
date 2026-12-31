@@ -28,7 +28,7 @@
 .scoped .lookout[data-state=active] .keys:not(:empty){display:block}
 .scoped:has(.lookout[data-state=active] .keys:not(:empty)) .walk-hud .view-aim{display:none}
 @media(pointer:coarse){
-  .lookout .signs{top:auto;bottom:110px;font-size:12px;padding:5px 9px}
+  .lookout .signs{top:auto;bottom:32px;font-size:12px;padding:5px 9px}
   .lookout.talking .brief span{font-size:14px}
   body:has(.lookout.talking) .walk-hud output{display:none}
   .lookout[data-state=done] .brief{padding:10px 14px;gap:8px}

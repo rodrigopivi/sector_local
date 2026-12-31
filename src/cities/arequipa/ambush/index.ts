@@ -11,6 +11,7 @@ import {createNavigation} from '../../../residents/navigation'
 import {createResident,ownShared,sharedFrom,type Resident} from '../../../residents/resident'
 import {groundSampler,type Block} from '../../../traversal'
 import type {setupWalk} from '../../../walk'
+import {foldRules} from '../fold'
 import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
 import {lostScreen} from '../lost'
@@ -60,6 +61,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     <div class="choices"><button class="accept"></button><button class="decline"></button></div></div>
     <div class="state"><label></label><div class="life"><b></b></div><output></output></div>
     <button class="shoot"></button><button class="load"></button>`
+  foldRules(hud,signal)
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),accept=find('.accept') as HTMLButtonElement,decline=find('.decline')
   const fire=find('.shoot'),load=find('.load'),life=find('.life b'),lifeName=find('.state label'),ammo=find('.state output'),hurt=find('.hurt'),targets=find('.targets')

@@ -94,7 +94,7 @@ try{
   if(process.env.WAIT){await p.waitForFunction(()=>/tourist|turista/.test(document.querySelector('.clean-plaza.talking .brief')?.innerText??''),null,{timeout:16000});log('went on alone')}else await press('e','.clean-plaza.talking .accept')
   await wait(1200);log(await text(),JSON.stringify(await sound()));await shot('13-next')
   await press('e','.clean-plaza.talking .accept');await wait(200);const cut=await sound();log('cut',JSON.stringify(cut));if(!cut.paused)throw Error('voice goes on')
-  await p.waitForFunction(()=>/Misi[oó]n (2|1 completa)/i.test([...document.querySelectorAll('.brief')].filter(e=>e.checkVisibility()).map(e=>e.innerText).join()),null,{timeout:15000})
+  await p.waitForFunction(()=>/Misi[oó]n (2|1 completa)/i.test([...document.querySelectorAll('.brief')].filter(e=>e.checkVisibility()).map(e=>e.textContent).join()),null,{timeout:15000})
   const f=(await st()).f;if(touch)await go(0,1);else{await p.keyboard.down('w');held.add('w')}await wait(600);await stop();const g=(await st()).f;log('walks again',Math.hypot(f[0]-g[0],f[2]-g[2]).toFixed(2));if(Math.hypot(f[0]-g[0],f[2]-g[2])<.3)throw Error('held')}
  await wait(1500);log(await text(),(await st()).f.map(n=>n.toFixed(2)).join());await shot('9-result')
  log('save',await p.evaluate(()=>JSON.stringify({...localStorage}).slice(0,500)))
