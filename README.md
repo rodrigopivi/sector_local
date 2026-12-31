@@ -38,6 +38,10 @@ The default scene is a scale study of Plaza de Armas with the [Cathedral exterio
 
 The game prefers WebGPU with WebGL 2 fallback. One unit is one metre. The layout uses [OpenStreetMap contributor data under ODbL](https://www.openstreetmap.org/copyright). See the [survey](tasks/evidence/REF_01/README.md).
 
+## Licence
+
+Copyright 2026 Rodrigo Pimentel. You may use, change and share this project for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Keep its terms and the `Required Notice` line, which gives credit, with every copy. For commercial use ask the author first. Some parts belong to others and [keep their own terms](THIRD_PARTY.md).
+
 ## Local development
 
 Use Node.js 22.19 and npm 11 as tested. Run from the repository root.

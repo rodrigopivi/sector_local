@@ -110,7 +110,7 @@ The caller owns the arrays. `postMessage(shapes,buffersOf(shapes))` moves them t
 
 Written for this project by its owner, with AI assistants. No code was copied from elsewhere, as far as the records show. It holds no map data.
 
-**No licence is chosen yet, and the package is not published.** Until then nobody has permission to use or share it.
+The [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) of its repository covers it: noncommercial use only, and its notice stays with every copy. The package is not published to npm.
 
 A source file `src/NAME.ts` becomes `dist/NAME.js` and `dist/NAME.d.ts`.
 
