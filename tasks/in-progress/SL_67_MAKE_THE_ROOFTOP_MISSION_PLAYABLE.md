@@ -13,10 +13,10 @@ The owner could not play mission 6: the rifle stayed locked until everybody was 
 
 ## Acceptance
 
-- [ ] The rifle fires from the first moment. Whoever is hit falls. The rest of the cartel then runs, and is marked.
+- [ ] Everybody of the cartel has to be found before the first shot, which the owner confirmed. Toño says it aloud, and a locked rifle says why it does not fire.
 - [ ] The tattoo is on the neck, and can be seen through the scope. The words and the voice of Toño say so.
 - [ ] The card before the mission and the view through the scope say how to aim, come closer and fire. Keys come closer too, for who has no wheel.
-- [ ] Played in the browser with keys and by touch, by shooting early and by finding all first. Run the [checks for one card](../../AGENTS.md#tests).
+- [ ] Played in the browser with keys and by touch, also trying to shoot too early. Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 

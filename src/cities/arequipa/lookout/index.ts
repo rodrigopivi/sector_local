@@ -29,19 +29,20 @@ import './lookout.css'
 
 /** Metres from which the people of the mission are made, and seconds that a breath can be held. */
 const NEAR=75,BREATH=4
-/** The scope goes from about 4 to 14 times. */
-const scope={wide:16,narrow:5,ground:PAVING}
+/** The scope goes from about 4 to 30 times, in two steps of the key: a neck is small from up here. */
+const scope={wide:16,narrow:2.2,ground:PAVING,gain:2,steps:2}
 /** Seconds without a new sign after which Toño helps, unless the level is hard. */
 const HINT=28
 const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 /** What Toño says over the radio, with its recordings. */
 const radio=()=>({
-  signs:{voice:'m06-signs',text:tr('Escucha bien: los del cartel tienen un tatuaje en el brazo izquierdo y un arma en la cintura. Tienen que tener las dos cosas: hay turistas con tatuaje, y mis compañeros también llevan arma.','Listen well: those of the cartel have a tattoo on the left arm and a gun at the waist. They must have both: some tourists have a tattoo, and my colleagues carry a gun too.')},
-  stop:{voice:'m06-stop',text:tr('Esos son. Ahora derríbalos, uno por uno. Cuando caiga el primero, los demás van a correr.','Those are the ones. Now bring them down, one by one. When the first falls, the others will run.')},
+  signs:{voice:'m06-signs',text:tr('Escucha bien: los del cartel tienen un tatuaje en el cuello y un arma en la cintura. Tienen que tener las dos cosas: hay turistas con tatuaje, y mis compañeros también llevan arma. Acerca la mira y ubícalos a todos. Todavía no puedes disparar: primero hay que ubicarlos, y yo te aviso.','Listen well: those of the cartel have a tattoo on the neck and a gun at the waist. They must have both: some tourists have a tattoo, and my colleagues carry a gun too. Bring the sight closer and find them all. You cannot shoot yet: first they must be found, and I will tell you.')},
+  stop:{voice:'m06-stop',text:tr('Ya los ubicaste a todos. Ahora sí, dispara. Cuando caiga el primero, los demás van a correr. No los dejes escapar.','You have found them all. Now shoot. When the first falls, the others will run. Do not let them get away.')},
   thanks:{voice:'m06-thanks',text:tr('Buen trabajo. La plaza está a salvo. Quédate con el rifle, y desde hoy puedes subir a los techos.','Good work. The plaza is safe. Keep the rifle, and from today you may go up to the roofs.')},
 })
 
 // SL_66. M06: Toño asks for eyes on the roof of the portal. Watch, find who has both signs, and stop them before the time ends.
+// SL_67. The keys of the sight stay on the screen, and a locked rifle says why.
 export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false){
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const floor=(p:{x:number,z:number})=>ground({x:p.x,y:0,z:p.z})??PAVING
@@ -61,10 +62,10 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   hud.innerHTML=`<div class="targets" aria-hidden="true"></div>
     <div class="brief"><div><small></small><strong></strong><span role="status"></span><div class="intro"></div></div>
     <div class="choices"><button class="accept"></button><button class="decline"></button></div></div>
-    <div class="signs" hidden><i></i><i></i></div>
+    <div class="signs" hidden><i></i><i></i></div><div class="keys"></div>
     <div class="gauge" aria-hidden="true"><b></b><b></b></div><button class="shoot"></button>`
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
-  const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),targets=find('.targets'),panel=find('.signs')
+  const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),targets=find('.targets'),panel=find('.signs'),keys=find('.keys')
   const accept=find('.accept') as HTMLButtonElement,decline=find('.decline'),fire=find('.shoot') as HTMLButtonElement
   const known=[...panel.querySelectorAll('i')] as [HTMLElement,HTMLElement],[loadBar,breathBar]=[...hud.querySelectorAll<HTMLElement>('.gauge b')] as [HTMLElement,HTMLElement]
   const lens=document.createElement('div')
@@ -114,8 +115,10 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         return
       }
       if(bodies.length>=most)return
-      const n=bodies.length,able=cast!.filter(l=>l.age>=20&&l.age<56&&!/dress|skirt/i.test(l.outfit)),look={...able[(n*3+1)%able.length]!,style:'plain' as const}
-      const body=createRunner('watched.'+n,look,assets.shared,low),wear=made.dress(body.mesh,look.skin),tag=document.createElement('em')
+      const n=bodies.length,able=cast!.filter(l=>l.age>=20&&l.age<56&&!/dress|skirt/i.test(l.outfit)),who=able[(n*3+1)%able.length]!,
+        // No collar, hat or long hair may hide a neck, and no long jacket a hip.
+        look={...who,style:'plain' as const,hat:null,hair:who.sex?'short02':'ponytail01',outfit:/casualsuit0[1-46]/.test(who.outfit)?who.outfit:who.sex?'male_casualsuit03':'female_casualsuit01'}
+      const body=createRunner('watched.'+n,look,assets.shared,low),wear=made.dress(body.mesh),tag=document.createElement('em')
       body.root.visible=false;tag.hidden=true;targets.append(tag)
       scene.add(body.root)
       bodies.push({body,wear,guest:welcome(),dot:{x:0,z:0},tag})
@@ -212,7 +215,6 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   }
   function next(){
     if(step!=='talk')return
-    say(touch.matches?tr('Toca Apuntar y mira a la gente. 2× acerca.','Tap Aim and watch the people. 2× zooms in.'):tr('Botón derecho o G: apuntar · Rueda: acercar. Mira a la gente.','Right button or G: aim · Wheel: zoom in. Watch the people.'),5)
     go('find')
   }
 
@@ -232,9 +234,13 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(!job||ending)return
     if(!posted()||!walk.aiming){say(touch.matches?tr('Toca Apuntar para usar la mira.','Tap Aim to use the scope.'):tr('Mantén el botón derecho o pulsa G para apuntar.','Hold the right button or press G to aim.'));return}
     aim()
-    const hit=job.shoot(eye,dir,people(),touch.matches||level==='easy'?.3:0)
+    const hit=job.shoot(eye,dir,people(),touch.matches||level==='easy'?.3:level==='normal'?.12:0)
     if(hit.kind==='loading')return
-    if(hit.kind==='wait'){say(tr('Todavía no dispares: primero encuentra a todos los del cartel.','Do not shoot yet: first find everybody of the cartel.'));return}
+    if(hit.kind==='wait'){
+      panel.classList.remove('locked');void panel.offsetWidth;panel.classList.add('locked')
+      say(tr('Todavía no puedes disparar: primero ubica a los ','You cannot shoot yet: first find all ')+job.total+tr(' del cartel. Llevas ',' of the cartel. So far ')+job.marked+'.',4)
+      return
+    }
     recoil=1;rifle?.fire();sound.shot();sound.reload(1.25)
     muzzle.copy(eye).addScaledVector(dir,3);muzzle.y-=.25
     lines.show(muzzle,hit.at)
@@ -270,11 +276,11 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(step==='climb'||there)return there===roofWay.stairs?tr('Entra al portal y sube por la escalera. Sigue el punto amarillo.','Go into the portal and up the stairs. Follow the yellow dot.'):
       there===roofWay.landing?tr('Sigue subiendo hasta el descanso.','Keep climbing to the landing.'):there===roofWay.flight?tr('Un piso más: el techo está arriba.','One more floor: the roof is above.'):tr('Acércate al borde del techo, junto al muro.','Walk to the edge of the roof, right to the wall.')
     if(noted>0)return note
-    if(step==='stop')return walk.aiming?touch.matches?tr('Derriba a los marcados. No toques a nadie más.','Bring down the marked ones. Touch nobody else.'):tr('Derriba a los marcados con clic o Z. Mayús: pulso firme.','Bring down the marked ones: click or Z. Shift: steady hands.'):
-      tr('Apunta a los marcados con «!».','Aim at those marked with “!”.')
-    if(!walk.aiming)return touch.matches?tr('Toca Apuntar y busca un tatuaje Y un arma.','Tap Aim and look for a tattoo AND a gun.'):tr('Botón derecho o G: apuntar. Busca un tatuaje Y un arma.','Right button or G: aim. Look for a tattoo AND a gun.')
-    if(camera.fov>FIELD)return touch.matches?tr('Toca 2× para acercar: desde aquí no se ven las señales.','Tap 2× to zoom in: the signs cannot be told from here.'):tr('Acerca con la rueda: desde aquí no se ven las señales.','Zoom in with the wheel: the signs cannot be told from here.')
-    return tr('Pon la cruz sobre alguien. El tatuaje se ve de un lado y el arma del otro: espera a que gire.','Put the cross on somebody. The tattoo shows on one side and the gun on the other: wait until they turn.')
+    if(step==='stop')return walk.aiming?tr('Derriba a los de la marca «!». No le des a nadie más.','Bring down those with the mark “!”. Hit nobody else.'):
+      touch.matches?tr('Toca Apuntar y derriba a los de la marca «!».','Tap Aim and bring down those with the mark “!”.'):tr('Botón derecho o G: apuntar a los de la marca «!».','Right button or G: aim at those with the mark “!”.')
+    if(!walk.aiming)return touch.matches?tr('Toca Apuntar para mirar por la mira del rifle.','Tap Aim to look through the scope of the rifle.'):tr('Mantén el botón derecho, o pulsa G, para mirar por la mira del rifle.','Hold the right button, or press G, to look through the scope of the rifle.')
+    if(camera.fov>FIELD)return touch.matches?tr('Pon la cruz sobre alguien y toca Acercar para ver su cuello y su cintura.','Put the cross on somebody and tap Closer to see their neck and waist.'):tr('Pon la cruz sobre alguien y acerca con la rueda o con X para ver su cuello y su cintura.','Put the cross on somebody and come closer with the wheel or X to see their neck and waist.')
+    return tr('Mantén la cruz sobre alguien. El tatuaje se ve de un lado y el arma del otro: espera a que gire.','Keep the cross on somebody. The tattoo shows on one side and the gun on the other: wait until they turn.')
   }
   let shown=''
   function draw(){
@@ -288,7 +294,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     hud.dataset.state=state
     hud.classList.toggle('talking',step==='talk')
     label.textContent=tr('Misión 6','Mission 6')+'  /  '+(replay?tr('Repetición','Replay'):tr('Techos · Tarde de sol','Roofs · Sunny afternoon'))+'  ·  '+save
-    title.textContent=step==='talk'?'Toño':step==='find'&&job?tr('Del cartel: ','Cartel found: ')+job.marked+' / '+job.total+' · '+clock(left):step==='stop'&&job?tr('Faltan ','Left ')+job.left+' · '+clock(left):
+    title.textContent=step==='talk'?'Toño':step==='find'&&job?tr('Ubicados: ','Found: ')+job.marked+' / '+job.total+' · '+clock(left):step==='stop'&&job?tr('Faltan ','Left ')+job.left+' · '+clock(left):
       done?tr('Plaza a salvo','The plaza is safe'):tr('Ojos sobre el sillar','Eyes on the Sillar')
     title.classList.toggle('hurry',(step==='find'||step==='stop')&&left<=20)
     accept.hidden=active&&step!=='talk'||state==='away'&&!near
@@ -296,8 +302,10 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     accept.textContent=key+(step==='talk'?tr('Seguir','Go on'):done?tr('Continuar','Continue'):state==='away'?tr('Hablar','Talk'):tr('Tomar el rifle','Take the rifle'))
     decline.hidden=state==='away'&&!replay
     decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
-    fire.disabled=!walk.aiming||step!=='stop'
-    fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
+    fire.disabled=!walk.aiming
+    fire.classList.toggle('locked',step!=='stop')
+    keys.innerHTML=touch.matches?'':tr('<b>Rueda</b> o <b>X</b> acercar · <b>Mayús</b> pulso firme · <b>G</b> bajar','<b>Wheel</b> or <b>X</b> closer · <b>Shift</b> steady hands · <b>G</b> lower')+(step==='stop'?tr(' · <b>Clic</b> o <b>Z</b> disparar',' · <b>Click</b> or <b>Z</b> shoot'):'')
+    fire.textContent=step==='find'&&job?tr('Ubicados ','Found ')+job.marked+' / '+job.total:(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
     hint.textContent=active?words:failed?tr('No se pudo iniciar','Could not start'):done?tr('«','“')+radio().thanks.text+tr('»','”'):
       state==='away'?tr('Toño · Portal sur de la plaza','Toño · South portal of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
@@ -306,9 +314,11 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(state==='offer'&&!intro.hidden){
       const {cartel,misses,time}=levels[readSettings().difficulty],steps=[
         tr('Sube al techo por la escalera del portal.','Go up to the roof by the stairs of the portal.'),
-        tr('Mira a la gente con la mira. Son del cartel quienes tienen <b>un tatuaje en el brazo Y un arma</b> en la cintura. Son ','Watch the people through the scope. Those of the cartel have <b>a tattoo on the arm AND a gun</b> at the waist. There are ')+cartel+'.',
+        touch.matches?tr('Toca <b>Apuntar</b>, y luego <b>Acercar</b> para ver bien a la gente.','Tap <b>Aim</b>, and then <b>Closer</b> to see the people well.'):
+          tr('<b>Apunta</b> con el botón derecho o G. <b>Acerca</b> la mira con la rueda o X.','<b>Aim</b> with the right button or G. Bring the sight <b>closer</b> with the wheel or X.'),
+        tr('Son del cartel quienes tienen <b>un tatuaje en el cuello Y un arma</b> en la cintura. Son ','Those of the cartel have <b>a tattoo on the neck AND a gun</b> at the waist. There are ')+cartel+'.',
         tr('Con una sola señal no son del cartel: no les dispares.','With only one sign they are not of the cartel: do not shoot them.'),
-        tr('Cuando los encuentres a todos, derríbalos antes de que escapen.','Once you have found them all, bring them down before they get away.'),
+        tr('<b>Primero ubícalos a todos.</b> Después se libera el rifle: ','<b>First find them all.</b> Then the rifle is released: ')+(touch.matches?tr('toca Disparar','tap Shoot'):tr('dispara con clic o Z','shoot with a click or Z'))+tr('. Al caer uno, los demás corren.','. When one falls, the others run.'),
         tr('Pierdes si hieres a otra persona, si uno escapa, si fallas más de ','You lose if you hurt anybody else, if one gets away, if you miss more than ')+misses+tr(' tiros o si pasan ',' shots, or after ')+clock(time)+tr(' minutos.',' minutes.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Premio: el rifle con mira y el acceso a los techos.','Reward: the rifle with its scope and access to the roofs.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste el rifle con mira y el acceso a los techos.','You earned the rifle with its scope and access to the roofs.'))+'</p><p>'+
@@ -395,8 +405,8 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       if(job!.phase==='stop'){
         if(!report('identify','identified'))return
         go('stop')
-        say(tr('«','“')+radio().stop.text+tr('»','”'),7)
-      }else say(tr('¡Es del cartel! Tatuaje y arma. Faltan ','Of the cartel! Tattoo and gun. Left: ')+(job!.total-job!.marked)+'.',3.2)
+        say(tr('«','“')+radio().stop.text+tr('»','”'),8)
+      }else say(tr('¡Es del cartel! Tiene tatuaje y arma. Te faltan ubicar ','Of the cartel! Tattoo and gun. Still to find: ')+(job!.total-job!.marked)+'.',3.6)
     }else if(step==='find'&&quiet>HINT&&level!=='hard'&&job!.hidden){
       quiet=0
       const {x,z}=job!.hidden.at
@@ -406,7 +416,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(queued){queued=false;shoot()}
   }
   function speak(){
-    const line=!walk.feet||over?'':step==='talk'?'m06-signs':step==='stop'?shownFor<9?'m06-stop':'':step==='done'?shownFor>2?'m06-thanks':'':
+    const line=!walk.feet||over?'':step==='talk'?'m06-signs':step==='stop'?shownFor<10?'m06-stop':'':step==='done'?shownFor>2?'m06-thanks':'':
       step==='idle'&&session.near()&&!declined&&!failed&&!screenLost.shown&&ready()?'m06-offer':''
     voice.follow(line,step==='stop')
   }
