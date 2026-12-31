@@ -9,11 +9,11 @@ Blocked by: none
 
 ## Outcome
 
-On a phone the sign of a place, such as «Repartidor · 141 m», covers the middle of the view while riding. The owner asked for half transparency.
+On a phone the sign of a place, such as «Repartidor · 141 m», covers the middle of the view while riding. The owner asked for half transparency and a smaller sign.
 
 ## Acceptance
 
-- [ ] By touch the sign is 50 % transparent and can still be read, by day and by night. Nothing changes with a mouse.
+- [ ] By touch the sign is smaller, its ground is 50 % transparent, and its words can still be read, by day and by night. Nothing changes with a mouse.
 - [ ] Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff

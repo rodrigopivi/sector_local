@@ -84,7 +84,6 @@ body:not(.walking) .mission-pin,.conversation .mission-pin{display:none}
 /* SL_68. A phone is about 750 × 330: the plaza stays in view between the two thumbs. */
 .clean-plaza .rules{display:none}
 @media(pointer:coarse){
-  .mission-pin{--pin-top:112px}
   .clean-plaza .shoot{min-height:50px}
   body.walking:has(.clean-plaza:not([hidden])) .minimap{--size:92px;top:13px}
   body.walking:has(.clean-plaza:not([hidden])) .walk-toggle{display:none}
@@ -110,4 +109,12 @@ body:not(.walking) .mission-pin,.conversation .mission-pin{display:none}
   .clean-plaza[data-state=offer].unfolded .brief{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 16px);z-index:4}
   .clean-plaza[data-state=offer].unfolded .brief>div:first-child{overflow:auto}
   body:has(.clean-plaza[data-state=offer].unfolded) :is(.walk-hud,.minimap){visibility:hidden}
+}
+
+/* SL_70. On a phone the sign is small and half transparent, so that the way ahead is seen through it. Its words stay clear. */
+@media(pointer:coarse){
+  .mission-pin{--pin-top:102px;padding:2px 7px;border-color:#ffda9180;background:#0c202f80;box-shadow:none;font-size:11px;text-shadow:0 1px 2px #07182e,0 0 3px #07182e}
+  .mission-pin.arrived{border-color:#8ff5d180}
+  .mission-pin:not(.edge)::after{border-width:4px;border-top-color:#ffda9180}
+  .mission-pin.arrived:not(.edge)::after{border-top-color:#8ff5d180}
 }
