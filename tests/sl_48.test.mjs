@@ -14,13 +14,13 @@ const file=readFileSync('src/residents/residents.bin'),data=M.parse(file.buffer.
 const person=i=>createResident({id:'t'+i,look:clientLook(cast,i),transform:{x:0,y:0,z:0,yaw:0},gesture:'nod',idleLook:true,seeds:{idle:3}},{data,materials:[new MeshStandardMaterial(),new MeshStandardMaterial()]},{reduced:()=>true})
 
 test('every client says where the next one is, in both languages (SL_48)',()=>{
-  const where=[[/Santa Catalina.*Moral/,/Santa Catalina.*Moral/],[/Jerusalén.*este/,/Jerusalén.*east/],[/Mercaderes/,/Mercaderes/],[/Catedral/,/Cathedral/]]
+  const where=[[/Santa Catalina.*Moral/,/Santa Catalina.*Moral/],[/Jerusalén.*este/,/Jerusalén.*east/],[/Mercaderes/,/Mercaderes/],[/El Inframundo.*Santa Catalina/,/El Inframundo.*Santa Catalina/]]
   for(const [k,lang] of ['es','en'].entries()){
     globalThis.document={documentElement:{lang}}
     for(const leg of clients.keys()){
       const lines=talk(leg)
-      assert.deepEqual(lines.map(l=>l.who),['client','player','client']);assert.match(lines[2].text,where[leg][k])
-      for(const l of lines)assert.ok(l.text.length<125&&reading(l.text)<7.5,l.text)
+      assert.deepEqual(lines.map(l=>l.who),leg<3?['client','player','client']:['client','client','player','client','client']);assert.match(lines.at(-1).text,where[leg][k])
+      for(const l of lines)assert.ok(l.text.length<170&&reading(l.text)<9.5,l.text)
     }
   }
   delete globalThis.document

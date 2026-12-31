@@ -21,6 +21,7 @@ Object.assign(globalThis,{Audio:Sound,localStorage:{getItem:()=>saved},window:{a
 let saved=null
 const V=await load('voices')
 const S=await load('success')
+const {recordings}=await load('cities/arequipa/express/meeting')
 await server.close()
 const code=readFileSync('src/cities/arequipa/cleanPlaza.ts','utf8'),settle=()=>new Promise(r=>setTimeout(r))
 
@@ -49,8 +50,8 @@ test('don Beto has a recording for each of his lines (SL_64)',()=>{
 
 test('the courier, the clients and the police have a recording for each line (SL_65)',()=>{
   const read=f=>readFileSync('src/cities/arequipa/'+f+'/index.ts','utf8'),names=k=>readdirSync('assets/voices').filter(f=>f.startsWith(k)).map(f=>f.replace('.m4a','')).sort()
-  const fixed=[...read('express').matchAll(/'(m04-[a-z]+)'/g)].map(m=>m[1]),clients=[1,2,3,4].flatMap(n=>['m04-'+n+'a','m04-'+n+'b'])
-  assert.deepEqual(names('m04'),[...new Set([...fixed,...clients])].sort())
+  const fixed=[...read('express').matchAll(/'(m04-[a-z]+)'/g)].map(m=>m[1]),meetings=[0,1,2,3].flatMap(recordings)
+  assert.deepEqual(names('m04'),[...new Set([...fixed,...meetings])].sort())
   assert.deepEqual(names('m05'),[...new Set([...read('ambush').matchAll(/'(m05-[a-z]+)'/g)].map(m=>m[1]))].sort())
 })
 

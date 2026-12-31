@@ -1,5 +1,5 @@
 // SL_57. Plays M05 in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h). The keys and the touches are real; the sight turns as the mouse would.
-//   MODE=desktop|phone LEVEL=easy|normal|hard CLICK=1 COVER=1 LOSE=shot|slow|flee WANT=en node tasks/evidence/SL_57/play.mjs
+//   MODE=desktop|phone LEVEL=easy|normal|hard CLICK=1 COVER=1 LOSE=shot|slow|flee WANT=en TALK=1 (nobody is cut short) node tasks/evidence/SL_57/play.mjs
 import {hear,speech} from '../SL_65/speech.mjs'
 import {listen,tunes} from '../SL_63/tunes.mjs'
 import assert from 'node:assert/strict';import {chromium} from '../../../tools/chrome.mjs';import {preview} from 'vite';import fs from 'node:fs'
@@ -22,7 +22,7 @@ try{
  await press('e','.ambush .accept');await wait(4500);log(await text(),await pins());await look(-56,-97);await wait(400);await shot('2-street')
  await put(-56.2,-95);await p.waitForFunction(()=>/trampa|trap/.test(document.querySelector('.ambush .brief').innerText));await wait(2300);await shot('3-vans');await wait(2600);log(await text());await shot('4-thug')
  // SL_58. The leader says who they are. At the player's pace, or alone when nobody presses anything.
- for(let k=0;k<4;k++){await p.waitForSelector('.ambush.talking .state',{state:'attached',timeout:15000});await wait(k?500:1100);log(await text());await shot('4-talk'+k);if(LOSE==='slow'&&k===0)await p.waitForFunction(t=>document.querySelector('.ambush .brief').innerText!==t,await p.locator('.ambush .brief').innerText(),{timeout:15000});else await press('e','.explore');await wait(150)}
+ for(let k=0;k<4;k++){await p.waitForSelector('.ambush.talking .state',{state:'attached',timeout:15000});await wait(k?500:1100);log(await text());await shot('4-talk'+k);if(process.env.TALK||LOSE==='slow'&&k===0)await p.waitForFunction(t=>document.querySelector('.ambush .brief').innerText!==t,await p.locator('.ambush .brief').innerText(),{timeout:15000});else await press('e','.explore');await wait(150)}
  if(LOSE!=='slow'){
   await p.waitForFunction(()=>/Golpea|Golpear|Strike/.test(document.querySelector('.explore').textContent),null,{timeout:15000});await shot('5-strike');await press('e','.explore');await wait(900);await shot('6-blow')
   await p.waitForSelector('.ambush.armed .state',{timeout:8000});await wait(500);log(await text());await shot('7-armed')

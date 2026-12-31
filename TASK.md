@@ -74,7 +74,7 @@ published photos, not a field survey. Only verify the two historical puzzle valu
 
 Deliver M01–13 street jobs and escalating turf war, M14–27 political unrest, Santa Catalina and the cult, then M28–31 eruption, Tuturutu restoration and the Main Demon. Restore clear daylight and unlock climate selection and survival. No fixed 30-minute target. Test pacing by mission.
 
-Reuse mapped streets, arcades and stairs. Verify new interiors, roof links, traffic routes and entrances against references before authoring encounters. Keep indoor rain excluded across all modes. Follow the [campaign rules](tasks/SECTORLOCAL.md#campaign-rules) for the M22 rooftop encounter, M25 steps, M27 main-door breach and M29 indoor Cathedral Siege. M29 requires FPS waves through the nave to the main altar during the full orange eruption. Restore ordinary interior behavior outside that encounter. Treat factions and supernatural events as fiction. Preserve respectful treatment of local culture and bystanders.
+Reuse mapped streets, arcades and stairs. Verify new interiors, roof links, traffic routes and entrances against references before authoring encounters. Keep indoor rain excluded across all modes. Follow the [campaign rules](tasks/SECTORLOCAL.md#campaign-rules) for the M22 rooftop encounter, M25 steps, M27 door breach and M29 siege of El Inframundo. M29 requires FPS waves through the basement club to its altar during the full orange eruption. Restore ordinary interior behavior outside that encounter. Treat factions and supernatural events as fiction. Preserve respectful treatment of local culture and bystanders.
 
 ### Combat feel
 Lethal but not gory (no dismemberment, no blood pools). Enemies dissolve into ash/smoke

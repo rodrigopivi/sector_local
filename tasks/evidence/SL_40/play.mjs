@@ -84,7 +84,7 @@ try{
   // SL_48. At the client: off the bicycle, a handshake and some words.
   if(await state()==='active'){await stop();await wait(300);const m=await st();log('meets',await text());if(m.bike){await p.waitForFunction(()=>!window.__game.walk.mark().bikes.ridden,null,{timeout:6000});await wait(500)}
    need(/Dar la mano/.test(await p.locator('.explore').textContent()),'may shake hands');await press('e','.explore');await wait(2000);await shot('meet'+(leg+1));log(await text())
-   const until=Date.now()+20000;while((await p.evaluate(()=>window.__run.leg))===leg&&await state()==='active'){if(Date.now()>until)throw Error('the talk never ends');if(process.env.SKIP)await press('e','.explore');await wait(200)}
+   const until=Date.now()+60000;while((await p.evaluate(()=>window.__run.leg))===leg&&await state()==='active'){if(Date.now()>until)throw Error('the talk never ends');if(process.env.SKIP)await press('e','.explore');await wait(200)}
    if(bike&&leg<3){await wait(800);const at=await p.evaluate(()=>{const f=window.__game.walk.feet;return window.__game.walk.mark().bikes.bikes.map(b=>({x:b.x,z:b.z,d:Math.hypot(b.x-f.x,b.z-f.z)})).sort((a,b)=>a.d-b.d)[0]});log('bicycle at',at.d.toFixed(1),'m');await follow([at],async()=>await p.locator('.explore').textContent()==='Subir',.4);await stop();await wait(200);need(await p.locator('.explore').textContent()==='Subir','the bicycle is near');await press('e','.explore');await wait(2000);need((await st()).bike,'on the bicycle again')}}
   log('delivery',leg+1,'left',last?.toFixed(0),'of',begun?.toFixed(0),'| most seen',sure.toFixed(2));if(leg<3){await stop();await wait(bike?100:400);await shot('to'+(leg+2));log(await text())}if(process.env.RECALL&&leg===0){
    // Caught in the second delivery: back beside the first client, with the bicycle there.
@@ -94,7 +94,7 @@ try{
   if(process.env.ONLY){log('errors',errors.length);throw Error('end of the short check')}}
  await stop();await wait(800);need(await state()==='done','done');log(await text());await shot('8-done');await wait(4000)
  need(await p.evaluate(()=>JSON.parse(localStorage.getItem('sectorlocal.campaign.v1.arequipa')).completed.length)===4,'saved')
- await press('e','.express .accept');await wait(700);need(!await p.locator('.express:not([hidden])').count()&&/^\S+ Repartidor/.test((await p.locator('.mission-pin:not([hidden])').allInnerTexts()).join())&&/Misión 5/i.test(await p.locator('.ambush .brief').innerText()),'the mark leads to mission 5');await shot('9-free')
+ await press('e','.express .accept');await wait(700);need(!await p.locator('.express:not([hidden])').count()&&/^\S+ Repartidor/.test((await p.locator('.mission-pin:not([hidden])').allInnerTexts()).join())&&/Misión 5|Territorio ajeno/i.test(await p.locator('.ambush .brief').innerText()),'the mark leads to mission 5');await shot('9-free')
  log('frames',JSON.stringify(await p.evaluate(()=>{const g=window.__gaps.map(g=>g[0]),s=[...g].sort((a,b)=>a-b);return {all:g.length,over50:g.filter(x=>x>50).length,middle:s[s.length>>1],most:s.at(-1)}})))
  need(loads===0,'never loaded again');log('caught',caught,'errors',errors.length);if(errors.length)code=1
 }catch(e){code=1;log(e.message);try{const p=b.contexts()[0].pages()[0];await p.screenshot({path:out+name+'-fail.jpg',type:'jpeg'})}catch{}}

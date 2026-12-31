@@ -134,7 +134,7 @@
       "title": "Green Express",
       "location": "Downtown Alleys",
       "weatherOverride": "Dusk / Sunset",
-      "objective": "Timed bicycle delivery of 4 private parcels, no questions asked, dodging police patrol cones. Your last client (an off-duty police officer) leaks rumors of \"robed men at the Cathedral.\"",
+      "objective": "Timed bicycle delivery of 4 private parcels, no questions asked, dodging police patrol cones. Your last client (an off-duty police officer) leaks rumors of \"robed men at El Inframundo,\" a nightclub in the basement of an old house on Calle Santa Catalina.",
       "payoff": "Radar / Patrol Vision & Cash",
       "stages": [
         {
@@ -446,7 +446,7 @@
       "title": "Silent Witness",
       "location": "Rainy Side Streets",
       "weatherOverride": "Heavy Rain + Night",
-      "objective": "Escort a journalist who photographed cult crates entering the Cathedral after hours through a tight cover shootout.",
+      "objective": "Escort a journalist who photographed cult crates entering El Inframundo after hours through a tight cover shootout.",
       "payoff": "Full FPS Aim Toggle",
       "stages": [
         {
@@ -531,7 +531,7 @@
       "title": "The Mayor's Dirty Money",
       "location": "Municipal Offices",
       "weatherOverride": "Night",
-      "objective": "Infiltrate guarded offices mid-protest to steal the ledger tying politicians to the extortion ring and Cathedral.",
+      "objective": "Infiltrate guarded offices mid-protest to steal the ledger tying politicians to the extortion ring and El Inframundo.",
       "payoff": "Suppressed Tactical Rifle",
       "stages": [
         {
@@ -655,7 +655,7 @@
       "title": "Walls of Silence",
       "location": "Convento de Santa Catalina",
       "weatherOverride": "Overcast Dusk",
-      "objective": "Sneak through the red-and-blue labyrinthine cloisters to meet your cousin (a nun). She reveals what the priest did—and his secret meetings in the basement.",
+      "objective": "Sneak through the red-and-blue labyrinthine cloisters to meet your cousin (a nun). She reveals what the priest did—and his secret meetings in the basement of El Inframundo.",
       "payoff": "Convent Map Access",
       "stages": [
         {
@@ -718,10 +718,10 @@
     },
     {
       "id": "M22",
-      "title": "Red Lights in the Belltower",
-      "location": "Cathedral Rooftops",
+      "title": "Red Lights over Santa Catalina",
+      "location": "Santa Catalina Rooftops",
       "weatherOverride": "Foggy Night",
-      "objective": "Red smoke pours from the Cathedral towers. Use thermal/FPS scope from an opposite roof to silently drop masked cult lookouts.",
+      "objective": "Red smoke pours from the roof of the old house above El Inframundo. Use thermal/FPS scope from an opposite roof to silently drop masked cult lookouts.",
       "payoff": "Night-Vision Toggle",
       "stages": [
         {
@@ -877,10 +877,10 @@
     },
     {
       "id": "M27",
-      "title": "Infiltration: Cathedral Perimeter",
-      "location": "Plaza Barricades",
+      "title": "Infiltration: El Inframundo",
+      "location": "Santa Catalina Barricades",
       "weatherOverride": "Stormy Night",
-      "objective": "Breach the heavily fortified Plaza using the fountain and arches as FPS cover; blow open the locked main Cathedral doors.",
+      "objective": "Breach the barricades of Calle Santa Catalina using doorways and vans as FPS cover; blow open the locked doors of the old house above El Inframundo.",
       "payoff": "Explosive Breaching Charges",
       "stages": [
         {
@@ -943,10 +943,10 @@
     },
     {
       "id": "M29",
-      "title": "Cathedral Siege",
-      "location": "Inside Cathedral",
+      "title": "Siege of El Inframundo",
+      "location": "Inside El Inframundo",
       "weatherOverride": "Full Orange Eruption",
-      "objective": "Non-stop FPS wave shootout through fanatical cultists and underworld beasts up to the main altar to kill the High Priest.",
+      "objective": "Non-stop FPS wave shootout through fanatical cultists and underworld beasts down to the altar on the dance floor to kill the High Priest.",
       "payoff": "Cult Relic Blaster",
       "stages": [
         {

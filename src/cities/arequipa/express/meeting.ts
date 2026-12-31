@@ -27,11 +27,15 @@ export const talk=(leg:number):readonly Line[]=>([
   [{who:'client',text:tr('Al fin, hermano. Ya me quedaba sin inspiración.','At last, brother. I was running out of inspiration.')},
     {who:'player',text:tr('Entonces compón algo bueno. Me falta uno.','Then write something good. I have one left.')},
     {who:'client',text:tr('Está al fondo de Mercaderes. Ojo: conoce a todos los policías.','He is far down Mercaderes. Careful: he knows every police officer.')}],
-  [{who:'client',text:tr('Tranquilo, no corras. Soy policía, pero hoy es mi día libre.','Easy, do not run. I am a police officer, but today is my day off.')},
-    {who:'player',text:tr('¿Policía? ¿Con ese chullo?','Police? With that hat?')},
-    {who:'client',text:tr('Escucha: anoche vi hombres con túnicas entrar en la Catedral. Sin luces y sin ruido. Yo no te dije nada.','Listen: last night I saw men in robes go into the Cathedral. No lights, no noise. You did not hear it from me.')}],
+  // SL_75. Toño is a policeman. He says what the parcels were, and warns about the cartels and El Inframundo.
+  [{who:'client',text:tr('Hola. Tranquilo, no corras: soy policía. Entiendo que estás de repartidor para un grupo que vende weed.','Hello. Easy, do not run: I am a police officer. I understand that you deliver for a group that sells weed.')},
+    {who:'client',text:tr('Hay carteles que controlan el centro de la ciudad. Debes tener cuidado con lo que haces.','There are cartels that control the centre of the city. You must be careful with what you do.')},
+    {who:'player',text:tr('Yo no sabía nada de lo que había en estos paquetes.','I knew nothing about what was in these parcels.')},
+    {who:'client',text:tr('Sí, ya sé que tú no has hecho nada malo. Pero ahora los carteles te están buscando. Te has metido en un problema, así que ten mucho cuidado.','Yes, I know that you have done nothing wrong. But now the cartels are looking for you. You are in trouble, so be very careful.')},
+    {who:'client',text:tr('Y otra cosa: anoche vi hombres con túnicas entrar en El Inframundo, la discoteca en el sótano de una casona de Santa Catalina. Yo no te dije nada.','And one more thing: last night I saw men in robes go into El Inframundo, the nightclub in the basement of an old house on Santa Catalina. You did not hear it from me.')}],
 ] satisfies readonly (readonly Line[])[])[leg]!
-const LINES=3
+/** SL_75. The recording of each line: the client in order, and `p` for the player, who speaks once in each meeting. */
+export const recordings=(leg:number)=>{let n=0;return talk(leg).map(l=>'m04-'+(leg+1)+(l.who==='player'?'p':'abcd'[n++]!))}
 /** Seconds to read some words. */
 export const reading=(text:string)=>Math.max(1.9,.7+text.length*.052)
 
@@ -63,6 +67,7 @@ export function parcel(){
 export function meet(walk:ReturnType<typeof setupWalk>,client:Resident,at:{x:number,y:number,z:number},leg:number,height:number,box:Mesh,blocks:readonly Block[],still:boolean,heard=()=>false){
   const spot=before(at,walk.feet!,blocks),hand=new Vector3(),own=walk.character.getObjectByName('elbowR')!,theirs=client.mesh.skeleton.bones.find(b=>b.name==='elbowR')!
   const middle={x:(spot.x+at.x)/2,z:(spot.z+at.z)/2},away=Math.hypot(spot.x-at.x,spot.z-at.z),dx=(at.x-spot.x)/away,dz=(at.z-spot.z)/away
+  const lines=talk(leg).length,files=recordings(leg)
   let line=0,shown=0,shake=-1,wait=0,given=false,done=false
   walk.lead({...spot,face:at})
   // In the hand, before the fingers.
@@ -102,16 +107,16 @@ export function meet(walk:ReturnType<typeof setupWalk>,client:Resident,at:{x:num
       if(grip(shake).over)client.reach(null,0)
     }
     // Nobody is cut short, unless the player goes on.
-    if(shown>reading(talk(leg)[line]!.text)&&(!heard()||shown>20)&&(line<LINES-1||shake>=0&&grip(shake).over))next()
+    if(shown>reading(talk(leg)[line]!.text)&&(!heard()||shown>20)&&(line<lines-1||shake>=0&&grip(shake).over))next()
   }
   /** The next words. The meeting ends after the last, and not before the hands are free. */
   function next(){
-    if(line<LINES-1){line++;shown=0}
+    if(line<lines-1){line++;shown=0}
     else if(shake>=0&&grip(shake).over)finish()
   }
   return {update,next,cancel:finish,get line(){return talk(leg)[line]!},
-    /** Its recording. The player has none yet. */
-    get voice(){return talk(leg)[line]!.who==='client'?'m04-'+(leg+1)+(line?'b':'a'):''},get last(){return line===LINES-1},get done(){return done},
+    /** Its recording. */
+    get voice(){return files[line]!},get last(){return line===lines-1},get done(){return done},
     /** For tests: where the two hands should meet. */
     get middle(){return middle},get shaking(){return shake>=0&&!grip(shake).over}}
 }
