@@ -54,13 +54,13 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   const finished=()=>game.read().completed.some(m=>m.id==='M07')
   type Step='idle'|'climb'|Part|'done'
   let step:Step='idle',over=finished()&&!asked,replay=finished(),declined=false,failed=false,level:Level='normal'
-  let fight:Shootout|undefined,snipers:Marksmen|undefined,weapon:'pistol'|'rifle'='pistol',swapping=0,called=false
+  let fight:Shootout|undefined,snipers:Marksmen|undefined,weapon:'pistol'|'rifle'='pistol',swapping=0
   let note='',noted=0,shownFor=0,out=0,struck=0,hot=0,wait=0,ending=0,reason:'shot'|'fled'='shot'
   const fighting=()=>step==='stairs'||step==='balcony'||step==='last'
   const walls=solid(),blinds=screens()
 
   const pin=waypoint(scene,camera,session)
-  const route={id:'M07',anchor:roofWay.stairs as Point,label:'',active:false,near:()=>false,
+  const route={id:'M07',anchor:roofWay.stairs as Point,label:'',active:false,bare:false,near:()=>false,
     distance:()=>walk.feet?Math.hypot(walk.feet.x-route.anchor.x,walk.feet.z-route.anchor.z):Infinity}
   const mark=waypoint(scene,camera,route)
   const hud=document.createElement('section')
@@ -115,13 +115,13 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         return
       }
       if(!things){things=roofThings(scene);settle();return}
+      if(shooters.length>=most.marks)return
       const far=gunners.length>=most.gunners,list=far?shooters:gunners,n=gunners.length+shooters.length
       const able=cast!.filter(l=>l.sex&&l.age>=22&&l.age<52),tops=far?[0x2b3038,0x3a3230]:[0x8c2a2c,0x7d7f86,0x8a6a45,0x4f6c8c]
-      const body=createRunner('siege.'+n,{...able[(n*3+4)%able.length]!,style:'plain',top:tops[n%tops.length]!,bottom:0x3b3f47,hat:null},assets.shared,low)
+      const body=createRunner(far?'balcony.'+shooters.length:'siege.'+n,{...able[(n*3+4)%able.length]!,style:'plain',top:tops[n%tops.length]!,bottom:0x3b3f47,hat:null},assets.shared,low)
       const gun:Mesh=guns.hand(far?longs.make():guns.make(),.27),tag=document.createElement('em')
       body.hand.add(gun);body.root.visible=false
       tag.textContent='!';tag.hidden=true;targets.append(tag)
-      if(far)tag.className='glow'
       scene.add(body.root)
       list.push({body,tag,dot:far?{x:0,z:0}:{x:0,z:0,patrol:true}})
     }catch(e){failed=true;console.warn('M07',e);draw()}
@@ -146,7 +146,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   const coming=()=>fight?.people.filter(p=>p.mood!=='down')??[]
   const showing=()=>snipers?.people.filter(p=>p.mood==='step'||p.mood==='aim'||p.mood==='after')??[]
   /** The other weapon is the one for what is left. */
-  const wrong=()=>weapon==='pistol'?!!snipers?.left&&!coming().length&&!fight?.left:!!coming().length&&!showing().length
+  const wrong=()=>weapon==='pistol'?!!snipers?.left&&!coming().length&&!fight?.left:!!fight?.left&&!showing().length
   function lower(){hand?.dispose();hand=undefined;rifle?.dispose();rifle=undefined;walk.sway(0,0)}
   function take(next:typeof weapon){
     lower();weapon=next;swapping=2;wait=0
@@ -154,7 +154,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     settle();draw()
   }
   function change(){
-    if(!fighting()||walk.paused||ending)return false
+    if(!fighting()||walk.paused)return false
     take(weapon==='pistol'?'rifle':'pistol')
     return true
   }
@@ -202,13 +202,13 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     screenLost.hide();walk.stumble();declined=false
     draw()
   }
-  function go(next:Step){step=next;shownFor=0;draw()}
+  function go(next:Step){step=next;shownFor=noted=0;draw()}
   function start(){
     if(screenLost.shown||!session.near()||session.active||!ready())return false
     try{
       if(!session.enter(touch.matches,reduced.matches))return false
       level=readSettings().difficulty
-      replay=finished();declined=failed=false;noted=out=struck=ending=0;called=false
+      replay=finished();declined=failed=false;noted=out=struck=ending=0
       giver!.greet()
       document.body.classList.add('opening-active')
       voice.prepare('m07-stairs','m07-balcony','m07-last','m07-thanks')
@@ -228,6 +228,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   function begin(){
     const nav=createNavigation({ground:paving,clear:(x,z)=>clearance(x,z,walls),bounds},{climb:.2})
     fight=shootout(level,roof,walls,nav,Math.random,arena(level))
+    fight.allow(levels[level].stairs[0].length,WARNING)
     go('stairs')
     take('pistol')
   }
@@ -239,7 +240,7 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       go('balcony')
     }else if(step==='balcony'){
       snipers=marksmen(level,rule.marks[1],blinds)
-      called=false
+      fight!.allow(fight!.waves,WARNING)
       go('last')
     }else win()
   }
@@ -438,12 +439,11 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     for(const [i,b] of shooters.entries()){
       const p=snipers?.people[i]
       b.body.root.visible=!!p&&p.mood!=='hide'
-      if(!p){b.tag.hidden=true;marks.delete(b);shines[i]!.hide();continue}
+      if(!p){marks.delete(b);shines[i]!.hide();continue}
       if(p.mood!=='hide')b.body.update(dt,p.at,p.yaw,p.speed,false,p.mood==='aim'||p.mood==='after',p.mood==='down'?reduced.matches?1:p.fallen**1.5:0)
       shines[i]!.update(camera,{x:p.at.x,y:p.at.y+1.45,z:p.at.z},live?p.glint:0)
       const out=live&&(p.mood==='step'||p.mood==='aim'||p.mood==='after')
       if(out)marks.set(b,Object.assign(b.dot,{x:p.at.x,z:p.at.z}));else marks.delete(b)
-      tagged(b,p.at,out&&p.mood==='aim')
     }
   }
   function defend(dt:number,feet:Point){
@@ -451,7 +451,6 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     wait=Math.max(0,wait-dt)
     // From the stairs the player looks at the plaza: the view turns to where they come from.
     if(step==='stairs'&&shownFor<1.3)walk.view(Math.atan2(feet.x-head.x,feet.z-head.z),dt)
-    if(!called&&step!=='balcony'&&shownFor>(step==='stairs'?WARNING:3)){called=true;f.allow(step==='stairs'?levels[level].stairs[0].length:f.waves)}
     for(const e of f.step(dt,feet))switch(e.kind){
       case 'wave':if(shownFor>7)say(tr('¡Suben más por la escalera!','More come up the stairs!'),3);break
       case 'shot':{
@@ -476,12 +475,13 @@ export function mountSiege(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     out=!above(feet)||Math.hypot(feet.x-middle.x,feet.z-middle.z)>FAR+6?out+dt:0
     if(out>FLEE){lose('fled');return}
     // A part ends when everybody of it is down, and a breath later the next one begins.
-    const clear=(called||step==='balcony')&&!f.left&&!snipers?.left&&shownFor>4
+    const clear=!f.left&&!snipers?.left&&shownFor>4
     ending=clear?ending+dt:0
     if(ending>(step==='last'?1.2:2.2)){ending=0;next()}
   }
   /** What the arrow shows: who aims, then who comes. */
   function lead(feet:Point){
+    route.bare=step!=='climb'
     if(step==='climb'){
       const there=nextToRoof(feet)??roofWay.post
       route.anchor=there

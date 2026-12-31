@@ -217,8 +217,8 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
     get health(){return health},get rounds(){return rounds},/** From 0 to 1 while the pistol is loaded again, or 1. */get loaded(){return loading>0?1-loading/pistol.reload:1},
     get over(){return over},get wave(){return wave},get waves(){return waves.length},
     get left(){return standing().length+waves.slice(wave,open).reduce((n,w)=>n+w.length,0)},
-    /** SL_73. Lets the waves come up to this one. */
-    allow(n:number){open=Math.min(n,waves.length);pause=1.2},
+    /** SL_73. Lets the waves come up to this one, the next after some seconds. */
+    allow(n:number,after=1.2){open=Math.min(n,waves.length);pause=after},
     /** A wound from somebody who is not in this fight. */
     wound(n:number){if(over)return;health=Math.max(0,health-n);safe=0},
     /** Brings somebody down with one shot of another weapon. */

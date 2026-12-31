@@ -4,7 +4,7 @@ import {marks} from './minimap'
 
 export const interactionRadius=2
 type Point={x:number,z:number}
-type Session={anchor:Point&{y?:number},label?:string,id:string,near():boolean,distance():number,active:boolean}
+type Session={anchor:Point&{y?:number},label?:string,id:string,near():boolean,distance():number,active:boolean,/** SL_73. Only the words: there is nothing to stand on. */bare?:boolean}
 
 // The camera can orbit independently of travel. Use its horizontal basis,
 // including for behind-camera anchors where projection reverses left/right.
@@ -32,6 +32,7 @@ export function waypoint(scene:Scene,camera:PerspectiveCamera,session:Session){
     tag.hidden=!ring.visible
     if(!feet||!ring.visible){marks.delete(ring);return}
     marks.set(ring,session.anchor)
+    material.visible=!session.bare
     const {anchor}=session,floor=anchor.y??PAVING
     ring.position.set(anchor.x,floor+.018,anchor.z)
     const arrived=session.near()

@@ -56,7 +56,7 @@ export const above=(p:Point)=>Math.abs(p.y-TOP)<.6
 export const levels={
   easy:{stairs:[[1,2],[2]],marks:[2,1],at:1,warn:3.6,rest:2.6,hit:.75,hurt:22},
   normal:{stairs:[[2,2],[2,2]],marks:[2,1],at:1,warn:2.8,rest:1.9,hit:.9,hurt:30},
-  hard:{stairs:[[2,2],[3,3]],marks:[3,2],at:2,warn:2.1,rest:1.4,hit:.95,hurt:34},
+  hard:{stairs:[[2,2],[2,2]],marks:[3,2],at:1,warn:2.1,rest:1.5,hit:.95,hurt:30},
 } as const satisfies Record<Level,object>
 export const most={gunners:Math.max(...Object.values(levels).map(l=>l.stairs.flat().reduce((n:number,w)=>n+w,0))),marks:Math.max(...Object.values(levels).flatMap(l=>[...l.marks]))}
 export const arena=(level:Level):Arena=>({

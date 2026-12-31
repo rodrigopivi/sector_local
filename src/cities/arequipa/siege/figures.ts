@@ -74,7 +74,7 @@ export function glint(scene:Pick<Scene,'add'>){
       root.position.set(at.x+x/l*.75,at.y+y/l*.75,at.z+z/l*.75)
       root.quaternion.copy(camera.quaternion)
       // From far away it is as large on the screen as it needs to be seen.
-      root.scale.setScalar(Math.max(.55,l*Math.tan(camera.fov*Math.PI/360)/24))
+      root.scale.setScalar(Math.max(.55,l*Math.tan(camera.fov*Math.PI/360)/15))
       halo.material.opacity=.3*strength;ring.material.opacity=.45*strength;core.material.opacity=.95*strength
     },
     hide(){root.visible=false},
