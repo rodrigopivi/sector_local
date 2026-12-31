@@ -114,3 +114,21 @@ test('the marker leads up two floors to the parapet',()=>{
   assert.ok(aimed(from(1.28),d(from(1.28)),body,walls)&&!aimed(from(2.2),d(from(2.2)),body,walls))
   assert.ok(onRoof(roofWay.post)&&!nextToRoof(roofWay.post)&&!onRoof({...roofWay.post,y:6.9}))
 })
+
+test('SL_77: from the side of the tattoo the gun is told too, at an angle at once and straight from the side after five seconds',()=>{
+  const watch=(deg,seconds,has={gun:true,tattoo:true},field=8)=>{
+    const j=make(),s=j.people.find(s=>s.has.gun===has.gun&&s.has.tattoo===has.tattoo)
+    // 0 is face to us and 90 their left side.
+    s.yaw=Math.atan2(-(eye.x-s.at.x),-(eye.z-s.at.z))-deg*Math.PI/180
+    if(deg===90)assert.ok(facing(s.yaw,s.at,eye,'tattoo')>.99)
+    for(let k=0;k<seconds*30;k++)j.look(eye,at(s),field,1/30)
+    return s
+  }
+  for(const deg of [0,20,45,135,160,180])assert.ok(watch(deg,.6).marked,String(deg))
+  assert.ok(!watch(90,4.5).marked&&watch(90,5.2).marked)
+  // The neck is hidden from their right, and there no time is enough. Nor from too far.
+  for(const deg of [-45,-90,-135])assert.ok(!watch(deg,20).marked,String(deg))
+  assert.ok(!watch(90,20,undefined,16).marked)
+  // One sign alone never marks, however long.
+  for(const deg of [0,90,-90])for(const has of [{gun:true,tattoo:false},{gun:false,tattoo:true}])assert.ok(!watch(deg,20,has).marked)
+})

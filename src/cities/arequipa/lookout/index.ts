@@ -282,7 +282,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       touch.matches?tr('Toca Apuntar y derriba a los de la marca «!».','Tap Aim and bring down those with the mark “!”.'):tr('Botón derecho o G: apuntar a los de la marca «!».','Right button or G: aim at those with the mark “!”.')
     if(!walk.aiming)return touch.matches?tr('Toca Apuntar para mirar por la mira del rifle.','Tap Aim to look through the scope of the rifle.'):tr('Mantén el botón derecho, o pulsa G, para mirar por la mira del rifle.','Hold the right button, or press G, to look through the scope of the rifle.')
     if(camera.fov>FIELD)return touch.matches?tr('Pon la cruz sobre alguien y toca Acercar para ver su cuello y su cintura.','Put the cross on somebody and tap Closer to see their neck and waist.'):tr('Pon la cruz sobre alguien y acerca con la rueda o con X para ver su cuello y su cintura.','Put the cross on somebody and come closer with the wheel or X to see their neck and waist.')
-    return tr('Mantén la cruz sobre alguien. El tatuaje se ve de un lado y el arma del otro: espera a que gire.','Keep the cross on somebody. The tattoo shows on one side and the gun on the other: wait until they turn.')
+    return tr('Mantén la cruz sobre alguien unos segundos. Si no se le ve bien el cuello, espera a que gire.','Keep the cross on somebody for a few seconds. If you cannot see the neck well, wait until they turn.')
   }
   let shown=''
   function draw(){
