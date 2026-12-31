@@ -10,9 +10,9 @@ export type Level='easy'|'normal'|'hard'
 export type Sign='tattoo'|'gun'
 export const signs=['tattoo','gun'] as const
 export const levels={
-  easy:{cartel:3,tattooed:1,armed:1,time:270,misses:8,look:.25,run:1.5},
-  normal:{cartel:4,tattooed:2,armed:2,time:230,misses:5,look:.35,run:1.9},
-  hard:{cartel:5,tattooed:3,armed:3,time:195,misses:3,look:.5,run:2.3},
+  easy:{cartel:3,tattooed:1,armed:1,time:300,misses:8,look:.25,run:1.5},
+  normal:{cartel:4,tattooed:2,armed:2,time:260,misses:5,look:.35,run:1.9},
+  hard:{cartel:5,tattooed:3,armed:3,time:225,misses:3,look:.5,run:2.3},
 } as const
 export const RELOAD=1.25
 /** Where Toño waits, beside the stairs of the portal. */
