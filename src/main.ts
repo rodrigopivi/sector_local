@@ -5,7 +5,10 @@ import './style.css'
 import {createRenderer} from './renderer'
 import {prepareCity,type CityLoader} from './generative/city/start'
 import {readSettings} from './settings'
+import {keepSize} from './steady'
 import {defaultCity,selectInstance} from './instances/registry'
+
+keepSize()
 
 const fixtures=new Map<string,CityLoader>()
 if(import.meta.env.DEV)fixtures.set('harbor',()=>import('../content/fixtures/cities/harbor'))

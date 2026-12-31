@@ -1,3 +1,7 @@
+/* SL_69. Safari enlarges the page on two quick taps, and nothing in the game would bring it back. A finger may still scroll a panel. */
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:not([data-enlarged]) {touch-action:pan-x pan-y}
+@media(pointer:coarse){body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}}
 body { margin: 0; background: #182334; color: #fff2da; text-align: center; }
 canvas { display: block; width: 100%; height: 100dvh; }
 main, footer { position: fixed; left: 0; right: 0; pointer-events: none; }
