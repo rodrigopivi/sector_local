@@ -2,16 +2,17 @@ import type {Navigation} from '../../../residents/navigation'
 import type {Block} from '../../../traversal'
 import {enters,type Person,type Point} from '../pellets'
 
-// SL_66. M06 without a picture. Somebody belongs to the cartel who has a tattoo on the left arm AND a firearm at the right hip.
+// SL_66. M06 without a picture. Somebody belongs to the cartel who has a tattoo on the left of the neck AND a firearm at the right hip.
 // A person shows one side at a time, so whoever watches has to wait until both have been seen. One sign alone proves nothing.
+// The owner's rule: everybody of the cartel has to be found before the first shot. Toño says so aloud (SL_67).
 export type Flat={x:number,z:number}
 export type Level='easy'|'normal'|'hard'
 export type Sign='tattoo'|'gun'
 export const signs=['tattoo','gun'] as const
 export const levels={
-  easy:{cartel:3,tattooed:1,armed:1,time:240,misses:5,look:.7,run:1.5},
-  normal:{cartel:4,tattooed:2,armed:2,time:200,misses:3,look:1,run:1.9},
-  hard:{cartel:5,tattooed:3,armed:3,time:165,misses:2,look:1.3,run:2.3},
+  easy:{cartel:3,tattooed:1,armed:1,time:240,misses:8,look:.25,run:1.5},
+  normal:{cartel:4,tattooed:2,armed:2,time:200,misses:5,look:.35,run:1.9},
+  hard:{cartel:5,tattooed:3,armed:3,time:165,misses:3,look:.5,run:2.3},
 } as const
 export const RELOAD=1.25
 /** Where Toño waits, beside the stairs of the portal. */
@@ -28,7 +29,7 @@ export const exits:readonly Flat[]=[{x:-42,z:-36},{x:40,z:-36},{x:-42,z:44},{x:4
 /** Metres that somebody has to run before they are gone, if the plaza allows it. */
 const RUN=80
 /** Metres beside somebody at which the cross still points at them, and the widest view, in degrees, in which a sign can be told. */
-export const CLOSE=.7,FIELD=9
+export const CLOSE=1.1,FIELD=9
 /** Reach of a hit around the middle of a body, in metres. */
 const BODY=.27
 
@@ -51,10 +52,11 @@ export function facing(yaw:number,at:Flat,to:Flat,sign:Sign){
   const x=to.x-at.x,z=to.z-at.z,l=Math.hypot(x,z)||1,side=(x*Math.cos(yaw)-z*Math.sin(yaw))/l
   return sign==='gun'?side:-side
 }
-const SHOWN=.25
+/** Both signs show from the front and from behind too, so only the far side hides one. */
+const SHOWN=-.3
 
 /** Nearest approach of a line of sight to a body, or undefined if it is behind or hidden. */
-export function aimed(eye:Point,dir:Point,p:{x:number,y:number,z:number,height:number},walls:readonly Block[]){
+export function aimed(eye:Point,dir:Point,p:{x:number,y:number,z:number,height:number},walls:readonly Block[],seen:readonly number[]=[.65]){
   let miss=Infinity,far=0
   for(const up of [.15,.35,.55,.75,.92]){
     const x=p.x-eye.x,y=p.y+p.height*up-eye.y,z=p.z-eye.z,t=x*dir.x+y*dir.y+z*dir.z
@@ -63,8 +65,7 @@ export function aimed(eye:Point,dir:Point,p:{x:number,y:number,z:number,height:n
     if(m<miss){miss=m;far=t}
   }
   if(!far)return
-  const to={x:p.x,y:p.y+p.height*.65,z:p.z}
-  return walls.some(b=>enters(eye,to,b)!==undefined)?undefined:{miss,far}
+  return seen.every(up=>walls.some(b=>enters(eye,{x:p.x,y:p.y+p.height*up,z:p.z},b)!==undefined))?undefined:{miss,far}
 }
 
 export function lookout(level:Level,post:Flat,walls:readonly Block[],nav:Pick<Navigation,'search'>,floor:(p:Flat)=>number,random:()=>number=Math.random){
@@ -146,7 +147,8 @@ export function lookout(level:Level,post:Flat,walls:readonly Block[],nav:Pick<Na
   function look(eye:Point,dir:Point,field:number,dt:number):{who:Suspect,near:boolean,found:boolean}|undefined{
     let best=CLOSE,who:Suspect|undefined
     for(const s of people)if(s.mood==='calm'||s.mood==='run'){
-      const a=aimed(eye,dir,body(s),walls)
+      // Whoever shows the neck or the waist can be watched.
+      const a=aimed(eye,dir,body(s),walls,[.88,.6])
       if(a&&a.miss<best){best=a.miss;who=s}
     }
     if(!who)return

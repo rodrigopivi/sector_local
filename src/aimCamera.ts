@@ -4,8 +4,8 @@ import {clearance} from './generative/city/clearance'
 
 import type {CameraAccess as Access} from './generative/capabilities'
 
-/** SL_24. A telescopic sight: vertical field in degrees at both ends of its zoom, and the height of the ground it looks at. */
-export type Scope={wide:number,narrow:number,ground:number}
+/** SL_24. A telescopic sight: vertical field in degrees at both ends of its zoom, and the height of the ground it looks at. `gain` is how fast the wheel moves it, and `steps` in how many the key comes closest. */
+export type Scope={wide:number,narrow:number,ground:number,gain?:number,steps?:number}
 export type View='third'|'ots'|'fps'
 export const aimDefaults={
   eye:1.55,offset:.53,boom:1.75,otsFov:49,fpsFov:72,
@@ -102,7 +102,8 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
     return length*ratio*(1-blend)<.52
   }
   return {allow,cycle,apply,get mode(){return mode()},get access(){return access},
-    get side(){return side},get magnification(){return scope&&aiming()?power:zoom},get transitioning(){return weight>0},
+    get side(){return side},get magnification(){return scope&&aiming()?power:zoom},
+    get closest(){return !!scope&&power>half(scope.wide)/half(scope.narrow)*.95},get transitioning(){return weight>0},
     get equipped(){return equipped},get aiming(){return aiming()},get blend(){return blend},
     toggleAim(){if(ready())latched=!latched},
     /** Unsteady hands and recoil, in radians to the left and up. */
@@ -116,11 +117,11 @@ export function aimCamera(camera:PerspectiveCamera,blocks:Block[],options:Partia
     },
     swap(){if(mode()==='ots'&&!aiming())side=-side},
     toggleZoom(){
-      if(aiming()){if(scope)power=power>1.5?1:half(scope.wide)/half(scope.narrow);return}
+      if(aiming()){if(scope){const most=half(scope.wide)/half(scope.narrow);power=power>most*.95?1:Math.min(most,power*most**(1/(scope.steps??1)))}return}
       zoom=zoom>1?1:Math.min(2,cfg.maxZoom)
     },
     zoom(pixels:number){
-      if(scope&&aiming()){power=MathUtils.clamp(power*Math.exp(-pixels*.0015),1,half(scope.wide)/half(scope.narrow));return true}
+      if(scope&&aiming()){power=MathUtils.clamp(power*Math.exp(-pixels*.0015*(scope.gain??1)),1,half(scope.wide)/half(scope.narrow));return true}
       if(mode()==='third'||aiming())return false
       zoom=MathUtils.clamp(zoom*Math.exp(-pixels*.0015),cfg.minZoom,cfg.maxZoom)
       return true

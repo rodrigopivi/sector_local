@@ -15,7 +15,7 @@ const make=(level='normal',seed=7,ways=nav)=>lookout(level,roofWay.post,walls,wa
 const at=s=>{const d={x:s.at.x-eye.x,y:floor(s.at)+1.1-eye.y,z:s.at.z-eye.z},l=Math.hypot(d.x,d.y,d.z);return {x:d.x/l,y:d.y/l,z:d.z/l}}
 /** Watches each person in turn until both sides have been seen. */
 function identify(j){
-  for(let guard=0;j.phase==='find'&&guard<9000;guard++){
+  for(let guard=0;j.marked<j.total&&guard<9000;guard++){
     assert.equal(j.step(1/30),undefined)
     const s=j.people.find(s=>!s.marked&&signs.some(k=>!j.knows(s,k)))
     j.look(eye,at(s),5,1/30)
@@ -53,10 +53,19 @@ test('a sign is learnt only from its side, close enough and with the cross on th
   j.look(eye,{x:0,y:-1,z:0},5,5);assert.ok(!j.knows(s,'gun'))
   j.look(eye,at(s),5,5);assert.ok(j.knows(s,'gun')&&!j.knows(s,'tattoo')&&!s.marked)
 })
+test('SL_67: from the front and from behind both signs are learnt at a glance, and from one side only one',()=>{
+  for(const turn of [0,Math.PI]){
+    const j=make(),s=j.people.find(s=>s.has.gun&&s.has.tattoo)
+    s.yaw=Math.atan2(-(eye.x-s.at.x),-(eye.z-s.at.z))+turn
+    for(let k=0;k<13&&!s.marked;k++)j.look(eye,at(s),8,1/30)
+    assert.ok(s.marked)
+  }
+  // The cross may be a metre beside them.
+  const j=make(),s=j.people[0],d=at(s),l=Math.hypot(s.at.x-eye.x,s.at.z-eye.z),dir={x:d.x+d.z*.9/l,y:d.y,z:d.z-d.x*.9/l},n=Math.hypot(dir.x,dir.y,dir.z)
+  assert.equal(j.look(eye,{x:dir.x/n,y:dir.y/n,z:dir.z/n},8,.1)?.who,s)
+})
 test('nobody can be shot before all are found. Then the others run, and hitting all of them in time is enough',()=>{
-  const j=make(),some=j.people[0]
-  assert.equal(j.shoot(eye,at(some),[]).kind,'wait')
-  identify(j)
+  const j=make();assert.equal(j.shoot(eye,at(j.people[0]),[]).kind,'wait');assert.equal(j.misses,0);identify(j)
   const first=j.people.find(s=>s.marked)
   assert.equal(j.shoot(eye,at(first),[]).kind,'down')
   assert.equal(j.shoot(eye,at(first),[]).kind,'loading')

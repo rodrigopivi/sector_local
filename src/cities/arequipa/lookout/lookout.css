@@ -17,8 +17,18 @@
 .lookout[data-state=done] .brief span{font:italic 15px/1.4 Georgia,serif}
 .lookout[data-state=done] .intro{display:grid;gap:6px}
 .lookout[data-state=done] .choices{display:flex;gap:10px}
+/* SL_67. Why a locked rifle does not fire. */
+.lookout .shoot.locked:not(:disabled){background:#33475a;color:#dceaf5}
+.lookout .signs.locked{animation:locked .5s}
+@keyframes locked{25%,75%{translate:-6px}50%{translate:6px}}
+@media(prefers-reduced-motion:reduce){.lookout .signs.locked{animation:none}}
+/* What the keys do, as long as the sight is up. */
+.lookout .keys{display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:9px 16px;border-radius:12px;white-space:nowrap;background:#102331e0;border:1px solid #fcd99844;color:#dceaf5;font:15px system-ui;pointer-events:none}
+.lookout .keys b{color:#ffd98a}
+.scoped .lookout[data-state=active] .keys:not(:empty){display:block}
+.scoped:has(.lookout[data-state=active] .keys:not(:empty)) .walk-hud .view-aim{display:none}
 @media(pointer:coarse){
-  .lookout .signs{top:auto;bottom:88px;font-size:12px;padding:5px 9px}
+  .lookout .signs{top:auto;bottom:110px;font-size:12px;padding:5px 9px}
   .lookout.talking .brief span{font-size:14px}
   body:has(.lookout.talking) .walk-hud output{display:none}
   .lookout[data-state=done] .brief{padding:10px 14px;gap:8px}

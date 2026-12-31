@@ -216,15 +216,16 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   }
   aim.onclick=()=>{aim.blur();toggleAim()}
   function zoomLabel(){
-    magnify.textContent=(rig?.sight.magnification??1)>1?'1×':'2×'
+    const near=(rig?.sight.magnification??1)>1
+    magnify.textContent=rig?.sight.scoped?rig.sight.closest?text('Alejar','Wider'):text('Acercar','Closer'):near?'1×':'2×'
   }
-  magnify.onclick=()=>{
-    magnify.blur()
+  function toggleZoom(){
     if(!rig||pause.open||needsRotation()||rig.sight.mode==='third')return
     rig.sight.toggleZoom()
     zoomLabel()
     changed=true
   }
+  magnify.onclick=()=>{magnify.blur();toggleZoom()}
   let previousView=''
   function drawSight(){
     const sight=rig?.sight
@@ -415,6 +416,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     if(e.code==='KeyP'){e.preventDefault();togglePause();return}
     if(pause.open)return
     if(e.code==='KeyG'){toggleAim();return}
+    // Behind a scope there is no shoulder to swap: the same key comes closer.
+    if(e.code==='KeyX'&&rig?.sight.scoped&&rig.sight.aiming){toggleZoom();return}
     if(e.code==='KeyV'||e.code==='KeyX'){switchSight(e.code==='KeyX');return}
     if(e.code==='Escape'){
       if(locked())document.exitPointerLock()

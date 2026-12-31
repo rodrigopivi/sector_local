@@ -349,7 +349,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         tr('Botón derecho o G para apuntar. Busca palomas en la plaza.','Right button or G to aim. Look for pigeons in the plaza.')
       return
     }
-    guide=touch.matches?tr('Pon la cruz sobre una paloma y toca Disparar. 2× acerca.','Put the cross on a pigeon and tap Shoot. 2× zooms.'):
+    guide=touch.matches?tr('Pon la cruz sobre una paloma y toca Disparar. Acercar aumenta.','Put the cross on a pigeon and tap Shoot. Closer zooms in.'):
       tr('Pon la cruz sobre una paloma. Clic o Z: disparar · Rueda: zoom · Mayús: pulso firme','Put the cross on a pigeon. Click or Z: shoot · Wheel: zoom · Shift: steady hands')
   }
   let last=''
