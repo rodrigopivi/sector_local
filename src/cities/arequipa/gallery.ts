@@ -44,3 +44,28 @@ export function next(p:Point){
   if(p.y>floor-.2)return Math.abs(q.x-stair.x)<stair.lane/2+.1?way.arcade:way.landing
   return behind&&Math.abs(q.x-stair.x+stair.lane)<stair.lane/2+.1?way.landing:way.stairs
 }
+
+/** SL_66. The same stairs go on to the roof. */
+const top=2*floor+.1
+export const roofWay={
+  stairs:way.stairs,landing:way.landing,
+  flight:at(stair.x+stair.lane,-6.7,top),
+  post:at(stair.x-1.9,-.98,top),
+}
+/** The parapet itself, for bullets and sight. */
+export const parapet={...edge.world(0,-.15),w:edge.length/2,d:.17,c:Math.cos(edge.yaw),s:Math.sin(edge.yaw),top:2*floor+.79}
+/** Is somebody right at the parapet of the roof? Farther back it hides the near half of the plaza. */
+export function onRoof(p:Point){
+  const q=edge.local(p)
+  return Math.abs(p.y-top)<.4&&q.z>-1.3&&q.z<.3&&Math.abs(q.x)<edge.length/2
+}
+/** Next place to walk to, or undefined on the roof. */
+export function nextToRoof(p:Point){
+  if(onRoof(p))return undefined
+  const q=edge.local(p),behind=q.z<-4.7
+  if(p.y>floor+.6)return q.z>-8?roofWay.post:roofWay.flight
+  if(p.y>floor-.2)return Math.hypot(p.x-way.landing.x,p.z-way.landing.z)<1.5||behind&&q.x>stair.x+stair.lane/2-.1?roofWay.flight:way.landing
+  return behind&&Math.abs(q.x-stair.x+stair.lane)<stair.lane/2+.1?way.landing:way.stairs
+}
+/** Part of this portal, on which the shooter stands. Its walls have no top and must not stop a bullet from the roof. */
+export const ownWall=(b:{x:number,z:number})=>{const q=edge.local(b);return q.z<1.5&&Math.abs(q.x)<edge.length/2+1}

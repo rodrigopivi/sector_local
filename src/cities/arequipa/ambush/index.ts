@@ -42,7 +42,7 @@ const FLEE=5
 const smooth=(t:number)=>{const k=Math.max(0,Math.min(1,t));return k*k*(3-2*k)}
 
 // SL_57. M05: the courier sends the player down a street, two vans close it, and only cover and a pistol taken from the first attacker get them out.
-export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false){
+export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false,onward?:(blocks:readonly Block[])=>void){
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),low=()=>reduced.matches
   const finished=()=>game.read().completed.some(m=>m.id==='M05')
@@ -134,12 +134,15 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     }catch(e){failed=true;console.warn('M05',e);draw()}
   }
 
+  let left:Block[]=[],passed=false
   function settle(){
+    if(passed)return
     const near=walk.feet
     const obstacles:Block[]=standing.filter(b=>near&&Math.hypot(b.x-near.x,b.z-near.z)<45)
     if(giver)obstacles.push({x:courier.x,z:courier.z,w:.24,d:.24,c:1,s:0,top:floorAt(ground,courier)+1.8})
     if(props)obstacles.push(...furniture(ground))
     if(parkedVans)obstacles.push(vanBlock(vans.north.to,ground),vanBlock(vans.south.to,ground))
+    left=obstacles
     uninstall=walk.install({spawn:session.anchor,obstacles,prompt:()=>step==='talk'&&facing?tr('Seguir','Go on'):step==='thug'&&can()?tr('Golpear','Strike'):'',interact,leave,scatter:shoot,reload,sidearm:true,
       cameraAccess:()=>step==='fight'?'shoulder':'none',onFootOnly:()=>session.active})
   }
@@ -360,7 +363,7 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
         tr('Si te hieren demasiado o huyes de la calle, pierdes y empiezas de cero.','If you are hurt too much, or run from the street, you lose and start over.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Premio: una pistola de 9 mm.','Reward: a 9 mm pistol.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste la pistola de 9 mm.','You earned the 9 mm pistol.'))+'</p><p>'+
-      tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.')+'</p>'
+      tr('Toño te busca en la plaza, junto al portal sur.','Toño looks for you in the plaza, by the south portal.')+'</p>'
     if(fight){
       lifeName.textContent=tr('Salud','Health')
       life.style.transform=`scaleX(${fight.health/100})`
@@ -518,6 +521,9 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   /** The mission is over. Its street is cleared once the player is far. */
   function farewell(){
     const feet=walk.feet
+    // SL_66. The next mission takes over the walk. This street stays as it is, because its crates still stand in the way.
+    if(passed)return
+    if(feet&&onward){passed=true;onward(left);return}
     if(!feet||!props||Math.hypot(feet.x-bait.x,feet.z-bait.z)<AWAY)return
     strike();settle()
   }
