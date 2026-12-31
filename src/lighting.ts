@@ -37,11 +37,13 @@ const openingLight={
   'Sudden Shower':{...moods[1]!,top:0x465670,horizon:0xb3c0cc,cloud:.92,key:.72,fill:1.12,far:300},
   // SL_40. The blue of the preview at dusk, with enough light to see who watches the street.
   'Dusk / Sunset':{...moods[2]!,top:0x2a2f63,horizon:0xe8926b,sun:0xffa468,key:1.05,fill:.95,ground:0xa79cae,fog:0x7d6f88,far:340},
+  // SL_73. The same dusk, over the roofs.
+  'Dusk':{...moods[2]!,top:0x2a2f63,horizon:0xe8926b,sun:0xffa468,key:1.05,fill:1.05,ground:0xa79cae,fog:0x7d6f88,far:340},
   // SL_57. The night of the preview, with enough light to see who comes.
   'Night':{...moods[4]!,key:.95,fill:1.55,env:.05},
 }
 /** Lights that come and go in some seconds, and those that bring rain. */
-const gradualLight=new Set(['Dusk / Sunset','Sudden Shower','Night']),rainyLight=new Set(['Sudden Shower'])
+const gradualLight=new Set(['Dusk / Sunset','Dusk','Sudden Shower','Night']),rainyLight=new Set(['Sudden Shower'])
 type Mood=(typeof moods)[number]
 
 // Tileable fractal noise, independent of the fountain's random sequence.
@@ -334,7 +336,7 @@ export function lightPlaza(renderer:WebGPURenderer,scene:Scene,camera:Perspectiv
   })
   let mission: keyof typeof openingLight|undefined
   function opening(name:string){
-    if(name!=='Bright Day'&&name!=='Sunny Afternoon'&&name!=='Sudden Shower'&&name!=='Dusk / Sunset'&&name!=='Night')throw Error('Unknown opening light')
+    if(name!=='Bright Day'&&name!=='Sunny Afternoon'&&name!=='Sudden Shower'&&name!=='Dusk / Sunset'&&name!=='Dusk'&&name!=='Night')throw Error('Unknown opening light')
     const rain=rainRequested
     const slow=gradualLight.has(name),wet=rainyLight.has(name)
     if(slow)fade()

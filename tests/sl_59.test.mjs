@@ -109,3 +109,8 @@ test('the tune of a victory is short, follows the volume, stops in a pause and b
   saved='{"volume":0}';S.success();assert.ok(tune.paused);saved=null
   for(const f of ['cleanPlaza','takedown','ring/index','express/index','ambush/index','lookout/index'])assert.equal(readFileSync('src/cities/arequipa/'+f+'.ts','utf8').match(/ success\(\)|\)success\(\)/g)?.length,1,f)
 })
+
+test('the five lines of Toño in mission 7 have a recording each (SL_73)',()=>{
+  const used=new Set([...readFileSync('src/cities/arequipa/siege/index.ts','utf8').matchAll(/'(m07-[a-z]+)'/g)].map(m=>m[1]))
+  assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m07')).map(f=>f.replace('.m4a','')).sort(),[...used].sort())
+})

@@ -66,20 +66,32 @@ const between=(a:Spot,b:Spot)=>Math.hypot(a.x-b.x,a.z-b.z)
 export function clear(a:Point,b:Point,blocks:readonly Block[]){return blocks.every(o=>enters(a,b,o)===undefined)}
 
 export type Mood='run'|'hide'|'step'|'aim'|'shoot'|'back'|'down'
-export type Gunner={id:number,side:Side,at:Point,yaw:number,speed:number,mood:Mood,health:number,/** From 0 to 1, how far they have fallen. */fallen:number,/** Seconds since a shot struck them. */struck:number,arm:boolean}
+export type Gunner={/** SL_73. Still on the way in. */entering?:boolean,id:number,side:Side,at:Point,yaw:number,speed:number,mood:Mood,health:number,/** From 0 to 1, how far they have fallen. */fallen:number,/** Seconds since a shot struck them. */struck:number,arm:boolean}
 export type Fight=
   |{kind:'wave',side:Side|'both',count:number}
   |{kind:'shot',by:number,from:Point,to:Point,hit:boolean}
   |{kind:'down',id:number}|{kind:'won'}|{kind:'lost'}
 export type Strike={at:Point,what:'stone'|'person'|'air',id?:number,down?:boolean,head?:boolean}
 
+/** SL_73. Another place for the same fight: where it is, what hides somebody, and how the attackers come in. Nobody wins it here: the mission says when it ends. */
+export interface Arena{
+  readonly center:Spot,readonly radius:number
+  readonly waves:readonly (readonly Side[])[]
+  covers(b:Block):boolean
+  /** The way in: where somebody starts, and the points they pass before they look for cover. */
+  enter(i:number):readonly Spot[]
+}
+
 /** Somewhere to stand behind a thing, and the step to its side from which they shoot. */
 type Post={hide:Spot,peek:Spot}
 
-export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:Navigation,random:()=>number=Math.random){
-  const rule=levels[level],covers=blocks.filter(b=>b.top<9&&Math.max(b.w,b.d)>.45&&between(b,bait)<STREET)
+export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:Navigation,random:()=>number=Math.random,arena?:Arena){
+  const rule=levels[level],center=arena?.center??bait,radius=arena?.radius??STREET,waves:readonly (readonly Side[])[]=arena?.waves??rule.waves
+  const covers=blocks.filter(b=>arena?arena.covers(b):b.top<9&&Math.max(b.w,b.d)>.45&&between(b,bait)<STREET)
   type Mind=Gunner&{clock:number,left:number,rounds:number,post?:Post|undefined,way:readonly Spot[],leg:number,search?:ReturnType<Navigation['search']>|undefined,again:number}
   const people:Mind[]=[]
+  /** Waves that may come already. */
+  let open=arena?0:waves.length
   let wave=0,pause=1.2,health=100,safe=99,rounds=pistol.magazine,loading=0,cool=0,over:'won'|'lost'|undefined,wasX=NaN,wasZ=0,pace=0,count=0
   const standing=()=>people.filter(p=>p.mood!=='down')
   const eye=(p:Point,y=EYE)=>({x:p.x,y:p.y+y,z:p.z})
@@ -93,7 +105,7 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
       const hide=world(u*(b.w+m),v*(b.d+n)),peek=world(u*(b.w+p+(m<0?.1:0)),v*(b.d+q+(n<0?.1:0)))
       const y=floorAt(ground,hide),a={x:hide.x,y:y+EYE,z:hide.z},c={x:peek.x,y:y+EYE,z:peek.z},t=eye(player,1.2)
       const d=between(hide,player)
-      if(d<4||between(hide,bait)>STREET-4||clear(a,t,blocks)||!clear(c,t,blocks))continue
+      if(d<4||between(hide,center)>radius-4||clear(a,t,blocks)||!clear(c,t,blocks))continue
       if(people.some(o=>o!==who&&o.mood!=='down'&&o.post&&between(o.post.hide,hide)<1.5))continue
       if(!nav.walkable(hide,peek))continue
       found.push({post:{hide,peek},cost:between(who.at,hide)+Math.abs(d-9)*1.3+random()*4})
@@ -101,10 +113,10 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
     return found.sort((a,b)=>a.cost-b.cost)[0]?.post
   }
   function spawn(side:Side,i:number){
-    const at:Point={...door(side,i),y:0}
-    const near=nav.near(at)??at
+    const way=arena?.enter(i),at:Point={...(way?.[0]??door(side,i)),y:0}
+    const near=way?at:nav.near(at)??at
     at.x=near.x;at.z=near.z;at.y=floorAt(ground,at)
-    people.push({id:count++,side,at,yaw:side==='north'?Math.PI:0,speed:0,mood:'run',health:rule.health,fallen:0,struck:9,arm:false,clock:.5*i,left:0,rounds:0,way:[],leg:0,again:0})
+    people.push({id:count++,side,at,yaw:side==='north'?Math.PI:0,speed:0,mood:'run',health:rule.health,fallen:0,struck:9,arm:false,clock:(arena?.8:.5)*i,left:0,rounds:0,way:way?.slice(1)??[],leg:0,entering:!!way,again:0})
   }
   function plan(p:Mind,player:Point){
     p.post=posts(player,p)
@@ -148,7 +160,7 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
         }
         const to=p.way[p.leg]!
         face(p,toward(to.x-p.at.x,to.z-p.at.z),dt)
-        if(walk(p,to,RUN,dt)&&++p.leg>=p.way.length){p.way=[];p.mood='hide';p.clock=rule.rest*(.4+random()*.6)}
+        if(walk(p,to,RUN,dt)&&++p.leg>=p.way.length){p.way=[];if(p.entering){p.entering=false;return}p.mood='hide';p.clock=rule.rest*(.4+random()*.6)}
         break
       }
       case 'hide':
@@ -203,8 +215,14 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
   return {
     people:people as readonly Gunner[],trace,
     get health(){return health},get rounds(){return rounds},/** From 0 to 1 while the pistol is loaded again, or 1. */get loaded(){return loading>0?1-loading/pistol.reload:1},
-    get over(){return over},get wave(){return wave},get waves(){return rule.waves.length},
-    get left(){return standing().length+rule.waves.slice(wave).reduce((n,w)=>n+w.length,0)},
+    get over(){return over},get wave(){return wave},get waves(){return waves.length},
+    get left(){return standing().length+waves.slice(wave,open).reduce((n,w)=>n+w.length,0)},
+    /** SL_73. Lets the waves come up to this one. */
+    allow(n:number){open=Math.min(n,waves.length);pause=1.2},
+    /** A wound from somebody who is not in this fight. */
+    wound(n:number){if(over)return;health=Math.max(0,health-n);safe=0},
+    /** Brings somebody down with one shot of another weapon. */
+    fell(id:number){const p=people.find(o=>o.id===id);if(p&&p.mood!=='down'){p.health=0;p.struck=0;p.mood='down';p.arm=false;p.speed=0}},
     reload(){if(over||loading>0||rounds===pistol.magazine)return false;loading=pistol.reload;return true},
     /** A shot along the sight. It leaves from `hand`, so what stands before the hand stops it. */
     shoot(eyeAt:Point,dir:Point,hand:Point):Strike|'empty'|undefined{
@@ -235,13 +253,13 @@ export function shootout(level:Level,ground:Ground,blocks:readonly Block[],nav:N
       if(loading>0&&(loading-=h)<=0){loading=0;rounds=pistol.magazine}
       if((safe+=h)>RECOVER.after&&health>0)health=Math.min(100,health+RECOVER.rate*h)
       if(standing().length<=(wave?rule.left:0)){
-        if(wave<rule.waves.length){
+        if(wave<open){
           if((pause-=h)<=0){
-            const next=rule.waves[wave]! as readonly Side[]
+            const next=waves[wave]!
             next.forEach(spawn);wave++;pause=1.6
             out.push({kind:'wave',side:next.every(s=>s===next[0])?next[0]!:'both',count:next.length})
           }
-        }else if(!standing().length){over='won';out.push({kind:'won'});return out}
+        }else if(!arena&&!standing().length){over='won';out.push({kind:'won'});return out}
       }
       const fell=people.filter(p=>p.mood==='down'&&!p.fallen)
       for(const p of fell)out.push({kind:'down',id:p.id})

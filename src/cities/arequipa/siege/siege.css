@@ -1,0 +1,15 @@
+/* SL_73. Mission 7 keeps the health and the magazine of mission 5, and has one more button: the other weapon. */
+.siege .swap{display:none}
+.siege .brief strong.hurry{color:#ff9b86}
+.siege[data-state=active] .brief span{max-width:38ch}
+.siege .state .arm{color:#ffd98a}
+.siege .state kbd{font:700 12px system-ui;padding:2px 7px;border-radius:6px;border:1px solid #fcd99866;color:#ffd98a}
+.scoped .siege .state{bottom:26px}
+.siege .targets em.glow{background:#1d5f8f}
+@media(pointer:coarse){
+  .siege .state kbd{display:none}
+  .siege.armed .swap{display:block;position:fixed;right:126px;bottom:206px;min-height:44px;touch-action:none;user-select:none}
+  .siege.armed.rifle .load{display:none}
+  .siege.armed.rifle .swap{bottom:150px}
+  .siege.wrong .swap{background:#ffbe47;color:#102331}
+}
