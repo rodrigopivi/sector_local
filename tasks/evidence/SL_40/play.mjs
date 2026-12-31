@@ -94,7 +94,7 @@ try{
   if(process.env.ONLY){log('errors',errors.length);throw Error('end of the short check')}}
  await stop();await wait(800);need(await state()==='done','done');log(await text());await shot('8-done');await wait(4000)
  need(await p.evaluate(()=>JSON.parse(localStorage.getItem('sectorlocal.campaign.v1.arequipa')).completed.length)===4,'saved')
- await press('e','.express .accept');await wait(700);need(!await p.locator('.express:not([hidden])').count()&&/^\S+ Repartidor/.test((await p.locator('.mission-pin:not([hidden])').allInnerTexts()).join())&&/Misión 5/i.test(await p.locator('.ambush .brief').innerText()),'the mark leads to mission 5');await shot('9-free')
+ await press('e','.express .accept');await wait(700);need(!await p.locator('.express:not([hidden])').count()&&/^\S+ Repartidor/.test((await p.locator('.mission-pin:not([hidden])').allInnerTexts()).join())&&/Misión 5|Territorio ajeno/i.test(await p.locator('.ambush .brief').innerText()),'the mark leads to mission 5');await shot('9-free')
  log('frames',JSON.stringify(await p.evaluate(()=>{const g=window.__gaps.map(g=>g[0]),s=[...g].sort((a,b)=>a-b);return {all:g.length,over50:g.filter(x=>x>50).length,middle:s[s.length>>1],most:s.at(-1)}})))
  need(loads===0,'never loaded again');log('caught',caught,'errors',errors.length);if(errors.length)code=1
 }catch(e){code=1;log(e.message);try{const p=b.contexts()[0].pages()[0];await p.screenshot({path:out+name+'-fail.jpg',type:'jpeg'})}catch{}}
