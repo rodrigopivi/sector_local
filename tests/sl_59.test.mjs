@@ -41,6 +41,12 @@ test('the words of the tourist have a file each (SL_60)',()=>{
   assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m02')).map(f=>f.replace('.m4a','')).sort(),[...used].sort())
 })
 
+test('don Beto has a recording for each of his lines (SL_64)',()=>{
+  const code=readFileSync('src/cities/arequipa/invitation.ts','utf8'),names=[...code.matchAll(/'(m03-beto-\d)'/g)].map(m=>m[1])
+  assert.equal(names.length,code.match(/export const words=[^]*?\n\]/)[0].match(/  tr\(/g).length)
+  assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m03')).map(f=>f.replace('.m4a','')).sort(),names)
+})
+
 test('the marker leads from every part of the gallery back down to the plaza',()=>{
   const edge=frontage('Municipal'),lane=edge.local(way.stairs).x,turn=edge.local(way.landing).z
   for(const x of [edge.local(way.post).x,-12,12]){
