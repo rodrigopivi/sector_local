@@ -52,8 +52,13 @@ export function facing(yaw:number,at:Flat,to:Flat,sign:Sign){
   const x=to.x-at.x,z=to.z-at.z,l=Math.hypot(x,z)||1,side=(x*Math.cos(yaw)-z*Math.sin(yaw))/l
   return sign==='gun'?side:-side
 }
-/** Both signs show from the front and from behind too, so only the far side hides one. */
-const SHOWN=-.3
+/** Both signs show from the front and from behind too, so only the far side hides the tattoo. SL_77: the gun stands out from the hip, and is
+ * seen from the side of the tattoo as well, except that straight from there only its grip shows. */
+const SHOWN={tattoo:-.3,gun:-.8}
+/** Seconds that somebody has to be watched when only the grip shows. */
+export const GRIP=5
+/** How well a sign, or the place where it would be, is seen from a point: 1 is well, and 0 not at all. `look` is the time for a good view. */
+export const clear=(yaw:number,at:Flat,to:Flat,sign:Sign,look:number)=>facing(yaw,at,to,sign)>SHOWN[sign]?1:sign==='gun'?look/GRIP:0
 
 /** Nearest approach of a line of sight to a body, or undefined if it is behind or hidden. */
 export function aimed(eye:Point,dir:Point,p:{x:number,y:number,z:number,height:number},walls:readonly Block[],seen:readonly number[]=[.65]){
@@ -153,7 +158,7 @@ export function lookout(level:Level,post:Flat,walls:readonly Block[],nav:Pick<Na
     }
     if(!who)return
     const near=field<=FIELD
-    if(near&&phase==='find')for(const k of signs)if(facing(who.yaw,who.at,eye,k)>SHOWN)who.watched[k]+=dt
+    if(near&&phase==='find')for(const k of signs)who.watched[k]+=dt*clear(who.yaw,who.at,eye,k,rule.look)
     const found=!who.marked&&signs.every(k=>who!.has[k]&&knows(who!,k))
     if(found){
       who.marked=true
