@@ -3,6 +3,8 @@ import {PAVING} from '../../pigeons'
 import {marks} from './minimap'
 
 export const interactionRadius=2
+/** How far down the screen the sign of a place may stand, in %. The prompts begin below it. */
+const HIGH=13
 type Point={x:number,z:number}
 type Session={anchor:Point&{y?:number},label?:string,id:string,near():boolean,distance():number,active:boolean,/** SL_73. Only the words: there is nothing to stand on. */bare?:boolean}
 
@@ -39,18 +41,19 @@ export function waypoint(scene:Scene,camera:PerspectiveCamera,session:Session){
     material.color.setHex(arrived?0x75ffcf:0xffbe47)
     camera.getWorldDirection(forward)
     screen.set(anchor.x,floor+2.28,anchor.z).project(camera)
-    // Dock the direction cue instead of drawing through a briefing panel.
     const x=50+screen.x*50,y=50-screen.y*50
-    const panel=innerWidth>870?x<48&&y<45:y>64
-    const outside=panel||screen.z>1||screen.z<0||Math.abs(screen.x)>.78||Math.abs(screen.y)>.55
+    const outside=screen.z>1||screen.z<0||Math.abs(screen.x)>.78||!!session.bare&&Math.abs(screen.y)>.55
+    // SL_74. The sign stays high, clear of the middle, and follows its place from side to side between the card and the
+    // map. Only what a fight must show exactly (`bare`) keeps its own height.
+    const low=innerWidth>870?Math.min(62,Math.max(43,53000/innerWidth)):40,side=outside?50:Math.max(low,Math.min(76,x))
     const arrow=bearing(forward,anchor.x-feet.x,anchor.z-feet.z)
     const label=(arrived?'✓ ':arrow+' ')+(session.label??id)+(arrived?'':' · '+Math.ceil(session.distance())+' m')
     if(tag.textContent!==label)tag.textContent=label
     tag.classList.toggle('arrived',arrived)
-    tag.classList.toggle('edge',outside)
-    tag.style.left=(outside?50:x)+'%'
+    tag.classList.toggle('edge',outside||!session.bare&&Math.abs(side-x)>1)
+    tag.style.left=(session.bare&&!outside?x:side)+'%'
     // On a phone it stays below the bar of the mission (opening.css).
-    tag.style.top=`max(${outside?22:y}%,var(--pin-top,0px))`
+    tag.style.top=`max(${session.bare&&!outside?y:HIGH}%,var(--pin-top,0px))`
   }
   return {update,dispose(){marks.delete(ring);tag.remove();ring.removeFromParent();ring.geometry.dispose();material.dispose()}}
 }

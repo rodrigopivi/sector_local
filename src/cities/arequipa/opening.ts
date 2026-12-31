@@ -14,6 +14,9 @@ import {mountLookout} from './lookout'
 import {tono} from './lookout/rules'
 import {mountSiege} from './siege'
 import type {Block} from '../../traversal'
+import {purse} from './savings'
+import {forget,replays} from './replays'
+import './savings.css'
 import {config,profile,saveKey} from '../../instances/opening'
 import {campaign} from '../../generative/mission/bridge'
 import {type CameraAccess,attach,capabilities} from '../../generative/capabilities'
@@ -97,7 +100,11 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
   let storage:Storage|undefined
   try{storage=window.localStorage}catch{/* Storage denied. Retain session only. */}
   const session=openingSession(walk,lighting,start,params.get('replay'),storage)
+  const {game}=session,finished=()=>game.read().completed
   return mount(async scope=>{
+    const money=purse(finished),menu=replays(finished)
+    scope.defer(()=>{money.dispose();menu.dispose()})
+    let listed=0,pause=0
     let first:ReturnType<typeof mountPlaza>|undefined
     let second:ReturnType<typeof mountTakedown>|undefined
     let third:ReturnType<typeof mountRing>|undefined
@@ -129,12 +136,17 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     async function ring(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M03',storage,session.game)
       third=(await mount(child=>mountRing(walk,next,host,child,blocks,params.get('replay')==='M03',
-        blocks=>void express(blocks).catch(error=>console.warn('M04',error))),scope.signal)).scene
+        blocks=>{forget();void express(blocks).catch(error=>console.warn('M04',error))}),scope.signal)).scene
     }
     async function onward(news?:News){
+      if(first){
+        forget()
+        // After a replay of M01 nobody has to play M02 again.
+        if(finished().some(m=>m.id==='M02'))return ring(plazaObstacles)
+      }
       const next=openingSession(walk,lighting,start,'M02',storage,session.game)
       second=(await mount(child=>mountTakedown(walk,next,host,child,news,first?plazaObstacles:[],
-        blocks=>void ring(blocks).catch(error=>console.warn('M03',error))),scope.signal)).scene
+        blocks=>{forget();void ring(blocks).catch(error=>console.warn('M03',error))}),scope.signal)).scene
     }
     if(session.id==='M01')first=mountPlaza(walk,session,host,scope,
       news=>void onward(news).catch(error=>console.warn('M02',error)))
@@ -147,6 +159,12 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     return {
       get birds(){return first?.birds},
       update(dt:number,nearby:Threat|null){
+        money.update(dt,first?.owes)
+        if((pause-=dt)<=0){
+          pause=.5
+          const {length}=finished()
+          if(length!==listed){listed=length;menu.draw()}
+        }
         first?.update(dt,nearby);second?.update(dt,nearby);third?.update(dt);fourth?.update(dt);fifth?.update(dt);sixth?.update(dt);seventh?.update(dt)
       },
       fight(dt:number,renderer:Parameters<ReturnType<typeof mountRing>['fight']>[1]){

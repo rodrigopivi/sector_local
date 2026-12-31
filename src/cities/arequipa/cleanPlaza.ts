@@ -1,6 +1,7 @@
 import {success} from '../../success'
 import {airRifle,rifleSounds} from '../../airRifle'
 import {lostScreen} from './lost'
+import {pay,soles} from './savings'
 import {waypoint} from './waypoint'
 import {BoxGeometry,Mesh,MeshBasicMaterial,Vector3,type PerspectiveCamera,type Scene} from 'three/webgpu'
 import {text as tr} from '../../language'
@@ -147,7 +148,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   const voice=voices()
   preparation.defer(voice.dispose)
   /** After the last pigeon: the way back to her, then her words. */
-  let closing:'back'|'talk'|undefined,said=0,spoken=0,greeted=false
+  let paid=false,closing:'back'|'talk'|undefined,said=0,spoken=0,greeted=false
   const posted=()=>!!walk.feet&&onGallery(walk.feet)
   const controls=()=>({area:posted()?'plaza.flock':'outside',paused:walk.paused,cinematic:false,
     aim:walk.shoulderAim?'ots' as const:'third' as const,touch:touch.matches,reducedMotion:reduced.matches,
@@ -200,7 +201,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
   }
   /** She is face to face with the player. */
   function speak(){
-    closing='talk'
+    closing='talk';paid=true
     said=spoken=0
     const {x,z}=walk.feet!,l=Math.hypot(x-admin.x,z-admin.z)||1,far=Math.max(1.15,Math.min(1.7,l))
     walk.lead({x:admin.x+(x-admin.x)/l*far,z:admin.z+(z-admin.z)/l*far,face:admin})
@@ -226,7 +227,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     const r=result!
     onward(()=>({title:tr('Plaza despejada','Plaza cleared'),
       text:r.wanted+tr(' palomas sin fallar · ',' pigeons without a miss · ')+clock(r.time)+' · '+
-        (replay?tr('Sin nuevos premios','No new rewards'):tr('Te quedas con el rifle de aire y ganaste efectivo','You keep the air rifle and earned cash')+(bonus?tr(' + bono limpio',' + clean bonus'):''))}))
+        (replay?tr('Sin nuevos premios','No new rewards'):tr('Te quedas con el rifle de aire y ganaste ','You keep the air rifle and earned ')+soles(pay.M01!.soles)+(bonus?tr(' + bono limpio de ',' + a clean bonus of ')+soles(pay.M01!.clean!):''))}))
   }
   /** Set out the flocks and the clock. The campaign attempt has just begun. */
   function prepare(){
@@ -388,7 +389,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
       tr('«Hola, trabajo en la administración de la Catedral. Las palomas ensucian y dañan sus muros de sillar. Toma este rifle: necesitamos que nos ayudes a despejar la plaza de palomas. Pero ten mucho cuidado de no herir a nadie, o habrá problemas.»','“Hello, I work for the Cathedral. The pigeons soil and damage its sillar walls. Take this rifle: we need you to help us clear the plaza of pigeons. But be very careful not to hurt anybody, or there will be trouble.”')
     // Who asks and why stands above. Here is what to do, in order, and what it pays.
     intro.hidden=closing?closing!=='talk'||said>0:state!=='offer'||!ready||failed
-    if(closing)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Te quedas con el rifle de aire y recibes efectivo','You keep the air rifle and receive cash')+(bonus?tr(' + bono limpio',' + clean bonus'):'')+'.')+'</p>'
+    if(closing)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Te quedas con el rifle de aire y recibes ','You keep the air rifle and receive ')+soles(pay.M01!.soles)+(bonus?tr(' + bono limpio de ',' + a clean bonus of ')+soles(pay.M01!.clean!):'')+'.')+'</p>'
     else if(!intro.hidden){
       const steps=[
         tr('Sube al segundo piso del portal que está detrás de ti. Sigue la marca amarilla.','Go up to the second floor of the portal behind you. Follow the yellow mark.'),
@@ -397,7 +398,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
         tr('Derriba ','Bring down ')+rules.pigeons+tr(' palomas, las que quieras. No hay límite de tiempo.',' pigeons, any of them. There is no time limit.'),
         tr('Si fallas un tiro o le das a una persona, pierdes y empiezas de cero.','If you miss a shot or hit a person, you lose and start over.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+
-        tr('Premio: el rifle y efectivo. Hay un extra si ningún balín cae cerca de la gente.','Reward: the rifle and cash, with extra if no pellet lands near people.')+'</p>'
+        tr('Premio: el rifle y ','Reward: the rifle and ')+soles(pay.M01!.soles)+tr('. Son ','. It is ')+soles(pay.M01!.clean!)+tr(' más si ningún balín cae cerca de la gente.',' more if no pellet lands near people.')+'</p>'
     }
   }
   function interact(){
@@ -520,5 +521,5 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     elapsed+=dt
     if(elapsed>.1){draw();elapsed=0}
   }
-  return {update,get birds(){return job?.flock.birds}}
+  return {update,/** SL_74. She still has the reward. */get owes(){return done&&!paid&&!over},get birds(){return job?.flock.birds}}
 }

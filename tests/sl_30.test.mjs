@@ -58,6 +58,8 @@ test('all live handoffs can register cleanup after the previous scene has settle
   const stub={name:'mock-views',enforce:'pre',transform(_,id){
     const view=id.endsWith('/cleanPlaza.ts')?'mountPlaza':id.endsWith('/takedown.ts')?'mountTakedown':
       id.endsWith('/arequipa/ring/index.ts')?'mountRing':id.endsWith('/arequipa/express/index.ts')?'mountExpress':undefined
+    if(id.endsWith('/arequipa/savings.ts'))return 'export const purse=()=>({update(){},dispose(){}})'
+    if(id.endsWith('/arequipa/replays.ts'))return 'export const forget=()=>{},replays=()=>({draw(){},dispose(){}})'
     if(!view)return
     return `
       export const plazaObstacles=[]

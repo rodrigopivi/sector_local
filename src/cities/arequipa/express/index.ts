@@ -14,6 +14,7 @@ import type {openingSession} from '../opening'
 import type {PlazaHost} from '../cleanPlaza'
 import {marks} from '../minimap'
 import {createRunner} from '../runner'
+import {pay,soles} from '../savings'
 import {waypoint} from '../waypoint'
 import {backpack} from './backpack'
 import {clientLook,dressClient,type Dressed} from './clients'
@@ -369,9 +370,9 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         tr('Si te ven, escapa: aléjate o dobla una esquina hasta que te pierdan.','If they see you, escape: get away or turn a corner until they lose you.'),
         tr('Sigue el punto amarillo hasta cada cliente antes de que acabe el tiempo.','Follow the yellow dot to each client before the time runs out.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios. El radar muestra a la policía en el mapa.','Replay without rewards. The radar shows the police on the map.'):
-        tr('Premio: dinero y un radar que muestra a la policía en el mapa.','Reward: cash and a radar that shows the police on the map.'))+'</p>'
+        tr('Premio: ','Reward: ')+soles(pay.M04!.soles)+tr(' y un radar que muestra a la policía en el mapa.',' and a radar that shows the police on the map.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):
-      tr('Ganaste dinero y el radar: en las próximas misiones verás a la policía en el mapa.','You earned cash and the radar: in the next missions you will see the police on the map.'))+'</p><p>'+
+      tr('Ganaste ','You earned ')+soles(pay.M04!.soles)+tr(' y el radar: en las próximas misiones verás a la policía en el mapa.',' and the radar: in the next missions you will see the police on the map.'))+'</p><p>'+
       tr('El repartidor te espera cerca de la plaza para algo más.','The courier waits near the plaza with something else.')+'</p>'
   }
   function interact(){
