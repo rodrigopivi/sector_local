@@ -44,9 +44,12 @@ try{
  const total=Number((await title()).match(/\/ (\d)/)[1]),cartel=[],others=[],pics=new Set(),n=await p.evaluate(()=>window.__watched.filter(o=>!o.gone).length)
  if(LOSE==='time'){await p.waitForSelector('.mission-lost:not([hidden])',{timeout:260000})}
  else{
-  for(let i=0;i<n&&await step()==='active'&&cartel.length<total&&!/^(Faltan|Left)/.test(await title());i++){
+  // Two people may cross and the wrong one be noted: like a player, the robot looks a second time.
+  for(let turn=0;turn<3*n&&await step()==='active'&&cartel.length<total&&!/^(Faltan|Left)/.test(await title());turn++){
+   const i=turn%n;if(cartel.includes(i))continue
    const until=Date.now()+30000;let last=''
-   for(;;){await look(i);await wait(45);const q=await panel();if(q&&q!==last){last=q;if(!pics.has(q)&&pics.size<7){pics.add(q);await wait(250);await look(i);await shot('4-'+q.replace(',','-'))}}
+   /* The panel may still speak of a neighbour while the sight turns. */let on=0;
+   for(;;){const {off}=await look(i);await wait(45);on=off<.35?on+1:0;const q=on>3?await panel():'';if(q&&q!==last){last=q;if(!pics.has(q)&&pics.size<7){pics.add(q);await wait(250);await look(i);await shot('4-'+q.replace(',','-'))}}
     if(/yes,yes/.test(q)){cartel.push(i);break}
     /* The cross may have passed over the last one on its way. */if(/^(Faltan|Left)/.test(await title()))break;if(/\bno\b/.test(q)){others.push(i);break}
     if(Date.now()>until)throw Error('never sure of '+i+' '+q+' '+JSON.stringify(await look(i)))}
