@@ -13,9 +13,9 @@ After five tries on the phone the owner could not find all four members of the c
 
 ## Acceptance
 
-- [ ] Every level has another thirty seconds: 5:00, 4:20 and 3:45. The offer names the new time.
-- [ ] A robot wins the mission by touch. Run the [checks for one card](../../AGENTS.md#tests).
+- [x] Every level has another thirty seconds: 5:00, 4:20 and 3:45. The offer names the new time.
+- [x] A robot wins the mission by touch. Run the [checks for one card](../../AGENTS.md#tests).
 
 ## Evidence and handoff
 
-Pending.
+Easy 300 s, normal 260 s, hard 225 s. Changed tests: 169 pass, 0 fail. Smoke tests pass. A robot won by touch at normal; hard was not played again.
