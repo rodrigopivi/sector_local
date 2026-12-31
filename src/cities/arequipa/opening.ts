@@ -12,6 +12,7 @@ import {mountAmbush} from './ambush'
 import {courier} from './ambush/rules'
 import {mountLookout} from './lookout'
 import {tono} from './lookout/rules'
+import {mountSiege} from './siege'
 import type {Block} from '../../traversal'
 import {config,profile,saveKey} from '../../instances/opening'
 import {campaign} from '../../generative/mission/bridge'
@@ -24,19 +25,19 @@ import {mount} from '../../engine/scenes/mount'
 type Walk=Pick<ReturnType<typeof setupWalk>,'beginAttempt'|'install'|'feet'|'onFoot'|'paused'>
 type Lighting=Pick<ReturnType<typeof lightPlaza>,'opening'>
 type Point={x:number,z:number}
-const ids=['M01','M02','M03','M04','M05','M06'] as const
+const ids=['M01','M02','M03','M04','M05','M06','M07'] as const
 
 export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:string|null,storage?:Storage,
   game=campaign(config,storage,undefined,saveKey)){
   const checkpoint=game.read()
   const completed=ids.filter(id=>checkpoint.completed.some(m=>m.id===id))
-  const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M06'
+  const id=completed.find(k=>k===replay)??ids.find(k=>k===checkpoint.next)??'M07'
   const first=id==='M01'
-  const third=id==='M03',fourth=id==='M04',fifth=id==='M05',sixth=id==='M06'
+  const third=id==='M03',fourth=id==='M04',fifth=id==='M05',sixth=id==='M06',seventh=id==='M07'
   // Leave the runner’s start clear. M03 begins at the bar of the café (SL_53).
-  const anchor:Point&{y?:number}=first?start:sixth?{x:tono.x-.35,z:tono.z-1.15}:fifth?{x:courier.x+.7,z:courier.z+.95}:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
-  const zone=sixth?'terraces':fifth?'alley':fourth?'alleys':third?'courtyard':first?'plaza.admin':'fountain.north'
-  const action=sixth?'climb':fifth?'ambush':fourth?'deliver':third?'ring':first?'talk':'witness'
+  const anchor:Point&{y?:number}=first?start:sixth||seventh?{x:tono.x-.35,z:tono.z-1.15}:fifth?{x:courier.x+.7,z:courier.z+.95}:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
+  const zone=seventh?'roof.stairs':sixth?'terraces':fifth?'alley':fourth?'alleys':third?'courtyard':first?'plaza.admin':'fountain.north'
+  const action=seventh?'combat':sixth?'climb':fifth?'ambush':fourth?'deliver':third?'ring':first?'talk':'witness'
   const service=capabilities(profile,game.read,{
     climate:profile.climates['Bright Day']!,camera:'third',distance:3.5,cursor:true,
   })
@@ -88,7 +89,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
       return true
     }catch(error){leave();throw error}
   }
-  return {get label(){return sixth?'Toño':fourth||fifth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administradora','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
+  return {get label(){return sixth||seventh?'Toño':fourth||fifth?tr('Repartidor','Courier'):third?tr('Café','Café'):first?tr('Administradora','Administrator'):tr('Turista','Tourist')},game,service,get cameraAccess(){return cameraAccess},id,anchor,completed,checkpoint,distance,near,enter,leave,clear,get active(){return active}}
 }
 
 export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Lighting,params:URLSearchParams,start:Point,host:PlazaHost){
@@ -103,11 +104,17 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     let fourth:ReturnType<typeof mountExpress>|undefined
     let fifth:ReturnType<typeof mountAmbush>|undefined
     let sixth:ReturnType<typeof mountLookout>|undefined
+    let seventh:ReturnType<typeof mountSiege>|undefined
     // Each later encounter registers its own cleanup after the initial
     // preparation has closed. All of them belong to the same walk.
+    async function siege(blocks:readonly Block[]=[]){
+      const next=openingSession(walk,lighting,start,'M07',storage,session.game)
+      seventh=(await mount(child=>mountSiege(walk,next,host,child,blocks,params.get('replay')==='M07'),scope.signal)).scene
+    }
     async function watch(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M06',storage,session.game)
-      sixth=(await mount(child=>mountLookout(walk,next,host,child,blocks,params.get('replay')==='M06'),scope.signal)).scene
+      sixth=(await mount(child=>mountLookout(walk,next,host,child,blocks,params.get('replay')==='M06',
+        blocks=>void siege(blocks).catch(error=>console.warn('M07',error))),scope.signal)).scene
     }
     async function ambush(blocks:readonly Block[]=[]){
       const next=openingSession(walk,lighting,start,'M05',storage,session.game)
@@ -135,11 +142,12 @@ export async function mountOpening(walk:ReturnType<typeof setupWalk>,lighting:Li
     else if(session.id==='M03')await ring()
     else if(session.id==='M04')await express()
     else if(session.id==='M05')await ambush()
-    else await watch()
+    else if(session.id==='M06')await watch()
+    else await siege()
     return {
       get birds(){return first?.birds},
       update(dt:number,nearby:Threat|null){
-        first?.update(dt,nearby);second?.update(dt,nearby);third?.update(dt);fourth?.update(dt);fifth?.update(dt);sixth?.update(dt)
+        first?.update(dt,nearby);second?.update(dt,nearby);third?.update(dt);fourth?.update(dt);fifth?.update(dt);sixth?.update(dt);seventh?.update(dt)
       },
       fight(dt:number,renderer:Parameters<ReturnType<typeof mountRing>['fight']>[1]){
         return third?.fight(dt,renderer)??false

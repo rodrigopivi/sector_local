@@ -39,7 +39,7 @@ const FULL_INPUT=.9
 const STAIR_BRAKE=1.6
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(b,x))
 type Point={x:number,z:number,/** Height of the feet, where two floors lie one over the other (ENV_77). */y?:number|undefined}
-export type Block=Point & {top:number,c:number,s:number,w:number,d:number,/** SL_50. Low enough to jump over. */hop?:true}
+export type Block=Point & {top:number,c:number,s:number,w:number,d:number,/** SL_50. Low enough to jump over. */hop?:true,/** SL_73. The floor of a portal on which it stands, for what a mission adds. Without it, the ground. */level?:number}
 type Counts=Record<'Municipal'|'Flores'|'San Agustín',number>
 
 export const cathedral=frontage('Cathedral')
@@ -389,8 +389,9 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
       if(i>=0)blocks.splice(i,1)
     }
     obstacles=next
-    if(level===0)blocks.push(...obstacles)
+    blocks.push(...standing())
   }
+  const standing=()=>obstacles.filter(b=>(b.level??0)===level)
   // ENV_77. The parapets of the bridge do not reach down to La Marina, nor its
   // walls up to the bridge. Change them in place, as the galleries do.
   let under=false,held77:Block[]=[],deep=false
@@ -444,7 +445,7 @@ export function createTraversal(bays:Counts,floor:number,start:Point=spawn){
             level=next
             building=level?edge:undefined
             select(edge,level)
-            if(level===0)blocks.push(...obstacles)
+            blocks.push(...standing())
             grid.update(blocks)
           }
           return .08+(upper?floor:0)+s.ramp(depth)

@@ -44,7 +44,7 @@ const radio=()=>({
 
 // SL_66. M06: Toño asks for eyes on the roof of the portal. Watch, find who has both signs, and stop them before the time ends.
 // SL_67. The keys of the sight stay on the screen, and a locked rifle says why.
-export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false){
+export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnType<typeof openingSession>,host:PlazaHost,preparation:Preparation,standing:readonly Block[]=[],asked=false,onward?:(blocks:readonly Block[])=>void){
   const {camera,scene,residents}=host,{game,service}=session,{signal}=preparation,ground=groundSampler()
   const floor=(p:{x:number,z:number})=>ground({x:p.x,y:0,z:p.z})??PAVING
   const touch=matchMedia('(pointer:coarse)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),low=()=>reduced.matches
@@ -324,7 +324,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         tr('Pierdes si hieres a otra persona, si uno escapa, si fallas más de ','You lose if you hurt anybody else, if one gets away, if you miss more than ')+misses+tr(' tiros o si pasan ',' shots, or after ')+clock(time)+tr(' minutos.',' minutes.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Premio: el rifle con mira y el acceso a los techos.','Reward: the rifle with its scope and access to the roofs.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste el rifle con mira y el acceso a los techos.','You earned the rifle with its scope and access to the roofs.'))+'</p><p>'+
-      tr('Por ahora no hay más misiones: pasea libre por la plaza.','No more missions for now: explore the plaza freely.')+'</p>'
+      tr('Toño tiene algo más que decirte: baja y búscalo donde siempre.','Toño has something more to tell you: go down and find him at the same place.')+'</p>'
   }
   function interact(){
     if(walk.paused||!walk.feet||signal.aborted||over)return false
@@ -422,11 +422,20 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       step==='idle'&&session.near()&&!declined&&!failed&&!screenLost.shown&&ready()?'m06-offer':''
     voice.follow(line,step==='stop')
   }
+  let passed=false
+  /** SL_73. The mission is over, and the next one takes over the walk, with its own Toño at the same place. */
+  function farewell(){
+    if(passed||!onward||!walk.feet)return
+    passed=true
+    dress?.dispose();giver?.dispose();dress=giver=undefined;stand.gone=true
+    onward(standing)
+  }
   let elapsed=0
   function update(dt:number){
     if(signal.aborted)return
     const feet=walk.feet
     if(over){
+      farewell()
       if(giver){giver.root.visible=!!feet;if(feet&&!walk.paused)giver.update(dt)}
       return
     }
