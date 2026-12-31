@@ -9,9 +9,9 @@ export type Level='easy'|'normal'|'hard'
 export type Sign='tattoo'|'gun'
 export const signs=['tattoo','gun'] as const
 export const levels={
-  easy:{cartel:3,tattooed:1,armed:1,time:240,misses:5,look:.7,run:1.7},
-  normal:{cartel:4,tattooed:2,armed:2,time:200,misses:3,look:1,run:2.3},
-  hard:{cartel:5,tattooed:3,armed:3,time:165,misses:2,look:1.3,run:2.8},
+  easy:{cartel:3,tattooed:1,armed:1,time:240,misses:5,look:.7,run:1.5},
+  normal:{cartel:4,tattooed:2,armed:2,time:200,misses:3,look:1,run:1.9},
+  hard:{cartel:5,tattooed:3,armed:3,time:165,misses:2,look:1.3,run:2.3},
 } as const
 export const RELOAD=1.25
 /** Where Toño waits, beside the stairs of the portal. */
@@ -19,14 +19,14 @@ export const tono={x:3.4,z:53.2,yaw:.35}
 /** Each person goes between two places on the paving that the trees leave open to the roof. */
 export const spots:readonly (readonly [Flat,Flat])[]=[
   [{x:-4,z:20},{x:2,z:20}],[{x:-36,z:16},{x:-30,z:16}],[{x:-26,z:16},{x:-20,z:16}],[{x:-34,z:8},{x:-28,z:8}],
-  [{x:-16,z:34},{x:-16,z:29.5}],[{x:18,z:35},{x:24,z:35}],[{x:-22,z:28},{x:-17,z:28}],
-  [{x:2,z:31},{x:2,z:25}],[{x:0,z:-14},{x:6,z:-14}],[{x:12,z:-20},{x:18,z:-20}],[{x:-4,z:-20},{x:2,z:-20}],
-  [{x:26,z:4},{x:32,z:4}],
+  [{x:-16,z:34},{x:-16,z:29.5}],[{x:-35,z:-16},{x:-29,z:-16}],[{x:-22,z:28},{x:-17,z:28}],
+  [{x:2,z:31},{x:2,z:25}],[{x:0,z:-14},{x:6,z:-14}],[{x:12,z:-18},{x:18,z:-18}],[{x:-4,z:-20},{x:2,z:-20}],
+  
 ]
 /** Where those who run leave the plaza. */
 export const exits:readonly Flat[]=[{x:-42,z:-36},{x:40,z:-36},{x:-42,z:44},{x:42,z:44}]
 /** Metres that somebody has to run before they are gone, if the plaza allows it. */
-const RUN=55
+const RUN=80
 /** Metres beside somebody at which the cross still points at them, and the widest view, in degrees, in which a sign can be told. */
 export const CLOSE=.7,FIELD=9
 /** Reach of a hit around the middle of a body, in metres. */
@@ -111,7 +111,9 @@ export function lookout(level:Level,post:Flat,walls:readonly Block[],nav:Pick<Na
         return {p,l}
       }).filter(w=>!!w).sort((a,b)=>Math.abs(a.l-RUN)-Math.abs(b.l-RUN))
       s.mood='run'
-      own.get(s)!.path=ways[0]?[...ways[0].p]:[]
+      // Who finds no way out runs to and fro for as long, and is never gone at once.
+      const o=own.get(s)!,[a,b]=o.ends,legs=Math.ceil(RUN/Math.hypot(b.x-a.x,b.z-a.z))
+      o.path=ways[0]?[...ways[0].p]:Array.from({length:legs},(_,k)=>k%2?a:b)
     }
   }
   function step(dt:number):'time'|'escaped'|undefined{

@@ -58,8 +58,8 @@ export function signs(guns:ReturnType<typeof pistols>){
       const place=mesh.geometry.getAttribute('position'),bone=mesh.geometry.getAttribute('skinIndex')
       for(let i=0;i<place.count;i++)if(Math.abs(place.getY(i)-at.y-.03)<.05&&Math.abs(place.getZ(i)-at.z)<.05&&/hips|chest|thigh/.test(names[bone.getX(i)]!))wide=Math.max(wide,place.getX(i)-at.x)
       const gun=guns.make(),holster=new Mesh(case_,leather)
-      gun.scale.setScalar(1.55);gun.position.set(wide+.03,.075,.1);gun.rotation.set(-Math.PI/2+.15,0,0)
-      holster.position.set(wide+.022,-.06,.075);holster.rotation.x=.15
+      gun.scale.setScalar(1.55);gun.position.set(wide+.03,.075,-.035);gun.rotation.set(-Math.PI/2+.15,0,0)
+      holster.position.set(wide+.022,-.06,-.055);holster.rotation.x=.15
       bones[hips]!.add(gun,holster)
       return {show(tattoo:boolean,armed:boolean){sleeve.material=tattoo?drawn:bare;gun.visible=holster.visible=armed},
         dispose(){sleeve.removeFromParent();gun.removeFromParent();holster.removeFromParent();g.dispose();bare.dispose();drawn.dispose()}}

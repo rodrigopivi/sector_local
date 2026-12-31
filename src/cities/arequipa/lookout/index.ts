@@ -242,7 +242,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(hit.kind==='stone'){
       dust.burst(hit.at,false,0xd8cfc0)
       if(job.discovered)lose('misses',1.1)
-      else say(tr('Fallaste. Te quedan ','Missed. Misses left: ')+(job.rule.misses-job.misses)+tr(' fallos.','.'))
+      else say(tr('Fallaste. Fallos que te quedan: ','Missed. Misses left: ')+(job.rule.misses-job.misses)+'.')
       return
     }
     dust.burst(hit.at,false,0x8a7f76,4)
@@ -265,7 +265,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
 
   const named=(k:Sign)=>k==='gun'?tr('Arma','Gun'):tr('Tatuaje','Tattoo')
   function guide(){
-    if(step==='talk')return '«'+radio().signs.text+'»'
+    if(step==='talk')return tr('«','“')+radio().signs.text+tr('»','”')
     const there=walk.feet&&nextToRoof(walk.feet)
     if(step==='climb'||there)return there===roofWay.stairs?tr('Entra al portal y sube por la escalera. Sigue el punto amarillo.','Go into the portal and up the stairs. Follow the yellow dot.'):
       there===roofWay.landing?tr('Sigue subiendo hasta el descanso.','Keep climbing to the landing.'):there===roofWay.flight?tr('Un piso más: el techo está arriba.','One more floor: the roof is above.'):tr('Acércate al borde del techo, junto al muro.','Walk to the edge of the roof, right to the wall.')
@@ -298,7 +298,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     decline.textContent=(touch.matches||state==='offer'&&!replay?'':'Q · ')+(done?tr('Jugar otra vez','Play again'):active?tr('Salir','Leave'):tr('Ahora no','Not now'))
     fire.disabled=!walk.aiming||step!=='stop'
     fire.textContent=(touch.matches?'':'Z · ')+tr('Disparar','Shoot')
-    hint.textContent=active?words:failed?tr('No se pudo iniciar','Could not start'):done?'«'+radio().thanks.text+'»':
+    hint.textContent=active?words:failed?tr('No se pudo iniciar','Could not start'):done?tr('«','“')+radio().thanks.text+tr('»','”'):
       state==='away'?tr('Toño · Portal sur de la plaza','Toño · South portal of the plaza')+' · '+away+' m. '+(near?'':tr('Sigue el punto amarillo del mapa.','Follow the yellow dot on the map.')):
       !ready()?tr('Preparando…','Preparing…'):
       tr('«Soy Toño, ¿te acuerdas de mí? Necesito tu ayuda. Hay gente del cartel escondida entre los turistas de la plaza. Toma este rifle con mira y sube al techo del portal.»','“I am Toño, do you remember me? I need your help. People of the cartel hide among the tourists of the plaza. Take this rifle with a scope and go up to the roof of the portal.”')
@@ -395,7 +395,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       if(job!.phase==='stop'){
         if(!report('identify','identified'))return
         go('stop')
-        say('«'+radio().stop.text+'»',7)
+        say(tr('«','“')+radio().stop.text+tr('»','”'),7)
       }else say(tr('¡Es del cartel! Tatuaje y arma. Faltan ','Of the cartel! Tattoo and gun. Left: ')+(job!.total-job!.marked)+'.',3.2)
     }else if(step==='find'&&quiet>HINT&&level!=='hard'&&job!.hidden){
       quiet=0

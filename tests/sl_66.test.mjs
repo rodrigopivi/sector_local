@@ -11,7 +11,7 @@ const walls=[...solids(all).filter(b=>!ownWall(b)),parapet],floor=p=>ground({x:p
 const nav=createNavigation({ground,clear:(x,z)=>clearance(x,z,all),bounds:{x0:-52,x1:52,z0:-46,z1:52}})
 const eye={x:roofWay.post.x,y:roofWay.post.y+1.55,z:roofWay.post.z}
 const seeded=n=>()=>(n=(n*16807)%2147483647)/2147483647
-const make=(level='normal',seed=7)=>lookout(level,roofWay.post,walls,nav,floor,seeded(seed))
+const make=(level='normal',seed=7,ways=nav)=>lookout(level,roofWay.post,walls,ways,floor,seeded(seed))
 const at=s=>{const d={x:s.at.x-eye.x,y:floor(s.at)+1.1-eye.y,z:s.at.z-eye.z},l=Math.hypot(d.x,d.y,d.z);return {x:d.x/l,y:d.y/l,z:d.z/l}}
 /** Watches each person in turn until both sides have been seen. */
 function identify(j){
@@ -82,6 +82,13 @@ test('the mission is lost by an innocent, by misses, by the time and by somebody
   j=make('easy');identify(j);j.shoot(eye,at(j.people.find(s=>s.marked)),[])
   let t=0;for(end=undefined;!end&&t<200;t+=1/30)end=j.step(1/30)
   assert.equal(end,'escaped');assert.ok(t>15,'time to answer: '+t)
+})
+test('nobody is gone at once, not even who finds no way out',()=>{
+  for(const [ways,seeds] of [[nav,12],[{search:()=>({advance:()=>null})},3]])for(let seed=1;seed<=seeds;seed++){
+    const j=make('hard',seed,ways);identify(j);j.shoot(eye,at(j.people.find(s=>s.marked)),[])
+    let t=0,end;while(!end&&t<60){end=j.step(1/30);t+=1/30}
+    assert.ok(t>22,`${seed}: ${end} after ${t}`)
+  }
 })
 test('help never widens the reach of an innocent',()=>{
   const j=make('easy');identify(j)
