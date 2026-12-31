@@ -60,6 +60,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     <p class="touch-help">Mueve un poco el círculo para caminar. Mantenlo en el borde 2 s para correr o arrástralo más allá para esprintar.
     Desliza otro dedo sobre la plaza para mirar alrededor.</p>
     <button autofocus>Continuar</button>
+    <button class="leave"></button>
     <div class="sources">${[
       ['© Rodrigo Pimentel','https://github.com/rodrigopivi/sector_local/blob/main/LICENSE.md'],
       ['© OpenStreetMap contributors (ODbL)','https://www.openstreetmap.org/copyright'],
@@ -72,6 +73,8 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
   const {values:settings,panel}=preferences
   document.body.append(toggle,hud,pause)
   const stick=hud.querySelector<HTMLButtonElement>('.pad')!
+  // SL_68. By touch the way back to the tour is here, because the card of a mission needs the top of the screen.
+  const leave=pause.querySelector<HTMLButtonElement>('.leave')!
   const notice=hud.querySelector('output')!
   const params=new URLSearchParams(location.search)
   const audit=params.has('walkAudit')
@@ -300,6 +303,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     pause.setAttribute('aria-label',en?'Game paused':'Juego en pausa')
     pause.querySelector('h2')!.textContent=en?'Paused':'En pausa'
     pause.querySelector('button')!.textContent=en?'Resume':'Continuar'
+    leave.textContent=text('Volver al recorrido','Back to tour')
     const links=pause.querySelectorAll('.sources a')
     links[3]!.textContent=en?'La Compañía: Unukorno, changed':'La Compañía: Unukorno, modificada'
     links[5]!.textContent=en?'More credits':'Más créditos'
@@ -410,6 +414,7 @@ export function setupWalk(scene:Scene,camera:PerspectiveCamera,restore:()=>void,
     togglePause()
   }
   pause.querySelector('button')!.onclick=togglePause
+  leave.onclick=()=>{togglePause();if(player)toggleWalk()}
   pause.oncancel=e=>{e.preventDefault();togglePause()}
   window.addEventListener('keydown',e=>{
     if(!player || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return

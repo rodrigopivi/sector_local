@@ -19,6 +19,7 @@ import {clientLook,dressClient,type Dressed} from '../express/clients'
 import {nextToRoof,onRoof,ownWall,parapet,roofWay} from '../gallery'
 import {lostScreen} from '../lost'
 import {marks} from '../minimap'
+import {foldRules} from '../fold'
 import type {openingSession} from '../opening'
 import {solids,type Person} from '../pellets'
 import {createRunner} from '../runner'
@@ -64,6 +65,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     <div class="choices"><button class="accept"></button><button class="decline"></button></div></div>
     <div class="signs" hidden><i></i><i></i></div><div class="keys"></div>
     <div class="gauge" aria-hidden="true"><b></b><b></b></div><button class="shoot"></button>`
+  foldRules(hud,signal)
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro'),targets=find('.targets'),panel=find('.signs'),keys=find('.keys')
   const accept=find('.accept') as HTMLButtonElement,decline=find('.decline'),fire=find('.shoot') as HTMLButtonElement

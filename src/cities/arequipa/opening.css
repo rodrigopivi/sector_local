@@ -80,3 +80,34 @@ body:not(.walking) .mission-pin,.conversation .mission-pin{display:none}
 
 /* SL_20. The chase shows no other key than this one, and only when it works. */
 .takedown .shoot[hidden]{display:none}
+
+/* SL_68. A phone is about 750 × 330: the plaza stays in view between the two thumbs. */
+.clean-plaza .rules{display:none}
+@media(pointer:coarse){
+  .mission-pin{--pin-top:112px}
+  .clean-plaza .shoot{min-height:50px}
+  body.walking:has(.clean-plaza:not([hidden])) .minimap{--size:92px;top:13px}
+  body.walking:has(.clean-plaza:not([hidden])) .walk-toggle{display:none}
+  body.walking:has(.clean-plaza:not([hidden])) .walk-hud .pause{right:calc(max(18px,env(safe-area-inset-right)) + 104px)}
+  .clean-plaza:is([data-state=offer],[data-state=active],[data-state=away]) .brief small{display:none}
+  /* A mission that runs, or waits farther away: a slim bar at the top. */
+  .clean-plaza:is([data-state=active],[data-state=away]):not(.talking) .brief{top:8px;bottom:auto;padding:5px 6px 6px 12px;gap:10px;max-width:calc(100vw - 360px);background:#102331d9;border-radius:10px}
+  .clean-plaza:is([data-state=active],[data-state=away]):not(.talking) .brief>div:first-child{gap:1px;max-width:none}
+  .clean-plaza:is([data-state=active],[data-state=away]):not(.talking) .brief strong{font-size:15px}
+  .clean-plaza:is([data-state=active],[data-state=away]):not(.talking) .brief span{font-size:11.5px;line-height:1.25;max-width:none}
+  .clean-plaza:is([data-state=active],[data-state=away]):not(.talking) .choices button{min-height:38px}
+  .scoped .clean-plaza .gauge{top:auto;bottom:16px}
+  /* The offer: who speaks, two choices, and the rules behind a button. */
+  .clean-plaza[data-state=offer] .brief{box-sizing:border-box;width:min(480px,calc(100vw - 270px));max-width:none;padding:9px 12px;gap:7px}
+  .clean-plaza[data-state=offer] .brief>div:first-child{max-width:none;gap:2px}
+  .clean-plaza[data-state=offer] .brief strong{font-size:16px}
+  .clean-plaza[data-state=offer] .brief span{font-size:12.5px;line-height:1.3}
+  .clean-plaza[data-state=offer] .choices{gap:7px;flex-wrap:wrap;justify-content:center}
+  .clean-plaza[data-state=offer] .choices button{min-height:40px}
+  .clean-plaza[data-state=offer]:has(.intro:not([hidden])) .rules{display:block}
+  .clean-plaza[data-state=offer]:not(.unfolded) .intro{display:none}
+  .clean-plaza[data-state=offer]:not(.unfolded) .brief span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .clean-plaza[data-state=offer].unfolded .brief{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 16px);z-index:4}
+  .clean-plaza[data-state=offer].unfolded .brief>div:first-child{overflow:auto}
+  body:has(.clean-plaza[data-state=offer].unfolded) :is(.walk-hud,.minimap){visibility:hidden}
+}

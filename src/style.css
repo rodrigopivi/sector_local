@@ -184,3 +184,6 @@ body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
 @media(pointer:coarse) and (max-width:710px){
   .walk-hud .view-controls.armed button{min-width:44px;padding:8px;font-size:12px}
 }
+
+.walk-pause .leave {display:none;background:transparent;color:#ffda9e;border:1px solid #ffda9e66;margin-top:8px}
+@media(pointer:coarse){.walk-pause .leave{display:inline-block}}

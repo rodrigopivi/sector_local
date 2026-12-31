@@ -17,6 +17,7 @@
   .express:is([data-state=lost],[data-state=done]) .brief>div:first-child{max-width:520px;gap:4px}
   .express[data-state=done] .brief span{font-size:13px}
   .express .packs b{width:12px;height:12px}
+  .express[data-state=active]:not(.talking) .packs{position:absolute;top:10px;left:178px;margin:0;gap:4px}
 }
 /* SL_48. Who speaks, and what they say. */
 .express.talking .brief strong{color:#ffd98a}

@@ -11,6 +11,7 @@ import {looks} from '../../residentLooks'
 import type {Data} from '../../residents/model'
 import type {pedestrians} from '../../pedestrians'
 import type {setupWalk} from '../../walk'
+import {foldRules} from './fold'
 import type {openingSession} from './opening'
 import type {Preparation} from 'gen-core'
 import {FLOCKS,flockObjective,rules} from './flock'
@@ -84,6 +85,7 @@ export function mountPlaza(walk:ReturnType<typeof setupWalk>,session:ReturnType<
     <div class="choices"><button class="accept"></button><button class="decline"></button></div></div>
     <div class="gauge" aria-hidden="true"><b></b><b></b></div>
     <button class="shoot"></button>`
+  foldRules(hud,preparation.signal)
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro')
   const accept=find('.accept') as HTMLButtonElement,decline=find('.decline')

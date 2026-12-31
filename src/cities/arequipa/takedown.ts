@@ -9,6 +9,7 @@ import {looks} from '../../residentLooks'
 import {clearance as room} from '../../pedestrians'
 import {createResident,ownShared,sharedFrom,type Resident} from '../../residents/resident'
 import type {setupWalk} from '../../walk'
+import {foldRules} from './fold'
 import type {openingSession} from './opening'
 import type {News,PlazaHost} from './cleanPlaza'
 import type {Block} from '../../traversal'
@@ -152,6 +153,7 @@ export function mountTakedown(walk:ReturnType<typeof setupWalk>,session:ReturnTy
   hud.className='clean-plaza takedown'
   hud.innerHTML=`<div class="brief"><div><small></small><strong></strong><span role="status"></span><div class="intro"></div></div>
     <div class="choices"><button class="accept"></button><button class="decline"></button></div></div><button class="shoot" hidden></button>`
+  foldRules(hud,preparation.signal)
   const find=(s:string)=>hud.querySelector<HTMLElement>(s)!
   const label=find('small'),title=find('strong'),hint=find('span'),intro=find('.intro')
   const accept=find('.accept') as HTMLButtonElement,decline=find('.decline'),act=find('.shoot') as HTMLButtonElement
