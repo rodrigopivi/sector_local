@@ -1,4 +1,4 @@
-import {localize,text as tr} from '../../language'
+import {text as tr} from '../../language'
 
 // SL_74. The missions that are finished, to play them again. The page starts again with the chosen one, beside whoever gives it.
 const titles=()=>({
@@ -54,6 +54,7 @@ export function replays(read:()=>readonly {readonly id:string}[],open:(address:s
   document.body.append(side)
   // Behind the buttons of the pause, which walk.ts finds by their order.
   document.querySelector('.walk-pause .leave')?.after(fold)
-  localize(draw)
-  return {draw,dispose(){side.remove();fold.remove()}}
+  draw()
+  document.addEventListener('game-language',draw)
+  return {draw,dispose(){document.removeEventListener('game-language',draw);side.remove();fold.remove()}}
 }
