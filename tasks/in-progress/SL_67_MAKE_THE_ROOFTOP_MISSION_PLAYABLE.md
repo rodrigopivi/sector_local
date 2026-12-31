@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_66
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src, assets/voices, tests, tasks/evidence
 Blocked by: none
 
