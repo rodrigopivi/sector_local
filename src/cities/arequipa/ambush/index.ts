@@ -1,3 +1,4 @@
+import {voices} from '../../../voices'
 import {success} from '../../../success'
 import type {Preparation} from 'gen-core'
 import {Vector3,type Mesh} from 'three/webgpu'
@@ -150,6 +151,9 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
   /** The first attacker, who holds up the player. */
   const thug={x:0,y:0,z:0,yaw:0,speed:0}
   let facing=false
+  // SL_65. The courier again.
+  const voice=voices()
+  preparation.defer(voice.dispose)
   const gap=()=>walk.feet?Math.hypot(walk.feet.x-thug.x,walk.feet.z-thug.z):Infinity
   const can=()=>walk.onFoot&&gap()<REACH
   function clear(){
@@ -527,7 +531,9 @@ export function mountAmbush(walk:ReturnType<typeof setupWalk>,session:ReturnType
     pin.update(feet,walk.paused||step!=='idle'||screenLost.shown)
     mark.update(feet,walk.paused||step!=='walk')
     hud.hidden=!feet||screenLost.shown
-    if(!feet||walk.paused)return
+    if(feet&&walk.paused)return
+    voice.follow(feet&&step==='idle'&&session.near()&&!declined&&!failed&&!screenLost.shown&&ready()?'m05-offer':'')
+    if(!feet)return
     stage()
     if(giver){
       giver.root.visible=Math.hypot(courier.x-feet.x,courier.z-feet.z)<90;stand.gone=!giver.root.visible

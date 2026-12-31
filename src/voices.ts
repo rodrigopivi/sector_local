@@ -64,12 +64,21 @@ export function voices(){
     else if(document.documentElement.lang==='en')stop()
     else if(!now.ended)begin(now)
   }
+  let followed=''
+  /** SL_65. Says a line when it becomes the one on the screen, once, and stops it when it no longer is.
+   * With `keep` a line under way may finish as long as no other follows. */
+  function follow(line:string,keep=false){
+    if(line===followed||!line&&keep&&!!now&&!now.paused&&!now.ended)return
+    if(followed)stop()
+    followed=line
+    if(line)say(line)
+  }
   casts.add(change)
   const gate=new AbortController(),again=()=>{if(waiting&&now&&!held){waiting=false;begin(now)}}
   window.addEventListener('pointerup',again,{signal:gate.signal})
   window.addEventListener('keyup',again,{signal:gate.signal})
   document.addEventListener('visibilitychange',settle,{signal:gate.signal})
-  return {prepare,say,stop,
+  return {prepare,say,stop,follow,
     /** Is it heard now? */
     get heard(){return !!now&&!now.paused&&!now.ended},
     dispose(){stop();casts.delete(change);gate.abort();for(const a of ready.values()){a.removeAttribute('src');a.load()}ready.clear()}}

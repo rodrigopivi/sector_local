@@ -60,7 +60,7 @@ export function parcel(){
     dispose(){for(const m of made)m.removeFromParent();geometry.dispose();material.dispose()}}
 }
 
-export function meet(walk:ReturnType<typeof setupWalk>,client:Resident,at:{x:number,y:number,z:number},leg:number,height:number,box:Mesh,blocks:readonly Block[],still:boolean){
+export function meet(walk:ReturnType<typeof setupWalk>,client:Resident,at:{x:number,y:number,z:number},leg:number,height:number,box:Mesh,blocks:readonly Block[],still:boolean,heard=()=>false){
   const spot=before(at,walk.feet!,blocks),hand=new Vector3(),own=walk.character.getObjectByName('elbowR')!,theirs=client.mesh.skeleton.bones.find(b=>b.name==='elbowR')!
   const middle={x:(spot.x+at.x)/2,z:(spot.z+at.z)/2},away=Math.hypot(spot.x-at.x,spot.z-at.z),dx=(at.x-spot.x)/away,dz=(at.z-spot.z)/away
   let line=0,shown=0,shake=-1,wait=0,given=false,done=false
@@ -101,14 +101,17 @@ export function meet(walk:ReturnType<typeof setupWalk>,client:Resident,at:{x:num
       if(now)give()
       if(grip(shake).over)client.reach(null,0)
     }
-    if(shown>reading(talk(leg)[line]!.text)&&(line<LINES-1||shake>=0&&grip(shake).over))next()
+    // Nobody is cut short, unless the player goes on.
+    if(shown>reading(talk(leg)[line]!.text)&&(!heard()||shown>20)&&(line<LINES-1||shake>=0&&grip(shake).over))next()
   }
   /** The next words. The meeting ends after the last, and not before the hands are free. */
   function next(){
     if(line<LINES-1){line++;shown=0}
     else if(shake>=0&&grip(shake).over)finish()
   }
-  return {update,next,cancel:finish,get line(){return talk(leg)[line]!},get last(){return line===LINES-1},get done(){return done},
+  return {update,next,cancel:finish,get line(){return talk(leg)[line]!},
+    /** Its recording. The player has none yet. */
+    get voice(){return talk(leg)[line]!.who==='client'?'m04-'+(leg+1)+(line?'b':'a'):''},get last(){return line===LINES-1},get done(){return done},
     /** For tests: where the two hands should meet. */
     get middle(){return middle},get shaking(){return shake>=0&&!grip(shake).over}}
 }

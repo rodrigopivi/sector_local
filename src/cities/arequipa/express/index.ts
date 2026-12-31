@@ -1,3 +1,4 @@
+import {voices} from '../../../voices'
 import {success} from '../../../success'
 import type {Preparation} from 'gen-core'
 import type {Mesh} from 'three/webgpu'
@@ -136,6 +137,17 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   preparation.defer(()=>{hud.remove();document.body.classList.remove('opening-active')})
 
   let talking:Meeting|undefined
+  // SL_65. The courier, the clients and the police.
+  const voice=voices()
+  preparation.defer(voice.dispose)
+  voice.prepare('m04-halt','m04-arrest')
+  function speak(){
+    const line=!walk.feet||over?'':talking?talking.voice:step==='arrest'?'m04-arrest':step==='ride'&&run!.halting()?'m04-halt':
+      step==='idle'&&session.near()&&!declined&&!failed&&ready()?'m04-offer':''
+    // The shout ends by itself, and so do the words of the officer on the card that follows.
+    voice.follow(line,line===''&&(step==='ride'?!!run?.chased():step==='caught'||step==='bust'))
+    if(step==='ride'&&run)voice.prepare('m04-'+(run.leg+1)+'a','m04-'+(run.leg+1)+'b')
+  }
   function release(){
     walk.limit();walk.lead(undefined)
     bound=false
@@ -178,6 +190,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
   let passed=false
   function close(){
     over=true;step='idle'
+    voice.follow('')
     clear();forget()
     pin.update(undefined);mark.update(undefined);bikeMark.update(undefined)
     hud.hidden=true
@@ -268,7 +281,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(!person){arrive();return}
     const box=goods.make()
     boxes.push(box)
-    talking=meet(walk,person,goal.anchor,leg,tall[leg+1]!,box,walk.blocks!,reduced.matches)
+    talking=meet(walk,person,goal.anchor,leg,tall[leg+1]!,box,walk.blocks!,reduced.matches,()=>voice.heard)
     draw()
   }
   /** The package has been handed over and the words are said. */
@@ -456,6 +469,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     if(off&&feet&&(looked-=dt)<=0){looked=.25;findBike()}
     bikeMark.update(feet,walk.paused||!off)
     hud.hidden=!feet
+    if(!feet)speak()
     for(const [i,p] of people.entries())if(p)p.root.visible=!!feet&&Math.hypot(places[i]!.x-feet.x,places[i]!.z-feet.z)<SEEN
     for(const [i,g] of stands.entries())g.gone=!people[i]?.root.visible
     if(!feet||walk.paused)return
@@ -490,6 +504,7 @@ export function mountExpress(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
       else if(!talking&&goal.distance()>AGAIN){run.resume();walk.limit();step='ride';draw()}
     }
     fresh-=dt
+    speak()
     if(run)patrol(dt)
     live(dt,feet)
     elapsed+=dt
