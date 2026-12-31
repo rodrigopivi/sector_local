@@ -75,7 +75,10 @@ try{
  else{await wait(3500);log(await text());assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('sectorlocal.campaign.v1.arequipa')).completed.length),6);await press('e','.lookout .accept');await wait(800);assert.equal(await p.locator('.lookout:not([hidden])').count(),0);await shot('10-free')
   // SL_73. Mission 7 follows: one Toño, who offers it at the Portal de San Agustín (SL_76).
   await p.waitForSelector('.siege',{state:'attached'});await wait(1500);log('next',await pins());assert.match((await pins()).join(),/Toño/)
-  assert.equal(await p.evaluate(()=>{let n=0;window.__game.scene.traverse(o=>{if(o.name==='Resident tono.plaza')n++});return n}),1)
-  await p.evaluate(()=>Object.assign(window.__game.walk.feet,{x:-51.2,y:0,z:-10.4}));await wait(1500);log('siege',await p.locator('.siege .brief').innerText().then(t=>t.slice(0,120).replace(/\n+/g,' | ')),(await st()).f.map(v=>v.toFixed(1)).join())}
+  // The one of mission 6 is gone, and the new one is made when the player comes near.
+  assert.equal(await p.evaluate(()=>{let n=0;window.__game.scene.traverse(o=>{if(o.name==='Resident tono.plaza')n++});return n}),0)
+  // Down both flights on foot, and across the plaza in one step.
+  await to([-2.05,59.6],[-2.05,61.8],[-2.2,68],[-2.3,75.3],[2.1,75.4],[2.25,68],[2.45,61.4],[2.4,57],[2.4,53]);log('down',(await st()).f.map(v=>v.toFixed(1)).join());await p.evaluate(()=>Object.assign(window.__game.walk.feet,{x:-51.2,z:-10.4}))
+await p.waitForSelector('.siege[data-state=offer] .accept:enabled',{timeout:15000});assert.equal(await p.evaluate(()=>{let n=0;window.__game.scene.traverse(o=>{if(o.name==='Resident tono.plaza')n++});return n}),1);log('siege',await p.locator('.siege .brief').innerText().then(t=>t.slice(0,120).replace(/\n+/g,' | ')),(await st()).f.map(v=>v.toFixed(1)).join())}
  assert.equal(lost,!!LOSE);assert.deepEqual(errors,[]);log('ok, errors 0')
 }catch(e){log('FAIL',e.message.slice(0,500));code=1;try{await b.contexts()[0].pages()[0].screenshot({path:`qa-output/play/${name}-fail.jpg`,type:'jpeg'})}catch{}}finally{try{log('spoken',await speech(b.contexts()[0].pages()[0]));log('tune',JSON.stringify(await tunes(b.contexts()[0].pages()[0])))}catch{}await b.close();await s.close();process.exit(code)}
