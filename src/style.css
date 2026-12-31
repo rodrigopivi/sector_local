@@ -63,6 +63,7 @@ body:not(.weather-menu) :is(.lighting,.weather),html[data-mobile] :is(.lighting,
 body:not(.riding) .walk-hud .brake,.riding .walk-hud .jump {display:none}
 .walk-pause {max-width:min(440px,80vw);box-sizing:border-box;background:#132532f5;color:#fff2da;border:1px solid #ffe4bc44;border-radius:18px;padding:30px;text-align:center}
 .walk-pause .sources {margin-top:12px;font:11px system-ui;color:#e4dacf}
+.walk-pause .sources a {color:inherit}
 .walk-pause::backdrop {background:#07182182}
 .walk-pause small {font:600 11px system-ui;letter-spacing:.16em;color:#ffda9e}
 .walk-pause h2 {font:normal 36px Georgia,serif;margin:12px 0}
