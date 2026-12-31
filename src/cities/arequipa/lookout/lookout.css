@@ -1,0 +1,27 @@
+/* SL_66. What is known of the person under the cross, and the state of the watch. */
+.lookout .signs{display:none;position:fixed;left:50%;top:calc(50% + 23vh);transform:translateX(-50%);gap:8px;padding:7px 12px;border-radius:12px;white-space:nowrap;
+  background:#102331e0;border:1px solid #fcd99844;color:#dceaf5;font:650 14px system-ui;pointer-events:none}
+.scoped .lookout[data-state=active] .signs:not([hidden]){display:flex}
+.lookout .signs i{font-style:normal;display:flex;gap:6px;align-items:center}
+.lookout .signs i+i{border-left:1px solid #fcd99833;padding-left:9px}
+.lookout .signs i[data-known=yes]{color:#ffd98a}
+.lookout .signs i[data-known=no]{color:#9fb3c2}
+.lookout .targets em{background:#a3341c}
+.lookout .targets em[hidden]{display:none}
+.lookout .brief strong.hurry{color:#ff9b86}
+.lookout.talking .brief strong{color:#ffd98a}
+.lookout.talking .brief span{font:16px/1.4 Georgia,serif}
+.lookout[data-state=active] .brief span{max-width:36ch}
+.lookout[data-state=done] .brief{flex-direction:column;align-items:stretch;padding:20px 22px;gap:14px}
+.lookout[data-state=done] .brief>div:first-child{max-width:390px;gap:8px}
+.lookout[data-state=done] .brief span{font:italic 15px/1.4 Georgia,serif}
+.lookout[data-state=done] .intro{display:grid;gap:6px}
+.lookout[data-state=done] .choices{display:flex;gap:10px}
+@media(pointer:coarse){
+  .lookout .signs{top:auto;bottom:88px;font-size:12px;padding:5px 9px}
+  .lookout.talking .brief span{font-size:14px}
+  body:has(.lookout.talking) .walk-hud output{display:none}
+  .lookout[data-state=done] .brief{padding:10px 14px;gap:8px}
+  .lookout[data-state=done] .brief>div:first-child{max-width:520px;gap:4px}
+  .lookout[data-state=done] .brief span{font-size:13px}
+}

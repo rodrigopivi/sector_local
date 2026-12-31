@@ -54,6 +54,11 @@ test('the courier, the clients and the police have a recording for each line (SL
   assert.deepEqual(names('m05'),[...new Set([...read('ambush').matchAll(/'(m05-[a-z]+)'/g)].map(m=>m[1]))].sort())
 })
 
+test('Toño has a recording for each of his lines (SL_66)',()=>{
+  const used=new Set([...readFileSync('src/cities/arequipa/lookout/index.ts','utf8').matchAll(/'(m06-[a-z]+)'/g)].map(m=>m[1]))
+  assert.deepEqual(readdirSync('assets/voices').filter(f=>f.startsWith('m06')).map(f=>f.replace('.m4a','')).sort(),[...used].sort())
+})
+
 test('the marker leads from every part of the gallery back down to the plaza',()=>{
   const edge=frontage('Municipal'),lane=edge.local(way.stairs).x,turn=edge.local(way.landing).z
   for(const x of [edge.local(way.post).x,-12,12]){
@@ -102,5 +107,5 @@ test('the tune of a victory is short, follows the volume, stops in a pause and b
   S.success();assert.equal(tune.currentTime,0)
   tune.pause();V.holdVoices(true);V.holdVoices(false);assert.ok(tune.paused,'a pause must not start it')
   saved='{"volume":0}';S.success();assert.ok(tune.paused);saved=null
-  for(const f of ['cleanPlaza','takedown','ring/index','express/index','ambush/index'])assert.equal(readFileSync('src/cities/arequipa/'+f+'.ts','utf8').match(/ success\(\)|\)success\(\)/g)?.length,1,f)
+  for(const f of ['cleanPlaza','takedown','ring/index','express/index','ambush/index','lookout/index'])assert.equal(readFileSync('src/cities/arequipa/'+f+'.ts','utf8').match(/ success\(\)|\)success\(\)/g)?.length,1,f)
 })
