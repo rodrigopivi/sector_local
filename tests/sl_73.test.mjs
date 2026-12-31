@@ -5,10 +5,10 @@ import {createServer} from 'vite'
 const server=await createServer({server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true,entries:[]},logLevel:'silent'})
 const load=f=>server.ssrLoadModule('/src/'+f)
 const S=await load('cities/arequipa/siege/rules.ts'),{shootout}=await load('cities/arequipa/ambush/rules.ts'),{createNavigation}=await load('residents/navigation.ts'),{createTraversal}=await load('traversal.ts')
-const {portalDimensions:d,frontage}=await load('portalStairs.ts'),{clearance}=await load('pedestrians.ts'),{roofWay}=await load('cities/arequipa/gallery.ts')
+const {portalDimensions:d,frontage}=await load('portalStairs.ts'),{clearance}=await load('pedestrians.ts')
 await server.close()
-const {TOP,arena,arrived,balconies,bounds,clear,gate,ground,head,levels,marksmen,paving,props,screens,solid}=S
-const edge=frontage('Municipal'),on=(x,z)=>({...edge.world(x,z),y:TOP}),seeded=n=>()=>(n=(n*16807)%2147483647)/2147483647
+const {TOP,arena,arrived,balconies,bounds,clear,gate,ground,head,levels,marksmen,paving,props,roofWay,screens,solid,stair,tono}=S
+const edge=frontage('San Agustín'),on=(x,z)=>({...edge.world(x,z),y:TOP}),seeded=n=>()=>(n=(n*16807)%2147483647)/2147483647
 const solids=solid(),wall=screens(),nav=createNavigation({ground:paving,clear:(x,z)=>clearance(x,z,solids),bounds},{climb:.2})
 /** Places from which the player shoots and hides: behind the two tanks near the edge. */
 const near=on(5.2,-2.3),spots=[on(5.2,-2.6),on(13,-2.4),on(3.9,-4.9),on(14.4,-4.7)]
@@ -17,7 +17,8 @@ function climb(){
   const walk=createTraversal(d.bays,d.floor,{x:0,z:35})
   walk.setObstacles([...props])
   const to=(x,z)=>{for(let i=0;i<2500;i++){const u=x-walk.feet.x,v=z-walk.feet.z,l=Math.hypot(u,v);if(l<.3)return;walk.step(1/60,u/l,v/l,true)}assert.fail('stuck '+JSON.stringify(walk.feet))}
-  for(const p of [[2.4,57],[2.45,61.4],[2.25,68],[2.1,75.4],[-2.3,75.3],[-2.2,68],[-2.05,61.5],[-1.9,60]])to(...p)
+  const {x,lane,back}=stair
+  for(const p of [[x-lane,-1],[x-lane,-5.4],[x-lane,-12],[x-lane,back-1.2],[x+lane,back-1.2],[x+lane,-12],[x+lane,-5.5],[x+lane,-4]].map(q=>edge.world(...q)))to(p.x,p.z)
   return {walk,to}
 }
 test('the tanks stand on the roof only, and the player can walk among them and look over the edge (SL_73)',()=>{
@@ -40,7 +41,9 @@ test('from the stairs there is a way to every tank, and every balcony is seen fr
 function play(level,seed,{skill=1,react=.6,hide=true,shoots=true,limit=260}={}){
   const f=shootout(level,ground,solids,nav,seeded(seed),arena(level)),random=seeded(seed+3),p={...near},rule=levels[level];let marks,part=0,time=0,next=1,said=0,scoped=2
   f.allow(rule.stairs[0].length)
-  const go=to=>{const l=Math.hypot(to.x-p.x,to.z-p.z),s=Math.min(l,4.2/30);if(l>.02){p.x+=(to.x-p.x)/l*s;p.z+=(to.z-p.z)/l*s}}
+  const go=to=>{const l=Math.hypot(to.x-p.x,to.z-p.z),s=Math.min(l,4.2/30);if(l>.02){p.x+=(to.x-p.x)/l*s;p.z+=(to.z-p.z)/l*s}
+    // Round a tank, not through it.
+    for(const b of props){const x=p.x-b.x,z=p.z-b.z,d=Math.hypot(x,z);if(d<.95){const k=.95/(d||1);p.x=b.x+x*k+z*.12;p.z=b.z+z*k-x*.12}}}
   const eye=()=>({x:p.x,y:TOP+1.5,z:p.z})
   while(time<limit&&!f.over){
     const foes=f.people.filter(g=>g.mood!=='down'),danger=marks?.people.filter(m=>m.mood==='aim').sort((a,b)=>b.glint-a.glint)[0]
@@ -76,4 +79,12 @@ test('a marksman shines long before the shot, never shoots at whoever hides, and
     const e={...open,y:TOP+1.55},a=t.people[0].at,x=a.x-e.x,y=a.y+1.1-e.y,z=a.z-e.z,l=Math.hypot(x,y,z)
     assert.ok(!t.shoot(e,{x:-x/l,y:y/l,z:z/l}));assert.ok(t.shoot(e,{x:x/l,y:y/l,z:z/l}));assert.equal(t.left,0)
   }
+})
+
+test('mission 7 is on another portal than missions 1 and 6, with Toño beside its stairs (SL_76)',()=>{
+  const m1=frontage('Municipal'),q=edge.local(tono)
+  assert.ok(Math.hypot(tono.x-3.4,tono.z-53.2)>60);assert.ok(Math.abs(q.x-stair.x+stair.lane)<4&&q.z>1&&q.z<6)
+  assert.ok(clearance(tono.x,tono.z,createTraversal(d.bays,d.floor,{x:0,z:0}).blocks)>1)
+  for(const b of balconies)assert.ok(edge.local(b.at).z>20,'not on its own portal')
+  assert.ok(balconies.some(b=>Math.abs(m1.local(b.at).z)<2))
 })

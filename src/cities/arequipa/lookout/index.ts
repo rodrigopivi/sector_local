@@ -324,7 +324,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
         tr('Pierdes si hieres a otra persona, si uno escapa, si fallas más de ','You lose if you hurt anybody else, if one gets away, if you miss more than ')+misses+tr(' tiros o si pasan ',' shots, or after ')+clock(time)+tr(' minutos.',' minutes.')]
       intro.innerHTML='<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>'+(replay?tr('Repetición sin premios.','Replay without rewards.'):tr('Premio: el rifle con mira y el acceso a los techos.','Reward: the rifle with its scope and access to the roofs.'))+'</p>'
     }else if(done)intro.innerHTML='<p>'+(replay?tr('Repetición sin premios adicionales.','Replay completed without extra rewards.'):tr('Ganaste el rifle con mira y el acceso a los techos.','You earned the rifle with its scope and access to the roofs.'))+'</p><p>'+
-      tr('Toño tiene algo más que decirte: baja y búscalo donde siempre.','Toño has something more to tell you: go down and find him at the same place.')+'</p>'
+      tr('Toño tiene algo más que decirte: baja y búscalo en el Portal de San Agustín, al oeste de la plaza.','Toño has something more to tell you: go down and find him at the Portal de San Agustín, west of the plaza.')+'</p>'
   }
   function interact(){
     if(walk.paused||!walk.feet||signal.aborted||over)return false
@@ -423,7 +423,7 @@ export function mountLookout(walk:ReturnType<typeof setupWalk>,session:ReturnTyp
     voice.follow(line,step==='stop')
   }
   let passed=false
-  /** SL_73. The mission is over, and the next one takes over the walk, with its own Toño at the same place. */
+  /** SL_73. The mission is over, and the next one takes over the walk, with its own Toño at the Portal de San Agustín (SL_76). */
   function farewell(){
     if(passed||!onward||!walk.feet)return
     passed=true

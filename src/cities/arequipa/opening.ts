@@ -12,6 +12,7 @@ import {mountAmbush} from './ambush'
 import {courier} from './ambush/rules'
 import {mountLookout} from './lookout'
 import {tono} from './lookout/rules'
+import {beside} from './siege/rules'
 import {mountSiege} from './siege'
 import type {Block} from '../../traversal'
 import {purse} from './savings'
@@ -38,7 +39,7 @@ export function openingSession(walk:Walk,lighting:Lighting,start:Point,replay:st
   const first=id==='M01'
   const third=id==='M03',fourth=id==='M04',fifth=id==='M05',sixth=id==='M06',seventh=id==='M07'
   // Leave the runner’s start clear. M03 begins at the bar of the café (SL_53).
-  const anchor:Point&{y?:number}=first?start:sixth||seventh?{x:tono.x-.35,z:tono.z-1.15}:fifth?{x:courier.x+.7,z:courier.z+.95}:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
+  const anchor:Point&{y?:number}=first?start:seventh?beside:sixth?{x:tono.x-.35,z:tono.z-1.15}:fifth?{x:courier.x+.7,z:courier.z+.95}:fourth?{x:giver.x+1.1,z:giver.z+.6}:third?{...counter}:{x:-1.5,z:-12}
   const zone=seventh?'roof.stairs':sixth?'terraces':fifth?'alley':fourth?'alleys':third?'courtyard':first?'plaza.admin':'fountain.north'
   const action=seventh?'combat':sixth?'climb':fifth?'ambush':fourth?'deliver':third?'ring':first?'talk':'witness'
   const service=capabilities(profile,game.read,{

@@ -1,4 +1,5 @@
 // SL_73. Plays M07 in a build with a handle on the scene (tasks/evidence/SL_26/hook.mjs qa-output/dist-h). Keys and touches are real; the sight turns as the mouse would.
+// SL_76 moved the mission to the Portal de San Agustín. The numbers are places of the first roof, and `J` puts them on the new one.
 //   MODE=desktop|phone LEVEL=easy|normal|hard LOSE=shot|marks WANT=en FROM=6 node tasks/evidence/SL_73/play.mjs
 import {hear,speech} from '../SL_65/speech.mjs'
 import {listen,tunes} from '../SL_63/tunes.mjs'
@@ -6,6 +7,8 @@ import assert from 'node:assert/strict';import {chromium} from '../../../tools/c
 import data from '../../../content/scenarios/arequipa.json' with {type:'json'}
 const {MODE='desktop',LEVEL='normal',LOSE='',WANT='es'}=process.env,touch=MODE==='phone',name=['m07',MODE,LEVEL,LOSE,WANT==='en'?'en':''].filter(Boolean).join('-');fs.mkdirSync('qa-output/play',{recursive:true})
 const s=await preview({logLevel:'error',build:{outDir:'qa-output/dist-h'},preview:{host:'127.0.0.1',port:0}}),b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-unsafe-webgpu','--mute-audio']});let code=0
+const fronts=JSON.parse(fs.readFileSync('tasks/evidence/REF_01/plan.json')).fronts,front=n=>{const [[x,z],[u,v]]=fronts[n],yaw=Math.atan2(z-v,u-x);return {c:Math.cos(yaw),s:Math.sin(yaw),x:(x+u)/2,z:(z+v)/2}},was=front('Municipal'),is=front('San Agustín')
+const J=([x,z])=>{const u=was.c*(x-was.x)-was.s*(z-was.z),v=was.s*(x-was.x)+was.c*(z-was.z);return [is.x+is.c*u+is.s*v,is.z-is.s*u+is.c*v]}
 const {cityId,version,seed}=data,save=JSON.stringify({cityId,version,seed,completed:data.missions.slice(0,6).map(m=>({id:m.id,clean:true,pressure:0,evidence:m.stages.map(q=>q.events[0])}))}),errors=[],t0=Date.now(),log=(...a)=>console.log(name,((Date.now()-t0)/1000).toFixed(1),...a)
 try{
  const c=await b.newContext(touch?{viewport:{width:750,height:326},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}});await listen(c);await hear(c);const p=await c.newPage();p.setDefaultTimeout(25000);p.on('pageerror',e=>{errors.push(e.message);log('ERR',e.message)});p.on('console',q=>{if(/M07|rror/.test(q.text()))log(q.text().slice(0,300))})
@@ -21,11 +24,11 @@ try{
   const w=new Set();if(z>.38)w.add('w');if(z<-.38)w.add('s');if(x>.38)w.add('d');if(x<-.38)w.add('a')
   for(const k of held)if(!w.has(k))await p.keyboard.up(k);for(const k of w)if(!held.has(k))await p.keyboard.down(k);held=w}
  async function stop(){if(stick){await T('touchEnd');stick=false}for(const k of held)await p.keyboard.up(k);held=new Set()}
- async function to(...way){for(const [x,z] of way)for(let k=0;;k++){const {f,d}=await st(),dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d)||1;if(l<.4)break
-  if(k>(z===57.2?45:700)){await stop();if(await p.evaluate(()=>!!document.querySelector('.mission-lost:not([hidden])')))return;await shot('stuck');throw Error('stuck before '+[x,z]+' at '+f)}await move((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);await wait(12)}await stop()}
+ async function to(...way){for(const old of way)for(let [x,z]=J(old),k=0;;k++){const {f,d}=await st(),dx=x-f[0],dz=z-f[2],l=Math.hypot(dx,dz)||1,h=Math.hypot(...d)||1;if(l<.4)break
+  if(k>(old[1]===57.2?45:700)){await stop();if(await p.evaluate(()=>!!document.querySelector('.mission-lost:not([hidden])')))return;await shot('stuck');throw Error('stuck before '+[x,z]+' at '+f)}await move((dx*-d[1]+dz*d[0])/l/h,(dx*d[0]+dz*d[1])/l/h);await wait(12)}await stop()}
  const step=()=>p.evaluate(()=>document.querySelector('.mission-lost:not([hidden])')?'lost':document.querySelector('.siege').dataset.state),title=()=>p.locator('.siege strong').innerText()
  log(await pins(),await text())
- await p.evaluate(()=>Object.assign(window.__game.walk.feet,{x:3,z:51.6}));await p.waitForSelector('.siege[data-state=offer] .accept:enabled',{timeout:15000});await wait(900);log(await text());await shot('1-offer')
+ await p.evaluate(([x,z])=>Object.assign(window.__game.walk.feet,{x,z}),J([3,51.6]));await p.waitForSelector('.siege[data-state=offer] .accept:enabled',{timeout:15000});await wait(900);log(await text());await shot('1-offer')
  await press('e','.siege .accept');await wait(700);log(await text(),await pins())
  await to([2.4,57],[2.45,61.4],[2.25,68],[2.1,75.4]);await to([-2.3,75.3],[-2.2,68],[-2.05,61.8]);await wait(400);await shot('2-roof');log(await text(),await pins())
  /** Everybody of the mission who is on the scene and stands. Those from 10 on are on the balconies. */
