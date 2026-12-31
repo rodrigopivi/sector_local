@@ -3,7 +3,7 @@
 Milestone: B1
 Depends on: SL_68
 Priority: required
-Owner: unassigned
+Owner: claude
 Writes: src, index.html, tests, tasks/evidence
 Blocked by: none
 
